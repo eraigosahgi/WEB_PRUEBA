@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HGICtrlAuditoria", "HGICtrl
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HGICtrlFormatos", "HGICtrlFormatos\HGICtrlFormatos.csproj", "{AE7B41B9-1059-45DB-9E95-F5318A7EE9FD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HGIWebApi", "HGIWebApi\HGIWebApi.csproj", "{1B0AC218-E92A-401A-937D-8AEAE3E8CBA6}"
+EndProject
 Global
 	GlobalSection(SubversionScc) = preSolution
 		Svn-Managed = True
@@ -67,6 +69,10 @@ Global
 		{AE7B41B9-1059-45DB-9E95-F5318A7EE9FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AE7B41B9-1059-45DB-9E95-F5318A7EE9FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AE7B41B9-1059-45DB-9E95-F5318A7EE9FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1B0AC218-E92A-401A-937D-8AEAE3E8CBA6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B0AC218-E92A-401A-937D-8AEAE3E8CBA6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1B0AC218-E92A-401A-937D-8AEAE3E8CBA6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1B0AC218-E92A-401A-937D-8AEAE3E8CBA6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
