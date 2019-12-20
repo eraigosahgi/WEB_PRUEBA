@@ -10,9 +10,6 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTrademark("HGI")]
 [assembly: AssemblyCulture("")]
 
-// El siguiente GUID sirve como id. de typelib si este proyecto se expone a COM.
-[assembly: Guid("36e75a7a-0d9d-4866-b4ac-ecabaebfefde")]
-
 // La información de versión de un ensamblado consta de los cuatro valores siguientes:
 //
 //      Versión principal
