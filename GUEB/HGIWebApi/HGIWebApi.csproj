@@ -145,6 +145,7 @@
     <Compile Include="..\Documentacion\GlobalAssemblyInfo.cs">
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="ApiControllers\General\ImpuestosUnidades\UnidadesApiController.cs" />
     <Compile Include="ApiControllers\TokenApi.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\Filters\AddChallengeOnUnauthorizedResult.cs" />
@@ -177,9 +178,37 @@
     <Folder Include="Models\" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\HGICtrlAdministrativo\HGICtrlAdministrativo.csproj">
+      <Project>{d013f0b4-5666-433c-a4df-6c9b87d5675e}</Project>
+      <Name>HGICtrlAdministrativo</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HGICtrlContable\HGICtrlContable.csproj">
+      <Project>{01b0fc5c-230c-4579-848e-5c9d433ee0e9}</Project>
+      <Name>HGICtrlContable</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HGICtrlCrm\HGICtrlCrm.csproj">
+      <Project>{7ea76a9b-6fe1-46ba-86a2-e9123d66eba8}</Project>
+      <Name>HGICtrlCrm</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HGICtrlFormatos\HGICtrlFormatos.csproj">
+      <Project>{ae7b41b9-1059-45db-9e95-f5318a7ee9fd}</Project>
+      <Name>HGICtrlFormatos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HGICtrlGeneral\HGICtrlGeneral.csproj">
+      <Project>{a5413ced-8e8e-4032-a59e-38304dcd1723}</Project>
+      <Name>HGICtrlGeneral</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HGICtrlNomina\HGICtrlNomina.csproj">
+      <Project>{e888c7af-71f0-4ed6-8a2c-571f43cbf48f}</Project>
+      <Name>HGICtrlNomina</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGICtrlUtilidades\HGICtrlUtilidades.csproj">
       <Project>{4c1f6a31-da22-4274-aafb-d158ed00c22a}</Project>
       <Name>HGICtrlUtilidades</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HGIData\HGIData.csproj">
+      <Project>{DECEB87A-7F0F-4A15-9DF0-F1E4510CDD70}</Project>
+      <Name>HGIData</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>

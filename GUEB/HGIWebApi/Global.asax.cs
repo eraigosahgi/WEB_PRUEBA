@@ -9,8 +9,7 @@ using System.Web.Security;
 using System.Web.SessionState;
 
 namespace HGIWebApi
-{
-	public class Global : System.Web.HttpApplication
+{	public class WebApiApplication : System.Web.HttpApplication
 	{
 
 		protected void Application_Start(object sender, EventArgs e)
