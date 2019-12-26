@@ -136,6 +136,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Global.asax" />
+    <Content Include="index.html" />
     <Content Include="scripts\ai.0.22.9-build00167.js" />
     <Content Include="scripts\ai.0.22.9-build00167.min.js" />
     <Content Include="Web.config" />
@@ -144,11 +145,19 @@
     <Compile Include="..\Documentacion\GlobalAssemblyInfo.cs">
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="ApiControllers\TokenApi.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\Filters\AddChallengeOnUnauthorizedResult.cs" />
+    <Compile Include="Controllers\Filters\AuthenticationFailureResult.cs" />
+    <Compile Include="Controllers\Filters\HttpAuthenticationChallengeContextExtensions.cs" />
+    <Compile Include="Controllers\Filters\JwtAuthenticationAttribute.cs" />
     <Compile Include="Controllers\Token\JwtManager.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Objects\Token\AutenticacionRespuesta.cs" />
+    <Compile Include="Objects\Token\ObjAuth.cs" />
+    <Compile Include="Objects\Token\ObjTokenAuth.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

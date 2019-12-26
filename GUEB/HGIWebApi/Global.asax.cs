@@ -1,17 +1,85 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Http;
 using System.Web.Routing;
+using System.Web.Security;
+using System.Web.SessionState;
 
 namespace HGIWebApi
 {
-    public class WebApiApplication : System.Web.HttpApplication
-    {
-        protected void Application_Start()
-        {
-            GlobalConfiguration.Configure(WebApiConfig.Register);
-        }
-    }
+	public class Global : System.Web.HttpApplication
+	{
+
+		protected void Application_Start(object sender, EventArgs e)
+		{
+
+			HttpConfiguration configuration = GlobalConfiguration.Configuration;
+
+			var jsonFormatter = configuration.Formatters.JsonFormatter;
+			jsonFormatter.SerializerSettings = new JsonSerializerSettings
+			{
+				Formatting = Formatting.Indented,
+				TypeNameHandling = TypeNameHandling.Objects,
+				ReferenceLoopHandling = ReferenceLoopHandling.Serialize,
+			};
+
+			configuration.Formatters.Remove(GlobalConfiguration.Configuration.Formatters.XmlFormatter);
+
+			GlobalConfiguration.Configure(WebApiConfig.Register);
+
+			RegisterRoutes(RouteTable.Routes);
+		}
+		void RegisterRoutes(RouteCollection routes)
+		{
+
+		}
+		protected void Session_Start(object sender, EventArgs e)
+		{
+
+		}
+
+		/// <summary>
+		/// Evento al empezar una solicitud web
+		/// </summary>
+		protected void Application_BeginRequest(object sender, EventArgs e)
+		{
+			var context = HttpContext.Current;
+			var response = context.Response;
+
+			// enable CORS
+			response.AddHeader("X-Frame-Options", "ALLOW-FROM *");
+
+			if (context.Request.HttpMethod == "OPTIONS")
+			{
+				response.End();
+			}
+		}
+
+		protected void Application_AuthenticateRequest(object sender, EventArgs e)
+		{
+
+		}
+
+		protected void Application_Error(object sender, EventArgs e)
+		{
+
+		}
+
+		protected void Session_End(object sender, EventArgs e)
+		{
+
+		}
+
+		protected void Application_End(object sender, EventArgs e)
+		{
+
+		}
+
+		protected void Application_PreRequestHandlerExecute(Object sender, EventArgs e)
+		{
+		}
+	}
 }
