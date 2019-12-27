@@ -14,7 +14,7 @@ namespace HGIWebApi.ApiControllers
 		[AllowAnonymous]
 		[HttpGet]
 		[Route("api/UnidadesApi")]
-		public IEnumerable<string> UnidadesApi()
+		public IHttpActionResult UnidadesApi()
         {
 
 			ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", Motores.Sql);
@@ -23,8 +23,14 @@ namespace HGIWebApi.ApiControllers
 
 			List<TblUnidades> unidades = _unidad.Obtener();
 
+			var resultado = unidades.Select(d => new {
+				d.StrIdUnidad,
+				d.StrDescripcion,
+				d.StrCodigoDIAN
+			});
 
-            return new string[] { "value1", "value2" };
+
+			return Ok(resultado);
 
 
         }

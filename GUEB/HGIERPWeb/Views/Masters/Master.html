@@ -1,0 +1,88 @@
+﻿
+<!DOCTYPE html>
+<head>
+	<title>Happgi</title>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+	
+
+	   	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+	
+	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />
+	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.light.css" />
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+	<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>
+	<script>window.jQuery || document.write(decodeURIComponent('%3Cscript src="js/jquery.min.js"%3E%3C/script%3E'))</script>
+	
+	<link href="/Content/Site.css" rel="stylesheet" />
+	<link href="/Content/bootstrap.css" rel="stylesheet" />
+	<script src="/Scripts/modernizr-2.6.2.js"></script>	
+	<script src="../../AppScripts/Index.js"></script>
+	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/ImpuestosUnidades.js"></script>
+
+</head>
+<body ng-app="app" ng-controller="indexController">
+	<div class="navbar navbar-inverse navbar-fixed-top">
+		<div class="container">
+			<div class="navbar-header">
+				<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+				</button>
+				<a class="navbar-brand" href="~/">happgi</a>
+			</div>
+			<div class="navbar-collapse collapse">
+				<ul class="nav navbar-nav">
+					<li><a href="#!/ConsultaImpuestosUnidades.html">Consulta Unidades</a></li>					
+					<li><a href="#!/GestionImpuestosUnidades.html">Impuestos Unidades</a></li>					
+					<li><a href="#!/GestionImpuestosUnidades.html">Impuestos Unidades</a></li>					
+				</ul>
+			</div>
+			
+		</div>
+	</div>
+
+	<!--Contenido de las vistas-->
+	<div class="col-md-12">		
+			<div ng-view></div>		
+	</div>
+
+	<!--Function Tecla Enter-->
+	<script>
+			document.addEventListener('keypress', function (evt) {
+				// Si el evento NO es una tecla Enter
+				if (evt.key !== 'Enter') {
+					return;
+				}
+				let element = evt.target;
+				// Si el evento NO fue lanzado por un elemento con class "focusNext"
+				if (!element.classList.contains('dx-Next')) {
+					if (!element.classList.contains('dx-texteditor-input')) {
+						if (!element.classList.contains('dx-Grid-Next')) {
+							return;
+						}
+					}
+				}
+				// AQUI logica para encontrar el siguiente
+				let tabIndex = element.tabIndex + 1;
+				var next = document.querySelector('[tabindex="' + tabIndex + '"]');
+
+				// Si encontramos un elemento
+				if (next) {
+					next.focus();
+					event.preventDefault();
+				} else {
+					if (!element.classList.contains('dx-button-content')) {
+						next = element.classList.contains('dx-button-content');
+						next.focus();
+						event.preventDefault();
+					}
+				}
+
+			});
+	</script>
+</body>
