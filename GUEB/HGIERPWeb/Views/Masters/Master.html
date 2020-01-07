@@ -1,88 +1,621 @@
 ﻿
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <head>
 	<title>Happgi</title>
-	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-	
 
-	   	
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-	
+
+	<!--Plantilla-->
+
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<!-- Global stylesheets -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
+	<link href="../../../../global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<link href="../../assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
+	<link href="../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
+	<link href="../../assets/css/components.min.css" rel="stylesheet" type="text/css">
+	<link href="../../assets/css/colors.min.css" rel="stylesheet" type="text/css">
+	<!-- /global stylesheets -->
+	<!-- Core JS files -->
+	<script src="../../../../global_assets/js/main/jquery.min.js"></script>
+	<script src="../../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/loaders/blockui.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/ui/slinky.min.js"></script>
+	<!-- /core JS files -->
+	<!-- Theme JS files -->
+	<script src="../../../../global_assets/js/plugins/visualization/d3/d3.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
+	<script src="../../../../global_assets/js/plugins/forms/styling/switchery.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/ui/moment/moment.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/pickers/daterangepicker.js"></script>
+
+	<script src="../../../../global_assets/js/demo_pages/dashboard.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/streamgraph.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/sparklines.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/lines.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/areas.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/donuts.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bars.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
+	<!-- /theme JS files -->
+	<!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>-->
+
 	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />
 	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.light.css" />
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
 	<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>
-	<script>window.jQuery || document.write(decodeURIComponent('%3Cscript src="js/jquery.min.js"%3E%3C/script%3E'))</script>
-	
-	<link href="/Content/Site.css" rel="stylesheet" />
-	<link href="/Content/bootstrap.css" rel="stylesheet" />
-	<script src="/Scripts/modernizr-2.6.2.js"></script>	
+
+
+
+
+
+
+
+
+
 	<script src="../../AppScripts/Index.js"></script>
-	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/ImpuestosUnidades.js"></script>
+	<script src="../../AppScripts/Services/Interceptor.js"></script>
+	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvUnidades.js"></script>
+	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/Unidades.js"></script>
 
 </head>
 <body ng-app="app" ng-controller="indexController">
-	<div class="navbar navbar-inverse navbar-fixed-top">
-		<div class="container">
-			<div class="navbar-header">
-				<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-					<span class="icon-bar"></span>
-					<span class="icon-bar"></span>
-					<span class="icon-bar"></span>
-				</button>
-				<a class="navbar-brand" href="~/">happgi</a>
-			</div>
-			<div class="navbar-collapse collapse">
-				<ul class="nav navbar-nav">
-					<li><a href="#!/ConsultaImpuestosUnidades.html">Consulta Unidades</a></li>					
-					<li><a href="#!/GestionImpuestosUnidades.html">Impuestos Unidades</a></li>					
-					<li><a href="#!/GestionImpuestosUnidades.html">Impuestos Unidades</a></li>					
-				</ul>
-			</div>
-			
+
+
+
+
+
+
+
+	<!-- Main navbar -->
+	<div class="navbar navbar-expand-md navbar-dark">
+		<div class="navbar-brand wmin-0 mr-5">
+			<a href="index.html" class="d-inline-block">
+				<img src="../../../../global_assets/images/logo_light.png" alt="">
+			</a>
+		</div>
+		<div class="d-md-none">
+			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-mobile">
+				<i class="icon-tree5"></i>
+			</button>
+		</div>
+		<div class="collapse navbar-collapse" id="navbar-mobile">
+			<ul class="navbar-nav">
+				<li class="nav-item dropdown">
+					<a href="#" class="navbar-nav-link dropdown-toggle caret-0" data-toggle="dropdown">
+						<i class="icon-people"></i>
+						<span class="d-md-none ml-2">Users</span>
+						<span class="badge badge-mark border-orange-400 ml-auto ml-md-0"></span>
+					</a>
+
+					<div class="dropdown-menu dropdown-content wmin-md-300">
+						<div class="dropdown-content-header">
+							<span class="font-weight-semibold">Users online</span>
+							<a href="#" class="text-default"><i class="icon-search4 font-size-base"></i></a>
+						</div>
+						<div class="dropdown-content-body dropdown-scrollable">
+							<ul class="media-list">
+								<li class="media">
+									<div class="mr-3">
+										<img src="../../../../global_assets/images/demo/users/face18.jpg" width="36" height="36" class="rounded-circle" alt="">
+									</div>
+									<div class="media-body">
+										<a href="#" class="media-title font-weight-semibold">Jordana Ansley</a>
+										<span class="d-block text-muted font-size-sm">Lead web developer</span>
+									</div>
+									<div class="ml-3 align-self-center"><span class="badge badge-mark border-success"></span></div>
+								</li>
+								<li class="media">
+									<div class="mr-3">
+										<img src="../../../../global_assets/images/demo/users/face24.jpg" width="36" height="36" class="rounded-circle" alt="">
+									</div>
+									<div class="media-body">
+										<a href="#" class="media-title font-weight-semibold">Will Brason</a>
+										<span class="d-block text-muted font-size-sm">Marketing manager</span>
+									</div>
+									<div class="ml-3 align-self-center"><span class="badge badge-mark border-danger"></span></div>
+								</li>
+								<li class="media">
+									<div class="mr-3">
+										<img src="../../../../global_assets/images/demo/users/face17.jpg" width="36" height="36" class="rounded-circle" alt="">
+									</div>
+									<div class="media-body">
+										<a href="#" class="media-title font-weight-semibold">Hanna Walden</a>
+										<span class="d-block text-muted font-size-sm">Project manager</span>
+									</div>
+									<div class="ml-3 align-self-center"><span class="badge badge-mark border-success"></span></div>
+								</li>
+								<li class="media">
+									<div class="mr-3">
+										<img src="../../../../global_assets/images/demo/users/face19.jpg" width="36" height="36" class="rounded-circle" alt="">
+									</div>
+									<div class="media-body">
+										<a href="#" class="media-title font-weight-semibold">Dori Laperriere</a>
+										<span class="d-block text-muted font-size-sm">Business developer</span>
+									</div>
+									<div class="ml-3 align-self-center"><span class="badge badge-mark border-warning-300"></span></div>
+								</li>
+								<li class="media">
+									<div class="mr-3">
+										<img src="../../../../global_assets/images/demo/users/face16.jpg" width="36" height="36" class="rounded-circle" alt="">
+									</div>
+									<div class="media-body">
+										<a href="#" class="media-title font-weight-semibold">Vanessa Aurelius</a>
+										<span class="d-block text-muted font-size-sm">UX expert</span>
+									</div>
+									<div class="ml-3 align-self-center"><span class="badge badge-mark border-grey-400"></span></div>
+								</li>
+							</ul>
+						</div>
+						<div class="dropdown-content-footer bg-light">
+							<a href="#" class="text-grey mr-auto">All users</a>
+							<a href="#" class="text-grey"><i class="icon-gear"></i></a>
+						</div>
+					</div>
+				</li>
+				<li class="nav-item dropdown">
+					<a href="#" class="navbar-nav-link dropdown-toggle caret-0" data-toggle="dropdown">
+						<i class="icon-pulse2"></i>
+						<span class="d-md-none ml-2">Activity</span>
+						<span class="badge badge-mark border-orange-400 ml-auto ml-md-0"></span>
+					</a>
+
+					<div class="dropdown-menu dropdown-content wmin-md-350">
+						<div class="dropdown-content-header">
+							<span class="font-weight-semibold">Latest activity</span>
+							<a href="#" class="text-default"><i class="icon-search4 font-size-base"></i></a>
+						</div>
+						<div class="dropdown-content-body dropdown-scrollable">
+							<ul class="media-list">
+								<li class="media">
+									<div class="mr-3">
+										<a href="#" class="btn bg-success-400 rounded-round btn-icon"><i class="icon-mention"></i></a>
+									</div>
+									<div class="media-body">
+										<a href="#">Taylor Swift</a> mentioned you in a post "Angular JS. Tips and tricks"
+										<div class="font-size-sm text-muted mt-1">4 minutes ago</div>
+									</div>
+								</li>
+								<li class="media">
+									<div class="mr-3">
+										<a href="#" class="btn bg-pink-400 rounded-round btn-icon"><i class="icon-paperplane"></i></a>
+									</div>
+
+									<div class="media-body">
+										Special offers have been sent to subscribed users by <a href="#">Donna Gordon</a>
+										<div class="font-size-sm text-muted mt-1">36 minutes ago</div>
+									</div>
+								</li>
+								<li class="media">
+									<div class="mr-3">
+										<a href="#" class="btn bg-blue rounded-round btn-icon"><i class="icon-plus3"></i></a>
+									</div>
+
+									<div class="media-body">
+										<a href="#">Chris Arney</a> created a new <span class="font-weight-semibold">Design</span> branch in <span class="font-weight-semibold">Limitless</span> repository
+										<div class="font-size-sm text-muted mt-1">2 hours ago</div>
+									</div>
+								</li>
+								<li class="media">
+									<div class="mr-3">
+										<a href="#" class="btn bg-purple-300 rounded-round btn-icon"><i class="icon-truck"></i></a>
+									</div>
+
+									<div class="media-body">
+										Shipping cost to the Netherlands has been reduced, database updated
+										<div class="font-size-sm text-muted mt-1">Feb 8, 11:30</div>
+									</div>
+								</li>
+								<li class="media">
+									<div class="mr-3">
+										<a href="#" class="btn bg-warning-400 rounded-round btn-icon"><i class="icon-comment"></i></a>
+									</div>
+
+									<div class="media-body">
+										New review received on <a href="#">Server side integration</a> services
+										<div class="font-size-sm text-muted mt-1">Feb 2, 10:20</div>
+									</div>
+								</li>
+								<li class="media">
+									<div class="mr-3">
+										<a href="#" class="btn bg-teal-400 rounded-round btn-icon"><i class="icon-spinner11"></i></a>
+									</div>
+
+									<div class="media-body">
+										<strong>January, 2018</strong> - 1320 new users, 3284 orders, $49,390 revenue
+										<div class="font-size-sm text-muted mt-1">Feb 1, 05:46</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+						<div class="dropdown-content-footer bg-light">
+							<a href="#" class="text-grey mr-auto">All activity</a>
+							<div>
+								<a href="#" class="text-grey" data-popup="tooltip" title="" data-original-title="Clear list"><i class="icon-checkmark3"></i></a>
+								<a href="#" class="text-grey ml-2" data-popup="tooltip" title="" data-original-title="Settings"><i class="icon-gear"></i></a>
+							</div>
+						</div>
+					</div>
+				</li>
+			</ul>
+			<span class="badge bg-success-400 badge-pill ml-md-3 mr-md-auto">16 orders</span>
+			<ul class="navbar-nav">
+				<li class="nav-item dropdown">
+					<a href="#" class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
+						<img src="../../../../global_assets/images/lang/gb.png" class="img-flag mr-2" alt="">
+						English
+					</a>
+					<div class="dropdown-menu dropdown-menu-right">
+						<a href="#" class="dropdown-item english"><img src="../../../../global_assets/images/lang/gb.png" class="img-flag" alt=""> English</a>
+						<a href="#" class="dropdown-item ukrainian"><img src="../../../../global_assets/images/lang/ua.png" class="img-flag" alt=""> Українська</a>
+						<a href="#" class="dropdown-item deutsch"><img src="../../../../global_assets/images/lang/de.png" class="img-flag" alt=""> Deutsch</a>
+						<a href="#" class="dropdown-item espana"><img src="../../../../global_assets/images/lang/es.png" class="img-flag" alt=""> España</a>
+						<a href="#" class="dropdown-item russian"><img src="../../../../global_assets/images/lang/ru.png" class="img-flag" alt=""> Русский</a>
+					</div>
+				</li>
+				<li class="nav-item dropdown dropdown-user">
+					<a href="#" class="navbar-nav-link d-flex align-items-center dropdown-toggle" data-toggle="dropdown">
+						<img src="../../../../global_assets/images/demo/users/face11.jpg" class="rounded-circle mr-2" height="34" alt="">
+						<span>Victoria</span>
+					</a>
+					<div class="dropdown-menu dropdown-menu-right">
+						<a href="#" class="dropdown-item"><i class="icon-user-plus"></i> My profile</a>
+						<a href="#" class="dropdown-item"><i class="icon-coins"></i> My balance</a>
+						<a href="#" class="dropdown-item"><i class="icon-comment-discussion"></i> Messages <span class="badge badge-pill bg-blue ml-auto">58</span></a>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item"><i class="icon-cog5"></i> Account settings</a>
+						<a href="#" class="dropdown-item"><i class="icon-switch2"></i> Logout</a>
+					</div>
+				</li>
+			</ul>
 		</div>
 	</div>
+	<!-- /main navbar -->
+	<!-- Secondary navbar -->
+	<div class="navbar navbar-expand-md navbar-light">
+		<div class="text-center d-md-none w-100">
+			<button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target="#navbar-navigation">
+				<i class="icon-unfold mr-2"></i>
+				Archivo
+			</button>
+		</div>
+		<div class="navbar-collapse collapse" id="navbar-navigation">
+			<ul class="navbar-nav">
+				<li class="nav-item">
+					<a href="index.html" class="navbar-nav-link active">
+						<i class="icon-home4 mr-2"></i>
+						Dashboard
+					</a>
+				</li>
+				<li class="nav-item nav-item-levels mega-menu-full">
+					<a href="#" class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
+						<i class="icon-make-group mr-2"></i>
+						Archivo
+					</a>
+					<div class="dropdown-menu dropdown-content">
+						<div class="dropdown-content-body">
+							<div class="row">
+								<div class="col-md-3">
+									<div class="font-size-sm line-height-sm font-weight-semibold text-uppercase mt-1">Archivo</div>
+									<div class="dropdown-divider mb-2"></div>
+									<div class="dropdown-item-group mb-3 mb-md-0">
+										<ul class="nav navbar-nav">
+											<li><a href="#!/Unidades_Consulta.html">Consulta Unidades</a></li>
+											<li><a href="#!/Unidades_Gestion.html">Impuestos Unidades</a></li>											
+										</ul>
+									</div>
+								</div>
 
-	<!--Contenido de las vistas-->
-	<div class="col-md-12">		
-			<div ng-view></div>		
+								<div class="col-md-3">
+									<ul class='list-unstyled' id='MenuPrincipal'><li class='active' id='menu_13'> <a href='#' class='dropdown-item rounded'><i class='icon-typewriter'></i><span style='margin: -10px'> Factura Electrónica </span></a>  <ul id='ul_13'><li id='menu_131'> <a href='#' class='dropdown-item rounded'><i class='icon-user-tie'></i><span style='margin: -10px'> Facturador </span></a>  <ul id='ul_131'><li id='menu_1311'><a id='link_1311' class='dropdown-item rounded' href='DocumentosObligado.aspx'><i class='icon-folder-search'></i><span style='margin: -10px'>Documentos Facturador</span></a></li><li id='menu_1312'><a id='link_1312' class='dropdown-item rounded' href='ConsultaAcuseRecibo.aspx'><i class='icon-history'></i><span style='margin: -10px'>Consulta Acuse Recibo</span></a></li><li id='menu_1313'><a id='link_1313' class='dropdown-item rounded' href='ConsultaFacturadorPagos.aspx'><i class='icon-folder-search'></i><span style='margin: -10px'>Pagos Recibidos</span></a></li><li id='menu_1314'><a id='link_1314' class='dropdown-item rounded' href='ConsultarPlanesDocumentos.aspx'><i class='icon-folder-search'></i><span style='margin: -10px'>Estado de Planes</span></a></li></ul> </li><li id='menu_132'> <a href='#' class='dropdown-item rounded'><i class='icon-reading'></i><span style='margin: -10px'> Adquiriente </span></a>  <ul id='ul_132'><li id='menu_1321'><a id='link_1321' class='dropdown-item rounded' href='DocumentosAdquiriente.aspx'><i class='icon-folder-search'></i><span style='margin: -10px'>Documentos Adquiriente</span></a></li><li id='menu_1322'><a id='link_1322' class='dropdown-item rounded' href='ConsultaAdquirientePagos.aspx'><i class='icon-folder-search'></i><span style='margin: -10px'>Pagos Realizados</span></a></li></ul> </li><li id='menu_133'> <a href='#' class='dropdown-item rounded'><i class='icon-cogs'></i><span style='margin: -10px'> Configuración </span></a>  <ul id='ul_133'><li id='menu_1331'><a id='link_1331' class='dropdown-item rounded' href='ConsultaUsuarios.aspx'><i class='icon-user'></i><span style='margin: -10px'>Usuarios</span></a></li><li id='menu_1332'><a id='link_1332' class='dropdown-item rounded' href='ConsultaEmpresas.aspx'><i class='icon-home2'></i><span style='margin: -10px'>Empresas</span></a></li><li id='menu_1333'><a id='link_1333' class='dropdown-item rounded' href='ConsultaEmpresasSerial.aspx'><i class='icon-key'></i><span style='margin: -10px'>Activación Serial</span></a></li><li id='menu_1334'><a id='link_1334' class='dropdown-item rounded' href='ConsultaPlanesTransacciones.aspx'><i class='icon-drawer-in'></i><span style='margin: -10px'>Activación de Planes</span></a></li><li id='menu_1335'><a id='link_1335' class='dropdown-item rounded' href='GestionReportes.aspx'><i class='icon-design'></i><span style='margin: -10px'>Gestión Formatos</span></a></li><li id='menu_1336'><a id='link_1336' class='dropdown-item rounded' href='GestionAlertas.aspx'><i class='icon-info3'></i><span style='margin: -10px'>Gestión de Alertas</span></a></li></ul> </li><li id='menu_134'> <a href='#' class='dropdown-item rounded'><i class='icon-tab'></i><span style='margin: -10px'> Trazabilidad </span></a>  <ul id='ul_134'><li id='menu_1341'><a id='link_1341' class='dropdown-item rounded' href='ProcesarDocumentos.aspx'><i class='icon-sort-time-asc'></i><span style='margin: -10px'>Procesar Documentos</span></a></li><li id='menu_1342'><a id='link_1342' class='dropdown-item rounded' href='ConsultaDocumentosClientes.aspx'><i class='icon-eye'></i><span style='margin: -10px'>Consulta Documento Clientes</span></a></li><li id='menu_1343'><a id='link_1343' class='dropdown-item rounded' href='DocumentosAdmin.aspx'><i class='icon-folder-search'></i><span style='margin: -10px'>Consulta Documentos Administración</span></a></li><li id='menu_1344'><a id='link_1344' class='dropdown-item rounded' href='ConsultaAcuseTacito.aspx'><i class='icon-libreoffice'></i><span style='margin: -10px'>Consulta Acuse Tácito</span></a></li><li id='menu_1345'><a id='link_1345' class='dropdown-item rounded' href='ConsultarPlanesAdmin.aspx'><i class='icon-folder-search'></i><span style='margin: -10px'>Estado de Planes Administración</span></a></li><li id='menu_1346'><a id='link_1346' class='dropdown-item rounded' href='ConsultaNotificaciones.aspx'><i class='icon-info3'></i><span style='margin: -10px'>Alertas y Notificaciones</span></a></li><li id='menu_1347'><a id='link_1347' class='dropdown-item rounded' href='ConsultaAuditoriaAdmin.aspx'><i class='icon-reading'></i><span style='margin: -10px'>Consulta Auditoria Administrador</span></a></li><li id='menu_1348'><a id='link_1348' class='dropdown-item rounded' href='ConsultaLog.aspx'><i class='icon-reading'></i><span style='margin: -10px'>Consulta Log</span></a></li></ul> </li><li id='menu_136'> <a href='#' class='dropdown-item rounded'><i class='icon-split'></i><span style='margin: -10px'> Interoperabilidad </span></a>  <ul id='ul_136'><li id='menu_1361'><a id='link_1361' class='dropdown-item rounded' href='ProcesarInteroperabilidad.aspx'><i class='icon-sort-time-asc'></i><span style='margin: -10px'>Procesar Documentos</span></a></li><li id='menu_1362'><a id='link_1362' class='dropdown-item rounded' href='AcusePendienteRecepcion.aspx'><i class='icon-folder-search'></i><span style='margin: -10px'>Procesar Acuses</span></a></li><li id='menu_1363'><a id='link_1363' class='dropdown-item rounded' href='ConsultaProveedores.aspx'><i class='icon-user-tie'></i><span style='margin: -10px'>Proveedores</span></a></li></ul> </li> </ul>
+								</div>
+
+
+								<div class="col-md-3">
+									<div class="font-size-sm line-height-sm font-weight-semibold text-uppercase mt-1">Layout</div>
+									<div class="dropdown-divider mb-2"></div>
+									<div class="dropdown-item-group mb-3 mb-md-0">
+										<ul class="list-unstyled">
+											<li>
+												<a href="#" class="dropdown-item rounded"><i class="icon-stack2"></i> Page layouts</a>
+												<ul class="list-unstyled">
+													<li><a href="layout_navbar_fixed_main.html" class="dropdown-item rounded">Fixed main navbar</a></li>
+													<li><a href="layout_navbar_sticky_secondary.html" class="dropdown-item rounded">Sticky secondary navbar</a></li>
+													<li><a href="layout_navbar_hideable_main.html" class="dropdown-item rounded">Hideable main navbar</a></li>
+													<li><a href="layout_navbar_hideable_secondary.html" class="dropdown-item rounded">Hideable secondary navbar</a></li>
+													<li><a href="layout_footer_fixed.html" class="dropdown-item rounded">Fixed footer</a></li>
+													<li><a href="layout_footer_hideable.html" class="dropdown-item rounded">Hideable footer</a></li>
+													<li><a href="layout_without_header.html" class="dropdown-item rounded">Without page header</a></li>
+												</ul>
+											</li>
+											<li>
+												<a href="#" class="dropdown-item rounded"><i class="icon-page-break2"></i> Headers &amp; footers</a>
+												<ul class="list-unstyled">
+													<li><a href="content_page_header.html" class="dropdown-item rounded">Page header</a></li>
+													<li>
+														<a href="content_page_footer.html" class="dropdown-item rounded disabled">
+															Page footer
+															<span class="badge bg-transparent align-self-center ml-auto">Coming soon</span>
+														</a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<a href="#" class="dropdown-item rounded"><i class="icon-cube3"></i> Boxed layout</a>
+												<ul class="list-unstyled">
+													<li><a href="layout_boxed_default.html" class="dropdown-item rounded">Boxed with default sidebar</a></li>
+													<li><a href="layout_boxed_mini.html" class="dropdown-item rounded">Boxed with mini sidebar</a></li>
+													<li><a href="layout_boxed_full.html" class="dropdown-item rounded">Boxed full width</a></li>
+													<li><a href="layout_boxed_content.html" class="dropdown-item rounded">Boxed content</a></li>
+												</ul>
+											</li>
+										</ul>
+									</div>
+								</div>
+								<div class="col-md-3">
+									<div class="font-size-sm line-height-sm font-weight-semibold text-uppercase mt-1">Navigation</div>
+									<div class="dropdown-divider mb-2"></div>
+									<div class="dropdown-item-group mb-3 mb-md-0">
+										<ul class="list-unstyled">
+											<li>
+												<a href="#" class="dropdown-item rounded"><i class="icon-menu3"></i> Navbars</a>
+												<ul class="list-unstyled">
+													<li>
+														<a href="#" class="dropdown-item rounded">Single navbar</a>
+														<ul class="list-unstyled">
+															<li><a href="navbar_single_top_static.html" class="dropdown-item rounded">Single top static</a></li>
+															<li><a href="navbar_single_top_fixed.html" class="dropdown-item rounded">Single top fixed</a></li>
+															<li><a href="navbar_single_bottom_static.html" class="dropdown-item rounded">Single bottom static</a></li>
+															<li><a href="navbar_single_bottom_fixed.html" class="dropdown-item rounded">Single bottom fixed</a></li>
+														</ul>
+													</li>
+													<li>
+														<a href="#" class="dropdown-item rounded">Multiple navbars</a>
+														<ul class="list-unstyled">
+															<li><a href="navbar_multiple_top_static.html" class="dropdown-item rounded">Multiple top static</a></li>
+															<li><a href="navbar_multiple_top_fixed.html" class="dropdown-item rounded">Multiple top fixed</a></li>
+															<li><a href="navbar_multiple_bottom_static.html" class="dropdown-item rounded">Multiple bottom static</a></li>
+															<li><a href="navbar_multiple_bottom_fixed.html" class="dropdown-item rounded">Multiple bottom fixed</a></li>
+															<li><a href="navbar_multiple_top_bottom.html" class="dropdown-item rounded">Multiple - top and bottom</a></li>
+															<li><a href="navbar_multiple_secondary_sticky.html" class="dropdown-item rounded">Multiple - secondary sticky</a></li>
+														</ul>
+													</li>
+													<li>
+														<a href="#" class="dropdown-item rounded">Content navbar</a>
+														<ul class="list-unstyled">
+															<li><a href="navbar_component_single.html" class="dropdown-item rounded">Single navbar</a></li>
+															<li><a href="navbar_component_multiple.html" class="dropdown-item rounded">Multiple navbars</a></li>
+														</ul>
+													</li>
+													<li class="dropdown-divider"></li>
+													<li><a href="navbar_colors.html" class="dropdown-item rounded">Color options</a></li>
+													<li><a href="navbar_sizes.html" class="dropdown-item rounded">Sizing options</a></li>
+													<li><a href="navbar_hideable.html" class="dropdown-item rounded">Hide on scroll</a></li>
+													<li><a href="navbar_components.html" class="dropdown-item rounded">Navbar components</a></li>
+												</ul>
+											</li>
+											<li>
+												<a href="#" class="dropdown-item rounded"><i class="icon-transmission"></i> Horizontal navigation</a>
+												<ul class="list-unstyled">
+													<li><a href="navigation_horizontal_click.html" class="dropdown-item rounded">Submenu on click</a></li>
+													<li><a href="navigation_horizontal_hover.html" class="dropdown-item rounded">Submenu on hover</a></li>
+													<li><a href="navigation_horizontal_elements.html" class="dropdown-item rounded">With custom elements</a></li>
+													<li><a href="navigation_horizontal_tabs.html" class="dropdown-item rounded">Tabbed navigation</a></li>
+													<li><a href="navigation_horizontal_disabled.html" class="dropdown-item rounded">Disabled navigation links</a></li>
+													<li><a href="navigation_horizontal_mega.html" class="dropdown-item rounded">Horizontal mega menu</a></li>
+												</ul>
+											</li>
+											<li>
+												<a href="#" class="dropdown-item rounded"><i class="icon-tree5"></i> Menu levels</a>
+												<ul class="list-unstyled">
+													<li><a href="#" class="dropdown-item rounded"><i class="icon-IE"></i> Second level</a></li>
+													<li>
+														<a href="#" class="dropdown-item rounded"><i class="icon-firefox"></i> Second level with child</a>
+														<ul class="list-unstyled">
+															<li><a href="#" class="dropdown-item rounded"><i class="icon-android"></i> Third level</a></li>
+															<li>
+																<a href="#" class="dropdown-item rounded"><i class="icon-apple2"></i> Third level with child</a>
+																<ul class="list-unstyled">
+																	<li><a href="#" class="dropdown-item rounded"><i class="icon-html5"></i> Fourth level</a></li>
+																	<li><a href="#" class="dropdown-item rounded"><i class="icon-css3"></i> Fourth level</a></li>
+																</ul>
+															</li>
+															<li><a href="#" class="dropdown-item rounded"><i class="icon-windows"></i> Third level</a></li>
+														</ul>
+													</li>
+													<li><a href="#" class="dropdown-item rounded"><i class="icon-chrome"></i> Second level</a></li>
+												</ul>
+											</li>
+										</ul>
+									</div>
+								</div>
+								<div class="col-md-3">
+									<div class="font-size-sm line-height-sm font-weight-semibold text-uppercase mt-1">Extras</div>
+									<div class="dropdown-divider mb-2"></div>
+									<div class="dropdown-item-group mb-3 mb-md-0">
+										<ul class="list-unstyled">
+											<li>
+												<a href="#" class="dropdown-item rounded"><i class="icon-indent-decrease2"></i> Sidebars</a>
+												<ul class="list-unstyled">
+													<li>
+														<a href="#" class="dropdown-item rounded">Main sidebar</a>
+														<ul class="list-unstyled">
+															<li><a href="sidebar_default_collapse.html" class="dropdown-item rounded">Default collapsible</a></li>
+															<li><a href="sidebar_default_hide.html" class="dropdown-item rounded">Default hideable</a></li>
+															<li><a href="sidebar_default_hidden.html" class="dropdown-item rounded">Default hidden</a></li>
+															<li><a href="sidebar_mini_collapse.html" class="dropdown-item rounded">Mini collapsible</a></li>
+															<li><a href="sidebar_mini_hide.html" class="dropdown-item rounded">Mini hideable</a></li>
+															<li><a href="sidebar_mini_hidden.html" class="dropdown-item rounded">Mini hidden</a></li>
+															<li class="dropdown-divider"></li>
+															<li><a href="sidebar_default_sections.html" class="dropdown-item rounded">Sectioned sidebar</a></li>
+															<li><a href="sidebar_default_stretched.html" class="dropdown-item rounded">Stretched sidebar</a></li>
+															<li><a href="sidebar_default_color_dark.html" class="dropdown-item rounded">Dark color</a></li>
+															<li><a href="sidebar_default_color_custom.html" class="dropdown-item rounded">Custom color</a></li>
+															<li><a href="sidebar_default_color_sections_custom.html" class="dropdown-item rounded">Custom sections color</a></li>
+														</ul>
+													</li>
+													<li>
+														<a href="#" class="dropdown-item rounded">Secondary sidebar</a>
+														<ul class="list-unstyled">
+															<li><a href="sidebar_secondary_after.html" class="dropdown-item rounded">After default</a></li>
+															<li><a href="sidebar_secondary_before.html" class="dropdown-item rounded">Before default</a></li>
+															<li><a href="sidebar_secondary_hidden.html" class="dropdown-item rounded">Hidden by default</a></li>
+															<li class="dropdown-divider"></li>
+															<li><a href="sidebar_secondary_sections.html" class="dropdown-item rounded">Sectioned sidebar</a></li>
+															<li><a href="sidebar_secondary_stretched.html" class="dropdown-item rounded">Stretched sidebar</a></li>
+															<li><a href="sidebar_secondary_color_dark.html" class="dropdown-item rounded">Dark color</a></li>
+															<li><a href="sidebar_secondary_color_custom.html" class="dropdown-item rounded">Custom color</a></li>
+															<li><a href="sidebar_secondary_color_sections_custom.html" class="dropdown-item rounded">Custom sections color</a></li>
+														</ul>
+													</li>
+													<li>
+														<a href="#" class="dropdown-item rounded">Right sidebar</a>
+														<ul class="list-unstyled">
+															<li><a href="sidebar_right_default_collapse.html" class="dropdown-item rounded">Show - collapse main</a></li>
+															<li><a href="sidebar_right_default_hide.html" class="dropdown-item rounded">Show - hide main</a></li>
+															<li><a href="sidebar_right_default_toggle.html" class="dropdown-item rounded">Show - fix default width</a></li>
+															<li><a href="sidebar_right_mini_toggle.html" class="dropdown-item rounded">Show - fix mini width</a></li>
+															<li><a href="sidebar_right_secondary_hide.html" class="dropdown-item rounded">Show - hide secondary</a></li>
+															<li><a href="sidebar_right_visible.html" class="dropdown-item rounded">Visible by default</a></li>
+															<li class="dropdown-divider"></li>
+															<li><a href="sidebar_right_sections.html" class="dropdown-item rounded">Sectioned sidebar</a></li>
+															<li><a href="sidebar_right_stretched.html" class="dropdown-item rounded">Stretched sidebar</a></li>
+															<li><a href="sidebar_right_color_dark.html" class="dropdown-item rounded">Dark color</a></li>
+															<li><a href="sidebar_right_color_custom.html" class="dropdown-item rounded">Custom color</a></li>
+															<li><a href="sidebar_right_color_sections_custom.html" class="dropdown-item rounded">Custom sections color</a></li>
+														</ul>
+													</li>
+													<li class="dropdown-divider"></li>
+													<li><a href="sidebar_components.html" class="dropdown-item rounded">Sidebar components</a></li>
+												</ul>
+											</li>
+											<li>
+												<a href="#" class="dropdown-item rounded"><i class="icon-sort"></i> Vertical navigation</a>
+												<ul class="list-unstyled">
+													<li><a href="navigation_vertical_collapsible.html" class="dropdown-item rounded">Collapsible menu</a></li>
+													<li><a href="navigation_vertical_accordion.html" class="dropdown-item rounded">Accordion menu</a></li>
+													<li><a href="navigation_vertical_bordered.html" class="dropdown-item rounded">Bordered navigation</a></li>
+													<li><a href="navigation_vertical_right_icons.html" class="dropdown-item rounded">Right icons</a></li>
+													<li><a href="navigation_vertical_badges.html" class="dropdown-item rounded">Badges</a></li>
+													<li><a href="navigation_vertical_disabled.html" class="dropdown-item rounded">Disabled items</a></li>
+												</ul>
+											</li>
+											<li>
+												<a href="navigation_horizontal_mega.html" class="dropdown-item font-weight-semibold rounded">
+													<i class="icon-grid52 text-indigo-400"></i>
+													<span class="text-indigo-400">Mega menu component</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</li>
+
+			</ul>
+
+		</div>
 	</div>
+	<!-- /secondary navbar -->
+	<!-- Page header -->
+	<div class="page-header">
+		<div class="page-header-content header-elements-md-inline">
+			<div class="page-title d-flex">
+				<h4><i class="icon-arrow-left52 mr-2"></i> <span class="font-weight-semibold">Home</span> - Dashboard</h4>
+				<a href="#" class="header-elements-toggle text-default d-md-none"><i class="icon-more"></i></a>
+			</div>
+			<div class="header-elements d-none py-0 mb-3 mb-md-0">
+				<div class="breadcrumb">
+					<a href="index.html" class="breadcrumb-item"><i class="icon-home2 mr-2"></i> Home</a>
+					<span class="breadcrumb-item active">Dashboard</span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- /page header -->
+	<!-- Page content -->
+	<!-- /content area -->
+	<div class="content-wrapper">
 
-	<!--Function Tecla Enter-->
-	<script>
-			document.addEventListener('keypress', function (evt) {
-				// Si el evento NO es una tecla Enter
-				if (evt.key !== 'Enter') {
+		<div class="content">
+			<div ng-view></div>
+		</div>
+
+	</div>
+	<!-- /main content -->
+	<!-- /page content -->
+	<!-- Footer -->
+	<div class="navbar navbar-expand-lg navbar-light">
+		<div class="text-center d-lg-none w-100">
+			<button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target="#navbar-footer">
+				<i class="icon-unfold mr-2"></i>
+				Footer
+			</button>
+		</div>
+		<div class="navbar-collapse collapse" id="navbar-footer">
+			<span class="navbar-text">
+				© 2015 - 2018. <a href="#">Limitless Web App Kit</a> by <a href="http://themeforest.net/user/Kopyov" target="_blank">Eugene Kopyov</a>
+			</span>
+			<ul class="navbar-nav ml-lg-auto">
+				<li class="nav-item"><a href="https://kopyov.ticksy.com/" class="navbar-nav-link" target="_blank"><i class="icon-lifebuoy mr-2"></i> Support</a></li>
+				<li class="nav-item"><a href="http://demo.interface.club/limitless/docs/" class="navbar-nav-link" target="_blank"><i class="icon-file-text2 mr-2"></i> Docs</a></li>
+				<li class="nav-item"><a href="https://themeforest.net/item/limitless-responsive-web-application-kit/13080328?ref=kopyov" class="navbar-nav-link font-weight-semibold"><span class="text-pink-400"><i class="icon-cart2 mr-2"></i> Purchase</span></a></li>
+			</ul>
+		</div>
+	</div>
+	<!-- /footer -->
+
+
+	<div class="daterangepicker dropdown-menu ltr opensleft"><div class="calendars"><div class="calendar left"><div class="calendar-table"></div><div class="daterangepicker_input"><div class="calendar-time" style="display: none;"><div></div></div></div></div><div class="calendar right"><div class="calendar-table"></div><div class="daterangepicker_input"><div class="calendar-time" style="display: none;"><div></div></div></div></div></div><div class="ranges"><ul><li data-range-key="Today">Today</li><li data-range-key="Yesterday">Yesterday</li><li data-range-key="Last 7 Days">Last 7 Days</li><li data-range-key="Last 30 Days">Last 30 Days</li><li data-range-key="This Month">This Month</li><li data-range-key="Last Month">Last Month</li><li data-range-key="Custom Range">Custom Range</li></ul><div class="daterangepicker-inputs"><div class="daterangepicker_input"><span class="start-date-label">Start date:</span><input class="form-control" type="text" name="daterangepicker_start" value=""><i class="icon-calendar3"></i></div><div class="daterangepicker_input"><span class="end-date-label">End date:</span><input class="form-control" type="text" name="daterangepicker_end" value=""><i class="icon-calendar3"></i></div></div><div class="range_inputs"><button class="applyBtn btn btn-sm bg-slate-600 btn-block" disabled="disabled" type="button">Apply</button> <button class="cancelBtn btn btn-sm btn-light btn-block" type="button">Cancel</button></div></div></div><div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div><div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div><div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div><div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div><div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div><div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div><div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div><div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
+</body>
+
+
+<script>
+	document.addEventListener('keypress', function (evt) {
+		// Si el evento NO es una tecla Enter
+		if (evt.key !== 'Enter') {
+			return;
+		}
+		let element = evt.target;
+		// Si el evento NO fue lanzado por un elemento con class "focusNext"
+		if (!element.classList.contains('dx-Next')) {
+			if (!element.classList.contains('dx-texteditor-input')) {
+				if (!element.classList.contains('dx-Grid-Next')) {
 					return;
 				}
-				let element = evt.target;
-				// Si el evento NO fue lanzado por un elemento con class "focusNext"
-				if (!element.classList.contains('dx-Next')) {
-					if (!element.classList.contains('dx-texteditor-input')) {
-						if (!element.classList.contains('dx-Grid-Next')) {
-							return;
-						}
-					}
-				}
-				// AQUI logica para encontrar el siguiente
-				let tabIndex = element.tabIndex + 1;
-				var next = document.querySelector('[tabindex="' + tabIndex + '"]');
+			}
+		}
+		// AQUI logica para encontrar el siguiente
+		let tabIndex = element.tabIndex + 1;
+		var next = document.querySelector('[tabindex="' + tabIndex + '"]');
 
-				// Si encontramos un elemento
-				if (next) {
-					next.focus();
-					event.preventDefault();
-				} else {
-					if (!element.classList.contains('dx-button-content')) {
-						next = element.classList.contains('dx-button-content');
-						next.focus();
-						event.preventDefault();
-					}
-				}
+		// Si encontramos un elemento
+		if (next) {
+			next.focus();
+			event.preventDefault();
+		} else {
+			if (!element.classList.contains('dx-button-content')) {
+				next = element.classList.contains('dx-button-content');
+				next.focus();
+				event.preventDefault();
+			}
+		}
 
-			});
-	</script>
-</body>
+	});
+</script>

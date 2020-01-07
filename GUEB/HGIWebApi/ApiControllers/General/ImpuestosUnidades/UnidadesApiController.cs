@@ -8,52 +8,146 @@ using System.Web.Http;
 
 namespace HGIWebApi.ApiControllers
 {
-    public class UnidadesApiController : ApiController
-    {
+	public class UnidadesApiController : ApiController
+	{
+		
 		// GET: api/UnidadesApi
 		[AllowAnonymous]
 		[HttpGet]
-		[Route("api/UnidadesApi")]
-		public IHttpActionResult UnidadesApi()
-        {
+		[Route("api/Unidades/Obtener")]
+		public HttpResponseMessage Obtener()
+		{
 
-			ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", Motores.Sql);
+			try
+			{								
+				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", Motores.Sql);
 
-			HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
-			List<TblUnidades> unidades = _unidad.Obtener();
+				List<TblUnidades> unidades = _unidad.Obtener();
 
-			var resultado = unidades.Select(d => new {
-				d.StrIdUnidad,
-				d.StrDescripcion,
-				d.StrCodigoDIAN
-			});
+				var resultado = unidades.Select(d => new
+				{
+					d.StrIdUnidad,
+					d.StrDescripcion,
+					d.StrCodigoDIAN,
+					Permiso = new
+					{
+						Agregar= true,
+						Eliminar = true,
+						Editar = true						
+					}
+					
+				});
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 
 
-			return Ok(resultado);
+		}
 
 
-        }
 
-        // GET: api/UnidadesApi/5
-        public string Get(int id)
-        {
-            return "value";
-        }
 
-        // POST: api/UnidadesApi
-        public void Post([FromBody]string value)
-        {
-        }
+		[AllowAnonymous]
+		[HttpPost]
+		[Route("api/Unidades/Guardar")]
+		public HttpResponseMessage Guardar(TblUnidades TblUnidad)
+		{
 
-        // PUT: api/UnidadesApi/5
-        public void Put(int id, [FromBody]string value)
-        {
-        }
+			try
+			{
+				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", Motores.Sql);
 
-        // DELETE: api/UnidadesApi/5
-        public void Delete(int id)
-        {
-        }
-    }
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
+
+				TblUnidades unidades = _unidad.Guardar(TblUnidad);
+
+				var resultado = new
+				{
+					unidades.StrIdUnidad,
+					unidades.StrDescripcion,
+					unidades.StrCodigoDIAN
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		[AllowAnonymous]
+		[HttpPut]
+		[Route("api/Unidades/Editar")]
+		public HttpResponseMessage Editar(TblUnidades TblUnidad)
+		{
+			try
+			{
+				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", Motores.Sql);
+
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
+
+				TblUnidades unidades = _unidad.Editar(TblUnidad);
+
+				var resultado = new
+				{
+					unidades.StrIdUnidad,
+					unidades.StrDescripcion,
+					unidades.StrCodigoDIAN
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+		[AllowAnonymous]
+		[HttpDelete]
+		[Route("api/Unidades/Eliminar")]
+		public HttpResponseMessage Eliminar(string StrIdUnidad)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", Motores.Sql);
+
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
+
+				TblUnidades unidades = _unidad.Obtener(StrIdUnidad);
+
+				unidades= _unidad.Eliminar(unidades);
+
+				var resultado = new
+				{
+					unidades.StrIdUnidad,
+					unidades.StrDescripcion,
+					unidades.StrCodigoDIAN
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+	}
 }

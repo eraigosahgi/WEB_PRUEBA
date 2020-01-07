@@ -30,6 +30,50 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 			return datos;
 		}
 
+		public TblUnidades Obtener(string StrIdUnidad)
+		{
+			var datos = (from item in context.TblUnidades
+						 where item.StrIdUnidad.Equals(StrIdUnidad)
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Guardar Unidades
+		/// </summary>
+		/// <param name="Unidad">Unidad</param>
+		/// <returns>Unidad</returns>
+		public TblUnidades Guardar(TblUnidades Unidad)
+		{
+			var datos = this.Add(Unidad);
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Editar Unidades
+		/// </summary>
+		/// <param name="Unidad">Unidad</param>
+		/// <returns>Unidad</returns>
+		public TblUnidades Editar(TblUnidades Unidad)
+		{
+			var datos = this.Edit(Unidad);
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Eliminar Unidad
+		/// </summary>
+		/// <param name="Unidad">Unidad</param>
+		/// <returns>Unidad</returns>
+		public TblUnidades Eliminar(TblUnidades Unidad)
+		{
+			this.Delete(Unidad);
+
+			return Unidad;
+		}
 
 
 	}
