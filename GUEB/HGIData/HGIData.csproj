@@ -71,7 +71,9 @@
     <Compile Include="ControllerSql\Repositorio.Obtener.cs" />
     <Compile Include="ControllerSql\Repositorio.Ordenar.cs" />
     <Compile Include="ControllerSql\Repositorio.Validar.cs" />
+    <Compile Include="Controllers\Aplicacion\Version.cs" />
     <Compile Include="Enumerables\Accion.cs" />
+    <Compile Include="Enumerables\MotorBd.cs" />
     <Compile Include="Modelo\cdr.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
@@ -1631,7 +1633,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
     <EntityDeploy Include="Modelo\ModeloDatos.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>ModeloDatos.Designer.cs</LastGenOutput>

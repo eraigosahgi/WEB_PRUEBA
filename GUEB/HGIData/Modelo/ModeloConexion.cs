@@ -40,7 +40,7 @@ namespace HGIData.Modelo
 		/// Constructor para la conexión con la base de datos
 		/// </summary>
 		/// <param name="auth">datos de autenticación</param>
-		public ModeloConexion(ModeloAutenticacion auth) : base(GetConnectionString(auth.Servidor, auth.Basedatos, auth.Usuario, auth.Clave, auth.Motor))
+		public ModeloConexion(ModeloAutenticacion auth) : base(GetConnectionString(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, auth.BD_Motor))
 		{
 		}
 
@@ -55,7 +55,7 @@ namespace HGIData.Modelo
 		/// <returns>datos de conexión con la base de datos</returns>
 		public static string GetConnectionString(ModeloAutenticacion auth)
 		{
-			string conexion = GetConnectionString(auth.Servidor, auth.Basedatos, auth.Usuario, auth.Clave, auth.Motor);
+			string conexion = GetConnectionString(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, auth.BD_Motor);
 
 			return conexion;
 		}

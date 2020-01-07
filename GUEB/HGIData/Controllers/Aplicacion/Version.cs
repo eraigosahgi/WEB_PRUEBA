@@ -1,0 +1,264 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HGIData.Controllers.Aplicacion
+{
+	public class Version
+	{
+		/// <summary>
+		/// Obtiene el id del aplicativo
+		/// </summary>
+		/// <param name="aplicativo">nombre del aplicativo</param>
+		/// <returns>id del aplicativo</returns>
+		public static int ObtenerIdAplicacion(String aplicativo)
+		{
+			int id_aplicativo = 0;
+
+			try
+			{
+				switch (aplicativo)
+				{
+					case "HGInet Administrativo":
+						id_aplicativo = 1; break;
+
+					case "HGInet Contable":
+						id_aplicativo = 2; break;
+
+					case "HGInet Nómina":
+						id_aplicativo = 3; break;
+
+					case "HGInet Pos":
+						id_aplicativo = 4; break;
+
+					case "HGInet Ganadero":
+						id_aplicativo = 6; break;
+
+					case "HGInet Móvil":
+						id_aplicativo = 10; break;
+
+					case "HGInet Servicios Web":
+						id_aplicativo = 11; break;
+
+					case "HGInet Smart":
+						id_aplicativo = 12; break;
+
+					case "HGInet Factura Electrónica":
+						id_aplicativo = 13; break;
+
+					case "Happgi":
+						id_aplicativo = 14; break;
+						
+					default:
+						throw new Exception(string.Format("El aplicativo {0} no se encuentra registrado.", aplicativo));
+				}
+			}
+			catch (Exception e)
+			{
+				throw new Exception(e.Message);
+			}
+
+			return id_aplicativo;
+		}
+
+		/// <summary>
+		/// Obtiene el nombre del aplicativo
+		/// </summary>
+		/// <param name="id_aplicativo">id del aplicativo</param>
+		/// <returns>nombre del aplicativo</returns>
+		public static string ObtenerNombreAplicacion(int id_aplicativo)
+		{
+			string aplicativo = string.Empty;
+
+			try
+			{
+				switch (id_aplicativo)
+				{
+					case 1:
+						aplicativo = "HGInet Administrativo"; break;
+
+					case 2:
+						aplicativo = "HGInet Contable"; break;
+
+					case 3:
+						aplicativo = "HGInet Nómina"; break;
+
+					case 4:
+						aplicativo = "HGInet Pos"; break;
+
+					case 6:
+						aplicativo = "HGInet Ganadero"; break;
+
+					case 10:
+						aplicativo = "HGInet Móvil"; break;
+
+					case 11:
+						aplicativo = "HGInet Servicios Web"; break;
+
+					case 12:
+						aplicativo = "HGInet Smart"; break;
+
+					case 13:
+						aplicativo = "HGInet Factura Electrónica"; break;
+
+					case 14:
+						aplicativo = "Happgi"; break;
+
+					default:
+						throw new Exception(string.Format("El aplicativo con id {0} no se encuentra registrado.", id_aplicativo));
+				}
+			}
+			catch (Exception e)
+			{
+				throw new Exception(e.Message);
+			}
+
+			return aplicativo;
+		}
+
+		/// <summary>
+		/// Obtiene el nombre de la edición
+		/// </summary>
+		/// <param name="edicion">nombre de la edición</param>
+		/// <returns>número de la edición</returns>
+		public static int ObtenerIdEdicion(string edicion)
+		{
+			int id_edicion = 0;
+
+			try
+			{
+				switch (edicion)
+				{
+					case "Edición Factura":
+						id_edicion = -1; break;
+
+					case "Edición Express":
+						id_edicion = 0; break;
+
+					case "Edición Básica":
+						id_edicion = 1; break;
+
+					case "Edición Estándar":
+						id_edicion = 2; break;
+
+					case "Edición Avanzada":
+						id_edicion = 3; break;
+
+					case "Edición Contador":
+						id_edicion = 4; break;
+
+					default:
+						throw new Exception(string.Format("La edición {0} no se encuentra registrada.", edicion));
+				}
+			}
+			catch (Exception e)
+			{
+				throw new Exception(e.Message);
+			}
+
+			return id_edicion;
+		}
+
+		/// <summary>
+		/// Obtiene el nombre de la edición
+		/// </summary>
+		/// <param name="id_edicion">número de la edición</param>
+		/// <returns>nombre de la edición</returns>
+		public static string ObtenerNombreEdicion(int id_edicion)
+		{
+			string edicion = string.Empty;
+
+			try
+			{
+				switch (id_edicion)
+				{
+					case -1:
+						edicion = "Edición Factura"; break;
+
+					case 0:
+						edicion = "Edición Express"; break;
+
+					case 1:
+						edicion = "Edición Básica"; break;
+
+					case 2:
+						edicion = "Edición Estándar"; break;
+
+					case 3:
+						edicion = "Edición Avanzada"; break;
+
+					case 4:
+						edicion = "Edición Contador"; break;
+
+					default:
+						throw new Exception(string.Format("El id {0} de edición no se encuentra registrado.", id_edicion));
+				}
+			}
+			catch (Exception e)
+			{
+				throw new Exception(e.Message);
+			}
+
+			return edicion;
+		}
+
+		/// <summary>
+		/// Obtiene el nombre del aplicativo para la conexión con la base de datos
+		/// </summary>
+		/// <param name="id_aplicativo">id del aplicativo</param>
+		/// <returns>nombre del aplicativo</returns>
+		public static string ObtenerNombreAplicacionBaseDatos(int id_aplicativo)
+		{
+			string aplicativo = string.Empty;
+
+			try
+			{
+				switch (id_aplicativo)
+				{
+					case 1:
+						aplicativo = "HgiAdmin"; break;
+
+					case 2:
+						aplicativo = "HgiConta"; break;
+
+					case 3:
+						aplicativo = "HgiNomin"; break;
+
+					case 4:
+						aplicativo = "HgiPospv"; break;
+
+					case 6:
+						aplicativo = "HgiAdmin"; break;
+
+					case 10:
+						aplicativo = "HgiAdmin"; break;
+
+					case 11:
+						aplicativo = "HgiAdmin"; break;
+
+					case 12:
+						aplicativo = "HgiAdmin"; break;
+
+					case 13:
+						aplicativo = "HgiAdmin"; break;
+
+					case 14:
+						aplicativo = "HgiAdmin"; break;
+
+					default:
+						throw new Exception(string.Format("El aplicativo con id {0} no se encuentra registrado.", id_aplicativo));
+				}
+			}
+			catch (Exception e)
+			{
+				throw new Exception(e.Message);
+			}
+
+			return aplicativo;
+		}
+
+
+	}
+}

@@ -40,65 +40,23 @@ namespace HGIData.ControllerSql
 
 			if (this.context == null)
 			{
-				this.context = new ModeloConexion(autenticacion.Servidor, autenticacion.Basedatos, autenticacion.Usuario, autenticacion.Clave, autenticacion.Motor);
-				this.context.Database.CommandTimeout = this.cmd_time_out;
+				string parametros_conexion = "";
+				
+				if(string.IsNullOrEmpty(autenticacion.App_Nombre))
+					parametros_conexion = autenticacion.App_Nombre;
 
+				if (string.IsNullOrEmpty(autenticacion.App_Usuario))
+					parametros_conexion = string.Format("{0}-{1}", parametros_conexion, autenticacion.App_Usuario);
+
+				if (string.IsNullOrEmpty(parametros_conexion))
+					parametros_conexion = string.Format("App='{0}'", parametros_conexion);
+
+				this.context = new ModeloConexion(autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.BD_Motor);
+				this.context.Database.CommandTimeout = this.cmd_time_out;
+				this.context.Database.Connection.ConnectionString = string.Format("{0};{1};", this.context.Database.Connection.ConnectionString, parametros_conexion);
 			}
 		}
-
-		/// <summary>
-		/// Constructor
-		/// </summary>
-		/// <param name="servidor">nombre del servidor SQL</param>
-		/// <param name="basedatos">nombre de la base de datos</param>
-		/// <param name="usuario">usuario de acceso a la base de datos</param>
-		/// <param name="clave">clave de acceso a la base de datos</param>
-		public BaseObject(string servidor, string basedatos, string usuario, string clave, Motores motor = Motores.Sql)
-		{
-			if (string.IsNullOrEmpty(servidor))
-				throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "servidor", "String"));
-			else if (string.IsNullOrEmpty(basedatos))
-				throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "basedatos", "String"));
-			else if (string.IsNullOrEmpty(usuario))
-				throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "usuario", "String"));
-			else if (string.IsNullOrEmpty(clave))
-				throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "clave", "String"));
-
-			this.autenticacion = new ModeloAutenticacion(servidor, basedatos, usuario, clave, motor);
-
-			if (this.context == null)
-			{
-				this.context = new ModeloConexion(autenticacion.Servidor, autenticacion.Basedatos, autenticacion.Usuario, autenticacion.Clave, autenticacion.Motor);
-				this.context.Database.CommandTimeout = this.cmd_time_out;
-			}
-		}
-
-		/// <summary>
-		/// Asigna los datos de conexión al objeto
-		/// </summary>
-		/// <param name="servidor">nombre del servidor SQL</param>
-		/// <param name="basedatos">nombre de la base de datos</param>
-		/// <param name="usuario">usuario de acceso a la base de datos</param>
-		/// <param name="clave">clave de acceso a la base de datos</param>
-		public void setBaseObject(string servidor, string basedatos, string usuario, string clave, Motores motor = Motores.Sql)
-		{
-			if (string.IsNullOrEmpty(servidor))
-				throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "servidor", "String"));
-			else if (string.IsNullOrEmpty(basedatos))
-				throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "basedatos", "String"));
-			else if (string.IsNullOrEmpty(usuario))
-				throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "usuario", "String"));
-			else if (string.IsNullOrEmpty(clave))
-				throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "clave", "String"));
-
-			this.autenticacion = new ModeloAutenticacion(servidor, basedatos, usuario, clave, motor);
-
-			this.context = new ModeloConexion(autenticacion.Servidor, autenticacion.Basedatos, autenticacion.Usuario, autenticacion.Clave, autenticacion.Motor);
-			this.context.Database.CommandTimeout = this.cmd_time_out;
-
-		}
-
-
+		
 		/// <summary>
 		/// Cerrar la conexión con el modelo de datos
 		/// </summary>

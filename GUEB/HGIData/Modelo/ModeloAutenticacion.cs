@@ -7,71 +7,227 @@ using System.Threading.Tasks;
 
 namespace HGIData.Modelo
 {
-	public enum Motores
-	{
-		[Description("Sql")]
-		Sql = 0,
-
-		[Description("MongoDB")]
-		MongoDB = 1,
-	}
-
+	
+	/// <summary>
+	/// Objeto para el modelo de autenticación
+	/// </summary>
 	public class ModeloAutenticacion
 	{
-		private string servidor;
-		private string basedatos;
-		private string usuario;
-		private string clave;
-		private int motor;
 
-		public string Servidor
+		#region Propiedades de Aplicación 
+
+		/// <summary>
+		/// Usuario de aplicación (para registro de auditoría)
+		/// </summary>
+		private string app_usuario;
+
+		/// <summary>
+		/// Usuario de aplicación (para registro de auditoría)
+		/// </summary>
+		public string App_Usuario
+		{
+			get { return app_usuario; }
+			set { app_usuario = value; }
+		}
+
+		/// <summary>
+		/// Código de la aplicación
+		/// </summary>
+		private int app_codigo;
+
+		/// <summary>
+		/// Código de la aplicación
+		/// </summary>
+		public int App_Codigo
 		{
 			get
 			{
-				return servidor;
+				return app_codigo;
 			}
 		}
 
-		public int Motor
+		/// <summary>
+		/// Nombre de la aplicación
+		/// </summary>
+		private string app_nombre;
+
+		/// <summary>
+		/// Nombre de la aplicación
+		/// </summary>
+		public string App_Nombre
 		{
 			get
 			{
-				return motor;
+				return app_nombre;
 			}
 		}
 
-		public string Basedatos
+		/// <summary>
+		/// Código de la edición de la aplicación
+		/// </summary>
+		private int app_edicion_codigo;
+
+		/// <summary>
+		/// Código de la edición de la aplicación
+		/// </summary>
+		public int App_Edicion_Codigo
 		{
 			get
 			{
-				return basedatos;
+				return app_edicion_codigo;
 			}
 		}
 
-		public string Usuario
+		/// <summary>
+		/// Nombre de la edición de la aplicación
+		/// </summary>
+		private string app_edicion_nombre;
+		
+		/// <summary>
+		/// Nombre de la edición de la aplicación
+		/// </summary>
+		public string App_Edicion_Nombre
 		{
 			get
 			{
-				return usuario;
-			}
-
-		}
-
-		public string Clave
-		{
-			get
-			{
-				return clave;
+				return app_edicion_nombre;
 			}
 		}
 		
-		public ModeloAutenticacion(string servidor, string basedatos, string usuario, string clave, Motores motor = Motores.Sql)
+		#endregion
+
+		#region Propiedades de Base de Datos 
+
+		/// <summary>
+		/// Motor de base de datos (Sql = 0, MongoDB = 1)
+		/// </summary>
+		private int bd_motor;
+
+		/// <summary>
+		/// Motor de base de datos (Sql = 0, MongoDB = 1)
+		/// </summary>
+		public int BD_Motor
 		{
-			this.servidor = servidor;
-			this.basedatos = basedatos;
-			this.usuario = usuario;
-			this.clave = clave;
-			this.motor = motor.GetHashCode();
+			get
+			{
+				return bd_motor;
+			}
+		}
+
+		/// <summary>
+		/// Nombre del servidor de base de datos
+		/// </summary>
+		private string bd_servidor;
+
+		/// <summary>
+		/// Nombre del servidor de base de datos
+		/// </summary>
+		public string BD_Servidor
+		{
+			get
+			{
+				return bd_servidor;
+			}
+		}
+
+		/// <summary>
+		/// Nombre de la base de datos
+		/// </summary>
+		private string bd_nombre;
+
+		/// <summary>
+		/// Nombre de la base de datos
+		/// </summary>
+		public string BD_Nombre
+		{
+			get
+			{
+				return bd_nombre;
+			}
+		}
+
+		/// <summary>
+		/// Usuario de la base de datos
+		/// </summary>
+		private string bd_usuario;
+
+		/// <summary>
+		/// Usuario de la base de datos
+		/// </summary>
+		public string BD_Usuario
+		{
+			get
+			{
+				return bd_usuario;
+			}
+
+		}
+
+		/// <summary>
+		/// Clave de la base de datos
+		/// </summary>
+		private string bd_clave;
+
+		/// <summary>
+		/// Clave de la base de datos
+		/// </summary>
+		public string BD_Clave
+		{
+			get
+			{
+				return bd_clave;
+			}
+		}
+
+		#endregion
+
+
+		/// <summary>
+		/// Constructor de la autenticación para el modelo de datos
+		/// </summary>
+		/// <param name="bd_servidor">servidor de base de datos</param>
+		/// <param name="bd_nombre">nombre de la base de datos</param>
+		/// <param name="bd_usuario">usuario de la base de datos</param>
+		/// <param name="bd_clave">clave de la base de datos</param>
+		/// <param name="app_codigo">código de la aplicación</param>
+		/// <param name="app_edicion_codigo">código de la edición de la aplicación</param>
+		/// <param name="app_usuario">usuario de la aplicación (auditorías)</param>
+		/// <param name="bd_motor">motor de la base de datos</param>
+		public ModeloAutenticacion(string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario, MotorBd bd_motor = MotorBd.Sql)
+		{
+			try
+			{
+				this.bd_motor = bd_motor.GetHashCode();
+				this.bd_servidor = bd_servidor;
+				this.bd_nombre = bd_nombre;
+				this.bd_usuario = bd_usuario;
+				this.bd_clave = bd_clave;
+
+				this.app_codigo = app_codigo;
+				this.app_nombre = "";
+				this.app_usuario = app_usuario;
+				this.app_edicion_codigo = app_edicion_codigo;
+				this.app_edicion_nombre = "";
+
+				try
+				{	this.app_nombre = Controllers.Aplicacion.Version.ObtenerNombreAplicacionBaseDatos(app_codigo);
+				}
+				catch (Exception)
+				{	//No se continúa con la excepción
+				}
+								
+				try
+				{	this.app_edicion_nombre = Controllers.Aplicacion.Version.ObtenerNombreEdicion(app_edicion_codigo);
+				}
+				catch (Exception)
+				{   //No se continúa con la excepción
+				}
+
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(string.Format("Error al generar el modelo de autenticación. Detalle: {0}", excepcion.Message), excepcion);
+			}
 		}
 
 	}
