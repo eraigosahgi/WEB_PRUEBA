@@ -73,7 +73,9 @@
     <Compile Include="ControllerSql\Repositorio.Validar.cs" />
     <Compile Include="Controllers\Aplicacion\Version.cs" />
     <Compile Include="Enumerables\Accion.cs" />
+    <Compile Include="Enumerables\Generales\NotificacionCodigo.cs" />
     <Compile Include="Enumerables\MotorBd.cs" />
+    <Compile Include="Enumerables\Registro\TipoBloqueo.cs" />
     <Compile Include="Modelo\cdr.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
@@ -1630,6 +1632,9 @@
     <Compile Include="Modelo\uspGetEmployeesTest2_Result.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Objetos\Generales\Notificacion.cs" />
+    <Compile Include="Objetos\Registro\InformacionServidor.cs" />
+    <Compile Include="Objetos\Registro\RespuestaLicenciamiento.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -1666,6 +1671,7 @@
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
