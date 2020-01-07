@@ -14,9 +14,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		#region Constructores 
 	
 		public Ctrl_Unidades(ModeloAutenticacion autenticacion) : base(autenticacion) { }
-
-		public Ctrl_Unidades(string servidor, string basedatos, string usuario, string clave, Motores motor = Motores.Sql) : base(servidor, basedatos, usuario, clave, motor) { }
-
+		
 		#endregion
 
 		/// <summary>
