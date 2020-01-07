@@ -338,6 +338,7 @@ namespace HGIData.Modelo
         public Nullable<int> IntRegistros1 { get; set; }
         public byte IntDescuentoLinea1 { get; set; }
         public Nullable<decimal> IntPuntosX1000 { get; set; }
+        public short IntReferenciaDatosLote { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

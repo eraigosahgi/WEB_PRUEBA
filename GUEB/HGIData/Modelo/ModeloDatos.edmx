@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Modelo.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="Modelo.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'QA.dbo.cdr' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="cdr">
@@ -293,6 +293,9 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryFactor' no tiene definida ninguna 
           <Property Name="StrServidor" Type="varchar" MaxLength="255" Nullable="false" />
           <Property Name="StrBaseDatos" Type="varchar" MaxLength="255" Nullable="false" />
           <Property Name="IntEstado" Type="tinyint" Nullable="false" />
+          <Property Name="StrDescripcion" Type="varchar" MaxLength="500" />
+          <Property Name="StrClaveBd" Type="varchar" MaxLength="50" />
+          <Property Name="StrUsuarioBd" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="TblAreas">
           <Key>
@@ -1327,7 +1330,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryFactor' no tiene definida ninguna 
           <Property Name="IntTipo" Type="smallint" Nullable="false" />
           <Property Name="IntImpresion" Type="smallint" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" />
-          <Property Name="IntGratis" Type="bit" Nullable="false" />
+          <Property Name="IntGratis" Type="smallint" Nullable="false" />
           <Property Name="IntVlrBaseImpto" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblDetalleDocumentosGastos">
@@ -1637,6 +1640,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryFactor' no tiene definida ninguna 
           <Property Name="StrTercero" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntVinculado" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrTerceroAux" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrOportunidad" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrDVendedor" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrTransportador" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntBodegaDes" Type="varchar" MaxLength="50" Nullable="false" />
@@ -2153,6 +2157,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryFactor' no tiene definida ninguna 
           <Property Name="IntFechaLote" Type="smallint" Nullable="false" />
           <Property Name="IntCostoLote" Type="smallint" Nullable="false" />
           <Property Name="IntEanLoteAuto" Type="smallint" Nullable="false" />
+          <Property Name="IntDiasLote" Type="smallint" Nullable="false" />
           <Property Name="IntInvTalla" Type="smallint" Nullable="false" />
           <Property Name="StrInvDesTalla" Type="varchar" MaxLength="50" />
           <Property Name="IntInvColor" Type="smallint" Nullable="false" />
@@ -2503,6 +2508,14 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryFactor' no tiene definida ninguna 
           <Property Name="IntMostrarFecVen" Type="smallint" Nullable="false" />
           <Property Name="IntModFechas" Type="smallint" Nullable="false" />
           <Property Name="IntColorEstado" Type="smallint" Nullable="false" />
+          <Property Name="IntFecha1" Type="smallint" Nullable="false" />
+          <Property Name="IntFecha2" Type="smallint" Nullable="false" />
+          <Property Name="IntFecha3" Type="smallint" Nullable="false" />
+          <Property Name="IntFecha4" Type="smallint" Nullable="false" />
+          <Property Name="StrDesFecha1" Type="varchar" MaxLength="50" />
+          <Property Name="StrDesFecha2" Type="varchar" MaxLength="50" />
+          <Property Name="StrDesFecha3" Type="varchar" MaxLength="50" />
+          <Property Name="StrDesFecha4" Type="varchar" MaxLength="50" />
           <Property Name="StrNombreContactoTecnico1" Type="varchar" MaxLength="50" />
           <Property Name="StrNombreContactoTecnico2" Type="varchar" MaxLength="50" />
           <Property Name="StrNombreContactoTecnico3" Type="varchar" MaxLength="50" />
@@ -2757,7 +2770,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryFactor' no tiene definida ninguna 
           <Property Name="IntEstado" Type="smallint" Nullable="false" />
           <Property Name="IntVisibilidad" Type="smallint" Nullable="false" />
           <Property Name="IntEditar" Type="smallint" Nullable="false" />
-          <Property Name="IntFecha2" Type="smallint" Nullable="false" />
+          <Property Name="IntFecha" Type="smallint" Nullable="false" />
           <Property Name="IntColor" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEstadoCivil">
@@ -2808,6 +2821,8 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryFactor' no tiene definida ninguna 
           <Property Name="DatFechaUltAct" Type="datetime" />
           <Property Name="DatFechaProy" Type="datetime" />
           <Property Name="DatFecha2" Type="datetime" />
+          <Property Name="DatFecha3" Type="datetime" />
+          <Property Name="DatFecha4" Type="datetime" />
           <Property Name="StrSolucion" Type="varchar" MaxLength="1000" />
           <Property Name="StrCausa" Type="varchar" MaxLength="50" />
           <Property Name="StrArea" Type="varchar" MaxLength="50" />
@@ -3593,6 +3608,8 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryFactor' no tiene definida ninguna 
           <Property Name="StrSKU" Type="varchar" MaxLength="50" />
           <Property Name="IntId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="IntDias" Type="int" />
+          <Property Name="IntCotizacion" Type="int" />
+          <Property Name="IntProceso" Type="int" />
         </EntityType>
         <EntityType Name="TblMarcaciones">
           <Key>
@@ -4115,6 +4132,9 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryFactor' no tiene definida ninguna 
           <Property Name="Auditoria" Type="bit" Nullable="false" />
           <Property Name="IntActual" Type="smallint" Nullable="false" />
           <Property Name="IntHabAuditoria" Type="smallint" Nullable="false" />
+          <Property Name="StrUrl" Type="varchar" MaxLength="255" />
+          <Property Name="StrClaseCss" Type="varchar" MaxLength="50" />
+          <Property Name="IntTipo" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblOpcRapXUsuario">
           <Key>
@@ -6666,6 +6686,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryFactor' no tiene definida ninguna 
           <Property Name="IntManReferencia3" Type="smallint" Nullable="false" />
           <Property Name="StrTextoReferencia3" Type="varchar" MaxLength="50" />
           <Property Name="IntSmartPdfAdjunto" Type="smallint" Nullable="false" />
+          <Property Name="IntReferenciaDatosLote" Type="smallint" Nullable="false" />
           <Property Name="StrCampania" Type="varchar" MaxLength="50" />
           <Property Name="IntFletes" Type="smallint" Nullable="false" />
           <Property Name="IntFleteNoBases" Type="smallint" Nullable="false" />
@@ -9067,6 +9088,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryDocumentosSinDet' no tiene definid
             <PropertyRef Name="StrTercero" />
             <PropertyRef Name="IntVinculado" />
             <PropertyRef Name="StrTerceroAux" />
+            <PropertyRef Name="StrOportunidad" />
             <PropertyRef Name="StrDVendedor" />
             <PropertyRef Name="StrTransportador" />
             <PropertyRef Name="IntBodegaDes" />
@@ -9154,6 +9176,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryDocumentosSinDet' no tiene definid
           <Property Name="StrTercero" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntVinculado" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrTerceroAux" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrOportunidad" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrDVendedor" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrTransportador" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntBodegaDes" Type="varchar" MaxLength="50" Nullable="false" />
@@ -9776,16 +9799,6 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryPagosDocPago' no tiene definida ni
           <Property Name="IntPago" Type="numeric" Precision="38" Scale="5" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6013: La tabla o vista 'QA.dbo.QryPlanContableNDNIIF' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
-        <EntityType Name="QryPlanContableNDNIIF">
-          <Property Name="Cuenta" Type="varchar" MaxLength="50" />
-        </EntityType>-->
-        <!--Errores durante la generación:
-advertencia 6013: La tabla o vista 'QA.dbo.QryPlanContableNDPCGA' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
-        <EntityType Name="QryPlanContableNDPCGA">
-          <Property Name="Cuenta" Type="varchar" MaxLength="50" />
-        </EntityType>-->
-        <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'QA.dbo.QryPrAno' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="QryPrAno">
           <Key>
@@ -9843,24 +9856,14 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryPresupuesto' no tiene definida nin
           <Property Name="StrCuentaPCGA" Type="varchar" MaxLength="50" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6013: La tabla o vista 'QA.dbo.QryProductosEanDup' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
-        <EntityType Name="QryProductosEanDup">
-          <Property Name="Ean" Type="varchar" MaxLength="50" />
-          <Property Name="Cantidad" Type="int" />
-        </EntityType>-->
-        <!--Errores durante la generación:
-advertencia 6013: La tabla o vista 'QA.dbo.QryProductosEanDupLote' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
-        <EntityType Name="QryProductosEanDupLote">
-          <Property Name="Ean" Type="varchar" MaxLength="50" />
-          <Property Name="Cantidad" Type="int" />
-        </EntityType>-->
-        <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'QA.dbo.QryProductosPedadmin' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="QryProductosPedadmin">
           <Key>
             <PropertyRef Name="StrProducto" />
+            <PropertyRef Name="IntBodega" />
           </Key>
           <Property Name="StrProducto" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntBodega" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntSaldoFinal" Type="numeric" Precision="38" Scale="5" />
         </EntityType>
         <!--Errores durante la generación:
@@ -10627,11 +10630,6 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryTercerosVal' no tiene definida nin
           <Property Name="Valor11" Type="numeric" Precision="38" Scale="5" />
           <Property Name="Tope" Type="numeric" Precision="38" Scale="5" />
         </EntityType>
-        <!--Errores durante la generación:
-advertencia 6013: La tabla o vista 'QA.dbo.QryTercerosValD' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
-        <EntityType Name="QryTercerosValD">
-          <Property Name="tercero" Type="varchar" MaxLength="30" />
-        </EntityType>-->
         <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'QA.dbo.QryTipoAportes' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="QryTipoAportes">
@@ -12020,6 +12018,18 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
             </Principal>
             <Dependent Role="TblDocumentos">
               <PropertyRef Name="StrMoneda" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblDocumentos_TblOportunidades">
+          <End Role="TblOportunidades" Type="Self.TblOportunidades" Multiplicity="1" />
+          <End Role="TblDocumentos" Type="Self.TblDocumentos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblOportunidades">
+              <PropertyRef Name="IdOportunidad" />
+            </Principal>
+            <Dependent Role="TblDocumentos">
+              <PropertyRef Name="StrOportunidad" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -16073,6 +16083,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
     [QryDocumentosSinDet].[StrTercero] AS [StrTercero], 
     [QryDocumentosSinDet].[IntVinculado] AS [IntVinculado], 
     [QryDocumentosSinDet].[StrTerceroAux] AS [StrTerceroAux], 
+    [QryDocumentosSinDet].[StrOportunidad] AS [StrOportunidad], 
     [QryDocumentosSinDet].[StrDVendedor] AS [StrDVendedor], 
     [QryDocumentosSinDet].[StrTransportador] AS [StrTransportador], 
     [QryDocumentosSinDet].[IntBodegaDes] AS [IntBodegaDes], 
@@ -16538,6 +16549,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <EntitySet Name="QryProductosPedadmin" EntityType="Self.QryProductosPedadmin" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [QryProductosPedadmin].[StrProducto] AS [StrProducto], 
+    [QryProductosPedadmin].[IntBodega] AS [IntBodega], 
     [QryProductosPedadmin].[IntSaldoFinal] AS [IntSaldoFinal]
     FROM [dbo].[QryProductosPedadmin] AS [QryProductosPedadmin]</DefiningQuery>
           </EntitySet>
@@ -17476,6 +17488,10 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
             <End Role="TblMonedas" EntitySet="TblMonedas" />
             <End Role="TblDocumentos" EntitySet="TblDocumentos" />
           </AssociationSet>
+          <AssociationSet Name="FK_TblDocumentos_TblOportunidades" Association="Self.FK_TblDocumentos_TblOportunidades">
+            <End Role="TblOportunidades" EntitySet="TblOportunidades" />
+            <End Role="TblDocumentos" EntitySet="TblDocumentos" />
+          </AssociationSet>
           <AssociationSet Name="FK_TblDocumentos_TblReferencias" Association="Self.FK_TblDocumentos_TblReferencias">
             <End Role="TblReferencias" EntitySet="TblReferencias" />
             <End Role="TblDocumentos" EntitySet="TblDocumentos" />
@@ -18269,8 +18285,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
             <End Role="TblVinculados" EntitySet="TblVinculados" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="Modelo" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -18527,6 +18542,9 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <Property Name="StrBaseDatos" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="IntEstado" Type="Byte" Nullable="false" />
           <NavigationProperty Name="TblTerceros" Relationship="Self.FK_TblAplicativosServidores_TblTerceros" FromRole="TblAplicativosServidores" ToRole="TblTerceros" />
+          <Property Name="StrDescripcion" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="StrClaveBd" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrUsuarioBd" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblAreas">
           <Key>
@@ -20122,6 +20140,8 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <NavigationProperty Name="TblDocumentosCuotas" Relationship="Self.FK_TblDocumentosCuotas_TblDocumentos" FromRole="TblDocumentos" ToRole="TblDocumentosCuotas" />
           <NavigationProperty Name="TblDocumentosPago" Relationship="Self.FK_TblDocumentosPago_TblDocumentos" FromRole="TblDocumentos" ToRole="TblDocumentosPago" />
           <NavigationProperty Name="TblFacturaE" Relationship="Self.FK_TblFacturaE_TblDocumentos" FromRole="TblDocumentos" ToRole="TblFacturaE" />
+          <Property Name="StrOportunidad" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TblOportunidades" Relationship="Modelo.FK_TblDocumentos_TblOportunidades" FromRole="TblDocumentos" ToRole="TblOportunidades" />
         </EntityType>
         <EntityType Name="TblDocumentosAdquiriente">
           <Key>
@@ -21021,6 +21041,15 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <NavigationProperty Name="TblRetRegimen" Relationship="Self.FK_TblRetRegimen_TblEmpresas" FromRole="TblEmpresas" ToRole="TblRetRegimen" />
           <NavigationProperty Name="TblSaldosBancos" Relationship="Self.FK_TblSaldosBancos_TblEmpresas" FromRole="TblEmpresas" ToRole="TblSaldosBancos" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="Self.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
+          <Property Name="IntDiasLote" Type="Int16" Nullable="false" />
+          <Property Name="IntFecha1" Type="Int16" Nullable="false" />
+          <Property Name="IntFecha2" Type="Int16" Nullable="false" />
+          <Property Name="IntFecha3" Type="Int16" Nullable="false" />
+          <Property Name="IntFecha4" Type="Int16" Nullable="false" />
+          <Property Name="StrDesFecha1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDesFecha2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDesFecha3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDesFecha4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblEncabezadoPagosE">
           <Key>
@@ -21212,6 +21241,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <Property Name="IntColor" Type="Int32" Nullable="false" />
           <NavigationProperty Name="TblEventos" Relationship="Self.FK_TblEventos_TblEstado" FromRole="TblEstado" ToRole="TblEventos" />
           <NavigationProperty Name="TblOportunidades" Relationship="Self.FK_TblOportunidades_TblEstado" FromRole="TblEstado" ToRole="TblOportunidades" />
+          <Property Name="IntFecha" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEstadoCivil">
           <Key>
@@ -21287,6 +21317,8 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <NavigationProperty Name="TblTerceros" Relationship="Self.FK_TblEventos_TblTerceros" FromRole="TblEventos" ToRole="TblTerceros" />
           <NavigationProperty Name="TblTiposEvento" Relationship="Self.FK_TblEventos_TblTiposEvento" FromRole="TblEventos" ToRole="TblTiposEvento" />
           <NavigationProperty Name="TblVersiones" Relationship="Self.FK_TblEventos_TblVersiones" FromRole="TblEventos" ToRole="TblVersiones" />
+          <Property Name="DatFecha3" Type="DateTime" Precision="3" />
+          <Property Name="DatFecha4" Type="DateTime" Precision="3" />
         </EntityType>
         <EntityType Name="TblEventosAlerta">
           <Key>
@@ -22101,6 +22133,8 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <Property Name="IntDias" Type="Int32" />
           <NavigationProperty Name="TblDetalleDocumentos" Relationship="Self.FK_TblDetalleDocumentos_TblLotes" FromRole="TblLotes" ToRole="TblDetalleDocumentos" />
           <NavigationProperty Name="TblFisico" Relationship="Self.FK_TblFisico_TblLotes" FromRole="TblLotes" ToRole="TblFisico" />
+          <Property Name="IntCotizacion" Type="Int32" />
+          <Property Name="IntProceso" Type="Int32" />
         </EntityType>
         <EntityType Name="TblMarcaciones">
           <Key>
@@ -22648,6 +22682,9 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <Property Name="IntHabAuditoria" Type="Int16" Nullable="false" />
           <NavigationProperty Name="TblOpcXPerfil" Relationship="Self.FK_TblOpcXPerfil_TblOpciones" FromRole="TblOpciones" ToRole="TblOpcXPerfil" />
           <NavigationProperty Name="TblOpcXUsuario" Relationship="Self.FK_TblOpcXUsuario_TblOpciones" FromRole="TblOpciones" ToRole="TblOpcXUsuario" />
+          <Property Name="StrUrl" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="StrClaseCss" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntTipo" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblOpcRapXUsuario">
           <Key>
@@ -22742,6 +22779,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <NavigationProperty Name="TblEstado" Relationship="Self.FK_TblOportunidades_TblEstado" FromRole="TblOportunidades" ToRole="TblEstado" />
           <NavigationProperty Name="TblResultados" Relationship="Self.FK_TblOportunidades_TblResultados" FromRole="TblOportunidades" ToRole="TblResultados" />
           <NavigationProperty Name="TblOportunidadesEntradas" Relationship="Self.FK_TblOportunidadesEntradas_TblOportunidades" FromRole="TblOportunidades" ToRole="TblOportunidadesEntradas" />
+          <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDocumentos_TblOportunidades" FromRole="TblOportunidades" ToRole="TblDocumentos" />
         </EntityType>
         <EntityType Name="TblOportunidadesEdades">
           <Key>
@@ -25526,6 +25564,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <NavigationProperty Name="TblTransaccionesCaja" Relationship="Self.FK_TblTransaccionesCaja_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesCaja" />
           <NavigationProperty Name="TblTransaccionesRestriccion" Relationship="Self.FK_TblTransaccionesRestriccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesRestriccion" />
           <NavigationProperty Name="TblTransaccionUsuario" Relationship="Self.FK_TblTransaccionUsuario_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionUsuario" />
+          <Property Name="IntReferenciaDatosLote" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -27850,6 +27889,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
             <PropertyRef Name="StrTipoCartera" />
             <PropertyRef Name="IntFormaPago1" />
             <PropertyRef Name="IntDescuentoPieX" />
+            <PropertyRef Name="StrOportunidad" />
           </Key>
           <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
           <Property Name="IntTransaccion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
@@ -27960,6 +28000,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <Property Name="IntFormaPago1" Type="Int16" Nullable="false" />
           <Property Name="IntDocumentoPago1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntDescuentoPieX" Type="Int32" Nullable="false" />
+          <Property Name="StrOportunidad" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="QryDocumentosTurno">
           <Key>
@@ -28494,9 +28535,11 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
         <EntityType Name="QryProductosPedadmin">
           <Key>
             <PropertyRef Name="StrProducto" />
+            <PropertyRef Name="IntBodega" />
           </Key>
           <Property Name="StrProducto" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="IntSaldoFinal" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntBodega" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="QryProductosPedealvarez">
           <Key>
@@ -34715,6 +34758,10 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
             <Parameter Name="LastName" Mode="In" Type="String" />
             <Parameter Name="FirstName" Mode="In" Type="String" />
           </FunctionImport>
+          <AssociationSet Name="FK_TblDocumentos_TblOportunidades" Association="Modelo.FK_TblDocumentos_TblOportunidades">
+            <End Role="TblOportunidades" EntitySet="TblOportunidades" />
+            <End Role="TblDocumentos" EntitySet="TblDocumentos" />
+          </AssociationSet>
         </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -34760,6 +34807,18 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <Property Type="String" Name="strpapellido" Nullable="true" MaxLength="50" />
           <Property Type="String" Name="strpnombre" Nullable="true" MaxLength="50" />
         </ComplexType>
+        <Association Name="FK_TblDocumentos_TblOportunidades">
+          <End Type="Modelo.TblOportunidades" Role="TblOportunidades" Multiplicity="1" />
+          <End Type="Modelo.TblDocumentos" Role="TblDocumentos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblOportunidades">
+              <PropertyRef Name="IdOportunidad" />
+            </Principal>
+            <Dependent Role="TblDocumentos">
+              <PropertyRef Name="StrOportunidad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -35004,6 +35063,9 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <EntitySetMapping Name="TblAplicativosServidores">
             <EntityTypeMapping TypeName="Modelo.TblAplicativosServidores">
               <MappingFragment StoreEntitySet="TblAplicativosServidores">
+                <ScalarProperty Name="StrUsuarioBd" ColumnName="StrUsuarioBd" />
+                <ScalarProperty Name="StrClaveBd" ColumnName="StrClaveBd" />
+                <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
                 <ScalarProperty Name="StrCodigoLicencia" ColumnName="StrCodigoLicencia" />
                 <ScalarProperty Name="StrIdCompania" ColumnName="StrIdCompania" />
                 <ScalarProperty Name="StrTercero" ColumnName="StrTercero" />
@@ -36295,6 +36357,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <EntitySetMapping Name="TblDocumentos">
             <EntityTypeMapping TypeName="Modelo.TblDocumentos">
               <MappingFragment StoreEntitySet="TblDocumentos">
+                <ScalarProperty Name="StrOportunidad" ColumnName="StrOportunidad" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
                 <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
                 <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
@@ -36712,6 +36775,15 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
+                <ScalarProperty Name="StrDesFecha4" ColumnName="StrDesFecha4" />
+                <ScalarProperty Name="StrDesFecha3" ColumnName="StrDesFecha3" />
+                <ScalarProperty Name="StrDesFecha2" ColumnName="StrDesFecha2" />
+                <ScalarProperty Name="StrDesFecha1" ColumnName="StrDesFecha1" />
+                <ScalarProperty Name="IntFecha4" ColumnName="IntFecha4" />
+                <ScalarProperty Name="IntFecha3" ColumnName="IntFecha3" />
+                <ScalarProperty Name="IntFecha2" ColumnName="IntFecha2" />
+                <ScalarProperty Name="IntFecha1" ColumnName="IntFecha1" />
+                <ScalarProperty Name="IntDiasLote" ColumnName="IntDiasLote" />
                 <ScalarProperty Name="IntIdEmpresa" ColumnName="IntIdEmpresa" />
                 <ScalarProperty Name="StrEmpresa" ColumnName="StrEmpresa" />
                 <ScalarProperty Name="StrTipoId" ColumnName="StrTipoId" />
@@ -37422,12 +37494,12 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <EntitySetMapping Name="TblEstado">
             <EntityTypeMapping TypeName="Modelo.TblEstado">
               <MappingFragment StoreEntitySet="TblEstado">
+                <ScalarProperty Name="IntFecha" ColumnName="IntFecha" />
                 <ScalarProperty Name="IntIdEstado" ColumnName="IntIdEstado" />
                 <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
                 <ScalarProperty Name="IntEstado" ColumnName="IntEstado" />
                 <ScalarProperty Name="IntVisibilidad" ColumnName="IntVisibilidad" />
                 <ScalarProperty Name="IntEditar" ColumnName="IntEditar" />
-                <ScalarProperty Name="IntFecha2" ColumnName="IntFecha2" />
                 <ScalarProperty Name="IntColor" ColumnName="IntColor" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -37459,6 +37531,8 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <EntitySetMapping Name="TblEventos">
             <EntityTypeMapping TypeName="Modelo.TblEventos">
               <MappingFragment StoreEntitySet="TblEventos">
+                <ScalarProperty Name="DatFecha4" ColumnName="DatFecha4" />
+                <ScalarProperty Name="DatFecha3" ColumnName="DatFecha3" />
                 <ScalarProperty Name="IntIdEvento" ColumnName="IntIdEvento" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
                 <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
@@ -38238,6 +38312,8 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <EntitySetMapping Name="TblLotes">
             <EntityTypeMapping TypeName="Modelo.TblLotes">
               <MappingFragment StoreEntitySet="TblLotes">
+                <ScalarProperty Name="IntProceso" ColumnName="IntProceso" />
+                <ScalarProperty Name="IntCotizacion" ColumnName="IntCotizacion" />
                 <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
                 <ScalarProperty Name="StrLote" ColumnName="StrLote" />
                 <ScalarProperty Name="StrTalla" ColumnName="StrTalla" />
@@ -38725,6 +38801,9 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <EntitySetMapping Name="TblOpciones">
             <EntityTypeMapping TypeName="Modelo.TblOpciones">
               <MappingFragment StoreEntitySet="TblOpciones">
+                <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
+                <ScalarProperty Name="StrClaseCss" ColumnName="StrClaseCss" />
+                <ScalarProperty Name="StrUrl" ColumnName="StrUrl" />
                 <ScalarProperty Name="IdOpcion" ColumnName="IdOpcion" />
                 <ScalarProperty Name="Aplicacion" ColumnName="Aplicacion" />
                 <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
@@ -41060,6 +41139,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <EntitySetMapping Name="TblTransacciones">
             <EntityTypeMapping TypeName="Modelo.TblTransacciones">
               <MappingFragment StoreEntitySet="TblTransacciones">
+                <ScalarProperty Name="IntReferenciaDatosLote" ColumnName="IntReferenciaDatosLote" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
                 <ScalarProperty Name="IntIdTransaccion" ColumnName="IntIdTransaccion" />
                 <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
@@ -43228,6 +43308,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <EntitySetMapping Name="QryDocumentosSinDet">
             <EntityTypeMapping TypeName="Modelo.QryDocumentosSinDet">
               <MappingFragment StoreEntitySet="QryDocumentosSinDet">
+                <ScalarProperty Name="StrOportunidad" ColumnName="StrOportunidad" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
                 <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
                 <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
@@ -43756,6 +43837,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <EntitySetMapping Name="QryProductosPedadmin">
             <EntityTypeMapping TypeName="Modelo.QryProductosPedadmin">
               <MappingFragment StoreEntitySet="QryProductosPedadmin">
+                <ScalarProperty Name="IntBodega" ColumnName="IntBodega" />
                 <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
                 <ScalarProperty Name="IntSaldoFinal" ColumnName="IntSaldoFinal" />
               </MappingFragment>

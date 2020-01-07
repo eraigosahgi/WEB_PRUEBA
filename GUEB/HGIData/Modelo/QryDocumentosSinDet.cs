@@ -123,5 +123,6 @@ namespace HGIData.Modelo
         public short IntFormaPago1 { get; set; }
         public string IntDocumentoPago1 { get; set; }
         public int IntDescuentoPieX { get; set; }
+        public string StrOportunidad { get; set; }
     }
 }

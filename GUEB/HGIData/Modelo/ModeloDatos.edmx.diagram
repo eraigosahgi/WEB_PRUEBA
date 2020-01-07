@@ -804,6 +804,7 @@
         <AssociationConnector Association="Modelo.TblContactosCargo" ManuallyRouted="false" />
         <AssociationConnector Association="Modelo.TblMMConceptosFormato" ManuallyRouted="false" />
         <AssociationConnector Association="Modelo.TblResponsabilidadesTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="Modelo.FK_TblDocumentos_TblOportunidades" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -18,6 +18,7 @@ namespace HGIData.Modelo
         public TblOportunidades()
         {
             this.TblOportunidadesEntradas = new HashSet<TblOportunidadesEntradas>();
+            this.TblDocumentos = new HashSet<TblDocumentos>();
         }
     
         public string IdOportunidad { get; set; }
@@ -61,5 +62,7 @@ namespace HGIData.Modelo
         public virtual TblResultados TblResultados { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblOportunidadesEntradas> TblOportunidadesEntradas { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblDocumentos> TblDocumentos { get; set; }
     }
 }

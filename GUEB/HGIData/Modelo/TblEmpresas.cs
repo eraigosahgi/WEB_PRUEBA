@@ -566,6 +566,15 @@ namespace HGIData.Modelo
         public int IntPuertoEnvio { get; set; }
         public bool BitSslEnvio { get; set; }
         public string StrMailEnvioCCO { get; set; }
+        public short IntDiasLote { get; set; }
+        public short IntFecha1 { get; set; }
+        public short IntFecha2 { get; set; }
+        public short IntFecha3 { get; set; }
+        public short IntFecha4 { get; set; }
+        public string StrDesFecha1 { get; set; }
+        public string StrDesFecha2 { get; set; }
+        public string StrDesFecha3 { get; set; }
+        public string StrDesFecha4 { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }

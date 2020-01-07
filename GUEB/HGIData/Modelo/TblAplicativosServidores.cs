@@ -21,6 +21,9 @@ namespace HGIData.Modelo
         public string StrServidor { get; set; }
         public string StrBaseDatos { get; set; }
         public byte IntEstado { get; set; }
+        public string StrDescripcion { get; set; }
+        public string StrClaveBd { get; set; }
+        public string StrUsuarioBd { get; set; }
     
         public virtual TblTerceros TblTerceros { get; set; }
     }

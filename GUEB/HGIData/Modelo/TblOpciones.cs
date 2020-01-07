@@ -32,6 +32,9 @@ namespace HGIData.Modelo
         public bool Auditoria { get; set; }
         public short IntActual { get; set; }
         public short IntHabAuditoria { get; set; }
+        public string StrUrl { get; set; }
+        public string StrClaseCss { get; set; }
+        public short IntTipo { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblOpcXPerfil> TblOpcXPerfil { get; set; }

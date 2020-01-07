@@ -135,6 +135,7 @@ namespace HGIData.Modelo
         public short IntFormaPago1 { get; set; }
         public string IntDocumentoPago1 { get; set; }
         public int IntDescuentoPieX { get; set; }
+        public string StrOportunidad { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }
         public virtual TblCalendarioAdm TblCalendarioAdm { get; set; }
@@ -168,5 +169,6 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocumentosPago> TblDocumentosPago { get; set; }
         public virtual TblFacturaE TblFacturaE { get; set; }
+        public virtual TblOportunidades TblOportunidades { get; set; }
     }
 }
