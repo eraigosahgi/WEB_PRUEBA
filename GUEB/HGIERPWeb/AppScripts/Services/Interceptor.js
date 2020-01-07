@@ -2,6 +2,9 @@
 	return {
 		//Inicia Proceso
 		request: function (config) {
+			config.headers = config.headers || {};
+			//if ($localStorage.token) {
+			//config.headers["Unidad"]="123456";
 			//$('#wait').hide();
 			return config;
 		},
@@ -9,6 +12,51 @@
 		response: function (result) {
 			//$('#wait').hide();
 			return result;
+		}
+	}
+}
+
+var myInterceptorToken = function ($q) {
+	return {
+		//Inicia Proceso
+		request: function (config) {
+			$('#wait').show();
+			//Se anexa codigo para la administracion del token.
+			config.headers = config.headers || {};
+			//if ($localStorage.token) {
+			config.headers.Authorization = 'Bearer ' + sessionStorage.getItem("Token");
+			//}
+
+			return config;
+		},
+		//Termina correctamente
+		response: function (result) {
+			$('#wait').hide();
+
+			if (result == undefined) {
+			} else {
+				//Se anexa codigo para la administracion del token.
+				if (result.status === 401 || result.status === 403) {
+					//$location.path('/signin');
+				}
+				return result;
+			}
+
+		},
+		//Error en el proceso
+		responseError: function (rejection) {
+			$('#wait').hide();
+			if (rejection.data == undefined) {
+
+			} else {
+				if (rejection.data.ExceptionMessage == "No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.") {
+					sesionexpiro();
+				}
+				if (rejection.data.ExceptionMessage == "Se ha iniciado sesión desde otra ubicación.") {
+					OtraUbicacion();
+				}
+				return $q.reject(rejection);
+			}
 		}
 	}
 }

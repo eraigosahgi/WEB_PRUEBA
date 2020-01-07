@@ -262,17 +262,8 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 					StrCodigoDIAN: Datos_StrCodigoDIAN
 				});
 
-				SrvUnidades.Editar(ObjUnidades).then(function (data) {
-
-					//Unidades.map(function (dato) {
-					//	if (dato.StrIdUnidad == CodigoUnidadGlobal) {
-					//		dato.StrIdUnidad = Datos_StrIdUnidad,
-					//		dato.StrDescripcion = Datos_StrDescripcion,
-					//		dato.StrCodigoDIAN = Datos_StrCodigoDIAN
-					//	}
-					//	$rootScope.consultarUnidades(Unidades);
-					//});
-
+				SrvUnidades.Editar(ObjUnidades, CodigoUnidadGlobal).then(function (data) {
+					
 					var UnidadActualizada = {
 						StrIdUnidad: data.StrIdUnidad,
 						StrDescripcion: data.StrDescripcion,

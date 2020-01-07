@@ -55,7 +55,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		/// <param name="Unidad">Unidad</param>
 		/// <returns>Unidad</returns>
 		public TblUnidades Editar(TblUnidades Unidad)
-		{
+		{			
 			var datos = this.Edit(Unidad);
 
 			return datos;

@@ -89,15 +89,22 @@ namespace HGIWebApi.ApiControllers
 		[AllowAnonymous]
 		[HttpPut]
 		[Route("api/Unidades/Editar")]
-		public HttpResponseMessage Editar(TblUnidades TblUnidad)
+		public HttpResponseMessage Editar(TblUnidades TblUnidad, string Unidad)
 		{
 			try
-			{
+			{				
+
 				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 14, 1, "desarrollo", MotorBd.Sql);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
-				TblUnidades unidades = _unidad.Editar(TblUnidad);
+				TblUnidades unidades = _unidad.Obtener(Unidad);
+
+				unidades.StrIdUnidad = TblUnidad.StrIdUnidad;
+				unidades.StrDescripcion = TblUnidad.StrDescripcion;
+				unidades.StrCodigoDIAN = TblUnidad.StrCodigoDIAN;
+				
+				unidades = _unidad.Editar(unidades);
 
 				var resultado = new
 				{
