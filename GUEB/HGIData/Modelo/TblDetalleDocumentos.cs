@@ -64,7 +64,7 @@ namespace HGIData.Modelo
         public short IntTipo { get; set; }
         public short IntImpresion { get; set; }
         public Nullable<System.Guid> IdSeguridad { get; set; }
-        public short IntGratis { get; set; }
+        public bool IntGratis { get; set; }
         public decimal IntVlrBaseImpto { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }

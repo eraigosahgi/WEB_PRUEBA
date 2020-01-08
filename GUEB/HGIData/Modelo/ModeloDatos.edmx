@@ -1330,7 +1330,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryFactor' no tiene definida ninguna 
           <Property Name="IntTipo" Type="smallint" Nullable="false" />
           <Property Name="IntImpresion" Type="smallint" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" />
-          <Property Name="IntGratis" Type="smallint" Nullable="false" />
+          <Property Name="IntGratis" Type="bit" Nullable="false" />
           <Property Name="IntVlrBaseImpto" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblDetalleDocumentosGastos">
@@ -20022,7 +20022,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
             <End Role="TblResponsabilidadesDIAN" EntitySet="TblResponsabilidadesDIAN" />
             <End Role="TblTerceros" EntitySet="TblTerceros" />
           </AssociationSet>
-        </EntityContainer>
+          </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
           <Property Type="Int16" Name="IntAno" Nullable="false" />
@@ -21443,7 +21443,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <Property Name="IntTipo" Type="Int16" Nullable="false" />
           <Property Name="IntImpresion" Type="Int16" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" />
-          <Property Name="IntGratis" Type="Int16" Nullable="false" />
+          <Property Name="IntGratis" Type="Boolean" Nullable="false" />
           <Property Name="IntVlrBaseImpto" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <NavigationProperty Name="TblBodegas" Relationship="Modelo.FK_TblDetalleDocumentos_TblBodegas" FromRole="TblDetalleDocumentos" ToRole="TblBodegas" />
           <NavigationProperty Name="TblCCosto" Relationship="Modelo.FK_TblDetalleDocumentos_TblCCosto" FromRole="TblDetalleDocumentos" ToRole="TblCCosto" />
@@ -34845,7 +34845,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
           <End Type="Modelo.TblResponsabilidadesDIAN" Role="TblResponsabilidadesDIAN" Multiplicity="*" />
           <End Type="Modelo.TblTerceros" Role="TblTerceros" Multiplicity="*" />
         </Association>
-      </Schema>
+        </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
@@ -44610,7 +44610,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryVentasPromjosorio' no tiene defini
               <ScalarProperty Name="StrIdCodigo" ColumnName="StrResponsabilidad" />
             </EndProperty>
           </AssociationSetMapping>
-        </EntityContainerMapping>
+          </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
   </edmx:Runtime>
