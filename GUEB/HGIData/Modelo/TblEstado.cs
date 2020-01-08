@@ -26,9 +26,8 @@ namespace HGIData.Modelo
         public short IntEstado { get; set; }
         public short IntVisibilidad { get; set; }
         public short IntEditar { get; set; }
-        public short IntFecha2 { get; set; }
-        public int IntColor { get; set; }
         public short IntFecha { get; set; }
+        public int IntColor { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblEventos> TblEventos { get; set; }

@@ -204,6 +204,7 @@ namespace HGIData.Modelo
         public short IntManReferencia3 { get; set; }
         public string StrTextoReferencia3 { get; set; }
         public short IntSmartPdfAdjunto { get; set; }
+        public short IntReferenciaDatosLote { get; set; }
         public string StrCampania { get; set; }
         public short IntFletes { get; set; }
         public short IntFleteNoBases { get; set; }
@@ -338,7 +339,6 @@ namespace HGIData.Modelo
         public Nullable<int> IntRegistros1 { get; set; }
         public byte IntDescuentoLinea1 { get; set; }
         public Nullable<decimal> IntPuntosX1000 { get; set; }
-        public short IntReferenciaDatosLote { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

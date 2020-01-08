@@ -17,8 +17,8 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TblOportunidades()
         {
-            this.TblOportunidadesEntradas = new HashSet<TblOportunidadesEntradas>();
             this.TblDocumentos = new HashSet<TblDocumentos>();
+            this.TblOportunidadesEntradas = new HashSet<TblOportunidadesEntradas>();
         }
     
         public string IdOportunidad { get; set; }
@@ -58,11 +58,11 @@ namespace HGIData.Modelo
         public virtual TblCausas TblCausas { get; set; }
         public virtual TblCrmParametro1 TblCrmParametro1 { get; set; }
         public virtual TblCrmParametro2 TblCrmParametro2 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblDocumentos> TblDocumentos { get; set; }
         public virtual TblEstado TblEstado { get; set; }
         public virtual TblResultados TblResultados { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblOportunidadesEntradas> TblOportunidadesEntradas { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblDocumentos> TblDocumentos { get; set; }
     }
 }

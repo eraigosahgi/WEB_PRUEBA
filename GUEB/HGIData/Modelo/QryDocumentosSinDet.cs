@@ -26,6 +26,7 @@ namespace HGIData.Modelo
         public string StrTercero { get; set; }
         public string IntVinculado { get; set; }
         public string StrTerceroAux { get; set; }
+        public string StrOportunidad { get; set; }
         public string StrDVendedor { get; set; }
         public string StrTransportador { get; set; }
         public string IntBodegaDes { get; set; }
@@ -123,6 +124,5 @@ namespace HGIData.Modelo
         public short IntFormaPago1 { get; set; }
         public string IntDocumentoPago1 { get; set; }
         public int IntDescuentoPieX { get; set; }
-        public string StrOportunidad { get; set; }
     }
 }

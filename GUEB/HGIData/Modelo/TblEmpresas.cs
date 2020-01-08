@@ -132,6 +132,7 @@ namespace HGIData.Modelo
         public short IntFechaLote { get; set; }
         public short IntCostoLote { get; set; }
         public short IntEanLoteAuto { get; set; }
+        public short IntDiasLote { get; set; }
         public short IntInvTalla { get; set; }
         public string StrInvDesTalla { get; set; }
         public short IntInvColor { get; set; }
@@ -482,6 +483,14 @@ namespace HGIData.Modelo
         public short IntMostrarFecVen { get; set; }
         public short IntModFechas { get; set; }
         public short IntColorEstado { get; set; }
+        public short IntFecha1 { get; set; }
+        public short IntFecha2 { get; set; }
+        public short IntFecha3 { get; set; }
+        public short IntFecha4 { get; set; }
+        public string StrDesFecha1 { get; set; }
+        public string StrDesFecha2 { get; set; }
+        public string StrDesFecha3 { get; set; }
+        public string StrDesFecha4 { get; set; }
         public string StrNombreContactoTecnico1 { get; set; }
         public string StrNombreContactoTecnico2 { get; set; }
         public string StrNombreContactoTecnico3 { get; set; }
@@ -566,15 +575,6 @@ namespace HGIData.Modelo
         public int IntPuertoEnvio { get; set; }
         public bool BitSslEnvio { get; set; }
         public string StrMailEnvioCCO { get; set; }
-        public short IntDiasLote { get; set; }
-        public short IntFecha1 { get; set; }
-        public short IntFecha2 { get; set; }
-        public short IntFecha3 { get; set; }
-        public short IntFecha4 { get; set; }
-        public string StrDesFecha1 { get; set; }
-        public string StrDesFecha2 { get; set; }
-        public string StrDesFecha3 { get; set; }
-        public string StrDesFecha4 { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }
