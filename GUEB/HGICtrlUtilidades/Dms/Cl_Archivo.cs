@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HGICtrlUtilidades.Dms
+namespace HGICtrlUtilidades
 {
 	public class Cl_Archivo
 	{

@@ -4,15 +4,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HGIData.Controllers.Aplicacion
+namespace HGICtrlUtilidades
 {
-	public class Version
-	{
-		/// <summary>
-		/// Obtiene el id del aplicativo
-		/// </summary>
-		/// <param name="aplicativo">nombre del aplicativo</param>
-		/// <returns>id del aplicativo</returns>
+	public class Cl_Version
+	{/// <summary>
+	 /// Obtiene el id del aplicativo
+	 /// </summary>
+	 /// <param name="aplicativo">nombre del aplicativo</param>
+	 /// <returns>id del aplicativo</returns>
 		public static int ObtenerIdAplicacion(String aplicativo)
 		{
 			int id_aplicativo = 0;
@@ -50,7 +49,7 @@ namespace HGIData.Controllers.Aplicacion
 
 					case "Happgi":
 						id_aplicativo = 14; break;
-						
+
 					default:
 						throw new Exception(string.Format("El aplicativo {0} no se encuentra registrado.", aplicativo));
 				}

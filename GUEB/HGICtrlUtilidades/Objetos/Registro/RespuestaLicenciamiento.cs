@@ -1,11 +1,10 @@
-﻿using HGIData.Enumerables.Registro;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HGIData.Objetos.Registro
+namespace HGICtrlUtilidades
 {
 	public class RespuestaLicenciamiento
 	{
@@ -129,5 +128,4 @@ namespace HGIData.Objetos.Registro
 		public bool ProcesoExitoso { get; set; }
 		public Notificacion Notificacion { get; set; }
 	}
-
 }

@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades.Recursos;
+﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

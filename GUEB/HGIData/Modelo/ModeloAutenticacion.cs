@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HGICtrlUtilidades;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -210,14 +211,14 @@ namespace HGIData.Modelo
 				this.app_edicion_nombre = "";
 
 				try
-				{	this.app_nombre = Controllers.Aplicacion.Version.ObtenerNombreAplicacionBaseDatos(app_codigo);
+				{	this.app_nombre = Cl_Version.ObtenerNombreAplicacionBaseDatos(app_codigo);
 				}
 				catch (Exception)
 				{	//No se continúa con la excepción
 				}
 								
 				try
-				{	this.app_edicion_nombre = Controllers.Aplicacion.Version.ObtenerNombreEdicion(app_edicion_codigo);
+				{	this.app_edicion_nombre = Cl_Version.ObtenerNombreEdicion(app_edicion_codigo);
 				}
 				catch (Exception)
 				{   //No se continúa con la excepción

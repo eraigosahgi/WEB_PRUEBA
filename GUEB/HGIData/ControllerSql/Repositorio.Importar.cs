@@ -9,8 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.VisualBasic.FileIO;
 using HGICtrlUtilidades.Recursos;
-using HGICtrlUtilidades.Funciones;
-using HGICtrlUtilidades.Dms;
+using HGICtrlUtilidades;
 
 namespace HGIData.ControllerSql
 {

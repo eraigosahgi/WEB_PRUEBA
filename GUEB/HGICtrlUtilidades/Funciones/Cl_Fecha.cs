@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
-namespace HGICtrlUtilidades.Funciones
+namespace HGICtrlUtilidades
 {
 	public class Cl_Fecha
 	{

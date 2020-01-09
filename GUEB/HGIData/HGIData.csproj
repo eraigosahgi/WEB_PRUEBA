@@ -42,6 +42,9 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
@@ -71,11 +74,6 @@
     <Compile Include="ControllerSql\Repositorio.Obtener.cs" />
     <Compile Include="ControllerSql\Repositorio.Ordenar.cs" />
     <Compile Include="ControllerSql\Repositorio.Validar.cs" />
-    <Compile Include="Controllers\Aplicacion\Version.cs" />
-    <Compile Include="Enumerables\Accion.cs" />
-    <Compile Include="Enumerables\Generales\NotificacionCodigo.cs" />
-    <Compile Include="Enumerables\MotorBd.cs" />
-    <Compile Include="Enumerables\Registro\TipoBloqueo.cs" />
     <Compile Include="Modelo\cdr.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
@@ -97,19 +95,19 @@
     <Compile Include="Modelo\ModeloAutenticacion.cs" />
     <Compile Include="Modelo\ModeloConexion.cs" />
     <Compile Include="Modelo\ModeloDatos.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
       <DependentUpon>ModeloDatos.Context.tt</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
     </Compile>
     <Compile Include="Modelo\ModeloDatos.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
       <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
     </Compile>
     <Compile Include="Modelo\ModeloDatos.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
       <DependentUpon>ModeloDatos.edmx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
     </Compile>
     <Compile Include="Modelo\QryAc.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
@@ -1632,19 +1630,12 @@
     <Compile Include="Modelo\uspGetEmployeesTest2_Result.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
-    <Compile Include="Objetos\Generales\Notificacion.cs" />
-    <Compile Include="Objetos\Registro\InformacionServidor.cs" />
-    <Compile Include="Objetos\Registro\RespuestaLicenciamiento.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
-    <EntityDeploy Include="Modelo\ModeloDatos.edmx">
-      <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>ModeloDatos.Designer.cs</LastGenOutput>
-    </EntityDeploy>
     <None Include="Modelo\ModeloDatos.edmx.diagram">
       <DependentUpon>ModeloDatos.edmx</DependentUpon>
     </None>
@@ -1657,21 +1648,26 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <EntityDeploy Include="Modelo\ModeloDatos.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ModeloDatos.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+  </ItemGroup>
+  <ItemGroup>
     <Content Include="Modelo\ModeloDatos.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>ModeloDatos.edmx</DependentUpon>
+      <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>ModeloDatos.Context.cs</LastGenOutput>
     </Content>
     <Content Include="Modelo\ModeloDatos.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>ModeloDatos.edmx</DependentUpon>
+      <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>ModeloDatos.cs</LastGenOutput>
     </Content>
   </ItemGroup>
-  <ItemGroup>
-    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
-  </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>

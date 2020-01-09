@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HGICtrlUtilidades
+{
+	public enum CodigosAplicativo
+	{
+		[Description("HGInet Administrativ")]
+		HGInetAdministrativ = 1,
+
+		[Description("HGInet Contable")]
+		HGInetContable = 2,
+
+		[Description("HGInet Nómina")]
+		HGInetNomina = 3,
+
+		[Description("HGInet POS")]
+		HGInetPOS = 4,
+
+		[Description("HGInet Ganadero")]
+		HGInetGanadero = 6,
+
+		[Description("HGInet Móvil")]
+		HGInetMovil = 10,
+
+		[Description("HGInet Servicios Web")]
+		HGInetServiciosWeb = 11,
+
+		[Description("HGInet Smart")]
+		HGInetSmart = 12,
+
+		[Description("HGInet Facturación Electrónica")]
+		HGInetFacturacionElectronica = 13,
+
+		[Description("HGInet Backup")]
+		HGInetBackup = 18,
+
+		[Description("HGInet Email")]
+		HGInetEmail = 19,
+
+		[Description("HGInet SMS")]
+		HGInetSMS = 20,
+
+		[Description("Happgi")]
+		Happgi = 14,
+	}
+}

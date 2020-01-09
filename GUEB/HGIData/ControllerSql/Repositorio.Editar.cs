@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades.Recursos;
+﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -55,7 +56,7 @@ namespace HGIData.ControllerSql
 			}
 		}
 
-		/// <summary>
+		/// <summary>s
 		/// evento antes de editar el objeto
 		/// </summary>
 		public virtual void OnEditing(T entity, T attachedEntity)
