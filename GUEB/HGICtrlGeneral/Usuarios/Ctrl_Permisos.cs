@@ -1,0 +1,38 @@
+﻿using HGIData.ControllerSql;
+using HGIData.Modelo;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HGICtrlGeneral.Usuarios
+{
+	public class Ctrl_Permisos : BaseObject<TblOpcXUsuario>
+	{
+		public Ctrl_Permisos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+		/// <summary>
+		/// Obtiene la lista de permisos por usuario.
+		/// </summary>
+		/// <param name="StrIdUsuario"></param>
+		/// <returns></returns>
+		public List<TblOpcXUsuario> ObtenerXUsuario(string StrIdUsuario)
+		{
+			try
+			{
+				var lista_permisos = (from item in context.TblOpcXUsuario
+									  where item.Usuario.Equals(StrIdUsuario)
+									  select item).ToList();
+
+				return lista_permisos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+	}
+}
