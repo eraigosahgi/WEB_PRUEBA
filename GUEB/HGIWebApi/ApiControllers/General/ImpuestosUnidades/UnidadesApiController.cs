@@ -1,4 +1,5 @@
-﻿using HGIData.Modelo;
+﻿using HGICtrlUtilidades;
+using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
