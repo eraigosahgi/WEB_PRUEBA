@@ -53,13 +53,14 @@ namespace WebApi.Jwt.Filters
 			if (!identity.IsAuthenticated)
 				return false;
 
-			var Claim_usuario = identity.FindFirst("usuario");
-			var Claim_clave = identity.FindFirst("clave");
-			var Caim_cod_compania = identity.FindFirst("cod_compania");
-			var Caim_cod_empresa = identity.FindFirst("cod_empresa");
-			var Caim_cod_estado = identity.FindFirst("estado");
-			var Caim_id_aplicativo = identity.FindFirst("id_aplicativo");
-			var Caim_id_aplicativo_peticion = identity.FindFirst("id_aplicativo_peticion");
+			var Claim_IdentificacionEmpresa = identity.FindFirst("IdentificacionEmpresa");
+			var Claim_CodigoUsuario = identity.FindFirst("CodigoUsuario");
+			var Claim_PermisosUsuario = identity.FindFirst("PermisosUsuario");
+			var Claim_ServidorBd = identity.FindFirst("ServidorBd");
+			var Claim_BaseDatos = identity.FindFirst("BaseDatos");
+			var Claim_ClaveBd = identity.FindFirst("ClaveBd");
+			var Claim_UsuarioBd = identity.FindFirst("UsuarioBd");
+			var Claim_EdicionAplicativo = identity.FindFirst("EdicionAplicativo");
 
 			//Se agrega este codigo para validar la fecha de expiración del token ya que no permite menos de 305 minutos, por lo que se le suma en la creación
 			//y luego se le resta en la validación.
@@ -75,20 +76,21 @@ namespace WebApi.Jwt.Filters
 				return false;
 			}
 
-			ObjToken.usuario = Claim_usuario?.Value;
-			ObjToken.clave = Claim_clave?.Value;
-			ObjToken.cod_compania = Caim_cod_compania?.Value;
-			ObjToken.cod_empresa = Caim_cod_empresa?.Value;
-			ObjToken.estado = Caim_cod_estado?.Value;
-			ObjToken.id_aplicativo = Caim_id_aplicativo?.Value;
-			ObjToken.id_aplicativo_peticion = Caim_id_aplicativo_peticion?.Value;
+			ObjToken.IdentificacionEmpresa = Claim_IdentificacionEmpresa?.Value;
+			ObjToken.CodigoUsuario = Claim_CodigoUsuario?.Value;
+			ObjToken.PermisosUsuario = Claim_PermisosUsuario?.Value;
+			ObjToken.ServidorBd = Claim_ServidorBd?.Value;
+			ObjToken.BaseDatos = Claim_BaseDatos?.Value;
+			ObjToken.ClaveBd = Claim_ClaveBd?.Value;
+			ObjToken.UsuarioBd = Claim_UsuarioBd?.Value;
+			ObjToken.EdicionAplicativo = Convert.ToInt32(Claim_EdicionAplicativo.Value);
 
-			if (string.IsNullOrEmpty(ObjToken.usuario) || string.IsNullOrEmpty(ObjToken.clave) || string.IsNullOrEmpty(ObjToken.cod_compania) || string.IsNullOrEmpty(ObjToken.cod_empresa) || string.IsNullOrEmpty(ObjToken.id_aplicativo_peticion))
+			if (string.IsNullOrEmpty(ObjToken.IdentificacionEmpresa) || string.IsNullOrEmpty(ObjToken.CodigoUsuario) || string.IsNullOrEmpty(ObjToken.ServidorBd) || string.IsNullOrEmpty(ObjToken.BaseDatos) || string.IsNullOrEmpty(ObjToken.ClaveBd) || string.IsNullOrEmpty(ObjToken.UsuarioBd))
 				return false;
 
 			return true;
 		}
-		
+
 		protected Task<IPrincipal> AuthenticateJwtToken(string token)
 		{
 			ObjTokenAuth TokenUsuario;
@@ -97,16 +99,17 @@ namespace WebApi.Jwt.Filters
 			{
 				var claims = new List<Claim>
 				{
-					new Claim(ClaimTypes.Name, TokenUsuario.usuario) ,
-							new Claim("usuario",TokenUsuario.usuario),
-							new Claim("clave",TokenUsuario.clave),
-							new Claim("cod_compania",TokenUsuario.cod_compania),
-							new Claim("cod_empresa", TokenUsuario.cod_empresa),
-							new Claim("estado", TokenUsuario.estado),
-							new Claim("id_aplicativo",TokenUsuario.id_aplicativo),
-							new Claim("id_aplicativo_peticion",TokenUsuario.id_aplicativo_peticion)
-
+					new Claim(ClaimTypes.Name, TokenUsuario.CodigoUsuario) ,
+							new Claim("IdentificacionEmpresa",TokenUsuario.IdentificacionEmpresa),
+							new Claim("CodigoUsuario",TokenUsuario.CodigoUsuario),
+							new Claim("PermisosUsuario",TokenUsuario.PermisosUsuario),
+							new Claim("ServidorBd", TokenUsuario.ServidorBd),
+							new Claim("BaseDatos",TokenUsuario.BaseDatos),
+							new Claim("ClaveBd",TokenUsuario.ClaveBd),
+							new Claim("UsuarioBd",TokenUsuario.UsuarioBd),
+							new Claim("EdicionAplicativo",TokenUsuario.EdicionAplicativo.ToString())
 				};
+
 
 				var identity = new ClaimsIdentity(claims, "Jwt");
 				IPrincipal user = new ClaimsPrincipal(identity);

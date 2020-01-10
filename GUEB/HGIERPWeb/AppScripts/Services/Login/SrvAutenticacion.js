@@ -1,0 +1,19 @@
+﻿DevExpress.localization.locale(navigator.language);
+
+var AppSrvAutenticacion = angular.module('AppSrvAutenticacion', ['dx'])
+.config(function ($httpProvider) {
+	$httpProvider.interceptors.push(Interceptor);
+})
+.service('SrvAutenticacion', function ($http, $location, $q) {
+
+	//Autentica el usuario y genera token
+	this.Authentication = function (empresa_identificacion, usuario_codigo, usuario_clave, respuesta_licencia) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/Api/Authentication?empresa_identificacion=' + empresa_identificacion + '&usuario_codigo=' + usuario_codigo + '&usuario_clave=' + usuario_clave, data: respuesta_licencia, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			console.log(response);
+			return $q.reject(response.data);
+		});
+	};
+
+});

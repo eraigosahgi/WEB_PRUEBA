@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.VisualBasic;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -152,6 +153,26 @@ namespace HGICtrlUtilidades
 
 			// retorna la cadena
 			return UTF8Encoding.UTF8.GetString(resultArray);
+		}
+
+
+		public static string Encripta(string Pass)
+		{
+			string Clave;
+			int i;
+			string Pass2;
+			string CAR;
+			string Codigo;
+			Clave = "%*&/@#$A";
+			// Clave = "@#$A"
+			Pass2 = "";
+			for (i = 1; i <= Strings.Len(Pass); i++)
+			{
+				CAR = Strings.Mid(Pass, i, 1);
+				Codigo = Strings.Mid(Clave, ((i - 1) % Strings.Len(Clave)) + 1, 1);
+				Pass2 = Pass2 + Strings.Right("0" + Conversion.Hex(Strings.Asc(Codigo) ^ Strings.Asc(CAR)), 2);
+			}
+			return Pass2;
 		}
 
 	}

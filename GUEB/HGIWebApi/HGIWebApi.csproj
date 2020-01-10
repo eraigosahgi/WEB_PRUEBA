@@ -153,6 +153,12 @@
     <Compile Include="ApiControllers\General\MenuController.cs" />
     <Compile Include="ApiControllers\TokenApi.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Properties\CodigosPermisos.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CodigosPermisos.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\Autenticacion\ValidacionesToken.cs" />
     <Compile Include="Controllers\Filters\AddChallengeOnUnauthorizedResult.cs" />
     <Compile Include="Controllers\Filters\AuthenticationFailureResult.cs" />
     <Compile Include="Controllers\Filters\HttpAuthenticationChallengeContextExtensions.cs" />
@@ -216,6 +222,12 @@
       <Name>HGIData</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\CodigosPermisos.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>CodigosPermisos.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
@@ -231,7 +243,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54034/</IISUrl>
+          <IISUrl>http://localhost:54065/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

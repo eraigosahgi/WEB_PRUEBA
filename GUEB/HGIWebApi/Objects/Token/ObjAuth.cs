@@ -10,13 +10,14 @@ namespace HGIWebApi.Objects
 	/// </summary>
 	public class ObjAuth
 	{
-		public string usuario { get; set; }
-		public string clave { get; set; }
-		public string cod_compania { get; set; }
-		public int cod_empresa { get; set; }
-		public short estado { get; set; }
-		public int id_aplicativo { get; set; }
-		public int id_aplicativo_peticion { get; set; }
+		public string IdentificacionEmpresa { get; set; }
+		public string CodigoUsuario { get; set; }
+		public string PermisosUsuario { get; set; }
+		public string ServidorBd { get; set; }
+		public string BaseDatos { get; set; }
+		public string ClaveBd { get; set; }
+		public string UsuarioBd { get; set; }
+		public int EdicionAplicativo { get; set; }
 	}
 
 }

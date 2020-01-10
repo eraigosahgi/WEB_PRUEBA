@@ -1,4 +1,5 @@
-﻿using HGIData.ControllerSql;
+﻿using HGICtrlUtilidades;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -46,6 +47,8 @@ namespace HGICtrlGeneral.Usuarios
 		{
 			try
 			{
+				StrClave = Cl_Seguridad.Encripta(StrClave);
+
 				var lista_usuarios = (from item in context.TblUsuarios
 									  where item.StrIdUsuario.Equals(StrIdUsuario)
 									  && item.StrClave.Equals(StrClave)
