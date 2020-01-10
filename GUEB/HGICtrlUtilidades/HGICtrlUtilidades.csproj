@@ -60,6 +60,7 @@
     <Compile Include="Enumerables\Peticiones\TipoContenido.cs" />
     <Compile Include="Enumerables\Peticiones\TipoPeticion.cs" />
     <Compile Include="Enumerables\Registro\TipoBloqueo.cs" />
+    <Compile Include="Funciones\Arbol.cs" />
     <Compile Include="Funciones\Cl_Enumeracion.cs" />
     <Compile Include="Funciones\Cl_Fecha.cs" />
     <Compile Include="Funciones\Cl_InfoConfiguracionServer.cs" />

@@ -57,10 +57,15 @@
     </Compile>
     <Compile Include="ImpuestosUnidades\Ctrl_Unidades.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Usuarios\Ctrl_Menu.cs" />
     <Compile Include="Usuarios\Ctrl_Permisos.cs" />
     <Compile Include="Usuarios\Ctrl_Usuarios.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\HGICtrlUtilidades\HGICtrlUtilidades.csproj">
+      <Project>{4C1F6A31-DA22-4274-AAFB-D158ED00C22A}</Project>
+      <Name>HGICtrlUtilidades</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGIData\HGIData.csproj">
       <Project>{deceb87a-7f0f-4a15-9df0-f1e4510cdd70}</Project>
       <Name>HGIData</Name>

@@ -23,6 +23,9 @@ namespace HGICtrlGeneral.Usuarios
 			{
 				var lista_permisos = (from item in context.TblOpcXUsuario
 									  where item.Usuario.Equals(StrIdUsuario)
+									  && item.Activado==true
+									  && item.TblOpciones.Menu.Equals("Ppal")
+									  && item.TblOpciones.Edicion<=this.autenticacion.App_Edicion_Codigo
 									  select item).ToList();
 
 				return lista_permisos;

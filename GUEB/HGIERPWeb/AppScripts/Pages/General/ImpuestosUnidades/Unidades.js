@@ -18,13 +18,13 @@ AlmacenUnidades = new DevExpress.data.ArrayStore({
 
 app.controller('ConsultaUnidadesController', function ConsultaUnidadesController($scope, $rootScope, $location, SrvUnidades) {
 
+	obtener();
 
-
-	//$rootScope.CargarMaestroUnidades = function () {
+	function obtener() {
 		SrvUnidades.Obtener().then(function (response) {
 			$rootScope.consultarUnidades(response);
 		});
-	//}
+	}
 
 	$rootScope.consultarUnidades = function (data) {
 		Unidades = data;
@@ -33,6 +33,11 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 			dataSource: {
 				store: AlmacenUnidades,
 				reshapeOnPush: true
+			},
+			"export": {
+				enabled: true,
+				fileName: "Unidades",
+				allowExportSelectedData: false
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -88,8 +93,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
 
-
-									var r = confirm("Esta seguro de Eliminar la Unidad?");
+									var r = confirm("Desea eliminar la unidad '" + options.data.StrIdUnidad + "' ?");
 									if (r == true) {
 										SrvUnidades.Eliminar(options.data.StrIdUnidad).then(function (data) {
 
@@ -127,6 +131,12 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 
 	}
 
+	$("#BtnActualizar").dxButton({
+		icon: "refresh",
+		onClick: function (e) {
+			obtener();
+		}
+	});
 
 	//Carga los Datos al array
 	$rootScope.cargarUnidades = function (data) {
@@ -220,21 +230,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				});
 
 				SrvUnidades.Guardar(ObjUnidades).then(function (data) {
-					limpiarUnidad();
-					////Se debe validar si esta vista partial la esta usando otro formulario para que no genere error al llamar estos controles
-					////Agrego el nuevo elemento al array					
-					//Unidades.push({
-					//	StrIdUnidad: data.StrIdUnidad,
-					//	StrDescripcion: data.StrDescripcion,
-					//	StrCodigoDIAN: data.StrCodigoDIAN,
-					//	Permiso: {
-					//		Agregar: Agregar,
-					//		Editar: Editar,
-					//		Eliminar: Eliminar
-					//	}
-					//});
-					////Actualizo el grid con el nuevo elemento
-					//$rootScope.consultarUnidades(Unidades);
+					limpiarUnidad();					
 
 					var NuevaUnidad = [{
 						StrIdUnidad: data.StrIdUnidad,
@@ -263,7 +259,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				});
 
 				SrvUnidades.Editar(ObjUnidades, CodigoUnidadGlobal).then(function (data) {
-					
+
 					var UnidadActualizada = {
 						StrIdUnidad: data.StrIdUnidad,
 						StrDescripcion: data.StrDescripcion,

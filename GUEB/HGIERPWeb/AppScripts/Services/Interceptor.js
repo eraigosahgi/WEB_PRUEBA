@@ -5,13 +5,16 @@
 			config.headers = config.headers || {};
 			//if ($localStorage.token) {
 			//config.headers["Unidad"]="123456";
-			//$('#wait').hide();
+			$('#wait').show();
 			return config;
 		},
 		//Termina correctamente
 		response: function (result) {
-			//$('#wait').hide();
+			$('#wait').hide();
 			return result;
+		},
+		responseError: function (rejection) {
+			$('#wait').hide();
 		}
 	}
 }

@@ -20,9 +20,9 @@ namespace HGIWebApi.ApiControllers
 		{
 
 			try
-			{								
-				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 14, 1, "desarrollo", MotorBd.Sql);
-
+			{
+				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 1, 1, "desarrollo", MotorBd.Sql);
+				
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
 				List<TblUnidades> unidades = _unidad.Obtener();
@@ -64,7 +64,7 @@ namespace HGIWebApi.ApiControllers
 
 			try
 			{
-				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 14, 1, "desarrollo", MotorBd.Sql);
+				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 1, 1, "desarrollo", MotorBd.Sql);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
@@ -95,17 +95,11 @@ namespace HGIWebApi.ApiControllers
 			try
 			{				
 
-				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 14, 1, "desarrollo", MotorBd.Sql);
+				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 1, 1, "desarrollo", MotorBd.Sql);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
-				TblUnidades unidades = _unidad.Obtener(Unidad);
-
-				unidades.StrIdUnidad = TblUnidad.StrIdUnidad;
-				unidades.StrDescripcion = TblUnidad.StrDescripcion;
-				unidades.StrCodigoDIAN = TblUnidad.StrCodigoDIAN;
-				
-				unidades = _unidad.Editar(unidades);
+				TblUnidades unidades = _unidad.Editar(TblUnidad, Unidad);
 
 				var resultado = new
 				{
@@ -133,7 +127,7 @@ namespace HGIWebApi.ApiControllers
 			try
 			{
 
-				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 14, 1, "desarrollo", MotorBd.Sql);
+				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 1, 1, "desarrollo", MotorBd.Sql);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
