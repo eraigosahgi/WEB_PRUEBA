@@ -151,7 +151,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 											if (response.JwtToken != null && response.JwtToken != "") {
 												sessionStorage.setItem("Token", response.JwtToken);
 
-												//direcciona a inicio.
+												window.location.assign("../../Masters/Master.html");
 
 											} else
 												throw new Error("Autenticación inválida.");

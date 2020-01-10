@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Http;
+using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.General
 {
@@ -14,7 +15,7 @@ namespace HGIWebApi.ApiControllers.General
 	public class MenuController : ApiController
 	{
 
-		[AllowAnonymous]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/ObtenerMenu")]
 		public IHttpActionResult ObtenerMenu(string Usuario)

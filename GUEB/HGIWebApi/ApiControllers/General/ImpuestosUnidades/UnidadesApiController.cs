@@ -1,28 +1,53 @@
 ﻿using HGICtrlUtilidades;
 using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Objects;
+using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
+using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers
 {
 	public class UnidadesApiController : ApiController
 	{
-		
+
+		private string CodigoOpcion = string.Empty;
+		protected string OpcionPermiso
+		{
+			get
+			{
+				if (CodigoOpcion == null)
+					CodigoOpcion = CodigosPermisos.Unidades;
+
+				return CodigoOpcion;
+			}
+			set
+			{
+				if (CodigoOpcion == null)
+					CodigoOpcion = CodigosPermisos.Unidades;
+				else
+					CodigoOpcion = value;
+			}
+		}
+
+
 		// GET: api/UnidadesApi
-		[AllowAnonymous]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Unidades/Obtener")]
 		public HttpResponseMessage Obtener()
 		{
-
 			try
 			{
-				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 1, 1, "desarrollo", MotorBd.Sql);
-				
+				ObjAuth data_token = ValidacionesToken.ValidarPermisos(OpcionPermiso, true, Crud.Consultar, User);
+
+				ModeloAutenticacion auth = new ModeloAutenticacion(data_token.ServidorBd, data_token.BaseDatos, data_token.UsuarioBd, data_token.ClaveBd, 14, data_token.EdicionAplicativo, data_token.CodigoUsuario, MotorBd.Sql);
+
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
 				List<TblUnidades> unidades = _unidad.Obtener();
@@ -34,11 +59,11 @@ namespace HGIWebApi.ApiControllers
 					d.StrCodigoDIAN,
 					Permiso = new
 					{
-						Agregar= true,
+						Agregar = true,
 						Eliminar = true,
-						Editar = true						
+						Editar = true
 					}
-					
+
 				});
 
 				//Respuesta exitosa
@@ -93,7 +118,7 @@ namespace HGIWebApi.ApiControllers
 		public HttpResponseMessage Editar(TblUnidades TblUnidad, string Unidad)
 		{
 			try
-			{				
+			{
 
 				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 1, 1, "desarrollo", MotorBd.Sql);
 
@@ -133,7 +158,7 @@ namespace HGIWebApi.ApiControllers
 
 				TblUnidades unidades = _unidad.Obtener(StrIdUnidad);
 
-				unidades= _unidad.Eliminar(unidades);
+				unidades = _unidad.Eliminar(unidades);
 
 				var resultado = new
 				{

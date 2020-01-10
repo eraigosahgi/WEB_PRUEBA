@@ -23,7 +23,7 @@ namespace HGICtrlGeneral.Usuarios
 		{
 
 			ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 1, -1, "desarrollo", MotorBd.Sql);
-
+			
 			HGICtrlGeneral.Usuarios.Ctrl_Permisos _opiones = new HGICtrlGeneral.Usuarios.Ctrl_Permisos(auth);
 
 			TblOpciones opciones = new TblOpciones();

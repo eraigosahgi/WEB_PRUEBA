@@ -21,7 +21,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 		/// <param name="valida_permiso">indica si debe validar el permiso del usuario.</param>
 		/// <param name="User"></param>
 		/// <returns></returns>
-		public ObjAuth ValidarPermisos(string codigo_opcion, bool valida_permiso, Crud tipo_operacion = Crud.Consultar, System.Security.Principal.IPrincipal User = null)
+		public static ObjAuth ValidarPermisos(string codigo_opcion, bool valida_permiso, Crud tipo_operacion = Crud.Consultar, System.Security.Principal.IPrincipal User = null)
 		{
 			try
 			{

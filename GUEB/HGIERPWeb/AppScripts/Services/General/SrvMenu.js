@@ -1,12 +1,12 @@
 ﻿
 var AppSrvMenu = angular.module('AppSrvMenu', ['dx'])
  .config(function ($httpProvider) {
- 	$httpProvider.interceptors.push(Interceptor);
+ 	$httpProvider.interceptors.push(myInterceptorToken);
  })
 .service('SrvMenu', function ($location, $q,$http) {
 	this.AlmacenarMenu = function () {
 		//Impresión de campos		
-		return $http.get(sessionStorage.getItem("RutaWApi") + '/api/ObtenerMenu?Usuario=jflores').then(function (response) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ObtenerMenu?Usuario=jflores').then(function (response) {
 			return sessionStorage.setItem("Menu",response.data);
 		});
 	}

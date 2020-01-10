@@ -2,15 +2,8 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using Microsoft.IdentityModel.Tokens;
-<<<<<<< .mine
 using Newtonsoft.Json;
 using HGICtrlUtilidades;
-||||||| .r30
-using Newtonsoft.Json;
-using HGICtrlUtilidades.Funciones;
-=======
-using HGICtrlUtilidades;
->>>>>>> .r31
 
 namespace WebApi.Jwt
 {

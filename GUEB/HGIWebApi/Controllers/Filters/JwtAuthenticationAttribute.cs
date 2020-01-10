@@ -39,10 +39,10 @@ namespace WebApi.Jwt.Filters
 		}
 
 
-		private static bool ValidateToken(string token, out ObjTokenAuth ObjToken)
+		private static bool ValidateToken(string token, out ObjAuth ObjToken)
 		{
 
-			ObjToken = new ObjTokenAuth();
+			ObjToken = new ObjAuth();
 
 			var simplePrinciple = JwtManager.GetPrincipal(token);
 			var identity = simplePrinciple?.Identity as ClaimsIdentity;
@@ -93,7 +93,7 @@ namespace WebApi.Jwt.Filters
 
 		protected Task<IPrincipal> AuthenticateJwtToken(string token)
 		{
-			ObjTokenAuth TokenUsuario;
+			ObjAuth TokenUsuario;
 
 			if (ValidateToken(token, out TokenUsuario))
 			{

@@ -169,7 +169,6 @@
     </Compile>
     <Compile Include="Objects\Token\AutenticacionRespuesta.cs" />
     <Compile Include="Objects\Token\ObjAuth.cs" />
-    <Compile Include="Objects\Token\ObjTokenAuth.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -243,7 +242,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54065/</IISUrl>
+          <IISUrl>http://localhost:54023/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
