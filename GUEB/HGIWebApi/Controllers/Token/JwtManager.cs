@@ -5,6 +5,8 @@ using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using HGICtrlUtilidades;
 
+
+
 namespace WebApi.Jwt
 {
 	public static class JwtManager

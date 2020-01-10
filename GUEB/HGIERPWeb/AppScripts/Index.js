@@ -20,9 +20,9 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 
 
 
-	SrvMenu.AlmacenarMenu().then(function (Datos) {		
+	//SrvMenu.AlmacenarMenu().then(function (Datos) {		
 		
-	});
+	//});
 	SrvMenu.ObtenerMenu().then(function (Datos) {
 		$scope.Menu = Datos;
 	});

@@ -150,6 +150,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 										else {
 											if (response.JwtToken != null && response.JwtToken != "") {
 												sessionStorage.setItem("Token", response.JwtToken);
+												sessionStorage.setItem("Menu", response.Menu);
 
 												window.location.assign("../../Masters/Master.html");
 

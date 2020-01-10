@@ -16,7 +16,7 @@ namespace HGIWebApi.ApiControllers
 	public class UnidadesApiController : ApiController
 	{
 
-		private string CodigoOpcion = string.Empty;
+		private string CodigoOpcion = "10147";
 		protected string OpcionPermiso
 		{
 			get
@@ -81,7 +81,7 @@ namespace HGIWebApi.ApiControllers
 
 
 
-		[AllowAnonymous]
+		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/Unidades/Guardar")]
 		public HttpResponseMessage Guardar(TblUnidades TblUnidad)
@@ -89,7 +89,9 @@ namespace HGIWebApi.ApiControllers
 
 			try
 			{
-				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 1, 1, "desarrollo", MotorBd.Sql);
+				ObjAuth data_token = ValidacionesToken.ValidarPermisos(OpcionPermiso, true, Crud.Insertar, User);
+
+				ModeloAutenticacion auth = new ModeloAutenticacion(data_token.ServidorBd, data_token.BaseDatos, data_token.UsuarioBd, data_token.ClaveBd, 14, data_token.EdicionAplicativo, data_token.CodigoUsuario, MotorBd.Sql);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
@@ -112,7 +114,7 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
-		[AllowAnonymous]
+		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/Unidades/Editar")]
 		public HttpResponseMessage Editar(TblUnidades TblUnidad, string Unidad)
@@ -120,7 +122,9 @@ namespace HGIWebApi.ApiControllers
 			try
 			{
 
-				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 1, 1, "desarrollo", MotorBd.Sql);
+				ObjAuth data_token = ValidacionesToken.ValidarPermisos(OpcionPermiso, true, Crud.Actualizar, User);
+
+				ModeloAutenticacion auth = new ModeloAutenticacion(data_token.ServidorBd, data_token.BaseDatos, data_token.UsuarioBd, data_token.ClaveBd, 14, data_token.EdicionAplicativo, data_token.CodigoUsuario, MotorBd.Sql);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
@@ -144,7 +148,7 @@ namespace HGIWebApi.ApiControllers
 		}
 
 
-		[AllowAnonymous]
+		[JwtAuthentication]
 		[HttpDelete]
 		[Route("api/Unidades/Eliminar")]
 		public HttpResponseMessage Eliminar(string StrIdUnidad)
@@ -152,7 +156,9 @@ namespace HGIWebApi.ApiControllers
 			try
 			{
 
-				ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 1, 1, "desarrollo", MotorBd.Sql);
+				ObjAuth data_token = ValidacionesToken.ValidarPermisos(OpcionPermiso, true, Crud.Eliminar, User);
+
+				ModeloAutenticacion auth = new ModeloAutenticacion(data_token.ServidorBd, data_token.BaseDatos, data_token.UsuarioBd, data_token.ClaveBd, 14, data_token.EdicionAplicativo, data_token.CodigoUsuario, MotorBd.Sql);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
