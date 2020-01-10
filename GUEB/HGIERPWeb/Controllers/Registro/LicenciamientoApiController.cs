@@ -59,8 +59,6 @@ namespace HGIERPWeb.Controllers.Registro
 				if (string.IsNullOrWhiteSpace(url_licenciamiento))
 					throw new ApplicationException("Ruta principal de licencia vacía.");
 
-				url_licenciamiento = "http://localhost:50721/";
-
 				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
 				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ValidarLicencia(objeto_peticion, datos_licencia, url_licenciamiento);
 
