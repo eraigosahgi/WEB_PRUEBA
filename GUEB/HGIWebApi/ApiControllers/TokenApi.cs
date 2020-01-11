@@ -96,8 +96,8 @@ namespace HGIWebApi.ApiControllers
 							item.Imprimir,
 							item.Ingresar,
 							item.Opcion,
-							item.Servicios,
-							item.Usuario
+							//item.Servicios,
+							//item.Usuario
 						}));
 
 						respuesta.JwtToken = JwtManager.GenerateToken(empresa_identificacion, usuario_codigo, json_permisos, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, respuesta_licenciamiento.EdicionAplicativo);

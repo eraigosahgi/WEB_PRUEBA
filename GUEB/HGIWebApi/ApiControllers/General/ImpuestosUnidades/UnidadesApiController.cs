@@ -124,7 +124,7 @@ namespace HGIWebApi.ApiControllers
 
 				ObjAuth data_token = ValidacionesToken.ValidarPermisos(OpcionPermiso, true, Crud.Actualizar, User);
 
-				ModeloAutenticacion auth = new ModeloAutenticacion(data_token.ServidorBd, data_token.BaseDatos, data_token.UsuarioBd, data_token.ClaveBd, 14, data_token.EdicionAplicativo, data_token.CodigoUsuario, MotorBd.Sql);
+				ModeloAutenticacion auth = new ModeloAutenticacion(data_token.ServidorBd, data_token.BaseDatos, data_token.UsuarioBd, data_token.ClaveBd, 1, data_token.EdicionAplicativo, data_token.CodigoUsuario, MotorBd.Sql);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 

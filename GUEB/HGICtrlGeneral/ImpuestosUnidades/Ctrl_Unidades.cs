@@ -63,11 +63,13 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 			unidades.StrDescripcion = TblUnidad.StrDescripcion;
 			unidades.StrCodigoDIAN = TblUnidad.StrCodigoDIAN;
 
+			string sql = string.Concat("update TblUnidades set StrIdUnidad='", unidades.StrIdUnidad, "',StrDescripcion='", unidades.StrDescripcion, "',StrCodigoDIAN='", unidades.StrCodigoDIAN, "' where StrIdUnidad='", Unidad, "'");
+			context.Database.ExecuteSqlCommand(sql);
 
 
-			var datos = this.Edit(unidades);
+			var datos = context.Database.ExecuteSqlCommand(sql);
 
-			return datos;
+			return unidades;
 		}
 
 		/// <summary>
