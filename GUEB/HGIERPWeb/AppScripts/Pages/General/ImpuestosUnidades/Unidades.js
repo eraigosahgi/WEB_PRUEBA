@@ -1,5 +1,5 @@
 ﻿
-
+DevExpress.localization.locale(navigator.language);
 
 var Unidades = [];
 var Agregar = false;
@@ -14,18 +14,21 @@ AlmacenUnidades = new DevExpress.data.ArrayStore({
 });
 
 
-
-
 app.controller('ConsultaUnidadesController', function ConsultaUnidadesController($scope, $rootScope, $location, SrvUnidades) {
 
 	obtener();
 
 	function obtener() {
+		Unidades_Storage = [];
+		AlmacenUnidades = new DevExpress.data.ArrayStore({
+			key: "StrIdUnidad",
+			data: Unidades_Storage
+		});
 		SrvUnidades.Obtener().then(function (response) {
 			$rootScope.consultarUnidades(response);
 		});
 	}
-
+	$scope.CodigoUnidad;
 	$rootScope.consultarUnidades = function (data) {
 		Unidades = data;
 		$rootScope.cargarUnidades(Unidades);
@@ -69,10 +72,14 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 					});
 				}
 			},
+
+			onFocusedRowChanged: function (e) {
+				CodigoUnidadGlobal = e.row.key;
+			},
 			columns: [
 			{
 				caption: "Gestión",
-				width: "auto",
+				width: "auto",				
 				cellTemplate: function (container, options) {
 
 					Agregar = options.data.Permiso.Agregar;
@@ -95,14 +102,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 
 									var r = confirm("Desea eliminar la unidad '" + options.data.StrIdUnidad + "' ?");
 									if (r == true) {
-										SrvUnidades.Eliminar(options.data.StrIdUnidad).then(function (data) {
-
-											AlmacenUnidades.push([{
-												type: "remove",
-												key: options.data.StrIdUnidad
-											}]);
-
-										});
+										$rootScope.EliminarUnidad(options.data.StrIdUnidad);
 									}
 
 
@@ -129,6 +129,18 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 			}]
 		});
 
+	}
+
+	//Eliminar Unidad
+	$rootScope.EliminarUnidad = function (unidad) {
+		SrvUnidades.Eliminar(unidad).then(function (data) {
+
+			AlmacenUnidades.push([{
+				type: "remove",
+				key: unidad
+			}]);
+
+		});
 	}
 
 	$("#BtnActualizar").dxButton({
@@ -230,7 +242,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				});
 
 				SrvUnidades.Guardar(ObjUnidades).then(function (data) {
-					limpiarUnidad();					
+					limpiarUnidad();
 
 					var NuevaUnidad = [{
 						StrIdUnidad: data.StrIdUnidad,
@@ -326,5 +338,30 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		onClick: function (e) {
 		}
 	});
+
+	document.addEventListener('keyup', function (evt) {
+		//Validamos tecla F2 para actualizar
+		if (evt.key == 'F2' && Editar == "visibility") {
+			//Validamos si la clave primaria del maestro esta llena
+			if (CodigoUnidadGlobal != undefined && CodigoUnidadGlobal != "") {
+				AlmacenUnidades.byKey(CodigoUnidadGlobal)
+					.done(function (data) {
+						$('#BtnAbrirModal').click();
+						$rootScope.editarUnidad(CodigoUnidadGlobal, data.StrDescripcion, data.StrCodigoDIAN);
+					})
+					.fail(function (error) {
+						console.log(error);
+					});
+			}
+		}
+		//Validamos tecla Delete para eliminar
+		if (evt.key == 'Delete' && Eliminar == "visibility") {
+			if (CodigoUnidadGlobal != undefined && CodigoUnidadGlobal != "") {
+				$rootScope.EliminarUnidad(CodigoUnidadGlobal);
+			}
+		}
+	});
+
+
 
 });

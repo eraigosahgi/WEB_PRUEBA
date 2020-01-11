@@ -60,8 +60,8 @@ namespace HGIWebApi.ApiControllers
 					Permiso = new
 					{
 						Agregar = true,
-						Eliminar = true,
-						Editar = true
+						Eliminar = false,
+						Editar = false
 					}
 
 				});
