@@ -67,6 +67,14 @@
     <None Include="App.config" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Cartera\" />
+    <Folder Include="Causaciones\" />
+    <Folder Include="Documentos\" />
+    <Folder Include="Inventario\" />
+    <Folder Include="Pagos\" />
+    <Folder Include="Productos\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
