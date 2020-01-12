@@ -2,6 +2,7 @@
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,76 +13,83 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 	{
 
 		#region Constructores 
-	
+
 		public Ctrl_Unidades(ModeloAutenticacion autenticacion) : base(autenticacion) { }
-		
+
 		#endregion
 
 		/// <summary>
-		/// Obtiene las unidades de medida
+		/// Obtiene todos los datos
 		/// </summary>
-		/// <returns></returns>
+		/// <returns>objetos</returns>
 		public List<TblUnidades> Obtener()
-		{	var datos = (from item in context.TblUnidades
+		{
+			var datos = (from item in context.TblUnidades
 						 select item).ToList();
 
 			return datos;
 		}
 
-		public TblUnidades Obtener(string StrIdUnidad)
+		/// <summary>
+		/// Obtiene datos por código
+		/// </summary>
+		/// <param name="codigo">código</param>
+		/// <returns>objeto</returns>
+		public TblUnidades Obtener(string codigo)
 		{
 			var datos = (from item in context.TblUnidades
-						 where item.StrIdUnidad.Equals(StrIdUnidad)
+						 where item.StrIdUnidad.Equals(codigo)
 						 select item).FirstOrDefault();
 
 			return datos;
 		}
 
 		/// <summary>
-		/// Guardar Unidades
+		/// Crear
 		/// </summary>
-		/// <param name="Unidad">Unidad</param>
-		/// <returns>Unidad</returns>
-		public TblUnidades Guardar(TblUnidades Unidad)
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblUnidades Crear(TblUnidades objeto)
 		{
-			var datos = this.Add(Unidad);
+			var datos = this.Add(objeto);
 
 			return datos;
 		}
 
 		/// <summary>
-		/// Editar Unidades
+		/// Editar
 		/// </summary>
-		/// <param name="Unidad">Unidad</param>
-		/// <returns>Unidad</returns>
-		public TblUnidades Editar(TblUnidades TblUnidad, string Unidad)
+		/// <param name="objeto">datos del objeto</param>
+		/// <param name="codigo">código actual</param>
+		/// <returns>objeto</returns>
+		public TblUnidades Editar(TblUnidades objeto, string codigo)
 		{
+			List<SqlParameter> sql_parametros = new List<SqlParameter>()
+			{
+				new SqlParameter("@StrIdUnidad", objeto.StrIdUnidad),
+				new SqlParameter("@StrDescripcion", objeto.StrDescripcion),
+				new SqlParameter("@StrCodigoDIAN", objeto.StrCodigoDIAN)
+			};
 
-			TblUnidades unidades = Obtener(Unidad);
+			string sql_script = "UPDATE TblUnidades set StrIdUnidad = @StrIdUnidad, StrDescripcion = @StrDescripcion, StrCodigoDIAN = @StrCodigoDIAN WHERE StrIdUnidad = @StrIdUnidad";
+			
+			var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros);
 
-			unidades.StrIdUnidad = TblUnidad.StrIdUnidad;
-			unidades.StrDescripcion = TblUnidad.StrDescripcion;
-			unidades.StrCodigoDIAN = TblUnidad.StrCodigoDIAN;
+			TblUnidades objeto_actual = Obtener(objeto.StrIdUnidad);
 
-			string sql = string.Concat("update TblUnidades set StrIdUnidad='", unidades.StrIdUnidad, "',StrDescripcion='", unidades.StrDescripcion, "',StrCodigoDIAN='", unidades.StrCodigoDIAN, "' where StrIdUnidad='", Unidad, "'");
-			context.Database.ExecuteSqlCommand(sql);
-
-
-			var datos = context.Database.ExecuteSqlCommand(sql);
-
-			return unidades;
+			return objeto_actual;
 		}
 
 		/// <summary>
-		/// Eliminar Unidad
+		/// Eliminar
 		/// </summary>
-		/// <param name="Unidad">Unidad</param>
-		/// <returns>Unidad</returns>
-		public TblUnidades Eliminar(TblUnidades Unidad)
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblUnidades Eliminar(TblUnidades objeto)
 		{
-			this.Delete(Unidad);
+			this.Delete(objeto);
 
-			return Unidad;
+			return objeto;
 		}
 
 
