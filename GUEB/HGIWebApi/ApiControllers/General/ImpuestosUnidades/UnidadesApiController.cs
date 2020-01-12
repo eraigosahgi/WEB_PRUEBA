@@ -95,7 +95,7 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
-				TblUnidades unidades = _unidad.Guardar(TblUnidad);
+				TblUnidades unidades = _unidad.Crear(TblUnidad);
 
 				var resultado = new
 				{
