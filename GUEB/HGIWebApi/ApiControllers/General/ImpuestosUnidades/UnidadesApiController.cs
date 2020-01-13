@@ -60,8 +60,8 @@ namespace HGIWebApi.ApiControllers
 					Permiso = new
 					{
 						Agregar = true,
-						Eliminar = false,
-						Editar = false
+						Eliminar = true,
+						Editar = true
 					}
 
 				});
@@ -101,7 +101,13 @@ namespace HGIWebApi.ApiControllers
 				{
 					unidades.StrIdUnidad,
 					unidades.StrDescripcion,
-					unidades.StrCodigoDIAN
+					unidades.StrCodigoDIAN,
+					Permiso = new
+					{
+						Agregar = true,
+						Eliminar = false,
+						Editar = false
+					}
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

@@ -9,7 +9,10 @@ app.config(function ($routeProvider) {
 	})
 	.when("/Unidades_Consulta.html", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesGestion.html"
-	})	
+	})
+	.when("/",{
+		template: '<p>Pagina Inicial</p>'
+	})
 	.otherwise( {
 		template: '<p>Pagina no Encontrada</p>'
 	});	
@@ -17,12 +20,7 @@ app.config(function ($routeProvider) {
 
 //Controlador principal del route
 app.controller("indexController", function ($scope, $location, $route, $timeout, SrvMenu) {
-
-
-
-	//SrvMenu.AlmacenarMenu().then(function (Datos) {		
-		
-	//});
+	//Cargar Menu
 	SrvMenu.ObtenerMenu().then(function (Datos) {
 		$scope.Menu = Datos;
 	});

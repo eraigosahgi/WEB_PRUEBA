@@ -16,6 +16,10 @@ AlmacenUnidades = new DevExpress.data.ArrayStore({
 
 app.controller('ConsultaUnidadesController', function ConsultaUnidadesController($scope, $rootScope, $location, SrvUnidades) {
 
+	//Se definen titulos para la pagina y su ubicación
+	$('#lbltituloPagina').text("Maestro de Unidades");
+	$('#lblRutaPagina').text("Unidades");
+
 	obtener();
 
 	function obtener() {
@@ -79,13 +83,13 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 			columns: [
 			{
 				caption: "Gestión",
-				width: "auto",				
+				width: "auto",
 				cellTemplate: function (container, options) {
 
 					Agregar = options.data.Permiso.Agregar;
 
-					Editar = (options.data.Permiso.Editar) ? "visibility" : "hidden";
-					Eliminar = (options.data.Permiso.Eliminar) ? "visibility" : "hidden";
+					Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
+					Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
@@ -357,7 +361,10 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		//Validamos tecla Delete para eliminar
 		if (evt.key == 'Delete' && Eliminar == "visibility") {
 			if (CodigoUnidadGlobal != undefined && CodigoUnidadGlobal != "") {
-				$rootScope.EliminarUnidad(CodigoUnidadGlobal);
+				var r = confirm("Desea eliminar la unidad '" + CodigoUnidadGlobal + "' ?");
+				if (r == true) {
+					$rootScope.EliminarUnidad(CodigoUnidadGlobal);
+				}
 			}
 		}
 	});
