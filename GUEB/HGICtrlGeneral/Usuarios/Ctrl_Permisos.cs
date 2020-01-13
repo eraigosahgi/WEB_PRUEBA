@@ -23,10 +23,33 @@ namespace HGICtrlGeneral.Usuarios
 			{
 				var lista_permisos = (from item in context.TblOpcXUsuario
 									  where item.Usuario.Equals(StrIdUsuario)
-									  && item.Activado==true
+									  && item.Activado == true
 									  && item.TblOpciones.Menu.Equals("Ppal")
-									  && item.TblOpciones.Edicion<=this.autenticacion.App_Edicion_Codigo
+									  && item.TblOpciones.Edicion <= this.autenticacion.App_Edicion_Codigo
 									  select item).ToList();
+
+				return lista_permisos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene una opción de permiso por usuario
+		/// </summary>
+		/// <param name="StrIdUsuario"></param>
+		/// <param name="Opcion"></param>
+		/// <returns></returns>
+		public TblOpcXUsuario ObtenerOpcion(string StrIdUsuario, string Opcion)
+		{
+			try
+			{
+				var lista_permisos = (from item in context.TblOpcXUsuario
+									  where item.Usuario.Equals(StrIdUsuario)
+									  && item.Opcion.Equals(Opcion)
+									  select item).FirstOrDefault();
 
 				return lista_permisos;
 			}
