@@ -12,11 +12,11 @@ namespace HGIWebApi.Objects
 	{
 		public string IdentificacionEmpresa { get; set; }
 		public string CodigoUsuario { get; set; }
-		public string PermisosUsuario { get; set; }
 		public string ServidorBd { get; set; }
 		public string BaseDatos { get; set; }
 		public string ClaveBd { get; set; }
 		public string UsuarioBd { get; set; }
+		public int CodigoAplicativo { get; set; }
 		public int EdicionAplicativo { get; set; }
 	}
 

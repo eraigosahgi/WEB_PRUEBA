@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.Usuarios;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.ApiControllers;
 using HGIWebApi.Objects;
@@ -31,51 +32,46 @@ namespace HGIWebApi.Controllers.Autenticacion
 				ObjAuth datos_token = new ObjAuth();
 				datos_token = clase.ObtenerClaims(identity);
 
-				if (valida_permiso)
+				ModeloAutenticacion modelo_autenticacion = new ModeloAutenticacion(datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, 14, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql);
+
+				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
+
+				TblOpcXUsuario opcion_usuario = clase_permisos.ObtenerOpcion(datos_token.CodigoUsuario, codigo_opcion);
+				if (opcion_usuario != null)
 				{
-					List<TblOpcXUsuario> lista_permisos = new List<TblOpcXUsuario>();
-					lista_permisos = JsonConvert.DeserializeObject<List<TblOpcXUsuario>>(datos_token.PermisosUsuario);
+					modelo_autenticacion.App_Opcion_Usuario = opcion_usuario;
 
-					if (lista_permisos.Count > 0)
+					if (valida_permiso)
 					{
-						TblOpcXUsuario opcion_usuario = lista_permisos.Where(item => item.Opcion == codigo_opcion).FirstOrDefault();
 
-						if (opcion_usuario != null)
+						switch (tipo_operacion)
 						{
-							switch (tipo_operacion)
-							{
-								case Crud.Consultar:
-									if (!opcion_usuario.Activado)
-										throw new Exception("El usuario no tiene permisos para esta ejecución.");
-									break;
+							case Crud.Consultar:
+								if (!opcion_usuario.Activado)
+									throw new Exception("El usuario no tiene permisos para esta ejecución.");
+								break;
 
-								case Crud.Insertar:
-									if (!opcion_usuario.Ingresar)
-										throw new Exception("El usuario no tiene permisos para esta ejecución.");
-									break;
+							case Crud.Insertar:
+								if (!opcion_usuario.Ingresar)
+									throw new Exception("El usuario no tiene permisos para esta ejecución.");
+								break;
 
-								case Crud.Actualizar:
-									if (!opcion_usuario.Editar)
-										throw new Exception("El usuario no tiene permisos para esta ejecución.");
-									break;
+							case Crud.Actualizar:
+								if (!opcion_usuario.Editar)
+									throw new Exception("El usuario no tiene permisos para esta ejecución.");
+								break;
 
-								case Crud.Eliminar:
-									if (!opcion_usuario.Eliminar)
-										throw new Exception("El usuario no tiene permisos para esta ejecución.");
-									break;
-							}
+							case Crud.Eliminar:
+								if (!opcion_usuario.Eliminar)
+									throw new Exception("El usuario no tiene permisos para esta ejecución.");
+								break;
 						}
-						else
-							throw new ApplicationException("Permiso de usuario no encontrado.");
-
 					}
 					else
-						throw new ApplicationException("El usuario no tiene permisos para esta ejecución.");
+						throw new ApplicationException("Permiso de usuario no encontrado.");
 				}
 
-				ModeloAutenticacion auth = new ModeloAutenticacion(datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, 14, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql);
-
-				return auth;
+				return modelo_autenticacion;
 			}
 			catch (Exception exception)
 			{

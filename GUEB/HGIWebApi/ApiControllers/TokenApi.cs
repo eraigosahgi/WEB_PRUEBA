@@ -35,89 +35,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave);
 
-				if (string.IsNullOrWhiteSpace(empresa_identificacion))
-					throw new ApplicationException("Identificación de la empresa inválido.");
-
-				if (string.IsNullOrWhiteSpace(usuario_codigo))
-					throw new ApplicationException("Código de usuario inválido.");
-
-				if (string.IsNullOrWhiteSpace(usuario_clave))
-					throw new ApplicationException("Clave de acceso inválida.");
-
-				if (respuesta_licenciamiento == null)
-					throw new ApplicationException("Datos de conexión inválidos.");
-
-				AutenticacionRespuesta respuesta = new AutenticacionRespuesta();
-
-				InformacionServidor info_servidor = new InformacionServidor();
-
-				if (respuesta_licenciamiento.DatosAdicionales.InfoServidor != null)
-				{
-					info_servidor = respuesta_licenciamiento.DatosAdicionales.InfoServidor;
-
-					if (string.IsNullOrWhiteSpace(info_servidor.Servidor))
-						throw new ApplicationException("Servidor Requerido.");
-
-					if (string.IsNullOrWhiteSpace(info_servidor.BaseDatos))
-						throw new ApplicationException("Base de Datos Requerida.");
-
-					if (string.IsNullOrWhiteSpace(info_servidor.UsuarioBd))
-						throw new ApplicationException("Usuario de Base de Datos Requerido.");
-
-					if (string.IsNullOrWhiteSpace(info_servidor.ClaveBaseDatos))
-						throw new ApplicationException("Clave de Base de Datos Requerida.");
-
-					ModeloAutenticacion authentication = new ModeloAutenticacion(info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, 14, respuesta_licenciamiento.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
-
-					Ctrl_Usuarios ctrl_usuario = new Ctrl_Usuarios(authentication);
-					TblUsuarios datos_usuarios = ctrl_usuario.Obtener(usuario_codigo, usuario_clave);
-
-					if (datos_usuarios == null)
-						throw new ApplicationException("Usuario o clave incorrectos.");
-					else
-					{
-						if (datos_usuarios.IntEstadoUsuario == 0)
-							throw new ApplicationException("El usuario se encuentra inactivo.");
-					}
-
-					Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(authentication);
-					List<TblOpcXUsuario> lista_permisos = ctrl_permisos.ObtenerXUsuario(usuario_codigo);
-
-					try
-					{
-						string json_permisos = JsonConvert.SerializeObject(lista_permisos.Select(item => new
-						{
-							item.Activado,
-							item.Anular,
-							item.Editar,
-							item.Eliminar,
-							item.Gestion,
-							item.Imprimir,
-							item.Ingresar,
-							item.Opcion,
-							//item.Servicios,
-							//item.Usuario
-						}));
-
-						respuesta.JwtToken = JwtManager.GenerateToken(empresa_identificacion, usuario_codigo, json_permisos, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, respuesta_licenciamiento.EdicionAplicativo);
-
-						Ctrl_Menu Menu = new Ctrl_Menu();
-						respuesta.Menu = Menu.ActivarMenu(authentication, usuario_codigo);
-
-						respuesta.PasswordExpiration = Cl_Fecha.GetFecha().AddMinutes(1440);
-					}
-					catch (Exception excepcion)
-					{
-						respuesta.JwtToken = string.Empty;
-						respuesta.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
-					}
-				}
-				else
-					throw new ApplicationException("No se encontraron los datos de conexión con el servidor.");
-
-
-				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
 			}
 			catch (Exception excepcion)
 			{
@@ -177,7 +97,7 @@ namespace HGIWebApi.ApiControllers
 				ObjAuth ObjtToken = new ObjAuth();
 				ObjtToken.IdentificacionEmpresa = TokenClaims.FindFirst("IdentificacionEmpresa").Value;
 				ObjtToken.CodigoUsuario = TokenClaims.FindFirst("CodigoUsuario").Value;
-				ObjtToken.PermisosUsuario = TokenClaims.FindFirst("PermisosUsuario").Value;
+				//ObjtToken.PermisosUsuario = TokenClaims.FindFirst("PermisosUsuario").Value;
 				ObjtToken.ServidorBd = TokenClaims.FindFirst("ServidorBd").Value;
 				ObjtToken.BaseDatos = TokenClaims.FindFirst("BaseDatos").Value;
 				ObjtToken.ClaveBd = TokenClaims.FindFirst("ClaveBd").Value;

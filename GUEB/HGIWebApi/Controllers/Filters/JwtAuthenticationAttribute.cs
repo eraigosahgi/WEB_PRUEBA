@@ -55,11 +55,11 @@ namespace WebApi.Jwt.Filters
 
 			var Claim_IdentificacionEmpresa = identity.FindFirst("IdentificacionEmpresa");
 			var Claim_CodigoUsuario = identity.FindFirst("CodigoUsuario");
-			var Claim_PermisosUsuario = identity.FindFirst("PermisosUsuario");
 			var Claim_ServidorBd = identity.FindFirst("ServidorBd");
 			var Claim_BaseDatos = identity.FindFirst("BaseDatos");
 			var Claim_ClaveBd = identity.FindFirst("ClaveBd");
 			var Claim_UsuarioBd = identity.FindFirst("UsuarioBd");
+			var Claim_CodigoAplicativo = identity.FindFirst("CodigoAplicativo");
 			var Claim_EdicionAplicativo = identity.FindFirst("EdicionAplicativo");
 
 			//Se agrega este codigo para validar la fecha de expiración del token ya que no permite menos de 305 minutos, por lo que se le suma en la creación
@@ -78,11 +78,11 @@ namespace WebApi.Jwt.Filters
 
 			ObjToken.IdentificacionEmpresa = Claim_IdentificacionEmpresa?.Value;
 			ObjToken.CodigoUsuario = Claim_CodigoUsuario?.Value;
-			ObjToken.PermisosUsuario = Claim_PermisosUsuario?.Value;
 			ObjToken.ServidorBd = Claim_ServidorBd?.Value;
 			ObjToken.BaseDatos = Claim_BaseDatos?.Value;
 			ObjToken.ClaveBd = Claim_ClaveBd?.Value;
 			ObjToken.UsuarioBd = Claim_UsuarioBd?.Value;
+			ObjToken.CodigoAplicativo = Convert.ToInt32(Claim_CodigoAplicativo.Value);
 			ObjToken.EdicionAplicativo = Convert.ToInt32(Claim_EdicionAplicativo.Value);
 
 			if (string.IsNullOrEmpty(ObjToken.IdentificacionEmpresa) || string.IsNullOrEmpty(ObjToken.CodigoUsuario) || string.IsNullOrEmpty(ObjToken.ServidorBd) || string.IsNullOrEmpty(ObjToken.BaseDatos) || string.IsNullOrEmpty(ObjToken.ClaveBd) || string.IsNullOrEmpty(ObjToken.UsuarioBd))
@@ -102,11 +102,11 @@ namespace WebApi.Jwt.Filters
 					new Claim(ClaimTypes.Name, TokenUsuario.CodigoUsuario) ,
 							new Claim("IdentificacionEmpresa",TokenUsuario.IdentificacionEmpresa),
 							new Claim("CodigoUsuario",TokenUsuario.CodigoUsuario),
-							new Claim("PermisosUsuario",TokenUsuario.PermisosUsuario),
 							new Claim("ServidorBd", TokenUsuario.ServidorBd),
 							new Claim("BaseDatos",TokenUsuario.BaseDatos),
 							new Claim("ClaveBd",TokenUsuario.ClaveBd),
 							new Claim("UsuarioBd",TokenUsuario.UsuarioBd),
+							new Claim("CodigoAplicativo",TokenUsuario.CodigoAplicativo.ToString()),
 							new Claim("EdicionAplicativo",TokenUsuario.EdicionAplicativo.ToString())
 				};
 

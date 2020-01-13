@@ -4,8 +4,9 @@ using System.Security.Claims;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using HGICtrlUtilidades;
-
-
+using HGICtrlGeneral.Usuarios;
+using HGIWebApi.Objects;
+using HGIData.Modelo;
 
 namespace WebApi.Jwt
 {
@@ -17,40 +18,116 @@ namespace WebApi.Jwt
 		///     var key = Convert.ToBase64String(hmac.Key);
 		/// </summary>
 		private const string Secret = "db3OIsj+BXE9NZDy0t8W3TcNekrF+2d/1sFnWG4HnV8TZY30iTOdtVWJG8abWvB1GlOgJuQZdcF2Luqm/hccMw==";
-
-		public static string GenerateToken(string identificacion_empresa, string codigo_usuario, string permisos_usuario, string servidor_bd, string base_datos, string clave_bd, string usuario_bd, int edicion_aplicativo, int expireMinutes = 1440)
+		//1440
+		public static AutenticacionRespuesta GenerateToken(RespuestaLicenciamiento respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string usuario_clave)
 		{
-			var symmetricKey = Convert.FromBase64String(Secret);
-			var tokenHandler = new JwtSecurityTokenHandler();
+			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
-			var now = Cl_Fecha.GetFecha();
-			//Se suman 330 minutos para la creación de la fecha de expiración del token ya que este es el rango minimo de tiempo en minutos
-			// Luego se restan estos minutos en la validacion de la fecha.
-			var Exp = now.AddMinutes(Convert.ToInt32(expireMinutes + 330));
-
-			var tokenDescriptor = new SecurityTokenDescriptor
+			try
 			{
-				Subject = new ClaimsIdentity(new[]
-						{
-							new Claim("IdentificacionEmpresa",identificacion_empresa),
-							new Claim("CodigoUsuario",codigo_usuario),
-							new Claim("PermisosUsuario",permisos_usuario),
-							new Claim("ServidorBd", servidor_bd),
-							new Claim("BaseDatos",base_datos),
-							new Claim("ClaveBd",clave_bd),
-							new Claim("UsuarioBd",usuario_bd),
-							new Claim("EdicionAplicativo",edicion_aplicativo.ToString()),
+				if (string.IsNullOrWhiteSpace(empresa_identificacion))
+					throw new ApplicationException("Identificación de la empresa inválido.");
 
+				if (string.IsNullOrWhiteSpace(usuario_codigo))
+					throw new ApplicationException("Código de usuario inválido.");
+
+				if (string.IsNullOrWhiteSpace(usuario_clave))
+					throw new ApplicationException("Clave de acceso inválida.");
+
+				if (respuesta_licenciamiento == null)
+					throw new ApplicationException("Datos de conexión inválidos.");
+
+				InformacionServidor info_servidor = new InformacionServidor();
+
+				if (respuesta_licenciamiento.DatosAdicionales.InfoServidor != null)
+				{
+					info_servidor = respuesta_licenciamiento.DatosAdicionales.InfoServidor;
+
+					if (string.IsNullOrWhiteSpace(info_servidor.Servidor))
+						throw new ApplicationException("Servidor Requerido.");
+
+					if (string.IsNullOrWhiteSpace(info_servidor.BaseDatos))
+						throw new ApplicationException("Base de Datos Requerida.");
+
+					if (string.IsNullOrWhiteSpace(info_servidor.UsuarioBd))
+						throw new ApplicationException("Usuario de Base de Datos Requerido.");
+
+					if (string.IsNullOrWhiteSpace(info_servidor.ClaveBaseDatos))
+						throw new ApplicationException("Clave de Base de Datos Requerida.");
+
+					ModeloAutenticacion authentication = new ModeloAutenticacion(info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, 14, respuesta_licenciamiento.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
+
+					Ctrl_Usuarios ctrl_usuario = new Ctrl_Usuarios(authentication);
+					TblUsuarios datos_usuarios = ctrl_usuario.Obtener(usuario_codigo, usuario_clave);
+
+					if (datos_usuarios == null)
+						throw new ApplicationException("Usuario o clave incorrectos.");
+					else
+					{
+						if (datos_usuarios.IntEstadoUsuario == 0)
+							throw new ApplicationException("El usuario se encuentra inactivo.");
+					}
+
+					try
+					{
+						var symmetricKey = Convert.FromBase64String(Secret);
+						var tokenHandler = new JwtSecurityTokenHandler();
+
+						var now = Cl_Fecha.GetFecha();
+						//Se suman 330 minutos para la creación de la fecha de expiración del token ya que este es el rango minimo de tiempo en minutos
+						// Luego se restan estos minutos en la validacion de la fecha.
+						var Exp = now.AddMinutes(Convert.ToInt32(1440 + 330));
+
+						var tokenDescriptor = new SecurityTokenDescriptor
+						{
+							Subject = new ClaimsIdentity(new[]
+									{
+							new Claim("IdentificacionEmpresa",empresa_identificacion),
+							new Claim("CodigoUsuario",usuario_codigo),
+							new Claim("ServidorBd", info_servidor.Servidor),
+							new Claim("BaseDatos",info_servidor.BaseDatos),
+							new Claim("ClaveBd",info_servidor.ClaveBaseDatos),
+							new Claim("UsuarioBd",info_servidor.UsuarioBd),
+							new Claim("CodigoAplicativo",respuesta_licenciamiento.CodigoAplicativo.ToString()),
+							new Claim("EdicionAplicativo",respuesta_licenciamiento.EdicionAplicativo.ToString()),
 						}),
 
-				Expires = Exp,
-				SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(symmetricKey), SecurityAlgorithms.HmacSha256Signature)
-			};
+							Expires = Exp,
+							SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(symmetricKey), SecurityAlgorithms.HmacSha256Signature)
+						};
 
-			var stoken = tokenHandler.CreateToken(tokenDescriptor);
-			var token = tokenHandler.WriteToken(stoken);
+						var stoken = tokenHandler.CreateToken(tokenDescriptor);
+						var token = tokenHandler.WriteToken(stoken);
 
-			return token;
+						if (string.IsNullOrWhiteSpace(token))
+							throw new ApplicationException("Error al generar el token de acceso.");
+
+						respuesta_token.JwtToken = token;
+
+						Ctrl_Menu Menu = new Ctrl_Menu();
+						respuesta_token.Menu = Menu.ActivarMenu(authentication, usuario_codigo);
+
+						respuesta_token.PasswordExpiration = Cl_Fecha.GetFecha().AddMinutes(1440);
+					}
+					catch (Exception excepcion)
+					{
+						respuesta_token.JwtToken = string.Empty;
+						respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
+					}
+				}
+				else
+					throw new ApplicationException("No se encontraron los datos de conexión con el servidor.");
+
+
+
+			}
+			catch (Exception excepcion)
+			{
+				respuesta_token.JwtToken = string.Empty;
+				respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
+			}
+
+			return respuesta_token;
 		}
 
 		public static ClaimsPrincipal GetPrincipal(string token)
