@@ -103,7 +103,7 @@ namespace HGIWebApi.ApiControllers
 						respuesta.JwtToken = JwtManager.GenerateToken(empresa_identificacion, usuario_codigo, json_permisos, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, respuesta_licenciamiento.EdicionAplicativo);
 
 						Ctrl_Menu Menu = new Ctrl_Menu();
-						respuesta.Menu = Menu.ActivarMenu(usuario_codigo);
+						respuesta.Menu = Menu.ActivarMenu(authentication, usuario_codigo);
 
 						respuesta.PasswordExpiration = Cl_Fecha.GetFecha().AddMinutes(1440);
 					}

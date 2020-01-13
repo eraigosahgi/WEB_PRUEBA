@@ -73,7 +73,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 
 			string sql_script = "UPDATE TblUnidades set StrIdUnidad = @StrIdUnidad, StrDescripcion = @StrDescripcion, StrCodigoDIAN = @StrCodigoDIAN WHERE StrIdUnidad = @StrIdUnidad";
 			
-			var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros);
+			var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
 			TblUnidades objeto_actual = Obtener(objeto.StrIdUnidad);
 

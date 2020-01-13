@@ -94,7 +94,24 @@ namespace HGIData.Modelo
 				return app_edicion_nombre;
 			}
 		}
-		
+
+		/// <summary>
+		/// Opción del usuario que está en ejecución
+		/// </summary>
+		private TblOpcXUsuario app_opcion_usuario;
+
+		/// <summary>
+		/// Opción del usuario que está en ejecución
+		/// </summary>
+		public TblOpcXUsuario App_Opcion_Usuario
+		{
+			get
+			{
+				return app_opcion_usuario;
+			}
+		}
+
+
 		#endregion
 
 		#region Propiedades de Base de Datos 

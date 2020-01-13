@@ -59,12 +59,15 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 			headerFilter: {
 				visible: true
 			},
-			paging: {
-				pageSize: 15
-			},
-			pager: {
-				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20]
+			//paging: {
+			//	pageSize: 10
+			//},
+			//pager: {
+			//	showPageSizeSelector: true,
+			//	allowedPageSizes: [10, 15, 20]
+			//},
+			scrolling: {
+				mode: 'infinite'
 			},
 			onContentReady: function (e) {
 				if (Agregar) {

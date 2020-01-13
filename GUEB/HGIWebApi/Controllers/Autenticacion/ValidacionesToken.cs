@@ -21,12 +21,13 @@ namespace HGIWebApi.Controllers.Autenticacion
 		/// <param name="valida_permiso">indica si debe validar el permiso del usuario.</param>
 		/// <param name="User"></param>
 		/// <returns></returns>
-		public static ObjAuth ValidarPermisos(string codigo_opcion, bool valida_permiso, Crud tipo_operacion = Crud.Consultar, System.Security.Principal.IPrincipal User = null)
+		public static ModeloAutenticacion ValidarPermisos(string codigo_opcion, bool valida_permiso, Crud tipo_operacion = Crud.Consultar, System.Security.Principal.IPrincipal User = null)
 		{
 			try
 			{
 				TokenApiController clase = new TokenApiController();
 				var identity = User?.Identity as ClaimsIdentity;
+
 				ObjAuth datos_token = new ObjAuth();
 				datos_token = clase.ObtenerClaims(identity);
 
@@ -72,7 +73,9 @@ namespace HGIWebApi.Controllers.Autenticacion
 						throw new ApplicationException("El usuario no tiene permisos para esta ejecución.");
 				}
 
-				return datos_token;
+				ModeloAutenticacion auth = new ModeloAutenticacion(datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, 14, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql);
+
+				return auth;
 			}
 			catch (Exception exception)
 			{

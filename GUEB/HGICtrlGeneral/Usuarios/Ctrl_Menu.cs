@@ -19,12 +19,10 @@ namespace HGICtrlGeneral.Usuarios
 		List<ObjMenuGlobal> ListaGlobal = new List<ObjMenuGlobal>();
 		//Menu Dinamico
 
-		public string ActivarMenu(string Usuario)
+		public string ActivarMenu(ModeloAutenticacion authentication, string Usuario)
 		{
 
-			ModeloAutenticacion auth = new ModeloAutenticacion(@"DESAQA-PC\SQL2014", "QA", "Hgi", "Hgi", 1, -1, "desarrollo", MotorBd.Sql);
-			
-			HGICtrlGeneral.Usuarios.Ctrl_Permisos _opiones = new HGICtrlGeneral.Usuarios.Ctrl_Permisos(auth);
+			HGICtrlGeneral.Usuarios.Ctrl_Permisos _opiones = new HGICtrlGeneral.Usuarios.Ctrl_Permisos(authentication);
 
 			TblOpciones opciones = new TblOpciones();
 

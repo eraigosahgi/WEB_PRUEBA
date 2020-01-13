@@ -17,24 +17,6 @@ namespace HGIWebApi.ApiControllers
 	{
 
 		private string CodigoOpcion = "10147";
-		protected string OpcionPermiso
-		{
-			get
-			{
-				if (CodigoOpcion == null)
-					CodigoOpcion = CodigosPermisos.Unidades;
-
-				return CodigoOpcion;
-			}
-			set
-			{
-				if (CodigoOpcion == null)
-					CodigoOpcion = CodigosPermisos.Unidades;
-				else
-					CodigoOpcion = value;
-			}
-		}
-
 
 		// GET: api/UnidadesApi
 		[JwtAuthentication]
@@ -44,10 +26,8 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				ObjAuth data_token = ValidacionesToken.ValidarPermisos(OpcionPermiso, true, Crud.Consultar, User);
-
-				ModeloAutenticacion auth = new ModeloAutenticacion(data_token.ServidorBd, data_token.BaseDatos, data_token.UsuarioBd, data_token.ClaveBd, 14, data_token.EdicionAplicativo, data_token.CodigoUsuario, MotorBd.Sql);
-
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
 				List<TblUnidades> unidades = _unidad.Obtener();
@@ -63,9 +43,8 @@ namespace HGIWebApi.ApiControllers
 						Eliminar = true,
 						Editar = true
 					}
-
 				});
-
+				
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -89,9 +68,7 @@ namespace HGIWebApi.ApiControllers
 
 			try
 			{
-				ObjAuth data_token = ValidacionesToken.ValidarPermisos(OpcionPermiso, true, Crud.Insertar, User);
-
-				ModeloAutenticacion auth = new ModeloAutenticacion(data_token.ServidorBd, data_token.BaseDatos, data_token.UsuarioBd, data_token.ClaveBd, 14, data_token.EdicionAplicativo, data_token.CodigoUsuario, MotorBd.Sql);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
@@ -128,9 +105,7 @@ namespace HGIWebApi.ApiControllers
 			try
 			{
 
-				ObjAuth data_token = ValidacionesToken.ValidarPermisos(OpcionPermiso, true, Crud.Actualizar, User);
-
-				ModeloAutenticacion auth = new ModeloAutenticacion(data_token.ServidorBd, data_token.BaseDatos, data_token.UsuarioBd, data_token.ClaveBd, 1, data_token.EdicionAplicativo, data_token.CodigoUsuario, MotorBd.Sql);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
@@ -162,9 +137,7 @@ namespace HGIWebApi.ApiControllers
 			try
 			{
 
-				ObjAuth data_token = ValidacionesToken.ValidarPermisos(OpcionPermiso, true, Crud.Eliminar, User);
-
-				ModeloAutenticacion auth = new ModeloAutenticacion(data_token.ServidorBd, data_token.BaseDatos, data_token.UsuarioBd, data_token.ClaveBd, 14, data_token.EdicionAplicativo, data_token.CodigoUsuario, MotorBd.Sql);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 

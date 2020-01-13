@@ -21,6 +21,8 @@ app.config(function ($routeProvider) {
 //Controlador principal del route
 app.controller("indexController", function ($scope, $location, $route, $timeout, SrvMenu) {
 	//Cargar Menu
+	$('#lbltituloPagina').text("Inicio");
+	$('#lblRutaPagina').text("Inicio");
 	SrvMenu.ObtenerMenu().then(function (Datos) {
 		$scope.Menu = Datos;
 	});
