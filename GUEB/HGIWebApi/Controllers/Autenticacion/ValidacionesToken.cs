@@ -32,7 +32,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 				ObjAuth datos_token = new ObjAuth();
 				datos_token = clase.ObtenerClaims(identity);
 
-				ModeloAutenticacion modelo_autenticacion = new ModeloAutenticacion(datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, 14, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql);
+				ModeloAutenticacion modelo_autenticacion = new ModeloAutenticacion(datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, 1, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql);
 
 				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
 

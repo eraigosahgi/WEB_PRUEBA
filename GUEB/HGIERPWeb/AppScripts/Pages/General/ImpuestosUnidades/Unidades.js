@@ -13,7 +13,6 @@ AlmacenUnidades = new DevExpress.data.ArrayStore({
 	data: Unidades_Storage
 });
 
-
 app.controller('ConsultaUnidadesController', function ConsultaUnidadesController($scope, $rootScope, $location, SrvUnidades) {
 
 	//Se definen titulos para la pagina y su ubicación
@@ -44,6 +43,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 			"export": {
 				enabled: true,
 				fileName: "Unidades",
+				id:"BtnExportar",
 				allowExportSelectedData: false
 			},
 			rowAlternationEnabled: true,
@@ -59,16 +59,13 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 			headerFilter: {
 				visible: true
 			},
-			//paging: {
-			//	pageSize: 10
-			//},
-			//pager: {
-			//	showPageSizeSelector: true,
-			//	allowedPageSizes: [10, 15, 20]
-			//},
-			scrolling: {
-				mode: 'infinite'
+			paging: {
+				pageSize: 10
 			},
+			pager: {
+				showPageSizeSelector: true,
+				allowedPageSizes: [10, 15, 20]
+			},			
 			onContentReady: function (e) {
 				if (Agregar) {
 					$("#BtnAgregar").dxButton({
@@ -79,9 +76,14 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 					});
 				}
 			},
-
 			onFocusedRowChanged: function (e) {
-				CodigoUnidadGlobal = e.row.key;
+				try {
+					CodigoUnidadGlobal = e.row.key;
+					console.log(CodigoUnidadGlobal);
+				} catch (e) {
+					$("#gridUnidades").dxDataGrid("instance").refresh();
+				}
+				
 			},
 			columns: [
 			{
@@ -89,7 +91,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					Agregar = options.data.Permiso.Agregar;
+					Agregar = options.data.Permiso.Ingresar;
 
 					Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
 					Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
@@ -98,8 +100,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 						.append(
 							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' data-toggle='modal' data-target='#modal_Unidades'></a>&nbsp;&nbsp; ").dxButton({
 								onClick: function () {
-									$rootScope.editarUnidad(options.data.StrIdUnidad, options.data.StrDescripcion, options.data.StrCodigoDIAN);
-
+									$rootScope.editarUnidad(options.data.StrIdUnidad, options.data.StrDescripcion, options.data.StrCodigoDIAN);									
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -109,7 +110,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 
 									var r = confirm("Desea eliminar la unidad '" + options.data.StrIdUnidad + "' ?");
 									if (r == true) {
-										$rootScope.EliminarUnidad(options.data.StrIdUnidad);
+										$rootScope.EliminarUnidad(options.data.StrIdUnidad);										
 									}
 
 
@@ -135,18 +136,19 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 				dataType: "string"
 			}]
 		});
+		$("#gridUnidades").dxDataGrid("instance").refresh();
 
 	}
 
 	//Eliminar Unidad
 	$rootScope.EliminarUnidad = function (unidad) {
 		SrvUnidades.Eliminar(unidad).then(function (data) {
-
 			AlmacenUnidades.push([{
 				type: "remove",
 				key: unidad
 			}]);
 
+			$("#gridUnidades").dxDataGrid("instance").refresh();
 		});
 	}
 
@@ -296,7 +298,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 						data: UnidadActualizada
 					}]);
 
-
+					$("#gridUnidades").dxDataGrid("instance").refresh();
 					limpiarUnidad();
 					$("#cerrrarModal").click();
 

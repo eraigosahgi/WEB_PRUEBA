@@ -6,7 +6,7 @@
 
 	//Ontener todas las unidades
 	this.Obtener = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Unidades/Obtener').then(function (response) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Unidades/Consultar').then(function (response) {
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -16,7 +16,7 @@
 
 	//Guardar Unidad
 	this.Guardar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Unidades/Guardar/', data: datos, method: 'Post' }).then(function (response) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Unidades/Insertar/', data: datos, method: 'Post' }).then(function (response) {
 			DevExpress.ui.notify("Unidad Creada con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
@@ -26,7 +26,7 @@
 	}
 
 	this.Editar = function (datos,unidad) {		
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Unidades/Editar?Unidad=' + unidad, data: datos, method: 'Put' }).then(function (response) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Unidades/Actualizar?Unidad=' + unidad, data: datos, method: 'Put' }).then(function (response) {
 			DevExpress.ui.notify("Unidad Actualizada con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {

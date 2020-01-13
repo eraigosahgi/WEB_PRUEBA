@@ -1,4 +1,5 @@
-﻿using HGIData.ControllerSql;
+﻿using HGICtrlUtilidades.Funciones;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -22,7 +23,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		/// Obtiene todos los datos
 		/// </summary>
 		/// <returns>objetos</returns>
-		public List<TblUnidades> Obtener()
+		public List<TblUnidades> Consultar()
 		{
 			var datos = (from item in context.TblUnidades
 						 select item).ToList();
@@ -35,7 +36,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		/// </summary>
 		/// <param name="codigo">código</param>
 		/// <returns>objeto</returns>
-		public TblUnidades Obtener(string codigo)
+		public TblUnidades Consultar(string codigo)
 		{
 			var datos = (from item in context.TblUnidades
 						 where item.StrIdUnidad.Equals(codigo)
@@ -49,7 +50,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
 		/// <returns>objeto</returns>
-		public TblUnidades Crear(TblUnidades objeto)
+		public TblUnidades Insertar(TblUnidades objeto)
 		{
 			var datos = this.Add(objeto);
 
@@ -57,25 +58,28 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		}
 
 		/// <summary>
-		/// Editar
+		/// Actualizar
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
 		/// <param name="codigo">código actual</param>
 		/// <returns>objeto</returns>
-		public TblUnidades Editar(TblUnidades objeto, string codigo)
+		public TblUnidades Actualizar(TblUnidades objeto, string codigo)
 		{
+
+			//Se crea lista de parametros	
 			List<SqlParameter> sql_parametros = new List<SqlParameter>()
 			{
+				new SqlParameter("@codigo", codigo),
 				new SqlParameter("@StrIdUnidad", objeto.StrIdUnidad),
-				new SqlParameter("@StrDescripcion", objeto.StrDescripcion),
-				new SqlParameter("@StrCodigoDIAN", objeto.StrCodigoDIAN)
+				new SqlParameter("@StrDescripcion",Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
+				new SqlParameter("@StrCodigoDIAN",Cl_FuncionesBD.ValidarDato(objeto.StrCodigoDIAN)), 
 			};
-
-			string sql_script = "UPDATE TblUnidades set StrIdUnidad = @StrIdUnidad, StrDescripcion = @StrDescripcion, StrCodigoDIAN = @StrCodigoDIAN WHERE StrIdUnidad = @StrIdUnidad";
+			
+			string sql_script = "UPDATE TblUnidades set StrIdUnidad = @StrIdUnidad, StrDescripcion = @StrDescripcion, StrCodigoDIAN = @StrCodigoDIAN WHERE StrIdUnidad = @codigo";
 			
 			var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
-			TblUnidades objeto_actual = Obtener(objeto.StrIdUnidad);
+			TblUnidades objeto_actual = Consultar(objeto.StrIdUnidad);
 
 			return objeto_actual;
 		}

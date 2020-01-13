@@ -16,13 +16,13 @@ namespace HGIWebApi.ApiControllers
 	public class UnidadesApiController : ApiController
 	{
 
-		private string CodigoOpcion = "10147";
+		private string CodigoOpcion = CodigosPermisos.Unidades;
 
 		// GET: api/UnidadesApi
 		[JwtAuthentication]
 		[HttpGet]
-		[Route("api/Unidades/Obtener")]
-		public HttpResponseMessage Obtener()
+		[Route("api/Unidades/Consultar")]
+		public HttpResponseMessage Consultar()
 		{
 			try
 			{
@@ -30,7 +30,7 @@ namespace HGIWebApi.ApiControllers
 				
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
-				List<TblUnidades> unidades = _unidad.Obtener();
+				List<TblUnidades> unidades = _unidad.Consultar();
 
 				var resultado = unidades.Select(d => new
 				{
@@ -39,9 +39,9 @@ namespace HGIWebApi.ApiControllers
 					d.StrCodigoDIAN,
 					Permiso = new
 					{
-						Agregar = true,
-						Eliminar = true,
-						Editar = true
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
 					}
 				});
 				
@@ -62,8 +62,8 @@ namespace HGIWebApi.ApiControllers
 
 		[JwtAuthentication]
 		[HttpPost]
-		[Route("api/Unidades/Guardar")]
-		public HttpResponseMessage Guardar(TblUnidades TblUnidad)
+		[Route("api/Unidades/Insertar")]
+		public HttpResponseMessage Insertar(TblUnidades TblUnidad)
 		{
 
 			try
@@ -72,7 +72,7 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
-				TblUnidades unidades = _unidad.Crear(TblUnidad);
+				TblUnidades unidades = _unidad.Insertar(TblUnidad);
 
 				var resultado = new
 				{
@@ -81,9 +81,9 @@ namespace HGIWebApi.ApiControllers
 					unidades.StrCodigoDIAN,
 					Permiso = new
 					{
-						Agregar = true,
-						Eliminar = false,
-						Editar = false
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
 					}
 				};
 
@@ -99,8 +99,8 @@ namespace HGIWebApi.ApiControllers
 
 		[JwtAuthentication]
 		[HttpPut]
-		[Route("api/Unidades/Editar")]
-		public HttpResponseMessage Editar(TblUnidades TblUnidad, string Unidad)
+		[Route("api/Unidades/Actualizar")]
+		public HttpResponseMessage Actualizar(TblUnidades TblUnidad, string Unidad)
 		{
 			try
 			{
@@ -109,13 +109,19 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
-				TblUnidades unidades = _unidad.Editar(TblUnidad, Unidad);
+				TblUnidades unidades = _unidad.Actualizar(TblUnidad, Unidad);
 
 				var resultado = new
 				{
 					unidades.StrIdUnidad,
 					unidades.StrDescripcion,
-					unidades.StrCodigoDIAN
+					unidades.StrCodigoDIAN,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -141,7 +147,7 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
-				TblUnidades unidades = _unidad.Obtener(StrIdUnidad);
+				TblUnidades unidades = _unidad.Consultar(StrIdUnidad);
 
 				unidades = _unidad.Eliminar(unidades);
 
@@ -149,7 +155,13 @@ namespace HGIWebApi.ApiControllers
 				{
 					unidades.StrIdUnidad,
 					unidades.StrDescripcion,
-					unidades.StrCodigoDIAN
+					unidades.StrCodigoDIAN,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

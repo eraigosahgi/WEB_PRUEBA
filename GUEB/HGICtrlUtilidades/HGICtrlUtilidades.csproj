@@ -65,6 +65,7 @@
     <Compile Include="Funciones\Arbol.cs" />
     <Compile Include="Funciones\Cl_Enumeracion.cs" />
     <Compile Include="Funciones\Cl_Fecha.cs" />
+    <Compile Include="Funciones\Cl_FuncionesBD.cs" />
     <Compile Include="Funciones\Cl_InfoConfiguracionServer.cs" />
     <Compile Include="Funciones\Cl_Seguridad.cs" />
     <Compile Include="Objetos\Generales\Notificacion.cs" />
