@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.Modelo
 {
-	
+
 	/// <summary>
 	/// Objeto para el modelo de autenticación
 	/// </summary>
@@ -83,7 +83,7 @@ namespace HGIData.Modelo
 		/// Nombre de la edición de la aplicación
 		/// </summary>
 		private string app_edicion_nombre;
-		
+
 		/// <summary>
 		/// Nombre de la edición de la aplicación
 		/// </summary>
@@ -105,10 +105,8 @@ namespace HGIData.Modelo
 		/// </summary>
 		public TblOpcXUsuario App_Opcion_Usuario
 		{
-			get
-			{
-				return app_opcion_usuario;
-			}
+			get { return app_opcion_usuario; }
+			set { app_opcion_usuario = value; }
 		}
 
 
@@ -228,14 +226,16 @@ namespace HGIData.Modelo
 				this.app_edicion_nombre = "";
 
 				try
-				{	this.app_nombre = Cl_Version.ObtenerNombreAplicacionBaseDatos(app_codigo);
+				{
+					this.app_nombre = Cl_Version.ObtenerNombreAplicacionBaseDatos(app_codigo);
 				}
 				catch (Exception)
-				{	//No se continúa con la excepción
+				{   //No se continúa con la excepción
 				}
-								
+
 				try
-				{	this.app_edicion_nombre = Cl_Version.ObtenerNombreEdicion(app_edicion_codigo);
+				{
+					this.app_edicion_nombre = Cl_Version.ObtenerNombreEdicion(app_edicion_codigo);
 				}
 				catch (Exception)
 				{   //No se continúa con la excepción
