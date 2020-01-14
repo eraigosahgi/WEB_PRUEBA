@@ -75,15 +75,13 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 						}
 					});
 				}
-			},
+			},			
 			onFocusedRowChanged: function (e) {
 				try {
-					CodigoUnidadGlobal = e.row.key;
-					console.log(CodigoUnidadGlobal);
+					CodigoUnidadGlobal = e.row.key;					
 				} catch (e) {
 					$("#gridUnidades").dxDataGrid("instance").refresh();
-				}
-				
+				}				
 			},
 			columns: [
 			{
@@ -112,8 +110,6 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 									if (r == true) {
 										$rootScope.EliminarUnidad(options.data.StrIdUnidad);										
 									}
-
-
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -139,7 +135,6 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 		$("#gridUnidades").dxDataGrid("instance").refresh();
 
 	}
-
 	//Eliminar Unidad
 	$rootScope.EliminarUnidad = function (unidad) {
 		SrvUnidades.Eliminar(unidad).then(function (data) {
@@ -168,12 +163,9 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 			});
 		}
 	}
-
-
 });
 
-
-
+//Controlador de gestión de la unidad
 app.controller('GestionUnidadesController', function GestionUnidadesController($scope, $rootScope, $location, SrvUnidades) {
 
 
@@ -235,12 +227,13 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		}]
 	});
 
-
+	//Formulario que envia datos al servidor luego de validar campos requeridos
 	$("#frmUnidad").on("submit", function (e) {
 		GuardarUnidad();
 		e.preventDefault();
 	});
 
+	//Botoón guardar
 	$("#Guardar").dxButton({
 		tabIndex: 3,
 		text: "Guardar",
@@ -248,8 +241,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		useSubmitBehavior: true
 	});
 
-
-
+	//Guardar Unidad
 	function GuardarUnidad() {
 		//Nuevo
 		if (Proceso == "Nuevo") {
@@ -316,9 +308,6 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 			});
 		}
 	}
-
-
-
 
 	//Nuevo
 	$rootScope.nuevaUnidad = function () {
