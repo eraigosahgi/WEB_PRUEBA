@@ -184,9 +184,10 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 
 	//Nuevo
 	//Editar	
+	$("#summary").dxValidationSummary({});
 
 	$("#StrIdUnidad").dxTextBox({
-		tabIndex: 0,
+		tabIndex: 0,		
 		accessKey: "StrIdUnidad",
 		onValueChanged: function (data) {
 			Datos_StrIdUnidad = data.value;
@@ -204,7 +205,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	});
 
 	$("#StrDescripcion").dxTextBox({
-		tabIndex: 1,
+		tabIndex: 1,		
 		onValueChanged: function (data) {
 			Datos_StrDescripcion = data.value;
 		}
@@ -235,78 +236,89 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	});
 
 
+	$("#frmUnidad").on("submit", function (e) {
+		GuardarUnidad();
+		e.preventDefault();
+	});
 
 	$("#Guardar").dxButton({
 		tabIndex: 3,
 		text: "Guardar",
-		type: "default",
-		onClick: function (e) {
-			//Nuevo
-			if (Proceso == "Nuevo") {
-
-				var ObjUnidades = ({
-					StrIdUnidad: Datos_StrIdUnidad,
-					StrDescripcion: Datos_StrDescripcion,
-					StrCodigoDIAN: Datos_StrCodigoDIAN
-				});
-
-				SrvUnidades.Guardar(ObjUnidades).then(function (data) {
-					limpiarUnidad();
-
-					var NuevaUnidad = [{
-						StrIdUnidad: data.StrIdUnidad,
-						StrDescripcion: data.StrDescripcion,
-						StrCodigoDIAN: data.StrCodigoDIAN,
-						Permiso: {
-							Agregar: Agregar,
-							Editar: Editar,
-							Eliminar: Eliminar
-						}
-					}];
-
-					$rootScope.cargarUnidades(NuevaUnidad);
-
-					//Cierro la vista modal
-					$("#cerrrarModal").click();
-				});
-			}
-			//Editar
-			if (Proceso == "Editar") {
-
-				var ObjUnidades = ({
-					StrIdUnidad: Datos_StrIdUnidad,
-					StrDescripcion: Datos_StrDescripcion,
-					StrCodigoDIAN: Datos_StrCodigoDIAN
-				});
-
-				SrvUnidades.Editar(ObjUnidades, CodigoUnidadGlobal).then(function (data) {
-
-					var UnidadActualizada = {
-						StrIdUnidad: data.StrIdUnidad,
-						StrDescripcion: data.StrDescripcion,
-						StrCodigoDIAN: data.StrCodigoDIAN,
-						Permiso: {
-							Agregar: Agregar,
-							Editar: Editar,
-							Eliminar: Eliminar
-						}
-					};
-
-					AlmacenUnidades.push([{
-						type: "update",
-						key: CodigoUnidadGlobal,
-						data: UnidadActualizada
-					}]);
-
-					$("#gridUnidades").dxDataGrid("instance").refresh();
-					limpiarUnidad();
-					$("#cerrrarModal").click();
-
-				});
-			}
-
-		}
+		type: "default",		
+		useSubmitBehavior: true
 	});
+
+
+
+	function GuardarUnidad() {
+		//Nuevo
+		if (Proceso == "Nuevo") {
+
+			var ObjUnidades = ({
+				StrIdUnidad: Datos_StrIdUnidad,
+				StrDescripcion: Datos_StrDescripcion,
+				StrCodigoDIAN: Datos_StrCodigoDIAN
+			});
+
+			SrvUnidades.Guardar(ObjUnidades).then(function (data) {
+				limpiarUnidad();
+
+				var NuevaUnidad = [{
+					StrIdUnidad: data.StrIdUnidad,
+					StrDescripcion: data.StrDescripcion,
+					StrCodigoDIAN: data.StrCodigoDIAN,
+					Permiso: {
+						Agregar: Agregar,
+						Editar: Editar,
+						Eliminar: Eliminar
+					}
+				}];
+
+				$rootScope.cargarUnidades(NuevaUnidad);
+
+				//Cierro la vista modal
+				$("#cerrrarModal").click();
+				$("#gridUnidades").dxDataGrid("instance").focus();
+			});
+		}
+		//Editar
+		if (Proceso == "Editar") {
+
+			var ObjUnidades = ({
+				StrIdUnidad: Datos_StrIdUnidad,
+				StrDescripcion: Datos_StrDescripcion,
+				StrCodigoDIAN: Datos_StrCodigoDIAN
+			});
+
+			SrvUnidades.Editar(ObjUnidades, CodigoUnidadGlobal).then(function (data) {
+
+				var UnidadActualizada = {
+					StrIdUnidad: data.StrIdUnidad,
+					StrDescripcion: data.StrDescripcion,
+					StrCodigoDIAN: data.StrCodigoDIAN,
+					Permiso: {
+						Agregar: Agregar,
+						Editar: Editar,
+						Eliminar: Eliminar
+					}
+				};
+
+				AlmacenUnidades.push([{
+					type: "update",
+					key: CodigoUnidadGlobal,
+					data: UnidadActualizada
+				}]);
+
+				$("#gridUnidades").dxDataGrid("instance").refresh();
+				limpiarUnidad();
+				$("#cerrrarModal").click();
+				$("#gridUnidades").dxDataGrid("instance").focus();
+			});
+		}
+	}
+
+
+
 
 	//Nuevo
 	$rootScope.nuevaUnidad = function () {
