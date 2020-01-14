@@ -67,8 +67,6 @@ namespace HGIWebApi.Controllers.Autenticacion
 								break;
 						}
 					}
-					else
-						throw new ApplicationException("Permiso de usuario no encontrado.");
 				}
 
 				return modelo_autenticacion;
