@@ -25,7 +25,7 @@ namespace HGICtrlGeneral.Usuarios
 									  where item.Usuario.Equals(StrIdUsuario)
 									  && item.Activado == true
 									  && item.TblOpciones.Menu.Equals("Ppal")
-									  && item.TblOpciones.Edicion <= this.autenticacion.App_Edicion_Codigo
+									  && item.TblOpciones.Edicion <= -1 // this.autenticacion.App_Edicion_Codigo, se comenta el codigo hasta que se pueda crear la edición correcta.
 									  select item).ToList();
 
 				return lista_permisos;

@@ -74,8 +74,10 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 				new SqlParameter("@StrDescripcion",Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
 				new SqlParameter("@StrCodigoDIAN",Cl_FuncionesBD.ValidarDato(objeto.StrCodigoDIAN)), 
 			};
-			
-			string sql_script = "UPDATE TblUnidades set StrIdUnidad = @StrIdUnidad, StrDescripcion = @StrDescripcion, StrCodigoDIAN = @StrCodigoDIAN WHERE StrIdUnidad = @codigo";
+
+			string cambio_codigo = (codigo != objeto.StrIdUnidad) ? "StrIdUnidad = @StrIdUnidad," : string.Empty;
+
+			string sql_script = string.Format( "UPDATE TblUnidades set {0}   StrDescripcion = @StrDescripcion, StrCodigoDIAN = @StrCodigoDIAN WHERE StrIdUnidad = @codigo",cambio_codigo);
 			
 			var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 

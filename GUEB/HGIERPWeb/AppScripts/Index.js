@@ -10,11 +10,14 @@ app.config(function ($routeProvider) {
 	.when("/Unidades_Consulta.html", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesGestion.html"
 	})
+	.when("/Demo", {
+		templateUrl: "/Views/Pages/General/Demo.html"
+	})	
 	.when("/",{
 		template: '<p>Pagina Inicial</p>'
 	})
 	.otherwise( {
-		template: '<p>Pagina no Encontrada</p>'
+		template: "<h3>Pagina no existe</h3>"
 	});	
 });
 
