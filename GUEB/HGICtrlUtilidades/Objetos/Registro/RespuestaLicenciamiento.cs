@@ -112,6 +112,11 @@ namespace HGICtrlUtilidades
 		public int NumeroEmpresasApp { get; set; }
 
 		/// <summary>
+		/// Número de accesos de la licencia de uso del producto.
+		/// </summary>
+		public int NumeroAccesosApp { get; set; }
+
+		/// <summary>
 		/// Indica la fecha de la próxima validación de la licencia
 		/// </summary>
 		public DateTime FechaProximaValidacion { get; set; }
