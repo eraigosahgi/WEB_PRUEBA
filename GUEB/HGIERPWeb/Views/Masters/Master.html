@@ -48,36 +48,25 @@
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
-
-
-	<!-- /theme JS files -->
-	<!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>-->
-	<!--<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />
-	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.light.css" />
-	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.2/jszip.min.js"></script>
-	<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>-->
-
-
-
-	<script src="../../assets/js/jquery.min.js"></script>
+	
 	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />
 	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.carmine.css" />
+	<script src="../../assets/js/jquery.min.js"></script>
+	
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.2/jszip.min.js"></script>
 	<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>
 	<script src="https://cdn3.devexpress.com/jslib/19.1.6/js/localization/dx.messages.es.js"></script>
 
-
 	<script src="../../AppScripts/Services/General/SrvComboTabla.js"></script>
 	<script src="../../AppScripts/Services/General/SrvMenu.js"></script>
 	<script src="../../AppScripts/Services/Interceptor.js"></script>
 	<script src="../../AppScripts/Index.js"></script>
+	<script src="../../AppScripts/Pages/Demo/Demo.js"></script>
 	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvUnidades.js"></script>
 	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/Unidades.js"></script>
-
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
 </head>
 <body data-ng-app="app" data-ng-controller="indexController">
 
@@ -316,7 +305,7 @@
 		</div>
 
 
-		<div class="page-header">
+		<div class="page-header" >
 			<div class="page-header-content header-elements-md-inline">
 				<div style="height:40px; margin-top:20px;">
 					<label id="lbltituloPagina" style="font-size:20px;"></label>
@@ -336,7 +325,7 @@
 			<div ng-view></div>
 		</div>
 
-
+		<div id="panelfondo" style="opacity: 0.4; "></div>
 	</div>
 	<!-- /main content -->
 	<!-- /page content -->

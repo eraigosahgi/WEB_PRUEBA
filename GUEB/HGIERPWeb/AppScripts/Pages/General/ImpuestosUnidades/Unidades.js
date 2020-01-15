@@ -72,6 +72,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 					$("#BtnAgregar").dxButton({
 						icon: "plus",
 						onClick: function (e) {
+							abrirModal('modal_Unidades');
 							$rootScope.nuevaUnidad();
 						}
 					});
@@ -97,8 +98,9 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' data-toggle='modal' data-target='#modal_Unidades'></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								onClick: function () {
+									abrirModal('modal_Unidades');
 									$rootScope.editarUnidad(options.data.StrIdUnidad, options.data.StrDescripcion, options.data.StrCodigoDIAN);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
@@ -163,6 +165,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 			});
 		}
 	}
+
 });
 
 //Controlador de gestión de la unidad
@@ -307,7 +310,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 						key: CodigoUnidadGlobal,
 						data: UnidadActualizada
 					}]);
-				}				
+				}
 				CodigoUnidadGlobal = data.StrIdUnidad;
 				limpiarUnidad();
 				FocoRegistro(data.StrIdUnidad);
@@ -315,10 +318,10 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				$("#gridUnidades").dxDataGrid("instance").focus();
 			});
 		}
-		
+
 		//Cierro la vista modal
 		$("#cerrrarModal").click();
-		
+		$('#modal_Unidades').modal('hide');
 	}
 
 
@@ -378,7 +381,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 			if (CodigoUnidadGlobal != undefined && CodigoUnidadGlobal != "") {
 				AlmacenUnidades.byKey(CodigoUnidadGlobal)
 					.done(function (data) {
-						$('#BtnAbrirModal').click();
+						abrirModal('modal_Unidades');
 						$rootScope.editarUnidad(CodigoUnidadGlobal, data.StrDescripcion, data.StrCodigoDIAN);
 					})
 					.fail(function (error) {

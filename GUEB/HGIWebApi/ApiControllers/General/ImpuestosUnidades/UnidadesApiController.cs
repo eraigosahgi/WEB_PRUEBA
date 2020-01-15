@@ -22,29 +22,47 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Unidades/Consultar")]
-		public HttpResponseMessage Consultar()
+		public HttpResponseMessage Consultar(bool valida_permiso = true)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-				
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
 				List<TblUnidades> unidades = _unidad.Consultar();
 
-				var resultado = unidades.Select(d => new
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
 				{
-					d.StrIdUnidad,
-					d.StrDescripcion,
-					d.StrCodigoDIAN,
-					Permiso = new
+					resultado = unidades.Select(d => new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-					}
-				});
-				
+						d.StrIdUnidad,
+						d.StrDescripcion,
+						d.StrCodigoDIAN,
+						Permiso = new
+						{
+							auth.App_Opcion_Usuario.Ingresar,
+							auth.App_Opcion_Usuario.Editar,
+							auth.App_Opcion_Usuario.Eliminar,
+						}
+					});
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = unidades.Select(d => new
+					{
+						Codigo = d.StrIdUnidad,
+						Descripcion = d.StrDescripcion
+					});
+
+				}
+
+
+
+
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}

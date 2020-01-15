@@ -1,6 +1,6 @@
 ﻿
 
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades"]);
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades", "AppSrvComboTabla"]);
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
 	$routeProvider	
@@ -11,7 +11,7 @@ app.config(function ($routeProvider) {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesGestion.html"
 	})
 	.when("/Demo", {
-		templateUrl: "/Views/Pages/General/Demo.html"
+		templateUrl: "/Views/Pages/Demo/Demo.html"
 	})	
 	.when("/",{
 		template: '<p>Pagina Inicial</p>'
@@ -22,7 +22,7 @@ app.config(function ($routeProvider) {
 });
 
 //Controlador principal del route
-app.controller("indexController", function ($scope, $location, $route, $timeout, SrvMenu) {
+app.controller("indexController", function ($scope, $location, $route, $timeout, SrvMenu, SrvComboTabla) {
 	//Cargar Menu
 	$('#lbltituloPagina').text("Inicio");
 	$('#lblRutaPagina').text("Inicio");
@@ -54,14 +54,32 @@ document.addEventListener('keypress', function (evt) {
 
 	// Si encontramos un elemento
 	if (next) {
-		next.focus();
+		try {
+			next.focus();
+		} catch (e) {	}
+		
 		event.preventDefault();
 	} else {
 		if (!element.classList.contains('dx-button-content')) {
 			next = element.classList.contains('dx-button-content');
-			next.focus();
+			try {
+				next.focus();
+			} catch(e){}
 			event.preventDefault();
 		}
 	}
 
 });
+
+//Abre ventanas modal
+function abrirModal(ventana) {
+	$('#' + ventana + '').removeAttr('style');
+	$('#' + ventana + '').attr("style", "display:block; padding-right: 17px;");
+	$('#' + ventana + '').addClass("modal fade in show");
+	$('#panelfondo').addClass("modal-backdrop fade in");
+}
+//Cierra ventanas modal
+function cerrarModal(ventana) {
+	$('#' + ventana + '').removeAttr('style');
+	$('#panelfondo').removeClass("modal-backdrop fade in");
+}

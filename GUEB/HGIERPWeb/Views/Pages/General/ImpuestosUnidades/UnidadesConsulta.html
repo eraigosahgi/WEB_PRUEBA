@@ -2,7 +2,7 @@
 	<div class="col-md-12">
 		
 		
-		<div class="card" data-ng-app="app" data-ng-controller="ConsultaUnidadesController">
+		<div class="card" ng-app="app" ng-controller="ConsultaUnidadesController">
 
 			<button type="button" class="btn btn-info btn-lg" data-toggle="modal" data-target="#modal_Unidades" id="BtnAbrirModal" style="display:none"></button>
 			
@@ -10,7 +10,7 @@
 				
 				<div style="text-align:right; margin-bottom:20px;">
 					<div id="BtnActualizar"></div>
-					<div id="BtnAgregar" data-toggle="modal" data-target="#modal_Unidades"></div>
+					<div id="BtnAgregar"></div>
 				</div>
 				<div id="gridUnidades"></div>
 			</div>
@@ -20,7 +20,7 @@
 					<div class="modal-content">
 						<div id="EncabezadoModal" class="modal-header">
 							<h5 style="margin-bottom: 10px;" class="card-body align-items-md-left justify-content-md-between flex-md-wrap">Gestión de Unidades</h5>
-							<button type="button" id="cerrrarModal" class="close" data-dismiss="modal">×</button>
+							<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Unidades');">×</button>
 
 						</div>
 
