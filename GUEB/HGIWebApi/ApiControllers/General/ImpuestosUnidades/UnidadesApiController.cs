@@ -77,6 +77,51 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
+		// GET: api/UnidadesApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Unidades/ConsultarPorCodigo")]
+		public HttpResponseMessage ConsultarPorCodigo(string codigo_unidad)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
+
+				TblUnidades unidad = _unidad.Consultar(codigo_unidad);
+
+				var resultado = new
+				{
+					unidad.StrIdUnidad,
+					unidad.StrDescripcion,
+					unidad.StrCodigoDIAN,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/Unidades/Insertar")]
