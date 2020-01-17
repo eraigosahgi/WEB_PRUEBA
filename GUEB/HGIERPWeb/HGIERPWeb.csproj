@@ -160,10 +160,13 @@
     <Content Include="About.aspx" />
     <Content Include="AppScripts\Config.js" />
     <Content Include="AppScripts\Index.js" />
+    <Content Include="AppScripts\Pages\Demo\Demo.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Unidades.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Movimientos\Documentos.js" />
     <Content Include="AppScripts\Pages\Login\Autenticacion.js" />
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvUnidades.js" />
+    <Content Include="AppScripts\Services\General\SrvComboTabla.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
     <Content Include="AppScripts\Services\Interceptor.js" />
     <Content Include="AppScripts\Services\Login\SrvAutenticacion.js" />
@@ -1036,6 +1039,7 @@
     <Content Include="global_assets\scss\_bootstrap\_utilities.scss" />
     <Content Include="global_assets\scss\_bootstrap\_variables.scss" />
     <Content Include="global_assets\scss\_config.scss" />
+    <None Include="Properties\PublishProfiles\Happgi.pubxml" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="global_assets\css\extras\animate.min.css" />
     <Content Include="global_assets\css\icons\fontawesome\fonts\fa-brands-400.svg" />
@@ -2990,6 +2994,7 @@
     <Content Include="global_assets\js\polyfills\fetch.min.js" />
     <Content Include="global_assets\js\polyfills\promise.min.js" />
     <Content Include="global_assets\swf\datatables\flashExport.swf" />
+    <Content Include="index.html" />
     <Content Include="Scripts\ai.0.22.9-build00167.js" />
     <Content Include="Scripts\ai.0.22.9-build00167.min.js" />
     <Content Include="Scripts\bootstrap.js" />
@@ -3027,6 +3032,8 @@
     <Content Include="Views\Masters\Master.html" />
     <Content Include="Site.Master" />
     <Content Include="ViewSwitcher.ascx" />
+    <Content Include="Views\Pages\Administrativo\Documentos\DocumentosGestion.html" />
+    <Content Include="Views\Pages\Demo\Demo.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\UnidadesConsulta.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\UnidadesGestion.html" />
     <Content Include="Views\Pages\Login\Autenticacion.html" />
@@ -3137,7 +3144,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54623/</IISUrl>
+          <IISUrl>http://localhost:52634/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
