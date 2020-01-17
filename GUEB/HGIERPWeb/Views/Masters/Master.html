@@ -1,13 +1,4 @@
-﻿
-
-
-
-
-
-
-
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <head>
 	<title>Happgi</title>
 
@@ -26,6 +17,8 @@
 	<link href="../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
 	<link href="../../assets/css/components.min.css" rel="stylesheet" type="text/css">
 	<link href="../../assets/css/colors.min.css" rel="stylesheet" type="text/css">
+	<link href="../../assets/css/style_happgi.css" rel="stylesheet" />
+	<link href="../../assets/css/dx_happgi.css" rel="stylesheet" />
 
 	<script src="../../../../global_assets/js/main/jquery.min.js"></script>
 	<script src="../../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
@@ -48,16 +41,18 @@
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
-	
+
 	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />
 	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.carmine.css" />
 	<script src="../../assets/js/jquery.min.js"></script>
-	
+
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.2/jszip.min.js"></script>
 	<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>
 	<script src="https://cdn3.devexpress.com/jslib/19.1.6/js/localization/dx.messages.es.js"></script>
+
+	<script src="../../AppScripts/Config.js"></script>
 
 	<script src="../../AppScripts/Services/General/SrvComboTabla.js"></script>
 	<script src="../../AppScripts/Services/General/SrvMenu.js"></script>
@@ -73,9 +68,9 @@
 
 
 	<div class="navbar navbar-expand-md navbar-dark">
-		<div class="navbar-brand wmin-0 mr-5">
+		<div class="wmin-0 mr-0">
 			<a href="Master.html" class="d-inline-block">
-				<img src="../../../../global_assets/images/logo_light.png" alt="">
+				<img src="../../assets/img/LogoAppBlanco.png" class="img-responsive" style="margin-top:3%" />
 			</a>
 		</div>
 		<div class="d-md-none">
@@ -267,7 +262,7 @@
 						<a href="#" class="dropdown-item"><i class="icon-comment-discussion"></i> Notificaciones <span class="badge badge-pill bg-blue ml-auto">58</span></a>
 						<div class="dropdown-divider"></div>
 						<a href="#" class="dropdown-item"><i class="icon-cog5"></i> Configuración</a>
-						<a href="../Pages/Login/Autenticacion.html" class="dropdown-item"><i class="icon-switch2"></i> Cerrar</a>
+						<a href="../Pages/Login/Autenticacion.html" class="dropdown-item" onclick="LimpiarSessionStorage();"><i class="icon-switch2"></i> Cerrar</a>
 					</div>
 				</li>
 			</ul>
@@ -292,20 +287,18 @@
 		</div>
 
 	</div>
-	
+
 
 	<div class="content-wrapper">
 
 		<div id="wait" style="display: none; z-index: 9999;">
-			<div class="modal" style="background-color: lightslategray; opacity: 0.6; display: block;"></div>
+			<div class="modal" style="opacity: 0.4; display: block;"></div>
 			<div>
-				<p>Procesando.....</p>
+				<img class="divImgLoading" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;" src="../../../assets/img/Loading.gif" />
 			</div>
-
 		</div>
 
-
-		<div class="page-header" >
+		<div class="page-header">
 			<div class="page-header-content header-elements-md-inline">
 				<div style="height:40px; margin-top:20px;">
 					<label id="lbltituloPagina" style="font-size:20px;"></label>
@@ -339,13 +332,13 @@
 		</div>
 		<div class="navbar-collapse collapse" id="navbar-footer">
 			<span class="navbar-text">
-				© 2019 - 2020. <a href="#">Limitless Web App Kit</a> by <a href="http://themeforest.net/user/Kopyov" target="_blank">Eugene Kopyov</a>
+				Copyright © 2020 Happgi by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a> Todos los derechos reservados.
 			</span>
-			<ul class="navbar-nav ml-lg-auto">
+			<!--<ul class="navbar-nav ml-lg-auto">
 				<li class="nav-item"><a href="https://kopyov.ticksy.com/" class="navbar-nav-link" target="_blank"><i class="icon-lifebuoy mr-2"></i> Support</a></li>
 				<li class="nav-item"><a href="http://demo.interface.club/limitless/docs/" class="navbar-nav-link" target="_blank"><i class="icon-file-text2 mr-2"></i> Docs</a></li>
 				<li class="nav-item"><a href="https://themeforest.net/item/limitless-responsive-web-application-kit/13080328?ref=kopyov" class="navbar-nav-link font-weight-semibold"><span class="text-pink-400"><i class="icon-cart2 mr-2"></i> Purchase</span></a></li>
-			</ul>
+			</ul>-->
 		</div>
 	</div>
 	<!-- /footer -->

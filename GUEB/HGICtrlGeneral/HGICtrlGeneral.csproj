@@ -55,6 +55,7 @@
     <Compile Include="..\Documentacion\GlobalAssemblyInfo.cs">
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="Correos\Ctrl_Mail.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_TarifasIva.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_Unidades.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

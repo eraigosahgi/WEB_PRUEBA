@@ -15,6 +15,7 @@
 		},
 		responseError: function (rejection) {
 			$('#wait').hide();
+			return $q.reject(rejection);
 		}
 	}
 }

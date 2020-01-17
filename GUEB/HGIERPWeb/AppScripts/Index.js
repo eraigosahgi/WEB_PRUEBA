@@ -70,16 +70,3 @@ document.addEventListener('keypress', function (evt) {
 	}
 
 });
-
-//Abre ventanas modal
-function abrirModal(ventana) {
-	$('#' + ventana + '').removeAttr('style');
-	$('#' + ventana + '').attr("style", "display:block; padding-right: 17px;");
-	$('#' + ventana + '').addClass("modal fade in show");
-	$('#panelfondo').addClass("modal-backdrop fade in");
-}
-//Cierra ventanas modal
-function cerrarModal(ventana) {
-	$('#' + ventana + '').removeAttr('style');
-	$('#panelfondo').removeClass("modal-backdrop fade in");
-}

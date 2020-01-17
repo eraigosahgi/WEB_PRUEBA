@@ -1,0 +1,200 @@
+﻿using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers
+{
+	public class UsuariosApiController : ApiController
+	{
+
+		private string CodigoOpcion = CodigosPermisos.Usuarios;
+
+
+		// GET: api/UsuariosApi
+		[AllowAnonymous]
+		[HttpPut]
+		[Route("api/Usuarios/SolicitarCambioClave")]
+		public HttpResponseMessage SolicitarCambioClave(RespuestaLicenciamiento respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string url_plataforma)
+		{
+			try
+			{
+
+				ModeloAutenticacion authentication = ConstruirModelo(respuesta_licenciamiento, usuario_codigo);
+
+				HGICtrlGeneral.Usuarios.Ctrl_Usuarios ctrl_usuarios = new HGICtrlGeneral.Usuarios.Ctrl_Usuarios(authentication);
+
+				TblUsuarios datos_usuario = ctrl_usuarios.SolicitarCambioClave(empresa_identificacion, usuario_codigo, url_plataforma);
+
+				List<TblUsuarios> lista_usuarios = new List<TblUsuarios>();
+
+				if (datos_usuario != null)
+					lista_usuarios.Add(datos_usuario);
+
+				var respuesta = lista_usuarios.Select(d => new
+				{
+					ColorUsuario = d.ColorUsuario,
+					DatFechaSeguridad = d.DatFechaSeguridad,
+					DatFechaToken = d.DatFechaToken,
+					DatUaAd = d.DatUaAd,
+					DatUaCo = d.DatUaCo,
+					DatUaNo = d.DatUaNo,
+					DatUaPo = d.DatUaPo,
+					ExportarInformes = d.ExportarInformes,
+					Grafico = d.Grafico,
+					IdSeguridad = d.IdSeguridad,
+					IdToken = d.IdToken,
+					ImgUsuario = d.ImgUsuario,
+					IntAnoAd = d.IntAnoAd,
+					IntAnoCo = d.IntAnoCo,
+					IntAnoNo = d.IntAnoNo,
+					IntAnoPo = d.IntAnoPo,
+					IntAnulaDocumentos = d.IntAnulaDocumentos,
+					IntCapturaImpresora = d.IntCapturaImpresora,
+					IntCargarDatos = d.IntCargarDatos,
+					IntClick = d.IntClick,
+					IntCosto = d.IntCosto,
+					IntEliminaDocumentos = d.IntEliminaDocumentos,
+					IntEmpresaAd = d.IntEmpresaAd,
+					IntEmpresaCo = d.IntEmpresaCo,
+					IntEmpresaNo = d.IntEmpresaNo,
+					IntEmpresaPo = d.IntEmpresaPo,
+					IntEstadoAd = d.IntEstadoAd,
+					IntEstadoCo = d.IntEstadoCo,
+					IntEstadoNo = d.IntEstadoNo,
+					IntEstadoPo = d.IntEstadoPo,
+					IntEstadoUsuario = d.IntEstadoUsuario,
+					IntExportacion = d.IntExportacion,
+					IntImpresionDos = d.IntImpresionDos,
+					IntMensajeEnNuevo = d.IntMensajeEnNuevo,
+					IntModoCo = d.IntModoCo,
+					IntPerfil = d.IntPerfil,
+					IntPeriodoAd = d.IntPeriodoAd,
+					IntPeriodoCo = d.IntPeriodoCo,
+					IntPeriodoNo = d.IntPeriodoNo,
+					IntPeriodoPo = d.IntPeriodoPo,
+					IntProcesos = d.IntProcesos,
+					IntTiempo = d.IntTiempo,
+					IntUsuarioExterno = d.IntUsuarioExterno,
+					OtrosUsuarios = d.OtrosUsuarios,
+					StrArea = d.StrArea,
+					StrClave = d.StrClave,
+					StrEstacionAd = d.StrEstacionAd,
+					StrEstacionCo = d.StrEstacionCo,
+					StrEstacionNo = d.StrEstacionNo,
+					StrEstacionPo = d.StrEstacionPo,
+					StrIdUsuario = d.StrIdUsuario,
+					StrImpresora = d.StrImpresora,
+					StrMail = d.StrMail,
+					StrMoneda = d.StrMoneda,
+					StrNombre = d.StrNombre,
+					StrTerceroSmart = d.StrTerceroSmart,
+					StrVendedor = d.StrVendedor,
+				});
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+		[AllowAnonymous]
+		[HttpPut]
+		[Route("api/Usuarios/ValidarIdCambioClave")]
+		public HttpResponseMessage ValidarIdCambioClave(RespuestaLicenciamiento respuesta_licenciamiento, Guid id_seguridad)
+		{
+			try
+			{
+				ModeloAutenticacion authentication = ConstruirModelo(respuesta_licenciamiento);
+
+				HGICtrlGeneral.Usuarios.Ctrl_Usuarios ctrl_usuarios = new HGICtrlGeneral.Usuarios.Ctrl_Usuarios(authentication);
+				bool respuesta = ctrl_usuarios.ValidarIdCambioClave(id_seguridad);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[AllowAnonymous]
+		[HttpPut]
+		[Route("api/Usuarios/RestablecerClave")]
+		public HttpResponseMessage RestablecerClave(RespuestaLicenciamiento respuesta_licenciamiento, Guid id_seguridad, string usuario_clave)
+		{
+			try
+			{
+				ModeloAutenticacion authentication = ConstruirModelo(respuesta_licenciamiento);
+
+				HGICtrlGeneral.Usuarios.Ctrl_Usuarios ctrl_usuarios = new HGICtrlGeneral.Usuarios.Ctrl_Usuarios(authentication);
+				bool respuesta = ctrl_usuarios.RestablecerClave(id_seguridad, usuario_clave);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+
+		private ModeloAutenticacion ConstruirModelo(RespuestaLicenciamiento respuesta_licenciamiento, string usuario_codigo = "")
+		{
+			try
+			{
+				if (respuesta_licenciamiento == null)
+					throw new ApplicationException("Datos de conexión inválidos.");
+
+				InformacionServidor info_servidor = new InformacionServidor();
+
+				if (respuesta_licenciamiento.DatosAdicionales.InfoServidor != null)
+				{
+					info_servidor = respuesta_licenciamiento.DatosAdicionales.InfoServidor;
+
+					if (string.IsNullOrWhiteSpace(info_servidor.Servidor))
+						throw new ApplicationException("Servidor Requerido.");
+
+					if (string.IsNullOrWhiteSpace(info_servidor.BaseDatos))
+						throw new ApplicationException("Base de Datos Requerida.");
+
+					if (string.IsNullOrWhiteSpace(info_servidor.UsuarioBd))
+						throw new ApplicationException("Usuario de Base de Datos Requerido.");
+
+					if (string.IsNullOrWhiteSpace(info_servidor.ClaveBaseDatos))
+						throw new ApplicationException("Clave de Base de Datos Requerida.");
+
+				}
+
+				ModeloAutenticacion authentication = new ModeloAutenticacion(info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, 1, respuesta_licenciamiento.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
+
+				return authentication;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+	}
+}

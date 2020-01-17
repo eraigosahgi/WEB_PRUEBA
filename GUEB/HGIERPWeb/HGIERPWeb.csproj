@@ -158,13 +158,16 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="About.aspx" />
+    <Content Include="AppScripts\Config.js" />
     <Content Include="AppScripts\Index.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Unidades.js" />
     <Content Include="AppScripts\Pages\Login\Autenticacion.js" />
+    <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvUnidades.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
     <Content Include="AppScripts\Services\Interceptor.js" />
     <Content Include="AppScripts\Services\Login\SrvAutenticacion.js" />
+    <Content Include="AppScripts\Services\Login\SrvRestablecerClave.js" />
     <Content Include="AppScripts\Services\Registro\SrvLicenciamiento.js" />
     <Content Include="assets\css\bootstrap.css" />
     <Content Include="assets\css\bootstrap.min.css" />
@@ -177,8 +180,10 @@
     <Content Include="assets\css\dx_happgi.css" />
     <Content Include="assets\css\layout.css" />
     <Content Include="assets\css\layout.min.css" />
+    <Content Include="assets\css\style_happgi.css" />
     <Content Include="assets\img\Loading.gif" />
     <Content Include="assets\img\LogoAplicacion.png" />
+    <Content Include="assets\img\LogoAppBlanco.png" />
     <Content Include="assets\js\app.js" />
     <Content Include="assets\js\custom.js" />
     <Content Include="assets\js\jquery.min.js" />
@@ -3025,6 +3030,7 @@
     <Content Include="Views\Pages\General\ImpuestosUnidades\UnidadesConsulta.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\UnidadesGestion.html" />
     <Content Include="Views\Pages\Login\Autenticacion.html" />
+    <Content Include="Views\Pages\Login\RestablecerClave.html" />
     <Content Include="Web.config" />
     <Content Include="Bundle.config" />
     <Content Include="packages.config">

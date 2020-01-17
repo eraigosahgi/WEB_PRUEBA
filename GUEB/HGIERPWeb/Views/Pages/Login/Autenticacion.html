@@ -2,13 +2,15 @@
 <html>
 <head>
 	<title>Happgi</title>
+
+
 	<!--Plantilla-->
 
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-	<!-- Global stylesheets -->
+
 	<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
 	<link href="../../../../global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
 	<link href="../../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
@@ -16,26 +18,21 @@
 	<link href="../../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
 	<link href="../../../assets/css/components.min.css" rel="stylesheet" type="text/css">
 	<link href="../../../assets/css/colors.min.css" rel="stylesheet" type="text/css">
-
+	<link href="../../../assets/css/style_happgi.css" rel="stylesheet" />
 	<link href="../../../assets/css/dx_happgi.css" rel="stylesheet" />
 
-
-
-	<!-- /global stylesheets -->
-	<!-- Core JS files -->
 	<script src="../../../../global_assets/js/main/jquery.min.js"></script>
 	<script src="../../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
 	<script src="../../../../global_assets/js/plugins/loaders/blockui.min.js"></script>
 	<script src="../../../../global_assets/js/plugins/ui/slinky.min.js"></script>
-	<!-- /core JS files -->
-	<!-- Theme JS files -->
+
+
 	<script src="../../../../global_assets/js/plugins/visualization/d3/d3.min.js"></script>
 	<script src="../../../../global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
 	<script src="../../../../global_assets/js/plugins/forms/styling/switchery.min.js"></script>
 	<script src="../../../../global_assets/js/plugins/ui/moment/moment.min.js"></script>
 	<script src="../../../../global_assets/js/plugins/pickers/daterangepicker.js"></script>
-
-	<script src="../../../global_assets/js/plugins/notifications/sweet_alert.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/notifications/sweet_alert.min.js"></script>
 
 
 	<script src="../../../../global_assets/js/demo_pages/dashboard.js"></script>
@@ -48,51 +45,40 @@
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
-	<!-- /theme JS files -->
-	<!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>-->
+
 
 	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />
 	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.carmine.css" />
+	<script src="../../../assets/js/jquery.min.js"></script>
+
+
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.2/jszip.min.js"></script>
 	<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>
+	<script src="https://cdn3.devexpress.com/jslib/19.1.6/js/localization/dx.messages.es.js"></script>
 
+
+	<script src="../../../AppScripts/Config.js"></script>
 	<script src="../../../AppScripts/Services/Interceptor.js"></script>
 	<script src="../../../AppScripts/Pages/Login/Autenticacion.js"></script>
 
 	<script src="../../../AppScripts/Services/Registro/SrvLicenciamiento.js"></script>
 	<script src="../../../AppScripts/Services/Login/SrvAutenticacion.js"></script>
+	<script src="../../../AppScripts/Services/Login/SrvRestablecerClave.js"></script>
 
-	<style>
-		.divImg {
-			border-radius: 40px;
-			-moz-border-radius: 40px;
-			-webkit-border-radius: 50px;
-			border-right-width: 15px;
-			border-left-width: 15px;
-		}
 
-		#wait {
-			position: fixed;
-			width: 100%;
-			left: 0;
-			right: 0;
-			top: 0;
-			bottom: 0;
-			background-color: rgba(255,255,255,0.5);
-			z-index: 9999;
-			display: none;
-		}
-	</style>
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
 
 </head>
-<!--ng-app="AppAutenticacion" ng-controller="ControllerAutenticacion"-->
+
 <body style="background:#5b5b5f" ng-app="AppAutenticacion" ng-controller="ControllerAutenticacion">
+
 
 	<div id="wait" style="display: none; z-index: 9999;">
 		<div class="modal" style="opacity: 0.4; display: block;"></div>
 		<div>
-			<img class="divImg" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;" src="../../../assets/img/Loading.gif" />
+			<img class="divImgLoading" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;" src="../../../assets/img/Loading.gif" />
 		</div>
 	</div>
 
@@ -110,65 +96,23 @@
 					<div class="card mb-0">
 						<div class="card-body">
 							<div class="text-center mb-3">
-								<!--<i class="icon-user icon-2x text-warning-400 border-warning-400 border-3 rounded-round p-3 mb-3 mt-1"></i>-->
 								<img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%;" />
-								<h5 class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Ingrese a su cuenta</font></font></h5>
-								<span class="d-block text-muted"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Sus credenciales</font></font></span>
+								<h5 class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Inicio de Sesión</font></font></h5>
+								<span class="d-block text-muted"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Ingrese sus credenciales</font></font></span>
 							</div>
 
-							<!--<div class="form-group form-group-feedback form-group-feedback-left">
-								<input type="text" class="form-control" placeholder="Username">
-								<div class="form-control-feedback">
-									<i class="icon-user text-muted"></i>
-								</div>
-							</div>
-
-							<div class="form-group form-group-feedback form-group-feedback-left">
-								<input type="password" class="form-control" placeholder="Password">
-								<div class="form-control-feedback">
-									<i class="icon-lock2 text-muted"></i>
-								</div>
-							</div>-->
 
 							<div id="form" data-dx-form="formAutenticacion">
 							</div>
 
 							<div class="form-group d-flex align-items-center">
-								<!--<div class="form-check mb-0">
-									<label class="form-check-label">
-										<div class="uniform-checker"><span class="checked"><input type="checkbox" name="remember" class="form-input-styled" checked="" data-fouc=""></span></div><font style="vertical-align: inherit;">
-											<font style="vertical-align: inherit;">
-												Recuerda
-											</font>
-										</font>
-									</label>
-								</div>-->
-
-								<a href="login_password_recover.html" class="ml-auto"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">¿Se te olvidó tu contraseña?</font></font></a>
+								<a href="#" class="ml-auto" data-ng-click="AbirModalCambioClave();"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">¿Se te olvidó tu contraseña?</font></font></a>
 							</div>
 
 							<div class="form-group">
-								<div class="btn btn-block" data-dx-button="buttonAutenticar"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Ingresar</font></font><i class="icon-circle-right2 ml-2"></i></div>
+								<div class="btn btn-block" data-dx-button="buttonAutenticar"></div>
 							</div>
 
-							<!--<div class="form-group text-center text-muted content-divider">
-								<span class="px-2"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">o inicia sesión con</font></font></span>
-							</div>
-
-							<div class="form-group text-center">
-								<button type="button" class="btn btn-outline bg-indigo border-indigo text-indigo btn-icon rounded-round border-2"><i class="icon-facebook"></i></button>
-								<button type="button" class="btn btn-outline bg-pink-300 border-pink-300 text-pink-300 btn-icon rounded-round border-2 ml-2"><i class="icon-dribbble3"></i></button>
-								<button type="button" class="btn btn-outline bg-slate-600 border-slate-600 text-slate-600 btn-icon rounded-round border-2 ml-2"><i class="icon-github"></i></button>
-								<button type="button" class="btn btn-outline bg-info border-info text-info btn-icon rounded-round border-2 ml-2"><i class="icon-twitter"></i></button>
-							</div>
-
-							<div class="form-group text-center text-muted content-divider">
-								<span class="px-2"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">¿No tienes una cuenta?</font></font></span>
-							</div>
-
-							<div class="form-group">
-								<a href="#" class="btn btn-light btn-block"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Regístrate</font></font></a>
-							</div>-->
 
 							<span class="form-text text-center text-muted"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Al continuar, confirma que ha leído nuestros </font></font><a href="#"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Términos y condiciones</font></font></a><font style="vertical-align: inherit;"><font style="vertical-align: inherit;"> y </font><font style="vertical-align: inherit;">nuestra </font></font><a href="#"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Política de cookies</font></font></a></span>
 						</div>
@@ -186,6 +130,45 @@
 	<!-- /page content -->
 
 	<div class="goog-te-spinner-pos"><div class="goog-te-spinner-animation"><svg xmlns="http://www.w3.org/2000/svg" class="goog-te-spinner" width="96px" height="96px" viewBox="0 0 66 66"><circle class="goog-te-spinner-path" fill="none" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="30"></circle></svg></div></div>
+
+
+
+	<!-- MODAL SOLICITAR CAMBIO CLAVE -->
+
+	<form data-ng-submit="onFormSubmitClave($event)">
+		<div id="modal_solicitar_cambio_clave" class="modal fade" style="display: none;">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header bg-warning-600" style="background-color:#e35100 !important">
+						<h6 class="modal-title">Solicitar Cambio de Contraseña</h6>
+						<button type="button" class="close" data-dismiss="modal">×</button>
+					</div>
+
+					<div class="modal-body">
+
+
+
+						<div class="card-body">
+							<div id="form" data-dx-form="formRestablecerClave">
+							</div>
+						</div>
+
+
+					</div>
+
+					<div class="modal-footer">
+						<div data-dx-button="BtnCerrarModal" data-dismiss="modal"></div>
+						<div data-dx-button="BtnSolicitarCambio"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+
+	<!-- /MODAL SOLICITAR CAMBIO CLAVE -->
+
+	<div id="panelfondo" style="opacity: 0.4; "></div>
+
 </body>
 
 </html>

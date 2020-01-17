@@ -36,7 +36,9 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.ServiceModel" />
     <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -49,9 +51,14 @@
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Controladores\Aplicacion\Cl_Version.cs" />
+    <Compile Include="Controladores\Correos\Cl_MailRest.cs" />
+    <Compile Include="Controladores\Correos\Cl_MailSmtp.cs" />
     <Compile Include="Controladores\HGInet\Registro\Cl_ValidacionesLicencia.cs" />
+    <Compile Include="Controladores\Logs\Cl_JsonLog.cs" />
+    <Compile Include="Controladores\Logs\Cl_RegistroLog.cs" />
     <Compile Include="Dms\Cl_Archivo.cs" />
     <Compile Include="Dms\Cl_Directorio.cs" />
+    <Compile Include="Dms\Cl_Dms.cs" />
     <Compile Include="Enumerables\Aplicacion\AmbientesUrl.cs" />
     <Compile Include="Enumerables\Aplicacion\CodigosAplicativo.cs" />
     <Compile Include="Enumerables\Aplicacion\CodigosEdicionAplicativo.cs" />
@@ -59,23 +66,53 @@
     <Compile Include="Enumerables\Generales\Crud.cs" />
     <Compile Include="Enumerables\Generales\MotorBd.cs" />
     <Compile Include="Enumerables\Generales\NotificacionCodigo.cs" />
+    <Compile Include="Enumerables\Logs\MensajeAccion.cs" />
+    <Compile Include="Enumerables\Logs\MensajeCategoria.cs" />
+    <Compile Include="Enumerables\Logs\MensajeTipo.cs" />
     <Compile Include="Enumerables\Peticiones\TipoContenido.cs" />
     <Compile Include="Enumerables\Peticiones\TipoPeticion.cs" />
     <Compile Include="Enumerables\Registro\TipoBloqueo.cs" />
     <Compile Include="Funciones\Arbol.cs" />
+    <Compile Include="Funciones\Cl_Archivos.cs" />
     <Compile Include="Funciones\Cl_Enumeracion.cs" />
     <Compile Include="Funciones\Cl_Fecha.cs" />
     <Compile Include="Funciones\Cl_FuncionesBD.cs" />
     <Compile Include="Funciones\Cl_InfoConfiguracionServer.cs" />
     <Compile Include="Funciones\Cl_Seguridad.cs" />
+    <Compile Include="Objetos\Correos\Adjunto.cs" />
+    <Compile Include="Objetos\Correos\MensajeContenido.cs" />
+    <Compile Include="Objetos\Correos\MensajeEnvio.cs" />
+    <Compile Include="Objetos\Correos\MensajeResumen.cs" />
+    <Compile Include="Objetos\Correos\MensajeResumenGlobal.cs" />
+    <Compile Include="Objetos\Correos\MensajeSeguimiento.cs" />
+    <Compile Include="Objetos\Correos\RespuestaError.cs" />
     <Compile Include="Objetos\Generales\Notificacion.cs" />
+    <Compile Include="Objetos\Correos\ArchivoUrl.cs" />
+    <Compile Include="Objetos\Correos\DestinatarioEmail.cs" />
+    <Compile Include="Objetos\Logs\LogArchivo.cs" />
+    <Compile Include="Objetos\Logs\LogClase.cs" />
+    <Compile Include="Objetos\Logs\LogDetalle.cs" />
+    <Compile Include="Objetos\Logs\LogMensaje.cs" />
     <Compile Include="Objetos\Registro\InformacionServidor.cs" />
     <Compile Include="Objetos\Registro\RespuestaLicenciamiento.cs" />
     <Compile Include="Objetos\Registro\ValidarLicencia.cs" />
     <Compile Include="Objetos\Sistema\InfoFramework.cs" />
     <Compile Include="Objetos\Sistema\InfoOS.cs" />
+    <Compile Include="Objetos\Sms\MensajeContenidoSms.cs" />
+    <Compile Include="Objetos\Sms\MensajeDatos.cs" />
+    <Compile Include="Objetos\Sms\MensajeEnvioSms.cs" />
     <Compile Include="Peticiones\Cl_ClienteRest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Recursos\RecursoArchivosParametros.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RecursoArchivosParametros.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Recursos\RecursoDms.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RecursoDms.resx</DependentUpon>
+    </Compile>
     <Compile Include="Recursos\RecursoMensajes.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -83,6 +120,14 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Recursos\RecursoArchivosParametros.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RecursoArchivosParametros.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Recursos\RecursoDms.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RecursoDms.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Recursos\RecursoMensajes.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>RecursoMensajes.Designer.cs</LastGenOutput>

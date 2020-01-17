@@ -1,8 +1,8 @@
-﻿var app_autenticacion = angular.module("AppAutenticacion", ["dx", "AppSrvLicenciamiento", "AppSrvAutenticacion"]);
+﻿var app_autenticacion = angular.module("AppAutenticacion", ["dx", "AppSrvLicenciamiento", "AppSrvAutenticacion", "AppSrvRestablecerClave"]);
 
 
 var empresa_identificacion = "", usuario_codigo = "", usuario_clave = "";
-app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http, $location, SrvLicenciamiento, SrvAutenticacion) {
+app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvRestablecerClave) {
 
 
 	//Configuración del formulario de autenticación
@@ -77,10 +77,9 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 		]
 	};
 
-
 	$scope.buttonAutenticar = {
-		text: "INGRESAR",
-		stylingMode: "outlined",
+		text: "Ingresar",
+		icon: "arrowright",
 		type: "danger",
 		useSubmitBehavior: true,
 		validationGroup: "DatosAutenticacion"
@@ -94,32 +93,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 		usuario_codigo = $('input:text[name=UsuarioCodigo]').val();
 		usuario_clave = $('input:password[name=UsuarioClave]').val();
 
-		//ValidarLicencia
-		//Validar respuesta licencia (Notificacion)
-		//Almacenar ruta api.
-		//Validar
-		//Consumir Api para generar token
-		//almacenar token
-
-
-		var tzoffset = (new Date()).getTimezoneOffset() * 60000;
-		var fecha_actual = (new Date(Date.now() - tzoffset)).toISOString().slice(0, -1);
-
-		var objeto_peticion = {
-			//CodigoAplicativo: "14",
-			IdentificacionEmpresa: empresa_identificacion,
-			EdicionAplicativo: 0
-		};
-
-		var datos_licencia = {
-			//Version: "202014",
-			CodigoCompania: "1",
-			//CodigoAplicativo: "14",
-			FechaConsulta: fecha_actual,
-			IdentificacionEmpresa: empresa_identificacion,
-		};
-
-		SrvLicenciamiento.ValidacionLicencia(objeto_peticion, datos_licencia).then(function (response) {
+		SrvLicenciamiento.ValidacionLicencia(empresa_identificacion).then(function (response) {
 
 			try {
 
@@ -141,8 +115,6 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 							SrvAutenticacion.Authentication(empresa_identificacion, usuario_codigo, usuario_clave, response).then(function (response) {
 
 								try {
-									console.log(response);
-
 									if (response != null) {
 
 										if (response.Notificacion != null)
@@ -172,11 +144,8 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 									title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
 								});
 							});
-
-
 						}
 					}
-
 				}
 				else
 					throw new Error("No se encontró la licencia de uso del producto.");
@@ -197,6 +166,135 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 		});
 
 
+
+	};
+
+
+
+	$scope.AbirModalCambioClave = function () {
+
+		abrirModal('modal_solicitar_cambio_clave');
+
+		$scope.formRestablecerClave = {
+
+			readOnly: false,
+			showColonAfterLabel: true,
+			showValidationSummary: true,
+			validationGroup: "DatosRestablecerClave",
+			onInitialized: function (e) {
+				formInstance = e.component;
+			},
+			items: [{
+				itemType: "group",
+				items: [
+				//Configuración campo de identificación de la empresa.
+				{
+					dataField: "EmpresaIdentificacionRestablecer",
+					editorType: "dxTextBox",
+					label: {
+						visible: false
+					},
+					editorOptions: {
+						placeholder: 'Identificación Empresa',
+						showClearButton: true,
+					},
+					validationRules: [{
+						type: "required",
+						message: "La identificación de la empresa es requerida."
+					}, {
+						//Valida que el campo solo contenga números
+						type: "pattern",
+						pattern: "^[0-9]+$",
+						message: "La identificación de la empresa no debe contener letras ni caracteres especiales."
+					}]
+				},
+				//Configuración campo de usuario.
+				{
+					dataField: "UsuarioCodigoRestablecer",
+					editorType: "dxTextBox",
+					label: {
+						visible: false
+					},
+					editorOptions: {
+						placeholder: 'Usuario',
+						showClearButton: true,
+					},
+					validationRules: [{
+						type: "required",
+						message: "El usuario es requerido."
+					}]
+				},
+				]
+			}
+
+			]
+		};
+
+		$scope.BtnCerrarModal = {
+			text: "Cerrar",
+		};
+
+		$scope.BtnSolicitarCambio = {
+			text: "Solicitar",
+			icon: "arrowright",
+			type: "danger",
+			useSubmitBehavior: true,
+			validationGroup: "DatosRestablecerClave"
+		};
+	};
+
+	$scope.onFormSubmitClave = function (e) {
+		$('#wait').show();
+
+		var doc_empresa = $('input:text[name=EmpresaIdentificacionRestablecer]').val();
+		var cod_usuario = $('input:text[name=UsuarioCodigoRestablecer]').val();
+
+		SrvLicenciamiento.ValidacionLicencia(doc_empresa).then(function (response) {
+
+			try {
+
+				if (response != null) {
+					if (response.Notificacion != null) {
+						if (response.Notificacion.Codigo != 0) {
+							throw new Error(response.Notificacion.Mensaje);
+						}
+					}
+
+					if (response.DatosAdicionales != null) {
+						if (response.DatosAdicionales.RutaServiciosWeb == null || response.DatosAdicionales.RutaServiciosWeb == "")
+							throw new Error("No se encontró registrada una dirección IP en la licencia.");
+						else {
+
+							sessionStorage.setItem("RutaServicios", response.DatosAdicionales.RutaServiciosWeb);
+
+							var url_redireccion = location.origin + '/Views/Pages/Login/RestablecerClave.Html';
+
+							SrvRestablecerClave.UsuarioSolicitarCambioClave(response, doc_empresa, cod_usuario, url_redireccion).then(function (response) {
+								cerrarModal("modal_solicitar_cambio_clave");
+								swal.fire({
+									title: 'Solicitud Éxitosa', text: 'Se ha enviado un correo electrónico a la siguiente dirección: "' + response[0].StrMail + '" para el restablecimiento de la contraseña de su cuenta.', type: 'success', buttonsStyling: false, confirmButtonClass: 'btn btn-success',
+								});
+							});
+
+
+						}
+					}
+				}
+			} catch (e) {
+				$('#wait').hide();
+				cerrarModal("modal_solicitar_cambio_clave");
+				swal.fire({
+					title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
+			}
+
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			cerrarModal("modal_solicitar_cambio_clave");
+			swal.fire({
+				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+			});
+		});
 
 	};
 

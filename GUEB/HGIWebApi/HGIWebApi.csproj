@@ -139,6 +139,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="AppEmails\plantilla_restablecer_clave.html" />
     <Content Include="Global.asax" />
     <Content Include="index.html" />
     <Content Include="scripts\ai.0.22.9-build00167.js" />
@@ -151,6 +152,7 @@
     </Compile>
     <Compile Include="ApiControllers\General\ImpuestosUnidades\UnidadesApiController.cs" />
     <Compile Include="ApiControllers\General\MenuController.cs" />
+    <Compile Include="ApiControllers\General\Usuarios\UsuariosApiController.cs" />
     <Compile Include="ApiControllers\TokenApi.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Properties\CodigosPermisos.Designer.cs">

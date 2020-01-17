@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
+using System.Net.Mime;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -67,6 +69,41 @@ namespace HGICtrlUtilidades
 			}
 			else
 				return false;
+		}
+
+
+		/// <summary>
+		/// Obtiene un archivo de una URL http
+		/// </summary>
+		/// <param name="url">ruta publica</param>
+		/// <returns></returns>
+		public static ArchivoUrl Obtener(string url)
+		{
+			ArchivoUrl archivo = new ArchivoUrl();
+
+			Stream stream = null;
+			try
+			{
+				WebProxy myProxy = new WebProxy();
+				HttpWebRequest req = (HttpWebRequest)WebRequest.Create(url);
+
+				HttpWebResponse response = (HttpWebResponse)req.GetResponse();
+				stream = response.GetResponseStream();
+
+				stream.Close();
+
+				archivo.archivo = stream;
+				archivo.contenido = new ContentType(response.ContentType);
+
+				archivo.name = response.ResponseUri.Segments.LastOrDefault();
+			}
+			catch (Exception exp)
+			{
+				archivo = null;
+			}
+
+			return archivo;
+
 		}
 
 

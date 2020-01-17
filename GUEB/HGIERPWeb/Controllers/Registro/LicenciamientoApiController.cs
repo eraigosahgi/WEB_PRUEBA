@@ -13,33 +13,25 @@ namespace HGIERPWeb.Controllers.Registro
 	public class LicenciamientoApiController : ApiController
 	{
 		[AllowAnonymous]
-		[HttpPost]
+		[HttpGet]
 		[Route("Api/Licenciamiento/ValidacionLicencia")]
-		public HttpResponseMessage ValidacionLicencia(JObject info_peticion)
+		public HttpResponseMessage ValidacionLicencia(string identificacion_empresa)
 		{
 			try
 			{
-				var jobjeto = (dynamic)info_peticion;
 
 				string cod_app = ConfigurationManager.AppSettings["CodigoAplicativo"].ToString();
 
-				JObject obj_peticion = jobjeto.objeto_peticion;
 				Peticion objeto_peticion = new Peticion();
-				if (obj_peticion != null)
-					objeto_peticion = obj_peticion.ToObject<Peticion>();
-				else
-					throw new ApplicationException("La peticion se encuentra vacía");
-
 				objeto_peticion.CodigoAplicativo = cod_app;
+				objeto_peticion.IdentificacionEmpresa = identificacion_empresa;
+				objeto_peticion.EdicionAplicativo = 0;
 
-				JObject obj_licencia = jobjeto.datos_licencia;
 				ValidarLicencia datos_licencia = new ValidarLicencia();
-				if (obj_licencia != null)
-					datos_licencia = obj_licencia.ToObject<ValidarLicencia>();
-				else
-					throw new ApplicationException("Datos de validación vacíos");
-
 				datos_licencia.CodigoAplicativo = cod_app;
+				datos_licencia.CodigoCompania = "1";
+				datos_licencia.FechaConsulta = Cl_Fecha.GetFecha();
+				datos_licencia.IdentificacionEmpresa = identificacion_empresa;
 
 				string url_plataforma = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
 
