@@ -7,7 +7,7 @@ using System.ServiceModel;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HGICtrlUtilidades.Controladores.Correos
+namespace HGICtrlUtilidades
 {
 	public class Cl_MailRest
 	{       /// <summary>
