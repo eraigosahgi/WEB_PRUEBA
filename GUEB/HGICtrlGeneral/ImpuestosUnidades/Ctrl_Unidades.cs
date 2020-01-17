@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades.Funciones;
+﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -38,6 +39,9 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		/// <returns>objeto</returns>
 		public TblUnidades Consultar(string codigo)
 		{
+			if (string.IsNullOrEmpty(codigo))
+				throw new ApplicationException("No se encontró el código.");
+
 			var datos = (from item in context.TblUnidades
 						 where item.StrIdUnidad.Equals(codigo)
 						 select item).FirstOrDefault();
@@ -52,23 +56,26 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		/// <returns>objeto</returns>
 		public TblUnidades Insertar(TblUnidades objeto)
 		{
+			TblUnidades objeto_retorno = null;
+
 			try
 			{
-				var datos = this.Add(objeto);
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-				return datos;
+				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
 			{
-				if (e.InnerException.InnerException.Message.Contains("Violation of PRIMARY KEY constraint"))
-				{
-					throw new ApplicationException("Registro ya existe");
-				}
-				else
-				{
-					throw e;
-				}
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdUnidad);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
+
+			return objeto_retorno;
 		}
 
 		/// <summary>
@@ -79,17 +86,24 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		/// <returns>objeto</returns>
 		public TblUnidades Actualizar(TblUnidades objeto, string codigo)
 		{
+			TblUnidades objeto_retorno = null;
 
 			try
 			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				if (string.IsNullOrEmpty(codigo))
+					codigo = objeto.StrIdUnidad;
+
 				//Se crea lista de parametros	
 				List<SqlParameter> sql_parametros = new List<SqlParameter>()
-			{
-				new SqlParameter("@codigo", codigo),
-				new SqlParameter("@StrIdUnidad", objeto.StrIdUnidad),
-				new SqlParameter("@StrDescripcion",Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
-				new SqlParameter("@StrCodigoDIAN",Cl_FuncionesBD.ValidarDato(objeto.StrCodigoDIAN)),
-			};
+				{
+					new SqlParameter("@codigo", codigo),
+					new SqlParameter("@StrIdUnidad", objeto.StrIdUnidad),
+					new SqlParameter("@StrDescripcion",Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
+					new SqlParameter("@StrCodigoDIAN",Cl_FuncionesBD.ValidarDato(objeto.StrCodigoDIAN)),
+				};
 
 				string cambio_codigo = (codigo != objeto.StrIdUnidad) ? "StrIdUnidad = @StrIdUnidad," : string.Empty;
 
@@ -97,25 +111,20 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 
 				var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
-				TblUnidades objeto_actual = Consultar(objeto.StrIdUnidad);
+				objeto_retorno = Consultar(objeto.StrIdUnidad);
 
-				return objeto_actual;
 			}
 			catch (Exception e)
 			{
-				if (e.Message.Contains("Violation of PRIMARY KEY constraint"))
-				{
-					throw new ApplicationException("Registro ya existe");
-				}
-				if (e.InnerException.InnerException.Message.Contains("Violation of PRIMARY KEY constraint"))
-				{
-					throw new ApplicationException("Registro ya existe");
-				}
-				else
-				{
-					throw e;
-				}
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdUnidad);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
+
+			return objeto_retorno;
 		}
 
 		/// <summary>
@@ -125,9 +134,26 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		/// <returns>objeto</returns>
 		public TblUnidades Eliminar(TblUnidades objeto)
 		{
-			this.Delete(objeto);
+			TblUnidades objeto_retorno = null;
 
-			return objeto;
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				this.Delete(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdUnidad);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
 		}
 
 
