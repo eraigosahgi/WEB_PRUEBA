@@ -251,9 +251,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				StrCodigoDIAN: Datos_StrCodigoDIAN
 			});
 
-			SrvUnidades.Guardar(ObjUnidades).then(function (data) {
-				limpiarUnidad();
-
+			SrvUnidades.Guardar(ObjUnidades).then(function (data) {				
 				var NuevaUnidad = [{
 					StrIdUnidad: data.StrIdUnidad,
 					StrDescripcion: data.StrDescripcion,
@@ -269,6 +267,11 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				FocoRegistro(data.StrIdUnidad);
 				$("#gridUnidades").dxDataGrid("instance").refresh();
 				$("#gridUnidades").dxDataGrid("instance").focus();
+
+				//Cierro la vista modal
+				cerrarModal('modal_Unidades');
+			}, function (response) {
+				$('#txtStrIdUnidad').focus();
 			});
 		}
 		//Editar
@@ -316,12 +319,13 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				FocoRegistro(data.StrIdUnidad);
 				$("#gridUnidades").dxDataGrid("instance").refresh();
 				$("#gridUnidades").dxDataGrid("instance").focus();
+				//Cierro la vista modal				
+				cerrarModal('modal_Unidades');
+			}, function (response) {
+				$('#txtStrIdUnidad').focus();
 			});
 		}
 
-		//Cierro la vista modal
-		$("#cerrrarModal").click();
-		$('#modal_Unidades').modal('hide');
 	}
 
 

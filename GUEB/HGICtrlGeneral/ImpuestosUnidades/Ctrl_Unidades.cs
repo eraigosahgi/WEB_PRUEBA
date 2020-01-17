@@ -52,9 +52,23 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		/// <returns>objeto</returns>
 		public TblUnidades Insertar(TblUnidades objeto)
 		{
-			var datos = this.Add(objeto);
+			try
+			{
+				var datos = this.Add(objeto);
 
-			return datos;
+				return datos;
+			}
+			catch (Exception e)
+			{
+				if (e.InnerException.InnerException.Message.Contains("Violation of PRIMARY KEY constraint"))
+				{
+					throw new ApplicationException("Registro ya existe");
+				}
+				else
+				{
+					throw e;
+				}
+			}
 		}
 
 		/// <summary>
@@ -66,24 +80,42 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		public TblUnidades Actualizar(TblUnidades objeto, string codigo)
 		{
 
-			//Se crea lista de parametros	
-			List<SqlParameter> sql_parametros = new List<SqlParameter>()
+			try
+			{
+				//Se crea lista de parametros	
+				List<SqlParameter> sql_parametros = new List<SqlParameter>()
 			{
 				new SqlParameter("@codigo", codigo),
 				new SqlParameter("@StrIdUnidad", objeto.StrIdUnidad),
 				new SqlParameter("@StrDescripcion",Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
-				new SqlParameter("@StrCodigoDIAN",Cl_FuncionesBD.ValidarDato(objeto.StrCodigoDIAN)), 
+				new SqlParameter("@StrCodigoDIAN",Cl_FuncionesBD.ValidarDato(objeto.StrCodigoDIAN)),
 			};
 
-			string cambio_codigo = (codigo != objeto.StrIdUnidad) ? "StrIdUnidad = @StrIdUnidad," : string.Empty;
+				string cambio_codigo = (codigo != objeto.StrIdUnidad) ? "StrIdUnidad = @StrIdUnidad," : string.Empty;
 
-			string sql_script = string.Format( "UPDATE TblUnidades set {0}   StrDescripcion = @StrDescripcion, StrCodigoDIAN = @StrCodigoDIAN WHERE StrIdUnidad = @codigo",cambio_codigo);
-			
-			var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+				string sql_script = string.Format("UPDATE TblUnidades set {0}   StrDescripcion = @StrDescripcion, StrCodigoDIAN = @StrCodigoDIAN WHERE StrIdUnidad = @codigo", cambio_codigo);
 
-			TblUnidades objeto_actual = Consultar(objeto.StrIdUnidad);
+				var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
-			return objeto_actual;
+				TblUnidades objeto_actual = Consultar(objeto.StrIdUnidad);
+
+				return objeto_actual;
+			}
+			catch (Exception e)
+			{
+				if (e.Message.Contains("Violation of PRIMARY KEY constraint"))
+				{
+					throw new ApplicationException("Registro ya existe");
+				}
+				if (e.InnerException.InnerException.Message.Contains("Violation of PRIMARY KEY constraint"))
+				{
+					throw new ApplicationException("Registro ya existe");
+				}
+				else
+				{
+					throw e;
+				}
+			}
 		}
 
 		/// <summary>

@@ -16,6 +16,9 @@ app.config(function ($routeProvider) {
 	.when("/",{
 		template: '<p>Pagina Inicial</p>'
 	})
+	.when("/Documentos", {
+		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
+	})	
 	.otherwise( {
 		template: "<h3>Pagina no existe</h3>"
 	});	
@@ -33,6 +36,7 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 });
 
 
+
 //Tecla Enter
 document.addEventListener('keypress', function (evt) {
 	// Si el evento NO es una tecla Enter
@@ -47,7 +51,7 @@ document.addEventListener('keypress', function (evt) {
 				return;
 			}
 		}
-	}
+	}	
 	// AQUI logica para encontrar el siguiente
 	let tabIndex = element.tabIndex + 1;
 	var next = document.querySelector('[tabindex="' + tabIndex + '"]');

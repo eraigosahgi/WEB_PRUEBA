@@ -54,7 +54,7 @@ namespace HGIWebApi.ApiControllers
 					//Resultado de validación sin permisos
 					resultado = unidades.Select(d => new
 					{
-						Codigo = d.StrIdUnidad,
+						Codigo = d.StrIdUnidad.ToUpper(),
 						Descripcion = d.StrDescripcion
 					});
 
@@ -90,8 +90,10 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
+				//Guardamos registro
 				TblUnidades unidades = _unidad.Insertar(TblUnidad);
 
+				//Generamos respuesta de la petición
 				var resultado = new
 				{
 					unidades.StrIdUnidad,
@@ -104,7 +106,7 @@ namespace HGIWebApi.ApiControllers
 						auth.App_Opcion_Usuario.Eliminar,
 					}
 				};
-
+				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
 			catch (Exception e)

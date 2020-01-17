@@ -6,13 +6,12 @@
 	SrvComboTabla.ObtenerFiltro(
 	{
 		Titulo: 'Unidades',
-		Nombre: 'Unidades',
-		Tecla: 115,
+		Nombre: 'Unidades',		
 		urlapi: '/api/Unidades/Consultar?valida_permiso=false',
 		ValidarVacio: true,
 		index: 0,
-		LargoCodigo: 4,
-		LargoTexto: 8
+		LargoCodigo: 3,
+		LargoTexto: 9
 	}
 		).then(function (Datos) {
 			$scope.CboUnidades = Datos;
@@ -30,9 +29,24 @@
 		value: "",
 		tabIndex: 2
 	});
+
+	SrvComboTabla.ObtenerFiltro(
+	{
+		Titulo: 'Unidades 2',
+		Nombre: 'Unidades2',
+		urlapi: '/api/Unidades/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 3,
+		LargoCodigo: 3,
+		LargoTexto: 9
+	}
+		).then(function (Datos) {
+			$scope.CboUnidades2 = Datos;			
+		});
+
 	$("#simple3").dxTextBox({
 		value: "",
-		tabIndex: 3
+		tabIndex: 4
 	});
 
 });
