@@ -78,6 +78,7 @@
     <Compile Include="Funciones\Cl_Fecha.cs" />
     <Compile Include="Funciones\Cl_FuncionesBD.cs" />
     <Compile Include="Funciones\Cl_InfoConfiguracionServer.cs" />
+    <Compile Include="Funciones\Cl_Listas.cs" />
     <Compile Include="Funciones\Cl_Seguridad.cs" />
     <Compile Include="Objetos\Correos\Adjunto.cs" />
     <Compile Include="Objetos\Correos\MensajeContenido.cs" />
@@ -86,6 +87,7 @@
     <Compile Include="Objetos\Correos\MensajeResumenGlobal.cs" />
     <Compile Include="Objetos\Correos\MensajeSeguimiento.cs" />
     <Compile Include="Objetos\Correos\RespuestaError.cs" />
+    <Compile Include="Objetos\Generales\ExcepcionHgi.cs" />
     <Compile Include="Objetos\Generales\Notificacion.cs" />
     <Compile Include="Objetos\Correos\ArchivoUrl.cs" />
     <Compile Include="Objetos\Correos\DestinatarioEmail.cs" />
