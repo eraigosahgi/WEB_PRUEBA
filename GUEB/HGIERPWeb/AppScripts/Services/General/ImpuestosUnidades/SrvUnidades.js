@@ -14,6 +14,16 @@
 		});
 	}
 
+	//Ontener todas las unidades
+	this.ObtenerSinPermiso = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Unidades/Consultar?valida_permiso=false').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Guardar Unidad
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Unidades/Insertar/', data: datos, method: 'Post' }).then(function (response) {

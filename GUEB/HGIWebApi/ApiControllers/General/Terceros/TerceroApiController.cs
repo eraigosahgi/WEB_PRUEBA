@@ -67,7 +67,7 @@ namespace HGIWebApi.ApiControllers
 					//Resultado de validación sin permisos
 					resultado = terceros.Select(d => new
 					{
-						Codigo = d.IntIdentificacion.ToUpper(),
+						Codigo = d.IntIdentificacion,
 						Descripcion = d.StrNombre
 					});
 

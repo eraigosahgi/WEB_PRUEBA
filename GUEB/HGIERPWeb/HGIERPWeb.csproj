@@ -154,6 +154,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="AppScripts\Services\Configuracion\" />
     <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
@@ -3034,6 +3035,7 @@
     <Content Include="ViewSwitcher.ascx" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosGestion.html" />
     <Content Include="Views\Pages\Demo\Demo.html" />
+    <Content Include="Views\Pages\General\F4_Productos.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\UnidadesConsulta.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\UnidadesGestion.html" />
     <Content Include="Views\Pages\Login\Autenticacion.html" />
