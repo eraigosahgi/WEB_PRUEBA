@@ -16,7 +16,7 @@ namespace HGIWebApi.ApiControllers
 	public class TransaccionesApiController : ApiController
 	{
 
-		private string CodigoOpcion = CodigosPermisos.Unidades;
+		private string CodigoOpcion = CodigosPermisos.Transacciones;
 
 		// GET: api/TransaccionesApi
 		[JwtAuthentication]
