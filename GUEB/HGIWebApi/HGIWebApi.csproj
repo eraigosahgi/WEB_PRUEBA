@@ -150,7 +150,7 @@
     <Compile Include="..\Documentacion\GlobalAssemblyInfo.cs">
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="ApiControllers\Administrativo\Productos\ProductosApiControlle.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\ProductosApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\UnidadesApiController.cs" />
     <Compile Include="ApiControllers\General\MenuController.cs" />
     <Compile Include="ApiControllers\General\Terceros\TerceroApiController.cs" />

@@ -13,7 +13,7 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Productos
 {
-	public class ProductosApiControlle : ApiController
+	public class ProductosApiController : ApiController
 	{
 
 		private string CodigoOpcion = CodigosPermisos.Productos;
