@@ -46,6 +46,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 						d.IntRetencion,
 						d.Strauxiliar,
 						d.IntPrecio1,
+						d.IntImpuesto1,
 						Permiso = new
 						{
 							auth.App_Opcion_Usuario.Ingresar,
