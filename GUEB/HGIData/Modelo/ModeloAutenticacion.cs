@@ -109,6 +109,19 @@ namespace HGIData.Modelo
 			set { app_opcion_usuario = value; }
 		}
 
+		/// <summary>
+		/// Parametros adicionales de usuario.
+		/// </summary>
+		private AutenticacionParametros app_parametros;
+
+		/// <summary>
+		/// Parametros adicionales de usuario.
+		/// </summary>
+		public AutenticacionParametros App_Parametros
+		{
+			get { return app_parametros; }
+			set { app_parametros = value; }
+		}
 
 		#endregion
 

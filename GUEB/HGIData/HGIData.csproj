@@ -74,6 +74,7 @@
     <Compile Include="ControllerSql\Repositorio.Obtener.cs" />
     <Compile Include="ControllerSql\Repositorio.Ordenar.cs" />
     <Compile Include="ControllerSql\Repositorio.Validar.cs" />
+    <Compile Include="Modelo\AutenticacionParametros.cs" />
     <Compile Include="Modelo\cdr.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
