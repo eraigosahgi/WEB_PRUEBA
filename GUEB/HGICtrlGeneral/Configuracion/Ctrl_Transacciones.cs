@@ -45,7 +45,8 @@ namespace HGICtrlGeneral.Configuracion
 				throw new ApplicationException("No se encontró el código.");
 
 			var datos = (from item in context.TblTransacciones
-						 where item.IntIdTransaccion.Equals(codigo)
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							&& item.IntIdTransaccion.Equals(codigo)
 						 select item).FirstOrDefault();
 
 			return datos;

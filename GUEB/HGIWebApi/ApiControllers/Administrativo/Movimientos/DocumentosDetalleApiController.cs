@@ -1,0 +1,94 @@
+﻿using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
+{
+	public class DocumentosDetalleApiController : ApiController
+	{
+
+		private string CodigoOpcion = CodigosPermisos.Documentos;
+
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/DocumentosDetalle/Insertar")]
+		public HttpResponseMessage Insertar(TblDetalleDocumentos TblDocumentosDetalle)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle _detalle = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle(auth);
+
+				//Guardamos registro
+				TblDetalleDocumentos detalle = _detalle.Insertar(TblDocumentosDetalle);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion,detalle.IntDocumento);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					documento.IntTransaccion,
+					documento.IntDocumento,
+					documento.StrTercero,
+					documento.DatFecha,
+					documento.IntDocRef,
+					documento.DatVencimiento,
+					documento.StrPlazo,
+					documento.IntPorDescuento,
+					detalles = documento.TblDetalleDocumentos.Select(det => new
+					{
+						det.IntTransaccion,
+						det.IntDocumento,
+						det.StrProducto,
+						det.IntCantidad,
+						det.IntCantidadDoc,
+						det.IntValorUnitario,
+						det.IntValorIva,
+						det.IntValorTotal,
+						det.IntPorDescuento,
+						det.IntValorDescuento
+					}),
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+
+
+
+
+
+	}
+}
