@@ -48,7 +48,7 @@ namespace HGICtrlUtilidades
 						id_aplicativo = 13; break;
 
 					case "Happgi":
-						id_aplicativo = 14; break;
+						id_aplicativo = 23; break;
 
 					default:
 						throw new Exception(string.Format("El aplicativo {0} no se encuentra registrado.", aplicativo));
@@ -102,7 +102,7 @@ namespace HGICtrlUtilidades
 					case 13:
 						aplicativo = "HGInet Factura Electrónica"; break;
 
-					case 14:
+					case 23:
 						aplicativo = "Happgi"; break;
 
 					default:
