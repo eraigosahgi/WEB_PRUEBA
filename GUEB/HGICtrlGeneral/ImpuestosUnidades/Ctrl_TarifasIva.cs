@@ -1,4 +1,6 @@
-﻿using HGIData.ControllerSql;
+﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -7,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HGICtrlGeneral.ImpuestosIva
+namespace HGICtrlGeneral.ImpuestosUnidades
 {
 	public class Ctrl_TarifasIva : BaseObject<TblIvas>
 	{
@@ -22,7 +24,7 @@ namespace HGICtrlGeneral.ImpuestosIva
 		/// Obtiene todos los datos
 		/// </summary>
 		/// <returns>objetos</returns>
-		public List<TblIvas> Obtener()
+		public List<TblIvas> Consultar()
 		{
 			var datos = (from item in context.TblIvas
 						 select item).ToList();
@@ -35,8 +37,11 @@ namespace HGICtrlGeneral.ImpuestosIva
 		/// </summary>
 		/// <param name="codigo">código</param>
 		/// <returns>objeto</returns>
-		public TblIvas Obtener(string codigo)
+		public TblIvas Consultar(string codigo)
 		{
+			if (string.IsNullOrEmpty(codigo))
+				throw new ApplicationException("No se encontró el código.");
+
 			var datos = (from item in context.TblIvas
 						 where item.IntIdIva.Equals(codigo)
 						 select item).FirstOrDefault();
@@ -49,36 +54,77 @@ namespace HGICtrlGeneral.ImpuestosIva
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
 		/// <returns>objeto</returns>
-		public TblIvas Crear(TblIvas objeto)
+		public TblIvas Insertar(TblIvas objeto)
 		{
-			var datos = this.Add(objeto);
+			TblIvas objeto_retorno = null;
 
-			return datos;
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdIva);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
 		}
 
 		/// <summary>
-		/// Editar
+		/// Actualizar
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
 		/// <param name="codigo">código actual</param>
 		/// <returns>objeto</returns>
-		public TblIvas Editar(TblIvas objeto, string codigo)
+		public TblIvas Actualizar(TblIvas objeto, string codigo)
 		{
-			List<SqlParameter> sql_parametros = new List<SqlParameter>()
+			TblIvas objeto_retorno = null;
+
+			try
 			{
-				new SqlParameter("@IntIdIva", objeto.IntIdIva),
-				new SqlParameter("@StrDescripcion", objeto.StrDescripcion),
-				new SqlParameter("@intValor", objeto.intValor),
-				new SqlParameter("@intValor2", objeto.intValor2)
-			};
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-			string sql_script = "UPDATE TblIvas set IntIdIva = @IntIdIva, StrDescripcion = @StrDescripcion, intValor = @intValor, intValor2 = @intValor2 WHERE IntIdIva = @IntIdIva";
+				if (string.IsNullOrEmpty(codigo))
+					codigo = objeto.IntIdIva;
 
-			var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros);
+				//Se crea lista de parametros	
+				List<SqlParameter> sql_parametros = new List<SqlParameter>()
+				{
+					new SqlParameter("@codigo", codigo),
+					new SqlParameter("@IntIdIva", objeto.IntIdIva),
+					new SqlParameter("@StrDescripcion", objeto.StrDescripcion),
+					new SqlParameter("@intValor", objeto.intValor),
+					new SqlParameter("@intValor2", objeto.intValor2)
+				};
 
-			TblIvas objeto_actual = Obtener(objeto.IntIdIva);
+				string cambio_codigo = (codigo != objeto.IntIdIva) ? "IntIdIva = @IntIdIva," : string.Empty;
 
-			return objeto_actual;
+				string sql_script = string.Format("UPDATE TblIvas set {0} StrDescripcion = @StrDescripcion, intValor = @intValor, intValor2 = @intValor2 WHERE IntIdIva = @codigo", cambio_codigo);
+				
+				var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+
+				objeto_retorno = Consultar(objeto.IntIdIva);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdIva);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
 		}
 
 		/// <summary>
@@ -88,9 +134,26 @@ namespace HGICtrlGeneral.ImpuestosIva
 		/// <returns>objeto</returns>
 		public TblIvas Eliminar(TblIvas objeto)
 		{
-			this.Delete(objeto);
+			TblIvas objeto_retorno = null;
 
-			return objeto;
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				this.Delete(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdIva);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
 		}
 
 
