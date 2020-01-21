@@ -1,6 +1,6 @@
 ﻿
 
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades", "AppSrvComboTabla", "AppSrvUsuarios"]);
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades", "AppSrvComboTabla", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos"]);
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
 	$routeProvider

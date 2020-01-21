@@ -69,7 +69,7 @@ namespace HGIWebApi.ApiControllers
 					{
 						Codigo = d.IntIdentificacion,
 						Descripcion = d.StrNombre
-					});
+					}).Where(x=>x.Codigo!=null).Where(d=>d.Codigo !="" );
 
 				}
 

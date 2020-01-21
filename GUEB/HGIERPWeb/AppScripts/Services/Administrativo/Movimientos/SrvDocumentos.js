@@ -1,0 +1,60 @@
+﻿var AppSrvDocumentos = angular.module('AppSrvDocumentos', ['dx'])
+.config(function ($httpProvider) {
+	$httpProvider.interceptors.push(myInterceptorToken);
+})
+.service('SrvDocumentos', function ($http, $location, $q) {
+
+	//Ontener todos los Documentos
+	this.Obtener = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/Consultar').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Ontener todos los Documentos sin permisos
+	this.ObtenerSinPermiso = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/Consultar?valida_permiso=false').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Guardar Documento
+	this.Guardar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+			DevExpress.ui.notify("Documento Creado con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Editar  Documento
+	this.Editar = function (datos, unidad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Actualizar?Unidad=' + unidad, data: datos, method: 'Put' }).then(function (response) {
+			DevExpress.ui.notify("Documento Actualizado con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Eliminar Documento
+	this.Eliminar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Eliminar?StrIdUnidad=' + datos, method: 'DELETE' }).then(function (response) {
+			DevExpress.ui.notify("Documento Eliminado con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+});

@@ -28,7 +28,7 @@ namespace HGICtrlGeneral.Configuracion
 		public List<TblTransacciones> Consultar()
 		{
 			var datos = (from item in context.TblTransacciones
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 where item.IntEmpresa == this.autenticacion.App_Codigo
 						 select item).ToList();
 
 			return datos;

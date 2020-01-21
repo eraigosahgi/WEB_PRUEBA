@@ -61,7 +61,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					resultado = productos.Select(d => new
 					{
 						Codigo = d.StrIdProducto.ToUpper(),
-						Descripcion = d.StrDescripcion
+						Descripcion = d.StrDescripcion,
+						Precio = d.IntPrecio1
 					});
 
 				}
