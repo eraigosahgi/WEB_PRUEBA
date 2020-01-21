@@ -48,6 +48,16 @@ namespace HGICtrlAdministrativo.Movimientos
 			return datos;
 		}
 
+		public int ConsultarDocumentoConsecutivo(string codigo_transaccion)
+		{
+			var datos = (from item in context.TblDocumentos
+				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+				      && item.IntTransaccion.Equals(codigo_transaccion)
+				select item).Take(1).OrderByDescending(x => x.IntDocumento).FirstOrDefault();
+
+			return datos.IntDocumento;
+
+		}
 
 		/// <summary>
 		/// Crear
@@ -64,6 +74,18 @@ namespace HGICtrlAdministrativo.Movimientos
 					throw new ApplicationException("No se encontraron datos.");
 
 				objeto.IntBodega = "0";
+				objeto.IntVinculado = "0";
+				objeto.StrTerceroAux = "0";
+				objeto.StrProductoP = "0";
+				objeto.StrLoteP = "0";
+				objeto.IntTranAux = "0";
+				objeto.StrUsuarioGra = this.autenticacion.App_Usuario;
+				objeto.StrTipoCartera = "0";
+
+				 Consultar(objeto.IntTransaccion);
+
+				int consecutivo = ConsultarDocumentoConsecutivo(objeto.IntTransaccion);
+				objeto.IntDocumento = ConsultarDocumentoConsecutivo(objeto.IntTransaccion) + 1;
 
 				objeto_retorno = this.Add(objeto);
 			}
