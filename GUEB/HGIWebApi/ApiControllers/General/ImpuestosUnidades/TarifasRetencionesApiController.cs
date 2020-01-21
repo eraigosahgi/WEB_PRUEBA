@@ -1,0 +1,276 @@
+﻿using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Objects;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers
+{
+	public class TarifasRetencionesApiController : ApiController
+	{
+
+		private string CodigoOpcion = CodigosPermisos.TabladeRetenciónenlaFte;
+
+		// GET
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/TarifasRetencion/Consultar")]
+		public HttpResponseMessage Consultar(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
+
+				List<TblRetencionFte> datos = _objeto.Consultar();
+
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = datos.Select(d => new
+					{
+						d.IntIdRetencion,
+						d.StrDescripcion,
+						d.IntBase,
+						d.IntPorcentaje,
+						d.IntPorcentajePn,
+						d.IntBaseIca,
+						d.IntPorcentajeIca,
+						Permiso = new
+						{
+							auth.App_Opcion_Usuario.Ingresar,
+							auth.App_Opcion_Usuario.Editar,
+							auth.App_Opcion_Usuario.Eliminar,
+						}
+					});
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = datos.Select(d => new
+					{
+						Codigo = d.IntIdRetencion.ToUpper(),
+						Descripcion = d.StrDescripcion
+					});
+
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+		// GET: api/UnidadesApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/TarifasRetencion/ConsultarPorCodigo")]
+		public HttpResponseMessage ConsultarPorCodigo(string codigo)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
+
+				TblRetencionFte datos = _objeto.Consultar(codigo);
+
+				var resultado = new
+				{
+					datos.IntIdRetencion,
+					datos.StrDescripcion,
+					datos.IntBase,
+					datos.IntPorcentaje,
+					datos.IntPorcentajePn,
+					datos.IntBaseIca,
+					datos.IntPorcentajeIca,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/TarifasRetencion/Insertar")]
+		public HttpResponseMessage Insertar(TblRetencionFte TblUnidad)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
+
+				//Guardamos registro
+				TblRetencionFte datos = _objeto.Insertar(TblUnidad);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					datos.IntIdRetencion,
+					datos.StrDescripcion,
+					datos.IntBase,
+					datos.IntPorcentaje,
+					datos.IntPorcentajePn,
+					datos.IntBaseIca,
+					datos.IntPorcentajeIca,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/TarifasRetencion/Actualizar")]
+		public HttpResponseMessage Actualizar(TblRetencionFte TblUnidad, string Unidad)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
+
+				TblRetencionFte datos = _objeto.Actualizar(TblUnidad, Unidad);
+
+				var resultado = new
+				{
+					datos.IntIdRetencion,
+					datos.StrDescripcion,
+					datos.IntBase,
+					datos.IntPorcentaje,
+					datos.IntPorcentajePn,
+					datos.IntBaseIca,
+					datos.IntPorcentajeIca,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/TarifasRetencion/Eliminar")]
+		public HttpResponseMessage Eliminar(string codigo)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
+
+				TblRetencionFte datos = _objeto.Consultar(codigo);
+
+				datos = _objeto.Eliminar(datos);
+
+				var resultado = new
+				{
+					datos.IntIdRetencion,
+					datos.StrDescripcion,
+					datos.IntBase,
+					datos.IntPorcentaje,
+					datos.IntPorcentajePn,
+					datos.IntBaseIca,
+					datos.IntPorcentajeIca,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+	}
+}
