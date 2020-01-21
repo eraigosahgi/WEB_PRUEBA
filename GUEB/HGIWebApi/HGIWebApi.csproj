@@ -153,6 +153,8 @@
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosDetalleApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosApiController.cs" />
+    <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasIvaApiController.cs" />
+    <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasRetencionesApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\UnidadesApiController.cs" />
     <Compile Include="ApiControllers\General\MenuController.cs" />
     <Compile Include="ApiControllers\General\Terceros\TerceroApiController.cs" />
@@ -250,7 +252,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54023/</IISUrl>
+          <IISUrl>http://localhost:54634/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
