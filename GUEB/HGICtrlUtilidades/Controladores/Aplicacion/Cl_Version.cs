@@ -243,7 +243,7 @@ namespace HGICtrlUtilidades
 					case 13:
 						aplicativo = "HgiAdmin"; break;
 
-					case 14:
+					case 23:
 						aplicativo = "Happgi"; break;
 
 					default:
