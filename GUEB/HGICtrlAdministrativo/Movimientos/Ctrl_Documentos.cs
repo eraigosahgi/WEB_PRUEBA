@@ -73,6 +73,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				objeto.IntEmpresa = 1;
 				objeto.IntBodega = "0";
 				objeto.IntVinculado = "0";
 				objeto.StrTerceroAux = "0";
@@ -89,6 +90,24 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrTransportador = "0";
 				objeto.IntBodegaDes = "0";
 				objeto.IntCaja = "0";
+				objeto.StrCCosto = "0";
+				objeto.StrSubCCosto = "0";
+				objeto.StrSucursal = "0";
+				objeto.StrCampo1 = "0";
+				objeto.StrClase = "0";
+				objeto.StrLocal = "0";
+				objeto.StrMoneda = "0";
+				objeto.IntFormaPago1 = 0;
+				objeto.IntHAceRet1 = 0;
+				objeto.StrFacturaECufe = "0";
+				objeto.IntPasoCupo = 0;
+				objeto.StrFormaDePagoDian = "1";
+				objeto.IntConceptoNotasDian = 0;
+				objeto.StrParametroDoc = "0";
+				objeto.StrTipoEvento = "0";
+				objeto.IntAno = 2020;
+				objeto.IntPeriodo = 1;
+				objeto.IntPeriodoCartera = 1;
 
 				objeto.IntDocumento = ConsultarDocumentoConsecutivo(objeto.IntTransaccion) + 1;
 
