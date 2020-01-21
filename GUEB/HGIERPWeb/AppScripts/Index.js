@@ -99,7 +99,9 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 			$scope.ListadoEmpresas = lista_empresas;
 
 			if (datos_usuario != undefined || datos_usuario != null) {
-				$('#LblNombreUsuario').text(datos_usuario[0].StrNombre);
+				$('#LblUsuarioNombre').text(datos_usuario[0].StrNombre);
+				$('#LblUsuarioCodigo').text(datos_usuario[0].StrIdUsuario);
+				$('#LblUsuarioMail').text(datos_usuario[0].StrMail);
 
 				for (var i = 0; i < lista_empresas.length; i++) {
 					if (datos_usuario[0].IntEmpresaAd == lista_empresas[i].IntIdEmpresa)
