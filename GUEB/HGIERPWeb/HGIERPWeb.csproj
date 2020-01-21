@@ -169,6 +169,7 @@
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvUnidades.js" />
     <Content Include="AppScripts\Services\General\SrvComboTabla.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
+    <Content Include="AppScripts\Services\General\Usuarios\SrvUsuarios.js" />
     <Content Include="AppScripts\Services\Interceptor.js" />
     <Content Include="AppScripts\Services\Login\SrvAutenticacion.js" />
     <Content Include="AppScripts\Services\Login\SrvRestablecerClave.js" />
@@ -3146,7 +3147,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52634/</IISUrl>
+          <IISUrl>http://localhost:52623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

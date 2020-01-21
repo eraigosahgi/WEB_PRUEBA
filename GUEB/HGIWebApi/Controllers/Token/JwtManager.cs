@@ -7,6 +7,11 @@ using HGICtrlUtilidades;
 using HGICtrlGeneral.Usuarios;
 using HGIWebApi.Objects;
 using HGIData.Modelo;
+using HGICtrlGeneral;
+using System.Collections.Generic;
+using System.Linq;
+using HGIWebApi.ApiControllers;
+using HGIWebApi.Controllers.Autenticacion;
 
 namespace WebApi.Jwt
 {
@@ -62,11 +67,38 @@ namespace WebApi.Jwt
 
 					if (datos_usuarios == null)
 						throw new ApplicationException("Usuario o clave incorrectos.");
-					else
+
+					if (datos_usuarios.IntEstadoUsuario == 0)
+						throw new ApplicationException("El usuario se encuentra inactivo.");
+
+
+					List<TblUsuarios> lista_usuario = new List<TblUsuarios>();
+					lista_usuario.Add(datos_usuarios);
+
+					string json_usuario = JsonConvert.SerializeObject(lista_usuario.Select(item => new
 					{
-						if (datos_usuarios.IntEstadoUsuario == 0)
-							throw new ApplicationException("El usuario se encuentra inactivo.");
-					}
+						item.StrIdUsuario,
+						item.StrNombre,
+						item.StrMail,
+						item.IntPerfil,
+						item.IntEmpresaAd
+					}));
+
+					respuesta_token.DatosUsuario = json_usuario;
+
+
+					Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(authentication);
+					List<TblEmpresas> listado_empresas = ctrl_empresas.Obtener();
+
+					string json_empresas = JsonConvert.SerializeObject(listado_empresas.Select(item => new
+					{
+						item.IntIdEmpresa,
+						item.StrEmpresa,
+						item.StrTipoId,
+						item.StrNit
+					}));
+
+					respuesta_token.ListadoEmpresas = json_empresas;
 
 					try
 					{
@@ -84,12 +116,20 @@ namespace WebApi.Jwt
 									{
 							new Claim("IdentificacionEmpresa",empresa_identificacion),
 							new Claim("CodigoUsuario",usuario_codigo),
+							new Claim("ClaveUsuario",usuario_clave),
 							new Claim("ServidorBd", info_servidor.Servidor),
 							new Claim("BaseDatos",info_servidor.BaseDatos),
 							new Claim("ClaveBd",info_servidor.ClaveBaseDatos),
 							new Claim("UsuarioBd",info_servidor.UsuarioBd),
 							new Claim("CodigoAplicativo",respuesta_licenciamiento.CodigoAplicativo.ToString()),
 							new Claim("EdicionAplicativo",respuesta_licenciamiento.EdicionAplicativo.ToString()),
+
+							new Claim("UsuarioCodigoEmpresa",datos_usuarios.IntEmpresaAd.ToString()),
+							new Claim("UsuarioAnyo",datos_usuarios.IntAnoAd.ToString()),
+							new Claim("UsuarioPeriodo",datos_usuarios.IntPeriodoAd.ToString()),
+							new Claim("UsuarioEstado",datos_usuarios.IntEstadoAd.ToString()),
+							new Claim("UsuarioEstacion",datos_usuarios.StrEstacionAd.ToString()),
+							new Claim("UsuarioFechaUa",datos_usuarios.DatUaAd.ToString()),
 						}),
 
 							Expires = Exp,
@@ -129,6 +169,66 @@ namespace WebApi.Jwt
 
 			return respuesta_token;
 		}
+
+		/// <summary>
+		/// Realiza la actualización de la empresa en el usuario y refresca el token de usuario.
+		/// </summary>
+		/// <param name="empresa_codigo"></param>
+		/// <param name="empresa_identificacion"></param>
+		/// <param name="User"></param>
+		/// <returns></returns>
+		public static AutenticacionRespuesta CambiarEmpresa(short empresa_codigo, string empresa_identificacion, System.Security.Principal.IPrincipal User = null)
+		{
+			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
+
+			try
+			{
+				TokenApiController clase = new TokenApiController();
+				var identity = User?.Identity as ClaimsIdentity;
+
+				ObjAuth datos_token = new ObjAuth();
+				datos_token = clase.ObtenerClaims(identity);
+
+				//Actualizar usuario
+
+
+				ModeloAutenticacion modelo_autenticacion = ValidacionesToken.ValidarPermisos("", false, Crud.Actualizar, User);
+				Ctrl_Usuarios ctrl_usuarios = new Ctrl_Usuarios(modelo_autenticacion);
+
+				TblUsuarios datos_usuario = ctrl_usuarios.Obtener(datos_token.CodigoUsuario);
+				datos_usuario.IntEmpresaAd = empresa_codigo;
+
+				TblUsuarios usuario_actualizado = ctrl_usuarios.Actualizar(datos_usuario);
+
+				if (usuario_actualizado != null)
+				{
+					RespuestaLicenciamiento respuesta_licenciamiento = new RespuestaLicenciamiento();
+					respuesta_licenciamiento.CodigoAplicativo = datos_token.CodigoAplicativo.ToString();
+					respuesta_licenciamiento.EdicionAplicativo = datos_token.EdicionAplicativo;
+
+					InformacionServidor info_servidor = new InformacionServidor();
+
+					info_servidor.Servidor = datos_token.ServidorBd;
+					info_servidor.BaseDatos = datos_token.BaseDatos;
+					info_servidor.UsuarioBd = datos_token.UsuarioBd;
+					info_servidor.ClaveBaseDatos = datos_token.ClaveBd;
+
+					respuesta_licenciamiento.DatosAdicionales = new InformacionAdicional();
+					respuesta_licenciamiento.DatosAdicionales.InfoServidor = new InformacionServidor();
+					respuesta_licenciamiento.DatosAdicionales.InfoServidor = info_servidor;
+
+					respuesta_token = GenerateToken(respuesta_licenciamiento, empresa_identificacion, datos_token.CodigoUsuario, datos_token.ClaveUsuario);
+
+				}
+			}
+			catch (Exception excepcion)
+			{
+				respuesta_token.JwtToken = string.Empty;
+				respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
+			}
+			return respuesta_token;
+		}
+
 
 		public static ClaimsPrincipal GetPrincipal(string token)
 		{

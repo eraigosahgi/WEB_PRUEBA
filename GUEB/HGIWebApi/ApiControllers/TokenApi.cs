@@ -97,11 +97,21 @@ namespace HGIWebApi.ApiControllers
 				ObjAuth ObjtToken = new ObjAuth();
 				ObjtToken.IdentificacionEmpresa = TokenClaims.FindFirst("IdentificacionEmpresa").Value;
 				ObjtToken.CodigoUsuario = TokenClaims.FindFirst("CodigoUsuario").Value;
-				//ObjtToken.PermisosUsuario = TokenClaims.FindFirst("PermisosUsuario").Value;
+				ObjtToken.ClaveUsuario = TokenClaims.FindFirst("ClaveUsuario").Value; ;
 				ObjtToken.ServidorBd = TokenClaims.FindFirst("ServidorBd").Value;
 				ObjtToken.BaseDatos = TokenClaims.FindFirst("BaseDatos").Value;
 				ObjtToken.ClaveBd = TokenClaims.FindFirst("ClaveBd").Value;
 				ObjtToken.UsuarioBd = TokenClaims.FindFirst("UsuarioBd").Value;
+				ObjtToken.CodigoAplicativo = Convert.ToInt32(TokenClaims.FindFirst("CodigoAplicativo").Value);
+				ObjtToken.EdicionAplicativo = Convert.ToInt32(TokenClaims.FindFirst("EdicionAplicativo").Value);
+
+				ObjtToken.UsuarioCodigoEmpresa = Convert.ToInt16(TokenClaims.FindFirst("UsuarioCodigoEmpresa").Value);
+				ObjtToken.UsuarioAnyo = Convert.ToInt16(TokenClaims.FindFirst("UsuarioAnyo").Value);
+				ObjtToken.UsuarioPeriodo = Convert.ToInt16(TokenClaims.FindFirst("UsuarioPeriodo").Value);
+				ObjtToken.UsuarioEstado = Convert.ToInt16(TokenClaims.FindFirst("UsuarioEstado").Value);
+				ObjtToken.UsuarioEstacion = TokenClaims.FindFirst("UsuarioEstacion").Value;
+				ObjtToken.UsuarioFechaUa = Convert.ToDateTime(TokenClaims.FindFirst("UsuarioFechaUa").Value);
+
 
 				return ObjtToken;
 			}

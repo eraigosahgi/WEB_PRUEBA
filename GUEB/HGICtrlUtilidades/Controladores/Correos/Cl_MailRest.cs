@@ -64,7 +64,6 @@ namespace HGICtrlUtilidades
 
 					else
 						throw new Exception("Error al obtener los datos con los parámetros indicados.");
-
 				}
 				catch (Exception ex)
 				{

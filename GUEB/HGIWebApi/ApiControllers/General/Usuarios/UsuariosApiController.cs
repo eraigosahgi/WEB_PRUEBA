@@ -1,6 +1,7 @@
 ﻿using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Objects;
 using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;
@@ -8,6 +9,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
+using WebApi.Jwt;
 using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers
@@ -157,6 +159,23 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/Usuarios/CambioEmpresa")]
+		public HttpResponseMessage CambioEmpresaUsuario(short empresa_codigo, string empresa_identificacion)
+		{
+			try
+			{
+				AutenticacionRespuesta respuesta_token = JwtManager.CambiarEmpresa(empresa_codigo, empresa_identificacion, User);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
 
 
 		private ModeloAutenticacion ConstruirModelo(RespuestaLicenciamiento respuesta_licenciamiento, string usuario_codigo = "")

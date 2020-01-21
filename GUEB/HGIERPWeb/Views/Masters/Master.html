@@ -65,12 +65,16 @@
 	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvUnidades.js"></script>
 	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/Unidades.js"></script>
 	<script src="../../AppScripts/Pages/Administrativo/Movimientos/Documentos.js"></script>
+	<script src="../../AppScripts/Services/General/Usuarios/SrvUsuarios.js"></script>
+
+
+
 
 	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
 
 
 
-	
+
 	<style>
 		.form-control {
 			padding: 6px;
@@ -94,7 +98,7 @@
 			</button>
 		</div>
 		<div class="collapse navbar-collapse" id="navbar-mobile">
-			<ul class="navbar-nav">
+			<!--<ul class="navbar-nav">
 				<li class="nav-item dropdown">
 					<a href="#" class="navbar-nav-link dropdown-toggle caret-0" data-toggle="dropdown">
 						<i class="icon-people"></i>
@@ -111,7 +115,7 @@
 							<ul class="media-list">
 								<li class="media">
 									<div class="mr-3">
-										<!--<img src="../../../../global_assets/images/demo/users/face18.jpg" width="36" height="36" class="rounded-circle" alt="">-->
+										<img src="../../../../global_assets/images/demo/users/face18.jpg" width="36" height="36" class="rounded-circle" alt="">
 									</div>
 									<div class="media-body">
 										<a href="#" class="media-title font-weight-semibold">Jordana Ansley</a>
@@ -121,7 +125,7 @@
 								</li>
 								<li class="media">
 									<div class="mr-3">
-										<!--<img src="../../../../global_assets/images/demo/users/face24.jpg" width="36" height="36" class="rounded-circle" alt="">-->
+										<img src="../../../../global_assets/images/demo/users/face24.jpg" width="36" height="36" class="rounded-circle" alt="">
 									</div>
 									<div class="media-body">
 										<a href="#" class="media-title font-weight-semibold">Will Brason</a>
@@ -131,7 +135,7 @@
 								</li>
 								<li class="media">
 									<div class="mr-3">
-										<!--<img src="../../../../global_assets/images/demo/users/face17.jpg" width="36" height="36" class="rounded-circle" alt="">-->
+										<img src="../../../../global_assets/images/demo/users/face17.jpg" width="36" height="36" class="rounded-circle" alt="">
 									</div>
 									<div class="media-body">
 										<a href="#" class="media-title font-weight-semibold">Hanna Walden</a>
@@ -141,7 +145,7 @@
 								</li>
 								<li class="media">
 									<div class="mr-3">
-										<!--<img src="../../../../global_assets/images/demo/users/face19.jpg" width="36" height="36" class="rounded-circle" alt="">-->
+										<img src="../../../../global_assets/images/demo/users/face19.jpg" width="36" height="36" class="rounded-circle" alt="">
 									</div>
 									<div class="media-body">
 										<a href="#" class="media-title font-weight-semibold">Dori Laperriere</a>
@@ -151,7 +155,7 @@
 								</li>
 								<li class="media">
 									<div class="mr-3">
-										<!--<img src="../../../../global_assets/images/demo/users/face16.jpg" width="36" height="36" class="rounded-circle" alt="">-->
+										<img src="../../../../global_assets/images/demo/users/face16.jpg" width="36" height="36" class="rounded-circle" alt="">
 									</div>
 									<div class="media-body">
 										<a href="#" class="media-title font-weight-semibold">Vanessa Aurelius</a>
@@ -251,32 +255,37 @@
 						</div>
 					</div>
 				</li>
-			</ul>
+			</ul>-->
 			<span class="badge bg-success-400 badge-pill ml-md-3 mr-md-auto">16 orders</span>
 			<ul class="navbar-nav">
+				<!--<li class="nav-item dropdown">
+					<div id="SelectEmpresa" style="margin-top:3%;"></div>
+				</li>-->
 				<li class="nav-item dropdown">
 					<a href="#" class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
-						<img src="../../../../global_assets/images/lang/gb.png" class="img-flag mr-2" alt="">
-						English
+						<span class="icon-office" style="margin-right:1%"></span>
+						<span id="LblEmpresaAutenticada"></span>
 					</a>
 					<div class="dropdown-menu dropdown-menu-right">
-						<a href="#" class="dropdown-item english"><img src="../../../../global_assets/images/lang/gb.png" class="img-flag" alt=""> English</a>
-						<a href="#" class="dropdown-item ukrainian"><img src="../../../../global_assets/images/lang/ua.png" class="img-flag" alt=""> Українська</a>
-						<a href="#" class="dropdown-item deutsch"><img src="../../../../global_assets/images/lang/de.png" class="img-flag" alt=""> Deutsch</a>
-						<a href="#" class="dropdown-item espana"><img src="../../../../global_assets/images/lang/es.png" class="img-flag" alt=""> España</a>
-						<a href="#" class="dropdown-item russian"><img src="../../../../global_assets/images/lang/ru.png" class="img-flag" alt=""> Русский</a>
+						<a href="#" class="dropdown-item" data-ng-repeat="item in ListadoEmpresas" data-ng-click="CambiarEmpresa(item)">
+							<span>
+								<span class='font-weight-semibold' style='margin-right:2%'>{{item.StrTipoId}}:</span><span class='font-weight-normal'>{{item.StrNit}}</span><br /><span class='opacity-75'>{{item.StrEmpresa}}</span>
+							</span>
+						</a>
 					</div>
 				</li>
 				<li class="nav-item dropdown dropdown-user">
-					<a class="navbar-nav-link d-flex align-items-center dropdown-toggle" data-toggle="dropdown">
-						<!--<img src="../../../../global_assets/images/demo/users/face11.jpg" class="rounded-circle mr-2" height="34" alt="">-->
-						<span>Jorge Bedoya</span>
+					<a href="#" class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
+						<span class="icon-vcard" style="margin-right:1%"></span>
+						<span id="LblNombreUsuario"></span>
 					</a>
 					<div class="dropdown-menu dropdown-menu-right">
-						<a href="#" class="dropdown-item"><i class="icon-user-plus"></i> Mi Perfil</a>
-						<a href="#" class="dropdown-item"><i class="icon-comment-discussion"></i> Notificaciones <span class="badge badge-pill bg-blue ml-auto">58</span></a>
+						<span style="margin-left:5%"><i class="icon-user" style="margin-right:5%"></i>atamayo</span><br />
+						<span style="margin-left:5%"><i class="icon-envelop" style="margin-right:5%"></i>atamayo@hgi.com.co</span>
 						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item"><i class="icon-cog5"></i> Configuración</a>
+						<a href="#" class="dropdown-item"><i class="icon-calendar2"></i>Cambiar Periodo</a>
+						<a href="#" class="dropdown-item"><i class="icon-cog2"></i>Perfil</a>
+						<div class="dropdown-divider"></div>
 						<a href="../Pages/Login/Autenticacion.html" class="dropdown-item" onclick="LimpiarSessionStorage();"><i class="icon-switch2"></i> Cerrar</a>
 					</div>
 				</li>

@@ -32,7 +32,9 @@ namespace HGIWebApi.Controllers.Autenticacion
 				ObjAuth datos_token = new ObjAuth();
 				datos_token = clase.ObtenerClaims(identity);
 
-				ModeloAutenticacion modelo_autenticacion = new ModeloAutenticacion(datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, 1, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql);				
+				ModeloAutenticacion modelo_autenticacion = new ModeloAutenticacion(datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, datos_token.CodigoAplicativo, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql);
+
+				modelo_autenticacion.App_Parametros = LlenarParametros(datos_token);
 
 				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
 
@@ -74,6 +76,28 @@ namespace HGIWebApi.Controllers.Autenticacion
 			catch (Exception exception)
 			{
 				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+
+		private static AutenticacionParametros LlenarParametros(ObjAuth datos_token)
+		{
+			try
+			{
+				AutenticacionParametros auth_parametros = new AutenticacionParametros();
+				auth_parametros.UsuarioCodigoEmpresa = datos_token.UsuarioCodigoEmpresa;
+				auth_parametros.UsuarioAnyo = datos_token.UsuarioAnyo;
+				auth_parametros.UsuarioPeriodo = datos_token.UsuarioPeriodo;
+				auth_parametros.UsuarioEstado = datos_token.UsuarioEstado;
+				auth_parametros.UsuarioEstacion = datos_token.UsuarioEstacion;
+				auth_parametros.UsuarioFechaUa = datos_token.UsuarioFechaUa;
+
+				return auth_parametros;
+			}
+			catch (Exception excepcion)
+			{
+				throw new Exception(excepcion.Message, excepcion.InnerException);
 			}
 		}
 

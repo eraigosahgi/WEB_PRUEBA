@@ -97,7 +97,7 @@ app_restablecer_clave.controller("ControllerRestablecerClave", function ($scope,
 												tabIndex: 2,
 												icon: "check",
 												text: "Aplicar Cambio",
-												type: "danger",
+												type: "default",
 												useSubmitBehavior: true
 											});
 

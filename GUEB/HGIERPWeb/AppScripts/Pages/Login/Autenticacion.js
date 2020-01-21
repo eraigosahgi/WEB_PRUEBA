@@ -80,7 +80,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 	$scope.buttonAutenticar = {
 		text: "Ingresar",
 		icon: "arrowright",
-		type: "danger",
+		type: "default",
 		useSubmitBehavior: true,
 		validationGroup: "DatosAutenticacion"
 	};
@@ -123,6 +123,8 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 											if (response.JwtToken != null && response.JwtToken != "") {
 												sessionStorage.setItem("Token", response.JwtToken);
 												sessionStorage.setItem("Menu", response.Menu);
+												sessionStorage.setItem("DatosUsuario", response.DatosUsuario);
+												sessionStorage.setItem("ListadoEmpresas", response.ListadoEmpresas);
 
 												window.location.assign("../../Masters/Master.html");
 
@@ -237,7 +239,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 		$scope.BtnSolicitarCambio = {
 			text: "Solicitar",
 			icon: "arrowright",
-			type: "danger",
+			type: "default",
 			useSubmitBehavior: true,
 			validationGroup: "DatosRestablecerClave"
 		};

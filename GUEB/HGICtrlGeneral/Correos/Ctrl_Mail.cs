@@ -86,6 +86,127 @@ namespace HGICtrlGeneral.Correos
 
 
 
+		public void Enviar(int codigo_empresa, string empresa_identificacion, string asunto_envio, string contenido_html, string contenido_texto, List<DestinatarioEmail> lista_destinatarios, List<Adjunto> lista_adjuntos)
+		{
+			try
+			{
+				//Valida el correo origen
+				//Valida que el correo no este en la lista de bloqueados
+
+				//Obtener parametros de correo
+				Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(autenticacion);
+				TblEmpresas datos_empresa = ctrl_empresas.ObtenerPorCodigo(codigo_empresa);
+
+				if (datos_empresa == null)
+					throw new ApplicationException("No se encontraron los datos de la empresa.");
+
+				TblParametrosCorreo parametros_correo = Obtener(datos_empresa.IntIdEmpresa, "*");
+
+				if (parametros_correo == null)
+					Obtener(datos_empresa.IntIdEmpresa, autenticacion.App_Codigo.ToString());
+
+				if (parametros_correo == null)
+					throw new ApplicationException("No se encontró una configuración para el envío del correo");
+
+				if (parametros_correo.IntPuertoEnvio <= 0)
+					throw new ApplicationException("Puerto para envío de correo inválido");
+
+				int puerto_envio = parametros_correo.IntPuertoEnvio;
+				DestinatarioEmail remitente_mail = new DestinatarioEmail();
+				remitente_mail.Nombre = parametros_correo.StrMailEnvioNombre;
+				remitente_mail.Email = parametros_correo.StrMailEnvio;
+				remitente_mail.Tipo = 0;
+				lista_destinatarios.Add(remitente_mail);
+
+				if (string.IsNullOrEmpty(empresa_identificacion))
+					throw new ApplicationException("Parámetro empresa_identificacion de tipo string inválido.");
+
+				if (string.IsNullOrEmpty(asunto_envio))
+					throw new ApplicationException("Parámetro asunto_envio de tipo string inválido.");
+
+				if (lista_destinatarios == null)
+					throw new ApplicationException("Parámetro lista_destinatarios de tipo List<DestinatarioEmail> inválido.");
+				if (lista_destinatarios.Count == 0)
+					throw new ApplicationException("Parámetro lista_destinatarios de tipo List<DestinatarioEmail> inválido.");
+
+
+				if (puerto_envio == 100)
+				{
+					EnvioRest(empresa_identificacion, datos_empresa.StrSerialCloudServices, asunto_envio, contenido_html, contenido_texto, lista_destinatarios, lista_adjuntos);
+				}
+				else
+				{
+					//Envío SMTP
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+
+
+		private bool EnvioRest(string empresa_identificacion, string empresa_serial, string asunto_envio, string contenido_html, string contenido_texto, List<DestinatarioEmail> lista_destinatarios, List<Adjunto> lista_adjuntos)
+		{
+			try
+			{
+				if (string.IsNullOrWhiteSpace(empresa_serial))
+					throw new ApplicationException("Serial de plataforma inválido.");
+
+				Ctrl_Compania ctrl_compania = new Ctrl_Compania(autenticacion);
+				TblParametrosCia datos_cia = ctrl_compania.ObtenerPorCodigo(1);
+
+
+				if (datos_cia == null)
+					throw new ApplicationException("No se encontraró una configuración para la compañía");
+
+				if (string.IsNullOrEmpty(datos_cia.StrUrlPlataformaServicios))
+					throw new ApplicationException("Parámetro url_plataforma de tipo string inválido.");
+
+				if (string.IsNullOrEmpty(datos_cia.StrUrlPlataformaServicios))
+					throw new ApplicationException("Parámetro url_plataforma de tipo string inválido.");
+
+				if (string.IsNullOrEmpty(empresa_identificacion))
+					throw new ApplicationException("Parámetro empresa_identificacion de tipo string inválido.");
+
+				//Este método valida el puerto para realizar el envío de correos electrónicos.
+				List<MensajeContenido> list_mensaje_contenido = new List<MensajeContenido>();
+				MensajeContenido contenido_mensaje = new MensajeContenido();
+
+				//construye el objeto de contenido para el envío del mensaje.
+				contenido_mensaje.UnoaUno = false;
+				contenido_mensaje.Asunto = asunto_envio;
+				contenido_mensaje.Adjuntos = lista_adjuntos;
+				contenido_mensaje.Emails = lista_destinatarios;
+				contenido_mensaje.ContenidoHtml = contenido_html;
+				contenido_mensaje.ContenidoTexto = contenido_texto;
+
+				list_mensaje_contenido.Add(contenido_mensaje);
+
+				//Envío API
+				Cl_MailRest.Enviar(datos_cia.StrUrlPlataformaServicios, empresa_serial, empresa_identificacion, list_mensaje_contenido, "5824e879-008c-4688-b7aa-28702ca37a4f");
+				return true;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+
+		private bool EnvioSmtp()
+		{
+			try
+			{
+				return true;
+			}
+			catch (Exception)
+			{
+				throw;
+			}
+		}
+
 		#endregion
 
 

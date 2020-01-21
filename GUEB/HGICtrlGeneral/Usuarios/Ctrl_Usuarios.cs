@@ -144,33 +144,26 @@ namespace HGICtrlGeneral.Usuarios
 				{
 					FileInfo file = new FileInfo(ruta_plantilla_html);
 
-					string mensaje = file.OpenText().ReadToEnd();
+					string contenido_html = file.OpenText().ReadToEnd();
 
 					if (file != null)
 					{
-						mensaje = mensaje.Replace("{UsuarioNombre}", datos_nuevos.StrNombre);
-						mensaje = mensaje.Replace("{AplicativoDescripcion}", Cl_Version.ObtenerNombreAplicacion(autenticacion.App_Codigo));
-						mensaje = mensaje.Replace("{UrlRestablecimientoClave}", string.Format("{0}?Nit={1}&Id={2}", url_plataforma, empresa_identificacion, datos_nuevos.IdSeguridad));
-					string asunto = "Restablecimiento de Contraseña";
+						contenido_html = contenido_html.Replace("{UsuarioNombre}", datos_nuevos.StrNombre);
+						contenido_html = contenido_html.Replace("{AplicativoDescripcion}", Cl_Version.ObtenerNombreAplicacion(autenticacion.App_Codigo));
+						contenido_html = contenido_html.Replace("{UrlRestablecimientoClave}", string.Format("{0}?Nit={1}&Id={2}", url_plataforma, empresa_identificacion, datos_nuevos.IdSeguridad));
 
+						string asunto_envio = "Restablecimiento de Contraseña";
+
+						List<DestinatarioEmail> lista_destinatario = new List<DestinatarioEmail>();
 						DestinatarioEmail destinatario = new DestinatarioEmail();
 						destinatario.Email = datos_nuevos.StrMail;
 						destinatario.Nombre = datos_nuevos.StrNombre;
+						destinatario.Tipo = 1;
 
-						List<DestinatarioEmail> _lista_destinatario = new List<DestinatarioEmail>();
-						_lista_destinatario.Add(destinatario);
+						lista_destinatario.Add(destinatario);
 
 						Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
-
-						TblParametrosCorreo parametros_mail = ctrl_mail.Obtener(1, "*");
-
-						if (parametros_mail == null)
-							parametros_mail = ctrl_mail.Obtener(1, CodigosAplicativo.Happgi.GetHashCode().ToString());
-
-						if (parametros_mail == null)
-							throw new ApplicationException("No se encontraron datos para enviar el mail.");
-
-						ctrl_mail.EnviarEmail(parametros_mail, false, mensaje, asunto, true, _lista_destinatario);
+						ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, null);
 					}
 				}
 				else
