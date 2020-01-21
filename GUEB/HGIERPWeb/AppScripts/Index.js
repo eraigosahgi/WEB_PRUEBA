@@ -55,6 +55,8 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 							sessionStorage.setItem("DatosUsuario", response.DatosUsuario);
 							sessionStorage.setItem("ListadoEmpresas", response.ListadoEmpresas);
 
+							CargarDatosMaster();
+
 						} else {
 							swal.fire({
 								title: 'Notificación',
