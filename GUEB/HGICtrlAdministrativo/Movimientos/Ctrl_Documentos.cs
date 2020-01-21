@@ -81,10 +81,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntTranAux = "0";
 				objeto.StrUsuarioGra = this.autenticacion.App_Usuario;
 				objeto.StrTipoCartera = "0";
-
-				 Consultar(objeto.IntTransaccion);
-
-				int consecutivo = ConsultarDocumentoConsecutivo(objeto.IntTransaccion);
+				objeto.DatFechaGra = Cl_Fecha.GetFecha();
+				objeto.DatVencimiento = objeto.DatFecha;
+				objeto.DatFeclDescuentoFin = objeto.DatFecha;
+				
 				objeto.IntDocumento = ConsultarDocumentoConsecutivo(objeto.IntTransaccion) + 1;
 
 				objeto_retorno = this.Add(objeto);
