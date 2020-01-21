@@ -262,12 +262,12 @@
 					<div id="SelectEmpresa" style="margin-top:3%;"></div>
 				</li>-->
 				<li class="nav-item dropdown">
-					<a href="#" class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
+					<a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
 						<span class="icon-office" style="margin-right:1%"></span>
 						<span id="LblEmpresaAutenticada"></span>
 					</a>
 					<div class="dropdown-menu dropdown-menu-right">
-						<a href="#" class="dropdown-item" data-ng-repeat="item in ListadoEmpresas" data-ng-click="CambiarEmpresa(item)">
+						<a class="dropdown-item" data-ng-repeat="item in ListadoEmpresas" data-ng-click="CambiarEmpresa(item)">
 							<span>
 								<span class='font-weight-semibold' style='margin-right:2%'>{{item.StrTipoId}}:</span><span class='font-weight-normal'>{{item.StrNit}}</span><br /><span class='opacity-75'>{{item.StrEmpresa}}</span>
 							</span>
@@ -275,7 +275,7 @@
 					</div>
 				</li>
 				<li class="nav-item dropdown dropdown-user">
-					<a href="#" class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
+					<a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
 						<span class="icon-vcard" style="margin-right:1%"></span>
 						<span id="LblUsuarioNombre"></span>
 					</a>
@@ -283,8 +283,8 @@
 						<span style="margin-left:5%"><i class="icon-user" style="margin-right:5%"></i><span id="LblUsuarioCodigo"></span></span><br />
 						<span style="margin-left:5%"><i class="icon-envelop" style="margin-right:5%"></i><span id="LblUsuarioMail"></span></span>
 						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item"><i class="icon-calendar2"></i>Cambiar Periodo</a>
-						<a href="#" class="dropdown-item"><i class="icon-cog2"></i>Perfil</a>
+						<a class="dropdown-item"><i class="icon-calendar2"></i>Cambiar Periodo</a>
+						<a class="dropdown-item"><i class="icon-cog2"></i>Perfil</a>
 						<div class="dropdown-divider"></div>
 						<a href="../Pages/Login/Autenticacion.html" class="dropdown-item" onclick="LimpiarSessionStorage();"><i class="icon-switch2"></i> Cerrar</a>
 					</div>
