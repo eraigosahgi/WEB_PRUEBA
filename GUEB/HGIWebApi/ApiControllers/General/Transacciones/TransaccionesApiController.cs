@@ -1,4 +1,5 @@
 ﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -141,6 +142,67 @@ namespace HGIWebApi.ApiControllers
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
 					}
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+		// GET: api/TransaccionesApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Transacciones/ConsultarPorCodigo")]
+		public HttpResponseMessage ConsultarConfiguracion(string codigo_transaccion)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+
+				TblTransacciones transaccion = _transaccion.Consultar(codigo_transaccion);
+
+				if (transaccion == null)
+					throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "la transacción", codigo_transaccion));
+				else if (transaccion.IntEstado != 1)
+					throw new ApplicationException(string.Format("La transacción {0} no se encuentra activa.", codigo_transaccion));
+
+				//Se obtiene el consecutivo de esta transaccion para no tener que consultarlo cuando se va empezar hacer el documento
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+				int consecutivo = _documento.ConsultarDocumentoConsecutivo(codigo_transaccion);
+
+				var resultado = new
+				{
+					codigo_transaccion = true,
+					ultimo_consecutivo = consecutivo,
+					codigo_tercero = true,
+					documento_referencia = (transaccion.IntDctoRef == 1) ? true : false,
+					fecha_doc = true,
+					fecha_vence = true,
+					plazo_doc = true,
+					descuento = (transaccion.IntDescuento == 1) ? true : false,
+					concepto_adicional = (transaccion.IntConceptoDocAdicional == 1) ? true : false,
+					fechas_adicional = (transaccion.IntFechas == 1) ? true : false,
+					det_mostrar_valunit = true,
+					det_capturar_valunit = true,
+					det_mostrar_valordesc = (transaccion.IntDescuento == 1) ? true : false,
+					det_mostrar_pordesc = (transaccion.IntDescuento == 1) ? true : false,
+					det_capturar_valordesc = (transaccion.IntCapturaDescuento == 1) ? true : false,
+					det_capturar_pordesc = (transaccion.IntCapPorDescuento == 1) ? true : false,
+					
 				};
 
 				//Respuesta exitosa
