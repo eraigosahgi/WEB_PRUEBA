@@ -9,7 +9,7 @@ namespace HGICtrlUtilidades
 {
 	public enum CodigosAplicativo
 	{
-		[Description("HGInet Administrativ")]
+		[Description("HGInet Administrativo")]
 		HGInetAdministrativ = 1,
 
 		[Description("HGInet Contable")]
@@ -46,6 +46,6 @@ namespace HGICtrlUtilidades
 		HGInetSMS = 20,
 
 		[Description("Happgi")]
-		Happgi = 14,
+		Happgi = 23,
 	}
 }
