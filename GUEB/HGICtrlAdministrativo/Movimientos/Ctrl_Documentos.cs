@@ -51,9 +51,9 @@ namespace HGICtrlAdministrativo.Movimientos
 		public int ConsultarDocumentoConsecutivo(string codigo_transaccion)
 		{
 			var datos = (from item in context.TblDocumentos
-				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+				where item.IntEmpresa == this.autenticacion.App_Codigo
 				      && item.IntTransaccion.Equals(codigo_transaccion)
-				select item).Take(1).OrderByDescending(x => x.IntDocumento).FirstOrDefault();
+				select item).OrderByDescending(x => x.IntDocumento).Take(1).FirstOrDefault();
 
 			return datos.IntDocumento;
 
@@ -84,7 +84,12 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.DatFechaGra = Cl_Fecha.GetFecha();
 				objeto.DatVencimiento = objeto.DatFecha;
 				objeto.DatFeclDescuentoFin = objeto.DatFecha;
-				
+				objeto.StrOportunidad = "0";
+				objeto.StrDVendedor = "0";
+				objeto.StrTransportador = "0";
+				objeto.IntBodegaDes = "0";
+				objeto.IntCaja = "0";
+
 				objeto.IntDocumento = ConsultarDocumentoConsecutivo(objeto.IntTransaccion) + 1;
 
 				objeto_retorno = this.Add(objeto);
