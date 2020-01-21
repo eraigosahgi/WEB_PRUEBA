@@ -20,7 +20,7 @@ namespace HGIERPWeb.Controllers.Registro
 			try
 			{
 
-				string cod_app = ConfigurationManager.AppSettings["CodigoAplicativo"].ToString();
+				string cod_app = CodigosAplicativo.Happgi.GetHashCode().ToString();
 
 				Peticion objeto_peticion = new Peticion();
 				objeto_peticion.CodigoAplicativo = cod_app;
