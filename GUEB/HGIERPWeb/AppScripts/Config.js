@@ -25,3 +25,43 @@ function cerrarModal(ventana) {
 	$('#' + ventana + '').removeAttr('style');
 	$('#panelfondo').removeClass("modal-backdrop fade in");
 }
+
+
+
+//Fucnión para la Tecla Enter
+document.addEventListener('keypress', function (evt) {
+	// Si el evento NO es una tecla Enter
+	if (evt.key !== 'Enter') {
+		return;
+	}
+	let element = evt.target;
+	// Si el evento NO fue lanzado por un elemento con class "focusNext"
+	if (!element.classList.contains('dx-Next')) {
+		if (!element.classList.contains('dx-texteditor-input')) {
+			if (!element.classList.contains('dx-Grid-Next')) {
+				return;
+			}
+		}
+	}
+	// AQUI logica para encontrar el siguiente
+	let tabIndex = element.tabIndex + 1;
+	var next = document.querySelector('[tabindex="' + tabIndex + '"]');
+
+	// Si encontramos un elemento
+	if (next) {
+		try {
+			next.focus();
+		} catch (e) { }
+
+		event.preventDefault();
+	} else {
+		if (!element.classList.contains('dx-button-content')) {
+			next = element.classList.contains('dx-button-content');
+			try {
+				next.focus();
+			} catch (e) { }
+			event.preventDefault();
+		}
+	}
+
+});

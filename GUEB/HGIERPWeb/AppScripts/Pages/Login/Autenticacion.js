@@ -5,93 +5,82 @@ var empresa_identificacion = "", usuario_codigo = "", usuario_clave = "";
 app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvRestablecerClave) {
 
 
-	//Configuración del formulario de autenticación
-	$scope.formAutenticacion = {
-		readOnly: false,
-		showColonAfterLabel: true,
-		showValidationSummary: true,
-		validationGroup: "DatosAutenticacion",
-		onInitialized: function (e) {
-			formInstance = e.component;
-		},
-		//Fomulario Autenticación
-		items: [{
-			itemType: "group",
-			items: [
-				//Configuración campo de identificación de la empresa.
-				{
-					dataField: "EmpresaIdentificacion",
-					editorType: "dxTextBox",
-					label: {
-						visible: false
-					},
-					editorOptions: {
-						placeholder: 'Identificación Empresa',
-						showClearButton: true,
-					},
-					validationRules: [{
-						type: "required",
-						message: "La identificación de la empresa es requerida."
-					}, {
-						//Valida que el campo solo contenga números
-						type: "pattern",
-						pattern: "^[0-9]+$",
-						message: "La identificación de la empresa no debe contener letras ni caracteres especiales."
-					}]
-				},
-				//Configuración campo de usuario.
-				{
-					dataField: "UsuarioCodigo",
-					editorType: "dxTextBox",
-					label: {
-						visible: false
-					},
-					editorOptions: {
-						placeholder: 'Usuario',
-						showClearButton: true,
-					},
-					validationRules: [{
-						type: "required",
-						message: "El usuario es requerido."
-					}]
-				},
-				//Configuración campo clave de acceso.
-				{
-					dataField: "UsuarioClave",
-					editorType: "dxTextBox",
-					label: {
-						visible: false
-					},
-					editorOptions: {
-						mode: "password",
-						showClearButton: true,
-						placeholder: 'Contraseña'
-					},
-					validationRules: [{
-						type: "required",
-						message: "La contraseña es requerida."
-					}]
-				},
-			]
-		}
-		]
-	};
+	$("#summary").dxValidationSummary({});
 
-	$scope.buttonAutenticar = {
+
+	$("#TxtEmpresaIdentificacion").dxTextBox({
+		tabIndex: 0,
+		mode: "text",
+		placeholder: "Identificación Empresa",
+		onValueChanged: function (data) {
+			empresa_identificacion = data.value;
+		},
+		onInitialized: function (e) {
+			setTimeout(function () {
+				e.component.focus();
+			}, 0);
+		}
+	}).dxValidator({
+		validationRules: [{
+			type: "required",
+			message: "La identificación de la empresa es requerida."
+		}, {
+			//Valida que el campo solo contenga números
+			type: "pattern",
+			pattern: "^[0-9]+$",
+			message: "La identificación de la empresa no debe contener letras ni caracteres especiales."
+		}]
+	});
+
+
+	$("#TxtUsuarioCodigo").dxTextBox({
+		tabIndex: 1,
+		mode: "text",
+		placeholder: "Usuario",
+		onValueChanged: function (data) {
+			usuario_codigo = data.value;
+		}
+	}).dxValidator({
+		validationRules: [{
+			type: "required",
+			message: "El usuario es requerido."
+		}]
+	});
+
+
+	$("#TxtUsuarioClave").dxTextBox({
+		tabIndex: 2,
+		mode: "password",
+		placeholder: "Contraseña",
+		onValueChanged: function (data) {
+			usuario_clave = data.value;
+		}
+	}).dxValidator({
+		validationRules: [{
+			type: "required",
+			message: "La contraseña es requerida."
+		}]
+	});
+
+
+	$("#buttonAutenticar").dxButton({
+		tabIndex: 3,
+		icon: "check",
 		text: "Ingresar",
-		icon: "arrowright",
 		type: "default",
-		useSubmitBehavior: true,
-		validationGroup: "DatosAutenticacion"
-	};
+		useSubmitBehavior: true
+	});
+
+
+	$('#TxtEmpresaIdentificacion').focus();
 
 
 	$scope.onFormSubmit = function (e) {
 		$('#wait').show();
 
-		empresa_identificacion = $('input:text[name=EmpresaIdentificacion]').val();
-		usuario_codigo = $('input:text[name=UsuarioCodigo]').val();
-		usuario_clave = $('input:password[name=UsuarioClave]').val();
+		//empresa_identificacion = $('input:text[name=EmpresaIdentificacion]').val();
+		//usuario_codigo = $('input:text[name=UsuarioCodigo]').val();
+		//usuario_clave = $('input:password[name=UsuarioClave]').val();
 
 		SrvLicenciamiento.ValidacionLicencia(empresa_identificacion).then(function (response) {
 
@@ -173,6 +162,8 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 
 
 
+	/* MODAL RESTABLECER CONTRASEÑA */
+
 	$scope.AbirModalCambioClave = function () {
 
 		abrirModal('modal_solicitar_cambio_clave');
@@ -199,6 +190,11 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 					editorOptions: {
 						placeholder: 'Identificación Empresa',
 						showClearButton: true,
+						onInitialized: function (e) {
+							setTimeout(function () {
+								e.component.focus();
+							}, 0);
+						}
 					},
 					validationRules: [{
 						type: "required",
@@ -232,9 +228,16 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 			]
 		};
 
-		$scope.BtnCerrarModal = {
+
+		$("#BtnCerrarModal").dxButton({
+			icon: "close",
 			text: "Cerrar",
-		};
+			type: "normal",
+			onClick: function (e) {
+				cerrarModal('modal_solicitar_cambio_clave');
+			}
+		});
+
 
 		$scope.BtnSolicitarCambio = {
 			text: "Solicitar",

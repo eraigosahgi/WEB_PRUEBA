@@ -61,11 +61,16 @@ app_restablecer_clave.controller("ControllerRestablecerClave", function ($scope,
 												placeholder: "Contraseña",
 												onValueChanged: function (data) {
 													usuario_clave = data.value;
+												},
+												onInitialized: function (e) {
+													setTimeout(function () {
+														e.component.focus();
+													}, 0);
 												}
 											}).dxValidator({
 												validationRules: [{
 													type: "required",
-													message: "La clave es requerida."
+													message: "La contraseña es requerida."
 												}]
 											});
 
@@ -85,7 +90,7 @@ app_restablecer_clave.controller("ControllerRestablecerClave", function ($scope,
 															return password.option("value");
 														}
 													},
-													message: "La confirmación debe coincidir con la clave principal."
+													message: "La confirmación debe coincidir con la contraseña principal."
 												},
 												{
 													type: "required",
@@ -102,8 +107,6 @@ app_restablecer_clave.controller("ControllerRestablecerClave", function ($scope,
 											});
 
 											$scope.onFormSubmit = function (e) {
-
-												//usuario_clave_confirmacion = $('input:password[name=TxtClave]').val();
 
 												SrvRestablecerClave.RestablecerClave(datos_licencia, usuario_id_seguridad, usuario_clave_confirmacion).then(function (response) {
 
