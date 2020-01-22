@@ -164,7 +164,7 @@ namespace HGIWebApi.ApiControllers
 		// GET: api/TransaccionesApi
 		[JwtAuthentication]
 		[HttpGet]
-		[Route("api/Transacciones/ConsultarPorCodigo")]
+		[Route("api/Transacciones/ConsultarConfiguracion")]
 		public HttpResponseMessage ConsultarConfiguracion(string codigo_transaccion)
 		{
 			try
@@ -186,21 +186,37 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = new
 				{
+					//habilita la opcion en el encabezado para ingresar el codigo de la transaccion a usar - debe ser asi por defecto
 					codigo_transaccion = true,
+					//retorna el ultimo consecutivo de la transaccion selecciona y permite mostrarlo en el formulario
 					ultimo_consecutivo = consecutivo,
+					//habilita la opcion en el encabezado para ingresar o consultar el tercero a usar - debe ser asi por defecto
 					codigo_tercero = true,
+					//depende del resultado indica si el DocRef del encabezado esta permitido para ingresar informacion solo numerica
 					documento_referencia = (transaccion.IntDctoRef == 1) ? true : false,
+					//Permite ingresar la fecha del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
 					fecha_doc = true,
+					//Permite ingresar la fecha de vencimiento del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
 					fecha_vence = true,
+					//Permite ingresar los dias de plazo y al digitar un valor mayor a cero afecta el valor de la fecha_vence - por defecto debe ser 0
 					plazo_doc = true,
+					//Permite ingresar un porcentaje del descuento en el encabezado que afecta cada linea del detalle - por defecto es 0
 					descuento = (transaccion.IntDescuento == 1) ? true : false,
+					//Permite ingresar en el encabezado el tipo de documento referencia que esta generando, no afecta la funcionalidad del documento - es para FE
 					concepto_adicional = (transaccion.IntConceptoDocAdicional == 1) ? true : false,
+					//Permite habilitar 4 Fechas en el encabezado se usan para FE - por defecto las 4 fechas deben mostrar la fecha actual
 					fechas_adicional = (transaccion.IntFechas == 1) ? true : false,
+					//habilita la columna en el detalle del Valor unitario para mostrar el precio del producto - Por defecto Lista Precio1
 					det_mostrar_valunit = true,
+					//Permite cambiar el precio del producto en el detalle - Por defecto Lista Precio1
 					det_capturar_valunit = true,
+					//Permite mostrar el valor descuento generado en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
 					det_mostrar_valordesc = (transaccion.IntDescuento == 1) ? true : false,
+					//Permite mostrar el porcentaje de descuento en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
 					det_mostrar_pordesc = (transaccion.IntDescuento == 1) ? true : false,
+					//Permite ingresar un valor de descuento en el detalle que afecta los demas calculos de la linea - por defecto 0
 					det_capturar_valordesc = (transaccion.IntCapturaDescuento == 1) ? true : false,
+					//Permite ingresar un porcentaje de descuento en el detalle que afecta los demas calculos de la linea - por defecto 0
 					det_capturar_pordesc = (transaccion.IntCapPorDescuento == 1) ? true : false,
 					
 				};
