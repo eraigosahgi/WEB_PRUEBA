@@ -43,7 +43,7 @@ namespace HGICtrlAdministrativo.Productos
 
 			var datos = (from item in context.TblProductos
 						 where item.StrIdProducto.Equals(codigo)
-				select item).FirstOrDefault();
+						 select item).FirstOrDefault();
 
 			return datos;
 		}
@@ -63,6 +63,10 @@ namespace HGICtrlAdministrativo.Productos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				objeto.StrUndCompra = "0";
+				objeto.StrProveedor = "0";
+				objeto.StrMoneda = "0";
+
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
@@ -78,6 +82,48 @@ namespace HGICtrlAdministrativo.Productos
 			return objeto_retorno;
 		}
 
+		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <param name="codigo">código actual</param>
+		/// <returns>objeto</returns>
+		public TblProductos Actualizar(TblProductos objeto)
+		{
+			TblProductos objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+
+
+				objeto_retorno = Consultar(objeto.StrIdProducto);
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
+
+				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+				objeto_retorno.StrUnidad = objeto.StrUnidad;
+				objeto_retorno.IntIva = objeto.IntIva;
+				objeto_retorno.IntRetencion = objeto.IntRetencion;
+				objeto_retorno.Strauxiliar = objeto.Strauxiliar;
+				objeto_retorno.IntPrecio1 = objeto.IntPrecio1;
+
+				objeto_retorno = this.Edit(objeto_retorno);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdProducto);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
 
 		/// <summary>
 		/// Eliminar
@@ -94,6 +140,7 @@ namespace HGICtrlAdministrativo.Productos
 					throw new ApplicationException("No se encontraron datos.");
 
 				this.Delete(objeto);
+				objeto_retorno = objeto;
 			}
 			catch (Exception e)
 			{

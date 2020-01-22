@@ -181,6 +181,52 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 		}
 
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Productos/Actualizar")]
+		public HttpResponseMessage Actualizar(TblProductos TblProductos)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+				
+				TblProductos producto = _producto.Actualizar(TblProductos);
+
+				var resultado = (new
+				{
+					producto.StrIdProducto,
+					producto.StrDescripcion,
+					producto.StrUnidad,
+					producto.IntIva,
+					producto.IntRetencion,
+					producto.Strauxiliar,
+					producto.IntPrecio1,
+					producto.IntImpuesto1,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				});
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
 
 		[JwtAuthentication]
 		[HttpDelete]

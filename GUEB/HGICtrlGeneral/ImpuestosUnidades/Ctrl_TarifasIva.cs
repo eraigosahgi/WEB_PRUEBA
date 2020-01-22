@@ -142,6 +142,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 					throw new ApplicationException("No se encontraron datos.");
 
 				this.Delete(objeto);
+				objeto_retorno = objeto;
 			}
 			catch (Exception e)
 			{

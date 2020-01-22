@@ -13,6 +13,12 @@ AlmacenProductos = new DevExpress.data.ArrayStore({
 	data: Productos_Storage
 });
 
+var Datos_StrIdProducto,
+		Datos_StrDescripcion,
+		Datos_StrEAN,
+		Datos_IntPrecioVenta,
+		Proceso = "Nuevo";
+
 app.controller('ConsultaProductosController', function ConsultaProductosController($scope, $rootScope, $location, SrvProductos) {
 
 	//Se definen titulos para la pagina y su ubicación
@@ -140,11 +146,11 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			dataField: "StrUnidad",
 			dataType: "string"
 		}, {
-			caption: "Iva",
+			caption: "Tarifa Iva",
 			dataField: "IntIva"
 		}, {
-			caption: "Retencion",
-			dataField: "StrUnidadIntRetencion",
+			caption: "Tarifa Rte Fte",
+			dataField: "IntRetencion",
 		}, {
 			caption: "EAN",
 			dataField: "Strauxiliar",
@@ -152,9 +158,6 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 		}, {
 			caption: "Precio 1",
 			dataField: "IntPrecio1"
-		}, {
-			caption: "Impuesto 1",
-			dataField: "IntImpuesto1"
 		}]
 	});
 
@@ -206,10 +209,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 app.controller('GestionProductosController', function GestionProductosController($scope, $rootScope, $location, SrvProductos, SrvComboTabla) {
 
 
-	var Datos_StrIdProducto,
-		Datos_StrDescripcion,
-		Datos_StrCodigoDIAN,
-		Proceso = "Nuevo";
+
 
 	$("#summary").dxValidationSummary({});
 
@@ -234,6 +234,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	$("#txtIdProducto").focus();
 	$("#txtDescripcion").dxTextBox({
 		tabIndex: 1,
+		name: "controlDescripcion",
 		onValueChanged: function (data) {
 			Datos_StrDescripcion = data.value;
 		}
@@ -288,7 +289,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	$("#txtEAN").dxTextBox({
 		tabIndex: 5,
 		onValueChanged: function (data) {
-			Datos_StrDescripcion = data.value;
+			Datos_StrEAN = data.value;
 		}
 	});
 
@@ -297,7 +298,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	$("#txtPrecioVenta").dxTextBox({
 		tabIndex: 6,
 		onValueChanged: function (data) {
-			Datos_StrCodigoDIAN = data.value;
+			Datos_IntPrecioVenta = data.value;
 		}
 	});
 	//Formulario que envia datos al servidor luego de validar campos requeridos
@@ -317,24 +318,31 @@ app.controller('GestionProductosController', function GestionProductosController
 	function GuardarProducto() {
 		//Nuevo
 		if (Proceso == "Nuevo") {
-
 			var ObjProducto = ({
 				StrIdProducto: Datos_StrIdProducto,
 				StrDescripcion: Datos_StrDescripcion,
-				StrCodigoDIAN: Datos_StrCodigoDIAN
+				StrUnidad: txt_hgi_Unidad,
+				IntIva: txt_hgi_TarifaIva,
+				IntRetencion: txt_hgi_TarifasRteFte,
+				Strauxiliar: Datos_StrEAN,
+				IntPrecio1: Datos_IntPrecioVenta,
 			});
 
 			SrvProductos.Guardar(ObjProducto).then(function (data) {
 				var NuevoProducto = [
 								{
-									StrIdProducto: options.data.StrIdProducto,
-									StrDescripcion: options.data.StrDescripcion,
-									StrUnidad: options.data.StrUnidad,
-									IntIva: options.data.IntIva,
-									IntRetencion: options.data.IntRetencion,
-									Strauxiliar: options.data.Strauxiliar,
-									IntPrecio1: options.data.IntPrecio1,
-									//IntImpuesto1: options.data.IntImpuesto1,
+									StrIdProducto: data.StrIdProducto,
+									StrDescripcion: data.StrDescripcion,
+									StrUnidad: data.StrUnidad,
+									IntIva: data.IntIva,
+									IntRetencion: data.IntRetencion,
+									Strauxiliar: data.Strauxiliar,
+									IntPrecio1: data.IntPrecio1,
+									Permiso: {
+										Agregar: Agregar,
+										Editar: Editar,
+										Eliminar: Eliminar
+									}
 								}];
 				CodigoProductoGlobal = data.StrIdProducto;
 				$rootScope.cargarProductos(NuevoProducto);
@@ -354,7 +362,11 @@ app.controller('GestionProductosController', function GestionProductosController
 			var ObjProducto = ({
 				StrIdProducto: Datos_StrIdProducto,
 				StrDescripcion: Datos_StrDescripcion,
-				StrCodigoDIAN: Datos_StrCodigoDIAN
+				StrUnidad: txt_hgi_Unidad,
+				IntIva: txt_hgi_TarifaIva,
+				IntRetencion: txt_hgi_TarifasRteFte,
+				Strauxiliar: Datos_StrEAN,
+				IntPrecio1: Datos_IntPrecioVenta,
 			});
 
 			SrvProductos.Editar(ObjProducto, CodigoProductoGlobal).then(function (data) {
@@ -362,7 +374,11 @@ app.controller('GestionProductosController', function GestionProductosController
 				var ProductoActualizado = {
 					StrIdProducto: data.StrIdProducto,
 					StrDescripcion: data.StrDescripcion,
-					StrCodigoDIAN: data.StrCodigoDIAN,
+					StrUnidad: data.StrUnidad,
+					IntIva: data.IntIva,
+					IntRetencion: data.IntRetencion,
+					Strauxiliar: data.Strauxiliar,
+					IntPrecio1: data.IntPrecio1,
 					Permiso: {
 						Agregar: Agregar,
 						Editar: Editar,
@@ -370,25 +386,14 @@ app.controller('GestionProductosController', function GestionProductosController
 					}
 				};
 
-				//Validamos si cambio la clave primaria del Maestro
-				if (data.StrIdProducto != CodigoProductoGlobal) {
 
-					//Eliminamos la Producto
-					AlmacenProductos.push([{
-						type: "remove",
-						key: CodigoProductoGlobal
-					}]);
-					//Se carga nuevamente la Producto					
-					$rootScope.cargarProductos([ProductoActualizado]);
-				} else {
-					//Si solo cambio datos del Producto, entonces solo hacemos update
-					AlmacenProductos.push([{
-						type: "update",
-						key: CodigoProductoGlobal,
-						data: ProductoActualizado
-					}]);
-				}
-				CodigoProductoGlobal = data.StrIdProducto;
+				//Si solo cambio datos del Producto, entonces solo hacemos update
+				AlmacenProductos.push([{
+					type: "update",
+					key: data.StrIdProducto,
+					data: ProductoActualizado
+				}]);
+				
 				limpiarProducto();
 				FocoRegistro(data.StrIdProducto);
 				$("#gridProductos").dxDataGrid("instance").refresh();
@@ -431,16 +436,18 @@ app.controller('GestionProductosController', function GestionProductosController
 		Set_TarifasRteFte(data.IntRetencion);
 		$("#txtEAN").dxTextBox({ value: data.Strauxiliar });
 		$("#txtPrecioVenta").dxTextBox({ value: data.IntPrecio1 });
-
 		Proceso = "Editar";
-		$('input[accesskey="StrIdProducto"]').attr('id', 'txtStrIdProducto');
+		//Deshabilitamos el control de cogido
+		$("#txtIdProducto").dxTextBox({ disabled: true });
 		setTimeout(function () {
-			$('#txtStrIdProducto').focus();
+			//Enviamos el foco a la descripción del registro
+			$('input[name="controlDescripcion"]').focus();
 		}, 100);
 	}
 
 	//Limpia la pantalla para crear nuevo registro
 	limpiarProducto = function () {
+		$("#txtIdProducto").dxTextBox({ disabled: false });
 		$("#txtIdProducto").dxTextBox({ value: "" });
 		$("#txtDescripcion").dxTextBox({ value: "" });
 		Set_Unidad("");
@@ -467,7 +474,7 @@ app.controller('GestionProductosController', function GestionProductosController
 				AlmacenProductos.byKey(CodigoProductoGlobal)
 					.done(function (data) {
 						abrirModal('modal_Productos');
-						$rootScope.editarProducto(CodigoProductoGlobal, data.StrDescripcion, data.StrCodigoDIAN);
+						$rootScope.editarProducto(data);
 					})
 					.fail(function (error) {
 						console.log(error);
@@ -475,14 +482,14 @@ app.controller('GestionProductosController', function GestionProductosController
 			}
 		}
 		//Validamos tecla Delete para eliminar
-		if (evt.key == 'Delete' && Eliminar == "visibility") {
-			if (CodigoProductoGlobal != undefined && CodigoProductoGlobal != "") {
-				var r = confirm("Desea eliminar la Producto '" + CodigoProductoGlobal + "' ?");
-				if (r == true) {
-					$rootScope.EliminarProducto(CodigoProductoGlobal);
-				}
-			}
-		}
+		//if (evt.key == 'Delete' && Eliminar == "visibility") {
+		//	if (CodigoProductoGlobal != undefined && CodigoProductoGlobal != "") {
+		//		var r = confirm("Desea eliminar la Producto '" + CodigoProductoGlobal + "' ?");
+		//		if (r == true) {
+		//			$rootScope.EliminarProducto(CodigoProductoGlobal);
+		//		}
+		//	}
+		//}
 	});
 
 

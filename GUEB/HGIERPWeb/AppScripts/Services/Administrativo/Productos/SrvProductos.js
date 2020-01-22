@@ -36,8 +36,8 @@
 	}
 
 	//Editar  Producto
-	this.Editar = function (datos, unidad) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/Actualizar?Unidad=' + unidad, data: datos, method: 'Put' }).then(function (response) {
+	this.Editar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/Actualizar' , data: datos, method: 'Put' }).then(function (response) {
 			DevExpress.ui.notify("Producto Actualizado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
@@ -48,7 +48,7 @@
 	
 	//Eliminar Producto
 	this.Eliminar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/Eliminar?StrIdUnidad=' + datos, method: 'DELETE' }).then(function (response) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/Eliminar?codigo_producto=' + datos, method: 'DELETE' }).then(function (response) {
 			DevExpress.ui.notify("Producto Eliminado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
