@@ -27,7 +27,7 @@ namespace HGICtrlGeneral.Usuarios
 			TblOpciones opciones = new TblOpciones();
 
 			//Obtengo los datos de la tabla para crear el Menu            
-			var DatosMenu = _opiones.ObtenerXUsuario(Usuario);
+			var DatosMenu = _opiones.ConsultarPorUsuario(Usuario);
 
 			List<ObjMenu> ListMenu = new List<ObjMenu>();
 			int i = 0;

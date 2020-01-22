@@ -14,13 +14,13 @@ namespace HGICtrlGeneral
 		public Ctrl_Empresas(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 		#endregion
 
-		#region Obtener
+		#region Consultar
 
 		/// <summary>
 		/// Obtiene la lista de empresas.
 		/// </summary>
 		/// <returns></returns>
-		public List<TblEmpresas> Obtener()
+		public List<TblEmpresas> Consultar()
 		{
 			try
 			{
@@ -40,7 +40,7 @@ namespace HGICtrlGeneral
 		/// </summary>
 		/// <param name="StrNit">identificación de la empresa</param>
 		/// <returns></returns>
-		public TblEmpresas ObtenerPorCodigo(int IntIdEmpresa)
+		public TblEmpresas Consultar(int IntIdEmpresa)
 		{
 			try
 			{

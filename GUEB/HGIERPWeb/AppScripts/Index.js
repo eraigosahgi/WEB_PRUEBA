@@ -20,7 +20,7 @@ app.config(function ($routeProvider) {
 		templateUrl: "/Views/Pages/Demo/Demo.html"
 	})
 	.when("/", {
-		template: '<p>Pagina Inicial</p>'
+		template: '<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%;margin-top: 10%; opacity: 0.1;" />'
 	})
 	.when("/Documentos", {
 		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
@@ -33,21 +33,17 @@ app.config(function ($routeProvider) {
 //Controlador principal del route
 app.controller("indexController", function ($scope, $location, $route, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios) {
 	//Cargar Menu
-	$('#lbltituloPagina').text("Inicio");
+
 	$('#lblRutaPagina').text("Inicio");
-	SrvMenu.ObtenerMenu().then(function (Datos) {
+	SrvMenu.ObtenerMenu().then(function(Datos) {
 		$scope.Menu = Datos;
 		CargarDatosMaster();
 	});
 
 
-
-
-
-
 	$scope.CambiarEmpresa = function AgregarProducto(datos_empresa) {
 
-		SrvUsuarios.CambioEmpresa(datos_empresa.IntIdEmpresa, datos_empresa.StrNit).then(function (response) {
+		SrvUsuarios.CambioEmpresa(datos_empresa.IntIdEmpresa, datos_empresa.StrNit).then(function(response) {
 
 			try {
 				if (response != null) {
@@ -65,17 +61,17 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 
 						} else {
 							swal.fire({
-								title: 'Notificación',
-								text: 'Autenticación inválida.',
-								type: 'warning',
-								buttonsStyling: false,
-								confirmButtonClass: clase_boton,
-								confirmButtonText: 'Aceptar',
-							}).then(function (result) {
-								if (result.value) {
+									title: 'Notificación',
+									text: 'Autenticación inválida.',
+									type: 'warning',
+									buttonsStyling: false,
+									confirmButtonClass: clase_boton,
+									confirmButtonText: 'Aceptar',
+								}).then(function(result) {
+								if(result.value) {
 									window.location.assign("Autenticacion.html");
 								}
-							});
+								});
 						}
 					}
 
@@ -83,15 +79,15 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 			} catch (e) {
 				$('#wait').hide();
 				swal.fire({
-					title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-				});
+						title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+					});
 			}
 
 		}, function errorCallback(response) {
 			$('#wait').hide();
 			swal.fire({
-				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-			});
+					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
 		});
 
 	};
@@ -115,7 +111,7 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 				}
 			}
 		}
-	};
+		};
 
 
 });

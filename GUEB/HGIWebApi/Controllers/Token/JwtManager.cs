@@ -63,7 +63,7 @@ namespace WebApi.Jwt
 					ModeloAutenticacion authentication = new ModeloAutenticacion(info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.CodigoAplicativo), respuesta_licenciamiento.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
 
 					Ctrl_Usuarios ctrl_usuario = new Ctrl_Usuarios(authentication);
-					TblUsuarios datos_usuarios = ctrl_usuario.Obtener(usuario_codigo, usuario_clave);
+					TblUsuarios datos_usuarios = ctrl_usuario.Consultar(usuario_codigo, usuario_clave);
 
 					if (datos_usuarios == null)
 						throw new ApplicationException("Usuario o clave incorrectos.");
@@ -88,7 +88,7 @@ namespace WebApi.Jwt
 
 
 					Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(authentication);
-					List<TblEmpresas> listado_empresas = ctrl_empresas.Obtener();
+					List<TblEmpresas> listado_empresas = ctrl_empresas.Consultar();
 
 					string json_empresas = JsonConvert.SerializeObject(listado_empresas.Select(item => new
 					{
@@ -195,7 +195,7 @@ namespace WebApi.Jwt
 				ModeloAutenticacion modelo_autenticacion = ValidacionesToken.ValidarPermisos("", false, Crud.Actualizar, User);
 				Ctrl_Usuarios ctrl_usuarios = new Ctrl_Usuarios(modelo_autenticacion);
 
-				TblUsuarios datos_usuario = ctrl_usuarios.Obtener(datos_token.CodigoUsuario);
+				TblUsuarios datos_usuario = ctrl_usuarios.Consultar(datos_token.CodigoUsuario);
 				datos_usuario.IntEmpresaAd = empresa_codigo;
 
 				TblUsuarios usuario_actualizado = ctrl_usuarios.Actualizar(datos_usuario);

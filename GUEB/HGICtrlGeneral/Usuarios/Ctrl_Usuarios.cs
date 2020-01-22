@@ -20,13 +20,13 @@ namespace HGICtrlGeneral.Usuarios
 		#endregion
 
 
-		#region Obtener
+		#region Consultar
 
 		/// <summary>
 		/// Obtiene la lista de usuarios registrados
 		/// </summary>
 		/// <returns></returns>
-		public List<TblUsuarios> Obtener()
+		public List<TblUsuarios> Consultar()
 		{
 			try
 			{
@@ -47,7 +47,7 @@ namespace HGICtrlGeneral.Usuarios
 		/// </summary>
 		/// <param name="StrIdUsuario"></param>
 		/// <returns></returns>
-		public TblUsuarios Obtener(string StrIdUsuario)
+		public TblUsuarios Consultar(string StrIdUsuario)
 		{
 			try
 			{
@@ -64,7 +64,7 @@ namespace HGICtrlGeneral.Usuarios
 		}
 
 
-		public TblUsuarios Obtener(Guid IdSeguridad)
+		public TblUsuarios Consultar(Guid IdSeguridad)
 		{
 			try
 			{
@@ -85,7 +85,7 @@ namespace HGICtrlGeneral.Usuarios
 		/// </summary>
 		/// <param name="StrIdUsuario"></param>
 		/// <returns></returns>
-		public TblUsuarios Obtener(string StrIdUsuario, string StrClave)
+		public TblUsuarios Consultar(string StrIdUsuario, string StrClave)
 		{
 			try
 			{
@@ -121,7 +121,7 @@ namespace HGICtrlGeneral.Usuarios
 		{
 			try
 			{
-				TblUsuarios datos_usuario = Obtener(usuario_codigo);
+				TblUsuarios datos_usuario = Consultar(usuario_codigo);
 
 				if (datos_usuario == null)
 					throw new ApplicationException("El usuario no ha sido encontrado.");
@@ -188,7 +188,7 @@ namespace HGICtrlGeneral.Usuarios
 		{
 			try
 			{
-				TblUsuarios datos_usuario = Obtener(id_seguridad);
+				TblUsuarios datos_usuario = Consultar(id_seguridad);
 
 				if (datos_usuario == null)
 					throw new ApplicationException("El usuario no ha sido encontrado.");
@@ -220,7 +220,7 @@ namespace HGICtrlGeneral.Usuarios
 		{
 			try
 			{
-				TblUsuarios datos_usuario = Obtener(id_seguridad);
+				TblUsuarios datos_usuario = Consultar(id_seguridad);
 
 				if (datos_usuario == null)
 					throw new ApplicationException("El ID de seguridad no ha sido encontrado.");

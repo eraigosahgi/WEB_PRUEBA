@@ -17,7 +17,7 @@ namespace HGICtrlGeneral.Usuarios
 		/// </summary>
 		/// <param name="StrIdUsuario"></param>
 		/// <returns></returns>
-		public List<TblOpcXUsuario> ObtenerXUsuario(string StrIdUsuario)
+		public List<TblOpcXUsuario> ConsultarPorUsuario(string StrIdUsuario)
 		{
 			try
 			{
@@ -42,7 +42,7 @@ namespace HGICtrlGeneral.Usuarios
 		/// <param name="StrIdUsuario"></param>
 		/// <param name="Opcion"></param>
 		/// <returns></returns>
-		public TblOpcXUsuario ObtenerOpcion(string StrIdUsuario, string Opcion)
+		public TblOpcXUsuario Consultar(string StrIdUsuario, string Opcion)
 		{
 			try
 			{

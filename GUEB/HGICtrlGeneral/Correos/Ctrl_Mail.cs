@@ -16,7 +16,7 @@ namespace HGICtrlGeneral.Correos
 		public Ctrl_Mail(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 		#endregion
 
-		#region Obtener 
+		#region Consultar 
 
 		/// <summary>
 		/// Obtiene los parametros de Correos por empresa y tipo
@@ -24,7 +24,7 @@ namespace HGICtrlGeneral.Correos
 		/// <param name="IntIdEmpresa"></param>
 		/// <param name="StrtipoCorreo"></param>
 		/// <returns></returns>
-		public TblParametrosCorreo Obtener(int IntIdEmpresa, string StrtipoCorreo)
+		public TblParametrosCorreo Consultar(int IntIdEmpresa, string StrtipoCorreo)
 		{
 			try
 			{
@@ -95,15 +95,15 @@ namespace HGICtrlGeneral.Correos
 
 				//Obtener parametros de correo
 				Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(autenticacion);
-				TblEmpresas datos_empresa = ctrl_empresas.ObtenerPorCodigo(codigo_empresa);
+				TblEmpresas datos_empresa = ctrl_empresas.Consultar(codigo_empresa);
 
 				if (datos_empresa == null)
 					throw new ApplicationException("No se encontraron los datos de la empresa.");
 
-				TblParametrosCorreo parametros_correo = Obtener(datos_empresa.IntIdEmpresa, "*");
+				TblParametrosCorreo parametros_correo = Consultar(datos_empresa.IntIdEmpresa, "*");
 
 				if (parametros_correo == null)
-					Obtener(datos_empresa.IntIdEmpresa, autenticacion.App_Codigo.ToString());
+					Consultar(datos_empresa.IntIdEmpresa, autenticacion.App_Codigo.ToString());
 
 				if (parametros_correo == null)
 					throw new ApplicationException("No se encontró una configuración para el envío del correo");
@@ -155,7 +155,7 @@ namespace HGICtrlGeneral.Correos
 					throw new ApplicationException("Serial de plataforma inválido.");
 
 				Ctrl_Compania ctrl_compania = new Ctrl_Compania(autenticacion);
-				TblParametrosCia datos_cia = ctrl_compania.ObtenerPorCodigo(1);
+				TblParametrosCia datos_cia = ctrl_compania.Consultar(1);
 
 
 				if (datos_cia == null)

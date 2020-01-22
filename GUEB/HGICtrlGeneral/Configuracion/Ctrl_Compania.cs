@@ -14,14 +14,14 @@ namespace HGICtrlGeneral
 		public Ctrl_Compania(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 		#endregion
 
-		#region Obtener
+		#region Consultar
 
 		/// <summary>
 		/// Obtiene los datos de la compañía por código
 		/// </summary>
 		/// <param name="IntCompania"></param>
 		/// <returns></returns>
-		public TblParametrosCia ObtenerPorCodigo(int IntCompania)
+		public TblParametrosCia Consultar(int IntCompania)
 		{
 			try
 			{

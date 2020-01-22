@@ -38,7 +38,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 
 				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
 
-				TblOpcXUsuario opcion_usuario = clase_permisos.ObtenerOpcion(datos_token.CodigoUsuario, codigo_opcion);
+				TblOpcXUsuario opcion_usuario = clase_permisos.Consultar(datos_token.CodigoUsuario, codigo_opcion);
 				if (opcion_usuario != null)
 				{
 					modelo_autenticacion.App_Opcion_Usuario = opcion_usuario;
