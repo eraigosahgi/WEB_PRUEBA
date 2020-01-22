@@ -19,6 +19,156 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		private string CodigoOpcion = CodigosPermisos.Productos;
 
 
+		#region Insertar
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/Productos/Insertar")]
+		public HttpResponseMessage Insertar(TblProductos TblProductos)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+
+				//Guardamos registro
+				TblProductos producto = _producto.Insertar(TblProductos);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					producto.StrIdProducto,
+					producto.StrDescripcion,
+					producto.StrUnidad,
+					producto.IntIva,
+					producto.IntRetencion,
+					producto.Strauxiliar,
+					producto.IntPrecio1,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+		#endregion
+
+		#region Actualizar
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Productos/Actualizar")]
+		public HttpResponseMessage Actualizar(TblProductos TblProductos)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+
+				TblProductos producto = _producto.Actualizar(TblProductos);
+
+				var resultado = (new
+				{
+					producto.StrIdProducto,
+					producto.StrDescripcion,
+					producto.StrUnidad,
+					producto.IntIva,
+					producto.IntRetencion,
+					producto.Strauxiliar,
+					producto.IntPrecio1,
+					producto.IntImpuesto1,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				});
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+		#endregion
+
+		#region Eliminar
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/Productos/Eliminar")]
+		public HttpResponseMessage Eliminar(string codigo_producto)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+
+				TblProductos producto = _producto.Consultar(codigo_producto);
+
+				producto = _producto.Eliminar(producto);
+
+				var resultado = new
+				{
+					producto.StrIdProducto,
+					producto.StrDescripcion,
+					producto.StrUnidad,
+					producto.IntIva,
+					producto.IntRetencion,
+					producto.Strauxiliar,
+					producto.IntPrecio1,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+		#endregion
+
+		#region Consultar
 		// GET: api/ProductosApi
 		[JwtAuthentication]
 		[HttpGet]
@@ -129,27 +279,23 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 
-
+			//select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
 		}
 
-
+		// GET: api/ProductosApi
 		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/Productos/Insertar")]
-		public HttpResponseMessage Insertar(TblProductos TblProductos)
+		[HttpGet]
+		[Route("api/Productos/ConsultarConPaginacion")]
+		public HttpResponseMessage ConsultarConPaginacion(int desde, int hasta)
 		{
-
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
 
-				//Guardamos registro
-				TblProductos producto = _producto.Insertar(TblProductos);
-
-				//Generamos respuesta de la petición
-				var resultado = new
+				List<TblProductos> productos = _producto.ConsultarConPaginacion(desde, hasta);
+				var resultado = productos.Select(producto => new
 				{
 					producto.StrIdProducto,
 					producto.StrDescripcion,
@@ -158,53 +304,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					producto.IntRetencion,
 					producto.Strauxiliar,
 					producto.IntPrecio1,
-					Permiso = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-					}
-				};
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-		[JwtAuthentication]
-		[HttpPut]
-		[Route("api/Productos/Actualizar")]
-		public HttpResponseMessage Actualizar(TblProductos TblProductos)
-		{
-			try
-			{
-
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-
-				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
-				
-				TblProductos producto = _producto.Actualizar(TblProductos);
-
-				var resultado = (new
-				{
-					producto.StrIdProducto,
-					producto.StrDescripcion,
-					producto.StrUnidad,
-					producto.IntIva,
-					producto.IntRetencion,
-					producto.Strauxiliar,
-					producto.IntPrecio1,
-					producto.IntImpuesto1,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -213,6 +312,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					}
 				});
 
+				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
 			catch (ExcepcionHgi e)
@@ -226,56 +326,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 
+			//select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
 		}
 
-		[JwtAuthentication]
-		[HttpDelete]
-		[Route("api/Productos/Eliminar")]
-		public HttpResponseMessage Eliminar(string codigo_producto)
-		{
-			try
-			{
-
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
-
-				TblProductos producto = _producto.Consultar(codigo_producto);
-
-				producto = _producto.Eliminar(producto);
-
-				var resultado = new
-				{
-					producto.StrIdProducto,
-					producto.StrDescripcion,
-					producto.StrUnidad,
-					producto.IntIva,
-					producto.IntRetencion,
-					producto.Strauxiliar,
-					producto.IntPrecio1,
-					Permiso = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-					}
-				};
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
+		#endregion
 
 	}
 }

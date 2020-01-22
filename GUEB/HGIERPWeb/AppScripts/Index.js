@@ -20,7 +20,8 @@ app.config(function ($routeProvider) {
 		templateUrl: "/Views/Pages/Demo/Demo.html"
 	})
 	.when("/", {
-		template: '<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%;margin-top: 10%; opacity: 0.1;" />'
+		template: '<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%;margin-top: 10%; opacity: 0.1;" />',
+		controller:'homeController'
 	})
 	.when("/Documentos", {
 		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
@@ -116,5 +117,10 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 
 });
 
+
+app.controller("homeController", function ($scope, $location, $route) {
+	$('#lbltituloPagina').text("");
+	$('#lblRutaPagina').text("Inicio");
+});
 
 

@@ -69,8 +69,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				UltimoDocumentoConsultado = txt_hgi_Documento;
 			}
 		},
-		onValueChanged: function (data) {			
-			txt_hgi_Documento = data.value;			
+		onValueChanged: function (data) {
+			txt_hgi_Documento = data.value;
 		}
 	});
 
@@ -364,7 +364,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			DevExpress.ui.notify("Debe seleccionar la transaccion", 'error', 3000);
 			return false;
 		}
-		if (txt_hgi_documento == undefined || txt_hgi_documento=="") {
+		if (txt_hgi_documento == undefined || txt_hgi_documento == "") {
 			DevExpress.ui.notify("Debe ingresar el numero del documento", 'error', 3000);
 			return false;
 		}
@@ -387,10 +387,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//Tecla Enter Transacciones
 	$scope.TeclaEnterTransaccionesCtrl = function (codigo_transaccion) {
-		
-		SrvTransacciones.ConsultarConfiguracion(codigo_transaccion).then(function (configuracion_transaccion) {
-			console.log(configuracion_transaccion);
-		});
+		//Validamos que la transacción no este vacia para ir a buscar la configuración
+		if (codigo_transaccion != undefined && codigo_transaccion != "") {
+			SrvTransacciones.ConsultarConfiguracion(codigo_transaccion).then(function (configuracion_transaccion) {
+				console.log(configuracion_transaccion);
+			});
+		}
 	}
 	//Tecla Enter Terceros
 	$scope.TeclaEnterTercerosCtrl = function (data) {

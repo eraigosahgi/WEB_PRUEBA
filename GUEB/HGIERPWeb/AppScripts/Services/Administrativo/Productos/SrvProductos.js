@@ -4,9 +4,18 @@
 })
 .service('SrvProductos', function ($http, $location, $q) {
 
-	//Ontener todos los Productos
+	//Obtener todos los Productos
 	this.Obtener = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/Consultar').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+	//Obtener Con Paginacion
+	this.ObtenerConPaginacion = function (desde,hasta) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarConPaginacion?desde=' + desde + '&hasta=' + hasta).then(function (response) {
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);

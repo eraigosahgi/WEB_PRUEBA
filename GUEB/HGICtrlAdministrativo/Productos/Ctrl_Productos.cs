@@ -30,6 +30,20 @@ namespace HGICtrlAdministrativo.Productos
 			return datos;
 		}
 
+		/// <summary>
+		/// Otiene todos los datos paginados
+		/// </summary>
+		/// <param name="desde"></param>
+		/// <param name="hasta"></param>
+		/// <returns></returns>
+		public List<TblProductos> ConsultarConPaginacion(int desde, int hasta)
+		{
+			var datos = (from item in context.TblProductos
+						 select item).OrderBy(x=>x.StrIdProducto).Skip(desde).Take(hasta).ToList();
+
+			return datos;
+		}
+
 
 		/// <summary>
 		/// Obtiene datos por código

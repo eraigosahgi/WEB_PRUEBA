@@ -7,6 +7,11 @@ var Editar = false;
 var Eliminar = false;
 var CodigoProductoGlobal;
 
+var Desde = 0;
+var Hasta = 20;
+var TotalRegistros = 2000000;
+var CantRegCargados = 0;
+
 Productos_Storage = [];
 AlmacenProductos = new DevExpress.data.ArrayStore({
 	key: "StrIdProducto",
@@ -33,10 +38,25 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			key: "StrIdProducto",
 			data: Productos_Storage
 		});
-		$('#wait').show();
-		SrvProductos.Obtener().then(function (response) {
+		
+		SrvProductos.ObtenerConPaginacion(Desde,Hasta).then(function (response) {
 			$rootScope.consultarProductos(response);
-			$('#wait').hide();
+			//*************************************************************************				
+			CantRegCargados = AlmacenProductos._array.length;
+			CargarAsyn();
+			function CargarAsyn() {
+				SrvProductos.ObtenerConPaginacion(CantRegCargados, TotalRegistros).then(function (data) {
+					CantRegCargados += data.length;
+					if (data.length > 0) {
+						CargarProductos(data);
+						CargarAsyn();
+					} else {
+						$('#waitRegistros').hide();
+					}
+
+				});
+			}
+			//*************************************************************************	
 		});
 	}
 	//Cargar Grid
@@ -159,7 +179,22 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			caption: "Precio 1",
 			dataField: "IntPrecio1"
 		}]
+
 	});
+
+
+	//Carga las empresas al array
+	function CargarProductos(data) {
+		if (data != "") {
+			data.forEach(function (d) {
+				Documentos = d;
+				AlmacenProductos.push([{ type: "insert", data: Documentos }]);
+			});
+		}
+	}
+	////**************************************************************************
+
+
 
 	$scope.CodigoProducto;
 	//Consultar Productos
@@ -393,7 +428,7 @@ app.controller('GestionProductosController', function GestionProductosController
 					key: data.StrIdProducto,
 					data: ProductoActualizado
 				}]);
-				
+
 				limpiarProducto();
 				FocoRegistro(data.StrIdProducto);
 				$("#gridProductos").dxDataGrid("instance").refresh();
