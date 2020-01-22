@@ -240,7 +240,7 @@ namespace HGIData.Modelo
 
 				try
 				{
-					this.app_nombre = Cl_Version.ObtenerNombreAplicacionBaseDatos(app_codigo);
+					this.app_nombre = Cl_Version.ObtenerNombreAplicacionBaseDatos(1);
 				}
 				catch (Exception)
 				{   //No se continúa con la excepción
