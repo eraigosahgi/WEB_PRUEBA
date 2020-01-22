@@ -31,7 +31,7 @@ var txt_hgi_fecha = new Date().toISOString();
 var txt_hgi_DocRef = "";
 var txt_hgi_documento = "0";
 
-app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos) {
+app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones) {
 
 	$('#lbltituloPagina').text("Documentos");
 	$('#lblRutaPagina').text("Documentos");
@@ -386,9 +386,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 
 	//Tecla Enter Transacciones
-	$scope.TeclaEnterTransaccionesCtrl = function (data) {
-		//Aqui se debe colocar logica de tecla enter transacción
-		//$("#txtDocumento").dxTextBox({ value: data });
+	$scope.TeclaEnterTransaccionesCtrl = function (codigo_transaccion) {
+		
+		SrvTransacciones.ConsultarConfiguracion(codigo_transaccion).then(function (configuracion_transaccion) {
+			console.log(configuracion_transaccion);
+		});
 	}
 	//Tecla Enter Terceros
 	$scope.TeclaEnterTercerosCtrl = function (data) {

@@ -5,15 +5,15 @@ var Productos = [];
 var Agregar = false;
 var Editar = false;
 var Eliminar = false;
-var CodigoUnidadGlobal;
+var CodigoProductoGlobal;
 
 Productos_Storage = [];
-AlmacenUnidades = new DevExpress.data.ArrayStore({
+AlmacenProductos = new DevExpress.data.ArrayStore({
 	key: "StrIdProducto",
 	data: Productos_Storage
 });
 
-app.controller('ConsultaProductosController', function ConsultaProductosController($scope, $rootScope, $location, SrvUnidades) {
+app.controller('ConsultaProductosController', function ConsultaProductosController($scope, $rootScope, $location, SrvProductos) {
 
 	//Se definen titulos para la pagina y su ubicación
 	$('#lbltituloPagina').text("Maestro de Productos");
@@ -23,125 +23,159 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 
 	function obtener() {
 		Productos_Storage = [];
-		AlmacenUnidades = new DevExpress.data.ArrayStore({
+		AlmacenProductos = new DevExpress.data.ArrayStore({
 			key: "StrIdProducto",
 			data: Productos_Storage
 		});
-		SrvUnidades.Obtener().then(function (response) {
-			$rootScope.consultarUnidades(response);
+		$('#wait').show();
+		SrvProductos.Obtener().then(function (response) {
+			$rootScope.consultarProductos(response);
+			$('#wait').hide();
 		});
 	}
-	$scope.CodigoUnidad;
+	//Cargar Grid
+	$("#gridProductos").dxDataGrid({
+		"export": {
+			enabled: true,
+			fileName: "Productos",
+			id: "BtnExportar",
+			allowExportSelectedData: false
+		},
+		rowAlternationEnabled: true,
+		showRowLines: true,
+		showColumnLines: true,
+		showBorders: true,
+		focusedRowEnabled: true,
+		keyExpr: "StrIdProducto",
+		filterRow: {
+			visible: true,
+			applyFilter: "auto"
+		},
+		headerFilter: {
+			visible: true
+		},
+		paging: {
+			pageSize: 10
+		},
+		pager: {
+			showPageSizeSelector: true,
+			allowedPageSizes: [10, 15, 20]
+		},
+		onContentReady: function (e) {
+			if (Agregar) {
+				$("#BtnAgregar").dxButton({
+					icon: "plus",
+					onClick: function (e) {
+						abrirModal('modal_Productos');
+						$rootScope.nuevoProducto();
+					}
+				});
+			}
+		},
+		onFocusedRowChanged: function (e) {
+			try {
+				CodigoProductoGlobal = e.row.key;
+			} catch (e) {
+				$("#gridProductos").dxDataGrid("instance").refresh();
+			}
+		},
+		columns: [
+		{
+			caption: "Gestión",
+			width: "auto",
+			cellTemplate: function (container, options) {
+
+				Agregar = options.data.Permiso.Ingresar;
+
+				Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
+				Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
+
+				$("<div>")
+					.append(
+						$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							onClick: function () {
+								abrirModal('modal_Productos');
+								var data =
+								{
+									StrIdProducto: options.data.StrIdProducto,
+									StrDescripcion: options.data.StrDescripcion,
+									StrUnidad: options.data.StrUnidad,
+									IntIva: options.data.IntIva,
+									IntRetencion: options.data.IntRetencion,
+									Strauxiliar: options.data.Strauxiliar,
+									IntPrecio1: options.data.IntPrecio1,
+									//IntImpuesto1: options.data.IntImpuesto1,
+								};
+								$rootScope.editarProducto(data);
+							}
+						}).removeClass("dx-button dx-button-normal dx-widget")
+				)
+				.append(
+						$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							onClick: function () {
+
+								var r = confirm("Desea eliminar la Producto '" + options.data.StrIdProducto + "' ?");
+								if (r == true) {
+									$rootScope.EliminarProducto(options.data.StrIdProducto);
+								}
+							}
+						}).removeClass("dx-button dx-button-normal dx-widget")
+				)
+					.append($(""))
+					.appendTo(container);
+			}
+		},
+
+		{
+			dataField: "StrIdProducto",
+			caption: "Producto",
+			dataType: "string"
+		}, {
+			width: "30%",
+			caption: "Descripción",
+			dataField: "StrDescripcion",
+			dataType: "string"
+		}, {
+			caption: "Unidad",
+			dataField: "StrUnidad",
+			dataType: "string"
+		}, {
+			caption: "Iva",
+			dataField: "IntIva"
+		}, {
+			caption: "Retencion",
+			dataField: "StrUnidadIntRetencion",
+		}, {
+			caption: "EAN",
+			dataField: "Strauxiliar",
+			dataType: "string"
+		}, {
+			caption: "Precio 1",
+			dataField: "IntPrecio1"
+		}, {
+			caption: "Impuesto 1",
+			dataField: "IntImpuesto1"
+		}]
+	});
+
+	$scope.CodigoProducto;
 	//Consultar Productos
-	$rootScope.consultarUnidades = function (data) {
+	$rootScope.consultarProductos = function (data) {
 		Productos = data;
-		$rootScope.cargarUnidades(Productos);
+		$rootScope.cargarProductos(Productos);
 		$("#gridProductos").dxDataGrid({
 			dataSource: {
-				store: AlmacenUnidades,
+				store: AlmacenProductos,
 				reshapeOnPush: true
-			},
-			"export": {
-				enabled: true,
-				fileName: "Productos",
-				id: "BtnExportar",
-				allowExportSelectedData: false
-			},
-			rowAlternationEnabled: true,
-			showRowLines: true,
-			showColumnLines: true,
-			showBorders: true,
-			focusedRowEnabled: true,
-			keyExpr: "StrIdProducto",
-			filterRow: {
-				visible: true,
-				applyFilter: "auto"
-			},
-			headerFilter: {
-				visible: true
-			},
-			paging: {
-				pageSize: 10
-			},
-			pager: {
-				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20]
-			},
-			onContentReady: function (e) {
-				if (Agregar) {
-					$("#BtnAgregar").dxButton({
-						icon: "plus",
-						onClick: function (e) {
-							abrirModal('modal_Unidades');
-							$rootScope.nuevaUnidad();
-						}
-					});
-				}
-			},
-			onFocusedRowChanged: function (e) {
-				try {
-					CodigoUnidadGlobal = e.row.key;
-				} catch (e) {
-					$("#gridProductos").dxDataGrid("instance").refresh();
-				}
-			},
-			columns: [
-			{
-				caption: "Gestión",
-				width: "auto",
-				cellTemplate: function (container, options) {
-
-					Agregar = options.data.Permiso.Ingresar;
-
-					Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
-
-					$("<div>")
-						.append(
-							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-								onClick: function () {
-									abrirModal('modal_Unidades');
-									$rootScope.editarUnidad(options.data.StrIdProducto, options.data.StrDescripcion, options.data.StrCodigoDIAN);
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-					.append(
-							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-								onClick: function () {
-
-									var r = confirm("Desea eliminar la Producto '" + options.data.StrIdProducto + "' ?");
-									if (r == true) {
-										$rootScope.EliminarUnidad(options.data.StrIdProducto);
-									}
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-						.append($(""))
-						.appendTo(container);
-				}
-			},
-
-			{
-				dataField: "StrIdProducto",
-				caption: "Producto",
-				dataType: "string"
-			}, {
-				caption: "Descripción",
-				dataField: "StrDescripcion",
-				dataType: "string"
-			}, {
-				caption: "Código DIAN",
-				dataField: "StrCodigoDIAN",
-				dataType: "string"
-			}]
+			}
 		});
 		$("#gridProductos").dxDataGrid("instance").refresh();
 
 	}
 	//Eliminar Producto
-	$rootScope.EliminarUnidad = function (Producto) {
-		SrvUnidades.Eliminar(Producto).then(function (data) {
-			AlmacenUnidades.push([{
+	$rootScope.EliminarProducto = function (Producto) {
+		SrvProductos.Eliminar(Producto).then(function (data) {
+			AlmacenProductos.push([{
 				type: "remove",
 				key: Producto
 			}]);
@@ -157,19 +191,19 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 		}
 	});
 	//Carga los Datos al array
-	$rootScope.cargarUnidades = function (data) {
+	$rootScope.cargarProductos = function (data) {
 		if (data != "") {
 			data.forEach(function (d) {
 				Productos_Storage = d;
-				AlmacenUnidades.push([{ type: "insert", data: Productos_Storage }]);
+				AlmacenProductos.push([{ type: "insert", data: Productos_Storage }]);
 			});
 		}
 	}
 
 });
 
-//Controlador de gestión de la Producto
-app.controller('GestionProductosController', function GestionProductosController($scope, $rootScope, $location, SrvUnidades) {
+//Controlador de gestión del Producto
+app.controller('GestionProductosController', function GestionProductosController($scope, $rootScope, $location, SrvProductos, SrvComboTabla) {
 
 
 	var Datos_StrIdProducto,
@@ -179,7 +213,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	$("#summary").dxValidationSummary({});
 
-	$("#StrIdProducto").dxTextBox({
+	$("#txtIdProducto").dxTextBox({
 		tabIndex: 0,
 		accessKey: "StrIdProducto",
 		onValueChanged: function (data) {
@@ -188,16 +222,17 @@ app.controller('GestionProductosController', function GestionProductosController
 	}).dxValidator({
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el Código de la Producto"
+			message: "Debe Indicar el Código del Producto"
 		}, {
 			type: "stringLength",
-			max: 6,
+			max: 50,
 			min: 1,
-			message: "El código de la Producto no puede ser mayor a 6 caracteres"
+			message: "El código del Producto no puede ser mayor a 50 caracteres"
 		}]
 	});
 
-	$("#StrDescripcion").dxTextBox({
+	$("#txtIdProducto").focus();
+	$("#txtDescripcion").dxTextBox({
 		tabIndex: 1,
 		onValueChanged: function (data) {
 			Datos_StrDescripcion = data.value;
@@ -205,71 +240,110 @@ app.controller('GestionProductosController', function GestionProductosController
 	}).dxValidator({
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar la descripción de la Producto"
+			message: "Debe Indicar la descripción del Producto"
 		}, {
 			type: "stringLength",
-			max: 50,
+			max: 255,
 			min: 0,
-			message: "La descripción de la Producto no puede ser mayor a 50 caracteres"
+			message: "La descripción del Producto no puede ser mayor a 255 caracteres"
 		}]
 	});
+	//Unidades
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'Unidad',
+		urlapi: '/api/Unidades/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 2,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}
+		).then(function (Datos) {
+			$scope.txtUnidad = Datos;
+		});
+	//Tarifas Iva
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'TarifaIva',
+		urlapi: '/api/TarifasIva/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 3,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}
+	).then(function (Datos) {
+		$scope.txtTarifaIva = Datos;
+	});
+	//TarifasRteFte
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'TarifasRteFte',
+		urlapi: '/api/TarifasRetencion/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 4,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}
+	).then(function (Datos) {
+		$scope.txtTarifasRteFte = Datos;
+	});
 
-	$("#StrCodigoDIAN").dxTextBox({
-		tabIndex: 2,
+	$("#txtEAN").dxTextBox({
+		tabIndex: 5,
+		onValueChanged: function (data) {
+			Datos_StrDescripcion = data.value;
+		}
+	});
+
+
+
+	$("#txtPrecioVenta").dxTextBox({
+		tabIndex: 6,
 		onValueChanged: function (data) {
 			Datos_StrCodigoDIAN = data.value;
 		}
-	}).dxValidator({
-		validationRules: [{
-			type: "stringLength",
-			max: 6,
-			min: 0,
-			message: "La descripción de la Producto no puede ser mayor a 6 caracteres"
-		}]
 	});
 	//Formulario que envia datos al servidor luego de validar campos requeridos
-	$("#frmUnidad").on("submit", function (e) {
-		GuardarUnidad();
+	$("#frmProducto").on("submit", function (e) {
+		GuardarProducto();
 		e.preventDefault();
 	});
 	//Botoón guardar
 	$("#Guardar").dxButton({
-		tabIndex: 3,
+		tabIndex: 7,
 		text: "Guardar",
 		type: "default",
 		useSubmitBehavior: true
 	});
 
 	//Guardar Producto
-	function GuardarUnidad() {
+	function GuardarProducto() {
 		//Nuevo
 		if (Proceso == "Nuevo") {
 
-			var ObjUnidades = ({
+			var ObjProducto = ({
 				StrIdProducto: Datos_StrIdProducto,
 				StrDescripcion: Datos_StrDescripcion,
 				StrCodigoDIAN: Datos_StrCodigoDIAN
 			});
 
-			SrvUnidades.Guardar(ObjUnidades).then(function (data) {
-				var NuevaUnidad = [{
-					StrIdProducto: data.StrIdProducto,
-					StrDescripcion: data.StrDescripcion,
-					StrCodigoDIAN: data.StrCodigoDIAN,
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
-				}];
-				CodigoUnidadGlobal = data.StrIdProducto;
-				$rootScope.cargarUnidades(NuevaUnidad);
+			SrvProductos.Guardar(ObjProducto).then(function (data) {
+				var NuevoProducto = [
+								{
+									StrIdProducto: options.data.StrIdProducto,
+									StrDescripcion: options.data.StrDescripcion,
+									StrUnidad: options.data.StrUnidad,
+									IntIva: options.data.IntIva,
+									IntRetencion: options.data.IntRetencion,
+									Strauxiliar: options.data.Strauxiliar,
+									IntPrecio1: options.data.IntPrecio1,
+									//IntImpuesto1: options.data.IntImpuesto1,
+								}];
+				CodigoProductoGlobal = data.StrIdProducto;
+				$rootScope.cargarProductos(NuevoProducto);
 				FocoRegistro(data.StrIdProducto);
 				$("#gridProductos").dxDataGrid("instance").refresh();
 				$("#gridProductos").dxDataGrid("instance").focus();
 
 				//Cierro la vista modal
-				cerrarModal('modal_Unidades');
+				cerrarModal('modal_Productos');
 			}, function (response) {
 				$('#txtStrIdProducto').focus();
 			});
@@ -277,15 +351,15 @@ app.controller('GestionProductosController', function GestionProductosController
 		//Editar
 		if (Proceso == "Editar") {
 
-			var ObjUnidades = ({
+			var ObjProducto = ({
 				StrIdProducto: Datos_StrIdProducto,
 				StrDescripcion: Datos_StrDescripcion,
 				StrCodigoDIAN: Datos_StrCodigoDIAN
 			});
 
-			SrvUnidades.Editar(ObjUnidades, CodigoUnidadGlobal).then(function (data) {
+			SrvProductos.Editar(ObjProducto, CodigoProductoGlobal).then(function (data) {
 
-				var UnidadActualizada = {
+				var ProductoActualizado = {
 					StrIdProducto: data.StrIdProducto,
 					StrDescripcion: data.StrDescripcion,
 					StrCodigoDIAN: data.StrCodigoDIAN,
@@ -297,30 +371,30 @@ app.controller('GestionProductosController', function GestionProductosController
 				};
 
 				//Validamos si cambio la clave primaria del Maestro
-				if (data.StrIdProducto != CodigoUnidadGlobal) {
+				if (data.StrIdProducto != CodigoProductoGlobal) {
 
 					//Eliminamos la Producto
-					AlmacenUnidades.push([{
+					AlmacenProductos.push([{
 						type: "remove",
-						key: CodigoUnidadGlobal
+						key: CodigoProductoGlobal
 					}]);
 					//Se carga nuevamente la Producto					
-					$rootScope.cargarUnidades([UnidadActualizada]);
+					$rootScope.cargarProductos([ProductoActualizado]);
 				} else {
-					//Si solo cambio datos de la Producto, entonces solo hacemos update
-					AlmacenUnidades.push([{
+					//Si solo cambio datos del Producto, entonces solo hacemos update
+					AlmacenProductos.push([{
 						type: "update",
-						key: CodigoUnidadGlobal,
-						data: UnidadActualizada
+						key: CodigoProductoGlobal,
+						data: ProductoActualizado
 					}]);
 				}
-				CodigoUnidadGlobal = data.StrIdProducto;
-				limpiarUnidad();
+				CodigoProductoGlobal = data.StrIdProducto;
+				limpiarProducto();
 				FocoRegistro(data.StrIdProducto);
 				$("#gridProductos").dxDataGrid("instance").refresh();
 				$("#gridProductos").dxDataGrid("instance").focus();
 				//Cierro la vista modal				
-				cerrarModal('modal_Unidades');
+				cerrarModal('modal_Productos');
 			}, function (response) {
 				$('#txtStrIdProducto').focus();
 			});
@@ -336,13 +410,9 @@ app.controller('GestionProductosController', function GestionProductosController
 		}, 500);
 	}
 
-
-
 	//Nuevo
-	$rootScope.nuevaUnidad = function () {
-		$("#StrIdProducto").dxTextBox({ value: "" });
-		$("#StrDescripcion").dxTextBox({ value: "" });
-		$("#StrCodigoDIAN").dxTextBox({ value: "" });
+	$rootScope.nuevoProducto = function () {
+		limpiarProducto();
 		Proceso = "Nuevo";
 		$('input[accesskey="StrIdProducto"]').attr('id', 'txtStrIdProducto');
 		setTimeout(function () {
@@ -351,11 +421,17 @@ app.controller('GestionProductosController', function GestionProductosController
 	}
 
 	//Editar
-	$rootScope.editarUnidad = function (Producto, descripcion, codigoDIAN) {
-		CodigoUnidadGlobal = Producto;
-		$("#StrIdProducto").dxTextBox({ value: Producto });
-		$("#StrDescripcion").dxTextBox({ value: descripcion });
-		$("#StrCodigoDIAN").dxTextBox({ value: codigoDIAN });
+	$rootScope.editarProducto = function (data) {
+		CodigoProductoGlobal = data.Producto;
+
+		$("#txtIdProducto").dxTextBox({ value: data.StrIdProducto });
+		$("#txtDescripcion").dxTextBox({ value: data.StrDescripcion });
+		Set_Unidad(data.StrUnidad.toUpperCase());
+		Set_TarifaIva(data.IntIva);
+		Set_TarifasRteFte(data.IntRetencion);
+		$("#txtEAN").dxTextBox({ value: data.Strauxiliar });
+		$("#txtPrecioVenta").dxTextBox({ value: data.IntPrecio1 });
+
 		Proceso = "Editar";
 		$('input[accesskey="StrIdProducto"]').attr('id', 'txtStrIdProducto');
 		setTimeout(function () {
@@ -363,10 +439,15 @@ app.controller('GestionProductosController', function GestionProductosController
 		}, 100);
 	}
 
-	limpiarUnidad = function () {
-		$("#StrIdProducto").dxTextBox({ value: "" });
-		$("#StrDescripcion").dxTextBox({ value: "" });
-		$("#StrCodigoDIAN").dxTextBox({ value: "" });
+	//Limpia la pantalla para crear nuevo registro
+	limpiarProducto = function () {
+		$("#txtIdProducto").dxTextBox({ value: "" });
+		$("#txtDescripcion").dxTextBox({ value: "" });
+		Set_Unidad("");
+		Set_TarifaIva("");
+		Set_TarifasRteFte("");
+		$("#txtEAN").dxTextBox({ value: "" });
+		$("#txtPrecioVenta").dxTextBox({ value: "" });
 		Proceso = "Nuevo";
 	}
 
@@ -382,11 +463,11 @@ app.controller('GestionProductosController', function GestionProductosController
 		//Validamos tecla F2 para actualizar
 		if (evt.key == 'F2' && Editar == "visibility") {
 			//Validamos si la clave primaria del maestro esta llena
-			if (CodigoUnidadGlobal != undefined && CodigoUnidadGlobal != "") {
-				AlmacenUnidades.byKey(CodigoUnidadGlobal)
+			if (CodigoProductoGlobal != undefined && CodigoProductoGlobal != "") {
+				AlmacenProductos.byKey(CodigoProductoGlobal)
 					.done(function (data) {
-						abrirModal('modal_Unidades');
-						$rootScope.editarUnidad(CodigoUnidadGlobal, data.StrDescripcion, data.StrCodigoDIAN);
+						abrirModal('modal_Productos');
+						$rootScope.editarProducto(CodigoProductoGlobal, data.StrDescripcion, data.StrCodigoDIAN);
 					})
 					.fail(function (error) {
 						console.log(error);
@@ -395,10 +476,10 @@ app.controller('GestionProductosController', function GestionProductosController
 		}
 		//Validamos tecla Delete para eliminar
 		if (evt.key == 'Delete' && Eliminar == "visibility") {
-			if (CodigoUnidadGlobal != undefined && CodigoUnidadGlobal != "") {
-				var r = confirm("Desea eliminar la Producto '" + CodigoUnidadGlobal + "' ?");
+			if (CodigoProductoGlobal != undefined && CodigoProductoGlobal != "") {
+				var r = confirm("Desea eliminar la Producto '" + CodigoProductoGlobal + "' ?");
 				if (r == true) {
-					$rootScope.EliminarUnidad(CodigoUnidadGlobal);
+					$rootScope.EliminarProducto(CodigoProductoGlobal);
 				}
 			}
 		}

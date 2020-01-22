@@ -51,7 +51,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		public int ConsultarDocumentoConsecutivo(string codigo_transaccion)
 		{
 			var datos = (from item in context.TblDocumentos
-				where item.IntEmpresa == this.autenticacion.App_Codigo
+				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 				      && item.IntTransaccion.Equals(codigo_transaccion)
 				select item).OrderByDescending(x => x.IntDocumento).Take(1).FirstOrDefault();
 

@@ -1,0 +1,75 @@
+﻿var AppSrvTransacciones = angular.module('AppSrvTransacciones', ['dx'])
+.config(function ($httpProvider) {
+	$httpProvider.interceptors.push(myInterceptorToken);
+})
+.service('SrvTransacciones', function ($http, $location, $q) {
+
+	//Ontener todos los Transacciones
+	this.Obtener = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Consultar').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Ontener todos los Transacciones sin permisos
+	this.ObtenerSinPermiso = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Consultar?valida_permiso=false').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Ontener Configuracion de la Transaccion
+	this.ConsultarConfiguracion = function (codigo_transaccion) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ConsultarConfiguracion?codigo_transaccion=' + codigo_transaccion).then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}	
+
+	//Guardar Documento
+	this.Guardar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+			DevExpress.ui.notify("Documento Creado con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Editar  Documento
+	this.Editar = function (datos, unidad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Actualizar?Unidad=' + unidad, data: datos, method: 'Put' }).then(function (response) {
+			DevExpress.ui.notify("Documento Actualizado con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Eliminar Documento
+	this.Eliminar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Eliminar?StrIdUnidad=' + datos, method: 'DELETE' }).then(function (response) {
+			DevExpress.ui.notify("Documento Eliminado con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+
+
+
+
+
+});
