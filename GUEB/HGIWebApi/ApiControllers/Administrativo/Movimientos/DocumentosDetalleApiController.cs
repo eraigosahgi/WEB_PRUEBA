@@ -32,6 +32,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle _detalle = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle(auth);
 
 				//Guardamos registro
+				TblDocumentosDetalle.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
 				TblDetalleDocumentos detalle = _detalle.Insertar(TblDocumentosDetalle);
 
 				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
