@@ -79,7 +79,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						det.IntValorUnitario,
 						det.IntValorIva,
 						det.IntValorTotal,
-						det.IntPorDescuento,
+						IntPorDescuento = (det.IntPorDescuento * 100),
 						det.IntValorDescuento,
 						det.IntVrImpuesto1,
 						det.IntVlrBaseImpto,
