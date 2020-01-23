@@ -107,12 +107,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.IntRetIca,
 					documento.IntNeto,
 					documento.IdSeguridad,
+					documento.StrObservaciones,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,
 						det.IntDocumento,
 						det.StrProducto,
-						StrDescripcion = "",
+						det.TblProductos.StrDescripcion,
 						det.IntCantidad,
 						det.IntValorUnitario,
 						det.IntValorIva,
@@ -121,8 +122,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						det.IntValorDescuento,
 						det.IntVrImpuesto1,
 						det.IntVlrBaseImpto,
-						det.IdSeguridad
-					}),
+						det.IdSeguridad,
+						det.IntId
+					}).OrderBy(d => d.IntId),
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
