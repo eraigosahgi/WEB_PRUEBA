@@ -194,6 +194,8 @@ namespace HGIWebApi.ApiControllers
 					codigo_tercero = true,
 					//depende del resultado indica si el DocRef del encabezado esta permitido para ingresar informacion solo numerica
 					documento_referencia = (transaccion.IntDctoRef == 1) ? true : false,
+					//Si es una Nota habilita el campo para que ingrese la transaccion donde se hizo la Factura.
+					codigo_transaccion_aux = (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4) ? true : false,
 					//Permite ingresar la fecha del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
 					fecha_doc = true,
 					//Permite ingresar la fecha de vencimiento del documento en el encabezado - por defecto siempre debe mostrar la fecha actual

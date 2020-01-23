@@ -91,6 +91,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.IntDocumento,
 					documento.StrTercero,
 					documento.DatFecha,
+					documento.IntTranAux,
 					documento.IntDocRef,
 					documento.DatVencimiento,
 					documento.StrPlazo,
