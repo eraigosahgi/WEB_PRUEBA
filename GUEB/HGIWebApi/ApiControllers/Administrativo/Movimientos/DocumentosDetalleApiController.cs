@@ -40,6 +40,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion,detalle.IntDocumento);
 
+				_documento.TotalesDocumento(ref documento,detalle);
+
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
