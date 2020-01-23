@@ -34,6 +34,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Guardamos registro
 				TblDetalleDocumentos detalle = _detalle.Insertar(TblDocumentosDetalle);
 
+				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+				TblProductos producto = _producto.Consultar(TblDocumentosDetalle.StrProducto);
+
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion,detalle.IntDocumento);
 
@@ -48,18 +51,31 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.DatVencimiento,
 					documento.StrPlazo,
 					documento.IntPorDescuento,
+					documento.IntValor,
+					documento.IntSubtotal,
+					documento.IntDDescuento,
+					documento.IntIva,
+					documento.IntVrImpuesto1,
+					documento.IntTotal,
+					documento.IntRetFte,
+					documento.IntRetIva,
+					documento.IntRetCree,
+					documento.IntRetIca,
+					documento.IntNeto,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,
 						det.IntDocumento,
 						det.StrProducto,
+						producto.StrDescripcion,
 						det.IntCantidad,
-						det.IntCantidadDoc,
 						det.IntValorUnitario,
 						det.IntValorIva,
 						det.IntValorTotal,
 						det.IntPorDescuento,
-						det.IntValorDescuento
+						det.IntValorDescuento,
+						det.IntVrImpuesto1,
+						det.IntVlrBaseImpto
 					}),
 					Permiso = new
 					{
