@@ -85,7 +85,8 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 		},
 		pager: {
 			showPageSizeSelector: true,
-			allowedPageSizes: [10, 15, 20]
+			allowedPageSizes: [10, 15, 20],
+			showInfo: true
 		},
 		onContentReady: function (e) {
 			if (Agregar) {
@@ -242,9 +243,6 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 
 //Controlador de gestión del Producto
 app.controller('GestionProductosController', function GestionProductosController($scope, $rootScope, $location, SrvProductos, SrvComboTabla) {
-
-
-
 
 	$("#summary").dxValidationSummary({});
 

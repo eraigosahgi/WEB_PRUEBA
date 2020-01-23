@@ -65,7 +65,8 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 			},
 			pager: {
 				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20]
+				allowedPageSizes: [10, 15, 20],
+				showInfo: true
 			},
 			onContentReady: function (e) {
 				if (Agregar) {

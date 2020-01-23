@@ -9,23 +9,21 @@ var consecutivoProducto = 0;
 var Indice = 4;
 var documento_productos = [];
 
-documento_productos = [{
-	"IdSeguridad": "",
-	"IdProducto": "",
-	"StrProducto": "",
-	"Cantidad": "",
-	"VrUnitario": "",
-	"VrTotal": "",
-	"VrIva": "",
-	"IntPorDescuento": "",
-	"IntValorDescuento": ""
-}
-];
+
 var AlmacenDocumentos = new DevExpress.data.ArrayStore({
-	key: "IdProducto",
+	key: "IdSeguridad",
 	data: documento_productos
 });
 
+var detalle_en_blanco = [{
+	"StrProducto": "",
+	"StrDescripcion": "",
+	"IntCantidad": "",
+	"IntValorUnitario": "",
+	"IntValorTotal": "",
+	"IntValorIva": "",
+	"IdSeguridad": ""
+}];
 
 
 //Variables del formulario
@@ -62,7 +60,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 
 	//Documento
-	$("#txtDocumento").dxTextBox({
+	$("#txtDocumento").dxNumberBox({
 		value: "",
 		tabIndex: 0,
 		onFocusOut: function (data) {
@@ -127,8 +125,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//Detalle documento			
 	//Consultar Detalle de productos
-	ConsultarDetalleProductos();
-	function ConsultarDetalleProductos() {
+	ConsultarDetalleProductos("");
+	function ConsultarDetalleProductos(data) {
+		if (data == undefined) {
+			documento_productos = detalle_en_blanco;
+		}
+		documento_productos = data;
+		AlmacenDocumentos = new DevExpress.data.ArrayStore({
+			key: "IdSeguridad",
+			data: documento_productos
+		});
+
+		consecutivoProducto = 0;
 		$("#gridDocumentos").dxDataGrid({
 			dataSource: {
 				store: AlmacenDocumentos,
@@ -154,10 +162,23 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				} catch (err) {
 				}
 
-			}
-
-
+			},
+			allowColumnResizing: true
 		, columns: [
+		{
+
+			width: "3%",
+			visible: true,
+			allowFiltering: false,
+			allowSorting: false,
+
+			cellTemplate: function (container, options) {
+				consecutivoProducto++;
+				$('<div style=\"width: "100%"\">')
+					.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  style=\"width: 100%;" >' + consecutivoProducto + '</label>'))
+					.appendTo(container);
+			},
+		},
 
 			{
 				caption: "",
@@ -184,11 +205,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				}
 			},
 			{
+				caption: "",
 				dataField: "IdSeguridad",
 				width: "1%",
 				visible: false,
 				cellTemplate: function (container, options) {
-					consecutivoProducto++;
 					$('<div style=\"width: 100%">')
 						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtIdSeguridad_' + consecutivoProducto + '"  style=\"width: 100%; margin-top:10px; margin-left:6px; font-size:16px" >' + options.data.IdSeguridad + '</label>'))
 						.appendTo(container);
@@ -196,37 +217,41 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 
 			{
-				dataField: "Producto",
+				caption: "Producto",
+				dataField: "StrProducto",
 				width: "15%",
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
+
 					Indice++;
 					$('<div style=\"width: 100%">')
-						.append($('<input class="form-control dx-Next ng-pristine ng-untouched ng-valid ng-empty" onkeydown="AbrirModalProductos(' + consecutivoProducto + ')"   tabindex="' + Indice + '" style=\"width: 100%" id=txtProducto_' + consecutivoProducto + "  onblur=ValidarCodigo('txtProducto_" + consecutivoProducto + "'); value=" + options.data.IdProducto + '>'))
+						.append($('<input class="form-control dx-Next ng-pristine ng-untouched ng-valid ng-empty" onkeydown="AbrirModalProductos(' + consecutivoProducto + ')"   tabindex="' + Indice + '" style=\"width: 100%" id=txtProducto_' + consecutivoProducto + "  onblur=ValidarCodigo('txtProducto_" + consecutivoProducto + "'); value=" + options.data.StrProducto + '>'))
 						.appendTo(container);
 				},
 			}, {
 				dataField: "Descripción",
+				dataField: "StrDescripcion",
 				width: "35%",
 				visible: true,
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
 					$('<div style=\"width: "100%"\">')
-						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtDescripcion_' + consecutivoProducto + '"  style=\"width: 100%; margin-top:10px; margin-left:6px; font-size:16px" >' + options.data.StrProducto + '</label>'))
+						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtDescripcion_' + consecutivoProducto + '"  style=\"width: 100%; margin-top:10px; margin-left:6px; font-size:16px" >' + options.data.StrDescripcion + '</label>'))
 						.appendTo(container);
 				},
 			},
 			{
-				dataField: "Cantidad",
+				caption: "Cantidad",
+				dataField: "IntCantidad",
 				width: "10%",
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
 					Indice++;
 					$('<div style=\"width:100%"\">')
-						.append($('<input type="number" class="form-control  dx-Next  ng-pristine ng-untouched ng-valid ng-empty" id="txtCantidad_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="">'))
+						.append($('<input type="number" class="form-control  dx-Next  ng-pristine ng-untouched ng-valid ng-empty" id="txtCantidad_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="' + FormatoHgi.monto(options.data.IntCantidad) + '">'))
 						.appendTo(container);
 				},
 
@@ -234,14 +259,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 			,
 			{
-				dataField: "Vr Unitario",
+				caption: "Vr Unitario",
+				dataField: "IntValorUnitario",
 				width: "10%",
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
 					Indice++;
 					$('<div style=\"width:100%"\">')
-						.append($('<input type="number" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtValorUnitario_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="">'))
+						.append($('<input type="number" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtValorUnitario_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="' + options.data.IntValorUnitario + '">'))
 						.appendTo(container);
 				},
 
@@ -249,13 +275,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 			,
 			{
-				dataField: "Vr Total",
+				caption: "Vr Total",
+				dataField: "IntValorTotal",
 				width: "10%",
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
 					$('<div style=\"width: "100%"\">')
-						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  style=\"width: 100%; margin-top:10px; margin-left:6px" >' + options.data.VrTotal + '</label>'))
+						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  style=\"width: 100%; margin-top:10px; margin-left:6px" >' + FormatoHgi.monto(options.data.IntValorTotal) + '</label>'))
 						.appendTo(container);
 				},
 
@@ -263,27 +290,29 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 			{
 				dataField: "PDes",
+				dataField: "IntPorDescuento",
 				width: "10%",
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
 					Indice++;
 					$('<div style=\"width: "100%"\">')
-						.append($('<input type="number" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtPDes_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="">'))
+						.append($('<input type="number" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtPDes_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="' + FormatoHgi.monto(options.data.IntPorDescuento) + '">'))
 						.appendTo(container);
 				},
 
 
 			},
 			{
-				dataField: "Vr Des",
+				caption: "Vr Des",
+				dataField: "IntValorDescuento",
 				width: "10%",
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
 					Indice++;
 					$('<div style=\"width: "100%"\">')
-						.append($('<input type="number" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtVrDes_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="">'))
+						.append($('<input type="number" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtVrDes_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="' + FormatoHgi.monto(options.data.IntValorDescuento) + '">'))
 						.appendTo(container);
 				},
 
@@ -291,12 +320,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 			{
 				dataField: "Vr Iva",
+				dataField: "IntValorIva",
 				width: "10%",
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
 					$('<div style=\"width: "100%"\">')
-						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  style=\"width: 100%; margin-top:10px; margin-left:6px" >' + options.data.VrIva + '</label>'))
+						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  style=\"width: 100%; margin-top:10px; margin-left:6px" >' + FormatoHgi.monto(options.data.IntValorIva) + '</label>'))
 						.appendTo(container);
 				},
 
@@ -304,6 +334,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 		]
 		});
+
+		//Crear Nueva linea en blanco
+
+		CrearNuevoDetalle(detalle_en_blanco);
 	}
 
 	//Campos de totales y observaciones
@@ -314,12 +348,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}).dxTextArea("instance");
 
 	//**************************
-
 	$("#txtRteFte").dxTextBox({
 		readOnly: true
 		, value: "0.00"
 	});
-
 	$("#txtRetIva").dxTextBox({
 		readOnly: true
 		, value: "0.00"
@@ -336,15 +368,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		readOnly: true
 		, value: "0.00"
 	});
-
 	//*************************
-
-
 	$("#txtValor").dxTextBox({
 		readOnly: true
 		, value: "0.00"
 	});
-
 	$("#txtDescuento").dxTextBox({
 		readOnly: true
 		, value: "0.00"
@@ -384,7 +412,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		DevExpress.ui.notify("Guardando Documento", 'success', 3000);
 		console.log(ObjDocumento);
 		SrvDocumentos.Guardar(ObjDocumento).then(function (data) {
-			$("#txtDocumento").dxTextBox({ value: data.IntDocumento });
+			$("#txtDocumento").dxNumberBox({ value: data.IntDocumento });
 			$('#txtProducto_1').focus();
 		});
 
@@ -403,21 +431,55 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			DevExpress.ui.notify("Debe ingresar el numero del documento", 'error', 3000);
 			return false;
 		}
-		console.log("Consulto");
-		//SrvDocumentos.Obtener(Codigo).then(function (data) {
-		//	$("#txtDocumento").dxTextBox({ value: data.IntDocumento });
-		//	Set_Transaccion(data.IntTransaccion);
-		//});
+		SrvDocumentos.ObtenerPorDocumento(txt_hgi_Transaccion, txt_hgi_Documento).then(function (data) {
+			$("#txtDocumento").dxNumberBox({ value: data.IntDocumento });
+			try {
+				console.log("Respuesta del Detalle", data);
+				ConsultarDetalleProductos(data.detalles);
+			} catch (e) {
+
+			}
+
+			try {
+				LlenarEncabezado(data);
+			} catch (e) {
+
+			}
+		});
+	}
+
+	function LlenarEncabezado(data) {
+		//		$("#txtObservaciones").dxTextArea({ value: data.IntRetFte }).dxTextArea("instance");
+
+		//$("#txtTercero").dxTextBox({ value: data.StrTercero });
+		Set_txtTercero(data.StrTercero);
+		$("#txtDocRef").dxTextBox({ value: data.IntDocRef });
+		$("#txtFecha").dxTextBox({
+			displayFormat: "yyyy-MM-dd",
+			value: data.DatFecha
+		});
+
+		$("#txtRteFte").dxTextBox({ value: FormatoHgi.monto(data.IntRetFte) });
+		$("#txtRetIva").dxTextBox({ value: FormatoHgi.monto(data.IntRetIva) });
+		$("#txtAutReteF").dxTextBox({ value: FormatoHgi.monto(data.IntRetCree) });
+		$("#txtRetIca").dxTextBox({ value: FormatoHgi.monto(data.IntRetIca) });
+		$("#txtNeto").dxTextBox({ value: FormatoHgi.monto(data.IntNeto) });
+		$("#txtValor").dxTextBox({ value: FormatoHgi.monto(data.IntValor) });
+		$("#txtDescuento").dxTextBox({ value: FormatoHgi.monto(data.IntDDescuento) });
+		$("#txtSubTotal").dxTextBox({ value: FormatoHgi.monto(data.IntSubtotal) });
+		$("#txtIva").dxTextBox({ value: FormatoHgi.monto(data.IntIva) });
+		$("#txtImpCon").dxTextBox({ value: FormatoHgi.monto(data.IntVrImpuesto1) });
+		$("#txtTotal").dxTextBox({ value: FormatoHgi.monto(data.IntTotal) });
 	}
 
 
 	LimpiarDocumento = function () {
-		//$("#txtDocumento").dxTextBox({ value: "" });
+		//$("#txtDocumento").dxNumberBox({ value: "" });
 		Set_txtTercero("");
 		Set_TxtTransaccionRef("");
 		$("#txtDocRef").dxTextBox({ value: "" });
 		$("#txtFecha").dxDateBox({ value: new Date().toISOString() });
-		ConsultarDetalleProductos();
+		ConsultarDetalleProductos("");
 	}
 
 	//Tecla Enter Transacciones
@@ -425,8 +487,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		//Validamos que la transacción no este vacia para ir a buscar la configuración
 		if (codigo_transaccion != undefined && codigo_transaccion != "") {
 			SrvTransacciones.ConsultarConfiguracion(codigo_transaccion).then(function (configuracion_transaccion) {
-				DevExpress.ui.notify("Ultimo documento: " + configuracion_transaccion.ultimo_consecutivo, 'success', 6000);
-				console.log(configuracion_transaccion);
+				DevExpress.ui.notify("Ultimo documento: " + configuracion_transaccion.ultimo_consecutivo, 'success', 6000);				
 			});
 		}
 	}
@@ -442,21 +503,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		SrvDocumentos.GuardarDetalle(detalle).then(function (data) {
 			console.log("Respuesta del Detalle", data);
-			//cargarDocumentos(detalle_en_blanco);
-			//var detalle_en_blanco = [{
-			//	"IdProducto": "",
-			//	"StrProducto": "",
-			//	"Cantidad": "",
-			//	"VrUnitario": "",
-			//	"VrTotal": "",
-			//	"VrIva": "",
-			//	"IdSeguridad": ""
-			//}]
-			//cargarDocumentos(detalle_en_blanco);
-			//setTimeout(function () {
-			//	$('.dx-Grid-Next:eq(' + Index + 1 + ')').focus();
-			//}
-			//	, 2000);
+			//documento_productos = data.detalles;
+			ConsultarDetalleProductos(data.detalles);
+			setTimeout(function () {
+				$('.dx-Grid-Next:eq(' + Indice + 1 + ')').focus();
+			}
+				, 2000);
 		}
 		);
 	}
@@ -587,7 +639,7 @@ function TeclaEnterTerceros() {
 
 
 //Carga nuevo Producto
-function cargarDocumentos(data) {
+function CrearNuevoDetalle(data) {
 	consecutivoProducto = 0;
 	if (data != "") {
 		data.forEach(function (d) {
