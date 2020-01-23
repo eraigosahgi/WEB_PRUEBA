@@ -21,7 +21,7 @@ app.config(function ($routeProvider) {
 	})
 	.when("/", {
 		template: '<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%;margin-top: 10%; opacity: 0.1;" />',
-		controller:'homeController'
+		controller: 'homeController'
 	})
 	.when("/Documentos", {
 		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
@@ -36,7 +36,8 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 	//Cargar Menu
 
 	$('#lblRutaPagina').text("Inicio");
-	SrvMenu.ObtenerMenu().then(function(Datos) {
+
+	SrvMenu.ObtenerMenu().then(function (Datos) {
 		$scope.Menu = Datos;
 		CargarDatosMaster();
 	});
@@ -44,7 +45,17 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 
 	$scope.CambiarEmpresa = function AgregarProducto(datos_empresa) {
 
-		SrvUsuarios.CambioEmpresa(datos_empresa.IntIdEmpresa, datos_empresa.StrNit).then(function(response) {
+		var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+		var
+		anyo = datos_usuario[0].IntAnoAd,
+		periodo = datos_usuario[0].IntPeriodoAd,
+		empresa_codigo = datos_usuario[0].IntEmpresaAd,
+		modo = datos_usuario[0].IntModoCo,
+		valor_letras = datos_usuario[0].StrMoneda;
+
+		//anyo, periodo, empresa_codigo, modo, valor_letras, empresa_identificacion
+		SrvUsuarios.CambioEmpresa(anyo, periodo, datos_empresa.IntIdEmpresa, modo, valor_letras, datos_empresa.StrNit).then(function (response) {
 
 			try {
 				if (response != null) {
@@ -53,26 +64,22 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 						throw new Error(response.Notificacion.Mensaje);
 					else {
 						if (response.JwtToken != null && response.JwtToken != "") {
-							sessionStorage.setItem("Token", response.JwtToken);
-							sessionStorage.setItem("Menu", response.Menu);
-							sessionStorage.setItem("DatosUsuario", response.DatosUsuario);
-							sessionStorage.setItem("ListadoEmpresas", response.ListadoEmpresas);
-
+							SessionStorageToken(response);
 							CargarDatosMaster();
 
 						} else {
 							swal.fire({
-									title: 'Notificación',
-									text: 'Autenticación inválida.',
-									type: 'warning',
-									buttonsStyling: false,
-									confirmButtonClass: clase_boton,
-									confirmButtonText: 'Aceptar',
-								}).then(function(result) {
-								if(result.value) {
+								title: 'Notificación',
+								text: 'Autenticación inválida.',
+								type: 'warning',
+								buttonsStyling: false,
+								confirmButtonClass: clase_boton,
+								confirmButtonText: 'Aceptar',
+							}).then(function (result) {
+								if (result.value) {
 									window.location.assign("Autenticacion.html");
 								}
-								});
+							});
 						}
 					}
 
@@ -80,15 +87,15 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 			} catch (e) {
 				$('#wait').hide();
 				swal.fire({
-						title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-					});
+					title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
 			}
 
 		}, function errorCallback(response) {
 			$('#wait').hide();
 			swal.fire({
-					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-				});
+				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+			});
 		});
 
 	};
@@ -112,7 +119,7 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 				}
 			}
 		}
-		};
+	};
 
 
 });

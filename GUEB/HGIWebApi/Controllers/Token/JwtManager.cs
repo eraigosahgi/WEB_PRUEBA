@@ -74,14 +74,18 @@ namespace WebApi.Jwt
 
 					List<TblUsuarios> lista_usuario = new List<TblUsuarios>();
 					lista_usuario.Add(datos_usuarios);
-
+					
 					string json_usuario = JsonConvert.SerializeObject(lista_usuario.Select(item => new
 					{
 						item.StrIdUsuario,
 						item.StrNombre,
 						item.StrMail,
 						item.IntPerfil,
-						item.IntEmpresaAd
+						item.IntEmpresaAd,
+						item.IntAnoAd,
+						item.IntPeriodoAd,
+						item.IntModoCo,
+						item.StrMoneda
 					}));
 
 					respuesta_token.DatosUsuario = json_usuario;
@@ -173,11 +177,15 @@ namespace WebApi.Jwt
 		/// <summary>
 		/// Realiza la actualización de la empresa en el usuario y refresca el token de usuario.
 		/// </summary>
+		/// <param name="anyo"></param>
+		/// <param name="periodo"></param>
 		/// <param name="empresa_codigo"></param>
+		/// <param name="modo"></param>
+		/// <param name="valor_letras"></param>
 		/// <param name="empresa_identificacion"></param>
 		/// <param name="User"></param>
 		/// <returns></returns>
-		public static AutenticacionRespuesta CambiarEmpresa(short empresa_codigo, string empresa_identificacion, System.Security.Principal.IPrincipal User = null)
+		public static AutenticacionRespuesta CambiarEmpresa(short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, string empresa_identificacion, System.Security.Principal.IPrincipal User = null)
 		{
 			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
@@ -189,16 +197,13 @@ namespace WebApi.Jwt
 				ObjAuth datos_token = new ObjAuth();
 				datos_token = clase.ObtenerClaims(identity);
 
-				//Actualizar usuario
 
 
 				ModeloAutenticacion modelo_autenticacion = ValidacionesToken.ValidarPermisos("", false, Crud.Actualizar, User);
 				Ctrl_Usuarios ctrl_usuarios = new Ctrl_Usuarios(modelo_autenticacion);
 
-				TblUsuarios datos_usuario = ctrl_usuarios.Consultar(datos_token.CodigoUsuario);
-				datos_usuario.IntEmpresaAd = empresa_codigo;
-
-				TblUsuarios usuario_actualizado = ctrl_usuarios.Actualizar(datos_usuario);
+				//Actualizar información cambio de periodo usuario.
+				TblUsuarios usuario_actualizado = ctrl_usuarios.ActualizarPeriodo(datos_token.CodigoUsuario, anyo, periodo, empresa_codigo, modo, valor_letras);
 
 				if (usuario_actualizado != null)
 				{

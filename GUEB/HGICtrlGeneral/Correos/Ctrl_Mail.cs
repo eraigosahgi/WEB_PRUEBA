@@ -118,8 +118,8 @@ namespace HGICtrlGeneral.Correos
 				remitente_mail.Tipo = 0;
 				lista_destinatarios.Add(remitente_mail);
 
-				if (string.IsNullOrEmpty(empresa_identificacion))
-					throw new ApplicationException("Parámetro empresa_identificacion de tipo string inválido.");
+				if (string.IsNullOrWhiteSpace(contenido_html) && string.IsNullOrWhiteSpace(contenido_texto))
+					throw new ApplicationException("No se encontró un contenido para el mensaje.");
 
 				if (string.IsNullOrEmpty(asunto_envio))
 					throw new ApplicationException("Parámetro asunto_envio de tipo string inválido.");
@@ -160,9 +160,6 @@ namespace HGICtrlGeneral.Correos
 
 				if (datos_cia == null)
 					throw new ApplicationException("No se encontraró una configuración para la compañía");
-
-				if (string.IsNullOrEmpty(datos_cia.StrUrlPlataformaServicios))
-					throw new ApplicationException("Parámetro url_plataforma de tipo string inválido.");
 
 				if (string.IsNullOrEmpty(datos_cia.StrUrlPlataformaServicios))
 					throw new ApplicationException("Parámetro url_plataforma de tipo string inválido.");

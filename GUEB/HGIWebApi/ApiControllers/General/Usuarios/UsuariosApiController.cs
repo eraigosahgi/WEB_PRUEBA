@@ -163,11 +163,11 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/Usuarios/CambioEmpresa")]
-		public HttpResponseMessage CambioEmpresaUsuario(short empresa_codigo, string empresa_identificacion)
+		public HttpResponseMessage CambioEmpresa(short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, string empresa_identificacion)
 		{
 			try
 			{
-				AutenticacionRespuesta respuesta_token = JwtManager.CambiarEmpresa(empresa_codigo, empresa_identificacion, User);
+				AutenticacionRespuesta respuesta_token = JwtManager.CambiarEmpresa(anyo, periodo, empresa_codigo, modo, valor_letras, empresa_identificacion, User);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
 			}

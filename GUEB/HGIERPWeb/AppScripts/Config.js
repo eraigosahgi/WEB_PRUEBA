@@ -27,6 +27,18 @@ function cerrarModal(ventana) {
 }
 
 
+//Almacena la información del token en la sessionStorage
+function SessionStorageToken(response) {
+
+	if (response != undefined || response != null) {
+		sessionStorage.setItem("Token", response.JwtToken);
+		sessionStorage.setItem("Menu", response.Menu);
+		sessionStorage.setItem("DatosUsuario", response.DatosUsuario);
+		sessionStorage.setItem("ListadoEmpresas", response.ListadoEmpresas);
+	}
+}
+
+
 
 //Fucnión para la Tecla Enter
 document.addEventListener('keypress', function (evt) {

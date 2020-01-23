@@ -51,6 +51,9 @@ namespace HGICtrlGeneral.Usuarios
 		{
 			try
 			{
+				if (string.IsNullOrEmpty(StrIdUsuario))
+					throw new ApplicationException("No se encontró el código.");
+
 				var lista_usuarios = (from item in context.TblUsuarios
 									  where item.StrIdUsuario.Equals(StrIdUsuario)
 									  select item).FirstOrDefault();
@@ -68,6 +71,9 @@ namespace HGICtrlGeneral.Usuarios
 		{
 			try
 			{
+				if (IdSeguridad == null)
+					throw new ApplicationException("No se encontró el código.");
+
 				var datos_usuario = (from item in context.TblUsuarios
 									 where item.IdSeguridad == IdSeguridad
 									 select item).FirstOrDefault();
@@ -244,10 +250,66 @@ namespace HGICtrlGeneral.Usuarios
 
 		public TblUsuarios Actualizar(TblUsuarios objeto)
 		{
-			TblUsuarios objeto_actual = this.Edit(objeto);
+			TblUsuarios objeto_retorno = null;
 
-			return objeto_actual;
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = this.Edit(objeto);
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdUsuario);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
 		}
+
+		/// <summary>
+		/// Actualiza la información de periodo del usuario.
+		/// </summary>
+		/// <param name="codigo_usuario">código del usuario</param>
+		/// <param name="anyo">año</param>
+		/// <param name="periodo">periodo (mes)</param>
+		/// <param name="empresa_codigo">código de la empresa</param>
+		/// <param name="modo">modo 0:PCGA - 1:NIIF</param>
+		/// <param name="valor_letras"></param>
+		/// <returns></returns>
+		public TblUsuarios ActualizarPeriodo(string codigo_usuario, short anyo, short periodo, short empresa_codigo, short modo, string valor_letras)
+		{
+			TblUsuarios datos_usuario = null;
+			TblUsuarios objeto_retorno = null;
+			try
+			{
+				datos_usuario = Consultar(codigo_usuario);
+				datos_usuario.IntEmpresaAd = empresa_codigo;
+				datos_usuario.IntAnoAd = anyo;
+				datos_usuario.IntPeriodoAd = periodo;
+				datos_usuario.IntModoCo = modo;
+				datos_usuario.StrMoneda = valor_letras;
+
+				objeto_retorno = Actualizar(datos_usuario);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (datos_usuario != null)
+					mensaje_adicional = string.Format("Código '{0}'", datos_usuario.StrIdUsuario);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+			return objeto_retorno;
+		}
+
 
 		#endregion
 

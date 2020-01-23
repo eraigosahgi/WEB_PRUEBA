@@ -7,11 +7,12 @@ using System.Threading.Tasks;
 namespace HGICtrlUtilidades
 {
 	public class Cl_Version
-	{/// <summary>
-	 /// Obtiene el id del aplicativo
-	 /// </summary>
-	 /// <param name="aplicativo">nombre del aplicativo</param>
-	 /// <returns>id del aplicativo</returns>
+	{
+		/// <summary>
+		/// Obtiene el id del aplicativo
+		/// </summary>
+		/// <param name="aplicativo">nombre del aplicativo</param>
+		/// <returns>id del aplicativo</returns>
 		public static int ObtenerIdAplicacion(String aplicativo)
 		{
 			int id_aplicativo = 0;
@@ -60,6 +61,58 @@ namespace HGICtrlUtilidades
 			}
 
 			return id_aplicativo;
+		}
+
+
+
+		public static string ObtenerSerialAplicacion(int id_aplicativo)
+		{
+			string serial_app = string.Empty;
+
+			try
+			{
+				switch (id_aplicativo)
+				{
+					case 1:
+						serial_app = ""; break;
+
+					case 2:
+						serial_app = ""; break;
+
+					case 3:
+						serial_app = ""; break;
+
+					case 4:
+						serial_app = ""; break;
+
+					case 6:
+						serial_app = ""; break;
+
+					case 10:
+						serial_app = ""; break;
+
+					case 11:
+						serial_app = ""; break;
+
+					case 12:
+						serial_app = ""; break;
+
+					case 13:
+						serial_app = ""; break;
+
+					case 23:
+						serial_app = ""; break;
+
+					default:
+						throw new Exception(string.Format("El aplicativo con id {0} no se encuentra registrado.", id_aplicativo));
+				}
+			}
+			catch (Exception e)
+			{
+				throw new Exception(e.Message);
+			}
+
+			return serial_app;
 		}
 
 		/// <summary>

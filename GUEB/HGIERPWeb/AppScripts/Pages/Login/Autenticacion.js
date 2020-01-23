@@ -65,14 +65,11 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 
 	$("#buttonAutenticar").dxButton({
 		tabIndex: 3,
-		icon: "check",
+		icon: "arrowright",
 		text: "Ingresar",
 		type: "default",
 		useSubmitBehavior: true
 	});
-
-
-	$('#TxtEmpresaIdentificacion').focus();
 
 
 	$scope.onFormSubmit = function (e) {
@@ -110,10 +107,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 											throw new Error(response.Notificacion.Mensaje);
 										else {
 											if (response.JwtToken != null && response.JwtToken != "") {
-												sessionStorage.setItem("Token", response.JwtToken);
-												sessionStorage.setItem("Menu", response.Menu);
-												sessionStorage.setItem("DatosUsuario", response.DatosUsuario);
-												sessionStorage.setItem("ListadoEmpresas", response.ListadoEmpresas);
+												SessionStorageToken(response);
 
 												window.location.assign("../../Masters/Master.html");
 
@@ -241,7 +235,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 
 		$scope.BtnSolicitarCambio = {
 			text: "Solicitar",
-			icon: "arrowright",
+			icon: "check",
 			type: "default",
 			useSubmitBehavior: true,
 			validationGroup: "DatosRestablecerClave"
@@ -279,9 +273,13 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 								swal.fire({
 									title: 'Solicitud Éxitosa', text: 'Se ha enviado un correo electrónico a la siguiente dirección: "' + response[0].StrMail + '" para el restablecimiento de la contraseña de su cuenta.', type: 'success', buttonsStyling: false, confirmButtonClass: 'btn btn-success',
 								});
+							}, function errorCallback(response) {
+								$('#wait').hide();
+								cerrarModal("modal_solicitar_cambio_clave");
+								swal.fire({
+									title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+								});
 							});
-
-
 						}
 					}
 				}
