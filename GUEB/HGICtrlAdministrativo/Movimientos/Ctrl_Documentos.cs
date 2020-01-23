@@ -50,12 +50,20 @@ namespace HGICtrlAdministrativo.Movimientos
 
 		public int ConsultarDocumentoConsecutivo(string codigo_transaccion)
 		{
-			var datos = (from item in context.TblDocumentos
-				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && item.IntTransaccion.Equals(codigo_transaccion)
-				select item).OrderByDescending(x => x.IntDocumento).Take(1).FirstOrDefault();
 
-			return datos.IntDocumento;
+				var datos = (from item in context.TblDocumentos
+							 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+								   && item.IntTransaccion.Equals(codigo_transaccion)
+							 select item).OrderByDescending(x => x.IntDocumento).Take(1).FirstOrDefault();
+
+				if (datos != null)
+				{
+					return datos.IntDocumento;
+				}
+				else
+				{
+					return 0;
+				}
 
 		}
 
@@ -65,6 +73,33 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <param name="objeto">datos del objeto</param>
 		/// <returns>objeto</returns>
 		public TblDocumentos Insertar(TblDocumentos objeto)
+		{
+			TblDocumentos objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto = Convertir(objeto);
+
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion,objeto.IntDocumento);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+
+		public TblDocumentos Convertir(TblDocumentos objeto)
 		{
 			TblDocumentos objeto_retorno = null;
 
@@ -110,8 +145,6 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntPeriodoCartera = 1;
 
 				objeto.IntDocumento = ConsultarDocumentoConsecutivo(objeto.IntTransaccion) + 1;
-
-				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
 			{
