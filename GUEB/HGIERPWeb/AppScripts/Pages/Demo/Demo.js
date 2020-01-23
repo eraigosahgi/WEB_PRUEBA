@@ -46,7 +46,37 @@
 
 	$("#simple3").dxTextBox({
 		value: "",
-		tabIndex: 4
+		tabIndex: 4,
+		onValueChanged: function (data) {
+			validarcampoRequerido(data, "Debe seleccionar la unidad");
+		}		
+	});	
+
+
+	var validarcampoRequerido = function (params, mensaje) {
+		
+		if (params.value === "" || params.value === undefined) {
+			params.component.option({
+				validationError: { message: mensaje },
+				isValid: false
+			});
+			return;
+		}		
+		params.component.option("isValid", true);
+	}
+
+	//Formulario que envia datos al servidor luego de validar campos requeridos
+	$("#frmDemo").on("submit", function (e) {
+		alert("Formulario enviado");
+		e.preventDefault();
 	});
+	//Botoón guardar
+	$("#Guardar").dxButton({
+		tabIndex: 7,
+		text: "Guardar",
+		type: "default",
+		useSubmitBehavior: true
+	});
+
 
 });

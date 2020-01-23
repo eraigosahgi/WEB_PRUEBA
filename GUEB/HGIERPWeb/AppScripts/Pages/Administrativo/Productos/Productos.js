@@ -38,8 +38,8 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			key: "StrIdProducto",
 			data: Productos_Storage
 		});
-		
-		SrvProductos.ObtenerConPaginacion(Desde,Hasta).then(function (response) {
+
+		SrvProductos.ObtenerConPaginacion(Desde, Hasta).then(function (response) {
 			$rootScope.consultarProductos(response);
 			//*************************************************************************				
 			CantRegCargados = AlmacenProductos._array.length;
@@ -292,6 +292,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		index: 2,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Requerido: true
 	}
 		).then(function (Datos) {
 			$scope.txtUnidad = Datos;
@@ -304,6 +305,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		index: 3,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Requerido: true
 	}
 	).then(function (Datos) {
 		$scope.txtTarifaIva = Datos;
@@ -315,7 +317,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		ValidarVacio: true,
 		index: 4,
 		LargoCodigo: 3,
-		LargoTexto: 9,
+		LargoTexto: 9
 	}
 	).then(function (Datos) {
 		$scope.txtTarifasRteFte = Datos;
