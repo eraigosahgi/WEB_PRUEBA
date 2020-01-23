@@ -105,7 +105,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntValorCosto = 0;
 				objeto.IntValorUnitarioW = 0;
 				objeto.IntCostoAgregado = 0;
-				objeto.IntReteFte = 0;
+				objeto.IntReteFte = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblRetencionFte.IntPorcentaje), 2, MidpointRounding.AwayFromZero);
 				objeto.IntSaldoI = 0;
 				objeto.IntSaldoF = 0;
 				objeto.IntVUSaldoI = 0;

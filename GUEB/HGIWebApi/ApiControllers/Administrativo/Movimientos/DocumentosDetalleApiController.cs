@@ -40,7 +40,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion,detalle.IntDocumento);
 
-				_documento.TotalesDocumento(ref documento,detalle);
+				//Proceso que hace ERP
+				_documento.TotalesDocumento(ref documento,detalle, producto);
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -64,6 +65,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.IntRetCree,
 					documento.IntRetIca,
 					documento.IntNeto,
+					documento.IdSeguridad,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,
@@ -77,7 +79,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						det.IntPorDescuento,
 						det.IntValorDescuento,
 						det.IntVrImpuesto1,
-						det.IntVlrBaseImpto
+						det.IntVlrBaseImpto,
+						det.IdSeguridad
 					}),
 					Permiso = new
 					{

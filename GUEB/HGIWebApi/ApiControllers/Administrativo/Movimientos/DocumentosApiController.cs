@@ -97,6 +97,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.DatVencimiento,
 					documento.StrPlazo,
 					documento.IntPorDescuento,
+					documento.IdSeguridad,
 					detalle = documento.TblDetalleDocumentos.Select( det => new
 					{
 						det.IntTransaccion,

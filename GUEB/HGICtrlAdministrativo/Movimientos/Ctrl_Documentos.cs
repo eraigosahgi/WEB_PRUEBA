@@ -95,6 +95,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntAno = 2020;
 				objeto.IntPeriodo = 1;
 				objeto.IntPeriodoCartera = 1;
+				objeto.IdSeguridad = Guid.NewGuid();
 
 				objeto.IntDocumento = ConsultarDocumentoConsecutivo(objeto.IntTransaccion) + 1;
 			}
@@ -117,7 +118,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 		}*/
 
-		public void TotalesDocumento(ref TblDocumentos documento, TblDetalleDocumentos detalle)
+		public void TotalesDocumento(ref TblDocumentos documento, TblDetalleDocumentos detalle, TblProductos producto)
 		{
 
 			documento.IntValor += detalle.IntValorTotal;
@@ -126,7 +127,10 @@ namespace HGICtrlAdministrativo.Movimientos
 			documento.IntIva += detalle.IntValorIva;
 			documento.IntVrImpuesto1 += detalle.IntVrImpuesto1;
 			documento.IntTotal += detalle.IntVlrBaseImpto + detalle.IntValorIva + detalle.IntVrImpuesto1;
-			documento.IntRetFte += detalle.IntReteFte;
+			if (documento.IntSubtotal > producto.TblRetencionFte.IntBase)
+				documento.IntRetFte += detalle.IntReteFte;
+			else
+				documento.IntRetFte = 0;
 			documento.IntNeto += (detalle.IntVlrBaseImpto + detalle.IntValorIva + detalle.IntVrImpuesto1) - detalle.IntReteFte;
 
 			this.Edit(documento);
