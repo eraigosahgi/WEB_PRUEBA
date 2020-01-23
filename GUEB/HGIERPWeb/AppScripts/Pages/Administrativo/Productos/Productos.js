@@ -317,7 +317,8 @@ app.controller('GestionProductosController', function GestionProductosController
 		ValidarVacio: true,
 		index: 4,
 		LargoCodigo: 3,
-		LargoTexto: 9
+		LargoTexto: 9,
+		Requerido: true
 	}
 	).then(function (Datos) {
 		$scope.txtTarifasRteFte = Datos;
@@ -331,12 +332,24 @@ app.controller('GestionProductosController', function GestionProductosController
 	});
 
 
-
-	$("#txtPrecioVenta").dxTextBox({
+	$("#txtPrecioVenta").dxNumberBox({
 		tabIndex: 6,
+		format: "##,###,##0.00",
 		onValueChanged: function (data) {
 			Datos_IntPrecioVenta = data.value;
 		}
+	}).dxValidator({
+		validationRules: [{
+			type: "required",
+			message: "Debe Indicar el precio o ingresar el valor cero(0)"
+		}, {
+			type: "numeric",
+			message: "El campo sólo debe contener números."
+		}, {
+			type: 'pattern',
+			pattern: '^[0-9]+$',
+			message: 'No debe Incluir puntos(.) ni caracteres especiales'
+		}]
 	});
 	//Formulario que envia datos al servidor luego de validar campos requeridos
 	$("#frmProducto").on("submit", function (e) {
@@ -472,7 +485,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		Set_TarifaIva(data.IntIva);
 		Set_TarifasRteFte(data.IntRetencion);
 		$("#txtEAN").dxTextBox({ value: data.Strauxiliar });
-		$("#txtPrecioVenta").dxTextBox({ value: data.IntPrecio1 });
+		$("#txtPrecioVenta").dxNumberBox({ value: data.IntPrecio1 });
 		Proceso = "Editar";
 		//Deshabilitamos el control de cogido
 		$("#txtIdProducto").dxTextBox({ disabled: true });
@@ -491,7 +504,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		Set_TarifaIva("");
 		Set_TarifasRteFte("");
 		$("#txtEAN").dxTextBox({ value: "" });
-		$("#txtPrecioVenta").dxTextBox({ value: "" });
+		$("#txtPrecioVenta").dxNumberBox({ value: "" });
 		Proceso = "Nuevo";
 	}
 
