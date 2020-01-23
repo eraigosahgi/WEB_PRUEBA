@@ -72,7 +72,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						det.IntTransaccion,
 						det.IntDocumento,
 						det.StrProducto,
-						producto.StrDescripcion,
+						StrDescripcion= "",
 						det.IntCantidad,
 						det.IntValorUnitario,
 						det.IntValorIva,

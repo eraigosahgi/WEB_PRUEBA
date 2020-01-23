@@ -70,6 +70,85 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 		}
 
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Documentos/ConsultarPorDocumento")]
+		public HttpResponseMessage ConsultarPorDocumento(string codigo_transaccion, int codigo_documento)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+				TblDocumentos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
+
+				//Resultado de validación con permisos
+				var resultado = new
+				{
+					documento.IntTransaccion,
+					documento.IntDocumento,
+					documento.StrTercero,
+					documento.DatFecha,
+					documento.IntDocRef,
+					documento.DatVencimiento,
+					documento.StrPlazo,
+					documento.IntPorDescuento,
+					documento.IntValor,
+					documento.IntSubtotal,
+					documento.IntDDescuento,
+					documento.IntIva,
+					documento.IntVrImpuesto1,
+					documento.IntTotal,
+					documento.IntRetFte,
+					documento.IntRetIva,
+					documento.IntRetCree,
+					documento.IntRetIca,
+					documento.IntNeto,
+					documento.IdSeguridad,
+					detalles = documento.TblDetalleDocumentos.Select(det => new
+					{
+						det.IntTransaccion,
+						det.IntDocumento,
+						det.StrProducto,
+						StrDescripcion = "",
+						det.IntCantidad,
+						det.IntValorUnitario,
+						det.IntValorIva,
+						det.IntValorTotal,
+						det.IntPorDescuento,
+						det.IntValorDescuento,
+						det.IntVrImpuesto1,
+						det.IntVlrBaseImpto,
+						det.IdSeguridad
+					}),
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
 
 		[JwtAuthentication]
 		[HttpPost]
