@@ -111,13 +111,59 @@ namespace HGICtrlAdministrativo.Movimientos
 			return objeto;
 		}
 
+		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblDocumentos Actualizar(TblDocumentos objeto)
+		{
+
+			TblDocumentos objeto_bd = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+
+				objeto_bd = ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
+
+				if (objeto_bd == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_bd.StrTercero = objeto.StrTercero;
+				objeto_bd.IntDocRef = objeto.IntDocRef;
+				objeto_bd.DatFecha = objeto.DatFecha;
+				objeto_bd.StrPlazo = objeto.StrPlazo;
+				objeto_bd.DatVencimiento = objeto.DatVencimiento;
+				objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
+
+				objeto_bd = this.Edit(objeto_bd);
+
+
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_bd;
+		}
+
 
 		//Public Shared Sub GetTotalesDocumento(ByVal PTransaccion As TblTransacciones, ByVal PDocumento As Long, ByVal PStrTercero As String, ByVal PstrTerceroAux As String, ByVal PStrTransportador As String, ByVal PstrSucursal As String, ByVal PDatFechaDoc As Date, ByVal PDatFechaVen As Date, ByVal PCuotas As Integer, ByVal PIntervaloCuotas As Byte, ByVal PEncabezado As Byte, ByRef PValor As Double, ByRef PDescuento As Double, ByRef PSubtotal As Double, ByRef PIva As Double, ByRef PImpuesto1 As Double, ByRef PFletes As Double, ByRef PValInteres As Long, ByRef PTotal As Double, ByRef PPorDesFin As Double, ByRef PValDesFin As Long, ByVal PTotalesManual As Integer, ByRef PRetFte As Double, ByRef PRetCree As Double, ByRef PRetIva As Double, ByRef PRetIca As Double, ByRef PNeto As Double, ByRef PCosto As Double, ByRef PValorPar1 As Double, ByRef PValorPar2 As Double, ByRef PValorPar3 As Double, ByRef PValorPar4 As Double, ByRef PPlazo As String, ByRef PRegistros As Integer, ByVal PTasaDoc As Double, Optional ByVal PGintAjuste As Byte = 0)
 		/*public void TotalesDocumento(TblTransacciones transaccion, int documento, string codigo_tercero, string codigo_terceroAux, string codigo_transportador,string codigo_sucursal, DateTime fecha_doc, DateTime fecha_vence_doc, int cuotas, byte intervalo_cuotas, byte encabezado,ref double valor,ref double valor_descuento,ref double valor_subtotal,ref double valor_iva,ref double valor_impconsumo,ref double fletes,ref long valor_intereses,ref double valor_total,ref double por_desc_financiero,ref double valor_desc_financiero, int totales_manuales,ref double valor_retefuente,ref double valor_retecree,ref double valor_reteiva,ref double valor_reteica,ref double valor_neto,ref double valor_costo_agregado,ref double valor_par1,ref double valor_par2, ref double valor_par3, ref double valor_par4, ref string plazo, ref int registros, double valor_tasa_doc, byte permite_ajuste = 0, bool erp = false)
 		{
 		}*/
 
-		public void TotalesDocumento(ref TblDocumentos documento, TblDetalleDocumentos detalle, TblProductos producto)
+		public void TotalesDocumento(ref TblDocumentos documento, TblDetalleDocumentos detalle)
 		{
 
 			documento.IntValor += detalle.IntValorTotal;
@@ -126,7 +172,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			documento.IntIva += detalle.IntValorIva;
 			documento.IntVrImpuesto1 += detalle.IntVrImpuesto1;
 			documento.IntTotal += detalle.IntVlrBaseImpto + detalle.IntValorIva + detalle.IntVrImpuesto1;
-			if (documento.IntSubtotal > producto.TblRetencionFte.IntBase)
+			if (documento.IntSubtotal > detalle.TblProductos.TblRetencionFte.IntBase)
 				documento.IntRetFte += detalle.IntReteFte;
 			else
 				documento.IntRetFte = 0;

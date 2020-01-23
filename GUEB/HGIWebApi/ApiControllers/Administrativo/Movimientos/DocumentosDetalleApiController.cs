@@ -35,14 +35,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				TblDocumentosDetalle.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
 				TblDetalleDocumentos detalle = _detalle.Insertar(TblDocumentosDetalle);
 
-				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
-				TblProductos producto = _producto.Consultar(TblDocumentosDetalle.StrProducto);
-
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion,detalle.IntDocumento);
 
 				//Proceso que hace ERP
-				_documento.TotalesDocumento(ref documento,detalle, producto);
+				_documento.TotalesDocumento(ref documento,detalle);
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -110,7 +107,92 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 
 
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/DocumentosDetalle/Actualizar")]
+		public HttpResponseMessage Actualizar(TblDetalleDocumentos TblDocumentosDetalle)
+		{
+			try
+			{
 
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle _detalle = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle(auth);
+
+				//Guardamos registro
+				TblDocumentosDetalle.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+				TblDetalleDocumentos detalle = _detalle.Actualizar(TblDocumentosDetalle);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
+
+				//Proceso que hace ERP
+				_documento.TotalesDocumento(ref documento, detalle);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					documento.IntTransaccion,
+					documento.IntDocumento,
+					documento.StrTercero,
+					documento.DatFecha,
+					documento.IntTranAux,
+					documento.IntDocRef,
+					documento.DatVencimiento,
+					documento.StrPlazo,
+					documento.IntPorDescuento,
+					documento.IntValor,
+					documento.IntSubtotal,
+					documento.IntDDescuento,
+					documento.IntIva,
+					documento.IntVrImpuesto1,
+					documento.IntTotal,
+					documento.IntRetFte,
+					documento.IntRetIva,
+					documento.IntRetCree,
+					documento.IntRetIca,
+					documento.IntNeto,
+					documento.IdSeguridad,
+					documento.StrObservaciones,
+					detalles = documento.TblDetalleDocumentos.Select(det => new
+					{
+						det.IntTransaccion,
+						det.IntDocumento,
+						det.StrProducto,
+						det.TblProductos.StrDescripcion,
+						det.IntCantidad,
+						det.IntValorUnitario,
+						det.IntValorIva,
+						det.IntValorTotal,
+						IntPorDescuento = (det.IntPorDescuento * 100),
+						det.IntValorDescuento,
+						det.IntVrImpuesto1,
+						det.IntVlrBaseImpto,
+						det.IdSeguridad,
+						det.IntId
+					}).OrderBy(d => d.IntId),
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
 
 
 

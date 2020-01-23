@@ -19,22 +19,6 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblDetalleDocumentos> Consultar(string codigo_transaccion, int codigo_documento)
-		{
-			var datos = (from item in context.TblDetalleDocumentos
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							&& item.IntTransaccion.Equals(codigo_transaccion)
-							&& item.IntDocumento == codigo_documento
-				select item).ToList();
-
-			return datos;
-		}
-
-
-		/// <summary>
 		/// Crear
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
@@ -49,6 +33,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					throw new ApplicationException("No se encontraron datos.");
 
 				objeto = Convertir(objeto);
+				objeto.IdSeguridad = Guid.NewGuid();
 
 				objeto_retorno = this.Add(objeto);
 
@@ -122,7 +107,6 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntTipo = 0;
 				objeto.IntImpresion = 0;
 				objeto.StrVendedor = "0";
-				objeto.IdSeguridad = Guid.NewGuid();
 
 			}
 			catch (Exception e)
@@ -137,6 +121,85 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			return objeto;
 		}
+
+
+		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblDetalleDocumentos Actualizar(TblDetalleDocumentos objeto)
+		{
+
+			TblDetalleDocumentos objeto_bd = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+
+				objeto_bd = ConsultarPorCodigo((Guid)objeto.IdSeguridad);
+
+				if (objeto_bd == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_bd.StrProducto = objeto.StrProducto;
+				objeto_bd.IntCantidad = objeto.IntCantidad;
+				objeto_bd.IntValorUnitario = objeto.IntValorUnitario;
+				objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
+				objeto_bd.IntValorDescuento = objeto.IntValorDescuento;
+
+				objeto_bd = Convertir(objeto_bd);
+
+				objeto_bd = this.Edit(objeto_bd);
+
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_bd;
+		}
+
+
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public List<TblDetalleDocumentos> Consultar(string codigo_transaccion, int codigo_documento)
+		{
+			var datos = (from item in context.TblDetalleDocumentos
+				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+				      && item.IntTransaccion.Equals(codigo_transaccion)
+				      && item.IntDocumento == codigo_documento
+				select item).ToList();
+
+			return datos;
+		}
+
+
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public TblDetalleDocumentos ConsultarPorCodigo(Guid id_seguridad)
+		{
+			var datos = (from item in context.TblDetalleDocumentos
+				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+				      && item.IdSeguridad.Equals(id_seguridad)
+				select item).FirstOrDefault();
+
+			return datos;
+		}
+
 
 	}
 }
