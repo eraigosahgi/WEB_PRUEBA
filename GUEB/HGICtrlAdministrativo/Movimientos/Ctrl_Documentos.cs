@@ -52,8 +52,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 		public TblDocumentos Convertir(TblDocumentos objeto)
-		{
-			TblDocumentos objeto_retorno = null;
+		{			
 
 			try
 			{
@@ -109,7 +108,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
 
-			return objeto_retorno;
+			return objeto;
 		}
 
 

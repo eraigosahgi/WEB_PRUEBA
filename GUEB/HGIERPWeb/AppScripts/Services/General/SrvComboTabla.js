@@ -31,8 +31,8 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 		LargoTexto = (data.LargoTexto == undefined) ? 7 : data.LargoTexto;
 		Nombre_Function = (data.Nombre_Function == undefined) ? "" : data.Nombre_Function;
 		Ocultar_Lista = (data.Ocultar_Lista == undefined) ? false : data.Ocultar_Lista;
-		Requerido = (data.Requerido == true) ? ".dxValidator({validationRules: [{type: 'required',message: 'Debe seleccionar " + Nombre + "'}]})":"";
-		
+		Requerido = (data.Requerido == undefined || data.Requerido == true) ? ".dxValidator({validationRules: [{type: 'required',message: 'Debe seleccionar " + Nombre + "'}]})":"";
+
 		//Html de vista modal        
 		var Modal = '<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><head runat="server">    <title></title></head><body>   <form><div id="modal_Buscar_' + Nombre + '" class="modal fade show" style="display: none; z-index:999999;" ><div class="modal-dialog">    <div class="modal-content"><div id="EncabezadoModal" class="modal-header"><h5 style="margin-bottom: 10px;" class="modal-title text-left" >Búsqueda de ' + Nombre + '</h5><button type="button" class="close" ></button><button id="cerrar' + Nombre + '" name="cerrar' + Nombre + '"  onclick=cerrarModal("modal_Buscar_' + Nombre + '"); style="border-style:none; margin-left:20px; background-color:transparent; color:#f05b41; font-weight: bold;    font-size: 16px !important;" >X</button></div><div ><div class="col-md-12 "> <div ><div class="col-md-12"><div class="panel panel-white"><div><br /><br /><div class="col-md-12">    <div class="col-md-10"><h6 class="panel-title">Lista de ' + Nombre + '</h6>    </div>   </div>    </div>    <br />    <div class="panel-body"><div class="demo-container" name="DivPrueba">    <div id="grid_' + Nombre + '" name="grid_' + Nombre + '"></div></div>    </div></div></div>    </div></div></div><div id="divsombra" class="modal-footer" style="margin-top: 22%"></div>    </div></div></div>    </form></body></html>';
 		//Codigo de selección de la opcion dentro del grid		

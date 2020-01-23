@@ -57,4 +57,16 @@
 		});
 	}
 
+	//**********************************************************************************************************************************************************
+	//Guardar Detalle del Documento
+	this.GuardarDetalle = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+			DevExpress.ui.notify("Detalle del Documento Creado con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
 });

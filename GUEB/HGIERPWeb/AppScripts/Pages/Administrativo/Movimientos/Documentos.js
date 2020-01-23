@@ -10,12 +10,15 @@ var Indice = 4;
 var documento_productos = [];
 
 documento_productos = [{
+	"IdSeguridad": "",
 	"IdProducto": "",
 	"StrProducto": "",
 	"Cantidad": "",
 	"VrUnitario": "",
 	"VrTotal": "",
-	"VrIva": ""
+	"VrIva": "",
+	"IntPorDescuento": "",
+	"IntValorDescuento": ""
 }
 ];
 var AlmacenDocumentos = new DevExpress.data.ArrayStore({
@@ -29,7 +32,7 @@ var AlmacenDocumentos = new DevExpress.data.ArrayStore({
 var UltimoDocumentoConsultado = "";
 var txt_hgi_fecha = new Date().toISOString();
 var txt_hgi_DocRef = "";
-var txt_hgi_documento = "0";
+var txt_hgi_Documento = "0";
 
 app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones) {
 
@@ -122,7 +125,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	});
 
-	//Detalle documento		
+	//Detalle documento			
 	//Consultar Detalle de productos
 	ConsultarDetalleProductos();
 	function ConsultarDetalleProductos() {
@@ -180,26 +183,32 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						.appendTo(container);
 				}
 			},
-
-
+			{
+				dataField: "IdSeguridad",
+				width: "1%",
+				visible: false,
+				cellTemplate: function (container, options) {
+					consecutivoProducto++;
+					$('<div style=\"width: 100%">')
+						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtIdSeguridad_' + consecutivoProducto + '"  style=\"width: 100%; margin-top:10px; margin-left:6px; font-size:16px" >' + options.data.IdSeguridad + '</label>'))
+						.appendTo(container);
+				},
+			},
 
 			{
 				dataField: "Producto",
-				width: "20%",
+				width: "15%",
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
 					Indice++;
-					consecutivoProducto++;
 					$('<div style=\"width: 100%">')
 						.append($('<input class="form-control dx-Next ng-pristine ng-untouched ng-valid ng-empty" onkeydown="AbrirModalProductos(' + consecutivoProducto + ')"   tabindex="' + Indice + '" style=\"width: 100%" id=txtProducto_' + consecutivoProducto + "  onblur=ValidarCodigo('txtProducto_" + consecutivoProducto + "'); value=" + options.data.IdProducto + '>'))
 						.appendTo(container);
 				},
-
-
 			}, {
 				dataField: "Descripción",
-				width: "30%",
+				width: "35%",
 				visible: true,
 				allowFiltering: false,
 				allowSorting: false,
@@ -217,7 +226,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				cellTemplate: function (container, options) {
 					Indice++;
 					$('<div style=\"width:100%"\">')
-						.append($('<input type="number" class="form-control  dx-Next  ng-pristine ng-untouched ng-valid ng-empty" id="txtCantidad_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=Cerrar("' + Indice + '") value="">'))
+						.append($('<input type="number" class="form-control  dx-Next  ng-pristine ng-untouched ng-valid ng-empty" id="txtCantidad_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="">'))
 						.appendTo(container);
 				},
 
@@ -232,7 +241,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				cellTemplate: function (container, options) {
 					Indice++;
 					$('<div style=\"width:100%"\">')
-						.append($('<input type="number" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtValorUnitario_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=Cerrar("' + Indice + '") value="">'))
+						.append($('<input type="number" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtValorUnitario_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="">'))
 						.appendTo(container);
 				},
 
@@ -253,8 +262,36 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 			},
 			{
+				dataField: "PDes",
+				width: "10%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Indice++;
+					$('<div style=\"width: "100%"\">')
+						.append($('<input type="number" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtPDes_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="">'))
+						.appendTo(container);
+				},
+
+
+			},
+			{
+				dataField: "Vr Des",
+				width: "10%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Indice++;
+					$('<div style=\"width: "100%"\">')
+						.append($('<input type="number" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtVrDes_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="">'))
+						.appendTo(container);
+				},
+
+
+			},
+			{
 				dataField: "Vr Iva",
-				width: "20%",
+				width: "10%",
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
@@ -265,8 +302,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 			},
-
-
 		]
 		});
 	}
@@ -364,7 +399,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			DevExpress.ui.notify("Debe seleccionar la transaccion", 'error', 3000);
 			return false;
 		}
-		if (txt_hgi_documento == undefined || txt_hgi_documento == "") {
+		if (txt_hgi_Documento == undefined || txt_hgi_Documento == "") {
 			DevExpress.ui.notify("Debe ingresar el numero del documento", 'error', 3000);
 			return false;
 		}
@@ -390,14 +425,42 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		//Validamos que la transacción no este vacia para ir a buscar la configuración
 		if (codigo_transaccion != undefined && codigo_transaccion != "") {
 			SrvTransacciones.ConsultarConfiguracion(codigo_transaccion).then(function (configuracion_transaccion) {
+				DevExpress.ui.notify("Ultimo documento: " + configuracion_transaccion.ultimo_consecutivo, 'success', 6000);
 				console.log(configuracion_transaccion);
 			});
 		}
 	}
 	//Tecla Enter Terceros
 	$scope.TeclaEnterTercerosCtrl = function (data) {
-		$rootScope.ConsultarProductos();
+		//	$rootScope.ConsultarProductos();
+		console.log("Enter Tercero");
 	}
+
+
+	//Guardar Detalle del documento
+	$scope.GuardarDetalleDocumentoCtrl = function (detalle) {
+
+		SrvDocumentos.GuardarDetalle(detalle).then(function (data) {
+			console.log("Respuesta del Detalle", data);
+			//cargarDocumentos(detalle_en_blanco);
+			//var detalle_en_blanco = [{
+			//	"IdProducto": "",
+			//	"StrProducto": "",
+			//	"Cantidad": "",
+			//	"VrUnitario": "",
+			//	"VrTotal": "",
+			//	"VrIva": "",
+			//	"IdSeguridad": ""
+			//}]
+			//cargarDocumentos(detalle_en_blanco);
+			//setTimeout(function () {
+			//	$('.dx-Grid-Next:eq(' + Index + 1 + ')').focus();
+			//}
+			//	, 2000);
+		}
+		);
+	}
+
 
 });
 
@@ -465,6 +528,10 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 		});
 	}
 
+
+	//Se debe Validar si se va a colocar dentro del tecla enter del tercero
+	$rootScope.ConsultarProductos();
+
 	//Proceso que gestiona el producto seleccionado
 	Obtener_F4_Prodcuto = function (Codigo) {
 		seleccionarProducto(Codigo);
@@ -531,28 +598,22 @@ function cargarDocumentos(data) {
 }
 
 
-
-
-
-
-
-
-function Cerrar(Index) {
+//Guardar Detalle fuera del controlador
+function GuardarDetalle(Index, consecutivo) {
 	if (event.keyCode == 13) {
 		if (Index == Indice) {
-			var data = [{
-				"IdProducto": "",
-				"StrProducto": "",
-				"Cantidad": "",
-				"VrUnitario": "",
-				"VrTotal": "",
-				"VrIva": ""
-			}]
-			cargarDocumentos(data);
-			setTimeout(function () {
-				$('.dx-Grid-Next:eq(' + Index + 1 + ')').focus();
+
+			detalle = {
+				"IntTransaccion": txt_hgi_Transaccion,
+				"IntDocumento": txt_hgi_Documento,
+				"StrProducto": $('#txtProducto_' + consecutivo).val(),
+				"IntCantidad": $('#txtCantidad_' + consecutivo).val(),
+				"IntValorUnitario": $('#txtValorUnitario_' + consecutivo).val(),
+				"IdSeguridad": $('#txtIdSeguridad_' + consecutivo).val(),
+				"IntPorDescuento": $('#txtPDes_' + consecutivo).val(),
+				"IntValorDescuento": $('#txtVDes_' + consecutivo).val(),
 			}
-				, 2000);
+			angular.element('#DocumentosGestionController').scope().GuardarDetalleDocumentoCtrl(detalle);
 		}
 	}
 }

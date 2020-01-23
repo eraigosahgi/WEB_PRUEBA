@@ -98,8 +98,8 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				//este calculo tiene su proceso
 				objeto.IntValorTotal = (objeto.IntCantidad * objeto.IntValorUnitario);
-				objeto.IntPorDescuento = (objeto.IntPorDescuento == 0) && (objeto.IntValorDescuento > 0) ? decimal.Round((objeto.IntValorDescuento/objeto.IntValorTotal) * 100, 2, MidpointRounding.AwayFromZero): objeto.IntPorDescuento;
 				objeto.IntValorDescuento = (objeto.IntPorDescuento > 0) && (objeto.IntValorDescuento == 0) ? decimal.Round((objeto.IntValorTotal * (objeto.IntPorDescuento / 100)), 2, MidpointRounding.AwayFromZero) : objeto.IntPorDescuento;
+				objeto.IntPorDescuento = (objeto.IntPorDescuento == 0) && (objeto.IntValorDescuento > 0) ? decimal.Round((objeto.IntValorDescuento/objeto.IntValorTotal) * 100, 2, MidpointRounding.AwayFromZero): objeto.IntPorDescuento/100 ;				
 				objeto.IntValorIva = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblIvas.intValor.Value),2, MidpointRounding.AwayFromZero);
 				objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor.Value), 2, MidpointRounding.AwayFromZero);
 				objeto.IntValorCosto = 0;
