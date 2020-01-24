@@ -144,6 +144,8 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto_bd == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				Eliminar(objeto_bd);
+				
 				objeto_bd.StrProducto = objeto.StrProducto;
 				objeto_bd.IntCantidad = objeto.IntCantidad;
 				objeto_bd.IntValorUnitario = objeto.IntValorUnitario;
@@ -152,7 +154,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				objeto_bd = Convertir(objeto_bd);
 
-				objeto_bd = this.Edit(objeto_bd);
+				objeto_bd = this.Add(objeto_bd);
 
 
 			}
@@ -168,6 +170,37 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			return objeto_bd;
 		}
+
+		/// <summary>
+		/// Eliminar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblDetalleDocumentos Eliminar(TblDetalleDocumentos objeto)
+		{
+			TblDetalleDocumentos objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				this.Delete(objeto);
+				objeto_retorno = objeto;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
 
 
 		/// <summary>
