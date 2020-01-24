@@ -198,6 +198,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 			}
 			catch (ExcepcionHgi e)
 			{
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
+
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}

@@ -39,7 +39,9 @@ namespace HGIData.ControllerSql
 			}
 			catch (Exception exec)
 			{
+				Cl_RegistroLog.EscribirLog(exec, MensajeCategoria.BaseDatos, MensajeTipo.Error, MensajeAccion.creacion);
 				throw new ApplicationException(exec.Message, exec.InnerException);
+				
 			}
 		}
 		
