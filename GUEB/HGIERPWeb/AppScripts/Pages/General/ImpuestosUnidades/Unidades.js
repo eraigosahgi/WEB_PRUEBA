@@ -178,7 +178,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		Datos_StrCodigoDIAN,
 		Proceso = "Nuevo";
 
-	var ValidarGestionUnidades = ValidarGestionUnidades;
+	var ValidarGestionUnidades = "ValidarGestionUnidades";
 	$("#summary").dxValidationSummary(
 	{
 		validationGroup: ValidarGestionUnidades
@@ -186,12 +186,12 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	
 	$("#StrIdUnidad").dxTextBox({
 		tabIndex: 0,
-		accessKey: "StrIdUnidad",
-		validationGroup: ValidarGestionUnidades,
+		accessKey: "StrIdUnidad",		
 		onValueChanged: function (data) {
 			Datos_StrIdUnidad = data.value;
 		}
 	}).dxValidator({
+		validationGroup: ValidarGestionUnidades,
 		validationRules: [{
 			type: "required",
 			message: "Debe Indicar el Código de la unidad"
@@ -204,12 +204,12 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	});
 
 	$("#StrDescripcion").dxTextBox({
-		tabIndex: 1,
-		validationGroup: ValidarGestionUnidades,
+		tabIndex: 1,		
 		onValueChanged: function (data) {
 			Datos_StrDescripcion = data.value;
 		}
 	}).dxValidator({
+		validationGroup: ValidarGestionUnidades,
 		validationRules: [{
 			type: "required",
 			message: "Debe Indicar la descripción de la unidad"

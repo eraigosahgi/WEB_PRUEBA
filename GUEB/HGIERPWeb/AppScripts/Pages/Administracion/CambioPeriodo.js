@@ -6,10 +6,13 @@
 	var fecha_nueva = new Date(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, 01);
 
 	var Datos_StrMoneda;
-
-
-	$("#summary").dxValidationSummary({});
-
+	
+	var GrupoValidarCambioPeriodo = "GrupoValidarCambioPeriodo";
+	
+	$("#summaryCambioPeriodo").dxValidationSummary(
+	{
+		validationGroup: GrupoValidarCambioPeriodo
+	});
 
 	$("#TxtAnyo").dxDateBox({
 		value: fecha_nueva,
@@ -19,7 +22,7 @@
 		minZoomLevel: 'century',
 		min: undefined,
 		max: undefined,
-		disabled: false,
+		disabled: false,		
 		onValueChanged: function (data) {
 
 		}
@@ -47,7 +50,7 @@
 		index: 2,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Requerido: true
+		Grupo_Validacion: GrupoValidarCambioPeriodo
 	}).then(function (Datos) {
 		$scope.TxtAnyo = Datos;
 	});
@@ -60,7 +63,7 @@
 		index: 2,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Requerido: true
+		Grupo_Validacion: GrupoValidarCambioPeriodo
 	}).then(function (Datos) {
 		$scope.TxtPeriodo = Datos;
 	});
@@ -73,7 +76,7 @@
 		index: 2,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Requerido: true
+		Grupo_Validacion: GrupoValidarCambioPeriodo
 	}).then(function (Datos) {
 		$scope.TxtEmpresa = Datos;
 	});
@@ -82,11 +85,12 @@
 
 	$("#TxtValorLetras").dxTextBox({
 		tabIndex: 1,
-		name: "controlValorLetras",
+		name: "controlValorLetras",		
 		onValueChanged: function (data) {
 			Datos_StrMoneda = data.value;
 		}
 	}).dxValidator({
+		validationGroup: GrupoValidarCambioPeriodo,
 		validationRules: [{
 			type: "stringLength",
 			max: 50,
@@ -97,18 +101,34 @@
 
 
 
-	$("#frmCambioPeriodo").on("submit", function (e) {
-		GuardarPeriodo();
-		e.preventDefault();
-	});
+	//$("#frmCambioPeriodo").on("submit", function (e) {
+	//	GuardarPeriodo();
+	//	e.preventDefault();
+	//});
 
 
 
 	//Guardar cambio periodo.
 	function GuardarPeriodo() {
-
-
+		alert("Guardar Cambio Periodo");
 	}
+
+	$("#BtnGuardarCambioPeriodo").dxButton({
+		tabIndex: 3,
+		text: "Guardar",
+		type: "default",
+		validationGroup: GrupoValidarCambioPeriodo,
+		onClick: function (e) {
+			console.log("GrupoValidarCambioPeriodo :", GrupoValidarCambioPeriodo);
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+				GuardarPeriodo();
+			} else {
+				console.log(result);
+			}
+		}
+
+	});	
 
 
 });

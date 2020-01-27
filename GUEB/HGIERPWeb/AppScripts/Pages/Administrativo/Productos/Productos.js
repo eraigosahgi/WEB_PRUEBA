@@ -244,7 +244,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 //Controlador de gestión del Producto
 app.controller('GestionProductosController', function GestionProductosController($scope, $rootScope, $location, SrvProductos, SrvComboTabla) {
 
-	var ValidarGestionProductos = ValidarGestionProductos;
+	var ValidarGestionProductos = "ValidarGestionProductos";
 	$("#summary").dxValidationSummary(
 	{
 		validationGroup: ValidarGestionProductos
@@ -252,12 +252,12 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	$("#txtIdProducto").dxTextBox({
 		tabIndex: 0,
-		accessKey: "StrIdProducto",
-		validationGroup: ValidarGestionProductos,
+		accessKey: "StrIdProducto",		
 		onValueChanged: function (data) {
 			Datos_StrIdProducto = data.value;
 		}
 	}).dxValidator({
+		validationGroup: ValidarGestionProductos,
 		validationRules: [{
 			type: "required",
 			message: "Debe Indicar el Código del Producto"
@@ -272,12 +272,12 @@ app.controller('GestionProductosController', function GestionProductosController
 	$("#txtIdProducto").focus();
 	$("#txtDescripcion").dxTextBox({
 		tabIndex: 1,
-		name: "controlDescripcion",
-		validationGroup: ValidarGestionProductos,
+		name: "controlDescripcion",		
 		onValueChanged: function (data) {
 			Datos_StrDescripcion = data.value;
 		}
 	}).dxValidator({
+		validationGroup: ValidarGestionProductos,
 		validationRules: [{
 			type: "required",
 			message: "Debe Indicar la descripción del Producto"
@@ -343,6 +343,7 @@ app.controller('GestionProductosController', function GestionProductosController
 			Datos_IntPrecioVenta = data.value;
 		}
 	}).dxValidator({
+		validationGroup: ValidarGestionProductos,
 		validationRules: [{
 			type: "required",
 			message: "Debe Indicar el precio o ingresar el valor cero(0)"
@@ -361,6 +362,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		tabIndex: 7,
 		text: "Guardar",
 		type: "default",
+		validationGroup: ValidarGestionProductos,
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
@@ -465,8 +467,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	function FocoRegistro(registro) {
 		setTimeout(function () {
-			$("#gridProductos").dxDataGrid({ focusedRowKey: registro });
-			console.log(registro);
+			$("#gridProductos").dxDataGrid({ focusedRowKey: registro });			
 		}, 500);
 	}
 
