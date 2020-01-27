@@ -68,7 +68,8 @@ namespace HGIWebApi.ApiControllers
 					resultado = terceros.Select(d => new
 					{
 						Codigo = d.IntIdentificacion,
-						Descripcion = d.StrNombre
+						Descripcion = d.StrNombre,
+						IdSeguridad = d.IdSeguridad
 					}).Where(x=>x.Codigo!=null).Where(d=>d.Codigo !="" );
 
 				}

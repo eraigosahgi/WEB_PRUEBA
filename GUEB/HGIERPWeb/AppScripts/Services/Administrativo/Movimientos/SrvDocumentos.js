@@ -79,4 +79,15 @@
 		});
 	}
 
+	//Editar  Documento
+	this.EditarDetalle = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Actualizar?Unidad=', data: datos, method: 'Put' }).then(function (response) {
+			DevExpress.ui.notify("Detalle de Documento Actualizado con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
 });

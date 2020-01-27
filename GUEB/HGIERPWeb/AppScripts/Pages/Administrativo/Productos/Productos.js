@@ -244,11 +244,16 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 //Controlador de gestión del Producto
 app.controller('GestionProductosController', function GestionProductosController($scope, $rootScope, $location, SrvProductos, SrvComboTabla) {
 
-	$("#summary").dxValidationSummary({});
+	var ValidarGestionProductos = ValidarGestionProductos;
+	$("#summary").dxValidationSummary(
+	{
+		validationGroup: ValidarGestionProductos
+	});
 
 	$("#txtIdProducto").dxTextBox({
 		tabIndex: 0,
 		accessKey: "StrIdProducto",
+		validationGroup: ValidarGestionProductos,
 		onValueChanged: function (data) {
 			Datos_StrIdProducto = data.value;
 		}
@@ -268,6 +273,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	$("#txtDescripcion").dxTextBox({
 		tabIndex: 1,
 		name: "controlDescripcion",
+		validationGroup: ValidarGestionProductos,
 		onValueChanged: function (data) {
 			Datos_StrDescripcion = data.value;
 		}
@@ -290,7 +296,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		index: 2,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Requerido: true
+		Grupo_Validacion: "ValidarGestionProductos"
 	}
 		).then(function (Datos) {
 			$scope.txtUnidad = Datos;
@@ -303,7 +309,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		index: 3,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Requerido: true
+		Grupo_Validacion: "ValidarGestionProductos"
 	}
 	).then(function (Datos) {
 		$scope.txtTarifaIva = Datos;
@@ -316,7 +322,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		index: 4,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Requerido: true
+		Grupo_Validacion: "ValidarGestionProductos"
 	}
 	).then(function (Datos) {
 		$scope.txtTarifasRteFte = Datos;
@@ -349,17 +355,18 @@ app.controller('GestionProductosController', function GestionProductosController
 			message: 'No debe Incluir puntos(.) ni caracteres especiales'
 		}]
 	});
-	//Formulario que envia datos al servidor luego de validar campos requeridos
-	$("#frmProducto").on("submit", function (e) {
-		GuardarProducto();
-		e.preventDefault();
-	});
+	
 	//Botoón guardar
 	$("#Guardar").dxButton({
 		tabIndex: 7,
 		text: "Guardar",
 		type: "default",
-		useSubmitBehavior: true
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+				GuardarProducto();
+			}
+		}
 	});
 
 	//Guardar Producto
@@ -504,6 +511,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		$("#txtEAN").dxTextBox({ value: "" });
 		$("#txtPrecioVenta").dxNumberBox({ value: "" });
 		Proceso = "Nuevo";
+		$('.validation-summary-errors').remove();
 	}
 
 	$("#Cancelar").dxButton({

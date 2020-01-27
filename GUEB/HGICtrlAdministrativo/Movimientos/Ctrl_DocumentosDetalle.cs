@@ -227,7 +227,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 			var datos = (from item in context.TblDetalleDocumentos
 				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && item.IdSeguridad.Equals(id_seguridad)
+				      && item.IdSeguridad==id_seguridad
 				select item).FirstOrDefault();
 
 			return datos;

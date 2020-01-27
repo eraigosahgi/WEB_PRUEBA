@@ -178,11 +178,16 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		Datos_StrCodigoDIAN,
 		Proceso = "Nuevo";
 
-	$("#summary").dxValidationSummary({});
-
+	var ValidarGestionUnidades = ValidarGestionUnidades;
+	$("#summary").dxValidationSummary(
+	{
+		validationGroup: ValidarGestionUnidades
+	});
+	
 	$("#StrIdUnidad").dxTextBox({
 		tabIndex: 0,
 		accessKey: "StrIdUnidad",
+		validationGroup: ValidarGestionUnidades,
 		onValueChanged: function (data) {
 			Datos_StrIdUnidad = data.value;
 		}
@@ -200,6 +205,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 
 	$("#StrDescripcion").dxTextBox({
 		tabIndex: 1,
+		validationGroup: ValidarGestionUnidades,
 		onValueChanged: function (data) {
 			Datos_StrDescripcion = data.value;
 		}
@@ -228,17 +234,20 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 			message: "La descripción de la unidad no puede ser mayor a 6 caracteres"
 		}]
 	});
-	//Formulario que envia datos al servidor luego de validar campos requeridos
-	$("#frmUnidad").on("submit", function (e) {
-		GuardarUnidad();
-		e.preventDefault();
-	});
+	
 	//Botoón guardar
-	$("#Guardar").dxButton({
+	$("#BtnGuardarUnidad").dxButton({
 		tabIndex: 3,
 		text: "Guardar",
 		type: "default",
-		useSubmitBehavior: true
+		validationGroup: ValidarGestionUnidades,
+		onClick: function (e) {			
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+				GuardarUnidad();
+			}
+		}
+		
 	});
 
 	//Guardar Unidad
@@ -369,6 +378,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		$("#StrDescripcion").dxTextBox({ value: "" });
 		$("#StrCodigoDIAN").dxTextBox({ value: "" });
 		Proceso = "Nuevo";
+		$('.validation-summary-errors').remove();
 	}
 
 	$("#Cancelar").dxButton({
@@ -394,15 +404,15 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 					});
 			}
 		}
-		//Validamos tecla Delete para eliminar
-		if (evt.key == 'Delete' && Eliminar == "visibility") {
-			if (CodigoUnidadGlobal != undefined && CodigoUnidadGlobal != "") {
-				var r = confirm("Desea eliminar la unidad '" + CodigoUnidadGlobal + "' ?");
-				if (r == true) {
-					$rootScope.EliminarUnidad(CodigoUnidadGlobal);
-				}
-			}
-		}
+		////Validamos tecla Delete para eliminar
+		//if (evt.key == 'Delete' && Eliminar == "visibility") {
+		//	if (CodigoUnidadGlobal != undefined && CodigoUnidadGlobal != "") {
+		//		var r = confirm("Desea eliminar la unidad '" + CodigoUnidadGlobal + "' ?");
+		//		if (r == true) {
+		//			$rootScope.EliminarUnidad(CodigoUnidadGlobal);
+		//		}
+		//	}
+		//}
 	});
 
 

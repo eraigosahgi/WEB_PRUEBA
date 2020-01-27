@@ -24,7 +24,7 @@ var myInterceptorToken = function ($q) {
 	return {
 		//Inicia Proceso
 		request: function (config) {
-			$('#wait').show();
+			//$('#wait').show();
 			//Se anexa codigo para la administracion del token.
 			config.headers = config.headers || {};
 			//if ($localStorage.token) {

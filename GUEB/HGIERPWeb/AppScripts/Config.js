@@ -39,7 +39,6 @@ function SessionStorageToken(response) {
 }
 
 
-
 //Fucnión para la Tecla Enter
 document.addEventListener('keypress', function (evt) {
 	// Si el evento NO es una tecla Enter
