@@ -86,7 +86,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//Tercero
 	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'txtTercero',
+		Titulo:"Terceros",
+		Nombre: 'Documento_Tercero',
 		urlapi: '/api/Terceros/Consultar?valida_permiso=false',
 		ValidarVacio: true,
 		index: 1,
@@ -95,7 +96,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		Nombre_Function: "TeclaEnterTerceros();"
 	}
 	).then(function (Datos) {
-		$scope.txtTercero = Datos;
+		$scope.Documento_Tercero = Datos;
 	});
 
 	//Documento Referencia
@@ -453,7 +454,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		var ObjDocumento = ({
 			IntTransaccion: txt_hgi_Transaccion,
-			StrTercero: txt_hgi_txtTercero,
+			StrTercero: txt_hgi_Documento_Tercero,
 			DatFecha: txt_hgi_fecha,
 			IntDocRef: txt_hgi_DocRef
 		});
@@ -499,8 +500,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	function LlenarEncabezado(data) {
 		//		$("#txtObservaciones").dxTextArea({ value: data.IntRetFte }).dxTextArea("instance");
 
-		//$("#txtTercero").dxTextBox({ value: data.StrTercero });
-		Set_txtTercero(data.StrTercero);
+		//$("#Documento_Tercero").dxTextBox({ value: data.StrTercero });
+		Set_Documento_Tercero(data.StrTercero);
 		$("#txtDocRef").dxTextBox({ value: data.IntDocRef });
 		$("#txtFecha").dxTextBox({
 			displayFormat: "yyyy-MM-dd",
@@ -524,7 +525,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	LimpiarDocumento = function () {
 		//$("#txtDocumento").dxNumberBox({ value: "" });
-		Set_txtTercero("");
+		Set_Documento_Tercero("");
 		Set_TxtTransaccionRef("");
 		$("#txtDocRef").dxTextBox({ value: "" });
 		$("#txtFecha").dxDateBox({ value: new Date().toISOString() });
@@ -703,7 +704,7 @@ function TeclaEnterTransacciones() {
 //Tecla Enter Transacciones
 function TeclaEnterTerceros() {
 
-	angular.element('#DocumentosGestionController').scope().TeclaEnterTercerosCtrl(txt_hgi_txtTercero);
+	angular.element('#DocumentosGestionController').scope().TeclaEnterTercerosCtrl(txt_hgi_Documento_Tercero);
 }
 
 

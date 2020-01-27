@@ -1,4 +1,6 @@
-﻿app.controller('DemoController', function DemoController($scope, $rootScope, $location, SrvComboTabla) {
+﻿
+
+app.controller('DemoController', function DemoController($scope, $rootScope, $location, SrvComboTabla) {
 
 	$('#lbltituloPagina').text("Maestro de Demos");
 	$('#lblRutaPagina').text("Demo");
@@ -10,7 +12,7 @@
 
 
 	SrvComboTabla.ObtenerFiltro(
-	{		
+	{
 		Nombre: 'Terceros',
 		urlapi: '/api/Terceros/Consultar?valida_permiso=false',
 		ValidarVacio: true,
@@ -83,22 +85,32 @@
 		type: "default",
 		//useSubmitBehavior: true
 		onClick: function (e) {
-			$scope.addItem({ id: "3", des: "Maestro de Productos", pages: "../../../Views/Pages/Administrativo/Movimientos/Documentos.html" });
+
+			$scope.add();
 		}
 	});
 
+
+	$scope.add = function () {
+		console.log("Si...");
+		$scope.Tabs.push({ id: "3", des: "Maestro de Productos", pages: "../../../Views/Pages/Administrativo/Documentos/DocumentosGestion.html" });
+		$scope.$digest();
+	}
+
+
 	$scope.CerrarTab = function (data) {
 		alert(data);
-		$scope.$apply();
+		$scope.$digest();
 	};
 
 	$scope.addItem = function (item) {
 		$scope.Tabs.push(item);
-		$scope.$apply();
+		$scope.$digest();
 	}
 
 	$scope.removeItem = function (index) {
 		$scope.Tabs.splice(index, 1);
+		$scope.$digest();
 	}
 
 
@@ -106,3 +118,81 @@
 });
 
 
+
+
+//********************************
+/*
+        <html>
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.8/angular.min.js">
+    </script>
+    <style>
+        h3 {
+            margin: 10px 0;
+        }
+
+        ul {
+            display: inline;
+            list-style-type: none;
+            padding: 0;
+        }
+    </style>
+
+   
+    <script src="index.js"></script>
+    <script src="vista1.js"></script>
+    <script src="Vista2.js"></script>
+</head>
+<body style="font:17px Consolas;">
+
+    <!--THE VIEW.-->
+    <div ng-app="myApp"
+         ng-init="list=[
+               
+               ]"
+         ng-controller="myController">
+
+        <div style="float:left;padding:10px;margin:0 auto;">
+
+            <h3>Books & Prices</h3>
+
+
+
+            <!-- LOOP.-->
+            <div ng-repeat="a in list">
+                <div ng-include="a.name">
+                    <p>Prueba</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="float:left;margin:30px;">
+            <input type="text" ng-model="name" placeholder="Enter the Book" /> -
+            <input type="text" ng-model="price" placeholder="Enter a Price" />
+
+            <p><button ng-click="add()">Add the Book</button></p>
+        </div>
+    </div>
+
+
+    <script>
+        var myApp = angular.module('myApp', []);
+        myApp.controller('myController', ['$scope', function ($book) {
+
+            $book.add = function () {
+                if (angular.isDefined($book.name) && $book.name != '' && $book.price != '') {
+                    // ADD A NEW ELEMENT.
+                    $book.list.push({ name: $book.name, price: $book.price });
+
+                    // CLEAR THE FIELDS.
+                    $book.name = '';
+                    $book.price = '';
+                }
+            }
+        }]
+        );
+    </script>
+</body>
+
+</html>
+*/

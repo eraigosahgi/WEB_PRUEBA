@@ -358,7 +358,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	});
 	
 	//Botoón guardar
-	$("#Guardar").dxButton({
+	$("#BtnGuardarProducto").dxButton({
 		tabIndex: 7,
 		text: "Guardar",
 		type: "default",
@@ -515,7 +515,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		$('.validation-summary-errors').remove();
 	}
 
-	$("#Cancelar").dxButton({
+	$("#BtnCancelarProducto").dxButton({
 		tabIndex: 4,
 		text: "Cancelar",
 		type: "danger",

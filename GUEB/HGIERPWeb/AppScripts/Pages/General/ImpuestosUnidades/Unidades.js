@@ -341,8 +341,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 
 	function FocoRegistro(registro) {
 		setTimeout(function () {
-			$("#gridUnidades").dxDataGrid({ focusedRowKey: registro });
-			console.log(registro);
+			$("#gridUnidades").dxDataGrid({ focusedRowKey: registro });			
 		}, 500);
 	}
 
@@ -381,7 +380,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		$('.validation-summary-errors').remove();
 	}
 
-	$("#Cancelar").dxButton({
+	$("#BtnCancelarUnidad").dxButton({
 		tabIndex: 4,
 		text: "Cancelar",
 		type: "danger",

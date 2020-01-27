@@ -1,15 +1,15 @@
 ﻿
 
-<div class="card" ng-app="app" ng-controller="DemoController">
 
-	<form id="frmDemo">
-		<div class="card-body">
+
+	
+		<div  ng-app="app" ng-controller="DemoController">
 
 			<div class="menu dropdown-content wmin-xl- show">
-
+				
 				<ul class="nav nav-tabs">
 					<li class="nav-item" data-ng-repeat="c in Tabs">
-						<a href="!#{{c.id}}" data-ng-class="{'active':c.id==1 }" class="nav-link border-left-0" data-toggle="tab">{{ c.des }}  <i   style="color:orangered; font-size:14px; " ng-click="removeItem($index)">X</i></a>
+						<a href="!#{{c.id}}" data-ng-class="{'active':c.id==1 }" class="nav-link border-left-0" data-toggle="tab">{{ c.des }}  <i style="color:orangered; font-size:14px; " ng-click="removeItem($index)">X</i></a>
 					</li>
 				</ul>
 
@@ -64,7 +64,7 @@
 				</div>
 			</div>
 		</div>
-	</form>
-</div>
+	
+
 
 
