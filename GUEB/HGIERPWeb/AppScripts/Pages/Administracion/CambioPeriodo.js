@@ -41,6 +41,32 @@
 
 
 	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'Anyo',
+		urlapi: '/api/ParametrosAnyo/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 2,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Requerido: true
+	}).then(function (Datos) {
+		$scope.TxtAnyo = Datos;
+	});
+
+
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'Periodo',
+		urlapi: '/api/CalendarioAdmin/Consultar?anyo=' + datos_usuario[0].IntAnoAd + '&valida_permiso=false',
+		ValidarVacio: true,
+		index: 2,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Requerido: true
+	}).then(function (Datos) {
+		$scope.TxtPeriodo = Datos;
+	});
+
+
+	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'Empresa',
 		urlapi: '/api/Empresas/Consultar?valida_permiso=false',
 		ValidarVacio: true,
@@ -52,17 +78,6 @@
 		$scope.TxtEmpresa = Datos;
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Periodo',
-		urlapi: '/api/CalendarioAdmin/Consultar?anyo=' + datos_usuario[0].IntAnoAd + 'valida_permiso=false',
-		ValidarVacio: true,
-		index: 2,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Requerido: true
-	}).then(function (Datos) {
-		$scope.TxtPeriodo = Datos;
-	});
 
 
 	$("#TxtValorLetras").dxTextBox({
