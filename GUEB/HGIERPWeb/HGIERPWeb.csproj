@@ -154,13 +154,13 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="AppScripts\Services\Configuracion\" />
     <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About.aspx" />
     <Content Include="AppScripts\Config.js" />
     <Content Include="AppScripts\Index.js" />
+    <Content Include="AppScripts\Pages\Administracion\CambioPeriodo.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Productos.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Unidades.js" />
@@ -169,6 +169,7 @@
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProductos.js" />
+    <Content Include="AppScripts\Services\Configuracion\SrvEmpresas.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvUnidades.js" />
     <Content Include="AppScripts\Services\General\SrvComboTabla.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
@@ -3038,6 +3039,7 @@
     <Content Include="Views\Masters\Master.html" />
     <Content Include="Site.Master" />
     <Content Include="ViewSwitcher.ascx" />
+    <Content Include="Views\Pages\Administracion\CambioPeriodo.html" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosGestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosGestion.html" />
