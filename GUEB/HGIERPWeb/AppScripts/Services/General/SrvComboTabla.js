@@ -3,6 +3,7 @@
 //**Asignar un Valor:									Set_Nombre del campo(Valor)     **
 //**Para bloquear el campo :								Bloquear_Nombre del campo   **
 //**para Obtener el valor del campo:					txt_hgi_Nombre del campo        **
+//**para Obtener el Id de Seguridad del campo:			txt_IdSeguridad_Nombre del campo**
 //**Para borrar los datos del control y la variable:	Limpiar_Nombre del campo        **
 //**Para Desbloquear el campo y permitir busqueda:      Desbloquear_Nombre del campo    **
 //**Para indicar campo Valido							Campo_Valido_Nombre del campo   **
@@ -45,10 +46,10 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 
 		var FnoLlamaFiltro = "<script>  function Click_Hgi_" + Nombre + "() {  abrirModal('modal_Buscar_" + Nombre + "');  setTimeout(function(){	$('#grid_" + Nombre + " :input:first').focus();  $('#grid_" + Nombre + "  :input:first').attr('id', 'txtFiltroCodigo_" + Nombre + "');  $('#txtFiltroCodigo_" + Nombre + "').keydown(function(event){if(event.keyCode==40){   $('#grid_" + Nombre + " tr:eq(2)').focus();}}); $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: 0});  }, 1000); } </script>";
 		//Crea función para bloquear campo
-		var BloquearCampo = "<script> function Bloquear_" + Nombre + "() { $('#txt_filtro_" + Nombre + "').prop('disabled', true);	$('#I_" + Nombre + "').removeClass('icon-search4');	$('#Div_" + Nombre + "').removeClass('dx-texteditor-buttons-container'); } </script>";
+		var BloquearCampo = "<script> function Bloquear_" + Nombre + "() { $('#txt_filtro_" + Nombre + "').prop('disabled', true); $('#txt_lista_" + Nombre + "').dxSelectBox({ disabled:true}); 	$('#Div_" + Nombre + "').removeClass('dx-texteditor-buttons-container'); } </script>";
 
 		//Crea función para Desbloquear campo
-		var DesbloquearCampo = "<script> function Desbloquear_" + Nombre + "() { $('#txt_filtro_" + Nombre + "').prop('disabled', false);	$('#I_" + Nombre + "').addClass('icon-search4');	$('#Div_" + Nombre + "').addClass('dx-button-content'); } </script>";
+		var DesbloquearCampo = "<script> function Desbloquear_" + Nombre + "() { $('#txt_filtro_" + Nombre + "').prop('disabled', false);	$('#txt_lista_" + Nombre + "').dxSelectBox({ disabled:false});	$('#Div_" + Nombre + "').addClass('dx-button-content'); } </script>";
 
 		//Crea función para Limpiar campo
 		var LimpiarCampo = "<script> function Limpiar_" + Nombre + "() { txt_hgi_" + Nombre + "='';  $('#txt_filtro_" + Nombre + "').val('');  $('#txt_lista_" + Nombre + "').dxSelectBox({ value:''});    } </script>";

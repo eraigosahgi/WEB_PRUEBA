@@ -184,7 +184,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		validationGroup: ValidarGestionUnidades
 	});
 	
-	$("#StrIdUnidad").dxTextBox({
+	$("#txtUnidad_Id").dxTextBox({
 		tabIndex: 0,
 		accessKey: "StrIdUnidad",		
 		onValueChanged: function (data) {
@@ -203,7 +203,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		}]
 	});
 
-	$("#StrDescripcion").dxTextBox({
+	$("#txtUnidad_Descripcion").dxTextBox({
 		tabIndex: 1,		
 		onValueChanged: function (data) {
 			Datos_StrDescripcion = data.value;
@@ -221,7 +221,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		}]
 	});
 
-	$("#StrCodigoDIAN").dxTextBox({
+	$("#txtUnidad_Codigo_DIAN").dxTextBox({
 		tabIndex: 2,
 		onValueChanged: function (data) {
 			Datos_StrCodigoDIAN = data.value;
@@ -349,9 +349,9 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 
 	//Nuevo
 	$rootScope.nuevaUnidad = function () {
-		$("#StrIdUnidad").dxTextBox({ value: "" });
-		$("#StrDescripcion").dxTextBox({ value: "" });
-		$("#StrCodigoDIAN").dxTextBox({ value: "" });
+		$("#txtUnidad_Id").dxTextBox({ value: "" });
+		$("#txtUnidad_Descripcion").dxTextBox({ value: "" });
+		$("#txtUnidad_Codigo_DIAN").dxTextBox({ value: "" });
 		Proceso = "Nuevo";
 		$('input[accesskey="StrIdUnidad"]').attr('id', 'txtStrIdUnidad');
 		setTimeout(function () {
@@ -362,9 +362,9 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	//Editar
 	$rootScope.editarUnidad = function (unidad, descripcion, codigoDIAN) {
 		CodigoUnidadGlobal = unidad;
-		$("#StrIdUnidad").dxTextBox({ value: unidad });
-		$("#StrDescripcion").dxTextBox({ value: descripcion });
-		$("#StrCodigoDIAN").dxTextBox({ value: codigoDIAN });
+		$("#txtUnidad_Id").dxTextBox({ value: unidad });
+		$("#txtUnidad_Descripcion").dxTextBox({ value: descripcion });
+		$("#txtUnidad_Codigo_DIAN").dxTextBox({ value: codigoDIAN });
 		Proceso = "Editar";
 		$('input[accesskey="StrIdUnidad"]').attr('id', 'txtStrIdUnidad');
 		setTimeout(function () {
@@ -373,9 +373,9 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	}
 
 	limpiarUnidad = function () {
-		$("#StrIdUnidad").dxTextBox({ value: "" });
-		$("#StrDescripcion").dxTextBox({ value: "" });
-		$("#StrCodigoDIAN").dxTextBox({ value: "" });
+		$("#txtUnidad_Id").dxTextBox({ value: "" });
+		$("#txtUnidad_Descripcion").dxTextBox({ value: "" });
+		$("#txtUnidad_Codigo_DIAN").dxTextBox({ value: "" });
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
 	}
