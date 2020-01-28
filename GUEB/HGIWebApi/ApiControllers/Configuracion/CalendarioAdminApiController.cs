@@ -58,8 +58,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					//Resultado de validación sin permisos
 					resultado = datos.Select(d => new
 					{
-						Codigo = d.IntPeriodo,
-						Descripcion = d.IntPeriodo,
+						Codigo = d.IntPeriodo.ToString(),
+						Descripcion = d.IntPeriodo.ToString(),
 					});
 				}
 				//Respuesta exitosa

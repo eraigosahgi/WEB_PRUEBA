@@ -155,6 +155,7 @@
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosDetalleApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CalendarioAdminApiController.cs" />
+    <Compile Include="ApiControllers\Configuracion\DatosFijosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\EmpresasApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasIvaApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasRetencionesApiController.cs" />

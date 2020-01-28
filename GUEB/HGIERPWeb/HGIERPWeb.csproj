@@ -169,6 +169,7 @@
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProductos.js" />
+    <Content Include="AppScripts\Services\Configuracion\SrvCalendarioAdmin.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvEmpresas.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvUnidades.js" />
     <Content Include="AppScripts\Services\General\SrvComboTabla.js" />

@@ -1,6 +1,6 @@
 ﻿
 
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades", "AppSrvComboTabla", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas"]);
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades", "AppSrvComboTabla", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvCalendarioAdmin"]);
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
 	$routeProvider
@@ -12,6 +12,9 @@ app.config(function ($routeProvider) {
 	})
 	.when("/ProductosGestion", {
 		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosGestion.html"
+	})
+	.when("/CambioPeriodo", {
+		templateUrl: "/Views/Pages/Administracion/CambioPeriodo.html"
 	})
 	.when("/Unidades_Consulta.html", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesGestion.html"
@@ -55,7 +58,7 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 		valor_letras = datos_usuario[0].StrMoneda;
 
 		//anyo, periodo, empresa_codigo, modo, valor_letras, empresa_identificacion
-		SrvUsuarios.CambioEmpresa(anyo, periodo, datos_empresa.IntIdEmpresa, modo, valor_letras, datos_empresa.StrNit).then(function (response) {
+		SrvUsuarios.CambioEmpresa(anyo, periodo, datos_empresa.IntIdEmpresa, modo, valor_letras).then(function (response) {
 
 			try {
 				if (response != null) {
@@ -66,20 +69,8 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 						if (response.JwtToken != null && response.JwtToken != "") {
 							SessionStorageToken(response);
 							CargarDatosMaster();
-
 						} else {
-							swal.fire({
-								title: 'Notificación',
-								text: 'Autenticación inválida.',
-								type: 'warning',
-								buttonsStyling: false,
-								confirmButtonClass: clase_boton,
-								confirmButtonText: 'Aceptar',
-							}).then(function (result) {
-								if (result.value) {
-									window.location.assign("Autenticacion.html");
-								}
-							});
+							LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
 						}
 					}
 
@@ -100,7 +91,7 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 
 	};
 
-	function CargarDatosMaster(lista_datos, CodigoItem) {
+	function CargarDatosMaster() {
 
 		var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
 		var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));

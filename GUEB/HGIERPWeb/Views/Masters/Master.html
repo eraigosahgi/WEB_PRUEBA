@@ -75,6 +75,8 @@
 	<script src="../../AppScripts/Services/Configuracion/SrvEmpresas.js"></script>
 	<script src="../../AppScripts/Pages/Administracion/CambioPeriodo.js"></script>
 
+	<script src="../../AppScripts/Services/Configuracion/SrvCalendarioAdmin.js"></script>
+
 	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
 
 
@@ -293,7 +295,7 @@
 						<span style="margin-left:5%"><i class="icon-user" style="margin-right:5%"></i><span id="LblUsuarioCodigo"></span></span><br />
 						<span style="margin-left:5%"><i class="icon-envelop" style="margin-right:5%"></i><span id="LblUsuarioMail"></span></span>
 						<div class="dropdown-divider"></div>
-						<a class="dropdown-item"  onclick="abrirModal('modal_CambioPeriodo');"><i class="icon-calendar2"></i>Cambiar Periodo</a>
+						<a class="dropdown-item" href="Master.html#!/CambioPeriodo"><i class="icon-calendar2"></i>Cambiar Periodo</a>
 						<a class="dropdown-item"><i class="icon-cog2"></i>Perfil</a>
 						<div class="dropdown-divider"></div>
 						<a href="../Pages/Login/Autenticacion.html" class="dropdown-item" onclick="LimpiarSessionStorage();"><i class="icon-switch2"></i> Cerrar</a>
@@ -377,7 +379,7 @@
 	</div>
 	<!-- /footer -->
 	<!--Modal de gestión de Unidades-->
-	<div id="modal_CambioPeriodo" class="modal fade" style="display: none;">
+	<!--<div id="modal_CambioPeriodo" class="modal fade" style="display: none;">
 
 		<div class="modal-dialog">
 			<div class="modal-content">
@@ -390,7 +392,7 @@
 				</div>
 			</div>
 		</div>
-	</div>
+	</div>-->
 	<!--/Modal de gestión de Unidades-->
 
 	<div class="daterangepicker dropdown-menu ltr opensleft"><div class="calendars"><div class="calendar left"><div class="calendar-table"></div><div class="daterangepicker_input"><div class="calendar-time" style="display: none;"><div></div></div></div></div><div class="calendar right"><div class="calendar-table"></div><div class="daterangepicker_input"><div class="calendar-time" style="display: none;"><div></div></div></div></div></div><div class="ranges"><ul><li data-range-key="Today">Today</li><li data-range-key="Yesterday">Yesterday</li><li data-range-key="Last 7 Days">Last 7 Days</li><li data-range-key="Last 30 Days">Last 30 Days</li><li data-range-key="This Month">This Month</li><li data-range-key="Last Month">Last Month</li><li data-range-key="Custom Range">Custom Range</li></ul><div class="daterangepicker-inputs"><div class="daterangepicker_input"><span class="start-date-label">Start date:</span><input class="form-control" type="text" name="daterangepicker_start" value=""><i class="icon-calendar3"></i></div><div class="daterangepicker_input"><span class="end-date-label">End date:</span><input class="form-control" type="text" name="daterangepicker_end" value=""><i class="icon-calendar3"></i></div></div><div class="range_inputs"><button class="applyBtn btn btn-sm bg-slate-600 btn-block" disabled="disabled" type="button">Apply</button> <button class="cancelBtn btn btn-sm btn-light btn-block" type="button">Cancel</button></div></div></div>

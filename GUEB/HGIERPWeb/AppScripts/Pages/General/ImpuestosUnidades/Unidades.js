@@ -238,6 +238,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	//Botoón guardar
 	$("#BtnGuardarUnidad").dxButton({
 		tabIndex: 3,
+		icon: 'save',
 		text: "Guardar",
 		type: "default",
 		validationGroup: ValidarGestionUnidades,
@@ -382,8 +383,9 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 
 	$("#BtnCancelarUnidad").dxButton({
 		tabIndex: 4,
-		text: "Cancelar",
-		type: "danger",
+		icon: "close",
+		text: "Cerrar",
+		type: "normal",
 		onClick: function (e) {
 		}
 	});

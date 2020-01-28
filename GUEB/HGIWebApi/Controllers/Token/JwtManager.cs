@@ -74,7 +74,7 @@ namespace WebApi.Jwt
 
 					List<TblUsuarios> lista_usuario = new List<TblUsuarios>();
 					lista_usuario.Add(datos_usuarios);
-					
+
 					string json_usuario = JsonConvert.SerializeObject(lista_usuario.Select(item => new
 					{
 						item.StrIdUsuario,
@@ -185,7 +185,7 @@ namespace WebApi.Jwt
 		/// <param name="empresa_identificacion"></param>
 		/// <param name="User"></param>
 		/// <returns></returns>
-		public static AutenticacionRespuesta CambiarEmpresa(short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, string empresa_identificacion, System.Security.Principal.IPrincipal User = null)
+		public static AutenticacionRespuesta CambiarEmpresa(short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, System.Security.Principal.IPrincipal User = null)
 		{
 			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
@@ -196,8 +196,6 @@ namespace WebApi.Jwt
 
 				ObjAuth datos_token = new ObjAuth();
 				datos_token = clase.ObtenerClaims(identity);
-
-
 
 				ModeloAutenticacion modelo_autenticacion = ValidacionesToken.ValidarPermisos("", false, Crud.Actualizar, User);
 				Ctrl_Usuarios ctrl_usuarios = new Ctrl_Usuarios(modelo_autenticacion);
@@ -222,7 +220,7 @@ namespace WebApi.Jwt
 					respuesta_licenciamiento.DatosAdicionales.InfoServidor = new InformacionServidor();
 					respuesta_licenciamiento.DatosAdicionales.InfoServidor = info_servidor;
 
-					respuesta_token = GenerateToken(respuesta_licenciamiento, empresa_identificacion, datos_token.CodigoUsuario, datos_token.ClaveUsuario);
+					respuesta_token = GenerateToken(respuesta_licenciamiento, datos_token.IdentificacionEmpresa, datos_token.CodigoUsuario, datos_token.ClaveUsuario);
 
 				}
 			}

@@ -14,7 +14,7 @@ namespace HGIData.Modelo
 		public short UsuarioEstado { get; set; }
 		public string UsuarioEstacion { get; set; }
 		public DateTime UsuarioFechaUa { get; set; }
-
+		public string RutaPlataformaServicios { get; set; }
 
 
 		public AutenticacionParametros(short UsuarioCodigoEmpresa, short UsuarioAnyo, short UsuarioPeriodo, short UsuarioEstado, string UsuarioEstacion, DateTime UsuarioFechaUa)

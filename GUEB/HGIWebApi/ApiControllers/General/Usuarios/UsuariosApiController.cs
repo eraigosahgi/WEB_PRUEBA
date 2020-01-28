@@ -20,7 +20,7 @@ namespace HGIWebApi.ApiControllers
 		private string CodigoOpcion = CodigosPermisos.Usuarios;
 
 
-		// GET: api/UsuariosApi
+		// PUT: api/UsuariosApi
 		[AllowAnonymous]
 		[HttpPut]
 		[Route("api/Usuarios/SolicitarCambioClave")]
@@ -114,6 +114,7 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
+		// PUT: api/UsuariosApi
 		[AllowAnonymous]
 		[HttpPut]
 		[Route("api/Usuarios/ValidarIdCambioClave")]
@@ -137,6 +138,7 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
+		// PUT: api/UsuariosApi
 		[AllowAnonymous]
 		[HttpPut]
 		[Route("api/Usuarios/RestablecerClave")]
@@ -159,15 +161,15 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-
+		// PUT: api/UsuariosApi
 		[JwtAuthentication]
-		[HttpPost]
+		[HttpPut]
 		[Route("api/Usuarios/CambioEmpresa")]
-		public HttpResponseMessage CambioEmpresa(short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, string empresa_identificacion)
+		public HttpResponseMessage CambioEmpresa(short anyo, short periodo, short empresa_codigo, short modo, string valor_letras)
 		{
 			try
 			{
-				AutenticacionRespuesta respuesta_token = JwtManager.CambiarEmpresa(anyo, periodo, empresa_codigo, modo, valor_letras, empresa_identificacion, User);
+				AutenticacionRespuesta respuesta_token = JwtManager.CambiarEmpresa(anyo, periodo, empresa_codigo, modo, valor_letras, User);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
 			}

@@ -556,7 +556,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					resultado = productos.Select(d => new
 					{
 						Codigo = d.IntIdEmpresa.ToString(),
-						Descripcion = d.StrEmpresa,
+						Descripcion = d.StrEmpresa.ToString(),
 					});
 				}
 

@@ -100,3 +100,36 @@ var FormatoHgi = {
 		return this.formatear(parseFloat(Math.round(num * 100) / 100).toFixed(2));
 	}
 }
+
+
+
+function LoadSwalBasic(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton) {
+	$('#wait').hide();
+
+	swal.fire({
+		type: tipo_alerta,
+		title: titulo_alerta,
+		text: mensaje_alerta,
+		buttonsStyling: false,
+		confirmButtonClass: clase_boton,
+		confirmButtonText: texto_boton,
+	});
+}
+
+
+function LoadSwalRedirect(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton, url_redireccion) {
+	$('#wait').hide();
+
+	swal.fire({
+		type: tipo_alerta,
+		title: titulo_alerta,
+		text: mensaje_alerta,
+		buttonsStyling: false,
+		confirmButtonClass: clase_boton,
+		confirmButtonText: texto_boton,
+	}).then(function (result) {
+		if (result.value) {
+			window.location.assign(url_redireccion);
+		}
+	});
+}

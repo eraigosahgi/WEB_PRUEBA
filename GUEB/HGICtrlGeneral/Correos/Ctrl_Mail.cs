@@ -151,17 +151,12 @@ namespace HGICtrlGeneral.Correos
 		{
 			try
 			{
+				string url_plataforma = this.autenticacion.App_Parametros.RutaPlataformaServicios;
+
 				if (string.IsNullOrWhiteSpace(empresa_serial))
 					throw new ApplicationException("Serial de plataforma inválido.");
 
-				Ctrl_Compania ctrl_compania = new Ctrl_Compania(autenticacion);
-				TblParametrosCia datos_cia = ctrl_compania.Consultar(1);
-
-
-				if (datos_cia == null)
-					throw new ApplicationException("No se encontraró una configuración para la compañía");
-
-				if (string.IsNullOrEmpty(datos_cia.StrUrlPlataformaServicios))
+				if (string.IsNullOrEmpty(url_plataforma))
 					throw new ApplicationException("Parámetro url_plataforma de tipo string inválido.");
 
 				if (string.IsNullOrEmpty(empresa_identificacion))
@@ -182,7 +177,7 @@ namespace HGICtrlGeneral.Correos
 				list_mensaje_contenido.Add(contenido_mensaje);
 
 				//Envío API
-				Cl_MailRest.Enviar(datos_cia.StrUrlPlataformaServicios, empresa_serial, empresa_identificacion, list_mensaje_contenido, "5824e879-008c-4688-b7aa-28702ca37a4f");
+				Cl_MailRest.Enviar(url_plataforma, empresa_serial, empresa_identificacion, list_mensaje_contenido, "5824e879-008c-4688-b7aa-28702ca37a4f");
 				return true;
 			}
 			catch (Exception excepcion)
