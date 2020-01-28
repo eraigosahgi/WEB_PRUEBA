@@ -119,10 +119,10 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 	$("#BtnCerrarModal").dxButton({
 		tabIndex: 6,
 		icon: "close",
-		text: "Cerrar",
+		text: "Cancelar",
 		type: "normal",
 		onClick: function (e) {
-			cerrarModal('modal_CambioPeriodo');
+			window.location.assign('Master.html');
 		}
 	});
 
