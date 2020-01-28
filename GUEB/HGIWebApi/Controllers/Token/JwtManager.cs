@@ -23,7 +23,15 @@ namespace WebApi.Jwt
 		///     var key = Convert.ToBase64String(hmac.Key);
 		/// </summary>
 		private const string Secret = "db3OIsj+BXE9NZDy0t8W3TcNekrF+2d/1sFnWG4HnV8TZY30iTOdtVWJG8abWvB1GlOgJuQZdcF2Luqm/hccMw==";
-		//1440
+
+		/// <summary>
+		/// Genera el token de autenticación del usuario.
+		/// </summary>
+		/// <param name="respuesta_licenciamiento"></param>
+		/// <param name="empresa_identificacion"></param>
+		/// <param name="usuario_codigo"></param>
+		/// <param name="usuario_clave"></param>
+		/// <returns></returns>
 		public static AutenticacionRespuesta GenerateToken(RespuestaLicenciamiento respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string usuario_clave)
 		{
 			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
@@ -112,7 +120,15 @@ namespace WebApi.Jwt
 						var now = Cl_Fecha.GetFecha();
 						//Se suman 330 minutos para la creación de la fecha de expiración del token ya que este es el rango minimo de tiempo en minutos
 						// Luego se restan estos minutos en la validacion de la fecha.
-						var Exp = now.AddMinutes(Convert.ToInt32(1440 + 330));
+
+						TblEmpresas empresa_actual = listado_empresas.Where(item => item.IntIdEmpresa == datos_usuarios.IntEmpresaAd).FirstOrDefault();
+
+						int tiempo_token = 1440;
+
+						if (empresa_actual.IntTiempoToken > 0)
+							tiempo_token = empresa_actual.IntTiempoToken;
+
+						var Exp = now.AddMinutes(Convert.ToInt32(tiempo_token + 330));
 
 						var tokenDescriptor = new SecurityTokenDescriptor
 						{
@@ -151,7 +167,7 @@ namespace WebApi.Jwt
 						Ctrl_Menu Menu = new Ctrl_Menu();
 						respuesta_token.Menu = Menu.ActivarMenu(authentication, usuario_codigo);
 
-						respuesta_token.PasswordExpiration = Cl_Fecha.GetFecha().AddMinutes(1440);
+						respuesta_token.PasswordExpiration = Cl_Fecha.GetFecha().AddMinutes(tiempo_token);
 					}
 					catch (Exception excepcion)
 					{
@@ -182,7 +198,6 @@ namespace WebApi.Jwt
 		/// <param name="empresa_codigo"></param>
 		/// <param name="modo"></param>
 		/// <param name="valor_letras"></param>
-		/// <param name="empresa_identificacion"></param>
 		/// <param name="User"></param>
 		/// <returns></returns>
 		public static AutenticacionRespuesta CambiarEmpresa(short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, System.Security.Principal.IPrincipal User = null)
