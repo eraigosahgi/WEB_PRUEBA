@@ -48,6 +48,18 @@ namespace HGICtrlUtilidades
 					case "HGInet Factura Electrónica":
 						id_aplicativo = 13; break;
 
+					case "HGInet Backup":
+						id_aplicativo = 18; break;
+
+					case "HGInet Email":
+						id_aplicativo = 19; break;
+
+					case "HGInet SMS":
+						id_aplicativo = 20; break;
+
+					case "HGInet Pagos Electrónicos":
+						id_aplicativo = 21; break;
+
 					case "Happgi":
 						id_aplicativo = 23; break;
 
@@ -74,34 +86,46 @@ namespace HGICtrlUtilidades
 				switch (id_aplicativo)
 				{
 					case 1:
-						serial_app = ""; break;
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
 
 					case 2:
-						serial_app = ""; break;
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
 
 					case 3:
-						serial_app = ""; break;
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
 
 					case 4:
-						serial_app = ""; break;
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
 
 					case 6:
-						serial_app = ""; break;
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
 
 					case 10:
-						serial_app = ""; break;
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
 
 					case 11:
-						serial_app = ""; break;
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
 
 					case 12:
-						serial_app = ""; break;
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
 
 					case 13:
-						serial_app = ""; break;
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
+
+					case 18:
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
+
+					case 19:
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
+
+					case 20:
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
+
+					case 21:
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
 
 					case 23:
-						serial_app = ""; break;
+						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
 
 					default:
 						throw new Exception(string.Format("El aplicativo con id {0} no se encuentra registrado.", id_aplicativo));
@@ -154,6 +178,18 @@ namespace HGICtrlUtilidades
 
 					case 13:
 						aplicativo = "HGInet Factura Electrónica"; break;
+
+					case 18:
+						aplicativo = "HGInet Backup"; break;
+
+					case 19:
+						aplicativo = "HGInet Email"; break;
+
+					case 20:
+						aplicativo = "HGInet SMS"; break;
+
+					case 21:
+						aplicativo = "HGInet Pagos Electrónicos"; break;
 
 					case 23:
 						aplicativo = "Happgi"; break;
@@ -294,6 +330,18 @@ namespace HGICtrlUtilidades
 						aplicativo = "HgiAdmin"; break;
 
 					case 13:
+						aplicativo = "HgiAdmin"; break;
+
+					case 18:
+						aplicativo = "HgiAdmin"; break;
+
+					case 19:
+						aplicativo = "HgiAdmin"; break;
+
+					case 20:
+						aplicativo = "HgiAdmin"; break;
+
+					case 21:
 						aplicativo = "HgiAdmin"; break;
 
 					case 23:

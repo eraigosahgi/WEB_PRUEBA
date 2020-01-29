@@ -45,6 +45,9 @@ namespace HGICtrlUtilidades
 		[Description("HGInet SMS")]
 		HGInetSMS = 20,
 
+		[Description("HGInet Pagos Electrónicos")]
+		HGInetPagosElectronicos = 21,
+
 		[Description("Happgi")]
 		Happgi = 23,
 	}
