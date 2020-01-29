@@ -61,7 +61,9 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 		var ValidarCampo = "<script> function Campo_Invalido_" + Nombre + " () {$('#" + Nombre + "').addClass('dx-invalid'); $('#txt_filtro_" + Nombre + "').attr('placeholder','Debe indicar un valor real');  setTimeout(function(){ Obtener_hgi_" + Nombre + "('0');	$('#txt_filtro_" + Nombre + "').focus();},1000);      }; function Campo_Valido_" + Nombre + " () {  $('#txt_lista_" + Nombre + "').dxSelectBox({ value: txt_hgi_" + Nombre + " });  $('#" + Nombre + "').removeClass('dx-invalid'); $('#txt_filtro_" + Nombre + "').attr('placeholder',''); };  </script>";
 
 		//Busca el valor ingresado en la lista de busqueda
-		var BuscarFiltro = '<script>               $("#txt_filtro_' + Nombre + '").blur(function () { txt_hgi_' + Nombre + ' = txt_hgi_' + Nombre + '.toUpperCase();  if (txt_hgi_' + Nombre + '!=""){     if(' + ValidarVacio + '){  var elemeto_hgi_' + Nombre + '= Datos_hgi_' + Nombre + '.find(d => d.' + Campo_Codigo + ' == txt_hgi_' + Nombre + ');	if (elemeto_hgi_' + Nombre + ' == undefined) { 	Campo_Invalido_' + Nombre + '(); Set_' + Nombre + '(""); }else{ Campo_Valido_' + Nombre + '();}} } else { Campo_Valido_' + Nombre + '();}    }); </script>';
+		var TeclaEnter = ' $("#txt_filtro_' + Nombre + '").keydown(function (event) { if (event.key == "Enter") { Obtener_hgi_' + Nombre + '(txt_hgi_' + Nombre + ');} });';
+
+		var BuscarFiltro = '<script>    ' + TeclaEnter + '          $("#txt_filtro_' + Nombre + '").blur(function () { txt_hgi_' + Nombre + ' = txt_hgi_' + Nombre + '.toUpperCase();  if (txt_hgi_' + Nombre + '!=""){     if(' + ValidarVacio + '){  var elemeto_hgi_' + Nombre + '= Datos_hgi_' + Nombre + '.find(d => d.' + Campo_Codigo + ' == txt_hgi_' + Nombre + ');	if (elemeto_hgi_' + Nombre + ' == undefined) { 	Campo_Invalido_' + Nombre + '(); Set_' + Nombre + '(""); }else{ Campo_Valido_' + Nombre + '();}} } else { Campo_Valido_' + Nombre + '();}    }); </script>';
 
 		//Impresión de campos
 		return $.when().then(function () {
@@ -109,4 +111,5 @@ function getTaskDataItem(row) {
 	}
 	return taskItem;
 }
+
 

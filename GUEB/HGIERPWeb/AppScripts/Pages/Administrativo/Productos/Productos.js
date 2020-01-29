@@ -90,7 +90,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 		},
 		onContentReady: function (e) {
 			if (Agregar) {
-				$("#BtnAgregar").dxButton({
+				$("#BtnAgregarProducto").dxButton({
 					icon: "plus",
 					onClick: function (e) {
 						abrirModal('modal_Productos');
@@ -223,7 +223,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 		});
 	}
 	//Boton actualizar
-	$("#BtnActualizar").dxButton({
+	$("#BtnActualizarProducto").dxButton({
 		icon: "refresh",
 		onClick: function (e) {
 			obtener();

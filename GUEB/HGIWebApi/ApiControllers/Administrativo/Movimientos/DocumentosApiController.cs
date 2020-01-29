@@ -109,6 +109,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.IntNeto,
 					documento.IdSeguridad,
 					documento.StrObservaciones,
+					documento.DatFecha1,
+					documento.DatFecha2,
+					documento.DatFecha3,
+					documento.DatFecha4,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,

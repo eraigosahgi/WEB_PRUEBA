@@ -26,12 +26,7 @@ var detalle_en_blanco = [{
 }];
 
 
-
 var configuracion_transaccion = { det_mostrar_valordesc: false, det_mostrar_pordesc: false };
-
-
-
-
 
 //Variables del formulario
 var UltimoDocumentoConsultado = "";
@@ -41,6 +36,11 @@ var txt_hgi_Documento = "0";
 var txt_hgi_Plazo = "0";
 var txt_hgi_Descuento = "0";
 var txt_hgi_fecha_vence = "";
+var txt_hgi_fecha1 = "";
+var txt_hgi_fecha2 = "";
+var txt_hgi_fecha3 = "";
+var txt_hgi_fecha4 = "";
+var txt_hgi_documento_observaciones = "";
 
 app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones) {
 
@@ -109,7 +109,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	});
 
-	
+
 	//Fecha del documento
 	$("#txtDocumento_Fecha").dxDateBox({
 		value: txt_hgi_fecha,
@@ -117,7 +117,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 3
 		, onValueChanged: function (data) {
-			txt_hgi_fecha = new Date(data.value).toISOString();
+			if (data.value == "") {
+				txt_hgi_fecha = "";
+			} else {
+				txt_hgi_fecha = new Date(data.value).toISOString();
+			}
 		}
 	});
 
@@ -128,7 +132,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 4
 		, onValueChanged: function (data) {
-			txt_hgi_fecha_vence = new Date(data.value).toISOString();
+			if (data.value == "") {
+				txt_hgi_fecha_vence = "";
+			} else {
+				txt_hgi_fecha_vence = new Date(data.value).toISOString();
+			}			 
 		}
 	});
 
@@ -145,6 +153,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$("#txtDocumento_Descuento").dxNumberBox({
 		value: "0",
 		tabIndex: 6,
+		format: "#00%",
 		onValueChanged: function (data) {
 			txt_hgi_Descuento = data.value;
 		}
@@ -183,44 +192,60 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			$scope.CboCptoDocAdicional = Datos;
 		});
 	$("#txtDocumento_Fecha1").dxDateBox({
-		value: new Date().toISOString(),
+		value: "",
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 9
 		, onValueChanged: function (data) {
-			txt_hgi_fecha1 = new Date(data.value).toISOString();
+			if (data.value == "") {
+				txt_hgi_fecha1 = "";
+			} else {
+				txt_hgi_fecha1 = new Date(data.value).toISOString();
+			}			 
 		}
 	});
 	$("#txtDocumento_Fecha2").dxDateBox({
-		value: new Date().toISOString(),
+		value: "",
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 10
 		, onValueChanged: function (data) {
-			txt_hgi_fecha2 = new Date(data.value).toISOString();
+			if (data.value == "") {
+				txt_hgi_fecha2 = "";
+			} else {
+				txt_hgi_fecha2 = new Date(data.value).toISOString();
+			}			
 		}
 	});
 	$("#txtDocumento_Fecha3").dxDateBox({
-		value: new Date().toISOString(),
+		value: "",
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 11
 		, onValueChanged: function (data) {
-			txt_hgi_fecha3 = new Date(data.value).toISOString();
+			if (data.value == "") {
+				txt_hgi_fecha3 = "";
+			} else {
+				txt_hgi_fecha3 = new Date(data.value).toISOString();
+			}
 		}
 	});
 	$("#txtDocumento_Fecha4").dxDateBox({
-		value: new Date().toISOString(),
+		value: "",
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 12
 		, onValueChanged: function (data) {
-			txt_hgi_fecha4 = new Date(data.value).toISOString();
+			if (data.value == "") {
+				txt_hgi_fecha4 = "";
+			} else {
+				txt_hgi_fecha4 = new Date(data.value).toISOString();
+			}
 		}
 	});
 	//Ubicación******************************************************************************************
 
-	
+
 
 
 	//Detalle documento			
@@ -453,6 +478,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$("#txtDocumento_Observaciones").dxTextArea({
 		value: "",
 		onValueChanged: function (data) {
+			txt_hgi_documento_observaciones = data.value;
 		}
 	}).dxTextArea("instance");
 	//Campos de totales
@@ -469,7 +495,16 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			IntTransaccion: txt_hgi_Documento_Transaccion,
 			StrTercero: txt_hgi_Documento_Tercero,
 			DatFecha: txt_hgi_fecha,
-			IntDocRef: txt_hgi_DocRef
+			IntDocRef: txt_hgi_DocRef,
+			StrObservaciones: txt_hgi_documento_observaciones,
+			IntTranAux: txt_hgi_Documento_transaccion_ref,
+			DatVencimiento: txt_hgi_fecha_vence,
+			StrPlazo: txt_hgi_Plazo,
+			IntPorDescuento: txt_hgi_Descuento,
+			DatFecha1: txt_hgi_fecha1,
+			DatFecha2: txt_hgi_fecha2,
+			DatFecha3: txt_hgi_fecha3,
+			DatFecha4: txt_hgi_fecha4,
 		});
 
 		SrvDocumentos.Guardar(ObjDocumento).then(function (data) {
@@ -491,7 +526,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			return false;
 		}
 		if (txt_hgi_Documento == undefined || txt_hgi_Documento == "") {
-			DevExpress.ui.notify("Debe ingresar el numero del documento", 'error', 3000);
+			//DevExpress.ui.notify("Debe ingresar el numero del documento", 'error', 3000);
 			return false;
 		}
 		SrvDocumentos.ObtenerPorDocumento(txt_hgi_Documento_Transaccion, txt_hgi_Documento).then(function (data) {
@@ -510,18 +545,59 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 		});
 	}
-
+	//LLenar Encabezado
 	function LlenarEncabezado(data) {
 		//		$("#txtDocumento_Observaciones").dxTextArea({ value: data.IntRetFte }).dxTextArea("instance");
 
 		//$("#Documento_Tercero").dxTextBox({ value: data.StrTercero });
 		Set_Documento_Tercero(data.StrTercero);
 		$("#txtDocumento_Referencia").dxTextBox({ value: data.IntDocRef });
-		$("#txtDocumento_Fecha").dxTextBox({
+		$("#txtDocumento_Fecha").dxDateBox({
+			type: "date",
 			displayFormat: "yyyy-MM-dd",
-			value: data.DatFecha
+			value: new Date(data.DatFecha).toISOString()
 		});
 
+
+		Set_Documento_transaccion_ref(data.IntTranAux);
+
+		$("#txtDocumento_Fecha_Vence").dxDateBox({
+			type: "date",
+			displayFormat: "yyyy-MM-dd",
+			value: data.DatVencimiento
+		});
+
+		$("#txtDocumento_Plazo").dxNumberBox({ value: data.StrPlazo });
+
+		$("#txtDocumento_Descuento").dxNumberBox({ value: data.IntPorDescuento });
+
+
+		$("#txtDocumento_Fecha1").dxDateBox({
+			type: "date",
+			displayFormat: "yyyy-MM-dd",
+			value: (data.DatFecha1 == "1900-01-01T00:00:00") ? "" : data.DatFecha1
+		});
+
+		$("#txtDocumento_Fecha2").dxDateBox({
+			type: "date",
+			displayFormat: "yyyy-MM-dd",
+			value: (data.DatFecha2 == "1900-01-01T00:00:00") ? "" : data.DatFecha2
+		});
+
+		$("#txtDocumento_Fecha3").dxDateBox({
+			type: "date",
+			displayFormat: "yyyy-MM-dd",
+			value: (data.DatFecha3 == "1900-01-01T00:00:00") ? "" : data.DatFecha3
+		});
+
+		$("#txtDocumento_Fecha4").dxDateBox({
+			type: "date",
+			displayFormat: "yyyy-MM-dd",
+			value: (data.DatFecha4 == "1900-01-01T00:00:00") ? "" : data.DatFecha4
+		});
+
+		//**********************Totales
+		$("#txtDocumento_Observaciones").dxTextArea({ value: data.StrObservaciones });
 		$("#txtDocumento_RteFte").text(FormatoHgi.monto(data.IntRetFte));
 		$("#txtDocumento_RetIva").text(FormatoHgi.monto(data.IntRetIva));
 		$("#txtDocumento_AutReteF").text(FormatoHgi.monto(data.IntRetCree));
@@ -533,6 +609,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#txtDocumento_Iva").text(FormatoHgi.monto(data.IntIva));
 		$("#txtDocumento_ImpCon").text(FormatoHgi.monto(data.IntVrImpuesto1));
 		$("#txtDocumento_Total").text(FormatoHgi.monto(data.IntTotal));
+		//**********************Totales
 
 	}
 
@@ -544,7 +621,34 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#txtDocumento_Referencia").dxTextBox({ value: "" });
 		$("#txtDocumento_Fecha").dxDateBox({ value: new Date().toISOString() });
 		$("#txtDocumento_Descuento").dxNumberBox({ value: "0" });
+		Set_Documento_transaccion_ref("");
+
+		$("#txtDocumento_Fecha_Vence").dxDateBox({ value: "" });
+
+		$("#txtDocumento_Plazo").dxNumberBox({ value: "" });
+
+		$("#txtDocumento_Fecha1").dxDateBox({ value: "" });
+		$("#txtDocumento_Fecha2").dxDateBox({ value: "" });
+		$("#txtDocumento_Fecha3").dxDateBox({ value: "" });
+		$("#txtDocumento_Fecha4").dxDateBox({ value: "" });
+
 		ConsultarDetalleProductos("");
+
+		//**********************Totales
+		$("#txtDocumento_Observaciones").dxTextArea({ value: "" });
+		$("#txtDocumento_RteFte").text(FormatoHgi.monto(0));
+		$("#txtDocumento_RetIva").text(FormatoHgi.monto(0));
+		$("#txtDocumento_AutReteF").text(FormatoHgi.monto(0));
+		$("#txtDocumento_RetIca").text(FormatoHgi.monto(0));
+		$("#txtDocumento_Neto").text(FormatoHgi.monto(0));
+		$("#txtDocumento_Valor").text(FormatoHgi.monto(0));
+		$("#txt_documento_totales_Descuento").text(FormatoHgi.monto(0));
+		$("#txtDocumento_SubTotal").text(FormatoHgi.monto(0));
+		$("#txtDocumento_Iva").text(FormatoHgi.monto(0));
+		$("#txtDocumento_ImpCon").text(FormatoHgi.monto(0));
+		$("#txtDocumento_Total").text(FormatoHgi.monto(0));
+		//**********************Totales
+
 	}
 
 	//Tecla Enter Transacciones
@@ -559,7 +663,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				$("#tabs_documento_General").addClass("active");
 				$("#tabs_documento_content_General").addClass("active");
 				$('#tabs_documento_General').click();
-
+				$('#txt_filtro_Documento_Tercero').focus();
 
 				DevExpress.ui.notify("Ultimo documento: " + datos.ultimo_consecutivo, 'success', 6000);
 				LimpiarDocumento();
@@ -648,7 +752,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		{
 			disabled: !datos.descuento
 		});
-			
+
 		//Ubicación
 		if (datos.concepto_adicional) {
 			Desbloquear_Documento_Cpto_Doc_Adicional();
@@ -675,7 +779,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		{
 			disabled: !datos.fechas_adicional
 		});
-		
+
 
 	}
 
