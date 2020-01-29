@@ -62,7 +62,10 @@
     <Compile Include="Enumerables\Aplicacion\AmbientesUrl.cs" />
     <Compile Include="Enumerables\Aplicacion\CodigosAplicativo.cs" />
     <Compile Include="Enumerables\Aplicacion\CodigosEdicionAplicativo.cs" />
+    <Compile Include="Enumerables\DatosFijos\Factura.cs" />
     <Compile Include="Enumerables\DatosFijos\ModoCon.cs" />
+    <Compile Include="Enumerables\DatosFijos\TipoDocumentoElectronico.cs" />
+    <Compile Include="Enumerables\DatosFijos\TipoIva.cs" />
     <Compile Include="Enumerables\Generales\Accion.cs" />
     <Compile Include="Enumerables\Generales\Crud.cs" />
     <Compile Include="Enumerables\Generales\MotorBd.cs" />

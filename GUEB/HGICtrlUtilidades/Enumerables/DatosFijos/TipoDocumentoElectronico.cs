@@ -1,0 +1,30 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HGICtrlUtilidades.Enumerables.DatosFijos
+{
+	public enum TipoDocumentoElectronico
+	{
+		[Description("No Aplica")]
+		NoAplica = 0,
+
+		[Description("Factura")]
+		Factura = 1,
+
+		[Description("Nota Débito")]
+		NotaDebito = 2,
+
+		[Description("Nota Crédito")]
+		NotaCredito = 3,
+
+		[Description("Contingencia Factura")]
+		ContingenciaFactura = 4,
+
+		[Description("Factura Exportación")]
+		FacturaExportacion = 5,
+	}
+}
