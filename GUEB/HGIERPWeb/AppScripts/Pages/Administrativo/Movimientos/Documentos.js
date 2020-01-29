@@ -25,7 +25,8 @@ var detalle_en_blanco = [{
 	"IdSeguridad": ""
 }];
 
-
+//$('input[accesskey="txtDocumento_Fecha_Index"]').focus();
+//Variable para almacenar el detalle de la configuración de la transacción(Campos activos e inactivos)
 var configuracion_transaccion = { det_mostrar_valordesc: false, det_mostrar_pordesc: false };
 
 //Variables del formulario
@@ -76,7 +77,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			//Validamos si el codigo consultado es el mismo para no consultar
 			if (txt_hgi_Documento != UltimoDocumentoConsultado) {
 				ConsultarDocumento(txt_hgi_Documento);
-				UltimoDocumentoConsultado = txt_hgi_Documento;				
+				UltimoDocumentoConsultado = txt_hgi_Documento;
 			}
 		},
 		onValueChanged: function (data) {
@@ -103,9 +104,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//Documento Referencia
 	$("#txtDocumento_Referencia").dxTextBox({
 		value: "",
-		tabIndex: 2
+		tabIndex: 2,
+		accessKey: "txtDocumento_Referencia"
 		, onValueChanged: function (data) {
 			txt_hgi_DocRef = data.value;
+		}
+		, onKeyDown: function (data) {
+			if (data.event.key == "Enter") {
+				TeclaEnterDocumento("txtDocumento_Referencia");
+			}
 		}
 	});
 
@@ -114,6 +121,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$("#txtDocumento_Fecha").dxDateBox({
 		value: txt_hgi_fecha,
 		dataType: "date",
+		accessKey: "txtDocumento_Fecha",
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 3
 		, onValueChanged: function (data) {
@@ -123,6 +131,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				txt_hgi_fecha = new Date(data.value).toISOString();
 			}
 		}
+		, onKeyDown: function (data) {
+			if (data.event.key == "Enter") {
+				TeclaEnterDocumento("txtDocumento_Fecha");
+			}
+		}
 	});
 
 	//Fecha vence	
@@ -130,13 +143,19 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: txt_hgi_fecha_vence,
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
+		accessKey: "txtDocumento_Fecha_Vence",
 		tabIndex: 4
 		, onValueChanged: function (data) {
 			if (data.value == "") {
 				txt_hgi_fecha_vence = "";
 			} else {
 				txt_hgi_fecha_vence = new Date(data.value).toISOString();
-			}			 
+			}
+		}
+		, onKeyDown: function (data) {
+			if (data.event.key == "Enter") {
+				TeclaEnterDocumento("txtDocumento_Fecha_Vence");
+			}
 		}
 	});
 
@@ -144,8 +163,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$("#txtDocumento_Plazo").dxNumberBox({
 		value: "0",
 		tabIndex: 5,
+		accessKey: "txtDocumento_Plazo",
 		onValueChanged: function (data) {
 			txt_hgi_Plazo = data.value;
+		}
+		, onKeyDown: function (data) {
+			if (data.event.key == "Enter") {
+				TeclaEnterDocumento("txtDocumento_Plazo");
+			}
 		}
 	});
 
@@ -154,8 +179,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: "0",
 		tabIndex: 6,
 		format: "#00%",
+		accessKey: "txtDocumento_Descuento",
 		onValueChanged: function (data) {
 			txt_hgi_Descuento = data.value;
+		}
+		, onKeyDown: function (data) {
+			if (data.event.key == "Enter") {
+				TeclaEnterDocumento("txtDocumento_Descuento");
+			}
 		}
 	});
 
@@ -169,7 +200,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		index: 0,
 		LargoCodigo: 12,
 		LargoTexto: 0,
-		Ocultar_Lista: true
+		Ocultar_Lista: true,
+		Nombre_Function: "TeclaEnterTransaccionAux();"
 	}
 		).then(function (Datos) {
 			$scope.Documento_transaccion_ref = Datos;
@@ -195,38 +227,56 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: "",
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 9
-		, onValueChanged: function (data) {
+		tabIndex: 9,
+		accessKey: "txtDocumento_Fecha1",
+		onValueChanged: function (data) {
 			if (data.value == "") {
 				txt_hgi_fecha1 = "";
 			} else {
 				txt_hgi_fecha1 = new Date(data.value).toISOString();
-			}			 
+			}
+		}
+		, onKeyDown: function (data) {
+			if (data.event.key == "Enter") {
+				TeclaEnterDocumento("txtDocumento_Fecha1");
+			}
 		}
 	});
 	$("#txtDocumento_Fecha2").dxDateBox({
 		value: "",
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 10
-		, onValueChanged: function (data) {
+		tabIndex: 10,
+		accessKey: "txtDocumento_Fecha2",
+		onValueChanged: function (data) {
 			if (data.value == "") {
 				txt_hgi_fecha2 = "";
 			} else {
 				txt_hgi_fecha2 = new Date(data.value).toISOString();
-			}			
+			}
+		}
+		, onKeyDown: function (data) {
+			if (data.event.key == "Enter") {
+				TeclaEnterDocumento("txtDocumento_Fecha2");
+			}
 		}
 	});
 	$("#txtDocumento_Fecha3").dxDateBox({
 		value: "",
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 11
-		, onValueChanged: function (data) {
+		tabIndex: 11,
+		accessKey: "txtDocumento_Fecha3",
+		onValueChanged: function (data) {
 			if (data.value == "") {
 				txt_hgi_fecha3 = "";
 			} else {
 				txt_hgi_fecha3 = new Date(data.value).toISOString();
+			}
+		}
+		, onKeyDown: function (data) {
+			if (data.event.key == "Enter") {
+				TeclaEnterDocumento("txtDocumento_Fecha3");
 			}
 		}
 	});
@@ -234,12 +284,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: "",
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 12
-		, onValueChanged: function (data) {
+		tabIndex: 12,
+		accessKey: "txtDocumento_Fecha4",
+		onValueChanged: function (data) {
 			if (data.value == "") {
 				txt_hgi_fecha4 = "";
 			} else {
 				txt_hgi_fecha4 = new Date(data.value).toISOString();
+			}
+		}
+		, onKeyDown: function (data) {
+			if (data.event.key == "Enter") {
+				TeclaEnterDocumento("txtDocumento_Fecha4");
 			}
 		}
 	});
@@ -424,8 +480,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					if (configuracion_transaccion.det_mostrar_pordesc && configuracion_transaccion.det_capturar_pordesc) {
 						Indice++;
 					}
-					var det_capturar_pordesc = (configuracion_transaccion.det_capturar_pordesc == false) ? "disabled" : "";
-					console.log(det_capturar_pordesc);
+					var det_capturar_pordesc = (configuracion_transaccion.det_capturar_pordesc == false) ? "disabled" : "";					
 					$('<div style=\"width: "100%"\">')
 						.append($('<input  ' + det_capturar_pordesc + ' type="number" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtPDes_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%; text-align:right;" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="' + FormatoHgi.monto(options.data.IntPorDescuento) + '">'))
 						.appendTo(container);
@@ -678,9 +733,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	}
 	//Tecla Enter Terceros
-	$scope.TeclaEnterTercerosCtrl = function (data) {
-		//	$rootScope.ConsultarProductos();
-		console.log("Enter Tercero");
+	$scope.TeclaEnterTercerosCtrl = function (data) {				
+		TeclaEnterDocumento("txt_filtro_Documento_Tercero");
+	}
+
+	//Tecla Enter Transacción aux
+	$scope.TeclaEnterTransaccionAuxCtrl = function (data) {
+		TeclaEnterDocumento("txt_filtro_Documento_transaccion_ref");
 	}
 
 
@@ -783,9 +842,232 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	}
 
+	//Función para validar cual es el siguiente campo
+	function TeclaEnterDocumento(campo) {
+		var intervalo_cambio = 100;
+		switch (campo) {
+			case "txt_filtro_Documento_Tercero":				
+				//Foco a transaccion referencia
+				if (configuracion_transaccion.codigo_transaccion_aux) {
+					setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a documento referencia
+				if (configuracion_transaccion.documento_referencia) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a fecha documento
+				if (configuracion_transaccion.fecha_doc) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a fecha vence
+				if (configuracion_transaccion.fecha_vence) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a plazo
+				if (configuracion_transaccion.plazo_doc) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a Descuento
+				if (configuracion_transaccion.descuento) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+					break;
+				}
+
+				break;
+			case "txt_filtro_Documento_transaccion_ref":				
+				//Foco a documento referencia
+				if (configuracion_transaccion.documento_referencia) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a fecha documento
+				if (configuracion_transaccion.fecha_doc) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a fecha vence
+				if (configuracion_transaccion.fecha_vence) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a plazo
+				if (configuracion_transaccion.plazo_doc) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a Descuento
+				if (configuracion_transaccion.descuento) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+					break;
+				}
+
+				break;
+			case "txtDocumento_Referencia":				
+				//Foco a fecha documento
+				if (configuracion_transaccion.fecha_doc) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a fecha vence
+				if (configuracion_transaccion.fecha_vence) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a plazo
+				if (configuracion_transaccion.plazo_doc) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a Descuento
+				if (configuracion_transaccion.descuento) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+					break;
+				}
+
+				break;
+			case "txtDocumento_Fecha":
+				//Foco a fecha vence
+				if (configuracion_transaccion.fecha_vence) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a plazo
+				if (configuracion_transaccion.plazo_doc) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a Descuento
+				if (configuracion_transaccion.descuento) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+					break;
+				}
+
+				break;
+			case "txtDocumento_Fecha_Vence":
+				//Foco a plazo
+				if (configuracion_transaccion.plazo_doc) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a Descuento
+				if (configuracion_transaccion.descuento) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+					break;
+				}
+
+				break;
+			case "txtDocumento_Plazo":
+				//Foco a Descuento
+				if (configuracion_transaccion.descuento) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				TeclaEnterUbicacion("");
+				break;
+			case "txtDocumento_Descuento":
+				if (configuracion_transaccion.concepto_adicional) {
+					ActivarTabUbicacion();
+					setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
+					break;
+				}
+				if (configuracion_transaccion.fechas_adicional) {
+					ActivarTabUbicacion();
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				TeclaEnterUbicacion("");
+				break;
+				//Tab Ubicación 
+			case "txt_filtro_Documento_Cpto_Doc_Adicional":
+				TeclaEnterUbicacion("txt_filtro_Documento_Cpto_Doc_Adicional");
+				break;
+			case "txtDocumento_Fecha1":
+				TeclaEnterUbicacion("txtDocumento_Fecha1");
+				break;
+			case "txtDocumento_Fecha2":
+				TeclaEnterUbicacion("txtDocumento_Fecha2");
+				break;
+			case "txtDocumento_Fecha3":
+				TeclaEnterUbicacion("txtDocumento_Fecha3");
+				break;
+			case "txtDocumento_Fecha4":
+				setTimeout(function () { $('#BtnGuardarDocumento').focus(); }, intervalo_cambio);
+				break;
+			default:
+				setTimeout(function () { $('#BtnGuardarDocumento').focus(); }, intervalo_cambio);
+		}
+	}
+
+	//Valida el siguiente foco en el tab de ubicación
+	function TeclaEnterUbicacion(campo) {
+		var intervalo_cambio = 100;
+		switch (campo) {
+			//Tab Ubicación 
+			case "":
+				if (configuracion_transaccion.concepto_adicional) {
+					setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
+					break;
+				}
+				if (configuracion_transaccion.fechas_adicional) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				
+			case "txt_filtro_Documento_Cpto_Doc_Adicional":
+				if (configuracion_transaccion.fechas_adicional) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				
+			case "txtDocumento_Fecha1":
+				if (configuracion_transaccion.fechas_adicional) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha2"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				
+			case "txtDocumento_Fecha2":
+				if (configuracion_transaccion.fechas_adicional) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha3"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				
+			case "txtDocumento_Fecha3":
+				if (configuracion_transaccion.fechas_adicional) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha4"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				
+			case "txtDocumento_Fecha4":
+				setTimeout(function () { $('#BtnGuardarDocumento').focus(); }, intervalo_cambio);
+				break;
+			default:
+				setTimeout(function () { $('#BtnGuardarDocumento').focus(); }, intervalo_cambio);
+		}
+	}
 
 
+	//Activa el tab de ubicación
+	function ActivarTabUbicacion(tab) {
+		$("#tabs_documento_General").removeClass("active");
+		$("#tabs_documento_content_General").removeClass("active");
+		$("#tabs_documento_Ubicacion").addClass("active");
+		$("#tabs_documento_content_Ubicacion").addClass("active");
+		$('#tabs_documento_Ubicacion').click();
+	}
 
+	//Activa el Tab General
+	function ActivarTabGeneral(tab) {
+		$("#tabs_documento_Ubicacion").removeClass("active");
+		$("#tabs_documento_content_Ubicacion").removeClass("active");
+		$("#tabs_documento_General").addClass("active");
+		$("#tabs_documento_content_General").addClass("active");
+		$('#tabs_documento_General').click();
+	}
 
 });
 
@@ -907,6 +1189,12 @@ function TeclaEnterTransacciones() {
 function TeclaEnterTerceros() {
 
 	angular.element('#DocumentosGestionController').scope().TeclaEnterTercerosCtrl(txt_hgi_Documento_Tercero);
+}
+
+//Tecla Enter Transaccion Aux
+function TeclaEnterTransaccionAux() {
+
+	angular.element('#DocumentosGestionController').scope().TeclaEnterTransaccionAuxCtrl(txt_hgi_Documento_transaccion_ref);
 }
 
 
