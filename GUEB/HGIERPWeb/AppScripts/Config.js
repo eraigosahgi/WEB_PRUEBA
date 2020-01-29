@@ -133,3 +133,13 @@ function LoadSwalRedirect(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boto
 		}
 	});
 }
+
+
+function sesionexpiro() {
+
+	LoadSwalRedirect('warning', 'Alerta', 'No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.','','Aceptar','/Index.html');
+
+}
+
+
+

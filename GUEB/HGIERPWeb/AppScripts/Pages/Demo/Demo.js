@@ -95,7 +95,7 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 		$(".nav-link.border-left-0.ng-binding.active").removeClass("active");
 		$(".tab-pane.p-0.ng-scope.active").removeClass("active");
 		$scope.Tabs.push({ id: "3", des: "Maestro de Productos", pages: "../../../Views/Pages/Administrativo/Documentos/DocumentosGestion.html" });
-		$scope.$digest();
+		$scope.$digest();		
 	}
 
 

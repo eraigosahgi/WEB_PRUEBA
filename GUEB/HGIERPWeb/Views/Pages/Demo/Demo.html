@@ -1,70 +1,66 @@
 ﻿
 
+<div ng-app="app" ng-controller="DemoController">
 
+	<div class="menu dropdown-content wmin-xl- show">
 
-	
-		<div  ng-app="app" ng-controller="DemoController">
+		<ul class="nav nav-tabs">
+			<li class="nav-item" data-ng-repeat="c in Tabs">
+				<a href="!#{{c.id}}" data-ng-class="{'active':$last }"  class="nav-link border-left-0" data-toggle="tab">{{ c.des }}  <i style="color:orangered; font-size:14px; " ng-click="removeItem($index)">X</i></a>
+			</li>
+		</ul>
 
-			<div class="menu dropdown-content wmin-xl- show">
-				
-				<ul class="nav nav-tabs">
-					<li class="nav-item" data-ng-repeat="c in Tabs">
-						<a href="!#{{c.id}}" data-ng-class="{'active':$last }" class="nav-link border-left-0" data-toggle="tab">{{ c.des }}  <i style="color:orangered; font-size:14px; " ng-click="removeItem($index)">X</i></a>
-					</li>
-				</ul>
-
-				<div class="tab-content">
-					<!--General-->
-					<div data-ng-repeat="c in Tabs" class="tab-pane p-0" data-ng-class="{'active':$last }" id="{{c.id}}">
-						<div data-ng-include="c.pages"></div>
-					</div>
-
-				</div>
-
-
+		<div class="tab-content">
+			<!--General-->
+			<div data-ng-repeat="c in Tabs" class="tab-pane p-0" data-ng-class="{'active':$last }" id="{{c.id}}">
+				<div data-ng-include="c.pages"></div>
 			</div>
 
-			<!--<div class="col-md-6">
+		</div>
+
+	</div>
+
+	<!--<div class="col-md-6">
 
 
-				<div class="form-group">
-					<div data-hgi-combo="CboUnidades"></div>
-				</div>
+		<div class="form-group">
+			<div data-hgi-combo="CboUnidades"></div>
+		</div>
 
-				<div class="form-group">
-					<label>Descripción:</label>
-					<div class="">
-						<div id="simple"></div>
-					</div>
-				</div>
-				<div class="form-group">
-					<label>Descripción 2:</label>
-					<div class="">
-						<div id="simple2"></div>
-					</div>
-				</div>
-
-				<div class="form-group">
-					<div data-hgi-combo="CboUnidades2"></div>
-				</div>
-
-				<div class="form-group">
-					<label>Descripción 3:</label>
-					<div class="">
-						<div id="simple3"></div>
-					</div>
-				</div>
-
-
-
-			</div>-->
-			<div class="form-group">
-				<div class="">
-					<div id="Guardar"></div>
-				</div>
+		<div class="form-group">
+			<label>Descripción:</label>
+			<div class="">
+				<div id="simple"></div>
 			</div>
 		</div>
-	
+		<div class="form-group">
+			<label>Descripción 2:</label>
+			<div class="">
+				<div id="simple2"></div>
+			</div>
+		</div>
+
+		<div class="form-group">
+			<div data-hgi-combo="CboUnidades2"></div>
+		</div>
+
+		<div class="form-group">
+			<label>Descripción 3:</label>
+			<div class="">
+				<div id="simple3"></div>
+			</div>
+		</div>
+
+
+
+	</div>-->
+	<div class="form-group">
+		<div class="">
+			<div id="Guardar"></div>
+		</div>
+	</div>
+</div>
+
 
 
 

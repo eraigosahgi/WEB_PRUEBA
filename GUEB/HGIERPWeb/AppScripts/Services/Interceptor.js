@@ -51,13 +51,16 @@ var myInterceptorToken = function ($q) {
 		responseError: function (rejection) {
 			$('#wait').hide();
 			if (rejection.data == undefined) {
-
+				
 			} else {
 				if (rejection.data.ExceptionMessage == "No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.") {
 					sesionexpiro();
 				}
 				if (rejection.data.ExceptionMessage == "Se ha iniciado sesión desde otra ubicación.") {
 					OtraUbicacion();
+				}
+				if (rejection.statusText == "Invalid token") {
+					sesionexpiro();
 				}
 				return $q.reject(rejection);
 			}

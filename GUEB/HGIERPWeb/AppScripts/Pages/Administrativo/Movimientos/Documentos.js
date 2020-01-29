@@ -76,7 +76,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			//Validamos si el codigo consultado es el mismo para no consultar
 			if (txt_hgi_Documento != UltimoDocumentoConsultado) {
 				ConsultarDocumento(txt_hgi_Documento);
-				UltimoDocumentoConsultado = txt_hgi_Documento;
+				UltimoDocumentoConsultado = txt_hgi_Documento;				
 			}
 		},
 		onValueChanged: function (data) {
