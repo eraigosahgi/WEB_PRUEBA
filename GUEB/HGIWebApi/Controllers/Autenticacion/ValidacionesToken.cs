@@ -93,7 +93,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 				auth_parametros.UsuarioEstado = datos_token.UsuarioEstado;
 				auth_parametros.UsuarioEstacion = datos_token.UsuarioEstacion;
 				auth_parametros.UsuarioFechaUa = datos_token.UsuarioFechaUa;
-				//auth_parametros.RutaPlataformaServicios = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
+				auth_parametros.RutaPlataformaServicios = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
 
 				return auth_parametros;
 			}

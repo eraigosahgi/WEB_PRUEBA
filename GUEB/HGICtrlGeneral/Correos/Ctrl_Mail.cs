@@ -85,7 +85,16 @@ namespace HGICtrlGeneral.Correos
 		}
 
 
-
+		/// <summary>
+		/// Obtiene la configuración de correos para la empresa, valida puertos de envío y direcciona a los respetivos métodos.
+		/// </summary>
+		/// <param name="codigo_empresa">código de la empresa</param>
+		/// <param name="empresa_identificacion">identificación de la empresa</param>
+		/// <param name="asunto_envio">asunto del correo</param>
+		/// <param name="contenido_html">contenido HTML del correo</param>
+		/// <param name="contenido_texto">contenido texto del correo</param>
+		/// <param name="lista_destinatarios">Lista de destinatarios (Contiene destinatarios, remitente, y copia)</param>
+		/// <param name="lista_adjuntos">lista de archivos adjuntos al correo</param>
 		public void Enviar(int codigo_empresa, string empresa_identificacion, string asunto_envio, string contenido_html, string contenido_texto, List<DestinatarioEmail> lista_destinatarios, List<Adjunto> lista_adjuntos)
 		{
 			try
@@ -116,7 +125,6 @@ namespace HGICtrlGeneral.Correos
 				remitente_mail.Nombre = parametros_correo.StrMailEnvioNombre;
 				remitente_mail.Email = parametros_correo.StrMailEnvio;
 				remitente_mail.Tipo = 0;
-				lista_destinatarios.Add(remitente_mail);
 
 				if (string.IsNullOrWhiteSpace(contenido_html) && string.IsNullOrWhiteSpace(contenido_texto))
 					throw new ApplicationException("No se encontró un contenido para el mensaje.");
@@ -132,6 +140,7 @@ namespace HGICtrlGeneral.Correos
 
 				if (puerto_envio == 100)
 				{
+					lista_destinatarios.Add(remitente_mail);
 					EnvioRest(empresa_identificacion, datos_empresa.StrSerialCloudServices, asunto_envio, contenido_html, contenido_texto, lista_destinatarios, lista_adjuntos);
 				}
 				else
@@ -146,12 +155,37 @@ namespace HGICtrlGeneral.Correos
 		}
 
 
-
+		/// <summary>
+		/// Realiza el proceso de envio de correo con API REST.
+		/// El código (IdSeguridad) de la aplicación es capturado de Librería de utilidades y se encuentran almacenados  en TblAplicacionConfig en plataforma de servicios
+		/// </summary>
+		/// <param name="empresa_identificacion">identificación de la empresa</param>
+		/// <param name="empresa_serial">serial configurado en TblEmpresas para cloudServices</param>
+		/// <param name="asunto_envio">asunto del correo</param>
+		/// <param name="contenido_html">contenido HTML del correo</param>
+		/// <param name="contenido_texto">contenido texto del correo</param>
+		/// <param name="lista_destinatarios">Lista de destinatarios (Contiene destinatarios, remitente, y copia)</param>
+		/// <param name="lista_adjuntos">lista de archivos adjuntos al correo</param>
+		/// <returns></returns>
 		private bool EnvioRest(string empresa_identificacion, string empresa_serial, string asunto_envio, string contenido_html, string contenido_texto, List<DestinatarioEmail> lista_destinatarios, List<Adjunto> lista_adjuntos)
 		{
 			try
 			{
-				string url_plataforma = this.autenticacion.App_Parametros.RutaPlataformaServicios;
+				string url_plataforma = string.Empty;
+
+				if (this.autenticacion.App_Parametros != null)
+				{
+					if (!string.IsNullOrWhiteSpace(this.autenticacion.App_Parametros.RutaPlataformaServicios))
+						url_plataforma = this.autenticacion.App_Parametros.RutaPlataformaServicios;
+					else
+					{
+						Ctrl_Compania ctrl_compania = new Ctrl_Compania(autenticacion);
+						TblParametrosCia datos_cia = ctrl_compania.Consultar(1);
+
+						if (datos_cia != null)
+							url_plataforma = datos_cia.StrUrlPlataformaServicios;
+					}
+				}
 
 				if (string.IsNullOrWhiteSpace(empresa_serial))
 					throw new ApplicationException("Serial de plataforma inválido.");
@@ -178,6 +212,7 @@ namespace HGICtrlGeneral.Correos
 
 				//Envío API
 				Cl_MailRest.Enviar(url_plataforma, empresa_serial, empresa_identificacion, list_mensaje_contenido, "5824e879-008c-4688-b7aa-28702ca37a4f");
+
 				return true;
 			}
 			catch (Exception excepcion)
