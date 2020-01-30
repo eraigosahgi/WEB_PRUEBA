@@ -18,11 +18,11 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 	public class DatosFijosApiController : ApiController
 	{
-		//
+		//api/DatosFijosApi
 		[JwtAuthentication]
 		[HttpGet]
-		[Route("api/DatosFijosApi/ModoCon")]
-		public HttpResponseMessage Consultar()
+		[Route("api/DatosFijosApi/ConsultarModoCon")]
+		public HttpResponseMessage ConsultarModoCon()
 		{
 			try
 			{
