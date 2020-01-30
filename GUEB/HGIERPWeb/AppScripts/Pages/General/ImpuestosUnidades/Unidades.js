@@ -179,7 +179,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		Proceso = "Nuevo";
 
 	var ValidarGestionUnidades = "ValidarGestionUnidades";
-	$("#summary").dxValidationSummary(
+	$("#summary_unidades").dxValidationSummary(
 	{
 		validationGroup: ValidarGestionUnidades
 	});

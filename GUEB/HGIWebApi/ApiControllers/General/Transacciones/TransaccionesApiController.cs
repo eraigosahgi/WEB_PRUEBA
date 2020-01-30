@@ -1,4 +1,5 @@
 ﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Enumerables.DatosFijos;
 using HGICtrlUtilidades.Recursos;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -73,7 +74,7 @@ namespace HGIWebApi.ApiControllers
 						d.IntDocRefDian,
 						d.IntAdditionalReference,
 						d.IntConceptoDocAdicional,
-						
+
 						Permiso = new
 						{
 							auth.App_Opcion_Usuario.Ingresar,
@@ -208,6 +209,10 @@ namespace HGIWebApi.ApiControllers
 					concepto_adicional = (transaccion.IntConceptoDocAdicional == 1) ? true : false,
 					//Permite habilitar 4 Fechas en el encabezado se usan para FE - por defecto las 4 fechas deben mostrar la fecha actual
 					fechas_adicional = (transaccion.IntFechas == 1) ? true : false,
+					//Notas DIAN
+					notas_dian = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode()) ? true : false,
+					//Retorna el tipo de documento electronico
+					tipo_documento = transaccion.IntTipoDocumentoElectronico,
 					//habilita la columna en el detalle del Valor unitario para mostrar el precio del producto - Por defecto Lista Precio1
 					det_mostrar_valunit = true,
 					//Permite cambiar el precio del producto en el detalle - Por defecto Lista Precio1
@@ -220,7 +225,7 @@ namespace HGIWebApi.ApiControllers
 					det_capturar_valordesc = (transaccion.IntCapturaDescuento == 1) ? true : false,
 					//Permite ingresar un porcentaje de descuento en el detalle que afecta los demas calculos de la linea - por defecto 0
 					det_capturar_pordesc = (transaccion.IntCapPorDescuento == 1) ? true : false,
-					
+
 				};
 
 				//Respuesta exitosa

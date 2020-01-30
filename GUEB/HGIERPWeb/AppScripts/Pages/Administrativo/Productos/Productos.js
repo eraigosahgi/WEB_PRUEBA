@@ -245,7 +245,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 app.controller('GestionProductosController', function GestionProductosController($scope, $rootScope, $location, SrvProductos, SrvComboTabla) {
 
 	var ValidarGestionProductos = "ValidarGestionProductos";
-	$("#summary").dxValidationSummary(
+	$("#summary_productos").dxValidationSummary(
 	{
 		validationGroup: ValidarGestionProductos
 	});

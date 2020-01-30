@@ -48,6 +48,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$('#lbltituloPagina').text("Documentos");
 	$('#lblRutaPagina').text("Documentos");
 
+	var ValidarGestionDocumento = "ValidarGestionDocumento";
+	$("#summary_documento").dxValidationSummary(
+	{
+		validationGroup: ValidarGestionDocumento
+	});
+
 
 
 	//Carga inicial General******************************************************************************************
@@ -59,7 +65,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		index: 0,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Nombre_Function: "TeclaEnterTransacciones();",		
+		Nombre_Function: "TeclaEnterTransacciones();",
 	}
 		).then(function (Datos) {
 			$scope.Documento_Transaccion = Datos;
@@ -95,7 +101,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Seguridad: "IdSeguridad",
-		Nombre_Function: "TeclaEnterTerceros();"
+		Nombre_Function: "TeclaEnterTerceros();",
+		Grupo_Validacion: "ValidarGestionDocumento"
 	}
 	).then(function (Datos) {
 		$scope.Documento_Tercero = Datos;
@@ -116,7 +123,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		Nombre_Function: "TeclaEnterTransaccionAux();"
 	}
 		).then(function (Datos) {
-			$scope.Documento_transaccion_ref = Datos;
+			$scope.Documento_transaccion_ref = Datos;			
 		});
 
 
@@ -134,6 +141,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				TeclaEnterDocumento("txtDocumento_Referencia");
 			}
 		}
+	}).dxValidator({
+		validationGroup: ValidarGestionDocumento,
+		validationRules: [{
+			type: "required",
+			message: "Debe Indicar el documento Referencia"
+		}, {
+			type: "stringLength",
+			max: 255,
+			min: 0,
+			message: "Documento referencia invalido"
+		}]
 	});
 
 
@@ -213,17 +231,33 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	});
 
-	
+
 	//General*********************************************************************************************************
 
 	//Carga inicial Ubicación******************************************************************************************
+
+	
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "Notas DIAN",
+		Nombre: 'Documento_NotasDIAN',
+		urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 8,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Nombre_Function: "TeclaEnterNotasDIAN();",
+		Grupo_Validacion: "ValidarGestionDocumento"
+	}
+		).then(function (Datos) {
+			$scope.CboNotasDIAN = Datos;
+		});
 
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Concepto Documento Adicional",
 		Nombre: 'Documento_Cpto_Doc_Adicional',
 		urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
 		ValidarVacio: true,
-		index: 8,
+		index: 9,
 		LargoCodigo: 3,
 		LargoTexto: 9
 	}
@@ -545,12 +579,31 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}).dxTextArea("instance");
 	//Campos de totales
 
-	$("#frmDocumento").on("submit", function (e) {
-		GuardarEncabezado();
-		e.preventDefault();
-	});
+	//$("#frmDocumento").on("submit", function (e) {
+	//	GuardarEncabezado();
+	//	e.preventDefault();
+	//});
 
 	//Guardar Encabezado del documento
+
+
+	//Botoón guardar
+	$("#BtnGuardarDocumento").dxButton({
+		text: "",
+		validationGroup: ValidarGestionDocumento,
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+				GuardarEncabezado();
+			}
+		},
+		onContentReady: function (e) {
+			//Una vez cargue todo el documento, quito styles que estan de mas
+			$('#BtnGuardarDocumento').removeClass("dx-button dx-button-normal dx-button-mode-contained dx-widget");
+		}
+	});
+
+
 	GuardarEncabezado = function () {
 
 		var ObjDocumento = ({
@@ -608,8 +661,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 	}
 	//LLenar Encabezado
-	function LlenarEncabezado(data) {				
-		Set_Documento_Tercero(data.StrTercero);			
+	function LlenarEncabezado(data) {
+		Set_Documento_Tercero(data.StrTercero);
 		$("#txtDocumento_Referencia").dxNumberBox({ value: data.IntDocRef });
 		$("#txtDocumento_Fecha").dxDateBox({
 			type: "date",
@@ -674,23 +727,30 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 	LimpiarDocumento = function () {
-		//$("#txtDocumento").dxNumberBox({ value: "" });
+		//General
 		Set_Documento_Tercero("");
 		Set_Documento_transaccion_ref("");
-		$("#txtDocumento_Referencia").dxNumberBox({ value: "" });
-		$("#txtDocumento_Fecha").dxDateBox({ value: new Date().toISOString() });
-		$("#txtDocumento_Descuento").dxNumberBox({ value: "0" });
-		Set_Documento_transaccion_ref("");
+		$('#txt_filtro_Documento_transaccion_ref').val(0);
 
+		$("#txtDocumento_Referencia").dxNumberBox({ value: 0 });
+		$("#txtDocumento_Fecha").dxDateBox({ value: new Date().toISOString() });			
 		$("#txtDocumento_Fecha_Vence").dxDateBox({ value: "" });
-
 		$("#txtDocumento_Plazo").dxNumberBox({ value: "" });
+		$("#txtDocumento_Descuento").dxNumberBox({ value: 0 });
+
+		//Ubicación		
+		Set_Documento_NotasDIAN("");
+		$('#txt_filtro_Documento_NotasDIAN').val(0);
+
+		Set_Documento_Cpto_Doc_Adicional("");
+		$('#txt_filtro_Documento_Cpto_Doc_Adicional').val(0);
 
 		$("#txtDocumento_Fecha1").dxDateBox({ value: "" });
 		$("#txtDocumento_Fecha2").dxDateBox({ value: "" });
 		$("#txtDocumento_Fecha3").dxDateBox({ value: "" });
 		$("#txtDocumento_Fecha4").dxDateBox({ value: "" });
-
+		
+		//Detalle documento
 		ConsultarDetalleProductos("");
 
 		//**********************Totales
@@ -729,7 +789,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				configuracion_transaccion = datos;
 				//Envia los datos de configuración al metodo que configura el documento según la trnasacción
 				ConfiguraDocumentoTransaccion(datos);
-				
+
 				consecutivoProducto = 0;
 				ConsultarDetalleProductos("");
 			});
@@ -744,6 +804,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$scope.TeclaEnterTransaccionAuxCtrl = function (data) {
 		TeclaEnterDocumento("txt_filtro_Documento_transaccion_ref");
 	}
+	$scope.TeclaEnterNotasDIANCtrl = function (data) {
+		TeclaEnterDocumento("txt_filtro_Documento_NotasDIAN");
+	}
+	
 
 
 	//Guardar Detalle del documento
@@ -791,10 +855,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		if (datos.codigo_transaccion_aux) {
 			//Por el momento, asigno la misma data de transacciones a transacción aux
-			//Actualiza_Maestro_Documento_transaccion_ref(Datos_hgi_Documento_Transaccion);
+			Set_Documento_transaccion_ref('');
+			Actualiza_Maestro_Documento_transaccion_ref(Datos_hgi_Documento_Transaccion);
 			Desbloquear_Documento_transaccion_ref();
 		} else {
 			Bloquear_Documento_transaccion_ref();
+			$("#txt_filtro_Documento_transaccion_ref").val("0");
+			txt_hgi_Documento_transaccion_ref = "0";
 		}
 
 		$("#txtDocumento_Fecha").dxDateBox(
@@ -818,6 +885,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 
 		//Ubicación
+
+		if (datos.notas_dian) {
+			Desbloquear_Documento_NotasDIAN();
+		} else {
+			Bloquear_Documento_NotasDIAN();
+		}
+
 		if (datos.concepto_adicional) {
 			Desbloquear_Documento_Cpto_Doc_Adicional();
 		} else {
@@ -842,10 +916,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#txtDocumento_Fecha4").dxDateBox(
 		{
 			disabled: !datos.fechas_adicional
-		});
-
-		//$('#txt_filtro_Documento_Tercero').focus();
-
+		});		
 	}
 
 	//Función para validar cual es el siguiente campo
@@ -973,6 +1044,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
 					break;
 				}
+				ActivarTabUbicacion();
 				TeclaEnterUbicacion("");
 				break;
 			case "txtDocumento_Descuento":
@@ -989,6 +1061,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				TeclaEnterUbicacion("");
 				break;
 				//Tab Ubicación 
+				
+			case "txt_filtro_Documento_NotasDIAN":
+				TeclaEnterUbicacion("txt_filtro_Documento_NotasDIAN");
+				break;
 			case "txt_filtro_Documento_Cpto_Doc_Adicional":
 				TeclaEnterUbicacion("txt_filtro_Documento_Cpto_Doc_Adicional");
 				break;
@@ -1015,6 +1091,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		switch (campo) {
 			//Tab Ubicación 
 			case "":
+				
+				if (configuracion_transaccion.notas_dian) {
+					setTimeout(function () { $('#txt_filtro_Documento_NotasDIAN').focus(); }, intervalo_cambio);
+					break;
+				}
 				if (configuracion_transaccion.concepto_adicional) {
 					setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
 					break;
@@ -1023,7 +1104,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
 					break;
 				}
-
+			case "txt_filtro_Documento_NotasDIAN":
+				if (configuracion_transaccion.concepto_adicional) {
+					setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
+					break;
+				}
 			case "txt_filtro_Documento_Cpto_Doc_Adicional":
 				if (configuracion_transaccion.fechas_adicional) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
@@ -1201,6 +1286,11 @@ function TeclaEnterTerceros() {
 function TeclaEnterTransaccionAux() {
 
 	angular.element('#DocumentosGestionController').scope().TeclaEnterTransaccionAuxCtrl(txt_hgi_Documento_transaccion_ref);
+}
+
+function TeclaEnterNotasDIAN() {
+
+	angular.element('#DocumentosGestionController').scope().TeclaEnterNotasDIANCtrl(txt_hgi_Documento_NotasDIAN);
 }
 
 
