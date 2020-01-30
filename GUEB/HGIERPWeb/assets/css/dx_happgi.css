@@ -2,3 +2,9 @@
 	background-color: #e35100 !important;
 	border-color: #e35100 !important;
 }
+
+
+.dx-checkbox-text {
+	color: #8899a8 !important;
+	cursor: default !important;
+}
