@@ -70,7 +70,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 			},
 			onContentReady: function (e) {
 				if (Agregar) {
-					$("#BtnAgregar").dxButton({
+					$("#BtnAgregarUnidad").dxButton({
 						icon: "plus",
 						onClick: function (e) {
 							abrirModal('modal_Unidades');
@@ -151,7 +151,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 		});
 	}
 	//Boton actualizar
-	$("#BtnActualizar").dxButton({
+	$("#BtnActualizarUnidad").dxButton({
 		icon: "refresh",
 		onClick: function (e) {
 			obtener();

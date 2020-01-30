@@ -84,6 +84,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				TblDocumentos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
 
+
+				if (documento == null)
+					throw new ApplicationException("Documento no encontrado");
+
 				//Resultado de validación con permisos
 				var resultado = new
 				{

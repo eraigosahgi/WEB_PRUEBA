@@ -67,7 +67,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrTerceroAux = "0";
 				objeto.StrProductoP = "0";
 				objeto.StrLoteP = "0";
-				objeto.IntTranAux = "0";
+				//objeto.IntTranAux = "0";
 				objeto.StrUsuarioGra = this.autenticacion.App_Usuario;
 				objeto.StrTipoCartera = "0";
 				objeto.DatFechaGra = Cl_Fecha.GetFecha();

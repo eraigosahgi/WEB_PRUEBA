@@ -25,7 +25,9 @@ namespace HGICtrlGeneral.Terceros
 		public List<TblTerceros> Consultar()
 		{
 			var datos = (from item in context.TblTerceros
+						 where item.IntIdentificacion !=null						 
 						 select item).Take(1000).ToList();
+						 
 
 			return datos;
 		}
