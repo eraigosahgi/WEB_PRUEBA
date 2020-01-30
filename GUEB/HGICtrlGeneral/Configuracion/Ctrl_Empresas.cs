@@ -1,4 +1,5 @@
-﻿using HGIData.ControllerSql;
+﻿using HGICtrlUtilidades;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -13,6 +14,133 @@ namespace HGICtrlGeneral
 		#region Constructores 
 		public Ctrl_Empresas(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 		#endregion
+
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblEmpresas Insertar(TblEmpresas objeto)
+		{
+			TblEmpresas objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdEmpresa);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+
+		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <param name="codigo">código actual</param>
+		/// <returns>objeto</returns>
+		public TblEmpresas Actualizar(TblEmpresas objeto)
+		{
+			TblEmpresas objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+
+
+				objeto_retorno = Consultar(objeto.IntIdEmpresa);
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
+
+
+				objeto_retorno.IntApl1 = objeto.IntApl1;
+				objeto_retorno.IntApl2 = objeto.IntApl2;
+				objeto_retorno.IntApl3 = objeto_retorno.IntApl3;
+				objeto_retorno.IntApl4 = objeto_retorno.IntApl4;
+				objeto_retorno.IntAutoRetenedor = objeto.IntAutoRetenedor;
+				objeto_retorno.IntGranContribuyente = objeto.IntGranContribuyente;
+				objeto_retorno.IntRegimen = objeto.IntRegimen;
+				objeto_retorno.IntResp05 = objeto.IntResp05;
+				objeto_retorno.IntResp07 = objeto.IntResp07;
+				objeto_retorno.IntResp09 = objeto.IntResp09;
+				objeto_retorno.IntResp35 = objeto.IntResp35;
+				objeto_retorno.IntTipoPersona = objeto.IntTipoPersona;
+				objeto_retorno.StrActividad = objeto.StrActividad;
+				objeto_retorno.StrCiudad = objeto.StrCiudad;
+				objeto_retorno.StrDireccion = objeto.StrDireccion;
+				objeto_retorno.StrDV = objeto.StrDV;
+				objeto_retorno.StrEan = objeto.StrEan;
+				objeto_retorno.StrEmpresa = objeto.StrEmpresa;
+				objeto_retorno.StrFax = objeto.StrFax;
+				objeto_retorno.StrMail = objeto.StrMail;
+				objeto_retorno.StrNit = objeto.StrNit;
+				objeto_retorno.StrSerialCloudServices = objeto.StrSerialCloudServices;
+				objeto_retorno.StrSerialFacturaE = objeto.StrSerialFacturaE;
+				objeto_retorno.StrTelefono = objeto.StrTelefono;
+				objeto_retorno.StrTipoId = objeto.StrTipoId;
+				objeto_retorno.StrWeb = objeto.StrWeb;
+				objeto_retorno.strResolContri = objeto.strResolContri;
+
+				objeto_retorno = this.Edit(objeto_retorno);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdEmpresa);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+
+		/// <summary>
+		/// Eliminar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblEmpresas Eliminar(TblEmpresas objeto)
+		{
+			TblEmpresas objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				this.Delete(objeto);
+				objeto_retorno = objeto;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdEmpresa);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
 
 		#region Consultar
 

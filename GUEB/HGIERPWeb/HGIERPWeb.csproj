@@ -162,6 +162,7 @@
     <Content Include="AppScripts\Index.js" />
     <Content Include="AppScripts\Pages\Administracion\CambioPeriodo.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Productos.js" />
+    <Content Include="AppScripts\Pages\Configuracion\Empresas.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Unidades.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Documentos.js" />

@@ -17,6 +17,218 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		private string CodigoOpcion = CodigosPermisos.Empresas;
 
 
+		#region Insertar
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/Empresas/Insertar")]
+		public HttpResponseMessage Insertar(TblEmpresas TblEmpresa)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+
+				//Guardamos registro
+				TblEmpresas empresa = _empresa.Insertar(TblEmpresa);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					empresa.IntApl1,
+					empresa.IntApl2,
+					empresa.IntApl3,
+					empresa.IntApl4,
+					empresa.IntAutoRetenedor,
+					empresa.IntIdEmpresa,
+					empresa.IntGranContribuyente,
+					empresa.IntRegimen,
+					empresa.IntResp05,
+					empresa.IntResp07,
+					empresa.IntResp09,
+					empresa.IntResp35,
+					empresa.IntTipoPersona,
+					empresa.StrActividad,
+					empresa.StrCiudad,
+					empresa.StrDireccion,
+					empresa.StrDV,
+					empresa.StrEan,
+					empresa.StrEmpresa,
+					empresa.StrFax,
+					empresa.StrMail,
+					empresa.StrNit,
+					empresa.StrSerialCloudServices,
+					empresa.StrSerialFacturaE,
+					empresa.StrTelefono,
+					empresa.StrTipoId,
+					empresa.StrWeb,
+					empresa.strResolContri,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
+
+		#region Actualizar
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Empresas/Actualizar")]
+		public HttpResponseMessage Actualizar(TblEmpresas TblEmpresa)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+
+				TblEmpresas empresa = _empresa.Actualizar(TblEmpresa);
+
+				var resultado = (new
+				{
+					empresa.IntApl1,
+					empresa.IntApl2,
+					empresa.IntApl3,
+					empresa.IntApl4,
+					empresa.IntAutoRetenedor,
+					empresa.IntIdEmpresa,
+					empresa.IntGranContribuyente,
+					empresa.IntRegimen,
+					empresa.IntResp05,
+					empresa.IntResp07,
+					empresa.IntResp09,
+					empresa.IntResp35,
+					empresa.IntTipoPersona,
+					empresa.StrActividad,
+					empresa.StrCiudad,
+					empresa.StrDireccion,
+					empresa.StrDV,
+					empresa.StrEan,
+					empresa.StrEmpresa,
+					empresa.StrFax,
+					empresa.StrMail,
+					empresa.StrNit,
+					empresa.StrSerialCloudServices,
+					empresa.StrSerialFacturaE,
+					empresa.StrTelefono,
+					empresa.StrTipoId,
+					empresa.StrWeb,
+					empresa.strResolContri,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				});
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+		#endregion
+
+
+		#region Eliminar
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/Empresas/Eliminar")]
+		public HttpResponseMessage Eliminar(int codigo_empresa)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+
+				TblEmpresas empresa = _empresa.Consultar(codigo_empresa);
+
+				empresa = _empresa.Eliminar(empresa);
+
+				var resultado = (new
+				{
+					empresa.IntApl1,
+					empresa.IntApl2,
+					empresa.IntApl3,
+					empresa.IntApl4,
+					empresa.IntAutoRetenedor,
+					empresa.IntIdEmpresa,
+					empresa.IntGranContribuyente,
+					empresa.IntRegimen,
+					empresa.IntResp05,
+					empresa.IntResp07,
+					empresa.IntResp09,
+					empresa.IntResp35,
+					empresa.IntTipoPersona,
+					empresa.StrActividad,
+					empresa.StrCiudad,
+					empresa.StrDireccion,
+					empresa.StrDV,
+					empresa.StrEan,
+					empresa.StrEmpresa,
+					empresa.StrFax,
+					empresa.StrMail,
+					empresa.StrNit,
+					empresa.StrSerialCloudServices,
+					empresa.StrSerialFacturaE,
+					empresa.StrTelefono,
+					empresa.StrTipoId,
+					empresa.StrWeb,
+					empresa.strResolContri,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				});
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+		#endregion
+
+
 		#region Consultar
 		// GET: api/EmpresasApi
 		[JwtAuthentication]
@@ -30,13 +242,13 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
 
-				List<TblEmpresas> productos = _empresa.Consultar();
+				List<TblEmpresas> empresas = _empresa.Consultar();
 
 				object resultado;
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
-					resultado = productos.Select(d => new
+					resultado = empresas.Select(d => new
 					{
 						d.BitAgrupaSeccion,
 						d.BitAutoGuardar,
@@ -553,12 +765,81 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				else
 				{
 					//Resultado de validación sin permisos
-					resultado = productos.Select(d => new
+					resultado = empresas.Select(d => new
 					{
 						Codigo = d.IntIdEmpresa.ToString(),
 						Descripcion = d.StrEmpresa.ToString(),
 					});
 				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		// GET: api/EmpresasApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Empresas/ConsultarPorCodigo")]
+		public HttpResponseMessage ConsultarPorCodigo(int codigo_empresa)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+
+				TblEmpresas empresa = _empresa.Consultar(codigo_empresa);
+
+				var resultado = (new
+				{
+					empresa.IntApl1,
+					empresa.IntApl2,
+					empresa.IntApl3,
+					empresa.IntApl4,
+					empresa.IntAutoRetenedor,
+					empresa.IntIdEmpresa,
+					empresa.IntGranContribuyente,
+					empresa.IntRegimen,
+					empresa.IntResp05,
+					empresa.IntResp07,
+					empresa.IntResp09,
+					empresa.IntResp35,
+					empresa.IntTipoPersona,
+					empresa.StrActividad,
+					empresa.StrCiudad,
+					empresa.StrDireccion,
+					empresa.StrDV,
+					empresa.StrEan,
+					empresa.StrEmpresa,
+					empresa.StrFax,
+					empresa.StrMail,
+					empresa.StrNit,
+					empresa.StrSerialCloudServices,
+					empresa.StrSerialFacturaE,
+					empresa.StrTelefono,
+					empresa.StrTipoId,
+					empresa.StrWeb,
+					empresa.strResolContri,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				});
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

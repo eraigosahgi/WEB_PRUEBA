@@ -266,5 +266,52 @@ namespace HGIWebApi.ApiControllers
 		}
 
 
+		// GET: api/TercerosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Terceros/ConfiguracionTerceroDocumento")]
+		public HttpResponseMessage ConfiguracionTerceroDocumento(string codigo_identificacion)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
+
+				TblTerceros tercero = _tercero.Consultar(codigo_identificacion);
+
+
+
+				var resultado = new
+				{
+					tercero.IntIdentificacion,
+					tercero.StrNombre,
+					
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+
 	}
 }

@@ -162,7 +162,9 @@
     <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasIvaApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasRetencionesApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\UnidadesApiController.cs" />
+    <Compile Include="ApiControllers\General\Localizacion\CiudadesApiController.cs" />
     <Compile Include="ApiControllers\General\MenuController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\ActividadesEconomicasApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\TerceroApiController.cs" />
     <Compile Include="ApiControllers\General\Transacciones\TransaccionesApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\UsuariosApiController.cs" />

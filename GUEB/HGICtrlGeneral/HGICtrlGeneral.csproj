@@ -63,7 +63,9 @@
     <Compile Include="ImpuestosUnidades\Ctrl_TarifasIva.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_TarifasRetenciones.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_Unidades.cs" />
+    <Compile Include="Localizacion\Ctrl_Ciudades.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Terceros\Ctrl_ActividadesEconomicas.cs" />
     <Compile Include="Terceros\Ctrl_Terceros.cs" />
     <Compile Include="Usuarios\Ctrl_Menu.cs" />
     <Compile Include="Usuarios\Ctrl_Permisos.cs" />
@@ -83,9 +85,7 @@
     <None Include="App.config" />
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Localizacion\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
