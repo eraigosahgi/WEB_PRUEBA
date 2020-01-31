@@ -21,35 +21,6 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		#endregion
 
 		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblIvas> Consultar()
-		{
-			var datos = (from item in context.TblIvas
-						 select item).ToList();
-
-			return datos;
-		}
-
-		/// <summary>
-		/// Obtiene datos por código
-		/// </summary>
-		/// <param name="codigo">código</param>
-		/// <returns>objeto</returns>
-		public TblIvas Consultar(string codigo)
-		{
-			if (string.IsNullOrEmpty(codigo))
-				throw new ApplicationException("No se encontró el código.");
-
-			var datos = (from item in context.TblIvas
-						 where item.IntIdIva.Equals(codigo)
-						 select item).FirstOrDefault();
-
-			return datos;
-		}
-
-		/// <summary>
 		/// Crear
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
@@ -62,6 +33,9 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 			{
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
+
+				objeto.intValor = objeto.intValor / 100;
+				objeto.intValor2 = objeto.intValor2 / 100;
 
 				objeto_retorno = this.Add(objeto);
 			}
@@ -102,14 +76,14 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 					new SqlParameter("@codigo", codigo),
 					new SqlParameter("@IntIdIva", objeto.IntIdIva),
 					new SqlParameter("@StrDescripcion", objeto.StrDescripcion),
-					new SqlParameter("@intValor", objeto.intValor),
-					new SqlParameter("@intValor2", objeto.intValor2)
+					new SqlParameter("@intValor", objeto.intValor / 100),
+					new SqlParameter("@intValor2", objeto.intValor2 / 100)
 				};
 
 				string cambio_codigo = (codigo != objeto.IntIdIva) ? "IntIdIva = @IntIdIva," : string.Empty;
 
 				string sql_script = string.Format("UPDATE TblIvas set {0} StrDescripcion = @StrDescripcion, intValor = @intValor, intValor2 = @intValor2 WHERE IntIdIva = @codigo", cambio_codigo);
-				
+
 				var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
 				objeto_retorno = Consultar(objeto.IntIdIva);
@@ -156,6 +130,36 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 
 			return objeto_retorno;
 		}
+
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public List<TblIvas> Consultar()
+		{
+			var datos = (from item in context.TblIvas
+						 select item).ToList();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Obtiene datos por código
+		/// </summary>
+		/// <param name="codigo">código</param>
+		/// <returns>objeto</returns>
+		public TblIvas Consultar(string codigo)
+		{
+			if (string.IsNullOrEmpty(codigo))
+				throw new ApplicationException("No se encontró el código.");
+
+			var datos = (from item in context.TblIvas
+						 where item.IntIdIva.Equals(codigo)
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
 
 
 	}

@@ -1,11 +1,14 @@
 ﻿
 
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades", "AppSrvComboTabla", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvCalendarioAdmin"]);
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvComboTabla", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvCalendarioAdmin"]);
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
 	$routeProvider
 	.when("/Unidades", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesConsulta.html"
+	})
+	.when("/TarifasIva", {
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasIvaConsulta.html"
 	})
 	.when("/Productos", {
 		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosConsulta.html"
