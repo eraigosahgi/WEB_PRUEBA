@@ -123,6 +123,21 @@ namespace HGIData.Modelo
 			set { app_parametros = value; }
 		}
 
+
+		/// <summary>
+		/// Parametros adicionales de usuario.
+		/// </summary>
+		private string empresa_identificacion;
+
+		/// <summary>
+		/// Parametros adicionales de usuario.
+		/// </summary>
+		public string Empresa_Identificacion
+		{
+			get { return empresa_identificacion; }
+			set { empresa_identificacion = value; }
+		}
+
 		#endregion
 
 		#region Propiedades de Base de Datos 
@@ -222,7 +237,7 @@ namespace HGIData.Modelo
 		/// <param name="app_edicion_codigo">código de la edición de la aplicación</param>
 		/// <param name="app_usuario">usuario de la aplicación (auditorías)</param>
 		/// <param name="bd_motor">motor de la base de datos</param>
-		public ModeloAutenticacion(string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario, MotorBd bd_motor = MotorBd.Sql)
+		public ModeloAutenticacion(string empresa_identificacion, string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario, MotorBd bd_motor = MotorBd.Sql)
 		{
 			try
 			{
@@ -231,6 +246,7 @@ namespace HGIData.Modelo
 				this.bd_nombre = bd_nombre;
 				this.bd_usuario = bd_usuario;
 				this.bd_clave = bd_clave;
+				this.empresa_identificacion = empresa_identificacion;
 
 				this.app_codigo = app_codigo;
 				this.app_nombre = "";
