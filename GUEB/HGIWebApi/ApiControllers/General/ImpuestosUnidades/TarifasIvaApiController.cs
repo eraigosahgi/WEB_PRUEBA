@@ -40,8 +40,8 @@ namespace HGIWebApi.ApiControllers
 					{
 						d.IntIdIva,
 						d.StrDescripcion,
-						d.intValor,
-						d.intValor2,
+						intValor = d.intValor * 100,
+						intValor2 = d.intValor2 * 100,
 						Permiso = new
 						{
 							auth.App_Opcion_Usuario.Ingresar,
@@ -96,8 +96,8 @@ namespace HGIWebApi.ApiControllers
 				{
 					datos.IntIdIva,
 					datos.StrDescripcion,
-					datos.intValor,
-					datos.intValor2,
+					intValor = datos.intValor * 100,
+					intValor2 = datos.intValor2 * 100,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -127,7 +127,7 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/TarifasIva/Insertar")]
-		public HttpResponseMessage Insertar(TblIvas TblUnidad)
+		public HttpResponseMessage Insertar(TblIvas objeto)
 		{
 
 			try
@@ -137,15 +137,15 @@ namespace HGIWebApi.ApiControllers
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva(auth);
 
 				//Guardamos registro
-				TblIvas datos = _objeto.Insertar(TblUnidad);
+				TblIvas datos = _objeto.Insertar(objeto);
 
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
 					datos.IntIdIva,
 					datos.StrDescripcion,
-					datos.intValor,
-					datos.intValor2,
+					intValor = datos.intValor * 100,
+					intValor2 = datos.intValor2 * 100,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -172,7 +172,7 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/TarifasIva/Actualizar")]
-		public HttpResponseMessage Actualizar(TblIvas TblUnidad, string Unidad)
+		public HttpResponseMessage Actualizar(TblIvas objeto, string codigo)
 		{
 			try
 			{
@@ -181,14 +181,14 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva(auth);
 
-				TblIvas datos = _objeto.Actualizar(TblUnidad, Unidad);
+				TblIvas datos = _objeto.Actualizar(objeto, codigo);
 
 				var resultado = new
 				{
 					datos.IntIdIva,
 					datos.StrDescripcion,
-					datos.intValor,
-					datos.intValor2,
+					intValor = datos.intValor * 100,
+					intValor2 = datos.intValor2 * 100,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -233,8 +233,8 @@ namespace HGIWebApi.ApiControllers
 				{
 					datos.IntIdIva,
 					datos.StrDescripcion,
-					datos.intValor,
-					datos.intValor2,
+					intValor = datos.intValor * 100,
+					intValor2 = datos.intValor2 * 100,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
