@@ -32,6 +32,9 @@ app.config(function ($routeProvider) {
 	.when("/Documentos", {
 		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
 	})
+	.when("/Transacciones", {
+		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesConsulta.html'
+	})
 	.otherwise({
 		template: "<h3>Pagina no existe</h3>"
 	});
@@ -42,6 +45,8 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 	//Cargar Menu
 
 	$('#lblRutaPagina').text("Inicio");
+
+	$scope.VersionAplicativo = "2020.4";
 
 	SrvMenu.ObtenerMenu().then(function (Datos) {
 		$scope.Menu = Datos;

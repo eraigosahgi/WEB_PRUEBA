@@ -1,0 +1,129 @@
+﻿
+
+<div class="card" ng-app="app" ng-controller="TransaccionesGestionController" id="TransaccionesGestionController">
+	<!--Modal consulta de productos-->
+	<form id="frmTransaccionGestion">
+		<div class="card-body">
+			<!--Panel de selección de transacción-->
+			<div class="row">
+				<div class="col-md-12">
+					<div class="dx-field">
+						<div class="dx-field-label">Código</div>
+						<div class="dx-field-value">
+							<div id="TxtTransaccion_Codigo"></div>
+						</div>
+					</div>
+				</div>
+				<br /><br />
+				<div class="col-md-12">
+					<div class="dx-field">
+						<div class="dx-field-label">Descripción</div>
+						<div class="dx-field-value">
+							<div id="TxtTransaccion_Descripcion"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<hr />
+			<div class="row">
+				<div class="col-md-11">
+					<!--Panel Encabezado del documento-->
+					<div class="menu dropdown-content wmin-xl- show">
+
+						<ul class="nav nav-tabs ">
+							<li class="nav-item"><a href="!#tabs_transaccion_content_General" id="tabs_documento_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2" style="color:orangered"></i> General</a></li>
+							<li class="nav-item"><a href="!#tabs_transaccion_content_Documentos" id="tabs_documento_Documentos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Documentos</a></li>
+							<li class="nav-item"><a href="!#tabs_transaccion_content_Dian" id="tabs_documento_Dian" class="nav-link border-right-0" data-toggle="tab"><i class="icon-file-check mr-2"></i> DIAN</a></li>
+							<li class="nav-item"><a href="!#tabs_transaccion_content_Impuestos" id="tabs_documento_Impuestos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Impuestos</a></li>
+							<li class="nav-item"><a href="!#tabs_transaccion_content_Opciones" id="tabs_documento_Opciones" class="nav-link border-right-0" data-toggle="tab"><i class="icon-cogs mr-2"></i> Opciones</a></li>
+						</ul>
+
+						<div class="tab-content">
+							<!--General-->
+							<div class="tab-pane p-0 active" id="tabs_transaccion_content_General">
+
+
+
+								<div class="row">
+
+									<div class="col-md-12">
+										<div class="dx-field">
+											<div class="dx-field-label">Cuadre</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Cuadre"></div>
+											</div>
+										</div>
+									</div>
+
+									<div class="col-md-12">
+										<div class="dx-field">
+											<div class="dx-field-label">Operación.Doc</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_OperacionDoc"></div>
+											</div>
+										</div>
+									</div>
+
+								</div>
+
+
+								<div class="col-md-12">
+									<div id="TxtTransaccion_PuntoVenta"></div>
+								</div>
+
+								<div class="col-md-12">
+									<div id="TxtTransaccion_Activa"></div>
+								</div>
+
+								<div class="col-md-12">
+									<div data-hgi-combo="TxtTransaccion_Impresion"></div>
+								</div>
+
+								<div class="col-md-12">
+									<div data-hgi-combo="TxtTransaccion_TipoDocElectronico"></div>
+								</div>
+
+								<div class="col-md-12">
+									<div id="TxtTransaccion_ControlConsecutivo"></div>
+								</div>
+
+								<div class="col-md-12">
+									<div id="TxtTransaccion_Visible"></div>
+								</div>
+
+
+
+							</div>
+
+							<!--Documentos-->
+							<div class="tab-pane p-0" id="tabs_transaccion_content_Documentos">
+							</div>
+
+							<!--DIAN-->
+							<div class="tab-pane p-0" id="tabs_transaccion_content_Dian">
+							</div>
+
+							<!--Impuestos-->
+							<div class="tab-pane p-0" id="tabs_transaccion_content_Impuestos">
+							</div>
+
+							<!--Opciones-->
+							<div class="tab-pane p-0" id="tabs_transaccion_content_Opciones">
+							</div>
+
+						</div>
+
+					</div>
+
+					<hr />
+
+
+
+
+				</div>
+				<!--Panel de botones-->
+
+			</div>
+		</div>
+	</form>
+</div>

@@ -52,7 +52,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'Modo',
-		urlapi: '/api/DatosFijosApi/ModoCon/',
+		urlapi: '/api/DatosFijosApi/ConsultarModoCon/',
 		ValidarVacio: true,
 		index: 4,
 		LargoCodigo: 3,
