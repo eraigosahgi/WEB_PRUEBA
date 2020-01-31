@@ -68,7 +68,7 @@ namespace WebApi.Jwt
 					if (string.IsNullOrWhiteSpace(info_servidor.ClaveBaseDatos))
 						throw new ApplicationException("Clave de Base de Datos Requerida.");
 
-					ModeloAutenticacion authentication = new ModeloAutenticacion(info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.CodigoAplicativo), respuesta_licenciamiento.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
+					ModeloAutenticacion authentication = new ModeloAutenticacion(empresa_identificacion, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.CodigoAplicativo), respuesta_licenciamiento.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
 
 					Ctrl_Usuarios ctrl_usuario = new Ctrl_Usuarios(authentication);
 					TblUsuarios datos_usuarios = ctrl_usuario.Consultar(usuario_codigo, usuario_clave);
