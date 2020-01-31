@@ -208,7 +208,7 @@ namespace HGIWebApi.ApiControllers
 
 				}
 
-				ModeloAutenticacion authentication = new ModeloAutenticacion(info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.CodigoAplicativo), respuesta_licenciamiento.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
+				ModeloAutenticacion authentication = new ModeloAutenticacion(string.Empty, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.CodigoAplicativo), respuesta_licenciamiento.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
 
 				authentication.App_Parametros = new AutenticacionParametros();
 				authentication.App_Parametros.RutaPlataformaServicios = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
