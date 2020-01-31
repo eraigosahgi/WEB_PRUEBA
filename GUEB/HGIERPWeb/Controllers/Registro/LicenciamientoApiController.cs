@@ -35,24 +35,8 @@ namespace HGIERPWeb.Controllers.Registro
 
 				string url_plataforma = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
 
-				string url_licenciamiento = string.Empty;
-
-				Cl_ClienteRest<string> cliente_rest = new Cl_ClienteRest<string>(string.Format("{0}/api/ObtenerUrl?ambiente={1}&version={2}", url_plataforma, AmbientesUrl.HGInetLicencia.GetHashCode(), 1), 1, "");
-				try
-				{
-					url_licenciamiento = cliente_rest.GET();
-				}
-				catch (Exception ex)
-				{
-					var cod = cliente_rest.CodHttp;
-					throw new ApplicationException(ex.Message, ex.InnerException);
-				}
-
-				if (string.IsNullOrWhiteSpace(url_licenciamiento))
-					throw new ApplicationException("Ruta principal de licencia vacía.");
-
 				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
-				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ValidarLicencia(objeto_peticion, datos_licencia, url_licenciamiento);
+				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ValidarLicencia(objeto_peticion, datos_licencia, url_plataforma);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_licencia);
 			}
