@@ -212,7 +212,7 @@ namespace WebApi.Jwt
 				ObjAuth datos_token = new ObjAuth();
 				datos_token = clase.ObtenerClaims(identity);
 
-				ModeloAutenticacion modelo_autenticacion = ValidacionesToken.ValidarPermisos("", false, Crud.Actualizar, User);
+				ModeloAutenticacion modelo_autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 				Ctrl_Usuarios ctrl_usuarios = new Ctrl_Usuarios(modelo_autenticacion);
 
 				//Actualizar información cambio de periodo usuario.

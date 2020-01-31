@@ -66,6 +66,7 @@
     <Compile Include="Localizacion\Ctrl_Ciudades.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Terceros\Ctrl_ActividadesEconomicas.cs" />
+    <Compile Include="Terceros\Ctrl_RegimenVentas.cs" />
     <Compile Include="Terceros\Ctrl_Terceros.cs" />
     <Compile Include="Usuarios\Ctrl_Menu.cs" />
     <Compile Include="Usuarios\Ctrl_Permisos.cs" />
