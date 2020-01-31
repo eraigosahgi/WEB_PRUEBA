@@ -20,8 +20,16 @@ namespace HGICtrlGeneral
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
 		/// <returns>objeto</returns>
-		public TblEmpresas Insertar(TblEmpresas objeto)
+		public TblEmpresas Insertar(TblEmpresas objeto, int numero_empresa_licencia)
 		{
+
+			List<TblEmpresas> empresas = Consultar();
+
+			int empresa_disponibles = empresas.Where(e => e.IntApl1.Equals(1)).Count();
+
+			if ((empresa_disponibles + 1) > numero_empresa_licencia)
+				throw new ApplicationException("Cantidad de Empresas no soportada por la licencia");
+
 			TblEmpresas objeto_retorno = null;
 
 			try

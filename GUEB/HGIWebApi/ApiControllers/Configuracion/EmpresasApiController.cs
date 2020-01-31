@@ -4,6 +4,7 @@ using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -30,8 +31,24 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
 
+				string url_plataforma = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
+
+				Peticion objeto_peticion = new Peticion();
+				objeto_peticion.CodigoAplicativo = auth.App_Codigo.ToString();
+				objeto_peticion.IdentificacionEmpresa = auth.Empresa_Identificacion;
+				objeto_peticion.EdicionAplicativo = 0;
+
+				ValidarLicencia datos_licencia = new ValidarLicencia();
+				datos_licencia.CodigoAplicativo = auth.App_Codigo.ToString();
+				datos_licencia.CodigoCompania = "1";
+				datos_licencia.FechaConsulta = Cl_Fecha.GetFecha();
+				datos_licencia.IdentificacionEmpresa = auth.Empresa_Identificacion;
+
+				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
+				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ValidarLicencia(objeto_peticion, datos_licencia, url_plataforma);
+
 				//Guardamos registro
-				TblEmpresas empresa = _empresa.Insertar(TblEmpresa);
+				TblEmpresas empresa = _empresa.Insertar(TblEmpresa, respuesta_licencia.DatosAdicionales.NumeroEmpresasApp);
 
 				//Generamos respuesta de la petición
 				var resultado = new
