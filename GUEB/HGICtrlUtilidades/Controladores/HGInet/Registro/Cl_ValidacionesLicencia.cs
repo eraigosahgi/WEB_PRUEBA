@@ -9,11 +9,16 @@ namespace HGICtrlUtilidades
 {
 	public class Cl_ValidacionesLicencia
 	{
-		public RespuestaLicenciamiento ValidarLicencia(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_principal)
+		public RespuestaLicenciamiento ValidarLicencia(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_plataforma)
 		{
+			string url_licencia = string.Empty;
 			try
 			{
-				string ruta_rest = string.Format("{0}Api/ValidarLicenciamiento", url_principal);
+
+				Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
+				url_licencia = clase_configuraciones.ObtenerUrl(url_plataforma, AmbientesUrl.HGInetLicencia, 1);
+
+				string ruta_rest = string.Format("{0}Api/ValidarLicenciamiento", url_licencia);
 				RespuestaLicenciamiento respuesta = new RespuestaLicenciamiento();
 
 				if (objeto_principal == null)
@@ -78,7 +83,7 @@ namespace HGICtrlUtilidades
 			catch (Exception excepcion)
 			{
 				//RegistroLog.RegistroLog.EscribirLog(new Exception(string.Format("ValidarLicencia: Ruta Conexión: {0}; {1}", url_principal, JsonConvert.SerializeObject(excepcion))), MensajeCategoria.Licencia, MensajeTipo.Ninguno, MensajeAccion.consulta);
-				string mensaje = excepcion.InnerException != null ? string.Format("{0} {1} {2}", excepcion.Message, excepcion.InnerException.Message, url_principal) : string.Format("{0} {1}", excepcion.Message, url_principal);
+				string mensaje = excepcion.InnerException != null ? string.Format("{0} {1} {2}", excepcion.Message, excepcion.InnerException.Message, url_licencia) : string.Format("{0} {1}", excepcion.Message, url_licencia);
 				throw new ApplicationException(mensaje);
 			}
 		}

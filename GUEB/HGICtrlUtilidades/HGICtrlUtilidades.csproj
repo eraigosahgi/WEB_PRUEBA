@@ -56,6 +56,7 @@
     <Compile Include="Controladores\HGInet\Registro\Cl_ValidacionesLicencia.cs" />
     <Compile Include="Controladores\Logs\Cl_JsonLog.cs" />
     <Compile Include="Controladores\Logs\Cl_RegistroLog.cs" />
+    <Compile Include="Controladores\PlataformaServicios\Cl_Configuraciones.cs" />
     <Compile Include="Dms\Cl_Archivo.cs" />
     <Compile Include="Dms\Cl_Directorio.cs" />
     <Compile Include="Dms\Cl_Dms.cs" />
