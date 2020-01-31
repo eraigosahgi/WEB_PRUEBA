@@ -29,6 +29,16 @@ namespace HGICtrlGeneral
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				objeto.StrCargoCartera = "0";
+				objeto.StrDetCarteraCtaDeterioro = "0";
+				objeto.StrDetCarteraCtaGasto = "0";
+				objeto.StrIvaGeneral = "0";
+				objeto.StrPBalanzaComPesa = "";
+				objeto.StrPBalanzaComLector = "";
+				objeto.StrNombreActParametro1 = "";
+				objeto.StrTitulo1 = "";
+				objeto.StrBoton = string.Empty;
+
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
