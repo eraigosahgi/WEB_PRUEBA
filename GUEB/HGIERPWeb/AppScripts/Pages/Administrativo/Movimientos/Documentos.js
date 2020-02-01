@@ -18,11 +18,13 @@ var AlmacenDocumentos = new DevExpress.data.ArrayStore({
 var detalle_en_blanco = [{
 	"StrProducto": "",
 	"StrDescripcion": "",
+	"IntGratis": "",
 	"IntCantidad": "",
 	"IntValorUnitario": "",
 	"IntValorTotal": "",
 	"IntValorIva": "",
-	"IdSeguridad": ""
+	"IdSeguridad": "",
+	"IntVrImpuesto1": ""
 }];
 
 //$('input[accesskey="txtDocumento_Fecha_Index"]').focus();
@@ -31,19 +33,20 @@ var configuracion_transaccion = { det_mostrar_valordesc: false, det_mostrar_pord
 
 //Variables del formulario
 var UltimoDocumentoConsultado = "";
-var txt_hgi_fecha = new Date().toISOString();
-var txt_hgi_DocRef = "";
-var txt_hgi_Documento = "0";
-var txt_hgi_Plazo = "0";
+var txt_hgi_Documento_idSeguridad = "";
+var txt_hgi_Documento_fecha = new Date().toISOString();
+var txt_hgi_DocRef = "0";
+var txt_hgi_Documento = "";
+var txt_hgi_Plazo = "";
 var txt_hgi_Descuento = "0";
-var txt_hgi_fecha_vence = "";
-var txt_hgi_fecha1 = "";
-var txt_hgi_fecha2 = "";
-var txt_hgi_fecha3 = "";
-var txt_hgi_fecha4 = "";
+var txt_hgi_Documento_fecha_vence = new Date().toISOString();
+var txt_hgi_Documento_fecha1 = null;
+var txt_hgi_Documento_fecha2 = null;
+var txt_hgi_Documento_fecha3 = null;
+var txt_hgi_Documento_fecha4 = null;
 var txt_hgi_documento_observaciones = "";
 
-app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones) {
+app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN) {
 
 	$('#lbltituloPagina').text("Documentos");
 	$('#lblRutaPagina').text("Documentos");
@@ -123,10 +126,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		Nombre_Function: "TeclaEnterTransaccionAux();"
 	}
 		).then(function (Datos) {
-			$scope.Documento_transaccion_ref = Datos;			
+			$scope.Documento_transaccion_ref = Datos;
 		});
-
-
 
 	//Documento Referencia
 	$("#txtDocumento_Referencia").dxNumberBox({
@@ -160,16 +161,16 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//Fecha del documento
 	$("#txtDocumento_Fecha").dxDateBox({
-		value: txt_hgi_fecha,
+		value: txt_hgi_Documento_fecha,
 		dataType: "date",
 		accessKey: "txtDocumento_Fecha",
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 4
 		, onValueChanged: function (data) {
 			if (data.value == "") {
-				txt_hgi_fecha = "";
+				txt_hgi_Documento_fecha = "";
 			} else {
-				txt_hgi_fecha = new Date(data.value).toISOString();
+				txt_hgi_Documento_fecha = new Date(data.value).toISOString();
 			}
 		}
 		, onKeyDown: function (data) {
@@ -181,16 +182,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//Fecha vence	
 	$("#txtDocumento_Fecha_Vence").dxDateBox({
-		value: txt_hgi_fecha_vence,
+		value: txt_hgi_Documento_fecha_vence,
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
 		accessKey: "txtDocumento_Fecha_Vence",
 		tabIndex: 5
 		, onValueChanged: function (data) {
-			if (data.value == "") {
-				txt_hgi_fecha_vence = "";
+			if (data.value == "" || data.value == null) {
+				txt_hgi_Documento_fecha_vence = null;
+				$("#txtDocumento_Plazo").dxNumberBox({ value: 0 });
 			} else {
-				txt_hgi_fecha_vence = new Date(data.value).toISOString();
+				txt_hgi_Documento_fecha_vence = new Date(data.value).toISOString();
+				$("#txtDocumento_Plazo").dxNumberBox({ value: dateDiff(txt_hgi_Documento_fecha_vence, txt_hgi_Documento_fecha) });
 			}
 		}
 		, onKeyDown: function (data) {
@@ -206,7 +209,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		tabIndex: 6,
 		accessKey: "txtDocumento_Plazo",
 		onValueChanged: function (data) {
+
 			txt_hgi_Plazo = data.value;
+			if (txt_hgi_Plazo != '') {
+				var fecha = new Date(txt_hgi_Documento_fecha);
+				var dias = txt_hgi_Plazo;
+				fecha.setDate(fecha.getDate() + parseInt(dias));
+				$("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date(fecha).toISOString() });
+			}
+
 		}
 		, onKeyDown: function (data) {
 			if (data.event.key == "Enter") {
@@ -236,11 +247,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//Carga inicial Ubicación******************************************************************************************
 
-	
+
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Notas DIAN",
 		Nombre: 'Documento_NotasDIAN',
-		urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+		//urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
 		ValidarVacio: true,
 		index: 8,
 		LargoCodigo: 3,
@@ -255,7 +266,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Concepto Documento Adicional",
 		Nombre: 'Documento_Cpto_Doc_Adicional',
-		urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+		urlapi: '/api/ConceptosDocAdicionalDIAN/Consultar',
 		ValidarVacio: true,
 		index: 9,
 		LargoCodigo: 3,
@@ -271,10 +282,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		tabIndex: 9,
 		accessKey: "txtDocumento_Fecha1",
 		onValueChanged: function (data) {
-			if (data.value == "") {
-				txt_hgi_fecha1 = "";
+			if (data.value == "" || data.value == null) {
+				txt_hgi_Documento_fecha1 = null;
 			} else {
-				txt_hgi_fecha1 = new Date(data.value).toISOString();
+				txt_hgi_Documento_fecha1 = new Date(data.value).toISOString();
 			}
 		}
 		, onKeyDown: function (data) {
@@ -290,10 +301,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		tabIndex: 10,
 		accessKey: "txtDocumento_Fecha2",
 		onValueChanged: function (data) {
-			if (data.value == "") {
-				txt_hgi_fecha2 = "";
+			if (data.value == "" || data.value == null) {
+				txt_hgi_Documento_fecha1 = null;
 			} else {
-				txt_hgi_fecha2 = new Date(data.value).toISOString();
+				txt_hgi_Documento_fecha2 = new Date(data.value).toISOString();
 			}
 		}
 		, onKeyDown: function (data) {
@@ -309,10 +320,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		tabIndex: 11,
 		accessKey: "txtDocumento_Fecha3",
 		onValueChanged: function (data) {
-			if (data.value == "") {
-				txt_hgi_fecha3 = "";
+			if (data.value == "" || data.value == null) {
+				txt_hgi_Documento_fecha1 = null;
 			} else {
-				txt_hgi_fecha3 = new Date(data.value).toISOString();
+				txt_hgi_Documento_fecha3 = new Date(data.value).toISOString();
 			}
 		}
 		, onKeyDown: function (data) {
@@ -328,10 +339,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		tabIndex: 12,
 		accessKey: "txtDocumento_Fecha4",
 		onValueChanged: function (data) {
-			if (data.value == "") {
-				txt_hgi_fecha4 = "";
+			if (data.value == "" || data.value == null) {
+				txt_hgi_Documento_fecha1 = null;
 			} else {
-				txt_hgi_fecha4 = new Date(data.value).toISOString();
+				txt_hgi_Documento_fecha4 = new Date(data.value).toISOString();
 			}
 		}
 		, onKeyDown: function (data) {
@@ -368,12 +379,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			showRowLines: true,
 			showColumnLines: true,
 			showBorders: true,
-			keyboardNavigation: {
-				enterKeyAction: "startEdit",
-				enterKeyDirection: "row",
-				editOnKeyPress: true
-			},
-
 
 			onCellPrepared: function (options) {
 				var fieldData = options.value,
@@ -384,6 +389,34 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				} catch (err) {
 				}
 
+			},
+			onFocusedCellChanging: function (e) {
+				e.isHighlighted = true;
+			},
+			onContentReady: function (e) {
+				$("input[type=text]").focus(function () {
+					this.select();
+				});
+				//Texto seleccionado al tener Foco
+				$("input[type=number]").focus(function () {
+					this.select();
+				});
+				//$('#gridDocumentos tr').removeClass("dx-row");
+				$('#gridDocumentos tr td').focus(function (data) {
+					//if (data.key == "Enter") {
+					var dato = data.target;
+					var control = dato.querySelector('input');
+					if (control != null) {
+						setTimeout(function () {
+
+							$('#' + control.id).focus();
+						}
+				, 100);
+
+					}
+
+					//}
+				});
 			},
 			allowColumnResizing: true
 		, columns: [
@@ -429,10 +462,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			{
 				caption: "",
 				dataField: "IdSeguridad",
-				width: "0%",
-				visible: true,
+				width: "-1%",
+				visible: false,
 				cellTemplate: function (container, options) {
-					$('<div style=\"width: 100%">')
+					$('<hidden>')
 						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtIdSeguridad_' + consecutivoProducto + '"  style=\"width: 100%; margin-top:10px; margin-left:6px; font-size:16px" >' + options.data.IdSeguridad + '</label>'))
 						.appendTo(container);
 				},
@@ -448,7 +481,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 					Indice++;
 					$('<div style=\"width: 100%">')
-						.append($('<input class="form-control dx-Next ng-pristine ng-untouched ng-valid ng-empty" onkeydown="AbrirModalProductos(' + consecutivoProducto + ')"   tabindex="' + Indice + '" style=\"width: 100%" id=txtProducto_' + consecutivoProducto + "  onblur=ValidarCodigo('txtProducto_" + consecutivoProducto + "'); value=" + options.data.StrProducto + '>'))
+						.append($('<input type="text" class="form-control dx-Next ng-pristine ng-untouched ng-valid ng-empty" onkeydown="AbrirModalProductos(' + consecutivoProducto + ')"   tabindex="' + Indice + '" style=\"width: 100%" id=txtProducto_' + consecutivoProducto + "  onchange=ValidarCodigo('txtProducto_" + consecutivoProducto + "'); value=" + options.data.StrProducto + '>'))
 						.appendTo(container);
 				},
 			}, {
@@ -460,9 +493,23 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				allowSorting: false,
 				cellTemplate: function (container, options) {
 					$('<div style=\"width: "100%"\">')
-						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtDescripcion_' + consecutivoProducto + '"  style=\"width: 100%; margin-top:10px; margin-left:6px; font-size:16px" >' + options.data.StrDescripcion + '</label>'))
+						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtDescripcion_' + consecutivoProducto + '"  style=\"width: 100%; margin-top:10px; margin-left:6px; font-size:14px" >' + options.data.StrDescripcion + '</label>'))
 						.appendTo(container);
 				},
+			},
+			, {
+				caption: "Gratis",
+				dataField: "IntGratis",
+				width: "6%",
+				visible: configuracion_transaccion.det_mostrar_producto_gratis,
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Indice++;
+					$('<div style=\"width:100%"\">')
+						.append($('<input type="checkbox" class="dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtGratis_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%; margin-top:10px;  height:20px" onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="' + options.data.IntGratis + '">'))
+						.appendTo(container);
+				}
 			},
 			{
 				caption: "Cantidad",
@@ -473,7 +520,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				cellTemplate: function (container, options) {
 					Indice++;
 					$('<div style=\"width:100%"\">')
-						.append($('<input type="number" type="number" class="form-control  dx-Next  ng-pristine ng-untouched ng-valid ng-empty" id="txtCantidad_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%; text-align: right;" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="' + FormatoHgi.monto(options.data.IntCantidad) + '">'))
+						.append($('<input  type="number" class="form-control  dx-Next  ng-pristine ng-untouched ng-valid ng-empty" id="txtCantidad_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%; text-align: right;"  onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="' + FormatoHgi.monto(options.data.IntCantidad) + '">'))
 						.appendTo(container);
 				},
 
@@ -489,7 +536,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				cellTemplate: function (container, options) {
 					Indice++;
 					$('<div style=\"width:100%"\">')
-						.append($('<input type="number" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtValorUnitario_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%; text-align:right;" onchange=console.log("Prueba") onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="' + options.data.IntValorUnitario + '">'))
+						.append($('<input type="number" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtValorUnitario_' + consecutivoProducto + '" tabindex="' + Indice + '" style=\"width: 100%; text-align:right;"  onkeydown=GuardarDetalle(' + Indice + ',' + consecutivoProducto + ') value="' + options.data.IntValorUnitario + '">'))
 						.appendTo(container);
 				},
 
@@ -562,11 +609,25 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 			},
+			{
+				caption: "Vr Impuesto1",
+				dataField: "IntVrImpuesto1",
+				width: "10%",
+				allowFiltering: false,
+				allowSorting: false,
+				visible: configuracion_transaccion.det_mostrar_vrimpuesto1,
+				cellTemplate: function (container, options) {
+					$('<div style=\"width: "100%"\">')
+						.append($('<label type="number" class="ng-pristine ng-untouched ng-valid ng-empty"  style=\"width: 100%; margin-top:10px;  text-align:right;" >' + FormatoHgi.monto(options.data.IntVrImpuesto1) + '</label>'))
+						.appendTo(container);
+				},
+
+
+			}
 		]
 		});
 
 		//Crear Nueva linea en blanco
-
 		CrearNuevoDetalle(detalle_en_blanco);
 	}
 
@@ -578,11 +639,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	}).dxTextArea("instance");
 	//Campos de totales
-
-	//$("#frmDocumento").on("submit", function (e) {
-	//	GuardarEncabezado();
-	//	e.preventDefault();
-	//});
 
 	//Guardar Encabezado del documento
 
@@ -607,27 +663,46 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	GuardarEncabezado = function () {
 
 		var ObjDocumento = ({
+			IdSeguridad: txt_hgi_Documento_idSeguridad,
+			IntDocumento: txt_hgi_Documento,
 			IntTransaccion: txt_hgi_Documento_Transaccion,
 			StrTercero: txt_hgi_Documento_Tercero,
-			DatFecha: txt_hgi_fecha,
-			IntDocRef: txt_hgi_DocRef,
-			StrObservaciones: txt_hgi_documento_observaciones,
 			IntTranAux: txt_hgi_Documento_transaccion_ref,
-			DatVencimiento: txt_hgi_fecha_vence,
+			IntDocRef: txt_hgi_DocRef,
+			DatFecha: txt_hgi_Documento_fecha,
+			DatVencimiento: txt_hgi_Documento_fecha_vence,
 			StrPlazo: txt_hgi_Plazo,
 			IntPorDescuento: txt_hgi_Descuento,
-			DatFecha1: txt_hgi_fecha1,
-			DatFecha2: txt_hgi_fecha2,
-			DatFecha3: txt_hgi_fecha3,
-			DatFecha4: txt_hgi_fecha4,
+			IntConceptoNotasDian: txt_hgi_Documento_NotasDIAN,
+			StrConceptoDocAdicional: txt_hgi_Documento_Cpto_Doc_Adicional,
+			DatFecha1: txt_hgi_Documento_fecha1,
+			DatFecha2: txt_hgi_Documento_fecha2,
+			DatFecha3: txt_hgi_Documento_fecha3,
+			DatFecha4: txt_hgi_Documento_fecha4,
+			StrObservaciones: txt_hgi_documento_observaciones
 		});
 
-		SrvDocumentos.Guardar(ObjDocumento).then(function (data) {
-			DevExpress.ui.notify("Guardando Documento", 'success', 3000);
-			console.log(ObjDocumento);
-			$("#txtDocumento").val(data.IntDocumento);
-			$('#txtProducto_1').focus();
-		});
+		if (txt_hgi_Documento_idSeguridad == "" || txt_hgi_Documento_idSeguridad == undefined) {
+			SrvDocumentos.Guardar(ObjDocumento).then(function (data) {
+				DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
+				console.log(ObjDocumento);
+				$("#txtDocumento").val(data.IntDocumento);
+				txt_hgi_Documento = data.IntDocumento;
+				txt_hgi_Documento_idSeguridad = data.IdSeguridad;
+				$('#gridDocumentos input:eq(0)').focus();
+			});
+		} else {
+			if (txt_hgi_Documento == "" || txt_hgi_Documento == undefined) {
+				DevExpress.ui.notify("Documento invalido", 'error', 6000);
+			} else {
+				SrvDocumentos.Editar(ObjDocumento).then(function (data) {
+					DevExpress.ui.notify("Documento actualizado con exito", 'success', 3000);
+					$("#txtDocumento").val(data.IntDocumento);
+					txt_hgi_Documento_idSeguridad = data.IdSeguridad;
+					$('#gridDocumentos input:eq(0)').focus();
+				});
+			}
+		}
 
 
 	}
@@ -647,7 +722,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		SrvDocumentos.ObtenerPorDocumento(txt_hgi_Documento_Transaccion, txt_hgi_Documento).then(function (data) {
 			$("#txtDocumento").val(data.IntDocumento);
 			try {
-				console.log("Respuesta del Detalle", data);
 				ConsultarDetalleProductos(data.detalles);
 			} catch (e) {
 
@@ -662,6 +736,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 	//LLenar Encabezado
 	function LlenarEncabezado(data) {
+		txt_hgi_Documento_idSeguridad = data.IdSeguridad;
+
 		Set_Documento_Tercero(data.StrTercero);
 		$("#txtDocumento_Referencia").dxNumberBox({ value: data.IntDocRef });
 		$("#txtDocumento_Fecha").dxDateBox({
@@ -670,8 +746,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: new Date(data.DatFecha).toISOString()
 		});
 
-
 		Set_Documento_transaccion_ref(data.IntTranAux);
+		$('#txt_filtro_Documento_transaccion_ref').val(data.IntTranAux);
+		txt_hgi_Documento_transaccion_ref = data.IntTranAux;
 
 		$("#txtDocumento_Fecha_Vence").dxDateBox({
 			type: "date",
@@ -725,31 +802,37 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	}
 
-
+	//Limpia el formulario 
 	LimpiarDocumento = function () {
+
+		txt_hgi_Documento_idSeguridad = "";
 		//General
 		Set_Documento_Tercero("");
 		Set_Documento_transaccion_ref("");
 		$('#txt_filtro_Documento_transaccion_ref').val(0);
+		txt_hgi_Documento_transaccion_ref = 0;
 
 		$("#txtDocumento_Referencia").dxNumberBox({ value: 0 });
-		$("#txtDocumento_Fecha").dxDateBox({ value: new Date().toISOString() });			
-		$("#txtDocumento_Fecha_Vence").dxDateBox({ value: "" });
+		$("#txtDocumento_Fecha").dxDateBox({ value: new Date().toISOString() });
+		$("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date().toISOString() });
 		$("#txtDocumento_Plazo").dxNumberBox({ value: "" });
 		$("#txtDocumento_Descuento").dxNumberBox({ value: 0 });
 
 		//Ubicación		
 		Set_Documento_NotasDIAN("");
 		$('#txt_filtro_Documento_NotasDIAN').val(0);
+		txt_hgi_Documento_NotasDIAN = 0;
+
 
 		Set_Documento_Cpto_Doc_Adicional("");
 		$('#txt_filtro_Documento_Cpto_Doc_Adicional').val(0);
+		txt_hgi_Documento_Cpto_Doc_Adicional = 0;
 
-		$("#txtDocumento_Fecha1").dxDateBox({ value: "" });
-		$("#txtDocumento_Fecha2").dxDateBox({ value: "" });
-		$("#txtDocumento_Fecha3").dxDateBox({ value: "" });
-		$("#txtDocumento_Fecha4").dxDateBox({ value: "" });
-		
+		$("#txtDocumento_Fecha1").dxDateBox({ value: null });
+		$("#txtDocumento_Fecha2").dxDateBox({ value: null });
+		$("#txtDocumento_Fecha3").dxDateBox({ value: null });
+		$("#txtDocumento_Fecha4").dxDateBox({ value: null });
+
 		//Detalle documento
 		ConsultarDetalleProductos("");
 
@@ -774,6 +857,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$scope.TeclaEnterTransaccionesCtrl = function (codigo_transaccion) {
 		//Validamos que la transacción no este vacia para ir a buscar la configuración
 		if (codigo_transaccion != undefined && codigo_transaccion != "") {
+			$('#txtDocumento').val("");
+			txt_hgi_Documento = "";
 			SrvTransacciones.ConsultarConfiguracion(codigo_transaccion).then(function (datos) {
 				//Coloco el tab de General activo--se debe validar ya que aun tiene un pequeño detalle
 				$("#tabs_documento_Ubicacion").removeClass("active");
@@ -807,7 +892,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$scope.TeclaEnterNotasDIANCtrl = function (data) {
 		TeclaEnterDocumento("txt_filtro_Documento_NotasDIAN");
 	}
-	
+
 
 
 	//Guardar Detalle del documento
@@ -888,6 +973,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		if (datos.notas_dian) {
 			Desbloquear_Documento_NotasDIAN();
+			SrvConceptosNotasDIAN.Obtener(datos.tipo_documento).then(function (data) {
+				Actualiza_Maestro_Documento_NotasDIAN(data);
+			});
 		} else {
 			Bloquear_Documento_NotasDIAN();
 		}
@@ -916,7 +1004,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#txtDocumento_Fecha4").dxDateBox(
 		{
 			disabled: !datos.fechas_adicional
-		});		
+		});
 	}
 
 	//Función para validar cual es el siguiente campo
@@ -1061,7 +1149,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				TeclaEnterUbicacion("");
 				break;
 				//Tab Ubicación 
-				
+
 			case "txt_filtro_Documento_NotasDIAN":
 				TeclaEnterUbicacion("txt_filtro_Documento_NotasDIAN");
 				break;
@@ -1091,7 +1179,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		switch (campo) {
 			//Tab Ubicación 
 			case "":
-				
+
 				if (configuracion_transaccion.notas_dian) {
 					setTimeout(function () { $('#txt_filtro_Documento_NotasDIAN').focus(); }, intervalo_cambio);
 					break;
@@ -1160,10 +1248,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$('#tabs_documento_General').click();
 	}
 
+
+
+	//Formatos
+	$('input[accesskey="txtDocumento_Referencia"]').attr("style", "text-align:right");
+
 });
 
 //Controlador de Productos
-app.controller('F4ProductosController', function F4ProductosController($scope, $rootScope, $location, SrvUnidades, SrvProductos) {
+app.controller('F4ProductosController', function F4ProductosController($scope, $rootScope, $location, SrvUnidades, SrvProductos, SrvConceptosNotasDIAN) {
 
 
 	$rootScope.ConsultarProductos = function () {
@@ -1195,7 +1288,11 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 					if (data.event.originalEvent.key == 'Enter') {
 						Obtener_F4_Prodcuto(CodigoProductoGlobal);
 						cerrarModal('modal_F4_Productos');
-						$('#txtCantidad_' + idControlProducto).focus();
+						if (configuracion_transaccion.det_mostrar_producto_gratis) {
+							setTimeout(function () { $('#txtGratis_' + idControlProducto).focus();}, 200);
+						} else {
+							setTimeout(function () { $('#txtCantidad_' + idControlProducto).focus(); }, 200);
+						}
 					}
 				}
 				, onFocusedRowChanged: function (e) {
@@ -1208,6 +1305,11 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 				onRowDblClick: function (e) {
 					Obtener_F4_Prodcuto(e.key);
 					cerrarModal('modal_F4_Productos');
+					if (configuracion_transaccion.det_mostrar_producto_gratis) {
+						setTimeout(function () { $('#txtGratis_' + idControlProducto).focus(); }, 200);
+					} else {
+						setTimeout(function () { $('#txtCantidad_' + idControlProducto).focus(); }, 200);
+					}
 				},
 				columns: [
 				{
@@ -1244,7 +1346,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 				$('#txtDescripcion_' + idControlProducto).text(Datos_F4_Producto[i].Descripcion.toString());
 				$('#txtCantidad_' + idControlProducto).val(1);
 				$('#txtValorUnitario_' + idControlProducto).val(Datos_F4_Producto[i].Precio);
-				$('#txtCantidad_' + idControlProducto).focus();
+				//$('#txtCantidad_' + idControlProducto).focus();
 				ProductoExiste = true;
 				break;
 			}

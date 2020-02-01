@@ -46,8 +46,8 @@
 	}
 
 	//Editar  Documento
-	this.Editar = function (datos, unidad) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Actualizar?Unidad=' + unidad, data: datos, method: 'Put' }).then(function (response) {
+	this.Editar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
 			DevExpress.ui.notify("Documento Actualizado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {

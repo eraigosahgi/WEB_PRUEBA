@@ -188,12 +188,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.StrPlazo,
 					documento.IntPorDescuento,
 					documento.IdSeguridad,
-					detalle = documento.TblDetalleDocumentos.Select( det => new
+					detalle = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,
 						det.IntDocumento,
 						det.StrProducto
-					}), 
+					}),
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -221,7 +221,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 		[JwtAuthentication]
-		[HttpPost]
+		[HttpPut]
 		[Route("api/Documentos/Actualizar")]
 		public HttpResponseMessage Actualizar(TblDocumentos TblDocumentos)
 		{

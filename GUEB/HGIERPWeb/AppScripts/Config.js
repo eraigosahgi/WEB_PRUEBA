@@ -78,7 +78,7 @@ document.addEventListener('keypress', function (evt) {
 });
 
 
-
+//Formatos de Montos HGI
 var FormatoHgi = {
 	sepMil: ",", // separador para los miles
 	sepDec: '.', // separador para los decimales
@@ -101,6 +101,14 @@ var FormatoHgi = {
 	}
 }
 
+//Texto seleccionado al tener Foco
+$("input[type=text]").focus(function () {
+	this.select();
+});
+//Texto seleccionado al tener Foco
+$("input[type=number]").focus(function () {
+	this.select();
+});
 
 
 function LoadSwalBasic(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton) {
@@ -142,4 +150,11 @@ function sesionexpiro() {
 }
 
 
+//Diferencia de dias entre fechas
+function dateDiff(fecha_1,fecha_2) {
+	fecha_1 = new Date(fecha_1);
+	fecha_2 = new Date(fecha_2);	
+	var result = Math.floor((fecha_1 - fecha_2) / (24 * 60 * 60 * 1000));
+	return result;
+}
 

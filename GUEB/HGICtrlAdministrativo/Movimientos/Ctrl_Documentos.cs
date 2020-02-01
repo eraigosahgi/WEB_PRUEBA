@@ -66,12 +66,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntVinculado = "0";
 				objeto.StrTerceroAux = "0";
 				objeto.StrProductoP = "0";
-				objeto.StrLoteP = "0";
-				//objeto.IntTranAux = "0";
+				objeto.StrLoteP = "0";				
 				objeto.StrUsuarioGra = this.autenticacion.App_Usuario;
 				objeto.StrTipoCartera = "0";
-				objeto.DatFechaGra = Cl_Fecha.GetFecha();
-				objeto.DatVencimiento = objeto.DatFecha;
+				objeto.DatFechaGra = Cl_Fecha.GetFecha();				
 				objeto.DatFeclDescuentoFin = objeto.DatFecha;
 				objeto.StrOportunidad = "0";
 				objeto.StrDVendedor = "0";
@@ -89,14 +87,20 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntHAceRet1 = 0;
 				objeto.StrFacturaECufe = "0";
 				objeto.IntPasoCupo = 0;
-				objeto.StrFormaDePagoDian = "1";
-				objeto.IntConceptoNotasDian = 0;
+				objeto.StrFormaDePagoDian = "1";				
 				objeto.StrParametroDoc = "0";
 				objeto.StrTipoEvento = "0";
 				objeto.IntAno = 2020;
 				objeto.IntPeriodo = 1;
 				objeto.IntPeriodoCartera = 1;
 				objeto.IdSeguridad = Guid.NewGuid();
+
+				//objeto.IntTranAux = "0";
+				//objeto.DatVencimiento = objeto.DatFecha;
+				//objeto.IntConceptoNotasDian = 0;
+				objeto.StrReferencia = "0";
+
+
 
 				objeto.IntDocumento = ConsultarDocumentoConsecutivo(objeto.IntTransaccion) + 1;
 			}
@@ -137,11 +141,20 @@ namespace HGICtrlAdministrativo.Movimientos
 					throw new ApplicationException("No se encontraron datos.");
 
 				objeto_bd.StrTercero = objeto.StrTercero;
+				objeto_bd.IntTranAux = objeto.IntTranAux;
 				objeto_bd.IntDocRef = objeto.IntDocRef;
-				objeto_bd.DatFecha = objeto.DatFecha;
-				objeto_bd.StrPlazo = objeto.StrPlazo;
+				objeto_bd.DatFecha = objeto.DatFecha;								
 				objeto_bd.DatVencimiento = objeto.DatVencimiento;
+				objeto_bd.StrPlazo = objeto.StrPlazo;
 				objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
+				objeto_bd.IntConceptoNotasDian = objeto.IntConceptoNotasDian;
+				objeto_bd.StrConceptoDocAdicional = objeto.StrConceptoDocAdicional;
+				objeto_bd.DatFecha1 = objeto.DatFecha1;
+				objeto_bd.DatFecha2 = objeto.DatFecha2;
+				objeto_bd.DatFecha3 = objeto.DatFecha3;
+				objeto_bd.DatFecha4 = objeto.DatFecha4;
+				objeto_bd.StrObservaciones = objeto.StrObservaciones;
+				objeto_bd.IntVrImpuesto1 = objeto.IntVrImpuesto1;
 
 				objeto_bd = this.Edit(objeto_bd);
 
