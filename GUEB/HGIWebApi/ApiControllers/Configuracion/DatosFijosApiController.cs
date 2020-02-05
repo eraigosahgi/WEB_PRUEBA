@@ -21,7 +21,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		//api/DatosFijosApi
 		[JwtAuthentication]
 		[HttpGet]
-		[Route("api/DatosFijosApi/ConsultarModoCon")]
+		[Route("api/DatosFijos/ConsultarModoCon")]
 		public HttpResponseMessage ConsultarModoCon()
 		{
 			try
@@ -56,7 +56,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 		[JwtAuthentication]
 		[HttpGet]
-		[Route("api/DatosFijosApi/TipoIdentificacion")]
+		[Route("api/DatosFijos/TipoIdentificacion")]
 		public HttpResponseMessage ConsultarTipoId()
 		{
 			try
@@ -91,7 +91,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 		[JwtAuthentication]
 		[HttpGet]
-		[Route("api/DatosFijosApi/TipoPersona")]
+		[Route("api/DatosFijos/TipoPersona")]
 		public HttpResponseMessage ConsultarTipoPersona()
 		{
 			try
