@@ -145,15 +145,19 @@ namespace HGICtrlAdministrativo.Movimientos
 					throw new ApplicationException("No se encontraron datos.");
 
 				Eliminar(objeto_bd);
-				
+
 				objeto_bd.StrProducto = objeto.StrProducto;
 				objeto_bd.IntCantidad = objeto.IntCantidad;
 				objeto_bd.IntValorUnitario = objeto.IntValorUnitario;
 				objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
 				objeto_bd.IntValorDescuento = objeto.IntValorDescuento;
+				objeto_bd.IntGratis = objeto.IntGratis;
+
 
 				objeto_bd = Convertir(objeto_bd);
 
+				
+			
 				objeto_bd = this.Add(objeto_bd);
 
 

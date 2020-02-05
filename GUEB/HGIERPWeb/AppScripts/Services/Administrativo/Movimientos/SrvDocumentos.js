@@ -81,8 +81,20 @@
 
 	//Editar  Documento
 	this.EditarDetalle = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Actualizar?Unidad=', data: datos, method: 'Put' }).then(function (response) {
-			DevExpress.ui.notify("Detalle de Documento Actualizado con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
+			//DevExpress.ui.notify("Detalle de Documento Actualizado con exito", 'success', 3000);
+			console.log("Detalle de Documento Actualizado con exito");
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Eliminar Detalle del Documento
+	this.EliminarDetalle = function (IdSeguridad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Eliminar?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
+			DevExpress.ui.notify("Documento Eliminado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
