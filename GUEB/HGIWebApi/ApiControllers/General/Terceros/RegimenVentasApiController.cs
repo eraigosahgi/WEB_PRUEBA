@@ -36,7 +36,7 @@ namespace HGIWebApi.ApiControllers.General.Terceros
 						
 						d.StrCodigoDian,
 						d.PorRetIva,
-						Codigo =d.IntIdRegimen,
+						Codigo =d.IntIdRegimen.ToString(),
 						Descripcion = d.StrDescripcion,
 					});
 				

@@ -36,6 +36,9 @@ app.config(function ($routeProvider) {
 	.when("/Transacciones", {
 		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesConsulta.html'
 	})
+	.when("/Empresas", {
+		templateUrl: '/Views/Pages/General/Configuracion/EmpresasConsulta.html'
+	})
 	.otherwise({
 		template: "<h3>Pagina no existe</h3>"
 	});

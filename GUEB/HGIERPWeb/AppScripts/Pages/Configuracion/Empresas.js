@@ -5,7 +5,9 @@ var Empresas = [];
 var Agregar = false;
 var Editar = false;
 var Eliminar = false;
-var CodigoProductoGlobal;
+var CodigoEmpresaGlobal;
+
+var GrupoValidarEmpresaGestion = "GrupoValidarEmpresaGestion";
 
 Empresas_Storage = [];
 AlmacenEmpresas = new DevExpress.data.ArrayStore({
@@ -45,6 +47,732 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 			$rootScope.consultarEmpresas(response);
 		});
 	}
+
+
+	$scope.CodigoEmpresa;
+	//Consultar Empresas
+
+	$rootScope.consultarEmpresas = function (data) {
+		Empresas = data;
+		$rootScope.cargarEmpresas(Empresas);
+		$("#gridEmpresas").dxDataGrid({
+			dataSource: {
+				store: AlmacenEmpresas,
+				reshapeOnPush: true
+			},
+			"export": {
+				enabled: true,
+				fileName: "Empresas",
+				id: "BtnExportar",
+				allowExportSelectedData: false
+			},
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			focusedRowEnabled: true,
+			keyExpr: "IntIdEmpresa",
+			filterRow: {
+				visible: true,
+				applyFilter: "auto"
+			},
+			headerFilter: {
+				visible: true
+			},
+			paging: {
+				pageSize: 10
+			},
+			pager: {
+				showPageSizeSelector: true,
+				allowedPageSizes: [10, 15, 20],
+				showInfo: true
+			},
+			onContentReady: function (e) {
+				if (Agregar) {
+					$("#BtnAgregarEmpresa").dxButton({
+						icon: "plus",
+						onClick: function (e) {
+							abrirModal('modal_Empresas');
+							$rootScope.nuevaEmpresa();
+						}
+					});
+				}
+			},
+			onFocusedRowChanged: function (e) {
+				try {
+					CodigoEmpresaGlobal = e.row.key;
+				} catch (e) {
+					$("#gridEmpresas").dxDataGrid("instance").refresh();
+				}
+			},
+			columns: [
+			{
+				caption: "Gestión",
+				width: "auto",
+				cellTemplate: function (container, options) {
+
+					Agregar = options.data.Permiso.Ingresar;
+
+					Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
+					Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
+
+					$("<div>")
+						.append(
+							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								onClick: function () {
+									abrirModal('modal_Empresas');
+									$rootScope.editarEmpresa(options.data);
+								}
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					)
+					.append(
+							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								onClick: function () {
+
+									var r = confirm("Desea eliminar la Empresa '" + options.data.IntIdEmpresa + "' ?");
+									if (r == true) {
+										$rootScope.EliminarEmpresa(options.data.IntIdEmpresa);
+									}
+								}
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					)
+						.append($(""))
+						.appendTo(container);
+				}
+			},
+
+			{
+				dataField: "IntIdEmpresa",
+				caption: "Código",
+				dataType: "string"
+			}, {
+				caption: "Nombre",
+				dataField: "StrEmpresa",
+				dataType: "string"
+			}, {
+				caption: "Nit",
+				dataField: "StrNit",
+				dataType: "string"
+			}, {
+				caption: "Serial FE",
+				dataField: "StrSerialFacturaE",
+				dataType: "string"
+			}, {
+				caption: "SerialCloud",
+				dataField: "StrSerialCloudServices",
+				dataType: "string"
+			}
+			]
+		});
+		$("#gridEmpresas").dxDataGrid("instance").refresh();
+
+	}
+
+
+
+
+
+	//Eliminar Empresa
+	$rootScope.EliminarEmpresa = function (Empresa) {
+		SrvEmpresas.Eliminar(Empresa).then(function (data) {
+			AlmacenEmpresas.push([{
+				type: "remove",
+				key: Empresa
+			}]);
+
+			$("#gridEmpresas").dxDataGrid("instance").refresh();
+		});
+	}
+
+	//Boton actualizar
+	$("#BtnActualizarEmpresa").dxButton({
+		icon: "refresh",
+		onClick: function (e) {
+			obtener();
+		}
+	});
+	//Carga los Datos al array
+	$rootScope.cargarEmpresas = function (data) {
+		if (data != "") {
+			data.forEach(function (d) {
+				Empresas_Storage = d;
+				AlmacenEmpresas.push([{ type: "insert", data: Empresas_Storage }]);
+			});
+		}
+	}
 	
+
+});
+
+
+var Datos_Empresa_Codigo,
+	Datos_Descripcion,
+	Datos_Identificacion,
+	Datos_Dv,
+	Datos_Direccion,
+	Datos_StrTelefono,
+	Datos_Fax,
+	Datos_Web,
+	Datos_Email,
+	Datos_Ean,
+	Datos_SerialFE,
+	Datos_SerialCloud,
+	Datos_Resp05,
+	Datos_Resp07,
+	Datos_Resp09,
+	Datos_Resp13,
+	Datos_Resp15,
+	Datos_Resp35,
+	Datos_Apl1,
+	Datos_Apl2,
+	Datos_Apl3,
+	Datos_Apl4
+	;
+
+
+app.controller('GestionEmpresasController', function GestionEmpresasController($scope, $rootScope, $location, SrvComboTabla, SrvEmpresas) {
+
+
+	$("#summary_Empresas").dxValidationSummary(
+		{
+			validationGroup: GrupoValidarEmpresaGestion
+		});
+
+
+	
+	$("#txtEmpresa_Id").dxTextBox({
+		tabIndex: 101511001,
+		name: "controlTxtEmpresa_Codigo",
+		onValueChanged: function (data) {
+			Datos_Empresa_Codigo = data.value;
+		}
+	}).dxValidator({
+		validationGroup: GrupoValidarEmpresaGestion,
+		validationRules: [{
+			type: "required",
+			message: "El código es requerido."
+		}, {
+			//Valida que el campo solo contenga números
+			type: "pattern",
+			pattern: "^[0-9]+$",
+			message: "El código no debe contener letras ni caracteres especiales."
+		}]
+
+	});
+
+	$("#txtEmpresa_Descripcion").dxTextBox({
+		tabIndex: 101511002,
+		name: "controltxtEmpresa_Descripcion",
+		onValueChanged: function (data) {
+			Datos_Descripcion = data.value;
+		}
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'TipoId',
+		urlapi: 'api/DatosFijos/TipoIdentificacion/',
+		ValidarVacio: true,
+		index: 101511003,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.txtEmpresa_Tipo_Id = Datos;
+	});
+
+
+
+	$("#txtEmpresa_Identificacion").dxTextBox({
+		tabIndex: 101511004,
+		name: "controltxtEmpresa_Identificacion",
+		onValueChanged: function (data) {
+			Datos_Identificacion = data.value;
+		}
+	});
+
+	$("#txtEmpresa_Dv").dxTextBox({
+		tabIndex: 101511005,
+		name: "controltxtEmpresa_Dv",
+		onValueChanged: function (data) {
+			Datos_Dv = data.value;
+		}
+	});
+
+	$("#txtEmpresa_Direccion").dxTextBox({
+		tabIndex: 101511006,
+		name: "controltxtEmpresa_Direccion",
+		onValueChanged: function (data) {
+			Datos_Direccion = data.value;
+		}
+	});
+
+
+	$("#txtEmpresa_Telefono").dxTextBox({
+		tabIndex: 101511007,
+		name: "controltxtEmpresa_Telefono",
+		onValueChanged: function (data) {
+			Datos_StrTelefono = data.value;
+		}
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: 'Tipo de Persona',
+		Nombre: 'TipoPersona',
+		urlapi: '/api/DatosFijos/TipoPersona/',
+		ValidarVacio: true,
+		index: 101511008,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.txtEmpresa_Tipo_Persona = Datos;
+	});
+
+	$("#txtEmpresa_Fax").dxTextBox({
+		tabIndex: 101511009,
+		name: "controltxtEmpresa_Fax",
+		onValueChanged: function (data) {
+			Datos_Fax = data.value;
+		}
+	});
+
+	
+
+	$("#txtEmpresa_Web").dxTextBox({
+		tabIndex: 101511010,
+		name: "controltxtEmpresa_Web",
+		onValueChanged: function (data) {
+			Datos_StrWeb = data.value;
+		}
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'Ciudades',
+		urlapi: '/api/Ciudades/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 101511011,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Grupo_Validacion: GrupoValidarEmpresaGestion
+	}).then(function (Datos) {
+		$scope.txtEmpresa_Ciudad = Datos;
+	});
+
+	$("#txtEmpresa_Email").dxTextBox({
+		tabIndex: 101511012,
+		name: "controltxtEmpresa_Email",
+		onValueChanged: function (data) {
+			Datos_Email = data.value;
+		}
+	});
+
+	$("#txtEmpresa_Ean").dxTextBox({
+		tabIndex: 101511013,
+		name: "controltxtEmpresa_Ean",
+		onValueChanged: function (data) {
+			Datos_Ean = data.value;
+		}
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Titulo:'Actividad Económica',
+		Nombre: 'ActividadEconomica',
+		urlapi: '/api/ActividadesEconomicas/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 101511014,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Grupo_Validacion: GrupoValidarEmpresaGestion
+	}).then(function (Datos) {
+		$scope.txtEmpresa_Actividad_Economica = Datos;
+	});
+
+	
+
+	$("#txtEmpresa_Serial").dxTextBox({
+		tabIndex: 101511015,
+		name: "controltxtEmpresa_Serial",
+		onValueChanged: function (data) {
+			Datos_SerialFE = data.value;
+		}
+	});
+
+	$("#txtEmpresa_Serial_Cloud").dxTextBox({
+		tabIndex: 101511016,
+		name: "controltxtEmpresa_Serial_Cloud",
+		onValueChanged: function (data) {
+			Datos_SerialCloud = data.value;
+		}
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: 'Regimen Ventas',
+		Nombre: 'RegimenVentas',
+		urlapi: 'api/RegimenVentas/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 101511017,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.txtEmpresa_Regimen_Ventas = Datos;
+	});
+
+	$("#txtEmpresa_Resp05").dxCheckBox({
+		tabIndex: 101511018,
+		value: false,
+		text: 'Impto. renta y compl. régimen ordinario',
+		onValueChanged: function (data) {
+			Datos_Resp05 = data.value;
+		}
+	});
+
+	$("#txtEmpresa_Resp07").dxCheckBox({
+		tabIndex: 101511019,
+		value: false,
+		text: 'Retención en la fuente a título de renta',
+		onValueChanged: function (data) {
+			Datos_Resp07 = data.value;
+		}
+	});
+
+	$("#txtEmpresa_Resp09").dxCheckBox({
+		tabIndex: 101511020,
+		value: false,
+		text: 'Retención en la fuente en el IVA',
+		onValueChanged: function (data) {
+			Datos_Resp09 = data.value;
+		}
+	});
+
+	$("#txtEmpresa_Resp13").dxCheckBox({
+		tabIndex: 101511021,
+		value: false,
+		text: 'Gran Contribuyente',
+		onValueChanged: function (data) {
+			Datos_Resp13 = data.value;
+		}
+	});
+
+	$("#txtEmpresa_Resp15").dxCheckBox({
+		tabIndex: 101511022,
+		value: false,
+		text: 'Auto Retenedor',
+		onValueChanged: function (data) {
+			Datos_Resp15 = data.value;
+		}
+	});
+
+	$("#txtEmpresa_Resp35").dxCheckBox({
+		tabIndex: 101511023,
+		value: false,
+		text: 'Impuesto sobre la renta para la equidad CREE',
+		onValueChanged: function (data) {
+			Datos_Resp35 = data.value;
+		}
+	});
+
+	//Botoón guardar
+	$("#BtnGuardarEmpresa").dxButton({
+		tabIndex: 101511024,
+		icon: 'save',
+		text: "Guardar",
+		type: "default",
+		validationGroup: GrupoValidarEmpresaGestion,
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+				GuardarEmpresa();
+			}
+		}
+
+	});
+
+	$("#BtnCancelarEmpresa").dxButton({
+		icon: "close",
+		text: "Cerrar",
+		type: "normal",
+		onClick: function (e) {
+		}
+	});
+
+
+	function GuardarEmpresa() {
+		//Nuevo
+		if (Proceso == "Nuevo") {
+
+			var ObjEmpresa = ({
+				IntApl1: 0,
+				IntApl2: 0,
+				IntApl3: 0,
+				IntApl4: 0,
+				IntAutoRetenedor: Datos_Resp15,
+				IntIdEmpresa: Datos_Empresa_Codigo,
+				IntGranContribuyente: Datos_Resp13,
+				IntRegimen: txt_hgi_RegimenVentas,
+				IntResp05: Datos_Resp05,
+				IntResp07: Datos_Resp07,
+				IntResp09: Datos_Resp09,
+				IntResp35: Datos_Resp35,
+				IntTipoPersona: txt_hgi_TipoPersona,
+				StrActividad: txt_hgi_ActividadEconomica,
+				StrCiudad: txt_hgi_Ciudades,
+				StrDireccion: Datos_Direccion,
+				StrDV: Datos_Dv,
+				StrEan: Datos_Ean,
+				StrEmpresa: Datos_Descripcion,
+				StrFax: Datos_Fax,
+				StrMail: Datos_Email,
+				StrNit: Datos_Identificacion,
+				StrSerialCloudServices: Datos_SerialCloud,
+				StrSerialFacturaE: Datos_SerialFE,
+				StrTelefono: Datos_StrTelefono,
+				StrTipoId: txt_hgi_TipoId,
+				StrWeb: Datos_Web,
+			});
+
+			SrvEmpresas.Guardar(ObjEmpresa).then(function (data) {
+
+
+
+
+				var NuevaEmpresa = [{
+					IntIdEmpresa: data.IntIdEmpresa,
+					StrEmpresa: data.StrDescripcion,
+					StrNit: data.StrNit,
+					StrSerialFacturaE: data.StrSerialFacturaE,
+					StrSerialCloudServices: data.StrSerialCloudServices,
+					Permiso: {
+						Agregar: Agregar,
+						Editar: Editar,
+						Eliminar: Eliminar
+					}
+				}];
+				CodigoEmpresaGlobal = data.IntIdEmpresa;
+				$rootScope.cargarEmpresas(NuevaEmpresa);
+				FocoRegistro(data.IntIdEmpresa);
+
+
+
+
+				$("#gridEmpresas").dxDataGrid("instance").refresh();
+				$("#gridEmpresas").dxDataGrid("instance").focus();
+				
+
+				//Cierro la vista modal
+				cerrarModal('modal_Empresas');
+			}, function (response) {
+				$('#txtEmpresa_Id').focus();
+			});
+		}
+		//Editar
+		if (Proceso == "Editar") {
+
+			var ObjEmpresa = ({
+				IntApl1: Datos_Apl1,
+				IntApl2: Datos_Apl2,
+				IntApl3: Datos_Apl3,
+				IntApl4: Datos_Apl4,
+				IntAutoRetenedor: Datos_Resp15,
+				IntIdEmpresa: Datos_Empresa_Codigo,
+				IntGranContribuyente: Datos_Resp13,
+				IntRegimen: txt_hgi_RegimenVentas,
+				IntResp05: Datos_Resp05,
+				IntResp07: Datos_Resp07,
+				IntResp09: Datos_Resp09,
+				IntResp35: Datos_Resp35,
+				IntTipoPersona: txt_hgi_TipoPersona,
+				StrActividad: txt_hgi_ActividadEconomica,
+				StrCiudad: txt_hgi_Ciudades,
+				StrDireccion: Datos_Direccion,
+				StrDV: Datos_Dv,
+				StrEan: Datos_Ean,
+				StrEmpresa: Datos_Descripcion,
+				StrFax: Datos_Fax,
+				StrMail: Datos_Email,
+				StrNit: Datos_Identificacion,
+				StrSerialCloudServices: Datos_SerialCloud,
+				StrSerialFacturaE: Datos_SerialFE,
+				StrTelefono: Datos_StrTelefono,
+				StrTipoId: txt_hgi_TipoId,
+				StrWeb: Datos_Web,
+			});
+
+			SrvEmpresas.Editar(ObjEmpresa).then(function (data) {
+
+				var EmpresaActualizada = {
+					IntIdEmpresa: data.IntIdEmpresa,
+					StrEmpresa: data.StrEmpresa,
+					StrNit: data.StrNit,
+					StrSerialFacturaE: data.StrSerialFacturaE,
+					StrSerialCloudServices: data.StrSerialCloudServices,
+
+					IntAutoRetenedor: data.IntAutoRetenedor,
+					IntGranContribuyente: data.IntGranContribuyente,
+					IntRegimen: data.IntRegimen,
+					IntResp05: data.IntResp05,
+					IntResp07: data.IntResp07,
+					IntResp09: data.IntResp09,
+					IntResp35: data.IntResp35,
+					IntTipoPersona: data.IntTipoPersona,
+					StrActividad: data.StrActividad,
+					StrCiudad: data.StrCiudad,
+					StrDireccion: data.StrDireccion,
+					StrDV: data.StrDV,
+					StrEan: data.StrEan,
+					StrFax: data.StrFax,
+					StrMail: data.StrMail,
+					StrTelefono: data.StrTelefono,
+					StrTipoId: data.StrTipoId,
+					StrWeb: data.StrWeb,
+					IntApl1: data.IntApl1,
+					IntApl2: data.IntApl2,
+					IntApl3: data.IntApl3,
+					IntApl4: data.IntApl4,
+					Permiso: {
+						Agregar: Agregar,
+						Editar: Editar,
+						Eliminar: Eliminar
+					}
+				};
+				console.log(EmpresaActualizada);
+
+				//Validamos si cambio la clave primaria del Maestro
+				if (data.IntIdEmpresa != CodigoEmpresaGlobal) {
+
+					//Eliminamos la Unidad
+					AlmacenEmpresas.push([{
+						type: "remove",
+						key: CodigoEmpresaGlobal
+					}]);
+					//Se carga nuevamente la Unidad					
+					$rootScope.cargarEmpresas(EmpresaActualizada);
+				} else {
+					//Si solo cambio datos de la unidad, entonces solo hacemos update
+					AlmacenEmpresas.push([{
+						type: "update",
+						key: CodigoEmpresaGlobal,
+						data: EmpresaActualizada
+					}]);
+				}
+				CodigoEmpresaGlobal = data.IntIdEmpresa;
+				limpiarEmpresa();
+				FocoRegistro(data.IntIdEmpresa);
+				$("#gridEmpresas").dxDataGrid("instance").refresh();
+				$("#gridEmpresas").dxDataGrid("instance").focus();
+				//Cierro la vista modal				
+				cerrarModal('modal_Empresas');
+			}, function (response) {
+				$('#txtEmpresa_Id').focus();
+			});
+		}
+	}
+
+	$rootScope.nuevaEmpresa = function () {
+		limpiarEmpresa();
+		Proceso = "Nuevo";
+		$('input[accesskey="IntIdEmpresa"]').attr('id', 'txtEmpresa_Id');
+		setTimeout(function () {
+			$('#txtEmpresa_Id').focus();
+		}, 500);
+	}
+
+	$rootScope.editarEmpresa = function (data) {
+		CodigoEmpresaGlobal = data.IntIdEmpresa;
+		Datos_Apl1 = data.IntApl1;
+		Datos_Apl2 = data.IntApl2;
+		Datos_Apl3 = data.IntApl3;
+		Datos_Apl4 = data.IntApl4;
+
+		Proceso = "Editar";
+		//Deshabilitamos el control de cogido
+		$("#txtEmpresa_Id").dxTextBox({ disabled: true, value: data.IntIdEmpresa });
+		$("#txtEmpresa_Descripcion").dxTextBox({ value: data.StrEmpresa });
+		Set_TipoId(data.StrTipoId);
+		$("#txtEmpresa_Identificacion").dxTextBox({ value: data.StrNit });
+		$("#txtEmpresa_Dv").dxTextBox({ value: data.StrDV });
+		$("#txtEmpresa_Direccion").dxTextBox({ value: data.StrDireccion });
+		$("#txtEmpresa_Telefono").dxTextBox({ value: data.StrTelefono });
+		Set_TipoPersona(data.IntTipoPersona);
+		$("#txtEmpresa_Fax").dxTextBox({ value: data.StrFax });
+		$("#txtEmpresa_Web").dxTextBox({ value: data.StrWeb });
+		Set_Ciudades(data.StrCiudad);
+		$("#txtEmpresa_Email").dxTextBox({ value: data.StrMail });
+		$("#txtEmpresa_Ean").dxTextBox({ value: data.StrEan });
+		Set_ActividadEconomica(data.StrActividad);
+		$("#txtEmpresa_Serial").dxTextBox({ value: data.StrSerialFacturaE });
+		$("#txtEmpresa_Serial_Cloud").dxTextBox({ value: data.StrSerialCloudServices });
+		Set_RegimenVentas(data.IntRegimen);
+		$("#txtEmpresa_Resp05").dxCheckBox({ value: data.IntResp05 });
+		$("#txtEmpresa_Resp07").dxCheckBox({ value: data.IntResp07 });
+		$("#txtEmpresa_Resp09").dxCheckBox({ value: data.IntResp09 });
+		$("#txtEmpresa_Resp13").dxCheckBox({ value: data.IntGranContribuyente });
+		$("#txtEmpresa_Resp15").dxCheckBox({ value: data.IntAutoRetenedor });
+		$("#txtEmpresa_Resp35").dxCheckBox({ value: data.IntResp35 });
+		
+
+		setTimeout(function () {
+			//Enviamos el foco a la descripción del registro
+			$('input[name="controltxtEmpresa_Descripcion"]').focus();
+		}, 100);
+	}
+
+	limpiarEmpresa = function () {
+				
+		$("#txtEmpresa_Id").dxTextBox({ disabled: false, value: "" });
+		$("#txtEmpresa_Descripcion").dxTextBox({ value: "" });
+		Set_TipoId("");
+		$("#txtEmpresa_Identificacion").dxTextBox({ value: "" });
+		$("#txtEmpresa_Dv").dxTextBox({ value: "" });
+		$("#txtEmpresa_Direccion").dxTextBox({ value: "" });
+		$("#txtEmpresa_Telefono").dxTextBox({ value: "" });
+		Set_TipoPersona("");
+		$("#txtEmpresa_Fax").dxTextBox({ value: "" });
+		$("#txtEmpresa_Web").dxTextBox({ value: "" });
+		Set_Ciudades("");
+		$("#txtEmpresa_Email").dxTextBox({ value: "" });
+		$("#txtEmpresa_Ean").dxTextBox({ value: "" });
+		Set_ActividadEconomica("");
+		$("#txtEmpresa_Serial").dxTextBox({ value: "" });
+		$("#txtEmpresa_Serial_Cloud").dxTextBox({ value: "" });
+		Set_RegimenVentas("");
+		$("#txtEmpresa_Resp05").dxCheckBox({ value: "" });
+		$("#txtEmpresa_Resp07").dxCheckBox({ value: "" });
+		$("#txtEmpresa_Resp09").dxCheckBox({ value: "" });
+		$("#txtEmpresa_Resp13").dxCheckBox({ value: "" });
+		$("#txtEmpresa_Resp15").dxCheckBox({ value: "" });
+		$("#txtEmpresa_Resp35").dxCheckBox({ value: "" });
+
+
+		setTimeout(function () {
+			//Enviamos el foco a la descripción del registro
+			$('input[name="controlTxtEmpresa_Codigo"]').focus();
+		}, 100);
+
+		Proceso = "Nuevo";
+		$('.validation-summary-errors').remove();
+	}
+
+	function FocoRegistro(registro) {
+		setTimeout(function () {
+			$("#gridEmpresas").dxDataGrid({ focusedRowKey: registro });
+		}, 500);
+	}
+
+
+	document.addEventListener('keyup', function (evt) {
+		//Validamos tecla F2 para actualizar
+		if (evt.key == 'F2' && Editar == "visibility") {
+			//Validamos si la clave primaria del maestro esta llena
+			if (CodigoEmpresaGlobal != undefined && CodigoEmpresaGlobal != "") {
+				AlmacenEmpresas.byKey(CodigoEmpresaGlobal)
+					.done(function (data) {
+						abrirModal('modal_Empresas');
+						$rootScope.editarEmpresa(data);
+					})
+					.fail(function (error) {
+						console.log(error);
+					});
+			}
+		}
+	});
+
 
 });

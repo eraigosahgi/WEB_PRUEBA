@@ -68,7 +68,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				{
 					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoIdentificacion>((int)value)))).Split(',');
 					item = new ObjDatosFijos();
-					item.Codigo = datos_enum[0].ToString();
+					item.Codigo = value.ToString();//datos_enum[0].ToString();
 					item.Descripcion = datos_enum[1].ToString();
 					resultado.Add(item);
 				}

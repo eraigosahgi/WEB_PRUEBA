@@ -178,6 +178,7 @@
     <Content Include="AppScripts\Services\Configuracion\SrvEmpresas.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvTarifasIva.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvUnidades.js" />
+    <Content Include="AppScripts\Services\General\Localizacion\SrvCiudades.js" />
     <Content Include="AppScripts\Services\General\SrvComboTabla.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
     <Content Include="AppScripts\Services\General\Transacciones\SrvTransacciones.js" />
@@ -3050,6 +3051,8 @@
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosGestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosGestion.html" />
+    <Content Include="Views\Pages\General\Configuracion\EmpresasConsulta.html" />
+    <Content Include="Views\Pages\General\Configuracion\EmpresasGestion.html" />
     <Content Include="Views\Pages\Demo\Demo.html" />
     <Content Include="Views\Pages\General\F4_Productos.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\TarifasIvaConsulta.html" />

@@ -167,6 +167,7 @@
     <Compile Include="ApiControllers\General\Localizacion\CiudadesApiController.cs" />
     <Compile Include="ApiControllers\General\MenuController.cs" />
     <Compile Include="ApiControllers\General\Terceros\ActividadesEconomicasApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\RegimenVentasApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\TerceroApiController.cs" />
     <Compile Include="ApiControllers\General\Transacciones\TransaccionesApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\UsuariosApiController.cs" />
