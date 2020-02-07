@@ -1,5 +1,4 @@
 ﻿using HGICtrlUtilidades;
-using HGICtrlUtilidades.Enumerables.DatosFijos;
 using HGICtrlUtilidades.Recursos;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
