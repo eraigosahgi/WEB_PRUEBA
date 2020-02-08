@@ -80,6 +80,7 @@ namespace HGICtrlAdministrativo.Productos
 				objeto.StrUndCompra = "0";
 				objeto.StrProveedor = "0";
 				objeto.StrMoneda = "0";
+				objeto.IntVigente = 1;
 
 				objeto_retorno = this.Add(objeto);
 			}
@@ -168,5 +169,23 @@ namespace HGICtrlAdministrativo.Productos
 
 			return objeto_retorno;
 		}
+
+		/// <summary>
+		/// Obtiene datos por identificacion_tercero
+		/// </summary>
+		/// <param name="identificacion_tercero">código</param>
+		/// <returns>objeto</returns>
+		//public List<TblProductos> ConsultarProductosTercero(string identificacion_tercero)
+		//{
+		//	if (string.IsNullOrEmpty(identificacion_tercero))
+		//		throw new ApplicationException("No se encontró el código.");
+
+		//	//var datos = (from item in context.TblProductos
+		//	//	join tercero_lineas in context.TblLineas on identificacion_tercero equals tercero.IntIdentificacion
+		//	//	where item.StrLinea.Equals(tercero_lineas)
+		//	//	select item).ToList();
+
+		//	return datos;
+		//}
 	}
 }

@@ -412,6 +412,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 101491.
+        /// </summary>
+        internal static string TarifasdeImpuesto1 {
+            get {
+                return ResourceManager.GetString("TarifasdeImpuesto1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 10141.
         /// </summary>
         internal static string TarifasdeIva {

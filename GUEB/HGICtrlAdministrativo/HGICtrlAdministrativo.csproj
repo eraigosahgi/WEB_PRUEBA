@@ -61,6 +61,9 @@
     <Compile Include="Movimientos\Ctrl_Documentos.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosDetalle.cs" />
     <Compile Include="Productos\Ctrl_Productos.cs" />
+    <Compile Include="Productos\Ctrl_ProductosCategoria.cs" />
+    <Compile Include="Productos\Ctrl_ProductosLote.cs" />
+    <Compile Include="Productos\Ctrl_ProductosPresentacion.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

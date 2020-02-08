@@ -129,9 +129,11 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 									StrUnidad: options.data.StrUnidad,
 									IntIva: options.data.IntIva,
 									IntRetencion: options.data.IntRetencion,
+									IntImpuesto1: options.data.IntImpuesto1,
 									Strauxiliar: options.data.Strauxiliar,
 									IntPrecio1: options.data.IntPrecio1,
-									//IntImpuesto1: options.data.IntImpuesto1,
+									IntImpConsumo: options.data.IntImpConsumo,
+									IntAIU: options.data.IntAIU
 								};
 								$rootScope.editarProducto(data);
 							}
@@ -173,6 +175,9 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			caption: "Tarifa Rte Fte",
 			dataField: "IntRetencion",
 		}, {
+			caption: "Tarifa Impuesto1",
+			dataField: "IntImpuesto1",
+		}, {
 			caption: "EAN",
 			dataField: "Strauxiliar",
 			dataType: "string"
@@ -201,6 +206,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 	//Consultar Productos
 	$rootScope.consultarProductos = function (data) {
 		Productos = data;
+		console.log(data);
 		$rootScope.cargarProductos(Productos);
 		$("#gridProductos").dxDataGrid({
 			dataSource: {
@@ -327,9 +333,22 @@ app.controller('GestionProductosController', function GestionProductosController
 	).then(function (Datos) {
 		$scope.txtTarifasRteFte = Datos;
 	});
+	//Tarifas Impuesto1
+	SrvComboTabla.ObtenerFiltro({
+			Nombre: 'TarifaImpto1',
+			urlapi: '/api/TarifasImpto1/Consultar?valida_permiso=false',
+			ValidarVacio: true,
+			index: 5,
+			LargoCodigo: 3,
+			LargoTexto: 9,
+			Grupo_Validacion: "ValidarGestionProductos"
+		}
+	).then(function (Datos) {
+		$scope.txtTarifasImpuesto1 = Datos;
+	});
 
 	$("#txtEAN").dxTextBox({
-		tabIndex: 5,
+		tabIndex: 6,
 		onValueChanged: function (data) {
 			Datos_StrEAN = data.value;
 		}
@@ -337,7 +356,8 @@ app.controller('GestionProductosController', function GestionProductosController
 
 
 	$("#txtPrecioVenta").dxNumberBox({
-		tabIndex: 6,
+		value: 0,
+		tabIndex: 7,
 		format: "##,###,##0.00",
 		onValueChanged: function (data) {
 			Datos_IntPrecioVenta = data.value;
@@ -356,10 +376,31 @@ app.controller('GestionProductosController', function GestionProductosController
 			message: 'No debe Incluir puntos(.) ni caracteres especiales'
 		}]
 	});
+
+	$("#txtImpConsumo").dxNumberBox({
+		value: 0,
+		tabIndex: 8,
+		format: "##,###,##0.00",
+		onValueChanged: function (data) {
+			Datos_IntImpConsumo = data.value;
+		}
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'AIU',
+		urlapi: 'api/DatosFijos/AIU/',
+		ValidarVacio: true,
+		index: 9,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.txtAIU = Datos;
+		txt_hgi_AIU = "0";
+	});
 	
 	//Botoón guardar
 	$("#BtnGuardarProducto").dxButton({
-		tabIndex: 7,
+		tabIndex: 8,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -382,8 +423,12 @@ app.controller('GestionProductosController', function GestionProductosController
 				StrUnidad: txt_hgi_Unidad,
 				IntIva: txt_hgi_TarifaIva,
 				IntRetencion: txt_hgi_TarifasRteFte,
+				IntImpuesto1: txt_hgi_TarifaImpto1,
 				Strauxiliar: Datos_StrEAN,
 				IntPrecio1: Datos_IntPrecioVenta,
+				IntImpConsumo: Datos_IntImpConsumo,
+				IntAIU: txt_hgi_AIU
+
 			});
 
 			SrvProductos.Guardar(ObjProducto).then(function (data) {
@@ -394,8 +439,11 @@ app.controller('GestionProductosController', function GestionProductosController
 									StrUnidad: data.StrUnidad,
 									IntIva: data.IntIva,
 									IntRetencion: data.IntRetencion,
+									IntImpuesto1: data.IntImpuesto1,
 									Strauxiliar: data.Strauxiliar,
 									IntPrecio1: data.IntPrecio1,
+									IntImpConsumo: data.IntImpConsumo,
+									IntAIU: data.IntAIU,
 									Permiso: {
 										Agregar: Agregar,
 										Editar: Editar,
@@ -423,8 +471,11 @@ app.controller('GestionProductosController', function GestionProductosController
 				StrUnidad: txt_hgi_Unidad,
 				IntIva: txt_hgi_TarifaIva,
 				IntRetencion: txt_hgi_TarifasRteFte,
+				IntImpuesto1: txt_hgi_TarifaImpto1,
 				Strauxiliar: Datos_StrEAN,
 				IntPrecio1: Datos_IntPrecioVenta,
+				IntImpConsumo: Datos_IntImpConsumo,
+				IntAIU: txt_hgi_AIU
 			});
 
 			SrvProductos.Editar(ObjProducto, CodigoProductoGlobal).then(function (data) {
@@ -435,8 +486,11 @@ app.controller('GestionProductosController', function GestionProductosController
 					StrUnidad: data.StrUnidad,
 					IntIva: data.IntIva,
 					IntRetencion: data.IntRetencion,
+					IntImpuesto1: data.IntImpuesto1,
 					Strauxiliar: data.Strauxiliar,
 					IntPrecio1: data.IntPrecio1,
+					IntImpConsumo: data.IntImpConsumo,
+					IntAIU: data.IntAIU,
 					Permiso: {
 						Agregar: Agregar,
 						Editar: Editar,
@@ -491,6 +545,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		Set_Unidad(data.StrUnidad.toUpperCase());
 		Set_TarifaIva(data.IntIva);
 		Set_TarifasRteFte(data.IntRetencion);
+		Set_TarifaImpto1(data.IntImpuesto1)
 		$("#txtEAN").dxTextBox({ value: data.Strauxiliar });
 		$("#txtPrecioVenta").dxNumberBox({ value: data.IntPrecio1 });
 		Proceso = "Editar";
@@ -500,6 +555,8 @@ app.controller('GestionProductosController', function GestionProductosController
 			//Enviamos el foco a la descripción del registro
 			$('input[name="controlDescripcion"]').focus();
 		}, 100);
+		$("#txtImpConsumo").dxNumberBox({ value: data.IntImpConsumo });
+		Set_AIU(data.IntAIU);
 	}
 
 	//Limpia la pantalla para crear nuevo registro
@@ -510,8 +567,11 @@ app.controller('GestionProductosController', function GestionProductosController
 		Set_Unidad("");
 		Set_TarifaIva("");
 		Set_TarifasRteFte("");
+		Set_TarifaImpto1("");
 		$("#txtEAN").dxTextBox({ value: "" });
 		$("#txtPrecioVenta").dxNumberBox({ value: "" });
+		$("#txtImpConsumo").dxNumberBox({ value: "" });
+		Set_AIU("");
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
 	}

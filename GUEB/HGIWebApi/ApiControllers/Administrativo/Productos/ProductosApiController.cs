@@ -23,7 +23,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/Productos/Insertar")]
-		public HttpResponseMessage Insertar(TblProductos TblProductos)
+		public HttpResponseMessage Insertar(TblProductos TblProducto)
 		{
 
 			try
@@ -33,7 +33,58 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
 
 				//Guardamos registro
-				TblProductos producto = _producto.Insertar(TblProductos);
+				TblProductos producto = _producto.Insertar(TblProducto);
+
+
+
+				#region Creacion Informacion Adicional
+				try
+				{
+					TblPresentacion presentacion = new TblPresentacion();
+					presentacion.StrProducto = TblProducto.StrIdProducto;
+					presentacion.StrUnidad = TblProducto.StrUnidad;
+					presentacion.IntCantidad = 1;
+					HGICtrlAdministrativo.Productos.Ctrl_ProductosPresentacion _presentacion = new HGICtrlAdministrativo.Productos.Ctrl_ProductosPresentacion(auth);
+					presentacion = _presentacion.Insertar(presentacion);
+
+					TblProducto.TblPresentacion = new List<TblPresentacion>();
+					TblProducto.TblPresentacion.Add(presentacion);
+
+					TblLotes lote = new TblLotes();
+					lote.StrProducto = TblProducto.StrIdProducto;
+					lote.StrLote = "0";
+					lote.StrTalla = "0";
+					lote.StrColor = "0";
+					lote.StrUbicacion = "0";
+					lote.StrUltUbicacion = "0";
+					lote.StrUsuarioUbico = "0";
+					HGICtrlAdministrativo.Productos.Ctrl_ProductosLote _lote = new HGICtrlAdministrativo.Productos.Ctrl_ProductosLote(auth);
+					lote = _lote.Insertar(lote);
+
+					TblProductosXCategoria categoria = new TblProductosXCategoria();
+					categoria.StrProducto = TblProducto.StrIdProducto;
+					categoria.StrCategoria = "0";
+					categoria.IntValor = false;
+					HGICtrlAdministrativo.Productos.Ctrl_ProductosCategoria _categoria = new HGICtrlAdministrativo.Productos.Ctrl_ProductosCategoria(auth);
+					categoria = _categoria.Insertar(categoria);
+
+
+					TblProducto.TblProductosXCategoria = new List<TblProductosXCategoria>();
+					TblProducto.TblProductosXCategoria.Add(categoria);
+				}
+				catch (ExcepcionHgi e)
+				{
+					//Aqui debemos colocar el objeto con el que se va a responder
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+				}
+				catch (Exception e)
+				{
+					//Aqui debemos colocar el objeto con el que se va a responder
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+				} 
+				#endregion
+
+
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -43,8 +94,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					producto.StrUnidad,
 					producto.IntIva,
 					producto.IntRetencion,
+					producto.IntImpuesto1,
 					producto.Strauxiliar,
 					producto.IntPrecio1,
+					producto.IntImpConsumo,
+					producto.IntAIU,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -94,6 +148,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					producto.Strauxiliar,
 					producto.IntPrecio1,
 					producto.IntImpuesto1,
+					producto.IntImpConsumo,
+					producto.IntAIU,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -142,8 +198,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					producto.StrUnidad,
 					producto.IntIva,
 					producto.IntRetencion,
+					producto.IntImpuesto1,
 					producto.Strauxiliar,
 					producto.IntPrecio1,
+					producto.IntImpConsumo,
+					producto.IntAIU,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -197,6 +256,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 						d.Strauxiliar,
 						d.IntPrecio1,
 						d.IntImpuesto1,
+						d.IntImpConsumo,
+						d.IntAIU,
 						Permiso = new
 						{
 							auth.App_Opcion_Usuario.Ingresar,
@@ -255,8 +316,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					producto.StrUnidad,
 					producto.IntIva,
 					producto.IntRetencion,
+					producto.IntImpuesto1,
 					producto.Strauxiliar,
 					producto.IntPrecio1,
+					producto.IntImpConsumo,
+					producto.IntAIU,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -302,8 +366,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					producto.StrUnidad,
 					producto.IntIva,
 					producto.IntRetencion,
+					producto.IntImpuesto1,
 					producto.Strauxiliar,
 					producto.IntPrecio1,
+					producto.IntImpConsumo,
+					producto.IntAIU,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,

@@ -258,4 +258,7 @@
   <data name="Usuarios1" xml:space="preserve">
     <value>10511</value>
   </data>
+  <data name="TarifasdeImpuesto1" xml:space="preserve">
+    <value>101491</value>
+  </data>
 </root>
