@@ -400,7 +400,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	
 	//Botoón guardar
 	$("#BtnGuardarProducto").dxButton({
-		tabIndex: 8,
+		tabIndex: 10,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
