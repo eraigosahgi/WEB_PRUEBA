@@ -226,8 +226,8 @@ namespace HGIWebApi.ApiControllers
 					det_capturar_pordesc = (transaccion.IntCapPorDescuento == 1) ? true : false,
 					det_mostrar_vrimpuesto1 = (transaccion.IntManImpuesto1 == 1) ? true : false,
 					det_mostrar_producto_gratis = (transaccion.IntGratis == 1) ? true : false,
-					det_capturar_valor_unitario = true
-
+					det_capturar_valor_unitario = true,
+					det_cantidad_minima = transaccion.IntCantidadMinima
 				};
 
 				//Respuesta exitosa

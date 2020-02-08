@@ -90,8 +90,8 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrFormaDePagoDian = "1";				
 				objeto.StrParametroDoc = "0";
 				objeto.StrTipoEvento = "0";
-				objeto.IntAno = 2020;
-				objeto.IntPeriodo = 1;
+				objeto.IntAno = this.autenticacion.App_Parametros.UsuarioAnyo;
+				objeto.IntPeriodo = this.autenticacion.App_Parametros.UsuarioPeriodo;
 				objeto.IntPeriodoCartera = 1;
 				objeto.IdSeguridad = Guid.NewGuid();
 
@@ -148,7 +148,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto_bd.StrPlazo = objeto.StrPlazo;
 				objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
 				objeto_bd.IntConceptoNotasDian = objeto.IntConceptoNotasDian;
-				objeto_bd.StrConceptoDocAdicional = objeto.StrConceptoDocAdicional;
+				objeto_bd.StrConceptoDocAdicional = (objeto.StrConceptoDocAdicional=="")?"0": objeto.StrConceptoDocAdicional;
 				objeto_bd.DatFecha1 = objeto.DatFecha1;
 				objeto_bd.DatFecha2 = objeto.DatFecha2;
 				objeto_bd.DatFecha3 = objeto.DatFecha3;
@@ -180,20 +180,36 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 		}*/
 
-		public void TotalesDocumento(ref TblDocumentos documento, TblDetalleDocumentos detalle)
+		public void TotalesDocumento(ref TblDocumentos documento, TblDetalleDocumentos detalle, bool eliminar_detalle = false)
 		{
 
-			documento.IntValor += detalle.IntValorTotal;
-			documento.IntDDescuento += detalle.IntValorDescuento;
-			documento.IntSubtotal += detalle.IntVlrBaseImpto;
-			documento.IntIva += detalle.IntValorIva;
-			documento.IntVrImpuesto1 += detalle.IntVrImpuesto1;
-			documento.IntTotal += detalle.IntVlrBaseImpto + detalle.IntValorIva + detalle.IntVrImpuesto1;
-			if (documento.IntSubtotal > detalle.TblProductos.TblRetencionFte.IntBase)
-				documento.IntRetFte += detalle.IntReteFte;
-			else
-				documento.IntRetFte = 0;
-			documento.IntNeto += (detalle.IntVlrBaseImpto + detalle.IntValorIva + detalle.IntVrImpuesto1) - detalle.IntReteFte;
+			if (!eliminar_detalle)
+			{
+				documento.IntValor += detalle.IntValorTotal;
+				documento.IntDDescuento += detalle.IntValorDescuento;
+				documento.IntSubtotal += detalle.IntVlrBaseImpto;
+				documento.IntIva += detalle.IntValorIva;
+				documento.IntVrImpuesto1 += detalle.IntVrImpuesto1;
+				documento.IntTotal += detalle.IntVlrBaseImpto + detalle.IntValorIva + detalle.IntVrImpuesto1;
+				if (documento.IntSubtotal > detalle.TblProductos.TblRetencionFte.IntBase)
+					documento.IntRetFte += detalle.IntReteFte;
+				else
+					documento.IntRetFte = 0;
+				documento.IntNeto += (detalle.IntVlrBaseImpto + detalle.IntValorIva + detalle.IntVrImpuesto1) - detalle.IntReteFte;
+			}else
+			{
+				documento.IntValor -= detalle.IntValorTotal;
+				documento.IntDDescuento -= detalle.IntValorDescuento;
+				documento.IntSubtotal -= detalle.IntVlrBaseImpto;
+				documento.IntIva -= detalle.IntValorIva;
+				documento.IntVrImpuesto1 -= detalle.IntVrImpuesto1;
+				documento.IntTotal -= detalle.IntVlrBaseImpto + detalle.IntValorIva + detalle.IntVrImpuesto1;
+				if (documento.IntSubtotal > detalle.TblProductos.TblRetencionFte.IntBase)
+					documento.IntRetFte -= detalle.IntReteFte;
+				else
+					documento.IntRetFte = 0;
+				documento.IntNeto -= (detalle.IntVlrBaseImpto + detalle.IntValorIva + detalle.IntVrImpuesto1) - detalle.IntReteFte;
+			}
 
 			this.Edit(documento);
 

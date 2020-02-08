@@ -65,7 +65,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.IntRetIca,
 					documento.IntNeto,
 					documento.IdSeguridad,
-					documento.StrObservaciones,
+					documento.IntConceptoNotasDian,
+					documento.StrConceptoDocAdicional,
+					documento.StrObservaciones,					
+					documento.DatFecha1,
+					documento.DatFecha2,
+					documento.DatFecha3,
+					documento.DatFecha4,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,
@@ -77,7 +83,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						det.IntValorUnitario,
 						det.IntValorIva,
 						det.IntValorTotal,
-						IntPorDescuento = (det.IntPorDescuento * 100),
+						IntPorDescuento = det.IntPorDescuento,
 						det.IntValorDescuento,
 						det.IntVrImpuesto1,
 						det.IntVlrBaseImpto,
@@ -154,18 +160,25 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.IntRetIca,
 					documento.IntNeto,
 					documento.IdSeguridad,
+					documento.IntConceptoNotasDian,
+					documento.StrConceptoDocAdicional,
 					documento.StrObservaciones,
+					documento.DatFecha1,
+					documento.DatFecha2,
+					documento.DatFecha3,
+					documento.DatFecha4,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,
 						det.IntDocumento,
 						det.StrProducto,
 						det.TblProductos.StrDescripcion,
+						det.IntGratis,
 						det.IntCantidad,
 						det.IntValorUnitario,
 						det.IntValorIva,
 						det.IntValorTotal,
-						IntPorDescuento = (det.IntPorDescuento * 100),
+						IntPorDescuento = det.IntPorDescuento,
 						det.IntValorDescuento,
 						det.IntVrImpuesto1,
 						det.IntVlrBaseImpto,
@@ -211,13 +224,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Guardamos registro				
 				TblDetalleDocumentos detalle = _detalle.ConsultarPorCodigo(IdSeguridad);
 
-				_detalle.Eliminar(detalle);
-
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
 
 				//Proceso que hace ERP
-				_documento.TotalesDocumento(ref documento, detalle);
+				_documento.TotalesDocumento(ref documento, detalle,true);
+
+				_detalle.Eliminar(detalle);
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -243,6 +256,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.IntRetIca,
 					documento.IntNeto,
 					documento.IdSeguridad,
+					documento.IntConceptoNotasDian,
+					documento.StrConceptoDocAdicional,
 					documento.StrObservaciones,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
@@ -250,11 +265,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						det.IntDocumento,
 						det.StrProducto,
 						det.TblProductos.StrDescripcion,
+						det.IntGratis,
 						det.IntCantidad,
 						det.IntValorUnitario,
 						det.IntValorIva,
 						det.IntValorTotal,
-						IntPorDescuento = (det.IntPorDescuento * 100),
+						IntPorDescuento = det.IntPorDescuento,
 						det.IntValorDescuento,
 						det.IntVrImpuesto1,
 						det.IntVlrBaseImpto,

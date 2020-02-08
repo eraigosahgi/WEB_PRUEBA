@@ -10,7 +10,7 @@
 
 
 <div class="card" ng-app="app" ng-controller="DocumentosGestionController" id="DocumentosGestionController">
-	<!--Modal consulta de productos-->
+
 	<form id="frmDocumento">
 		<div>
 			<div data-ng-include="'/Views/Pages/General/F4_Productos.html'"></div>
@@ -75,7 +75,7 @@
 										<div class="dx-field">
 											<!--<div class="dx-field-label">Tran Ref.</div>
 											<div class="dx-field-value">-->
-												<div data-hgi-combo="Documento_transaccion_ref"></div>
+											<div data-hgi-combo="Documento_transaccion_ref"></div>
 											<!--</div>-->
 										</div>
 									</div>
@@ -213,7 +213,7 @@
 
 									<div class="col-md-5">
 
-									
+
 										<div class="dx-field">
 											<div class="dx-field-label">Notas DIAN</div>
 											<div class="dx-field-value">
@@ -315,7 +315,7 @@
 										</div>
 									</div>
 								</div>
-								<div id="summary_documento"></div>
+
 							</div>
 
 							<div class="col-md-4" style="margin-bottom: -35px;">
@@ -323,7 +323,7 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Rte Fte</div>
 										<div class="dx-field-value">
-											<label class="form-control" id="txtDocumento_RteFte" style="text-align:right; margin-bottom: 0px;">0.00</label>
+											<div id="txtDocumento_RteFte"></div>
 										</div>
 									</div>
 								</div>
@@ -331,7 +331,7 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Ret Iva</div>
 										<div class="dx-field-value">
-											<label class="form-control" id="txtDocumento_RetIva" style="text-align:right; margin-bottom: 0px;">0.00</label>
+											<div id="txtDocumento_RetIva"></div>
 										</div>
 									</div>
 								</div>
@@ -339,7 +339,7 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Aut. Rete F.</div>
 										<div class="dx-field-value">
-											<label class="form-control" id="txtDocumento_AutReteF" style="text-align:right; margin-bottom: 0px;">0.00</label>
+											<div id="txtDocumento_AutReteF"></div>
 										</div>
 									</div>
 								</div>
@@ -347,7 +347,7 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Ret Ica</div>
 										<div class="dx-field-value">
-											<label class="form-control" id="txtDocumento_RetIca" style="text-align:right; margin-bottom: 0px;">0.00</label>
+											<div id="txtDocumento_RetIca"></div>
 										</div>
 									</div>
 								</div>
@@ -363,7 +363,7 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Neto</div>
 										<div class="dx-field-value">
-											<label class="form-control" id="txtDocumento_Neto" style="text-align:right; margin-bottom: 0px;">0.00</label>
+											<div id="txtDocumento_Neto"></div>
 										</div>
 									</div>
 								</div>
@@ -374,7 +374,7 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Valor</div>
 										<div class="dx-field-value">
-											<label class="form-control" id="txtDocumento_Valor" style="text-align:right; margin-bottom: 0px;">0.00</label>
+											<div id="txtDocumento_Valor"></div>
 										</div>
 									</div>
 								</div>
@@ -382,7 +382,7 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Descuento</div>
 										<div class="dx-field-value">
-											<label class="form-control" id="txt_documento_totales_Descuento" style="text-align:right; margin-bottom: 0px;">0.00</label>
+											<div id="txt_documento_totales_Descuento"></div>
 										</div>
 									</div>
 								</div>
@@ -390,7 +390,7 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Sub Total</div>
 										<div class="dx-field-value">
-											<label class="form-control" id="txtDocumento_SubTotal" style="text-align:right; margin-bottom: 0px;">0.00</label>
+											<div id="txtDocumento_SubTotal"></div>
 										</div>
 									</div>
 								</div>
@@ -398,7 +398,7 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Iva</div>
 										<div class="dx-field-value">
-											<label class="form-control" id="txtDocumento_Iva" style="text-align:right; margin-bottom: 0px;">0.00</label>
+											<div id="txtDocumento_Iva"></div>
 										</div>
 									</div>
 								</div>
@@ -406,7 +406,7 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Imp Con</div>
 										<div class="dx-field-value">
-											<label class="form-control" id="txtDocumento_ImpCon" style="text-align:right; margin-bottom: 0px;">0.00</label>
+											<div id="txtDocumento_ImpCon"></div>
 										</div>
 									</div>
 								</div>
@@ -414,7 +414,7 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Total</div>
 										<div class="dx-field-value">
-											<label class="form-control" id="txtDocumento_Total" style="text-align:right; margin-bottom: 0px;">0.00</label>
+											<div id="txtDocumento_Total"></div>
 										</div>
 									</div>
 								</div>
@@ -427,14 +427,40 @@
 				<div class="col-md-1" style="padding-left:0px; padding-right:0px">
 					<div class="col-md-12" style="padding-right:0px">
 						<!--<button tabindex="4" type="button" class="btn bg-success-400 btn-float Next" id="BtnGuardarDocumento" ><i class="dx-icon-save"></i> <span>Guardar</span></button>-->
-						<div id="BtnGuardarDocumento"><button tabindex="4" type="button" class="btn bg-success-400 btn-float Next" id="BtnGuardarDocumento"><i class="dx-icon-save"></i> <span>Guardar</span></button></div>
+						<div id="BtnGuardarDocumento"><button tabindex="4" type="button" class="btn bg-success-400 btn-float Next" id="BtnGuardarDocumento"><i class="dx-icon-save"></i> <span>Guardar</span></button></div>						
 					</div>
 					<div class="col-md-12" style="padding-right:0px; margin-top:2px;">
 						<button type="button" class="btn btn-danger btn-float"><i class="dx-icon-trash"></i> <span>Eliminar</span></button>
 					</div>
+					
 				</div>
 			</div>
 		</div>
 	</form>
+
+	<div id="modal_Documento_validacion" class="modal fade" style="display: none;">
+
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div id="EncabezadoModal" class="modal-header">
+					<h5 style="margin-bottom: 10px;">Observaciones del Documento</h5>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_validacion');">×</button>
+
+				</div>
+
+				<div>
+					<hr />
+					<div class="card-body">
+						<p>Encabezado</p>
+						<div id="summary_documento"></div>
+						<hr />
+						<p>Detalle</p>
+						<div id="summary_documento_detalle"></div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
 </div>
 

@@ -1,4 +1,13 @@
-﻿//Elimina la información contenida en la sessión stogare
+﻿//Parametros Generales
+//Formatos
+var parametro_g_valor=2;
+var parametro_g_valor_d=2;
+var parametro_g_precio=2;
+var parametro_g_cantidad=2;
+var parametro_g_porcentaje=2;
+
+
+//Elimina la información contenida en la sessión stogare
 function LimpiarSessionStorage() {
 	sessionStorage.clear();
 }
@@ -79,6 +88,29 @@ document.addEventListener('keypress', function (evt) {
 
 
 //Formatos de Montos HGI
+//var FormatoHgi = {
+//	sepMil: ",", // separador para los miles
+//	sepDec: '.', // separador para los decimales
+//	//simbol: "$" || '', //Simbolo de modena
+//	simbol: "",
+//	formatear: function (num) {
+//		num += '';
+//		var splitStr = num.split('.');
+//		var splitLeft = splitStr[0];
+//		var splitRight = splitStr.length > 1 ? this.sepDec + splitStr[1] : '';
+//		var regx = /(\d+)(\d{3})/;
+//		while (regx.test(splitLeft)) {
+//			splitLeft = splitLeft.replace(regx, '$1' + this.sepMil + '$2');
+//		}
+//		return this.simbol + splitLeft + splitRight;
+//	},
+//	monto: function (num) {
+
+//		return this.formatear(parseFloat(Math.round(num * 100) / 100).toFixed(2));
+//	}
+//}
+
+
 var FormatoHgi = {
 	sepMil: ",", // separador para los miles
 	sepDec: '.', // separador para los decimales
@@ -95,11 +127,14 @@ var FormatoHgi = {
 		}
 		return this.simbol + splitLeft + splitRight;
 	},
-	monto: function (num) {
+	monto: function (num,decimales) {
 
-		return this.formatear(parseFloat(Math.round(num * 100) / 100).toFixed(2));
+		return this.formatear(parseFloat(Math.round(num * 100) / 100).toFixed(decimales));
 	}
 }
+
+
+
 
 //Texto seleccionado al tener Foco
 $("input[type=text]").focus(function () {
@@ -161,5 +196,5 @@ function dateDiff(fecha_1,fecha_2) {
 //Function para permitir solo numeros
 function soloNumeros(e) {
 	var key = window.Event ? e.which : e.keyCode
-	return ((key >= 48 && key <= 57) || (key == 8))
+	return ((key >= 48 && key <= 57) || (key == 8) || (key == 46))
 }
