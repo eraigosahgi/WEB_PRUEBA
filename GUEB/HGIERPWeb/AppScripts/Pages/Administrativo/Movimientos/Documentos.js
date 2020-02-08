@@ -620,8 +620,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						name: "txtGratis_" + consecutivoProducto,
 						inputAttr: {
 							style: "text-align:center;",
-						},
-
+							accessKey: "txtGratis_" + consecutivoProducto,
+							id: "txtGratis_" + consecutivoProducto,
+						},						
 						tabIndex: Documento_Indice,
 						onValueChanged: function (data) {
 							detalle = options.data;
@@ -629,7 +630,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							ActualizarDocumentoDetalle(detalle);
 						},
 						onKeyDown: function (data) {
-
+							if (data.event.key == "Enter") {
+								console.log(data);
+								//setTimeout(function () { $('input[name="txtGratis_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+							}
+							
 						}
 					}).appendTo(container);
 				}
@@ -2062,7 +2067,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 						Obtener_F4_Prodcuto(CodigoProductoGlobal);
 						cerrarModal('modal_F4_Productos');
 						if (configuracion_transaccion.det_mostrar_producto_gratis) {
-							setTimeout(function () { $('#txtGratis_' + documento_idControlProducto).focus(); }, 200);
+							setTimeout(function () { $('input[name="txtGratis_' + documento_idControlProducto + '"]').parent().focus() }, 200);
 						} else {
 							setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_' + documento_idControlProducto).focus(); }, 200);
 						}
@@ -2079,7 +2084,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 					Obtener_F4_Prodcuto(e.key);
 					cerrarModal('modal_F4_Productos');
 					if (configuracion_transaccion.det_mostrar_producto_gratis) {
-						setTimeout(function () { $('#txtGratis_' + documento_idControlProducto).focus(); }, 200);
+						setTimeout(function () { $('input[name="txtGratis_'+ documento_idControlProducto +'"]').parent().focus() }, 200);
 					} else {
 						setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_' + documento_idControlProducto).focus(); }, 200);
 					}
