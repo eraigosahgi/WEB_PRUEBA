@@ -47,7 +47,7 @@ app.config(function ($routeProvider) {
 //Controlador principal del route
 app.controller("indexController", function ($scope, $location, $route, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios) {
 	//Cargar Menu
-
+	DevExpress.localization.locale('en');
 	$('#lblRutaPagina').text("Inicio");
 
 	$scope.VersionAplicativo = "2020.4";
