@@ -87,6 +87,11 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 				allowedPageSizes: [10, 15, 20],
 				showInfo: true
 			},
+			columnChooser: {
+				enabled: true,
+				mode: "select",
+				title: "Selector de Columnas"
+			},
 			onContentReady: function (e) {
 				if (Agregar) {
 					$("#BtnAgregarEmpresa").dxButton({
