@@ -54,6 +54,8 @@ namespace HGIData.ControllerSql
 				this.context = new ModeloConexion(autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.BD_Motor);
 				this.context.Database.CommandTimeout = this.cmd_time_out;
 				this.context.Database.Connection.ConnectionString = string.Format("{0};{1};", this.context.Database.Connection.ConnectionString, parametros_conexion);
+				this.context.Configuration.LazyLoadingEnabled = autenticacion.BD_Entidad_Relacion;
+				
 			}
 		}
 		

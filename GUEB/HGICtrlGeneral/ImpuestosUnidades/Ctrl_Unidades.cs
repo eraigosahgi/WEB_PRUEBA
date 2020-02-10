@@ -26,7 +26,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		/// <returns>objetos</returns>
 		public List<TblUnidades> Consultar()
 		{
-			var datos = (from item in context.TblUnidades
+			var datos = (from item in context.TblUnidades						 
 						 select item).ToList();
 
 			return datos;

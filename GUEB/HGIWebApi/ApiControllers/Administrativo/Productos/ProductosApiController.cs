@@ -271,7 +271,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					//Resultado de validación sin permisos
 					resultado = productos.Select(d => new
 					{
-						Codigo = d.StrIdProducto.ToUpper(),
+						Codigo = d.StrIdProducto,
 						Descripcion = d.StrDescripcion,
 						Precio = d.IntPrecio1
 					});

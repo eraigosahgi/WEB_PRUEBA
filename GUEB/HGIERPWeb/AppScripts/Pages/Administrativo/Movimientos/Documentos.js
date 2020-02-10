@@ -1,6 +1,4 @@
 ﻿
-
-
 //variables globales del documento
 var documento_idControlProducto = "";
 var documento_detalle_activo = {};
@@ -19,13 +17,7 @@ var AlmacenDocumentos = new DevExpress.data.ArrayStore({
 	data: documento_productos
 });
 
-
-
 var guardando_detalle_en_proceso = false;
-
-//$('input[accesskey="txtDocumento_Fecha_Index"]').focus();
-//Variable para almacenar el detalle de la configuración de la transacción(Campos activos e inactivos)
-
 
 //Variables del formulario
 var UltimoDocumentoConsultado = "";
@@ -33,21 +25,21 @@ var txt_hgi_Documento_idSeguridad = "";
 var txt_hgi_Documento_fecha = new Date().toDateString();
 var txt_hgi_DocRef = "0";
 var txt_hgi_Documento = "";
-var txt_hgi_Plazo = "";
-var txt_hgi_Descuento = "0";
+var txt_hgi_Documento_Plazo = "";
+var txt_hgi_Documento_Descuento = "0";
 var txt_hgi_Documento_fecha_vence = new Date().toDateString();
 var txt_hgi_Documento_fecha1 = new Date().toDateString();
 var txt_hgi_Documento_fecha2 = new Date().toDateString();
 var txt_hgi_Documento_fecha3 = new Date().toDateString();
 var txt_hgi_Documento_fecha4 = new Date().toDateString();
 var txt_hgi_documento_observaciones = "";
-var configuracion_transaccion = { det_mostrar_valordesc: false, det_mostrar_pordesc: false, configuracion_transaccion: 0, det_cantidad_minima: 0 };
+var configuracion_transaccion_documento = { det_mostrar_valordesc: false, det_mostrar_pordesc: false, configuracion_transaccion_documento: 0, det_cantidad_minima: 0 };
 
 var detalle_en_blanco = [{
 	"StrProducto": "",
 	"StrDescripcion": "",
 	"IntGratis": "",
-	"IntCantidad": configuracion_transaccion.det_cantidad_minima,
+	"IntCantidad": configuracion_transaccion_documento.det_cantidad_minima,
 	"IntValorUnitario": 0,
 	"IntValorTotal": 0,
 	"IntValorIva": "",
@@ -87,7 +79,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		index: 0,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Nombre_Function: "TeclaEnterTransacciones();",
+		Nombre_Function: "TeclaEnterDocumentoTransacciones();",
 		Grupo_Validacion: "ValidarGestionDocumento"
 	}
 		).then(function (Datos) {
@@ -124,7 +116,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Seguridad: "IdSeguridad",
-		Nombre_Function: "TeclaEnterTerceros();",
+		Nombre_Function: "TeclaEnterDocumentoTerceros();",
 		Grupo_Validacion: "ValidarGestionDocumento"
 	}
 	).then(function (Datos) {
@@ -143,7 +135,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		LargoCodigo: 12,
 		LargoTexto: 0,
 		Ocultar_Lista: true,
-		Nombre_Function: "TeclaEnterTransaccionAux();",
+		Nombre_Function: "TeclaEnterDocumentoTransaccionAux();",
 		Grupo_Validacion: "ValidarGestionDocumento"
 	}
 		).then(function (Datos) {
@@ -231,10 +223,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		accessKey: "txtDocumento_Plazo",
 		onValueChanged: function (data) {
 
-			txt_hgi_Plazo = data.value;
-			if (txt_hgi_Plazo != '') {
+			txt_hgi_Documento_Plazo = data.value;
+			if (txt_hgi_Documento_Plazo != '') {
 				var fecha = new Date(txt_hgi_Documento_fecha);
-				var dias = txt_hgi_Plazo;
+				var dias = txt_hgi_Documento_Plazo;
 				fecha.setDate(fecha.getDate() + parseInt(dias));
 				$("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date(fecha).toDateString() });
 			}
@@ -257,7 +249,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		},
 		accessKey: "txtDocumento_Descuento",
 		onValueChanged: function (data) {
-			txt_hgi_Descuento = data.value;
+			txt_hgi_Documento_Descuento = data.value;
 		}
 		, onKeyDown: function (data) {
 			if (data.event.key == "Enter") {
@@ -288,7 +280,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		index: 8,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Nombre_Function: "TeclaEnterNotasDIAN();",
+		Nombre_Function: "TeclaEnterDocumentoNotasDIAN();",
 		Grupo_Validacion: "ValidarGestionDocumento"
 	}
 		).then(function (Datos) {
@@ -304,6 +296,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		urlapi: '/api/ConceptosDocAdicionalDIAN/Consultar',
 		ValidarVacio: true,
 		index: 9,
+		Nombre_Function: "TeclaEnterDocumento_Cpto_Doc_Adicional();",
 		LargoCodigo: 3,
 		LargoTexto: 9
 	}
@@ -314,7 +307,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: txt_hgi_Documento_fecha1,
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 9,
+		tabIndex: 10,
 		accessKey: "txtDocumento_Fecha1",
 		onValueChanged: function (data) {
 			if (data.value == "" || data.value == null) {
@@ -333,7 +326,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: txt_hgi_Documento_fecha2,
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 10,
+		tabIndex: 11,
 		accessKey: "txtDocumento_Fecha2",
 		onValueChanged: function (data) {
 			if (data.value == "" || data.value == null) {
@@ -352,7 +345,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: txt_hgi_Documento_fecha3,
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 11,
+		tabIndex: 12,
 		accessKey: "txtDocumento_Fecha3",
 		onValueChanged: function (data) {
 			if (data.value == "" || data.value == null) {
@@ -371,7 +364,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: txt_hgi_Documento_fecha4,
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 12,
+		tabIndex: 13,
 		accessKey: "txtDocumento_Fecha4",
 		onValueChanged: function (data) {
 			if (data.value == "" || data.value == null) {
@@ -387,10 +380,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	});
 	//Ubicación******************************************************************************************
-
-
-
-
 	//Detalle documento			
 	//Consultar Detalle de productos
 	ConsultarDetalleProductos("");
@@ -414,27 +403,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			showRowLines: true,
 			showColumnLines: true,
 			showBorders: true,
-
-			onCellPrepared: function (options) {
-				var fieldData = options.value,
-					fieldHtml = "";
-				try {
-
-
-				} catch (err) {
-				}
-
-			},
-			onFocusedCellChanged: function (e) {
-				//console.log("Actualización de ", e);
-				//if (documento_detalle_modificado) {
-				//	ActualizarGrid();
-				//}
-				//documento_detalle_modificado = false;
-			},
-			onFocusedRowChanged: function (e) {
-
-			},
 			onContentReady: function (e) {
 				$("input[type=text]").focus(function () {
 					this.select();
@@ -443,14 +411,21 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				$("input[type=number]").focus(function () {
 					this.select();
 				});
-				$('#gridDocumentos tr td').keydown(function (data) {
-					if (data.keyCode == 13) {
+				$('#gridDocumentos tr td').keydown(function (data) {					
+					if (data.keyCode == 13 || data.keyCode == 113) {
 						var dato = data.target;
 						var control = dato.querySelector('.dx-texteditor-input');
 						if (control != null) {
 							setTimeout(function () {
 								$('#' + control.id).focus();
 							}, 100);
+						} else {
+							control = dato.querySelector('input');
+							if (control != null) {
+								setTimeout(function () {
+									$("input[name=" + control.name + "]").parent().focus()
+								}, 100);
+							}
 						}
 					}
 				});
@@ -522,10 +497,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
-					Documento_Indice++;
-					//$('<div style=\"width: 100%">')
-					//	.append($('<input type="text"  accesskey="codigo_producto" class="form-control dx-Next ng-pristine ng-untouched ng-valid ng-empty" onkeydown="AbrirModalProductos(' + consecutivoProducto + ')"   tabindex="' + Documento_Indice + '" style=\"width: 100%" id=txtDocumento_Detalle_Producto_' + consecutivoProducto + "   onfocusout=validarProVacio('" + consecutivoProducto + "')   onchange=ValidarCodigo('" + consecutivoProducto + "'); value=" + options.data.StrProducto + '>'))
-					//	.appendTo(container);
+					Documento_Indice++;					
 					$("<div ></div>").dxTextBox({
 						value: options.data.StrProducto,
 						name: "txtDocumento_Detalle_Producto_" + consecutivoProducto,
@@ -576,8 +548,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						validationRules: [
 						{
 							type: "required",
-							min: configuracion_transaccion.det_cantidad_minima,
-							message: "La cantidad minima es " + configuracion_transaccion.det_cantidad_minima
+							min: configuracion_transaccion_documento.det_cantidad_minima,
+							message: "La cantidad minima es " + configuracion_transaccion_documento.det_cantidad_minima
 						},
 						 {
 						 	type: "stringLength",
@@ -607,14 +579,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				caption: "Gratis",
 				dataField: "IntGratis",
 				width: "6%",
-				visible: configuracion_transaccion.det_mostrar_producto_gratis,
+				visible: configuracion_transaccion_documento.det_mostrar_producto_gratis,
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
-					Documento_Indice++;
-					marcado = (options.data.IntGratis) ? "checked" : "";
-					//$('<div style=\"width:100%"\">')
-					//	.append($('<input type="checkbox"  ' + marcado + '   class="dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtGratis_' + consecutivoProducto + '" tabindex="' + Documento_Indice + '" style=\"width: 100%; margin-top:10px;  height:18px" onchange=ActualizarDetalle(' + Documento_Indice + ',' + consecutivoProducto + ') onkeydown=GuardarDetalle(' + Documento_Indice + ',' + consecutivoProducto + ')  >'))
+					Documento_Indice++;					
 					$("<div style='  margin-top: 20%;  margin-left: 20%;' ></div>").dxCheckBox({
 						value: options.data.IntGratis,
 						name: "txtGratis_" + consecutivoProducto,
@@ -622,19 +591,21 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							style: "text-align:center;",
 							accessKey: "txtGratis_" + consecutivoProducto,
 							id: "txtGratis_" + consecutivoProducto,
-						},						
+						},
 						tabIndex: Documento_Indice,
 						onValueChanged: function (data) {
 							detalle = options.data;
 							detalle.IntGratis = data.value;
 							ActualizarDocumentoDetalle(detalle);
 						},
-						onKeyDown: function (data) {
-							if (data.event.key == "Enter") {
-								console.log(data);
-								//setTimeout(function () { $('input[name="txtGratis_' + documento_idControlProducto + '"]').parent().focus() }, 200);
-							}
-							
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtGratis_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Detalle_Cantidad_" + indice).focus() }, 200);
+								});
+
+							}, 1000);
 						}
 					}).appendTo(container);
 				}
@@ -646,9 +617,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
-					Documento_Indice++;
-					//$('<div style=\"width:100%"\">')
-					//	.append($('<input  type="text" onKeyPress="return soloNumeros(event)" class="form-control  dx-Next" id="txtDocumento_Detalle_Cantidad_' + consecutivoProducto + '" tabindex="' + Documento_Indice + '" style=\"width: 100%; text-align: right;" onchange=ActualizarDetalle(' + Documento_Indice + ',' + consecutivoProducto + ') onkeydown=GuardarDetalle(' + Documento_Indice + ',' + consecutivoProducto + ') value="' + FormatoHgi.monto(options.data.IntCantidad, parametro_g_cantidad) + '">'))
+					Documento_Indice++;					
 					$("<div ></div>").dxNumberBox({
 						value: options.data.IntCantidad,
 						name: "txtDocumento_Detalle_Cantidad_" + consecutivoProducto,
@@ -661,12 +630,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						format: {
 							type: "fixedPoint",
 							precision: parametro_g_cantidad
-						},
-						onValueChanged: function (data) {
-							detalle = options.data;
-							detalle.IntCantidad = data.value;
-
-							ActualizarDocumentoDetalle(detalle);
+						},						
+						onFocusOut: function (data) {
+							if (options.value != data.component._parsedValue) {
+								detalle = options.data;
+								detalle.IntCantidad = data.component._parsedValue;								
+								ActualizarDocumentoDetalle(detalle);
+							}
 						},
 						onKeyDown: function (data) {
 							if (data.event.key == "Enter") {
@@ -682,8 +652,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							message: "El campo debe ser numerico"
 						}, {
 							type: "range",
-							min: configuracion_transaccion.det_cantidad_minima,
-							message: "La cantidad minima es " + configuracion_transaccion.det_cantidad_minima
+							min: configuracion_transaccion_documento.det_cantidad_minima,
+							message: "La cantidad minima es " + configuracion_transaccion_documento.det_cantidad_minima
 						}]
 					}).appendTo(container);
 				},
@@ -698,12 +668,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
-					if (configuracion_transaccion.det_capturar_valor_unitario) {
+					if (configuracion_transaccion_documento.det_capturar_valor_unitario) {
 						Documento_Indice++;
-					}
-					var det_capturar_valor_unitario = (configuracion_transaccion.det_capturar_valor_unitario == false) ? "readOnly" : "";
-					//$('<div style=\"width:100%"\">')
-					//	.append($('<input type="text" ' + det_capturar_valor_unitario + ' onKeyPress="return soloNumeros(event)" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_ValorUnitario_' + consecutivoProducto + '" tabindex="' + Documento_Indice + '" style=\"width: 100%; text-align:right;" onchange=ActualizarDetalle(' + Documento_Indice + ',' + consecutivoProducto + ')  onkeydown=GuardarDetalle(' + Documento_Indice + ',' + consecutivoProducto + ') value="' + FormatoHgi.monto(options.data.IntValorUnitario, parametro_g_valor_d) + '">'))
+					}					
 					$("<div ></div>").dxNumberBox({
 						value: options.data.IntValorUnitario,
 						name: "txtDocumento_Detalle_ValorUnitario_" + consecutivoProducto,
@@ -717,15 +684,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							type: "fixedPoint",
 							precision: parametro_g_valor_d
 						},
-						onValueChanged: function (data) {
-							detalle = options.data;
-							detalle.IntValorUnitario = data.value;
-							ActualizarDocumentoDetalle(detalle);
+						onFocusOut: function (data) {
+							if (options.value != data.component._parsedValue) {
+								detalle = options.data;
+								detalle.IntValorUnitario = data.component._parsedValue;								
+								ActualizarDocumentoDetalle(detalle);
+							}							
 						},
 						onKeyDown: function (data) {
 							if (data.event.key == "Enter") {
 								//% descuento
-								if (!configuracion_transaccion.det_capturar_valordesc && !configuracion_transaccion.det_capturar_pordesc) {
+								if (!configuracion_transaccion_documento.det_capturar_valordesc && !configuracion_transaccion_documento.det_capturar_pordesc) {
 									if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
 										detalle = options.data;
 										detalle.IntValorUnitario = data.component._parsedValue;
@@ -741,7 +710,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							message: "El campo debe ser numerico"
 						}, {
 							type: "range",
-							min: configuracion_transaccion.det_cantidad_minima,
+							min: configuracion_transaccion_documento.det_cantidad_minima,
 							message: "El valor minimo debe ser cero "
 						}]
 					}).appendTo(container);
@@ -771,22 +740,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				width: "10%",
 				allowFiltering: false,
 				allowSorting: false,
-				visible: configuracion_transaccion.det_mostrar_pordesc,
+				visible: configuracion_transaccion_documento.det_mostrar_pordesc,
 				cellTemplate: function (container, options) {
 					var titulo = "";
 					try {
 						titulo = "title = '" + FormatoHgi.monto(options.data.IntPorDescuento, parametro_g_porcentaje) + "'";
 					} catch (e) { }
 
-					if (configuracion_transaccion.det_mostrar_pordesc && configuracion_transaccion.det_capturar_pordesc) {
+					if (configuracion_transaccion_documento.det_mostrar_pordesc && configuracion_transaccion_documento.det_capturar_pordesc) {
 						Documento_Indice++;
-					}
-					//var det_capturar_pordesc = (configuracion_transaccion.det_capturar_pordesc == false) ? "readOnly" : "";
-					//$('<div style=\"width: "100%"\">')
-					//	.append($('<input  ' + det_capturar_pordesc + '  type="text" ' + titulo + ' onkeyup=validarPorcentajeDescuento("' + consecutivoProducto + '")   onKeyPress="return soloNumeros(event)" class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_Porcentaje_Des_' + consecutivoProducto + '" tabindex="' + Documento_Indice + '" style=\"width: 100%; text-align:right;" onchange=ActualizarDetalle(' + Documento_Indice + ',' + consecutivoProducto + ') onkeydown=GuardarDetalle(' + Documento_Indice + ',' + consecutivoProducto + ') value="' + FormatoHgi.monto(options.data.IntPorDescuento, parametro_g_porcentaje) + '">'))
-
+					}					
 					$("<div ></div>").dxNumberBox({
-						readOnly: !configuracion_transaccion.det_capturar_pordesc,
+						readOnly: !configuracion_transaccion_documento.det_capturar_pordesc,
 						value: options.data.IntPorDescuento,
 						name: "txtDocumento_Detalle_Porcentaje_Des_" + consecutivoProducto,
 						inputAttr: {
@@ -797,16 +762,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						format: {
 							type: "percent",
 							precision: parametro_g_porcentaje
-						},
-						onValueChanged: function (data) {
-							detalle = options.data;
-							detalle.IntPorDescuento = data.value;
-							ActualizarDocumentoDetalle(detalle);
+						},						
+						onFocusOut: function (data) {
+							if (options.value != data.component._parsedValue) {
+								detalle = options.data;
+								detalle.IntPorDescuento = data.component._parsedValue;
+								ActualizarDocumentoDetalle(detalle);
+							}
 						},
 						onKeyDown: function (data) {
 							if (data.event.key == "Enter") {
 								//% descuento
-								if (!configuracion_transaccion.det_capturar_valordesc) {
+								if (!configuracion_transaccion_documento.det_capturar_valordesc) {
 									if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
 										detalle = options.data;
 										detalle.IntPorDescuento = data.component._parsedValue;
@@ -835,18 +802,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				width: "12%",
 				allowFiltering: false,
 				allowSorting: false,
-				visible: configuracion_transaccion.det_mostrar_valordesc,
-				cellTemplate: function (container, options) {
-					var titulo = "title = '" + FormatoHgi.monto(options.data.IntValorDescuento, parametro_g_valor_d) + "'";
-					if (configuracion_transaccion.det_mostrar_valordesc && configuracion_transaccion.det_capturar_valordesc) {
+				visible: configuracion_transaccion_documento.det_mostrar_valordesc,
+				cellTemplate: function (container, options) {					
+					if (configuracion_transaccion_documento.det_mostrar_valordesc && configuracion_transaccion_documento.det_capturar_valordesc) {
 						Documento_Indice++;
-					}
-					//var det_capturar_valordesc = (configuracion_transaccion.det_capturar_valordesc == false) ? "readOnly" : "";
-					//$('<div style=\"width: "100%"\">')
-					//	.append($('<input ' + det_capturar_valordesc + ' type="text"  ' + titulo + ' onkeyup=validarValorDescuento("' + consecutivoProducto + '")     onKeyPress="return soloNumeros(event)"  class="form-control  dx-Next ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_VrDes_' + consecutivoProducto + '" tabindex="' + Documento_Indice + '" style=\"width: 100%; text-align:right;" onchange=ActualizarDetalle(' + Documento_Indice + ',' + consecutivoProducto + ') onkeydown=GuardarDetalle(' + Documento_Indice + ',' + consecutivoProducto + ') value="' + FormatoHgi.monto(options.data.IntValorDescuento, parametro_g_valor_d) + '">'))
-					//	
+					}					
 					$("<div ></div>").dxNumberBox({
-						readOnly: !configuracion_transaccion.det_capturar_valordesc,
+						readOnly: !configuracion_transaccion_documento.det_capturar_valordesc,
 						value: options.data.IntValorDescuento,
 						name: "txtDocumento_Detalle_VrDes_" + consecutivoProducto,
 						inputAttr: {
@@ -858,11 +820,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						format: {
 							type: "fixedPoint",
 							precision: parametro_g_valor_d
-						},
-						onValueChanged: function (data) {
-							detalle = options.data;
-							detalle.IntValorDescuento = data.value;
-							ActualizarDocumentoDetalle(detalle);
+						},						
+						onFocusOut: function (data) {
+							if (options.value != data.component._parsedValue) {
+								detalle = options.data;
+								detalle.IntValorDescuento = data.component._parsedValue;
+								ActualizarDocumentoDetalle(detalle);
+							}
 						},
 						onKeyDown: function (data) {
 							if (data.event.key == "Enter") {
@@ -911,7 +875,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				width: "10%",
 				allowFiltering: false,
 				allowSorting: false,
-				visible: configuracion_transaccion.det_mostrar_vrimpuesto1,
+				visible: configuracion_transaccion_documento.det_mostrar_vrimpuesto1,
 				cellTemplate: function (container, options) {
 					var titulo = "title = '" + FormatoHgi.monto(options.data.IntVrImpuesto1) + "'";
 					$('<div style=\"width: "100%"\">')
@@ -1122,7 +1086,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 			}
 
-			try {				
+			try {
 				LlenarEncabezado(data);
 			} catch (e) {
 
@@ -1540,8 +1504,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			IntDocRef: txt_hgi_DocRef,
 			DatFecha: txt_hgi_Documento_fecha,
 			DatVencimiento: txt_hgi_Documento_fecha_vence,
-			StrPlazo: txt_hgi_Plazo,
-			IntPorDescuento: txt_hgi_Descuento,
+			StrPlazo: txt_hgi_Documento_Plazo,
+			IntPorDescuento: txt_hgi_Documento_Descuento,
 			IntConceptoNotasDian: txt_hgi_Documento_NotasDIAN,
 			StrConceptoDocAdicional: txt_hgi_Documento_Cpto_Doc_Adicional,
 			DatFecha1: txt_hgi_Documento_fecha1,
@@ -1578,8 +1542,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//Guardar Detalle del documento
 	$scope.GuardarDetalleDocumentoCtrl = function (detalle) {
 
-		if (detalle.IntCantidad < configuracion_transaccion.det_cantidad_minima) {
-			DevExpress.ui.notify("La cantidad minima es de " + configuracion_transaccion.det_cantidad_minima, 'error', 3000);
+		if (detalle.IntCantidad < configuracion_transaccion_documento.det_cantidad_minima) {
+			DevExpress.ui.notify("La cantidad minima es de " + configuracion_transaccion_documento.det_cantidad_minima, 'error', 3000);
 			return false;
 		}
 
@@ -1626,8 +1590,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	}
 
-
-
 	//Actualizar Grid
 	function ActualizarGrid() {
 		var fLen = documento_detalle_pendiente.length;
@@ -1660,8 +1622,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 		}
 	}
-
-
 
 	//Configura el documento habilitando y deshabilitando campos según la transacción
 	function ConfiguraDocumentoTransaccion(datos) {
@@ -1752,32 +1712,32 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		switch (campo) {
 			case "txt_filtro_Documento_Tercero":
 				//Foco a transaccion referencia
-				if (configuracion_transaccion.codigo_transaccion_aux) {
+				if (configuracion_transaccion_documento.codigo_transaccion_aux) {
 					setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a documento referencia
-				if (configuracion_transaccion.documento_referencia) {
+				if (configuracion_transaccion_documento.documento_referencia) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a fecha documento
-				if (configuracion_transaccion.fecha_doc) {
+				if (configuracion_transaccion_documento.fecha_doc) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a fecha vence
-				if (configuracion_transaccion.fecha_vence) {
+				if (configuracion_transaccion_documento.fecha_vence) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a plazo
-				if (configuracion_transaccion.plazo_doc) {
+				if (configuracion_transaccion_documento.plazo_doc) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a Descuento
-				if (configuracion_transaccion.descuento) {
+				if (configuracion_transaccion_documento.descuento) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
 					break;
 				}
@@ -1785,27 +1745,27 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				break;
 			case "txt_filtro_Documento_transaccion_ref":
 				//Foco a documento referencia
-				if (configuracion_transaccion.documento_referencia) {
+				if (configuracion_transaccion_documento.documento_referencia) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a fecha documento
-				if (configuracion_transaccion.fecha_doc) {
+				if (configuracion_transaccion_documento.fecha_doc) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a fecha vence
-				if (configuracion_transaccion.fecha_vence) {
+				if (configuracion_transaccion_documento.fecha_vence) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a plazo
-				if (configuracion_transaccion.plazo_doc) {
+				if (configuracion_transaccion_documento.plazo_doc) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a Descuento
-				if (configuracion_transaccion.descuento) {
+				if (configuracion_transaccion_documento.descuento) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
 					break;
 				}
@@ -1813,22 +1773,22 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				break;
 			case "txtDocumento_Referencia":
 				//Foco a fecha documento
-				if (configuracion_transaccion.fecha_doc) {
+				if (configuracion_transaccion_documento.fecha_doc) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a fecha vence
-				if (configuracion_transaccion.fecha_vence) {
+				if (configuracion_transaccion_documento.fecha_vence) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a plazo
-				if (configuracion_transaccion.plazo_doc) {
+				if (configuracion_transaccion_documento.plazo_doc) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a Descuento
-				if (configuracion_transaccion.descuento) {
+				if (configuracion_transaccion_documento.descuento) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
 					break;
 				}
@@ -1836,17 +1796,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				break;
 			case "txtDocumento_Fecha":
 				//Foco a fecha vence
-				if (configuracion_transaccion.fecha_vence) {
+				if (configuracion_transaccion_documento.fecha_vence) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a plazo
-				if (configuracion_transaccion.plazo_doc) {
+				if (configuracion_transaccion_documento.plazo_doc) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a Descuento
-				if (configuracion_transaccion.descuento) {
+				if (configuracion_transaccion_documento.descuento) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
 					break;
 				}
@@ -1854,12 +1814,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				break;
 			case "txtDocumento_Fecha_Vence":
 				//Foco a plazo
-				if (configuracion_transaccion.plazo_doc) {
+				if (configuracion_transaccion_documento.plazo_doc) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				//Foco a Descuento
-				if (configuracion_transaccion.descuento) {
+				if (configuracion_transaccion_documento.descuento) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
 					break;
 				}
@@ -1867,42 +1827,42 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				break;
 			case "txtDocumento_Plazo":
 				//Foco a Descuento
-				if (configuracion_transaccion.descuento) {
+				if (configuracion_transaccion_documento.descuento) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
 					break;
 				}
 				ActivarTabUbicacion();
-				TeclaEnterUbicacion("");
+				TeclaEnterDocumentoUbicacion("");
 				break;
 			case "txtDocumento_Descuento":
-				if (configuracion_transaccion.concepto_adicional) {
+				if (configuracion_transaccion_documento.concepto_adicional) {
 					ActivarTabUbicacion();
 					setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
 					break;
 				}
-				if (configuracion_transaccion.fechas_adicional) {
+				if (configuracion_transaccion_documento.fechas_adicional) {
 					ActivarTabUbicacion();
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
 					break;
 				}
-				TeclaEnterUbicacion("");
+				TeclaEnterDocumentoUbicacion("");
 				break;
 				//Tab Ubicación 
 
 			case "txt_filtro_Documento_NotasDIAN":
-				TeclaEnterUbicacion("txt_filtro_Documento_NotasDIAN");
+				TeclaEnterDocumentoUbicacion("txt_filtro_Documento_NotasDIAN");
 				break;
 			case "txt_filtro_Documento_Cpto_Doc_Adicional":
-				TeclaEnterUbicacion("txt_filtro_Documento_Cpto_Doc_Adicional");
+				TeclaEnterDocumentoUbicacion("txt_filtro_Documento_Cpto_Doc_Adicional");
 				break;
 			case "txtDocumento_Fecha1":
-				TeclaEnterUbicacion("txtDocumento_Fecha1");
+				TeclaEnterDocumentoUbicacion("txtDocumento_Fecha1");
 				break;
 			case "txtDocumento_Fecha2":
-				TeclaEnterUbicacion("txtDocumento_Fecha2");
+				TeclaEnterDocumentoUbicacion("txtDocumento_Fecha2");
 				break;
 			case "txtDocumento_Fecha3":
-				TeclaEnterUbicacion("txtDocumento_Fecha3");
+				TeclaEnterDocumentoUbicacion("txtDocumento_Fecha3");
 				break;
 			case "txtDocumento_Fecha4":
 				setTimeout(function () { $('#BtnGuardarDocumento').focus(); }, intervalo_cambio);
@@ -1913,49 +1873,49 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 
 	//Valida el siguiente foco en el tab de ubicación
-	function TeclaEnterUbicacion(campo) {
+	function TeclaEnterDocumentoUbicacion(campo) {
 		var intervalo_cambio = 100;
 		switch (campo) {
 			//Tab Ubicación 
 			case "":
 
-				if (configuracion_transaccion.notas_dian) {
+				if (configuracion_transaccion_documento.notas_dian) {
 					setTimeout(function () { $('#txt_filtro_Documento_NotasDIAN').focus(); }, intervalo_cambio);
 					break;
 				}
-				if (configuracion_transaccion.concepto_adicional) {
+				if (configuracion_transaccion_documento.concepto_adicional) {
 					setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
 					break;
 				}
-				if (configuracion_transaccion.fechas_adicional) {
+				if (configuracion_transaccion_documento.fechas_adicional) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
 					break;
 				}
 			case "txt_filtro_Documento_NotasDIAN":
-				if (configuracion_transaccion.concepto_adicional) {
+				if (configuracion_transaccion_documento.concepto_adicional) {
 					setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
 					break;
 				}
 			case "txt_filtro_Documento_Cpto_Doc_Adicional":
-				if (configuracion_transaccion.fechas_adicional) {
+				if (configuracion_transaccion_documento.fechas_adicional) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
 					break;
 				}
 
 			case "txtDocumento_Fecha1":
-				if (configuracion_transaccion.fechas_adicional) {
+				if (configuracion_transaccion_documento.fechas_adicional) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha2"]').focus(); }, intervalo_cambio);
 					break;
 				}
 
 			case "txtDocumento_Fecha2":
-				if (configuracion_transaccion.fechas_adicional) {
+				if (configuracion_transaccion_documento.fechas_adicional) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha3"]').focus(); }, intervalo_cambio);
 					break;
 				}
 
 			case "txtDocumento_Fecha3":
-				if (configuracion_transaccion.fechas_adicional) {
+				if (configuracion_transaccion_documento.fechas_adicional) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha4"]').focus(); }, intervalo_cambio);
 					break;
 				}
@@ -1969,7 +1929,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 
 	//Tecla Enter Transacciones
-	$scope.TeclaEnterTransaccionesCtrl = function (codigo_transaccion) {
+	$scope.TeclaEnterDocumentoTransaccionesCtrl = function (codigo_transaccion) {
 		//Validamos que la transacción no este vacia para ir a buscar la configuración
 		if (codigo_transaccion != undefined && codigo_transaccion != "") {
 			$('#txtDocumento').val("");
@@ -1985,8 +1945,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				$('#txt_filtro_Documento_Tercero').focus();
 
 				DevExpress.ui.notify("Ultimo documento: " + datos.ultimo_consecutivo, 'success', 6000);
+				$("#lbl_documento_ultimo_documento").text(datos.ultimo_consecutivo);
 				LimpiarDocumento();
-				configuracion_transaccion = datos;
+				configuracion_transaccion_documento = datos;
 				//Envia los datos de configuración al metodo que configura el documento según la trnasacción
 				ConfiguraDocumentoTransaccion(datos);
 
@@ -1995,18 +1956,27 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			});
 		}
 	}
+
+	$scope.AsignarUltimoDocumento = function() {
+		$("#txtDocumento").val(configuracion_transaccion_documento.ultimo_consecutivo);
+		$("#txtDocumento").focus();
+	}
 	//Tecla Enter Terceros
-	$scope.TeclaEnterTercerosCtrl = function (data) {
+	$scope.TeclaEnterDocumentoTercerosCtrl = function (data) {
 		TeclaEnterDocumento("txt_filtro_Documento_Tercero");
 	}
 
 	//Tecla Enter Transacción aux
-	$scope.TeclaEnterTransaccionAuxCtrl = function (data) {
+	$scope.TeclaEnterDocumentoTransaccionAuxCtrl = function (data) {
 		TeclaEnterDocumento("txt_filtro_Documento_transaccion_ref");
 	}
 
-	$scope.TeclaEnterNotasDIANCtrl = function (data) {
+	$scope.TeclaEnterDocumentoNotasDIANCtrl = function (data) {
 		TeclaEnterDocumento("txt_filtro_Documento_NotasDIAN");
+	}
+	//Tecla enter en  Documento Cpto Doc Adicional
+	$scope.TeclaEnterDocumento_Cpto_Doc_AdicionalCtrl = function (data) {
+		TeclaEnterDocumento("txt_filtro_Documento_Cpto_Doc_Adicional");
 	}
 
 	//Activa el tab de ubicación
@@ -2066,7 +2036,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 					if (data.event.originalEvent.key == 'Enter') {
 						Obtener_F4_Prodcuto(CodigoProductoGlobal);
 						cerrarModal('modal_F4_Productos');
-						if (configuracion_transaccion.det_mostrar_producto_gratis) {
+						if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
 							setTimeout(function () { $('input[name="txtGratis_' + documento_idControlProducto + '"]').parent().focus() }, 200);
 						} else {
 							setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_' + documento_idControlProducto).focus(); }, 200);
@@ -2083,8 +2053,8 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 				onRowDblClick: function (e) {
 					Obtener_F4_Prodcuto(e.key);
 					cerrarModal('modal_F4_Productos');
-					if (configuracion_transaccion.det_mostrar_producto_gratis) {
-						setTimeout(function () { $('input[name="txtGratis_'+ documento_idControlProducto +'"]').parent().focus() }, 200);
+					if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
+						setTimeout(function () { $('input[name="txtGratis_' + documento_idControlProducto + '"]').parent().focus() }, 200);
 					} else {
 						setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_' + documento_idControlProducto).focus(); }, 200);
 					}
@@ -2147,27 +2117,33 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 });
 
 //Tecla Enter Transacciones
-function TeclaEnterTransacciones() {
+function TeclaEnterDocumentoTransacciones() {
 
-	angular.element('#DocumentosGestionController').scope().TeclaEnterTransaccionesCtrl(txt_hgi_Documento_Transaccion);
+	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoTransaccionesCtrl(txt_hgi_Documento_Transaccion);
 }
 
 
 //Tecla Enter Transacciones
-function TeclaEnterTerceros() {
+function TeclaEnterDocumentoTerceros() {
 
-	angular.element('#DocumentosGestionController').scope().TeclaEnterTercerosCtrl(txt_hgi_Documento_Tercero);
+	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoTercerosCtrl(txt_hgi_Documento_Tercero);
 }
 
 //Tecla Enter Transaccion Aux
-function TeclaEnterTransaccionAux() {
+function TeclaEnterDocumentoTransaccionAux() {
 
-	angular.element('#DocumentosGestionController').scope().TeclaEnterTransaccionAuxCtrl(txt_hgi_Documento_transaccion_ref);
+	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoTransaccionAuxCtrl(txt_hgi_Documento_transaccion_ref);
 }
 
-function TeclaEnterNotasDIAN() {
+function TeclaEnterDocumentoNotasDIAN() {
 
-	angular.element('#DocumentosGestionController').scope().TeclaEnterNotasDIANCtrl(txt_hgi_Documento_NotasDIAN);
+	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoNotasDIANCtrl(txt_hgi_Documento_NotasDIAN);
+}
+
+
+function TeclaEnterDocumento_Cpto_Doc_Adicional() {
+
+	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumento_Cpto_Doc_AdicionalCtrl(txt_filtro_Documento_Cpto_Doc_Adicional);
 }
 
 
@@ -2254,43 +2230,6 @@ function ActualizarDocumentoDetalle(detalle) {
 	}
 }
 
-//Funcion para abrir ventana modal de productos con F4
-//function AbrirModalProductos(control) {
-//	//Asignamos el nombre del control que esta solicitando la busqueda del producto
-//	documento_idControlProducto = control;
-
-//	if (event.keyCode == "115") {
-//		setTimeout(function () {
-//			$('#gridF4Productos :input:first').focus();
-//		}, 1000);
-
-//		//Obtener_F4_Prodcuto(0);
-//		abrirModal("modal_F4_Productos");
-//		//Envio el foco al filtro de busqueda
-//		$('#txtFiltroCodigo_F4Producto').val("");
-//		var txtconId = $('#txtFiltroCodigo_F4Producto');
-//		if (txtconId.length == 0) {
-//			$('#gridF4Productos :input:first').attr('id', 'txtFiltroCodigo_F4Producto');
-//		}
-
-
-//		$('#txtFiltroCodigo_F4Producto').keydown(function (event) {
-//			if (event.keyCode == 40) {
-//				$('#gridF4Productos tr:eq(2)').focus();
-//			}
-//		});
-
-//		$('#gridF4Productos').dxDataGrid({ focusedRowIndex: 0 });
-
-//		try {
-//			$('#txtFiltroCodigo_F4Producto').focus();
-//		} catch (e) {
-
-//		}
-//	}
-//}
-
-
 function AbrirModalDocumentoDetalleProductos(control) {
 	//Asignamos el nombre del control que esta solicitando la busqueda del producto
 	documento_idControlProducto = control;
@@ -2325,8 +2264,6 @@ function AbrirModalDocumentoDetalleProductos(control) {
 		}
 	}
 }
-
-
 
 //************Validaciones
 

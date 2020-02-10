@@ -242,6 +242,10 @@
       <Project>{deceb87a-7f0f-4a15-9df0-f1e4510cdd70}</Project>
       <Name>HGIData</Name>
     </ProjectReference>
+    <ProjectReference Include="..\HGIERPWeb\HGIERPWeb.csproj">
+      <Project>{443165CB-6F95-4891-99B1-025402614D09}</Project>
+      <Name>HGIERPWeb</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Properties\CodigosPermisos.resx">

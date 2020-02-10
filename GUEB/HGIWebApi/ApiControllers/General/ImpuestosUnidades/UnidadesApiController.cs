@@ -54,7 +54,7 @@ namespace HGIWebApi.ApiControllers
 					//Resultado de validación sin permisos
 					resultado = unidades.Select(d => new
 					{
-						Codigo = d.StrIdUnidad.ToUpper(),
+						Codigo = d.StrIdUnidad,
 						Descripcion = d.StrDescripcion
 					});
 

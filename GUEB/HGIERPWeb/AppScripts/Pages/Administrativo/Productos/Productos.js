@@ -23,6 +23,7 @@ var Datos_StrIdProducto,
 		Datos_StrEAN,
 		Datos_IntPrecioVenta,
 		Proceso = "Nuevo";
+		Datos_IntImpConsumo=0
 
 app.controller('ConsultaProductosController', function ConsultaProductosController($scope, $rootScope, $location, SrvProductos) {
 
@@ -87,6 +88,11 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			showPageSizeSelector: true,
 			allowedPageSizes: [10, 15, 20],
 			showInfo: true
+		},
+		columnChooser: {
+			enabled: true,
+			mode: "select",
+			title: "Selector de Columnas"
 		},
 		onContentReady: function (e) {
 			if (Agregar) {
@@ -258,7 +264,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	$("#txtIdProducto").dxTextBox({
 		tabIndex: 0,
-		accessKey: "StrIdProducto",		
+		accessKey: "StrIdProducto",
 		onValueChanged: function (data) {
 			Datos_StrIdProducto = data.value;
 		}
@@ -278,7 +284,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	$("#txtIdProducto").focus();
 	$("#txtDescripcion").dxTextBox({
 		tabIndex: 1,
-		name: "controlDescripcion",		
+		name: "controlDescripcion",
 		onValueChanged: function (data) {
 			Datos_StrDescripcion = data.value;
 		}
@@ -335,14 +341,14 @@ app.controller('GestionProductosController', function GestionProductosController
 	});
 	//Tarifas Impuesto1
 	SrvComboTabla.ObtenerFiltro({
-			Nombre: 'TarifaImpto1',
-			urlapi: '/api/TarifasImpto1/Consultar?valida_permiso=false',
-			ValidarVacio: true,
-			index: 5,
-			LargoCodigo: 3,
-			LargoTexto: 9,
-			Grupo_Validacion: "ValidarGestionProductos"
-		}
+		Nombre: 'TarifaImpto1',
+		urlapi: '/api/TarifasImpto1/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 5,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Grupo_Validacion: "ValidarGestionProductos"
+	}
 	).then(function (Datos) {
 		$scope.txtTarifasImpuesto1 = Datos;
 	});
@@ -397,7 +403,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		$scope.txtAIU = Datos;
 		txt_hgi_AIU = "0";
 	});
-	
+
 	//Botoón guardar
 	$("#BtnGuardarProducto").dxButton({
 		tabIndex: 10,
@@ -522,7 +528,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	function FocoRegistro(registro) {
 		setTimeout(function () {
-			$("#gridProductos").dxDataGrid({ focusedRowKey: registro });			
+			$("#gridProductos").dxDataGrid({ focusedRowKey: registro });
 		}, 500);
 	}
 

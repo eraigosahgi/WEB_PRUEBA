@@ -22,6 +22,7 @@ namespace HGICtrlGeneral.Usuarios
 			try
 			{
 				var lista_permisos = (from item in context.TblOpcXUsuario
+									  .Include("TblOpciones")
 									  where item.Usuario.Equals(StrIdUsuario)
 									  && item.Activado == true
 									  && item.TblOpciones.Menu.Equals("Ppal")

@@ -87,7 +87,7 @@ namespace HGIWebApi.ApiControllers
 					//Resultado de validación sin permisos
 					resultado = transacciones.Select(d => new
 					{
-						Codigo = d.IntIdTransaccion.ToUpper(),
+						Codigo = d.IntIdTransaccion,
 						Descripcion = d.StrDescripcion
 					});
 

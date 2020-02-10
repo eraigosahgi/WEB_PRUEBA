@@ -223,6 +223,26 @@ namespace HGIData.Modelo
 			}
 		}
 
+		/// <summary>
+		/// Indica si carga datos relacionados (LazyLoadingEnabled)
+		/// </summary>
+		private bool bd_entidad_relacion;
+
+		/// <summary>
+		/// Indica si carga datos relacionados (LazyLoadingEnabled)
+		/// </summary>
+		public bool BD_Entidad_Relacion
+		{
+			get
+			{
+				return bd_entidad_relacion;
+			}
+			set
+			{
+				bd_entidad_relacion = value;
+			}
+		}
+
 		#endregion
 
 
@@ -237,7 +257,7 @@ namespace HGIData.Modelo
 		/// <param name="app_edicion_codigo">código de la edición de la aplicación</param>
 		/// <param name="app_usuario">usuario de la aplicación (auditorías)</param>
 		/// <param name="bd_motor">motor de la base de datos</param>
-		public ModeloAutenticacion(string empresa_identificacion, string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario, MotorBd bd_motor = MotorBd.Sql)
+		public ModeloAutenticacion(string empresa_identificacion, string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario, MotorBd bd_motor = MotorBd.Sql, bool bd_entidad_relacion = true)
 		{
 			try
 			{
@@ -246,6 +266,7 @@ namespace HGIData.Modelo
 				this.bd_nombre = bd_nombre;
 				this.bd_usuario = bd_usuario;
 				this.bd_clave = bd_clave;
+				this.bd_entidad_relacion = bd_entidad_relacion;
 				this.empresa_identificacion = empresa_identificacion;
 
 				this.app_codigo = app_codigo;

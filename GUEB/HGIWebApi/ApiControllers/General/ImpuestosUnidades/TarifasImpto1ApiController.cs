@@ -55,7 +55,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 					//Resultado de validación sin permisos
 					resultado = datos.Select(d => new
 					{
-						Codigo = d.IntIdCodigo.ToUpper(),
+						Codigo = d.IntIdCodigo,
 						Descripcion = d.StrDescripcion
 					});
 

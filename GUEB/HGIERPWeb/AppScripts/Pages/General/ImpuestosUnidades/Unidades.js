@@ -68,12 +68,17 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 				allowedPageSizes: [10, 15, 20],
 				showInfo: true
 			},
+			columnChooser: {
+				enabled: true,
+				mode: "select",
+				title: "Selector de Columnas"
+			},
 			onContentReady: function (e) {
 				if (Agregar) {
 					$("#BtnAgregarUnidad").dxButton({
 						icon: "plus",
 						onClick: function (e) {
-							abrirModal('modal_Unidades');
+							abrirModalComboTabla('modal_Unidades');
 							$rootScope.nuevaUnidad();
 						}
 					});
@@ -183,10 +188,10 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	{
 		validationGroup: ValidarGestionUnidades
 	});
-	
+
 	$("#txtUnidad_Id").dxTextBox({
 		tabIndex: 0,
-		accessKey: "StrIdUnidad",		
+		accessKey: "StrIdUnidad",
 		onValueChanged: function (data) {
 			Datos_StrIdUnidad = data.value;
 		}
@@ -204,7 +209,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	});
 
 	$("#txtUnidad_Descripcion").dxTextBox({
-		tabIndex: 1,		
+		tabIndex: 1,
 		onValueChanged: function (data) {
 			Datos_StrDescripcion = data.value;
 		}
@@ -234,7 +239,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 			message: "La descripción de la unidad no puede ser mayor a 6 caracteres"
 		}]
 	});
-	
+
 	//Botoón guardar
 	$("#BtnGuardarUnidad").dxButton({
 		tabIndex: 3,
@@ -242,13 +247,13 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		text: "Guardar",
 		type: "default",
 		validationGroup: ValidarGestionUnidades,
-		onClick: function (e) {			
+		onClick: function (e) {
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarUnidad();
 			}
 		}
-		
+
 	});
 
 	//Guardar Unidad
@@ -262,7 +267,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				StrCodigoDIAN: Datos_StrCodigoDIAN
 			});
 
-			SrvUnidades.Guardar(ObjUnidades).then(function (data) {				
+			SrvUnidades.Guardar(ObjUnidades).then(function (data) {
 				var NuevaUnidad = [{
 					StrIdUnidad: data.StrIdUnidad,
 					StrDescripcion: data.StrDescripcion,
@@ -342,7 +347,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 
 	function FocoRegistro(registro) {
 		setTimeout(function () {
-			$("#gridUnidades").dxDataGrid({ focusedRowKey: registro });			
+			$("#gridUnidades").dxDataGrid({ focusedRowKey: registro });
 		}, 500);
 	}
 

@@ -29,11 +29,25 @@ function abrirModal(ventana) {
 	$('#panelfondo').addClass("modal-backdrop fade in");
 }
 
+function abrirModalComboTabla(ventana) {
+	$('#' + ventana + '').removeAttr('style');
+	$('#' + ventana + '').attr("style", "display:block; padding-right: 17px;");
+	$('#' + ventana + '').addClass("modal fade in show");
+	$('#panelfondoComboTabla').addClass("modal-backdrop fade in");
+}
+
 //Cierra ventanas modal
 function cerrarModal(ventana) {
 	$('#' + ventana + '').removeAttr('style');
 	$('#panelfondo').removeClass("modal-backdrop fade in");
 }
+
+//Cierra ventanas modal
+function cerrarModalComboTabla(ventana) {
+	$('#' + ventana + '').removeAttr('style');
+	$('#panelfondoComboTabla').removeClass("modal-backdrop fade in");
+}
+
 
 
 //Almacena la información del token en la sessionStorage
