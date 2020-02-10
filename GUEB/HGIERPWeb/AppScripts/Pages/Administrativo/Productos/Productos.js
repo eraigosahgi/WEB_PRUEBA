@@ -548,7 +548,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 		$("#txtIdProducto").dxTextBox({ value: data.StrIdProducto });
 		$("#txtDescripcion").dxTextBox({ value: data.StrDescripcion });
-		Set_Unidad(data.StrUnidad.toUpperCase());
+		Set_Unidad(data.StrUnidad);
 		Set_TarifaIva(data.IntIva);
 		Set_TarifasRteFte(data.IntRetencion);
 		Set_TarifaImpto1(data.IntImpuesto1)

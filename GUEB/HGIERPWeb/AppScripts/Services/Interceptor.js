@@ -24,7 +24,9 @@ var myInterceptorToken = function ($q) {
 	return {
 		//Inicia Proceso
 		request: function (config) {
-			//$('#wait').show();
+
+			$('#wait').show();
+
 			//Se anexa codigo para la administracion del token.
 			config.headers = config.headers || {};
 			//if ($localStorage.token) {
@@ -51,7 +53,7 @@ var myInterceptorToken = function ($q) {
 		responseError: function (rejection) {
 			$('#wait').hide();
 			if (rejection.data == undefined) {
-				
+
 			} else {
 				if (rejection.data.ExceptionMessage == "No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.") {
 					sesionexpiro();
@@ -67,3 +69,4 @@ var myInterceptorToken = function ($q) {
 		}
 	}
 }
+

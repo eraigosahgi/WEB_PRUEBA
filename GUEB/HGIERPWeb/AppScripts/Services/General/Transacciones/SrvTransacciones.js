@@ -24,6 +24,7 @@
 		});
 	}
 
+
 	//Ontener Configuracion de la Transaccion
 	this.ConsultarConfiguracion = function (codigo_transaccion) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ConsultarConfiguracion?codigo_transaccion=' + codigo_transaccion).then(function (response) {
