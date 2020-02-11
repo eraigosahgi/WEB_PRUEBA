@@ -60,7 +60,7 @@ namespace HGIWebApi.ApiControllers
 					//Resultado de validación sin permisos
 					resultado = ciudades.Select(d => new
 					{
-						Codigo = d.StrIdCiudad.ToUpper(),
+						Codigo = d.StrIdCiudad,
 						Descripcion = d.StrDescripcion,
 					});
 
