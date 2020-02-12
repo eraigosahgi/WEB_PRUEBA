@@ -33,6 +33,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					throw new ApplicationException("No se encontraron datos.");
 
 				objeto = Convertir(objeto);
+				objeto = CalcularValores(objeto);
 				objeto.IdSeguridad = Guid.NewGuid();
 
 				objeto_retorno = this.Add(objeto);
@@ -51,18 +52,18 @@ namespace HGICtrlAdministrativo.Movimientos
 			return objeto_retorno;
 		}
 
-		public TblDetalleDocumentos Convertir(TblDetalleDocumentos objeto)
+		public TblDetalleDocumentos Convertir(TblDetalleDocumentos detalle)
 		{
 
-			TblProductos producto = new TblProductos();
-			
-			producto = (from item in context.TblProductos where item.StrIdProducto.Equals(objeto.StrProducto)select item).FirstOrDefault();
-			//decimal iva = producto.TblIvas.intValor;
+			TblDetalleDocumentos objeto = new TblDetalleDocumentos();
 
 			try
 			{
-				if (objeto == null)
+				if (detalle == null)
 					throw new ApplicationException("No se encontraron datos.");
+
+				
+				objeto = detalle;
 
 
 				objeto.StrLote = "0";
@@ -74,30 +75,19 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrSerie2 = "0";
 				objeto.StrSerie3 = "0";
 				objeto.IntCantidadDoc = objeto.IntCantidad;
-				objeto.StrUnidad = producto.StrUnidad;
 
 
 				//tiene Validacion no para happgi
 				objeto.IntFactor = 1;
 
-
-				//este calculo tiene su proceso
-				objeto.IntValorTotal = (objeto.IntCantidad * objeto.IntValorUnitario);
-				objeto.IntPorDescuento = (objeto.IntPorDescuento == 0) && (objeto.IntValorDescuento > 0) ? decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal), 2, MidpointRounding.AwayFromZero) : objeto.IntPorDescuento;
-				objeto.IntValorDescuento = (objeto.IntPorDescuento > 0) && (objeto.IntValorDescuento == 0) ? decimal.Round((objeto.IntValorTotal * (objeto.IntPorDescuento )), 2, MidpointRounding.AwayFromZero) : objeto.IntValorDescuento;				
-				objeto.IntValorIva = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblIvas.intValor.Value),2, MidpointRounding.AwayFromZero);
-				objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor.Value), 2, MidpointRounding.AwayFromZero);
 				objeto.IntValorCosto = 0;
 				objeto.IntValorUnitarioW = 0;
 				objeto.IntCostoAgregado = 0;
-				objeto.IntReteFte = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblRetencionFte.IntPorcentaje), 2, MidpointRounding.AwayFromZero);
 				objeto.IntSaldoI = 0;
 				objeto.IntSaldoF = 0;
 				objeto.IntVUSaldoI = 0;
 				objeto.IntVUSaldoF = 0;
-				objeto.IntVlrBaseImpto = decimal.Round((objeto.IntValorTotal - objeto.IntValorDescuento),2,MidpointRounding.AwayFromZero);
-
-
+				
 				objeto.IntDocRefD = 0;
 				objeto.StrCCosto = "0";
 				objeto.StrSubCCosto = "0";
@@ -122,7 +112,6 @@ namespace HGICtrlAdministrativo.Movimientos
 			return objeto;
 		}
 
-
 		/// <summary>
 		/// Actualizar
 		/// </summary>
@@ -131,7 +120,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		public TblDetalleDocumentos Actualizar(TblDetalleDocumentos objeto)
 		{
 
-			TblDetalleDocumentos objeto_bd = null;
+			TblDetalleDocumentos objeto_bd = new TblDetalleDocumentos();
 
 			try
 			{
@@ -155,9 +144,8 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 				objeto_bd = Convertir(objeto_bd);
-
+				objeto_bd = CalcularValores(objeto_bd);
 				
-			
 				objeto_bd = this.Add(objeto_bd);
 
 
@@ -236,6 +224,119 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			return datos;
 		}
+
+
+
+		public TblDetalleDocumentos CalcularValores(TblDetalleDocumentos detalle)
+		{
+			TblDetalleDocumentos objeto = new TblDetalleDocumentos();
+
+			try
+			{
+				
+				objeto = detalle;
+				TblProductos producto = new TblProductos();
+
+				producto = (from item in context.TblProductos where item.StrIdProducto.Equals(objeto.StrProducto) select item).FirstOrDefault();
+				//decimal iva = producto.TblIvas.intValor;
+
+				TblTransacciones transaccion = new TblTransacciones();
+				transaccion = (from item in context.TblTransacciones where item.IntIdTransaccion.Equals(objeto.IntTransaccion) && item.IntEmpresa.Equals(objeto.IntEmpresa) select item).FirstOrDefault();
+
+
+				int decimales_detalle = transaccion.IntDecimalesDet;
+
+
+				//este calculo tiene su proceso
+				objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
+				objeto.IntPorDescuento = (objeto.IntPorDescuento == 0) && (objeto.IntValorDescuento > 0) ? decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal), decimales_detalle, MidpointRounding.AwayFromZero) : objeto.IntPorDescuento;
+				objeto.IntValorDescuento = (objeto.IntPorDescuento > 0) && (objeto.IntValorDescuento == 0) ? decimal.Round((objeto.IntValorTotal * (objeto.IntPorDescuento)), decimales_detalle, MidpointRounding.AwayFromZero) : objeto.IntValorDescuento;
+				if ((objeto.IntValorTotal * objeto.IntPorDescuento) != objeto.IntValorDescuento)
+				{
+					if (decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal), decimales_detalle,MidpointRounding.AwayFromZero) != objeto.IntPorDescuento)
+						objeto.IntPorDescuento = decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal),decimales_detalle, MidpointRounding.AwayFromZero);
+					
+					objeto.IntValorDescuento = decimal.Round((objeto.IntValorTotal * objeto.IntPorDescuento),decimales_detalle, MidpointRounding.AwayFromZero);
+				}
+
+				objeto.IntValorIva = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblIvas.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
+				objeto.StrUnidad = producto.StrUnidad;
+
+				if (producto.TblImpuesto1.intValor.Value > 0)
+					objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
+				else if (producto.IntImpConsumo > 0)
+					objeto.IntVrImpuesto1 = decimal.Round((objeto.IntCantidad * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
+
+
+				objeto.IntReteFte = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblRetencionFte.IntPorcentaje), decimales_detalle, MidpointRounding.AwayFromZero);
+				objeto.IntVlrBaseImpto = decimal.Round((objeto.IntValorTotal - objeto.IntValorDescuento), decimales_detalle, MidpointRounding.AwayFromZero);
+
+				if (objeto.IntGratis == true)
+					objeto.IntValorTotal = 0;
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto;
+
+		}
+
+		//Se comenta por si se cambia la forma de Calcular el detalle y los totales del documento
+		/*
+		public TblDetalleDocumentos CalcularDetalleAct(TblDetalleDocumentos detalle)
+		{
+
+			TblDetalleDocumentos objeto = new TblDetalleDocumentos();
+
+			try
+			{
+				
+				if (detalle == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto = detalle;
+
+
+				TblDetalleDocumentos objeto_bd = ConsultarPorCodigo((Guid)objeto.IdSeguridad);
+
+				if (objeto_bd == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto.IntCantidad = objeto.IntCantidad.Equals(objeto_bd.IntCantidad) ? objeto_bd.IntCantidad : objeto_bd.IntCantidad + (objeto.IntCantidad * -1);
+				objeto.IntValorUnitario = objeto.IntValorUnitario.Equals(objeto_bd.IntValorUnitario) ? objeto_bd.IntValorUnitario : (objeto_bd.IntValorUnitario - objeto.IntValorUnitario) * -1;
+				objeto.IntPorDescuento = objeto.IntPorDescuento.Equals(objeto_bd.IntPorDescuento) ? objeto_bd.IntPorDescuento : (objeto_bd.IntPorDescuento - objeto.IntPorDescuento) * -1;
+				
+				decimal val_descuento = (objeto.IntCantidad * (objeto_bd.IntValorUnitario + objeto.IntValorUnitario)) * objeto.IntPorDescuento;
+				objeto.IntValorDescuento = objeto.IntValorDescuento.Equals(val_descuento) ? objeto_bd.IntValorDescuento : (objeto_bd.IntValorDescuento - val_descuento) * -1;
+
+				
+
+				objeto = Convertir(objeto);
+				objeto = CalcularValores(objeto);
+
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto;
+
+		}*/
 
 
 	}
