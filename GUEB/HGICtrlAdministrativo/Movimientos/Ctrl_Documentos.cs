@@ -223,7 +223,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			
 			documento.IntNeto = documento.IntTotal - documento.IntRetFte;
-			documento.IntNeto = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
+			documento.IntNeto = decimal.Round(documento.IntNeto, decimales_cartera, MidpointRounding.AwayFromZero);
 
 
 			//Se hace cambio para que solo calcule segun la sumatoria del detalle
