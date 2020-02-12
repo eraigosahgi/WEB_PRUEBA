@@ -135,11 +135,36 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				Eliminar(objeto_bd);
 
+				bool act_cantidad = false;
+				bool act_vlunit = false;
+
 				objeto_bd.StrProducto = objeto.StrProducto;
-				objeto_bd.IntCantidad = objeto.IntCantidad;
-				objeto_bd.IntValorUnitario = objeto.IntValorUnitario;
-				objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
-				objeto_bd.IntValorDescuento = objeto.IntValorDescuento;
+				
+				if (!objeto.IntCantidad.Equals(objeto_bd.IntCantidad))
+				{
+					objeto_bd.IntCantidad = objeto.IntCantidad;
+					act_cantidad = true;
+				}
+				if (!objeto.IntValorUnitario.Equals(objeto_bd.IntValorUnitario))
+				{
+					objeto_bd.IntValorUnitario = objeto.IntValorUnitario;
+					act_vlunit = true;
+				}
+				if (objeto.IntPorDescuento != objeto_bd.IntPorDescuento && objeto.IntValorDescuento == objeto_bd.IntValorDescuento)
+				{
+					objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
+					objeto_bd.IntValorDescuento = (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario) * objeto_bd.IntPorDescuento;
+				}
+				else if (objeto.IntPorDescuento == objeto_bd.IntPorDescuento && objeto.IntValorDescuento != objeto_bd.IntValorDescuento)
+				{
+					objeto_bd.IntValorDescuento = objeto.IntValorDescuento;
+					objeto_bd.IntPorDescuento = objeto_bd.IntValorDescuento / (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario);
+				}
+				else if (act_cantidad == true || act_vlunit == true)
+				{
+					objeto_bd.IntValorDescuento = (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario) * objeto_bd.IntPorDescuento;
+				}
+
 				objeto_bd.IntGratis = objeto.IntGratis;
 
 
@@ -251,14 +276,6 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
 				objeto.IntPorDescuento = (objeto.IntPorDescuento == 0) && (objeto.IntValorDescuento > 0) ? decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal), 8, MidpointRounding.AwayFromZero) : objeto.IntPorDescuento;
 				objeto.IntValorDescuento = (objeto.IntPorDescuento > 0) && (objeto.IntValorDescuento == 0) ? decimal.Round((objeto.IntValorTotal * (objeto.IntPorDescuento)), decimales_detalle, MidpointRounding.AwayFromZero) : objeto.IntValorDescuento;
-				if ((objeto.IntValorTotal * objeto.IntPorDescuento) != objeto.IntValorDescuento)
-				{
-					if (decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal), 8,MidpointRounding.AwayFromZero) != objeto.IntPorDescuento)
-						objeto.IntPorDescuento = decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal),8, MidpointRounding.AwayFromZero);
-					
-					objeto.IntValorDescuento = decimal.Round((objeto.IntValorTotal * objeto.IntPorDescuento),decimales_detalle, MidpointRounding.AwayFromZero);
-				}
-
 				objeto.IntValorIva = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblIvas.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
 				objeto.StrUnidad = producto.StrUnidad;
 
