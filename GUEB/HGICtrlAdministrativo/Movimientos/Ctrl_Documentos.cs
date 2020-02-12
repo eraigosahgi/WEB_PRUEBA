@@ -180,36 +180,95 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 		}*/
 
-		public void TotalesDocumento(ref TblDocumentos documento, TblDetalleDocumentos detalle, bool eliminar_detalle = false)
+		public void TotalesDocumento(ref TblDocumentos documento)
 		{
 
-			if (!eliminar_detalle)
+			TblDocumentos objeto = documento;
+			TblTransacciones transaccion = new TblTransacciones();
+			transaccion = (from item in context.TblTransacciones where item.IntIdTransaccion.Equals(objeto.IntTransaccion) && item.IntEmpresa.Equals(objeto.IntEmpresa) select item).FirstOrDefault();
+
+			int decimales_totales = transaccion.IntDecimalesTotales;
+			int decimales_cartera = transaccion.IntDecimalesCartera;
+
+			//Obtengo los detalles que se tienen del documento para generar los calculos de los totales
+			List<TblDetalleDocumentos> detalles = (from item in context.TblDetalleDocumentos where item.IntTransaccion.Equals(objeto.IntTransaccion) && item.IntEmpresa.Equals(objeto.IntEmpresa) && item.IntDocumento.Equals(objeto.IntDocumento) select item).ToList();
+
+
+			documento.IntValor = decimal.Round(detalles.Sum(v => v.IntValorTotal), decimales_totales, MidpointRounding.AwayFromZero);
+			documento.IntDDescuento = decimal.Round(detalles.Sum(v => v.IntValorDescuento), decimales_totales, MidpointRounding.AwayFromZero);
+			documento.IntSubtotal = decimal.Round(detalles.Sum(v => v.IntVlrBaseImpto), decimales_totales, MidpointRounding.AwayFromZero);
+			if ((documento.IntValor - documento.IntDDescuento) != documento.IntSubtotal)
+				documento.IntSubtotal = documento.IntValor - documento.IntDDescuento;
+
+			documento.IntIva = decimal.Round(detalles.Sum(v => v.IntValorIva), decimales_totales, MidpointRounding.AwayFromZero);
+			documento.IntVrImpuesto1 = decimal.Round(detalles.Sum(v => v.IntVrImpuesto1), decimales_totales, MidpointRounding.AwayFromZero);
+			documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
+			documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
+
+			//Falta por agregar las demas validaciones con respecto al calculo de la Rete Fte
+			var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje > 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase > 0)).FirstOrDefault();
+			if (det != null)
 			{
-				documento.IntValor += detalle.IntValorTotal;
-				documento.IntDDescuento += detalle.IntValorDescuento;
-				documento.IntSubtotal += detalle.IntVlrBaseImpto;
-				documento.IntIva += detalle.IntValorIva;
-				documento.IntVrImpuesto1 += detalle.IntVrImpuesto1;
-				documento.IntTotal += detalle.IntVlrBaseImpto + detalle.IntValorIva + detalle.IntVrImpuesto1;
-				if (documento.IntSubtotal > detalle.TblProductos.TblRetencionFte.IntBase)
-					documento.IntRetFte += detalle.IntReteFte;
-				else
-					documento.IntRetFte = 0;
-				documento.IntNeto += (detalle.IntVlrBaseImpto + detalle.IntValorIva + detalle.IntVrImpuesto1) - detalle.IntReteFte;
-			}else
-			{
-				documento.IntValor -= detalle.IntValorTotal;
-				documento.IntDDescuento -= detalle.IntValorDescuento;
-				documento.IntSubtotal -= detalle.IntVlrBaseImpto;
-				documento.IntIva -= detalle.IntValorIva;
-				documento.IntVrImpuesto1 -= detalle.IntVrImpuesto1;
-				documento.IntTotal -= detalle.IntVlrBaseImpto + detalle.IntValorIva + detalle.IntVrImpuesto1;
-				if (documento.IntSubtotal > detalle.TblProductos.TblRetencionFte.IntBase)
-					documento.IntRetFte -= detalle.IntReteFte;
-				else
-					documento.IntRetFte = 0;
-				documento.IntNeto -= (detalle.IntVlrBaseImpto + detalle.IntValorIva + detalle.IntVrImpuesto1) - detalle.IntReteFte;
+
+				int tipo_persona = documento.TblTerceros.IntTipoPersona;
+				int resp05 = documento.TblTerceros.IntResp05;
+				decimal por_retfte = (tipo_persona == 2) ? det.TblProductos.TblRetencionFte.IntPorcentaje : ((resp05 == 1) ? det.TblProductos.TblRetencionFte.IntPorcentaje : det.TblProductos.TblRetencionFte.IntPorcentajePn);
+				decimal rete_fte = 0;
+				if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+					rete_fte = documento.IntSubtotal * por_retfte;
+
+				if(documento.IntRetFte != rete_fte)
+					documento.IntRetFte = decimal.Round(rete_fte, decimales_totales, MidpointRounding.AwayFromZero);
 			}
+
+			
+			documento.IntNeto = documento.IntTotal - documento.IntRetFte;
+			documento.IntNeto = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
+
+
+			//Se hace cambio para que solo calcule segun la sumatoria del detalle
+			#region MyRegion
+			//decimal.Round(documento.IntTotal, decimales_totales, MidpointRounding.AwayFromZero);
+
+			//if (!eliminar_detalle)
+			//{
+			//	documento.IntValor += decimal.Round(detalle.IntValorTotal, decimales_totales, MidpointRounding.AwayFromZero);
+			//	documento.IntDDescuento += decimal.Round(detalle.IntValorDescuento, decimales_totales, MidpointRounding.AwayFromZero);
+			//	if (detalle.IntGratis == false)
+			//		documento.IntSubtotal += decimal.Round(detalle.IntVlrBaseImpto, decimales_totales, MidpointRounding.AwayFromZero);
+			//	else
+			//		documento.IntSubtotal = documento.IntValor - documento.IntDDescuento;
+			//	documento.IntIva += decimal.Round(detalle.IntValorIva, decimales_totales, MidpointRounding.AwayFromZero);
+			//	documento.IntVrImpuesto1 += decimal.Round(detalle.IntVrImpuesto1, decimales_totales, MidpointRounding.AwayFromZero);
+			//	documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
+			//	documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
+			//	if (documento.IntSubtotal > detalle.TblProductos.TblRetencionFte.IntBase)
+			//		documento.IntRetFte += decimal.Round(detalle.IntReteFte, decimales_totales, MidpointRounding.AwayFromZero);
+			//	else
+			//		documento.IntRetFte = 0;
+			//	documento.IntNeto = documento.IntTotal - documento.IntRetFte;
+			//	documento.IntNeto = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
+			//}
+			//else
+			//{
+			//	documento.IntValor -= decimal.Round(detalle.IntValorTotal, decimales_totales, MidpointRounding.AwayFromZero);
+			//	documento.IntDDescuento -= decimal.Round(detalle.IntValorDescuento, decimales_totales, MidpointRounding.AwayFromZero);
+
+			//	if (detalle.IntGratis == false)
+			//		documento.IntSubtotal -= decimal.Round(detalle.IntValorTotal, decimales_totales, MidpointRounding.AwayFromZero) - detalle.IntValorDescuento;
+
+			//	documento.IntIva -= decimal.Round(detalle.IntValorIva, decimales_totales, MidpointRounding.AwayFromZero);
+			//	documento.IntVrImpuesto1 -= decimal.Round(detalle.IntVrImpuesto1, decimales_totales, MidpointRounding.AwayFromZero);
+			//	documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
+			//	documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
+			//	if (documento.IntSubtotal > detalle.TblProductos.TblRetencionFte.IntBase)
+			//		documento.IntRetFte -= decimal.Round(detalle.IntReteFte, decimales_totales, MidpointRounding.AwayFromZero);
+			//	else
+			//		documento.IntRetFte = 0;
+			//	documento.IntNeto = documento.IntTotal - documento.IntRetFte;
+			//	documento.IntNeto = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
+			//} 
+			#endregion
 
 			this.Edit(documento);
 
