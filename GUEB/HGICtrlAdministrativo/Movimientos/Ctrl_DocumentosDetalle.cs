@@ -249,12 +249,12 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				//este calculo tiene su proceso
 				objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
-				objeto.IntPorDescuento = (objeto.IntPorDescuento == 0) && (objeto.IntValorDescuento > 0) ? decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal), decimales_detalle, MidpointRounding.AwayFromZero) : objeto.IntPorDescuento;
+				objeto.IntPorDescuento = (objeto.IntPorDescuento == 0) && (objeto.IntValorDescuento > 0) ? decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal), 8, MidpointRounding.AwayFromZero) : objeto.IntPorDescuento;
 				objeto.IntValorDescuento = (objeto.IntPorDescuento > 0) && (objeto.IntValorDescuento == 0) ? decimal.Round((objeto.IntValorTotal * (objeto.IntPorDescuento)), decimales_detalle, MidpointRounding.AwayFromZero) : objeto.IntValorDescuento;
 				if ((objeto.IntValorTotal * objeto.IntPorDescuento) != objeto.IntValorDescuento)
 				{
-					if (decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal), decimales_detalle,MidpointRounding.AwayFromZero) != objeto.IntPorDescuento)
-						objeto.IntPorDescuento = decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal),decimales_detalle, MidpointRounding.AwayFromZero);
+					if (decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal), 8,MidpointRounding.AwayFromZero) != objeto.IntPorDescuento)
+						objeto.IntPorDescuento = decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal),8, MidpointRounding.AwayFromZero);
 					
 					objeto.IntValorDescuento = decimal.Round((objeto.IntValorTotal * objeto.IntPorDescuento),decimales_detalle, MidpointRounding.AwayFromZero);
 				}
