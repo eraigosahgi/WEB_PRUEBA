@@ -135,37 +135,48 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				Eliminar(objeto_bd);
 
-				bool act_cantidad = false;
-				bool act_vlunit = false;
+				bool act_valores = false;
 
 				objeto_bd.StrProducto = objeto.StrProducto;
 				
 				if (!objeto.IntCantidad.Equals(objeto_bd.IntCantidad))
 				{
 					objeto_bd.IntCantidad = objeto.IntCantidad;
-					act_cantidad = true;
+					act_valores = true;
 				}
 				if (!objeto.IntValorUnitario.Equals(objeto_bd.IntValorUnitario))
 				{
 					objeto_bd.IntValorUnitario = objeto.IntValorUnitario;
-					act_vlunit = true;
+					act_valores = true;
 				}
-				if (objeto.IntPorDescuento != objeto_bd.IntPorDescuento && objeto.IntValorDescuento == objeto_bd.IntValorDescuento)
+
+				if (objeto.IntGratis == false)
 				{
-					objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
-					objeto_bd.IntValorDescuento = (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario) * objeto_bd.IntPorDescuento;
+					if (objeto.IntPorDescuento != objeto_bd.IntPorDescuento && objeto.IntValorDescuento == objeto_bd.IntValorDescuento)
+					{
+						objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
+						objeto_bd.IntValorDescuento = (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario) * objeto_bd.IntPorDescuento;
+					}
+					else if (objeto.IntPorDescuento == objeto_bd.IntPorDescuento && objeto.IntValorDescuento != objeto_bd.IntValorDescuento)
+					{
+						objeto_bd.IntValorDescuento = objeto.IntValorDescuento;
+						objeto_bd.IntPorDescuento = objeto_bd.IntValorDescuento / (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario);
+					}
+					else if (act_valores == true)
+					{
+						objeto_bd.IntValorDescuento = (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario) * objeto_bd.IntPorDescuento;
+					}
 				}
-				else if (objeto.IntPorDescuento == objeto_bd.IntPorDescuento && objeto.IntValorDescuento != objeto_bd.IntValorDescuento)
+				else
 				{
-					objeto_bd.IntValorDescuento = objeto.IntValorDescuento;
-					objeto_bd.IntPorDescuento = objeto_bd.IntValorDescuento / (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario);
-				}
-				else if (act_cantidad == true || act_vlunit == true)
-				{
-					objeto_bd.IntValorDescuento = (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario) * objeto_bd.IntPorDescuento;
+					objeto_bd.IntPorDescuento = 0;
+					objeto_bd.IntValorDescuento = 0;
+
 				}
 
 				objeto_bd.IntGratis = objeto.IntGratis;
+
+
 
 
 				objeto_bd = Convertir(objeto_bd);
