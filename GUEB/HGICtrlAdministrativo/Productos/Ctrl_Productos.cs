@@ -80,6 +80,10 @@ namespace HGICtrlAdministrativo.Productos
 				objeto.StrUndCompra = "0";
 				objeto.StrProveedor = "0";
 				objeto.StrMoneda = "0";
+				objeto.StrLinea = "0";
+				objeto.StrGrupo = "0";
+				objeto.StrClase = "0";
+				objeto.StrTipo = "0";
 				objeto.IntVigente = 1;
 
 				objeto_retorno = this.Add(objeto);
