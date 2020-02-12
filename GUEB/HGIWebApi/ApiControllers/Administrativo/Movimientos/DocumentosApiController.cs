@@ -88,9 +88,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				if (documento == null)
 					throw new ApplicationException("Documento no encontrado");
 
+
+				var habilitar_documento = true;
+
 				//Resultado de validación con permisos
 				var resultado = new
 				{
+					habilitar_documento,
 					documento.IntTransaccion,
 					documento.IntDocumento,
 					documento.StrTercero,

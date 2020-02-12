@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlAdministrativo;
+using HGICtrlUtilidades;
 using HGICtrlUtilidades.Recursos;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -184,6 +185,8 @@ namespace HGIWebApi.ApiControllers
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 				int consecutivo = _documento.ConsultarDocumentoConsecutivo(codigo_transaccion);
 
+				Ctrl_Calendario _calendario = new Ctrl_Calendario(auth);
+				TblCalendarioAdm calendario = _calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
 				var resultado = new
 				{
 					//habilita la opcion en el encabezado para ingresar el codigo de la transaccion a usar - debe ser asi por defecto
@@ -227,7 +230,9 @@ namespace HGIWebApi.ApiControllers
 					det_mostrar_vrimpuesto1 = (transaccion.IntManImpuesto1 == 1) ? true : false,
 					det_mostrar_producto_gratis = (transaccion.IntGratis == 1) ? true : false,
 					det_capturar_valor_unitario = true,
-					det_cantidad_minima = transaccion.IntCantidadMinima
+					det_cantidad_minima = transaccion.IntCantidadMinima,
+					fecha_inicial_periodo = calendario.DatFechaInicial,
+					fecha_final_periodo = calendario.DatFechaFinal
 				};
 
 				//Respuesta exitosa

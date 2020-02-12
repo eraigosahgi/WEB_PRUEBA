@@ -1,10 +1,21 @@
 ﻿
-
+<!--//Se deben mover estas clases al dx global una vez se terminen de validar las clases que se necesitan-->
 <style>
 	.dx-datagrid-headers {
 		color: orangered;
 		font-size: 14px;
 		font-weight: bold;
+	}
+
+	.dx-state-disabled.dx-widget, .dx-state-disabled .dx-widget {
+		opacity: 0.8;
+		-webkit-user-select: none;
+		-moz-user-select: none;
+		-ms-user-select: none;
+		user-select: none;
+		-webkit-touch-callout: none;
+		zoom: 1;
+		cursor: default;
 	}
 </style>
 
@@ -302,7 +313,7 @@
 					<div class="card">
 						<div class="card-body">
 							<div class="row">
-
+								<div id="panel_Documento_Detalle" ></div>
 								<div id="gridDocumentos"></div>
 							</div>
 						</div>
@@ -436,12 +447,12 @@
 				<div class="col-md-1" style="padding-left:0px; padding-right:0px">
 					<div class="col-md-12" style="padding-right:0px">
 						<!--<button tabindex="4" type="button" class="btn bg-success-400 btn-float Next" id="BtnGuardarDocumento" ><i class="dx-icon-save"></i> <span>Guardar</span></button>-->
-						<div id="BtnGuardarDocumento"><button tabindex="4" type="button" class="btn bg-success-400 btn-float Next" id="BtnGuardarDocumento"><i class="dx-icon-save"></i> <span>Guardar</span></button></div>						
+						<div id="BtnGuardarDocumento"><button tabindex="4" type="button" class="btn bg-success-400 btn-float Next" id="BtnGuardarDocumento"><i class="dx-icon-save"></i> <span>Guardar</span></button></div>
 					</div>
 					<div class="col-md-12" style="padding-right:0px; margin-top:2px;">
 						<button type="button" class="btn btn-danger btn-float"><i class="dx-icon-trash"></i> <span>Eliminar</span></button>
 					</div>
-					
+
 				</div>
 			</div>
 		</div>
@@ -460,10 +471,8 @@
 				<div>
 					<hr />
 					<div class="card-body">
-						<p>Encabezado</p>
 						<div id="summary_documento"></div>
 						<hr />
-						<p>Detalle</p>
 						<div id="summary_documento_detalle"></div>
 					</div>
 
