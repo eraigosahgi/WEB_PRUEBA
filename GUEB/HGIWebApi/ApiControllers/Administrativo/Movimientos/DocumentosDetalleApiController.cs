@@ -39,7 +39,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion,detalle.IntDocumento);
 
 				//Proceso que hace ERP
-				_documento.TotalesDocumento(ref documento,detalle);
+				_documento.TotalesDocumento(ref documento);
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -128,13 +128,36 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				//Guardamos registro
 				TblDocumentosDetalle.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
-				TblDetalleDocumentos detalle = _detalle.Actualizar(TblDocumentosDetalle);
+
+				/*
+				TblDetalleDocumentos detalle_calculado = new TblDetalleDocumentos();
+
+				detalle_calculado.StrProducto = TblDocumentosDetalle.StrProducto;
+				detalle_calculado.IntCantidad = TblDocumentosDetalle.IntCantidad;
+				detalle_calculado.IntValorUnitario = TblDocumentosDetalle.IntValorUnitario;
+				detalle_calculado.IntPorDescuento = TblDocumentosDetalle.IntPorDescuento;
+				detalle_calculado.IntValorDescuento = TblDocumentosDetalle.IntValorDescuento;
+				detalle_calculado.IntGratis = TblDocumentosDetalle.IntGratis;
+				detalle_calculado.IdSeguridad = TblDocumentosDetalle.IdSeguridad;
+				detalle_calculado.IntTransaccion = TblDocumentosDetalle.IntTransaccion;
+				detalle_calculado.IntEmpresa = TblDocumentosDetalle.IntEmpresa;
+				//detalle_calculado.TblProductos.TblRetencionFte = TblDocumentosDetalle.TblProductos.TblRetencionFte;
+
+				detalle_calculado = _detalle.Convertir(detalle_calculado);
+				detalle_calculado = _detalle.CalcularDetalleAct(detalle_calculado);
+				//detalle_calculado = _detalle.CalcularValores(TblDocumentosDetalle);*/
+
+				_detalle = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle(auth);
+				TblDetalleDocumentos detalle = new TblDetalleDocumentos();
+				detalle = _detalle.Actualizar(TblDocumentosDetalle);
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
 
+				//detalle_calculado.TblProductos = detalle.TblProductos;
+
 				//Proceso que hace ERP
-				_documento.TotalesDocumento(ref documento, detalle);
+				_documento.TotalesDocumento(ref documento);
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -228,7 +251,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
 
 				//Proceso que hace ERP
-				_documento.TotalesDocumento(ref documento, detalle,true);
+				_documento.TotalesDocumento(ref documento);
 
 				_detalle.Eliminar(detalle);
 
