@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using HGIData.Modelo;
 using HGIData.ControllerSql;
 using HGICtrlUtilidades;
+using System.Data.SqlClient;
 
 namespace HGICtrlGeneral.Terceros
 {
@@ -24,11 +25,11 @@ namespace HGICtrlGeneral.Terceros
 		/// <returns>objetos</returns>
 		public List<TblTerceros> Consultar()
 		{
+						
 			var datos = (from item in context.TblTerceros
-						 where item.IntIdentificacion !=null						 
-						 select item).Take(1000).ToList();
-						 
-
+						 where item.IntIdentificacion != null
+						 select item).Take(10000).ToList();
+												
 			return datos;
 		}
 
