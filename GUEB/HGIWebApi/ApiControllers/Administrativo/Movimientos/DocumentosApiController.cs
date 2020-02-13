@@ -88,8 +88,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				if (documento == null)
 					throw new ApplicationException("Documento no encontrado");
 
-
-				var habilitar_documento = true;
+				//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
+				//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
+				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
+				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
 
 				//Resultado de validación con permisos
 				var resultado = new
@@ -186,21 +188,53 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
+					habilitar_documento = true,
 					documento.IntTransaccion,
 					documento.IntDocumento,
 					documento.StrTercero,
 					documento.DatFecha,
+					documento.IntTranAux,
 					documento.IntDocRef,
 					documento.DatVencimiento,
 					documento.StrPlazo,
 					documento.IntPorDescuento,
+					documento.IntValor,
+					documento.IntSubtotal,
+					documento.IntDDescuento,
+					documento.IntIva,
+					documento.IntVrImpuesto1,
+					documento.IntTotal,
+					documento.IntRetFte,
+					documento.IntRetIva,
+					documento.IntRetCree,
+					documento.IntRetIca,
+					documento.IntNeto,
 					documento.IdSeguridad,
-					detalle = documento.TblDetalleDocumentos.Select(det => new
+					documento.StrObservaciones,
+					documento.IntConceptoNotasDian,
+					documento.StrConceptoDocAdicional,
+					documento.DatFecha1,
+					documento.DatFecha2,
+					documento.DatFecha3,
+					documento.DatFecha4,					
+					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,
 						det.IntDocumento,
-						det.StrProducto
-					}),
+						det.StrProducto,
+						det.TblProductos.StrDescripcion,
+						det.IntGratis,
+						det.IntCantidad,
+						det.IntValorUnitario,
+						det.IntValorIva,
+						det.IntValorTotal,
+						IntPorDescuento = det.IntPorDescuento,
+						det.IntValorDescuento,
+						det.IntVrImpuesto1,
+						det.IntVlrBaseImpto,
+						det.IdSeguridad,
+						det.IntId
+					}).OrderBy(d => d.IntId),
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -246,6 +280,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Resultado de validación con permisos
 				var resultado = new
 				{
+					habilitar_documento = true,
 					documento.IntTransaccion,
 					documento.IntDocumento,
 					documento.StrTercero,

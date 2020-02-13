@@ -44,6 +44,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
+					habilitar_documento=true,
 					documento.IntTransaccion,
 					documento.IntDocumento,
 					documento.StrTercero,
@@ -162,6 +163,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
+					habilitar_documento = true,
 					documento.IntTransaccion,
 					documento.IntDocumento,
 					documento.StrTercero,
@@ -258,6 +260,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
+					habilitar_documento = true,
 					documento.IntTransaccion,
 					documento.IntDocumento,
 					documento.StrTercero,
