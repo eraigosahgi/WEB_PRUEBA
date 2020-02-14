@@ -78,7 +78,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 					$("#BtnAgregarUnidad").dxButton({
 						icon: "plus",
 						onClick: function (e) {
-							abrirModalComboTabla('modal_Unidades');
+							abrirModal('modal_Unidades');
 							$rootScope.nuevaUnidad();
 						}
 					});
