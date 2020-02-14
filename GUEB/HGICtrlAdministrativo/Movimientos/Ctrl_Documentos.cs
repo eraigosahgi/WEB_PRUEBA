@@ -225,51 +225,6 @@ namespace HGICtrlAdministrativo.Movimientos
 			documento.IntNeto = documento.IntTotal - documento.IntRetFte;
 			documento.IntNeto = decimal.Round(documento.IntNeto, decimales_cartera, MidpointRounding.AwayFromZero);
 
-
-			//Se hace cambio para que solo calcule segun la sumatoria del detalle
-			#region MyRegion
-			//decimal.Round(documento.IntTotal, decimales_totales, MidpointRounding.AwayFromZero);
-
-			//if (!eliminar_detalle)
-			//{
-			//	documento.IntValor += decimal.Round(detalle.IntValorTotal, decimales_totales, MidpointRounding.AwayFromZero);
-			//	documento.IntDDescuento += decimal.Round(detalle.IntValorDescuento, decimales_totales, MidpointRounding.AwayFromZero);
-			//	if (detalle.IntGratis == false)
-			//		documento.IntSubtotal += decimal.Round(detalle.IntVlrBaseImpto, decimales_totales, MidpointRounding.AwayFromZero);
-			//	else
-			//		documento.IntSubtotal = documento.IntValor - documento.IntDDescuento;
-			//	documento.IntIva += decimal.Round(detalle.IntValorIva, decimales_totales, MidpointRounding.AwayFromZero);
-			//	documento.IntVrImpuesto1 += decimal.Round(detalle.IntVrImpuesto1, decimales_totales, MidpointRounding.AwayFromZero);
-			//	documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
-			//	documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
-			//	if (documento.IntSubtotal > detalle.TblProductos.TblRetencionFte.IntBase)
-			//		documento.IntRetFte += decimal.Round(detalle.IntReteFte, decimales_totales, MidpointRounding.AwayFromZero);
-			//	else
-			//		documento.IntRetFte = 0;
-			//	documento.IntNeto = documento.IntTotal - documento.IntRetFte;
-			//	documento.IntNeto = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
-			//}
-			//else
-			//{
-			//	documento.IntValor -= decimal.Round(detalle.IntValorTotal, decimales_totales, MidpointRounding.AwayFromZero);
-			//	documento.IntDDescuento -= decimal.Round(detalle.IntValorDescuento, decimales_totales, MidpointRounding.AwayFromZero);
-
-			//	if (detalle.IntGratis == false)
-			//		documento.IntSubtotal -= decimal.Round(detalle.IntValorTotal, decimales_totales, MidpointRounding.AwayFromZero) - detalle.IntValorDescuento;
-
-			//	documento.IntIva -= decimal.Round(detalle.IntValorIva, decimales_totales, MidpointRounding.AwayFromZero);
-			//	documento.IntVrImpuesto1 -= decimal.Round(detalle.IntVrImpuesto1, decimales_totales, MidpointRounding.AwayFromZero);
-			//	documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
-			//	documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
-			//	if (documento.IntSubtotal > detalle.TblProductos.TblRetencionFte.IntBase)
-			//		documento.IntRetFte -= decimal.Round(detalle.IntReteFte, decimales_totales, MidpointRounding.AwayFromZero);
-			//	else
-			//		documento.IntRetFte = 0;
-			//	documento.IntNeto = documento.IntTotal - documento.IntRetFte;
-			//	documento.IntNeto = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
-			//} 
-			#endregion
-
 			this.Edit(documento);
 
 		}
@@ -282,6 +237,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		public List<TblDocumentos> Consultar(string codigo_transaccion)
 		{
 			var datos = (from item in context.TblDocumentos
+						.Include("TblDetalleDocumentos")
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 							&& item.IntTransaccion.Equals(codigo_transaccion)
 				select item).ToList();

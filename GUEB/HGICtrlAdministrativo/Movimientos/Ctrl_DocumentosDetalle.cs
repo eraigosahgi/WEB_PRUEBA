@@ -199,6 +199,42 @@ namespace HGICtrlAdministrativo.Movimientos
 			return objeto_bd;
 		}
 
+
+		/// <summary>
+		/// Actualiza el detalle y los totales del documento
+		/// </summary>
+		/// <param name="objeto">Objeto Tbl del detalle que tiene modificacion</param>
+		/// <returns>Objeto Tbl del documento con totales Actualizados</returns>
+		public TblDocumentos ActualizarDocumentoDet(TblDetalleDocumentos objeto)
+		{
+
+			TblDocumentos documento = new TblDocumentos();
+			try
+			{
+				TblDetalleDocumentos detalle = new TblDetalleDocumentos();
+				detalle = Actualizar(objeto);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(autenticacion);
+				documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
+
+				//Proceso que hace ERP
+				_documento.TotalesDocumento(ref documento);
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return documento;
+
+		}
+
 		/// <summary>
 		/// Eliminar
 		/// </summary>
