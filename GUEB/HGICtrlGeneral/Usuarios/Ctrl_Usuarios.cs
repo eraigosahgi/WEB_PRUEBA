@@ -19,7 +19,6 @@ namespace HGICtrlGeneral.Usuarios
 
 		#endregion
 
-
 		#region Consultar
 
 		/// <summary>
@@ -112,7 +111,6 @@ namespace HGICtrlGeneral.Usuarios
 
 
 		#endregion
-
 
 		#region Solicitudes
 
@@ -245,7 +243,6 @@ namespace HGICtrlGeneral.Usuarios
 
 		#endregion
 
-
 		#region Editar
 
 		public TblUsuarios Actualizar(TblUsuarios objeto)
@@ -313,6 +310,75 @@ namespace HGICtrlGeneral.Usuarios
 
 		#endregion
 
+		#region Insertar
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblUsuarios Insertar(TblUsuarios objeto)
+		{
+			TblUsuarios objeto_retorno = null;
 
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto.StrClave = Cl_Seguridad.Encripta(objeto.StrClave);
+				objeto.IdSeguridad = Guid.NewGuid();
+
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdUsuario);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+		#endregion
+
+		#region Eliminar
+		/// <summary>
+		/// Eliminar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblUsuarios Eliminar(Guid IdSeguridad)
+		{
+			TblUsuarios objeto_retorno = null;
+
+			try
+			{
+				if (IdSeguridad == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = Consultar(IdSeguridad);
+
+				if (objeto_retorno == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				this.Delete(objeto_retorno);
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (IdSeguridad != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto_retorno);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+		#endregion
 	}
 }

@@ -411,6 +411,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			showRowLines: true,
 			showColumnLines: true,
 			showBorders: true,
+			scrolling: {
+				mode: "virtual"
+			},
 			onFocusedCellChanging: function (e) {
 				var registro_anterior = e.prevRowIndex + 1;
 				var registro_actual = e.newRowIndex + 1;
@@ -457,6 +460,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 			allowColumnResizing: true,
 			columns: [
+			//Consecutivo
 			{
 
 				width: "3%",
@@ -471,6 +475,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						.appendTo(container);
 				},
 			},
+			//Botón Eliminar
 			{
 				caption: "",
 				width: "3%",
@@ -583,6 +588,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						.appendTo(container);
 				}
 			},
+			//Producto Gratis
 			{
 				caption: "Gratis",
 				dataField: "IntGratis",
@@ -593,7 +599,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				disabled: !data.habilitar_documento,
 				cellTemplate: function (container, options) {
 					Documento_Indice++;
-					$('<div style=" margin-top: 20%;  margin-left: 20%;" id="txtDocumento_Detalle_Producto_Gratis_' + consecutivoProducto + '"></div>').dxCheckBox({
+					$('<div style=" margin-top: 20%; " id="txtDocumento_Detalle_Producto_Gratis_' + consecutivoProducto + '"></div>').dxCheckBox({
 						value: options.data.IntGratis,
 						name: "txtDocumento_Detalle_Producto_Gratis_cursor_" + consecutivoProducto,
 						disabled: !data.habilitar_documento,
@@ -1119,7 +1125,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//Botoón guardar
 	$("#BtnGuardarDocumento").dxButton({
-		text: "",
+		text: "Guardar",
+		type:"success",
 		validationGroup: ValidarGestionDocumento,
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
@@ -1129,10 +1136,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				abrirModal("modal_Documento_validacion");
 			}
 		},
-		onContentReady: function (e) {
-			//Una vez cargue todo el documento, quito styles que estan de mas
-			$('#BtnGuardarDocumento').removeClass("dx-button dx-button-normal dx-button-mode-contained dx-widget");
-		}
+		//onContentReady: function (e) {
+		//	//Una vez cargue todo el documento, quito styles que estan de mas
+		//	$('#BtnGuardarDocumento').removeClass("dx-button dx-button-normal dx-button-mode-contained dx-widget");
+		//}
 	});
 
 	//Consultar Documento

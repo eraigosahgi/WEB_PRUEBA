@@ -1,6 +1,6 @@
 ﻿
 
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades", "AppSrvTarifasIva","AppSrvComboTabla", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvCalendarioAdmin", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN"]);
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvComboTabla", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvCalendarioAdmin", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvUsuarios"]);
 
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
@@ -38,6 +38,9 @@ app.config(function ($routeProvider) {
 	})
 	.when("/Empresas", {
 		templateUrl: '/Views/Pages/General/Configuracion/EmpresasConsulta.html'
+	})
+	.when("/Usuarios", {
+		templateUrl: '/Views/Pages/General/Usuarios/UsuariosConsulta.html'
 	})
 	.otherwise({
 		template: "<h3>Pagina no existe</h3>"
@@ -125,6 +128,20 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 	};
 
 
+
+	var formatos = {
+		"parametro_g_valor": "2",
+		"parametro_g_valor_d": "2",
+		"parametro_g_precio": "2",
+		"parametro_g_cantidad": "2",
+		"parametro_g_porcentaje": "2"
+	}
+
+	console.log(formatos.toString());
+	sessionStorage.setItem("ListaFormatos", formatos);
+
+	//formatos = JSON.parse(sessionStorage.getItem("ListaFormatos"));
+
 });
 
 
@@ -132,5 +149,6 @@ app.controller("homeController", function ($scope, $location, $route) {
 	$('#lbltituloPagina').text("");
 	$('#lblRutaPagina').text("Inicio");
 });
+
 
 

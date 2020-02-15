@@ -168,6 +168,7 @@
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Unidades.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Documentos.js" />
     <Content Include="AppScripts\Pages\General\Transacciones\Transacciones.js" />
+    <Content Include="AppScripts\Pages\General\Usuarios\Usuarios.js" />
     <Content Include="AppScripts\Pages\Login\Autenticacion.js" />
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosDocAdicionalDIAN.js" />
@@ -3065,6 +3066,8 @@
     <Content Include="Views\Pages\General\ImpuestosUnidades\UnidadesGestion.html" />
     <Content Include="Views\Pages\General\Transacciones\TransaccionesConsulta.html" />
     <Content Include="Views\Pages\General\Transacciones\TransaccionesGestion.html" />
+    <Content Include="Views\Pages\General\Usuarios\UsuariosConsulta.html" />
+    <Content Include="Views\Pages\General\Usuarios\UsuariosGestion.html" />
     <Content Include="Views\Pages\Login\Autenticacion.html" />
     <Content Include="Views\Pages\Login\RestablecerClave.html" />
     <Content Include="Web.config">

@@ -1,5 +1,4 @@
-﻿
-<!--//Se deben mover estas clases al dx global una vez se terminen de validar las clases que se necesitan-->
+﻿<!--//Se deben mover estas clases al dx global una vez se terminen de validar las clases que se necesitan-->
 <style>
 	.dx-datagrid-headers {
 		color: orangered;
@@ -17,6 +16,8 @@
 		zoom: 1;
 		cursor: default;
 	}
+
+	
 </style>
 
 
@@ -56,10 +57,26 @@
 						</div>
 					</div>
 				</div>
+
 			</div>
 			<hr />
 			<div class="row">
-				<div class="col-md-11">
+
+				<!--Panel de botones-->
+				<div class="col-md-12">
+					<div style="float: right !important; margin-bottom:-30px;">
+						<div style="margin-left:10px; ">
+							<div id="BtnGuardarDocumento"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+			<div class="row">
+
+				<div class="col-md-12">
+
 					<!--Panel Encabezado del documento-->
 					<div class="menu dropdown-content wmin-xl- show">
 
@@ -313,8 +330,9 @@
 					<div class="card">
 						<div class="card-body">
 							<div class="row">
-								<div id="panel_Documento_Detalle" ></div>
-								<div id="gridDocumentos"></div>
+								<div id="panel_Documento_Detalle"></div>
+								<div id="gridDocumentos" style="padding-top:10px; padding-left:0px; padding-right:0px "></div>
+
 							</div>
 						</div>
 					</div>
@@ -443,17 +461,7 @@
 					</div>
 
 				</div>
-				<!--Panel de botones-->
-				<div class="col-md-1" style="padding-left:0px; padding-right:0px">
-					<div class="col-md-12" style="padding-right:0px">
-						<!--<button tabindex="4" type="button" class="btn bg-success-400 btn-float Next" id="BtnGuardarDocumento" ><i class="dx-icon-save"></i> <span>Guardar</span></button>-->
-						<div id="BtnGuardarDocumento"><button tabindex="4" type="button" class="btn bg-success-400 btn-float Next" id="BtnGuardarDocumento"><i class="dx-icon-save"></i> <span>Guardar</span></button></div>
-					</div>
-					<div class="col-md-12" style="padding-right:0px; margin-top:2px;">
-						<button type="button" class="btn btn-danger btn-float"><i class="dx-icon-trash"></i> <span>Eliminar</span></button>
-					</div>
 
-				</div>
 			</div>
 		</div>
 	</form>
