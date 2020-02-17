@@ -43,8 +43,7 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
 	$scope.CodigoUsuario;
 	//Consultar Usuarios
 	$rootScope.consultarUsuarios = function (data) {
-		Usuarios = data;
-		console.log(data);
+		Usuarios = data;		
 		$rootScope.cargarUsuarios(Usuarios);
 		$("#gridUsuarios").dxDataGrid({
 			dataSource: {
@@ -236,7 +235,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 
 	$("#txtGestion_Usuario_Nombre").dxTextBox({
 		tabIndex: 10511001,
-		accessKey: "StrNombre",		
+		accessKey: "StrNombre",
 		onValueChanged: function (data) {
 			txt_hgi_usuario_nombre = data.value;
 		}
@@ -260,7 +259,15 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionUsuarios,
-		validationRules: [{
+		validationRules: [
+		{
+			type: "required",
+			message: "El correo es obligatorio"
+		},
+		{
+			type: "email",
+			message: "Email invalido"
+		}, {
 			type: "stringLength",
 			max: 50,
 			min: 0,
@@ -371,6 +378,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 					StrIdUsuario: data.StrIdUsuario,
 					StrNombre: data.StrNombre,
 					StrMail: data.StrMail,
+					StrClave: data.StrClave,
 					IntEstadoUsuario: data.IntEstadoUsuario,
 					Permiso: {
 						Agregar: Agregar,
@@ -445,8 +453,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 		txt_hgi_usuario_Proceso = "Editar";
 		$('input[accesskey="StrIdUsuario"]').attr('id', 'txtStrIdUsuario');
 		setTimeout(function () {
-			$("#txtGestion_Usuario_Nombre").focus();
-			console.log("SI");
+			$("#txtGestion_Usuario_Nombre").focus();			
 		}, 500);
 	}
 
@@ -481,16 +488,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 						console.log(error);
 					});
 			}
-		}
-		////Validamos tecla Delete para eliminar
-		//if (evt.key == 'Delete' && Eliminar == "visibility") {
-		//	if (CodigoUsuarioGlobal != undefined && CodigoUsuarioGlobal != "") {
-		//		var r = confirm("Desea eliminar la Usuario '" + CodigoUsuarioGlobal + "' ?");
-		//		if (r == true) {
-		//			$rootScope.EliminarUsuario(CodigoUsuarioGlobal);
-		//		}
-		//	}
-		//}
+		}		
 	});
 
 

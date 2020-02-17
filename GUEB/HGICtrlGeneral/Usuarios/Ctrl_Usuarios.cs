@@ -3,6 +3,7 @@ using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.IO;
@@ -270,6 +271,73 @@ namespace HGICtrlGeneral.Usuarios
 			return objeto_retorno;
 		}
 
+
+		/// <summary>
+		/// Actualiza los datos del usuario
+		/// </summary>
+		/// <param name="objeto"></param>
+		/// <returns></returns>
+		public TblUsuarios ActualizarGeneral(TblUsuarios objeto)
+		{
+			TblUsuarios objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				//Validamos si tiene Id de seguridad
+				if (objeto.IdSeguridad != null)
+				{
+					//Si tiene guid de seguridad, entonces consultamos por guid				
+					objeto_retorno = Consultar(objeto.IdSeguridad.Value);
+				}
+				else
+				{
+					//De no tener guid de seguridad, entonces consultamos por StrIdUsuario
+					objeto_retorno = Consultar(objeto.StrIdUsuario);
+					if (objeto_retorno != null)
+					{
+						objeto_retorno.IdSeguridad = Guid.NewGuid();
+					}
+				}
+
+				//validamos que exista
+				if (objeto_retorno == null)
+					throw new ApplicationException("Usuario No existe.");
+
+
+				//Luego asignamos los datos que deseamos actualizar
+				objeto_retorno.StrMail = objeto.StrMail;
+				objeto_retorno.StrNombre = objeto.StrNombre;
+				objeto_retorno.IntEstadoUsuario = objeto.IntEstadoUsuario;
+
+				//Si la clave cifrada es distinta a la clave actual, entonces tomamos la clave actual y la ciframos.
+				if (objeto_retorno.StrClave != objeto.StrClave)
+				{
+					objeto_retorno.StrClave = Cl_Seguridad.Encripta(objeto.StrClave);
+				}
+
+				objeto_retorno = this.Edit(objeto_retorno);
+
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdUsuario);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+
+
+
 		/// <summary>
 		/// Actualiza la información de periodo del usuario.
 		/// </summary>
@@ -327,6 +395,12 @@ namespace HGICtrlGeneral.Usuarios
 
 				objeto.StrClave = Cl_Seguridad.Encripta(objeto.StrClave);
 				objeto.IdSeguridad = Guid.NewGuid();
+
+				objeto.StrArea = (string.IsNullOrEmpty(objeto.StrArea)) ? "0" : objeto.StrArea;
+				objeto.StrVendedor = (string.IsNullOrEmpty(objeto.StrVendedor)) ? "0" : objeto.StrVendedor;
+				objeto.IntEmpresaAd = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				objeto.IntPeriodoAd = autenticacion.App_Parametros.UsuarioPeriodo;
+				objeto.IntAnoAd = autenticacion.App_Parametros.UsuarioAnyo;
 
 				objeto_retorno = this.Add(objeto);
 			}

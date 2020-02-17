@@ -70,6 +70,7 @@
     <Compile Include="Enumerables\DatosFijos\TipoIdentificacion.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoIva.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoPersona.cs" />
+    <Compile Include="Enumerables\DatosFijos\TipoUsuario.cs" />
     <Compile Include="Enumerables\Generales\Accion.cs" />
     <Compile Include="Enumerables\Generales\Crud.cs" />
     <Compile Include="Enumerables\Generales\MotorBd.cs" />

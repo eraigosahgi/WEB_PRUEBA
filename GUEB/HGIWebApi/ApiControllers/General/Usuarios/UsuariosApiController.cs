@@ -391,8 +391,8 @@ namespace HGIWebApi.ApiControllers
 
 		[JwtAuthentication]
 		[HttpPut]
-		[Route("api/Usuarios/Actualizar")]
-		public HttpResponseMessage Actualizar(TblUsuarios TblUsuarios)
+		[Route("api/Usuarios/ActualizarGeneral")]
+		public HttpResponseMessage ActualizarGeneral(TblUsuarios TblUsuarios)
 		{
 			try
 			{
@@ -401,7 +401,7 @@ namespace HGIWebApi.ApiControllers
 
 				Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
 
-				TblUsuarios Usuario = _usuario.Actualizar(TblUsuarios);
+				TblUsuarios Usuario = _usuario.ActualizarGeneral(TblUsuarios);
 
 				var resultado = new
 				{

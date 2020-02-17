@@ -128,20 +128,6 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 	};
 
 
-
-	var formatos = {
-		"parametro_g_valor": "2",
-		"parametro_g_valor_d": "2",
-		"parametro_g_precio": "2",
-		"parametro_g_cantidad": "2",
-		"parametro_g_porcentaje": "2"
-	}
-
-	console.log(formatos.toString());
-	sessionStorage.setItem("ListaFormatos", formatos);
-
-	//formatos = JSON.parse(sessionStorage.getItem("ListaFormatos"));
-
 });
 
 

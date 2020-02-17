@@ -33,7 +33,7 @@
 	}
 
 	this.Editar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + "/api/Usuarios/Actualizar", data: datos, method: 'Put' }).then(function (response) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + "/api/Usuarios/ActualizarGeneral", data: datos, method: 'Put' }).then(function (response) {
 			DevExpress.ui.notify("Usuario Actualizado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
