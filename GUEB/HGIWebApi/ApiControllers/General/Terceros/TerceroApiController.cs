@@ -67,10 +67,10 @@ namespace HGIWebApi.ApiControllers
 					//Resultado de validación sin permisos
 					resultado = terceros.Select(d => new
 					{
-						Codigo = d.IntIdentificacion,
+						Codigo = d.StrIdTercero,
 						Descripcion = d.StrNombre,
 						IdSeguridad = d.IdSeguridad
-					}).Where(x=>x.Codigo!=null).Where(d=>d.Codigo !="" );
+					});
 
 				}
 

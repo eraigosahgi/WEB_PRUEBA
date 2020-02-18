@@ -1,7 +1,10 @@
 ﻿using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Data.Entity.Core.Metadata.Edm;
+using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -53,6 +56,47 @@ namespace HGICtrlGeneral.Usuarios
 									  select item).FirstOrDefault();
 
 				return lista_permisos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+
+		/// <summary>
+		/// Retorna la lista de opciones y permisos de un usuario especifico
+		/// </summary>
+		/// <returns></returns>
+		public object Consultar(string usuario)
+		{
+			try
+			{
+
+				var datos = (from opciones_por_usuario in context.TblOpcXUsuario
+							 join opciones in context.TblOpciones on opciones_por_usuario.Opcion equals opciones.IdOpcion into opciones_usuarios
+							 from resultado in opciones_usuarios.DefaultIfEmpty()
+							 where opciones_por_usuario.Usuario.Equals(usuario)
+							 //&& resultado.Aplicacion == autenticacion.App_Codigo
+							 && resultado.OpcionPadre != "0"
+							 && resultado.Aplicacion == 1
+							 select new
+							 {
+								 Codigo = resultado.IdOpcion,
+								 Dependencia = resultado.OpcionPadre,
+								 resultado.Descripcion,
+								 opciones_por_usuario.Activado,
+								 opciones_por_usuario.Editar,
+								 opciones_por_usuario.Ingresar,
+								 opciones_por_usuario.Anular,
+								 opciones_por_usuario.Imprimir,
+								 opciones_por_usuario.Gestion,
+								 opciones_por_usuario.Servicios,
+								 opciones_por_usuario.Eliminar,
+
+							 }).ToList();
+				return datos;
 			}
 			catch (Exception exception)
 			{

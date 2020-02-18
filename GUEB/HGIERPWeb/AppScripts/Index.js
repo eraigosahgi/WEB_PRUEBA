@@ -1,6 +1,6 @@
 ﻿
 
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvComboTabla", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvCalendarioAdmin", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvUsuarios"]);
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvComboTabla", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvCalendarioAdmin", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvUsuarios", "AppSrvOpcionesPorUsuario"]);
 
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
@@ -41,6 +41,9 @@ app.config(function ($routeProvider) {
 	})
 	.when("/Usuarios", {
 		templateUrl: '/Views/Pages/General/Usuarios/UsuariosConsulta.html'
+	})
+	.when("/UsuariosPermisos", {
+		templateUrl: '/Views/Pages/General/Usuarios/UsuariosPermisos.html'
 	})
 	.otherwise({
 		template: "<h3>Pagina no existe</h3>"

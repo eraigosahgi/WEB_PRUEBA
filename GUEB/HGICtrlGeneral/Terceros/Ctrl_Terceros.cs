@@ -25,11 +25,10 @@ namespace HGICtrlGeneral.Terceros
 		/// <returns>objetos</returns>
 		public List<TblTerceros> Consultar()
 		{
-						
-			var datos = (from item in context.TblTerceros
-						 where item.IntIdentificacion != null
-						 select item).Take(10000).ToList();
-												
+
+			var datos = (from item in context.TblTerceros.AsNoTracking()						 
+						 select item).ToList();
+
 			return datos;
 		}
 

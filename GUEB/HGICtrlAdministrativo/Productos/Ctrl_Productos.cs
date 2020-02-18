@@ -24,7 +24,7 @@ namespace HGICtrlAdministrativo.Productos
 		/// <returns>objetos</returns>
 		public List<TblProductos> Consultar()
 		{
-			var datos = (from item in context.TblProductos
+			var datos = (from item in context.TblProductos.AsNoTracking()
 						 select item).ToList();
 
 			return datos;

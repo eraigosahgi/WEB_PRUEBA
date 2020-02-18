@@ -1,0 +1,46 @@
+﻿using HGICtrlGeneral.Usuarios;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers.General.Usuarios
+{
+	[Route("api/OpcionesPorUsuario/{0}")]
+	public class OpcionesPorUsuarioApiController : ApiController
+	{
+
+		private string CodigoOpcion = CodigosPermisos.PermisosxUsuario;
+
+		[JwtAuthentication]
+		[HttpGet]
+
+		public HttpResponseMessage Obtener(string usuario)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+
+				Ctrl_Permisos _opciones = new Ctrl_Permisos(auth);
+
+				var Lista_Opciones = _opciones.Consultar(usuario); 
+
+				return Request.CreateResponse(HttpStatusCode.OK, Lista_Opciones);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+	}
+}

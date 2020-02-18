@@ -171,6 +171,7 @@
     <Compile Include="ApiControllers\General\Terceros\RegimenVentasApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\TerceroApiController.cs" />
     <Compile Include="ApiControllers\General\Transacciones\TransaccionesApiController.cs" />
+    <Compile Include="ApiControllers\General\Usuarios\OpcionesPorUsuarioApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\UsuariosApiController.cs" />
     <Compile Include="ApiControllers\TokenApi.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
