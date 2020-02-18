@@ -161,7 +161,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 		[JwtAuthentication]
 		[HttpGet]
-		[Route("api/DatosFijos/TipoPersona")]
+		[Route("api/DatosFijos/ConsultarTipoUsuario")]
 		public HttpResponseMessage ConsultarTipoUsuario()
 		{
 			try

@@ -195,7 +195,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 	});
 
 
-	//Carga las empresas al array
+	
 	function CargarProductos(data) {
 		if (data != "") {
 			data.forEach(function (d) {

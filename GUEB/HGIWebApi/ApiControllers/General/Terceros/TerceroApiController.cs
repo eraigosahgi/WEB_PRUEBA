@@ -38,14 +38,20 @@ namespace HGIWebApi.ApiControllers
 				{
 					resultado = terceros.Select(d => new
 					{
-						d.IntIdentificacion,
+						d.StrIdTercero,
+						d.IntDv,
+						Identificacion = string.Format("{0}{1}", d.StrTipoId, d.StrIdTercero),
 						d.StrApellido1,
 						d.StrApellido2,
 						d.StrNombre,
 						d.StrNombre1,
 						d.StrNombre2,
-						d.IntDireccion,
+						d.StrNombreComercial,
+						d.DatFechaIngreso,
+						d.DatFechaAct,
+						d.StrDireccion,
 						d.StrTelefono,
+						d.StrCelular,
 						d.IntTipoTercero,
 						d.StrVendedor,
 						d.StrCiudad,
@@ -53,7 +59,16 @@ namespace HGIWebApi.ApiControllers
 						d.IntTipoPersona,
 						d.StrMailFE,
 						d.StrMail,
+						d.StrWeb,
 						d.StrCodPostal,
+						d.IntRegimen,
+						d.StrActividadEco,
+						d.IntResp05,
+						d.IntResp07,
+						d.IntResp09,
+						d.IntResp35,
+						d.IntAutoRetenedor,
+						d.IntGranContribuyente,
 						Permiso = new
 						{
 							auth.App_Opcion_Usuario.Ingresar,
@@ -149,6 +164,71 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
+		#region Actualizar
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Terceros/Actualizar")]
+		public HttpResponseMessage Actualizar(TblTerceros TblTercero)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
+
+
+				//Guardamos registro
+				TblTerceros tercero = _tercero.Actualizar(TblTercero);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					tercero.StrIdTercero,
+					tercero.IdSeguridad,
+					tercero.StrApellido1,
+					tercero.StrApellido2,
+					tercero.StrNombre,
+					tercero.StrNombre1,
+					tercero.StrNombre2,
+					tercero.StrNombreComercial,
+					tercero.DatFechaIngreso,
+					tercero.IntDireccion,
+					tercero.StrTelefono,
+					tercero.IntTipoTercero,
+					tercero.StrVendedor,
+					tercero.StrCiudad,
+					tercero.StrTipoId,
+					tercero.IntTipoPersona,
+					tercero.StrMailFE,
+					tercero.StrMail,
+					tercero.StrWeb,
+					tercero.StrCodPostal,
+					tercero.StrActividadEco,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+		#endregion
+
 
 		[JwtAuthentication]
 		[HttpPost]
@@ -168,12 +248,15 @@ namespace HGIWebApi.ApiControllers
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
-					tercero.IntIdentificacion,
+					tercero.StrIdTercero,
+					tercero.IdSeguridad,
 					tercero.StrApellido1,
 					tercero.StrApellido2,
 					tercero.StrNombre,
 					tercero.StrNombre1,
 					tercero.StrNombre2,
+					tercero.StrNombreComercial,
+					tercero.DatFechaIngreso,
 					tercero.IntDireccion,
 					tercero.StrTelefono,
 					tercero.IntTipoTercero,
@@ -183,7 +266,9 @@ namespace HGIWebApi.ApiControllers
 					tercero.IntTipoPersona,
 					tercero.StrMailFE,
 					tercero.StrMail,
+					tercero.StrWeb,
 					tercero.StrCodPostal,
+					tercero.StrActividadEco,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -226,12 +311,14 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = new
 				{
-					tercero.IntIdentificacion,
+					tercero.StrIdTercero,
 					tercero.StrApellido1,
 					tercero.StrApellido2,
 					tercero.StrNombre,
 					tercero.StrNombre1,
 					tercero.StrNombre2,
+					tercero.StrNombreComercial,
+					tercero.DatFechaIngreso,
 					tercero.IntDireccion,
 					tercero.StrTelefono,
 					tercero.IntTipoTercero,
@@ -284,7 +371,7 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = new
 				{
-					tercero.IntIdentificacion,
+					tercero.StrIdTercero,
 					tercero.StrNombre,
 					
 					Permiso = new
@@ -293,6 +380,111 @@ namespace HGIWebApi.ApiControllers
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
 					}
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+		// GET: api/TercerosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Terceros/ConsultarConPaginacion")]
+		public HttpResponseMessage ConsultarConPaginacion(int desde, int hasta)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
+
+				List<TblTerceros> Terceros = _tercero.ConsultarConPaginacion(desde, hasta);
+				var resultado = Terceros.Select(d => new
+				{
+					d.StrIdTercero,
+					d.IdSeguridad,
+					Identificacion = string.Format("{0}-{1}", d.StrTipoId, d.StrIdTercero),
+					d.IntDv,
+					d.StrApellido1,
+					d.StrApellido2,
+					d.StrNombre,
+					d.StrNombre1,
+					d.StrNombre2,
+					d.StrNombreComercial,
+					d.DatFechaIngreso,
+					d.DatFechaAct,
+					d.StrDireccion,
+					d.StrTelefono,
+					d.StrCelular,
+					d.IntTipoTercero,
+					d.StrVendedor,
+					d.StrCiudad,
+					d.StrTipoId,
+					d.IntTipoPersona,
+					d.StrMailFE,
+					d.StrMail,
+					d.StrWeb,
+					d.StrCodPostal,
+					d.IntRegimen,
+					d.StrActividadEco,
+					d.IntResp05,
+					d.IntResp07,
+					d.IntResp09,
+					d.IntResp35,
+					d.IntAutoRetenedor,
+					d.IntGranContribuyente,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				});
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+			//select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
+		}
+
+
+		// GET: api/TercerosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Terceros/CalcularDv")]
+		public HttpResponseMessage CalcularDv(string codigo_identificacion)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				var resultado = new
+				{
+					dv = Cl_Generales.CalculoDv(codigo_identificacion)
 				};
 
 				//Respuesta exitosa

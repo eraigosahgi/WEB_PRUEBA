@@ -83,6 +83,7 @@
     <Compile Include="Enumerables\Registro\TipoBloqueo.cs" />
     <Compile Include="Funciones\Arbol.cs" />
     <Compile Include="Funciones\Cl_Archivos.cs" />
+    <Compile Include="Funciones\Cl_Generales.cs" />
     <Compile Include="Funciones\Cl_Enumeracion.cs" />
     <Compile Include="Funciones\Cl_Fecha.cs" />
     <Compile Include="Funciones\Cl_FuncionesBD.cs" />
