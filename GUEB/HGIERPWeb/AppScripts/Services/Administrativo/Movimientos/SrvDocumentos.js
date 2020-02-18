@@ -4,7 +4,7 @@
 })
 .service('SrvDocumentos', function ($http, $location, $q) {
 
-	//Ontener todos los Documentos
+	//Obtener todos los Documentos
 	this.Obtener = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/Consultar').then(function (response) {
 			return response.data;
@@ -14,7 +14,18 @@
 		});
 	}
 
-	//Ontener todos los Documentos
+	//Obtener todos los Documentos
+	this.ObtenerGeneral = function (codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultaGeneral?codigo_transaccion=' + codigo_transaccion + '&fecha_inicial=' + fecha_inicial + '&fecha_final=' + fecha_final + '&numero_documento=' + numero_documento + '&tercero=' + tercero).then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+
+	//Obtener todos los Documentos
 	this.ObtenerPorDocumento = function (codigo_transaccion, codigo_documento) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarPorDocumento?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento).then(function (response) {
 			return response.data;

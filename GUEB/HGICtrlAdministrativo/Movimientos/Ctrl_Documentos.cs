@@ -245,6 +245,17 @@ namespace HGICtrlAdministrativo.Movimientos
 			return datos;
 		}
 
+		public List<TblDocumentos> ConsultarGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
+		{
+			var datos = (from item in context.TblDocumentos						
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							&& item.IntTransaccion.Equals("04")
+						 select item).ToList();
+
+			return datos;
+		}
+
+
 
 		/// <summary>
 		/// Obtiene todos los datos

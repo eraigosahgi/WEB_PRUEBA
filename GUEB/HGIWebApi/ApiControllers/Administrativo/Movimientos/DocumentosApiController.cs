@@ -70,6 +70,72 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 		}
 
+
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Documentos/ConsultaGeneral")]
+		public HttpResponseMessage ConsultaGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+				List<TblDocumentos> documentos = _documento.ConsultarGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero);
+
+				object resultado;
+				//Resultado de validación con permisos
+				resultado = documentos.Select(d => new
+				{
+					d.IdSeguridad,
+					IntTransaccion = string.Format("{0}-{1}", d.IntTransaccion, d.TblTransacciones.StrDescripcion),
+					IntDocumento = string.Format("{0}-{1}", d.TblTransacciones.StrPrefijo, d.IntDocumento),
+					d.DatFecha,
+					d.DatVencimiento,
+					d.IntDocRef,
+					d.StrTercero,
+					Nombre_Tercero = (d.TblTerceros != null) ? d.TblTerceros.StrNombre : "",
+					d.IntValor,
+					d.IntValor1,
+					d.IntValor2,
+					d.IntValor3,
+					d.IntValor4,
+					d.IntSubtotal,
+					d.IntIva,
+					d.IntRetIva,
+					d.IntRetIca,
+					d.IntRetFte,
+					d.StrPlazo,
+					d.IntPorDescuento,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				});
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+
 		// GET: api/DocumentosApi
 		[JwtAuthentication]
 		[HttpGet]
@@ -216,7 +282,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.DatFecha1,
 					documento.DatFecha2,
 					documento.DatFecha3,
-					documento.DatFecha4,					
+					documento.DatFecha4,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,

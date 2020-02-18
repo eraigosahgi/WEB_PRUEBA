@@ -31,7 +31,7 @@ app.config(function ($routeProvider) {
 		controller: 'homeController'
 	})
 	.when("/Documentos", {
-		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
+		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosConsulta.html'
 	})
 	.when("/Transacciones", {
 		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesConsulta.html'
