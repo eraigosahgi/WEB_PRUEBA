@@ -202,8 +202,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					showRowLines: true,
 					showColumnLines: true,
 					showBorders: true,
-					focusedRowEnabled: true,
-					//columnAutoWidth: true,
+					focusedRowEnabled: true,					
 					allowColumnResizing: true,
 					keyExpr: "IdSeguridad",
 					filterRow: {
@@ -243,7 +242,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 							options: {
 								icon: "refresh",
 								onClick: function () {
-									ObtenerDocumentos();
+									ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
 								}
 							}
 						})
@@ -1528,6 +1527,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		text: "Atras",
 		type: "default",		
 		onClick: function (e) {
+			window.location.assign("../Masters/Master.html#!/Documentos");
 		}
 	});
 
@@ -2622,15 +2622,11 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 		for (i = 0; i < fLen; i++) {
 			if (Datos_F4_Producto[i].Codigo == Codigo) {
 				$("#txtDocumento_Detalle_Producto_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Producto[i].Codigo });
-				$('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text(Datos_F4_Producto[i].Descripcion.toString());
-				//$('#txtDocumento_Detalle_Cantidad_' + documento_idControlProducto).val(1);
-				//$('#txtDocumento_Detalle_ValorUnitario_' + documento_idControlProducto).val(Datos_F4_Producto[i].Precio);
+				$('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text(Datos_F4_Producto[i].Descripcion.toString());				
 				$("#txtDocumento_Detalle_Cantidad_" + documento_idControlProducto).dxNumberBox({ value: 1 });
 				$("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].Precio });
 				documento_detalle_activo.StrProducto = Codigo;
-				//ActualizarDocumentoDetalle(documento_detalle_activo);
-				//Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
-
+				
 				ProductoExiste = true;
 				break;
 			}
@@ -2638,8 +2634,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 
 		if (ProductoExiste == false) {
 			$('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text("");
-			$('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).focus();
-			//$('#txtDocumento_Detalle_Producto_' + documento_idControlProducto).dxTextBox({ value: "" });;
+			$('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).focus();			
 			DevExpress.ui.notify("Producto No Existe", 'error', 3000);
 			return false;
 		}
