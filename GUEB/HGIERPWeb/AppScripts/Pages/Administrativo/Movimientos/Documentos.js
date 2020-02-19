@@ -52,6 +52,10 @@ var detalle_en_blanco = {
 
 app.controller('DocumentosConsultaController', function DocumentosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvTransacciones) {
 
+
+	$('#lbltituloPagina').text("Consulta de Documentos");
+	$('#lblRutaPagina').text("Consulta de Documentos");
+
 	var txtDocumento_Lista_Transacciones = "";
 	var txtDocumento_Numero_Documento = "";
 	var fecha_inicio = "";
