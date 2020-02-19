@@ -62,20 +62,20 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 		SrvTerceros.ObtenerConPaginacion(Desde, Hasta).then(function (response) {
 			$rootScope.consultarTerceros(response);
 			//*************************************************************************				
-			CantRegCargados = AlmacenTerceros._array.length;
-			CargarAsyn();
-			function CargarAsyn() {
-				SrvTerceros.ObtenerConPaginacion(CantRegCargados, TotalRegistros).then(function (data) {
-					CantRegCargados += data.length;
-					if (data.length > 0) {
-						CargarTerceros(data);
-						CargarAsyn();
-					} else {
-						$('#waitRegistros').hide();
-					}
+			//CantRegCargados = AlmacenTerceros._array.length;
+			//CargarAsyn();
+			//function CargarAsyn() {
+			//	SrvTerceros.ObtenerConPaginacion(CantRegCargados, TotalRegistros).then(function (data) {
+			//		CantRegCargados += data.length;
+			//		if (data.length > 0) {
+			//			CargarTerceros(data);
+			//			CargarAsyn();
+			//		} else {
+			//			$('#waitRegistros').hide();
+			//		}
 
-				});
-			}
+			//	});
+			//}
 			//*************************************************************************	
 		});
 	}
@@ -167,7 +167,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
 
-									var r = confirm("Desea eliminar la Tercero '" + options.data.StrIdTercero + "' ?");
+									var r = confirm("Desea eliminar el Tercero '" + options.data.StrIdTercero + "' ?");
 									if (r == true) {
 										$rootScope.EliminarTercero(options.data.IdSeguridad);
 									}
@@ -848,8 +848,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		Proceso = "Nuevo";
 		$('input[accesskey="StrIdTercero"]').attr('id', 'txtTercero_Id');
 		setTimeout(function () {
-			$('#txtTercero_Id').focus();
-		}, 500);
+			$("input[name=controltxtTercero_Id]").focus();
+		}, 300);
 	}
 
 	$rootScope.editarTercero = function (data) {

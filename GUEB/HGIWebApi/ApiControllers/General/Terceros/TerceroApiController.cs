@@ -276,6 +276,10 @@ namespace HGIWebApi.ApiControllers
 				//Guardamos registro
 				TblTerceros tercero = _tercero.Insertar(TblTercero);
 
+				
+
+
+
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
@@ -297,7 +301,7 @@ namespace HGIWebApi.ApiControllers
 					tercero.IntTipoTercero,
 					tercero.StrVendedor,
 					tercero.StrCiudad,
-					Nombre_ciudad = tercero.TblCiudades.StrDescripcion,
+					Nombre_ciudad = (tercero.TblCiudades == null) ? "": "" ,
 					tercero.StrTipoId,
 					tercero.IntTipoPersona,
 					tercero.StrMailFE,
