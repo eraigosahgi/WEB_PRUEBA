@@ -104,7 +104,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 			showColumnLines: true,
 			showBorders: true,
 			focusedRowEnabled: true,
-			keyExpr: "IdSeguridad",
+			keyExpr: "StrIdTercero",
 			filterRow: {
 				visible: true,
 				applyFilter: "auto"
@@ -186,7 +186,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 				visible: false
 			}, {
 				dataField: "StrIdTercero",
-				caption: "Nímero Identificación",
+				caption: "Número Identificación",
 				dataType: "string",
 				visible: false
 			}, {
@@ -207,8 +207,13 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 				dataType: "string"
 			}, {
 				caption: "Ciudad",
-				dataField: "StrCiudad",
+				dataField: "Nombre_ciudad",
 				dataType: "string"
+			}, {
+				caption: "Código Ciudad",
+				dataField: "StrCiudad",
+				dataType: "string",
+				visible: false
 			}, {
 				caption: "Email Fac. E",
 				dataField: "StrMailFE",
@@ -305,7 +310,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		name: "controltxtTercero_Id",
 		onValueChanged: function (data) {
 			Datos_Tercero_Codigo = data.value;
-			CalcularDV();
+			if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined) {
+				CalcularDV();
+			}
 		}
 	}).dxValidator({
 		validationGroup: GrupoValidarTerceroGestion,
@@ -515,19 +522,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
-	$("#txtTercero_Email").dxTextBox({
-		tabIndex: 101211016,
-		name: "controltxtTercero_Email",
-		onValueChanged: function (data) {
-			Datos_Tercero_Email = data.value;
-		}
-	});
-
 	$("#txtTercero_CodigoPostal").dxTextBox({
-		tabIndex: 101211017,
+		tabIndex: 101211016,
 		name: "controltxtTercero_CodigoPostal",
 		onValueChanged: function (data) {
 			Datos_Tercero_CodigoPostal = data.value;
+		}
+	});
+
+	$("#txtTercero_Email").dxTextBox({
+		tabIndex: 101211017,
+		name: "controltxtTercero_Email",
+		onValueChanged: function (data) {
+			Datos_Tercero_Email = data.value;
 		}
 	});
 
@@ -675,7 +682,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				StrWeb: Datos_Tercero_Web,
 				IntRegimen: txt_hgi_RegimenVentas,
 				StrMailFE: Datos_Tercero_EmailFE,
-
 				StrMail: Datos_Tercero_Email,
 				StrCodPostal: Datos_Tercero_CodigoPostal,
 				IntAutoRetenedor: (Datos_Tercero_Resp15 == true) ? 1 : 0,
@@ -693,21 +699,42 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 
 				var NuevoTercero = [{
-					StrTipoId: data.StrTipoId,
 					IdSeguridad: data.IdSeguridad,
-					StrIdTercero: data.Identificacion,
+					Identificacion: data.Identificacion,
+					StrIdTercero: data.StrIdTercero,
 					StrNombre: data.StrNombre,
-					StrDireccion: data.Direccion,
+					StrApellido1: data.StrApellido1,
+					StrApellido2: data.StrApellido2,
+					StrNombre1: data.StrNombre1,
+					StrNombre2: data.StrNombre2,
+					StrNombreComercial: data.StrNombreComercial,
+					DatFechaIngreso: data.DatFechaIngreso,
+					StrDireccion: data.StrDireccion,
 					StrTelefono: data.StrTelefono,
+					StrCelular: data.StrCelular,
+					IntTipoPersona: data.IntTipoPersona,
+					StrActividadEco: data.StrActividadEco,
 					StrCiudad: data.StrCiudad,
+					Nombre_ciudad : data.Nombre_ciudad,
+					StrTipoId: data.StrTipoId,
+					StrWeb: data.StrWeb,
+					IntRegimen: data.IntRegimen,
 					StrMailFE: data.StrMailFE,
+					StrMail: data.StrMail,
+					StrCodPostal: data.StrCodPostal,
+					IntAutoRetenedor: data.IntAutoRetenedor,
+					IntGranContribuyente: data.IntGranContribuyente,
+					IntResp05: data.IntResp05,
+					IntResp07: data.IntResp07,
+					IntResp09: data.IntResp09,
+					IntResp35: data.IntResp35,
 					Permiso: {
 						Agregar: Agregar,
 						Editar: Editar,
 						Eliminar: Eliminar
 					}
 				}];
-				CodigoTerceroGlobal = data.StrIdTercero;
+				CodigoTerceroGlobal = data.IdSeguridad;
 				$rootScope.CargarTerceros(NuevoTercero);
 				FocoRegistro(data.StrIdTercero);
 
@@ -721,13 +748,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				//Cierro la vista modal
 				cerrarModal('modal_Terceros');
 			}, function (response) {
-				$('#txtTercero_Id').focus();
+				//$('#txtTercero_Id').focus();
 			});
 		}
 		//Editar
 		if (Proceso == "Editar") {
 
 			var ObjTercero = ({
+				IdSeguridad: CodigoTerceroGlobal,
 				StrIdTercero: Datos_Tercero_Codigo,
 				IntDv: Datos_Tercero_Dv,
 				StrNombre: Datos_Tercero_Nombre,
@@ -736,7 +764,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				StrNombre1: Datos_Tercero_PNombre,
 				StrNombre2: Datos_Tercero_SNombre,
 				StrNombreComercial: Datos_Tercero_NombreCom,
-				DatFechaIngreso: Datos_Tercero_FechaIng,
+				DatFechaIngreso: txt_hgi_Tercero_FechaIng,
 				StrDireccion: Datos_Tercero_Direccion,
 				StrTelefono: Datos_Tercero_StrTelefono,
 				StrCelular: Datos_Tercero_StrCelular,
@@ -749,19 +777,21 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				StrMailFE: Datos_Tercero_EmailFE,
 				StrMail: Datos_Tercero_Email,
 				StrCodPostal: Datos_Tercero_CodigoPostal,
-				IntAutoRetenedor: Datos_Tercero_Resp15,
-				IntGranContribuyente: Datos_Tercero_Resp13,
-				IntResp05: Datos_Tercero_Resp05,
-				IntResp07: Datos_Tercero_Resp07,
-				IntResp09: Datos_Tercero_Resp09,
-				IntResp35: Datos_Tercero_Resp35,
+				IntAutoRetenedor: (Datos_Tercero_Resp15 == true) ? 1 : 0,
+				IntGranContribuyente: (Datos_Tercero_Resp13 == true) ? 1 : 0,
+				IntResp05: (Datos_Tercero_Resp05 == true) ? 1 : 0,
+				IntResp07: (Datos_Tercero_Resp07 == true) ? 1 : 0,
+				IntResp09: (Datos_Tercero_Resp09 == true) ? 1 : 0,
+				IntResp35: (Datos_Tercero_Resp35 == true) ? 1 : 0,
 			});
 
 			SrvTerceros.Editar(ObjTercero).then(function (data) {
 
 				var TerceroActualizada = {
 					IdSeguridad: data.IdSeguridad,
-					StrTercero: data.StrNombre,
+					Identificacion: data.Identificacion,
+					StrIdTercero: data.StrIdTercero,
+					StrNombre: data.StrNombre,
 					StrApellido1: data.StrApellido1,
 					StrApellido2: data.StrApellido2,
 					StrNombre1: data.StrNombre1,
@@ -774,6 +804,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					IntTipoPersona: txt_hgi_TipoPersona,
 					StrActividadEco: txt_hgi_ActividadEconomica,
 					StrCiudad: txt_hgi_Ciudades,
+					Nombre_ciudad: data.Nombre_ciudad,
 					StrTipoId: txt_hgi_TipoId,
 					StrWeb: data.StrWeb,
 					IntRegimen: txt_hgi_RegimenVentas,
@@ -793,33 +824,21 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					}
 				};
 
-				//Validamos si cambio la clave primaria del Maestro
-				if (data.IdSeguridad != CodigoTerceroGlobal) {
+				//Si solo cambio datos de la unidad, entonces solo hacemos update
+				AlmacenTerceros.push([{
+					type: "update",
+					key: data.IdSeguridad,
+					data: TerceroActualizada
+				}]);
 
-					//Eliminamos la Unidad
-					AlmacenTerceros.push([{
-						type: "remove",
-						key: CodigoTerceroGlobal
-					}]);
-					//Se carga nuevamente la Unidad					
-					$rootScope.CargarTerceros(TerceroActualizada);
-				} else {
-					//Si solo cambio datos de la unidad, entonces solo hacemos update
-					AlmacenTerceros.push([{
-						type: "update",
-						key: CodigoTerceroGlobal,
-						data: TerceroActualizada
-					}]);
-				}
-				CodigoTerceroGlobal = data.IdSeguridad;
 				limpiarTercero();
-				FocoRegistro(data.IdSeguridad);
+				FocoRegistro(data.StrIdTercero);
 				$("#gridTerceros").dxDataGrid("instance").refresh();
 				$("#gridTerceros").dxDataGrid("instance").focus();
 				//Cierro la vista modal				
 				cerrarModal('modal_Terceros');
 			}, function (response) {
-				$('#txtTercero_Id').focus();
+				//$('#txtTercero_Id').focus();
 			});
 		}
 	}
@@ -834,7 +853,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	}
 
 	$rootScope.editarTercero = function (data) {
-		CodigoTerceroGlobal = data.StrIdTercero;
+		CodigoTerceroGlobal = data.IdSeguridad;
 
 
 		Proceso = "Editar";
@@ -858,7 +877,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		Set_Ciudades(data.StrCiudad);
 		$("#txtTercero_Email").dxTextBox({ value: data.StrMail });
 		$("#txtTercero_EmailFE").dxTextBox({ value: data.StrMailFE });
-		Set_ActividadEconomica(data.StrActividadEcoEco);
+		Set_ActividadEconomica(data.StrActividadEco);
 		$("#txtTercero_CodigoPostal").dxTextBox({ value: data.StrCodPostal });
 		Set_RegimenVentas(data.IntRegimen);
 		$("#txtTercero_Resp05").dxCheckBox({ value: data.IntResp05 });
@@ -871,8 +890,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
-			$('input[name="controltxtTercero_Descripcion"]').focus();
-		}, 100);
+			$("input[name=txt_filtro_TipoId]").focus();
+		}, 500);
 	}
 
 	limpiarTercero = function () {
@@ -889,7 +908,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#txtTercero_Direccion").dxTextBox({ value: "" });
 		$("#txtTercero_Telefono").dxTextBox({ value: "" });
 		$("#txtTercero_Celular").dxTextBox({ value: "" });
-		$("#txtTercero_FechaIng").dxDateBox({ value: "" });
+		//$("#txtTercero_FechaIng").dxDateBox({ value: "" });
 		Set_TipoPersona("");
 		$("#txtTercero_Fax").dxTextBox({ value: "" });
 		$("#txtTercero_Web").dxTextBox({ value: "" });
@@ -909,17 +928,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
-			$('input[name="controlTxtTercero_Codigo"]').focus();
+			$("input[name=controltxtTercero_Id]").focus();
 		}, 100);
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
-	}
-
-	function FocoRegistro(registro) {
-		setTimeout(function () {
-			$("#gridTerceros").dxDataGrid({ focusedRowKey: registro });
-		}, 500);
 	}
 
 
@@ -942,3 +955,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 
 });
+
+function FocoRegistro(registro) {
+	setTimeout(function () {
+		$("#gridTerceros").dxDataGrid({ focusedRowKey: registro });
+	}, 500);
+}

@@ -25,7 +25,6 @@ namespace HGICtrlGeneral.Terceros
 		/// <returns>objetos</returns>
 		public List<TblTerceros> Consultar()
 		{
-
 			var datos = (from item in context.TblTerceros.AsNoTracking()									 
 						 select item).ToList();
 
@@ -85,6 +84,7 @@ namespace HGICtrlGeneral.Terceros
 				objeto.StrCategoriaPuntos = "0";
 				objeto.StrVendedor = "0";
 				objeto.IntTEstado = 1;
+				objeto.IntTipoTercero = "0";
 				objeto.IdSeguridad = Guid.NewGuid();
 
 				objeto_retorno = this.Add(objeto);
@@ -94,7 +94,7 @@ namespace HGICtrlGeneral.Terceros
 				string mensaje_adicional = string.Empty;
 
 				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdentificacion);
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdTercero);
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
@@ -126,7 +126,7 @@ namespace HGICtrlGeneral.Terceros
 				string mensaje_adicional = string.Empty;
 
 				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdentificacion);
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdTercero);
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
@@ -153,11 +153,36 @@ namespace HGICtrlGeneral.Terceros
 
 
 
-				objeto_retorno = Consultar(objeto.StrIdTercero);
+				objeto_retorno = Consultar(objeto.IdSeguridad.ToString());
 				if (objeto_retorno == null)
 					throw new ApplicationException("Registro No encontrado.");
 
 				//Falta poner los campos que se actualizan
+				objeto_retorno.StrNombre = objeto.StrNombre;
+				objeto_retorno.StrApellido1= objeto.StrApellido1;
+				objeto_retorno.StrApellido2= objeto.StrApellido2;
+				objeto_retorno.StrNombre1= objeto.StrNombre1;
+				objeto_retorno.StrNombre2= objeto.StrNombre2;
+				objeto_retorno.StrNombreComercial= objeto.StrNombreComercial;
+				objeto_retorno.DatFechaIngreso= objeto.DatFechaIngreso;
+				objeto_retorno.StrDireccion= objeto.StrDireccion;
+				objeto_retorno.StrTelefono= objeto.StrTelefono;
+				objeto_retorno.StrCelular= objeto.StrCelular;
+				objeto_retorno.IntTipoPersona= objeto.IntTipoPersona;
+				objeto_retorno.StrActividadEco= objeto.StrActividadEco;
+				objeto_retorno.StrCiudad= objeto.StrCiudad;
+				objeto_retorno.StrTipoId= objeto.StrTipoId;
+				objeto_retorno.StrWeb= objeto.StrWeb;
+				objeto_retorno.IntRegimen= objeto.IntRegimen;
+				objeto_retorno.StrMailFE= objeto.StrMailFE;
+				objeto_retorno.StrMail= objeto.StrMail;
+				objeto_retorno.StrCodPostal= objeto.StrCodPostal;
+				objeto_retorno.IntAutoRetenedor= objeto.IntAutoRetenedor;
+				objeto_retorno.IntGranContribuyente= objeto.IntGranContribuyente;
+				objeto_retorno.IntResp05= objeto.IntResp05;
+				objeto_retorno.IntResp07= objeto.IntResp07;
+				objeto_retorno.IntResp09= objeto.IntResp09;
+				objeto_retorno.IntResp35= objeto.IntResp35;
 
 				objeto_retorno = this.Edit(objeto_retorno);
 			}
