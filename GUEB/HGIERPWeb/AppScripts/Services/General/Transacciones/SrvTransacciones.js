@@ -38,7 +38,7 @@
 	//Guardar Documento
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Insertar/', data: datos, method: 'Post' }).then(function (response) {
-			DevExpress.ui.notify("Documento Creado con exito", 'success', 3000);
+			DevExpress.ui.notify("Registro Creado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -47,9 +47,9 @@
 	}
 
 	//Editar  Documento
-	this.Editar = function (datos, unidad) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Actualizar?Unidad=' + unidad, data: datos, method: 'Put' }).then(function (response) {
-			DevExpress.ui.notify("Documento Actualizado con exito", 'success', 3000);
+	this.Editar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
+			DevExpress.ui.notify("Registro Actualizado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -59,8 +59,8 @@
 
 	//Eliminar Documento
 	this.Eliminar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Eliminar?StrIdUnidad=' + datos, method: 'DELETE' }).then(function (response) {
-			DevExpress.ui.notify("Documento Eliminado con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Eliminar?codigo_transaccion=' + datos, method: 'DELETE' }).then(function (response) {
+			DevExpress.ui.notify("Registro Eliminado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);

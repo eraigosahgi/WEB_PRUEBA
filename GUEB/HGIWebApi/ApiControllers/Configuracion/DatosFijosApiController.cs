@@ -1,9 +1,13 @@
 ﻿using HGICtrlUtilidades;
+using HGIWebApi.Objects;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Reflection;
+using System.Security.Claims;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 
@@ -52,6 +56,182 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarTipoDocumentoElectronico")]
+		public HttpResponseMessage ConsultarTipoDocumentoElectronico()
+		{
+			try
+			{
+				List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(TipoDocumentoElectronico)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoDocumentoElectronico>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					resultado.Add(item);
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarTipoIva")]
+		public HttpResponseMessage ConsultarTipoIva()
+		{
+			try
+			{
+				List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(TipoIva)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoIva>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					resultado.Add(item);
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarFactura")]
+		public HttpResponseMessage ConsultarFactura()
+		{
+			try
+			{
+				List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(Factura)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Factura>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					resultado.Add(item);
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarFacturacionElectronica")]
+		public HttpResponseMessage ConsultarFacturacionElectronica()
+		{
+			try
+			{
+				List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+
+				TokenApiController clase = new TokenApiController();
+				var identity = User?.Identity as ClaimsIdentity;
+
+				ObjAuth datos_token = new ObjAuth();
+				datos_token = clase.ObtenerClaims(identity);
+
+				string tipo_ambiente = string.Empty;
+
+				if (datos_token.IdentificacionEmpresa.Equals("811021438"))
+					tipo_ambiente = "*";
+				else tipo_ambiente = "publico";
+
+				foreach (var value in Enum.GetValues(typeof(FacturacionElectronica)))
+				{
+					FieldInfo fi = value.GetType().GetField(value.ToString());
+					AmbientValueAttribute[] ambiente = (AmbientValueAttribute[])fi.GetCustomAttributes(typeof(AmbientValueAttribute), false);
+					if (tipo_ambiente != "*")
+					{
+						if (ambiente[0].Value.ToString() == tipo_ambiente)
+						{
+							string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FacturacionElectronica>((int)value)))).Split(',');
+							item = new ObjDatosFijos();
+							item.Codigo = datos_enum[0].ToString();
+							item.Descripcion = datos_enum[1].ToString();
+							resultado.Add(item);
+						}
+					}
+					else
+					{
+						string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FacturacionElectronica>((int)value)))).Split(',');
+						item = new ObjDatosFijos();
+						item.Codigo = datos_enum[0].ToString();
+						item.Descripcion = datos_enum[1].ToString();
+						resultado.Add(item);
+					}
+				}
+
+
+
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
 
 
 		[JwtAuthentication]

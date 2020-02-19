@@ -8,7 +8,7 @@
 			<div class="row">
 				<div class="col-md-12">
 					<div class="dx-field">
-						<div class="dx-field-label">Código</div>
+						<div class="dx-field-label">Código<span class="text-danger" style="margin-left:1%">*</span></div>
 						<div class="dx-field-value">
 							<div id="TxtTransaccion_Codigo"></div>
 						</div>
@@ -17,7 +17,7 @@
 				<br /><br />
 				<div class="col-md-12">
 					<div class="dx-field">
-						<div class="dx-field-label">Descripción</div>
+						<div class="dx-field-label">Descripción<span class="text-danger" style="margin-left:1%">*</span></div>
 						<div class="dx-field-value">
 							<div id="TxtTransaccion_Descripcion"></div>
 						</div>
@@ -25,6 +25,7 @@
 				</div>
 			</div>
 			<hr />
+
 			<div class="row">
 				<div class="col-md-11">
 					<!--Panel Encabezado del documento-->
@@ -39,91 +40,333 @@
 						</ul>
 
 						<div class="tab-content">
+
 							<!--General-->
 							<div class="tab-pane p-0 active" id="tabs_transaccion_content_General">
 
-
-
 								<div class="row">
 
-									<div class="col-md-12">
+									<div class="col-md-7">
+
+										<div class="dx-field">
+											<div id="TxtTransaccion_PuntoVenta"></div>
+										</div>
+
+										<div class="dx-field">
+											<div id="TxtTransaccion_Activa"></div>
+										</div>
+
 										<div class="dx-field">
 											<div class="dx-field-label">Cuadre</div>
 											<div class="dx-field-value">
 												<div id="TxtTransaccion_Cuadre"></div>
 											</div>
 										</div>
-									</div>
 
-									<div class="col-md-12">
 										<div class="dx-field">
 											<div class="dx-field-label">Operación.Doc</div>
 											<div class="dx-field-value">
 												<div id="TxtTransaccion_OperacionDoc"></div>
 											</div>
 										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Tipo Documento Electrónico</div>
+											<div class="dx-field-value">
+												<div data-hgi-combo="TxtTransaccion_TipoDocElectronico"></div>
+											</div>
+										</div>
+
+									</div>
+
+									<div class="col-md-1">
+									</div>
+
+									<div class="col-md-4">
+										<label class="font-weight-semibold">Control</label>
+										<div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+
+										<div class="dx-field">
+											<div id="TxtTransaccion_ControlConsecutivo"></div>
+										</div>
+
+										<div class="dx-field">
+											<div id="TxtTransaccion_Visible"></div>
+										</div>
 									</div>
 
 								</div>
-
-
-								<div class="col-md-12">
-									<div id="TxtTransaccion_PuntoVenta"></div>
-								</div>
-
-								<div class="col-md-12">
-									<div id="TxtTransaccion_Activa"></div>
-								</div>
-
-								<div class="col-md-12">
-									<div data-hgi-combo="TxtTransaccion_Impresion"></div>
-								</div>
-
-								<div class="col-md-12">
-									<div data-hgi-combo="TxtTransaccion_TipoDocElectronico"></div>
-								</div>
-
-								<div class="col-md-12">
-									<div id="TxtTransaccion_ControlConsecutivo"></div>
-								</div>
-
-								<div class="col-md-12">
-									<div id="TxtTransaccion_Visible"></div>
-								</div>
-
-
 
 							</div>
 
 							<!--Documentos-->
 							<div class="tab-pane p-0" id="tabs_transaccion_content_Documentos">
+
+								<div class="row">
+
+									<div class="col-md-4">
+										<label class="font-weight-semibold">Campos Encabezado</label>
+										<div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+
+
+										<div class="dx-field">
+											<div id="TxtTransaccion_Doc_ManejaDocRef"></div>
+										</div>
+
+
+									</div>
+
+									<div class="col-md-5">
+										<label class="font-weight-semibold">Tributarios</label>
+										<div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Iva</div>
+											<div class="dx-field-value">
+												<div data-hgi-combo="TxtTransaccion_Doc_Tributarios_Iva"></div>
+											</div>
+										</div>
+
+
+										<div class="dx-field">
+											<div class="dx-field-label">Factura</div>
+											<div class="dx-field-value">
+												<div data-hgi-combo="TxtTransaccion_Doc_Tributarios_Factura"></div>
+											</div>
+										</div>
+
+									</div>
+
+
+									<div class="col-md-3">
+										<label class="font-weight-semibold">Decimales</label>
+										<div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Detalle</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Doc_Decimales_Detalle"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Cartera</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Doc_Decimales_Cartera"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Totales</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Doc_Decimales_Totales"></div>
+											</div>
+										</div>
+
+									</div>
+
+								</div>
+
+								<div class="row" style="margin-top:3%">
+
+									<div class="col-md-3">
+										<label class="font-weight-semibold">Plazo</label>
+										<div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+										<div id="TxtTransaccion_Doc_Plazo"></div>
+									</div>
+
+									<div class="col-md-3">
+										<label class="font-weight-semibold">Margen</label>
+										<div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+										<div id="TxtTransaccion_Doc_Margen"></div>
+									</div>
+
+									<div class="col-md-3">
+										<label class="font-weight-semibold">Consecutivo</label>
+										<div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+										<div id="TxtTransaccion_Doc_Consecutivo"></div>
+									</div>
+
+								</div>
+
+								<div class="row" style="margin-top:3%">
+									<div class="col-md-6">
+										<div id="TxtTransaccion_Doc_Observaciones"></div>
+									</div>
+								</div>
+
+
 							</div>
 
 							<!--DIAN-->
 							<div class="tab-pane p-0" id="tabs_transaccion_content_Dian">
+
+
+								<div class="row">
+
+									<div class="col-md-5">
+
+										<div class="dx-field">
+											<div class="dx-field-label"># Resolución</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Dian_NroResolucion"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Prefijo</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Dian_Prefijo"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Fecha Inicial</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Dian_FechaInicial"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Fecha Final</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Dian_FechaFinal"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Fecha Aprobación</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Dian_FechaAprobacion"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Desde</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Dian_Desde"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Hasta</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Dian_Hasta"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Clave Técnica</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Dian_ClaveTecnica"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Aviso Rango</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Dian_AvisoRango"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Aviso Días</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Dian_AvisoDias"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Ambiente</div>
+											<div class="dx-field-value">
+												<div data-hgi-combo="TxtTransaccion_Dian_Ambiente"></div>
+											</div>
+										</div>
+
+									</div>
+
+									<div class="col-md-2">
+									</div>
+
+									<div class="col-md-5">
+
+										<div class="dx-field">
+											<div class="dx-field-label">ID SET DIAN</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Dian_IdSetDian"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Diseñador Formato Resolución</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Dian_FormatoResolucion"></div>
+											</div>
+										</div>
+
+										<div class="dx-field text-right">
+											<div id="BtnTransaccion_Dian_Consultar"></div>
+										</div>
+
+									</div>
+
+								</div>
+
 							</div>
 
 							<!--Impuestos-->
 							<div class="tab-pane p-0" id="tabs_transaccion_content_Impuestos">
+
+
+								<div class="dx-field">
+									<div id="TxtTransaccion_Impto_ReteFteTercero"></div>
+								</div>
+
+								<div class="dx-field">
+									<div id="TxtTransaccion_Impto_ReteIvaTercero"></div>
+								</div>
+
+								<div class="dx-field">
+									<div id="TxtTransaccion_Impto_ReteCreeProducto"></div>
+								</div>
+
+
 							</div>
 
 							<!--Opciones-->
 							<div class="tab-pane p-0" id="tabs_transaccion_content_Opciones">
+
+								<div class="dx-field text-right">
+									<div id="BtnTransaccion_Opciones_Copiar"></div>
+								</div>
+
 							</div>
 
 						</div>
 
+
+
 					</div>
 
-					<hr />
 
-
-
+					<div id="summary_transaccion"></div>
+					<!--Panel de botones-->
+					<div class="dx-field">
+						<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+							<div id="BtnCancelarTransaccion" onclick="cerrarModal('modal_Transacciones');"></div>
+							<div id="BtnGuardarTransaccion"></div>
+						</div>
+					</div>
+					<!--/Panel de botones-->
 
 				</div>
-				<!--Panel de botones-->
+
+				<hr />
 
 			</div>
+
+
 		</div>
+
 	</form>
 </div>
