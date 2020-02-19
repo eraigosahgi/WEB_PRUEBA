@@ -52,6 +52,10 @@ var detalle_en_blanco = {
 
 app.controller('DocumentosConsultaController', function DocumentosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvTransacciones) {
 
+	var txtDocumento_Lista_Transacciones = "";
+	var txtDocumento_Numero_Documento = "";
+	var fecha_inicio = "";
+	var fecha_fin = "";
 
 	var now = new Date().toDateString();
 
@@ -71,7 +75,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 	});
 
 
-	var fecha_inicio =
+
 
 	$("#Documento_Consulta_FechaInicial").dxDateBox({
 		value: now,
@@ -95,9 +99,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 	});
 
-
+	//Carga de transacciones
 	SrvTransacciones.Obtener().then(function (datos) {
-		console.log(datos);
 		var DocumentosDatosTransacciones = function () {
 			return new DevExpress.data.CustomStore({
 				loadMode: "raw",
@@ -110,6 +113,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 
 		$("#filtros_Documento_Transaccion").dxDropDownBox({
+			dropDownOptions: { width: 500 },
 			valueExpr: "IntIdTransaccion",
 			placeholder: "Seleccione un Item",
 			displayExpr: "StrDescripcion",
@@ -123,23 +127,27 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						columns:
 							[
 								 {
+								 	caption: "Id",
+								 	dataField: "IntIdTransaccion",
+								 	width: "15%"
+								 },
+								 {
 								 	caption: "Descripción",
 								 	dataField: "StrDescripcion",
 								 	title: "Descripcion",
-								 	width: 500
 
 								 }],
 						hoverStateEnabled: true,
 						paging: { enabled: true, pageSize: 10 },
 						filterRow: { visible: true },
-						scrolling: { mode: "infinite" },
-						height: 250,
+						scrolling: { mode: "virtual" },
+						height: 300,
 						selection: { mode: "multiple" },
 						selectedRowKeys: value,
 						onSelectionChanged: function (selectedItems) {
 							var keys = selectedItems.selectedRowKeys;
 							e.component.option("value", keys);
-							estado_dian = keys;
+							txtDocumento_Lista_Transacciones = keys;
 						}
 					});
 
@@ -154,183 +162,279 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 			}
 		});
 
+
+		$("#Documento_Consulta_FechaInicial").dxDateBox({ value: datos[0].fecha_inicial_periodo });
+		$("#Documento_Consulta_FechaFinal").dxDateBox({ value: datos[0].fecha_final_periodo });
 	});
 
 
-
-	//$("#FechaFinal").dxDateBox({ min: now });
-	//$("#FechaInicial").dxDateBox({ max: now });
-
-
-
-	$("#filtros_Documento_NumeroDocumento").dxTextBox({
+	$("#filtros_Documento_NumeroDocumento").dxNumberBox({
 		onValueChanged: function (data) {
-			Datos_Tipo = data.value.ID;
+			txtDocumento_Numero_Documento = data.value;
 		}
 	});
-
-
-
 
 	$scope.ButtonOptionsConsultar = {
 		text: 'Consultar',
 		type: 'default',
 		onClick: function (e) {
-			consultar();
+			ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
 		}
 	};
 
 
 	//Obtener lista de documentos
-	SrvDocumentos.ObtenerGeneral("04", now, now, "", "").then(function (Documentos) {
+	function ObtenerDocumentos(Transacciones, f_inicio, f_fin, Documento, Tercero) {
+		SrvDocumentos.ObtenerGeneral(Transacciones, f_inicio, f_fin, Documento, Tercero).then(function (Documentos) {
 
+			if (Documentos.length == 0) {
+				$("#ListagridDocumentos").dxDataGrid({ dataSource: Documentos });
+			} else {
+				$("#ListagridDocumentos").dxDataGrid({
+					"export": {
+						enabled: true,
+						fileName: "Documentos",
+						id: "BtnExportar",
+						allowExportSelectedData: false
+					},
+					dataSource: Documentos,
+					rowAlternationEnabled: true,
+					showRowLines: true,
+					showColumnLines: true,
+					showBorders: true,
+					focusedRowEnabled: true,
+					//columnAutoWidth: true,
+					allowColumnResizing: true,
+					keyExpr: "IdSeguridad",
+					filterRow: {
+						visible: true,
+						applyFilter: "auto"
+					},
+					editing: {
+						allowAdding: Documentos[0].Permiso.Ingresar,
+						mode: "cell",
+					},
+					onInitNewRow: function (e) {
+						window.location.assign("../Masters/Master.html#!/DocumentosGestion");
+					},
+					headerFilter: {
+						visible: Documentos[0].Permiso.Ingresar
+					},
+					paging: {
+						pageSize: 10
+					},
+					pager: {
+						showPageSizeSelector: true,
+						allowedPageSizes: [10, 15, 20],
+						showInfo: true
+					},
+					columnChooser: {
+						enabled: true,
+						mode: "select",
+						title: "Selector de Columnas"
+					},
+					onToolbarPreparing: function (e) {
+						var dataGrid = e.component;
 
-		$("#ListagridDocumentos").dxDataGrid({
-			"export": {
-				enabled: true,
-				fileName: "Documentos",
-				id: "BtnExportar",
-				allowExportSelectedData: false
-			},
-			dataSource: Documentos,
-			rowAlternationEnabled: true,
-			showRowLines: true,
-			showColumnLines: true,
-			showBorders: true,
-			focusedRowEnabled: true,
-			keyExpr: "IdSeguridad",
-			filterRow: {
-				visible: true,
-				applyFilter: "auto"
-			},
-			headerFilter: {
-				visible: true
-			},
-			paging: {
-				pageSize: 10
-			},
-			pager: {
-				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
-				showInfo: true
-			},
-			columnChooser: {
-				enabled: true,
-				mode: "select",
-				title: "Selector de Columnas"
-			},
-			onToolbarPreparing: function (e) {
-				var dataGrid = e.component;
+						e.toolbarOptions.items.unshift({
 
-				e.toolbarOptions.items.unshift({
-
-					location: "after",
-					widget: "dxButton",
-					options: {
-						icon: "refresh",
-						onClick: function () {
-							console.log("Aqui debe actualizar");
+							location: "after",
+							widget: "dxButton",
+							options: {
+								icon: "refresh",
+								onClick: function () {
+									ObtenerDocumentos();
+								}
+							}
+						})
+					},
+					onContentReady: function (e) {
+						if (Agregar) {
+							$("#BtnAgregarDocumento").dxButton({
+								icon: "plus",
+								onClick: function (e) {
+									console.log("Funcion para crear nuevo Documento");
+								}
+							});
 						}
+					},
+					onFocusedRowChanged: function (e) {
+						try {
+							CodigoProductoGlobal = e.row.key;
+						} catch (e) {
+							$("#ListagridDocumentos").dxDataGrid("instance").refresh();
+						}
+					}, onCellPrepared: function (options) {
+						var fieldData = options.value,
+							fieldHtml = "";
+						try {
+
+
+							if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValor" || options.column.dataField == "IntSubtotal" || options.column.dataField == "IntDDescuento" || options.column.dataField == "IntVrImpuesto1" || options.column.dataField == "IntIva" || options.column.dataField == "IntNeto" || options.column.dataField == "IntRetFte") {
+								if (fieldData) {
+									var resultado = FormatoHgi.monto(fieldData, parametro_g_valor);
+									options.cellElement.html(resultado);
+								}
+							}
+						} catch (err) {
+						}
+
+					},
+					columns: [
+					{
+						caption: "Gestión",
+						width: "auto",
+						cellTemplate: function (container, options) {
+
+
+							try {
+								Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
+							} catch (e) { }
+
+
+							try {
+								Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
+							} catch (e) { }
+
+							$("<div>")
+								.append(
+									$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+										onClick: function () {
+											window.location.assign("../Masters/Master.html#!/DocumentosGestion/" + options.data.IdSeguridad);
+										}
+									}).removeClass("dx-button dx-button-normal dx-widget")
+							)
+							.append(
+									$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+										onClick: function () {
+											console.log("Proceso para eliminar");
+											//var r = confirm("Desea eliminar la Producto '" + options.data.IdSeguridad + "' ?");
+											//if (r == true) {
+											//	$rootScope.EliminarProducto(options.data.IdSeguridad);
+											//}
+										}
+									}).removeClass("dx-button dx-button-normal dx-widget")
+							)
+								.append($(""))
+								.appendTo(container);
+						}
+					},
+
+					{
+						dataField: "IdSeguridad",
+						visible: false
+					}, {
+						caption: "Transacción",
+						dataField: "IntTransaccion",
+						dataType: "string"
+					}, {
+						caption: "Documento",
+						dataField: "IntDocumento",
+						dataType: "string"
+					}, {
+						caption: "Doc. Ref",
+						dataField: "IntDocRef",
+						dataType: "string",
+						visible: false
 					}
-				})
-			},
-			onContentReady: function (e) {
-				if (Agregar) {
-					$("#BtnAgregarDocumento").dxButton({
-						icon: "plus",
-						onClick: function (e) {
-							console.log("Funcion para crear nuevo Documento");
-						}
-					});
-				}
-			},
-			onFocusedRowChanged: function (e) {
-				try {
-					CodigoProductoGlobal = e.row.key;
-				} catch (e) {
-					$("#ListagridDocumentos").dxDataGrid("instance").refresh();
-				}
-			},
-			columns: [
-			{
-				caption: "Gestión",
-				width: "auto",
-				cellTemplate: function (container, options) {
+					, {
+						caption: "Fecha",
+						dataField: "DatFecha",
+						dataType: "date",
+						format: "yyyy-MM-dd",
+					}, {
+						caption: "Vencimiento",
+						dataField: "DatVencimiento",
+						dataType: "date",
+						format: "yyyy-MM-dd",
+						visible: false
+					}, {
+						caption: "Identificación",
+						dataField: "StrTercero",
+					}, {
+						caption: "Nombre",
+						dataField: "Nombre_Tercero",
+						dataType: "string"
+					},
+					{
+						caption: "Total",
+						dataField: "IntTotal",
+						format: "currency",
+						alignment: "right",
 
-					Agregar = options.data.Permiso.Ingresar;
-
-					Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
-
-					$("<div>")
-						.append(
-							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-								onClick: function () {
-									console.log("Editar Documento");
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-					.append(
-							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-								onClick: function () {
-									console.log("Proceso para eliminar");
-									//var r = confirm("Desea eliminar la Producto '" + options.data.IdSeguridad + "' ?");
-									//if (r == true) {
-									//	$rootScope.EliminarProducto(options.data.IdSeguridad);
-									//}
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-						.append($(""))
-						.appendTo(container);
-				}
-			},
-
-			{
-				dataField: "IdSeguridad",
-				visible: false
-			}, {
-				caption: "Transacción",
-				dataField: "IntTransaccion",
-				dataType: "string"
-			}, {
-				caption: "Documento",
-				dataField: "IntDocumento",
-				dataType: "string"
-			}, {
-				caption: "Fecha",
-				dataField: "DatFecha",
-				dataType: "date",
-				format: "yyyy-MM-dd",
-			}, {
-				caption: "Vencimiento",
-				dataField: "DatVencimiento",
-				dataType: "date",
-				format: "yyyy-MM-dd",
-				visible: false
-			}, {
-				caption: "Identificación",
-				dataField: "StrTercero",
-			}, {
-				caption: "Nombre",
-				dataField: "Nombre_Tercero",
-				dataType: "string"
-			}, {
-				caption: "Valor",
-				dataField: "IntValor",
-				dataType: "number",
-				format: "currency",				
-				alignment: "right",
+					}, {
+						caption: "Valor",
+						dataField: "IntValor",
+						dataType: "number",
+						format: "currency",
+						alignment: "right",
+						visible: false
+					},
+					{
+						caption: "Sub total",
+						dataField: "IntSubtotal",
+						dataType: "number",
+						format: "currency",
+						alignment: "right",
+						visible: false
+					},
+					{
+						caption: "Descuento",
+						dataField: "IntDDescuento",
+						dataType: "number",
+						format: "currency",
+						alignment: "right",
+						visible: false
+					},
+					{
+						caption: "Imp. Consumo",
+						dataField: "IntVrImpuesto1",
+						dataType: "number",
+						format: "currency",
+						alignment: "right",
+						visible: false
+					},
+					{
+						caption: "Iva",
+						dataField: "IntIva",
+						dataType: "number",
+						format: "currency",
+						alignment: "right",
+						visible: false
+					},
+					{
+						caption: "Neto",
+						dataField: "IntNeto",
+						dataType: "number",
+						format: "currency",
+						alignment: "right",
+						visible: false
+					},
+					{
+						caption: "RetFte",
+						dataField: "IntRetFte",
+						dataType: "number",
+						format: "currency",
+						alignment: "right",
+						visible: false
+					}
 
 
-			}]
+					]
 
+				});
+			}
 		});
-	});
+	}
+
+	//Consultar con la fecha actual por defecto
+	ObtenerDocumentos("", new Date().toDateString(), new Date().toDateString(), "", "");
+
 });
 
 
-app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN) {
+app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN) {
+
 
 	$('#lbltituloPagina').text("Documentos");
 	$('#lblRutaPagina').text("Documentos");
@@ -1416,11 +1520,19 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				abrirModal("modal_Documento_validacion");
 			}
 		},
-		//onContentReady: function (e) {
-		//	//Una vez cargue todo el documento, quito styles que estan de mas
-		//	$('#BtnGuardarDocumento').removeClass("dx-button dx-button-normal dx-button-mode-contained dx-widget");
-		//}
+
 	});
+
+
+	$("#BtnAtrasDocumento").dxButton({
+		text: "Atras",
+		type: "default",		
+		onClick: function (e) {
+		}
+	});
+
+
+
 
 	//Consultar Documento
 	ConsultarDocumento = function (Codigo) {
@@ -2395,6 +2507,31 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$('#tabs_documento_General').click();
 	}
 
+
+
+	if ($routeParams.IdSeguridad == undefined || $routeParams.IdSeguridad == '') {
+
+	} else {
+
+		SrvDocumentos.ObtenerPorIdSeguridad($routeParams.IdSeguridad).then(function (data) {
+			Set_Documento_Transaccion(data.IntTransaccion);
+			$scope.TeclaEnterDocumentoTransaccionesCtrl(data.IntTransaccion);
+
+			$("#txtDocumento").val(data.IntDocumento);
+			try {
+				ConsultarDetalleProductos(data);
+			} catch (e) { }
+			try {
+				LlenarEncabezado_Documento(data);
+			} catch (e) { }
+		});
+	}
+
+
+
+
+
+
 });
 
 //Controlador de Productos
@@ -2516,7 +2653,6 @@ function TeclaEnterDocumentoTransacciones() {
 
 	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoTransaccionesCtrl(txt_hgi_Documento_Transaccion);
 }
-
 
 //Tecla Enter Transacciones
 function TeclaEnterDocumentoTerceros() {

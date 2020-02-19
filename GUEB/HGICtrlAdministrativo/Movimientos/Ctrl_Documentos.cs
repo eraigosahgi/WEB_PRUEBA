@@ -54,7 +54,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 		public TblDocumentos Convertir(TblDocumentos objeto)
-		{			
+		{
 
 			try
 			{
@@ -66,10 +66,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntVinculado = "0";
 				objeto.StrTerceroAux = "0";
 				objeto.StrProductoP = "0";
-				objeto.StrLoteP = "0";				
+				objeto.StrLoteP = "0";
 				objeto.StrUsuarioGra = this.autenticacion.App_Usuario;
 				objeto.StrTipoCartera = "0";
-				objeto.DatFechaGra = Cl_Fecha.GetFecha();				
+				objeto.DatFechaGra = Cl_Fecha.GetFecha();
 				objeto.DatFeclDescuentoFin = objeto.DatFecha;
 				objeto.StrOportunidad = "0";
 				objeto.StrDVendedor = "0";
@@ -87,7 +87,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntHAceRet1 = 0;
 				objeto.StrFacturaECufe = "0";
 				objeto.IntPasoCupo = 0;
-				objeto.StrFormaDePagoDian = "1";				
+				objeto.StrFormaDePagoDian = "1";
 				objeto.StrParametroDoc = "0";
 				objeto.StrTipoEvento = "0";
 				objeto.IntAno = this.autenticacion.App_Parametros.UsuarioAnyo;
@@ -143,12 +143,12 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto_bd.StrTercero = objeto.StrTercero;
 				objeto_bd.IntTranAux = objeto.IntTranAux;
 				objeto_bd.IntDocRef = objeto.IntDocRef;
-				objeto_bd.DatFecha = objeto.DatFecha;								
+				objeto_bd.DatFecha = objeto.DatFecha;
 				objeto_bd.DatVencimiento = objeto.DatVencimiento;
 				objeto_bd.StrPlazo = objeto.StrPlazo;
 				objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
 				objeto_bd.IntConceptoNotasDian = objeto.IntConceptoNotasDian;
-				objeto_bd.StrConceptoDocAdicional = (objeto.StrConceptoDocAdicional=="")?"0": objeto.StrConceptoDocAdicional;
+				objeto_bd.StrConceptoDocAdicional = (objeto.StrConceptoDocAdicional == "") ? "0" : objeto.StrConceptoDocAdicional;
 				objeto_bd.DatFecha1 = objeto.DatFecha1;
 				objeto_bd.DatFecha2 = objeto.DatFecha2;
 				objeto_bd.DatFecha3 = objeto.DatFecha3;
@@ -217,11 +217,11 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
 					rete_fte = documento.IntSubtotal * por_retfte;
 
-				if(documento.IntRetFte != rete_fte)
+				if (documento.IntRetFte != rete_fte)
 					documento.IntRetFte = decimal.Round(rete_fte, decimales_totales, MidpointRounding.AwayFromZero);
 			}
 
-			
+
 			documento.IntNeto = documento.IntTotal - documento.IntRetFte;
 			documento.IntNeto = decimal.Round(documento.IntNeto, decimales_cartera, MidpointRounding.AwayFromZero);
 
@@ -240,17 +240,56 @@ namespace HGICtrlAdministrativo.Movimientos
 						.Include("TblDetalleDocumentos")
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 							&& item.IntTransaccion.Equals(codigo_transaccion)
-				select item).ToList();
+						 select item).ToList();
 
 			return datos;
 		}
 
 		public List<TblDocumentos> ConsultarGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
 		{
-			var datos = (from item in context.TblDocumentos						
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							&& item.IntTransaccion.Equals("04")
-						 select item).ToList();
+
+			long num_doc = -1;
+			long.TryParse(numero_documento, out num_doc);
+
+			if (num_doc > 0)
+			{
+				var datos_Documento = (from Doc in context.TblDocumentos
+							 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							 && Doc.IntDocumento == num_doc
+							 select Doc).ToList();
+
+				return datos_Documento;
+			}
+
+			List<string> Lstcodigo_transaccion = null;
+			if (string.IsNullOrEmpty(codigo_transaccion))
+			{
+				codigo_transaccion = "*";
+				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+			}
+			else
+			{
+				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+			}
+
+			fecha_inicial = fecha_inicial.Date;
+
+			fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
+
+
+
+
+			if (string.IsNullOrEmpty(tercero))
+			{
+				tercero = "*";
+			}
+
+			var datos = (from Doc in context.TblDocumentos
+					 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
+						 && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
+						 && ((Doc.StrTercero.Equals(tercero)) || tercero.Equals("*"))
+					 select Doc).ToList();
 
 			return datos;
 		}
@@ -264,10 +303,25 @@ namespace HGICtrlAdministrativo.Movimientos
 		public TblDocumentos ConsultarPorCodigo(string codigo_transaccion, int documento)
 		{
 			var datos = (from item in context.TblDocumentos
-				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && item.IntTransaccion.Equals(codigo_transaccion)
-					  && item.IntDocumento == documento
-				select item).FirstOrDefault();
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IntTransaccion.Equals(codigo_transaccion)
+							   && item.IntDocumento == documento
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Obtiene un documento por guid de seguridad
+		/// </summary>
+		/// <param name="id_seguridad">Guid de seguridad</param>
+		/// <returns>TblDocumentos</returns>
+		public TblDocumentos ConsultarPorCodigo(Guid id_seguridad)
+		{
+			var datos = (from item in context.TblDocumentos
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IdSeguridad== id_seguridad
+						 select item).FirstOrDefault();
 
 			return datos;
 		}
@@ -275,23 +329,23 @@ namespace HGICtrlAdministrativo.Movimientos
 		public int ConsultarDocumentoConsecutivo(string codigo_transaccion)
 		{
 
-				var datos = (from item in context.TblDocumentos
-							 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-								   && item.IntTransaccion.Equals(codigo_transaccion)
-							 select item).OrderByDescending(x => x.IntDocumento).Take(1).FirstOrDefault();
+			var datos = (from item in context.TblDocumentos
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IntTransaccion.Equals(codigo_transaccion)
+						 select item).OrderByDescending(x => x.IntDocumento).Take(1).FirstOrDefault();
 
-				if (datos != null)
-				{
-					return datos.IntDocumento;
-				}
-				else
-				{
-					return 0;
-				}
+			if (datos != null)
+			{
+				return datos.IntDocumento;
+			}
+			else
+			{
+				return 0;
+			}
 
 		}
 
-		
+
 
 
 

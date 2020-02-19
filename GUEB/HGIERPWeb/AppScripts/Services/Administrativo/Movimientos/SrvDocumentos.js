@@ -25,7 +25,7 @@
 	}
 
 
-	//Obtener todos los Documentos
+	//Obtener documento
 	this.ObtenerPorDocumento = function (codigo_transaccion, codigo_documento) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarPorDocumento?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento).then(function (response) {
 			return response.data;
@@ -34,6 +34,17 @@
 			return $q.reject(response.data);
 		});
 	}
+
+	//Obtener documento
+	this.ObtenerPorIdSeguridad = function (id_seguridad) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarPorDocumento?id_seguridad=' + id_seguridad).then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
 
 	//Ontener todos los Documentos sin permisos
 	this.ObtenerSinPermiso = function () {

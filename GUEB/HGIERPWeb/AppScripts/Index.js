@@ -33,6 +33,12 @@ app.config(function ($routeProvider) {
 	.when("/Documentos", {
 		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosConsulta.html'
 	})
+	.when("/DocumentosGestion/:IdSeguridad", {
+		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
+	})
+	.when("/DocumentosGestion", {
+		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
+	})
 	.when("/Transacciones", {
 		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesConsulta.html'
 	})

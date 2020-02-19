@@ -34,6 +34,8 @@ namespace HGIWebApi.ApiControllers
 
 				List<TblTransacciones> transacciones = _transaccion.Consultar();
 
+				Ctrl_Calendario _calendario = new Ctrl_Calendario(auth);
+				TblCalendarioAdm calendario = _calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
 				object resultado;
 				//Resultado de validación con permisos
 				if (valida_permiso)
@@ -74,7 +76,8 @@ namespace HGIWebApi.ApiControllers
 						d.IntDocRefDian,
 						d.IntAdditionalReference,
 						d.IntConceptoDocAdicional,
-
+						fecha_inicial_periodo = calendario.DatFechaInicial,
+						fecha_final_periodo = calendario.DatFechaFinal,
 						Permiso = new
 						{
 							auth.App_Opcion_Usuario.Ingresar,

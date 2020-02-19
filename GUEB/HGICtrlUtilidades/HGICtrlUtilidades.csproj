@@ -81,6 +81,7 @@
     <Compile Include="Enumerables\Peticiones\TipoContenido.cs" />
     <Compile Include="Enumerables\Peticiones\TipoPeticion.cs" />
     <Compile Include="Enumerables\Registro\TipoBloqueo.cs" />
+    <Compile Include="Formato\Cl_Coleccion.cs" />
     <Compile Include="Funciones\Arbol.cs" />
     <Compile Include="Funciones\Cl_Archivos.cs" />
     <Compile Include="Funciones\Cl_Generales.cs" />
