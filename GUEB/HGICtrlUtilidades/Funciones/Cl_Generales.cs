@@ -84,8 +84,8 @@ namespace HGICtrlUtilidades
 			}
 			catch (Exception excepcion)
 			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-
+				//throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+				return Convert.ToByte(0);
 			}
 		}
 

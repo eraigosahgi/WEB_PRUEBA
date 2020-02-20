@@ -56,6 +56,7 @@ namespace HGICtrlAdministrativo.Productos
 				throw new ApplicationException("No se encontró el código.");
 
 			var datos = (from item in context.TblProductos
+						.Include("TblPresentacion")
 						 where item.StrIdProducto.Equals(codigo)
 						 select item).FirstOrDefault();
 
@@ -110,6 +111,8 @@ namespace HGICtrlAdministrativo.Productos
 		public TblProductos Actualizar(TblProductos objeto)
 		{
 			TblProductos objeto_retorno = null;
+			bool actualizar_presentacion = false;
+			TblPresentacion presentacion = new TblPresentacion();
 
 			try
 			{
@@ -122,14 +125,52 @@ namespace HGICtrlAdministrativo.Productos
 				if (objeto_retorno == null)
 					throw new ApplicationException("Registro No encontrado.");
 
+				#region Creacion Informacion Adicional
+
+				if (objeto_retorno.StrUnidad != objeto.StrUnidad)
+				{
+					if (objeto_retorno.TblPresentacion != null)
+					{
+						//presentacion = objeto_retorno.TblPresentacion.Where(p => p.StrUnidad.Equals(objeto.StrUnidad)).FirstOrDefault();
+						if (objeto_retorno.TblPresentacion.Where(p => p.StrUnidad.Equals(objeto.StrUnidad)).FirstOrDefault() == null)
+						{
+							actualizar_presentacion = true;
+						}
+					}
+					else
+					{
+						objeto_retorno.TblPresentacion = new List<TblPresentacion>();
+						actualizar_presentacion = true;
+					}
+
+					if (actualizar_presentacion == true)
+					{
+						presentacion.StrProducto = objeto_retorno.StrIdProducto;
+						presentacion.StrUnidad = objeto.StrUnidad;
+						presentacion.IntCantidad = 1;
+						HGICtrlAdministrativo.Productos.Ctrl_ProductosPresentacion _presentacion = new HGICtrlAdministrativo.Productos.Ctrl_ProductosPresentacion(autenticacion);
+						presentacion = _presentacion.Insertar(presentacion);
+					}
+				}
+
+				#endregion
+
 				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
 				objeto_retorno.StrUnidad = objeto.StrUnidad;
 				objeto_retorno.IntIva = objeto.IntIva;
 				objeto_retorno.IntRetencion = objeto.IntRetencion;
 				objeto_retorno.Strauxiliar = objeto.Strauxiliar;
 				objeto_retorno.IntPrecio1 = objeto.IntPrecio1;
+				objeto_retorno.IntAIU = objeto.IntAIU;
 
 				objeto_retorno = this.Edit(objeto_retorno);
+
+				if (actualizar_presentacion == true)
+				{
+					objeto_retorno.TblPresentacion.Add(presentacion);
+				}
+
+
 			}
 			catch (Exception e)
 			{

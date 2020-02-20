@@ -12,14 +12,14 @@ namespace HGICtrlUtilidades
 		[Description("Ninguno")]
 		Ninguno = 0,
 
-		//[Description("AIU")]
-		//AIU = 1,
+		[Description("AIU")]
+		AIU = 1,
 
-		//[Description("Administracion")]
-		//Administracion = 2,
+		[Description("Administracion")]
+		Administracion = 2,
 
-		//[Description("Imprevistos")]
-		//Imprevistos = 3,
+		[Description("Imprevistos")]
+		Imprevistos = 3,
 
 		[Description("Bolsa")]
 		Bolsa = 4,

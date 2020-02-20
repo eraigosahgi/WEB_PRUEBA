@@ -62,20 +62,20 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 		SrvTerceros.ObtenerConPaginacion(Desde, Hasta).then(function (response) {
 			$rootScope.consultarTerceros(response);
 			//*************************************************************************				
-			//CantRegCargados = AlmacenTerceros._array.length;
-			//CargarAsyn();
-			//function CargarAsyn() {
-			//	SrvTerceros.ObtenerConPaginacion(CantRegCargados, TotalRegistros).then(function (data) {
-			//		CantRegCargados += data.length;
-			//		if (data.length > 0) {
-			//			CargarTerceros(data);
-			//			CargarAsyn();
-			//		} else {
-			//			$('#waitRegistros').hide();
-			//		}
+			CantRegCargados = AlmacenTerceros._array.length;
+			CargarAsyn();
+			function CargarAsyn() {
+				SrvTerceros.ObtenerConPaginacion(CantRegCargados, TotalRegistros).then(function (data) {
+					CantRegCargados += data.length;
+					if (data.length > 0) {
+						CargarTerceros(data);
+						CargarAsyn();
+					} else {
+						$('#waitRegistros').hide();
+					}
 
-			//	});
-			//}
+				});
+			}
 			//*************************************************************************	
 		});
 	}
@@ -324,6 +324,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			type: "pattern",
 			pattern: "^[0-9]+$",
 			message: "El código no debe contener letras ni caracteres especiales."
+		}, {
+			type: "stringLength",
+			max: 50,
+			min: 6,
+			message: "El numero de Identificación no puede ser mayor a 50 digitos ni menor a 6"
 		}]
 
 	});
@@ -367,6 +372,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: GrupoValidarTerceroGestion,
+		Nombre_Function: "TeclaEnterTerceroTipoPersona();",
 	}).then(function (Datos) {
 		$scope.txtTercero_Tipo_Persona = Datos;
 	});
@@ -406,8 +412,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	}).dxValidator({
 		validationGroup: GrupoValidarTerceroGestion,
 		validationRules: [{
-			type: "required",
-			message: "El primer Nombre es requerido."
+			type: 'custom', validationCallback: function (options) {
+				if ((txt_hgi_TipoPersona == '1') && (Datos_Tercero_PNombre == '')) {
+					options.rule.message = "El primer Nombre es requerido.";
+					return false;
+				} else {
+					return true;
+				}
+			}
 		}]
 	});
 
@@ -519,6 +531,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		validationRules: [{
 			type: "required",
 			message: "El EmailFE es requerido."
+		}, {
+			type: "email",
+			message: "El campo EmailFE no tiene el formato correcto"
 		}]
 	});
 
@@ -536,6 +551,12 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		onValueChanged: function (data) {
 			Datos_Tercero_Email = data.value;
 		}
+	}).dxValidator({
+		validationGroup: GrupoValidarTerceroGestion,
+		validationRules: [{
+			type: "email",
+			message: "El campo EmailFE no tiene el formato correcto"
+		}]
 	});
 
 	SrvComboTabla.ObtenerFiltro({
@@ -954,10 +975,35 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	});
 
 
+
+	$scope.TeclaEnterTerceroTipoPersonaCtrl = function (txt_hgi_TipoPersona) {
+
+		$("#txtTercero_PNombre").dxValidator({
+			validationGroup: GrupoValidarTerceroGestion,
+			validationRules: [{
+				type: 'custom', validationCallback: function (options) {
+					if ((txt_hgi_TipoPersona == '1') && (Datos_Tercero_PNombre == '')) {
+						options.rule.message = "El primer Nombre es requerido.";
+						return false;
+					} else {
+						return true;
+					}
+				}
+			}]
+		});
+
+	}
+
+
 });
 
 function FocoRegistro(registro) {
 	setTimeout(function () {
 		$("#gridTerceros").dxDataGrid({ focusedRowKey: registro });
 	}, 500);
+}
+
+function TeclaEnterTerceroTipoPersona() {
+
+	angular.element('#GestionTercerosController').scope().TeclaEnterTerceroTipoPersonaCtrl(txt_hgi_TipoPersona);
 }

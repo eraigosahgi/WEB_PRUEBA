@@ -1,4 +1,4 @@
-﻿<div class="demo-container" ng-app="app" ng-controller="GestionTercerosController">
+﻿<div class="demo-container" ng-app="app" id="GestionTercerosController" ng-controller="GestionTercerosController">
 
 	<form id="frmTercero">
 		<div class="card-body">
@@ -273,11 +273,10 @@
 				</div>
 				<!--Panel de botones-->
 				<div id="summary_Terceros"></div>
-				<div class="dx-field">
-					<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-						<div id="BtnCancelarTercero" onclick="cerrarModal('modal_Terceros');"></div>
-						<div id="BtnGuardarTercero"></div>
-					</div>
+
+				<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+					<div id="BtnCancelarTercero" onclick="cerrarModal('modal_Terceros');"></div>
+					<div id="BtnGuardarTercero"></div>
 				</div>
 			</div>
 
