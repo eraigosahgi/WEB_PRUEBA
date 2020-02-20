@@ -1,6 +1,6 @@
 ﻿
 DevExpress.localization.locale(navigator.language);
-
+var opcion_permiso = 10153;
 var Transacciones = [];
 var Agregar = false;
 var Editar = false;
@@ -9,7 +9,6 @@ var Eliminar = false;
 var CodigoTransaccionGlobal;
 var GrupoValidarTransaccionGestion = "GrupoValidarTransaccionGestion";
 var GrupoValidarConsultaDian = "GrupoValidarConsultaDian";
-var GrupoValidarCopiaTransaccion = "GrupoValidarCopiaTransaccion";
 
 
 Transacciones_Storage = [];
@@ -111,6 +110,11 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 				visible: true,
 				applyFilter: "auto"
 			},
+			columnChooser: {
+				enabled: true,
+				mode: "select",
+				title: "Selector de Columnas"
+			},
 			headerFilter: {
 				visible: true
 			},
@@ -153,7 +157,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								onClick: function () {
 									abrirModal('modal_Transacciones');
 									$rootScope.editarTransaccion(options.data);
@@ -161,7 +165,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
 
 									var r = confirm("Desea eliminar la Transaccion '" + options.data.IntIdTransaccion + "' ?");
@@ -171,6 +175,34 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
+					.append(
+							$("<a style='display: inline-block; text-decoration: none; visibility:true;' class='dx-link dx-link-delete dx-icon-copy'></a>&nbsp;&nbsp;").dxButton({
+								onClick: function () {
+
+									swal.fire({
+										title: 'Nueva Transacción',
+										text: 'Por favor ingrese el código para el nuevo registro.',
+										input: 'text',
+										showCancelButton: true,
+										inputClass: 'form-control',
+										confirmButtonClass: 'btn btn-warning',
+										confirmButtonText: 'Aceptar',
+										cancelButtonClass: 'btn btn-light',
+										cancelButtonText: 'Cerrar',
+										inputValidator: function (value) {
+											return !value && 'El código es requerido.'
+										}
+									}).then(function (result) {
+										if (result.value) {
+											CopiarTransaccion(options.data, result.value);
+										} else {
+											swal.close
+										}
+									});
+								}
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					)
+
 						.append($(""))
 						.appendTo(container);
 				}
@@ -191,7 +223,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 
 	}
 
-	//Eliminar Transaccion
+	//Eliminar Transacción
 	$rootScope.EliminarTransaccion = function (Transaccion) {
 		SrvTransacciones.Eliminar(Transaccion).then(function (data) {
 			AlmacenTransacciones.push([{
@@ -221,6 +253,148 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 		}
 	}
 
+	//Copiar Transacción
+	function CopiarTransaccion(datos, codigo_destino) {
+
+		var ObjTransacciones = ({
+			//General
+			IntEmpresa: datos.IntEmpresa,
+			IntIdTransaccion: codigo_destino,
+			StrDescripcion: datos.StrDescripcion,
+			IntPuntoVenta: datos.IntPuntoVenta,
+			IntCausacion: datos.IntCausacion,
+			IntCuadre: datos.IntCuadre,
+			IntOperacionDoc: datos.IntOperacionDoc,
+			IntTipoDocumentoElectronico: datos.IntTipoDocumentoElectronico,
+			IntEstado: datos.IntEstado,
+			IntManConsecutivo: datos.IntManConsecutivo,
+			IntVisible: datos.IntVisible,
+			IntPrecioUnitario: datos.IntPrecioUnitario,
+			IntImprimeCant0: datos.IntImprimeCant0,
+
+			//Documentos
+			IntDctoRef: datos.IntDctoRef,
+			IntIva: datos.IntIva,
+			IntFactura: datos.IntFactura,
+			IntDecimalesDet: datos.IntDecimalesDet,
+			IntDecimalesCartera: datos.IntDecimalesCartera,
+			IntDecimalesTotales: datos.IntDecimalesTotales,
+			IntPlazoDoc: datos.IntPlazoDoc,
+			IntUtilidad: datos.IntUtilidad,
+			IntActualizaConsecutivo: datos.IntActualizaConsecutivo,
+			StrObservaciones: datos.StrObservaciones,
+			IntCasos: datos.IntCasos,
+			IntParametro1: datos.IntParametro1,
+			IntOpControlReferencia: datos.IntOpControlReferencia,
+			IntPagos: datos.IntPagos,
+			IntForPagoDIAN: datos.IntForPagoDIAN,
+			IntConceptoDocAdicional: datos.IntConceptoDocAdicional,
+			IntGratis: datos.IntGratis,
+			IntVlrBaseImpto: datos.IntVlrBaseImpto,
+			IntTalla: datos.IntTalla,
+			IntColor: datos.IntColor,
+			IntLote: datos.IntLote,
+			StrTerceroDef: datos.StrTerceroDef,
+			StrClaseDef: datos.StrClaseDef,
+			StrFPAnticiposDef: datos.StrFPAnticiposDef,
+			StrValParametro1: datos.StrValParametro1,
+			StrValParametro2: datos.StrValParametro2,
+			StrValParametro3: datos.StrValParametro3,
+			StrValParametro4: datos.StrValParametro4,
+			IntEditableValor1: datos.IntEditableValor1,
+			IntEditableValor2: datos.IntEditableValor2,
+			IntEditableValor3: datos.IntEditableValor3,
+			IntEditableValor4: datos.IntEditableValor4,
+			IntManPresupuesto: datos.IntManPresupuesto,
+
+			//Cartera
+			IntDefaultCartera: datos.IntDefaultCartera,
+			IntDescuentoFinProd: datos.IntDescuentoFinProd,
+			IntTipoReciboPago: datos.IntTipoReciboPago,
+
+			//Inventarios
+			StrFactorTexto: datos.StrFactorTexto,
+			IntTipoTransaccion: datos.IntTipoTransaccion,
+			IntTipoCosteo: datos.IntTipoCosteo,
+			IntIncrementaSerie: datos.IntIncrementaSerie,
+			IntTrEnsamble: datos.IntTrEnsamble,
+			StrBodegaDef: datos.StrBodegaDef,
+			StrBodegaDDef: datos.StrBodegaDDef,
+			StrCCostoDef: datos.StrCCostoDef,
+			StrSubCCostoDef: datos.StrSubCCostoDef,
+			StrSucursalesDef: datos.StrSucursalesDef,
+			IntCambiaVrUnitario: datos.IntCambiaVrUnitario,
+			IntRegrabaDoc: datos.IntRegrabaDoc,
+
+			//Pedidos
+			IntTransaccionPedido: datos.IntTransaccionPedido,
+			IntTipoComprobante: datos.IntTipoComprobante,
+			IntTransaccionGenDocumento: datos.IntTransaccionGenDocumento,
+
+			//Dian
+			StrNumResolucion: datos.StrNumResolucion,
+			StrPrefijo: datos.StrPrefijo,
+			DatFechaIniResol: datos.DatFechaIniResol,
+			DatFechaResol: datos.DatFechaResol,
+			DatFechaAprob: datos.DatFechaAprob,
+			IntDocI: datos.IntDocI,
+			IntDocF: datos.IntDocF,
+			StrClaveTecnicaDIAN: datos.StrClaveTecnicaDIAN,
+			IntAvisoRango: datos.IntAvisoRango,
+			IntAvisoRangoDias: datos.IntAvisoRangoDias,
+			IntEstadoFacturaE: datos.IntEstadoFacturaE,
+			StrIdSetDian: datos.StrIdSetDian,
+			StrResolucion: datos.StrResolucion,
+			IntVersionFe: datos.IntVersionFe,
+			IntDocRefDian: datos.IntDocRefDian,
+			InDespatchReference: datos.InDespatchReference,
+			IntAdditionalReference: datos.IntAdditionalReference,
+			IntFechaAdditionalReference: datos.IntFechaAdditionalReference,
+			IntReceiptDocument: datos.IntReceiptDocument,
+
+			//Parametros
+			StrTipoTerceroRef: datos.StrTipoTerceroRef,
+			StrMonedaDocAux: datos.StrMonedaDocAux,
+			IntAplicaValParametrodatos: datos.IntAplicaValParametrodatos,
+			IntAplicaValParametro2: datos.IntAplicaValParametro2,
+			IntAplicaValParametro3: datos.IntAplicaValParametro3,
+			IntAplicaValParametro4: datos.IntAplicaValParametro4,
+
+
+			//Pagos
+			StrConceptoPago: datos.StrConceptoPago,
+			StrTipoCarteraDiferencia: datos.StrTipoCarteraDiferencia,
+			IntTipoReciboAux: datos.IntTipoReciboAux,
+
+
+			//Impuestos
+			IntBaseReteFteXTercero: datos.IntBaseReteFteXTercero,
+			IntBaseReteIvaXTercero: datos.IntBaseReteIvaXTercero,
+			IntBaseReteCreeAIU: datos.IntBaseReteCreeAIU,
+		});
+
+		SrvTransacciones.Guardar(ObjTransacciones).then(function (data) {
+			var NuevaTransaccion = [];
+
+			NuevaTransaccion.push(ContruirObjeto(data));
+
+			CodigoTransaccionGlobal = data.IntIdTransaccion;
+			$rootScope.cargarTransacciones(NuevaTransaccion);
+
+			setTimeout(function () {
+				$("#gridTransacciones").dxDataGrid({ focusedRowKey: data.IntIdTransaccion });
+			}, 500);
+
+			$("#gridTransacciones").dxDataGrid("instance").refresh();
+			$("#gridTransacciones").dxDataGrid("instance").focus();
+
+
+		}, function (response) {
+			$('#txtIntIdTransaccion').focus();
+		});
+
+	}
+
 
 });
 
@@ -231,7 +405,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	$("#summary_transaccion").dxValidationSummary({ validationGroup: GrupoValidarTransaccionGestion });
 
 	$("#TxtTransaccion_Codigo").dxTextBox({
-		tabIndex: 5,
+		tabIndex: opcion_permiso + 1001,
 		name: "controlTxtTransaccion_Codigo",
 		accessKey: "IntIdTransaccion",
 		onValueChanged: function (data) {
@@ -246,13 +420,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "El valor en letras no puede ser mayor a 50 caracteres"
+			message: "El valor en letras no puede ser mayor a 50 caracteres."
 		}]
 	});
 
 
 	$("#TxtTransaccion_Descripcion").dxTextBox({
-		tabIndex: 5,
+		tabIndex: opcion_permiso + 1002,
 		name: "controlTxtTransaccion_Descripcion",
 		onValueChanged: function (data) {
 			Datos_Descripcion = data.value;
@@ -274,6 +448,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	/*PESTAÑA GENERAL*/
 
 	$("#TxtTransaccion_PuntoVenta").dxCheckBox({
+		tabIndex: opcion_permiso + 1003,
 		text: 'Punto Venta',
 		onValueChanged: function (data) {
 			Datos_PuntoVenta = data.value;
@@ -281,6 +456,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Cuadre").dxRadioGroup({
+		tabIndex: opcion_permiso + 1004,
 		items: datos_operaciones,
 		layout: "horizontal",
 		displayExpr: "Descripcion",
@@ -291,6 +467,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_OperacionDoc").dxRadioGroup({
+		tabIndex: opcion_permiso + 1005,
 		items: datos_operaciones,
 		displayExpr: "Descripcion",
 		valueExpr: "Codigo",
@@ -309,7 +486,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		Nombre: 'TipoDocElectronico',
 		urlapi: '/api/DatosFijos/ConsultarTipoDocumentoElectronico/',
 		ValidarVacio: true,
-		index: 4,
+		Index: opcion_permiso + 1006,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
@@ -317,6 +494,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Activa").dxCheckBox({
+		tabIndex: opcion_permiso + 1007,
 		text: 'Activa',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -328,6 +506,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_ControlConsecutivo").dxCheckBox({
+		tabIndex: opcion_permiso + 1008,
 		text: 'Control Consecutivo',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -339,6 +518,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Visible").dxCheckBox({
+		tabIndex: opcion_permiso + 1009,
 		text: 'Visible',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -353,6 +533,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	/*PESTAÑA DOCUMENTOS*/
 
 	$("#TxtTransaccion_Doc_ManejaDocRef").dxCheckBox({
+		tabIndex: opcion_permiso + 1010,
 		text: 'Maneja Doc Ref',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -368,7 +549,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		Nombre: 'TributariosIva',
 		urlapi: '/api/DatosFijos/ConsultarTipoIva/',
 		ValidarVacio: true,
-		index: 4,
+		Index: opcion_permiso + 1011,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
@@ -380,7 +561,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		Nombre: 'TributariosFactura',
 		urlapi: '/api/DatosFijos/ConsultarFactura/',
 		ValidarVacio: true,
-		index: 4,
+		Index: opcion_permiso + 1012,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
@@ -388,6 +569,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Doc_Decimales_Detalle").dxNumberBox({
+		tabIndex: opcion_permiso + 1013,
 		showSpinButtons: true,
 		onValueChanged: function (data) {
 			Datos_Doc_Decimales_Detalle = data.value;
@@ -395,6 +577,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Doc_Decimales_Cartera").dxNumberBox({
+		tabIndex: opcion_permiso + 1014,
 		showSpinButtons: true,
 		onValueChanged: function (data) {
 			Datos_Doc_Decimales_Cartera = data.value;
@@ -402,6 +585,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Doc_Decimales_Totales").dxNumberBox({
+		tabIndex: opcion_permiso + 1015,
 		showSpinButtons: true,
 		onValueChanged: function (data) {
 			Datos_Doc_Decimales_Totales = data.value;
@@ -409,6 +593,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Doc_Plazo").dxRadioGroup({
+		tabIndex: opcion_permiso + 1016,
 		items: datos_plazo,
 		layout: "vertical",
 		displayExpr: "Descripcion",
@@ -419,6 +604,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Doc_Margen").dxRadioGroup({
+		tabIndex: opcion_permiso + 1017,
 		items: datos_operaciones,
 		layout: "vertical",
 		displayExpr: "Descripcion",
@@ -429,6 +615,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({
+		tabIndex: opcion_permiso + 1018,
 		items: datos_consecutivo,
 		layout: "vertical",
 		displayExpr: "Descripcion",
@@ -439,6 +626,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Doc_Observaciones").dxTextArea({
+		tabIndex: opcion_permiso + 1019,
 		placeholder: 'Observaciones',
 		onValueChanged: function (data) {
 			Datos_Doc_Observaciones = data.value;
@@ -449,7 +637,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	/*PESTAÑA DIAN*/
 
 	$("#TxtTransaccion_Dian_NroResolucion").dxTextBox({
-		tabIndex: 5,
+		tabIndex: opcion_permiso + 1020,
 		name: "controlDian_NroResolucion",
 		onValueChanged: function (data) {
 			Datos_Dian_NroResolucion = data.value;
@@ -457,7 +645,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_Prefijo").dxTextBox({
-		tabIndex: 5,
+		tabIndex: opcion_permiso + 1021,
 		name: "controlDian_NroResolucion",
 		onValueChanged: function (data) {
 			Datos_Dian_Prefijo = data.value;
@@ -465,6 +653,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_FechaInicial").dxDateBox({
+		tabIndex: opcion_permiso + 1022,
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
 		onValueChanged: function (data) {
@@ -473,6 +662,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_FechaFinal").dxDateBox({
+		tabIndex: opcion_permiso + 1023,
 		value: fecha_actual,
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
@@ -482,6 +672,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_FechaAprobacion").dxDateBox({
+		tabIndex: opcion_permiso + 1024,
 		value: fecha_actual,
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
@@ -490,7 +681,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_Desde").dxTextBox({
-		tabIndex: 5,
+		tabIndex: opcion_permiso + 1025,
 		name: "controlDian_NroResolucion",
 		onValueChanged: function (data) {
 			Datos_Dian_Desde = data.value;
@@ -498,7 +689,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_Hasta").dxTextBox({
-		tabIndex: 5,
+		tabIndex: opcion_permiso + 1026,
 		name: "controlDian_NroResolucion",
 		onValueChanged: function (data) {
 			Datos_Dian_NroResolucion = data.value;
@@ -506,7 +697,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_ClaveTecnica").dxTextBox({
-		tabIndex: 5,
+		tabIndex: opcion_permiso + 1027,
 		name: "controlDian_NroResolucion",
 		onValueChanged: function (data) {
 			Datos_Dian_ClaveTecnica = data.value;
@@ -514,7 +705,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_AvisoRango").dxTextBox({
-		tabIndex: 5,
+		tabIndex: opcion_permiso + 1028,
 		name: "controlDian_NroResolucion",
 		onValueChanged: function (data) {
 			Datos_Dian_AvisoRango = data.value;
@@ -522,7 +713,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_AvisoDias").dxTextBox({
-		tabIndex: 5,
+		tabIndex: opcion_permiso + 1029,
 		name: "controlDian_NroResolucion",
 		onValueChanged: function (data) {
 			Datos_Dian_AvisoDias = data.value;
@@ -534,7 +725,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		Nombre: 'DianAmbiente',
 		urlapi: '/api/DatosFijos/ConsultarFacturacionElectronica/',
 		ValidarVacio: true,
-		index: 4,
+		Index: opcion_permiso + 1030,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: GrupoValidarConsultaDian
@@ -543,7 +734,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_IdSetDian").dxTextBox({
-		tabIndex: 5,
+		tabIndex: opcion_permiso + 1031,
 		name: "controlDian_NroResolucion",
 		onValueChanged: function (data) {
 			Datos_Dian_IdSetDia = data.value;
@@ -551,7 +742,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_FormatoResolucion").dxTextBox({
-		tabIndex: 5,
+		tabIndex: opcion_permiso + 1032,
 		name: "controlDian_NroResolucion",
 		onValueChanged: function (data) {
 			Datos_Dian_FormatoResolucion = data.value;
@@ -559,7 +750,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#BtnTransaccion_Dian_Consultar").dxButton({
-		tabIndex: 3,
 		icon: 'search',
 		text: "Consultar Datos",
 		type: "normal",
@@ -576,6 +766,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	/*PESTAÑA IMPUESTOS*/
 
 	$("#TxtTransaccion_Impto_ReteFteTercero").dxCheckBox({
+		tabIndex: opcion_permiso + 1033,
 		text: 'Bases ReteFte Por Tercero',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -587,6 +778,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Impto_ReteIvaTercero").dxCheckBox({
+		tabIndex: opcion_permiso + 1034,
 		text: 'Bases ReteIVA Por Tercero',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -598,6 +790,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Impto_ReteCreeProducto").dxCheckBox({
+		tabIndex: opcion_permiso + 1035,
 		text: 'Bases ReteCREE Por Producto (AIU)',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -605,18 +798,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			else
 				data.value = 0;
 			Datos_Impto_ReteCreeProducto = data.value;
-		}
-	});
-
-
-	/*PESTAÑA OPCIONES*/
-
-	$("#BtnTransaccion_Opciones_Copiar").dxButton({
-		tabIndex: 7,
-		icon: 'copy',
-		text: "Copiar",
-		type: "normal",
-		onClick: function (e) {
 		}
 	});
 
@@ -777,126 +958,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			});
 
 			SrvTransacciones.Guardar(ObjTransacciones).then(function (data) {
-				var NuevaTransaccion = [{
-					//General
-					IntEmpresa: data.IntEmpresa,
-					IntIdTransaccion: data.IntIdTransaccion,
-					StrDescripcion: data.StrDescripcion,
-					IntPuntoVenta: data.IntPuntoVenta,
-					IntCausacion: 1,
-					IntCuadre: data.IntCuadre,
-					IntOperacionDoc: data.IntOperacionDoc,
-					IntTipoDocumentoElectronico: data.IntTipoDocumentoElectronico,
-					IntEstado: data.IntEstado,
-					IntManConsecutivo: data.IntManConsecutivo,
-					IntVisible: data.IntVisible,
-					IntPrecioUnitario: 1,
-					IntImprimeCant0: 1,
+				var NuevaTransaccion = [];
 
-					//Documentos
-					IntDctoRef: data.IntDctoRef,
-					IntIva: data.IntIva,
-					IntFactura: data.IntFactura,
-					IntDecimalesDet: data.IntDecimalesDet,
-					IntDecimalesCartera: data.IntDecimalesCartera,
-					IntDecimalesTotales: data.IntDecimalesTotales,
-					IntPlazoDoc: data.IntPlazoDoc,
-					IntUtilidad: data.IntUtilidad,
-					IntActualizaConsecutivo: data.IntActualizaConsecutivo,
-					StrObservaciones: data.StrObservaciones,
-					IntCasos: 0,
-					IntParametro1: 0,
-					IntOpControlReferencia: 0,
-					IntPagos: 0,
-					IntForPagoDIAN: 0,
-					IntConceptoDocAdicional: 0,
-					IntGratis: 0,
-					IntVlrBaseImpto: 0,
-					IntTalla: 0,
-					IntColor: 0,
-					IntLote: 0,
-					StrTerceroDef: 0,
-					StrClaseDef: 0,
-					StrFPAnticiposDef: 0,
-					StrValParametro1: "Valor 1",
-					StrValParametro2: "Valor 2",
-					StrValParametro3: "Valor 3",
-					StrValParametro4: "Valor 4",
-					IntEditableValor1: 0,
-					IntEditableValor2: 0,
-					IntEditableValor3: 0,
-					IntEditableValor4: 0,
-					IntManPresupuesto: 0,
-
-					//Cartera
-					IntDefaultCartera: 1,
-					IntDescuentoFinProd: 0,
-					IntTipoReciboPago: 0,
-
-					//Inventarios
-					StrFactorTexto: "Factor",
-					IntTipoTransaccion: 3,
-					IntTipoCosteo: 1,
-					IntIncrementaSerie: 1,
-					IntTrEnsamble: 0,
-					StrBodegaDef: 0,
-					StrBodegaDDef: 0,
-					StrCCostoDef: 0,
-					StrSubCCostoDef: 0,
-					StrSucursalesDef: 0,
-					IntCambiaVrUnitario: 0,
-					IntRegrabaDoc: 0,
-
-					//Pedidos
-					IntTransaccionPedido: 0,
-					IntTipoComprobante: 0,
-					IntTransaccionGenDocumento: 0,
-
-					//Dian
-					StrNumResolucion: data.StrNumResolucion,
-					StrPrefijo: data.StrPrefijo,
-					DatFechaIniResol: data.DatFechaIniResol,
-					DatFechaResol: data.DatFechaResol,
-					DatFechaAprob: data.DatFechaAprob,
-					IntDocI: data.IntDocI,
-					IntDocF: data.IntDocF,
-					StrClaveTecnicaDIAN: data.StrClaveTecnicaDIAN,
-					IntAvisoRango: data.IntAvisoRango,
-					IntAvisoRangoDias: data.IntAvisoRangoDias,
-					IntEstadoFacturaE: data.IntEstadoFacturaE,
-					StrIdSetDian: data.StrIdSetDian,
-					StrResolucion: data.StrResolucion,
-					IntVersionFe: 1,
-					IntDocRefDian: 0,
-					InDespatchReference: 0,
-					IntAdditionalReference: 0,
-					IntFechaAdditionalReference: 0,
-					IntReceiptDocument: 0,
-
-					//Parametros
-					StrTipoTerceroRef: "*",
-					StrMonedaDocAux: 0,
-					IntAplicaValParametro1: 0,
-					IntAplicaValParametro2: 0,
-					IntAplicaValParametro3: 0,
-					IntAplicaValParametro4: 0,
-
-					//Pagos
-					StrConceptoPago: 0,
-					StrTipoCarteraDiferencia: 0,
-					IntTipoReciboAux: 0,
-
-					//Impuestos
-					IntBaseReteFteXTercero: data.IntBaseReteFteXTercero,
-					IntBaseReteIvaXTercero: data.IntBaseReteIvaXTercero,
-					IntBaseReteCreeAIU: data.IntBaseReteCreeAIU,
-
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
-				}];
+				NuevaTransaccion.push(ContruirObjeto(data));
 
 				CodigoTransaccionGlobal = data.IntIdTransaccion;
 				$rootScope.cargarTransacciones(NuevaTransaccion);
@@ -1033,127 +1097,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 			SrvTransacciones.Editar(ObjTransacciones).then(function (data) {
 
-				var TransaccionActualizada = {
-					//General
-					IntEmpresa: data.IntEmpresa,
-					IntIdTransaccion: data.IntIdTransaccion,
-					StrDescripcion: data.StrDescripcion,
-					IntPuntoVenta: data.IntPuntoVenta,
-					IntCausacion: 1,
-					IntCuadre: data.IntCuadre,
-					IntOperacionDoc: data.IntOperacionDoc,
-					IntTipoDocumentoElectronico: data.IntTipoDocumentoElectronico,
-					IntEstado: data.IntEstado,
-					IntManConsecutivo: data.IntManConsecutivo,
-					IntVisible: data.IntVisible,
-					IntPrecioUnitario: 1,
-					IntImprimeCant0: 1,
-
-					//Documentos
-					IntDctoRef: data.IntDctoRef,
-					IntIva: data.IntIva,
-					IntFactura: data.IntFactura,
-					IntDecimalesDet: data.IntDecimalesDet,
-					IntDecimalesCartera: data.IntDecimalesCartera,
-					IntDecimalesTotales: data.IntDecimalesTotales,
-					IntPlazoDoc: data.IntPlazoDoc,
-					IntUtilidad: data.IntUtilidad,
-					IntActualizaConsecutivo: data.IntActualizaConsecutivo,
-					StrObservaciones: data.StrObservaciones,
-					IntCasos: 0,
-					IntParametro1: 0,
-					IntOpControlReferencia: 0,
-					IntPagos: 0,
-					IntForPagoDIAN: 0,
-					IntConceptoDocAdicional: 0,
-					IntGratis: 0,
-					IntVlrBaseImpto: 0,
-					IntTalla: 0,
-					IntColor: 0,
-					IntLote: 0,
-					StrTerceroDef: 0,
-					StrClaseDef: 0,
-					StrFPAnticiposDef: 0,
-					StrValParametro1: "Valor 1",
-					StrValParametro2: "Valor 2",
-					StrValParametro3: "Valor 3",
-					StrValParametro4: "Valor 4",
-					IntEditableValor1: 0,
-					IntEditableValor2: 0,
-					IntEditableValor3: 0,
-					IntEditableValor4: 0,
-					IntManPresupuesto: 0,
-
-					//Cartera
-					IntDefaultCartera: 1,
-					IntDescuentoFinProd: 0,
-					IntTipoReciboPago: 0,
-
-					//Inventarios
-					StrFactorTexto: "Factor",
-					IntTipoTransaccion: 3,
-					IntTipoCosteo: 1,
-					IntIncrementaSerie: 1,
-					IntTrEnsamble: 0,
-					StrBodegaDef: 0,
-					StrBodegaDDef: 0,
-					StrCCostoDef: 0,
-					StrSubCCostoDef: 0,
-					StrSucursalesDef: 0,
-					IntCambiaVrUnitario: 0,
-					IntRegrabaDoc: 0,
-
-					//Pedidos
-					IntTransaccionPedido: 0,
-					IntTipoComprobante: 0,
-					IntTransaccionGenDocumento: 0,
-
-					//Dian
-					StrNumResolucion: data.StrNumResolucion,
-					StrPrefijo: data.StrPrefijo,
-					DatFechaIniResol: data.DatFechaIniResol,
-					DatFechaResol: data.DatFechaResol,
-					DatFechaAprob: data.DatFechaAprob,
-					IntDocI: data.IntDocI,
-					IntDocF: data.IntDocF,
-					StrClaveTecnicaDIAN: data.StrClaveTecnicaDIAN,
-					IntAvisoRango: data.IntAvisoRango,
-					IntAvisoRangoDias: data.IntAvisoRangoDias,
-					IntEstadoFacturaE: data.IntEstadoFacturaE,
-					StrIdSetDian: data.StrIdSetDian,
-					StrResolucion: data.StrResolucion,
-					IntVersionFe: 1,
-					IntDocRefDian: 0,
-					InDespatchReference: 0,
-					IntAdditionalReference: 0,
-					IntFechaAdditionalReference: 0,
-					IntReceiptDocument: 0,
-
-					//Parametros
-					StrTipoTerceroRef: "*",
-					StrMonedaDocAux: 0,
-					IntAplicaValParametro1: 0,
-					IntAplicaValParametro2: 0,
-					IntAplicaValParametro3: 0,
-					IntAplicaValParametro4: 0,
-
-
-					//Pagos
-					StrConceptoPago: 0,
-					StrTipoCarteraDiferencia: 0,
-					IntTipoReciboAux: 0,
-
-					//Impuestos
-					IntBaseReteFteXTercero: data.IntBaseReteFteXTercero,
-					IntBaseReteIvaXTercero: data.IntBaseReteIvaXTercero,
-					IntBaseReteCreeAIU: data.IntBaseReteCreeAIU,
-
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
-				};
+				var TransaccionActualizada = ContruirObjeto(data);
 
 				//Si solo cambio datos de la transacción, entonces solo hacemos update
 				AlmacenTransacciones.push([{
@@ -1338,6 +1282,135 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
 });
+
+
+function ContruirObjeto(data) {
+
+	var TransaccionActualizada = {
+
+		//General
+		IntEmpresa: data.IntEmpresa,
+		IntIdTransaccion: data.IntIdTransaccion,
+		StrDescripcion: data.StrDescripcion,
+		IntPuntoVenta: data.IntPuntoVenta,
+		IntCausacion: 1,
+		IntCuadre: data.IntCuadre,
+		IntOperacionDoc: data.IntOperacionDoc,
+		IntTipoDocumentoElectronico: data.IntTipoDocumentoElectronico,
+		IntEstado: data.IntEstado,
+		IntManConsecutivo: data.IntManConsecutivo,
+		IntVisible: data.IntVisible,
+		IntPrecioUnitario: 1,
+		IntImprimeCant0: 1,
+
+		//Documentos
+		IntDctoRef: data.IntDctoRef,
+		IntIva: data.IntIva,
+		IntFactura: data.IntFactura,
+		IntDecimalesDet: data.IntDecimalesDet,
+		IntDecimalesCartera: data.IntDecimalesCartera,
+		IntDecimalesTotales: data.IntDecimalesTotales,
+		IntPlazoDoc: data.IntPlazoDoc,
+		IntUtilidad: data.IntUtilidad,
+		IntActualizaConsecutivo: data.IntActualizaConsecutivo,
+		StrObservaciones: data.StrObservaciones,
+		IntCasos: 0,
+		IntParametro1: 0,
+		IntOpControlReferencia: 0,
+		IntPagos: 0,
+		IntForPagoDIAN: 0,
+		IntConceptoDocAdicional: 0,
+		IntGratis: 0,
+		IntVlrBaseImpto: 0,
+		IntTalla: 0,
+		IntColor: 0,
+		IntLote: 0,
+		StrTerceroDef: 0,
+		StrClaseDef: 0,
+		StrFPAnticiposDef: 0,
+		StrValParametro1: "Valor 1",
+		StrValParametro2: "Valor 2",
+		StrValParametro3: "Valor 3",
+		StrValParametro4: "Valor 4",
+		IntEditableValor1: 0,
+		IntEditableValor2: 0,
+		IntEditableValor3: 0,
+		IntEditableValor4: 0,
+		IntManPresupuesto: 0,
+
+		//Cartera
+		IntDefaultCartera: 1,
+		IntDescuentoFinProd: 0,
+		IntTipoReciboPago: 0,
+
+		//Inventarios
+		StrFactorTexto: "Factor",
+		IntTipoTransaccion: 3,
+		IntTipoCosteo: 1,
+		IntIncrementaSerie: 1,
+		IntTrEnsamble: 0,
+		StrBodegaDef: 0,
+		StrBodegaDDef: 0,
+		StrCCostoDef: 0,
+		StrSubCCostoDef: 0,
+		StrSucursalesDef: 0,
+		IntCambiaVrUnitario: 0,
+		IntRegrabaDoc: 0,
+
+		//Pedidos
+		IntTransaccionPedido: 0,
+		IntTipoComprobante: 0,
+		IntTransaccionGenDocumento: 0,
+
+		//Dian
+		StrNumResolucion: data.StrNumResolucion,
+		StrPrefijo: data.StrPrefijo,
+		DatFechaIniResol: data.DatFechaIniResol,
+		DatFechaResol: data.DatFechaResol,
+		DatFechaAprob: data.DatFechaAprob,
+		IntDocI: data.IntDocI,
+		IntDocF: data.IntDocF,
+		StrClaveTecnicaDIAN: data.StrClaveTecnicaDIAN,
+		IntAvisoRango: data.IntAvisoRango,
+		IntAvisoRangoDias: data.IntAvisoRangoDias,
+		IntEstadoFacturaE: data.IntEstadoFacturaE,
+		StrIdSetDian: data.StrIdSetDian,
+		StrResolucion: data.StrResolucion,
+		IntVersionFe: 1,
+		IntDocRefDian: 0,
+		InDespatchReference: 0,
+		IntAdditionalReference: 0,
+		IntFechaAdditionalReference: 0,
+		IntReceiptDocument: 0,
+
+		//Parametros
+		StrTipoTerceroRef: "*",
+		StrMonedaDocAux: 0,
+		IntAplicaValParametro1: 0,
+		IntAplicaValParametro2: 0,
+		IntAplicaValParametro3: 0,
+		IntAplicaValParametro4: 0,
+
+
+		//Pagos
+		StrConceptoPago: 0,
+		StrTipoCarteraDiferencia: 0,
+		IntTipoReciboAux: 0,
+
+		//Impuestos
+		IntBaseReteFteXTercero: data.IntBaseReteFteXTercero,
+		IntBaseReteIvaXTercero: data.IntBaseReteIvaXTercero,
+		IntBaseReteCreeAIU: data.IntBaseReteCreeAIU,
+
+		Permiso: {
+			Agregar: Agregar,
+			Editar: Editar,
+			Eliminar: Eliminar
+		}
+	}
+
+	return TransaccionActualizada;
+}
 
 
 var datos_operaciones = [
