@@ -63,6 +63,11 @@ namespace HGICtrlUtilidades
 					{	this.MensajeResultado = "Registro ya existe";
 						this.Throw = true;
 					}
+					else
+					{
+						this.MensajeResultado = mensaje;
+						this.Throw = true;
+					}
 
 				}
 
