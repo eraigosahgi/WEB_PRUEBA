@@ -23,17 +23,18 @@ var Datos_StrIdProducto,
 		Datos_StrEAN,
 		Datos_IntPrecioVenta,
 		Proceso = "Nuevo";
-		Datos_IntImpConsumo=0
+Datos_IntImpConsumo = 0;
 
+//Cotrolador de Consulta de Grid
 app.controller('ConsultaProductosController', function ConsultaProductosController($scope, $rootScope, $location, SrvProductos) {
 
 	//Se definen titulos para la pagina y su ubicación
 	$('#lbltituloPagina').text("Maestro de Productos");
 	$('#lblRutaPagina').text("Productos");
 
-	obtener();
+	ObtenerProductos();
 
-	function obtener() {
+	function ObtenerProductos() {
 		Productos_Storage = [];
 		AlmacenProductos = new DevExpress.data.ArrayStore({
 			key: "StrIdProducto",
@@ -94,16 +95,32 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			mode: "select",
 			title: "Selector de Columnas"
 		},
-		onContentReady: function (e) {
-			if (Agregar) {
-				$("#BtnAgregarProducto").dxButton({
-					icon: "plus",
-					onClick: function (e) {
-						abrirModal('modal_Productos');
+		onToolbarPreparing: function (e) {
+			var dataGrid = e.component;
+
+			e.toolbarOptions.items.unshift({
+
+				location: "after",
+				widget: "dxButton",
+				options: {
+					icon: "refresh",
+					onClick: function () {
+						ObtenerProductos();
+					}
+				}
+			},
+			{
+				location: "after",
+				widget: "dxButton",
+				visible: true,
+				options: {
+					icon: "add",
+					onClick: function () {
+						ProductosIrAGestion();
 						$rootScope.nuevoProducto();
 					}
-				});
-			}
+				}
+			})
 		},
 		onFocusedRowChanged: function (e) {
 			try {
@@ -127,7 +144,8 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 					.append(
 						$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							onClick: function () {
-								abrirModal('modal_Productos');
+								//abrirModal('modal_Productos');
+								ProductosIrAGestion();
 								var data =
 								{
 									StrIdProducto: options.data.StrIdProducto,
@@ -195,7 +213,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 	});
 
 
-	
+
 	function CargarProductos(data) {
 		if (data != "") {
 			data.forEach(function (d) {
@@ -212,7 +230,6 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 	//Consultar Productos
 	$rootScope.consultarProductos = function (data) {
 		Productos = data;
-		console.log(data);
 		$rootScope.cargarProductos(Productos);
 		$("#gridProductos").dxDataGrid({
 			dataSource: {
@@ -238,7 +255,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 	$("#BtnActualizarProducto").dxButton({
 		icon: "refresh",
 		onClick: function (e) {
-			obtener();
+			ObtenerProductos();
 		}
 	});
 	//Carga los Datos al array
@@ -463,7 +480,9 @@ app.controller('GestionProductosController', function GestionProductosController
 				$("#gridProductos").dxDataGrid("instance").focus();
 
 				//Cierro la vista modal
-				cerrarModal('modal_Productos');
+				//cerrarModal('modal_Productos');
+				$("#PnlGridProducctos").show();
+				$("#PnlGestionProducctos").hide();
 			}, function (response) {
 				$('#txtStrIdProducto').focus();
 			});
@@ -517,7 +536,10 @@ app.controller('GestionProductosController', function GestionProductosController
 				$("#gridProductos").dxDataGrid("instance").refresh();
 				$("#gridProductos").dxDataGrid("instance").focus();
 				//Cierro la vista modal				
-				cerrarModal('modal_Productos');
+				//cerrarModal('modal_Productos');
+				$("#PnlGridProducctos").show();
+				$("#PnlGestionProducctos").hide();
+				LoadSwalBasic('success', 'Notificación', 'Registro Actualizado con éxito', 'btn btn-success', 'Aceptar');
 			}, function (response) {
 				$('#txtStrIdProducto').focus();
 			});
@@ -560,7 +582,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
 			$('input[name="controlDescripcion"]').focus();
-		}, 100);
+		}, 500);
 		$("#txtImpConsumo").dxNumberBox({ value: data.IntImpConsumo });
 		Set_AIU(data.IntAIU);
 	}
@@ -588,6 +610,8 @@ app.controller('GestionProductosController', function GestionProductosController
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
+			$("#PnlGridProducctos").show();
+			$("#PnlGestionProducctos").hide();
 		}
 	});
 
@@ -598,7 +622,9 @@ app.controller('GestionProductosController', function GestionProductosController
 			if (CodigoProductoGlobal != undefined && CodigoProductoGlobal != "") {
 				AlmacenProductos.byKey(CodigoProductoGlobal)
 					.done(function (data) {
-						abrirModal('modal_Productos');
+						//abrirModal('modal_Productos');
+						$("#PnlGridProducctos").hide();
+						$("#PnlGestionProducctos").show();
 						$rootScope.editarProducto(data);
 					})
 					.fail(function (error) {
@@ -606,17 +632,20 @@ app.controller('GestionProductosController', function GestionProductosController
 					});
 			}
 		}
-		//Validamos tecla Delete para eliminar
-		//if (evt.key == 'Delete' && Eliminar == "visibility") {
-		//	if (CodigoProductoGlobal != undefined && CodigoProductoGlobal != "") {
-		//		var r = confirm("Desea eliminar la Producto '" + CodigoProductoGlobal + "' ?");
-		//		if (r == true) {
-		//			$rootScope.EliminarProducto(CodigoProductoGlobal);
-		//		}
-		//	}
-		//}
+
 	});
 
 
 
 });
+
+//Gestionar consulta y edición
+function ProductosIrAConsulta() {
+	$("#PnlGridProducctos").show();
+	$("#PnlGestionProducctos").hide();
+}
+
+function ProductosIrAGestion() {
+	$("#PnlGridProducctos").hide();
+	$("#PnlGestionProducctos").show();
+}
