@@ -1,10 +1,10 @@
 ﻿//Parametros Generales
 //Formatos
-var parametro_g_valor=2;
-var parametro_g_valor_d=2;
-var parametro_g_precio=2;
-var parametro_g_cantidad=2;
-var parametro_g_porcentaje=2;
+var parametro_g_valor = 2;
+var parametro_g_valor_d = 2;
+var parametro_g_precio = 2;
+var parametro_g_cantidad = 2;
+var parametro_g_porcentaje = 2;
 
 
 //Elimina la información contenida en la sessión stogare
@@ -143,7 +143,7 @@ var FormatoHgi = {
 		}
 		return this.simbol + splitLeft + splitRight;
 	},
-	monto: function (num,decimales) {
+	monto: function (num, decimales) {
 
 		return this.formatear(parseFloat(Math.round(num * 100) / 100).toFixed(decimales));
 	}
@@ -194,17 +194,65 @@ function LoadSwalRedirect(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boto
 }
 
 
+function LoadSwalConfirm(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton_confirm, texto_boton_confirm, clase_boton_cancel, texto_boton_cancel, function_confirm, prm_function_confirm, function_cancel, prm_function_cancel) {
+
+	tipo_alerta = (tipo_alerta == undefined || tipo_alerta == "") ? 'info' : tipo_alerta;
+	titulo_alerta = (titulo_alerta == undefined || titulo_alerta == "") ? 'Notificación' : titulo_alerta;
+	mensaje_alerta = (titulo_alerta == undefined || titulo_alerta == "") ? '' : mensaje_alerta;
+	clase_boton_confirm = (clase_boton_confirm == undefined || clase_boton_confirm == "") ? 'btn btn-primary' : clase_boton_confirm;
+	texto_boton_confirm = (texto_boton_confirm == undefined || texto_boton_confirm == "") ? 'Aceptar' : texto_boton_confirm;
+	clase_boton_cancel = (clase_boton_cancel == undefined || clase_boton_cancel == "") ? 'btn btn-light' : clase_boton_cancel;
+	texto_boton_cancel = (texto_boton_cancel == undefined || texto_boton_cancel == "") ? 'Cancelar' : texto_boton_cancel;
+
+
+	swal.fire({
+		type: tipo_alerta,
+		title: titulo_alerta,
+		text: mensaje_alerta,
+		buttonsStyling: false,
+		confirmButtonClass: clase_boton_confirm,
+		confirmButtonText: texto_boton_confirm,
+		cancelButtonClass: clase_boton_cancel,
+		cancelButtonText: texto_boton_cancel,
+		showCancelButton: true,
+	}).then(function (result) {
+		if (result.value) {
+
+			if (function_confirm == undefined)
+				LoadSwalBasic('success', 'Notificación', 'Proceso realizado con éxito.', 'btn btn-success', 'Aceptar');
+			else {
+				if (prm_function_confirm == undefined)
+					function_confirm();
+				else
+					function_confirm(prm_function_confirm);
+			}
+		}
+		else if (result.dismiss === swal.DismissReason.cancel) {
+
+			if (function_cancel == undefined)
+				LoadSwalBasic('error', 'Notificación', 'Proceso cancelado.', 'btn btn-danger', 'Aceptar');
+			else {
+				if (prm_function_cancel == undefined)
+					function_cancel();
+				else
+					function_cancel(prm_function_cancel);
+			}
+		}
+	});
+}
+
+
 function sesionexpiro() {
 
-	LoadSwalRedirect('warning', 'Alerta', 'No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.','','Aceptar','/Index.html');
+	LoadSwalRedirect('warning', 'Alerta', 'No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.', '', 'Aceptar', '/Index.html');
 
 }
 
 
 //Diferencia de dias entre fechas
-function dateDiff(fecha_1,fecha_2) {
+function dateDiff(fecha_1, fecha_2) {
 	fecha_1 = new Date(fecha_1);
-	fecha_2 = new Date(fecha_2);	
+	fecha_2 = new Date(fecha_2);
 	var result = Math.floor((fecha_1 - fecha_2) / (24 * 60 * 60 * 1000));
 	return result;
 }

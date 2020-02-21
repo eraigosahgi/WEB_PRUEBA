@@ -181,11 +181,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 					.append(
 							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
-
-									var r = confirm("Desea eliminar la Transaccion '" + options.data.IntIdTransaccion + "' ?");
-									if (r == true) {
-										$rootScope.EliminarTransaccion(options.data.IntIdTransaccion);
-									}
+									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdTransaccion + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTransaccion, options.data.IntIdTransaccion);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
