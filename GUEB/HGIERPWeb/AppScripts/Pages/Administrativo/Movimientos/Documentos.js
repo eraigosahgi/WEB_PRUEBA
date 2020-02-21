@@ -928,8 +928,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 								Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
 							}
 						},
-						onFocusOut: function (data) {
-							ValidarCodigo(options.row.rowIndex + 1);
+						onFocusOut: function (data) {							
+							if ($('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == "" || $('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == undefined) {
+								ValidarCodigo(options.row.rowIndex + 1);								
+							}
+							
 						},
 						onKeyDown: function (data) {
 							if (data.event.key == "F4") {
@@ -1103,10 +1106,19 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 										detalle.IntValorUnitario = data.component._parsedValue;
 										GuardarDocumentoDetalle(detalle);
 										$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+									} else {
+										var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+										if (datos[0].accessKey == "si") {
+											detalle = options.data;
+											detalle.IntValorUnitario = data.component._parsedValue;
+											ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+										}
 									}
 								}
 							}
 						}
+
+						//****************************************************
 					}).dxValidator({
 						validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto,
 						validationRules: [{
@@ -1185,6 +1197,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 										detalle = options.data;
 										detalle.IntPorDescuento = data.component._parsedValue;
 										GuardarDocumentoDetalle(detalle);
+										$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+									} else {
+										var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+										if (datos[0].accessKey == "si") {
+											detalle = options.data;
+											detalle.IntPorDescuento = data.component._parsedValue;
+											ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+										}
 									}
 								}
 							}
@@ -1306,7 +1326,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			{
 				width: "7%",
 				disabled: !data.habilitar_documento,
-				visible: configuracion_transaccion_documento.det_mostrar_vrimpuesto1,
 				cellTemplate: function (container, options) {
 					//Documento_Indice++;
 					$("<div id='txtDocumento_Detalle_Boton_" + consecutivoProducto + "' style='display:none;'></div>").dxButton({
@@ -1780,7 +1799,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			disabled: !data.habilitar_documento
 		});
 
-		$("#txtDocumento").focus();
+		//$("#txtDocumento").focus();
 	}
 
 	//Limpia el formulario 
@@ -2053,7 +2072,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			return false;
 		}
 
-
 		if (detalle.IdSeguridad == undefined || detalle.IdSeguridad == "") {
 			//validación para que no guarde dos veces el mismo detalle
 			if (guardando_detalle_en_proceso) {
@@ -2083,6 +2101,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				documento_detalle_modificado = true;
 				documento_detalle_pendiente = data.detalles;
 				ActualizarGrid(index);
+				
+				setTimeout(function () {
+					$('#gridDocumentos').focus();					
+				}
+					, 1000);
 			});
 		}
 
@@ -2457,6 +2480,16 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					try {
 						LlenarEncabezado_Documento(documento);
 					} catch (e) { }
+
+					setTimeout(function () {
+						//Si aun no cargo el tercero, entonces la ejecucón no fue secuencial
+						if ($("#txt_filtro_Documento_Tercero").val() == "" || $("#txt_filtro_Documento_Tercero").val() == undefined) {
+							//Creamos recursividad para que carge nuevamente los datos del documento.
+							$scope.TeclaEnterDocumentoTransaccionesCtrl(codigo_transaccion, documento);
+						}
+					}, 200);
+
+
 				}
 
 			});
