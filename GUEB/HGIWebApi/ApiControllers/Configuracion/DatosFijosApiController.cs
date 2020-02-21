@@ -92,7 +92,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		}
 
 
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarTipoIva")]
@@ -128,7 +127,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		}
 
 
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarFactura")]
@@ -162,7 +160,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
 
 		[JwtAuthentication]
 		[HttpGet]
@@ -231,9 +228,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-
-
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/TipoIdentificacion")]
@@ -267,7 +261,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
 
 		[JwtAuthentication]
 		[HttpGet]
@@ -303,7 +296,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/AIU")]
@@ -338,7 +330,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarTipoUsuario")]
@@ -372,6 +363,110 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarConsecutivo")]
+		public HttpResponseMessage ConsultarConsecutivo()
+		{
+			try
+			{
+				List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(Consecutivo)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Consecutivo>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					resultado.Add(item);
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarPlazo")]
+		public HttpResponseMessage ConsultarPlazo()
+		{
+			try
+			{
+				List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(Plazo)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Plazo>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					resultado.Add(item);
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarOperaciones")]
+		public HttpResponseMessage ConsultarOperaciones()
+		{
+			try
+			{
+				List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(Operaciones)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Operaciones>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					resultado.Add(item);
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
 
 	}
 }

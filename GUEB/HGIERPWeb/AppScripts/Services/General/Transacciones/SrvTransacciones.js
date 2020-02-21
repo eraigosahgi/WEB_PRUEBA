@@ -24,6 +24,16 @@
 		});
 	}
 
+	//Ontener Configuracion de la Transaccion
+	this.ConsultarPorCodigo = function (codigo_transaccion) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ConsultarPorCodigo?codigo_transaccion=' + codigo_transaccion).then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
 
 	//Ontener Configuracion de la Transaccion
 	this.ConsultarConfiguracion = function (codigo_transaccion) {
@@ -38,7 +48,7 @@
 	//Guardar Documento
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Insertar/', data: datos, method: 'Post' }).then(function (response) {
-			DevExpress.ui.notify("Registro Creado con exito", 'success', 3000);
+			//DevExpress.ui.notify("Registro Creado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -49,7 +59,7 @@
 	//Editar  Documento
 	this.Editar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
-			DevExpress.ui.notify("Registro Actualizado con exito", 'success', 3000);
+			//DevExpress.ui.notify("Registro Actualizado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);

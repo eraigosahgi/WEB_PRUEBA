@@ -22,8 +22,6 @@ var
 Datos_Codigo = "",
 Datos_Descripcion = "",
 Datos_PuntoVenta = 0,
-Datos_Cuadre = 1,
-Datos_OperacionDoc = 1,
 Datos_TipoDocElectronico = 0,
 Datos_Activa = 0,
 Datos_ControlConsecutivo = 0,
@@ -69,9 +67,9 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 	$('#lbltituloPagina').text("Maestro de Transacciones");
 	$('#lblRutaPagina').text("Transacciones");
 
-	obtener();
+	obtenerTransacciones();
 
-	function obtener() {
+	function obtenerTransacciones() {
 		Transacciones_Storage = [];
 		AlmacenTransacciones = new DevExpress.data.ArrayStore({
 			key: "IntIdTransaccion",
@@ -110,11 +108,6 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 				visible: true,
 				applyFilter: "auto"
 			},
-			columnChooser: {
-				enabled: true,
-				mode: "select",
-				title: "Selector de Columnas"
-			},
 			headerFilter: {
 				visible: true
 			},
@@ -126,16 +119,37 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 				allowedPageSizes: [10, 15, 20],
 				showInfo: true
 			},
-			onContentReady: function (e) {
-				if (Agregar) {
-					$("#BtnAgregarTransaccion").dxButton({
-						icon: "plus",
-						onClick: function (e) {
-							abrirModal('modal_Transacciones');
+			columnChooser: {
+				enabled: true,
+				mode: "select",
+				title: "Selector de Columnas"
+			},
+			onToolbarPreparing: function (e) {
+				var dataGrid = e.component;
+
+				e.toolbarOptions.items.unshift({
+
+					location: "after",
+					widget: "dxButton",
+					options: {
+						icon: "refresh",
+						onClick: function () {
+							obtenerTransacciones();
+						}
+					}
+				},
+				{
+					location: "after",
+					widget: "dxButton",
+					visible: true,
+					options: {
+						icon: "add",
+						onClick: function () {
+							TransaccionesIrAGestion();
 							$rootScope.nuevaTransaccion();
 						}
-					});
-				}
+					}
+				});
 			},
 			onFocusedRowChanged: function (e) {
 				try {
@@ -159,7 +173,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 						.append(
 							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								onClick: function () {
-									abrirModal('modal_Transacciones');
+									TransaccionesIrAGestion();
 									$rootScope.editarTransaccion(options.data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
@@ -207,7 +221,6 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 						.appendTo(container);
 				}
 			},
-
 			{
 				dataField: "IntIdTransaccion",
 				caption: "Transacción",
@@ -216,7 +229,33 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 				caption: "Descripción",
 				dataField: "StrDescripcion",
 				dataType: "string"
-			}
+			},
+			 {
+			 	caption: "Consecutivo",
+			 	dataField: "IntManConsecutivo",
+			 	width: "10%",
+			 	alignment: "center",
+			 	cellTemplate: function (container, options) {
+			 		Documento_Indice++;
+			 		$('<div ></div>').dxCheckBox({
+			 			value: options.data.IntManConsecutivo,
+			 			readOnly: true,
+			 		}).appendTo(container);
+			 	}
+			 }, {
+			 	caption: "Activo",
+			 	dataField: "IntEstado",
+			 	width: "10%",
+			 	alignment: "center",
+			 	cellTemplate: function (container, options) {
+			 		Documento_Indice++;
+			 		$('<div ></div>').dxCheckBox({
+			 			value: options.data.IntEstado,
+			 			readOnly: true,
+			 		}).appendTo(container);
+			 	}
+			 },
+
 			]
 		});
 		$("#gridTransacciones").dxDataGrid("instance").refresh();
@@ -234,14 +273,6 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			$("#gridTransacciones").dxDataGrid("instance").refresh();
 		});
 	}
-
-	//Boton actualizar
-	$("#BtnActualizarTransaccion").dxButton({
-		icon: "refresh",
-		onClick: function (e) {
-			obtener();
-		}
-	});
 
 	//Carga los Datos al array
 	$rootScope.cargarTransacciones = function (data) {
@@ -400,7 +431,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 
 
 
-app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $location, SrvComboTabla, SrvTransacciones) {
+app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvTransacciones) {
 
 	$("#summary_transaccion").dxValidationSummary({ validationGroup: GrupoValidarTransaccionGestion });
 
@@ -423,7 +454,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			message: "El valor en letras no puede ser mayor a 50 caracteres."
 		}]
 	});
-
 
 	$("#TxtTransaccion_Descripcion").dxTextBox({
 		tabIndex: opcion_permiso + 1002,
@@ -455,31 +485,27 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		}
 	});
 
-	$("#TxtTransaccion_Cuadre").dxRadioGroup({
-		tabIndex: opcion_permiso + 1004,
-		items: datos_operaciones,
-		layout: "horizontal",
-		displayExpr: "Descripcion",
-		valueExpr: "Codigo",
-		onValueChanged: function (data) {
-			Datos_Cuadre = data.value;
-		}
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'Cuadre',
+		urlapi: '/api/DatosFijos/ConsultarOperaciones/',
+		ValidarVacio: true,
+		Index: opcion_permiso + 1004,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.TxtTransaccion_Cuadre = Datos;
 	});
 
-	$("#TxtTransaccion_OperacionDoc").dxRadioGroup({
-		tabIndex: opcion_permiso + 1005,
-		items: datos_operaciones,
-		displayExpr: "Descripcion",
-		valueExpr: "Codigo",
-		layout: "horizontal",
-		onValueChanged: function (data) {
-			if (data.value == true)
-				data.value = 1;
-			else
-				data.value = 0;
-
-			Datos_OperacionDoc = data.value;
-		}
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'OperacionDoc',
+		Titulo: 'Operación Documento',
+		urlapi: '/api/DatosFijos/ConsultarOperaciones/',
+		ValidarVacio: true,
+		Index: opcion_permiso + 1005,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.TxtTransaccion_OperacionDoc = Datos;
 	});
 
 	SrvComboTabla.ObtenerFiltro({
@@ -802,7 +828,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 
-
 	/*BOTONES FORMULARIO*/
 	$("#BtnGuardarTransaccion").dxButton({
 		tabIndex: 3,
@@ -824,6 +849,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
+			TransaccionesIrAConsulta();
 		}
 	});
 
@@ -845,16 +871,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntIdTransaccion: Datos_Codigo,
 				StrDescripcion: Datos_Descripcion,
 				IntPuntoVenta: Datos_PuntoVenta,
-				IntCausacion: 1,
-				IntCuadre: Datos_Cuadre,
-				IntOperacionDoc: Datos_OperacionDoc,
+				IntCuadre: txt_hgi_Cuadre,
+				IntOperacionDoc: txt_hgi_OperacionDoc,
 				IntTipoDocumentoElectronico: txt_hgi_TipoDocElectronico,
 				IntEstado: Datos_Activa,
 				IntManConsecutivo: Datos_ControlConsecutivo,
 				IntVisible: Datos_Visible,
-				IntPrecioUnitario: 1,
-				IntImprimeCant0: 1,
-
 
 				//Documentos
 				IntDctoRef: Datos_Doc_ManejaDocRef,
@@ -867,53 +889,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntUtilidad: Datos_Doc_Margen,
 				IntActualizaConsecutivo: Datos_Doc_Consecutivo,
 				StrObservaciones: Datos_Doc_Observaciones,
-				IntCasos: 0,
-				IntParametro1: 0,
-				IntOpControlReferencia: 0,
-				IntPagos: 0,
-				IntForPagoDIAN: 0,
-				IntConceptoDocAdicional: 0,
-				IntGratis: 0,
-				IntVlrBaseImpto: 0,
-				IntTalla: 0,
-				IntColor: 0,
-				IntLote: 0,
-				StrTerceroDef: 0,
-				StrClaseDef: 0,
-				StrFPAnticiposDef: 0,
-				StrValParametro1: "Valor 1",
-				StrValParametro2: "Valor 2",
-				StrValParametro3: "Valor 3",
-				StrValParametro4: "Valor 4",
-				IntEditableValor1: 0,
-				IntEditableValor2: 0,
-				IntEditableValor3: 0,
-				IntEditableValor4: 0,
-				IntManPresupuesto: 0,
-
-				//Cartera
-				IntDefaultCartera: 1,
-				IntDescuentoFinProd: 0,
-				IntTipoReciboPago: 0,
-
-				//Inventarios
-				StrFactorTexto: "Factor",
-				IntTipoTransaccion: 3,
-				IntTipoCosteo: 1,
-				IntIncrementaSerie: 1,
-				IntTrEnsamble: 0,
-				StrBodegaDef: 0,
-				StrBodegaDDef: 0,
-				StrCCostoDef: 0,
-				StrSubCCostoDef: 0,
-				StrSucursalesDef: 0,
-				IntCambiaVrUnitario: 0,
-				IntRegrabaDoc: 0,
-
-				//Pedidos
-				IntTransaccionPedido: 0,
-				IntTipoComprobante: 0,
-				IntTransaccionGenDocumento: 0,
 
 				//Dian
 				StrNumResolucion: Datos_Dian_NroResolucion,
@@ -929,27 +904,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntEstadoFacturaE: txt_hgi_DianAmbiente,
 				StrIdSetDian: Datos_Dian_IdSetDia,
 				StrResolucion: Datos_Dian_FormatoResolucion,
-				IntVersionFe: 1,
-				IntDocRefDian: 0,
-				InDespatchReference: 0,
-				IntAdditionalReference: 0,
-				IntFechaAdditionalReference: 0,
-				IntReceiptDocument: 0,
-
-				//Parametros
-				StrTipoTerceroRef: "*",
-				StrMonedaDocAux: 0,
-				IntAplicaValParametro1: 0,
-				IntAplicaValParametro2: 0,
-				IntAplicaValParametro3: 0,
-				IntAplicaValParametro4: 0,
-
-
-				//Pagos
-				StrConceptoPago: 0,
-				StrTipoCarteraDiferencia: 0,
-				IntTipoReciboAux: 0,
-
 
 				//Impuestos
 				IntBaseReteFteXTercero: Datos_Impto_ReteFteTercero,
@@ -969,8 +923,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				$("#gridTransacciones").dxDataGrid("instance").refresh();
 				$("#gridTransacciones").dxDataGrid("instance").focus();
 
-				//Cierro la vista modal
-				cerrarModal('modal_Transacciones');
+				TransaccionesIrAConsulta();
+
+				LoadSwalBasic('success', 'Notificación', 'Registro creado con éxito', 'btn btn-success', 'Aceptar');
 			}, function (response) {
 				$('#txtIntIdTransaccion').focus();
 			});
@@ -980,21 +935,17 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		if (Proceso == "Editar") {
 
 			var ObjTransacciones = ({
-
 				//General
 				IntEmpresa: cod_empresa,
 				IntIdTransaccion: Datos_Codigo,
 				StrDescripcion: Datos_Descripcion,
 				IntPuntoVenta: Datos_PuntoVenta,
-				IntCausacion: 1,
-				IntCuadre: Datos_Cuadre,
-				IntOperacionDoc: Datos_OperacionDoc,
+				IntCuadre: txt_hgi_Cuadre,
+				IntOperacionDoc: txt_hgi_OperacionDoc,
 				IntTipoDocumentoElectronico: txt_hgi_TipoDocElectronico,
 				IntEstado: Datos_Activa,
 				IntManConsecutivo: Datos_ControlConsecutivo,
 				IntVisible: Datos_Visible,
-				IntPrecioUnitario: 1,
-				IntImprimeCant0: 1,
 
 				//Documentos
 				IntDctoRef: Datos_Doc_ManejaDocRef,
@@ -1007,53 +958,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntUtilidad: Datos_Doc_Margen,
 				IntActualizaConsecutivo: Datos_Doc_Consecutivo,
 				StrObservaciones: Datos_Doc_Observaciones,
-				IntCasos: 0,
-				IntParametro1: 0,
-				IntOpControlReferencia: 0,
-				IntPagos: 0,
-				IntForPagoDIAN: 0,
-				IntConceptoDocAdicional: 0,
-				IntGratis: 0,
-				IntVlrBaseImpto: 0,
-				IntTalla: 0,
-				IntColor: 0,
-				IntLote: 0,
-				StrTerceroDef: 0,
-				StrClaseDef: 0,
-				StrFPAnticiposDef: 0,
-				StrValParametro1: "Valor 1",
-				StrValParametro2: "Valor 2",
-				StrValParametro3: "Valor 3",
-				StrValParametro4: "Valor 4",
-				IntEditableValor1: 0,
-				IntEditableValor2: 0,
-				IntEditableValor3: 0,
-				IntEditableValor4: 0,
-				IntManPresupuesto: 0,
-
-				//Cartera
-				IntDefaultCartera: 1,
-				IntDescuentoFinProd: 0,
-				IntTipoReciboPago: 0,
-
-				//Inventarios
-				StrFactorTexto: "Factor",
-				IntTipoTransaccion: 3,
-				IntTipoCosteo: 1,
-				IntIncrementaSerie: 1,
-				IntTrEnsamble: 0,
-				StrBodegaDef: 0,
-				StrBodegaDDef: 0,
-				StrCCostoDef: 0,
-				StrSubCCostoDef: 0,
-				StrSucursalesDef: 0,
-				IntCambiaVrUnitario: 0,
-				IntRegrabaDoc: 0,
-
-				//Pedidos
-				IntTransaccionPedido: 0,
-				IntTipoComprobante: 0,
-				IntTransaccionGenDocumento: 0,
 
 				//Dian
 				StrNumResolucion: Datos_Dian_NroResolucion,
@@ -1069,25 +973,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntEstadoFacturaE: txt_hgi_DianAmbiente,
 				StrIdSetDian: Datos_Dian_IdSetDia,
 				StrResolucion: Datos_Dian_FormatoResolucion,
-				IntVersionFe: 1,
-				IntDocRefDian: 0,
-				InDespatchReference: 0,
-				IntAdditionalReference: 0,
-				IntFechaAdditionalReference: 0,
-				IntReceiptDocument: 0,
-
-				//Parametros
-				StrTipoTerceroRef: "*",
-				StrMonedaDocAux: 0,
-				IntAplicaValParametro1: 0,
-				IntAplicaValParametro2: 0,
-				IntAplicaValParametro3: 0,
-				IntAplicaValParametro4: 0,
-
-				//Pagos
-				StrConceptoPago: 0,
-				StrTipoCarteraDiferencia: 0,
-				IntTipoReciboAux: 0,
 
 				//Impuestos
 				IntBaseReteFteXTercero: Datos_Impto_ReteFteTercero,
@@ -1113,8 +998,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				$("#gridTransacciones").dxDataGrid("instance").refresh();
 				$("#gridTransacciones").dxDataGrid("instance").focus();
 
-				//Cierro la vista modal				
-				cerrarModal('modal_Transacciones');
+				TransaccionesIrAConsulta();
+
+				LoadSwalBasic('success', 'Notificación', 'Registro actualizado con éxito', 'btn btn-success', 'Aceptar');
 			}, function (response) {
 				$('#txtIntIdTransaccion').focus();
 			});
@@ -1143,8 +1029,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 		//GENERAL
 		$("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: data.IntPuntoVenta });
-		$("#TxtTransaccion_Cuadre").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntCuadre)].Codigo });
-		$("#TxtTransaccion_OperacionDoc").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntOperacionDoc)].Codigo });
+		//$("#TxtTransaccion_Cuadre").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntCuadre)].Codigo });
+		//$("#TxtTransaccion_OperacionDoc").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntOperacionDoc)].Codigo });
+		Set_Cuadre(data.IntCuadre);
+		Set_OperacionDoc(data.IntOperacionDoc);
 		Set_TipoDocElectronico(data.IntTipoDocumentoElectronico);
 		$("#TxtTransaccion_Activa").dxCheckBox({ value: data.IntEstado });
 		$("#TxtTransaccion_ControlConsecutivo").dxCheckBox({ value: data.IntManConsecutivo });
@@ -1198,6 +1086,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		$("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: false });
 		$("#TxtTransaccion_Cuadre").dxRadioGroup({ value: datos_operaciones[0].Codigo });
 		$("#TxtTransaccion_OperacionDoc").dxRadioGroup({ value: datos_operaciones[0].Codigo });
+		Set_Cuadre(1);
+		Set_OperacionDoc(1);
 		Set_TipoDocElectronico(0);
 		$("#TxtTransaccion_Activa").dxCheckBox({ value: false });
 		$("#TxtTransaccion_ControlConsecutivo").dxCheckBox({ value: false });
@@ -1251,7 +1141,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			if (CodigoTransaccionGlobal != undefined && CodigoTransaccionGlobal != "") {
 				AlmacenTransacciones.byKey(CodigoTransaccionGlobal)
 					.done(function (data) {
-						abrirModal('modal_Transacciones');
+						TransaccionesIrAGestion();
 						$rootScope.editarTransaccion(data);
 					})
 					.fail(function (error) {
@@ -1279,7 +1169,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	function ConsultarDatosDian() {
 
 	}
-
 
 });
 
@@ -1412,13 +1301,11 @@ function ContruirObjeto(data) {
 	return TransaccionActualizada;
 }
 
-
 var datos_operaciones = [
 { Codigo: 1, Descripcion: 'Suma', },
 { Codigo: -1, Descripcion: 'Resta', },
 { Codigo: 0, Descripcion: 'Ninguna', },
 ];
-
 
 var datos_plazo = [
 { Codigo: 0, Descripcion: 'Del Tercero', },
@@ -1428,5 +1315,19 @@ var datos_plazo = [
 
 var datos_consecutivo = [
 { Codigo: 0, Descripcion: 'Al Grabar', },
-{ Codigo: 1, Descripcion: 'Al Imprimir', },
+{
+	Codigo:
+	1, Descripcion: 'Al Imprimir',
+},
 ];
+
+//Gestionar consulta y edición
+function TransaccionesIrAConsulta() {
+	$("#PnlGridTransacciones").show();
+	$("#PnlGestionTransacciones").hide();
+}
+
+function TransaccionesIrAGestion() {
+	$("#PnlGridTransacciones").hide();
+	$("#PnlGestionTransacciones").show();
+}

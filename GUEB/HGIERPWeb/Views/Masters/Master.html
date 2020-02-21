@@ -63,6 +63,7 @@
 	<script src="../../AppScripts/Services/Administrativo/Movimientos/SrvConceptosDocAdicionalDIAN.js?vjs202002"></script>
 	<script src="../../AppScripts/Services/Administrativo/Movimientos/SrvConceptosNotasDIAN.js?vjs202002"></script>
 	<script src="../../AppScripts/Services/General/SrvComboTabla.js?vjs202002"></script>
+	<script src="../../AppScripts/Services/General/DatosFijos.js?vjs202002"></script>
 	<script src="../../AppScripts/Services/General/SrvMenu.js?vjs202002"></script>
 	<script src="../../AppScripts/Services/Administrativo/Productos/SrvProductos.js?vjs202002"></script>
 	<script src="../../AppScripts/Services/Administrativo/Movimientos/SrvDocumentos.js?vjs202002"></script>
@@ -70,7 +71,7 @@
 	<script src="../../AppScripts/Services/Interceptor.js?vjs202002"></script>
 	<script src="../../AppScripts/Index.js?vjs202002"></script>
 	<script src="../../AppScripts/Pages/Demo/Demo.js?vjs202002"></script>
-	
+
 	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvUnidades.js?vjs202002"></script>
 	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/Unidades.js?vjs202002"></script>
 	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvTarifasIva.js?vjs202002"></script>
@@ -84,7 +85,7 @@
 	<script src="../../AppScripts/Pages/Configuracion/Empresas.js?vjs202002"></script>
 	<script src="../../AppScripts/Pages/Administracion/CambioPeriodo.js?vjs202002"></script>
 	<script src="../../AppScripts/Services/General/Terceros/SrvTerceros.js?vjs202002"></script>
-	<script src="../../AppScripts/Pages/General/Terceros/Terceros.js?vjs202002""></script>
+	<script src="../../AppScripts/Pages/General/Terceros/Terceros.js?vjs202002" "></script>
 
 	<script src="../../AppScripts/Services/Configuracion/SrvCalendarioAdmin.js?vjs202002"></script>
 
@@ -131,12 +132,6 @@
 		</div>
 		<div class="collapse navbar-collapse" id="navbar-mobile">
 			<ul class="navbar-nav">
-				<li>
-					<a class="navbar-nav-link dropdown-toggle caret-0" data-toggle="dropdown" onclick="abrirModal('modal_InfoAplicacion');">
-						<i class="icon-info22"></i>
-					</a>
-
-				</li>
 
 				<!--<li class="nav-item dropdown">
 					<a href="#" class="navbar-nav-link dropdown-toggle caret-0" data-toggle="dropdown">
@@ -224,7 +219,9 @@
 				</li>-->
 
 			</ul>
-			<span class="badge bg-success-400 badge-pill ml-md-3 mr-md-auto">¡Bienvenido!</span>
+			<a class="badge badge-pill ml-md-3 mr-md-auto" style="cursor:pointer" title="Acerca de..." onclick="abrirModal('modal_InfoAplicacion');">
+				<i class="icon-info22"></i>
+			</a>
 			<ul class="navbar-nav">
 				<li class="nav-item dropdown">
 					<a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">

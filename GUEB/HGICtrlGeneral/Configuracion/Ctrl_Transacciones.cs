@@ -35,6 +35,8 @@ namespace HGICtrlGeneral.Configuracion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				objeto = Convertir(objeto);
+
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
@@ -90,7 +92,8 @@ namespace HGICtrlGeneral.Configuracion
 				objeto_retorno.StrObservaciones = objeto.StrObservaciones;
 
 				//Inventarios
-				objeto_retorno.StrFactorTexto = objeto.StrFactorTexto;
+				objeto_retorno.StrFactorTexto = (!string.IsNullOrWhiteSpace(objeto.StrFactorTexto)) ? objeto.StrFactorTexto : "Factor";
+
 
 				//Dian
 				objeto_retorno.StrNumResolucion = objeto.StrNumResolucion;
@@ -194,6 +197,111 @@ namespace HGICtrlGeneral.Configuracion
 			return datos;
 		}
 
+
+		#endregion
+
+
+		#region Convertir
+
+
+		public TblTransacciones Convertir(TblTransacciones objeto)
+		{
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				//General
+				objeto.IntCausacion = 1;
+				objeto.IntPrecioUnitario = 1;
+				objeto.IntImprimeCant0 = 1;
+
+				//Documentos
+				objeto.IntCasos = 0;
+				objeto.IntParametro1 = 0;
+				objeto.IntOpControlReferencia = 0;
+				objeto.IntPagos = 0;
+				objeto.IntForPagoDIAN = 0;
+				objeto.IntConceptoDocAdicional = 0;
+				objeto.IntGratis = 0;
+				objeto.IntVlrBaseImpto = 0;
+				objeto.IntTalla = 0;
+				objeto.IntColor = 0;
+				objeto.IntLote = 0;
+				objeto.StrTerceroDef = "0";
+				objeto.StrClaseDef = "0";
+				objeto.StrFPAnticiposDef = "0";
+				objeto.StrValParametro1 = "Valor 1";
+				objeto.StrValParametro2 = "Valor 2";
+				objeto.StrValParametro3 = "Valor 3";
+				objeto.StrValParametro4 = "Valor 4";
+				objeto.IntEditableValor1 = 0;
+				objeto.IntEditableValor2 = 0;
+				objeto.IntEditableValor3 = 0;
+				objeto.IntEditableValor4 = 0;
+				objeto.IntManPresupuesto = 0;
+
+				//Cartera
+				objeto.IntDefaultCartera = 1;
+				objeto.IntDescuentoFinProd = 0;
+				objeto.IntTipoReciboPago = "0";
+
+				//Inventarios
+				objeto.StrFactorTexto = "Factor";
+				objeto.IntTipoTransaccion = 3;
+				objeto.IntTipoCosteo = 1;
+				objeto.IntIncrementaSerie = 1;
+				objeto.IntTrEnsamble = "0";
+				objeto.StrBodegaDef = "0";
+				objeto.StrBodegaDDef = "0";
+				objeto.StrCCostoDef = "0";
+				objeto.StrSubCCostoDef = "0";
+				objeto.StrSucursalesDef = "0";
+				objeto.IntCambiaVrUnitario = 0;
+				objeto.IntRegrabaDoc = 0;
+
+				//Pedidos
+				objeto.IntTransaccionPedido = "0";
+				objeto.IntTipoComprobante = "0";
+				objeto.IntTransaccionGenDocumento = "0";
+
+				//Dian
+				objeto.IntVersionFe = 1;
+				objeto.IntDocRefDian = 0;
+				objeto.InDespatchReference = 0;
+				objeto.IntAdditionalReference = 0;
+				objeto.IntFechaAdditionalReference = 0;
+				objeto.IntReceiptDocument = 0;
+
+				//Parametros
+				objeto.StrTipoTerceroRef = "*";
+				objeto.StrMonedaDocAux = "0";
+				objeto.IntAplicaValParametro1 = 0;
+				objeto.IntAplicaValParametro2 = 0;
+				objeto.IntAplicaValParametro3 = 0;
+				objeto.IntAplicaValParametro4 = 0;
+
+
+				//Pagos
+				objeto.StrConceptoPago = "0";
+				objeto.StrTipoCarteraDiferencia = "0";
+				objeto.IntTipoReciboAux = "0";
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Transacción '{0}'", objeto.IntIdTransaccion);
+
+				Cl_RegistroLog.Guardar(objeto.IntIdTransaccion, "transacciones", e.Message, e.InnerException.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto;
+		}
 
 		#endregion
 

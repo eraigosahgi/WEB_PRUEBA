@@ -1,6 +1,6 @@
 ﻿
 
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvComboTabla", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvCalendarioAdmin", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros"]);
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvComboTabla", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvCalendarioAdmin", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos"]);
 
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
@@ -30,6 +30,8 @@ app.config(function ($routeProvider) {
 		template: '<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%; opacity: 0.1;" />',
 		controller: 'homeController'
 	})
+
+	/*DOCUMENTOS*/
 	.when("/Documentos", {
 		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosConsulta.html'
 	})
@@ -39,18 +41,32 @@ app.config(function ($routeProvider) {
 	.when("/DocumentosGestion", {
 		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
 	})
+
+	/*TRANSACCIONES*/
 	.when("/Transacciones", {
 		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesConsulta.html'
 	})
+	.when("/TransaccionesGestion/:IdSeguridad", {
+		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
+	})
+	.when("/TransaccionesGestion", {
+		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
+	})
+
+	/*EMPRESAS*/
 	.when("/Empresas", {
 		templateUrl: '/Views/Pages/General/Configuracion/EmpresasConsulta.html'
 	})
+
+	/*USUARIOS Y PERMISOS*/
 	.when("/Usuarios", {
 		templateUrl: '/Views/Pages/General/Usuarios/UsuariosConsulta.html'
 	})
 	.when("/UsuariosPermisos", {
 		templateUrl: '/Views/Pages/General/Usuarios/UsuariosPermisos.html'
 	})
+
+	/*TERCEROS*/
 	.when("/Terceros", {
 		templateUrl: '/Views/Pages/General/Terceros/TercerosConsulta.html'
 	})
@@ -65,7 +81,7 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 	DevExpress.localization.locale('en');
 	$('#lblRutaPagina').text("Inicio");
 
-	$scope.VersionAplicativo = "2020.4";
+	$scope.VersionAplicativo = "2020.1";
 
 	SrvMenu.ObtenerMenu().then(function (Datos) {
 		$scope.Menu = Datos;
@@ -95,7 +111,9 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 					else {
 						if (response.JwtToken != null && response.JwtToken != "") {
 							SessionStorageToken(response);
-							CargarDatosMaster();
+							//#!/Master.html
+							window.location.assign('Master.html');
+
 						} else {
 							LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
 						}

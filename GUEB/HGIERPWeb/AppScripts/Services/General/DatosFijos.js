@@ -1,0 +1,119 @@
+﻿var AppSrvDatosFijos = angular.module('AppSrvDatosFijos', ['dx'])
+.config(function ($httpProvider) {
+	$httpProvider.interceptors.push(myInterceptorToken);
+})
+.service('SrvDatosFijos', function ($http, $location, $q) {
+
+
+	this.ConsultarModoCon = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarModoCon/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+
+	this.ConsultarTipoDocumentoElectronico = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoDocumentoElectronico/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+	
+	this.ConsultarTipoIva = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoIva/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ConsultarFactura = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarFactura/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+	
+	this.ConsultarFacturacionElectronica = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarFacturacionElectronica/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ConsultarTipoId = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/TipoIdentificacion/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ConsultarTipoPersona = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/TipoPersona/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ConsultarAIU = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/AIU/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ConsultarTipoUsuario = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoUsuario/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ConsultarConsecutivo = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarConsecutivo/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ConsultarPlazo = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarPlazo/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ConsultarOperaciones = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarOperaciones/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+
+
+});
