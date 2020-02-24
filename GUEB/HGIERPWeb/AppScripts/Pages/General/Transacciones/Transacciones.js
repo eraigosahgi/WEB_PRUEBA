@@ -714,7 +714,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		tabIndex: opcion_permiso + 1026,
 		name: "controlDian_NroResolucion",
 		onValueChanged: function (data) {
-			Datos_Dian_NroResolucion = data.value;
+			Datos_Dian_Hasta = data.value;
 		}
 	});
 
@@ -743,7 +743,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	SrvComboTabla.ObtenerFiltro({
-		Titulo: 'Titulo',
+		Titulo: 'Ambiente',
 		Nombre: 'DianAmbiente',
 		urlapi: '/api/DatosFijos/ConsultarFacturacionElectronica/',
 		ValidarVacio: true,
@@ -1161,8 +1161,52 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		}
 	}
 
-
 	function ConsultarDatosDian() {
+
+		var cod_empresa = 1;
+		var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+		if (datos_usuario != undefined)
+			cod_empresa = datos_usuario[0].IntEmpresaAd;
+
+		var ObjTransacciones = ({
+			//General
+			IntEmpresa: cod_empresa,
+			IntIdTransaccion: Datos_Codigo,
+			IntTipoDocumentoElectronico: txt_hgi_TipoDocElectronico,
+
+			//Dian
+			StrNumResolucion: Datos_Dian_NroResolucion,
+			StrPrefijo: Datos_Dian_Prefijo,
+			DatFechaIniResol: Datos_Dian_FechaInicial,
+			DatFechaResol: Datos_Dian_FechaFinal,
+			DatFechaAprob: Datos_Dian_FechaAprobacion,
+			IntDocI: Datos_Dian_Desde,
+			IntDocF: Datos_Dian_Hasta,
+			StrClaveTecnicaDIAN: Datos_Dian_ClaveTecnica,
+			IntAvisoRango: Datos_Dian_AvisoRango,
+			IntAvisoRangoDias: Datos_Dian_AvisoDias,
+			IntEstadoFacturaE: txt_hgi_DianAmbiente,
+			StrIdSetDian: Datos_Dian_IdSetDia,
+			StrResolucion: Datos_Dian_FormatoResolucion,
+
+		});
+
+		SrvTransacciones.ConsultarResolucionPlataforma(ObjTransacciones).then(function (data) {
+
+			if (data != null) {
+				$("#TxtTransaccion_Dian_Prefijo").dxTextBox({ value: data.Prefijo });
+				$("#TxtTransaccion_Dian_FechaInicial").dxDateBox({ value: data.FechaVigenciaInicial });
+				$("#TxtTransaccion_Dian_FechaFinal").dxDateBox({ value: data.FechaVigenciaFinal });
+				$("#TxtTransaccion_Dian_FechaAprobacion").dxDateBox({ value: data.FechaResolucion });
+				$("#TxtTransaccion_Dian_Desde").dxTextBox({ value: data.RangoInicial });
+				$("#TxtTransaccion_Dian_Hasta").dxTextBox({ value: data.RangoFinal });
+				$("#TxtTransaccion_Dian_ClaveTecnica").dxTextBox({ value: data.ClaveTecnica });
+			}
+
+		}, function (response) {
+			//$('#txtIntIdTransaccion').focus();
+		});
 
 	}
 

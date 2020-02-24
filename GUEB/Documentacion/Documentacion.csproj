@@ -44,11 +44,13 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Diagramas\" />
-    <Folder Include="Librerias\" />
     <Folder Include="Properties\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Documentación\FUNCIONALIDADES HAPPGI.docx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Librerias\HGInetFeAPI.dll" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

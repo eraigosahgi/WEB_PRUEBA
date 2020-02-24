@@ -43,12 +43,23 @@
 			DevExpress.ui.notify(response.data, 'error', 3000);
 			return $q.reject(response.data);
 		});
-	}	
+	}
+
+
+	this.ConsultarResolucionPlataforma = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ConsultarResolucionPlataforma/', data: datos, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+
 
 	//Guardar Documento
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Insertar/', data: datos, method: 'Post' }).then(function (response) {
-			//DevExpress.ui.notify("Registro Creado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -59,7 +70,6 @@
 	//Editar  Documento
 	this.Editar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
-			//DevExpress.ui.notify("Registro Actualizado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
