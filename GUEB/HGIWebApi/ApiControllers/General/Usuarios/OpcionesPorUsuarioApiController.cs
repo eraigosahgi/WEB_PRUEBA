@@ -13,7 +13,7 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.General.Usuarios
 {
-	[Route("api/OpcionesPorUsuario/{0}")]
+	[Route("api/OpcionesPorUsuario/{accion}")]
 	public class OpcionesPorUsuarioApiController : ApiController
 	{
 
@@ -42,5 +42,30 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 			}
 
 		}
+
+		[JwtAuthentication]
+		[HttpPost]
+		public HttpResponseMessage GestionarOpciones(string usuario,List<TblOpcXUsuario> opciones_usuario)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+
+				Ctrl_Permisos _opciones = new Ctrl_Permisos(auth);
+
+				var Lista_Opciones = _opciones.GestionarOpciones(opciones_usuario,usuario);
+
+				return Request.CreateResponse(HttpStatusCode.OK, Lista_Opciones);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		
 	}
 }

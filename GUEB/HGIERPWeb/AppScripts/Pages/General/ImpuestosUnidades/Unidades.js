@@ -19,9 +19,9 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 	$('#lbltituloPagina').text("Maestro de Unidades");
 	$('#lblRutaPagina').text("Unidades");
 
-	obtener();
+	Maestro_Unidades_Obtener();
 
-	function obtener() {
+	function Maestro_Unidades_Obtener() {
 		Unidades_Storage = [];
 		AlmacenUnidades = new DevExpress.data.ArrayStore({
 			key: "StrIdUnidad",
@@ -34,6 +34,12 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 	$scope.CodigoUnidad;
 	//Consultar Unidades
 	$rootScope.consultarUnidades = function (data) {
+
+		Agregar = data.Ingresar;
+		Editar = data.Editar;
+		Eliminar = data.Eliminar;
+
+		data = data.Datos;
 		Unidades = data;
 		$rootScope.cargarUnidades(Unidades);
 		$("#gridUnidades").dxDataGrid({
@@ -74,15 +80,34 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 				title: "Selector de Columnas"
 			},
 			onContentReady: function (e) {
-				if (Agregar) {
-					$("#BtnAgregarUnidad").dxButton({
-						icon: "plus",
-						onClick: function (e) {
+				
+			},
+			onToolbarPreparing: function (e) {
+				var dataGrid = e.component;
+
+				e.toolbarOptions.items.unshift({
+
+					location: "after",
+					widget: "dxButton",
+					options: {
+						icon: "refresh",
+						onClick: function () {
+							Maestro_Unidades_Obtener();
+						}
+					}
+				},
+				{
+					location: "after",
+					widget: "dxButton",
+					visible: Agregar,
+					options: {
+						icon: "add",
+						onClick: function () {
 							abrirModal('modal_Unidades');
 							$rootScope.nuevaUnidad();
 						}
-					});
-				}
+					}
+				})
 			},
 			onFocusedRowChanged: function (e) {
 				try {
@@ -97,10 +122,10 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					Agregar = options.data.Permiso.Ingresar;
+					//Agregar = options.data.Permiso.Ingresar;
 
-					Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
+					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
@@ -114,11 +139,8 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 					.append(
 							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
-
-									var r = confirm("Desea eliminar la unidad '" + options.data.StrIdUnidad + "' ?");
-									if (r == true) {
-										$rootScope.EliminarUnidad(options.data.StrIdUnidad);
-									}
+									//Eliminar
+									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdUnidad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarUnidad, options.data.StrIdUnidad);																											
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -159,7 +181,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 	$("#BtnActualizarUnidad").dxButton({
 		icon: "refresh",
 		onClick: function (e) {
-			obtener();
+			Maestro_Unidades_Obtener();
 		}
 	});
 	//Carga los Datos al array
@@ -268,22 +290,18 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 			});
 
 			SrvUnidades.Guardar(ObjUnidades).then(function (data) {
+				data = data.Datos;
 				var NuevaUnidad = [{
 					StrIdUnidad: data.StrIdUnidad,
 					StrDescripcion: data.StrDescripcion,
-					StrCodigoDIAN: data.StrCodigoDIAN,
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
+					StrCodigoDIAN: data.StrCodigoDIAN,					
 				}];
 				CodigoUnidadGlobal = data.StrIdUnidad;
 				$rootScope.cargarUnidades(NuevaUnidad);
 				FocoRegistro(data.StrIdUnidad);
 				$("#gridUnidades").dxDataGrid("instance").refresh();
 				$("#gridUnidades").dxDataGrid("instance").focus();
-
+				LoadSwalBasic('success', 'Notificación', 'Registro Guardado con éxito', 'btn btn-success', 'Aceptar');
 				//Cierro la vista modal
 				cerrarModal('modal_Unidades');
 			}, function (response) {
@@ -300,16 +318,11 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 			});
 
 			SrvUnidades.Editar(ObjUnidades, CodigoUnidadGlobal).then(function (data) {
-
+				data = data.Datos;
 				var UnidadActualizada = {
 					StrIdUnidad: data.StrIdUnidad,
 					StrDescripcion: data.StrDescripcion,
-					StrCodigoDIAN: data.StrCodigoDIAN,
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
+					StrCodigoDIAN: data.StrCodigoDIAN,					
 				};
 
 				//Validamos si cambio la clave primaria del Maestro
@@ -335,13 +348,14 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				FocoRegistro(data.StrIdUnidad);
 				$("#gridUnidades").dxDataGrid("instance").refresh();
 				$("#gridUnidades").dxDataGrid("instance").focus();
+				LoadSwalBasic('success', 'Notificación', 'Registro Guardado con éxito', 'btn btn-success', 'Aceptar');
 				//Cierro la vista modal				
 				cerrarModal('modal_Unidades');
 			}, function (response) {
 				$('#txtStrIdUnidad').focus();
 			});
 		}
-
+		
 	}
 
 

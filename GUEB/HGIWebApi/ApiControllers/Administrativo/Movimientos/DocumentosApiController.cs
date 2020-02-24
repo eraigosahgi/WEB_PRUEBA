@@ -16,517 +16,535 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 	public class DocumentosApiController : ApiController
 	{
 
-	private string CodigoOpcion = CodigosPermisos.Documentos;
+		private string CodigoOpcion = CodigosPermisos.Documentos;
 
-	// GET: api/DocumentosApi
-	[JwtAuthentication]
-	[HttpGet]
-	[Route("api/Documentos/Consultar")]
-	public HttpResponseMessage Consultar(string codigo_transaccion)
-	{
-		try
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Documentos/Consultar")]
+		public HttpResponseMessage Consultar(string codigo_transaccion)
 		{
-			ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-			HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-			List<TblDocumentos> documentos = _documento.Consultar(codigo_transaccion);
-
-			object resultado;
-			//Resultado de validación con permisos
-			resultado = documentos.Select(d => new
+			try
 			{
-				d.IntTransaccion,
-				d.IntDocumento,
-				d.StrTercero,
-				d.DatFecha,
-				d.IntDocRef,
-				d.DatVencimiento,
-				d.StrPlazo,
-				d.IntPorDescuento,
-				Permiso = new
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+				List<TblDocumentos> documentos = _documento.Consultar(codigo_transaccion);
+
+				object resultado;
+				//Resultado de validación con permisos
+				resultado = documentos.Select(d => new
 				{
+					d.IntTransaccion,
+					d.IntDocumento,
+					d.StrTercero,
+					d.DatFecha,
+					d.IntDocRef,
+					d.DatVencimiento,
+					d.StrPlazo,
+					d.IntPorDescuento,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				});
+
+				//resultado = documentos.Select(d => new
+				//{
+				//	auth.App_Opcion_Usuario.Ingresar,
+				//	auth.App_Opcion_Usuario.Editar,
+				//	auth.App_Opcion_Usuario.Eliminar,					
+				//	Datos = new
+				//	{
+				//		d.IntTransaccion,
+				//		d.IntDocumento,
+				//		d.StrTercero,
+				//		d.DatFecha,
+				//		d.IntDocRef,
+				//		d.DatVencimiento,
+				//		d.StrPlazo,
+				//		d.IntPorDescuento,
+				//	}
+				//});
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Documentos/ConsultaGeneral")]
+		public HttpResponseMessage ConsultaGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+				List<TblDocumentos> documentos = _documento.ConsultarGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero);
+
+				object resultado;
+				//Resultado de validación con permisos
+				resultado = new
+				{
+
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-				}
-			});
+					Datos = documentos.Select(d => new
+					{
+						d.IdSeguridad,
+						IntTransaccion = string.Format("{0}-{1}", d.IntTransaccion, d.TblTransacciones.StrDescripcion),
+						IntDocumento = string.Format("{0}{1}", (string.IsNullOrEmpty(d.TblTransacciones.StrPrefijo) ? "" : string.Format("{0} - ", d.TblTransacciones.StrPrefijo)), d.IntDocumento),
+						d.DatFecha,
+						d.DatVencimiento,
+						d.IntDocRef,
+						d.StrTercero,
+						Nombre_Tercero = (d.TblTerceros != null) ? d.TblTerceros.StrNombre : "",
+						d.IntValor,
+						d.IntTotal,
+						d.IntValor1,
+						d.IntValor2,
+						d.IntValor3,
+						d.IntValor4,
+						d.IntSubtotal,
+						d.IntIva,
+						d.IntRetIva,
+						d.IntRetIca,
+						d.IntRetFte,
+						d.StrPlazo,
+						d.IntPorDescuento,
+						d.IntDDescuento,
+						d.IntVrImpuesto1,
+						d.IntNeto,
+					})
+				};
 
 
-			//Respuesta exitosa
-			return Request.CreateResponse(HttpStatusCode.OK, resultado);
-		}
-		catch (ExcepcionHgi e)
-		{
-			//Aqui debemos colocar el objeto con el que se va a responder
-			return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-		}
-		catch (Exception e)
-		{
-			//Aqui debemos colocar el objeto con el que se va a responder
-			return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-		}
-
-
-	}
-
-
-	// GET: api/DocumentosApi
-	[JwtAuthentication]
-	[HttpGet]
-	[Route("api/Documentos/ConsultaGeneral")]
-	public HttpResponseMessage ConsultaGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
-	{
-		try
-		{
-			ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-			HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-			List<TblDocumentos> documentos = _documento.ConsultarGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero);
-
-			object resultado;
-			//Resultado de validación con permisos
-			resultado = documentos.Select(d => new
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
 			{
-				d.IdSeguridad,
-				IntTransaccion = string.Format("{0}-{1}", d.IntTransaccion, d.TblTransacciones.StrDescripcion),
-				IntDocumento = string.Format("{0}{1}", (string.IsNullOrEmpty(d.TblTransacciones.StrPrefijo) ? "" : string.Format("{0} - ", d.TblTransacciones.StrPrefijo)),	d.IntDocumento),
-				d.DatFecha,
-				d.DatVencimiento,
-				d.IntDocRef,
-				d.StrTercero,
-				Nombre_Tercero = (d.TblTerceros != null) ? d.TblTerceros.StrNombre : "",
-				d.IntValor,
-				d.IntTotal,
-				d.IntValor1,
-				d.IntValor2,
-				d.IntValor3,
-				d.IntValor4,
-				d.IntSubtotal,
-				d.IntIva,
-				d.IntRetIva,
-				d.IntRetIca,
-				d.IntRetFte,
-				d.StrPlazo,
-				d.IntPorDescuento,
-				d.IntDDescuento,
-				d.IntVrImpuesto1,
-				d.IntNeto,
-				Permiso = new
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+
+
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Documentos/ConsultarPorDocumento")]
+		public HttpResponseMessage ConsultarPorDocumento(Guid id_seguridad)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+				TblDocumentos documento = _documento.ConsultarPorCodigo(id_seguridad);
+
+				if (documento == null)
+					throw new ApplicationException("Documento no encontrado");
+
+				//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
+				//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
+				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
+				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+
+				//Resultado de validación con permisos
+				var resultado = new
 				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-				}
-			});
+					habilitar_documento,
+					documento.IntTransaccion,
+					documento.IntDocumento,
+					documento.StrTercero,
+					documento.DatFecha,
+					documento.IntTranAux,
+					documento.IntDocRef,
+					documento.DatVencimiento,
+					documento.StrPlazo,
+					documento.IntPorDescuento,
+					documento.IntValor,
+					documento.IntSubtotal,
+					documento.IntDDescuento,
+					documento.IntIva,
+					documento.IntVrImpuesto1,
+					documento.IntTotal,
+					documento.IntRetFte,
+					documento.IntRetIva,
+					documento.IntRetCree,
+					documento.IntRetIca,
+					documento.IntNeto,
+					documento.IdSeguridad,
+					documento.StrObservaciones,
+					documento.IntConceptoNotasDian,
+					documento.StrConceptoDocAdicional,
+					documento.DatFecha1,
+					documento.DatFecha2,
+					documento.DatFecha3,
+					documento.DatFecha4,
+					detalles = documento.TblDetalleDocumentos.Select(det => new
+					{
+						det.IntTransaccion,
+						det.IntDocumento,
+						det.StrProducto,
+						det.TblProductos.StrDescripcion,
+						det.IntGratis,
+						det.IntCantidad,
+						det.IntValorUnitario,
+						det.IntValorIva,
+						det.IntValorTotal,
+						IntPorDescuento = det.IntPorDescuento,
+						det.IntValorDescuento,
+						det.IntVrImpuesto1,
+						det.IntVlrBaseImpto,
+						det.IdSeguridad,
+						det.IntId
+					}).OrderBy(d => d.IntId),
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
 
 
-		//Respuesta exitosa
-		return Request.CreateResponse(HttpStatusCode.OK, resultado);
-	}
-		catch (ExcepcionHgi e)
-		{
-			//Aqui debemos colocar el objeto con el que se va a responder
-			return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
 		}
-		catch (Exception e)
+
+
+
+
+
+
+
+
+
+
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Documentos/ConsultarPorDocumento")]
+		public HttpResponseMessage ConsultarPorDocumento(string codigo_transaccion, int codigo_documento)
 		{
-			//Aqui debemos colocar el objeto con el que se va a responder
-			return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+				TblDocumentos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
+
+
+				if (documento == null)
+					throw new ApplicationException("Documento no encontrado");
+
+				//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
+				//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
+				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
+				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+
+				//Resultado de validación con permisos
+				var resultado = new
+				{
+					habilitar_documento,
+					documento.IntTransaccion,
+					documento.IntDocumento,
+					documento.StrTercero,
+					documento.DatFecha,
+					documento.IntTranAux,
+					documento.IntDocRef,
+					documento.DatVencimiento,
+					documento.StrPlazo,
+					documento.IntPorDescuento,
+					documento.IntValor,
+					documento.IntSubtotal,
+					documento.IntDDescuento,
+					documento.IntIva,
+					documento.IntVrImpuesto1,
+					documento.IntTotal,
+					documento.IntRetFte,
+					documento.IntRetIva,
+					documento.IntRetCree,
+					documento.IntRetIca,
+					documento.IntNeto,
+					documento.IdSeguridad,
+					documento.StrObservaciones,
+					documento.IntConceptoNotasDian,
+					documento.StrConceptoDocAdicional,
+					documento.DatFecha1,
+					documento.DatFecha2,
+					documento.DatFecha3,
+					documento.DatFecha4,
+					detalles = documento.TblDetalleDocumentos.Select(det => new
+					{
+						det.IntTransaccion,
+						det.IntDocumento,
+						det.StrProducto,
+						det.TblProductos.StrDescripcion,
+						det.IntGratis,
+						det.IntCantidad,
+						det.IntValorUnitario,
+						det.IntValorIva,
+						det.IntValorTotal,
+						IntPorDescuento = det.IntPorDescuento,
+						det.IntValorDescuento,
+						det.IntVrImpuesto1,
+						det.IntVlrBaseImpto,
+						det.IdSeguridad,
+						det.IntId
+					}).OrderBy(d => d.IntId),
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
 		}
 
 
-	}
-
-
-
-	// GET: api/DocumentosApi
-	[JwtAuthentication]
-[HttpGet]
-[Route("api/Documentos/ConsultarPorDocumento")]
-public HttpResponseMessage ConsultarPorDocumento(Guid id_seguridad)
-{
-	try
-	{
-		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-		HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-		TblDocumentos documento = _documento.ConsultarPorCodigo(id_seguridad);
-
-		if (documento == null)
-			throw new ApplicationException("Documento no encontrado");
-
-		//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
-		//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
-		//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
-		var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
-
-		//Resultado de validación con permisos
-		var resultado = new
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/Documentos/Insertar")]
+		public HttpResponseMessage Insertar(TblDocumentos TblDocumentos)
 		{
-			habilitar_documento,
-			documento.IntTransaccion,
-			documento.IntDocumento,
-			documento.StrTercero,
-			documento.DatFecha,
-			documento.IntTranAux,
-			documento.IntDocRef,
-			documento.DatVencimiento,
-			documento.StrPlazo,
-			documento.IntPorDescuento,
-			documento.IntValor,
-			documento.IntSubtotal,
-			documento.IntDDescuento,
-			documento.IntIva,
-			documento.IntVrImpuesto1,
-			documento.IntTotal,
-			documento.IntRetFte,
-			documento.IntRetIva,
-			documento.IntRetCree,
-			documento.IntRetIca,
-			documento.IntNeto,
-			documento.IdSeguridad,
-			documento.StrObservaciones,
-			documento.IntConceptoNotasDian,
-			documento.StrConceptoDocAdicional,
-			documento.DatFecha1,
-			documento.DatFecha2,
-			documento.DatFecha3,
-			documento.DatFecha4,
-			detalles = documento.TblDetalleDocumentos.Select(det => new
+
+			try
 			{
-				det.IntTransaccion,
-				det.IntDocumento,
-				det.StrProducto,
-				det.TblProductos.StrDescripcion,
-				det.IntGratis,
-				det.IntCantidad,
-				det.IntValorUnitario,
-				det.IntValorIva,
-				det.IntValorTotal,
-				IntPorDescuento = det.IntPorDescuento,
-				det.IntValorDescuento,
-				det.IntVrImpuesto1,
-				det.IntVlrBaseImpto,
-				det.IdSeguridad,
-				det.IntId
-			}).OrderBy(d => d.IntId),
-			Permiso = new
-			{
-				auth.App_Opcion_Usuario.Ingresar,
-				auth.App_Opcion_Usuario.Editar,
-				auth.App_Opcion_Usuario.Eliminar,
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+				//Guardamos registro
+				TblDocumentos documento = _documento.Insertar(TblDocumentos);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					habilitar_documento = true,
+					documento.IntTransaccion,
+					documento.IntDocumento,
+					documento.StrTercero,
+					documento.DatFecha,
+					documento.IntTranAux,
+					documento.IntDocRef,
+					documento.DatVencimiento,
+					documento.StrPlazo,
+					documento.IntPorDescuento,
+					documento.IntValor,
+					documento.IntSubtotal,
+					documento.IntDDescuento,
+					documento.IntIva,
+					documento.IntVrImpuesto1,
+					documento.IntTotal,
+					documento.IntRetFte,
+					documento.IntRetIva,
+					documento.IntRetCree,
+					documento.IntRetIca,
+					documento.IntNeto,
+					documento.IdSeguridad,
+					documento.StrObservaciones,
+					documento.IntConceptoNotasDian,
+					documento.StrConceptoDocAdicional,
+					documento.DatFecha1,
+					documento.DatFecha2,
+					documento.DatFecha3,
+					documento.DatFecha4,
+					detalles = documento.TblDetalleDocumentos.Select(det => new
+					{
+						det.IntTransaccion,
+						det.IntDocumento,
+						det.StrProducto,
+						det.TblProductos.StrDescripcion,
+						det.IntGratis,
+						det.IntCantidad,
+						det.IntValorUnitario,
+						det.IntValorIva,
+						det.IntValorTotal,
+						IntPorDescuento = det.IntPorDescuento,
+						det.IntValorDescuento,
+						det.IntVrImpuesto1,
+						det.IntVlrBaseImpto,
+						det.IdSeguridad,
+						det.IntId
+					}).OrderBy(d => d.IntId),
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-		};
+			catch (ExcepcionHgi e)
+			{
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
+
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
 
 
-		//Respuesta exitosa
-		return Request.CreateResponse(HttpStatusCode.OK, resultado);
-	}
-	catch (ExcepcionHgi e)
-	{
-		//Aqui debemos colocar el objeto con el que se va a responder
-		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-	}
-	catch (Exception e)
-	{
-		//Aqui debemos colocar el objeto con el que se va a responder
-		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-	}
-
-
-}
-
-
-
-
-
-
-
-
-
-
-// GET: api/DocumentosApi
-[JwtAuthentication]
-[HttpGet]
-[Route("api/Documentos/ConsultarPorDocumento")]
-public HttpResponseMessage ConsultarPorDocumento(string codigo_transaccion, int codigo_documento)
-{
-	try
-	{
-		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-		HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-		TblDocumentos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
-
-
-		if (documento == null)
-			throw new ApplicationException("Documento no encontrado");
-
-		//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
-		//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
-		//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
-		var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
-
-		//Resultado de validación con permisos
-		var resultado = new
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Documentos/Actualizar")]
+		public HttpResponseMessage Actualizar(TblDocumentos TblDocumentos)
 		{
-			habilitar_documento,
-			documento.IntTransaccion,
-			documento.IntDocumento,
-			documento.StrTercero,
-			documento.DatFecha,
-			documento.IntTranAux,
-			documento.IntDocRef,
-			documento.DatVencimiento,
-			documento.StrPlazo,
-			documento.IntPorDescuento,
-			documento.IntValor,
-			documento.IntSubtotal,
-			documento.IntDDescuento,
-			documento.IntIva,
-			documento.IntVrImpuesto1,
-			documento.IntTotal,
-			documento.IntRetFte,
-			documento.IntRetIva,
-			documento.IntRetCree,
-			documento.IntRetIca,
-			documento.IntNeto,
-			documento.IdSeguridad,
-			documento.StrObservaciones,
-			documento.IntConceptoNotasDian,
-			documento.StrConceptoDocAdicional,
-			documento.DatFecha1,
-			documento.DatFecha2,
-			documento.DatFecha3,
-			documento.DatFecha4,
-			detalles = documento.TblDetalleDocumentos.Select(det => new
+
+			try
 			{
-				det.IntTransaccion,
-				det.IntDocumento,
-				det.StrProducto,
-				det.TblProductos.StrDescripcion,
-				det.IntGratis,
-				det.IntCantidad,
-				det.IntValorUnitario,
-				det.IntValorIva,
-				det.IntValorTotal,
-				IntPorDescuento = det.IntPorDescuento,
-				det.IntValorDescuento,
-				det.IntVrImpuesto1,
-				det.IntVlrBaseImpto,
-				det.IdSeguridad,
-				det.IntId
-			}).OrderBy(d => d.IntId),
-			Permiso = new
-			{
-				auth.App_Opcion_Usuario.Ingresar,
-				auth.App_Opcion_Usuario.Editar,
-				auth.App_Opcion_Usuario.Eliminar,
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+				//Guardamos registro
+				TblDocumentos documento = _documento.Actualizar(TblDocumentos);
+
+				//Generamos respuesta de la petición
+				//Resultado de validación con permisos
+				var resultado = new
+				{
+					habilitar_documento = true,
+					documento.IntTransaccion,
+					documento.IntDocumento,
+					documento.StrTercero,
+					documento.DatFecha,
+					documento.IntTranAux,
+					documento.IntDocRef,
+					documento.DatVencimiento,
+					documento.StrPlazo,
+					documento.IntPorDescuento,
+					documento.IntValor,
+					documento.IntSubtotal,
+					documento.IntDDescuento,
+					documento.IntIva,
+					documento.IntVrImpuesto1,
+					documento.IntTotal,
+					documento.IntRetFte,
+					documento.IntRetIva,
+					documento.IntRetCree,
+					documento.IntRetIca,
+					documento.IntNeto,
+					documento.IdSeguridad,
+					documento.IntConceptoNotasDian,
+					documento.StrConceptoDocAdicional,
+					documento.StrObservaciones,
+					documento.DatFecha1,
+					documento.DatFecha2,
+					documento.DatFecha3,
+					documento.DatFecha4,
+					detalles = documento.TblDetalleDocumentos.Select(det => new
+					{
+						det.IntTransaccion,
+						det.IntDocumento,
+						det.StrProducto,
+						det.TblProductos.StrDescripcion,
+						det.IntGratis,
+						det.IntCantidad,
+						det.IntValorUnitario,
+						det.IntValorIva,
+						det.IntValorTotal,
+						IntPorDescuento = det.IntPorDescuento,
+						det.IntValorDescuento,
+						det.IntVrImpuesto1,
+						det.IntVlrBaseImpto,
+						det.IdSeguridad,
+						det.IntId
+					}).OrderBy(d => d.IntId),
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-		};
-
-
-		//Respuesta exitosa
-		return Request.CreateResponse(HttpStatusCode.OK, resultado);
-	}
-	catch (ExcepcionHgi e)
-	{
-		//Aqui debemos colocar el objeto con el que se va a responder
-		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-	}
-	catch (Exception e)
-	{
-		//Aqui debemos colocar el objeto con el que se va a responder
-		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-	}
-
-
-}
-
-
-[JwtAuthentication]
-[HttpPost]
-[Route("api/Documentos/Insertar")]
-public HttpResponseMessage Insertar(TblDocumentos TblDocumentos)
-{
-
-	try
-	{
-		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-		HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-		//Guardamos registro
-		TblDocumentos documento = _documento.Insertar(TblDocumentos);
-
-		//Generamos respuesta de la petición
-		var resultado = new
-		{
-			habilitar_documento = true,
-			documento.IntTransaccion,
-			documento.IntDocumento,
-			documento.StrTercero,
-			documento.DatFecha,
-			documento.IntTranAux,
-			documento.IntDocRef,
-			documento.DatVencimiento,
-			documento.StrPlazo,
-			documento.IntPorDescuento,
-			documento.IntValor,
-			documento.IntSubtotal,
-			documento.IntDDescuento,
-			documento.IntIva,
-			documento.IntVrImpuesto1,
-			documento.IntTotal,
-			documento.IntRetFte,
-			documento.IntRetIva,
-			documento.IntRetCree,
-			documento.IntRetIca,
-			documento.IntNeto,
-			documento.IdSeguridad,
-			documento.StrObservaciones,
-			documento.IntConceptoNotasDian,
-			documento.StrConceptoDocAdicional,
-			documento.DatFecha1,
-			documento.DatFecha2,
-			documento.DatFecha3,
-			documento.DatFecha4,
-			detalles = documento.TblDetalleDocumentos.Select(det => new
+			catch (ExcepcionHgi e)
 			{
-				det.IntTransaccion,
-				det.IntDocumento,
-				det.StrProducto,
-				det.TblProductos.StrDescripcion,
-				det.IntGratis,
-				det.IntCantidad,
-				det.IntValorUnitario,
-				det.IntValorIva,
-				det.IntValorTotal,
-				IntPorDescuento = det.IntPorDescuento,
-				det.IntValorDescuento,
-				det.IntVrImpuesto1,
-				det.IntVlrBaseImpto,
-				det.IdSeguridad,
-				det.IntId
-			}).OrderBy(d => d.IntId),
-			Permiso = new
-			{
-				auth.App_Opcion_Usuario.Ingresar,
-				auth.App_Opcion_Usuario.Editar,
-				auth.App_Opcion_Usuario.Eliminar,
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
-		};
-		//Respuesta correcta
-		return Request.CreateResponse(HttpStatusCode.OK, resultado);
-	}
-	catch (ExcepcionHgi e)
-	{
-		Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
-
-		//Aqui debemos colocar el objeto con el que se va a responder
-		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-	}
-	catch (Exception e)
-	{
-		//Aqui debemos colocar el objeto con el que se va a responder
-		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-	}
-
-}
-
-
-[JwtAuthentication]
-[HttpPut]
-[Route("api/Documentos/Actualizar")]
-public HttpResponseMessage Actualizar(TblDocumentos TblDocumentos)
-{
-
-	try
-	{
-		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-		HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-		//Guardamos registro
-		TblDocumentos documento = _documento.Actualizar(TblDocumentos);
-
-		//Generamos respuesta de la petición
-		//Resultado de validación con permisos
-		var resultado = new
-		{
-			habilitar_documento = true,
-			documento.IntTransaccion,
-			documento.IntDocumento,
-			documento.StrTercero,
-			documento.DatFecha,
-			documento.IntTranAux,
-			documento.IntDocRef,
-			documento.DatVencimiento,
-			documento.StrPlazo,
-			documento.IntPorDescuento,
-			documento.IntValor,
-			documento.IntSubtotal,
-			documento.IntDDescuento,
-			documento.IntIva,
-			documento.IntVrImpuesto1,
-			documento.IntTotal,
-			documento.IntRetFte,
-			documento.IntRetIva,
-			documento.IntRetCree,
-			documento.IntRetIca,
-			documento.IntNeto,
-			documento.IdSeguridad,
-			documento.IntConceptoNotasDian,
-			documento.StrConceptoDocAdicional,
-			documento.StrObservaciones,
-			documento.DatFecha1,
-			documento.DatFecha2,
-			documento.DatFecha3,
-			documento.DatFecha4,
-			detalles = documento.TblDetalleDocumentos.Select(det => new
+			catch (Exception e)
 			{
-				det.IntTransaccion,
-				det.IntDocumento,
-				det.StrProducto,
-				det.TblProductos.StrDescripcion,
-				det.IntGratis,
-				det.IntCantidad,
-				det.IntValorUnitario,
-				det.IntValorIva,
-				det.IntValorTotal,
-				IntPorDescuento = det.IntPorDescuento,
-				det.IntValorDescuento,
-				det.IntVrImpuesto1,
-				det.IntVlrBaseImpto,
-				det.IdSeguridad,
-				det.IntId
-			}).OrderBy(d => d.IntId),
-			Permiso = new
-			{
-				auth.App_Opcion_Usuario.Ingresar,
-				auth.App_Opcion_Usuario.Editar,
-				auth.App_Opcion_Usuario.Eliminar,
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-		};
-		//Respuesta correcta
-		return Request.CreateResponse(HttpStatusCode.OK, resultado);
-	}
-	catch (ExcepcionHgi e)
-	{
-		//Aqui debemos colocar el objeto con el que se va a responder
-		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-	}
-	catch (Exception e)
-	{
-		//Aqui debemos colocar el objeto con el que se va a responder
-		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-	}
 
-}
+		}
 
 
 

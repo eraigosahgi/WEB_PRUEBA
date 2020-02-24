@@ -36,18 +36,19 @@ namespace HGIWebApi.ApiControllers
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
-					resultado = unidades.Select(d => new
+					resultado = new
 					{
-						d.StrIdUnidad,
-						d.StrDescripcion,
-						d.StrCodigoDIAN,
-						Permiso = new
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = unidades.Select(d => new
 						{
-							auth.App_Opcion_Usuario.Ingresar,
-							auth.App_Opcion_Usuario.Editar,
-							auth.App_Opcion_Usuario.Eliminar,
-						}
-					});
+							d.StrIdUnidad,
+							d.StrDescripcion,
+							d.StrCodigoDIAN,
+
+						})
+					};
 				}
 				else
 				{
@@ -93,14 +94,14 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = new
 				{
-					unidad.StrIdUnidad,
-					unidad.StrDescripcion,
-					unidad.StrCodigoDIAN,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						unidad.StrIdUnidad,
+						unidad.StrDescripcion,
+						unidad.StrCodigoDIAN,
 					}
 				};
 
@@ -140,14 +141,14 @@ namespace HGIWebApi.ApiControllers
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
-					unidades.StrIdUnidad,
-					unidades.StrDescripcion,
-					unidades.StrCodigoDIAN,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						unidades.StrIdUnidad,
+						unidades.StrDescripcion,
+						unidades.StrCodigoDIAN,
 					}
 				};
 				//Respuesta correcta
@@ -182,14 +183,14 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = new
 				{
-					unidades.StrIdUnidad,
-					unidades.StrDescripcion,
-					unidades.StrCodigoDIAN,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						unidades.StrIdUnidad,
+						unidades.StrDescripcion,
+						unidades.StrCodigoDIAN,
 					}
 				};
 
@@ -227,14 +228,14 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = new
 				{
-					unidades.StrIdUnidad,
-					unidades.StrDescripcion,
-					unidades.StrCodigoDIAN,
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
 					Permiso = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						unidades.StrIdUnidad,
+						unidades.StrDescripcion,
+						unidades.StrCodigoDIAN,
 					}
 				};
 

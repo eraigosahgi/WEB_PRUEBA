@@ -1,11 +1,23 @@
-﻿
+﻿var PermisosUsuario = [];
+var OpcionesUsuario = [];
+var ValidacionHP = false;
+
+
+Permisos_Storage = [];
+AlmacenPermisos = new DevExpress.data.ArrayStore({
+	key: "Codigo",
+	data: Permisos_Storage
+});
+
 app.controller('UsuariosPermisosController', function UsuariosPermisosController($scope, $rootScope, $location, SrvComboTabla, SrvUsuarios, SrvOpcionesPorUsuario) {
 
 	$('#lbltituloPagina').text("Permisos x Usuario");
 	$('#lblRutaPagina').text("Permisos x Usuario");
 
-
-
+	var ValidarGestionPermisos = "ValidarGestionPermisos";
+	$("#summary_permisos_usuarios").dxValidationSummary({
+		validationGroup: ValidarGestionPermisos
+	});
 
 	//Carga inicial General******************************************************************************************
 	///Transacción
@@ -17,451 +29,315 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 		index: 0,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Nombre_Function: "",
-		Grupo_Validacion: ""
+		Nombre_Function: "TeclaEnterPermisosUsuario();",
+		Grupo_Validacion: "ValidarGestionPermisos"
 	}).then(function (Datos) {
 		$scope.UsuariosPermisos_Usuario = Datos;
 		setTimeout(function () {
 			$("#txt_filtro_UsuariosPermisos_Usuario").focus();
 		}, 1000);
-
 	});
 
+	//ConsultarPermisos();
+	//Consultar Permisos
+	function ConsultarPermisos(usuario) {
+		SrvOpcionesPorUsuario.Obtener(usuario).then(function (Datos) {
+			console.log(Datos);
+			AlmacenPermisos = new DevExpress.data.ArrayStore({
+				key: "Codigo",
+				data: Datos
+			});
 
-
-	SrvOpcionesPorUsuario.Obtener("jflores").then(function (Datos) {
-		console.log(Datos);
-
-
-		//$("#treeListOpcionesPermisos").dxDataGrid({
-		//	keyExpr: "Codigo",
-		//	parentIdExpr: "Dependencia",
-		//	showRowLines: false,
-		//	columnAutoWidth: true,
-		//	useSubmitBehavior: false,
-		//	autoExpandAll: true,
-		//	cacheEnabled: true,
-		//	rootValue: 1,
-		//	expandedRowKeys: [1],
-		//	showRowLines: true,
-		//	showBorders: true,
-		//	columnAutoWidth: true,
-		//	dataSource: [{
-		//		Codigo: 101,
-		//		Dependencia: 1,
-		//		Descripcion: "Archivos",
-		//		Activado: true,
-		//		Editar: true,
-		//		Ingresar: true,
-		//		Anular: false,
-		//		Imprimir: false,
-		//		Gestion: false,
-		//		Servicios: false,
-		//		Eliminar: true
-		//	},
-		//	{
-		//		Codigo: 102,
-		//		Dependencia: 101,
-		//		Descripcion: "Productos",
-		//		Activado: true,
-		//		Editar: true,
-		//		Ingresar: true,
-		//		Anular: false,
-		//		Imprimir: false,
-		//		Gestion: false,
-		//		Servicios: false,
-		//		Eliminar: true
-		//	},
-		//	{
-		//		Codigo: 103,
-		//		Dependencia: 101,
-		//		Descripcion: "Lineas",
-		//		Activado: true,
-		//		Editar: true,
-		//		Ingresar: true,
-		//		Anular: false,
-		//		Imprimir: false,
-		//		Gestion: false,
-		//		Servicios: false,
-		//		Eliminar: true
-		//	}],
-		//	columns: [
-		//        {
-		//        	dataField: "Descripcion",
-		//        	caption: "Descripción",
-		//        }]
-		//});
-
-		GenerarTreeListPermisos(employees);
-	});
-
-
-
-
-	function GenerarTreeListPermisos(data) {
-
-		$("#treeListOpcionesPermisos").dxTreeList({
-			dataSource: data,
-			rootValue: -1,
-			keyExpr: "ID",
-			parentIdExpr: "Head_ID",
-			columns: [{
-				dataField: "Title",
-				caption: "Position"
-			}, "Full_Name", "City", "State", "Mobile_Phone", {
-				dataField: "Hire_Date",
-				dataType: "date"
-			}],
-			expandedRowKeys: [1],
-			showRowLines: true,
-			showBorders: true,
-			columnAutoWidth: true
+			GenerarTreeList();
 		});
 	}
-
-
-
-
-
-
-
-	var employees = [
-	{
-		"ID": "1",
-		"Head_ID": "-1",
-		"Full_Name": "John Heart",
-		"Prefix": "Mr.",
-		"Title": "CEO",
-		"City": "Los Angeles",
-		"State": "California",
-		"Email": "jheart@dx-email.com",
-		"Skype": "jheart_DX_skype",
-		"Mobile_Phone": "(213) 555-9392",
-		"Birth_Date": "1964-03-16",
-		"Hire_Date": "1995-01-15"
-	}, {
-		"ID": "2",
-		"Head_ID": "1",
-		"Full_Name": "Samantha Bright",
-		"Prefix": "Dr.",
-		"Title": "COO",
-		"City": "Los Angeles",
-		"State": "California",
-		"Email": "samanthab@dx-email.com",
-		"Skype": "samanthab_DX_skype",
-		"Mobile_Phone": "(213) 555-2858",
-		"Birth_Date": "1966-05-02",
-		"Hire_Date": "2004-05-24"
-	}, {
-		"ID": "3",
-		"Head_ID": "1",
-		"Full_Name": "Arthur Miller",
-		"Prefix": "Mr.",
-		"Title": "CTO",
-		"City": "Denver",
-		"State": "Colorado",
-		"Email": "arthurm@dx-email.com",
-		"Skype": "arthurm_DX_skype",
-		"Mobile_Phone": "(310) 555-8583",
-		"Birth_Date": "1972-07-11",
-		"Hire_Date": "2007-12-18"
-	}];
-
-
-
-
-
-
-
-
 	//Construye el TreeList
-	function GenerarTreeList(data) {
-		//$("#treeListOpcionesPermisos").dxTreeList({
-		$("#treeListOpcionesPermisos").dxDataGrid({
-			dataSource: data,
+	function GenerarTreeList() {
+
+		$("#treeListOpcionesPermisos").dxTreeList({
+			dataSource: {
+				store: AlmacenPermisos,
+				reshapeOnPush: true
+			},
 			keyExpr: "Codigo",
 			parentIdExpr: "Dependencia",
-			showRowLines: false,
 			columnAutoWidth: true,
 			useSubmitBehavior: false,
-			autoExpandAll: true,
+			rowAlternationEnabled: true,
 			cacheEnabled: true,
-			rootValue: 1,
+			rootValue: 0,
 			expandedRowKeys: [1],
 			showRowLines: true,
 			showBorders: true,
-			columnAutoWidth: true,
 			columns: [
-                {
-                	dataField: "Descripcion",
-                	caption: "Descripción",
-                },
-    //    {
-    //    	caption: "Consultar",
-    //    	cssClass: "col-xs-3 col-md-1",
-    //    	cellTemplate: function (container, options) {
-    //    		$("<div  id='Consultar_" + options.data.Codigo + "'>")
-    //                .append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-    //                	value: PermisosActuales(options.data.Codigo, 1),
-    //                	name: 'IConsultar_' + options.data.Codigo,
-    //                	onValueChanged: function (e) {
-    //                		ValidarConsultar("IConsultar_" + options.data.Codigo, "IConsultar", "Consultar");
-    //                		if (e.value) {
-    //                			OpcionesUsuario.push(IncluirItemArray(options.data.Codigo, 1, e.value))
-    //                		}
-    //                		IncluirItem(e, 1, options.data.Codigo);
+				{
+					dataField: "Descripcion",
+					caption: "Descripción",
+					cssClass: "col-md-3",
+				},
+		{
+			caption: "Consultar",
+			cssClass: "col-xs-3 col-md-1",
+			alignment: "center",
+			cellTemplate: function (container, options) {
+				$("<div  id='Consultar_" + options.data.Codigo + "'>")
+					.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
+						value: options.data.Activado,
+						onValueChanged: function (e) {
+							ValidarConsultar(options.data, options.data.Codigo, e.value, 1);
+						}
+					}).removeClass("dx-button dx-button-normal dx-widget")
+					.append($(""))
+				  .appendTo(container);
 
-    //                	}
-    //                }).removeClass("dx-button dx-button-normal dx-widget")
-    //                .append($(""))
-    //              .appendTo(container);
-    //    	}
-    //    },
-    //{
-    //	caption: "Crear",
-    //	cssClass: "col-xs-3 col-md-1",
-    //	cellTemplate: function (container, options) {
-    //		$("<div  id='Crear_" + options.data.Codigo + "'>")
-    //            .append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-    //            	value: PermisosActuales(options.data.Codigo, 2),
-    //            	name: 'ICrear_' + options.data.Codigo,
-    //            	onValueChanged: function (e) {
-    //            		ValidarConsultar("ICrear_" + options.data.Codigo, "ICrear", "Crear");
-    //            		if (e.value) {
-    //            			OpcionesUsuario.push(IncluirItemArray(options.data.Codigo, 2, e.value))
-    //            		}
-    //            		IncluirItem(e, 2, options.data.Codigo);
-    //            	}
-    //            }).removeClass("dx-button dx-button-normal dx-widget")
-    //            .append($(""))
-    //          .appendTo(container);
-    //	}
-    //},
-    //                {
-    //                	caption: "Editar",
-    //                	cssClass: "col-xs-3 col-md-1",
-    //                	cellTemplate: function (container, options) {
-    //                		$("<div  id='Editar_" + options.data.Codigo + "'>")
-    //                            .append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-    //                            	value: PermisosActuales(options.data.Codigo, 3),
-    //                            	name: 'IEditar_' + options.data.Codigo,
-    //                            	onValueChanged: function (e) {
-    //                            		ValidarConsultar("IEditar_" + options.data.Codigo, "IEditar", "Editar");
-    //                            		if (e.value) {
-    //                            			OpcionesUsuario.push(IncluirItemArray(options.data.Codigo, 3, e.value))
-    //                            		}
-    //                            		IncluirItem(e, 3, options.data.Codigo);
-    //                            	}
-    //                            }).removeClass("dx-button dx-button-normal dx-widget")
-    //                            .append($(""))
-    //                          .appendTo(container);
-    //                	}
-    //                },
-    //    {
-    //    	caption: "Eliminar",
-    //    	cssClass: "col-xs-3 col-md-1",
-    //    	cellTemplate: function (container, options) {
-    //    		$("<div  id='Eliminar_" + options.data.Codigo + "'>")
-    //        .append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-    //        	value: PermisosActuales(options.data.Codigo, 4),
-    //        	name: 'IEliminar_' + options.data.Codigo,
-    //        	onValueChanged: function (e) {
-    //        		ValidarConsultar("IEliminar_" + options.data.Codigo, "IEliminar", "Eliminar");
-    //        		if (e.value) {
-    //        			OpcionesUsuario.push(IncluirItemArray(options.data.Codigo, 4, e.value))
-    //        		}
-    //        		IncluirItem(e, 4, options.data.Codigo);
-    //        	}
-    //        }).removeClass("dx-button dx-button-normal dx-widget")
-    //        .append($(""))
-    //      .appendTo(container);
-    //    	}
-    //    },
-    //{
-    //	caption: "Anular",
-    //	cssClass: "col-xs-3 col-md-1",
-    //	cellTemplate: function (container, options) {
-    //		$("<div  id='Anular_" + options.data.Codigo + "'>")
-    //            .append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-    //            	value: PermisosActuales(options.data.Codigo, 5),
-    //            	name: 'IAnular_' + options.data.Codigo,
-    //            	onValueChanged: function (e) {
-    //            		ValidarConsultar("IAnular_" + options.data.Codigo, "IAnular", "Anular");
-    //            		if (e.value) {
-    //            			OpcionesUsuario.push(IncluirItemArray(options.data.Codigo, 5, e.value))
-    //            		}
-    //            		IncluirItem(e, 5, options.data.Codigo);
-    //            	}
-    //            }).removeClass("dx-button dx-button-normal dx-widget")
-    //            .append($(""))
-    //          .appendTo(container);
-    //	}
-    //},
-    //{
-    //	caption: "Gestión",
-    //	cssClass: "col-xs-3 col-md-1",
-    //	cellTemplate: function (container, options) {
-    //		$("<div  id='Gestion_" + options.data.Codigo + "'>")
-    //    .append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-    //    	value: PermisosActuales(options.data.Codigo, 6),
-    //    	name: 'IGestion_' + options.data.Codigo,
-    //    	onValueChanged: function (e) {
-    //    		ValidarConsultar("IGestion_" + options.data.Codigo, "IGestion", "Gestion");
-    //    		if (e.value) {
-    //    			OpcionesUsuario.push(IncluirItemArray(options.data.Codigo, 6, e.value))
-    //    		}
-    //    		IncluirItem(e, 6, options.data.Codigo);
-    //    	}
-    //    }).removeClass("dx-button dx-button-normal dx-widget")
-    //    .append($(""))
-    //  .appendTo(container);
-    //	}
-    //}
+			}
+		},
+
+		{
+			caption: "Modificar",
+			cssClass: "col-xs-3 col-md-1",
+			alignment: "center",
+			cellTemplate: function (container, options) {
+				$("<div  id='Editar_" + options.data.Codigo + "'>")
+					.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
+						value: options.data.Editar,
+						onValueChanged: function (e) {
+							ValidarConsultar(options.data, options.data.Codigo, e.value, 2);
+						}
+					}).removeClass("dx-button dx-button-normal dx-widget")
+					.append($(""))
+					.appendTo(container);
+			}
+		},
+
+			{
+				caption: "Crear",
+				cssClass: "col-xs-3 col-md-1",
+				alignment: "center",
+				cellTemplate: function (container, options) {
+					$("<div  id='Crear_" + options.data.Codigo + "'>")
+						.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
+							value: options.data.Ingresar,
+							onValueChanged: function (e) {
+								ValidarConsultar(options.data, options.data.Codigo, e.value, 3);
+							}
+						}).removeClass("dx-button dx-button-normal dx-widget")
+						.append($(""))
+						.appendTo(container);
+				}
+			},
+
+
+
+		{
+			caption: "Eliminar",
+			cssClass: "col-xs-3 col-md-1",
+			alignment: "center",
+			cellTemplate: function (container, options) {
+				$("<div  id='Eliminar_" + options.data.Codigo + "'>")
+				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
+					value: options.data.Eliminar,
+					onValueChanged: function (e) {
+						ValidarConsultar(options.data, options.data.Codigo, e.value, 4);
+					}
+				}).removeClass("dx-button dx-button-normal dx-widget")
+				.append($(""))
+				.appendTo(container);
+			}
+		},
+		{
+			caption: "Anular",
+			cssClass: "col-xs-3 col-md-1",
+			alignment: "center",
+			cellTemplate: function (container, options) {
+				$("<div  id='Anular_" + options.data.Codigo + "'>")
+				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
+					value: options.data.Anular,
+					onValueChanged: function (e) {
+						ValidarConsultar(options.data, options.data.Codigo, e.value, 5);
+					}
+				}).removeClass("dx-button dx-button-normal dx-widget")
+				.append($(""))
+				.appendTo(container);
+			}
+		},
+		{
+			caption: "Imprimir",
+			cssClass: "col-xs-3 col-md-1",
+			alignment: "center",
+			cellTemplate: function (container, options) {
+				$("<div  id='Imprimir_" + options.data.Codigo + "'>")
+				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
+					value: options.data.Imprimir,
+					onValueChanged: function (e) {
+						ValidarConsultar(options.data, options.data.Codigo, e.value, 6);
+					}
+				}).removeClass("dx-button dx-button-normal dx-widget")
+				.append($(""))
+				.appendTo(container);
+			}
+		},
+		{
+			caption: "Gestión",
+			cssClass: "col-xs-3 col-md-1",
+			alignment: "center",
+			cellTemplate: function (container, options) {
+				$("<div  id='Gestion_" + options.data.Codigo + "'>")
+				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
+					value: options.data.Gestion,
+					onValueChanged: function (e) {
+						ValidarConsultar(options.data, options.data.Codigo, e.value, 7);
+					}
+				}).removeClass("dx-button dx-button-normal dx-widget")
+				.append($(""))
+				.appendTo(container);
+			}
+		},
+		{
+			caption: "Servicios",
+			cssClass: "col-xs-3 col-md-1",
+			alignment: "center",
+			cellTemplate: function (container, options) {
+				$("<div  id='Servicios_" + options.data.Codigo + "'>")
+				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
+					value: options.data.Servicios,
+					onValueChanged: function (e) {
+						ValidarConsultar(options.data, options.data.Codigo, e.value, 8);
+					}
+				}).removeClass("dx-button dx-button-normal dx-widget")
+				.append($(""))
+				.appendTo(container);
+			}
+		}
 			],
 		});
 
-
 	}
+	//Validar Opcion seleccionada
+	function ValidarConsultar(objeto, opcion, valor, accion) {
+		try {
 
+			var Objeto_actualizado = RectorarOpcion(objeto, valor, accion);
 
+			AlmacenPermisos.push([{
+				type: "update",
+				key: Objeto_actualizado.Codigo,
+				data: Objeto_actualizado
+			}]);
+			MarcarOpcionesEnCascada(opcion, valor, accion);
+		} catch (err) {
 
-
-
-	function ValidarConsultar(Nombre, chkOculto, chkVisible) {
-		var menu = 50;
-		if (ValidacionHP == false) {
-			var optActual = $("input[name='" + Nombre + "']").val();
-
-			//if (Nombre == "IConsultar_13") {
-			//	if (optActual == "false") {
-			//		OpcionesUsuario = [];
-			//	}
-			//}
-			try {
-				ValidacionHP = true;
-				//Valido si estoy desmarcando la opción
-				if (optActual == "false" || optActual == 0) {
-					var chkopcion = Nombre.replace(chkOculto, chkVisible);
-					//Recorro y borro todos mis hijos
-					for (var i = 1; i < menu; i++) {
-
-						$("#" + chkopcion + i).dxCheckBox({ value: 0 });
-						var hijo = chkopcion + i;
-						//Valido si tengo mas hijos
-						for (var j = 1; j < menu; j++) {
-							$("#" + hijo + j).dxCheckBox({ value: 0 });
-						}
-					}
-
-					///Valido si desmarco a mi padre  
-					//Padre
-					var padre = chkopcion.substr(0, chkopcion.length - 1);
-					padre = padre.replace(chkVisible, chkOculto)
-					var otroHijoMarcado = false;
-					for (var i = 1; i < menu; i++) {
-						var otroHijo = $("input[name='" + padre + i + "']").val();
-						if (otroHijo == "true" || otroHijo == 1) {
-							otroHijoMarcado = true;
-							break;
-						}
-					}
-
-					if (!otroHijoMarcado) {
-						padre = padre.replace(chkOculto, chkVisible);
-						$("#" + padre).dxCheckBox({ value: 0 });
-					}
-					////////////////////////Fin validación padre
-
-					otroHijoMarcado = false;
-					////////////////////////////Entra validacion padre de mi padre
-					///Valido si desmarco a mi padre  
-					//Padre de mi padre
-					var padre = padre.substr(0, padre.length - 1);
-					padre = padre.replace(chkVisible, chkOculto)
-					var otroHijoMarcado = false;
-					for (var i = 1; i < menu; i++) {
-						var otroHijo = $("input[name='" + padre + i + "']").val();
-						if (otroHijo == "true" || otroHijo == 1) {
-							otroHijoMarcado = true;
-							break;
-						}
-					}
-
-					if (!otroHijoMarcado) {
-						padre = padre.replace(chkOculto, chkVisible);
-						$("#" + padre).dxCheckBox({ value: 0 });
-					}
-					////////////////////////////////////////Finvalidacion padre de mi padre
-					ValidacionHP = false;
-
-
-
-
-
-					////////////////////////////Entra validacion padre de mi padre
-					///Valido si desmarco a mi padre  
-					//Padre de mi padre
-					var padre = padre.substr(0, padre.length - 1);
-					padre = padre.replace(chkVisible, chkOculto)
-					var otroHijoMarcado = false;
-					for (var i = 1; i < menu; i++) {
-						var otroHijo = $("input[name='" + padre + i + "']").val();
-						if (otroHijo == "true" || otroHijo == 1) {
-							otroHijoMarcado = true;
-							break;
-						}
-					}
-
-					if (!otroHijoMarcado) {
-						padre = padre.replace(chkOculto, chkVisible);
-						$("#" + padre).dxCheckBox({ value: 0 });
-					}
-					////////////////////////////////////////Finvalidacion padre de mi padre
-
-
-
-
-
-
-
-
-
-
-				} else {
-					ValidacionHP = true;
-					var chkopcion = Nombre.replace(chkOculto, chkVisible);
-					//Debo Marcar al padre ya que estoy marcando al Hijo                                        
-
-
-					//Marco todos los Hijos
-					for (var i = 1; i < menu; i++) {
-						$("#" + chkopcion + i).dxCheckBox({ value: 1 });
-						var hijo = chkopcion + i;
-						//Valido si tengo mas hijos
-						for (var j = 1; j < menu; j++) {
-							$("#" + hijo + j).dxCheckBox({ value: 1 });
-						}
-					}
-					//Marco a Mi padre
-					var padre = chkopcion.substr(0, chkopcion.length - 1);
-					$("#" + padre).dxCheckBox({ value: 1 });
-
-					//Marco al padre de mi padre
-					var padrePadre = padre.substr(0, padre.length - 1);
-					$("#" + padrePadre).dxCheckBox({ value: 1 });
-
-					var padrePadrePadre = padrePadre.substr(0, padrePadre.length - 1);
-					$("#" + padrePadrePadre).dxCheckBox({ value: 1 });
-
-					ValidacionHP = false;
-				}
-
-			} catch (err) {
-
-			}
 		}
+
+	}
+	//Marcar Permisos en cascada
+	function MarcarOpcionesEnCascada(opcion, valor, accion) {
+		//*********************************************
+		AlmacenPermisos.load().done(function (result) {
+
+			var dataSource = new DevExpress.data.DataSource({
+				store: {
+					type: "array",
+					key: "Codigo",
+					data: result
+				},
+				pageSize: 10000,
+
+			});
+			dataSource.filter("Dependencia", "=", opcion);
+
+			dataSource.load().done(function (result) {
+				result.forEach(function callback(item) {
+					var Objeto_actualizado = RectorarOpcion(item, valor, accion);
+					AlmacenPermisos.push([{
+						type: "update",
+						key: Objeto_actualizado.Codigo,
+						data: Objeto_actualizado
+					}]);
+					MarcarOpcionesEnCascada(Objeto_actualizado.Codigo, valor, accion);
+				});
+
+			});
+		});
+	}
+
+	function RectorarOpcion(objeto, valor, accion) {
+		switch (accion) {
+			case 1:
+				objeto.Activado = valor;
+				break;
+			case 2:
+				objeto.Editar = valor;
+				break;
+			case 3:
+				objeto.Ingresar = valor;
+				break;
+			case 4:
+				objeto.Eliminar = valor;
+				break;
+			case 5:
+				objeto.Anular = valor;
+				break;
+			case 6:
+				objeto.Imprimir = valor;
+				break;
+			case 7:
+				objeto.Gestion = valor;
+				break;
+			case 8:
+				objeto.Servicios = valor;
+				break;
+		}
+		return objeto;
+	}
+
+	$scope.TeclaEnterPermisosUsuarioCtrl = function (usuario) {
+		ConsultarPermisos(usuario);
 	}
 
 
+	//Botoón guardar
+	$("#BtnGuardarPermisosUsuario").dxButton({
+		tabIndex: 1,
+		text: "Guardar",
+		type: "success",
+		validationGroup: ValidarGestionPermisos,
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+		
+				AlmacenPermisos.load().done(function (resultado) {
+					
+					resultado.forEach(function callback(Opcion) {
+						var ObjOpcion = ({
+							Opcion: Opcion.Codigo,
+							Usuario: txt_hgi_UsuariosPermisos_Usuario,
+							Activado: Opcion.Activado,
+							Editar: Opcion.Editar,
+							Ingresar: Opcion.Ingresar,
+							Eliminar: Opcion.Eliminar,
+							Anular: Opcion.Anular,
+							Imprimir: Opcion.Imprimir,
+							Gestion: Opcion.Gestion,
+							Servicios: Opcion.Servicios,
+						});
+
+						OpcionesUsuario.push(ObjOpcion);
+					});
+
+					SrvOpcionesPorUsuario.GestionarOpciones(txt_hgi_UsuariosPermisos_Usuario, OpcionesUsuario).then(function (Datos) {
+
+					});
+				});
+			}
+		},
+
+	});
 
 });
+
+
+function TeclaEnterPermisosUsuario() {
+	console.log(txt_hgi_UsuariosPermisos_Usuario);
+	angular.element('#UsuariosPermisosController').scope().TeclaEnterPermisosUsuarioCtrl(txt_hgi_UsuariosPermisos_Usuario);
+}

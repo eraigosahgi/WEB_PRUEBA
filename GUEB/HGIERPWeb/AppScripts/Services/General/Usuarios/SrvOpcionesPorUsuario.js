@@ -14,6 +14,17 @@
 		});
 	}
 
+
+
+	this.GestionarOpciones = function (usuario,datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/OpcionesPorUsuario/GestionarOpciones?usuario=' + usuario, data: datos, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+	
 	
 
 });

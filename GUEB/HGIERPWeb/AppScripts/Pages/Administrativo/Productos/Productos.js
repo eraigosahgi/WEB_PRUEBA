@@ -25,6 +25,7 @@ var Datos_StrIdProducto,
 		Proceso = "Nuevo";
 Datos_IntImpConsumo = 0;
 
+
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaProductosController', function ConsultaProductosController($scope, $rootScope, $location, SrvProductos) {
 
@@ -42,15 +43,18 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 		});
 
 		SrvProductos.ObtenerConPaginacion(Desde, Hasta).then(function (response) {
-			$rootScope.consultarProductos(response);
+			$rootScope.consultarProductos(response.Datos);
+			Eliminar = response.Eliminar;
+			Agregar = response.Ingresar;
+			Editar = response.Editar
 			//*************************************************************************				
 			CantRegCargados = AlmacenProductos._array.length;
 			CargarAsyn();
 			function CargarAsyn() {
 				SrvProductos.ObtenerConPaginacion(CantRegCargados, TotalRegistros).then(function (data) {
-					CantRegCargados += data.length;
-					if (data.length > 0) {
-						CargarProductos(data);
+					CantRegCargados += data.Datos.length;
+					if (data.Datos.length > 0) {
+						CargarProductos(data.Datos);
 						CargarAsyn();
 					} else {
 						$('#waitRegistros').hide();
@@ -95,6 +99,35 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			mode: "select",
 			title: "Selector de Columnas"
 		},
+		onContentReady: function (e) {
+			$("#gridProductos").dxDataGrid({
+				onToolbarPreparing: function (e) {
+					e.toolbarOptions.items.unshift({
+
+						location: "after",
+						widget: "dxButton",
+						options: {
+							icon: "refresh",
+							onClick: function () {
+								ObtenerProductos();
+							}
+						}
+					},
+						{
+							location: "after",
+							widget: "dxButton",
+							visible: Agregar,
+							options: {
+								icon: "add",
+								onClick: function () {
+									ProductosIrAGestion();
+									$rootScope.nuevoProducto();
+								}
+							}
+						})
+				}
+			});
+		},
 		onToolbarPreparing: function (e) {
 			var dataGrid = e.component;
 
@@ -112,7 +145,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			{
 				location: "after",
 				widget: "dxButton",
-				visible: true,
+				visible: Agregar,
 				options: {
 					icon: "add",
 					onClick: function () {
@@ -135,16 +168,15 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			width: "auto",
 			cellTemplate: function (container, options) {
 
-				Agregar = options.data.Permiso.Ingresar;
+				//Agregar = options.data.Ingresar;
 
-				Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
-				Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
+				Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+				Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 				$("<div>")
 					.append(
 						$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-							onClick: function () {
-								//abrirModal('modal_Productos');
+							onClick: function () {								
 								ProductosIrAGestion();
 								var data =
 								{
@@ -165,12 +197,8 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 				)
 				.append(
 						$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							onClick: function () {
-
-								var r = confirm("Desea eliminar la Producto '" + options.data.StrIdProducto + "' ?");
-								if (r == true) {
-									$rootScope.EliminarProducto(options.data.StrIdProducto);
-								}
+							onClick: function () {								
+								LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdProducto + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarProducto, options.data.StrIdProducto);
 							}
 						}).removeClass("dx-button dx-button-normal dx-widget")
 				)
@@ -223,6 +251,12 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 		}
 	}
 	////**************************************************************************
+
+
+
+
+
+
 
 
 
@@ -455,27 +489,25 @@ app.controller('GestionProductosController', function GestionProductosController
 			});
 
 			SrvProductos.Guardar(ObjProducto).then(function (data) {
+
+
 				var NuevoProducto = [
 								{
-									StrIdProducto: data.StrIdProducto,
-									StrDescripcion: data.StrDescripcion,
-									StrUnidad: data.StrUnidad,
-									IntIva: data.IntIva,
-									IntRetencion: data.IntRetencion,
-									IntImpuesto1: data.IntImpuesto1,
-									Strauxiliar: data.Strauxiliar,
-									IntPrecio1: data.IntPrecio1,
-									IntImpConsumo: data.IntImpConsumo,
-									IntAIU: data.IntAIU,
-									Permiso: {
-										Agregar: Agregar,
-										Editar: Editar,
-										Eliminar: Eliminar
-									}
+									StrIdProducto: data.Datos.StrIdProducto,
+									StrDescripcion: data.Datos.StrDescripcion,
+									StrUnidad: data.Datos.StrUnidad,
+									IntIva: data.Datos.IntIva,
+									IntRetencion: data.Datos.IntRetencion,
+									IntImpuesto1: data.Datos.IntImpuesto1,
+									Strauxiliar: data.Datos.Strauxiliar,
+									IntPrecio1: data.Datos.IntPrecio1,
+									IntImpConsumo: data.Datos.IntImpConsumo,
+									IntAIU: data.Datos.IntAIU,
+
 								}];
-				CodigoProductoGlobal = data.StrIdProducto;
+				CodigoProductoGlobal = data.Datos.StrIdProducto;
 				$rootScope.cargarProductos(NuevoProducto);
-				FocoRegistro(data.StrIdProducto);
+				FocoRegistro(data.Datos.StrIdProducto);
 				$("#gridProductos").dxDataGrid("instance").refresh();
 				$("#gridProductos").dxDataGrid("instance").focus();
 
@@ -483,6 +515,7 @@ app.controller('GestionProductosController', function GestionProductosController
 				//cerrarModal('modal_Productos');
 				$("#PnlGridProducctos").show();
 				$("#PnlGestionProducctos").hide();
+				LoadSwalBasic('success', 'Notificación', 'Registro Guardado con éxito', 'btn btn-success', 'Aceptar');
 			}, function (response) {
 				$('#txtStrIdProducto').focus();
 			});
@@ -505,34 +538,33 @@ app.controller('GestionProductosController', function GestionProductosController
 
 			SrvProductos.Editar(ObjProducto, CodigoProductoGlobal).then(function (data) {
 
-				var ProductoActualizado = {
-					StrIdProducto: data.StrIdProducto,
-					StrDescripcion: data.StrDescripcion,
-					StrUnidad: data.StrUnidad,
-					IntIva: data.IntIva,
-					IntRetencion: data.IntRetencion,
-					IntImpuesto1: data.IntImpuesto1,
-					Strauxiliar: data.Strauxiliar,
-					IntPrecio1: data.IntPrecio1,
-					IntImpConsumo: data.IntImpConsumo,
-					IntAIU: data.IntAIU,
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
-				};
+				var ProductoActualizado =
+
+
+								{
+									StrIdProducto: data.Datos.StrIdProducto,
+									StrDescripcion: data.Datos.StrDescripcion,
+									StrUnidad: data.Datos.StrUnidad,
+									IntIva: data.Datos.IntIva,
+									IntRetencion: data.Datos.IntRetencion,
+									IntImpuesto1: data.Datos.IntImpuesto1,
+									Strauxiliar: data.Datos.Strauxiliar,
+									IntPrecio1: data.Datos.IntPrecio1,
+									IntImpConsumo: data.Datos.IntImpConsumo,
+									IntAIU: data.Datos.IntAIU,
+								}
+
 
 
 				//Si solo cambio datos del Producto, entonces solo hacemos update
 				AlmacenProductos.push([{
 					type: "update",
-					key: data.StrIdProducto,
+					key: data.Datos.StrIdProducto,
 					data: ProductoActualizado
 				}]);
 
 				limpiarProducto();
-				FocoRegistro(data.StrIdProducto);
+				FocoRegistro(data.Datos.StrIdProducto);
 				$("#gridProductos").dxDataGrid("instance").refresh();
 				$("#gridProductos").dxDataGrid("instance").focus();
 				//Cierro la vista modal				

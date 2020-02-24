@@ -191,243 +191,247 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 	//Obtener lista de documentos
 	function ObtenerDocumentos(Transacciones, f_inicio, f_fin, Documento, Tercero) {
 		SrvDocumentos.ObtenerGeneral(Transacciones, f_inicio, f_fin, Documento, Tercero).then(function (Documentos) {
+			Eliminar = Documentos.Eliminar;
+			Editar = Documentos.Editar;
+			Agregar = Documentos.Ingresar;
+			Documentos = Documentos.Datos;
+			$("#ListagridDocumentos").dxDataGrid({
+				"export": {
+					enabled: true,
+					fileName: "Documentos",
+					id: "BtnExportar",
+					allowExportSelectedData: false
+				},
+				dataSource: Documentos,
+				rowAlternationEnabled: true,
+				showRowLines: true,
+				showColumnLines: true,
+				showBorders: true,
+				focusedRowEnabled: true,
+				allowColumnResizing: true,
+				keyExpr: "IdSeguridad",
+				filterRow: {
+					visible: true,
+					applyFilter: "auto"
+				},				
+				headerFilter: {
+					visible: Agregar
+				},
+				paging: {
+					pageSize: 10
+				},
+				pager: {
+					showPageSizeSelector: true,
+					allowedPageSizes: [10, 15, 20],
+					showInfo: true
+				},
+				columnChooser: {
+					enabled: true,
+					mode: "select",
+					title: "Selector de Columnas"
+				},
+				onToolbarPreparing: function (e) {
+					var dataGrid = e.component;
 
-			if (Documentos.length == 0) {
-				$("#ListagridDocumentos").dxDataGrid({ dataSource: Documentos });
-			} else {
-				$("#ListagridDocumentos").dxDataGrid({
-					"export": {
-						enabled: true,
-						fileName: "Documentos",
-						id: "BtnExportar",
-						allowExportSelectedData: false
-					},
-					dataSource: Documentos,
-					rowAlternationEnabled: true,
-					showRowLines: true,
-					showColumnLines: true,
-					showBorders: true,
-					focusedRowEnabled: true,
-					allowColumnResizing: true,
-					keyExpr: "IdSeguridad",
-					filterRow: {
-						visible: true,
-						applyFilter: "auto"
-					},
-					editing: {
-						allowAdding: Documentos[0].Permiso.Ingresar,
-						mode: "cell",
-					},
-					onInitNewRow: function (e) {
-						window.location.assign("../Masters/Master.html#!/DocumentosGestion");
-					},
-					headerFilter: {
-						visible: Documentos[0].Permiso.Ingresar
-					},
-					paging: {
-						pageSize: 10
-					},
-					pager: {
-						showPageSizeSelector: true,
-						allowedPageSizes: [10, 15, 20],
-						showInfo: true
-					},
-					columnChooser: {
-						enabled: true,
-						mode: "select",
-						title: "Selector de Columnas"
-					},
-					onToolbarPreparing: function (e) {
-						var dataGrid = e.component;
+					e.toolbarOptions.items.unshift({
 
-						e.toolbarOptions.items.unshift({
-
-							location: "after",
-							widget: "dxButton",
-							options: {
-								icon: "refresh",
-								onClick: function () {
-									ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
-								}
+						location: "after",
+						widget: "dxButton",
+						options: {
+							icon: "refresh",
+							onClick: function () {
+								ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
 							}
-						})
-					},
-					onContentReady: function (e) {
-						if (Agregar) {
-							$("#BtnAgregarDocumento").dxButton({
-								icon: "plus",
-								onClick: function (e) {
-									console.log("Funcion para crear nuevo Documento");
-								}
-							});
 						}
 					},
-					onFocusedRowChanged: function (e) {
-						try {
-							CodigoProductoGlobal = e.row.key;
-						} catch (e) {
-							$("#ListagridDocumentos").dxDataGrid("instance").refresh();
-						}
-					}, onCellPrepared: function (options) {
-						var fieldData = options.value,
-							fieldHtml = "";
-						try {
-
-
-							if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValor" || options.column.dataField == "IntSubtotal" || options.column.dataField == "IntDDescuento" || options.column.dataField == "IntVrImpuesto1" || options.column.dataField == "IntIva" || options.column.dataField == "IntNeto" || options.column.dataField == "IntRetFte") {
-								if (fieldData) {
-									var resultado = FormatoHgi.monto(fieldData, parametro_g_valor);
-									options.cellElement.html(resultado);
-								}
-							}
-						} catch (err) {
-						}
-
-					},
-					columns: [
 					{
-						caption: "Gestión",
-						width: "auto",
-						cellTemplate: function (container, options) {
+						location: "after",
+						widget: "dxButton",
+						visible: Agregar,
+						options: {
+							icon: "add",
+							onClick: function () {
+								window.location.assign("../Masters/Master.html#!/DocumentosGestion");
+							}
+						}
+					})
+				},
+				onContentReady: function (e) {
+					if (Agregar) {
+						$("#BtnAgregarDocumento").dxButton({
+							icon: "plus",
+							onClick: function (e) {
+								console.log("Funcion para crear nuevo Documento");
+							}
+						});
+					}
+				},
+				onFocusedRowChanged: function (e) {
+					try {
+						CodigoProductoGlobal = e.row.key;
+					} catch (e) {
+						$("#ListagridDocumentos").dxDataGrid("instance").refresh();
+					}
+				}, onCellPrepared: function (options) {
+					var fieldData = options.value,
+						fieldHtml = "";
+					try {
 
 
-							try {
-								Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
-							} catch (e) { }
+						if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValor" || options.column.dataField == "IntSubtotal" || options.column.dataField == "IntDDescuento" || options.column.dataField == "IntVrImpuesto1" || options.column.dataField == "IntIva" || options.column.dataField == "IntNeto" || options.column.dataField == "IntRetFte") {
+							if (fieldData) {
+								var resultado = FormatoHgi.monto(fieldData, parametro_g_valor);
+								options.cellElement.html(resultado);
+							}
+						}
+					} catch (err) {
+					}
+
+				},
+				columns: [
+				{
+					caption: "Gestión",
+					width: "auto",
+					cellTemplate: function (container, options) {
 
 
-							try {
-								Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
-							} catch (e) { }
+						try {
+							Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+						} catch (e) { }
 
-							$("<div>")
-								.append(
-									$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-										onClick: function () {
-											window.location.assign("../Masters/Master.html#!/DocumentosGestion/" + options.data.IdSeguridad);
-										}
-									}).removeClass("dx-button dx-button-normal dx-widget")
-							)
+
+						try {
+							Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+						} catch (e) { }
+
+						$("<div>")
 							.append(
-									$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-										onClick: function () {
-											console.log("Proceso para eliminar");
-											//var r = confirm("Desea eliminar la Producto '" + options.data.IdSeguridad + "' ?");
-											//if (r == true) {
-											//	$rootScope.EliminarProducto(options.data.IdSeguridad);
-											//}
-										}
-									}).removeClass("dx-button dx-button-normal dx-widget")
-							)
-								.append($(""))
-								.appendTo(container);
-						}
-					},
-
-					{
-						dataField: "IdSeguridad",
-						visible: false
-					}, {
-						caption: "Transacción",
-						dataField: "IntTransaccion",
-						dataType: "string"
-					}, {
-						caption: "Documento",
-						dataField: "IntDocumento",
-						dataType: "string"
-					}, {
-						caption: "Doc. Ref",
-						dataField: "IntDocRef",
-						dataType: "string",
-						visible: false
+								$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+									onClick: function () {
+										window.location.assign("../Masters/Master.html#!/DocumentosGestion/" + options.data.IdSeguridad);
+									}
+								}).removeClass("dx-button dx-button-normal dx-widget")
+						)
+						.append(
+								$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+									onClick: function () {
+										console.log("Proceso para eliminar");
+										//var r = confirm("Desea eliminar la Producto '" + options.data.IdSeguridad + "' ?");
+										//if (r == true) {
+										//	$rootScope.EliminarProducto(options.data.IdSeguridad);
+										//}
+									}
+								}).removeClass("dx-button dx-button-normal dx-widget")
+						)
+							.append($(""))
+							.appendTo(container);
 					}
-					, {
-						caption: "Fecha",
-						dataField: "DatFecha",
-						dataType: "date",
-						format: "yyyy-MM-dd",
-					}, {
-						caption: "Vencimiento",
-						dataField: "DatVencimiento",
-						dataType: "date",
-						format: "yyyy-MM-dd",
-						visible: false
-					}, {
-						caption: "Identificación",
-						dataField: "StrTercero",
-					}, {
-						caption: "Nombre",
-						dataField: "Nombre_Tercero",
-						dataType: "string"
-					},
-					{
-						caption: "Total",
-						dataField: "IntTotal",
-						format: "currency",
-						alignment: "right",
+				},
 
-					}, {
-						caption: "Valor",
-						dataField: "IntValor",
-						dataType: "number",
-						format: "currency",
-						alignment: "right",
-						visible: false
-					},
-					{
-						caption: "Sub total",
-						dataField: "IntSubtotal",
-						dataType: "number",
-						format: "currency",
-						alignment: "right",
-						visible: false
-					},
-					{
-						caption: "Descuento",
-						dataField: "IntDDescuento",
-						dataType: "number",
-						format: "currency",
-						alignment: "right",
-						visible: false
-					},
-					{
-						caption: "Imp. Consumo",
-						dataField: "IntVrImpuesto1",
-						dataType: "number",
-						format: "currency",
-						alignment: "right",
-						visible: false
-					},
-					{
-						caption: "Iva",
-						dataField: "IntIva",
-						dataType: "number",
-						format: "currency",
-						alignment: "right",
-						visible: false
-					},
-					{
-						caption: "Neto",
-						dataField: "IntNeto",
-						dataType: "number",
-						format: "currency",
-						alignment: "right",
-						visible: false
-					},
-					{
-						caption: "RetFte",
-						dataField: "IntRetFte",
-						dataType: "number",
-						format: "currency",
-						alignment: "right",
-						visible: false
-					}
+				{
+					dataField: "IdSeguridad",
+					visible: false
+				}, {
+					caption: "Transacción",
+					dataField: "IntTransaccion",
+					dataType: "string"
+				}, {
+					caption: "Documento",
+					dataField: "IntDocumento",
+					dataType: "string"
+				}, {
+					caption: "Doc. Ref",
+					dataField: "IntDocRef",
+					dataType: "string",
+					visible: false
+				}
+				, {
+					caption: "Fecha",
+					dataField: "DatFecha",
+					dataType: "date",
+					format: "yyyy-MM-dd",
+				}, {
+					caption: "Vencimiento",
+					dataField: "DatVencimiento",
+					dataType: "date",
+					format: "yyyy-MM-dd",
+					visible: false
+				}, {
+					caption: "Identificación",
+					dataField: "StrTercero",
+				}, {
+					caption: "Nombre",
+					dataField: "Nombre_Tercero",
+					dataType: "string"
+				},
+				{
+					caption: "Total",
+					dataField: "IntTotal",
+					format: "currency",
+					alignment: "right",
+
+				}, {
+					caption: "Valor",
+					dataField: "IntValor",
+					dataType: "number",
+					format: "currency",
+					alignment: "right",
+					visible: false
+				},
+				{
+					caption: "Sub total",
+					dataField: "IntSubtotal",
+					dataType: "number",
+					format: "currency",
+					alignment: "right",
+					visible: false
+				},
+				{
+					caption: "Descuento",
+					dataField: "IntDDescuento",
+					dataType: "number",
+					format: "currency",
+					alignment: "right",
+					visible: false
+				},
+				{
+					caption: "Imp. Consumo",
+					dataField: "IntVrImpuesto1",
+					dataType: "number",
+					format: "currency",
+					alignment: "right",
+					visible: false
+				},
+				{
+					caption: "Iva",
+					dataField: "IntIva",
+					dataType: "number",
+					format: "currency",
+					alignment: "right",
+					visible: false
+				},
+				{
+					caption: "Neto",
+					dataField: "IntNeto",
+					dataType: "number",
+					format: "currency",
+					alignment: "right",
+					visible: false
+				},
+				{
+					caption: "RetFte",
+					dataField: "IntRetFte",
+					dataType: "number",
+					format: "currency",
+					alignment: "right",
+					visible: false
+				}
 
 
-					]
+				]
 
-				});
-			}
+			});
+
 		});
 	}
 
@@ -928,11 +932,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 								Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
 							}
 						},
-						onFocusOut: function (data) {							
+						onFocusOut: function (data) {
 							if ($('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == "" || $('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == undefined) {
-								ValidarCodigo(options.row.rowIndex + 1);								
+								ValidarCodigo(options.row.rowIndex + 1);
 							}
-							
+
 						},
 						onKeyDown: function (data) {
 							if (data.event.key == "F4") {
@@ -2101,9 +2105,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				documento_detalle_modificado = true;
 				documento_detalle_pendiente = data.detalles;
 				ActualizarGrid(index);
-				
+
 				setTimeout(function () {
-					$('#gridDocumentos').focus();					
+					$('#gridDocumentos').focus();
 				}
 					, 1000);
 			});
