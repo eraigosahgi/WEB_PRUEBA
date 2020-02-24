@@ -67,6 +67,8 @@
     <Compile Include="Configuracion\Ctrl_Compania.cs" />
     <Compile Include="Configuracion\Ctrl_Empresas.cs" />
     <Compile Include="Correos\Ctrl_Mail.cs" />
+    <Compile Include="ImpuestosUnidades\Ctrl_Monedas.cs" />
+    <Compile Include="ImpuestosUnidades\Ctrl_MonedasCambio.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_TarifasImpto1.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_TarifasIva.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_TarifasRetenciones.cs" />
