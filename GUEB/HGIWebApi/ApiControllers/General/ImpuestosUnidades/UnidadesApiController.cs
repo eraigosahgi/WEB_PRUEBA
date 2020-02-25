@@ -28,9 +28,9 @@ namespace HGIWebApi.ApiControllers
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
-				List<TblUnidades> unidades = _unidad.Consultar();
+				List<TblUnidades> datos = _objeto.Consultar();
 
 				object resultado;
 				//Resultado de validación con permisos
@@ -41,7 +41,7 @@ namespace HGIWebApi.ApiControllers
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
-						Datos = unidades.Select(d => new
+						Datos = datos.Select(d => new
 						{
 							d.StrIdUnidad,
 							d.StrDescripcion,
@@ -53,7 +53,7 @@ namespace HGIWebApi.ApiControllers
 				else
 				{
 					//Resultado de validación sin permisos
-					resultado = unidades.Select(d => new
+					resultado = datos.Select(d => new
 					{
 						Codigo = d.StrIdUnidad,
 						Descripcion = d.StrDescripcion
@@ -82,15 +82,15 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Unidades/ConsultarPorCodigo")]
-		public HttpResponseMessage ConsultarPorCodigo(string codigo_unidad)
+		public HttpResponseMessage ConsultarPorCodigo(string codigo_objeto)
 		{
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
-				TblUnidades unidad = _unidad.Consultar(codigo_unidad);
+				TblUnidades datos = _objeto.Consultar(codigo_objeto);
 
 				var resultado = new
 				{
@@ -99,9 +99,9 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
-						unidad.StrIdUnidad,
-						unidad.StrDescripcion,
-						unidad.StrCodigoDIAN,
+						datos.StrIdUnidad,
+						datos.StrDescripcion,
+						datos.StrCodigoDIAN,
 					}
 				};
 
@@ -133,10 +133,10 @@ namespace HGIWebApi.ApiControllers
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
 				//Guardamos registro
-				TblUnidades unidades = _unidad.Insertar(TblUnidad);
+				TblUnidades datos = _objeto.Insertar(TblUnidad);
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -146,9 +146,9 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
-						unidades.StrIdUnidad,
-						unidades.StrDescripcion,
-						unidades.StrCodigoDIAN,
+						datos.StrIdUnidad,
+						datos.StrDescripcion,
+						datos.StrCodigoDIAN,
 					}
 				};
 				//Respuesta correcta
@@ -177,9 +177,9 @@ namespace HGIWebApi.ApiControllers
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
-				TblUnidades unidades = _unidad.Actualizar(TblUnidad, Unidad);
+				TblUnidades datos = _objeto.Actualizar(TblUnidad, Unidad);
 
 				var resultado = new
 				{
@@ -188,9 +188,9 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
-						unidades.StrIdUnidad,
-						unidades.StrDescripcion,
-						unidades.StrCodigoDIAN,
+						datos.StrIdUnidad,
+						datos.StrDescripcion,
+						datos.StrCodigoDIAN,
 					}
 				};
 
@@ -220,22 +220,22 @@ namespace HGIWebApi.ApiControllers
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
-				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _unidad = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Unidades(auth);
 
-				TblUnidades unidades = _unidad.Consultar(StrIdUnidad);
+				TblUnidades datos = _objeto.Consultar(StrIdUnidad);
 
-				unidades = _unidad.Eliminar(unidades);
+				datos = _objeto.Eliminar(datos);
 
 				var resultado = new
 				{
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Permiso = new
+					Datos = new
 					{
-						unidades.StrIdUnidad,
-						unidades.StrDescripcion,
-						unidades.StrCodigoDIAN,
+						datos.StrIdUnidad,
+						datos.StrDescripcion,
+						datos.StrCodigoDIAN,
 					}
 				};
 
