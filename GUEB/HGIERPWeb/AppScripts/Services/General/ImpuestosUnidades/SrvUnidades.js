@@ -4,7 +4,7 @@
 })
 .service('SrvUnidades', function ($http, $location, $q) {
 
-	//Ontener todas las unidades
+	//Ontener todo
 	this.Obtener = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Unidades/Consultar').then(function (response) {
 			return response.data;
@@ -14,7 +14,7 @@
 		});
 	}
 
-	//Ontener todas las unidades
+	//Ontener todo
 	this.ObtenerSinPermiso = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Unidades/Consultar?valida_permiso=false').then(function (response) {
 			return response.data;
@@ -24,7 +24,7 @@
 		});
 	}
 
-	//Guardar Unidad
+	//Insertar
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Unidades/Insertar/', data: datos, method: 'Post' }).then(function (response) {
 			//DevExpress.ui.notify("Unidad Creada con exito", 'success', 3000);
@@ -44,8 +44,6 @@
 			return $q.reject(response.data);
 		});
 	}
-
-	//request.Headers.Add("NITProveedor:" + NITProveedor);
 
 	//Eliminar Unidad
 	this.Eliminar = function (datos) {
