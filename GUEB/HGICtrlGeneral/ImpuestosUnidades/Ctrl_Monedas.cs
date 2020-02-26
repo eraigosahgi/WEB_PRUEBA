@@ -156,7 +156,43 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 			return objeto_retorno;
 		}
 
+		/// <summary>
+		/// Obtiene la lista de monedas ISO
+		/// </summary>
+		/// <param name="ruta_plataforma_servicios">url de la plataforma de servicios</param>
+		/// <returns>lista de monedas ISO</returns>
+		public List<HGInetFeAPI.ServicioListaFe.ListaFE> ObtenerISOFE(string ruta_plataforma_servicios)
+		{
+			List<HGInetFeAPI.ServicioListaFe.ListaFE> datos_respuesta = null;
+			string url_plataforma = string.Empty;
 
+			try
+			{
+				Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
+				url_plataforma = clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, AmbientesUrl.HGInetFacturaEProduccion, 1);
 
+				if (string.IsNullOrWhiteSpace(url_plataforma))
+					throw new ApplicationException("La empresa no tiene configurada facturación electrónica.");
+
+				Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas empresa = _empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+				
+				if (empresa == null)
+					throw new ApplicationException("No se encontraron los datos de la empresa.");
+
+				if (string.IsNullOrWhiteSpace(empresa.StrSerialFacturaE))
+					throw new ApplicationException("La empresa no tiene configurada facturación electrónica.");
+				
+				datos_respuesta = HGInetFeAPI.Ctl_ListaFe.Obtener(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, "7");
+
+			}
+			catch (Exception e)
+			{
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
+			return datos_respuesta;
+			
+
+		}
 	}
 }

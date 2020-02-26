@@ -13,7 +13,7 @@ AlmacenMonedas = new DevExpress.data.ArrayStore({
 	data: Monedas_Storage
 });
 
-app.controller('ConsultaMonedasController', function ConsultaMonedasController($scope, $rootScope, $location, SrvMonedas) {
+app.controller('ConsultaMonedasController', function ConsultaMonedasController($scope, $rootScope, $location, SrvComboTabla, SrvMonedas) {
 
 	//Se definen titulos para la pagina y su ubicación
 	$('#lbltituloPagina').text("Maestro de Monedas");
@@ -132,7 +132,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								onClick: function () {
 									abrirModal('modal_Monedas');
-									$rootScope.editarMoneda(options.data.StrIdMoneda, options.data.StrDescripcion, options.data.StrCodigoMonedaIso);
+									$rootScope.editarMoneda(options.data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -197,7 +197,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 });
 
 //Controlador de gestión
-app.controller('GestionMonedasController', function GestionMonedasController($scope, $rootScope, $location, SrvMonedas) {
+app.controller('GestionMonedasController', function GestionMonedasController($scope, $rootScope, $location, SrvComboTabla, SrvMonedas) {
 
 
 	var Datos_StrIdMoneda,
@@ -247,22 +247,22 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 			message: "El campo descripción no permite más 50 caracteres"
 		}]
 	});
-
-	$("#txtMoneda_Codigo_ISO").dxTextBox({
-		tabIndex: 2,
-		onValueChanged: function (data) {
-			Datos_StrCodigoMonedaIso = data.value;
-		}
-	}).dxValidator({
-		validationRules: [{
-			type: "stringLength",
-			max: 6,
-			min: 0,
-			message: "El campo código ISO no permite más 50 caracteres"
-		}]
+	
+	//Monedas ISO
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'MonedasISO',
+		urlapi: '/api/Monedas/ConsultarISO?valida_permiso=false',
+		ValidarVacio: true,
+		index: 3,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Grupo_Validacion: "ValidarGestionMonedas"
+	}
+	).then(function (Datos) {
+		$scope.txtMoneda_CodigoFE_ISO = Datos;
 	});
 
-	//Botoón guardar
+	//Botón guardar
 	$("#BtnGuardarMoneda").dxButton({
 		tabIndex: 3,
 		icon: 'save',
@@ -286,7 +286,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 			var ObjMonedas = ({
 				StrIdMoneda: Datos_StrIdMoneda,
 				StrDescripcion: Datos_StrDescripcion,
-				StrCodigoMonedaIso: Datos_StrCodigoMonedaIso
+				StrCodigoMonedaIso: txt_hgi_MonedasISO
 			});
 
 			SrvMonedas.Guardar(ObjMonedas).then(function (data) {
@@ -314,7 +314,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 			var ObjMonedas = ({
 				StrIdMoneda: Datos_StrIdMoneda,
 				StrDescripcion: Datos_StrDescripcion,
-				StrCodigoMonedaIso: Datos_StrCodigoMonedaIso
+				StrCodigoMonedaIso: txt_hgi_MonedasISO
 			});
 
 			SrvMonedas.Editar(ObjMonedas, CodigoMonedaGlobal).then(function (data) {
@@ -322,7 +322,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 				var MonedaActualizada = {
 					StrIdMoneda: data.StrIdMoneda,
 					StrDescripcion: data.StrDescripcion,
-					StrCodigoMonedaIso: data.StrCodigoMonedaIso,
+					StrCodigoMonedaIso: data.StrCodigoMonedaIso
 				};
 
 				//Validamos si cambió la clave primaria del maestro
@@ -371,20 +371,19 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 	$rootScope.nuevaMoneda = function () {
 		$("#txtMoneda_Id").dxTextBox({ value: "" });
 		$("#txtMoneda_Descripcion").dxTextBox({ value: "" });
-		$("#txtMoneda_Codigo_ISO").dxTextBox({ value: "" });
+		Set_MonedasISO("");
 		Proceso = "Nuevo";
 		$('input[accesskey="StrIdMoneda"]').attr('id', 'txtStrIdMoneda');
 		setTimeout(function () {
 			$('#txtStrIdMoneda').focus();
 		}, 500);
 	}
-
 	//Editar
-	$rootScope.editarMoneda = function (codigo, descripcion, codigoDIAN) {
-		CodigoMonedaGlobal = codigo;
-		$("#txtMoneda_Id").dxTextBox({ value: codigo });
-		$("#txtMoneda_Descripcion").dxTextBox({ value: descripcion });
-		$("#txtMoneda_Codigo_ISO").dxTextBox({ value: codigoDIAN });
+	$rootScope.editarMoneda = function (data) {
+		CodigoMonedaGlobal = data.StrIdMoneda;
+		$("#txtMoneda_Id").dxTextBox({ value: data.StrIdMoneda });
+		$("#txtMoneda_Descripcion").dxTextBox({ value: data.StrDescripcion });
+		Set_MonedasISO(data.StrCodigoMonedaIso);
 		Proceso = "Editar";
 		$('input[accesskey="StrIdMoneda"]').attr('id', 'txtStrIdMoneda');
 		setTimeout(function () {

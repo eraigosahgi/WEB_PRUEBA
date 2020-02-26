@@ -4,6 +4,7 @@ using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -30,7 +31,7 @@ namespace HGIWebApi.ApiControllers
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Monedas _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Monedas(auth);
 
 				List<TblMonedas> datos = _objeto.Consultar();
-
+				
 				object resultado;
 				//Resultado de validación con permisos
 				if (valida_permiso)
@@ -118,8 +119,64 @@ namespace HGIWebApi.ApiControllers
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
+		}
 
+		// GET: api/MonedasApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Monedas/ConsultarISO")]
+		public HttpResponseMessage ConsultarISO(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Monedas _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Monedas(auth);
+				
+				string url_plataforma = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
+				List<HGInetFeAPI.ServicioListaFe.ListaFE> datos = _objeto.ObtenerISOFE(url_plataforma);
+
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(d => new
+						{
+							d.CodigoItem,
+							d.DescripcionItem,
+
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = datos.Select(d => new
+					{
+						Codigo = d.CodigoItem,
+						Descripcion = d.DescripcionItem
+					});
+
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 		}
 
 		[JwtAuthentication]

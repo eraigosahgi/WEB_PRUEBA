@@ -4,7 +4,7 @@
 })
 .service('SrvMonedas', function ($http, $location, $q) {
 
-	//Ontener todo
+	//Obtener todo
 	this.Obtener = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Monedas/Consultar').then(function (response) {
 			return response.data;
@@ -14,9 +14,19 @@
 		});
 	}
 
-	//Ontener todo
+	//Obtener todo
 	this.ObtenerSinPermiso = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Monedas/Consultar?valida_permiso=false').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Obtener lista ISO
+	this.ConsultarISO = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Monedas/ConsultarISO').then(function (response) {
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
