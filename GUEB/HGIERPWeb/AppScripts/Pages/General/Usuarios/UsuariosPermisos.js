@@ -9,10 +9,18 @@ AlmacenPermisos = new DevExpress.data.ArrayStore({
 	data: Permisos_Storage
 });
 
+
+AlmacenPermisosActualizados = new DevExpress.data.ArrayStore({
+	key: "Codigo",
+	data: Permisos_Storage
+});
+
+var txt_hgi_UsuariosPermisos_Usuario;
+var loadPanel;
 app.controller('UsuariosPermisosController', function UsuariosPermisosController($scope, $rootScope, $location, SrvComboTabla, SrvUsuarios, SrvOpcionesPorUsuario) {
 
-	$('#lbltituloPagina').text("Permisos x Usuario");
-	$('#lblRutaPagina').text("Permisos x Usuario");
+	$('#lbltituloPagina').text("Permisos X Usuario");
+	$('#lblRutaPagina').text("Permisos X Usuario");
 
 	var ValidarGestionPermisos = "ValidarGestionPermisos";
 	$("#summary_permisos_usuarios").dxValidationSummary({
@@ -42,7 +50,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 	//Consultar Permisos
 	function ConsultarPermisos(usuario) {
 		SrvOpcionesPorUsuario.Obtener(usuario).then(function (Datos) {
-			console.log(Datos);
+
 			AlmacenPermisos = new DevExpress.data.ArrayStore({
 				key: "Codigo",
 				data: Datos
@@ -51,6 +59,24 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 			GenerarTreeList();
 		});
 	}
+
+
+
+	loadPanel = $(".loadpanel").dxLoadPanel({
+		//shadingColor: "rgba(0,0,0,0.4)",
+		position: { of: "#treeListOpcionesPermisos" },
+		visible: false,
+		message: (txt_hgi_UsuariosPermisos_Usuario == "") ? "Seleccione un usuario" : "Actualizando Permisos ",
+		showIndicator: true,
+		showPane: false,
+		shading: false,
+		closeOnOutsideClick: false,
+	}).dxLoadPanel("instance");
+
+
+
+
+
 	//Construye el TreeList
 	function GenerarTreeList() {
 
@@ -58,6 +84,20 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 			dataSource: {
 				store: AlmacenPermisos,
 				reshapeOnPush: true
+			},
+			onContentReady: function (e) {
+				loadPanel.hide();
+			},
+			loadPanel: {
+				enabled: "auto",
+				height: 90,
+				indicatorSrc: "",
+				shading: false,
+				shadingColor: "",
+				showIndicator: true,
+				showPane: true,
+				text: "Actualizando Permisos",
+				width: 200
 			},
 			keyExpr: "Codigo",
 			parentIdExpr: "Dependencia",
@@ -84,7 +124,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 					.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
 						value: options.data.Activado,
 						onValueChanged: function (e) {
-							ValidarConsultar(options.data, options.data.Codigo, e.value, 1);
+							ValidarOpcion(options.data, options.data.Codigo, e.value, 1);
 						}
 					}).removeClass("dx-button dx-button-normal dx-widget")
 					.append($(""))
@@ -102,7 +142,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 					.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
 						value: options.data.Editar,
 						onValueChanged: function (e) {
-							ValidarConsultar(options.data, options.data.Codigo, e.value, 2);
+							ValidarOpcion(options.data, options.data.Codigo, e.value, 2);
 						}
 					}).removeClass("dx-button dx-button-normal dx-widget")
 					.append($(""))
@@ -119,7 +159,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 						.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
 							value: options.data.Ingresar,
 							onValueChanged: function (e) {
-								ValidarConsultar(options.data, options.data.Codigo, e.value, 3);
+								ValidarOpcion(options.data, options.data.Codigo, e.value, 3);
 							}
 						}).removeClass("dx-button dx-button-normal dx-widget")
 						.append($(""))
@@ -138,7 +178,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
 					value: options.data.Eliminar,
 					onValueChanged: function (e) {
-						ValidarConsultar(options.data, options.data.Codigo, e.value, 4);
+						ValidarOpcion(options.data, options.data.Codigo, e.value, 4);
 					}
 				}).removeClass("dx-button dx-button-normal dx-widget")
 				.append($(""))
@@ -154,7 +194,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
 					value: options.data.Anular,
 					onValueChanged: function (e) {
-						ValidarConsultar(options.data, options.data.Codigo, e.value, 5);
+						ValidarOpcion(options.data, options.data.Codigo, e.value, 5);
 					}
 				}).removeClass("dx-button dx-button-normal dx-widget")
 				.append($(""))
@@ -170,7 +210,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
 					value: options.data.Imprimir,
 					onValueChanged: function (e) {
-						ValidarConsultar(options.data, options.data.Codigo, e.value, 6);
+						ValidarOpcion(options.data, options.data.Codigo, e.value, 6);
 					}
 				}).removeClass("dx-button dx-button-normal dx-widget")
 				.append($(""))
@@ -186,7 +226,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
 					value: options.data.Gestion,
 					onValueChanged: function (e) {
-						ValidarConsultar(options.data, options.data.Codigo, e.value, 7);
+						ValidarOpcion(options.data, options.data.Codigo, e.value, 7);
 					}
 				}).removeClass("dx-button dx-button-normal dx-widget")
 				.append($(""))
@@ -202,7 +242,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
 					value: options.data.Servicios,
 					onValueChanged: function (e) {
-						ValidarConsultar(options.data, options.data.Codigo, e.value, 8);
+						ValidarOpcion(options.data, options.data.Codigo, e.value, 8);
 					}
 				}).removeClass("dx-button dx-button-normal dx-widget")
 				.append($(""))
@@ -214,9 +254,10 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 
 	}
 	//Validar Opcion seleccionada
-	function ValidarConsultar(objeto, opcion, valor, accion) {
+	function ValidarOpcion(objeto, opcion, valor, accion) {
 		try {
 
+			loadPanel.show();
 			var Objeto_actualizado = RectorarOpcion(objeto, valor, accion);
 
 			AlmacenPermisos.push([{
@@ -224,14 +265,25 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 				key: Objeto_actualizado.Codigo,
 				data: Objeto_actualizado
 			}]);
-			MarcarOpcionesEnCascada(opcion, valor, accion);
-		} catch (err) {
+			AlmacenPermisosActualizados.push([{ type: "remove", key: Objeto_actualizado.Codigo }]);
+			AlmacenPermisosActualizados.push([{ type: "insert", data: Objeto_actualizado }]);
+			MarcarOpcionesEnCascadaHijos(opcion, valor, accion);
 
+			//*************************************
+			if (valor) {
+				MarcarOpcionesEnCascadaPadres(objeto.Dependencia, valor, accion);
+			} else {
+				DesmarcarOpcionesEnCascadaPadres(objeto.Dependencia, valor, accion);
+			}
+
+
+		} catch (err) {
+			loadPanel.hide();
 		}
 
 	}
 	//Marcar Permisos en cascada
-	function MarcarOpcionesEnCascada(opcion, valor, accion) {
+	function MarcarOpcionesEnCascadaHijos(opcion, valor, accion) {
 		//*********************************************
 		AlmacenPermisos.load().done(function (result) {
 
@@ -254,7 +306,111 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 						key: Objeto_actualizado.Codigo,
 						data: Objeto_actualizado
 					}]);
-					MarcarOpcionesEnCascada(Objeto_actualizado.Codigo, valor, accion);
+
+					AlmacenPermisosActualizados.push([{ type: "remove", key: Objeto_actualizado.Codigo }]);
+					AlmacenPermisosActualizados.push([{ type: "insert", data: Objeto_actualizado }]);
+					MarcarOpcionesEnCascadaHijos(Objeto_actualizado.Codigo, valor, accion);
+				});
+			});
+		});
+
+	}
+
+	//Marcar Permisos en cascada
+	function MarcarOpcionesEnCascadaPadres(opcion, valor, accion) {
+		//*********************************************
+
+		AlmacenPermisos.load().done(function (result) {
+
+			var dataSource = new DevExpress.data.DataSource({
+				store: {
+					type: "array",
+					key: "Codigo",
+					data: result
+				},
+				pageSize: 10000,
+
+			});
+			dataSource.filter("Codigo", "=", opcion);
+
+			dataSource.load().done(function (result) {
+				result.forEach(function callback(item) {
+					var Objeto_actualizado = RectorarOpcion(item, valor, accion);
+					AlmacenPermisos.push([{
+						type: "update",
+						key: Objeto_actualizado.Codigo,
+						data: Objeto_actualizado
+					}]);
+
+					AlmacenPermisosActualizados.push([{ type: "remove", key: Objeto_actualizado.Codigo }]);
+					AlmacenPermisosActualizados.push([{ type: "insert", data: Objeto_actualizado }]);
+
+					if (valor) {
+						MarcarOpcionesEnCascadaPadres(Objeto_actualizado.Dependencia, valor, accion);
+					}
+
+				});
+
+			});
+		});
+	}
+
+	//Desmarcar las opciones del padre
+	function DesmarcarOpcionesEnCascadaPadres(opcion, valor, accion) {
+		//*********************************************
+
+		AlmacenPermisos.load().done(function (result) {
+
+			var dataSource = new DevExpress.data.DataSource({
+				store: {
+					type: "array",
+					key: "Codigo",
+					data: result
+				},
+				pageSize: 10000,
+
+			});
+			dataSource.filter("Codigo", "=", opcion);
+
+			dataSource.load().done(function (result) {
+				result.forEach(function callback(item) {
+
+
+
+					AlmacenPermisos.load().done(function (result) {
+
+						var dataSource = new DevExpress.data.DataSource({
+							store: {
+								type: "array",
+								key: "Codigo",
+								data: result
+							},
+							pageSize: 10000,
+
+						});
+						//dataSource.filter("Codigo", "=", opcion);
+						dataSource.filter(["Dependencia", "=", opcion], ["Activado", "=", true]);
+
+						dataSource.load().done(function (result) {
+							if (result.length > 0) {
+								return true;
+							} else {
+								//Si no tiene padre, entonces desmarcamos al padre
+								var Objeto_actualizado = RectorarOpcion(item, valor, accion);
+								AlmacenPermisos.push([{
+									type: "update",
+									key: Objeto_actualizado.Codigo,
+									data: Objeto_actualizado
+								}]);
+
+								AlmacenPermisosActualizados.push([{ type: "remove", key: Objeto_actualizado.Codigo }]);
+								AlmacenPermisosActualizados.push([{ type: "insert", data: Objeto_actualizado }]);
+								//Seguimos validando si el padre, del padre, tiene hijos
+								DesmarcarOpcionesEnCascadaPadres(item.Dependencia, valor, accion);
+							}
+						});
+					});
+
 				});
 
 			});
@@ -292,6 +448,17 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 	}
 
 	$scope.TeclaEnterPermisosUsuarioCtrl = function (usuario) {
+		AlmacenPermisosActualizados.clear();
+		PermisosUsuario = [];
+		OpcionesUsuario = [];
+		ValidacionHP = false;
+
+		Permisos_Storage = [];
+		AlmacenPermisos = new DevExpress.data.ArrayStore({
+			key: "Codigo",
+			data: Permisos_Storage
+		});
+
 		ConsultarPermisos(usuario);
 	}
 
@@ -305,9 +472,9 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
-		
-				AlmacenPermisos.load().done(function (resultado) {
-					
+
+				AlmacenPermisosActualizados.load().done(function (resultado) {
+
 					resultado.forEach(function callback(Opcion) {
 						var ObjOpcion = ({
 							Opcion: Opcion.Codigo,
@@ -326,7 +493,16 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 					});
 
 					SrvOpcionesPorUsuario.GestionarOpciones(txt_hgi_UsuariosPermisos_Usuario, OpcionesUsuario).then(function (Datos) {
+						AlmacenPermisosActualizados.clear();
+						PermisosUsuario = [];
+						OpcionesUsuario = [];
+						ValidacionHP = false;
 
+						Permisos_Storage = [];
+						AlmacenPermisos = new DevExpress.data.ArrayStore({
+							key: "Codigo",
+							data: Permisos_Storage
+						});
 					});
 				});
 			}
@@ -341,3 +517,9 @@ function TeclaEnterPermisosUsuario() {
 	console.log(txt_hgi_UsuariosPermisos_Usuario);
 	angular.element('#UsuariosPermisosController').scope().TeclaEnterPermisosUsuarioCtrl(txt_hgi_UsuariosPermisos_Usuario);
 }
+
+
+
+
+
+

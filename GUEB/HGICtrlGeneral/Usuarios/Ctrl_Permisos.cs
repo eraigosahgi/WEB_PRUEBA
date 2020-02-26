@@ -1,10 +1,12 @@
-﻿using HGIData.ControllerSql;
+﻿using HGICtrlUtilidades;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data.Entity.Core.Metadata.Edm;
 using System.Data.Entity.Infrastructure;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,7 +18,7 @@ namespace HGICtrlGeneral.Usuarios
 		public Ctrl_Permisos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
 		/// <summary>
-		/// Obtiene la lista de permisos por usuario.
+		/// Obtiene la lista de permisos por usuario.(Menu)
 		/// </summary>
 		/// <param name="StrIdUsuario"></param>
 		/// <returns></returns>
@@ -40,16 +42,13 @@ namespace HGICtrlGeneral.Usuarios
 			}
 		}
 
-
-
-
 		public List<TblOpcXUsuario> ConsultarPermisosPorUsuario(string StrIdUsuario)
 		{
 			try
 			{
 				var lista_permisos = (from item in context.TblOpcXUsuario
 									  .Include("TblOpciones")
-									  where item.Usuario.Equals(StrIdUsuario)									  
+									  where item.Usuario.Equals(StrIdUsuario)
 									  //&& item.TblOpciones.Edicion <= -1 // this.autenticacion.App_Edicion_Codigo, se comenta el codigo hasta que se pueda crear la edición correcta.
 									  select item).ToList();
 
@@ -87,57 +86,37 @@ namespace HGICtrlGeneral.Usuarios
 
 
 		/// <summary>
-		/// Retorna la lista de opciones y permisos de un usuario especifico
+		/// Retorna la lista de opciones y permisos de un usuario especifico para crear el Treeview
 		/// </summary>
+		/// <param name="usuario">usuario</param>
 		/// <returns></returns>
 		public object Consultar(string usuario)
 		{
 			try
 			{
 
+				var datos = (from opciones_por_usuario in context.TblOpcXUsuario
+							 join opciones in context.TblOpciones on opciones_por_usuario.Opcion equals opciones.IdOpcion 							 
+							 where opciones_por_usuario.Usuario.Equals(usuario)
+							 && opciones.Aplicacion == 1 // autenticacion.App_Codigo 										
+							 //Edicion									  
+							 select new
+							 {
+								 Codigo = opciones.IdOpcion,
+								 Dependencia = opciones.OpcionPadre,
+								 opciones.Descripcion,
+								 opciones_por_usuario.Activado,
+								 opciones_por_usuario.Editar,
+								 opciones_por_usuario.Ingresar,
+								 opciones_por_usuario.Anular,
+								 opciones_por_usuario.Imprimir,
+								 opciones_por_usuario.Gestion,
+								 opciones_por_usuario.Servicios,
+								 opciones_por_usuario.Eliminar,
 
-				var datos2 = (from opciones_por_usuario in context.TblOpcXUsuario
-							  join opciones in context.TblOpciones on opciones_por_usuario.Opcion equals opciones.IdOpcion into opciones_usuarios
-							  from resultado in opciones_usuarios.DefaultIfEmpty()
-							  where opciones_por_usuario.Usuario.Equals(usuario)
-							  && opciones_por_usuario.TblOpciones.Aplicacion == 1 // autenticacion.App_Codigo
-																				  // && resultado.OpcionPadre != "0"
-							  && resultado.Aplicacion == 1// autenticacion.App_Codigo
-							  && !opciones_por_usuario.TblOpciones.IdOpcion.Contains("-")
-							  && opciones_por_usuario.TblOpciones.IdOpcion != "12"
-							  select new
-							  {
-								  Codigo = resultado.IdOpcion,
-								  Dependencia = resultado.OpcionPadre,
-								  resultado.Descripcion,
-								  opciones_por_usuario.Activado,
-								  opciones_por_usuario.Editar,
-								  opciones_por_usuario.Ingresar,
-								  opciones_por_usuario.Anular,
-								  opciones_por_usuario.Imprimir,
-								  opciones_por_usuario.Gestion,
-								  opciones_por_usuario.Servicios,
-								  opciones_por_usuario.Eliminar,
+							 }).ToList();
 
-							  }).ToList();
-
-
-				var datos3 = datos2.Select(resultado => new
-				{
-					Codigo = int.Parse(resultado.Codigo),
-					Dependencia = int.Parse(resultado.Dependencia),
-					resultado.Descripcion,
-					resultado.Activado,
-					resultado.Editar,
-					resultado.Ingresar,
-					resultado.Anular,
-					resultado.Imprimir,
-					resultado.Gestion,
-					resultado.Servicios,
-					resultado.Eliminar,
-				});
-
-				return datos3;
+				return (datos.Count() == 0) ? null : datos;
 			}
 			catch (Exception exception)
 			{
@@ -146,47 +125,87 @@ namespace HGICtrlGeneral.Usuarios
 		}
 
 
+		/// <summary>
+		/// Retorna la lista de opciones y permisos de un usuario especifico
+		/// </summary>
+		/// <returns></returns>
+		public object ConsultarOpcionesPorDefecto(string usuario)
+		{
+			try
+			{
+
+				var datos = (from opciones in context.TblOpciones							
+							 where opciones.Aplicacion == 1 // autenticacion.App_Codigo 
+							 //Validar Edición																			  
+							 select  new
+							 {
+								 Codigo = opciones.IdOpcion,
+								 Dependencia = opciones.OpcionPadre,
+								 opciones.Descripcion,								 
+								 Activado =false,
+								 Editar=false,
+								 Ingresar=false,
+								 Anular=false,
+								 Imprimir=false,
+								 Gestion=false,
+								 Servicios=false,
+								 Eliminar=false,
+							 }).ToList();
 
 
+				foreach (var item in datos)
+				{
+					TblOpcXUsuario objeto = new TblOpcXUsuario();
+					objeto.Opcion = item.Codigo;
+					objeto.Usuario = usuario;
+					objeto.Activado = item.Activado;
+					objeto.Editar = item.Editar;
+					objeto.Ingresar = item.Ingresar;
+					objeto.Eliminar = item.Eliminar;
+					objeto.Anular = item.Anular;
+					objeto.Imprimir = item.Imprimir;
+					objeto.Gestion = item.Gestion;
+					objeto.Servicios = item.Servicios;
+
+					Insertar(objeto);
+				}
+
+
+
+
+
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Actualiza los cambios que el usuario gestiono en el Treeview de permisos
+		/// </summary>
+		/// <param name="opciones_usuario">TblOpcXUsuario</param>
+		/// <param name="codigo_usuario">usuario</param>
+		/// <returns>TblOpcXUsuario</returns>
 		public List<TblOpcXUsuario> GestionarOpciones(List<TblOpcXUsuario> opciones_usuario, string codigo_usuario)
 		{
 			try
 			{
-				//Obtiene los permisos del usuario actualmente en la base de datos.
-				List<TblOpcXUsuario> opciones_usuario_bd = new List<TblOpcXUsuario>();
-				opciones_usuario_bd = ConsultarPermisosPorUsuario(codigo_usuario);
 
 				List<TblOpcXUsuario> opciones_grabar = new List<TblOpcXUsuario>();
 
-
-				//Valida que los permisos de la base de datos se encuentren en la nueva lista, de lo contrario los elimina.
-				foreach (var item_bd in opciones_usuario_bd)
-				{
-					TblOpcXUsuario registro_bd = opciones_usuario.Where(x => x.Opcion == item_bd.Opcion).FirstOrDefault();
-
-					if (registro_bd == null)
-					{
-						Eliminar(item_bd);
-					}
-				}
-
-				//Valida si los permisos de la nueva lista se encuentran en los permisos de base de datos, si no existen, los genera.
 				foreach (TblOpcXUsuario item in opciones_usuario)
 				{
-					TblOpcXUsuario registro_nuevo = opciones_usuario_bd.Where(x => x.Opcion == item.Opcion).FirstOrDefault();
-
-					if (registro_nuevo == null)
-					{
-						opciones_grabar.Add(item);
-					}
-					else
+					try
 					{
 						Actualizar(item);
 					}
-				}
+					catch (Exception)
+					{
 
-				if (opciones_grabar.Count() > 0)
-					CrearOpciones(opciones_grabar);
+					}
+				}
 
 				return opciones_usuario;
 			}
@@ -197,45 +216,7 @@ namespace HGICtrlGeneral.Usuarios
 		}
 
 
-		/// <summary>
-		/// Elimina el registro de la base de datos.
-		/// </summary>
-		/// <param name="opcion_usuario"></param>
-		/// <returns></returns>
-		public bool Eliminar(TblOpcXUsuario opcion_usuario)
-		{
-			try
-			{
-				this.Delete(opcion_usuario);
-
-				return true;
-			}
-			catch (Exception excepcion)
-			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-			}
-		}
-
-		/// <summary>
-		/// Actualiza el registro en la base de datos
-		/// </summary>
-		/// <param name="opcion_usuario"></param>
-		/// <returns></returns>
-		public TblOpcXUsuario Actualizar(TblOpcXUsuario opcion_usuario)
-		{
-			try
-			{
-				opcion_usuario = this.Edit(opcion_usuario);
-
-				return opcion_usuario;
-			}
-			catch (Exception excepcion)
-			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-			}
-		}
-
-
+	
 		/// <summary>
 		/// Agrega las opciones de permiso del usuario.
 		/// </summary>
@@ -258,6 +239,38 @@ namespace HGICtrlGeneral.Usuarios
 			}
 		}
 
+		/// <summary>
+		/// Actualiza el registro en la base de datos
+		/// </summary>
+		/// <param name="opcion_usuario"></param>
+		/// <returns></returns>
+		public TblOpcXUsuario Actualizar(TblOpcXUsuario opcion_usuario)
+		{
+			try
+			{
+				opcion_usuario = this.Edit(opcion_usuario);
+
+				return opcion_usuario;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (opcion_usuario != null)
+					mensaje_adicional = string.Format("Código '{0}'", opcion_usuario.Usuario);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+			return opcion_usuario;
+		}
+
+
+
+		/// <summary>
+		/// Inserta un nuevo registro en TblOpcXUsuario
+		/// </summary>
+		/// <param name="opcion_usuario">TblOpcXUsuario</param>
+		/// <returns>TblOpcXUsuario</returns>
 		public TblOpcXUsuario Insertar(TblOpcXUsuario opcion_usuario)
 		{
 			try
@@ -266,10 +279,43 @@ namespace HGICtrlGeneral.Usuarios
 
 				return opcion_usuario;
 			}
-			catch (Exception excepcion)
+			catch (Exception e)
 			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+				string mensaje_adicional = string.Empty;
+
+				if (opcion_usuario != null)
+					mensaje_adicional = string.Format("Código '{0}'", opcion_usuario.Usuario);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
 			}
+			return opcion_usuario;
 		}
+
+		/// <summary>
+		/// Elimina el registro de la base de datos.
+		/// </summary>
+		/// <param name="opcion_usuario"></param>
+		/// <returns></returns>
+		public bool Eliminar(TblOpcXUsuario opcion_usuario)
+		{
+			try
+			{
+				this.Delete(opcion_usuario);
+
+				return true;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (opcion_usuario != null)
+					mensaje_adicional = string.Format("Código '{0}'", opcion_usuario.Usuario);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
+			}
+			return true;
+		}
+
+
 	}
 }
