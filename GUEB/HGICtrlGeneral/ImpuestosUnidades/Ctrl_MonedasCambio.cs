@@ -102,7 +102,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		/// <param name="objeto">datos del objeto</param>
 		/// <param name="codigo">código actual</param>
 		/// <returns>objeto</returns>
-		public TblCambioMonedas Actualizar(TblCambioMonedas objeto)
+		public TblCambioMonedas Actualizar(TblCambioMonedas objeto,DateTime fecha_cambio)
 		{
 			TblCambioMonedas objeto_retorno = null;
 
@@ -117,9 +117,10 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 					new SqlParameter("@StrMoneda", objeto.StrMoneda),
 					new SqlParameter("@DatFecha", objeto.DatFecha),
 					new SqlParameter("@IntCambio", objeto.IntCambio),
+					new SqlParameter("@FechaCambio", fecha_cambio),
 				};
 				
-				string sql_script = string.Format("UPDATE TblCambioMonedas set DatFecha = @DatFecha, IntCambio = @IntCambio WHERE StrMoneda = @StrMoneda");
+				string sql_script = string.Format("UPDATE TblCambioMonedas set DatFecha = @DatFecha, IntCambio = @IntCambio WHERE StrMoneda = @StrMoneda AND DatFecha = @FechaCambio");
 
 				var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 

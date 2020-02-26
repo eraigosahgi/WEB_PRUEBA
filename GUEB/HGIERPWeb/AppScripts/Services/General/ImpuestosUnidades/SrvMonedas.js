@@ -67,4 +67,18 @@
 		});
 	}
 
+
+	//*******************************************************************************************************************
+	this.EditarCambioMoneda = function (fecha_cambio,datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CambioMonedas/Actualizar?fecha_cambio=' + fecha_cambio, data: datos, method: 'Put' }).then(function (response) {
+			//DevExpress.ui.notify("Moneda Actualizada con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+
+
 });

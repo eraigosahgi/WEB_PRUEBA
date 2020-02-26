@@ -12,8 +12,7 @@ using System.Web.Http;
 using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers
-{
-	[Route("api/Monedas/{accion}")]
+{	
 	public class MonedasApiController : ApiController
 	{
 		private string CodigoOpcion = CodigosPermisos.Monedas;
