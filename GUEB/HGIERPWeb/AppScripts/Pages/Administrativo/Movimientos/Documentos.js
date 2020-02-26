@@ -1541,6 +1541,23 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	});
 
+	//Botón Enviar documento a Plataforma FE
+	$("#BtnDian").dxButton({
+		icon: "check",
+		type: "success",
+		text: "DIAN",		
+		validationGroup: ValidarGestionDocumento,
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+				EnviarDian();
+			} else {
+				abrirModal("modal_Documento_validacion");
+			}
+		},
+
+	});
+
 	//Consultar Documento
 	ConsultarDocumento = function (Codigo) {
 		LimpiarDocumento();
@@ -1810,6 +1827,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	LimpiarDocumento = function () {
 
 		$("#BtnGuardarDocumento").dxButton({
+			disabled: false
+		});
+
+		$("#BtnDian").dxButton({
 			disabled: false
 		});
 
@@ -2113,6 +2134,26 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			});
 		}
 
+	}
+
+	//Enviar documento a la Plataforma de FE
+	EnviarDian = function() {
+
+		if (txt_hgi_Documento_idSeguridad != "" || txt_hgi_Documento_idSeguridad != undefined) {
+			SrvDocumentos.Enviar_FE(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function(data) {
+				DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
+				$("#txtDocumento").val(data.IntDocumento);
+				txt_hgi_Documento = data.IntDocumento;
+				txt_hgi_Documento_idSeguridad = data.IdSeguridad;
+				ConsultarDetalleProductos(data);
+				setTimeout(function() {
+						$('input[accesskey="codigo_producto"]:last').focus();
+					},
+					500);
+			});
+		} else {
+			DevExpress.ui.notify("Documento invalido", 'error', 3000);
+		}
 	}
 
 	//Actualizar Grid

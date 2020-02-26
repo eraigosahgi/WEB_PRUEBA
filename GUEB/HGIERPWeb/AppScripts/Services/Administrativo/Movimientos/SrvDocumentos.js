@@ -89,6 +89,16 @@
 		});
 	}
 
+	//Enviar Documento a Plataforma FE
+	this.Enviar_FE = function (id_seguridad, codigo_transaccion) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + 'api/Documentos/Enviar_FE?doc_idSeguridad=' + id_seguridad + '&id_transaccion=' + codigo_transaccion).then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
 	//**********************************************************************************************************************************************************
 	//Guardar Detalle del Documento
 	this.GuardarDetalle = function (datos) {

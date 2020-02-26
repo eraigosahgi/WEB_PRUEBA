@@ -547,7 +547,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 		[JwtAuthentication]
-		[HttpPut]
+		[HttpGet]
 		[Route("api/Documentos/Enviar_FE")]
 		public HttpResponseMessage Enviar_FE(Guid doc_idSeguridad, string id_transaccion)
 		{
