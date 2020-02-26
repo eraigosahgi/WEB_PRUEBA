@@ -13,9 +13,9 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers
 {
+	[Route("api/Monedas/{accion}")]
 	public class MonedasApiController : ApiController
 	{
-
 		private string CodigoOpcion = CodigosPermisos.Monedas;
 
 		// GET: api/MonedasApi
@@ -46,7 +46,13 @@ namespace HGIWebApi.ApiControllers
 							d.StrIdMoneda,
 							d.StrDescripcion,
 							d.StrCodigoMonedaIso,
-
+							DatCambioMoneda = (d.TblCambioMonedas.LastOrDefault() != null) ? (d.TblCambioMonedas.LastOrDefault().DatFecha.ToString(Cl_Fecha.formato_fecha_hginet)) : "",
+							IntCambioMoneda = (d.TblCambioMonedas.LastOrDefault() != null) ? (d.TblCambioMonedas.LastOrDefault().IntCambio) : 0,
+							CambiosMoneda = d.TblCambioMonedas.Select(c => new
+							{	c.StrMoneda,
+								c.DatFecha,
+								c.IntCambio
+							})
 						})
 					};
 				}
@@ -124,6 +130,49 @@ namespace HGIWebApi.ApiControllers
 		// GET: api/MonedasApi
 		[JwtAuthentication]
 		[HttpGet]
+		[Route("api/Monedas/ConsultarCambioPorCodigo")]
+		public HttpResponseMessage ConsultarCambioPorCodigo(string codigo)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_MonedasCambio _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_MonedasCambio(auth);
+
+				List<TblCambioMonedas> datos = _objeto.Consultar(codigo);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = datos.Select(d => new
+					{
+						d.StrMoneda,
+						d.DatFecha,
+						d.IntCambio
+					})
+				};
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		// GET: api/MonedasApi
+		[JwtAuthentication]
+		[HttpGet]
 		[Route("api/Monedas/ConsultarISO")]
 		public HttpResponseMessage ConsultarISO(bool valida_permiso = true)
 		{
@@ -132,7 +181,7 @@ namespace HGIWebApi.ApiControllers
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Monedas _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Monedas(auth);
-				
+
 				string url_plataforma = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
 				List<HGInetFeAPI.ServicioListaFe.ListaFE> datos = _objeto.ObtenerISOFE(url_plataforma);
 

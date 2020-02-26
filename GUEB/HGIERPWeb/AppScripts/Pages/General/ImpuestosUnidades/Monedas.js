@@ -13,6 +13,13 @@ AlmacenMonedas = new DevExpress.data.ArrayStore({
 	data: Monedas_Storage
 });
 
+CambiosMoneda_Storage = [];
+AlmacenCambiosMoneda = new DevExpress.data.ArrayStore({
+	key: "DatFecha",
+	data: CambiosMoneda_Storage
+});
+
+
 app.controller('ConsultaMonedasController', function ConsultaMonedasController($scope, $rootScope, $location, SrvComboTabla, SrvMonedas) {
 
 	//Se definen titulos para la pagina y su ubicación
@@ -133,6 +140,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 								onClick: function () {
 									abrirModal('modal_Monedas');
 									$rootScope.editarMoneda(options.data);
+									CargarCambiosMoneda(options.data.CambiosMoneda);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -161,11 +169,152 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 				caption: "Código ISO",
 				dataField: "StrCodigoMonedaIso",
 				dataType: "string"
+			},
+			{
+				caption: "Fecha",
+				dataField: "DatCambioMoneda",
+				dataType: "date",
+				format: "yyyy-MM-dd"
+			},
+			{
+				caption: "Valor",
+				dataField: "IntCambioMoneda",
+				dataType: "number",
+				format: "currency",
+				alignment: "right",
 			}]
 		});
 		$("#gridMonedas").dxDataGrid("instance").refresh();
 
 	}
+
+	// Carga la grid del formulario con los detalles del objeto
+	CargarCambiosMoneda = function (data) {
+
+		AlmacenCambiosMoneda = new DevExpress.data.ArrayStore({
+			key: "DatFecha",
+			data: data
+		});
+
+		$("#gridMonedaCambio").dxDataGrid({
+			dataSource: {
+				store: AlmacenCambiosMoneda,
+				reshapeOnPush: true
+			},
+			
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			focusedRowEnabled: true,
+			keyExpr: "DatCambioMoneda",
+
+			scrolling: {
+				mode: "virtual"
+			},
+			
+			onFocusedRowChanged: function (e) {
+				try {
+					CodigoMonedaGlobal = e.row.key;
+				} catch (e) {
+					$("#gridMonedaCambio").dxDataGrid("instance").refresh();
+				}
+			},
+			columns: [
+			{
+				dataField: "StrMoneda",
+				caption: "Moneda",
+				dataType: "string",
+				//visible: false
+			},
+			{
+				caption: "Fecha",
+				dataField: "DatFecha",
+				dataType: "date",
+				format: "yyyy-MM-dd"
+			},
+			{
+				caption: "Valor",
+				dataField: "IntCambio",
+				dataType: "number",
+				format: "currency",
+				alignment: "right",
+			},
+			/*
+			{
+				caption: "Valor",
+				dataField: "IntCambio",
+				width: "11%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					if (configuracion_transaccion_documento.det_capturar_valor_unitario) {
+						Documento_Indice++;
+					}
+					$('<div id="txtDocumento_Detalle_ValorUnitario_' + consecutivoProducto + '"></div>').dxNumberBox({
+						value: options.data.IntValorUnitario,
+						name: "txtDocumento_Detalle_ValorUnitario_" + consecutivoProducto,
+						disabled: !data.habilitar_documento,
+						inputAttr: {
+							id: "txtDocumento_Detalle_ValorUnitario_cursor_" + consecutivoProducto,
+							style: "width: 100%; text-align:right;",
+						},
+
+						tabIndex: Documento_Indice,
+						format: {
+							type: "fixedPoint",
+							precision: parametro_g_valor_d
+						},
+						onFocusOut: function (data) {
+							if (options.value != data.component._parsedValue) {
+								detalle = options.data;
+								detalle.IntValorUnitario = data.component._parsedValue;
+								options.value = data.component._parsedValue;
+								Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
+							}
+						},
+						onKeyDown: function (data) {
+							if (data.event.key == "Enter") {
+								//% descuento
+								if (!configuracion_transaccion_documento.det_capturar_valordesc && !configuracion_transaccion_documento.det_capturar_pordesc) {
+									if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+										detalle = options.data;
+										detalle.IntValorUnitario = data.component._parsedValue;
+										GuardarDocumentoDetalle(detalle);
+										$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+									} else {
+										var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+										if (datos[0].accessKey == "si") {
+											detalle = options.data;
+											detalle.IntValorUnitario = data.component._parsedValue;
+											ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+										}
+									}
+								}
+							}
+						}
+
+						//****************************************************
+					}).dxValidator({
+						validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto,
+						validationRules: [{
+							type: "numeric",
+							message: "El campo debe ser numerico"
+						}, {
+							type: "range",
+							min: configuracion_transaccion_documento.det_cantidad_minima,
+							message: "El valor minimo debe ser cero "
+						}]
+					}).appendTo(container);
+				},
+				
+
+			}*/]
+		});
+		$("#gridMonedas").dxDataGrid("instance").refresh();
+
+	};
+
 	//Eliminar Moneda
 	$rootScope.EliminarMoneda = function (codigo) {
 		SrvMonedas.Eliminar(codigo).then(function (data) {
@@ -253,7 +402,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 		Nombre: 'MonedasISO',
 		urlapi: '/api/Monedas/ConsultarISO?valida_permiso=false',
 		ValidarVacio: true,
-		index: 3,
+		index: 2,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: "ValidarGestionMonedas"
