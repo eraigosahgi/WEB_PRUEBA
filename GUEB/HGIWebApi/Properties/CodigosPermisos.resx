@@ -261,4 +261,7 @@
   <data name="TarifasdeImpuesto1" xml:space="preserve">
     <value>101491</value>
   </data>
+  <data name="Monedas" xml:space="preserve">
+    <value>10145</value>
+  </data>
 </root>

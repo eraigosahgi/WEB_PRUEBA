@@ -322,6 +322,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 10145.
+        /// </summary>
+        internal static string Monedas {
+            get {
+                return ResourceManager.GetString("Monedas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 102.
         /// </summary>
         internal static string Movimiento {

@@ -1,0 +1,36 @@
+﻿<div class="row">
+	<div class="col-md-12">
+
+
+		<div class="card" ng-app="app" ng-controller="ConsultaMonedasController">
+
+			<button type="button" class="btn btn-info btn-lg" data-toggle="modal" data-target="#modal_Monedas" id="BtnAbrirModal" style="display:none"></button>
+
+			<div class="card-body">
+
+				<div id="gridMonedas"></div>
+			</div>
+			<!--Modal de gestión de Monedas-->
+			<div id="modal_Monedas" class="modal fade" style="display: none;">
+
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div id="EncabezadoModal" class="modal-header">
+							<h5 style="margin-bottom: 10px;" class="card-body align-items-md-left justify-content-md-between flex-md-wrap">Gestión de Monedas</h5>
+							<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Monedas');">×</button>
+
+						</div>
+
+						<div>
+
+							<div data-ng-include="'/Views/Pages/General/ImpuestosUnidades/MonedasGestion.html'"></div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+

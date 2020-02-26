@@ -164,6 +164,7 @@
     <Content Include="AppScripts\Pages\Administrativo\Productos\Productos.js" />
     <Content Include="AppScripts\Pages\Configuracion\Empresas.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
+    <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Monedas.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\TarifasIva.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Unidades.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Documentos.js" />
@@ -180,6 +181,7 @@
     <Content Include="AppScripts\Services\Configuracion\SrvCalendarioAdmin.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvEmpresas.js" />
     <Content Include="AppScripts\Services\General\DatosFijos.js" />
+    <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvMonedas.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvTarifasIva.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvUnidades.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvCiudades.js" />
@@ -3066,6 +3068,8 @@
     <Content Include="Views\Pages\General\Configuracion\EmpresasGestion.html" />
     <Content Include="Views\Pages\Demo\Demo.html" />
     <Content Include="Views\Pages\General\F4_Productos.html" />
+    <Content Include="Views\Pages\General\ImpuestosUnidades\MonedasConsulta.html" />
+    <Content Include="Views\Pages\General\ImpuestosUnidades\MonedasGestion.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\TarifasIvaConsulta.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\TarifasIvaGestion.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\UnidadesConsulta.html" />
@@ -3187,7 +3191,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52623/</IISUrl>
+          <IISUrl>http://localhost:52699/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

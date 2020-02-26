@@ -1,0 +1,60 @@
+﻿var AppSrvMonedas = angular.module('AppSrvMonedas', ['dx'])
+.config(function ($httpProvider) {
+	$httpProvider.interceptors.push(myInterceptorToken);
+})
+.service('SrvMonedas', function ($http, $location, $q) {
+
+	//Ontener todo
+	this.Obtener = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Monedas/Consultar').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Ontener todo
+	this.ObtenerSinPermiso = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Monedas/Consultar?valida_permiso=false').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Insertar
+	this.Guardar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Monedas/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+			//DevExpress.ui.notify("Moneda Creada con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Actualizar
+	this.Editar = function (datos, codigo) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Monedas/Actualizar?codigo=' + codigo, data: datos, method: 'Put' }).then(function (response) {
+			//DevExpress.ui.notify("Moneda Actualizada con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Eliminar
+	this.Eliminar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Monedas/Eliminar?codigo=' + datos, method: 'DELETE' }).then(function (response) {
+			//DevExpress.ui.notify("Moneda Eliminada con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+});
