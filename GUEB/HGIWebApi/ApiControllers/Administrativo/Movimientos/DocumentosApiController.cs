@@ -104,40 +104,39 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				object resultado;
 				//Resultado de validación con permisos
-				resultado = new
+				resultado = documentos.Select(d => new
 				{
-
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = documentos.Select(d => new
+					d.IdSeguridad,
+					IntTransaccion = string.Format("{0}-{1}", d.IntTransaccion, d.TblTransacciones.StrDescripcion),
+					IntDocumento = string.Format("{0}{1}", (string.IsNullOrEmpty(d.TblTransacciones.StrPrefijo) ? "" : string.Format("{0} - ", d.TblTransacciones.StrPrefijo)), d.IntDocumento),
+					d.DatFecha,
+					d.DatVencimiento,
+					d.IntDocRef,
+					d.StrTercero,
+					Nombre_Tercero = (d.TblTerceros != null) ? d.TblTerceros.StrNombre : "",
+					d.IntValor,
+					d.IntTotal,
+					d.IntValor1,
+					d.IntValor2,
+					d.IntValor3,
+					d.IntValor4,
+					d.IntSubtotal,
+					d.IntIva,
+					d.IntRetIva,
+					d.IntRetIca,
+					d.IntRetFte,
+					d.StrPlazo,
+					d.IntPorDescuento,
+					d.IntDDescuento,
+					d.IntVrImpuesto1,
+					d.IntNeto,
+					Permiso = new
 					{
-						d.IdSeguridad,
-						IntTransaccion = string.Format("{0}-{1}", d.IntTransaccion, d.TblTransacciones.StrDescripcion),
-						IntDocumento = string.Format("{0}{1}", (string.IsNullOrEmpty(d.TblTransacciones.StrPrefijo) ? "" : string.Format("{0} - ", d.TblTransacciones.StrPrefijo)), d.IntDocumento),
-						d.DatFecha,
-						d.DatVencimiento,
-						d.IntDocRef,
-						d.StrTercero,
-						Nombre_Tercero = (d.TblTerceros != null) ? d.TblTerceros.StrNombre : "",
-						d.IntValor,
-						d.IntTotal,
-						d.IntValor1,
-						d.IntValor2,
-						d.IntValor3,
-						d.IntValor4,
-						d.IntSubtotal,
-						d.IntIva,
-						d.IntRetIva,
-						d.IntRetIca,
-						d.IntRetFte,
-						d.StrPlazo,
-						d.IntPorDescuento,
-						d.IntDDescuento,
-						d.IntVrImpuesto1,
-						d.IntNeto,
-					})
-				};
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				});
 
 
 				//Respuesta exitosa
@@ -546,6 +545,112 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 		}
 
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Documentos/Enviar_FE")]
+		public HttpResponseMessage Enviar_FE(Guid doc_idSeguridad, string id_transaccion)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+				//Guardamos registro
+				bool envio = false;
+				string mensaje_FE = string.Empty;
+				
+				TblFacturaE doc_fac = _documento.Enviar_FE(doc_idSeguridad,id_transaccion);
+
+				if (doc_fac.IntProceso > 2 && doc_fac.IntProceso < 92)
+				{
+					envio = true;
+				}
+				else
+				{
+					mensaje_FE = doc_fac.Strmensaje;
+				}
+				
+
+				TblDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
+				
+
+				//Generamos respuesta de la petición
+				//Resultado de validación con permisos
+				var resultado = new
+				{
+					habilitar_documento = !envio,
+					documento.IntTransaccion,
+					documento.IntDocumento,
+					documento.StrTercero,
+					documento.DatFecha,
+					documento.IntTranAux,
+					documento.IntDocRef,
+					documento.DatVencimiento,
+					documento.StrPlazo,
+					documento.IntPorDescuento,
+					documento.IntValor,
+					documento.IntSubtotal,
+					documento.IntDDescuento,
+					documento.IntIva,
+					documento.IntVrImpuesto1,
+					documento.IntTotal,
+					documento.IntRetFte,
+					documento.IntRetIva,
+					documento.IntRetCree,
+					documento.IntRetIca,
+					documento.IntNeto,
+					documento.IdSeguridad,
+					documento.IntConceptoNotasDian,
+					documento.StrConceptoDocAdicional,
+					documento.StrObservaciones,
+					documento.DatFecha1,
+					documento.DatFecha2,
+					documento.DatFecha3,
+					documento.DatFecha4,
+					mensaje_FE,
+					detalles = documento.TblDetalleDocumentos.Select(det => new
+					{
+						det.IntTransaccion,
+						det.IntDocumento,
+						det.StrProducto,
+						det.TblProductos.StrDescripcion,
+						det.IntGratis,
+						det.IntCantidad,
+						det.IntValorUnitario,
+						det.IntValorIva,
+						det.IntValorTotal,
+						IntPorDescuento = det.IntPorDescuento,
+						det.IntValorDescuento,
+						det.IntVrImpuesto1,
+						det.IntVlrBaseImpto,
+						det.IdSeguridad,
+						det.IntId
+					}).OrderBy(d => d.IntId),
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
 
 
 	}

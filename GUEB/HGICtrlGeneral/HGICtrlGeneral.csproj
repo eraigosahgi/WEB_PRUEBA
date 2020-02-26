@@ -81,6 +81,7 @@
     <Compile Include="Usuarios\Ctrl_Menu.cs" />
     <Compile Include="Usuarios\Ctrl_Permisos.cs" />
     <Compile Include="Usuarios\Ctrl_Usuarios.cs" />
+    <Compile Include="Utilitarios\Ctrl_Registro.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\HGICtrlUtilidades\HGICtrlUtilidades.csproj">

@@ -10,36 +10,44 @@ namespace HGICtrlUtilidades
 	public enum TipoIdentificacion
 	{
 		[Description("NI - Numero de Identificación Tributaria")]
-		NI = 0,
+		[AmbientValue("NI")]
+		NI = 31,
 
 		[Description("CC - Cedula de Ciudadania")]
-		CC = 1,
+		[AmbientValue("CC")]
+		CC = 13,
 
 		[Description("CE - Cedula de Extranjería")]
-		CE = 2,
+		[AmbientValue("CE")]
+		CE = 22,
 
 		[Description("TI - Tarjeta de Identidad")]
-		TI = 3,
+		[AmbientValue("TI")]
+		TI = 12,
 
 		[Description("TE - Tarjeta de Extranjería")]
-		TE = 4,
+		[AmbientValue("TE")]
+		TE = 21,
 
 		[Description("RC - Registro Civil")]
-		RC = 5,
+		[AmbientValue("RC")]
+		RC = 11,
 
 		[Description("PA - Pasaporte")]
-		PA = 6,
-
-		[Description("CD - Carné Diplomatico")]
-		CD = 7,
+		[AmbientValue("PA")]
+		PA = 41,
 
 		[Description("DE - Tipo de Documento Extranjero")]
-		DE = 8,
+		[AmbientValue("DE")]
+		DE = 42,
 
-		[Description("DI - Uso definido por la DIAN")]
-		DI = 9,
+		[Description("NIO - NIT de otro país")]
+		[AmbientValue("NIO")]
+		NIO = 50,
 
-		[Description("PE - Permiso Especial de Permanencia")]
-		PE = 10,
+		//* Deberá utilizarse solamente para el adquirente, debido a que este tipo de documento no pertenece a los tipos de documento en la base de datos del RUT
+		[Description("NUIP - documento no pertenece a la base de datos del RUT(utilizar solamente para el adquirente)")]
+		[AmbientValue("NUIP")]
+		NUIP = 91,
 	}
 }

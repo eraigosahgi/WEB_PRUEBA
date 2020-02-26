@@ -41,8 +41,12 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="HGInetFeAPI">
+      <HintPath>..\Documentacion\Librerias\HGInetFeAPI.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -56,9 +60,11 @@
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Configuracion\Ctrl_Calendario.cs" />
+    <Compile Include="FacturaE\Ctrl_FacturaE.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosDocAdicionalDIAN.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosNotasDIAN.cs" />
     <Compile Include="Movimientos\Ctrl_Documentos.cs" />
+    <Compile Include="Movimientos\Ctrl_Documentos.Fe.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosDetalle.cs" />
     <Compile Include="Productos\Ctrl_Productos.cs" />
     <Compile Include="Productos\Ctrl_ProductosCategoria.cs" />
@@ -67,6 +73,10 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\HGICtrlGeneral\HGICtrlGeneral.csproj">
+      <Project>{a5413ced-8e8e-4032-a59e-38304dcd1723}</Project>
+      <Name>HGICtrlGeneral</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGICtrlUtilidades\HGICtrlUtilidades.csproj">
       <Project>{4C1F6A31-DA22-4274-AAFB-D158ED00C22A}</Project>
       <Name>HGICtrlUtilidades</Name>

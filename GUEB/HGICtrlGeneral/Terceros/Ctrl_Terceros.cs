@@ -55,11 +55,18 @@ namespace HGICtrlGeneral.Terceros
 			if (string.IsNullOrEmpty(identificacion))
 				throw new ApplicationException("No se encontró el código.");
 
-			Guid Id_seguridad = new Guid(identificacion);
+			Guid Id_seguridad = new Guid();
+			try
+			{
+				Id_seguridad = new Guid(identificacion);
+			}
+			catch (Exception)
+			{
+			}
 
 			var datos = (from item in context.TblTerceros
-						 where item.IntIdentificacion.Equals(identificacion) ||
-							   item.IdSeguridad== Id_seguridad
+						 where item.StrIdTercero.Equals(identificacion) ||
+							   item.IdSeguridad == Id_seguridad
 						 select item).FirstOrDefault();
 
 			return datos;

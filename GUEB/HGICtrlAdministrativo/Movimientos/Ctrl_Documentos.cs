@@ -4,12 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using HGICtrlAdministrativo.FacturaE;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
+using HGICtrlGeneral.Configuracion;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
-	public class Ctrl_Documentos : BaseObject<TblDocumentos>
+	public partial class Ctrl_Documentos : BaseObject<TblDocumentos>
 	{
 
 		#region Constructores 
@@ -33,9 +35,20 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+				TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
+				objeto.StrFormaDePagoDian = transaccion.StrFormaDePagoDef;
+
 				objeto = Convertir(objeto);
 
 				objeto_retorno = this.Add(objeto);
+
+				if (transaccion.IntTipoDocumentoElectronico != 0)
+				{
+					Ctrl_FacturaE _facturae = new Ctrl_FacturaE(autenticacion);
+					TblFacturaE doc_facturae = _facturae.Insertar(objeto_retorno);
+				}
+
 			}
 			catch (Exception e)
 			{
@@ -87,7 +100,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntHAceRet1 = 0;
 				objeto.StrFacturaECufe = "0";
 				objeto.IntPasoCupo = 0;
-				objeto.StrFormaDePagoDian = "1";
+				//objeto.StrFormaDePagoDian = objeto.TblTransacciones.StrFormaDePagoDef;
 				objeto.StrParametroDoc = "0";
 				objeto.StrTipoEvento = "0";
 				objeto.IntAno = this.autenticacion.App_Parametros.UsuarioAnyo;
@@ -159,6 +172,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto_bd = this.Edit(objeto_bd);
 
 
+				//Enviar_FE(objeto_bd);
 
 			}
 			catch (Exception e)
@@ -318,7 +332,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <returns>TblDocumentos</returns>
 		public TblDocumentos ConsultarPorCodigo(Guid id_seguridad)
 		{
-			var datos = (from item in context.TblDocumentos
+			var datos = (from item in context.TblDocumentos.Include("TblTerceros").Include("TblMonedas")
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 							   && item.IdSeguridad== id_seguridad
 						 select item).FirstOrDefault();
@@ -346,6 +360,38 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
 
+		public TblFacturaE Enviar_FE(Guid id_documento, string idtransaccion)
+		{
+			TblFacturaE objeto_retorno = null;
+
+			try
+			{
+				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+				TblTransacciones transaccion = _transaccion.Consultar(idtransaccion);
+
+				List<Guid> id_doc = new List<Guid>();
+				id_doc.Add(id_documento);
+				Fe_Enviar(id_doc, transaccion);
+
+				Ctrl_FacturaE _facturae = new Ctrl_FacturaE(autenticacion);
+				objeto_retorno = _facturae.ConsultarPorCodigo(id_documento);
+
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto_retorno != null)
+					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto_retorno.IntTransaccion, objeto_retorno.IntDocumento);
+
+				Cl_RegistroLog.Guardar(string.Format(id_documento.ToString()), "documentos", e.Message, e.InnerException.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
 
 
 
