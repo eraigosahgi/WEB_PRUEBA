@@ -34,7 +34,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 	$('#lbltituloPagina').text("Maestro de Monedas");
 	$('#lblRutaPagina').text("Monedas");
 
-	
+
 	$rootScope.Maestro_Monedas_Obtener = function () {
 		Monedas_Storage = [];
 		AlmacenMonedas = new DevExpress.data.ArrayStore({
@@ -109,7 +109,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 					options: {
 						icon: "refresh",
 						onClick: function () {
-							Maestro_Monedas_Obtener();
+							$rootScope.Maestro_Monedas_Obtener();
 						}
 					}
 				},
@@ -649,8 +649,9 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 						},
 						onKeyDown: function (data) {
 							if (data.event.key == "Enter") {
+								var Fecha_Actual = options.key;
 								if (options.value != data.component._parsedValue) {
-									var Fecha_Actual = options.key;
+
 									detalle = options.data;
 									detalle.IntCambio = data.component._parsedValue;
 									options.value = data.component._parsedValue;
@@ -661,6 +662,11 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 										ActualizarDatos(Fecha_Actual, detalle);
 									}
 									$("#txtCambio_Moneda_Boton_" + ((options.row.rowIndex + 1))).hide();
+								} else {
+									var datos = $("#txtCambio_Moneda_Boton_" + (options.row.rowIndex + 1));
+									if (datos[0].accessKey == "si") {
+										ActualizarDatos(Fecha_Actual, detalle);
+									}
 								}
 							}
 						}
@@ -740,6 +746,12 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 		SrvMonedas.EditarCambioMoneda(fecha, detalle).then(function (data) {
 			$rootScope.Maestro_Monedas_Obtener();
 			LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+		}, function (response) {
+			//Si falla por alguna razón (Duplicado)			
+			$rootScope.Maestro_Monedas_Obtener();
+			CambioMonedas_NuevaMoneda.StrMoneda = detalle.StrMoneda;
+			$("#gridMonedaCambio").dxDataGrid("instance").refresh();
+			AlmacenCambiosMoneda.push([{ type: "insert", data: CambioMonedas_NuevaMoneda }]);
 		});
 	}
 
@@ -751,13 +763,19 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 			"DatFecha": datos.DatFecha,
 			"IntCambio": datos.IntCambio
 		}
-
+		var registro_pendiente = datos.DatFecha;
 		SrvMonedas.GuardarCambioMoneda(detalle).then(function (data) {
 			$("#gridMonedaCambio").dxDataGrid("instance").refresh();
 			CambioMonedas_NuevaMoneda.StrMoneda = data.Datos.StrMoneda;
 			AlmacenCambiosMoneda.push([{ type: "insert", data: CambioMonedas_NuevaMoneda }]);
 			$rootScope.Maestro_Monedas_Obtener();
 			LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+		}, function (response) {
+			//Si falla por alguna razón (Duplicado)			
+			$rootScope.Maestro_Monedas_Obtener();
+			$("#gridMonedaCambio").dxDataGrid("instance").refresh();
+			CambioMonedas_NuevaMoneda.StrMoneda = detalle.StrMoneda;
+			AlmacenCambiosMoneda.push([{ type: "insert", data: CambioMonedas_NuevaMoneda }]);
 		});
 	}
 

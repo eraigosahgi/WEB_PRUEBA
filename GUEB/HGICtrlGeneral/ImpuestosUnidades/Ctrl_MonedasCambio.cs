@@ -88,9 +88,9 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 				string mensaje_adicional = string.Empty;
 
 				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrMoneda);
+					mensaje_adicional = string.Format("Fecha '{0}'", objeto.DatFecha.ToString(Cl_Fecha.formato_fecha_hginet));
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
 			}
 
 			return objeto_retorno;

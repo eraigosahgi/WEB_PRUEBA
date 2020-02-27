@@ -170,10 +170,6 @@ namespace HGICtrlGeneral.Usuarios
 					Insertar(objeto);
 				}
 
-
-
-
-
 				return datos;
 			}
 			catch (Exception exception)
