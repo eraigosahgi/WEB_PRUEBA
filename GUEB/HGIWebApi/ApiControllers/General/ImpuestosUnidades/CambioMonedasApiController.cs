@@ -59,5 +59,94 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 			}
 
 		}
+
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/CambioMonedas/Insertar")]
+		public HttpResponseMessage Insertar(TblCambioMonedas objeto)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				Ctrl_MonedasCambio _objeto = new Ctrl_MonedasCambio(auth);
+
+				TblCambioMonedas datos = _objeto.Insertar(objeto);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.StrMoneda,
+						datos.DatFecha,
+						datos.IntCambio
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/CambioMonedas/Eliminar")]
+		public HttpResponseMessage Eliminar(DateTime fecha_cambio,string moneda)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				Ctrl_MonedasCambio _objeto = new Ctrl_MonedasCambio(auth);
+
+
+				TblCambioMonedas datos = _objeto.Consultar(moneda,fecha_cambio);
+
+				datos = _objeto.Eliminar(datos);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.StrMoneda,
+						datos.DatFecha,
+						datos.IntCambio
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
 	}
 }

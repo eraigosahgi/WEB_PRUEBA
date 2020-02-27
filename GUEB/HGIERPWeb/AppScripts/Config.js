@@ -229,9 +229,9 @@ function LoadSwalConfirm(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton
 		}
 		else if (result.dismiss === swal.DismissReason.cancel) {
 
-			if (function_cancel == undefined)
-				LoadSwalBasic('error', 'Notificación', 'Proceso cancelado.', 'btn btn-danger', 'Aceptar');
-			else {
+			if (function_cancel == undefined) {
+				//LoadSwalBasic('error', 'Notificación', 'Proceso cancelado.', 'btn btn-danger', 'Aceptar');
+			} else {
 				if (prm_function_cancel == undefined)
 					function_cancel();
 				else

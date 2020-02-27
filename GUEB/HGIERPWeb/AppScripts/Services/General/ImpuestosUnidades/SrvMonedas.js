@@ -36,8 +36,7 @@
 
 	//Insertar
 	this.Guardar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Monedas/Insertar/', data: datos, method: 'Post' }).then(function (response) {
-			//DevExpress.ui.notify("Moneda Creada con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Monedas/Insertar/', data: datos, method: 'Post' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -47,8 +46,7 @@
 
 	//Actualizar
 	this.Editar = function (datos, codigo) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Monedas/Actualizar?codigo=' + codigo, data: datos, method: 'Put' }).then(function (response) {
-			//DevExpress.ui.notify("Moneda Actualizada con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Monedas/Actualizar?codigo=' + codigo, data: datos, method: 'Put' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -58,20 +56,17 @@
 
 	//Eliminar
 	this.Eliminar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Monedas/Eliminar?codigo=' + datos, method: 'DELETE' }).then(function (response) {
-			//DevExpress.ui.notify("Moneda Eliminada con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Monedas/Eliminar?codigo=' + datos, method: 'DELETE' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
 			return $q.reject(response.data);
 		});
 	}
-
 
 	//*******************************************************************************************************************
 	this.EditarCambioMoneda = function (fecha_cambio,datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CambioMonedas/Actualizar?fecha_cambio=' + fecha_cambio, data: datos, method: 'Put' }).then(function (response) {
-			//DevExpress.ui.notify("Moneda Actualizada con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CambioMonedas/Actualizar?fecha_cambio=' + fecha_cambio, data: datos, method: 'Put' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -79,6 +74,24 @@
 		});
 	}
 
+	//Insertar
+	this.GuardarCambioMoneda = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CambioMonedas/Insertar/', data: datos, method: 'Post' }).then(function (response) {			
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
 
+	//Eliminar
+	this.EliminarCambioMoneda = function (fecha_cambio,moneda) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CambioMonedas/Eliminar?fecha_cambio=' + fecha_cambio + '&moneda=' + moneda, method: 'DELETE' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
 
 });

@@ -19,6 +19,14 @@ AlmacenCambiosMoneda = new DevExpress.data.ArrayStore({
 	data: CambiosMoneda_Storage
 });
 
+
+var CambioMonedas_NuevaMoneda = {
+	"StrMoneda": "0",
+	"DatFecha": "",
+	"IntCambio": ""
+}
+
+
 var CambioMoneda_Indice = 100;
 app.controller('ConsultaMonedasController', function ConsultaMonedasController($scope, $rootScope, $location, SrvComboTabla, SrvMonedas) {
 
@@ -26,9 +34,8 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 	$('#lbltituloPagina').text("Maestro de Monedas");
 	$('#lblRutaPagina').text("Monedas");
 
-	Maestro_Monedas_Obtener();
-
-	function Maestro_Monedas_Obtener() {
+	
+	$rootScope.Maestro_Monedas_Obtener = function () {
 		Monedas_Storage = [];
 		AlmacenMonedas = new DevExpress.data.ArrayStore({
 			key: "StrIdMoneda",
@@ -38,6 +45,9 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 			$rootScope.consultarMonedas(response);
 		});
 	}
+
+	$rootScope.Maestro_Monedas_Obtener();
+
 	$scope.CodigoMoneda;
 	//Consultar Monedas
 	$rootScope.consultarMonedas = function (data) {
@@ -141,6 +151,14 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 									abrirModal('modal_Monedas');
 									$rootScope.editarMoneda(options.data);
 									$rootScope.CargarCambiosMoneda(options.data.CambiosMoneda);
+									CambioMonedas_NuevaMoneda.StrMoneda = options.data.StrIdMoneda;
+									AlmacenCambiosMoneda.push([{ type: "insert", data: CambioMonedas_NuevaMoneda }]);
+									$("#tabs_CambioMonedas_Cambio").removeClass("active");
+									$("#tabs_CambioMonedas_content_Cambio").removeClass("active");
+
+									$("#tabs_CambioMonedas_General").addClass("active");
+									$("#tabs_CambioMonedas_content_General").addClass("active");
+									$('#tabs_CambioMonedas_General').click();
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -440,7 +458,17 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 				AlmacenMonedas.byKey(CodigoMonedaGlobal)
 					.done(function (data) {
 						abrirModal('modal_Monedas');
-						$rootScope.editarMoneda(CodigoMonedaGlobal, data.StrDescripcion, data.StrCodigoMonedaIso);
+						$rootScope.editarMoneda(data);
+						$rootScope.CargarCambiosMoneda(data.CambiosMoneda);
+						CambioMonedas_NuevaMoneda.StrMoneda = data.StrIdMoneda;
+						AlmacenCambiosMoneda.push([{ type: "insert", data: CambioMonedas_NuevaMoneda }]);
+						$("#tabs_CambioMonedas_Cambio").removeClass("active");
+						$("#tabs_CambioMonedas_content_Cambio").removeClass("active");
+
+						$("#tabs_CambioMonedas_General").addClass("active");
+						$("#tabs_CambioMonedas_content_General").addClass("active");
+						$('#tabs_CambioMonedas_General').click();
+
 					})
 					.fail(function (error) {
 						console.log(error);
@@ -531,6 +559,27 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 				}
 			},
 			columns: [
+
+				{
+					caption: "Gestión",
+					width: "10%",
+					alignment: "center",
+					cellTemplate: function (container, options) {
+						Eliminar = (options.key != "") ? "visibility" : "hidden";
+						$("<div>")
+						.append(
+								$("<a style='display: inline-block; margin-top:10px; text-align:center; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>").dxButton({
+									onClick: function () {
+										//Eliminar
+										LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro el registro seleccionado?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarCambiodeMoneda, options.data);
+									}
+								}).removeClass("dx-button dx-button-normal dx-widget")
+						)
+							.append($(""))
+							.appendTo(container);
+					}
+				},
+
 			{
 				dataField: "StrMoneda",
 				caption: "Moneda",
@@ -554,7 +603,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 						displayFormat: "yyyy-MM-dd",
 						onFocusOut: function (data) {
 							if (data.component._changedValue != undefined) {
-								if (options.value != data.component._changedValue) {
+								if (options.value != new Date(data.component._changedValue).toDateString()) {
 									detalle = options.data;
 									detalle.DatFecha = data.component._changedValue;
 									options.value = data.component._changedValue;
@@ -562,28 +611,8 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 								}
 							}
 						},
-						onKeyDown: function (data) {
-							//if (data.event.key == "Enter") {
-							//	//% descuento
-							//	if (!configuracion_transaccion_documento.det_capturar_valordesc && !configuracion_transaccion_documento.det_capturar_pordesc) {
-							//		if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
-							//			detalle = options.data;
-							//			detalle.IntValorUnitario = data.component._parsedValue;
-							//			GuardarDocumentoDetalle(detalle);
-							//			$("#txtCambio_Moneda_Boton_" + ((options.row.rowIndex + 1))).hide();
-							//		} else {
-							//			var datos = $("#txtCambio_Moneda_Boton_" + ((options.row.rowIndex + 1)));
-							//			if (datos[0].accessKey == "si") {
-							//				detalle = options.data;
-							//				detalle.IntValorUnitario = data.component._parsedValue;
-							//				ActualizarDocumentoDetalle(detalle, ((options.row.rowIndex + 1)));
-							//			}
-							//		}
-							//	}
-							//}
-						}
-
-						//****************************************************
+					}).dxValidator({
+						validationGroup: "ValidarCambioMonedas_" + (options.row.rowIndex + 1),
 					}).appendTo(container);
 				},
 
@@ -625,20 +654,25 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 									detalle = options.data;
 									detalle.IntCambio = data.component._parsedValue;
 									options.value = data.component._parsedValue;
-									ActualizarDatos(Fecha_Actual, detalle);
+
+									if (Fecha_Actual == "") {
+										InsertarNuevoCambiodeMoneda(detalle);
+									} else {
+										ActualizarDatos(Fecha_Actual, detalle);
+									}
 									$("#txtCambio_Moneda_Boton_" + ((options.row.rowIndex + 1))).hide();
 								}
 							}
 						}
 						//****************************************************
 					}).dxValidator({
-						validationGroup: "ValidarGestionDocumentoDetalle_" + (options.row.rowIndex + 1),
+						validationGroup: "ValidarCambioMonedas_" + (options.row.rowIndex + 1),
 						validationRules: [{
 							type: "numeric",
 							message: "El campo debe ser numerico"
 						}, {
 							type: "range",
-							min: configuracion_transaccion_documento.det_cantidad_minima,
+							min: 0,
 							message: "El valor minimo debe ser cero "
 						}]
 					}).appendTo(container);
@@ -653,7 +687,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 						type: "success",
 						name: "txtCambio_Moneda_Boton_" + (options.row.rowIndex + 1),
 						id: "txtCambio_Moneda_Boton_" + (options.row.rowIndex + 1),
-						validationGroup: "ValidarGestionDocumentoDetalle_" + (options.row.rowIndex + 1),
+						validationGroup: "ValidarCambioMonedas_" + (options.row.rowIndex + 1),
 						inputAttr: {
 							id: "txtCambio_Moneda_Boton_cursor_" + (options.row.rowIndex + 1),
 							style: "width: 100%; text-align:center;",
@@ -664,10 +698,15 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 							if (result.isValid) {
 								var Fecha_Actual = options.key;
 								detalle = options.data;
-								ActualizarDatos(Fecha_Actual, detalle);
+
+								if (Fecha_Actual == "") {
+									InsertarNuevoCambiodeMoneda(detalle);
+								} else {
+									ActualizarDatos(Fecha_Actual, detalle);
+								}
 								$("#txtCambio_Moneda_Boton_" + ((options.row.rowIndex + 1))).hide();
 							} else {
-								DevExpress.ui.notify("Debe validar los campos que estan en color rojo para poder guardar", 'error', 3000);
+								DevExpress.ui.notify("Datos invalidos", 'error', 3000);
 							}
 						},
 						onContentReady: function (e) {
@@ -683,11 +722,13 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 
 			}]
 		});
-		$("#gridMonedas").dxDataGrid("instance").refresh();
+		$("#gridMonedaCambio").dxDataGrid("instance").refresh();
 
 	};
 
 
+
+	//Actualiza el cambio de moneda
 	function ActualizarDatos(fecha, datos) {
 
 		var detalle = {
@@ -697,7 +738,38 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 		}
 
 		SrvMonedas.EditarCambioMoneda(fecha, detalle).then(function (data) {
-			//Cambio_Moneda_actualizado(index);
+			$rootScope.Maestro_Monedas_Obtener();
+			LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+		});
+	}
+
+	//Guardar un nuevo registro en cambio de moneda
+	function InsertarNuevoCambiodeMoneda(datos) {
+
+		var detalle = {
+			"StrMoneda": datos.StrMoneda,
+			"DatFecha": datos.DatFecha,
+			"IntCambio": datos.IntCambio
+		}
+
+		SrvMonedas.GuardarCambioMoneda(detalle).then(function (data) {
+			$("#gridMonedaCambio").dxDataGrid("instance").refresh();
+			CambioMonedas_NuevaMoneda.StrMoneda = data.Datos.StrMoneda;
+			AlmacenCambiosMoneda.push([{ type: "insert", data: CambioMonedas_NuevaMoneda }]);
+			$rootScope.Maestro_Monedas_Obtener();
+			LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+		});
+	}
+
+
+	function EliminarCambiodeMoneda(datos) {
+
+		SrvMonedas.EliminarCambioMoneda(datos.DatFecha, datos.StrMoneda).then(function (data) {
+			AlmacenCambiosMoneda.push([{
+				type: "remove",
+				key: data.Datos.DatFecha
+			}]);
+			$rootScope.Maestro_Monedas_Obtener();
 		});
 	}
 

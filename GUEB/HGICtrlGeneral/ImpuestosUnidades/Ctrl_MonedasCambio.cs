@@ -154,6 +154,8 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				objeto_retorno = Consultar(objeto.StrMoneda, objeto.DatFecha);
+
 				this.Delete(objeto);
 				objeto_retorno = objeto;
 			}
