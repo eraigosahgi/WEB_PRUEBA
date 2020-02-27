@@ -97,13 +97,7 @@ namespace HGICtrlGeneral.Usuarios
 				{
 
 
-					if (item.Descripcion.Equals("INFORMES MAESTROS"))
-					{
-						System.Diagnostics.Debugger.Break();
-					}
-
-
-
+					
 					//Validamos si el padre tiene Hijos
 					var Hijo = from LMenu in ListaGlobal
 							   where LMenu.ParentId.Equals(item.Id)
