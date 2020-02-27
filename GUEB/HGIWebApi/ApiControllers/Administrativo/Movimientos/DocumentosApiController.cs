@@ -234,6 +234,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						det.IdSeguridad,
 						det.IntId
 					}).OrderBy(d => d.IntId),
+					facturae = new
+					{
+						IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
+						descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
+						StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
+						StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
+						IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
+						IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
+						StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
+						StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
+					},
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -342,6 +353,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						det.IdSeguridad,
 						det.IntId
 					}).OrderBy(d => d.IntId),
+					facturae = new
+					{
+						IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado: 0,
+						descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))): string.Empty,
+						StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
+						StrRutaPDF= (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
+						IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
+						IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
+						StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
+						StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
+					},
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -434,6 +456,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						det.IdSeguridad,
 						det.IntId
 					}).OrderBy(d => d.IntId),
+					facturae = new
+					{
+						IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
+						descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
+						StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
+						StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
+						IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
+						IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
+						StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
+						StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
+					},
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -526,6 +559,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						det.IdSeguridad,
 						det.IntId
 					}).OrderBy(d => d.IntId),
+					facturae = new
+					{
+						IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
+						descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
+						StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
+						StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
+						IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
+						IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
+						StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
+						StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
+					},
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -633,6 +677,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						det.IdSeguridad,
 						det.IntId
 					}).OrderBy(d => d.IntId),
+					facturae = new
+					{
+						IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
+						descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
+						StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
+						StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
+						IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
+						IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
+						StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
+						StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
+					},
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,

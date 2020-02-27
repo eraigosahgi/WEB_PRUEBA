@@ -60,13 +60,26 @@
 			<hr />
 			<div class="row">
 
+				<!--id="BtnPDF" class='icon-file-pdf' title="ver PDF"-->
 				<!--Panel de botones-->
 				<div class="col-md-12">
-					<div class="col-lg-12 text-right">
-						<div style="margin-bottom:-10px; z-index:9999 ">
-							<div id="BtnAtrasDocumento"></div>
-							<div id="BtnDian"></div>
-							<div id="BtnGuardarDocumento"></div>
+					<div class="row">
+						<div class="col-md-3">
+							<div class="dx-field" >
+								<div class="dx-field-label">Estado DIAN</div>
+								<div class="dx-field-value">									
+									<label style="margin-top: 8px;" id="lbl_documento_estado_Dian"></label>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-9 text-right">
+							<div style="margin-bottom:-10px; z-index:9999 ">
+								<div id="BtnXML"></div>
+								<div id="BtnPDF"></div>
+								<div id="BtnAtrasDocumento"></div>
+								<div id="BtnDian"></div>
+								<div id="BtnGuardarDocumento"></div>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -80,7 +93,7 @@
 					<!--Panel Encabezado del documento-->
 					<div class="menu dropdown-content wmin-xl- show">
 
-						<ul class="nav nav-tabs" >
+						<ul class="nav nav-tabs">
 							<li class="nav-item"><a href="!#tabs_documento_content_General" id="tabs_documento_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2" style="color:orangered"></i> General</a></li>
 							<li class="nav-item"><a href="!#tabs_documento_content_Ubicacion" id="tabs_documento_Ubicacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Ubicación</a></li>
 							<!--<li class="nav-item"><a href="!#Produccion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Producción</a></li>-->

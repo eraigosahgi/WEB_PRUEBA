@@ -66,6 +66,7 @@
     <Compile Include="Enumerables\Aplicacion\CodigosEdicionAplicativo.cs" />
     <Compile Include="Enumerables\DatosFijos\AIU.cs" />
     <Compile Include="Enumerables\DatosFijos\Consecutivo.cs" />
+    <Compile Include="Enumerables\DatosFijos\EstadoFacturaE.cs" />
     <Compile Include="Enumerables\DatosFijos\Factura.cs" />
     <Compile Include="Enumerables\DatosFijos\FacturacionElectronica.cs" />
     <Compile Include="Enumerables\DatosFijos\ModoCon.cs" />

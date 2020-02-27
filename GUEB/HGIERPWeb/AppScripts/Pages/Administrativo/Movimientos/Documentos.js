@@ -443,6 +443,9 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 //Controlador de gestión del documento(Crear, Editar)
 app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN) {
 
+	var url_pdf = '';
+	var url_xml = '';
+	var url_auditoria = '';
 	$('#lbltituloPagina').text("Documentos");
 	$('#lblRutaPagina').text("Documentos");
 
@@ -1558,6 +1561,34 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	});
 
+	$("#BtnPDF").dxButton({
+		//icon: "file-pdf",
+		type: "normal",
+		text: "PDF",
+		onClick: function (e) {
+			if (url_pdf != "" && url_pdf != undefined) {
+				window.open(url_pdf);
+			} else {
+				DevExpress.ui.notify("Documento Invalido", 'error', 3000);
+			}
+			
+		}
+	});
+
+	$("#BtnXML").dxButton({
+		//icon: "file-pdf",
+		type: "normal",
+		text: "XML",
+		onClick: function (e) {
+			if (url_xml != "" && url_xml != undefined) {
+				window.open(url_xml);
+			} else {
+				DevExpress.ui.notify("Documento Invalido", 'error', 3000);
+			}
+			
+		}
+	});
+
 	//Consultar Documento
 	ConsultarDocumento = function (Codigo) {
 		LimpiarDocumento();
@@ -1586,6 +1617,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//LLenar Encabezado
 	function LlenarEncabezado_Documento(data) {
 
+		url_pdf = data.facturae.StrRutaPDF;
+		url_xml = data.facturae.StrRutaXML;
+		url_auditoria = data.facturae.StrUrlAuditoria;
+		//url_auditoria = data.facturae.StrUrlAuditoria;
+
+
 		txt_hgi_Documento_idSeguridad = data.IdSeguridad;
 		Bloquear_Documento_Tercero();
 		$("#txt_filtro_Documento_Tercero").attr("readOnly", "true");
@@ -1612,6 +1649,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#txtDocumento_Plazo").dxNumberBox({ value: (data.StrPlazo == null) ? "" : data.StrPlazo, disabled: !data.habilitar_documento });
 
 		$("#txtDocumento_Descuento").dxNumberBox({ value: data.IntPorDescuento, disabled: !data.habilitar_documento });
+
+		$("#lbl_documento_estado_Dian").text(data.facturae.descripcion_estado);
 
 		if (data.IntConceptoNotasDian > 0) {
 			Set_Documento_NotasDIAN(data.IntConceptoNotasDian);
@@ -1831,6 +1870,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 
 		$("#BtnDian").dxButton({
+			disabled: false
+		});
+
+		$("#BtnXML").dxButton({
+			disabled: false
+		});
+
+		$("#BtnPDF").dxButton({
 			disabled: false
 		});
 

@@ -20,6 +20,7 @@ using Factura = HGInetFeAPI.ServicioFactura.Factura;
 using Formato = HGInetFeAPI.ServicioFactura.Formato;
 using System.Configuration;
 using HGICtrlAdministrativo.FacturaE;
+using HGICtrlGeneral.ImpuestosUnidades;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -248,9 +249,16 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.Trm = new HGInetFeAPI.ServicioFactura.TasaCambio();
 				documento_obj.Trm.Moneda = "COP";
 				//De donde se toma la Fecha de la TRM
-				//documento_obj.Trm.FechaTrm = ;
+				Ctrl_MonedasCambio _cambio = new Ctrl_MonedasCambio(autenticacion);
+
+				documento_obj.Trm.FechaTrm = documento.DatFecha;
 				//De donde se Toma el Valor del TRM
-				//documento_obj.Trm.Valor = ;
+				TblCambioMonedas cambio_moneda = _cambio.Consultar(documento.StrMoneda, documento.DatFecha);
+				if (cambio_moneda != null)
+				{
+					documento_obj.Trm.Valor = decimal.Round((decimal)cambio_moneda.IntCambio, 2, MidpointRounding.AwayFromZero);
+				}
+				
 			}
 
 
