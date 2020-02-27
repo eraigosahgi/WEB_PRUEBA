@@ -104,39 +104,43 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				object resultado;
 				//Resultado de validación con permisos
-				resultado = documentos.Select(d => new
+				resultado = new
 				{
-					d.IdSeguridad,
-					IntTransaccion = string.Format("{0}-{1}", d.IntTransaccion, d.TblTransacciones.StrDescripcion),
-					IntDocumento = string.Format("{0}{1}", (string.IsNullOrEmpty(d.TblTransacciones.StrPrefijo) ? "" : string.Format("{0} - ", d.TblTransacciones.StrPrefijo)), d.IntDocumento),
-					d.DatFecha,
-					d.DatVencimiento,
-					d.IntDocRef,
-					d.StrTercero,
-					Nombre_Tercero = (d.TblTerceros != null) ? d.TblTerceros.StrNombre : "",
-					d.IntValor,
-					d.IntTotal,
-					d.IntValor1,
-					d.IntValor2,
-					d.IntValor3,
-					d.IntValor4,
-					d.IntSubtotal,
-					d.IntIva,
-					d.IntRetIva,
-					d.IntRetIca,
-					d.IntRetFte,
-					d.StrPlazo,
-					d.IntPorDescuento,
-					d.IntDDescuento,
-					d.IntVrImpuesto1,
-					d.IntNeto,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = documentos.Select(d => new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-					}
-				});
+						d.IdSeguridad,
+						IntTransaccion = string.Format("{0}-{1}", d.IntTransaccion, d.TblTransacciones.StrDescripcion),
+						IntDocumento = string.Format("{0}{1}", (string.IsNullOrEmpty(d.TblTransacciones.StrPrefijo) ? "" : string.Format("{0} - ", d.TblTransacciones.StrPrefijo)), d.IntDocumento),
+						d.DatFecha,
+						d.DatVencimiento,
+						d.IntDocRef,
+						d.StrTercero,
+						Nombre_Tercero = (d.TblTerceros != null) ? d.TblTerceros.StrNombre : "",
+						d.IntValor,
+						d.IntTotal,
+						d.IntValor1,
+						d.IntValor2,
+						d.IntValor3,
+						d.IntValor4,
+						d.IntSubtotal,
+						d.IntIva,
+						d.IntRetIva,
+						d.IntRetIca,
+						d.IntRetFte,
+						d.StrPlazo,
+						d.IntPorDescuento,
+						d.IntDDescuento,
+						d.IntVrImpuesto1,
+						d.IntNeto,
+
+					})
+				};
+
+
+					
 
 
 				//Respuesta exitosa
@@ -561,8 +565,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Guardamos registro
 				bool envio = false;
 				string mensaje_FE = string.Empty;
-				
-				TblFacturaE doc_fac = _documento.Enviar_FE(doc_idSeguridad,id_transaccion);
+
+				TblFacturaE doc_fac = _documento.Enviar_FE(doc_idSeguridad, id_transaccion);
 
 				if (doc_fac.IntProceso > 2 && doc_fac.IntProceso < 92)
 				{
@@ -572,10 +576,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				{
 					mensaje_FE = doc_fac.Strmensaje;
 				}
-				
+
 
 				TblDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
-				
+
 
 				//Generamos respuesta de la petición
 				//Resultado de validación con permisos
