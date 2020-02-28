@@ -43,10 +43,6 @@ var opciones_btndian2 = [
 	{ id: 1, name: "Enviar", icon: "check" },
 ];
 
-var opciones_btndian3 = [
-	{ id: 0, name: "No datos", icon: "check" },
-];
-
 
 var detalle_en_blanco = {
 	habilitar_documento: true,
