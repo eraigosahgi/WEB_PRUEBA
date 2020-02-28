@@ -9,6 +9,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web;
 using System.Web.Http;
+using HGICtrlAdministrativo.FacturaE;
 using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
@@ -620,18 +621,28 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Guardamos registro
 				bool envio = false;
 				string mensaje_FE = string.Empty;
+				TblFacturaE doc_fac = null;
 
-				TblFacturaE doc_fac = _documento.Enviar_FE(doc_idSeguridad, id_transaccion);
+				Ctrl_FacturaE _facturae = new Ctrl_FacturaE(auth);
+				doc_fac = _facturae.ConsultarPorCodigo(doc_idSeguridad);
 
-				if (doc_fac.IntProceso > 2 && doc_fac.IntProceso < 92)
+				if (doc_fac.IntProceso < 2 || (doc_fac.IntProceso > 91 && doc_fac.IntProceso < 95))
 				{
-					envio = true;
+					doc_fac = _documento.Enviar_FE(doc_idSeguridad, id_transaccion);
+
+					if (doc_fac.IntProceso > 2 && doc_fac.IntProceso < 92)
+					{
+						envio = true;
+					}
+					else
+					{
+						mensaje_FE = doc_fac.Strmensaje;
+					}
 				}
 				else
 				{
-					mensaje_FE = doc_fac.Strmensaje;
+					throw new ApplicationException("Documento ya sincronizado");
 				}
-
 
 				TblDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
 
