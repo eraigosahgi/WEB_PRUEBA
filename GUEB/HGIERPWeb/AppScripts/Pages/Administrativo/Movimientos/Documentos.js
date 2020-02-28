@@ -213,7 +213,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				filterRow: {
 					visible: true,
 					applyFilter: "auto"
-				},				
+				},
 				headerFilter: {
 					visible: Agregar
 				},
@@ -294,6 +294,10 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					width: "auto",
 					cellTemplate: function (container, options) {
 
+						
+						var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="dx-link icon-file-pdf" title="ver PDF"></a>' : ""
+
+						var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaXML + '" target="_blank"; class="dx-link icon-file-xml" title="ver XML"></a>' : ""
 
 						try {
 							Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -304,25 +308,35 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 							Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 						} catch (e) { }
 
+
 						$("<div>")
 							.append(
-								$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								$("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 									onClick: function () {
 										window.location.assign("../Masters/Master.html#!/DocumentosGestion/" + options.data.IdSeguridad);
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
 						)
 						.append(
-								$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								$("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 									onClick: function () {
 										console.log("Proceso para eliminar");
-										//var r = confirm("Desea eliminar la Producto '" + options.data.IdSeguridad + "' ?");
-										//if (r == true) {
-										//	$rootScope.EliminarProducto(options.data.IdSeguridad);
-										//}
+									}
+								}).removeClass("dx-button dx-button-normal dx-widget")
+						).append(
+								$(linkPDF).dxButton({
+									onClick: function () {
+
+									}
+								}).removeClass("dx-button dx-button-normal dx-widget")
+						).append(
+								$(linkXML).dxButton({
+									onClick: function () {
+
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
 						)
+
 							.append($(""))
 							.appendTo(container);
 					}
@@ -1548,7 +1562,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$("#BtnDian").dxButton({
 		icon: "check",
 		type: "success",
-		text: "DIAN",		
+		text: "DIAN",
 		validationGroup: ValidarGestionDocumento,
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
@@ -1571,7 +1585,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			} else {
 				DevExpress.ui.notify("Documento Invalido", 'error', 3000);
 			}
-			
+
 		}
 	});
 
@@ -1585,7 +1599,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			} else {
 				DevExpress.ui.notify("Documento Invalido", 'error', 3000);
 			}
-			
+
 		}
 	});
 
@@ -2184,18 +2198,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 
 	//Enviar documento a la Plataforma de FE
-	EnviarDian = function() {
+	EnviarDian = function () {
 
 		if (txt_hgi_Documento_idSeguridad != "" || txt_hgi_Documento_idSeguridad != undefined) {
-			SrvDocumentos.Enviar_FE(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function(data) {
+			SrvDocumentos.Enviar_FE(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
 				DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
 				$("#txtDocumento").val(data.IntDocumento);
 				txt_hgi_Documento = data.IntDocumento;
 				txt_hgi_Documento_idSeguridad = data.IdSeguridad;
 				ConsultarDetalleProductos(data);
-				setTimeout(function() {
-						$('input[accesskey="codigo_producto"]:last').focus();
-					},
+				setTimeout(function () {
+					$('input[accesskey="codigo_producto"]:last').focus();
+				},
 					500);
 			});
 		} else {

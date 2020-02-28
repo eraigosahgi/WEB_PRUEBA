@@ -135,6 +135,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						d.IntDDescuento,
 						d.IntVrImpuesto1,
 						d.IntNeto,
+						facturae =  new
+						{
+							IntEstado = (d.TblFacturaE != null) ? d.TblFacturaE.IntEstado : 0,
+							descripcion_estado = (d.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)d.TblFacturaE.IntEstado))) : string.Empty,
+							StrRutaXML = (d.TblFacturaE != null) ? d.TblFacturaE.StrRutaXML : string.Empty,
+							StrRutaPDF = (d.TblFacturaE != null) ? d.TblFacturaE.StrRutaPDF : string.Empty,
+							IntProcesoFinalizado = (d.TblFacturaE != null) ? d.TblFacturaE.IntProcesoFinalizado : 0,
+							IntAceptacionAdquiriente = (d.TblFacturaE != null) ? d.TblFacturaE.IntAceptacionAdquiriente : 0,
+							StrMotivoRechazo = (d.TblFacturaE != null) ? d.TblFacturaE.StrMotivoRechazo : string.Empty,
+							StrUrlAuditoria = (d.TblFacturaE != null) ? d.TblFacturaE.StrUrlAuditoria : string.Empty,
+						}
 
 					})
 				};
