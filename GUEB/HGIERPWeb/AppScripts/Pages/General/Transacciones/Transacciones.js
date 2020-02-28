@@ -80,7 +80,6 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 		});
 	}
 
-
 	$scope.CodigoTransaccion;
 
 	//Consultar Transacciones
@@ -422,12 +421,45 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 
 	}
 
-
 });
 
 
 
-app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvTransacciones) {
+var transaccion_impuestos = [];
+
+var AlmacenImpuestos = new DevExpress.data.ArrayStore({
+	key: "IdSeguridad",
+	data: transaccion_impuestos,
+});
+
+
+var Impuestos_Indice = 100;
+
+
+var impuestos_en_blanco = [{
+	"IntEmpresa": null,
+	"IntTransaccion": null,
+	"IntTerceroReg": null,
+	"IntTerceroResp05": null,
+	"IntTerceroResp07": null,
+	"IntTerceroResp09": null,
+	"IntTerceroGranC": null,
+	"IntTerceroAutoR": null,
+	"IntIva": null,
+	"IntRetIva": null,
+	"BolRetFuente": null,
+	"BolRetCree": null,
+	"IntRetIvaSubTotal": null,
+	"IntRetIca": null,
+	"IntRestaRetFte": null,
+	"IntRestaRetIva": null,
+	"IntRestaRetIca": null,
+	"IntPersonaReg": null,
+}];
+
+
+
+app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvTransacciones, SrvRegimenTrib) {
 
 	$("#summary_transaccion").dxValidationSummary({ validationGroup: GrupoValidarTransaccionGestion });
 
@@ -506,6 +538,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'TipoDocElectronico',
+		Titulo: 'Tipo Documento Electrónico',
 		urlapi: '/api/DatosFijos/ConsultarTipoDocumentoElectronico/',
 		ValidarVacio: true,
 		Index: opcion_permiso + 1006,
@@ -1068,6 +1101,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 		//Deshabilitamos el control de cogido
 
+
+		CargarGridImpuestos(data.TblRetRegimen);
+
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
 			$('input[name="controlTxtTransaccion_Descripcion"]').focus();
@@ -1075,6 +1111,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	}
 
 	limpiarTransaccion = function () {
+
+		CargarGridImpuestos("");
+
 		$("#TxtTransaccion_Codigo").dxTextBox({ disabled: false, value: "" });
 		$("#TxtTransaccion_Descripcion").dxTextBox({ value: "" });
 
@@ -1206,6 +1245,578 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 		}, function (response) {
 			//$('#txtIntIdTransaccion').focus();
+		});
+
+	}
+
+	function CargarGridImpuestos(data) {
+
+		if (data == undefined || data == "") {
+			transaccion_impuestos = impuestos_en_blanco;
+		} else {
+			transaccion_impuestos = data;
+		}
+
+		AlmacenImpuestos = new DevExpress.data.ArrayStore({
+			key: "IntTransaccion",
+			data: transaccion_impuestos
+		});
+
+		var consecutivo_impuestos = 0;
+		$("#gridTransaccionesImpuestos").dxDataGrid({
+			dataSource: {
+				store: AlmacenImpuestos,
+				reshapeOnPush: true
+			},
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			scrolling: {
+				mode: "virtual"
+			},
+			onFocusedCellChanging: function (e) {
+				var registro_anterior = e.prevRowIndex + 1;
+				var registro_actual = e.newRowIndex + 1;
+				if (registro_anterior != registro_actual) {
+					if (registro_anterior > 0) {
+
+						try {
+							var datos = $("#txtImpuesto_Item_Boton_" + registro_anterior);
+							if (datos[0].accessKey == "si") {
+								console.log("onFocusedCellChanging en si.");
+							}
+						} catch (e) {
+						}
+					}
+				}
+			},
+			onContentReady: function (e) {
+				$("input[type=text]").focus(function () {
+					this.select();
+				});
+				//Texto seleccionado al tener Foco
+				$("input[type=number]").focus(function () {
+					this.select();
+				});
+				$('#gridTransaccionesImpuestos tr td').keydown(function (data) {
+					if (data.keyCode == 13 || data.keyCode == 113) {
+						var dato = data.target;
+						var control = dato.querySelector('.dx-texteditor-input');
+						if (control != null) {
+							setTimeout(function () {
+								$('#' + control.id).focus();
+							}, 100);
+						} else {
+							control = dato.querySelector('input');
+							if (control != null) {
+								setTimeout(function () {
+									$("input[name=" + control.name + "]").parent().focus()
+								}, 100);
+							}
+						}
+					}
+				});
+			},
+			allowColumnResizing: true,
+			columns: [
+			//Botón Eliminar
+			{
+				caption: "",
+				width: "3%",
+				cellTemplate: function (container, options) {
+					$("<div>")
+					.append(
+							$('<a style="display: inline-block; visibility:visibility; margin-top:10px;" title="Eliminar Producto" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
+								onClick: function () {
+
+									var r = confirm("¿Desea eliminar el Item?");
+									if (r == true) {
+										/*SrvDocumentos.EliminarDetalle(options.data.IdSeguridad).then(function (data) {
+											AlmacenDocumentos.push([{
+												type: "remove",
+												key: options.data.IdSeguridad
+											}]);
+											LlenarEncabezado_Documento(data);
+											$("#gridTransaccionesImpuestos").dxDataGrid("instance").refresh();
+											DevExpress.ui.notify("Item eliminado con exito", 'success', 3000);
+										});*/
+									}
+								}
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					)
+						.append($(""))
+						.appendTo(container);
+				}
+			},
+			{
+				caption: "Regimen",
+				dataField: "IntTerceroReg",
+				width: "24%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Impuestos_Indice++;
+
+					SrvRegimenTrib.Obtener().then(function (data) {
+						$('<div id="txtDocumento_Impuestos_regimen_' + consecutivo_impuestos + '"></div>').dxSelectBox({
+							dataSource: data,
+							value: (options.data.IntTerceroReg != null) ? data[SeleccionarItem(data, options.data.IntTerceroReg)].Codigo : "",
+							name: "txtDocumento_Impuestos_regimen_cursor_" + consecutivo_impuestos,
+							displayExpr: "Descripcion",
+							valueExpr: "Codigo",
+							inputAttr: {
+								accessKey: "txtDocumento_Impuestos_regimen_" + consecutivo_impuestos,
+								id: "txtDocumento_Impuestos_regimen_" + consecutivo_impuestos,
+							},
+							tabIndex: Impuestos_Indice,
+							onValueChanged: function (data) {
+								//Validar código
+							},
+							onContentReady: function (data) {
+								var indice = options.row.rowIndex + 1;
+								setTimeout(function () {
+									$("input[name='txtDocumento_Impuestos_regimen_" + indice + "']").parent().keydown(function () {
+										setTimeout(function () { $("#txtDocumento_Impuestos_regimen_cursor_" + indice).focus() }, 200);
+									});
+								}, 1000);
+							}
+						}).appendTo(container);
+					});
+				}
+			},
+			{
+				caption: "Resp07",
+				dataField: "IntTerceroResp07",
+				width: "6%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Impuestos_Indice++;
+
+					$('<div id="txtDocumento_Impuestos_Resp07_' + consecutivo_impuestos + '"></div>').dxCheckBox({
+						value: options.data.IntTerceroResp07,
+						name: "txtDocumento_Impuestos_Resp07_cursor_" + consecutivo_impuestos,
+						inputAttr: {
+							accessKey: "txtDocumento_Impuestos_Resp07_" + consecutivo_impuestos,
+							id: "txtDocumento_Impuestos_Resp07_" + consecutivo_impuestos,
+						},
+						tabIndex: Impuestos_Indice,
+						onValueChanged: function (data) {
+							//Validar código
+						},
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtDocumento_Impuestos_Resp07_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Impuestos_Resp07_cursor_" + indice).focus() }, 200);
+								});
+							}, 1000);
+						}
+					}).appendTo(container);
+				}
+			},
+			{
+				caption: "Resp09",
+				dataField: "IntTerceroResp09",
+				width: "6%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Impuestos_Indice++;
+
+					$('<div id="txtDocumento_Impuestos_Resp09_' + consecutivo_impuestos + '"></div>').dxCheckBox({
+						value: options.data.IntTerceroResp09,
+						name: "txtDocumento_Impuestos_Resp09_cursor_" + consecutivo_impuestos,
+						inputAttr: {
+							accessKey: "txtDocumento_Impuestos_Resp09_" + consecutivo_impuestos,
+							id: "txtDocumento_Impuestos_Resp09_" + consecutivo_impuestos,
+						},
+						tabIndex: Impuestos_Indice,
+						onValueChanged: function (data) {
+							//Validar código
+						},
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtDocumento_Impuestos_Resp09_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Impuestos_Resp09_cursor_" + indice).focus() }, 200);
+								});
+							}, 1000);
+						}
+					}).appendTo(container);
+				}
+			},
+			{
+				caption: "GC",
+				dataField: "IntTerceroGranC",
+				width: "6%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Impuestos_Indice++;
+
+					$('<div id="txtDocumento_Impuestos_TerceroGranC_' + consecutivo_impuestos + '"></div>').dxCheckBox({
+						value: options.data.IntTerceroGranC,
+						name: "txtDocumento_Impuestos_TerceroGranC_cursor_" + consecutivo_impuestos,
+						inputAttr: {
+							accessKey: "txtDocumento_Impuestos_TerceroGranC_" + consecutivo_impuestos,
+							id: "txtDocumento_Impuestos_TerceroGranC_" + consecutivo_impuestos,
+						},
+						tabIndex: Impuestos_Indice,
+						onValueChanged: function (data) {
+							//Validar código
+						},
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtDocumento_Impuestos_TerceroGranC_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Impuestos_TerceroGranC_cursor_" + indice).focus() }, 200);
+								});
+							}, 1000);
+						}
+					}).appendTo(container);
+				}
+			},
+			{
+				caption: "AR",
+				dataField: "IntTerceroAutoR",
+				width: "6%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Impuestos_Indice++;
+
+					$('<div id="txtDocumento_Impuestos_TerceroAutoR_' + consecutivo_impuestos + '"></div>').dxCheckBox({
+						value: options.data.IntTerceroAutoR,
+						name: "txtDocumento_Impuestos_TerceroAutoR_cursor_" + consecutivo_impuestos,
+						inputAttr: {
+							accessKey: "txtDocumento_Impuestos_TerceroAutoR_" + consecutivo_impuestos,
+							id: "txtDocumento_Impuestos_TerceroAutoR_" + consecutivo_impuestos,
+						},
+						tabIndex: Impuestos_Indice,
+						onValueChanged: function (data) {
+							//Validar código
+						},
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtDocumento_Impuestos_TerceroAutoR_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Impuestos_TerceroAutoR_cursor_" + indice).focus() }, 200);
+								});
+							}, 1000);
+						}
+					}).appendTo(container);
+				}
+			},
+			{
+				caption: "IVA",
+				dataField: "IntIva",
+				width: "6%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Impuestos_Indice++;
+
+					$('<div id="txtDocumento_Impuestos_Iva_' + consecutivo_impuestos + '"></div>').dxCheckBox({
+						value: options.data.IntIva,
+						name: "txtDocumento_Impuestos_Iva_cursor_" + consecutivo_impuestos,
+						inputAttr: {
+							accessKey: "txtDocumento_Impuestos_Iva_" + consecutivo_impuestos,
+							id: "txtDocumento_Impuestos_Iva_" + consecutivo_impuestos,
+						},
+						tabIndex: Impuestos_Indice,
+						onValueChanged: function (data) {
+							//Validar código
+						},
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtDocumento_Impuestos_Iva_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Impuestos_Iva_cursor_" + indice).focus() }, 200);
+								});
+							}, 1000);
+						}
+					}).appendTo(container);
+				}
+			},
+			{
+				caption: "Ret Iva",
+				dataField: "IntRetIva",
+				width: "6%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Impuestos_Indice++;
+					$('<div id="txtDocumento_Impuestos_RetIva_' + consecutivo_impuestos + '"></div>').dxNumberBox({
+						value: options.data.IntRetIva,
+						format: "#0,##%",
+						name: "txtDocumento_Impuestos_RetIva_cursor_" + consecutivo_impuestos,
+						inputAttr: {
+							accessKey: "txtDocumento_Impuestos_RetIva_" + consecutivo_impuestos,
+							id: "txtDocumento_Impuestos_RetIva_" + consecutivo_impuestos,
+						},
+						tabIndex: Impuestos_Indice,
+						onValueChanged: function (data) {
+							//Validar código
+						},
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtDocumento_Impuestos_RetIva_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Impuestos_RetIva_cursor_" + indice).focus() }, 200);
+								});
+							}, 1000);
+						}
+					}).appendTo(container);
+				}
+			},
+			{
+				caption: "Ret Fte",
+				dataField: "BolRetFuente",
+				width: "6%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Impuestos_Indice++;
+
+					$('<div id="txtDocumento_Impuestos_RetFuente_' + consecutivo_impuestos + '"></div>').dxCheckBox({
+						value: options.data.BolRetFuente,
+						name: "txtDocumento_Impuestos_RetFuente_cursor_" + consecutivo_impuestos,
+						inputAttr: {
+							accessKey: "txtDocumento_Impuestos_RetFuente_" + consecutivo_impuestos,
+							id: "txtDocumento_Impuestos_RetFuente_" + consecutivo_impuestos,
+						},
+						tabIndex: Impuestos_Indice,
+						onValueChanged: function (data) {
+							//Validar código
+						},
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtDocumento_Impuestos_RetFuente_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Impuestos_RetFuente_cursor_" + indice).focus() }, 200);
+								});
+							}, 1000);
+						}
+					}).appendTo(container);
+				}
+			},
+			{
+				caption: "Ret Ica",
+				dataField: "IntRetIca",
+				width: "6%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Impuestos_Indice++;
+
+					$('<div id="txtDocumento_Impuestos_RetIca_' + consecutivo_impuestos + '"></div>').dxCheckBox({
+						value: options.data.IntRetIca,
+						name: "txtDocumento_Impuestos_RetIca_cursor_" + consecutivo_impuestos,
+						inputAttr: {
+							accessKey: "txtDocumento_Impuestos_RetIca_" + consecutivo_impuestos,
+							id: "txtDocumento_Impuestos_RetIca_" + consecutivo_impuestos,
+						},
+						tabIndex: Impuestos_Indice,
+						onValueChanged: function (data) {
+							//Validar código
+						},
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtDocumento_Impuestos_RetIca_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Impuestos_RetIca_cursor_" + indice).focus() }, 200);
+								});
+							}, 1000);
+						}
+					}).appendTo(container);
+				}
+			},
+			{
+				caption: "R IVA S",
+				dataField: "IntRetIvaSubTotal",
+				width: "6%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Impuestos_Indice++;
+					$('<div id="txtDocumento_Impuestos_RetIvaSubTotal_' + consecutivo_impuestos + '"></div>').dxNumberBox({
+						value: options.data.IntRetIvaSubTotal,
+						format: "#0,##%",
+						name: "txtDocumento_Impuestos_RetIvaSubTotal_cursor_" + consecutivo_impuestos,
+						inputAttr: {
+							accessKey: "txtDocumento_Impuestos_RetIvaSubTotal_" + consecutivo_impuestos,
+							id: "txtDocumento_Impuestos_RetIvaSubTotal_" + consecutivo_impuestos,
+						},
+						tabIndex: Impuestos_Indice,
+						onValueChanged: function (data) {
+							//Validar código
+						},
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtDocumento_Impuestos_RetIvaSubTotal_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Impuestos_RetIvaSubTotal_cursor_" + indice).focus() }, 200);
+								});
+							}, 1000);
+						}
+					}).appendTo(container);
+				}
+			},
+			{
+				caption: "RR Fte",
+				dataField: "IntRestaRetFte",
+				width: "6%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Impuestos_Indice++;
+
+					$('<div id="txtDocumento_Impuestos_RestaRetFte_' + consecutivo_impuestos + '"></div>').dxCheckBox({
+						value: options.data.IntRestaRetFte,
+						name: "txtDocumento_Impuestos_RestaRetFte_cursor_" + consecutivo_impuestos,
+						inputAttr: {
+							accessKey: "txtDocumento_Impuestos_RestaRetFte_" + consecutivo_impuestos,
+							id: "txtDocumento_Impuestos_RestaRetFte_" + consecutivo_impuestos,
+						},
+						tabIndex: Impuestos_Indice,
+						onValueChanged: function (data) {
+							//Validar código
+						},
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtDocumento_Impuestos_RestaRetFte_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Impuestos_RestaRetFte_cursor_" + indice).focus() }, 200);
+								});
+							}, 1000);
+						}
+					}).appendTo(container);
+				}
+			},
+			{
+				caption: "RR IVA",
+				dataField: "IntRestaRetIva",
+				width: "6%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Impuestos_Indice++;
+
+					$('<div id="txtDocumento_Impuestos_IntRestaRetIva_' + consecutivo_impuestos + '"></div>').dxCheckBox({
+						value: options.data.IntRestaRetIva,
+						name: "txtDocumento_Impuestos_IntRestaRetIva_cursor_" + consecutivo_impuestos,
+						inputAttr: {
+							accessKey: "txtDocumento_Impuestos_IntRestaRetIva_" + consecutivo_impuestos,
+							id: "txtDocumento_Impuestos_IntRestaRetIva_" + consecutivo_impuestos,
+						},
+						tabIndex: Impuestos_Indice,
+						onValueChanged: function (data) {
+							//Validar código
+						},
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtDocumento_Impuestos_IntRestaRetIva_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Impuestos_IntRestaRetIva_cursor_" + indice).focus() }, 200);
+								});
+							}, 1000);
+						}
+					}).appendTo(container);
+				}
+			},
+			{
+				caption: "RR Ica",
+				dataField: "IntRestaRetIca",
+				width: "6%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Impuestos_Indice++;
+
+					$('<div id="txtDocumento_Impuestos_IntRestaRetIca_' + consecutivo_impuestos + '"></div>').dxCheckBox({
+						value: options.data.IntRestaRetIca,
+						name: "txtDocumento_Impuestos_IntRestaRetIca_cursor_" + consecutivo_impuestos,
+						inputAttr: {
+							accessKey: "txtDocumento_Impuestos_IntRestaRetIca_" + consecutivo_impuestos,
+							id: "txtDocumento_Impuestos_IntRestaRetIca_" + consecutivo_impuestos,
+						},
+						tabIndex: Impuestos_Indice,
+						onValueChanged: function (data) {
+							//Validar código
+						},
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtDocumento_Impuestos_IntRestaRetIca_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Impuestos_IntRestaRetIca_cursor_" + indice).focus() }, 200);
+								});
+							}, 1000);
+						},
+						onKeyDown: function (data) {
+							if (data.event.key == "Enter") {
+								//% descuento
+								if (!configuracion_transaccion_documento.det_capturar_valordesc) {
+									if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+										detalle = options.data;
+										detalle.IntPorDescuento = data.component._parsedValue;
+
+										$("#txtImpuesto_Item_Boton_" + (options.row.rowIndex + 1)).hide();
+									} else {
+										var datos = $("#txtImpuesto_Item_Boton_" + (options.row.rowIndex + 1));
+										if (datos[0].accessKey == "si") {
+											detalle = options.data;
+											detalle.IntPorDescuento = data.component._parsedValue;
+											ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+										}
+									}
+								}
+							}
+						}
+					}).appendTo(container);
+				}
+			},
+			{
+				width: "4%",
+				cellTemplate: function (container, options) {
+					//Documento_Indice++;
+					$("<div id='txtImpuesto_Item_Boton_" + consecutivo_impuestos + "' style='display:none;'></div>").dxButton({
+						icon: "check",
+						type: "success",
+						name: "txtImpuesto_Item_Boton" + consecutivo_impuestos,
+						id: "txtImpuesto_Item_Boton" + consecutivo_impuestos,
+						inputAttr: {
+							id: "txtImpuesto_Item_Boton" + consecutivo_impuestos,
+							style: "width: 100%; text-align:center;",
+						},
+						accessKey: "No",
+						onClick: function (e) {
+							var result = e.validationGroup.validate();
+							if (result.isValid) {
+								if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+									//Añadir item a array de impuestos.
+									$("#txtImpuesto_Item_Boton_" + (options.row.rowIndex + 1)).hide();
+								} else {
+									//Actualizar item en array de impuestos.
+								}
+							}
+						},
+						onContentReady: function (e) {
+
+							setTimeout(function () {
+								$("#txtImpuesto_Item_Boton_" + (options.row.rowIndex + 1)).hide();
+							}
+							, 200);
+
+						}
+					}).appendTo(container);
+				},
+			}
+
+
+
+			]
 		});
 
 	}

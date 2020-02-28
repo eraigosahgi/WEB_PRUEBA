@@ -494,6 +494,7 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntImprimeCant0,
 						fecha_inicial_periodo = calendario.DatFechaInicial,
 						fecha_final_periodo = calendario.DatFechaFinal,
+
 						//DOCUMENTOS
 						transaccion.IntDctoRef,
 						transaccion.IntIva,
@@ -592,6 +593,29 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntTipoReciboAux,
 
 						//IMPUESTOS
+
+						TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
+						{
+							regimen.IntEmpresa,
+							regimen.IntTransaccion,
+							regimen.IntTerceroReg,
+							regimen.IntTerceroResp05,
+							regimen.IntTerceroResp07,
+							regimen.IntTerceroResp09,
+							regimen.IntTerceroGranC,
+							regimen.IntTerceroAutoR,
+							regimen.IntIva,
+							IntRetIva = (regimen.IntRetIva * 100),
+							regimen.BolRetFuente,
+							regimen.BolRetCree,
+							IntRetIvaSubTotal = (regimen.IntRetIvaSubTotal * 100),
+							regimen.IntRetIca,
+							regimen.IntRestaRetFte,
+							regimen.IntRestaRetIva,
+							regimen.IntRestaRetIca,
+							regimen.IntPersonaReg,
+						}),
+
 						transaccion.IntBaseReteFteXTercero,
 						transaccion.IntBaseReteIvaXTercero,
 						transaccion.IntBaseReteCreeAIU,

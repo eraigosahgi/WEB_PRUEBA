@@ -188,6 +188,7 @@
     <Content Include="AppScripts\Services\General\SrvComboTabla.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTerceros.js" />
+    <Content Include="AppScripts\Services\General\Transacciones\SrvRegimenTrib.js" />
     <Content Include="AppScripts\Services\General\Transacciones\SrvTransacciones.js" />
     <Content Include="AppScripts\Services\General\Usuarios\SrvOpcionesPorUsuario.js" />
     <Content Include="AppScripts\Services\General\Usuarios\SrvUsuarios.js" />
@@ -3191,7 +3192,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52699/</IISUrl>
+          <IISUrl>http://localhost:52623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -72,7 +72,7 @@ namespace HGICtrlGeneral.Configuracion
 				objeto_retorno.IntIdTransaccion = objeto.IntIdTransaccion;
 				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
 				objeto_retorno.IntPuntoVenta = objeto.IntPuntoVenta;
-				objeto_retorno.IntCausacion = objeto.IntCausacion;
+				objeto_retorno.IntCausacion = objeto_retorno.IntCausacion;
 				objeto_retorno.IntCuadre = objeto.IntCuadre;
 				objeto_retorno.IntOperacionDoc = objeto.IntOperacionDoc;
 				objeto_retorno.IntTipoDocumentoElectronico = objeto.IntTipoDocumentoElectronico;
@@ -94,7 +94,6 @@ namespace HGICtrlGeneral.Configuracion
 
 				//Inventarios
 				objeto_retorno.StrFactorTexto = (!string.IsNullOrWhiteSpace(objeto.StrFactorTexto)) ? objeto.StrFactorTexto : "Factor";
-
 
 				//Dian
 				objeto_retorno.StrNumResolucion = objeto.StrNumResolucion;
