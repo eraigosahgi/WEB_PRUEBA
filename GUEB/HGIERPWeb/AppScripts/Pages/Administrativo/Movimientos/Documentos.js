@@ -295,9 +295,9 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					cellTemplate: function (container, options) {
 
 						
-						var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="dx-link icon-file-pdf" title="ver PDF"></a>' : ""
+						var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
 
-						var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaXML + '" target="_blank"; class="dx-link icon-file-xml" title="ver XML"></a>' : ""
+						var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
 
 						try {
 							Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
