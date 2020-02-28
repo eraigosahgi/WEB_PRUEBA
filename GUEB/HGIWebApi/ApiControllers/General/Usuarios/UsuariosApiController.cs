@@ -247,21 +247,21 @@ namespace HGIWebApi.ApiControllers
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
-					resultado = Usuarios.Select(Usuario => new
+					resultado = new
 					{
-						Usuario.IdSeguridad,
-						Usuario.StrIdUsuario,
-						Usuario.StrNombre,
-						Usuario.StrClave,
-						Usuario.StrMail,
-						Usuario.IntEstadoUsuario,
-						Permiso = new
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = Usuarios.Select(Usuario => new
 						{
-							auth.App_Opcion_Usuario.Ingresar,
-							auth.App_Opcion_Usuario.Editar,
-							auth.App_Opcion_Usuario.Eliminar,
-						}
-					});
+							Usuario.IdSeguridad,
+							Usuario.StrIdUsuario,
+							Usuario.StrNombre,
+							Usuario.StrClave,
+							Usuario.StrMail,
+							Usuario.IntEstadoUsuario,
+						})
+					};
 				}
 				else
 				{
@@ -309,16 +309,17 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = (new
 				{
-					Usuario.StrIdUsuario,
-					Usuario.StrNombre,
-					Usuario.StrClave,
-					Usuario.StrMail,
-					Usuario.IntEstadoUsuario,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos =  new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						Usuario.IdSeguridad,
+						Usuario.StrIdUsuario,
+						Usuario.StrNombre,
+						Usuario.StrClave,
+						Usuario.StrMail,
+						Usuario.IntEstadoUsuario,
 					}
 				});
 
@@ -360,17 +361,17 @@ namespace HGIWebApi.ApiControllers
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
-					Usuario.IdSeguridad,
-					Usuario.StrIdUsuario,
-					Usuario.StrNombre,
-					Usuario.StrClave,
-					Usuario.StrMail,
-					Usuario.IntEstadoUsuario,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						Usuario.IdSeguridad,
+						Usuario.StrIdUsuario,
+						Usuario.StrNombre,
+						Usuario.StrClave,
+						Usuario.StrMail,
+						Usuario.IntEstadoUsuario,
 					}
 				};
 				//Respuesta correcta
@@ -405,17 +406,17 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = new
 				{
-					Usuario.IdSeguridad,
-					Usuario.StrIdUsuario,
-					Usuario.StrNombre,
-					Usuario.StrClave,
-					Usuario.StrMail,
-					Usuario.IntEstadoUsuario,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos =  new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						Usuario.IdSeguridad,
+						Usuario.StrIdUsuario,
+						Usuario.StrNombre,
+						Usuario.StrClave,
+						Usuario.StrMail,
+						Usuario.IntEstadoUsuario,
 					}
 				};
 
@@ -456,17 +457,17 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = new
 				{
-					Usuario.IdSeguridad,
-					Usuario.StrIdUsuario,
-					Usuario.StrNombre,
-					Usuario.StrClave,
-					Usuario.StrMail,
-					Usuario.IntEstadoUsuario,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos =  new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						Usuario.IdSeguridad,
+						Usuario.StrIdUsuario,
+						Usuario.StrNombre,
+						Usuario.StrClave,
+						Usuario.StrMail,
+						Usuario.IntEstadoUsuario,
 					}
 				};
 

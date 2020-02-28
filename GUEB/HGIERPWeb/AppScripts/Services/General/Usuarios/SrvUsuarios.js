@@ -23,8 +23,7 @@
 	}
 	
 	this.Guardar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Insertar/', data: datos, method: 'Post' }).then(function (response) {
-			DevExpress.ui.notify("Usuario Creado con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Insertar/', data: datos, method: 'Post' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -33,8 +32,7 @@
 	}
 
 	this.Editar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + "/api/Usuarios/ActualizarGeneral", data: datos, method: 'Put' }).then(function (response) {
-			DevExpress.ui.notify("Usuario Actualizado con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + "/api/Usuarios/ActualizarGeneral", data: datos, method: 'Put' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -43,8 +41,7 @@
 	}
 
 	this.Eliminar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Eliminar?IdSeguridad=' + datos, method: 'DELETE' }).then(function (response) {
-			DevExpress.ui.notify("Usuarios Eliminado con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Eliminar?IdSeguridad=' + datos, method: 'DELETE' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);

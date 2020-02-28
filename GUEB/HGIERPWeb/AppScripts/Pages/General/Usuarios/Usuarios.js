@@ -43,7 +43,13 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
 	$scope.CodigoUsuario;
 	//Consultar Usuarios
 	$rootScope.consultarUsuarios = function (data) {
-		Usuarios = data;		
+
+		Agregar = data.Ingresar;
+		Editar = data.Editar;
+		Eliminar = data.Eliminar;
+
+		data = data.Datos;
+		Usuarios = data;
 		$rootScope.cargarUsuarios(Usuarios);
 		$("#gridUsuarios").dxDataGrid({
 			dataSource: {
@@ -82,17 +88,34 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
 				mode: "select",
 				title: "Selector de Columnas"
 			},
-			onContentReady: function (e) {
-				if (Agregar) {
-					$("#BtnAgregarUsuario").dxButton({
-						icon: "plus",
-						onClick: function (e) {
+			onToolbarPreparing: function (e) {
+				var dataGrid = e.component;
+
+				e.toolbarOptions.items.unshift({
+
+					location: "after",
+					widget: "dxButton",
+					options: {
+						icon: "refresh",
+						onClick: function () {
+							obtener();
+						}
+					}
+				},
+				{
+					location: "after",
+					widget: "dxButton",
+					visible: Agregar,
+					options: {
+						icon: "add",
+						onClick: function () {
 							abrirModal('modal_Usuarios');
 							$rootScope.nuevaUsuario();
 						}
-					});
-				}
+					}
+				})
 			},
+
 			onFocusedRowChanged: function (e) {
 				try {
 					CodigoUsuarioGlobal = e.row.key;
@@ -106,10 +129,8 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					Agregar = options.data.Permiso.Ingresar;
-
-					Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
+					Editar = (Editar || Editar == "visibility") ? "visibility" : "hidden";
+					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
@@ -123,11 +144,7 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
 					.append(
 							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
-
-									var r = confirm("Desea eliminar la Usuario '" + options.data.StrIdUsuario + "' ?");
-									if (r == true) {
-										$rootScope.EliminarUsuario(options.data.IdSeguridad);
-									}
+									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el usuario ' + options.data.StrIdUsuario + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarUsuario, options.data.IdSeguridad);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -184,13 +201,7 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
 			$("#gridUsuarios").dxDataGrid("instance").refresh();
 		});
 	}
-	//Boton actualizar
-	$("#BtnActualizarUsuario").dxButton({
-		icon: "refresh",
-		onClick: function (e) {
-			obtener();
-		}
-	});
+
 	//Carga los Datos al array
 	$rootScope.cargarUsuarios = function (data) {
 		if (data != "") {
@@ -217,6 +228,9 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 	$("#txtUsuario_Id").dxTextBox({
 		tabIndex: 10511000,
 		accesskey: "IdSeguridad",
+		inputAttr: {
+			id: "Usuario_Id",
+		},
 		onValueChanged: function (data) {
 			txt_hgi_usuario_id = data.value;
 		}
@@ -236,6 +250,9 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 	$("#txtGestion_Usuario_Nombre").dxTextBox({
 		tabIndex: 10511001,
 		accessKey: "StrNombre",
+		inputAttr: {
+			id: "Gestion_Usuario_Nombre",
+		},
 		onValueChanged: function (data) {
 			txt_hgi_usuario_nombre = data.value;
 		}
@@ -335,6 +352,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 			});
 
 			SrvUsuarios.Guardar(ObjUsuarios).then(function (data) {
+				data = data.Datos;
 				var NuevaUsuario = [{
 					IdSeguridad: data.IdSeguridad,
 					StrIdUsuario: data.StrIdUsuario,
@@ -352,7 +370,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 				FocoRegistro(data.IdSeguridad);
 				$("#gridUsuarios").dxDataGrid("instance").refresh();
 				$("#gridUsuarios").dxDataGrid("instance").focus();
-
+				LoadSwalBasic('success', 'Notificación', 'Registro Guardado con éxito', 'btn btn-success', 'Aceptar');
 				//Cierro la vista modal
 				cerrarModal('modal_Usuarios');
 			}, function (response) {
@@ -372,7 +390,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 			});
 
 			SrvUsuarios.Editar(ObjUsuarios, CodigoUsuarioGlobal).then(function (data) {
-
+				data = data.Datos;
 				var UsuarioActualizada = {
 					IdSeguridad: data.IdSeguridad,
 					StrIdUsuario: data.StrIdUsuario,
@@ -410,7 +428,8 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 				FocoRegistro(data.StrIdUsuario);
 				$("#gridUsuarios").dxDataGrid("instance").refresh();
 				$("#gridUsuarios").dxDataGrid("instance").focus();
-				//Cierro la vista modal				
+				//Cierro la vista modal	
+				LoadSwalBasic('success', 'Notificación', 'Registro Guardado con éxito', 'btn btn-success', 'Aceptar');
 				cerrarModal('modal_Usuarios');
 			}, function (response) {
 				$('#txtStrIdUsuario').focus();
@@ -438,7 +457,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 		txt_hgi_usuario_Proceso = "Nuevo";
 		$('input[accesskey="StrIdUsuario"]').attr('id', 'txtStrIdUsuario');
 		setTimeout(function () {
-			$('#txtStrIdUsuario').focus();
+			$('#Usuario_Id').focus();
 		}, 500);
 	}
 
@@ -453,7 +472,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 		txt_hgi_usuario_Proceso = "Editar";
 		$('input[accesskey="StrIdUsuario"]').attr('id', 'txtStrIdUsuario');
 		setTimeout(function () {
-			$("#txtGestion_Usuario_Nombre").focus();			
+			$("#Gestion_Usuario_Nombre").focus();
 		}, 500);
 	}
 
@@ -488,7 +507,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 						console.log(error);
 					});
 			}
-		}		
+		}
 	});
 
 
