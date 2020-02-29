@@ -36,22 +36,23 @@ namespace HGIWebApi.ApiControllers
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
-					resultado = datos.Select(d => new
+					resultado = new
 					{
-						d.IntIdRetencion,
-						d.StrDescripcion,
-						d.IntBase,
-						d.IntPorcentaje,
-						d.IntPorcentajePn,
-						d.IntBaseIca,
-						d.IntPorcentajeIca,
-						Permiso = new
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(d => new
 						{
-							auth.App_Opcion_Usuario.Ingresar,
-							auth.App_Opcion_Usuario.Editar,
-							auth.App_Opcion_Usuario.Eliminar,
-						}
-					});
+							d.IntIdRetencion,
+							d.StrDescripcion,
+							d.IntBase,
+							d.IntPorcentaje,
+							d.IntPorcentajePn,
+							d.IntBaseIca,
+							d.IntPorcentajeIca,
+
+						})
+					};
 				}
 				else
 				{
@@ -97,21 +98,20 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = new
 				{
-					datos.IntIdRetencion,
-					datos.StrDescripcion,
-					datos.IntBase,
-					datos.IntPorcentaje,
-					datos.IntPorcentajePn,
-					datos.IntBaseIca,
-					datos.IntPorcentajeIca,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						datos.IntBase,
+						datos.IntBaseIca,
+						datos.IntIdRetencion,
+						datos.IntPorcentaje,
+						datos.IntPorcentajeIca,
+						datos.IntPorcentajePn,
+						datos.StrDescripcion,
 					}
 				};
-
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -133,7 +133,7 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/TarifasRetencion/Insertar")]
-		public HttpResponseMessage Insertar(TblRetencionFte TblUnidad)
+		public HttpResponseMessage Insertar(TblRetencionFte TblRetencionFte)
 		{
 
 			try
@@ -143,25 +143,26 @@ namespace HGIWebApi.ApiControllers
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
 
 				//Guardamos registro
-				TblRetencionFte datos = _objeto.Insertar(TblUnidad);
+				TblRetencionFte datos = _objeto.Insertar(TblRetencionFte);
 
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
-					datos.IntIdRetencion,
-					datos.StrDescripcion,
-					datos.IntBase,
-					datos.IntPorcentaje,
-					datos.IntPorcentajePn,
-					datos.IntBaseIca,
-					datos.IntPorcentajeIca,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						datos.IntIdRetencion,
+						datos.StrDescripcion,
+						datos.IntBase,
+						datos.IntPorcentaje,
+						datos.IntPorcentajePn,
+						datos.IntBaseIca,
+						datos.IntPorcentajeIca,
 					}
 				};
+
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -181,7 +182,7 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/TarifasRetencion/Actualizar")]
-		public HttpResponseMessage Actualizar(TblRetencionFte TblUnidad, string Unidad)
+		public HttpResponseMessage Actualizar(TblRetencionFte TblRetencionFte, string codigo)
 		{
 			try
 			{
@@ -190,22 +191,22 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
 
-				TblRetencionFte datos = _objeto.Actualizar(TblUnidad, Unidad);
+				TblRetencionFte datos = _objeto.Actualizar(TblRetencionFte, codigo);
 
 				var resultado = new
 				{
-					datos.IntIdRetencion,
-					datos.StrDescripcion,
-					datos.IntBase,
-					datos.IntPorcentaje,
-					datos.IntPorcentajePn,
-					datos.IntBaseIca,
-					datos.IntPorcentajeIca,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						datos.IntIdRetencion,
+						datos.StrDescripcion,
+						datos.IntBase,
+						datos.IntPorcentaje,
+						datos.IntPorcentajePn,
+						datos.IntBaseIca,
+						datos.IntPorcentajeIca,
 					}
 				};
 
@@ -243,18 +244,18 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = new
 				{
-					datos.IntIdRetencion,
-					datos.StrDescripcion,
-					datos.IntBase,
-					datos.IntPorcentaje,
-					datos.IntPorcentajePn,
-					datos.IntBaseIca,
-					datos.IntPorcentajeIca,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						datos.IntIdRetencion,
+						datos.StrDescripcion,
+						datos.IntBase,
+						datos.IntPorcentaje,
+						datos.IntPorcentajePn,
+						datos.IntBaseIca,
+						datos.IntPorcentajeIca,
 					}
 				};
 

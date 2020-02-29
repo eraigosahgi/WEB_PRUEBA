@@ -166,6 +166,7 @@
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Monedas.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\TarifasIva.js" />
+    <Content Include="AppScripts\Pages\General\ImpuestosUnidades\TarifasRetenciones.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Unidades.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Documentos.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Terceros.js" />
@@ -183,6 +184,7 @@
     <Content Include="AppScripts\Services\General\DatosFijos.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvMonedas.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvTarifasIva.js" />
+    <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvTarifasRetenciones.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvUnidades.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvCiudades.js" />
     <Content Include="AppScripts\Services\General\SrvComboTabla.js" />
@@ -3073,6 +3075,8 @@
     <Content Include="Views\Pages\General\ImpuestosUnidades\MonedasGestion.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\TarifasIvaConsulta.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\TarifasIvaGestion.html" />
+    <Content Include="Views\Pages\General\ImpuestosUnidades\TarifasRetencionesConsulta.html" />
+    <Content Include="Views\Pages\General\ImpuestosUnidades\TarifasRetencionesGestion.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\UnidadesConsulta.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\UnidadesGestion.html" />
     <Content Include="Views\Pages\General\Terceros\TercerosConsulta.html" />

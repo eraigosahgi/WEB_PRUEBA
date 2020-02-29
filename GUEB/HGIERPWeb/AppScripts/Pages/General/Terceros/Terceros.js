@@ -736,7 +736,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					IntTipoPersona: data.IntTipoPersona,
 					StrActividadEco: data.StrActividadEco,
 					StrCiudad: data.StrCiudad,
-					Nombre_ciudad : data.Nombre_ciudad,
+					Nombre_ciudad: data.Nombre_ciudad,
 					StrTipoId: data.StrTipoId,
 					StrWeb: data.StrWeb,
 					IntRegimen: data.IntRegimen,
@@ -764,7 +764,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 				$("#gridTerceros").dxDataGrid("instance").refresh();
 				$("#gridTerceros").dxDataGrid("instance").focus();
-
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
 
 				//Cierro la vista modal
 				cerrarModal('modal_Terceros');
@@ -856,6 +856,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				FocoRegistro(data.StrIdTercero);
 				$("#gridTerceros").dxDataGrid("instance").refresh();
 				$("#gridTerceros").dxDataGrid("instance").focus();
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+
 				//Cierro la vista modal				
 				cerrarModal('modal_Terceros');
 			}, function (response) {

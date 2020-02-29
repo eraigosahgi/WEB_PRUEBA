@@ -343,7 +343,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 				FocoRegistro(data.StrIdMoneda);
 				$("#gridMonedas").dxDataGrid("instance").refresh();
 				$("#gridMonedas").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
 				//Cierro la vista modal
 				cerrarModal('modal_Monedas');
 			}, function (response) {
@@ -390,7 +390,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 				FocoRegistro(data.StrIdMoneda);
 				$("#gridMonedas").dxDataGrid("instance").refresh();
 				$("#gridMonedas").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
 				//Cierro la vista modal				
 				cerrarModal('modal_Monedas');
 			}, function (response) {
@@ -745,7 +745,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 
 		SrvMonedas.EditarCambioMoneda(fecha, detalle).then(function (data) {
 			$rootScope.Maestro_Monedas_Obtener();
-			LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+			LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
 		}, function (response) {
 			//Si falla por alguna razón (Duplicado)			
 			$rootScope.Maestro_Monedas_Obtener();
@@ -769,7 +769,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 			CambioMonedas_NuevaMoneda.StrMoneda = data.Datos.StrMoneda;
 			AlmacenCambiosMoneda.push([{ type: "insert", data: CambioMonedas_NuevaMoneda }]);
 			$rootScope.Maestro_Monedas_Obtener();
-			LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
 		}, function (response) {
 			//Si falla por alguna razón (Duplicado)			
 			$rootScope.Maestro_Monedas_Obtener();

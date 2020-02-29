@@ -515,7 +515,7 @@ app.controller('GestionProductosController', function GestionProductosController
 				//cerrarModal('modal_Productos');
 				$("#PnlGridProducctos").show();
 				$("#PnlGestionProducctos").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro Guardado con éxito', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
 			}, function (response) {
 				$('#txtStrIdProducto').focus();
 			});
@@ -571,7 +571,7 @@ app.controller('GestionProductosController', function GestionProductosController
 				//cerrarModal('modal_Productos');
 				$("#PnlGridProducctos").show();
 				$("#PnlGestionProducctos").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro Actualizado con éxito', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
 			}, function (response) {
 				$('#txtStrIdProducto').focus();
 			});

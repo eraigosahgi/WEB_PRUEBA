@@ -293,8 +293,10 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 				CodigoTarifaIvaGlobal = data.IntIdIva;
 				$rootScope.cargarTarifasIva(NuevaTarifaIva);
 				FocoRegistro(data.IntIdIva);
+
 				$("#gridTarifasIva").dxDataGrid("instance").refresh();
 				$("#gridTarifasIva").dxDataGrid("instance").focus();
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
 
 				//Cierro la vista modal
 				cerrarModal('modal_TarifasIva');
@@ -347,8 +349,11 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 				CodigoTarifaIvaGlobal = data.IntIdIva;
 				limpiarTarifaIva();
 				FocoRegistro(data.IntIdIva);
+
 				$("#gridTarifasIva").dxDataGrid("instance").refresh();
 				$("#gridTarifasIva").dxDataGrid("instance").focus();
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+
 				//Cierro la vista modal				
 				cerrarModal('modal_TarifasIva');
 			}, function (response) {

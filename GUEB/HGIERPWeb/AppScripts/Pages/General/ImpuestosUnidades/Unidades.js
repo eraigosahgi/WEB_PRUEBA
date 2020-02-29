@@ -301,7 +301,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				FocoRegistro(data.StrIdUnidad);
 				$("#gridUnidades").dxDataGrid("instance").refresh();
 				$("#gridUnidades").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro Guardado con éxito', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
 				//Cierro la vista modal
 				cerrarModal('modal_Unidades');
 			}, function (response) {
@@ -348,7 +348,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				FocoRegistro(data.StrIdUnidad);
 				$("#gridUnidades").dxDataGrid("instance").refresh();
 				$("#gridUnidades").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro Guardado con éxito', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
 				//Cierro la vista modal				
 				cerrarModal('modal_Unidades');
 			}, function (response) {
