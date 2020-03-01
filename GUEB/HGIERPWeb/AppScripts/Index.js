@@ -1,16 +1,12 @@
 ﻿
 
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvCalendarioAdmin", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones"]);
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvCalendarioAdmin", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones"]);
 
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
 	$routeProvider
-	.when("/Unidades", {
-		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesConsulta.html"
-	})
-	.when("/TarifasIva", {
-		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasIvaConsulta.html"
-	})
+	
+	
 	.when("/Monedas", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/MonedasConsulta.html"
 	})
@@ -23,9 +19,7 @@ app.config(function ($routeProvider) {
 	.when("/CambioPeriodo", {
 		templateUrl: "/Views/Pages/Administracion/CambioPeriodo.html"
 	})
-	.when("/Unidades_Consulta.html", {
-		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesGestion.html"
-	})
+	
 	.when("/Demo", {
 		templateUrl: "/Views/Pages/Demo/Demo.html"
 	})
@@ -35,8 +29,20 @@ app.config(function ($routeProvider) {
 	})
 
 	/*IMPUESTOS Y UNIDADES*/
+	.when("/Unidades", {
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesConsulta.html"
+	})
+	.when("/Unidades_Consulta.html", {
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesGestion.html"
+	})
+	.when("/TarifasIva", {
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasIvaConsulta.html"
+	})
 	.when("/Tabla de Retención en la Fte", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasRetencionesConsulta.html"
+	})
+	.when("/TarifasImpuesto1", {
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasImpto1Consulta.html"
 	})
 
 	/*DOCUMENTOS*/

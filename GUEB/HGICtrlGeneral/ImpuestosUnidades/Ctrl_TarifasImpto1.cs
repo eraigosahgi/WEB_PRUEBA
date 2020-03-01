@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
+using System.Data.SqlClient;
 
 namespace HGICtrlGeneral.ImpuestosUnidades
 {
@@ -37,6 +38,54 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 				objeto.intValor = objeto.intValor / 100;
 
 				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdCodigo);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <param name="codigo">código actual</param>
+		/// <returns>objeto</returns>
+		public TblImpuesto1 Actualizar(TblImpuesto1 objeto, string codigo)
+		{
+			TblImpuesto1 objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				if (string.IsNullOrEmpty(codigo))
+					codigo = objeto.IntIdCodigo;
+
+				//Se crea lista de parametros	
+				List<SqlParameter> sql_parametros = new List<SqlParameter>()
+				{
+					new SqlParameter("@codigo", codigo),
+					new SqlParameter("@IntIdCodigo", objeto.IntIdCodigo),
+					new SqlParameter("@StrDescripcion", objeto.StrDescripcion),
+					new SqlParameter("@intValor", objeto.intValor / 100)
+				};
+
+				string cambio_codigo = (codigo != objeto.IntIdCodigo) ? "IntIdCodigo = @IntIdCodigo," : string.Empty;
+
+				string sql_script = string.Format("UPDATE TblImpuesto1 set {0} StrDescripcion = @StrDescripcion, intValor = @intValor WHERE IntIdCodigo = @codigo", cambio_codigo);
+
+				var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+
+				objeto_retorno = Consultar(objeto.IntIdCodigo);
 			}
 			catch (Exception e)
 			{

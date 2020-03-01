@@ -126,7 +126,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 		[JwtAuthentication]
 		[HttpPost]
-		[Route("api/TarifasIva/Insertar")]
+		[Route("api/TarifasImpto1/Insertar")]
 		public HttpResponseMessage Insertar(TblImpuesto1 objeto)
 		{
 
@@ -168,7 +168,90 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 		}
 
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/TarifasImpto1/Actualizar")]
+		public HttpResponseMessage Actualizar(TblImpuesto1 objeto, string codigo)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1 _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1(auth);
+
+				TblImpuesto1 datos = _objeto.Actualizar(objeto, codigo);
+
+				var resultado = new
+				{
+					datos.IntIdCodigo,
+					datos.StrDescripcion,
+					intValor = datos.intValor * 100,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/TarifasImpto1/Eliminar")]
+		public HttpResponseMessage Eliminar(string codigo)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1 _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1(auth);
+
+				TblImpuesto1 datos = _objeto.Consultar(codigo);
+
+				datos = _objeto.Eliminar(datos);
+
+				var resultado = new
+				{
+					datos.IntIdCodigo,
+					datos.StrDescripcion,
+					intValor = datos.intValor * 100,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
 
 
 

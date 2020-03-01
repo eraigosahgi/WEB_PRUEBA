@@ -110,7 +110,7 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
 
-									var r = confirm("Desea eliminar la tarifaIva '" + options.data.IntIdIva + "' ?");
+									var r = confirm("Desea eliminar el registro '" + options.data.IntIdIva + "' ?");
 									if (r == true) {
 										$rootScope.EliminarTarifaIva(options.data.IntIdIva);
 									}
