@@ -66,6 +66,7 @@
     <Compile Include="Movimientos\Ctrl_Documentos.cs" />
     <Compile Include="Movimientos\Ctrl_Documentos.Fe.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosDetalle.cs" />
+    <Compile Include="Movimientos\Ctrl_DocumentosElectronicos.cs" />
     <Compile Include="Productos\Ctrl_Productos.cs" />
     <Compile Include="Productos\Ctrl_ProductosCategoria.cs" />
     <Compile Include="Productos\Ctrl_ProductosLote.cs" />
