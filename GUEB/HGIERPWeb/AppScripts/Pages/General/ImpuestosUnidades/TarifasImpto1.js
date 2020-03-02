@@ -276,7 +276,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 
 				$("#gridTarifasImpto1").dxDataGrid("instance").refresh();
 				$("#gridTarifasImpto1").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
 				//Cierro la vista modal
 				cerrarModal('modal_TarifasImpto1');
@@ -330,7 +330,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 
 				$("#gridTarifasImpto1").dxDataGrid("instance").refresh();
 				$("#gridTarifasImpto1").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
 				//Cierro la vista modal				
 				cerrarModal('modal_TarifasImpto1');

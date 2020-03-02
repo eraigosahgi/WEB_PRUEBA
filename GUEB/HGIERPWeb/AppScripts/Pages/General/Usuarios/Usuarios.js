@@ -371,7 +371,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 				$("#gridUsuarios").dxDataGrid("instance").refresh();
 				$("#gridUsuarios").dxDataGrid("instance").focus();
 
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
 				//Cierro la vista modal
 				cerrarModal('modal_Usuarios');
@@ -431,7 +431,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 				$("#gridUsuarios").dxDataGrid("instance").refresh();
 				$("#gridUsuarios").dxDataGrid("instance").focus();
 				//Cierro la vista modal	
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 				cerrarModal('modal_Usuarios');
 			}, function (response) {
 				$('#txtStrIdUsuario').focus();

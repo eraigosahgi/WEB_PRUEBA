@@ -1,12 +1,12 @@
 ﻿
 
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvCalendarioAdmin", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones"]);
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvCalendarioAdmin", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago"]);
 
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
 	$routeProvider
-	
-	
+
+
 	.when("/Monedas", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/MonedasConsulta.html"
 	})
@@ -19,7 +19,7 @@ app.config(function ($routeProvider) {
 	.when("/CambioPeriodo", {
 		templateUrl: "/Views/Pages/Administracion/CambioPeriodo.html"
 	})
-	
+
 	.when("/Demo", {
 		templateUrl: "/Views/Pages/Demo/Demo.html"
 	})
@@ -43,6 +43,9 @@ app.config(function ($routeProvider) {
 	})
 	.when("/TarifasImpuesto1", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasImpto1Consulta.html"
+	})
+	.when("/Formas de Pago", {
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/FormasPagoConsulta.html"
 	})
 
 	/*DOCUMENTOS*/

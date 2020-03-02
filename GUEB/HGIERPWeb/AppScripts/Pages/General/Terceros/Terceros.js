@@ -764,7 +764,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 				$("#gridTerceros").dxDataGrid("instance").refresh();
 				$("#gridTerceros").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
 				//Cierro la vista modal
 				cerrarModal('modal_Terceros');
@@ -856,7 +856,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				FocoRegistro(data.StrIdTercero);
 				$("#gridTerceros").dxDataGrid("instance").refresh();
 				$("#gridTerceros").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
 				//Cierro la vista modal				
 				cerrarModal('modal_Terceros');

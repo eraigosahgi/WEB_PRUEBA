@@ -559,7 +559,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 				$("#gridEmpresas").dxDataGrid("instance").refresh();
 				$("#gridEmpresas").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
 				//Cierro la vista modal
 				cerrarModal('modal_Empresas');
@@ -663,7 +663,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 				$("#gridEmpresas").dxDataGrid("instance").refresh();
 				$("#gridEmpresas").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
 				//Cierro la vista modal				
 				cerrarModal('modal_Empresas');

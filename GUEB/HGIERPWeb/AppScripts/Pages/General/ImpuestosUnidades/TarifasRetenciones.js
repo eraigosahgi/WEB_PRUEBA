@@ -371,7 +371,7 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 
 				$("#gridTarifasRetenciones").dxDataGrid("instance").refresh();
 				$("#gridTarifasRetenciones").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
 				//Cierro la vista modal
 				cerrarModal('modal_TarifasRetenciones');
@@ -428,7 +428,7 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 				$("#gridTarifasRetenciones").dxDataGrid("instance").refresh();
 				$("#gridTarifasRetenciones").dxDataGrid("instance").focus();
 
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 				//Cierro la vista modal				
 				cerrarModal('modal_TarifasRetenciones');
 			}, function (response) {

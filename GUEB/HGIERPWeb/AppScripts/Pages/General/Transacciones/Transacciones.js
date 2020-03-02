@@ -954,7 +954,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 				TransaccionesIrAConsulta();
 
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 			}, function (response) {
 				$('#txtIntIdTransaccion').focus();
 			});
@@ -1029,7 +1029,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 				TransaccionesIrAConsulta();
 
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 			}, function (response) {
 				$('#txtIntIdTransaccion').focus();
 			});

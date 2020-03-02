@@ -296,7 +296,7 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 
 				$("#gridTarifasIva").dxDataGrid("instance").refresh();
 				$("#gridTarifasIva").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
 				//Cierro la vista modal
 				cerrarModal('modal_TarifasIva');
@@ -352,7 +352,7 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 
 				$("#gridTarifasIva").dxDataGrid("instance").refresh();
 				$("#gridTarifasIva").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado con éxito.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
 				//Cierro la vista modal				
 				cerrarModal('modal_TarifasIva');

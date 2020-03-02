@@ -69,6 +69,8 @@
     <Compile Include="Enumerables\DatosFijos\EstadoFacturaE.cs" />
     <Compile Include="Enumerables\DatosFijos\Factura.cs" />
     <Compile Include="Enumerables\DatosFijos\FacturacionElectronica.cs" />
+    <Compile Include="Enumerables\DatosFijos\FormaPago.cs" />
+    <Compile Include="Enumerables\DatosFijos\FormaPagoPColombia.cs" />
     <Compile Include="Enumerables\DatosFijos\ModoCon.cs" />
     <Compile Include="Enumerables\DatosFijos\Operaciones.cs" />
     <Compile Include="Enumerables\DatosFijos\Plazo.cs" />

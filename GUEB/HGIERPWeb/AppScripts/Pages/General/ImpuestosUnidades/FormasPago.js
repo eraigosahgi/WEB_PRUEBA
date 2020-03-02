@@ -1,0 +1,563 @@
+﻿DevExpress.localization.locale(navigator.language);
+
+var opcion_permiso = 10143;
+var FormasPago = [];
+var Agregar = false;
+var Editar = false;
+var Eliminar = false;
+var CodigoFormaPagoGlobal;
+
+FormasPago_Storage = [];
+AlmacenFormasPago = new DevExpress.data.ArrayStore({
+	key: "IntIdFormaPago",
+	data: FormasPago_Storage
+});
+
+
+app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoController($scope, $rootScope, $location, SrvFormasPago) {
+
+	//Se definen titulos para la pagina y su ubicación
+	$('#lbltituloPagina').text("Maestro Formas de Pago");
+	$('#lblRutaPagina').text("FormasPago");
+
+	Maestro_FormasPago_Obtener();
+
+	function Maestro_FormasPago_Obtener() {
+		FormasPago_Storage = [];
+		AlmacenFormasPago = new DevExpress.data.ArrayStore({
+			key: "IntIdFormaPago",
+			data: FormasPago_Storage
+		});
+		SrvFormasPago.Obtener().then(function (response) {
+			$rootScope.consultarFormasPago(response);
+		});
+	}
+
+	$scope.CodigoFormaPago;
+
+	//Consultar FormasPago
+	$rootScope.consultarFormasPago = function (data) {
+
+		Agregar = data.Ingresar;
+		Editar = data.Editar;
+		Eliminar = data.Eliminar;
+
+		data = data.Datos;
+		FormasPago = data;
+		$rootScope.cargarFormasPago(FormasPago);
+		$("#gridFormasPago").dxDataGrid({
+			dataSource: {
+				store: AlmacenFormasPago,
+				reshapeOnPush: true
+			},
+			"export": {
+				enabled: true,
+				fileName: "FormasPago",
+				id: "BtnExportar",
+				allowExportSelectedData: false
+			},
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			focusedRowEnabled: true,
+			keyExpr: "IntIdFormaPago",
+			filterRow: {
+				visible: true,
+				applyFilter: "auto"
+			},
+			headerFilter: {
+				visible: true
+			},
+			paging: {
+				pageSize: 10
+			},
+			pager: {
+				showPageSizeSelector: true,
+				allowedPageSizes: [10, 15, 20],
+				showInfo: true
+			},
+			columnChooser: {
+				enabled: true,
+				mode: "select",
+				title: "Selector de Columnas"
+			},
+			onContentReady: function (e) {
+
+			},
+			onToolbarPreparing: function (e) {
+				var dataGrid = e.component;
+
+				e.toolbarOptions.items.unshift({
+
+					location: "after",
+					widget: "dxButton",
+					options: {
+						icon: "refresh",
+						onClick: function () {
+							Maestro_FormasPago_Obtener();
+						}
+					}
+				},
+				{
+					location: "after",
+					widget: "dxButton",
+					visible: Agregar,
+					options: {
+						icon: "add",
+						onClick: function () {
+							abrirModal('modal_FormasPago');
+							$rootScope.nuevaFormaPago();
+						}
+					}
+				})
+			},
+			onFocusedRowChanged: function (e) {
+				try {
+					CodigoFormaPagoGlobal = e.row.key;
+				} catch (e) {
+					$("#gridFormasPago").dxDataGrid("instance").refresh();
+				}
+			},
+			columns: [
+			{
+				caption: "Gestión",
+				width: "auto",
+				cellTemplate: function (container, options) {
+
+					//Agregar = options.data.Permiso.Ingresar;
+
+					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+
+					$("<div>")
+						.append(
+							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								onClick: function () {
+									abrirModal('modal_FormasPago');
+									$rootScope.editarFormaPago(options.data);
+								}
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					)
+					.append(
+							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								onClick: function () {
+									//Eliminar
+									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdFormaPago + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarFormaPago, options.data.IntIdFormaPago);
+								}
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					)
+						.append($(""))
+						.appendTo(container);
+				}
+			},
+			{
+				caption: "Código",
+				dataField: "IntIdFormaPago",
+				dataType: "string"
+			}, {
+				caption: "Descripción",
+				dataField: "StrDescripcion",
+				dataType: "string"
+			}, {
+				caption: "% Com.Banco",
+				dataField: "IntComision",
+				dataType: "string"
+			}, {
+				caption: "% Ret.Banco",
+				dataField: "IntRetencion",
+				dataType: "string"
+			}]
+		});
+		$("#gridFormasPago").dxDataGrid("instance").refresh();
+
+	}
+	//Eliminar FormaPago
+	$rootScope.EliminarFormaPago = function (FormaPago) {
+		SrvFormasPago.Eliminar(FormaPago).then(function (data) {
+			AlmacenFormasPago.push([{
+				type: "remove",
+				key: FormaPago
+			}]);
+
+			$("#gridFormasPago").dxDataGrid("instance").refresh();
+		});
+	}
+	//Boton actualizar
+	$("#BtnActualizarFormaPago").dxButton({
+		icon: "refresh",
+		onClick: function (e) {
+			Maestro_FormasPago_Obtener();
+		}
+	});
+	//Carga los Datos al array
+	$rootScope.cargarFormasPago = function (data) {
+		if (data != "") {
+			data.forEach(function (d) {
+				FormasPago_Storage = d;
+				AlmacenFormasPago.push([{ type: "insert", data: FormasPago_Storage }]);
+			});
+		}
+	}
+
+});
+
+
+//Controlador de gestión de la FormaPago
+app.controller('GestionFormasPagoController', function GestionFormasPagoController($scope, $rootScope, $location, SrvComboTabla, SrvFormasPago) {
+
+	var Datos_IntComision = 0,
+		Datos_IntConsulta = 0,
+		Datos_IntDescuento = 0,
+		Datos_IntFpGrupo = 0,
+		Datos_IntFpPuntosColombia,
+		Datos_IntIdFormaPago = 0,
+		Datos_IntPos = 0,
+		Datos_IntRetencion = 0,
+		Datos_StrCodigoDIAN = null,
+		Datos_StrDescripcion = "",
+		Proceso = "Nuevo";
+
+	var ValidarGestionFormasPago = "ValidarGestionFormasPago";
+	$("#summary_FormasPago").dxValidationSummary({ validationGroup: ValidarGestionFormasPago });
+
+	$("#txtFormaPago_Id").dxTextBox({
+		tabIndex: opcion_permiso + 1000,
+		accessKey: "IntIdFormaPago",
+		onValueChanged: function (data) {
+			Datos_IntIdFormaPago = parseInt(data.value);
+		}
+	}).dxValidator({
+		validationGroup: ValidarGestionFormasPago,
+		validationRules: [{
+			type: "required",
+			message: "Ingrese el campo código"
+		}, {
+			type: "pattern",
+			pattern: "^[0-9]+$",
+			message: "El código no debe contener letras ni caracteres especiales."
+		}]
+	});
+
+	$("#txtFormaPago_Descripcion").dxTextBox({
+		tabIndex: opcion_permiso + 1001,
+		onValueChanged: function (data) {
+			Datos_StrDescripcion = data.value;
+		}
+	}).dxValidator({
+		validationGroup: ValidarGestionFormasPago,
+		validationRules: [{
+			type: "required",
+			message: "Ingrese el campo descripción"
+		}, {
+			type: "stringLength",
+			max: 50,
+			min: 0,
+			message: "El campo descripción no permite más 50 caracteres"
+		}]
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: 'Grupo',
+		Nombre: 'FormaPagoGrupo',
+		urlapi: '/api/DatosFijos/ConsultarFormaPago/',
+		ValidarVacio: true,
+		Index: opcion_permiso + 1002,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.txtFormaPago_Grupo = Datos;
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: 'Puntos Colombia',
+		Nombre: 'FormaPagoPuntosC',
+		urlapi: '/api/DatosFijos/ConsultarFormaPagoPColombia/',
+		ValidarVacio: true,
+		Index: opcion_permiso + 1003,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.txtFormaPago_PuntosColombia = Datos;
+	});
+
+	$("#txtFormaPago_ComBanco").dxNumberBox({
+		tabIndex: opcion_permiso + 1004,
+		showSpinButtons: true,
+		onValueChanged: function (data) {
+			Datos_IntComision = data.value;
+		}
+	});
+
+	$("#txtFormaPago_RetBanco").dxNumberBox({
+		tabIndex: opcion_permiso + 1005,
+		showSpinButtons: true,
+		onValueChanged: function (data) {
+			Datos_IntRetencion = data.value;
+		}
+	});
+
+	$("#txtFormaPago_Consulta").dxCheckBox({
+		tabIndex: opcion_permiso + 1006,
+		text: 'Consulta',
+		onValueChanged: function (data) {
+			if (data.value == true)
+				data.value = 1;
+			else
+				data.value = 0;
+			Datos_IntConsulta = data.value;
+		}
+	});
+
+	$("#txtFormaPago_PosTactil").dxCheckBox({
+		tabIndex: opcion_permiso + 1007,
+		text: 'POS táctil',
+		onValueChanged: function (data) {
+			if (data.value == true)
+				data.value = 1;
+			else
+				data.value = 0;
+			Datos_IntPos = data.value;
+		}
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: 'Forma de Pago DIAN',
+		Nombre: 'FormaPagoFPagoDian',
+		urlapi: '/api/FEListasApi/Consultar?codigo_lista=2',
+		ValidarVacio: true,
+		Index: opcion_permiso + 1008,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.txtFormaPago_RetBanco = Datos;
+	});
+
+
+	//Botoón guardar
+	$("#BtnGuardarFormaPago").dxButton({
+		Index: opcion_permiso + 1009,
+		icon: 'save',
+		text: "Guardar",
+		type: "default",
+		validationGroup: ValidarGestionFormasPago,
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+				GuardarFormaPago();
+			}
+		}
+
+	});
+
+	//Guardar FormaPago
+	function GuardarFormaPago() {
+		//Nuevo
+		if (Proceso == "Nuevo") {
+
+			var ObjFormasPago = ({
+				IntComision: Datos_IntComision,
+				IntConsulta: Datos_IntConsulta,
+				IntDescuento: Datos_IntDescuento,
+				IntFpGrupo: txt_hgi_FormaPagoGrupo,
+				IntFpPuntosColombia: txt_hgi_FormaPagoPuntosC,
+				IntIdFormaPago: Datos_IntIdFormaPago,
+				IntPos: Datos_IntPos,
+				IntRetencion: Datos_IntRetencion,
+				StrCodigoDIAN: txt_hgi_FormaPagoFPagoDian,
+				StrDescripcion: Datos_StrDescripcion,
+			});
+
+			SrvFormasPago.Guardar(ObjFormasPago).then(function (data) {
+				data = data.Datos;
+				var NuevaFormaPago = [{
+					IntComision: data.IntComision,
+					IntConsulta: data.IntConsulta,
+					IntDescuento: data.IntDescuento,
+					IntFpGrupo: data.IntFpGrupo,
+					IntFpPuntosColombia: data.IntFpPuntosColombia,
+					IntIdFormaPago: data.IntIdFormaPago,
+					IntPos: data.IntPos,
+					IntRetencion: data.IntRetencion,
+					StrCodigoDIAN: data.StrCodigoDIAN,
+					StrDescripcion: data.StrDescripcion,
+				}];
+
+				CodigoFormaPagoGlobal = data.IntIdFormaPago;
+				$rootScope.cargarFormasPago(NuevaFormaPago);
+				FocoRegistro(data.IntIdFormaPago);
+
+				$("#gridFormasPago").dxDataGrid("instance").refresh();
+				$("#gridFormasPago").dxDataGrid("instance").focus();
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+
+				//Cierro la vista modal
+				cerrarModal('modal_FormasPago');
+			}, function (response) {
+				$('#txtStrIdFormaPago').focus();
+			});
+		}
+		//Editar
+		if (Proceso == "Editar") {
+
+			var ObjFormasPago = ({
+				IntComision: Datos_IntComision,
+				IntConsulta: Datos_IntConsulta,
+				IntDescuento: Datos_IntDescuento,
+				IntFpGrupo: txt_hgi_FormaPagoGrupo,
+				IntFpPuntosColombia: txt_hgi_FormaPagoPuntosC,
+				IntIdFormaPago: Datos_IntIdFormaPago,
+				IntPos: Datos_IntPos,
+				IntRetencion: Datos_IntRetencion,
+				StrCodigoDIAN: txt_hgi_FormaPagoFPagoDian,
+				StrDescripcion: Datos_StrDescripcion,
+			});
+
+			SrvFormasPago.Editar(ObjFormasPago, CodigoFormaPagoGlobal).then(function (data) {
+				data = data.Datos;
+				var FormaPagoActualizada = {
+					IntComision: data.IntComision,
+					IntConsulta: data.IntConsulta,
+					IntDescuento: data.IntDescuento,
+					IntFpGrupo: data.IntFpGrupo,
+					IntFpPuntosColombia: data.IntFpPuntosColombia,
+					IntIdFormaPago: data.IntIdFormaPago,
+					IntPos: data.IntPos,
+					IntRetencion: data.IntRetencion,
+					StrCodigoDIAN: data.StrCodigoDIAN,
+					StrDescripcion: data.StrDescripcion,
+				};
+
+				//Validamos si cambio la clave primaria del Maestro
+				if (data.IntIdFormaPago != CodigoFormaPagoGlobal) {
+
+					//Eliminamos la FormaPago
+					AlmacenFormasPago.push([{
+						type: "remove",
+						key: CodigoFormaPagoGlobal
+					}]);
+					//Se carga nuevamente la FormaPago					
+					$rootScope.cargarFormasPago([FormaPagoActualizada]);
+				} else {
+					//Si solo cambio datos de la FormaPago, entonces solo hacemos update
+					AlmacenFormasPago.push([{
+						type: "update",
+						key: CodigoFormaPagoGlobal,
+						data: FormaPagoActualizada
+					}]);
+				}
+				CodigoFormaPagoGlobal = data.IntIdFormaPago;
+				limpiarFormaPago();
+				FocoRegistro(data.IntIdFormaPago);
+
+				$("#gridFormasPago").dxDataGrid("instance").refresh();
+				$("#gridFormasPago").dxDataGrid("instance").focus();
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+
+				//Cierro la vista modal				
+				cerrarModal('modal_FormasPago');
+			}, function (response) {
+				$('#txtStrIdFormaPago').focus();
+			});
+		}
+
+	}
+
+
+	function FocoRegistro(registro) {
+		setTimeout(function () {
+			$("#gridFormasPago").dxDataGrid({ focusedRowKey: registro });
+		}, 500);
+	}
+
+
+
+	//Nuevo
+	$rootScope.nuevaFormaPago = function () {
+		limpiarFormaPago();
+		Proceso = "Nuevo";
+		$('input[accesskey="IntIdFormaPago"]').attr('id', 'txtIntIdFormaPago');
+		setTimeout(function () {
+			$('#txtIntIdFormaPago').focus();
+		}, 500);
+	}
+
+	//Editar
+	$rootScope.editarFormaPago = function (data) {
+		CodigoFormaPagoGlobal = data.IntIdFormaPago;
+		$("#txtFormaPago_Id").dxTextBox({ value: data.IntIdFormaPago });
+		$("#txtFormaPago_Descripcion").dxTextBox({ value: data.StrDescripcion });
+
+		Set_FormaPagoGrupo(data.IntFpGrupo);
+
+		Set_FormaPagoPuntosC(data.IntFpPuntosColombia);
+		Bloquear_FormaPagoPuntosC();
+
+		$("#txtFormaPago_ComBanco").dxNumberBox({ value: data.IntComision, disabled: true });
+		$("#txtFormaPago_RetBanco").dxNumberBox({ value: data.IntRetencion, disabled: true });
+
+		$("#txtFormaPago_Consulta").dxCheckBox({ value: data.IntConsulta });
+		$("#txtFormaPago_PosTactil").dxCheckBox({ value: data.IntPos, disabled: true });
+
+		Set_FormaPagoFPagoDian(data.StrCodigoDIAN);
+		Bloquear_FormaPagoFPagoDian();
+
+		Proceso = "Editar";
+		$('input[accesskey="IntIdFormaPago"]').attr('id', 'txtIntIdFormaPago');
+		setTimeout(function () {
+			$('#txtIntIdFormaPago').focus();
+		}, 100);
+	}
+
+	limpiarFormaPago = function () {
+
+		$("#txtFormaPago_Id").dxTextBox({ value: "" });
+		$("#txtFormaPago_Descripcion").dxTextBox({ value: "" });
+
+		Set_FormaPagoGrupo(null);
+
+		Set_FormaPagoPuntosC(null);
+		Bloquear_FormaPagoPuntosC();
+
+		$("#txtFormaPago_ComBanco").dxNumberBox({ value: 0, disabled: true });
+		$("#txtFormaPago_RetBanco").dxNumberBox({ value: 0, disabled: true });
+
+		$("#txtFormaPago_Consulta").dxCheckBox({ value: false });
+		$("#txtFormaPago_PosTactil").dxCheckBox({ value: false, disabled: true });
+
+		Set_FormaPagoFPagoDian(1);
+		Bloquear_FormaPagoFPagoDian();
+
+		Proceso = "Nuevo";
+		$('.validation-summary-errors').remove();
+	}
+
+	$("#BtnCancelarFormaPago").dxButton({
+		tabIndex: 4,
+		icon: "close",
+		text: "Cerrar",
+		type: "normal",
+		onClick: function (e) {
+		}
+	});
+
+	document.addEventListener('keyup', function (evt) {
+		//Validamos tecla F2 para actualizar
+		if (evt.key == 'F2' && Editar == "visibility") {
+			//Validamos si la clave primaria del maestro esta llena
+			if (CodigoFormaPagoGlobal != undefined && CodigoFormaPagoGlobal != "") {
+				AlmacenFormasPago.byKey(CodigoFormaPagoGlobal)
+					.done(function (data) {
+						abrirModal('modal_FormasPago');
+						$rootScope.editarFormaPago(CodigoFormaPagoGlobal, data.StrDescripcion, data.StrCodigoDIAN);
+					})
+					.fail(function (error) {
+						console.log(error);
+					});
+			}
+		}
+	});
+
+
+
+});

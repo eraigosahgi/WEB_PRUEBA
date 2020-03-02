@@ -164,7 +164,9 @@
     <Compile Include="ApiControllers\Configuracion\CalendarioAdminApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\DatosFijosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\EmpresasApiController.cs" />
+    <Compile Include="ApiControllers\General\ApiFE\FEListasApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\CambioMonedasApiController.cs" />
+    <Compile Include="ApiControllers\General\ImpuestosUnidades\FormasPagoApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\MonedasApiController.cs" />
     <Compile Include="ApiControllers\General\Formatos\FormatosNetApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasImpto1ApiController.cs" />
@@ -276,7 +278,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54699/</IISUrl>
+          <IISUrl>http://localhost:54623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
