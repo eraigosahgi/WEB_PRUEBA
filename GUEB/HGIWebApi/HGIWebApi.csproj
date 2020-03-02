@@ -160,6 +160,7 @@
     <Compile Include="ApiControllers\Administrativo\Movimientos\ConceptosNotasDianApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosDetalleApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosElectronicosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CalendarioAdminApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\DatosFijosApiController.cs" />
