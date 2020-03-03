@@ -68,6 +68,7 @@
     <Compile Include="Configuracion\Ctrl_Calendario.cs" />
     <Compile Include="Configuracion\Ctrl_FormatosNet.cs" />
     <Compile Include="Configuracion\Ctrl_RegimenTrib.cs" />
+    <Compile Include="Configuracion\Ctrl_RetRegimen.cs" />
     <Compile Include="Configuracion\Ctrl_Transacciones.cs" />
     <Compile Include="Configuracion\Ctrl_Compania.cs" />
     <Compile Include="Configuracion\Ctrl_Empresas.cs" />

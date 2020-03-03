@@ -1,4 +1,5 @@
 ﻿using HGICtrlAdministrativo;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Recursos;
 using HGIData.Modelo;
@@ -45,110 +46,6 @@ namespace HGIWebApi.ApiControllers
 				{
 					resultado = new
 					{
-						//General
-						transaccion.IntEmpresa,
-						transaccion.IntIdTransaccion,
-						transaccion.StrDescripcion,
-						transaccion.IntPuntoVenta,
-						transaccion.IntCausacion,
-						transaccion.IntCuadre,
-						transaccion.IntOperacionDoc,
-						transaccion.IntTipoDocumentoElectronico,
-						transaccion.IntEstado,
-						transaccion.IntManConsecutivo,
-						transaccion.IntVisible,
-
-						//Documentos
-						transaccion.IntDctoRef,
-						transaccion.IntIva,
-						transaccion.IntFactura,
-						transaccion.IntDecimalesDet,
-						transaccion.IntDecimalesCartera,
-						transaccion.IntDecimalesTotales,
-						transaccion.IntPlazoDoc,
-						transaccion.IntUtilidad,
-						transaccion.IntActualizaConsecutivo,
-						transaccion.StrObservaciones,
-
-						//Inventarios
-						transaccion.StrFactorTexto,
-
-						//DIAN
-						transaccion.StrNumResolucion,
-						transaccion.StrPrefijo,
-						transaccion.DatFechaIniResol,
-						transaccion.DatFechaResol,
-						transaccion.DatFechaAprob,
-						transaccion.IntDocI,
-						transaccion.IntDocF,
-						transaccion.StrClaveTecnicaDIAN,
-						transaccion.IntControlRangos,
-						transaccion.IntManejaAnexos,
-						transaccion.IntAgrupaDetalle,
-						transaccion.IntEmailDependencia,
-						transaccion.IntAvisoRango,
-						transaccion.IntAvisoRangoDias,
-						transaccion.IntMandatario,
-						transaccion.StrResolucion,
-						transaccion.IntEstadoFacturaE,
-						transaccion.IntDocRefDian,
-						transaccion.InDespatchReference,
-						transaccion.IntReceiptDocument,
-						transaccion.IntAdditionalReference,
-						transaccion.IntFechaAdditionalReference,
-						transaccion.StrIdSetDian,
-
-						//IMPUESTOS
-						transaccion.IntBaseReteFteXTercero,
-						transaccion.IntBaseReteIvaXTercero,
-						transaccion.IntBaseReteCreeAIU,
-						Permiso = new
-						{
-							auth.App_Opcion_Usuario.Ingresar,
-							auth.App_Opcion_Usuario.Editar,
-							auth.App_Opcion_Usuario.Eliminar,
-						}
-					};
-				}
-
-
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-		// PUT: api/TransaccionesApi
-		[JwtAuthentication]
-		[HttpPut]
-		[Route("api/Transacciones/Actualizar")]
-		public HttpResponseMessage Actualizar(TblTransacciones TblTransaccion)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-
-				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
-
-				TblTransacciones transaccion = _transaccion.Actualizar(TblTransaccion);
-
-				object resultado = null;
-
-				//Generamos respuesta de la petición
-				if (transaccion != null)
-				{
-					resultado = new
-					{
 						//GENERAL
 						transaccion.IntEmpresa,
 						transaccion.IntIdTransaccion,
@@ -165,6 +62,7 @@ namespace HGIWebApi.ApiControllers
 
 						//DOCUMENTOS
 						transaccion.IntDctoRef,
+						transaccion.IntManMoneda,
 						transaccion.IntIva,
 						transaccion.IntFactura,
 						transaccion.IntDecimalesDet,
@@ -246,6 +144,7 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntAdditionalReference,
 						transaccion.IntFechaAdditionalReference,
 						transaccion.StrIdSetDian,
+						transaccion.IntFormatoFactura,
 
 						//PARAMETROS
 						transaccion.StrTipoTerceroRef,
@@ -261,6 +160,222 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntTipoReciboAux,
 
 						//IMPUESTOS
+
+						TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
+						{
+							IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+							regimen.IntEmpresa,
+							regimen.IntTransaccion,
+							regimen.IntTerceroReg,
+							regimen.IntTerceroResp05,
+							regimen.IntTerceroResp07,
+							regimen.IntTerceroResp09,
+							regimen.IntTerceroGranC,
+							regimen.IntTerceroAutoR,
+							regimen.IntIva,
+							IntRetIva = regimen.IntRetIva,//(regimen.IntRetIva * 100),
+							regimen.BolRetFuente,
+							regimen.BolRetCree,
+							IntRetIvaSubTotal = regimen.IntRetIvaSubTotal,//(regimen.IntRetIvaSubTotal * 100),
+							regimen.IntRetIca,
+							regimen.IntRestaRetFte,
+							regimen.IntRestaRetIva,
+							regimen.IntRestaRetIca,
+							regimen.IntPersonaReg,
+						}),
+
+						transaccion.IntBaseReteFteXTercero,
+						transaccion.IntBaseReteIvaXTercero,
+						transaccion.IntBaseReteCreeAIU,
+
+						Permiso = new
+						{
+							auth.App_Opcion_Usuario.Ingresar,
+							auth.App_Opcion_Usuario.Editar,
+							auth.App_Opcion_Usuario.Eliminar,
+						}
+					};
+				}
+
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		// PUT: api/TransaccionesApi
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Transacciones/Actualizar")]
+		public HttpResponseMessage Actualizar(TblTransacciones TblTransaccion)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+				Ctrl_RetRegimen _retregimen = new Ctrl_RetRegimen(auth);
+
+				List<TblRetRegimen> lista_regimen = _retregimen.Actualizar(TblTransaccion.IntIdTransaccion, TblTransaccion.TblRetRegimen.ToList());
+
+				TblTransacciones transaccion = _transaccion.Actualizar(TblTransaccion);
+
+				object resultado = null;
+
+				//Generamos respuesta de la petición
+				if (transaccion != null)
+				{
+					resultado = new
+					{
+						//GENERAL
+						transaccion.IntEmpresa,
+						transaccion.IntIdTransaccion,
+						transaccion.StrDescripcion,
+						transaccion.IntPuntoVenta,
+						transaccion.IntCuadre,
+						transaccion.IntOperacionDoc,
+						transaccion.IntTipoDocumentoElectronico,
+						transaccion.IntEstado,
+						transaccion.IntManConsecutivo,
+						transaccion.IntVisible,
+						transaccion.IntPrecioUnitario,
+						transaccion.IntImprimeCant0,
+
+						//DOCUMENTOS
+						transaccion.IntDctoRef,
+						transaccion.IntManMoneda,						
+						transaccion.IntIva,
+						transaccion.IntFactura,
+						transaccion.IntDecimalesDet,
+						transaccion.IntDecimalesCartera,
+						transaccion.IntDecimalesTotales,
+						transaccion.IntPlazoDoc,
+						transaccion.IntUtilidad,
+						transaccion.IntActualizaConsecutivo,
+						transaccion.StrObservaciones,
+						transaccion.IntCasos,
+						transaccion.IntParametro1,
+						transaccion.IntOpControlReferencia,
+						transaccion.IntPagos,
+						transaccion.IntForPagoDIAN,
+						transaccion.IntConceptoDocAdicional,
+						transaccion.IntGratis,
+						transaccion.IntVlrBaseImpto,
+						transaccion.IntTalla,
+						transaccion.IntColor,
+						transaccion.IntLote,
+						transaccion.StrTerceroDef,
+						transaccion.StrClaseDef,
+						transaccion.StrFPAnticiposDef,
+						transaccion.StrValParametro1,
+						transaccion.StrValParametro2,
+						transaccion.StrValParametro3,
+						transaccion.StrValParametro4,
+						transaccion.IntEditableValor1,
+						transaccion.IntEditableValor2,
+						transaccion.IntEditableValor3,
+						transaccion.IntEditableValor4,
+						transaccion.IntManPresupuesto,
+
+						//CARTERA
+						transaccion.IntDefaultCartera,
+						transaccion.IntDescuentoFinProd,
+						transaccion.IntTipoReciboPago,
+
+						//INVENTARIOS
+						transaccion.StrFactorTexto,
+						transaccion.IntTipoTransaccion,
+						transaccion.IntTipoCosteo,
+						transaccion.IntIncrementaSerie,
+						transaccion.IntTrEnsamble,
+						transaccion.StrBodegaDef,
+						transaccion.StrBodegaDDef,
+						transaccion.StrCCostoDef,
+						transaccion.StrSubCCostoDef,
+						transaccion.StrSucursalesDef,
+						transaccion.IntCambiaVrUnitario,
+						transaccion.IntRegrabaDoc,
+
+						//PEDIDOS
+						transaccion.IntTransaccionPedido,
+						transaccion.IntTipoComprobante,
+						transaccion.IntTransaccionGenDocumento,
+
+						//DIAN
+						transaccion.StrNumResolucion,
+						transaccion.StrPrefijo,
+						transaccion.DatFechaIniResol,
+						transaccion.DatFechaResol,
+						transaccion.DatFechaAprob,
+						transaccion.IntDocI,
+						transaccion.IntDocF,
+						transaccion.StrClaveTecnicaDIAN,
+						transaccion.IntControlRangos,
+						transaccion.IntManejaAnexos,
+						transaccion.IntAgrupaDetalle,
+						transaccion.IntEmailDependencia,
+						transaccion.IntAvisoRango,
+						transaccion.IntAvisoRangoDias,
+						transaccion.IntMandatario,
+						transaccion.StrResolucion,
+						transaccion.IntEstadoFacturaE,
+						transaccion.IntDocRefDian,
+						transaccion.InDespatchReference,
+						transaccion.IntReceiptDocument,
+						transaccion.IntAdditionalReference,
+						transaccion.IntFechaAdditionalReference,
+						transaccion.StrIdSetDian,
+						transaccion.IntFormatoFactura,
+
+						//PARAMETROS
+						transaccion.StrTipoTerceroRef,
+						transaccion.StrMonedaDocAux,
+						transaccion.IntAplicaValParametro1,
+						transaccion.IntAplicaValParametro2,
+						transaccion.IntAplicaValParametro3,
+						transaccion.IntAplicaValParametro4,
+
+						//PAGOS
+						transaccion.StrConceptoPago,
+						transaccion.StrTipoCarteraDiferencia,
+						transaccion.IntTipoReciboAux,
+
+						//IMPUESTOS
+
+						TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
+						{
+							IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+							regimen.IntEmpresa,
+							regimen.IntTransaccion,
+							regimen.IntTerceroReg,
+							regimen.IntTerceroResp05,
+							regimen.IntTerceroResp07,
+							regimen.IntTerceroResp09,
+							regimen.IntTerceroGranC,
+							regimen.IntTerceroAutoR,
+							regimen.IntIva,
+							IntRetIva = regimen.IntRetIva,//(regimen.IntRetIva * 100),
+							regimen.BolRetFuente,
+							regimen.BolRetCree,
+							IntRetIvaSubTotal = regimen.IntRetIvaSubTotal,//(regimen.IntRetIvaSubTotal * 100),
+							regimen.IntRetIca,
+							regimen.IntRestaRetFte,
+							regimen.IntRestaRetIva,
+							regimen.IntRestaRetIca,
+							regimen.IntPersonaReg,
+						}),
+
 						transaccion.IntBaseReteFteXTercero,
 						transaccion.IntBaseReteIvaXTercero,
 						transaccion.IntBaseReteCreeAIU,
@@ -410,6 +525,7 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntAdditionalReference,
 						transaccion.IntFechaAdditionalReference,
 						transaccion.StrIdSetDian,
+						transaccion.IntFormatoFactura,
 
 						//PARAMETROS
 						transaccion.StrTipoTerceroRef,
@@ -497,6 +613,7 @@ namespace HGIWebApi.ApiControllers
 
 						//DOCUMENTOS
 						transaccion.IntDctoRef,
+						transaccion.IntManMoneda,
 						transaccion.IntIva,
 						transaccion.IntFactura,
 						transaccion.IntDecimalesDet,
@@ -578,6 +695,7 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntAdditionalReference,
 						transaccion.IntFechaAdditionalReference,
 						transaccion.StrIdSetDian,
+						transaccion.IntFormatoFactura,
 
 						//PARAMETROS
 						transaccion.StrTipoTerceroRef,
@@ -596,6 +714,7 @@ namespace HGIWebApi.ApiControllers
 
 						TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
 						{
+							IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
 							regimen.IntEmpresa,
 							regimen.IntTransaccion,
 							regimen.IntTerceroReg,
@@ -605,10 +724,10 @@ namespace HGIWebApi.ApiControllers
 							regimen.IntTerceroGranC,
 							regimen.IntTerceroAutoR,
 							regimen.IntIva,
-							IntRetIva = (regimen.IntRetIva * 100),
+							IntRetIva = regimen.IntRetIva,//( * 100),
 							regimen.BolRetFuente,
 							regimen.BolRetCree,
-							IntRetIvaSubTotal = (regimen.IntRetIvaSubTotal * 100),
+							IntRetIvaSubTotal = regimen.IntRetIvaSubTotal,//( * 100),
 							regimen.IntRetIca,
 							regimen.IntRestaRetFte,
 							regimen.IntRestaRetIva,
@@ -686,6 +805,7 @@ namespace HGIWebApi.ApiControllers
 
 					//DOCUMENTOS
 					transaccion.IntDctoRef,
+					transaccion.IntManMoneda,
 					transaccion.IntIva,
 					transaccion.IntFactura,
 					transaccion.IntDecimalesDet,
@@ -767,6 +887,7 @@ namespace HGIWebApi.ApiControllers
 					transaccion.IntAdditionalReference,
 					transaccion.IntFechaAdditionalReference,
 					transaccion.StrIdSetDian,
+					transaccion.IntFormatoFactura,
 
 					//PARAMETROS
 					transaccion.StrTipoTerceroRef,
@@ -900,9 +1021,9 @@ namespace HGIWebApi.ApiControllers
 
 
 		}
-		
 
-		
+
+
 		#endregion
 
 	}

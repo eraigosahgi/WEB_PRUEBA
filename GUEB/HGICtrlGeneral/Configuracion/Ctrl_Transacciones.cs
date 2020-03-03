@@ -82,6 +82,7 @@ namespace HGICtrlGeneral.Configuracion
 
 				//Documentos
 				objeto_retorno.IntDctoRef = objeto.IntDctoRef;
+				objeto_retorno.IntManMoneda = objeto.IntManMoneda;
 				objeto_retorno.IntIva = objeto.IntIva;
 				objeto_retorno.IntFactura = objeto.IntFactura;
 				objeto_retorno.IntDecimalesDet = objeto.IntDecimalesDet;
@@ -109,6 +110,7 @@ namespace HGICtrlGeneral.Configuracion
 				objeto_retorno.IntEstadoFacturaE = objeto.IntEstadoFacturaE;
 				objeto_retorno.StrIdSetDian = objeto.StrIdSetDian;
 				objeto_retorno.StrResolucion = objeto.StrResolucion;
+				objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
 
 				//Impuestos
 				objeto_retorno.IntBaseReteFteXTercero = objeto.IntBaseReteFteXTercero;

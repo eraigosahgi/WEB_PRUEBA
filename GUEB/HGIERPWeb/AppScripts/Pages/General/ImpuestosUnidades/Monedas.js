@@ -501,24 +501,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 
 			scrolling: {
 				mode: "virtual"
-			},
-			onFocusedCellChanging: function (e) {
-				//var registro_anterior = e.prevRowIndex + 1;
-				//var registro_actual = e.newRowIndex + 1;
-				//if (registro_anterior != registro_actual) {
-				//	if (registro_anterior > 0) {
-
-				//		try {
-				//			var datos = $("#txtCambio_Moneda_Boton_" + registro_anterior);
-				//			if (datos[0].accessKey == "si") {
-				//				ActualizarDocumentoDetalle(e.rows[e.prevRowIndex].data, registro_anterior);
-				//			}
-				//		} catch (e) {
-				//		}
-				//	}
-				//}
-				console.log("Cambio de celda");
-			},
+			},			
 			onContentReady: function (e) {
 
 				$("input[type=text]").focus(function () {

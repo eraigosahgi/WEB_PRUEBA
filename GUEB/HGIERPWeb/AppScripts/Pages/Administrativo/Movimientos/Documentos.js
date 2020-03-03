@@ -359,11 +359,11 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				}, {
 					caption: "Transacción",
 					dataField: "IntTransaccion",
-					dataType: "string"
+					dataType: "string",					
 				}, {
 					caption: "Documento",
 					dataField: "IntDocumento",
-					dataType: "string"
+					dataType: "string",					
 				}, {
 					caption: "Doc. Ref",
 					dataField: "IntDocRef",

@@ -74,7 +74,9 @@ document.addEventListener('keypress', function (evt) {
 		if (!element.classList.contains('dx-texteditor-input')) {
 			if (!element.classList.contains('dx-Grid-Next')) {
 				if (!element.classList.contains('dx-checkbox')) {
-					return;
+					if (!element.classList.contains('dx-radiobutton')) {
+						return;
+					}
 				}
 			}
 		}
