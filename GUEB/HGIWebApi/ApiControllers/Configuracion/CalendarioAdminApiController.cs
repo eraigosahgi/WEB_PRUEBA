@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.Configuracion;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -18,6 +19,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 		#region Consultar
 
+
+		// GET: api/CalendarioAdminApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/CalendarioAdmin/Consultar")]
+		public HttpResponseMessage Consultar(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_Calendario _clase = new Ctrl_Calendario(auth);
+
+				List<TblCalendarioAdm> datos = _clase.Consultar();
+
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(d => new
+						{
+							d.DatFechaFinal,
+							d.DatFechaInicial,
+							d.IntAno,
+							d.IntCambio,
+							d.IntDias,
+							d.IntFestivos,
+							d.IntMes,
+							d.IntPaaG,
+							d.IntPer,
+							d.IntPeriodo,
+							d.IntTasa,
+							d.StrTexto1,
+							d.StrTexto2,
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = datos.Select(d => new
+					{
+						Codigo = d.IntPeriodo.ToString(),
+						Descripcion = d.IntPeriodo.ToString(),
+					});
+
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+
 		// GET: api/CalendarioAdminApi
 		[JwtAuthentication]
 		[HttpGet]
@@ -28,7 +100,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-				HGICtrlAdministrativo.Ctrl_Calendario _clase = new HGICtrlAdministrativo.Ctrl_Calendario(auth);
+				Ctrl_Calendario _clase = new Ctrl_Calendario(auth);
 
 				List<TblCalendarioAdm> datos = _clase.Consultar(anyo);
 
@@ -56,7 +128,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 							d.IntTasa,
 							d.StrTexto1,
 							d.StrTexto2,
-
 						})
 					};
 				}
@@ -83,7 +154,238 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
+
+		// GET: api/CalendarioAdminApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/CalendarioAdmin/Consultar")]
+		public HttpResponseMessage Consultar(short anyo, short periodo, bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_Calendario _clase = new Ctrl_Calendario(auth);
+
+				List<TblCalendarioAdm> datos = _clase.Consultar(anyo);
+
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(d => new
+						{
+							d.DatFechaFinal,
+							d.DatFechaInicial,
+							d.IntAno,
+							d.IntCambio,
+							d.IntDias,
+							d.IntFestivos,
+							d.IntMes,
+							d.IntPaaG,
+							d.IntPer,
+							d.IntPeriodo,
+							d.IntTasa,
+							d.StrTexto1,
+							d.StrTexto2,
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = datos.Select(d => new
+					{
+						Codigo = d.IntPeriodo.ToString(),
+						Descripcion = d.IntPeriodo.ToString(),
+					});
+				}
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 		#endregion
+
+
+
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/CalendarioAdmin/Insertar")]
+		public HttpResponseMessage Insertar(TblCalendarioAdm TblCalendarioAdm)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				Ctrl_Calendario _objeto = new Ctrl_Calendario(auth);
+
+				//Guardamos registro
+				TblCalendarioAdm datos = _objeto.Insertar(TblCalendarioAdm);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.DatFechaFinal,
+						datos.DatFechaInicial,
+						datos.IntAno,
+						datos.IntCambio,
+						datos.IntDias,
+						datos.IntFestivos,
+						datos.IntMes,
+						datos.IntPaaG,
+						datos.IntPer,
+						datos.IntPeriodo,
+						datos.IntTasa,
+						datos.StrTexto1,
+						datos.StrTexto2,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/CalendarioAdmin/Actualizar")]
+		public HttpResponseMessage Actualizar(TblCalendarioAdm TblCalendarioAdm, short anyo, short periodo)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				Ctrl_Calendario _objeto = new Ctrl_Calendario(auth);
+
+				TblCalendarioAdm datos = _objeto.Actualizar(TblCalendarioAdm, anyo, periodo);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.DatFechaFinal,
+						datos.DatFechaInicial,
+						datos.IntAno,
+						datos.IntCambio,
+						datos.IntDias,
+						datos.IntFestivos,
+						datos.IntMes,
+						datos.IntPaaG,
+						datos.IntPer,
+						datos.IntPeriodo,
+						datos.IntTasa,
+						datos.StrTexto1,
+						datos.StrTexto2,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/Unidades/Eliminar")]
+		public HttpResponseMessage Eliminar(short IntAno, short IntPeriodo)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+				Ctrl_Calendario _objeto = new Ctrl_Calendario(auth);
+
+				TblCalendarioAdm datos = _objeto.Consultar(IntAno, IntPeriodo);
+
+				datos = _objeto.Eliminar(datos);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.DatFechaFinal,
+						datos.DatFechaInicial,
+						datos.IntAno,
+						datos.IntCambio,
+						datos.IntDias,
+						datos.IntFestivos,
+						datos.IntMes,
+						datos.IntPaaG,
+						datos.IntPer,
+						datos.IntPeriodo,
+						datos.IntTasa,
+						datos.StrTexto1,
+						datos.StrTexto2,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
 
 	}
 }

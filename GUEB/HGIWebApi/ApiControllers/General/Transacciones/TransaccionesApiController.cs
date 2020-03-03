@@ -1,4 +1,4 @@
-﻿using HGICtrlAdministrativo;
+﻿using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Recursos;
