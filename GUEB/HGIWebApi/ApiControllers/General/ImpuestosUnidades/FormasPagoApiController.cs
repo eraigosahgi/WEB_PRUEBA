@@ -44,14 +44,14 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 						auth.App_Opcion_Usuario.Eliminar,
 						Datos = datos.Select(item => new
 						{
-							item.IntComision,
+							IntComision = item.IntComision * 100,
 							item.IntConsulta,
 							item.IntDescuento,
 							item.IntFpGrupo,
 							item.IntFpPuntosColombia,
 							item.IntIdFormaPago,
 							item.IntPos,
-							item.IntRetencion,
+							IntRetencion = item.IntRetencion * 100,
 							item.StrCodigoDIAN,
 							item.StrDescripcion
 						})

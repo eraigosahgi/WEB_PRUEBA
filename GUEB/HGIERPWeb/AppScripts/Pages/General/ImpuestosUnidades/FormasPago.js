@@ -1,6 +1,5 @@
 ﻿DevExpress.localization.locale(navigator.language);
 
-var opcion_permiso = 10143;
 var FormasPago = [];
 var Agregar = false;
 var Editar = false;
@@ -172,6 +171,7 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 		$("#gridFormasPago").dxDataGrid("instance").refresh();
 
 	}
+
 	//Eliminar FormaPago
 	$rootScope.EliminarFormaPago = function (FormaPago) {
 		SrvFormasPago.Eliminar(FormaPago).then(function (data) {
@@ -183,6 +183,7 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 			$("#gridFormasPago").dxDataGrid("instance").refresh();
 		});
 	}
+
 	//Boton actualizar
 	$("#BtnActualizarFormaPago").dxButton({
 		icon: "refresh",
@@ -190,6 +191,7 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 			Maestro_FormasPago_Obtener();
 		}
 	});
+
 	//Carga los Datos al array
 	$rootScope.cargarFormasPago = function (data) {
 		if (data != "") {
@@ -222,7 +224,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 	$("#summary_FormasPago").dxValidationSummary({ validationGroup: ValidarGestionFormasPago });
 
 	$("#txtFormaPago_Id").dxTextBox({
-		tabIndex: opcion_permiso + 1000,
+		tabIndex: 101431000,
 		accessKey: "IntIdFormaPago",
 		onValueChanged: function (data) {
 			Datos_IntIdFormaPago = parseInt(data.value);
@@ -240,7 +242,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 	});
 
 	$("#txtFormaPago_Descripcion").dxTextBox({
-		tabIndex: opcion_permiso + 1001,
+		tabIndex: 101431001,
 		onValueChanged: function (data) {
 			Datos_StrDescripcion = data.value;
 		}
@@ -262,7 +264,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		Nombre: 'FormaPagoGrupo',
 		urlapi: '/api/DatosFijos/ConsultarFormaPago/',
 		ValidarVacio: true,
-		Index: opcion_permiso + 1002,
+		index: 101431002,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
@@ -274,7 +276,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		Nombre: 'FormaPagoPuntosC',
 		urlapi: '/api/DatosFijos/ConsultarFormaPagoPColombia/',
 		ValidarVacio: true,
-		Index: opcion_permiso + 1003,
+		//index: 101431003,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
@@ -282,23 +284,24 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 	});
 
 	$("#txtFormaPago_ComBanco").dxNumberBox({
-		tabIndex: opcion_permiso + 1004,
-		showSpinButtons: true,
+		//tabIndex: 101431004,
+		format: "#0,##%",
 		onValueChanged: function (data) {
 			Datos_IntComision = data.value;
 		}
 	});
 
 	$("#txtFormaPago_RetBanco").dxNumberBox({
-		tabIndex: opcion_permiso + 1005,
-		showSpinButtons: true,
+		//tabIndex: 101431005,
+		format: "#0,##%",
 		onValueChanged: function (data) {
 			Datos_IntRetencion = data.value;
 		}
 	});
 
 	$("#txtFormaPago_Consulta").dxCheckBox({
-		tabIndex: opcion_permiso + 1006,
+		//tabIndex: 101431006,
+		tabIndex: 101431003,
 		text: 'Consulta',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -310,7 +313,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 	});
 
 	$("#txtFormaPago_PosTactil").dxCheckBox({
-		tabIndex: opcion_permiso + 1007,
+		//tabIndex: 101431007,
 		text: 'POS táctil',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -326,17 +329,18 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		Nombre: 'FormaPagoFPagoDian',
 		urlapi: '/api/FEListasApi/Consultar?codigo_lista=2',
 		ValidarVacio: true,
-		Index: opcion_permiso + 1008,
+		//index: 101431008,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Grupo_Validacion: ValidarGestionFormasPago
 	}).then(function (Datos) {
 		$scope.txtFormaPago_RetBanco = Datos;
 	});
 
-
 	//Botoón guardar
 	$("#BtnGuardarFormaPago").dxButton({
-		Index: opcion_permiso + 1009,
+		//Index: 101431009,
+		tabIndex: 101431004,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -463,14 +467,11 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 
 	}
 
-
 	function FocoRegistro(registro) {
 		setTimeout(function () {
 			$("#gridFormasPago").dxDataGrid({ focusedRowKey: registro });
 		}, 500);
 	}
-
-
 
 	//Nuevo
 	$rootScope.nuevaFormaPago = function () {
@@ -557,7 +558,5 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 			}
 		}
 	});
-
-
 
 });

@@ -107,10 +107,10 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 				List<SqlParameter> sql_parametros = new List<SqlParameter>()
 				{
 					new SqlParameter("@codigo", codigo),
-					new SqlParameter("@IntIdRetencion", objeto.IntIdFormaPago),
+					new SqlParameter("@IntIdFormaPago", objeto.IntIdFormaPago),
 					new SqlParameter("@StrDescripcion", objeto.StrDescripcion),
 					new SqlParameter("@IntFpGrupo", objeto.IntFpGrupo),
-					new SqlParameter("@IntFpPuntosColombia", objeto.IntFpPuntosColombia),
+					new SqlParameter("@IntFpPuntosColombia", objeto.IntFpPuntosColombia ?? (object)DBNull.Value),
 					new SqlParameter("@IntComision", objeto.IntComision),
 					new SqlParameter("@IntRetencion", objeto.IntRetencion),
 					new SqlParameter("@IntConsulta", objeto.IntConsulta),
@@ -126,9 +126,9 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 					+ "IntFpPuntosColombia = @IntFpPuntosColombia,"
 					+ "IntComision = @IntComision,"
 					+ "IntRetencion = @IntRetencion,"
-					+ "IntConsulta = @IntConsulta"
-					+ "IntPos = @IntPos"
-					+ "StrCodigoDIAN = @StrCodigoDIAN"
+					+ "IntConsulta = @IntConsulta,"
+					+ "IntPos = @IntPos,"
+					+ "StrCodigoDIAN = @StrCodigoDIAN "
 					+ "WHERE IntIdFormaPago = @codigo", cambio_codigo);
 
 				var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
