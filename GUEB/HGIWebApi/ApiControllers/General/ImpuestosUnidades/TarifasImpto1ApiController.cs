@@ -37,18 +37,18 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
-					resultado = datos.Select(d => new
+					resultado = new
 					{
-						d.IntIdCodigo,
-						d.StrDescripcion,
-						intValor = d.intValor * 100,
-						Permiso = new
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(d => new
 						{
-							auth.App_Opcion_Usuario.Ingresar,
-							auth.App_Opcion_Usuario.Editar,
-							auth.App_Opcion_Usuario.Eliminar,
-						}
-					});
+							d.IntIdCodigo,
+							d.StrDescripcion,
+							intValor = d.intValor * 100,
+						})
+					};
 				}
 				else
 				{
@@ -94,17 +94,16 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 				var resultado = new
 				{
-					datos.IntIdCodigo,
-					datos.StrDescripcion,
-					intValor = datos.intValor * 100,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						datos.IntIdCodigo,
+						datos.StrDescripcion,
+						intValor = datos.intValor * 100,
 					}
 				};
-
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -142,16 +141,17 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
-					datos.IntIdCodigo,
-					datos.StrDescripcion,
-					intValor = datos.intValor * 100,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						datos.IntIdCodigo,
+						datos.StrDescripcion,
+						intValor = datos.intValor * 100,
 					}
 				};
+
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -183,14 +183,14 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 				var resultado = new
 				{
-					datos.IntIdCodigo,
-					datos.StrDescripcion,
-					intValor = datos.intValor * 100,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						datos.IntIdCodigo,
+						datos.StrDescripcion,
+						intValor = datos.intValor * 100,
 					}
 				};
 
@@ -227,14 +227,14 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 				var resultado = new
 				{
-					datos.IntIdCodigo,
-					datos.StrDescripcion,
-					intValor = datos.intValor * 100,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						datos.IntIdCodigo,
+						datos.StrDescripcion,
+						intValor = datos.intValor * 100,
 					}
 				};
 

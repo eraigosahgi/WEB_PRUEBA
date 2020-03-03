@@ -19,9 +19,9 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 	$('#lbltituloPagina').text("Maestro de Tarifas de Impuestos 1");
 	$('#lblRutaPagina').text("Tarifas de Impuestos 1");
 
-	obtener();
+	Maestro_TarifasImpto1_Obtener();
 
-	function obtener() {
+	function Maestro_TarifasImpto1_Obtener() {
 		TarifasImpto1_Storage = [];
 		AlmacenTarifasImpto1 = new DevExpress.data.ArrayStore({
 			key: "IntIdCodigo",
@@ -34,6 +34,11 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 	$scope.CodigoTarifaImpto1;
 	//Consultar
 	$rootScope.consultarTarifasImpto1 = function (data) {
+		Agregar = data.Ingresar;
+		Editar = data.Editar;
+		Eliminar = data.Eliminar;
+
+		data = data.Datos;
 		TarifasImpto1 = data;
 		$rootScope.cargarTarifasImpto1(TarifasImpto1);
 		$("#gridTarifasImpto1").dxDataGrid({
@@ -68,16 +73,39 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 				allowedPageSizes: [10, 15, 20],
 				showInfo: true
 			},
+			columnChooser: {
+				enabled: true,
+				mode: "select",
+				title: "Selector de Columnas"
+			},
 			onContentReady: function (e) {
-				if (Agregar) {
-					$("#BtnAgregarTarifasImpto1").dxButton({
-						icon: "plus",
-						onClick: function (e) {
+			},
+			onToolbarPreparing: function (e) {
+				var dataGrid = e.component;
+
+				e.toolbarOptions.items.unshift({
+
+					location: "after",
+					widget: "dxButton",
+					options: {
+						icon: "refresh",
+						onClick: function () {
+							Maestro_TarifasImpto1_Obtener();
+						}
+					}
+				},
+				{
+					location: "after",
+					widget: "dxButton",
+					visible: Agregar,
+					options: {
+						icon: "add",
+						onClick: function () {
 							abrirModal('modal_TarifasImpto1');
 							$rootScope.nuevaTarifaImpto1();
 						}
-					});
-				}
+					}
+				})
 			},
 			onFocusedRowChanged: function (e) {
 				try {
@@ -92,10 +120,10 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					Agregar = options.data.Permiso.Ingresar;
+					//Agregar = options.data.Permiso.Ingresar;
 
-					Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
+					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
@@ -148,14 +176,6 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 			$("#gridTarifasImpto1").dxDataGrid("instance").refresh();
 		});
 	}
-
-	//Boton actualizar
-	$("#BtnActualizarTarifasImpto1").dxButton({
-		icon: "refresh",
-		onClick: function (e) {
-			obtener();
-		}
-	});
 
 	//Carga los Datos al array
 	$rootScope.cargarTarifasImpto1 = function (data) {
@@ -260,15 +280,11 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 			});
 
 			SrvTarifasImpto1.Guardar(ObjTarifasImpto1).then(function (data) {
+				data = data.Datos;
 				var NuevaTarifaImpto1 = [{
 					IntIdCodigo: data.IntIdCodigo,
 					StrDescripcion: data.StrDescripcion,
 					intValor: data.intValor,
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
 				}];
 				CodigoTarifaImpto1Global = data.IntIdCodigo;
 				$rootScope.cargarTarifasImpto1(NuevaTarifaImpto1);
@@ -294,16 +310,11 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 			});
 
 			SrvTarifasImpto1.Editar(ObjTarifasImpto1, CodigoTarifaImpto1Global).then(function (data) {
-
+				data = data.Datos;
 				var TarifaImpto1Actualizada = {
 					IntIdCodigo: data.IntIdCodigo,
 					StrDescripcion: data.StrDescripcion,
 					intValor: data.intValor,
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
 				};
 
 				//Validamos si cambio la clave primaria del Maestro

@@ -36,28 +36,36 @@ namespace HGIWebApi.ApiControllers.Administracion
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
-					resultado = datos.Select(d => new
+
+					resultado = new
 					{
-						d.Borrar,
-						d.IntDiasCalendario,
-						d.IntIdAno,
-						d.IntIpc1,
-						d.IntPeriodosAdm,
-						d.IntPeriodosCon,
-						d.IntPeriodosNom1,
-						d.IntSalarioMinimo,
-						d.IntSubTransporte,
-						d.IntUvt,
-						d.IntValCC,
-						d.IntValEsap,
-						d.IntValICBF,
-						d.IntValMinE,
-						d.IntValPension,
-						d.IntValPensionE,
-						d.IntValSalud,
-						d.IntValSaludE,
-						d.IntValSena,
-					});
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(d => new
+						{
+							d.Borrar,
+							d.IntDiasCalendario,
+							d.IntIdAno,
+							d.IntIpc1,
+							d.IntPeriodosAdm,
+							d.IntPeriodosCon,
+							d.IntPeriodosNom1,
+							d.IntSalarioMinimo,
+							d.IntSubTransporte,
+							d.IntUvt,
+							d.IntValCC,
+							d.IntValEsap,
+							d.IntValICBF,
+							d.IntValMinE,
+							d.IntValPension,
+							d.IntValPensionE,
+							d.IntValSalud,
+							d.IntValSaludE,
+							d.IntValSena,
+
+						})
+					};
 				}
 				else
 				{

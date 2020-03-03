@@ -36,19 +36,19 @@ namespace HGIWebApi.ApiControllers
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
-					resultado = datos.Select(d => new
+					resultado = new
 					{
-						d.IntIdIva,
-						d.StrDescripcion,
-						intValor = d.intValor * 100,
-						intValor2 = d.intValor2 * 100,
-						Permiso = new
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(d => new
 						{
-							auth.App_Opcion_Usuario.Ingresar,
-							auth.App_Opcion_Usuario.Editar,
-							auth.App_Opcion_Usuario.Eliminar,
-						}
-					});
+							d.IntIdIva,
+							d.StrDescripcion,
+							intValor = d.intValor * 100,
+							intValor2 = d.intValor2 * 100,
+						})
+					};
 				}
 				else
 				{
@@ -94,15 +94,15 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = new
 				{
-					datos.IntIdIva,
-					datos.StrDescripcion,
-					intValor = datos.intValor * 100,
-					intValor2 = datos.intValor2 * 100,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						datos.IntIdIva,
+						datos.StrDescripcion,
+						intValor = datos.intValor * 100,
+						intValor2 = datos.intValor2 * 100,
 					}
 				};
 
@@ -142,17 +142,18 @@ namespace HGIWebApi.ApiControllers
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
-					datos.IntIdIva,
-					datos.StrDescripcion,
-					intValor = datos.intValor * 100,
-					intValor2 = datos.intValor2 * 100,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						datos.IntIdIva,
+						datos.StrDescripcion,
+						intValor = datos.intValor * 100,
+						intValor2 = datos.intValor2 * 100,
 					}
 				};
+
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -185,15 +186,15 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = new
 				{
-					datos.IntIdIva,
-					datos.StrDescripcion,
-					intValor = datos.intValor * 100,
-					intValor2 = datos.intValor2 * 100,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						datos.IntIdIva,
+						datos.StrDescripcion,
+						intValor = datos.intValor * 100,
+						intValor2 = datos.intValor2 * 100,
 					}
 				};
 
@@ -231,15 +232,15 @@ namespace HGIWebApi.ApiControllers
 
 				var resultado = new
 				{
-					datos.IntIdIva,
-					datos.StrDescripcion,
-					intValor = datos.intValor * 100,
-					intValor2 = datos.intValor2 * 100,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						datos.IntIdIva,
+						datos.StrDescripcion,
+						intValor = datos.intValor * 100,
+						intValor2 = datos.intValor2 * 100,
 					}
 				};
 

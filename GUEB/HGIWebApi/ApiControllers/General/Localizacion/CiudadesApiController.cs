@@ -39,19 +39,19 @@ namespace HGIWebApi.ApiControllers
 				{
 					resultado = ciudades.Select(d => new
 					{
-						d.StrIdCiudad,
-						d.StrDescripcion,
-						d.StrCodigoPaisIso,
-						d.StrDepartamento,
-						d.StrDivipola,
-						d.StrMunicipio,
-						d.StrPais,
-						d.StrZona,
-						Permiso = new
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = new
 						{
-							auth.App_Opcion_Usuario.Ingresar,
-							auth.App_Opcion_Usuario.Editar,
-							auth.App_Opcion_Usuario.Eliminar,
+							d.StrIdCiudad,
+							d.StrDescripcion,
+							d.StrCodigoPaisIso,
+							d.StrDepartamento,
+							d.StrDivipola,
+							d.StrMunicipio,
+							d.StrPais,
+							d.StrZona,
 						}
 					});
 				}
@@ -99,19 +99,19 @@ namespace HGIWebApi.ApiControllers
 				TblCiudades ciudad = _ciudad.Consultar(codigo_ciudad);
 				var resultado = new
 				{
-					ciudad.StrIdCiudad,
-					ciudad.StrDescripcion,
-					ciudad.StrCodigoPaisIso,
-					ciudad.StrDepartamento,
-					ciudad.StrDivipola,
-					ciudad.StrMunicipio,
-					ciudad.StrPais,
-					ciudad.StrZona,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						ciudad.StrIdCiudad,
+						ciudad.StrDescripcion,
+						ciudad.StrCodigoPaisIso,
+						ciudad.StrDepartamento,
+						ciudad.StrDivipola,
+						ciudad.StrMunicipio,
+						ciudad.StrPais,
+						ciudad.StrZona,
 					}
 				};
 

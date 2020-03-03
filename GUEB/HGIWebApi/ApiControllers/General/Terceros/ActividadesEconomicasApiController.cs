@@ -39,16 +39,16 @@ namespace HGIWebApi.ApiControllers
 				{
 					resultado = _actividades.Select(d => new
 					{
-						d.Borrar,
-						d.DIntTarCree,
-						d.IntTarifaCree,
-						d.StrIdActividadEco,
-						d.StrDescripcion,
-						Permiso = new
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = new
 						{
-							auth.App_Opcion_Usuario.Ingresar,
-							auth.App_Opcion_Usuario.Editar,
-							auth.App_Opcion_Usuario.Eliminar,
+							d.Borrar,
+							d.DIntTarCree,
+							d.IntTarifaCree,
+							d.StrIdActividadEco,
+							d.StrDescripcion,
 						}
 					});
 				}
@@ -96,16 +96,16 @@ namespace HGIWebApi.ApiControllers
 				TblActividadEco actividad = _actividad.Consultar(codigo_ActividadEco);
 				var resultado = new
 				{
-					actividad.Borrar,
-					actividad.DIntTarCree,
-					actividad.IntTarifaCree,
-					actividad.StrIdActividadEco,
-					actividad.StrDescripcion,
-					Permiso = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
+						actividad.Borrar,
+						actividad.DIntTarCree,
+						actividad.IntTarifaCree,
+						actividad.StrIdActividadEco,
+						actividad.StrDescripcion,
 					}
 				};
 

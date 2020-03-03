@@ -34,9 +34,9 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 	$('#lbltituloPagina').text("Maestro de Empresas");
 	$('#lblRutaPagina').text("Empresas");
 
-	obtener();
+	Maestro_Empresas_Obtener();
 
-	function obtener() {
+	function Maestro_Empresas_Obtener() {
 		Empresas_Storage = [];
 		AlmacenEmpresas = new DevExpress.data.ArrayStore({
 			key: "IntIdEmpresa",
@@ -53,6 +53,12 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 	//Consultar Empresas
 
 	$rootScope.consultarEmpresas = function (data) {
+
+		Agregar = data.Ingresar;
+		Editar = data.Editar;
+		Eliminar = data.Eliminar;
+
+		data = data.Datos;
 		Empresas = data;
 		$rootScope.cargarEmpresas(Empresas);
 		$("#gridEmpresas").dxDataGrid({
@@ -93,15 +99,33 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 				title: "Selector de Columnas"
 			},
 			onContentReady: function (e) {
-				if (Agregar) {
-					$("#BtnAgregarEmpresa").dxButton({
-						icon: "plus",
-						onClick: function (e) {
-							abrirModal('modal_Empresas');
+			},
+			onToolbarPreparing: function (e) {
+				var dataGrid = e.component;
+
+				e.toolbarOptions.items.unshift({
+
+					location: "after",
+					widget: "dxButton",
+					options: {
+						icon: "refresh",
+						onClick: function () {
+							Maestro_Empresas_Obtener();
+						}
+					}
+				},
+				{
+					location: "after",
+					widget: "dxButton",
+					visible: Agregar,
+					options: {
+						icon: "add",
+						onClick: function () {
+							EmpresasIrAGestion();
 							$rootScope.nuevaEmpresa();
 						}
-					});
-				}
+					}
+				})
 			},
 			onFocusedRowChanged: function (e) {
 				try {
@@ -116,16 +140,16 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					Agregar = options.data.Permiso.Ingresar;
+					//Agregar = options.data.Permiso.Ingresar;
 
-					Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
+					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
 							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								onClick: function () {
-									abrirModal('modal_Empresas');
+									EmpresasIrAGestion();
 									$rootScope.editarEmpresa(options.data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
@@ -133,11 +157,7 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 					.append(
 							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
-
-									var r = confirm("Desea eliminar la Empresa '" + options.data.IntIdEmpresa + "' ?");
-									if (r == true) {
-										$rootScope.EliminarEmpresa(options.data.IntIdEmpresa);
-									}
+									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdEmpresa + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarEmpresa, options.data.IntIdEmpresa);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -189,13 +209,6 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 		});
 	}
 
-	//Boton actualizar
-	$("#BtnActualizarEmpresa").dxButton({
-		icon: "refresh",
-		onClick: function (e) {
-			obtener();
-		}
-	});
 	//Carga los Datos al array
 	$rootScope.cargarEmpresas = function (data) {
 		if (data != "") {
@@ -205,7 +218,7 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 			});
 		}
 	}
-	
+
 
 });
 
@@ -231,8 +244,7 @@ var Datos_Empresa_Codigo,
 	Datos_Apl1,
 	Datos_Apl2,
 	Datos_Apl3,
-	Datos_Apl4
-	;
+	Datos_Apl4;
 
 
 app.controller('GestionEmpresasController', function GestionEmpresasController($scope, $rootScope, $location, SrvComboTabla, SrvEmpresas) {
@@ -244,7 +256,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		});
 
 
-	
+
 	$("#txtEmpresa_Id").dxTextBox({
 		tabIndex: 101511001,
 		name: "controlTxtEmpresa_Codigo",
@@ -339,7 +351,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		}
 	});
 
-	
+
 
 	$("#txtEmpresa_Web").dxTextBox({
 		tabIndex: 101511010,
@@ -378,7 +390,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	});
 
 	SrvComboTabla.ObtenerFiltro({
-		Titulo:'Actividad Económica',
+		Titulo: 'Actividad Económica',
 		Nombre: 'ActividadEconomica',
 		urlapi: '/api/ActividadesEconomicas/Consultar?valida_permiso=false',
 		ValidarVacio: true,
@@ -390,7 +402,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		$scope.txtEmpresa_Actividad_Economica = Datos;
 	});
 
-	
+
 
 	$("#txtEmpresa_Serial").dxTextBox({
 		tabIndex: 101511015,
@@ -495,8 +507,10 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
+			EmpresasIrAConsulta();
 		}
 	});
+
 
 
 	function GuardarEmpresa() {
@@ -535,20 +549,37 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 			SrvEmpresas.Guardar(ObjEmpresa).then(function (data) {
 
-
-
+				data = data.Datos;
 
 				var NuevaEmpresa = [{
 					IntIdEmpresa: data.IntIdEmpresa,
-					StrEmpresa: data.StrDescripcion,
+					StrEmpresa: data.StrEmpresa,
 					StrNit: data.StrNit,
 					StrSerialFacturaE: data.StrSerialFacturaE,
 					StrSerialCloudServices: data.StrSerialCloudServices,
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
+
+					IntAutoRetenedor: data.IntAutoRetenedor,
+					IntGranContribuyente: data.IntGranContribuyente,
+					IntRegimen: data.IntRegimen,
+					IntResp05: data.IntResp05,
+					IntResp07: data.IntResp07,
+					IntResp09: data.IntResp09,
+					IntResp35: data.IntResp35,
+					IntTipoPersona: data.IntTipoPersona,
+					StrActividad: data.StrActividad,
+					StrCiudad: data.StrCiudad,
+					StrDireccion: data.StrDireccion,
+					StrDV: data.StrDV,
+					StrEan: data.StrEan,
+					StrFax: data.StrFax,
+					StrMail: data.StrMail,
+					StrTelefono: data.StrTelefono,
+					StrTipoId: data.StrTipoId,
+					StrWeb: data.StrWeb,
+					IntApl1: data.IntApl1,
+					IntApl2: data.IntApl2,
+					IntApl3: data.IntApl3,
+					IntApl4: data.IntApl4,
 				}];
 				CodigoEmpresaGlobal = data.IntIdEmpresa;
 				$rootScope.cargarEmpresas(NuevaEmpresa);
@@ -559,10 +590,9 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 				$("#gridEmpresas").dxDataGrid("instance").refresh();
 				$("#gridEmpresas").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
-				//Cierro la vista modal
-				cerrarModal('modal_Empresas');
+				EmpresasIrAConsulta();
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');	
 			}, function (response) {
 				$('#txtEmpresa_Id').focus();
 			});
@@ -602,6 +632,8 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 			SrvEmpresas.Editar(ObjEmpresa).then(function (data) {
 
+				data = data.Datos;
+
 				var EmpresaActualizada = {
 					IntIdEmpresa: data.IntIdEmpresa,
 					StrEmpresa: data.StrEmpresa,
@@ -631,13 +663,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 					IntApl2: data.IntApl2,
 					IntApl3: data.IntApl3,
 					IntApl4: data.IntApl4,
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
 				};
-				console.log(EmpresaActualizada);
 
 				//Validamos si cambio la clave primaria del Maestro
 				if (data.IntIdEmpresa != CodigoEmpresaGlobal) {
@@ -663,10 +689,9 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 				$("#gridEmpresas").dxDataGrid("instance").refresh();
 				$("#gridEmpresas").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
-				//Cierro la vista modal				
-				cerrarModal('modal_Empresas');
+				EmpresasIrAConsulta();
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 			}, function (response) {
 				$('#txtEmpresa_Id').focus();
 			});
@@ -714,7 +739,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		$("#txtEmpresa_Resp13").dxCheckBox({ value: data.IntGranContribuyente });
 		$("#txtEmpresa_Resp15").dxCheckBox({ value: data.IntAutoRetenedor });
 		$("#txtEmpresa_Resp35").dxCheckBox({ value: data.IntResp35 });
-		
+
 
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
@@ -723,7 +748,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	}
 
 	limpiarEmpresa = function () {
-				
+
 		$("#txtEmpresa_Id").dxTextBox({ disabled: false, value: "" });
 		$("#txtEmpresa_Descripcion").dxTextBox({ value: "" });
 		Set_TipoId("");
@@ -772,7 +797,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 			if (CodigoEmpresaGlobal != undefined && CodigoEmpresaGlobal != "") {
 				AlmacenEmpresas.byKey(CodigoEmpresaGlobal)
 					.done(function (data) {
-						abrirModal('modal_Empresas');
+						EmpresasIrAGestion();
 						$rootScope.editarEmpresa(data);
 					})
 					.fail(function (error) {
@@ -784,3 +809,15 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 
 });
+
+
+//Gestionar consulta y edición
+function EmpresasIrAConsulta() {
+	$("#PnlGridEmpresas").show();
+	$("#PnlGestionEmpresas").hide();
+}
+
+function EmpresasIrAGestion() {
+	$("#PnlGridEmpresas").hide();
+	$("#PnlGestionEmpresas").show();
+}

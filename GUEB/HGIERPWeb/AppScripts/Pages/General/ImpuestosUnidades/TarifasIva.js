@@ -19,9 +19,9 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 	$('#lbltituloPagina').text("Maestro de Tarifas de IVA");
 	$('#lblRutaPagina').text("Tarifas de IVA");
 
-	obtener();
+	Maestro_TarifasIva_Obtener();
 
-	function obtener() {
+	function Maestro_TarifasIva_Obtener() {
 		TarifasIva_Storage = [];
 		AlmacenTarifasIva = new DevExpress.data.ArrayStore({
 			key: "IntIdIva",
@@ -34,6 +34,12 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 	$scope.CodigoTarifaIva;
 	//Consultar Tarifas de Iva
 	$rootScope.consultarTarifasIva = function (data) {
+
+		Agregar = data.Ingresar;
+		Editar = data.Editar;
+		Eliminar = data.Eliminar;
+
+		data = data.Datos;
 		TarifasIva = data;
 		$rootScope.cargarTarifasIva(TarifasIva);
 		$("#gridTarifasIva").dxDataGrid({
@@ -68,16 +74,39 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 				allowedPageSizes: [10, 15, 20],
 				showInfo: true
 			},
+			columnChooser: {
+				enabled: true,
+				mode: "select",
+				title: "Selector de Columnas"
+			},
 			onContentReady: function (e) {
-				if (Agregar) {
-					$("#BtnAgregarTarifaIva").dxButton({
-						icon: "plus",
-						onClick: function (e) {
+			},
+			onToolbarPreparing: function (e) {
+				var dataGrid = e.component;
+
+				e.toolbarOptions.items.unshift({
+
+					location: "after",
+					widget: "dxButton",
+					options: {
+						icon: "refresh",
+						onClick: function () {
+							Maestro_TarifasIva_Obtener();
+						}
+					}
+				},
+				{
+					location: "after",
+					widget: "dxButton",
+					visible: Agregar,
+					options: {
+						icon: "add",
+						onClick: function () {
 							abrirModal('modal_TarifasIva');
 							$rootScope.nuevaTarifaIva();
 						}
-					});
-				}
+					}
+				})
 			},
 			onFocusedRowChanged: function (e) {
 				try {
@@ -92,10 +121,10 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					Agregar = options.data.Permiso.Ingresar;
+					//Agregar = options.data.Permiso.Ingresar;
 
-					Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
+					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
@@ -109,11 +138,7 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 					.append(
 							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
-
-									var r = confirm("Desea eliminar el registro '" + options.data.IntIdIva + "' ?");
-									if (r == true) {
-										$rootScope.EliminarTarifaIva(options.data.IntIdIva);
-									}
+									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdIva + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTarifaIva, options.data.IntIdIva);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -155,14 +180,6 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 			$("#gridTarifasIva").dxDataGrid("instance").refresh();
 		});
 	}
-
-	//Boton actualizar
-	$("#BtnActualizarTarifaIva").dxButton({
-		icon: "refresh",
-		onClick: function (e) {
-			obtener();
-		}
-	});
 
 	//Carga los Datos al array
 	$rootScope.cargarTarifasIva = function (data) {
@@ -279,16 +296,12 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 			});
 
 			SrvTarifasIva.Guardar(ObjTarifasIva).then(function (data) {
+				data = data.Datos;
 				var NuevaTarifaIva = [{
 					IntIdIva: data.IntIdIva,
 					StrDescripcion: data.StrDescripcion,
 					intValor: data.intValor,
 					intValor2: data.intValor2,
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
 				}];
 				CodigoTarifaIvaGlobal = data.IntIdIva;
 				$rootScope.cargarTarifasIva(NuevaTarifaIva);
@@ -315,17 +328,12 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 			});
 
 			SrvTarifasIva.Editar(ObjTarifasIva, CodigoTarifaIvaGlobal).then(function (data) {
-
+				data = data.Datos;
 				var TarifaIvaActualizada = {
 					IntIdIva: data.IntIdIva,
 					StrDescripcion: data.StrDescripcion,
 					intValor: data.intValor,
 					intValor2: data.intValor2,
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
 				};
 
 				//Validamos si cambio la clave primaria del Maestro
@@ -362,7 +370,7 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		}
 
 	}
-	
+
 	function FocoRegistro(registro) {
 		setTimeout(function () {
 			$("#gridTarifasIva").dxDataGrid({ focusedRowKey: registro });

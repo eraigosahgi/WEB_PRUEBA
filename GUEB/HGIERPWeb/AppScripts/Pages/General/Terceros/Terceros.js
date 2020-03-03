@@ -51,22 +51,24 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 	$('#lbltituloPagina').text("Maestro de Terceros");
 	$('#lblRutaPagina').text("Terceros");
 
-	obtener();
+	Maestro_Terceros_Obtener();
 
-	function obtener() {
+	function Maestro_Terceros_Obtener() {
 		Terceros_Storage = [];
 		AlmacenTerceros = new DevExpress.data.ArrayStore({
 			key: "IdSeguridad",
 			data: Terceros_Storage
 		});
 		SrvTerceros.ObtenerConPaginacion(Desde, Hasta).then(function (response) {
+
 			$rootScope.consultarTerceros(response);
 			//*************************************************************************				
 			CantRegCargados = AlmacenTerceros._array.length;
 			CargarAsyn();
 			function CargarAsyn() {
 				SrvTerceros.ObtenerConPaginacion(CantRegCargados, TotalRegistros).then(function (data) {
-					CantRegCargados += data.length;
+					CantRegCargados += data.Datos.length;
+					data = data.Datos;
 					if (data.length > 0) {
 						CargarTerceros(data);
 						CargarAsyn();
@@ -86,7 +88,14 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 	//Consultar Terceros
 
 	$rootScope.consultarTerceros = function (data) {
+
+		Agregar = data.Ingresar;
+		Editar = data.Editar;
+		Eliminar = data.Eliminar;
+
+		data = data.Datos;
 		Terceros = data;
+
 		$rootScope.CargarTerceros(Terceros);
 		$("#gridTerceros").dxDataGrid({
 			dataSource: {
@@ -126,15 +135,33 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 				showInfo: true
 			},
 			onContentReady: function (e) {
-				if (Agregar) {
-					$("#BtnAgregarTercero").dxButton({
-						icon: "plus",
-						onClick: function (e) {
-							abrirModal('modal_Terceros');
+			},
+			onToolbarPreparing: function (e) {
+				var dataGrid = e.component;
+
+				e.toolbarOptions.items.unshift({
+
+					location: "after",
+					widget: "dxButton",
+					options: {
+						icon: "refresh",
+						onClick: function () {
+							Maestro_Empresas_Obtener();
+						}
+					}
+				},
+				{
+					location: "after",
+					widget: "dxButton",
+					visible: Agregar,
+					options: {
+						icon: "add",
+						onClick: function () {
+							TercerosIrAGestion();
 							$rootScope.NuevoTercero();
 						}
-					});
-				}
+					}
+				})
 			},
 			onFocusedRowChanged: function (e) {
 				try {
@@ -149,16 +176,16 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					Agregar = options.data.Permiso.Ingresar;
+					//Agregar = options.data.Permiso.Ingresar;
 
-					Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
+					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
 							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								onClick: function () {
-									abrirModal('modal_Terceros');
+									TercerosIrAGestion();
 									$rootScope.editarTercero(options.data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
@@ -166,11 +193,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 					.append(
 							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
-
-									var r = confirm("Desea eliminar el Tercero '" + options.data.StrIdTercero + "' ?");
-									if (r == true) {
-										$rootScope.EliminarTercero(options.data.IdSeguridad);
-									}
+									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdTercero + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTercero, options.data.IdSeguridad);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -259,13 +282,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 			$("#gridTerceros").dxDataGrid("instance").refresh();
 		});
 	}
-	//Boton actualizar
-	$("#BtnActualizarTercero").dxButton({
-		icon: "refresh",
-		onClick: function (e) {
-			obtener();
-		}
-	});
+
 	//Carga los Datos al array
 	$rootScope.CargarTerceros = function (data) {
 		if (data != "") {
@@ -659,6 +676,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
+			TercerosIrAConsulta();
 		}
 	});
 
@@ -716,8 +734,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 			SrvTerceros.Guardar(ObjTercero).then(function (data) {
 
-
-
+				data = data.Datos;
 
 				var NuevoTercero = [{
 					IdSeguridad: data.IdSeguridad,
@@ -749,25 +766,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					IntResp07: data.IntResp07,
 					IntResp09: data.IntResp09,
 					IntResp35: data.IntResp35,
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
 				}];
+
 				CodigoTerceroGlobal = data.IdSeguridad;
 				$rootScope.CargarTerceros(NuevoTercero);
 				FocoRegistro(data.StrIdTercero);
 
 
-
-
 				$("#gridTerceros").dxDataGrid("instance").refresh();
 				$("#gridTerceros").dxDataGrid("instance").focus();
+
+				TercerosIrAConsulta();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
-				//Cierro la vista modal
-				cerrarModal('modal_Terceros');
 			}, function (response) {
 				//$('#txtTercero_Id').focus();
 			});
@@ -808,6 +819,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 			SrvTerceros.Editar(ObjTercero).then(function (data) {
 
+				data = data.Datos;
+
 				var TerceroActualizada = {
 					IdSeguridad: data.IdSeguridad,
 					Identificacion: data.Identificacion,
@@ -838,11 +851,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					IntResp07: data.IntResp07,
 					IntResp09: data.IntResp09,
 					IntResp35: data.IntResp35,
-					Permiso: {
-						Agregar: Agregar,
-						Editar: Editar,
-						Eliminar: Eliminar
-					}
 				};
 
 				//Si solo cambio datos de la unidad, entonces solo hacemos update
@@ -856,10 +864,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				FocoRegistro(data.StrIdTercero);
 				$("#gridTerceros").dxDataGrid("instance").refresh();
 				$("#gridTerceros").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
-				//Cierro la vista modal				
-				cerrarModal('modal_Terceros');
+				TercerosIrAConsulta();
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 			}, function (response) {
 				//$('#txtTercero_Id').focus();
 			});
@@ -966,7 +973,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			if (CodigoTerceroGlobal != undefined && CodigoTerceroGlobal != "") {
 				AlmacenTerceros.byKey(CodigoTerceroGlobal)
 					.done(function (data) {
-						abrirModal('modal_Terceros');
+						TercerosIrAGestion();
 						$rootScope.editarTercero(data);
 					})
 					.fail(function (error) {
@@ -1008,4 +1015,15 @@ function FocoRegistro(registro) {
 function TeclaEnterTerceroTipoPersona() {
 
 	angular.element('#GestionTercerosController').scope().TeclaEnterTerceroTipoPersonaCtrl(txt_hgi_TipoPersona);
+}
+
+//Gestionar consulta y edición
+function TercerosIrAConsulta() {
+	$("#PnlGridTerceros").show();
+	$("#PnlGestionTerceros").hide();
+}
+
+function TercerosIrAGestion() {
+	$("#PnlGridTerceros").hide();
+	$("#PnlGestionTerceros").show();
 }

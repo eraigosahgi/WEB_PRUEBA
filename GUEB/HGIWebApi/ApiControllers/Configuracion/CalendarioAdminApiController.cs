@@ -36,22 +36,29 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
-					resultado = datos.Select(d => new
+					resultado = new
 					{
-						d.DatFechaFinal,
-						d.DatFechaInicial,
-						d.IntAno,
-						d.IntCambio,
-						d.IntDias,
-						d.IntFestivos,
-						d.IntMes,
-						d.IntPaaG,
-						d.IntPer,
-						d.IntPeriodo,
-						d.IntTasa,
-						d.StrTexto1,
-						d.StrTexto2,
-					});
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(d => new
+						{
+							d.DatFechaFinal,
+							d.DatFechaInicial,
+							d.IntAno,
+							d.IntCambio,
+							d.IntDias,
+							d.IntFestivos,
+							d.IntMes,
+							d.IntPaaG,
+							d.IntPer,
+							d.IntPeriodo,
+							d.IntTasa,
+							d.StrTexto1,
+							d.StrTexto2,
+
+						})
+					};
 				}
 				else
 				{

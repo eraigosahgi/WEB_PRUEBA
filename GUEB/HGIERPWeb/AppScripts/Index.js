@@ -74,6 +74,7 @@ app.config(function ($routeProvider) {
 	.when("/Empresas", {
 		templateUrl: '/Views/Pages/General/Configuracion/EmpresasConsulta.html'
 	})
+	
 
 	/*USUARIOS Y PERMISOS*/
 	.when("/Usuarios", {

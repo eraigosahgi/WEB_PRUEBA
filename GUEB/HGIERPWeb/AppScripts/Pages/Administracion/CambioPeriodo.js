@@ -160,7 +160,10 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 					dataSource: data
 				});
 				if (data != '') {
-					Set_Periodo(data[0].Codigo);
+					if (datos_usuario[0].IntAnoAd == Codigo)
+						Set_Periodo(datos_usuario[0].IntPeriodoAd);
+					else
+						Set_Periodo(data[0].Codigo);
 				}
 			} catch (e) {
 				$('#wait').hide();
@@ -176,7 +179,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
 	setTimeout(function () {
 		$rootScope.cambiarPeriodo();
-	}, 300);
+	}, 500);
 
 });
 

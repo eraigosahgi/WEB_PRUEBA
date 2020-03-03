@@ -33,9 +33,38 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 				object resultado;
 				resultado = formatos.Select(d => new
 				{
-					Codigo = d.IntIdFormato.ToString(),
-					Descripcion = d.StrNombre
+
 				});
+
+				resultado = new
+				{
+					//auth.App_Opcion_Usuario.Ingresar,
+					//auth.App_Opcion_Usuario.Editar,
+					//auth.App_Opcion_Usuario.Eliminar,
+					Datos = formatos.Select(d => new
+					{
+						d.BitDetalleGrupo,
+						d.BitImprimeCartera,
+						d.BitSeparaDoc,
+						d.ByteFormato,
+						d.ByteFormato1,
+						d.ByteFormato2,
+						d.IntActualizaValores,
+						d.IntAgrupa,
+						d.IntAgrupaDetalle,
+						d.IntAnexoSoloTr,
+						d.IntDestino,
+						d.IntIdFormato,
+						d.IntImprimeImagenes,
+						d.IntNrCopias,
+						d.IntNroRegistros,
+						d.IntStickers,
+						d.IntTipo,
+						d.IntTipoCartera,
+						d.StrMarcaAgua,
+						d.StrNombre
+					})
+				};
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
