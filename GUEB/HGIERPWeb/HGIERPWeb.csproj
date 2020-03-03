@@ -162,6 +162,7 @@
     <Content Include="AppScripts\Index.js" />
     <Content Include="AppScripts\Pages\Administracion\CambioPeriodo.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Productos.js" />
+    <Content Include="AppScripts\Pages\Configuracion\Calendario.js" />
     <Content Include="AppScripts\Pages\Configuracion\Empresas.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\FormasPago.js" />
@@ -181,6 +182,7 @@
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosNotasDIAN.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProductos.js" />
+    <Content Include="AppScripts\Services\Configuracion\SrvCalendario.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvCalendarioAdmin.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvEmpresas.js" />
     <Content Include="AppScripts\Services\General\ApiFE\SrvFEResolucion.js" />
@@ -192,6 +194,7 @@
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvTarifasRetenciones.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvUnidades.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvCiudades.js" />
+    <Content Include="AppScripts\Services\General\PlataformaServicios\SrvPSConfiguraciones.js" />
     <Content Include="AppScripts\Services\General\SrvComboTabla.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTerceros.js" />
@@ -3072,6 +3075,8 @@
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosGestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosGestion.html" />
+    <Content Include="Views\Pages\General\Configuracion\CalendarioConsulta.html" />
+    <Content Include="Views\Pages\General\Configuracion\CalendarioGestion.html" />
     <Content Include="Views\Pages\General\Configuracion\EmpresasConsulta.html" />
     <Content Include="Views\Pages\General\Configuracion\EmpresasGestion.html" />
     <Content Include="Views\Pages\Demo\Demo.html" />

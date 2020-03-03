@@ -65,6 +65,7 @@
     <Compile Include="Administracion\Ctrl_ParametrosAnyo.cs" />
     <Compile Include="ApiFE\Ctrl_FEListas.cs" />
     <Compile Include="ApiFE\Ctrl_Resolucion.cs" />
+    <Compile Include="Configuracion\Ctrl_Calendario.cs" />
     <Compile Include="Configuracion\Ctrl_FormatosNet.cs" />
     <Compile Include="Configuracion\Ctrl_RegimenTrib.cs" />
     <Compile Include="Configuracion\Ctrl_Transacciones.cs" />
