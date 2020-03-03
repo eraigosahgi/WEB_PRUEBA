@@ -459,7 +459,7 @@ var impuestos_en_blanco = [{
 
 
 
-app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvTransacciones, SrvRegimenTrib) {
+app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvTransacciones, SrvRegimenTrib, SrvFEResolucion) {
 
 	$("#summary_transaccion").dxValidationSummary({ validationGroup: GrupoValidarTransaccionGestion });
 
@@ -1231,7 +1231,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 		});
 
-		SrvTransacciones.ConsultarResolucionPlataforma(ObjTransacciones).then(function (data) {
+		SrvFEResolucion.Consultar(ObjTransacciones).then(function (data) {
 
 			if (data != null) {
 				$("#TxtTransaccion_Dian_Prefijo").dxTextBox({ value: data.Prefijo });

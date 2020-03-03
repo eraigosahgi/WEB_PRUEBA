@@ -183,6 +183,7 @@
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProductos.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvCalendarioAdmin.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvEmpresas.js" />
+    <Content Include="AppScripts\Services\General\ApiFE\SrvFEResolucion.js" />
     <Content Include="AppScripts\Services\General\DatosFijos.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvFormasPago.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvMonedas.js" />

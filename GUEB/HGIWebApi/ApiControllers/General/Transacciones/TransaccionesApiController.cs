@@ -900,45 +900,9 @@ namespace HGIWebApi.ApiControllers
 
 
 		}
+		
 
-
-
-
-		// GET: api/TransaccionesApi
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/Transacciones/ConsultarResolucionPlataforma")]
-		public HttpResponseMessage ConsultarResolucionPlataforma(TblTransacciones datos_transaccion)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
-
-				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
-
-				string url_plataforma = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
-
-				Resolucion datos_resolucion = _transaccion.ConsultarResolucionPlataforma(url_plataforma, datos_transaccion);
-
-				Ctrl_Calendario _calendario = new Ctrl_Calendario(auth);
-				TblCalendarioAdm calendario = _calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, datos_resolucion);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
-
-
+		
 		#endregion
 
 	}

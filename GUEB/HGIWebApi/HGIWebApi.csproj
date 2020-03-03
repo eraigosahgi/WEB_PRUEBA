@@ -166,6 +166,7 @@
     <Compile Include="ApiControllers\Configuracion\DatosFijosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\EmpresasApiController.cs" />
     <Compile Include="ApiControllers\General\ApiFE\FEListasApiController.cs" />
+    <Compile Include="ApiControllers\General\ApiFE\FEResolucionApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\CambioMonedasApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\FormasPagoApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\MonedasApiController.cs" />
