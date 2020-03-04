@@ -7,7 +7,7 @@
 		//Obtener documento
 		this.ObtenerPorTransaccion = function(codigo_transaccion) {
 			return $http
-				.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ConsultarPendientes?codigo_transaccion=' + codigo_transaccion).then(function (response) {
+				.get(sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/ConsultarPendientes?codigo_transaccion=' + codigo_transaccion).then(function (response) {
 						return response.data;
 					},
 					function(response) {

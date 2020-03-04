@@ -278,11 +278,14 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <returns>objetos</returns>
 		public List<TblFacturaE> ConsultarPendientes(string codigo_transaccion)
 		{
-			var datos = (from item in context.TblFacturaE
-				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+			var datos = (from item in context.TblFacturaE.AsNoTracking()
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 				      && item.IntTransaccion.Equals(codigo_transaccion)
 				      && (item.IntProceso == 0 || (item.IntProceso > 91 && item.IntProceso < 95))
-				select item).ToList();
+					  && (item.IntEstado == 0)
+					  //&& (item.TblDocumentos.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo)
+					  //&& (item.TblDocumentos.DatFecha.Month >)
+				select item).OrderByDescending(x => x.IntDocumento).ToList();
 
 			return datos;
 		}
