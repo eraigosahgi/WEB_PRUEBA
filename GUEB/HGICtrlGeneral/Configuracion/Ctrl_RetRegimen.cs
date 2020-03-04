@@ -80,10 +80,10 @@ namespace HGICtrlGeneral.Configuracion
 					{
 						Insertar(item);
 					}
-					catch (Exception)
+					catch (Exception e)
 					{
 						context.Database.CurrentTransaction.Rollback();
-						throw;
+						throw new ApplicationException("Impuesto Duplicado");
 					}
 				}
 
@@ -95,10 +95,19 @@ namespace HGICtrlGeneral.Configuracion
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (lista_ret_regimen != null)
-					mensaje_adicional = string.Format("Código '{0}'", codigo_transaccion);
+				var error = e.Message;
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				if (error == "Impuesto Duplicado")
+				{
+					throw new ApplicationException("Impuesto Duplicado");
+				}
+				else
+				{
+					if (lista_ret_regimen != null)
+						mensaje_adicional = string.Format("Código '{0}'", codigo_transaccion);
+
+					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				}
 			}
 
 			return objeto_retorno;

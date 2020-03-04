@@ -39,31 +39,33 @@ namespace HGIData.ControllerSql
 			}
 			catch (Exception exec)
 			{
+
 				Cl_RegistroLog.EscribirLog(exec, MensajeCategoria.BaseDatos, MensajeTipo.Error, MensajeAccion.creacion);
 				throw new ApplicationException(exec.Message, exec.InnerException);
-				
+
+
 			}
 		}
-		
-        /// <summary>
+
+		/// <summary>
 		/// evento despues de editar el objeto
 		/// </summary>
-        public virtual void OnEdited(T entity)
-        {
-        }
+		public virtual void OnEdited(T entity)
+		{
+		}
 
-        /// <summary>
-        /// evento antes de editar el objeto
-        /// </summary>
-        public virtual void OnEditing(T entity)
-        {
-        
-        }
+		/// <summary>
+		/// evento antes de editar el objeto
+		/// </summary>
+		public virtual void OnEditing(T entity)
+		{
 
-        /// <summary>
-        /// evento antes de agregar el objeto
-        /// </summary>
-        public virtual void OnAdding(T entity)
+		}
+
+		/// <summary>
+		/// evento antes de agregar el objeto
+		/// </summary>
+		public virtual void OnAdding(T entity)
 		{
 		}
 

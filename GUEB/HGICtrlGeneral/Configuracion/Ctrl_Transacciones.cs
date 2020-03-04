@@ -42,12 +42,21 @@ namespace HGICtrlGeneral.Configuracion
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdTransaccion);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				if (e.InnerException.InnerException.Message.Contains("PK_TblRetRegimen"))
+				{
+					throw new ApplicationException("Impuesto duplicado");
+				}
+				else
+				{
+					string mensaje_adicional = string.Empty;
+
+					if (objeto != null)
+						mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdTransaccion);
+
+					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				}
 			}
 
 			return objeto_retorno;
