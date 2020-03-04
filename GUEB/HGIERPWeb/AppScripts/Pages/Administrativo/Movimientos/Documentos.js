@@ -70,8 +70,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 	var txtDocumento_Lista_Transacciones = "";
 	var txtDocumento_Numero_Documento = "";
-	var fecha_inicio = "";
-	var fecha_fin = "";
+	var fecha_inicio = new Date().toDateString();
+	var fecha_fin = new Date().toDateString();
 
 	var now = new Date().toDateString();
 
@@ -179,8 +179,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 		});
 
 
-		$("#Documento_Consulta_FechaInicial").dxDateBox({ value: datos[0].fecha_inicial_periodo });
-		$("#Documento_Consulta_FechaFinal").dxDateBox({ value: datos[0].fecha_final_periodo });
+		$("#Documento_Consulta_FechaInicial").dxDateBox({ value: new Date().toDateString() });
+		$("#Documento_Consulta_FechaFinal").dxDateBox({ value: new Date().toDateString() });
 	});
 
 

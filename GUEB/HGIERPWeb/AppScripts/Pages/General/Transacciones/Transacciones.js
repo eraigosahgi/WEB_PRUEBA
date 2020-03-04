@@ -111,7 +111,11 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 
 	//Consultar Transacciones
 	$rootScope.consultarTransacciones = function (data) {
-		Transacciones = data;
+		Agregar = data.Ingresar;
+		Editar = data.Editar;
+		Eliminar = data.Eliminar;
+
+		Transacciones = data.Datos;
 		$rootScope.cargarTransacciones(Transacciones);
 		$("#gridTransacciones").dxDataGrid({
 			dataSource: {
@@ -167,10 +171,10 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 				{
 					location: "after",
 					widget: "dxButton",
-					visible: true,
+					visible: Agregar,
 					options: {
 						icon: "add",
-						onClick: function () {
+						onClick: function () {							
 							TransaccionesIrAGestion();
 							$rootScope.nuevaTransaccion();
 						}
@@ -190,10 +194,10 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					Agregar = options.data.Permiso.Ingresar;
+					//Agregar = options.data.Permiso.Ingresar;
 
-					Editar = (options.data.Permiso.Editar == true || options.data.Permiso.Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (options.data.Permiso.Eliminar == true || options.data.Permiso.Eliminar == "visibility") ? "visibility" : "hidden";
+					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
@@ -212,7 +216,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:true;' class='dx-link dx-link-delete dx-icon-copy'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:true;' class='dx-link dx-link-delete dx-icon-copy'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
 
 									swal.fire({
@@ -246,7 +250,8 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			{
 				dataField: "IntIdTransaccion",
 				caption: "Transacción",
-				dataType: "string"
+				dataType: "string",
+				width: "10%"
 			}, {
 				caption: "Descripción",
 				dataField: "StrDescripcion",

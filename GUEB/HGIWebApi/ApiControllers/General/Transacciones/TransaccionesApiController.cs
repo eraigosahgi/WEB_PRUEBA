@@ -46,153 +46,154 @@ namespace HGIWebApi.ApiControllers
 				{
 					resultado = new
 					{
-						//GENERAL
-						transaccion.IntEmpresa,
-						transaccion.IntIdTransaccion,
-						transaccion.StrDescripcion,
-						transaccion.IntPuntoVenta,
-						transaccion.IntCuadre,
-						transaccion.IntOperacionDoc,
-						transaccion.IntTipoDocumentoElectronico,
-						transaccion.IntEstado,
-						transaccion.IntManConsecutivo,
-						transaccion.IntVisible,
-						transaccion.IntPrecioUnitario,
-						transaccion.IntImprimeCant0,
 
-						//DOCUMENTOS
-						transaccion.IntDctoRef,
-						transaccion.IntManMoneda,
-						transaccion.IntIva,
-						transaccion.IntFactura,
-						transaccion.IntDecimalesDet,
-						transaccion.IntDecimalesCartera,
-						transaccion.IntDecimalesTotales,
-						transaccion.IntPlazoDoc,
-						transaccion.IntUtilidad,
-						transaccion.IntActualizaConsecutivo,
-						transaccion.StrObservaciones,
-						transaccion.IntCasos,
-						transaccion.IntParametro1,
-						transaccion.IntOpControlReferencia,
-						transaccion.IntPagos,
-						transaccion.IntForPagoDIAN,
-						transaccion.IntConceptoDocAdicional,
-						transaccion.IntGratis,
-						transaccion.IntVlrBaseImpto,
-						transaccion.IntTalla,
-						transaccion.IntColor,
-						transaccion.IntLote,
-						transaccion.StrTerceroDef,
-						transaccion.StrClaseDef,
-						transaccion.StrFPAnticiposDef,
-						transaccion.StrValParametro1,
-						transaccion.StrValParametro2,
-						transaccion.StrValParametro3,
-						transaccion.StrValParametro4,
-						transaccion.IntEditableValor1,
-						transaccion.IntEditableValor2,
-						transaccion.IntEditableValor3,
-						transaccion.IntEditableValor4,
-						transaccion.IntManPresupuesto,
-
-						//CARTERA
-						transaccion.IntDefaultCartera,
-						transaccion.IntDescuentoFinProd,
-						transaccion.IntTipoReciboPago,
-
-						//INVENTARIOS
-						transaccion.StrFactorTexto,
-						transaccion.IntTipoTransaccion,
-						transaccion.IntTipoCosteo,
-						transaccion.IntIncrementaSerie,
-						transaccion.IntTrEnsamble,
-						transaccion.StrBodegaDef,
-						transaccion.StrBodegaDDef,
-						transaccion.StrCCostoDef,
-						transaccion.StrSubCCostoDef,
-						transaccion.StrSucursalesDef,
-						transaccion.IntCambiaVrUnitario,
-						transaccion.IntRegrabaDoc,
-
-						//PEDIDOS
-						transaccion.IntTransaccionPedido,
-						transaccion.IntTipoComprobante,
-						transaccion.IntTransaccionGenDocumento,
-
-						//DIAN
-						transaccion.StrNumResolucion,
-						transaccion.StrPrefijo,
-						transaccion.DatFechaIniResol,
-						transaccion.DatFechaResol,
-						transaccion.DatFechaAprob,
-						transaccion.IntDocI,
-						transaccion.IntDocF,
-						transaccion.StrClaveTecnicaDIAN,
-						transaccion.IntControlRangos,
-						transaccion.IntManejaAnexos,
-						transaccion.IntAgrupaDetalle,
-						transaccion.IntEmailDependencia,
-						transaccion.IntAvisoRango,
-						transaccion.IntAvisoRangoDias,
-						transaccion.IntMandatario,
-						transaccion.StrResolucion,
-						transaccion.IntEstadoFacturaE,
-						transaccion.IntDocRefDian,
-						transaccion.InDespatchReference,
-						transaccion.IntReceiptDocument,
-						transaccion.IntAdditionalReference,
-						transaccion.IntFechaAdditionalReference,
-						transaccion.StrIdSetDian,
-						transaccion.IntFormatoFactura,
-
-						//PARAMETROS
-						transaccion.StrTipoTerceroRef,
-						transaccion.StrMonedaDocAux,
-						transaccion.IntAplicaValParametro1,
-						transaccion.IntAplicaValParametro2,
-						transaccion.IntAplicaValParametro3,
-						transaccion.IntAplicaValParametro4,
-
-						//PAGOS
-						transaccion.StrConceptoPago,
-						transaccion.StrTipoCarteraDiferencia,
-						transaccion.IntTipoReciboAux,
-
-						//IMPUESTOS
-
-						TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = new
 						{
-							IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
-							regimen.IntEmpresa,
-							regimen.IntTransaccion,
-							regimen.IntTerceroReg,
-							regimen.IntTerceroResp05,
-							regimen.IntTerceroResp07,
-							regimen.IntTerceroResp09,
-							regimen.IntTerceroGranC,
-							regimen.IntTerceroAutoR,
-							regimen.IntIva,
-							IntRetIva = regimen.IntRetIva,//(regimen.IntRetIva * 100),
-							regimen.BolRetFuente,
-							regimen.BolRetCree,
-							IntRetIvaSubTotal = regimen.IntRetIvaSubTotal,//(regimen.IntRetIvaSubTotal * 100),
-							regimen.IntRetIca,
-							regimen.IntRestaRetFte,
-							regimen.IntRestaRetIva,
-							regimen.IntRestaRetIca,
-							regimen.IntPersonaReg,
-						}),
+							//GENERAL
+							transaccion.IntEmpresa,
+							transaccion.IntIdTransaccion,
+							transaccion.StrDescripcion,
+							transaccion.IntPuntoVenta,
+							transaccion.IntCuadre,
+							transaccion.IntOperacionDoc,
+							transaccion.IntTipoDocumentoElectronico,
+							transaccion.IntEstado,
+							transaccion.IntManConsecutivo,
+							transaccion.IntVisible,
+							transaccion.IntPrecioUnitario,
+							transaccion.IntImprimeCant0,
 
-						transaccion.IntBaseReteFteXTercero,
-						transaccion.IntBaseReteIvaXTercero,
-						transaccion.IntBaseReteCreeAIU,
+							//DOCUMENTOS
+							transaccion.IntDctoRef,
+							transaccion.IntManMoneda,
+							transaccion.IntIva,
+							transaccion.IntFactura,
+							transaccion.IntDecimalesDet,
+							transaccion.IntDecimalesCartera,
+							transaccion.IntDecimalesTotales,
+							transaccion.IntPlazoDoc,
+							transaccion.IntUtilidad,
+							transaccion.IntActualizaConsecutivo,
+							transaccion.StrObservaciones,
+							transaccion.IntCasos,
+							transaccion.IntParametro1,
+							transaccion.IntOpControlReferencia,
+							transaccion.IntPagos,
+							transaccion.IntForPagoDIAN,
+							transaccion.IntConceptoDocAdicional,
+							transaccion.IntGratis,
+							transaccion.IntVlrBaseImpto,
+							transaccion.IntTalla,
+							transaccion.IntColor,
+							transaccion.IntLote,
+							transaccion.StrTerceroDef,
+							transaccion.StrClaseDef,
+							transaccion.StrFPAnticiposDef,
+							transaccion.StrValParametro1,
+							transaccion.StrValParametro2,
+							transaccion.StrValParametro3,
+							transaccion.StrValParametro4,
+							transaccion.IntEditableValor1,
+							transaccion.IntEditableValor2,
+							transaccion.IntEditableValor3,
+							transaccion.IntEditableValor4,
+							transaccion.IntManPresupuesto,
 
-						Permiso = new
-						{
-							auth.App_Opcion_Usuario.Ingresar,
-							auth.App_Opcion_Usuario.Editar,
-							auth.App_Opcion_Usuario.Eliminar,
+							//CARTERA
+							transaccion.IntDefaultCartera,
+							transaccion.IntDescuentoFinProd,
+							transaccion.IntTipoReciboPago,
+
+							//INVENTARIOS
+							transaccion.StrFactorTexto,
+							transaccion.IntTipoTransaccion,
+							transaccion.IntTipoCosteo,
+							transaccion.IntIncrementaSerie,
+							transaccion.IntTrEnsamble,
+							transaccion.StrBodegaDef,
+							transaccion.StrBodegaDDef,
+							transaccion.StrCCostoDef,
+							transaccion.StrSubCCostoDef,
+							transaccion.StrSucursalesDef,
+							transaccion.IntCambiaVrUnitario,
+							transaccion.IntRegrabaDoc,
+
+							//PEDIDOS
+							transaccion.IntTransaccionPedido,
+							transaccion.IntTipoComprobante,
+							transaccion.IntTransaccionGenDocumento,
+
+							//DIAN
+							transaccion.StrNumResolucion,
+							transaccion.StrPrefijo,
+							transaccion.DatFechaIniResol,
+							transaccion.DatFechaResol,
+							transaccion.DatFechaAprob,
+							transaccion.IntDocI,
+							transaccion.IntDocF,
+							transaccion.StrClaveTecnicaDIAN,
+							transaccion.IntControlRangos,
+							transaccion.IntManejaAnexos,
+							transaccion.IntAgrupaDetalle,
+							transaccion.IntEmailDependencia,
+							transaccion.IntAvisoRango,
+							transaccion.IntAvisoRangoDias,
+							transaccion.IntMandatario,
+							transaccion.StrResolucion,
+							transaccion.IntEstadoFacturaE,
+							transaccion.IntDocRefDian,
+							transaccion.InDespatchReference,
+							transaccion.IntReceiptDocument,
+							transaccion.IntAdditionalReference,
+							transaccion.IntFechaAdditionalReference,
+							transaccion.StrIdSetDian,
+							transaccion.IntFormatoFactura,
+
+							//PARAMETROS
+							transaccion.StrTipoTerceroRef,
+							transaccion.StrMonedaDocAux,
+							transaccion.IntAplicaValParametro1,
+							transaccion.IntAplicaValParametro2,
+							transaccion.IntAplicaValParametro3,
+							transaccion.IntAplicaValParametro4,
+
+							//PAGOS
+							transaccion.StrConceptoPago,
+							transaccion.StrTipoCarteraDiferencia,
+							transaccion.IntTipoReciboAux,
+
+							//IMPUESTOS
+
+							TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
+							{
+								IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+								regimen.IntEmpresa,
+								regimen.IntTransaccion,
+								regimen.IntTerceroReg,
+								regimen.IntTerceroResp05,
+								regimen.IntTerceroResp07,
+								regimen.IntTerceroResp09,
+								regimen.IntTerceroGranC,
+								regimen.IntTerceroAutoR,
+								regimen.IntIva,
+								IntRetIva = regimen.IntRetIva,
+								regimen.BolRetFuente,
+								regimen.BolRetCree,
+								IntRetIvaSubTotal = regimen.IntRetIvaSubTotal,
+								regimen.IntRetIca,
+								regimen.IntRestaRetFte,
+								regimen.IntRestaRetIva,
+								regimen.IntRestaRetIca,
+								regimen.IntPersonaReg,
+							}),
+
+							transaccion.IntBaseReteFteXTercero,
+							transaccion.IntBaseReteIvaXTercero,
+							transaccion.IntBaseReteCreeAIU,
+
 						}
 					};
 				}
@@ -238,153 +239,154 @@ namespace HGIWebApi.ApiControllers
 				{
 					resultado = new
 					{
-						//GENERAL
-						transaccion.IntEmpresa,
-						transaccion.IntIdTransaccion,
-						transaccion.StrDescripcion,
-						transaccion.IntPuntoVenta,
-						transaccion.IntCuadre,
-						transaccion.IntOperacionDoc,
-						transaccion.IntTipoDocumentoElectronico,
-						transaccion.IntEstado,
-						transaccion.IntManConsecutivo,
-						transaccion.IntVisible,
-						transaccion.IntPrecioUnitario,
-						transaccion.IntImprimeCant0,
 
-						//DOCUMENTOS
-						transaccion.IntDctoRef,
-						transaccion.IntManMoneda,
-						transaccion.IntIva,
-						transaccion.IntFactura,
-						transaccion.IntDecimalesDet,
-						transaccion.IntDecimalesCartera,
-						transaccion.IntDecimalesTotales,
-						transaccion.IntPlazoDoc,
-						transaccion.IntUtilidad,
-						transaccion.IntActualizaConsecutivo,
-						transaccion.StrObservaciones,
-						transaccion.IntCasos,
-						transaccion.IntParametro1,
-						transaccion.IntOpControlReferencia,
-						transaccion.IntPagos,
-						transaccion.IntForPagoDIAN,
-						transaccion.IntConceptoDocAdicional,
-						transaccion.IntGratis,
-						transaccion.IntVlrBaseImpto,
-						transaccion.IntTalla,
-						transaccion.IntColor,
-						transaccion.IntLote,
-						transaccion.StrTerceroDef,
-						transaccion.StrClaseDef,
-						transaccion.StrFPAnticiposDef,
-						transaccion.StrValParametro1,
-						transaccion.StrValParametro2,
-						transaccion.StrValParametro3,
-						transaccion.StrValParametro4,
-						transaccion.IntEditableValor1,
-						transaccion.IntEditableValor2,
-						transaccion.IntEditableValor3,
-						transaccion.IntEditableValor4,
-						transaccion.IntManPresupuesto,
-
-						//CARTERA
-						transaccion.IntDefaultCartera,
-						transaccion.IntDescuentoFinProd,
-						transaccion.IntTipoReciboPago,
-
-						//INVENTARIOS
-						transaccion.StrFactorTexto,
-						transaccion.IntTipoTransaccion,
-						transaccion.IntTipoCosteo,
-						transaccion.IntIncrementaSerie,
-						transaccion.IntTrEnsamble,
-						transaccion.StrBodegaDef,
-						transaccion.StrBodegaDDef,
-						transaccion.StrCCostoDef,
-						transaccion.StrSubCCostoDef,
-						transaccion.StrSucursalesDef,
-						transaccion.IntCambiaVrUnitario,
-						transaccion.IntRegrabaDoc,
-
-						//PEDIDOS
-						transaccion.IntTransaccionPedido,
-						transaccion.IntTipoComprobante,
-						transaccion.IntTransaccionGenDocumento,
-
-						//DIAN
-						transaccion.StrNumResolucion,
-						transaccion.StrPrefijo,
-						transaccion.DatFechaIniResol,
-						transaccion.DatFechaResol,
-						transaccion.DatFechaAprob,
-						transaccion.IntDocI,
-						transaccion.IntDocF,
-						transaccion.StrClaveTecnicaDIAN,
-						transaccion.IntControlRangos,
-						transaccion.IntManejaAnexos,
-						transaccion.IntAgrupaDetalle,
-						transaccion.IntEmailDependencia,
-						transaccion.IntAvisoRango,
-						transaccion.IntAvisoRangoDias,
-						transaccion.IntMandatario,
-						transaccion.StrResolucion,
-						transaccion.IntEstadoFacturaE,
-						transaccion.IntDocRefDian,
-						transaccion.InDespatchReference,
-						transaccion.IntReceiptDocument,
-						transaccion.IntAdditionalReference,
-						transaccion.IntFechaAdditionalReference,
-						transaccion.StrIdSetDian,
-						transaccion.IntFormatoFactura,
-
-						//PARAMETROS
-						transaccion.StrTipoTerceroRef,
-						transaccion.StrMonedaDocAux,
-						transaccion.IntAplicaValParametro1,
-						transaccion.IntAplicaValParametro2,
-						transaccion.IntAplicaValParametro3,
-						transaccion.IntAplicaValParametro4,
-
-						//PAGOS
-						transaccion.StrConceptoPago,
-						transaccion.StrTipoCarteraDiferencia,
-						transaccion.IntTipoReciboAux,
-
-						//IMPUESTOS
-
-						TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = new
 						{
-							IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
-							regimen.IntEmpresa,
-							regimen.IntTransaccion,
-							regimen.IntTerceroReg,
-							regimen.IntTerceroResp05,
-							regimen.IntTerceroResp07,
-							regimen.IntTerceroResp09,
-							regimen.IntTerceroGranC,
-							regimen.IntTerceroAutoR,
-							regimen.IntIva,
-							IntRetIva = regimen.IntRetIva,//(regimen.IntRetIva * 100),
-							regimen.BolRetFuente,
-							regimen.BolRetCree,
-							IntRetIvaSubTotal = regimen.IntRetIvaSubTotal,//(regimen.IntRetIvaSubTotal * 100),
-							regimen.IntRetIca,
-							regimen.IntRestaRetFte,
-							regimen.IntRestaRetIva,
-							regimen.IntRestaRetIca,
-							regimen.IntPersonaReg,
-						}),
+							//GENERAL
+							transaccion.IntEmpresa,
+							transaccion.IntIdTransaccion,
+							transaccion.StrDescripcion,
+							transaccion.IntPuntoVenta,
+							transaccion.IntCuadre,
+							transaccion.IntOperacionDoc,
+							transaccion.IntTipoDocumentoElectronico,
+							transaccion.IntEstado,
+							transaccion.IntManConsecutivo,
+							transaccion.IntVisible,
+							transaccion.IntPrecioUnitario,
+							transaccion.IntImprimeCant0,
 
-						transaccion.IntBaseReteFteXTercero,
-						transaccion.IntBaseReteIvaXTercero,
-						transaccion.IntBaseReteCreeAIU,
+							//DOCUMENTOS
+							transaccion.IntDctoRef,
+							transaccion.IntManMoneda,
+							transaccion.IntIva,
+							transaccion.IntFactura,
+							transaccion.IntDecimalesDet,
+							transaccion.IntDecimalesCartera,
+							transaccion.IntDecimalesTotales,
+							transaccion.IntPlazoDoc,
+							transaccion.IntUtilidad,
+							transaccion.IntActualizaConsecutivo,
+							transaccion.StrObservaciones,
+							transaccion.IntCasos,
+							transaccion.IntParametro1,
+							transaccion.IntOpControlReferencia,
+							transaccion.IntPagos,
+							transaccion.IntForPagoDIAN,
+							transaccion.IntConceptoDocAdicional,
+							transaccion.IntGratis,
+							transaccion.IntVlrBaseImpto,
+							transaccion.IntTalla,
+							transaccion.IntColor,
+							transaccion.IntLote,
+							transaccion.StrTerceroDef,
+							transaccion.StrClaseDef,
+							transaccion.StrFPAnticiposDef,
+							transaccion.StrValParametro1,
+							transaccion.StrValParametro2,
+							transaccion.StrValParametro3,
+							transaccion.StrValParametro4,
+							transaccion.IntEditableValor1,
+							transaccion.IntEditableValor2,
+							transaccion.IntEditableValor3,
+							transaccion.IntEditableValor4,
+							transaccion.IntManPresupuesto,
 
-						Permiso = new
-						{
-							auth.App_Opcion_Usuario.Ingresar,
-							auth.App_Opcion_Usuario.Editar,
-							auth.App_Opcion_Usuario.Eliminar,
+							//CARTERA
+							transaccion.IntDefaultCartera,
+							transaccion.IntDescuentoFinProd,
+							transaccion.IntTipoReciboPago,
+
+							//INVENTARIOS
+							transaccion.StrFactorTexto,
+							transaccion.IntTipoTransaccion,
+							transaccion.IntTipoCosteo,
+							transaccion.IntIncrementaSerie,
+							transaccion.IntTrEnsamble,
+							transaccion.StrBodegaDef,
+							transaccion.StrBodegaDDef,
+							transaccion.StrCCostoDef,
+							transaccion.StrSubCCostoDef,
+							transaccion.StrSucursalesDef,
+							transaccion.IntCambiaVrUnitario,
+							transaccion.IntRegrabaDoc,
+
+							//PEDIDOS
+							transaccion.IntTransaccionPedido,
+							transaccion.IntTipoComprobante,
+							transaccion.IntTransaccionGenDocumento,
+
+							//DIAN
+							transaccion.StrNumResolucion,
+							transaccion.StrPrefijo,
+							transaccion.DatFechaIniResol,
+							transaccion.DatFechaResol,
+							transaccion.DatFechaAprob,
+							transaccion.IntDocI,
+							transaccion.IntDocF,
+							transaccion.StrClaveTecnicaDIAN,
+							transaccion.IntControlRangos,
+							transaccion.IntManejaAnexos,
+							transaccion.IntAgrupaDetalle,
+							transaccion.IntEmailDependencia,
+							transaccion.IntAvisoRango,
+							transaccion.IntAvisoRangoDias,
+							transaccion.IntMandatario,
+							transaccion.StrResolucion,
+							transaccion.IntEstadoFacturaE,
+							transaccion.IntDocRefDian,
+							transaccion.InDespatchReference,
+							transaccion.IntReceiptDocument,
+							transaccion.IntAdditionalReference,
+							transaccion.IntFechaAdditionalReference,
+							transaccion.StrIdSetDian,
+							transaccion.IntFormatoFactura,
+
+							//PARAMETROS
+							transaccion.StrTipoTerceroRef,
+							transaccion.StrMonedaDocAux,
+							transaccion.IntAplicaValParametro1,
+							transaccion.IntAplicaValParametro2,
+							transaccion.IntAplicaValParametro3,
+							transaccion.IntAplicaValParametro4,
+
+							//PAGOS
+							transaccion.StrConceptoPago,
+							transaccion.StrTipoCarteraDiferencia,
+							transaccion.IntTipoReciboAux,
+
+							//IMPUESTOS
+
+							TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
+							{
+								IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+								regimen.IntEmpresa,
+								regimen.IntTransaccion,
+								regimen.IntTerceroReg,
+								regimen.IntTerceroResp05,
+								regimen.IntTerceroResp07,
+								regimen.IntTerceroResp09,
+								regimen.IntTerceroGranC,
+								regimen.IntTerceroAutoR,
+								regimen.IntIva,
+								IntRetIva = regimen.IntRetIva,
+								regimen.BolRetFuente,
+								regimen.BolRetCree,
+								IntRetIvaSubTotal = regimen.IntRetIvaSubTotal,
+								regimen.IntRetIca,
+								regimen.IntRestaRetFte,
+								regimen.IntRestaRetIva,
+								regimen.IntRestaRetIca,
+								regimen.IntPersonaReg,
+							}),
+
+							transaccion.IntBaseReteFteXTercero,
+							transaccion.IntBaseReteIvaXTercero,
+							transaccion.IntBaseReteCreeAIU,
+
 						}
 					};
 				}
@@ -428,128 +430,154 @@ namespace HGIWebApi.ApiControllers
 				{
 					resultado = new
 					{
-						//GENERAL
-						transaccion.IntEmpresa,
-						transaccion.IntIdTransaccion,
-						transaccion.StrDescripcion,
-						transaccion.IntPuntoVenta,
-						transaccion.IntCuadre,
-						transaccion.IntOperacionDoc,
-						transaccion.IntTipoDocumentoElectronico,
-						transaccion.IntEstado,
-						transaccion.IntManConsecutivo,
-						transaccion.IntVisible,
-						transaccion.IntPrecioUnitario,
-						transaccion.IntImprimeCant0,
 
-						//DOCUMENTOS
-						transaccion.IntDctoRef,
-						transaccion.IntIva,
-						transaccion.IntFactura,
-						transaccion.IntDecimalesDet,
-						transaccion.IntDecimalesCartera,
-						transaccion.IntDecimalesTotales,
-						transaccion.IntPlazoDoc,
-						transaccion.IntUtilidad,
-						transaccion.IntActualizaConsecutivo,
-						transaccion.StrObservaciones,
-						transaccion.IntCasos,
-						transaccion.IntParametro1,
-						transaccion.IntOpControlReferencia,
-						transaccion.IntPagos,
-						transaccion.IntForPagoDIAN,
-						transaccion.IntConceptoDocAdicional,
-						transaccion.IntGratis,
-						transaccion.IntVlrBaseImpto,
-						transaccion.IntTalla,
-						transaccion.IntColor,
-						transaccion.IntLote,
-						transaccion.StrTerceroDef,
-						transaccion.StrClaseDef,
-						transaccion.StrFPAnticiposDef,
-						transaccion.StrValParametro1,
-						transaccion.StrValParametro2,
-						transaccion.StrValParametro3,
-						transaccion.StrValParametro4,
-						transaccion.IntEditableValor1,
-						transaccion.IntEditableValor2,
-						transaccion.IntEditableValor3,
-						transaccion.IntEditableValor4,
-						transaccion.IntManPresupuesto,
-
-						//CARTERA
-						transaccion.IntDefaultCartera,
-						transaccion.IntDescuentoFinProd,
-						transaccion.IntTipoReciboPago,
-
-						//INVENTARIOS
-						transaccion.StrFactorTexto,
-						transaccion.IntTipoTransaccion,
-						transaccion.IntTipoCosteo,
-						transaccion.IntIncrementaSerie,
-						transaccion.IntTrEnsamble,
-						transaccion.StrBodegaDef,
-						transaccion.StrBodegaDDef,
-						transaccion.StrCCostoDef,
-						transaccion.StrSubCCostoDef,
-						transaccion.StrSucursalesDef,
-						transaccion.IntCambiaVrUnitario,
-						transaccion.IntRegrabaDoc,
-
-						//PEDIDOS
-						transaccion.IntTransaccionPedido,
-						transaccion.IntTipoComprobante,
-						transaccion.IntTransaccionGenDocumento,
-
-						//DIAN
-						transaccion.StrNumResolucion,
-						transaccion.StrPrefijo,
-						transaccion.DatFechaIniResol,
-						transaccion.DatFechaResol,
-						transaccion.DatFechaAprob,
-						transaccion.IntDocI,
-						transaccion.IntDocF,
-						transaccion.StrClaveTecnicaDIAN,
-						transaccion.IntControlRangos,
-						transaccion.IntManejaAnexos,
-						transaccion.IntAgrupaDetalle,
-						transaccion.IntEmailDependencia,
-						transaccion.IntAvisoRango,
-						transaccion.IntAvisoRangoDias,
-						transaccion.IntMandatario,
-						transaccion.StrResolucion,
-						transaccion.IntEstadoFacturaE,
-						transaccion.IntDocRefDian,
-						transaccion.InDespatchReference,
-						transaccion.IntReceiptDocument,
-						transaccion.IntAdditionalReference,
-						transaccion.IntFechaAdditionalReference,
-						transaccion.StrIdSetDian,
-						transaccion.IntFormatoFactura,
-
-						//PARAMETROS
-						transaccion.StrTipoTerceroRef,
-						transaccion.StrMonedaDocAux,
-						transaccion.IntAplicaValParametro1,
-						transaccion.IntAplicaValParametro2,
-						transaccion.IntAplicaValParametro3,
-						transaccion.IntAplicaValParametro4,
-
-						//PAGOS
-						transaccion.StrConceptoPago,
-						transaccion.StrTipoCarteraDiferencia,
-						transaccion.IntTipoReciboAux,
-
-						//IMPUESTOS
-						transaccion.IntBaseReteFteXTercero,
-						transaccion.IntBaseReteIvaXTercero,
-						transaccion.IntBaseReteCreeAIU,
-
-						Permiso = new
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = new
 						{
-							auth.App_Opcion_Usuario.Ingresar,
-							auth.App_Opcion_Usuario.Editar,
-							auth.App_Opcion_Usuario.Eliminar,
+							//GENERAL
+							transaccion.IntEmpresa,
+							transaccion.IntIdTransaccion,
+							transaccion.StrDescripcion,
+							transaccion.IntPuntoVenta,
+							transaccion.IntCuadre,
+							transaccion.IntOperacionDoc,
+							transaccion.IntTipoDocumentoElectronico,
+							transaccion.IntEstado,
+							transaccion.IntManConsecutivo,
+							transaccion.IntVisible,
+							transaccion.IntPrecioUnitario,
+							transaccion.IntImprimeCant0,
+
+							//DOCUMENTOS
+							transaccion.IntDctoRef,
+							transaccion.IntManMoneda,
+							transaccion.IntIva,
+							transaccion.IntFactura,
+							transaccion.IntDecimalesDet,
+							transaccion.IntDecimalesCartera,
+							transaccion.IntDecimalesTotales,
+							transaccion.IntPlazoDoc,
+							transaccion.IntUtilidad,
+							transaccion.IntActualizaConsecutivo,
+							transaccion.StrObservaciones,
+							transaccion.IntCasos,
+							transaccion.IntParametro1,
+							transaccion.IntOpControlReferencia,
+							transaccion.IntPagos,
+							transaccion.IntForPagoDIAN,
+							transaccion.IntConceptoDocAdicional,
+							transaccion.IntGratis,
+							transaccion.IntVlrBaseImpto,
+							transaccion.IntTalla,
+							transaccion.IntColor,
+							transaccion.IntLote,
+							transaccion.StrTerceroDef,
+							transaccion.StrClaseDef,
+							transaccion.StrFPAnticiposDef,
+							transaccion.StrValParametro1,
+							transaccion.StrValParametro2,
+							transaccion.StrValParametro3,
+							transaccion.StrValParametro4,
+							transaccion.IntEditableValor1,
+							transaccion.IntEditableValor2,
+							transaccion.IntEditableValor3,
+							transaccion.IntEditableValor4,
+							transaccion.IntManPresupuesto,
+
+							//CARTERA
+							transaccion.IntDefaultCartera,
+							transaccion.IntDescuentoFinProd,
+							transaccion.IntTipoReciboPago,
+
+							//INVENTARIOS
+							transaccion.StrFactorTexto,
+							transaccion.IntTipoTransaccion,
+							transaccion.IntTipoCosteo,
+							transaccion.IntIncrementaSerie,
+							transaccion.IntTrEnsamble,
+							transaccion.StrBodegaDef,
+							transaccion.StrBodegaDDef,
+							transaccion.StrCCostoDef,
+							transaccion.StrSubCCostoDef,
+							transaccion.StrSucursalesDef,
+							transaccion.IntCambiaVrUnitario,
+							transaccion.IntRegrabaDoc,
+
+							//PEDIDOS
+							transaccion.IntTransaccionPedido,
+							transaccion.IntTipoComprobante,
+							transaccion.IntTransaccionGenDocumento,
+
+							//DIAN
+							transaccion.StrNumResolucion,
+							transaccion.StrPrefijo,
+							transaccion.DatFechaIniResol,
+							transaccion.DatFechaResol,
+							transaccion.DatFechaAprob,
+							transaccion.IntDocI,
+							transaccion.IntDocF,
+							transaccion.StrClaveTecnicaDIAN,
+							transaccion.IntControlRangos,
+							transaccion.IntManejaAnexos,
+							transaccion.IntAgrupaDetalle,
+							transaccion.IntEmailDependencia,
+							transaccion.IntAvisoRango,
+							transaccion.IntAvisoRangoDias,
+							transaccion.IntMandatario,
+							transaccion.StrResolucion,
+							transaccion.IntEstadoFacturaE,
+							transaccion.IntDocRefDian,
+							transaccion.InDespatchReference,
+							transaccion.IntReceiptDocument,
+							transaccion.IntAdditionalReference,
+							transaccion.IntFechaAdditionalReference,
+							transaccion.StrIdSetDian,
+							transaccion.IntFormatoFactura,
+
+							//PARAMETROS
+							transaccion.StrTipoTerceroRef,
+							transaccion.StrMonedaDocAux,
+							transaccion.IntAplicaValParametro1,
+							transaccion.IntAplicaValParametro2,
+							transaccion.IntAplicaValParametro3,
+							transaccion.IntAplicaValParametro4,
+
+							//PAGOS
+							transaccion.StrConceptoPago,
+							transaccion.StrTipoCarteraDiferencia,
+							transaccion.IntTipoReciboAux,
+
+							//IMPUESTOS
+
+							TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
+							{
+								IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+								regimen.IntEmpresa,
+								regimen.IntTransaccion,
+								regimen.IntTerceroReg,
+								regimen.IntTerceroResp05,
+								regimen.IntTerceroResp07,
+								regimen.IntTerceroResp09,
+								regimen.IntTerceroGranC,
+								regimen.IntTerceroAutoR,
+								regimen.IntIva,
+								IntRetIva = regimen.IntRetIva,
+								regimen.BolRetFuente,
+								regimen.BolRetCree,
+								IntRetIvaSubTotal = regimen.IntRetIvaSubTotal,
+								regimen.IntRetIca,
+								regimen.IntRestaRetFte,
+								regimen.IntRestaRetIva,
+								regimen.IntRestaRetIca,
+								regimen.IntPersonaReg,
+							}),
+
+							transaccion.IntBaseReteFteXTercero,
+							transaccion.IntBaseReteIvaXTercero,
+							transaccion.IntBaseReteCreeAIU,
+
 						}
 					};
 				}
@@ -593,7 +621,207 @@ namespace HGIWebApi.ApiControllers
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
-					resultado = transacciones.Select(transaccion => new
+					resultado = new
+					{
+
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = transacciones.Select(transaccion => new
+						{
+							//GENERAL
+							transaccion.IntEmpresa,
+							transaccion.IntIdTransaccion,
+							transaccion.StrDescripcion,
+							transaccion.IntPuntoVenta,
+							transaccion.IntCuadre,
+							transaccion.IntOperacionDoc,
+							transaccion.IntTipoDocumentoElectronico,
+							transaccion.IntEstado,
+							transaccion.IntManConsecutivo,
+							transaccion.IntVisible,
+							transaccion.IntPrecioUnitario,
+							transaccion.IntImprimeCant0,
+							fecha_inicial_periodo = calendario.DatFechaInicial,
+							fecha_final_periodo = calendario.DatFechaFinal,
+
+							//DOCUMENTOS
+							transaccion.IntDctoRef,
+							transaccion.IntManMoneda,
+							transaccion.IntIva,
+							transaccion.IntFactura,
+							transaccion.IntDecimalesDet,
+							transaccion.IntDecimalesCartera,
+							transaccion.IntDecimalesTotales,
+							transaccion.IntPlazoDoc,
+							transaccion.IntUtilidad,
+							transaccion.IntActualizaConsecutivo,
+							transaccion.StrObservaciones,
+							transaccion.IntCasos,
+							transaccion.IntParametro1,
+							transaccion.IntOpControlReferencia,
+							transaccion.IntPagos,
+							transaccion.IntForPagoDIAN,
+							transaccion.IntConceptoDocAdicional,
+							transaccion.IntGratis,
+							transaccion.IntVlrBaseImpto,
+							transaccion.IntTalla,
+							transaccion.IntColor,
+							transaccion.IntLote,
+							transaccion.StrTerceroDef,
+							transaccion.StrClaseDef,
+							transaccion.StrFPAnticiposDef,
+							transaccion.StrValParametro1,
+							transaccion.StrValParametro2,
+							transaccion.StrValParametro3,
+							transaccion.StrValParametro4,
+							transaccion.IntEditableValor1,
+							transaccion.IntEditableValor2,
+							transaccion.IntEditableValor3,
+							transaccion.IntEditableValor4,
+							transaccion.IntManPresupuesto,
+
+							//CARTERA
+							transaccion.IntDefaultCartera,
+							transaccion.IntDescuentoFinProd,
+							transaccion.IntTipoReciboPago,
+
+							//INVENTARIOS
+							transaccion.StrFactorTexto,
+							transaccion.IntTipoTransaccion,
+							transaccion.IntTipoCosteo,
+							transaccion.IntIncrementaSerie,
+							transaccion.IntTrEnsamble,
+							transaccion.StrBodegaDef,
+							transaccion.StrBodegaDDef,
+							transaccion.StrCCostoDef,
+							transaccion.StrSubCCostoDef,
+							transaccion.StrSucursalesDef,
+							transaccion.IntCambiaVrUnitario,
+							transaccion.IntRegrabaDoc,
+
+							//PEDIDOS
+							transaccion.IntTransaccionPedido,
+							transaccion.IntTipoComprobante,
+							transaccion.IntTransaccionGenDocumento,
+
+							//DIAN
+							transaccion.StrNumResolucion,
+							transaccion.StrPrefijo,
+							transaccion.DatFechaIniResol,
+							transaccion.DatFechaResol,
+							transaccion.DatFechaAprob,
+							transaccion.IntDocI,
+							transaccion.IntDocF,
+							transaccion.StrClaveTecnicaDIAN,
+							transaccion.IntControlRangos,
+							transaccion.IntManejaAnexos,
+							transaccion.IntAgrupaDetalle,
+							transaccion.IntEmailDependencia,
+							transaccion.IntAvisoRango,
+							transaccion.IntAvisoRangoDias,
+							transaccion.IntMandatario,
+							transaccion.StrResolucion,
+							transaccion.IntEstadoFacturaE,
+							transaccion.IntDocRefDian,
+							transaccion.InDespatchReference,
+							transaccion.IntReceiptDocument,
+							transaccion.IntAdditionalReference,
+							transaccion.IntFechaAdditionalReference,
+							transaccion.StrIdSetDian,
+							transaccion.IntFormatoFactura,
+
+							//PARAMETROS
+							transaccion.StrTipoTerceroRef,
+							transaccion.StrMonedaDocAux,
+							transaccion.IntAplicaValParametro1,
+							transaccion.IntAplicaValParametro2,
+							transaccion.IntAplicaValParametro3,
+							transaccion.IntAplicaValParametro4,
+
+							//PAGOS
+							transaccion.StrConceptoPago,
+							transaccion.StrTipoCarteraDiferencia,
+							transaccion.IntTipoReciboAux,
+
+							//IMPUESTOS
+
+							TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
+							{
+								IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+								regimen.IntEmpresa,
+								regimen.IntTransaccion,
+								regimen.IntTerceroReg,
+								regimen.IntTerceroResp05,
+								regimen.IntTerceroResp07,
+								regimen.IntTerceroResp09,
+								regimen.IntTerceroGranC,
+								regimen.IntTerceroAutoR,
+								regimen.IntIva,
+								IntRetIva = regimen.IntRetIva,//( * 100),
+								regimen.BolRetFuente,
+								regimen.BolRetCree,
+								IntRetIvaSubTotal = regimen.IntRetIvaSubTotal,//( * 100),
+								regimen.IntRetIca,
+								regimen.IntRestaRetFte,
+								regimen.IntRestaRetIva,
+								regimen.IntRestaRetIca,
+								regimen.IntPersonaReg,
+							}),
+
+							transaccion.IntBaseReteFteXTercero,
+							transaccion.IntBaseReteIvaXTercero,
+							transaccion.IntBaseReteCreeAIU,
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = transacciones.Select(d => new
+					{
+						Codigo = d.IntIdTransaccion,
+						Descripcion = d.StrDescripcion
+					});
+
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		// GET: api/TransaccionesApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Transacciones/ConsultarPorCodigo")]
+		public HttpResponseMessage ConsultarPorCodigo(string codigo_transaccion)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+
+				TblTransacciones transaccion = _transaccion.Consultar(codigo_transaccion);
+				var resultado = new
+				{
+
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
 					{
 						//GENERAL
 						transaccion.IntEmpresa,
@@ -608,8 +836,6 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntVisible,
 						transaccion.IntPrecioUnitario,
 						transaccion.IntImprimeCant0,
-						fecha_inicial_periodo = calendario.DatFechaInicial,
-						fecha_final_periodo = calendario.DatFechaFinal,
 
 						//DOCUMENTOS
 						transaccion.IntDctoRef,
@@ -724,10 +950,10 @@ namespace HGIWebApi.ApiControllers
 							regimen.IntTerceroGranC,
 							regimen.IntTerceroAutoR,
 							regimen.IntIva,
-							IntRetIva = regimen.IntRetIva,//( * 100),
+							IntRetIva = regimen.IntRetIva,
 							regimen.BolRetFuente,
 							regimen.BolRetCree,
-							IntRetIvaSubTotal = regimen.IntRetIvaSubTotal,//( * 100),
+							IntRetIvaSubTotal = regimen.IntRetIvaSubTotal,
 							regimen.IntRetIca,
 							regimen.IntRestaRetFte,
 							regimen.IntRestaRetIva,
@@ -739,179 +965,6 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntBaseReteIvaXTercero,
 						transaccion.IntBaseReteCreeAIU,
 
-						Permiso = new
-						{
-							auth.App_Opcion_Usuario.Ingresar,
-							auth.App_Opcion_Usuario.Editar,
-							auth.App_Opcion_Usuario.Eliminar,
-						}
-					});
-				}
-				else
-				{
-					//Resultado de validación sin permisos
-					resultado = transacciones.Select(d => new
-					{
-						Codigo = d.IntIdTransaccion,
-						Descripcion = d.StrDescripcion
-					});
-
-				}
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
-
-
-		// GET: api/TransaccionesApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Transacciones/ConsultarPorCodigo")]
-		public HttpResponseMessage ConsultarPorCodigo(string codigo_transaccion)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
-
-				TblTransacciones transaccion = _transaccion.Consultar(codigo_transaccion);
-				var resultado = new
-				{
-					//GENERAL
-					transaccion.IntEmpresa,
-					transaccion.IntIdTransaccion,
-					transaccion.StrDescripcion,
-					transaccion.IntPuntoVenta,
-					transaccion.IntCuadre,
-					transaccion.IntOperacionDoc,
-					transaccion.IntTipoDocumentoElectronico,
-					transaccion.IntEstado,
-					transaccion.IntManConsecutivo,
-					transaccion.IntVisible,
-					transaccion.IntPrecioUnitario,
-					transaccion.IntImprimeCant0,
-
-					//DOCUMENTOS
-					transaccion.IntDctoRef,
-					transaccion.IntManMoneda,
-					transaccion.IntIva,
-					transaccion.IntFactura,
-					transaccion.IntDecimalesDet,
-					transaccion.IntDecimalesCartera,
-					transaccion.IntDecimalesTotales,
-					transaccion.IntPlazoDoc,
-					transaccion.IntUtilidad,
-					transaccion.IntActualizaConsecutivo,
-					transaccion.StrObservaciones,
-					transaccion.IntCasos,
-					transaccion.IntParametro1,
-					transaccion.IntOpControlReferencia,
-					transaccion.IntPagos,
-					transaccion.IntForPagoDIAN,
-					transaccion.IntConceptoDocAdicional,
-					transaccion.IntGratis,
-					transaccion.IntVlrBaseImpto,
-					transaccion.IntTalla,
-					transaccion.IntColor,
-					transaccion.IntLote,
-					transaccion.StrTerceroDef,
-					transaccion.StrClaseDef,
-					transaccion.StrFPAnticiposDef,
-					transaccion.StrValParametro1,
-					transaccion.StrValParametro2,
-					transaccion.StrValParametro3,
-					transaccion.StrValParametro4,
-					transaccion.IntEditableValor1,
-					transaccion.IntEditableValor2,
-					transaccion.IntEditableValor3,
-					transaccion.IntEditableValor4,
-					transaccion.IntManPresupuesto,
-
-					//CARTERA
-					transaccion.IntDefaultCartera,
-					transaccion.IntDescuentoFinProd,
-					transaccion.IntTipoReciboPago,
-
-					//INVENTARIOS
-					transaccion.StrFactorTexto,
-					transaccion.IntTipoTransaccion,
-					transaccion.IntTipoCosteo,
-					transaccion.IntIncrementaSerie,
-					transaccion.IntTrEnsamble,
-					transaccion.StrBodegaDef,
-					transaccion.StrBodegaDDef,
-					transaccion.StrCCostoDef,
-					transaccion.StrSubCCostoDef,
-					transaccion.StrSucursalesDef,
-					transaccion.IntCambiaVrUnitario,
-					transaccion.IntRegrabaDoc,
-
-					//PEDIDOS
-					transaccion.IntTransaccionPedido,
-					transaccion.IntTipoComprobante,
-					transaccion.IntTransaccionGenDocumento,
-
-					//DIAN
-					transaccion.StrNumResolucion,
-					transaccion.StrPrefijo,
-					transaccion.DatFechaIniResol,
-					transaccion.DatFechaResol,
-					transaccion.DatFechaAprob,
-					transaccion.IntDocI,
-					transaccion.IntDocF,
-					transaccion.StrClaveTecnicaDIAN,
-					transaccion.IntControlRangos,
-					transaccion.IntManejaAnexos,
-					transaccion.IntAgrupaDetalle,
-					transaccion.IntEmailDependencia,
-					transaccion.IntAvisoRango,
-					transaccion.IntAvisoRangoDias,
-					transaccion.IntMandatario,
-					transaccion.StrResolucion,
-					transaccion.IntEstadoFacturaE,
-					transaccion.IntDocRefDian,
-					transaccion.InDespatchReference,
-					transaccion.IntReceiptDocument,
-					transaccion.IntAdditionalReference,
-					transaccion.IntFechaAdditionalReference,
-					transaccion.StrIdSetDian,
-					transaccion.IntFormatoFactura,
-
-					//PARAMETROS
-					transaccion.StrTipoTerceroRef,
-					transaccion.StrMonedaDocAux,
-					transaccion.IntAplicaValParametro1,
-					transaccion.IntAplicaValParametro2,
-					transaccion.IntAplicaValParametro3,
-					transaccion.IntAplicaValParametro4,
-
-					//PAGOS
-					transaccion.StrConceptoPago,
-					transaccion.StrTipoCarteraDiferencia,
-					transaccion.IntTipoReciboAux,
-
-					//IMPUESTOS
-					transaccion.IntBaseReteFteXTercero,
-					transaccion.IntBaseReteIvaXTercero,
-					transaccion.IntBaseReteCreeAIU,
-
-					Permiso = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
 					}
 				};
 
