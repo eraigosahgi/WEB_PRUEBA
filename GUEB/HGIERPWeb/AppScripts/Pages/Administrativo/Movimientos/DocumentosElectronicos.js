@@ -167,16 +167,16 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
 		SrvTransacciones.ConsultarPorCodigo(codigo_transaccion).then(function (datos) {
 
-			if (datos.IntEstadoFacturaE > 0) {
+			if (datos.Datos.IntEstadoFacturaE > 0) {
 				//Aqui consulta la ruta segun el ambiente que tenga la transaccion
-				SrvPSConfiguraciones.Obtener(datos.IntEstadoFacturaE, 2).then(function (datos_ambiente) {
+				SrvPSConfiguraciones.Obtener(datos.Datos.IntEstadoFacturaE, 2).then(function (datos_ambiente) {
 					$("#lbl_documento_electronico_RutaFE").text(datos_ambiente);
 				});
 			} else {
 				DevExpress.ui.notify("Transacción sin configurar el Ambiente", 'error', 6000);
 			}
 
-			if (datos.IntEstadoFacturaE == 0) {
+			if (datos.Datos.IntEstadoFacturaE == 0) {
 				DevExpress.ui.notify("Transacción sin configurar Tipo de Documento Electrónico", 'error', 6000);
 			}
 
@@ -281,6 +281,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
 				});
 
+				ObtenerPorTransaccion(txt_hgi_Documentos_Electronicos_Transaccion);
 			});
 		} else {
 			DevExpress.ui.notify("Documento invalido", 'error', 3000);
