@@ -45,6 +45,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						auth.App_Opcion_Usuario.Eliminar,
 						Datos = datos.Select(d => new
 						{
+							IdCalendario = string.Format("{0}-{1}", d.IntAno, d.IntPeriodo),
 							d.DatFechaFinal,
 							d.DatFechaInicial,
 							d.IntAno,
@@ -115,6 +116,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						auth.App_Opcion_Usuario.Eliminar,
 						Datos = datos.Select(d => new
 						{
+							IdCalendario = string.Format("{0}-{1}", d.IntAno, d.IntPeriodo),
 							d.DatFechaFinal,
 							d.DatFechaInicial,
 							d.IntAno,
@@ -159,53 +161,41 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		// GET: api/CalendarioAdminApi
 		[JwtAuthentication]
 		[HttpGet]
-		[Route("api/CalendarioAdmin/Consultar")]
-		public HttpResponseMessage Consultar(short anyo, short periodo, bool valida_permiso = true)
+		[Route("api/CalendarioAdmin/ConsultarPorCodigos")]
+		public HttpResponseMessage ConsultarPorCodigos(short anyo, short periodo)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_Calendario _clase = new Ctrl_Calendario(auth);
 
 				List<TblCalendarioAdm> datos = _clase.Consultar(anyo);
 
-				object resultado;
-				//Resultado de validación con permisos
-				if (valida_permiso)
+				object resultado = new
 				{
-					resultado = new
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = datos.Select(d => new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						Datos = datos.Select(d => new
-						{
-							d.DatFechaFinal,
-							d.DatFechaInicial,
-							d.IntAno,
-							d.IntCambio,
-							d.IntDias,
-							d.IntFestivos,
-							d.IntMes,
-							d.IntPaaG,
-							d.IntPer,
-							d.IntPeriodo,
-							d.IntTasa,
-							d.StrTexto1,
-							d.StrTexto2,
-						})
-					};
-				}
-				else
-				{
-					//Resultado de validación sin permisos
-					resultado = datos.Select(d => new
-					{
-						Codigo = d.IntPeriodo.ToString(),
-						Descripcion = d.IntPeriodo.ToString(),
-					});
-				}
+						IdCalendario = string.Format("{0}-{1}", d.IntAno, d.IntPeriodo),
+						d.DatFechaFinal,
+						d.DatFechaInicial,
+						d.IntAno,
+						d.IntCambio,
+						d.IntDias,
+						d.IntFestivos,
+						d.IntMes,
+						d.IntPaaG,
+						d.IntPer,
+						d.IntPeriodo,
+						d.IntTasa,
+						d.StrTexto1,
+						d.StrTexto2,
+					})
+				};
+
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -222,8 +212,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		}
 
 		#endregion
-
-
 
 
 		[JwtAuthentication]
@@ -248,6 +236,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
+						IdCalendario = string.Format("{0}-{1}", datos.IntAno, datos.IntPeriodo),
 						datos.DatFechaFinal,
 						datos.DatFechaInicial,
 						datos.IntAno,
@@ -280,7 +269,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		}
 
 
-
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/CalendarioAdmin/Actualizar")]
@@ -301,6 +289,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
+						IdCalendario = string.Format("{0}-{1}", datos.IntAno, datos.IntPeriodo),
 						datos.DatFechaFinal,
 						datos.DatFechaInicial,
 						datos.IntAno,
@@ -332,10 +321,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		}
 
 
-
 		[JwtAuthentication]
 		[HttpDelete]
-		[Route("api/Unidades/Eliminar")]
+		[Route("api/CalendarioAdmin/Eliminar")]
 		public HttpResponseMessage Eliminar(short IntAno, short IntPeriodo)
 		{
 			try
@@ -355,6 +343,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
+						IdCalendario = string.Format("{0}-{1}", datos.IntAno, datos.IntPeriodo),
 						datos.DatFechaFinal,
 						datos.DatFechaInicial,
 						datos.IntAno,

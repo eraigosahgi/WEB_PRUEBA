@@ -1,1 +1,84 @@
 ﻿
+<div class="demo-container" ng-app="app" ng-controller="GestionCalendarioController">
+
+	<form id="frmCalendario">
+		<div class="card">
+			<div class="dx-fieldset">
+
+				<div class="row">
+
+					<div class="col-md-6">
+
+						<div class="dx-field">
+							<div class="dx-field-label">Periodo</div>
+							<div class="dx-field-value">
+								<div id="txtCalendario_Periodo"></div>
+							</div>
+						</div>
+
+						<div class="dx-field">
+							<div class="dx-field-label">Fecha Inicial</div>
+							<div class="dx-field-value">
+								<div id="txtCalendario_FechaInicial"></div>
+							</div>
+						</div>
+
+						<div class="dx-field">
+							<div class="dx-field-label">Fecha Final</div>
+							<div class="dx-field-value">
+								<div id="txtCalendario_FechaFinal"></div>
+							</div>
+						</div>
+
+						<div class="dx-field">
+							<div class="dx-field-label">Tasa</div>
+							<div class="dx-field-value">
+								<div id="txtCalendario_Tasa"></div>
+							</div>
+						</div>
+
+						<div class="dx-field">
+							<div class="dx-field-label">Días</div>
+							<div class="dx-field-value">
+								<div id="txtCalendario_Dias"></div>
+							</div>
+						</div>
+
+						<div class="dx-field">
+							<div class="dx-field-label">Festivos</div>
+							<div class="dx-field-value">
+								<div id="txtCalendario_Festivos"></div>
+							</div>
+						</div>
+
+					</div>
+
+					<div class="col-md-6">
+
+						<div class="dx-field">
+							<div class="dx-field-label">Año</div>
+							<div class="dx-field-value">
+								<div id="txtCalendario_Anyo"></div>
+							</div>
+						</div>
+
+					</div>
+
+				</div>
+
+				<div id="summary_Calendario"></div>
+				<div class="dx-field">
+					<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+						<div id="BtnCancelarCalendario" onclick="cerrarModal('modal_Calendario');"></div>
+						<div id="BtnGuardarCalendario"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>
+
+
+
+
+

@@ -74,12 +74,14 @@ app.config(function ($routeProvider) {
 	.when("/TransaccionesGestion", {
 		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
 	})
-
-	/*EMPRESAS*/
+	
+	/*CONFIGURACIÓN*/
 	.when("/Empresas", {
 		templateUrl: '/Views/Pages/General/Configuracion/EmpresasConsulta.html'
 	})
-
+	.when("/Calendario", {
+		templateUrl: '/Views/Pages/General/Configuracion/CalendarioConsulta.html'
+	})
 
 	/*USUARIOS Y PERMISOS*/
 	.when("/Usuarios", {

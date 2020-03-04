@@ -1,5 +1,5 @@
 ﻿DevExpress.localization.locale(navigator.language);
-var opcion_permiso = 10142;
+
 var TarifasRetenciones = [];
 var Agregar = false;
 var Editar = false;

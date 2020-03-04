@@ -2,6 +2,10 @@
 
 app.controller('CambioPeriodoController', function CambioPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvUsuarios, SrvCalendario) {
 
+	//Se definen titulos para la pagina y su ubicación
+	$('#lbltituloPagina').text("Cambio Periodo");
+	$('#lblRutaPagina').text("Cambio Periodo");
+
 	var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
 	var fecha_nueva = new Date(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, 01);

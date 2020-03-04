@@ -58,7 +58,7 @@ namespace HGICtrlGeneral.Configuracion
 		/// <returns>objeto</returns>
 		public TblCalendarioAdm Actualizar(TblCalendarioAdm objeto, short anyo, short periodo)
 		{
-			TblCalendarioAdm objeto_retorno = null;
+			TblCalendarioAdm objeto_retorno = new TblCalendarioAdm();
 
 			try
 			{
@@ -71,14 +71,14 @@ namespace HGICtrlGeneral.Configuracion
 				if (periodo == null)
 					periodo = objeto.IntPeriodo;
 
-				objeto_retorno.DatFechaFinal = objeto.DatFechaFinal;
-				objeto_retorno.DatFechaInicial = objeto.DatFechaInicial;
-				objeto_retorno.IntAno = objeto_retorno.IntAno;
-				objeto_retorno.IntCambio = objeto_retorno.IntCambio;
+				objeto_retorno.DatFechaFinal = (objeto.DatFechaFinal.HasValue) ? objeto.DatFechaFinal.Value : new DateTime();
+				objeto_retorno.DatFechaInicial = (objeto.DatFechaInicial.HasValue) ? objeto.DatFechaInicial.Value : new DateTime();
+				objeto_retorno.IntAno = objeto.IntAno;
+				objeto_retorno.IntCambio = objeto.IntCambio;
 				objeto_retorno.IntDias = objeto.IntDias;
 				objeto_retorno.IntFestivos = objeto.IntFestivos;
-				objeto_retorno.IntMes = objeto_retorno.IntMes;
-				objeto_retorno.IntPaaG = objeto_retorno.IntPaaG;
+				objeto_retorno.IntMes = objeto.IntMes;
+				objeto_retorno.IntPaaG = objeto.IntPaaG;
 				objeto_retorno.IntPer = objeto.IntPer;
 				objeto_retorno.IntPeriodo = objeto.IntPeriodo;
 				objeto_retorno.IntTasa = objeto.IntTasa;
