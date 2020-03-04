@@ -93,8 +93,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrSucursal = "0";
 				objeto.StrCampo1 = "0";
 				objeto.StrClase = "0";
-				objeto.StrLocal = "0";
-				objeto.StrMoneda = "0";
+				objeto.StrLocal = "0";				
 				objeto.IntFormaPago1 = 0;
 				objeto.IntHAceRet1 = 0;
 				objeto.StrFacturaECufe = "0";
@@ -159,6 +158,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto_bd.DatVencimiento = objeto.DatVencimiento;
 				objeto_bd.StrPlazo = objeto.StrPlazo;
 				objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
+				objeto_bd.StrMoneda = objeto.StrMoneda;
 				objeto_bd.IntConceptoNotasDian = objeto.IntConceptoNotasDian;
 				objeto_bd.StrConceptoDocAdicional = (objeto.StrConceptoDocAdicional == "") ? "0" : objeto.StrConceptoDocAdicional;
 				objeto_bd.DatFecha1 = objeto.DatFecha1;

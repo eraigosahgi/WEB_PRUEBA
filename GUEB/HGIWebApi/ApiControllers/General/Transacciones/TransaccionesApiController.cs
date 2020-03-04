@@ -254,7 +254,7 @@ namespace HGIWebApi.ApiControllers
 
 						//DOCUMENTOS
 						transaccion.IntDctoRef,
-						transaccion.IntManMoneda,						
+						transaccion.IntManMoneda,
 						transaccion.IntIva,
 						transaccion.IntFactura,
 						transaccion.IntDecimalesDet,
@@ -977,6 +977,8 @@ namespace HGIWebApi.ApiControllers
 					plazo_doc = true,
 					//Permite ingresar un porcentaje del descuento en el encabezado que afecta cada linea del detalle - por defecto es 0
 					descuento = (transaccion.IntDescuento == 1) ? true : false,
+					//Maneja Moneda en el documento
+					maneja_moneda = (transaccion.IntManMoneda == 1) ? true : false,
 					//Permite ingresar en el encabezado el tipo de documento referencia que esta generando, no afecta la funcionalidad del documento - es para FE
 					concepto_adicional = (transaccion.IntConceptoDocAdicional == 1) ? true : false,
 					//Permite habilitar 4 Fechas en el encabezado se usan para FE - por defecto las 4 fechas deben mostrar la fecha actual

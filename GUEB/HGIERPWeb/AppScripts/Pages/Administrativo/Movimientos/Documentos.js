@@ -23,7 +23,7 @@ var txt_hgi_Documento_idSeguridad = "";
 var txt_hgi_Documento_fecha = new Date().toDateString();
 var txt_hgi_DocRef = "0";
 var txt_hgi_Documento = "";
-var txt_hgi_Documento_Plazo = "";
+var txt_hgi_Documento_Plazo = "0";
 var txt_hgi_Documento_Descuento = "0";
 var txt_hgi_Documento_fecha_vence = new Date().toDateString();
 var txt_hgi_Documento_fecha1 = new Date().toDateString();
@@ -305,7 +305,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					width: "auto",
 					cellTemplate: function (container, options) {
 
-						
+
 						var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
 
 						var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
@@ -359,11 +359,11 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				}, {
 					caption: "Transacción",
 					dataField: "IntTransaccion",
-					dataType: "string",					
+					dataType: "string",
 				}, {
 					caption: "Documento",
 					dataField: "IntDocumento",
-					dataType: "string",					
+					dataType: "string",
 				}, {
 					caption: "Doc. Ref",
 					dataField: "IntDocRef",
@@ -688,6 +688,28 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//General*********************************************************************************************************
 	//Carga inicial Ubicación******************************************************************************************
+
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "Moneda",
+		Nombre: 'Documento_Moneda',
+		urlapi: '/api/Monedas/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 8,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Nombre_Function: "TeclaEnterDocumentoMoneda();",
+		Grupo_Validacion: "ValidarGestionDocumento"
+	}
+		).then(function (Datos) {
+			$scope.CboDocumento_Moneda = Datos;
+			setTimeout(function () {
+				Bloquear_Documento_Moneda();
+			}, 1000);
+		});
+
+
+
+
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Notas DIAN",
 		Nombre: 'Documento_NotasDIAN',
@@ -1616,7 +1638,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			return false;
 		}
 		SrvDocumentos.ObtenerPorDocumento(txt_hgi_Documento_Transaccion, txt_hgi_Documento).then(function (data) {
-			
+
 			if (data.facturae.IntEstado == 0) {
 				$("#BtnDian").dxDropDownButton({
 					items: opciones_btndian2,
@@ -1662,7 +1684,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 		}
 
-		
 
 		txt_hgi_Documento_idSeguridad = data.IdSeguridad;
 		Bloquear_Documento_Tercero();
@@ -1687,11 +1708,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			, disabled: !data.habilitar_documento
 		});
 
-		$("#txtDocumento_Plazo").dxNumberBox({ value: (data.StrPlazo == null) ? "" : data.StrPlazo, disabled: !data.habilitar_documento });
+		$("#txtDocumento_Plazo").dxNumberBox({ value: (data.StrPlazo == null) ? "0" : data.StrPlazo, disabled: !data.habilitar_documento });
 
 		$("#txtDocumento_Descuento").dxNumberBox({ value: data.IntPorDescuento, disabled: !data.habilitar_documento });
 
 		$("#lbl_documento_estado_Dian").text(data.facturae.descripcion_estado);
+
+		if (data.StrMoneda != "") {
+			Set_Documento_Moneda(data.StrMoneda);
+		}
 
 		if (data.IntConceptoNotasDian > 0) {
 			Set_Documento_NotasDIAN(data.IntConceptoNotasDian);
@@ -1937,10 +1962,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: new Date().toDateString(),
 		});
 		$("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date().toDateString() });
-		$("#txtDocumento_Plazo").dxNumberBox({ value: "" });
+		$("#txtDocumento_Plazo").dxNumberBox({ value: "0" });
 		$("#txtDocumento_Descuento").dxNumberBox({ value: 0 });
 
 		//Ubicación		
+
+		Set_Documento_Moneda("");
+		$('#txt_filtro_Documento_Moneda').val(0);
+		txt_hgi_Documento_Moneda = 0;
+
 		Set_Documento_NotasDIAN("");
 		$('#txt_filtro_Documento_NotasDIAN').val(0);
 		txt_hgi_Documento_NotasDIAN = 0;
@@ -2120,6 +2150,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			DatVencimiento: txt_hgi_Documento_fecha_vence,
 			StrPlazo: txt_hgi_Documento_Plazo,
 			IntPorDescuento: txt_hgi_Documento_Descuento,
+			StrMoneda: txt_hgi_Documento_Moneda,
 			IntConceptoNotasDian: txt_hgi_Documento_NotasDIAN,
 			StrConceptoDocAdicional: txt_hgi_Documento_Cpto_Doc_Adicional,
 			DatFecha1: txt_hgi_Documento_fecha1,
@@ -2231,7 +2262,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				} else {
 					DevExpress.ui.notify(data[0].Strmensaje, 'error', 6000);
 				}
-					
+
 			});
 		} else {
 			DevExpress.ui.notify("Documento invalido", 'error', 3000);
@@ -2312,6 +2343,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		//Ubicación
 
+		//Moneda
+		if (datos.maneja_moneda) {
+			Desbloquear_Documento_Moneda();
+		} else {
+			Bloquear_Documento_Moneda();
+		}
+		//Notas DIAN
 		if (datos.notas_dian) {
 			Desbloquear_Documento_NotasDIAN();
 			SrvConceptosNotasDIAN.Obtener(datos.tipo_documento).then(function (data) {
@@ -2490,7 +2528,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				TeclaEnterDocumentoUbicacion("");
 				break;
 				//Tab Ubicación 
-
+			case "txt_filtro_Documento_Moneda":
+				TeclaEnterDocumentoUbicacion("txt_filtro_Documento_Moneda");
+				break;
 			case "txt_filtro_Documento_NotasDIAN":
 				TeclaEnterDocumentoUbicacion("txt_filtro_Documento_NotasDIAN");
 				break;
@@ -2521,6 +2561,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			//Tab Ubicación 
 			case "":
 
+				if (configuracion_transaccion_documento.maneja_moneda) {
+					setTimeout(function () { $('#txt_filtro_Documento_Moneda').focus(); }, intervalo_cambio);
+					break;
+				}
 				if (configuracion_transaccion_documento.notas_dian) {
 					setTimeout(function () { $('#txt_filtro_Documento_NotasDIAN').focus(); }, intervalo_cambio);
 					break;
@@ -2531,6 +2575,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				}
 				if (configuracion_transaccion_documento.fechas_adicional) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
+					break;
+				}
+			case "txt_filtro_Documento_Moneda":
+				if (configuracion_transaccion_documento.notas_dian) {
+					setTimeout(function () { $('#txt_filtro_Documento_NotasDIAN').focus(); }, intervalo_cambio);
 					break;
 				}
 			case "txt_filtro_Documento_NotasDIAN":
@@ -2649,6 +2698,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$scope.TeclaEnterDocumentoTransaccionAuxCtrl = function (data) {
 		TeclaEnterDocumento("txt_filtro_Documento_transaccion_ref");
 	}
+
+
+	$scope.TeclaEnterDocumentoMonedaCtrl = function (data) {
+		TeclaEnterDocumento("txt_filtro_Documento_Moneda");
+	}
+
 
 	$scope.TeclaEnterDocumentoNotasDIANCtrl = function (data) {
 		TeclaEnterDocumento("txt_filtro_Documento_NotasDIAN");
@@ -2812,6 +2867,11 @@ function TeclaEnterDocumentoTerceros() {
 function TeclaEnterDocumentoTransaccionAux() {
 
 	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoTransaccionAuxCtrl(txt_hgi_Documento_transaccion_ref);
+}
+
+function TeclaEnterDocumentoMoneda() {
+	console.log("Prueba");
+	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoMonedaCtrl(txt_hgi_Documento_Moneda);
 }
 
 function TeclaEnterDocumentoNotasDIAN() {
