@@ -1,6 +1,6 @@
 ﻿
 
-app.controller('CambioPeriodoController', function CambioPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvUsuarios, SrvCalendarioAdmin) {
+app.controller('CambioPeriodoController', function CambioPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvUsuarios, SrvCalendario) {
 
 	var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
@@ -151,7 +151,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
 	$scope.TeclaEnterAnyoCtrl = function (Codigo) {
 
-		SrvCalendarioAdmin.ConsultarSinPermiso(Codigo).then(function (data) {
+		SrvCalendario.ConsultarSinPermiso(Codigo).then(function (data) {
 
 			try {
 				Datos_hgi_Periodo = data;
