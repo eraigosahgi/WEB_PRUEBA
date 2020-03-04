@@ -544,7 +544,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		tabIndex: opcion_permiso + 1003,
 		text: 'Punto Venta',
 		onValueChanged: function (data) {
-			Datos_PuntoVenta = data.value;
+			Datos_PuntoVenta = (data.value == true || data.value == "1") ? 1 : 0;
 		}
 	});
 
@@ -1324,7 +1324,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		$("#TxtTransaccion_Descripcion").dxTextBox({ value: "" });
 
 		//GENERAL
-		$("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: false });
+		$("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: 0 });
 		$("#TxtTransaccion_Cuadre").dxRadioGroup({ value: datos_operaciones[0].Codigo });
 		$("#TxtTransaccion_OperacionDoc").dxRadioGroup({ value: datos_operaciones[0].Codigo });
 		Set_Cuadre(1);
