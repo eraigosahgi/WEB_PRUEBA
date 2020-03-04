@@ -955,7 +955,7 @@ namespace HGIWebApi.ApiControllers
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 				int consecutivo = _documento.ConsultarDocumentoConsecutivo(codigo_transaccion);
 
-				Ctrl_Calendario _calendario = new Ctrl_Calendario(auth);
+				HGICtrlGeneral.Configuracion.Ctrl_Calendario _calendario = new Ctrl_Calendario(auth);
 				TblCalendarioAdm calendario = _calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
 				var resultado = new
 				{
