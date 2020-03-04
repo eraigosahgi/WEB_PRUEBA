@@ -32,7 +32,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				Ctrl_Documentos  Enviar_documentos = new Ctrl_Documentos(autenticacion);
 				Enviar_documentos.Fe_Enviar(list_id_documento, transaccion);
 
-				objeto_retorno = ConsultarPendientes(idtransaccion);
+				objeto_retorno = Consultar(list_id_documento);
 
 
 			}
@@ -329,7 +329,19 @@ namespace HGICtrlAdministrativo.Movimientos
 			return datos;
 		}
 
+		/// <summary>
+		/// Obtiene los datos por una lista de Guids
+		/// </summary>
+		/// <param name="list_id_seguridad"></param>
+		/// <returns></returns>
+		public List<TblFacturaE> Consultar(List<Guid> list_id_seguridad)
+		{
+			List<TblFacturaE> datos = (from item in context.TblFacturaE.AsNoTracking()
+						 where list_id_seguridad.Contains(item.IdSeguridad)
+				select item).ToList();
 
+			return datos;
+		}
 
 
 	}

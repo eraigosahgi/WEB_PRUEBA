@@ -466,7 +466,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 });
 
 //Controlador de gestión del documento(Crear, Editar)
-app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN) {
+app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos) {
 
 	var url_pdf = '';
 	var url_xml = '';
@@ -2220,16 +2220,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	EnviarDian = function () {
 
 		if (txt_hgi_Documento_idSeguridad != "" || txt_hgi_Documento_idSeguridad != undefined) {
-			SrvDocumentos.Enviar_FE(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
-				DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
-				$("#txtDocumento").val(data.IntDocumento);
-				txt_hgi_Documento = data.IntDocumento;
-				txt_hgi_Documento_idSeguridad = data.IdSeguridad;
-				ConsultarDetalleProductos(data);
-				setTimeout(function () {
-					$('input[accesskey="codigo_producto"]:last').focus();
-				},
-					500);
+
+			var datos = txt_hgi_Documento_idSeguridad;
+			var list_doc_idSeguridad = [];
+			list_doc_idSeguridad.push(datos);
+
+			SrvDocumentosElectronicos.Enviar_FE(list_doc_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
+				if (data[0].Enviado == true) {
+					DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
+				} else {
+					DevExpress.ui.notify(data[0].Strmensaje, 'error', 6000);
+				}
+					
 			});
 		} else {
 			DevExpress.ui.notify("Documento invalido", 'error', 3000);

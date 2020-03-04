@@ -161,6 +161,7 @@
     <Content Include="AppScripts\Config.js" />
     <Content Include="AppScripts\Index.js" />
     <Content Include="AppScripts\Pages\Administracion\CambioPeriodo.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosElectronicos.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Productos.js" />
     <Content Include="AppScripts\Pages\Configuracion\Calendario.js" />
     <Content Include="AppScripts\Pages\Configuracion\Empresas.js" />
@@ -181,6 +182,7 @@
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosDocAdicionalDIAN.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosNotasDIAN.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentos.js" />
+    <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosElectronicos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProductos.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvCalendario.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvCalendarioAdmin.js" />
@@ -3073,6 +3075,7 @@
     <Content Include="Views\Pages\Administracion\CambioPeriodo.html" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosGestion.html" />
+    <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosElectronicosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosGestion.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioConsulta.html" />

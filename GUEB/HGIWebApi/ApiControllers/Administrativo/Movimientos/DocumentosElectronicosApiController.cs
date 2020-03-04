@@ -1,4 +1,4 @@
-﻿using HGICtrlAdministrativo.FacturaE;
+﻿using HGICtrlAdministrativo.Movimientos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -29,7 +29,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos(auth);
+				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
 
 				List<TblFacturaE> documentos = _documento.ConsultarPendientes(codigo_transaccion);
 
@@ -74,16 +74,16 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 		[JwtAuthentication]
-		[HttpGet]
+		[HttpPut]
 		[Route("api/DocumentosElectronicos/Enviar_List_FE")]
-		public HttpResponseMessage Enviar_List_FE(List<Guid> list_doc_idSeguridad, string id_transaccion)
+		public HttpResponseMessage Enviar_List_FE(string id_transaccion, List<Guid> list_doc_idSeguridad)
 		{
 
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos(auth);
+				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
 
 				List<TblFacturaE> documentos = _documento.Enviar_FE(list_doc_idSeguridad, id_transaccion);
 
@@ -107,6 +107,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					d.StrRutaPDF,
 					d.StrRutaXML,
 					d.StrUrlAuditoria,
+					Enviado = (d.IntProceso > 7 || d.IntEstado > EstadoFacturaE.Recibido.GetHashCode()) ? true : false,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,

@@ -1,0 +1,32 @@
+﻿var AppSrvDocumentosElectronicos = angular.module('AppSrvDocumentosElectronicos', ['dx'])
+	.config(function ($httpProvider) {
+		$httpProvider.interceptors.push(myInterceptorToken);
+	})
+	.service('SrvDocumentosElectronicos', function ($http, $location, $q) {
+
+		//Obtener documento
+		this.ObtenerPorTransaccion = function(codigo_transaccion) {
+			return $http
+				.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ConsultarPendientes?codigo_transaccion=' + codigo_transaccion).then(function (response) {
+						return response.data;
+					},
+					function(response) {
+						DevExpress.ui.notify(response.data, 'error', 3000);
+						return $q.reject(response.data);
+					});
+		}
+
+
+		//Enviar Documento a Plataforma FE
+		this.Enviar_FE = function (list_doc_idSeguridad, codigo_transaccion) {
+			return $http({ url: sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/Enviar_List_FE?id_transaccion=' + codigo_transaccion, data: list_doc_idSeguridad, method: 'Put' }).then(function (response) {
+			//return $http.get(sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/Enviar_List_FE?list_doc_idSeguridad=' + list_doc_idSeguridad + '&id_transaccion=' + codigo_transaccion,data: datos, method: 'Put' ).then(function (response) {
+				return response.data;
+			}, function (response) {
+				DevExpress.ui.notify(response.data, 'error', 3000);
+				return $q.reject(response.data);
+			});
+		}
+
+
+	});

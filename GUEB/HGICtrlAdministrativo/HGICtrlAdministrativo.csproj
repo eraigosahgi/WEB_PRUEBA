@@ -59,7 +59,6 @@
     <Compile Include="..\Documentacion\GlobalAssemblyInfo.cs">
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="FacturaE\Ctrl_FacturaE.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosDocAdicionalDIAN.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosNotasDIAN.cs" />
     <Compile Include="Movimientos\Ctrl_Documentos.cs" />
@@ -95,6 +94,7 @@
     <Folder Include="Causaciones\" />
     <Folder Include="Configuracion\" />
     <Folder Include="Documentos\" />
+    <Folder Include="FacturaE\" />
     <Folder Include="Inventario\" />
     <Folder Include="Pagos\" />
   </ItemGroup>

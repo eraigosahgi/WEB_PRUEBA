@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using HGICtrlAdministrativo.FacturaE;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
 using HGICtrlGeneral.Configuracion;
@@ -45,7 +44,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				if (transaccion.IntTipoDocumentoElectronico != 0)
 				{
-					Ctrl_FacturaE _facturae = new Ctrl_FacturaE(autenticacion);
+					Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
 					TblFacturaE doc_facturae = _facturae.Insertar(objeto_retorno);
 				}
 
@@ -360,7 +359,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
 
-		public TblFacturaE Enviar_FE(Guid id_documento, string idtransaccion)
+		public TblFacturaE Enviar_FE(List<Guid> list_id_documento, string idtransaccion)
 		{
 			TblFacturaE objeto_retorno = null;
 
@@ -369,12 +368,11 @@ namespace HGICtrlAdministrativo.Movimientos
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
 				TblTransacciones transaccion = _transaccion.Consultar(idtransaccion);
 
-				List<Guid> id_doc = new List<Guid>();
-				id_doc.Add(id_documento);
-				Fe_Enviar(id_doc, transaccion);
+				
+				Fe_Enviar(list_id_documento, transaccion);
 
-				Ctrl_FacturaE _facturae = new Ctrl_FacturaE(autenticacion);
-				objeto_retorno = _facturae.ConsultarPorCodigo(id_documento);
+				Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+				objeto_retorno = _facturae.ConsultarPorCodigo(list_id_documento.FirstOrDefault());
 
 
 			}
@@ -385,7 +383,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto_retorno != null)
 					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto_retorno.IntTransaccion, objeto_retorno.IntDocumento);
 
-				Cl_RegistroLog.Guardar(string.Format(id_documento.ToString()), "documentos", e.Message, e.InnerException.Message);
+				Cl_RegistroLog.Guardar(string.Format(list_id_documento.FirstOrDefault().ToString()), "documentos", e.Message, e.InnerException.Message);
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}

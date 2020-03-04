@@ -9,7 +9,6 @@ using System.Net;
 using System.Net.Http;
 using System.Web;
 using System.Web.Http;
-using HGICtrlAdministrativo.FacturaE;
 using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
@@ -618,6 +617,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 
+				/*
+				List<Guid> list_idseguridad = new List<Guid>();
+				list_idseguridad.Add(doc_idSeguridad);
+
+				TblFacturaE doc_fac = _documento.Enviar_FE(list_idseguridad, id_transaccion);
+
+				/*
 				//Guardamos registro
 				bool envio = false;
 				string mensaje_FE = string.Empty;
@@ -642,8 +648,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				else
 				{
 					throw new ApplicationException("Documento ya sincronizado");
-				}
-
+				}*/
+				/*
 				TblDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
 
 
@@ -651,7 +657,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Resultado de validación con permisos
 				var resultado = new
 				{
-					habilitar_documento = !envio,
+					//habilitar_documento = !envio,
 					documento.IntTransaccion,
 					documento.IntDocumento,
 					documento.StrTercero,
@@ -680,7 +686,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.DatFecha2,
 					documento.DatFecha3,
 					documento.DatFecha4,
-					mensaje_FE,
+					//mensaje_FE,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,
@@ -716,9 +722,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
 					}
-				};
+				};*/
 				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+				//return Request.CreateResponse(HttpStatusCode.OK, resultado);
+				return Request.CreateResponse(HttpStatusCode.OK, _documento);
 			}
 			catch (ExcepcionHgi e)
 			{
