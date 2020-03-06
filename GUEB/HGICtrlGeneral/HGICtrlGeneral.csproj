@@ -81,6 +81,8 @@
     <Compile Include="ImpuestosUnidades\Ctrl_TarifasRetenciones.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_Unidades.cs" />
     <Compile Include="Localizacion\Ctrl_Ciudades.cs" />
+    <Compile Include="Localizacion\Ctrl_Departamentos.cs" />
+    <Compile Include="Localizacion\Ctrl_Divipola.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Terceros\Ctrl_ActividadesEconomicas.cs" />
     <Compile Include="Terceros\Ctrl_RegimenVentas.cs" />

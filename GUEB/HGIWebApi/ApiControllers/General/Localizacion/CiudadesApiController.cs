@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.Localizacion;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -37,12 +38,12 @@ namespace HGIWebApi.ApiControllers
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
-					resultado = ciudades.Select(d => new
+					resultado = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
-						Datos = new
+						Datos = ciudades.Select(d => new
 						{
 							d.StrIdCiudad,
 							d.StrDescripcion,
@@ -52,8 +53,8 @@ namespace HGIWebApi.ApiControllers
 							d.StrMunicipio,
 							d.StrPais,
 							d.StrZona,
-						}
-					});
+						})
+					};
 				}
 				else
 				{
@@ -128,10 +129,277 @@ namespace HGIWebApi.ApiControllers
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
+		}
 
-			//select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Ciudades/ConsultarDivisionesPoliticas")]
+		public HttpResponseMessage ConsultarDivisionesPoliticas()
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_Divipola _objeto = new Ctrl_Divipola(auth);
+
+				List<TblDivipola> datos = _objeto.Consultar();
+				var resultado = datos.Select(d => new
+				{
+					Codigo = d.StrIdCodigo,
+					Descripcion = d.StrDescripcion,
+				});
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Ciudades/ConsultarDepartamentos")]
+		public HttpResponseMessage ConsultarDepartamentos()
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_Departamentos _objeto = new Ctrl_Departamentos(auth);
+
+				List<TblDepartamento> datos = _objeto.Consultar();
+				var resultado =
+					datos.Select(d => new
+					{
+						Codigo = d.StrIdCodigo,
+						Descripcion = d.StrDescripcion,
+					});
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Ciudades/ConsultarDivipolaPorCodigo")]
+		public HttpResponseMessage ConsultarDivipolaPorCodigo(string codigo_ciudad)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_Divipola _objeto = new Ctrl_Divipola(auth);
+
+				TblDivipola datos = _objeto.Consultar(codigo_ciudad);
+				var resultado = new
+				{
+					Codigo = datos.StrIdCodigo,
+					Descripcion = datos.StrDescripcion,
+					datos.StrDepartamento,
+					datos.StrCiudad
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 		}
 
 		#endregion
+
+
+		#region Insertar
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/Ciudades/Insertar")]
+		public HttpResponseMessage Insertar(TblCiudades TblCiudades)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				Ctrl_Ciudades _objeto = new Ctrl_Ciudades(auth);
+
+				//Guardamos registro
+				TblCiudades datos = _objeto.Insertar(TblCiudades);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.StrIdCiudad,
+						datos.StrDescripcion,
+						datos.StrCodigoPaisIso,
+						datos.StrDepartamento,
+						datos.StrDivipola,
+						datos.StrMunicipio,
+						datos.StrPais,
+						datos.StrZona,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		#endregion
+
+
+		#region Actualizar
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Ciudades/Actualizar")]
+		public HttpResponseMessage Actualizar(TblCiudades TblCiudades)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				Ctrl_Ciudades _objeto = new Ctrl_Ciudades(auth);
+
+				TblCiudades datos = _objeto.Actualizar(TblCiudades);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.StrIdCiudad,
+						datos.StrDescripcion,
+						datos.StrCodigoPaisIso,
+						datos.StrDepartamento,
+						datos.StrDivipola,
+						datos.StrMunicipio,
+						datos.StrPais,
+						datos.StrZona,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+		#endregion
+
+
+		#region Eliminar
+
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/Ciudades/Eliminar")]
+		public HttpResponseMessage Eliminar(string StrIdCiudad)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+				Ctrl_Ciudades _objeto = new Ctrl_Ciudades(auth);
+
+				TblCiudades datos = _objeto.Consultar(StrIdCiudad);
+
+				datos = _objeto.Eliminar(datos);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.StrIdCiudad,
+						datos.StrDescripcion,
+						datos.StrCodigoPaisIso,
+						datos.StrDepartamento,
+						datos.StrDivipola,
+						datos.StrMunicipio,
+						datos.StrPais,
+						datos.StrZona,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		#endregion
+
+
 	}
 }

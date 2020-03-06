@@ -72,8 +72,8 @@ namespace HGICtrlGeneral.Localizacion
 
 				objeto_retorno.StrCodigoPaisIso = objeto.StrCodigoPaisIso;
 				objeto_retorno.StrDepartamento = objeto.StrDepartamento;
-				objeto_retorno.StrDescripcion = objeto_retorno.StrDescripcion;
-				objeto_retorno.StrDivipola = objeto_retorno.StrDivipola;
+				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+				objeto_retorno.StrDivipola = objeto.StrDivipola;
 				objeto_retorno.StrMunicipio = objeto.StrMunicipio;
 				objeto_retorno.StrPais = objeto.StrPais;
 				objeto_retorno.StrZona = objeto.StrZona;
@@ -128,7 +128,7 @@ namespace HGICtrlGeneral.Localizacion
 		#region Consultar
 
 		/// <summary>
-		/// Obtiene la lista de empresas.
+		/// Obtiene la lista de Ciudades.
 		/// </summary>
 		/// <returns></returns>
 		public List<TblCiudades> Consultar()
@@ -136,7 +136,7 @@ namespace HGICtrlGeneral.Localizacion
 			try
 			{
 				var datos = (from item in context.TblCiudades
-					select item).ToList();
+							 select item).ToList();
 
 				return datos;
 			}
@@ -147,17 +147,17 @@ namespace HGICtrlGeneral.Localizacion
 		}
 
 		/// <summary>
-		/// Obtiene los datos de la compañía por código
+		/// Obtiene los datos de la ciudad por código
 		/// </summary>
-		/// <param name="StrNit">identificación de la empresa</param>
+		/// <param name="StrNit">identificación de la Ciudad</param>
 		/// <returns></returns>
 		public TblCiudades Consultar(string StrIdCiudad)
 		{
 			try
 			{
 				var datos = (from item in context.TblCiudades
-					where item.StrIdCiudad == StrIdCiudad
-					select item).FirstOrDefault();
+							 where item.StrIdCiudad.Equals(StrIdCiudad)
+							 select item).FirstOrDefault();
 
 				return datos;
 			}

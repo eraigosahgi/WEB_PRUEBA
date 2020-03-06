@@ -2,7 +2,7 @@
 /// <reference path="E:\Desarrollo\jzea\Proyectos\HGIERPWeb\Codigo\HGIERPWeb\Views/Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html" />
 
 
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos"]);
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades"]);
 
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
@@ -74,7 +74,7 @@ app.config(function ($routeProvider) {
 	.when("/TransaccionesGestion", {
 		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
 	})
-	
+
 	/*CONFIGURACIÓN*/
 	.when("/Empresas", {
 		templateUrl: '/Views/Pages/General/Configuracion/EmpresasConsulta.html'
@@ -91,6 +91,11 @@ app.config(function ($routeProvider) {
 		templateUrl: '/Views/Pages/General/Usuarios/UsuariosPermisos.html'
 	})
 
+	/*LOCALIZACIÓN*/
+	.when("/Ciudades", {
+		templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'
+	})
+
 	/*TERCEROS*/
 	.when("/Terceros", {
 		templateUrl: '/Views/Pages/General/Terceros/TercerosConsulta.html'
@@ -98,6 +103,12 @@ app.config(function ($routeProvider) {
 	.otherwise({
 		template: "<h3>Pagina no existe</h3>"
 	});
+
+
+
+
+
+
 });
 
 //Controlador principal del route

@@ -1,0 +1,34 @@
+﻿<div class="row">
+	<div class="col-md-12">
+
+
+		<div class="card" ng-app="app" ng-controller="ConsultaCiudadesController">
+
+			<button type="button" class="btn btn-info btn-lg" data-toggle="modal" data-target="#modal_Ciudades" id="BtnAbrirModal" style="display:none"></button>
+
+			<div class="card-body">
+				<div id="gridCiudades"></div>
+			</div>
+
+			<!--Modal de gestión de Ciudades-->
+			<div id="modal_Ciudades" class="modal fade" style="display: none;">
+
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div id="EncabezadoModal" class="modal-header">
+							<h5 style="margin-bottom: 10px;" class="card-body align-items-md-left justify-content-md-between flex-md-wrap">Gestión de Ciudades</h5>
+							<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Ciudades');">×</button>
+
+						</div>
+
+						<div>
+							<div data-ng-include="'/Views/Pages/General/Localizacion/CiudadesGestion.html'"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
