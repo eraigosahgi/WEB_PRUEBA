@@ -625,12 +625,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				_documento.Eliminar(documento);
 
-				//if (_documento.Validaciones_documento(documento, documento.IntTransaccion, 0, 2) == true)
-				//{
-
-				//}
-
-
 				return Request.CreateResponse(HttpStatusCode.OK, _documento);
 			}
 			catch (ExcepcionHgi e)
