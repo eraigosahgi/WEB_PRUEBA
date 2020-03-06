@@ -163,7 +163,6 @@
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosElectronicosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CalendarioAdminApiController.cs" />
-    <Compile Include="ApiControllers\Configuracion\CalendarioApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\DatosFijosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\EmpresasApiController.cs" />
     <Compile Include="ApiControllers\General\ApiFE\FEListasApiController.cs" />

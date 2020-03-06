@@ -2,7 +2,7 @@
 /// <reference path="E:\Desarrollo\jzea\Proyectos\HGIERPWeb\Codigo\HGIERPWeb\Views/Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html" />
 
 
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades"]);
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas"]);
 
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
@@ -99,6 +99,9 @@ app.config(function ($routeProvider) {
 	/*TERCEROS*/
 	.when("/Terceros", {
 		templateUrl: '/Views/Pages/General/Terceros/TercerosConsulta.html'
+	})
+	.when("/Actividades Eco", {
+		templateUrl: '/Views/Pages/General/Terceros/ActividadesEconomicasConsulta.html'
 	})
 	.otherwise({
 		template: "<h3>Pagina no existe</h3>"

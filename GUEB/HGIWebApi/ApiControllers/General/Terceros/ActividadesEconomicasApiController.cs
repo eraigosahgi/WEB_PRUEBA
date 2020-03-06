@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.Terceros;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -29,7 +30,7 @@ namespace HGIWebApi.ApiControllers
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-				HGICtrlGeneral.Terceros.Ctrl_ActividadesEconomicas _actividad = new HGICtrlGeneral.Terceros.Ctrl_ActividadesEconomicas(auth);
+				Ctrl_ActividadesEconomicas _actividad = new Ctrl_ActividadesEconomicas(auth);
 
 				List<TblActividadEco> _actividades = _actividad.Consultar();
 
@@ -37,20 +38,20 @@ namespace HGIWebApi.ApiControllers
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
-					resultado = _actividades.Select(d => new
+					resultado = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
-						Datos = new
+						Datos = _actividades.Select(d => new
 						{
 							d.Borrar,
 							d.DIntTarCree,
 							d.IntTarifaCree,
 							d.StrIdActividadEco,
 							d.StrDescripcion,
-						}
-					});
+						})
+					};
 				}
 				else
 				{
@@ -127,5 +128,149 @@ namespace HGIWebApi.ApiControllers
 		}
 
 		#endregion
+
+
+		#region Insertar
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/ActividadesEconomicas/Insertar")]
+		public HttpResponseMessage Insertar(TblActividadEco TblActividadEco)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				Ctrl_ActividadesEconomicas _objeto = new Ctrl_ActividadesEconomicas(auth);
+
+				//Guardamos registro
+				TblActividadEco datos = _objeto.Insertar(TblActividadEco);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.Borrar,
+						datos.DIntTarCree,
+						datos.IntTarifaCree,
+						datos.StrDescripcion,
+						datos.StrIdActividadEco,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+		#endregion
+
+
+		#region Actualizar
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/ActividadesEconomicas/Actualizar")]
+		public HttpResponseMessage Actualizar(TblActividadEco TblActividadEco)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				Ctrl_ActividadesEconomicas _objeto = new Ctrl_ActividadesEconomicas(auth);
+
+				TblActividadEco datos = _objeto.Actualizar(TblActividadEco);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.Borrar,
+						datos.DIntTarCree,
+						datos.IntTarifaCree,
+						datos.StrDescripcion,
+						datos.StrIdActividadEco,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
+
+
+		#region Eliminar
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/ActividadesEconomicas/Eliminar")]
+		public HttpResponseMessage Eliminar(string StrIdActividadEco)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+				Ctrl_ActividadesEconomicas _objeto = new Ctrl_ActividadesEconomicas(auth);
+
+				TblActividadEco datos = _objeto.Consultar(StrIdActividadEco);
+
+				datos = _objeto.Eliminar(datos);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.Borrar,
+						datos.DIntTarCree,
+						datos.IntTarifaCree,
+						datos.StrDescripcion,
+						datos.StrIdActividadEco,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+		#endregion
+
+
+
 	}
 }
