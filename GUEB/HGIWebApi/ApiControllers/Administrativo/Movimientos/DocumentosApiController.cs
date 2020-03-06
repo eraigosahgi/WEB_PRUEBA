@@ -493,7 +493,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 			}
 			catch (ExcepcionHgi e)
 			{
-				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
+				//Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
 
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
@@ -610,9 +610,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Documentos/Enviar_FE")]
-		public HttpResponseMessage Enviar_FE(Guid doc_idSeguridad, string id_transaccion)
+		[HttpDelete]
+		[Route("api/Documentos/Eliminar")]
+		public HttpResponseMessage Eliminar(Guid doc_idSeguridad)
 		{
 
 			try
@@ -621,114 +621,16 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 
-				/*
-				List<Guid> list_idseguridad = new List<Guid>();
-				list_idseguridad.Add(doc_idSeguridad);
-
-				TblFacturaE doc_fac = _documento.Enviar_FE(list_idseguridad, id_transaccion);
-
-				/*
-				//Guardamos registro
-				bool envio = false;
-				string mensaje_FE = string.Empty;
-				TblFacturaE doc_fac = null;
-
-				Ctrl_FacturaE _facturae = new Ctrl_FacturaE(auth);
-				doc_fac = _facturae.ConsultarPorCodigo(doc_idSeguridad);
-
-				if (doc_fac.IntProceso < 2 || (doc_fac.IntProceso > 91 && doc_fac.IntProceso < 95))
-				{
-					doc_fac = _documento.Enviar_FE(doc_idSeguridad, id_transaccion);
-
-					if (doc_fac.IntProceso > 2 && doc_fac.IntProceso < 92)
-					{
-						envio = true;
-					}
-					else
-					{
-						mensaje_FE = doc_fac.Strmensaje;
-					}
-				}
-				else
-				{
-					throw new ApplicationException("Documento ya sincronizado");
-				}*/
-				/*
 				TblDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
 
+				_documento.Eliminar(documento);
 
-				//Generamos respuesta de la petición
-				//Resultado de validación con permisos
-				var resultado = new
-				{
-					//habilitar_documento = !envio,
-					documento.IntTransaccion,
-					documento.IntDocumento,
-					documento.StrTercero,
-					documento.DatFecha,
-					documento.IntTranAux,
-					documento.IntDocRef,
-					documento.DatVencimiento,
-					documento.StrPlazo,
-					documento.IntPorDescuento,
-					documento.IntValor,
-					documento.IntSubtotal,
-					documento.IntDDescuento,
-					documento.IntIva,
-					documento.IntVrImpuesto1,
-					documento.IntTotal,
-					documento.IntRetFte,
-					documento.IntRetIva,
-					documento.IntRetCree,
-					documento.IntRetIca,
-					documento.IntNeto,
-					documento.IdSeguridad,
-					documento.IntConceptoNotasDian,
-					documento.StrConceptoDocAdicional,
-					documento.StrObservaciones,
-					documento.DatFecha1,
-					documento.DatFecha2,
-					documento.DatFecha3,
-					documento.DatFecha4,
-					//mensaje_FE,
-					detalles = documento.TblDetalleDocumentos.Select(det => new
-					{
-						det.IntTransaccion,
-						det.IntDocumento,
-						det.StrProducto,
-						det.TblProductos.StrDescripcion,
-						det.IntGratis,
-						det.IntCantidad,
-						det.IntValorUnitario,
-						det.IntValorIva,
-						det.IntValorTotal,
-						IntPorDescuento = det.IntPorDescuento,
-						det.IntValorDescuento,
-						det.IntVrImpuesto1,
-						det.IntVlrBaseImpto,
-						det.IdSeguridad,
-						det.IntId
-					}).OrderBy(d => d.IntId),
-					facturae = new
-					{
-						IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
-						descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
-						StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
-						StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
-						IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
-						IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
-						StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
-						StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
-					},
-					Permiso = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-					}
-				};*/
-				//Respuesta correcta
-				//return Request.CreateResponse(HttpStatusCode.OK, resultado);
+				//if (_documento.Validaciones_documento(documento, documento.IntTransaccion, 0, 2) == true)
+				//{
+
+				//}
+
+
 				return Request.CreateResponse(HttpStatusCode.OK, _documento);
 			}
 			catch (ExcepcionHgi e)

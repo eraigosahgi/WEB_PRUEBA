@@ -40,23 +40,33 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				objeto = Convertir(objeto);
 
-				objeto_retorno = this.Add(objeto);
-
-				if (transaccion.IntTipoDocumentoElectronico != 0)
+				if (Validaciones_documento(objeto, objeto.IntTransaccion, 0, 1) == true)
 				{
-					Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-					TblFacturaE doc_facturae = _facturae.Insertar(objeto_retorno);
+					objeto_retorno = this.Add(objeto);
+
+					if (transaccion.IntTipoDocumentoElectronico != 0)
+					{
+						Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+						TblFacturaE doc_facturae = _facturae.Insertar(objeto_retorno);
+					}
 				}
 
 			}
-			catch (Exception e)
+			catch (ExcepcionHgi e)
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
 
-				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.MensajeAdicional, e.Excepcion.Message);
+				}
+				else
+				{
+					mensaje_adicional = e.Excepcion.Message;
+				}
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
@@ -151,35 +161,47 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto_bd == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto_bd.StrTercero = objeto.StrTercero;
-				objeto_bd.IntTranAux = objeto.IntTranAux;
-				objeto_bd.IntDocRef = objeto.IntDocRef;
-				objeto_bd.DatFecha = objeto.DatFecha;
-				objeto_bd.DatVencimiento = objeto.DatVencimiento;
-				objeto_bd.StrPlazo = objeto.StrPlazo;
-				objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
-				objeto_bd.StrMoneda = objeto.StrMoneda;
-				objeto_bd.IntConceptoNotasDian = objeto.IntConceptoNotasDian;
-				objeto_bd.StrConceptoDocAdicional = (objeto.StrConceptoDocAdicional == "") ? "0" : objeto.StrConceptoDocAdicional;
-				objeto_bd.DatFecha1 = objeto.DatFecha1;
-				objeto_bd.DatFecha2 = objeto.DatFecha2;
-				objeto_bd.DatFecha3 = objeto.DatFecha3;
-				objeto_bd.DatFecha4 = objeto.DatFecha4;
-				objeto_bd.StrObservaciones = objeto.StrObservaciones;
-				objeto_bd.IntVrImpuesto1 = objeto.IntVrImpuesto1;
+				if (Validaciones_documento(objeto, objeto.IntTransaccion, 1, 1) == true)
+				{
+					objeto_bd.StrTercero = objeto.StrTercero;
+					objeto_bd.IntTranAux = objeto.IntTranAux;
+					objeto_bd.IntDocRef = objeto.IntDocRef;
+					objeto_bd.DatFecha = objeto.DatFecha;
+					objeto_bd.DatVencimiento = objeto.DatVencimiento;
+					objeto_bd.StrPlazo = objeto.StrPlazo;
+					objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
+					objeto_bd.StrMoneda = objeto.StrMoneda;
+					objeto_bd.IntConceptoNotasDian = objeto.IntConceptoNotasDian;
+					objeto_bd.StrConceptoDocAdicional = (objeto.StrConceptoDocAdicional == "") ? "0" : objeto.StrConceptoDocAdicional;
+					objeto_bd.DatFecha1 = objeto.DatFecha1;
+					objeto_bd.DatFecha2 = objeto.DatFecha2;
+					objeto_bd.DatFecha3 = objeto.DatFecha3;
+					objeto_bd.DatFecha4 = objeto.DatFecha4;
+					objeto_bd.StrObservaciones = objeto.StrObservaciones;
+					objeto_bd.IntVrImpuesto1 = objeto.IntVrImpuesto1;
 
-				objeto_bd = this.Edit(objeto_bd);
+					objeto_bd = this.Edit(objeto_bd);
 
+				}
 
 				//Enviar_FE(objeto_bd);
 
 			}
-			catch (Exception e)
+			catch (ExcepcionHgi e)
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+				}
+				else
+				{
+					mensaje_adicional = e.Excepcion.Message;
+				}
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
@@ -389,6 +411,136 @@ namespace HGICtrlAdministrativo.Movimientos
 			}
 
 			return objeto_retorno;
+		}
+
+
+		/// <summary>
+		/// Valida que el documento pueda tener modificaciones.
+		/// </summary>
+		/// <param name="documento"></param>
+		/// <param name="transaccion"></param>
+		/// <param name="operacion">Proceso que se va hacer: 0 - Insertar, 1 - Editar, 2 - Eliminar</param>
+		/// <param name="seccion">1 - Encabezado, 2 - Detalle</param>
+		/// <returns></returns>
+		public bool Validaciones_documento(TblDocumentos documento, string transaccion_doc, int operacion, int seccion)
+		{
+
+			try
+			{
+				if (string.IsNullOrEmpty(transaccion_doc))
+					throw new ApplicationException("Transaccion invalida");
+
+				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+				TblTransacciones transaccion = _transaccion.Consultar(documento.IntTransaccion);
+
+				if (transaccion == null)
+					throw new ApplicationException(string.Format("Transaccion '{0}' - no encontrada", transaccion_doc));
+
+				if (transaccion.IntCausacion != 1)
+					throw new ApplicationException(string.Format("Transaccion '{0}' - no es tipo documento", transaccion_doc));
+
+
+				if (documento.DatFecha.Month != this.autenticacion.App_Parametros.UsuarioPeriodo)
+				{
+					throw new ApplicationException("Fecha del documento no pertenece al periodo");
+				}
+
+				//*****'valida si el perido esta guardado, agregarla cuando se tenga el controlador de TblCalendarioEstado(Guardar periodo)
+
+				if (transaccion.IntManConsecutivo == 1 && seccion == 1)
+				{
+					int consecutivo = ConsultarDocumentoConsecutivo(documento.IntTransaccion);
+					if (consecutivo + 1 != documento.IntDocumento && operacion == 0 )
+					{
+						throw new ApplicationException("Consecutivo Invalido");
+					}
+
+					if (consecutivo != documento.IntDocumento && operacion == 2)
+					{
+						throw new ApplicationException("Accion no permitida con el documento por el control del consecutivo");
+					}
+
+				}
+
+				if (transaccion.IntTipoDocumentoElectronico > 0)
+				{
+					Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+					TblFacturaE doc_facturae = _facturae.ConsultarPorCodigo((Guid)documento.IdSeguridad);
+					if (doc_facturae != null && doc_facturae.IntProceso > 6)
+						throw new ApplicationException("El documento ya fue sincronizado a Facturación Electrónica.");
+				}
+			}
+			catch (Exception e)
+			{
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, e.Message);
+			}
+
+			return true;
+
+			/*
+			 Pendientes en estas validaciones para versiones diferentes a happgi
+
+			 'validacion si la transaccion controla fecha y bloquea fecha
+			 'valida el estado de la transaccion  si esta inactivo no graba la transaccion.
+			 'valida si la transaccion tiene activo control documento referencia
+			 'CupoCreditoExcede
+			 'PresupuestoExcede
+             'DocRefCrear
+             'ContabilizaError
+             'ListaChequeoImagenRequeridos
+             'CuotasGenerarError
+             'CuotasGrabarError
+             'CambiosDocumentoOriginal
+             'DocumentoNoTieneCartera
+             'DocumentoSuperaValor1
+			 'Validación para elaborar una cita segun paramatrisación del producto
+
+			 */
+
+		}
+
+
+
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public void Eliminar(TblDocumentos objeto)
+		{
+			//TblDocumentos objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				if (Validaciones_documento(objeto, objeto.IntTransaccion, 0, 1) == true)
+				{
+					this.Delete(objeto);
+				}
+
+			}
+			catch (ExcepcionHgi e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+				}
+				else
+				{
+					mensaje_adicional = e.Excepcion.Message;
+				}
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			//return objeto_retorno;
 		}
 
 

@@ -31,20 +31,35 @@ namespace HGICtrlAdministrativo.Movimientos
 			{
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(autenticacion);
+				TblDocumentos documento = _documento.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 
-				objeto = Convertir(objeto);
-				objeto = CalcularValores(objeto);
-				objeto.IdSeguridad = Guid.NewGuid();
+				if (_documento.Validaciones_documento(documento, objeto.IntTransaccion, 0,2) == true)
+				{
+					objeto = Convertir(objeto);
+					objeto = CalcularValores(objeto);
+					objeto.IdSeguridad = Guid.NewGuid();
 
-				objeto_retorno = this.Add(objeto);
+					objeto_retorno = this.Add(objeto);
+				}
 
 			}
-			catch (Exception e)
+			catch (ExcepcionHgi e)
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+				//if (objeto != null)
+				//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+				}
+				else
+				{
+					mensaje_adicional = e.Excepcion.Message;
+				}
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
@@ -211,22 +226,37 @@ namespace HGICtrlAdministrativo.Movimientos
 			TblDocumentos documento = new TblDocumentos();
 			try
 			{
-				TblDetalleDocumentos detalle = new TblDetalleDocumentos();
-				detalle = Actualizar(objeto);
-
+				
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(autenticacion);
-				documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
+				documento = _documento.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 
-				//Proceso que hace ERP
-				_documento.TotalesDocumento(ref documento);
+				if (_documento.Validaciones_documento(documento, objeto.IntTransaccion,1,2) == true)
+				{
+					TblDetalleDocumentos detalle = new TblDetalleDocumentos();
+					detalle = Actualizar(objeto);
+
+					//Proceso que hace ERP
+					_documento.TotalesDocumento(ref documento);
+				}
 
 			}
-			catch (Exception e)
+			catch (ExcepcionHgi e)
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+				//if (objeto != null)
+				//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+				}
+				else
+				{
+					mensaje_adicional = e.Excepcion.Message;
+				}
+
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
@@ -252,12 +282,22 @@ namespace HGICtrlAdministrativo.Movimientos
 				this.Delete(objeto);
 				objeto_retorno = objeto;
 			}
-			catch (Exception e)
+			catch (ExcepcionHgi e)
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+				//if (objeto != null)
+				//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+				}
+				else
+				{
+					mensaje_adicional = e.Excepcion.Message;
+				}
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}

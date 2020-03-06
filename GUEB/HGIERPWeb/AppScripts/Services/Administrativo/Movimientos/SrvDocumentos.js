@@ -79,8 +79,8 @@
 	}
 
 	//Eliminar Documento
-	this.Eliminar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Eliminar?StrIdUnidad=' + datos, method: 'DELETE' }).then(function (response) {
+	this.Eliminar = function (IdSeguridadDoc) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Eliminar?doc_idSeguridad=' + IdSeguridadDoc, method: 'DELETE' }).then(function (response) {
 			DevExpress.ui.notify("Documento Eliminado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {

@@ -1584,6 +1584,24 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	});
 
+	$("#BtnEliminarDocumento").dxButton({
+		icon: "close",
+		text: "Eliminar",
+		type: "danger",
+		validationGroup: ValidarGestionDocumento,
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+				SrvDocumentos.Eliminar(txt_hgi_Documento_idSeguridad).then(function (data) {
+					window.location.assign("../Masters/Master.html#!/Documentos");
+				});
+			} else {
+				abrirModal("modal_Documento_validacion");
+			}
+		},
+
+	});
+
 	$("#BtnAtrasDocumento").dxButton({
 		icon: "undo",
 		text: "Atras",

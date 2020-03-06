@@ -66,6 +66,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.IntRetIca,
 					documento.IntNeto,
 					documento.IdSeguridad,
+					documento.StrMoneda,
 					documento.IntConceptoNotasDian,
 					documento.StrConceptoDocAdicional,
 					documento.StrObservaciones,					
@@ -170,6 +171,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.IntRetIca,
 					documento.IntNeto,
 					documento.IdSeguridad,
+					documento.StrMoneda,
 					documento.IntConceptoNotasDian,
 					documento.StrConceptoDocAdicional,
 					documento.StrObservaciones,
@@ -241,17 +243,21 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle _detalle = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle(auth);
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 
 				//Guardamos registro				
 				TblDetalleDocumentos detalle = _detalle.ConsultarPorCodigo(IdSeguridad);
 
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
 
-				_detalle.Eliminar(detalle);
+				if (_documento.Validaciones_documento(documento, documento.IntTransaccion, 0, 2) == true)
+				{
+					_detalle.Eliminar(detalle);
 
-				//Proceso que hace ERP
-				_documento.TotalesDocumento(ref documento);
+					//Proceso que hace ERP
+					_documento.TotalesDocumento(ref documento);
+				}
+
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -278,6 +284,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.IntRetIca,
 					documento.IntNeto,
 					documento.IdSeguridad,
+					documento.StrMoneda,
 					documento.IntConceptoNotasDian,
 					documento.StrConceptoDocAdicional,
 					documento.StrObservaciones,
