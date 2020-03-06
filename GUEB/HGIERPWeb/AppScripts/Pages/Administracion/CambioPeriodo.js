@@ -82,6 +82,32 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		}]
 	});
 
+
+	$("#txtCalendario_Estado").dxSwitch({
+		value: true,
+		width: "10%",
+		switchedOffText: "Cerrado",
+		switchedOnText: "Abierto",
+		onValueChanged: function (data) {
+
+			var TblCalendarioEstado = ({
+				IntEmpresa: datos_usuario[0].IntEmpresaAd,
+				IntAno: datos_usuario[0].IntAnoAd,
+				IntPeriodo: datos_usuario[0].IntPeriodoAd,
+				IntAplicativo: 1,
+				IntCerrado: (data.value == true) ? 1 : 0,
+			});
+
+			SrvCalendario.CerrarCalendario(TblCalendarioEstado).then(function (data) {
+				console.log(data);
+			}, function errorCallback(response) {
+				$('#wait').hide();
+				LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
+			});
+
+		}
+	});
+
 	//Guardar cambio periodo.
 	function GuardarPeriodo() {
 
@@ -151,6 +177,23 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		Set_Empresa(datos_usuario[0].IntEmpresaAd);
 		Set_Modo(datos_usuario[0].IntModoCo);
 		$("#TxtCambioPeriodo_ValorLetras").dxTextBox({ value: datos_usuario[0].StrMoneda });
+
+
+		SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
+			console.log(data);
+			try {
+				$("#txtCalendario_Estado").dxSwitch({ value: data.Datos.IntCerrado, visible: data.Activado });
+			} catch (e) {
+				$('#wait').hide();
+				LoadSwalBasic('warning', 'Notificación', e.message, 'btn btn-warning', 'Aceptar');
+			}
+
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
+		});
+
+
 	}
 
 	$scope.TeclaEnterAnyoCtrl = function (Codigo) {

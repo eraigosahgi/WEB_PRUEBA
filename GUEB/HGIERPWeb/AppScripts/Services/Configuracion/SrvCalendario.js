@@ -62,5 +62,28 @@
 		});
 	}
 
+	/********************* CALENDARIO ESTADO *********************/
+
+
+	this.ConsultarEstado = function (anyo, periodo, empresa) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CalendarioEstado/Consultar?anyo=' + anyo + '&periodo=' + periodo + '&empresa=' + empresa).then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Editar
+	this.CerrarCalendario = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CalendarioAdmin/CerrarCalendario', data: datos, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+
 
 });

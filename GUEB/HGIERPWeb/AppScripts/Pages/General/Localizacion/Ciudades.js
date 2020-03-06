@@ -286,14 +286,21 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		}
 	});
 
-	$("#txtCiudad_Dane_PaisIso").dxTextBox({
-		tabIndex: 101331004,
-		onValueChanged: function (data) {
-			Datos_StrCodigoPaisIso = data.value;
-		}
+
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'PaisIsoDane',
+		Titulo: 'País Dane',
+		urlapi: '/api/FEListasApi/Consultar?codigo_lista=3',
+		ValidarVacio: true,
+		index: 101331004,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.txtCiudad_Dane_PaisIso = Datos;
 	});
 
-	//Botoón guardar
+
+	//Botón guardar
 	$("#BtnGuardarCiudad").dxButton({
 		tabIndex: 101331005,
 		icon: 'save',
@@ -317,7 +324,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 				StrIdCiudad: Datos_StrIdCiudad,
 				StrDescripcion: Datos_StrDescripcion,
 				StrDivipola: txt_hgi_CiudadDane,
-				StrCodigoPaisIso: Datos_StrCodigoPaisIso,
+				StrCodigoPaisIso: txt_hgi_PaisIsoDane,
 				StrDepartamento: txt_hgi_DepartamentoDane,
 				StrMunicipio: Datos_StrMunicipio,
 				StrPais: Datos_StrPais,
@@ -355,7 +362,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 				StrIdCiudad: Datos_StrIdCiudad,
 				StrDescripcion: Datos_StrDescripcion,
 				StrDivipola: txt_hgi_CiudadDane,
-				StrCodigoPaisIso: Datos_StrCodigoPaisIso,
+				StrCodigoPaisIso: txt_hgi_PaisIsoDane,
 				StrDepartamento: txt_hgi_DepartamentoDane,
 				StrMunicipio: Datos_StrMunicipio,
 				StrPais: Datos_StrPais,
@@ -426,7 +433,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		Bloquear_DepartamentoDane();
 
 		$("#txtCiudad_Dane_Pais").dxTextBox({ value: data.StrPais });
-		$("#txtCiudad_Dane_PaisIso").dxTextBox({ value: data.StrCodigoPaisIso });
+		Set_PaisIsoDane(data.StrCodigoPaisIso);
 
 		Proceso = "Editar";
 		setTimeout(function () {
@@ -446,7 +453,8 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		Bloquear_DepartamentoDane();
 
 		$("#txtCiudad_Dane_Pais").dxTextBox({ value: "" });
-		$("#txtCiudad_Dane_PaisIso").dxTextBox({ value: "" });
+
+		Set_PaisIsoDane(null);
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();

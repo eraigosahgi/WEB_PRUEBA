@@ -62,6 +62,7 @@
     <Compile Include="..\Documentacion\GlobalAssemblyInfo.cs">
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="Administracion\Ctrl_CalendarioEstado.cs" />
     <Compile Include="Administracion\Ctrl_ParametrosAnyo.cs" />
     <Compile Include="ApiFE\Ctrl_FEListas.cs" />
     <Compile Include="ApiFE\Ctrl_Resolucion.cs" />
