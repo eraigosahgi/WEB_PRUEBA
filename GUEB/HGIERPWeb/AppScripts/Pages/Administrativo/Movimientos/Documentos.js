@@ -116,11 +116,11 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 	});
 
 	//Carga de transacciones
-	SrvTransacciones.Obtener().then(function (datos) {
+	SrvTransacciones.ObtenerSinPermiso().then(function (datos) {
 		var DocumentosDatosTransacciones = function () {
 			return new DevExpress.data.CustomStore({
 				loadMode: "raw",
-				key: "IntIdTransaccion",
+				key: "Codigo",
 				load: function () {
 					return JSON.parse(JSON.stringify(datos));
 				}
@@ -130,9 +130,9 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 		$("#filtros_Documento_Transaccion").dxDropDownBox({
 			dropDownOptions: { width: 500 },
-			valueExpr: "IntIdTransaccion",
+			valueExpr: "Codigo",
 			placeholder: "Seleccione un Item",
-			displayExpr: "StrDescripcion",
+			displayExpr: "Descripcion",
 			showClearButton: true,
 			dataSource: DocumentosDatosTransacciones(),
 			contentTemplate: function (e) {
@@ -144,12 +144,12 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 							[
 								 {
 								 	caption: "Id",
-								 	dataField: "IntIdTransaccion",
+								 	dataField: "Codigo",
 								 	width: "15%"
 								 },
 								 {
 								 	caption: "Descripción",
-								 	dataField: "StrDescripcion",
+								 	dataField: "Descripcion",
 								 	title: "Descripcion",
 
 								 }],
