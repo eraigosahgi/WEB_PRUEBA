@@ -49,6 +49,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
 					}
 				});
 
@@ -56,7 +57,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//{
 				//	auth.App_Opcion_Usuario.Ingresar,
 				//	auth.App_Opcion_Usuario.Editar,
-				//	auth.App_Opcion_Usuario.Eliminar,					
+				//	auth.App_Opcion_Usuario.Eliminar,auth.App_Opcion_Usuario.Imprimir,					
 				//	Datos = new
 				//	{
 				//		d.IntTransaccion,
@@ -109,6 +110,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
 					Datos = documentos.Select(d => new
 					{
 						d.IdSeguridad,
@@ -135,7 +137,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						d.IntDDescuento,
 						d.IntVrImpuesto1,
 						d.IntNeto,
-						facturae =  new
+						facturae = new
 						{
 							IntEstado = (d.TblFacturaE != null) ? d.TblFacturaE.IntEstado : 0,
 							descripcion_estado = (d.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)d.TblFacturaE.IntEstado))) : string.Empty,
@@ -151,7 +153,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				};
 
 
-					
+
 
 
 				//Respuesta exitosa
@@ -262,6 +264,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
 					}
 				};
 
@@ -368,10 +371,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					}).OrderBy(d => d.IntId),
 					facturae = new
 					{
-						IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado: 0,
-						descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))): string.Empty,
+						IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
+						descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
 						StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
-						StrRutaPDF= (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
+						StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
 						IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
 						IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
 						StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
@@ -382,6 +385,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
 					}
 				};
 
@@ -486,6 +490,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
 					}
 				};
 				//Respuesta correcta
@@ -590,6 +595,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
 					}
 				};
 				//Respuesta correcta

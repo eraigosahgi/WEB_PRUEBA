@@ -36,7 +36,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				TblDetalleDocumentos detalle = _detalle.Insertar(TblDocumentosDetalle);
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion,detalle.IntDocumento);
+				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
 
 				//Proceso que hace ERP
 				_documento.TotalesDocumento(ref documento);
@@ -44,7 +44,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
-					habilitar_documento=true,
+					habilitar_documento = true,
 					documento.IntTransaccion,
 					documento.IntDocumento,
 					documento.StrTercero,
@@ -69,7 +69,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.StrMoneda,
 					documento.IntConceptoNotasDian,
 					documento.StrConceptoDocAdicional,
-					documento.StrObservaciones,					
+					documento.StrObservaciones,
 					documento.DatFecha1,
 					documento.DatFecha2,
 					documento.DatFecha3,
@@ -108,6 +108,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
 					}
 				};
 				//Respuesta correcta
@@ -213,6 +214,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
 					}
 				};
 				//Respuesta correcta
@@ -311,6 +313,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
 					}
 				};
 				//Respuesta correcta
