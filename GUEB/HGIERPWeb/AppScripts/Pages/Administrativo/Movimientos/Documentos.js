@@ -1593,6 +1593,20 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	});
 
+
+	$("#BtnImprimirDocumento").dxButton({
+		icon: "print",
+		text: "Imprimir",
+		onClick: function (e) {
+			SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
+				window.open("http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data);
+				//$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();
+			});
+
+		}
+	});
+
+
 	$("#BtnDian").dxDropDownButton({
 		items: opciones_btndian,
 		splitButton: true,
@@ -2515,6 +2529,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				TeclaEnterDocumentoUbicacion("");
 				break;
 			case "txtDocumento_Descuento":
+				if (configuracion_transaccion_documento.maneja_moneda) {
+					ActivarTabUbicacion();
+					setTimeout(function () { $('#txt_filtro_Documento_Moneda').focus(); }, intervalo_cambio);
+					break;
+				}
+
 				if (configuracion_transaccion_documento.concepto_adicional) {
 					ActivarTabUbicacion();
 					setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
@@ -2870,7 +2890,6 @@ function TeclaEnterDocumentoTransaccionAux() {
 }
 
 function TeclaEnterDocumentoMoneda() {
-	console.log("Prueba");
 	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoMonedaCtrl(txt_hgi_Documento_Moneda);
 }
 

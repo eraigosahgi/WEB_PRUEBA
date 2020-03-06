@@ -29,4 +29,15 @@
 		}
 
 
+		//Obtiene el objeto documento para luego enviar a la previsualización
+		this.ObtenerDocumento = function (id_documento, id_transaccion) {
+			return $http.get(sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/ObtenerDocumento?id_documento=' + id_documento + '&id_transaccion=' + id_transaccion).then(function (response) {
+				return response.data;
+			}, function (response) {
+				DevExpress.ui.notify(response.data, 'error', 3000);
+				return $q.reject(response.data);
+			});
+		}		
+
+
 	});

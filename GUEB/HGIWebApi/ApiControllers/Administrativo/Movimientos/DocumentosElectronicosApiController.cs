@@ -1,8 +1,10 @@
 ﻿using HGICtrlAdministrativo.Movimientos;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -133,6 +135,54 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 			}
 
 		}
+
+
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocumentosElectronicos/ObtenerDocumento")]
+		public HttpResponseMessage ObtenerDocumento(Guid id_documento, string id_transaccion)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
+
+				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(auth);
+				TblTransacciones transaccion = _transaccion.Consultar(id_transaccion);
+
+				var resultado = _documento.ObtenerDocumento(id_documento, transaccion);
+
+				string result = EncriptarObjeto(JsonConvert.SerializeObject(resultado));
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, result);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+		private static string EncriptarObjeto(string _cadenaAencriptar)
+		{
+			var plainTextBytes = System.Text.Encoding.UTF8.GetBytes(_cadenaAencriptar);
+			return System.Convert.ToBase64String(plainTextBytes);
+		}
+
+
+
 
 
 

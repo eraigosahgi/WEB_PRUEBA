@@ -66,7 +66,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						//se valida si hay que resetear por que ya se sincronizo segun la CantidadEnvioDoc 
 						if (instanciar == true)
 						{
-							
+
 							//Proceso para validar que tipo de documento se va a enviar
 							if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
 							{
@@ -104,7 +104,7 @@ namespace HGICtrlAdministrativo.Movimientos
 							instanciar = false;
 						}
 
-						var documento_Fe = (dynamic) null;
+						var documento_Fe = (dynamic)null;
 
 						documento_Fe = ConvertirFe(item, empresa, transaccion, obligado);
 						Lista_documentos.Add(documento_Fe);
@@ -114,7 +114,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						{
 							if (LotePeticion == CantidadEnvioDoc)
 							{
-								respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE,empresa.StrNit, Lista_documentos);
+								respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 								LotePeticion = Lista_documentos.count;
 								instanciar = true;
 
@@ -124,14 +124,14 @@ namespace HGICtrlAdministrativo.Movimientos
 							}
 							else if (LotePeticion == id_documentos.Count)
 							{
-								respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE,empresa.StrNit, Lista_documentos);
+								respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 								_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
 								doc_facturae = _facturae.Actualizar(respuesta_Fe, transaccion);
 							}
 						}
 						else if (LotePeticion == id_documentos.Count)
 						{
-							respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE,empresa.StrNit, Lista_documentos);
+							respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 							_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
 							doc_facturae = _facturae.Actualizar(respuesta_Fe, transaccion);
 
@@ -174,7 +174,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 
-		public dynamic ConvertirFe(Guid id_documento, TblEmpresas empresa, TblTransacciones transaccion, TblTerceros obligado)
+		public dynamic ConvertirFe(Guid id_documento, TblEmpresas empresa, TblTransacciones transaccion, TblTerceros obligado, bool vista_previa = false)
 		{
 
 
@@ -193,7 +193,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			if (documento == null)
 				throw new ApplicationException("No se encontraron datos.");
 
-			if (documento.TblFacturaE.IntEstado > 100 && documento.TblFacturaE.IntProceso > 2)
+			if ((documento.TblFacturaE.IntEstado > 100 && documento.TblFacturaE.IntProceso > 2) && vista_previa == false)
 				throw new ApplicationException("Documento ya sincronizado");
 
 			var documento_Fe = (dynamic)null;
@@ -671,6 +671,93 @@ namespace HGICtrlAdministrativo.Movimientos
 			return Tercero_obj;
 		}
 
+
+
+
+
+		#region
+
+		public dynamic ObtenerDocumento(Guid id_documento, TblTransacciones transaccion)
+		{
+
+			bool instanciar = true;
+			var Lista_documentos = (dynamic)null;
+			var respuesta_Fe = (dynamic)null;
+			var respuesta_error = (dynamic)null;
+
+			//Proceso para Obtener ruta de la plataforma segun el ambiente configurado en la transaccion
+			AmbientesUrl aenum_ambiente = Cl_Enumeracion.GetEnumObjectByValue<AmbientesUrl>(transaccion.IntEstadoFacturaE);
+			string ruta_plataforma_servicios = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
+			Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
+			string url_plataforma = clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, aenum_ambiente, 1);
+
+			try
+			{
+
+				if (id_documento == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				//Obtengo el serial de FE de la empresa
+				Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas empresa = _empresa.Consultar(this.autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+				if (empresa == null || string.IsNullOrEmpty(empresa.StrSerialFacturaE))
+					throw new ApplicationException("No se encontro Serial de FE configurado en la Empresa");
+
+				Ctrl_Terceros _obligado = new Ctrl_Terceros(autenticacion);
+				TblTerceros obligado = _obligado.Consultar(empresa.StrNit);
+
+
+				//se valida si hay que resetear por que ya se sincronizo segun la CantidadEnvioDoc 
+				if (instanciar == true)
+				{
+
+					//Proceso para validar que tipo de documento se va a enviar
+					if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+					{
+						Lista_documentos = new List<HGInetFeAPI.ServicioFactura.Factura>();
+						respuesta_Fe = new List<HGInetFeAPI.ServicioFactura.DocumentoRespuesta>();
+						//Por si se presenta un error al momento de convertir el documento a objeto FE
+						respuesta_error = new HGInetFeAPI.ServicioFactura.DocumentoRespuesta();
+						respuesta_error.CodigoRegistro = id_documento.ToString();
+						respuesta_Fe.Add(respuesta_error);
+					}
+					else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
+					{
+						Lista_documentos = new List<HGInetFeAPI.ServicioNotaCredito.NotaCredito>();
+						respuesta_Fe = new List<HGInetFeAPI.ServicioNotaCredito.DocumentoRespuesta>();
+						respuesta_error = new HGInetFeAPI.ServicioNotaCredito.DocumentoRespuesta();
+						respuesta_error.CodigoRegistro = id_documento.ToString();
+						respuesta_Fe.Add(respuesta_error);
+					}
+					else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+					{
+						Lista_documentos = new List<HGInetFeAPI.ServicioNotaDebito.NotaDebito>();
+						respuesta_Fe = new List<HGInetFeAPI.ServicioNotaDebito.DocumentoRespuesta>();
+						respuesta_error = new HGInetFeAPI.ServicioNotaDebito.DocumentoRespuesta();
+						respuesta_error.CodigoRegistro = id_documento.ToString();
+						respuesta_Fe.Add(respuesta_error);
+					}
+
+
+
+					instanciar = false;
+				}
+
+
+				return ConvertirFe(id_documento, empresa, transaccion, obligado,true);
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Format("No se procesaron los documentos de la Transacción {0}", transaccion.IntIdTransaccion);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				return false;
+				throw excepcion;
+			}
+		}
+		#endregion
 
 	}
 }
