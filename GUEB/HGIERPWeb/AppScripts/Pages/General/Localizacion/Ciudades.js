@@ -129,7 +129,7 @@ app.controller('ConsultaCiudadesController', function ConsultaCiudadesController
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								onClick: function () {
 									abrirModal('modal_Ciudades');
 									$rootScope.editarCiudad(options.data);
@@ -137,7 +137,7 @@ app.controller('ConsultaCiudadesController', function ConsultaCiudadesController
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdCiudad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCiudad, options.data.StrIdCiudad);
