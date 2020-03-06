@@ -76,6 +76,7 @@
     <Compile Include="ImpuestosUnidades\Ctrl_FormasPago.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_Monedas.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_MonedasCambio.cs" />
+    <Compile Include="ImpuestosUnidades\Ctrl_TarifasCree.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_TarifasImpto1.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_TarifasIva.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_TarifasRetenciones.cs" />

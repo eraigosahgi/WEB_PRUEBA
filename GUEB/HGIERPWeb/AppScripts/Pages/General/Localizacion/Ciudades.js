@@ -219,12 +219,12 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		validationGroup: ValidarGestionCiudades,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el Código de la Ciudad"
+			message: "Ingrese el campo código"
 		}, {
 			type: "stringLength",
-			max: 6,
+			max: 50,
 			min: 1,
-			message: "El código de la Ciudad no puede ser mayor a 6 caracteres"
+			message: "El código de la Ciudad no puede ser mayor a 50 caracteres"
 		}]
 	});
 
@@ -238,12 +238,12 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		validationGroup: ValidarGestionCiudades,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar la descripción de la Ciudad"
+			message: "Debe indicar la descripción."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "La descripción de la Ciudad no puede ser mayor a 50 caracteres"
+			message: "El código no puede ser mayor a 50 caracteres."
 		}]
 	});
 
@@ -375,24 +375,13 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 					StrZona: data.StrZona,
 				};
 
-				//Validamos si cambio la clave primaria del Maestro
-				if (data.StrIdCiudad != CodigoCiudadGlobal) {
+				//Si solo cambio datos de la Ciudad, entonces solo hacemos update
+				AlmacenCiudades.push([{
+					type: "update",
+					key: CodigoCiudadGlobal,
+					data: CiudadActualizada
+				}]);
 
-					//Eliminamos la Ciudad
-					AlmacenCiudades.push([{
-						type: "remove",
-						key: CodigoCiudadGlobal
-					}]);
-					//Se carga nuevamente la Ciudad					
-					$rootScope.cargarCiudades([CiudadActualizada]);
-				} else {
-					//Si solo cambio datos de la Ciudad, entonces solo hacemos update
-					AlmacenCiudades.push([{
-						type: "update",
-						key: CodigoCiudadGlobal,
-						data: CiudadActualizada
-					}]);
-				}
 				CodigoCiudadGlobal = data.StrIdCiudad;
 				limpiarCiudad();
 				FocoRegistro(data.StrIdCiudad);

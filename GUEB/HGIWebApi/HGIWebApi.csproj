@@ -171,6 +171,7 @@
     <Compile Include="ApiControllers\General\ImpuestosUnidades\FormasPagoApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\MonedasApiController.cs" />
     <Compile Include="ApiControllers\General\Formatos\FormatosNetApiController.cs" />
+    <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasCreeApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasImpto1ApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasIvaApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasRetencionesApiController.cs" />

@@ -74,8 +74,8 @@ namespace HGICtrlGeneral.Terceros
 
 				objeto_retorno.Borrar = objeto.Borrar;
 				objeto_retorno.DIntTarCree = objeto.DIntTarCree;
-				objeto_retorno.StrDescripcion = objeto_retorno.StrDescripcion;
-				objeto_retorno.IntTarifaCree = objeto_retorno.IntTarifaCree;
+				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+				objeto_retorno.IntTarifaCree = objeto.IntTarifaCree;
 				
 				objeto_retorno = this.Edit(objeto_retorno);
 			}
