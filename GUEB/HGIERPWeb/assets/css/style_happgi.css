@@ -36,3 +36,12 @@
     border: 1px solid rgba(0,0,0,.125);
     border-radius: .1875rem;
 }
+
+.font-size-menu {
+    font-size: .95rem;
+}
+
+
+.font-size-icon {
+    font-size: 1.05rem;
+}

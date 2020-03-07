@@ -183,7 +183,7 @@ namespace HGICtrlGeneral.Usuarios
 
 
 			return "<li " + Activo + "  id='menu_" + IdMenu + "'> " +
-						"<a  class='navbar-nav-link dropdown-toggle' data-toggle='dropdown'><i class='" + IconoTag + " mr-2'></i>" + DescripcionTag + "</a>  " +
+						"<a  class='navbar-nav-link dropdown-toggle' data-toggle='dropdown'><i class='font-size-icon " + IconoTag + " mr-2'></i>" + DescripcionTag + "</a>  " +
 							"<div class='dropdown-menu dropdown-content'> <div class='dropdown-content-body'><div class='row'>";
 
 		}
@@ -192,7 +192,7 @@ namespace HGICtrlGeneral.Usuarios
 
 		public string GenerarSubTagMenu(int IdMenu, string DescripcionTag, string IconoTag, string Activo)
 		{
-			return "<div class='col-md-3'><div class='font-size-sm line-height-sm font-weight-semibold text-uppercase mt-1'>" + DescripcionTag + "<div><div class='dropdown-divider mb-2'></div><div class='dropdown-item-group mb-3 mb-md-0'><ul class='list-unstyled'>";
+			return "<div class='col-md-3'><div class='font-size-menu line-height-sm font-weight-semibold text-uppercase mt-1'>" + DescripcionTag + "<div><div class='dropdown-divider mb-2'></div><div class='dropdown-item-group mb-3 mb-md-0'><ul class='list-unstyled'>";
 		}
 
 		/// <summary>
@@ -219,7 +219,7 @@ namespace HGICtrlGeneral.Usuarios
 		public string GenerarTagMenuopt(int IdMenu, string url, string Icono, string DescripcionMenu)
 		{
 			return @"<li  id='menu_" + IdMenu + "'>" +
-						"<a id='link_" + IdMenu + "' class='dropdown-item rounded' href='#!/" + url + "'><i class='" + Icono + "'></i><span style = 'margin: -10px'>" + DescripcionMenu + "</span></a>" +
+						"<a id='link_" + IdMenu + "' class='dropdown-item rounded' href='#!/" + url + "'><i class='font-size-icon " + Icono + "'></i><span style = 'margin: -10px'>" + DescripcionMenu + "</span></a>" +
 					"</li>";
 		}
 
