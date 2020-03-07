@@ -284,19 +284,19 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						$("#ListagridDocumentos").dxDataGrid("instance").refresh();
 					}
 				}, onCellPrepared: function (options) {
-					var fieldData = options.value,
-						fieldHtml = "";
-					try {
+					//var fieldData = options.value,
+					//	fieldHtml = "";
+					//try {
 
 
-						if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValor" || options.column.dataField == "IntSubtotal" || options.column.dataField == "IntDDescuento" || options.column.dataField == "IntVrImpuesto1" || options.column.dataField == "IntIva" || options.column.dataField == "IntNeto" || options.column.dataField == "IntRetFte") {
-							if (fieldData) {
-								var resultado = FormatoHgi.monto(fieldData, parametro_g_valor);
-								options.cellElement.html(resultado);
-							}
-						}
-					} catch (err) {
-					}
+					//	if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValor" || options.column.dataField == "IntSubtotal" || options.column.dataField == "IntDDescuento" || options.column.dataField == "IntVrImpuesto1" || options.column.dataField == "IntIva" || options.column.dataField == "IntNeto" || options.column.dataField == "IntRetFte") {
+					//		if (fieldData) {
+					//			var resultado = FormatoHgi.monto(fieldData, parametro_g_valor);
+					//			options.cellElement.html(resultado);
+					//		}
+					//	}
+					//} catch (err) {
+					//}
 
 				},
 				columns: [
@@ -392,14 +392,14 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				{
 					caption: "Total",
 					dataField: "IntTotal",
-					format: "currency",
+					//format: "currency",
 					alignment: "right",
 
 				}, {
 					caption: "Valor",
 					dataField: "IntValor",
 					dataType: "number",
-					format: "currency",
+					//format: "currency",
 					alignment: "right",
 					visible: false
 				},
@@ -407,7 +407,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					caption: "Sub total",
 					dataField: "IntSubtotal",
 					dataType: "number",
-					format: "currency",
+					//format: "currency",
 					alignment: "right",
 					visible: false
 				},
@@ -415,7 +415,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					caption: "Descuento",
 					dataField: "IntDDescuento",
 					dataType: "number",
-					format: "currency",
+					//format: "currency",
 					alignment: "right",
 					visible: false
 				},
@@ -423,7 +423,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					caption: "Imp. Consumo",
 					dataField: "IntVrImpuesto1",
 					dataType: "number",
-					format: "currency",
+					//format: "currency",
 					alignment: "right",
 					visible: false
 				},
@@ -431,7 +431,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					caption: "Iva",
 					dataField: "IntIva",
 					dataType: "number",
-					format: "currency",
+					//format: "currency",
 					alignment: "right",
 					visible: false
 				},
@@ -439,7 +439,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					caption: "Neto",
 					dataField: "IntNeto",
 					dataType: "number",
-					format: "currency",
+					//format: "currency",
 					alignment: "right",
 					visible: false
 				},
@@ -447,7 +447,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					caption: "RetFte",
 					dataField: "IntRetFte",
 					dataType: "number",
-					format: "currency",
+					//format: "currency",
 					alignment: "right",
 					visible: false
 				}
@@ -456,24 +456,49 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				]
 
 				//Totales
-				,summary: {
-				totalItems: [{
-					column: "IntTotal",
-					summaryType: "sum"
+				, summary: {
+					totalItems: [					
+					{
+						column: "IntTotal",
+						summaryType: "sum",
+						displayFormat: "{0}",
+					},
+					{
+						column: "IntValor",
+						summaryType: "sum",
+						displayFormat: "{0}",
+					},
+					{
+						column: "IntSubtotal",
+						summaryType: "sum",
+						displayFormat: "{0}",
+					}, {
+						column: "IntDDescuento",
+						summaryType: "sum",
+						displayFormat: "{0}",
+					},
+					{
+						column: "IntVrImpuesto1",
+						summaryType: "sum",
+						displayFormat: "{0}",
+					},
+					{
+						column: "IntIva",
+						summaryType: "sum",
+						displayFormat: "{0}",
+					},
+					{
+						column: "IntNeto",
+						summaryType: "sum",
+						displayFormat: "{0}",
+					},
+					{
+						column: "IntRetFte",
+						summaryType: "sum",
+						displayFormat: "{0}",
+					}
+					]
 				}
-				//, {
-				//	column: "OrderDate",
-				//	summaryType: "min",
-				//	customizeText: function(data) {
-				//		return "First: " + Globalize.formatDate(data.value, { date: "medium" });
-				//	}
-				//}, {
-				//	column: "SaleAmount",
-				//	summaryType: "sum",
-				//	valueFormat: "currency"
-				//}
-				]
-			}
 
 			});
 
