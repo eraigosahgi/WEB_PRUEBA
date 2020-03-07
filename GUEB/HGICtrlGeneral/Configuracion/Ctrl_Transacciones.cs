@@ -102,6 +102,10 @@ namespace HGICtrlGeneral.Configuracion
 				objeto_retorno.IntActualizaConsecutivo = objeto.IntActualizaConsecutivo;
 				objeto_retorno.StrObservaciones = objeto.StrObservaciones;
 
+				objeto_retorno.IntDescuento = objeto.IntDescuento;
+				objeto_retorno.IntCapPorDescuento = objeto.IntCapPorDescuento;
+				objeto_retorno.IntCapturaDescuento = objeto.IntCapturaDescuento;
+
 				//Inventarios
 				objeto_retorno.StrFactorTexto = (!string.IsNullOrWhiteSpace(objeto.StrFactorTexto)) ? objeto.StrFactorTexto : "Factor";
 

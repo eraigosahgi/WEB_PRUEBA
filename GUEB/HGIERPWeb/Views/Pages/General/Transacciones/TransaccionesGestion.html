@@ -6,7 +6,7 @@
 		<div class="card-body">
 			<!--Panel de selección de transacción-->
 			<div class="row">
-				
+
 				<div class="col-md-12">
 					<div class="dx-field">
 						<div class="dx-field-label">Código<span class="text-danger" style="margin-left:1%">*</span></div>
@@ -33,8 +33,9 @@
 					<div class="menu dropdown-content wmin-xl- show">
 
 						<ul class="nav nav-tabs ">
-							<li class="nav-item"><a href="!#tabs_transaccion_content_General" id="tabs_documento_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2" ></i> General</a></li>
+							<li class="nav-item"><a href="!#tabs_transaccion_content_General" id="tabs_documento_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
 							<li class="nav-item"><a href="!#tabs_transaccion_content_Documentos" id="tabs_documento_Documentos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Documentos</a></li>
+							<li class="nav-item"><a href="!#tabs_transaccion_content_Cartera" id="tabs_documento_Cartera" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Cartera</a></li>
 							<li class="nav-item"><a href="!#tabs_transaccion_content_Dian" id="tabs_documento_Dian" class="nav-link border-right-0" data-toggle="tab"><i class="icon-file-check mr-2"></i> DIAN</a></li>
 							<li class="nav-item"><a href="!#tabs_transaccion_content_Impuestos" id="tabs_documento_Impuestos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Impuestos</a></li>
 							<!--<li class="nav-item"><a href="!#tabs_transaccion_content_Opciones" id="tabs_documento_Opciones" class="nav-link border-right-0" data-toggle="tab"><i class="icon-cogs mr-2"></i> Opciones</a></li>-->
@@ -109,14 +110,14 @@
 										<label class="font-weight-semibold">Campos Encabezado</label>
 										<div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
 										<div class="dx-field">
-											<div id="TxtTransaccion_Doc_ManejaDocRef"></div>											
+											<div id="TxtTransaccion_Doc_ManejaDocRef"></div>
 										</div>
 										<div class="dx-field">
 											<div id="TxtTransaccion_Doc_ManejaMoneda"></div>
 										</div>
-										
+
 									</div>
-								
+
 									<div class="col-md-5">
 										<label class="font-weight-semibold">Tributarios</label>
 										<div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
@@ -196,6 +197,42 @@
 								</div>
 
 
+							</div>
+
+							<!--Cartera-->
+							<div class="tab-pane p-0" id="tabs_transaccion_content_Cartera">
+
+								<div class="row">
+
+									<div class="col-md-4">
+										<label class="font-weight-semibold">Descuentos</label>
+										<div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+										<div class="dx-field">
+											<div class="dx-field-label">Maneja Descuento</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Cartera_Maneja_Descuento"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Captura % Descuento</div>
+											<div class="dx-field-value">
+												<div id="TxtTransaccion_Cartera_Captura_Porcentaje_Descuento"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+
+											<div id="TxtTransaccion_Cartera_Captura_Descuento"></div>
+
+										</div>
+
+										<!--<div class="dx-field">
+											<div id="TxtTransaccion_Cartera"></div>
+										</div>-->
+
+									</div>
+								</div>
 							</div>
 
 							<!--DIAN-->
@@ -311,10 +348,10 @@
 											</div>
 										</div>
 
-										
-										
-										
-										
+
+
+
+
 										<div class="dx-field text-right">
 											<div id="BtnTransaccion_Dian_Consultar"></div>
 										</div>

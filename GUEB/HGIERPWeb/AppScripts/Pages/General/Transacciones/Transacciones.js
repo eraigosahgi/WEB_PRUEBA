@@ -39,7 +39,11 @@ Datos_Doc_Plazo = 0,
 Datos_Doc_Margen = -1,
 Datos_Doc_Consecutivo = 0,
 Datos_Doc_Observaciones = "",
-
+Datos_Cartera_Maneja_Descuento = 0,
+Datos_Cartera_Captura_Porcentaje_Descuento = 0,
+Datos_Cartera_Captura_Descuento = 0,
+Lista_Datos_Cartera_Captura_Porcentaje_Descuento = [],
+Lista_Datos_Cartera_Maneja_Descuento = [],
 //Dian
 Datos_Dian_NroResolucion = "",
 Datos_Dian_Prefijo = "",
@@ -174,7 +178,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 					visible: Agregar,
 					options: {
 						icon: "add",
-						onClick: function () {							
+						onClick: function () {
 							TransaccionesIrAGestion();
 							$rootScope.nuevaTransaccion();
 						}
@@ -342,6 +346,11 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			IntUtilidad: datos.IntUtilidad,
 			IntActualizaConsecutivo: datos.IntActualizaConsecutivo,
 			StrObservaciones: datos.StrObservaciones,
+			//Cartera
+			IntDescuento: datos.IntDescuento,
+			IntCapPorDescuento: datos.IntCapPorDescuento,
+			IntCapturaDescuento: datos.IntCapturaDescuento,
+
 			IntCasos: datos.IntCasos,
 			IntParametro1: datos.IntParametro1,
 			IntOpControlReferencia: datos.IntOpControlReferencia,
@@ -493,7 +502,7 @@ var impuestos_en_blanco = [{
 
 
 
-app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvTransacciones, SrvRegimenTrib, SrvFEResolucion) {
+app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvTransacciones, SrvRegimenTrib, SrvFEResolucion, SrvDatosFijos) {
 
 	$("#summary_transaccion").dxValidationSummary({ validationGroup: GrupoValidarTransaccionGestion });
 
@@ -776,24 +785,78 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		},
 		onKeyDown: function (data) {
 			if (data.event.keyCode == "13") {
-				CambiarTab("Dian");
+				CambiarTab("Cartera");
 			}
 		},
+	});
+
+
+	/*PESTAÑA CARTERA*/
+
+	SrvDatosFijos.ConsultarManejaDescuento().then(function (Datos) {
+		Lista_Datos_Cartera_Maneja_Descuento = Datos;
+		$("#TxtTransaccion_Cartera_Maneja_Descuento").dxSelectBox({
+			tabIndex: opcion_permiso + 1021,
+			dataSource: Datos,
+			displayExpr: "Descripcion",
+			valueExpr: "Codigo",
+			value: 0,
+			searchEnabled: true,
+			onValueChanged: function (data) {
+				Datos_Cartera_Maneja_Descuento = data.value;
+			}
+		});
+		$("#TxtTransaccion_Cartera_Maneja_Descuento").dxSelectBox({ value: Lista_Datos_Cartera_Maneja_Descuento[SeleccionarItem(Lista_Datos_Cartera_Maneja_Descuento, 0)].Codigo });
+	});
+
+
+	SrvDatosFijos.ConsultarCapturaPorcentajeDescuento().then(function (Datos) {
+		Lista_Datos_Cartera_Captura_Porcentaje_Descuento = Datos;
+		$("#TxtTransaccion_Cartera_Captura_Porcentaje_Descuento").dxSelectBox({
+			tabIndex: opcion_permiso + 1022,
+			dataSource: Datos,
+			displayExpr: "Descripcion",
+			valueExpr: "Codigo",			
+			searchEnabled: true,
+			onValueChanged: function (data) {
+				Datos_Cartera_Captura_Porcentaje_Descuento = data.value;
+			}
+		});
+		$("#TxtTransaccion_Cartera_Captura_Porcentaje_Descuento").dxSelectBox({ value: Lista_Datos_Cartera_Captura_Porcentaje_Descuento[SeleccionarItem(Lista_Datos_Cartera_Captura_Porcentaje_Descuento, 0)].Codigo });
+	});
+
+
+	$("#TxtTransaccion_Cartera_Captura_Descuento").dxCheckBox({
+		tabIndex: opcion_permiso + 1023,
+		text: 'Captura Descuento',
+		onValueChanged: function (data) {
+			Datos_Cartera_Captura_Descuento = (data.value) ? 1 : 0;
+		},
+		onContentReady: function (e) {
+			$('#TxtTransaccion_Cartera_Captura_Descuento').keydown(function (data) {
+				if (data.keyCode == 13 || data.keyCode == 113) {
+					CambiarTab("Dian");
+				}
+			});
+		}
 	});
 
 
 	/*PESTAÑA DIAN*/
 
 	$("#TxtTransaccion_Dian_NroResolucion").dxTextBox({
-		tabIndex: opcion_permiso + 1021,
+		tabIndex: opcion_permiso + 1024,
 		name: "controlDian_NroResolucion",
 		onValueChanged: function (data) {
 			Datos_Dian_NroResolucion = data.value;
 		}
 	});
 
+
+
+
 	$("#TxtTransaccion_Dian_Prefijo").dxTextBox({
-		tabIndex: opcion_permiso + 1022,
+		tabIndex: opcion_permiso + 1025,
 		name: "controlDian_Prefijo",
 		onValueChanged: function (data) {
 			Datos_Dian_Prefijo = data.value;
@@ -801,7 +864,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_FechaInicial").dxDateBox({
-		tabIndex: opcion_permiso + 1023,
+		tabIndex: opcion_permiso + 1026,
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
 		onValueChanged: function (data) {
@@ -810,7 +873,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_FechaFinal").dxDateBox({
-		tabIndex: opcion_permiso + 1024,
+		tabIndex: opcion_permiso + 1027,
 		value: fecha_actual,
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
@@ -820,7 +883,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_FechaAprobacion").dxDateBox({
-		tabIndex: opcion_permiso + 1025,
+		tabIndex: opcion_permiso + 1028,
 		value: fecha_actual,
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
@@ -829,7 +892,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_Desde").dxTextBox({
-		tabIndex: opcion_permiso + 1026,
+		tabIndex: opcion_permiso + 1029,
 		name: "controlDian_Desde",
 		onValueChanged: function (data) {
 			Datos_Dian_Desde = data.value;
@@ -837,7 +900,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_Hasta").dxTextBox({
-		tabIndex: opcion_permiso + 1027,
+		tabIndex: opcion_permiso + 1030,
 		name: "controlDian_Hasta",
 		onValueChanged: function (data) {
 			Datos_Dian_Hasta = data.value;
@@ -845,7 +908,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_ClaveTecnica").dxTextBox({
-		tabIndex: opcion_permiso + 1028,
+		tabIndex: opcion_permiso + 1031,
 		name: "controlDian_ClaveTecnica",
 		onValueChanged: function (data) {
 			Datos_Dian_ClaveTecnica = data.value;
@@ -853,7 +916,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_AvisoRango").dxTextBox({
-		tabIndex: opcion_permiso + 1029,
+		tabIndex: opcion_permiso + 1032,
 		name: "controlDian_AvisoRango",
 		onValueChanged: function (data) {
 			Datos_Dian_AvisoRango = data.value;
@@ -861,7 +924,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_AvisoDias").dxTextBox({
-		tabIndex: opcion_permiso + 1030,
+		tabIndex: opcion_permiso + 1033,
 		name: "controlDian_AvisoDias",
 		onValueChanged: function (data) {
 			Datos_Dian_AvisoDias = data.value;
@@ -873,7 +936,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		Nombre: 'DianAmbiente',
 		urlapi: '/api/DatosFijos/ConsultarFacturacionElectronica/',
 		ValidarVacio: true,
-		index: opcion_permiso + 1031,
+		index: opcion_permiso + 1034,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: GrupoValidarConsultaDian
@@ -882,7 +945,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_IdSetDian").dxTextBox({
-		tabIndex: opcion_permiso + 1032,
+		tabIndex: opcion_permiso + 1035,
 		name: "controlDian_IdSetDian",
 		onValueChanged: function (data) {
 			Datos_Dian_IdSetDia = data.value;
@@ -890,7 +953,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Dian_FormatoResolucion").dxTextBox({
-		tabIndex: opcion_permiso + 1033,
+		tabIndex: opcion_permiso + 1036,
 		name: "controlDian_FormatoResolucion",
 		onValueChanged: function (data) {
 			Datos_Dian_FormatoResolucion = data.value;
@@ -899,7 +962,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({
-		tabIndex: opcion_permiso + 1034,
+		tabIndex: opcion_permiso + 1037,
 		showSpinButtons: true,
 		onValueChanged: function (data) {
 			Datos_Dian_Formato_Factura = data.value;
@@ -928,7 +991,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	/*PESTAÑA IMPUESTOS*/
 
 	$("#TxtTransaccion_Impto_ReteFteTercero").dxCheckBox({
-		tabIndex: opcion_permiso + 1035,
+		tabIndex: opcion_permiso + 1038,
 		text: 'Bases ReteFte Por Tercero',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -940,7 +1003,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Impto_ReteIvaTercero").dxCheckBox({
-		tabIndex: opcion_permiso + 1036,
+		tabIndex: opcion_permiso + 1039,
 		text: 'Bases ReteIVA Por Tercero',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -952,7 +1015,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Impto_ReteCreeProducto").dxCheckBox({
-		tabIndex: opcion_permiso + 1037,
+		tabIndex: opcion_permiso + 1040,
 		text: 'Bases ReteCREE Por Producto (AIU)',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -1064,6 +1127,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntUtilidad: Datos_Doc_Margen,
 				IntActualizaConsecutivo: Datos_Doc_Consecutivo,
 				StrObservaciones: Datos_Doc_Observaciones,
+				IntDescuento: Datos_Cartera_Maneja_Descuento,
+				IntCapPorDescuento: Datos_Cartera_Captura_Porcentaje_Descuento,
+				IntCapturaDescuento: Datos_Cartera_Captura_Descuento,
 
 				//Dian
 				StrNumResolucion: Datos_Dian_NroResolucion,
@@ -1141,7 +1207,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntUtilidad: Datos_Doc_Margen,
 				IntActualizaConsecutivo: Datos_Doc_Consecutivo,
 				StrObservaciones: Datos_Doc_Observaciones,
-
+				//Cartera
+				IntDescuento: Datos_Cartera_Maneja_Descuento,
+				IntCapPorDescuento: Datos_Cartera_Captura_Porcentaje_Descuento,
+				IntCapturaDescuento: Datos_Cartera_Captura_Descuento,
 				//Dian
 				StrNumResolucion: Datos_Dian_NroResolucion,
 				StrPrefijo: Datos_Dian_Prefijo,
@@ -1246,6 +1315,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		$("#TxtTransaccion_Doc_Margen").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntUtilidad)].Codigo });
 		$("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({ value: datos_consecutivo[SeleccionarItem(datos_consecutivo, data.IntActualizaConsecutivo)].Codigo });
 		$("#TxtTransaccion_Doc_Observaciones").dxTextArea({ value: data.StrObservaciones });
+		//Cartera		
+		$("#TxtTransaccion_Cartera_Maneja_Descuento").dxSelectBox({ value: Lista_Datos_Cartera_Maneja_Descuento[SeleccionarItem(Lista_Datos_Cartera_Maneja_Descuento, data.IntDescuento)].Codigo });
+		$("#TxtTransaccion_Cartera_Captura_Porcentaje_Descuento").dxSelectBox({ value: Lista_Datos_Cartera_Captura_Porcentaje_Descuento[SeleccionarItem(Lista_Datos_Cartera_Captura_Porcentaje_Descuento, data.IntCapPorDescuento)].Codigo });		
+		$("#TxtTransaccion_Cartera_Captura_Descuento").dxCheckBox({ value: data.IntCapturaDescuento });
 
 		//DIAN
 		$("#TxtTransaccion_Dian_NroResolucion").dxTextBox({ value: data.StrNumResolucion });
@@ -1405,13 +1478,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		}, 500);
 	}
 
-	function SeleccionarItem(miArray, ID) {
-		for (var i = 0; i < miArray.length; i += 1) {
-			if (ID == miArray[i].Codigo) {
-				return i;
-			}
-		}
-	}
+	
 
 	function ConsultarDatosDian() {
 
@@ -2003,6 +2070,11 @@ function ContruirObjeto(data) {
 		IntUtilidad: data.IntUtilidad,
 		IntActualizaConsecutivo: data.IntActualizaConsecutivo,
 		StrObservaciones: data.StrObservaciones,
+		//Cartera
+		IntDescuento: 0,
+		IntCapPorDescuento: 0,
+		IntCapturaDescuento: 0,
+
 		IntCasos: 0,
 		IntParametro1: 0,
 		IntOpControlReferencia: 0,
@@ -2142,7 +2214,10 @@ function CambiarTab(Tab) {
 	$("#tabs_transaccion_content_General").removeClass("active");
 
 	$("#tabs_documento_Documentos").removeClass("active");
-	$("#tabs_transaccion_content_General").removeClass("active");
+	$("#tabs_transaccion_content_Documentos").removeClass("active");
+
+	$("#tabs_documento_Cartera").removeClass("active");
+	$("#tabs_transaccion_content_Cartera").removeClass("active");
 
 	$("#tabs_documento_Dian").removeClass("active");
 	$("#tabs_transaccion_content_Dian").removeClass("active");
@@ -2171,3 +2246,11 @@ function Cambio_Impuesto_Por_Actualizar(index, data) {
 
 
 
+
+function SeleccionarItem(miArray, ID) {
+	for (var i = 0; i < miArray.length; i += 1) {
+		if (ID == miArray[i].Codigo) {
+			return i;
+		}
+	}
+}

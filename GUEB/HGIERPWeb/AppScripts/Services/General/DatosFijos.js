@@ -115,5 +115,24 @@
 	}
 
 
+	this.ConsultarManejaDescuento = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ManejaDescuento/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
+
+	this.ConsultarCapturaPorcentajeDescuento = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/CapturaPorcentajeDescuento/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			DevExpress.ui.notify(response.data, 'error', 3000);
+			return $q.reject(response.data);
+		});
+	}
+
 
 });
