@@ -57,8 +57,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 							d.IntPer,
 							d.IntPeriodo,
 							d.IntTasa,
-							d.StrTexto1,
-							d.StrTexto2,
+							StrTexto1 = (!string.IsNullOrEmpty(d.StrTexto1)) ? d.StrTexto1 : "",
+							StrTexto2 = (!string.IsNullOrEmpty(d.StrTexto2)) ? d.StrTexto2 : "",
 						})
 					};
 				}
@@ -128,8 +128,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 							d.IntPer,
 							d.IntPeriodo,
 							d.IntTasa,
-							d.StrTexto1,
-							d.StrTexto2,
+							StrTexto1 = (!string.IsNullOrEmpty(d.StrTexto1)) ? d.StrTexto1 : "",
+							StrTexto2 = (!string.IsNullOrEmpty(d.StrTexto2)) ? d.StrTexto2 : "",
 						})
 					};
 				}
@@ -191,8 +191,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						d.IntPer,
 						d.IntPeriodo,
 						d.IntTasa,
-						d.StrTexto1,
-						d.StrTexto2,
+						StrTexto1 = (!string.IsNullOrEmpty(d.StrTexto1)) ? d.StrTexto1 : "",
+						StrTexto2 = (!string.IsNullOrEmpty(d.StrTexto2)) ? d.StrTexto2 : "",
 					})
 				};
 
@@ -248,8 +248,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						datos.IntPer,
 						datos.IntPeriodo,
 						datos.IntTasa,
-						datos.StrTexto1,
-						datos.StrTexto2,
+						StrTexto1 = (!string.IsNullOrEmpty(datos.StrTexto1)) ? datos.StrTexto1 : "",
+						StrTexto2 = (!string.IsNullOrEmpty(datos.StrTexto2)) ? datos.StrTexto2 : "",
 					}
 				};
 				//Respuesta correcta
@@ -301,8 +301,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						datos.IntPer,
 						datos.IntPeriodo,
 						datos.IntTasa,
-						datos.StrTexto1,
-						datos.StrTexto2,
+						StrTexto1 = (!string.IsNullOrEmpty(datos.StrTexto1)) ? datos.StrTexto1 : "",
+						StrTexto2 = (!string.IsNullOrEmpty(datos.StrTexto2)) ? datos.StrTexto2 : "",
 					}
 				};
 
@@ -355,8 +355,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						datos.IntPer,
 						datos.IntPeriodo,
 						datos.IntTasa,
-						datos.StrTexto1,
-						datos.StrTexto2,
+						StrTexto1 = (!string.IsNullOrEmpty(datos.StrTexto1)) ? datos.StrTexto1 : "",
+						StrTexto2 = (!string.IsNullOrEmpty(datos.StrTexto2)) ? datos.StrTexto2 : "",
 					}
 				};
 

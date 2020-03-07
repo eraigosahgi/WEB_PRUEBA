@@ -97,7 +97,7 @@ namespace HGIWebApi.ApiControllers
 					StrIdUsuario = d.StrIdUsuario,
 					StrImpresora = d.StrImpresora,
 					StrMail = d.StrMail,
-					StrMoneda = d.StrMoneda,
+					StrMoneda = (!string.IsNullOrEmpty(d.StrMoneda)) ? d.StrMoneda : "",
 					StrNombre = d.StrNombre,
 					StrTerceroSmart = d.StrTerceroSmart,
 					StrVendedor = d.StrVendedor,

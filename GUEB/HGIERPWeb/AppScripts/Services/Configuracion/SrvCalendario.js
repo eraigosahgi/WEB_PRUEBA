@@ -76,7 +76,7 @@
 
 	//Editar
 	this.CerrarCalendario = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CalendarioAdmin/CerrarCalendario', data: datos, method: 'Put' }).then(function (response) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CalendarioEstado/CerrarCalendario', data: datos, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
