@@ -473,7 +473,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 	limpiarCalendario = function () {
 		var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
-		$("#txtCalendario_Periodo").dxTextBox({ value: "" });
+		$("#txtCalendario_Periodo").dxTextBox({ value: "", disabled: false });
 		$("#txtCalendario_FechaInicial").dxDateBox({ value: "" });
 		$("#txtCalendario_FechaFinal").dxDateBox({ value: "" });
 		$("#txtCalendario_Tasa").dxNumberBox({ value: 0 });

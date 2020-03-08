@@ -501,7 +501,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		$("#txtFormaPago_PosTactil").dxCheckBox({ value: data.IntPos, disabled: true });
 
 		Set_FormaPagoFPagoDian(data.StrCodigoDIAN);
-		Bloquear_FormaPagoFPagoDian();
+		//Bloquear_FormaPagoFPagoDian();
 
 		Proceso = "Editar";
 		$('input[accesskey="IntIdFormaPago"]').attr('id', 'txtIntIdFormaPago');
@@ -527,7 +527,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		$("#txtFormaPago_PosTactil").dxCheckBox({ value: false, disabled: true });
 
 		Set_FormaPagoFPagoDian(1);
-		Bloquear_FormaPagoFPagoDian();
+		//Bloquear_FormaPagoFPagoDian();
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();

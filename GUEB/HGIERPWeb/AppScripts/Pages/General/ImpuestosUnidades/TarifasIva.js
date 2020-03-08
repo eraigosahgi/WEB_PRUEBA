@@ -158,11 +158,11 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 			}, {
 				caption: "Porcentaje",
 				dataField: "intValor",
-				dataType: "decimal"
+				dataType: "number"
 			}, {
 				caption: "Porcentaje 2",
 				dataField: "intValor2",
-				dataType: "decimal"
+				dataType: "number"
 			}]
 		});
 		$("#gridTarifasIva").dxDataGrid("instance").refresh();

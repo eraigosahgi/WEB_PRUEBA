@@ -32,6 +32,12 @@ namespace HGICtrlGeneral.Configuracion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				if(objeto.DatFechaInicial.HasValue)
+					objeto.DatFechaInicial = objeto.DatFechaInicial.Value.Date;
+
+				if (objeto.DatFechaFinal.HasValue)
+					objeto.DatFechaFinal = objeto.DatFechaFinal.Value.Date;
+
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
@@ -70,6 +76,12 @@ namespace HGICtrlGeneral.Configuracion
 
 				if (periodo == null)
 					periodo = objeto.IntPeriodo;
+					
+				if (objeto.DatFechaInicial.HasValue)
+					objeto.DatFechaInicial = objeto.DatFechaInicial.Value.Date;
+
+				if (objeto.DatFechaFinal.HasValue)
+					objeto.DatFechaFinal = objeto.DatFechaFinal.Value.Date;
 
 				objeto_retorno.DatFechaFinal = (objeto.DatFechaFinal.HasValue) ? objeto.DatFechaFinal.Value : new DateTime();
 				objeto_retorno.DatFechaInicial = (objeto.DatFechaInicial.HasValue) ? objeto.DatFechaInicial.Value : new DateTime();

@@ -13,7 +13,7 @@ AlmacenUnidades = new DevExpress.data.ArrayStore({
 	data: Unidades_Storage
 });
 
-app.controller('ConsultaUnidadesController', function ConsultaUnidadesController($scope, $rootScope, $location, SrvUnidades) {
+app.controller('ConsultaUnidadesController', function ConsultaUnidadesController($scope, $rootScope, $location, SrvComboTabla, SrvUnidades) {
 
 	//Se definen titulos para la pagina y su ubicación
 	$('#lbltituloPagina').text("Maestro de Unidades");
@@ -132,7 +132,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								onClick: function () {
 									abrirModal('modal_Unidades');
-									$rootScope.editarUnidad(options.data.StrIdUnidad, options.data.StrDescripcion, options.data.StrCodigoDIAN);
+									$rootScope.editarUnidad(options.data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -197,7 +197,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 });
 
 //Controlador de gestión de la unidad
-app.controller('GestionUnidadesController', function GestionUnidadesController($scope, $rootScope, $location, SrvUnidades) {
+app.controller('GestionUnidadesController', function GestionUnidadesController($scope, $rootScope, $location, SrvComboTabla, SrvUnidades) {
 
 
 	var Datos_StrIdUnidad,
@@ -248,21 +248,23 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		}]
 	});
 
-	$("#txtUnidad_Codigo_DIAN").dxTextBox({
-		tabIndex: 2,
-		onValueChanged: function (data) {
-			Datos_StrCodigoDIAN = data.value;
-		}
-	}).dxValidator({
-		validationRules: [{
-			type: "stringLength",
-			max: 6,
-			min: 0,
-			message: "La descripción de la unidad no puede ser mayor a 6 caracteres"
-		}]
+
+	//Unidades de Medida DIAN
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: 'Unidades de Medida DIAN',
+		Nombre: 'UnidadCodigoDIAN',
+		urlapi: '/api/FEListasApi/Consultar?codigo_lista=8',
+		ValidarVacio: true,
+		index: 2,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Grupo_Validacion: ValidarGestionUnidades
+	}
+	).then(function (Datos) {
+		$scope.txtUnidad_Codigo_DIAN = Datos;
 	});
 
-	//Botoón guardar
+	//Botón guardar
 	$("#BtnGuardarUnidad").dxButton({
 		tabIndex: 3,
 		icon: 'save',
@@ -286,7 +288,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 			var ObjUnidades = ({
 				StrIdUnidad: Datos_StrIdUnidad,
 				StrDescripcion: Datos_StrDescripcion,
-				StrCodigoDIAN: Datos_StrCodigoDIAN
+				StrCodigoDIAN: txt_hgi_UnidadCodigoDIAN
 			});
 
 			SrvUnidades.Guardar(ObjUnidades).then(function (data) {
@@ -314,7 +316,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 			var ObjUnidades = ({
 				StrIdUnidad: Datos_StrIdUnidad,
 				StrDescripcion: Datos_StrDescripcion,
-				StrCodigoDIAN: Datos_StrCodigoDIAN
+				StrCodigoDIAN: txt_hgi_UnidadCodigoDIAN
 			});
 
 			SrvUnidades.Editar(ObjUnidades, CodigoUnidadGlobal).then(function (data) {
@@ -369,9 +371,8 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 
 	//Nuevo
 	$rootScope.nuevaUnidad = function () {
-		$("#txtUnidad_Id").dxTextBox({ value: "" });
-		$("#txtUnidad_Descripcion").dxTextBox({ value: "" });
-		$("#txtUnidad_Codigo_DIAN").dxTextBox({ value: "" });
+		limpiarUnidad();
+		
 		Proceso = "Nuevo";
 		$('input[accesskey="StrIdUnidad"]').attr('id', 'txtStrIdUnidad');
 		setTimeout(function () {
@@ -380,11 +381,11 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	}
 
 	//Editar
-	$rootScope.editarUnidad = function (unidad, descripcion, codigoDIAN) {
-		CodigoUnidadGlobal = unidad;
-		$("#txtUnidad_Id").dxTextBox({ value: unidad });
-		$("#txtUnidad_Descripcion").dxTextBox({ value: descripcion });
-		$("#txtUnidad_Codigo_DIAN").dxTextBox({ value: codigoDIAN });
+	$rootScope.editarUnidad = function (data) {
+		CodigoUnidadGlobal = data.StrIdUnidad;
+		$("#txtUnidad_Id").dxTextBox({ value: data.StrIdUnidad });
+		$("#txtUnidad_Descripcion").dxTextBox({ value: data.StrDescripcion });
+		Set_UnidadCodigoDIAN(data.StrCodigoDIAN);
 		Proceso = "Editar";
 		$('input[accesskey="StrIdUnidad"]').attr('id', 'txtStrIdUnidad');
 		setTimeout(function () {
@@ -395,7 +396,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	limpiarUnidad = function () {
 		$("#txtUnidad_Id").dxTextBox({ value: "" });
 		$("#txtUnidad_Descripcion").dxTextBox({ value: "" });
-		$("#txtUnidad_Codigo_DIAN").dxTextBox({ value: "" });
+		Set_UnidadCodigoDIAN("");
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
 	}

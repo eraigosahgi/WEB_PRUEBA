@@ -63,6 +63,12 @@ namespace HGICtrlUtilidades
 					{	this.MensajeResultado = "Registro ya existe";
 						this.Throw = true;
 					}
+					// validación de clave primaria en base de datos
+					else if (mensaje.Contains("DELETE statement conflicted with the REFERENCE constraint"))
+					{
+						this.MensajeResultado = "No se puede eliminar el registro debido que se encuentra en uso";
+						this.Throw = true;
+					}
 					else
 					{
 						this.MensajeResultado = mensaje;

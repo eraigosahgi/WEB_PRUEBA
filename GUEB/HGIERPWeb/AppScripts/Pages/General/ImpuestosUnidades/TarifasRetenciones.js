@@ -186,12 +186,17 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 			{
 				caption: "Base RteFuente",
 				dataField: "IntBase",
-				dataType: "string"
+				dataType: "number"
+			},
+			{
+				caption: "Porcentaje ND",
+				dataField: "IntPorcentajePn",
+				dataType: "number"
 			},
 			{
 				caption: "Base RteFuente",
 				dataField: "IntBaseIca",
-				dataType: "string"
+				dataType: "number"
 			}]
 		});
 		$("#gridTarifasRetenciones").dxDataGrid("instance").refresh();
@@ -283,7 +288,10 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 
 	$("#txtTarifasRetencion_PorcentajeND").dxNumberBox({
 		tabIndex: 101421003,
-		format: "#0,##%",
+		format: "#0.##%",
+		value: 0,
+		max: 1,
+		min: 0,
 		onValueChanged: function (data) {
 			Datos_IntPorcentajePn = data.value;
 		}
@@ -291,7 +299,10 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 
 	$("#txtTarifasRetencion_PorcentajeDecl").dxNumberBox({
 		tabIndex: 101421004,
-		format: "#0,##%",
+		format: "#0.##%",
+		value: 0,
+		max: 1,
+		min: 0,
 		onValueChanged: function (data) {
 			Datos_IntPorcentaje = data.value;
 		}
@@ -306,7 +317,10 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 
 	$("#txtTarifasRetencion_Porcentaje").dxNumberBox({
 		tabIndex: 101421006,
-		format: "#0,##%",
+		format: "#0.##%",
+		value: 0,
+		max: 1,
+		min: 0,
 		onValueChanged: function (data) {
 			Datos_IntPorcentajeIca = data.value;
 		}
@@ -446,9 +460,7 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 
 	//Nuevo
 	$rootScope.nuevaTarifasRetencion = function () {
-		$("#txtTarifasRetencion_Id").dxTextBox({ value: "" });
-		$("#txtTarifasRetencion_Descripcion").dxTextBox({ value: "" });
-		$("#txtTarifasRetencion_Codigo_DIAN").dxTextBox({ value: "" });
+		limpiarTarifasRetencion();
 		Proceso = "Nuevo";
 		$('input[accesskey="IntIdRetencion"]').attr('id', 'txtIntIdRetencion');
 		setTimeout(function () {
