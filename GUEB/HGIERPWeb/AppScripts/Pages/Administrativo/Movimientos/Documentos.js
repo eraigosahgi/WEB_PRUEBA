@@ -331,7 +331,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						.append(
 								$("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 									onClick: function () {
-										console.log("Proceso para eliminar");
+										LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDocumento, options.data.IdSeguridad);
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
 						).append(
@@ -457,7 +457,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 				//Totales
 				, summary: {
-					totalItems: [					
+					totalItems: [
 					{
 						column: "IntTotal",
 						summaryType: "sum",
@@ -507,6 +507,16 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 	//Consultar con la fecha actual por defecto
 	ObtenerDocumentos("", new Date().toDateString(), new Date().toDateString(), "", "");
+
+
+
+	
+	//Eliminar Documento
+	function EliminarDocumento(IdSeguridad) {
+		SrvDocumentos.Eliminar(IdSeguridad).then(function (data) {
+			ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
+		});
+	}
 
 });
 
@@ -967,19 +977,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					.append(
 							$('<a style="display: inline-block; visibility:' + Eliminar + '; margin-top:10px;" title="Eliminar Producto" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
 								onClick: function () {
-
-									var r = confirm("Desea eliminar el Producto ?");
-									if (r == true) {
-										SrvDocumentos.EliminarDetalle(options.data.IdSeguridad).then(function (data) {
-											AlmacenDocumentos.push([{
-												type: "remove",
-												key: options.data.IdSeguridad
-											}]);
-											LlenarEncabezado_Documento(data);
-											$("#gridDocumentos").dxDataGrid("instance").refresh();
-											DevExpress.ui.notify("Detalle del documento eliminaro con exito", 'success', 3000);
-										});
-									}
+									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalle, options.data.IdSeguridad);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -1472,6 +1470,24 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		CrearNuevoDetalle(detalle_en_blanco.detalles);
 	}
 
+
+	//Eliminar Detalle
+
+
+	function EliminarDetalle(IdSeguridad) {
+		SrvDocumentos.EliminarDetalle(IdSeguridad).then(function (data) {
+			AlmacenDocumentos.push([{
+				type: "remove",
+				key: IdSeguridad
+			}]);
+			LlenarEncabezado_Documento(data);
+			$("#gridDocumentos").dxDataGrid("instance").refresh();
+		});
+	}
+
+
+
+
 	//Campos de totales y observaciones
 	$("#txtDocumento_Observaciones").dxTextArea({
 		value: "",
@@ -1637,15 +1653,19 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
-				SrvDocumentos.Eliminar(txt_hgi_Documento_idSeguridad).then(function (data) {
-					window.location.assign("../Masters/Master.html#!/Documentos");
-				});
+				LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDocumento, txt_hgi_Documento_idSeguridad);
 			} else {
 				abrirModal("modal_Documento_validacion");
 			}
-		},
-
+		}
 	});
+
+	//Eliminar Documento
+	function EliminarDocumento(IdSeguridad) {
+		SrvDocumentos.Eliminar(IdSeguridad).then(function (data) {
+			window.location.assign("../Masters/Master.html#!/Documentos");
+		});
+	}
 
 	$("#BtnAtrasDocumento").dxButton({
 		icon: "undo",
@@ -1666,7 +1686,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				window.open(url_pdf);
 			} else {
 				SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
-					window.open("http://localhost:61428/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data);
+					window.open("http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data);
 				});
 			}
 			//$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();			

@@ -58,8 +58,7 @@
 
 	//Guardar Documento
 	this.Guardar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
-			DevExpress.ui.notify("Documento Creado con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Insertar/', data: datos, method: 'Post' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -69,8 +68,7 @@
 
 	//Editar  Documento
 	this.Editar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
-			DevExpress.ui.notify("Documento Actualizado con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Actualizar/', data: datos, method: 'Put' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -80,8 +78,7 @@
 
 	//Eliminar Documento
 	this.Eliminar = function (IdSeguridadDoc) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Eliminar?doc_idSeguridad=' + IdSeguridadDoc, method: 'DELETE' }).then(function (response) {
-			DevExpress.ui.notify("Documento Eliminado con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Eliminar?doc_idSeguridad=' + IdSeguridadDoc, method: 'DELETE' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -104,8 +101,7 @@
 	//**********************************************************************************************************************************************************
 	//Guardar Detalle del Documento
 	this.GuardarDetalle = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Insertar/', data: datos, method: 'Post' }).then(function (response) {
-			DevExpress.ui.notify("Detalle del Documento Creado con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Insertar/', data: datos, method: 'Post' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -115,9 +111,7 @@
 
 	//Editar  Documento
 	this.EditarDetalle = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
-			//DevExpress.ui.notify("Detalle de Documento Actualizado con exito", 'success', 3000);
-			console.log("Detalle de Documento Actualizado con exito");
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Actualizar/', data: datos, method: 'Put' }).then(function (response) {						
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);
@@ -127,8 +121,7 @@
 
 	//Eliminar Detalle del Documento
 	this.EliminarDetalle = function (IdSeguridad) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Eliminar?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
-			DevExpress.ui.notify("Documento Eliminado con exito", 'success', 3000);
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Eliminar?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
 			DevExpress.ui.notify(response.data, 'error', 3000);

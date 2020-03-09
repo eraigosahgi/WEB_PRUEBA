@@ -51,25 +51,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						auth.App_Opcion_Usuario.Eliminar,
 						auth.App_Opcion_Usuario.Imprimir,
 					}
-				});
-
-				//resultado = documentos.Select(d => new
-				//{
-				//	auth.App_Opcion_Usuario.Ingresar,
-				//	auth.App_Opcion_Usuario.Editar,
-				//	auth.App_Opcion_Usuario.Eliminar,auth.App_Opcion_Usuario.Imprimir,					
-				//	Datos = new
-				//	{
-				//		d.IntTransaccion,
-				//		d.IntDocumento,
-				//		d.StrTercero,
-				//		d.DatFecha,
-				//		d.IntDocRef,
-				//		d.DatVencimiento,
-				//		d.StrPlazo,
-				//		d.IntPorDescuento,
-				//	}
-				//});
+				});				
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

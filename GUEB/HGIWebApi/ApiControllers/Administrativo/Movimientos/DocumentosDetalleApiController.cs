@@ -41,10 +41,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Proceso que hace ERP
 				_documento.TotalesDocumento(ref documento);
 
+				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+
+
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
-					habilitar_documento = true,
+					habilitar_documento,
 					documento.IntTransaccion,
 					documento.IntDocumento,
 					documento.StrTercero,
@@ -66,10 +69,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.IntRetIca,
 					documento.IntNeto,
 					documento.IdSeguridad,
+					documento.StrObservaciones,
 					documento.StrMoneda,
 					documento.IntConceptoNotasDian,
 					documento.StrConceptoDocAdicional,
-					documento.StrObservaciones,
 					documento.DatFecha1,
 					documento.DatFecha2,
 					documento.DatFecha3,
@@ -147,10 +150,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				_detalle = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle(auth);
 				TblDocumentos documento = _detalle.ActualizarDocumentoDet(TblDocumentosDetalle);
 
+				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+
+
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
-					habilitar_documento = true,
+					habilitar_documento,
 					documento.IntTransaccion,
 					documento.IntDocumento,
 					documento.StrTercero,
@@ -172,10 +178,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.IntRetIca,
 					documento.IntNeto,
 					documento.IdSeguridad,
+					documento.StrObservaciones,
 					documento.StrMoneda,
 					documento.IntConceptoNotasDian,
 					documento.StrConceptoDocAdicional,
-					documento.StrObservaciones,
 					documento.DatFecha1,
 					documento.DatFecha2,
 					documento.DatFecha3,
@@ -260,11 +266,16 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					_documento.TotalesDocumento(ref documento);
 				}
 
+				//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
+				//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
+				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
+				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+
 
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
-					habilitar_documento = true,
+					habilitar_documento,
 					documento.IntTransaccion,
 					documento.IntDocumento,
 					documento.StrTercero,
@@ -286,10 +297,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.IntRetIca,
 					documento.IntNeto,
 					documento.IdSeguridad,
+					documento.StrObservaciones,
 					documento.StrMoneda,
 					documento.IntConceptoNotasDian,
 					documento.StrConceptoDocAdicional,
-					documento.StrObservaciones,
+					documento.DatFecha1,
+					documento.DatFecha2,
+					documento.DatFecha3,
+					documento.DatFecha4,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,
@@ -308,6 +323,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						det.IdSeguridad,
 						det.IntId
 					}).OrderBy(d => d.IntId),
+					facturae = new
+					{
+						IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
+						descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
+						StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
+						StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
+						IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
+						IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
+						StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
+						StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
+					},
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,

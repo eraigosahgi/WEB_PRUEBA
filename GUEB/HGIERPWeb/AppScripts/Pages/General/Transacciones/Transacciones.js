@@ -1596,8 +1596,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 						$("<div>")
 						.append(
 								$('<a style="display: inline-block; visibility:visibility; margin-top:10px;" title="Eliminar Producto" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
-									onClick: function () {
-										console.log(options.data);
+									onClick: function () {										
 										LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Eliminar_Impuesto_Transaccion, options.data.IdSeguridad);
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
