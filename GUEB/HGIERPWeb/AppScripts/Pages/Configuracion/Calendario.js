@@ -250,9 +250,10 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
 		onValueChanged: function (data) {
-			if (data.value != "")
-				Datos_DatFechaInicial = new Date(data.value).toISOString();
-			//$("#txtCalendario_FechaFinal").dxDateBox({ min: Datos_DatFechaInicial });
+			if (data.value != "") {
+				Datos_DatFechaInicial = new Date(data.value).toDateString();
+			}
+			$("#txtCalendario_FechaFinal").dxDateBox({ min: Datos_DatFechaInicial });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionCalendario,
@@ -267,9 +268,10 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
 		onValueChanged: function (data) {
-			if (data.value != "")
-				Datos_DatFechaFinal = new Date(data.value).toISOString();
-			//$("#txtCalendario_FechaInicial").dxDateBox({ max: Datos_DatFechaFinal });
+			if (data.value != "") {
+				Datos_DatFechaFinal = new Date(data.value).toDateString();
+			}
+			$("#txtCalendario_FechaInicial").dxDateBox({ max: Datos_DatFechaFinal });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionCalendario,

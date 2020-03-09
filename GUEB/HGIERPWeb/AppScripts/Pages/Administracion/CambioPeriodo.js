@@ -176,11 +176,12 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		Set_Periodo(datos_usuario[0].IntPeriodoAd);
 		Set_Empresa(datos_usuario[0].IntEmpresaAd);
 		Set_Modo(datos_usuario[0].IntModoCo);
-		$("#TxtCambioPeriodo_ValorLetras").dxTextBox({ value: datos_usuario[0].StrMoneda });
+		$("#TxtCambioPeriodo_ValorLetras").dxTextBox({ value: (datos_usuario[0].StrMoneda == undefined || datos_usuario[0].StrMoneda == "undefined") ? "" : datos_usuario[0].StrMoneda });
 
 
 		SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
-			console.log(data);
+
+			Actualiza_Maestro_Periodo(Datos_hgi_Periodo);
 			try {
 				$("#txtCalendario_Estado").dxSwitch({ value: data.Datos.IntCerrado, visible: data.Activado });
 			} catch (e) {
@@ -207,10 +208,12 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 					dataSource: data
 				});
 				if (data != '') {
-					if (datos_usuario[0].IntAnoAd == Codigo)
+					Actualiza_Maestro_Periodo(Datos_hgi_Periodo);
+					if (datos_usuario[0].IntAnoAd == Codigo) {
 						Set_Periodo(datos_usuario[0].IntPeriodoAd);
-					else
+					} else {
 						Set_Periodo(data[0].Codigo);
+					}
 				}
 			} catch (e) {
 				$('#wait').hide();
