@@ -158,11 +158,17 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 			}, {
 				caption: "Porcentaje",
 				dataField: "intValor",
-				dataType: "number"
+				format: {
+					type: "percent",
+					precision: parametro_g_porcentaje,
+				},
 			}, {
 				caption: "Porcentaje 2",
 				dataField: "intValor2",
-				dataType: "number"
+				format: {
+					type: "percent",
+					precision: parametro_g_porcentaje,
+				},
 			}]
 		});
 		$("#gridTarifasIva").dxDataGrid("instance").refresh();
@@ -200,8 +206,8 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 
 	var Datos_IntIdIva,
 		Datos_StrDescripcion,
-		Datos_intValor,
-		Datos_intValor2,
+		Datos_intValor=0,
+		Datos_intValor2=0,
 		Proceso = "Nuevo";
 
 	var ValidarGestionTarifasIva = "ValidarGestionTarifasIva";
@@ -252,6 +258,10 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		value: 0,
 		max: 100,
 		min: 0,
+		format: {
+			type: "percent",
+			precision: parametro_g_porcentaje,
+		},
 		onValueChanged: function (data) {
 			Datos_intValor = data.value;
 		}
@@ -262,6 +272,10 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		value: 0,
 		max: 100,
 		min: 0,
+		format: {
+			type: "percent",
+			precision: parametro_g_porcentaje,
+		},
 		onValueChanged: function (data) {
 			Datos_intValor2 = data.value;
 		}

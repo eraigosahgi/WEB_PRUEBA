@@ -34,8 +34,8 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto.intValor = objeto.intValor / 100;
-				objeto.intValor2 = objeto.intValor2 / 100;
+				objeto.intValor = objeto.intValor;
+				objeto.intValor2 = objeto.intValor2;
 
 				objeto_retorno = this.Add(objeto);
 			}
@@ -76,8 +76,8 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 					new SqlParameter("@codigo", codigo),
 					new SqlParameter("@IntIdIva", objeto.IntIdIva),
 					new SqlParameter("@StrDescripcion", objeto.StrDescripcion),
-					new SqlParameter("@intValor", objeto.intValor / 100),
-					new SqlParameter("@intValor2", objeto.intValor2 / 100)
+					new SqlParameter("@intValor", objeto.intValor),
+					new SqlParameter("@intValor2", objeto.intValor2)
 				};
 
 				string cambio_codigo = (codigo != objeto.IntIdIva) ? "IntIdIva = @IntIdIva," : string.Empty;

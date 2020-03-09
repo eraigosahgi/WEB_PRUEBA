@@ -15,11 +15,11 @@ AlmacenTarifasRetenciones = new DevExpress.data.ArrayStore({
 var
 Datos_IntIdRetencion,
 Datos_StrDescripcion,
-Datos_IntBase,
-Datos_IntPorcentaje,
-Datos_IntPorcentajePn,
-Datos_IntBaseIca,
-Datos_IntPorcentajeIca,
+Datos_IntBase=0,
+Datos_IntPorcentaje=0,
+Datos_IntPorcentajePn=0,
+Datos_IntBaseIca=0,
+Datos_IntPorcentajeIca=0,
 Proceso = "Nuevo";
 
 app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasRetencionesController($scope, $rootScope, $location, SrvTarifasRetenciones) {
@@ -191,7 +191,10 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 			{
 				caption: "Porcentaje ND",
 				dataField: "IntPorcentajePn",
-				dataType: "number"
+				format: {
+					type: "percent",
+					precision: parametro_g_porcentaje,
+				},
 			},
 			{
 				caption: "Base RteFuente",
@@ -292,6 +295,10 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		value: 0,
 		max: 1,
 		min: 0,
+		format: {
+			type: "percent",
+			precision: parametro_g_porcentaje,
+		},
 		onValueChanged: function (data) {
 			Datos_IntPorcentajePn = data.value;
 		}
@@ -303,6 +310,10 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		value: 0,
 		max: 1,
 		min: 0,
+		format: {
+			type: "percent",
+			precision: parametro_g_porcentaje,
+		},
 		onValueChanged: function (data) {
 			Datos_IntPorcentaje = data.value;
 		}
@@ -321,6 +332,10 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		value: 0,
 		max: 1,
 		min: 0,
+		format: {
+			type: "percent",
+			precision: parametro_g_porcentaje,
+		},
 		onValueChanged: function (data) {
 			Datos_IntPorcentajeIca = data.value;
 		}

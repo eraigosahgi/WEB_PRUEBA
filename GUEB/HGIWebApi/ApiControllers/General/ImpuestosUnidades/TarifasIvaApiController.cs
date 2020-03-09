@@ -45,8 +45,8 @@ namespace HGIWebApi.ApiControllers
 						{
 							d.IntIdIva,
 							d.StrDescripcion,
-							intValor = d.intValor * 100,
-							intValor2 = d.intValor2 * 100,
+							intValor = d.intValor,
+							intValor2 = d.intValor2,
 						})
 					};
 				}
@@ -101,8 +101,8 @@ namespace HGIWebApi.ApiControllers
 					{
 						datos.IntIdIva,
 						datos.StrDescripcion,
-						intValor = datos.intValor * 100,
-						intValor2 = datos.intValor2 * 100,
+						intValor = datos.intValor,
+						intValor2 = datos.intValor2,
 					}
 				};
 
@@ -149,8 +149,8 @@ namespace HGIWebApi.ApiControllers
 					{
 						datos.IntIdIva,
 						datos.StrDescripcion,
-						intValor = datos.intValor * 100,
-						intValor2 = datos.intValor2 * 100,
+						intValor = datos.intValor,
+						intValor2 = datos.intValor2,
 					}
 				};
 
@@ -193,8 +193,8 @@ namespace HGIWebApi.ApiControllers
 					{
 						datos.IntIdIva,
 						datos.StrDescripcion,
-						intValor = datos.intValor * 100,
-						intValor2 = datos.intValor2 * 100,
+						intValor = datos.intValor,
+						intValor2 = datos.intValor2,
 					}
 				};
 
@@ -239,8 +239,8 @@ namespace HGIWebApi.ApiControllers
 					{
 						datos.IntIdIva,
 						datos.StrDescripcion,
-						intValor = datos.intValor * 100,
-						intValor2 = datos.intValor2 * 100,
+						intValor = datos.intValor,
+						intValor2 = datos.intValor2,
 					}
 				};
 

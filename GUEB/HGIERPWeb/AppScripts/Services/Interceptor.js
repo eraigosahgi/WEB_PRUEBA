@@ -52,8 +52,9 @@ var myInterceptorToken = function ($q) {
 		//Error en el proceso
 		responseError: function (rejection) {
 			$('#wait').hide();
-			if (rejection.data == undefined) {
-
+			if (rejection.data == undefined || rejection.data == null) {
+				rejection.data = "No fue posible la comunicación con el servidor, por favor intente nuevamente";
+				return $q.reject(rejection);
 			} else {
 				if (rejection.data.ExceptionMessage == "No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.") {
 					sesionexpiro();
