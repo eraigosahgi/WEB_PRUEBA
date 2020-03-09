@@ -8,3 +8,52 @@
 	color: #8899a8 !important;
 	cursor: default !important;
 }
+
+
+
+/*Estados DIAN*/
+.badge-ValidadoDIAN {
+	background-color: #4CAF50;
+	border-color: #4CAF50;
+}
+
+.badge-RecibidoPlataforma {
+	background-color: dimgray;
+	border-color: dimgrey;
+}
+/*00BCD4*/
+.badge-FallidoDIAN {
+	background-color: #F44336;
+	border-color: #F44336;
+}
+
+.badge-envioDian {
+	background-color: #E8BE0C;
+	border-color: #E8BE0C;
+}
+
+/*Estados Acuse*/
+.badge-Aprobado {
+	background-color: #4CAF50;
+	border-color: #4CAF50;
+}
+
+.badge-Rechazado {
+	background-color: #F44336;
+	border-color: #F44336;
+}
+
+.badge-Leído {
+	background-color: #E8BE0C;
+	border-color: #E8BE0C;
+}
+
+.badge-Entregado {
+	background-color: dimgray;
+	border-color: dimgrey;
+}
+
+.badge-Bloqueado {
+	background-color: #37474F;
+	border-color: #37474F;
+}

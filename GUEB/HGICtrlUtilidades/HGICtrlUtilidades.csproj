@@ -64,6 +64,7 @@
     <Compile Include="Enumerables\Aplicacion\AmbientesUrl.cs" />
     <Compile Include="Enumerables\Aplicacion\CodigosAplicativo.cs" />
     <Compile Include="Enumerables\Aplicacion\CodigosEdicionAplicativo.cs" />
+    <Compile Include="Enumerables\DatosFijos\AceptacionAdquiriente.cs" />
     <Compile Include="Enumerables\DatosFijos\AIU.cs" />
     <Compile Include="Enumerables\DatosFijos\CapturaDescuento.cs" />
     <Compile Include="Enumerables\DatosFijos\Consecutivo.cs" />

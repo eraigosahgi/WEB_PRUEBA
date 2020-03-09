@@ -285,6 +285,30 @@ namespace HGICtrlAdministrativo.Movimientos
 					  && (item.IntEstado == 0)
 					  //&& (item.TblDocumentos.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo)
 					  //&& (item.TblDocumentos.DatFecha.Month >)
+				select item).OrderBy(x => x.IntDocumento).ToList();
+
+			return datos;
+		}
+
+
+		/// <summary>
+		/// Obtiene todos los documentos Pendientes por Enviar
+		/// </summary>
+		/// <returns>objetos</returns>
+		public List<TblFacturaE> ConsultarPorFechas(string codigo_transaccion, DateTime fecha_ini, DateTime fecha_fin)
+		{
+
+			fecha_ini = fecha_ini.Date;
+
+			fecha_fin = new DateTime(fecha_fin.Year, fecha_fin.Month, fecha_fin.Day, 23, 59, 59, 999);
+
+			var datos = (from item in context.TblFacturaE.AsNoTracking()
+				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+				      && item.IntTransaccion.Equals(codigo_transaccion)
+				      && (item.IntProceso > 0)
+				      && (item.IntEstado > 0)
+					&& (item.TblDocumentos.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo)
+				    && (item.TblDocumentos.DatFecha >= fecha_ini && item.TblDocumentos.DatFecha <= fecha_fin)
 				select item).OrderByDescending(x => x.IntDocumento).ToList();
 
 			return datos;

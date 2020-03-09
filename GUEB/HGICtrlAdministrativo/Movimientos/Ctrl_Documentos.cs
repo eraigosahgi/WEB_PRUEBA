@@ -462,12 +462,30 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				}
 
+				//Validacion de sincronizacion y afectacion de notas credito
 				if (transaccion.IntTipoDocumentoElectronico > 0)
 				{
 					Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
 					TblFacturaE doc_facturae = _facturae.ConsultarPorCodigo((Guid)documento.IdSeguridad);
 					if (doc_facturae != null && doc_facturae.IntProceso > 6)
 						throw new ApplicationException("El documento ya fue sincronizado a Facturación Electrónica.");
+
+					if(transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+					{
+
+						if (string.IsNullOrEmpty(documento.IntTranAux) || documento.IntTranAux.Equals("0"))
+							throw new ApplicationException(string.Format("Transacción {0} no valida", documento.IntTranAux));
+
+						TblDocumentos doc_auxiliar = ConsultarPorCodigo(documento.IntTranAux, documento.IntDocRef);
+
+						if (doc_auxiliar == null)
+							throw new ApplicationException(string.Format("El documento {0} no existe", documento.IntDocRef));
+
+						if (!documento.StrTercero.Equals(doc_auxiliar.StrTercero))
+							throw new ApplicationException(string.Format("El documento {0} no corresponde al tercero", documento.IntDocRef));
+
+					}
+
 				}
 			}
 			catch (Exception e)

@@ -12,6 +12,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web;
 using System.Web.Http;
+using HGICtrlUtilidades.Enumerables.DatosFijos;
 using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
@@ -46,6 +47,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					d.DatFechaEnvio,
 					d.TblDocumentos.StrTercero,
 					d.TblDocumentos.TblTerceros.StrNombre,
+					d.TblDocumentos.TblTerceros.StrMailFE,
 					d.Strmensaje,
 					d.TblDocumentos.IntNeto,
 					d.IdSeguridad,
@@ -103,6 +105,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					d.DatFechaEnvio,
 					d.TblDocumentos.StrTercero,
 					d.TblDocumentos.TblTerceros.StrNombre,
+					d.TblDocumentos.TblTerceros.StrMailFE,
 					d.Strmensaje,
 					d.TblDocumentos.IntNeto,
 					d.IdSeguridad,
@@ -182,7 +185,65 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 
 
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocumentosElectronicos/ConsultarPorFechas")]
+		public HttpResponseMessage ConsultarPorFechas(string codigo_transaccion, DateTime fecha_ini, DateTime fecha_fin)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
+				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
+
+				List<TblFacturaE> documentos = _documento.ConsultarPorFechas(codigo_transaccion,fecha_ini,fecha_fin);
+
+				object resultado;
+				//Resultado de validación con permisos
+				resultado = documentos.Select(d => new
+				{
+					d.IntTransaccion,
+					d.IntDocumento,
+					d.IntProceso,
+					d.IntEstado,
+					d.TblDocumentos.DatFecha,
+					d.DatFechaProceso,
+					d.DatFechaEnvio,
+					d.TblDocumentos.StrTercero,
+					d.TblDocumentos.TblTerceros.StrNombre,
+					d.TblDocumentos.TblTerceros.StrMailFE,
+					descripcion_estado = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)d.IntEstado)),
+					IntAceptacionAdquiriente = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<AceptacionAdquiriente>((int)d.IntAceptacionAdquiriente)),
+					d.StrMotivoRechazo,
+					d.StrRutaPDF,
+					d.StrRutaXML,
+					d.StrUrlAuditoria,
+					d.IdSeguridad,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				});
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
 
 
 

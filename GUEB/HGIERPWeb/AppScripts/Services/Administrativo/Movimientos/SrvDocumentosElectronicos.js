@@ -4,7 +4,7 @@
 	})
 	.service('SrvDocumentosElectronicos', function ($http, $location, $q) {
 
-		//Obtener documento
+		//Obtener documentos pendientes por transaccion
 		this.ObtenerPorTransaccion = function(codigo_transaccion) {
 			return $http
 				.get(sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/ConsultarPendientes?codigo_transaccion=' + codigo_transaccion).then(function (response) {
@@ -37,7 +37,18 @@
 				DevExpress.ui.notify(response.data, 'error', 3000);
 				return $q.reject(response.data);
 			});
-		}		
+		}
+
+		//Obtener documentos enviados por fechas
+		this.ObtenerPorFechas = function (codigo_transaccion,fecha_inicial, fecha_final) {
+			return $http.get(sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/ConsultarPorFechas?codigo_transaccion=' + codigo_transaccion + '&fecha_ini=' + fecha_inicial + '&fecha_fin=' + fecha_final).then(function (response) {
+						return response.data;
+					},
+					function (response) {
+						DevExpress.ui.notify(response.data, 'error', 3000);
+						return $q.reject(response.data);
+					});
+		}
 
 
 	});
