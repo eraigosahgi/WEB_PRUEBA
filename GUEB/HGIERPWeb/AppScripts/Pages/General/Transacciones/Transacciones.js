@@ -1862,7 +1862,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 							value: options.data.IntRetIva,
 							format: {
 								type: "percent",
-								precision: parametro_g_porcentaje,
+								precision: ptro_gen_porcentaje_decimales,
 							},
 							name: "txtDocumento_Impuestos_RetIva_" + consecutivo_impuestos,
 							inputAttr: {
@@ -1940,7 +1940,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 							value: options.data.IntRetIvaSubTotal,
 							format: {
 								type: "percent",
-								precision: parametro_g_porcentaje,
+								precision: ptro_gen_porcentaje_decimales,
 							},
 							name: "txtDocumento_Impuestos_RetIvaSubTotal_" + consecutivo_impuestos,
 							inputAttr: {

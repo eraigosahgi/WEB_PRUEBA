@@ -99,7 +99,7 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 				try {
 					if (options.column.dataField == "IntBase" || options.column.dataField == "IntBaseIca") {
 						if (fieldData) {
-							var resultado = FormatoHgi.monto(fieldData, parametro_g_valor);
+							var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 							options.cellElement.html(resultado);
 						}
 					}
@@ -193,7 +193,7 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 				dataField: "IntPorcentajePn",
 				format: {
 					type: "percent",
-					precision: parametro_g_porcentaje,
+					precision: ptro_gen_porcentaje_decimales,
 				},
 			},
 			{
@@ -297,7 +297,7 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		min: 0,
 		format: {
 			type: "percent",
-			precision: parametro_g_porcentaje,
+			precision: ptro_gen_porcentaje_decimales,
 		},
 		onValueChanged: function (data) {
 			Datos_IntPorcentajePn = data.value;
@@ -312,7 +312,7 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		min: 0,
 		format: {
 			type: "percent",
-			precision: parametro_g_porcentaje,
+			precision: ptro_gen_porcentaje_decimales,
 		},
 		onValueChanged: function (data) {
 			Datos_IntPorcentaje = data.value;
@@ -334,7 +334,7 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		min: 0,
 		format: {
 			type: "percent",
-			precision: parametro_g_porcentaje,
+			precision: ptro_gen_porcentaje_decimales,
 		},
 		onValueChanged: function (data) {
 			Datos_IntPorcentajeIca = data.value;

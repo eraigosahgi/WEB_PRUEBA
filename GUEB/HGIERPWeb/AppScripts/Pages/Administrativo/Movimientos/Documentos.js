@@ -288,13 +288,12 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						fieldHtml = "";
 					try {
 
-
-						//if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValor" || options.column.dataField == "IntSubtotal" || options.column.dataField == "IntDDescuento" || options.column.dataField == "IntVrImpuesto1" || options.column.dataField == "IntIva" || options.column.dataField == "IntNeto" || options.column.dataField == "IntRetFte") {							
-						//	if (fieldData != undefined) {
-						//		var resultado = FormatoHgi.monto(fieldData, parametro_g_valor);
-						//		options.cellElement.html(resultado);
-						//	}
-						//}
+						if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValor" || options.column.dataField == "IntSubtotal" || options.column.dataField == "IntDDescuento" || options.column.dataField == "IntVrImpuesto1" || options.column.dataField == "IntIva" || options.column.dataField == "IntNeto" || options.column.dataField == "IntRetFte") {							
+							if (fieldData != undefined) {
+								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+								options.cellElement.html(resultado);
+							}
+						}
 					} catch (err) {
 					}
 
@@ -392,71 +391,47 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				{
 					caption: "Total",
 					dataField: "IntTotal",					
-					format: {
-						type: "fixedPoint",
-						precision: parametro_g_valor
-					},
+					
 				}, {
 					caption: "Valor",
 					dataField: "IntValor",
-					format: {
-						type: "fixedPoint",
-						precision: parametro_g_valor
-					},
+					
 					visible: false
 				},
 				{
 					caption: "Sub total",
 					dataField: "IntSubtotal",
-					format: {
-						type: "fixedPoint",
-						precision: parametro_g_valor
-					},
+					
 					visible: false
 				},
 				{
 					caption: "Descuento",
 					dataField: "IntDDescuento",
-					format: {
-						type: "fixedPoint",
-						precision: parametro_g_valor
-					},
+					
 					visible: false
 				},
 				{
 					caption: "Imp. Consumo",
 					dataField: "IntVrImpuesto1",
-					format: {
-						type: "fixedPoint",
-						precision: parametro_g_valor
-					},
+					
 					visible: false
 				},
 				{
 					caption: "Iva",
 					dataField: "IntIva",
-					format: {
-						type: "fixedPoint",
-						precision: parametro_g_valor
-					},
+					
 					visible: false
 				},
 				{
 					caption: "Neto",
 					dataField: "IntNeto",
-					format: {
-						type: "fixedPoint",
-						precision: parametro_g_valor
-					},
+					
 					visible: false
 				},
 				{
 					caption: "RetFte",
 					dataField: "IntRetFte",
-					format: {
-						type: "fixedPoint",
-						precision: parametro_g_valor
-					},
+					
 					visible: false
 				}
 
@@ -471,7 +446,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						summaryType: "sum",
 						displayFormat: "{0}",
 						customizeText: function (data) {
-							return FormatoHgi.monto(data.value, parametro_g_valor);
+							return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
 						}
 					},
 					{
@@ -479,7 +454,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						summaryType: "sum",
 						displayFormat: "{0}",
 						customizeText: function (data) {
-							return FormatoHgi.monto(data.value, parametro_g_valor);
+							return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
 						}
 					},
 					{
@@ -487,14 +462,14 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						summaryType: "sum",
 						displayFormat: "{0}",
 						customizeText: function (data) {
-							return FormatoHgi.monto(data.value, parametro_g_valor);
+							return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
 						}
 					}, {
 						column: "IntDDescuento",
 						summaryType: "sum",
 						displayFormat: "{0}",
 						customizeText: function (data) {
-							return FormatoHgi.monto(data.value, parametro_g_valor);
+							return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
 						}
 					},
 					{
@@ -502,7 +477,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						summaryType: "sum",
 						displayFormat: "{0}",
 						customizeText: function (data) {
-							return FormatoHgi.monto(data.value, parametro_g_valor);
+							return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
 						}
 					},
 					{
@@ -510,7 +485,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						summaryType: "sum",
 						displayFormat: "{0}",
 						customizeText: function (data) {
-							return FormatoHgi.monto(data.value, parametro_g_valor);
+							return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
 						}
 					},
 					{
@@ -518,7 +493,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						summaryType: "sum",
 						displayFormat: "{0}",
 						customizeText: function (data) {
-							return FormatoHgi.monto(data.value, parametro_g_valor);
+							return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
 						}
 					},
 					{
@@ -526,7 +501,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						summaryType: "sum",
 						displayFormat: "{0}",
 						customizeText: function (data) {
-							return FormatoHgi.monto(data.value, parametro_g_valor);
+							return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
 						}
 					}
 					]
@@ -752,7 +727,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		tabIndex: 7,
 		format: {
 			type: "percent",
-			precision: parametro_g_porcentaje,
+			precision: ptro_gen_porcentaje_decimales,
 		},
 		accessKey: "txtDocumento_Descuento",
 		onValueChanged: function (data) {
@@ -1048,7 +1023,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						accessKey: "codigo_producto",
 						format: {
 							type: "fixedPoint",
-							precision: parametro_g_cantidad
+							precision: ptro_gen_cantidad_decimales
 						},
 						onValueChanged: function (data) {
 							indice = options.row.rowIndex + 1;
@@ -1164,7 +1139,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						tabIndex: Documento_Indice,
 						format: {
 							type: "fixedPoint",
-							precision: parametro_g_cantidad
+							precision: ptro_gen_cantidad_decimales
 						},
 						onFocusOut: function (data) {
 							if (options.value != data.component._parsedValue) {
@@ -1219,7 +1194,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						tabIndex: Documento_Indice,
 						format: {
 							type: "fixedPoint",
-							precision: parametro_g_valor_d
+							precision: ptro_gen_valor_decimales_d
 						},
 						onFocusOut: function (data) {
 							if (options.value != data.component._parsedValue) {
@@ -1274,9 +1249,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				allowSorting: false,
 				disabled: !data.habilitar_documento,
 				cellTemplate: function (container, options) {
-					var titulo = "title = '" + FormatoHgi.monto(options.data.IntValorTotal, parametro_g_valor) + "'";
+					var titulo = "title = '" + FormatoHgi.monto(options.data.IntValorTotal, ptro_gen_valor_decimales) + "'";
 					$('<div style=\"width: "100%"\">')
-						.append($('<label type="text"  ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtDocumento_Detalle_total_' + consecutivoProducto + '"  style=\"width: 100%; margin-top:10px;  text-align:right;" >' + FormatoHgi.monto(options.data.IntValorTotal, parametro_g_valor) + '</label>'))
+						.append($('<label type="text"  ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtDocumento_Detalle_total_' + consecutivoProducto + '"  style=\"width: 100%; margin-top:10px;  text-align:right;" >' + FormatoHgi.monto(options.data.IntValorTotal, ptro_gen_valor_decimales) + '</label>'))
 						.appendTo(container);
 				},
 
@@ -1293,7 +1268,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				cellTemplate: function (container, options) {
 					var titulo = "";
 					try {
-						titulo = "title = '" + FormatoHgi.monto(options.data.IntPorDescuento, parametro_g_porcentaje) + "'";
+						titulo = "title = '" + FormatoHgi.monto(options.data.IntPorDescuento, ptro_gen_porcentaje_decimales) + "'";
 					} catch (e) { }
 
 					if (configuracion_transaccion_documento.det_mostrar_pordesc && configuracion_transaccion_documento.det_capturar_pordesc) {
@@ -1311,7 +1286,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						tabIndex: Documento_Indice,
 						format: {
 							type: "percent",
-							precision: parametro_g_porcentaje
+							precision: ptro_gen_porcentaje_decimales
 						},
 						onFocusOut: function (data) {
 							if (options.value != data.component._parsedValue) {
@@ -1380,7 +1355,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						tabIndex: Documento_Indice,
 						format: {
 							type: "fixedPoint",
-							precision: parametro_g_valor_d
+							precision: ptro_gen_valor_decimales_d
 						},
 						onFocusOut: function (data) {
 							if (options.value != data.component._parsedValue) {
@@ -1432,7 +1407,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				cellTemplate: function (container, options) {
 					var titulo = "title = '" + FormatoHgi.monto(options.data.IntValorIva) + "'";
 					$('<div style=\"width: "100%"\">')
-						.append($('<label type="number" ' + titulo + ' class="ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_VrIva_' + consecutivoProducto + '"  style=\"width: 100%; margin-top:10px;  text-align:right;" >' + FormatoHgi.monto(options.data.IntValorIva, parametro_g_valor_d) + '</label>'))
+						.append($('<label type="number" ' + titulo + ' class="ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_VrIva_' + consecutivoProducto + '"  style=\"width: 100%; margin-top:10px;  text-align:right;" >' + FormatoHgi.monto(options.data.IntValorIva, ptro_gen_valor_decimales_d) + '</label>'))
 						.appendTo(container);
 				},
 
@@ -1449,7 +1424,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				cellTemplate: function (container, options) {
 					var titulo = "title = '" + FormatoHgi.monto(options.data.IntVrImpuesto1) + "'";
 					$('<div style=\"width: "100%"\">')
-						.append($('<label type="number"  ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_VrImpuesto_' + consecutivoProducto + '" style=\"width: 100%; margin-top:10px;  text-align:right;" >' + FormatoHgi.monto(options.data.IntVrImpuesto1, parametro_g_valor_d) + '</label>'))
+						.append($('<label type="number"  ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_VrImpuesto_' + consecutivoProducto + '" style=\"width: 100%; margin-top:10px;  text-align:right;" >' + FormatoHgi.monto(options.data.IntVrImpuesto1, ptro_gen_valor_decimales_d) + '</label>'))
 						.appendTo(container);
 				},
 
@@ -1536,7 +1511,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: 0,
 		format: {
 			type: "fixedPoint",
-			precision: parametro_g_valor
+			precision: ptro_gen_valor_decimales
 		},
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -1548,7 +1523,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: 0,
 		format: {
 			type: "fixedPoint",
-			precision: parametro_g_valor
+			precision: ptro_gen_valor_decimales
 		},
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -1560,7 +1535,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: 0,
 		format: {
 			type: "fixedPoint",
-			precision: parametro_g_valor
+			precision: ptro_gen_valor_decimales
 		},
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -1572,7 +1547,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: 0,
 		format: {
 			type: "fixedPoint",
-			precision: parametro_g_valor
+			precision: ptro_gen_valor_decimales
 		},
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -1584,7 +1559,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: 0,
 		format: {
 			type: "fixedPoint",
-			precision: parametro_g_valor
+			precision: ptro_gen_valor_decimales
 		},
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -1596,7 +1571,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: 0,
 		format: {
 			type: "fixedPoint",
-			precision: parametro_g_valor
+			precision: ptro_gen_valor_decimales
 		},
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -1608,7 +1583,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: 0,
 		format: {
 			type: "fixedPoint",
-			precision: parametro_g_valor
+			precision: ptro_gen_valor_decimales
 		},
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -1620,7 +1595,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: 0,
 		format: {
 			type: "fixedPoint",
-			precision: parametro_g_valor
+			precision: ptro_gen_valor_decimales
 		},
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -1632,7 +1607,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: 0,
 		format: {
 			type: "fixedPoint",
-			precision: parametro_g_valor
+			precision: ptro_gen_valor_decimales
 		},
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -1644,7 +1619,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: 0,
 		format: {
 			type: "fixedPoint",
-			precision: parametro_g_valor
+			precision: ptro_gen_valor_decimales
 		},
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -1656,7 +1631,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: 0,
 		format: {
 			type: "fixedPoint",
-			precision: parametro_g_valor
+			precision: ptro_gen_valor_decimales
 		},
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -1922,7 +1897,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: data.IntRetFte,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -1935,7 +1910,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: data.IntRetIva,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -1948,7 +1923,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: data.IntRetCree,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -1961,7 +1936,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: data.IntRetIca,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -1974,7 +1949,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: data.IntNeto,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -1987,7 +1962,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: data.IntValor,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2000,7 +1975,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: data.IntDDescuento,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2013,7 +1988,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: data.IntSubtotal,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2026,7 +2001,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: data.IntIva,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2039,7 +2014,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: data.IntVrImpuesto1,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2052,7 +2027,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: data.IntTotal,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2134,7 +2109,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: 0,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2147,7 +2122,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: 0,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2160,7 +2135,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: 0,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2173,7 +2148,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: 0,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2186,7 +2161,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: 0,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2199,7 +2174,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: 0,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2212,7 +2187,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: 0,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2225,7 +2200,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: 0,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2238,7 +2213,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: 0,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2251,7 +2226,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: 0,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2264,7 +2239,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: 0,
 			format: {
 				type: "fixedPoint",
-				precision: parametro_g_valor
+				precision: ptro_gen_valor_decimales
 			},
 			inputAttr: {
 				style: "width: 100%; text-align:right;",
@@ -2417,11 +2392,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				$("#txtDocumento_Detalle_Producto_Gratis_" + index).dxCheckBox({ value: documento_detalle_pendiente[i].IntGratis });
 				$("#txtDocumento_Detalle_Cantidad_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntCantidad });
 				$("#txtDocumento_Detalle_ValorUnitario_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntValorUnitario });
-				$("#txtDocumento_Detalle_total_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntValorTotal, parametro_g_valor));
+				$("#txtDocumento_Detalle_total_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntValorTotal, ptro_gen_valor_decimales));
 				$("#txtDocumento_Detalle_Porcentaje_Des_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntPorDescuento });
 				$("#txtDocumento_Detalle_VrDes_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntValorDescuento });
-				$("#txtDocumento_Detalle_VrIva_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntValorIva, parametro_g_valor));
-				$("#txtDocumento_Detalle_VrImpuesto_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntVrImpuesto1, parametro_g_valor));
+				$("#txtDocumento_Detalle_VrIva_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntValorIva, ptro_gen_valor_decimales));
+				$("#txtDocumento_Detalle_VrImpuesto_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntVrImpuesto1, ptro_gen_valor_decimales));
 
 				Detalle_actualizado(index);
 				break;

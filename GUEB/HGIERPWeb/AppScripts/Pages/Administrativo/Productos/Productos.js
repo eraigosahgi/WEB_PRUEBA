@@ -98,6 +98,20 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			enabled: true,
 			mode: "select",
 			title: "Selector de Columnas"
+		}, onCellPrepared: function (options) {
+			var fieldData = options.value,
+				fieldHtml = "";
+			try {
+
+				if (options.column.dataField == "IntPrecio1") {
+					if (fieldData != undefined) {
+						var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+						options.cellElement.html(resultado);
+					}
+				}
+			} catch (err) {
+			}
+
 		},
 		onContentReady: function (e) {
 			$("#gridProductos").dxDataGrid({
@@ -235,9 +249,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			dataType: "string"
 		}, {
 			caption: "Precio 1",
-			dataField: "IntPrecio1",
-			datatype: "number",
-			format: { 0: d4 }
+			dataField: "IntPrecio1",			
 		}]
 
 	});
@@ -419,7 +431,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		tabIndex: 7,
 		format: {
 			type: "fixedPoint",
-			precision: parametro_g_valor
+			precision: ptro_gen_valor_decimales
 		},
 		onValueChanged: function (data) {
 			Datos_IntPrecioVenta = data.value;
@@ -437,7 +449,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		tabIndex: 8,
 		format: {
 			type: "fixedPoint",
-			precision: parametro_g_valor
+			precision: ptro_gen_valor_decimales
 		},
 		onValueChanged: function (data) {
 			Datos_IntImpConsumo = data.value;

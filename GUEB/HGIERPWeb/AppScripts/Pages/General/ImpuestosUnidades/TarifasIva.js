@@ -160,14 +160,14 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 				dataField: "intValor",
 				format: {
 					type: "percent",
-					precision: parametro_g_porcentaje,
+					precision: ptro_gen_porcentaje_decimales,
 				},
 			}, {
 				caption: "Porcentaje 2",
 				dataField: "intValor2",
 				format: {
 					type: "percent",
-					precision: parametro_g_porcentaje,
+					precision: ptro_gen_porcentaje_decimales,
 				},
 			}]
 		});
@@ -260,7 +260,7 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		min: 0,
 		format: {
 			type: "percent",
-			precision: parametro_g_porcentaje,
+			precision: ptro_gen_porcentaje_decimales,
 		},
 		onValueChanged: function (data) {
 			Datos_intValor = data.value;
@@ -274,7 +274,7 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		min: 0,
 		format: {
 			type: "percent",
-			precision: parametro_g_porcentaje,
+			precision: ptro_gen_porcentaje_decimales,
 		},
 		onValueChanged: function (data) {
 			Datos_intValor2 = data.value;

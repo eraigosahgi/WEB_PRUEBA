@@ -130,7 +130,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
 						if (options.column.dataField == "IntNeto") {
 							if (fieldData) {
-								var resultado = FormatoHgi.monto(fieldData, parametro_g_valor);
+								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 								options.cellElement.html(resultado);
 							}
 						}
@@ -261,7 +261,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
 							if (options.column.dataField == "IntNeto") {
 								if (fieldData) {
-									var resultado = FormatoHgi.monto(fieldData, parametro_g_valor);
+									var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 									options.cellElement.html(resultado);
 								}
 							}

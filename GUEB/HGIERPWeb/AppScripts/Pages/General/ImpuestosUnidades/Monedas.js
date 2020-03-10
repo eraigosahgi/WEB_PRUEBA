@@ -619,7 +619,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 						tabIndex: CambioMoneda_Indice,
 						format: {
 							type: "fixedPoint",
-							precision: parametro_g_valor_d
+							precision: ptro_gen_valor_decimales_d
 						},
 						onFocusOut: function (data) {
 							if (options.value != data.component._parsedValue) {

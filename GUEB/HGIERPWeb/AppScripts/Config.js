@@ -1,10 +1,10 @@
 ﻿//Parametros Generales
 //Formatos
-var parametro_g_valor = 3;
-var parametro_g_valor_d = 3;
-var parametro_g_precio = 3;
-var parametro_g_cantidad = 3;
-var parametro_g_porcentaje = 3;
+var ptro_gen_valor_decimales = 3;
+var ptro_gen_valor_decimales_d = 3;
+var ptro_gen_precio_decimales = 3;
+var ptro_gen_cantidad_decimales = 3;
+var ptro_gen_porcentaje_decimales = 3;
 
 
 //Elimina la información contenida en la sessión stogare
