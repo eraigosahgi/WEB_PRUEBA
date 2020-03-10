@@ -35,7 +35,7 @@ namespace HGICtrlGeneral.ApiFE
 					throw new ApplicationException("No se encontraron los datos de la empresa.");
 
 				if (string.IsNullOrWhiteSpace(empresa.StrSerialFacturaE))
-					throw new ApplicationException("La empresa no tiene configurada facturación electrónica.");
+					throw new ApplicationException("No se encontró el serial de facturación electrónica en la empresa.");
 
 				datos_respuesta = HGInetFeAPI.Ctl_ListaFe.Obtener(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, codigo_lista);
 			}
