@@ -1,5 +1,5 @@
 ﻿
-DevExpress.localization.locale(navigator.language);
+//DevExpress.localization.locale(navigator.language);
 
 var Empresas = [];
 var Agregar = false;

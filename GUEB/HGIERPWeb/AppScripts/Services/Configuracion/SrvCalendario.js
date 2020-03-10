@@ -8,7 +8,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CalendarioAdmin/Consultar?anyo=' + anyo).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -18,7 +18,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CalendarioAdmin/Consultar?anyo=' + anyo + '&valida_permiso=false').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -27,7 +27,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ConsultarPorCodigos/Consultar?anyo=' + anyo + '&periodo=' + periodo).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -37,7 +37,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CalendarioAdmin/Insertar/', data: datos, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -47,7 +47,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CalendarioAdmin/Actualizar?anyo=' + anyo + '&periodo=' + periodo, data: datos, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -57,7 +57,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CalendarioAdmin/Eliminar?IntAno=' + IntAno + '&IntPeriodo=' + IntPeriodo, method: 'DELETE' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -69,7 +69,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CalendarioEstado/Consultar?anyo=' + anyo + '&periodo=' + periodo + '&empresa=' + empresa).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -79,7 +79,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CalendarioEstado/CerrarCalendario', data: datos, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}

@@ -1,4 +1,4 @@
-﻿DevExpress.localization.locale(navigator.language);
+﻿//DevExpress.localization.locale(navigator.language);
 
 var Calendario = [];
 var Agregar = false;

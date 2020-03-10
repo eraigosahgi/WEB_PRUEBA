@@ -284,19 +284,19 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						$("#ListagridDocumentos").dxDataGrid("instance").refresh();
 					}
 				}, onCellPrepared: function (options) {
-					//var fieldData = options.value,
-					//	fieldHtml = "";
-					//try {
+					var fieldData = options.value,
+						fieldHtml = "";
+					try {
 
 
-					//	if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValor" || options.column.dataField == "IntSubtotal" || options.column.dataField == "IntDDescuento" || options.column.dataField == "IntVrImpuesto1" || options.column.dataField == "IntIva" || options.column.dataField == "IntNeto" || options.column.dataField == "IntRetFte") {
-					//		if (fieldData) {
-					//			var resultado = FormatoHgi.monto(fieldData, parametro_g_valor);
-					//			options.cellElement.html(resultado);
-					//		}
-					//	}
-					//} catch (err) {
-					//}
+						//if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValor" || options.column.dataField == "IntSubtotal" || options.column.dataField == "IntDDescuento" || options.column.dataField == "IntVrImpuesto1" || options.column.dataField == "IntIva" || options.column.dataField == "IntNeto" || options.column.dataField == "IntRetFte") {							
+						//	if (fieldData != undefined) {
+						//		var resultado = FormatoHgi.monto(fieldData, parametro_g_valor);
+						//		options.cellElement.html(resultado);
+						//	}
+						//}
+					} catch (err) {
+					}
 
 				},
 				columns: [
@@ -391,64 +391,72 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				},
 				{
 					caption: "Total",
-					dataField: "IntTotal",
-					//format: "currency",
-					alignment: "right",
-
+					dataField: "IntTotal",					
+					format: {
+						type: "fixedPoint",
+						precision: parametro_g_valor
+					},
 				}, {
 					caption: "Valor",
 					dataField: "IntValor",
-					dataType: "number",
-					//format: "currency",
-					alignment: "right",
+					format: {
+						type: "fixedPoint",
+						precision: parametro_g_valor
+					},
 					visible: false
 				},
 				{
 					caption: "Sub total",
 					dataField: "IntSubtotal",
-					dataType: "number",
-					//format: "currency",
-					alignment: "right",
+					format: {
+						type: "fixedPoint",
+						precision: parametro_g_valor
+					},
 					visible: false
 				},
 				{
 					caption: "Descuento",
 					dataField: "IntDDescuento",
-					dataType: "number",
-					//format: "currency",
-					alignment: "right",
+					format: {
+						type: "fixedPoint",
+						precision: parametro_g_valor
+					},
 					visible: false
 				},
 				{
 					caption: "Imp. Consumo",
 					dataField: "IntVrImpuesto1",
-					dataType: "number",
-					//format: "currency",
-					alignment: "right",
+					format: {
+						type: "fixedPoint",
+						precision: parametro_g_valor
+					},
 					visible: false
 				},
 				{
 					caption: "Iva",
 					dataField: "IntIva",
-					dataType: "number",
-					//format: "currency",
-					alignment: "right",
+					format: {
+						type: "fixedPoint",
+						precision: parametro_g_valor
+					},
 					visible: false
 				},
 				{
 					caption: "Neto",
 					dataField: "IntNeto",
-					dataType: "number",
-					//format: "currency",
-					alignment: "right",
+					format: {
+						type: "fixedPoint",
+						precision: parametro_g_valor
+					},
 					visible: false
 				},
 				{
 					caption: "RetFte",
 					dataField: "IntRetFte",
-					dataType: "number",
-					//format: "currency",
-					alignment: "right",
+					format: {
+						type: "fixedPoint",
+						precision: parametro_g_valor
+					},
 					visible: false
 				}
 
@@ -462,40 +470,64 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						column: "IntTotal",
 						summaryType: "sum",
 						displayFormat: "{0}",
+						customizeText: function (data) {
+							return FormatoHgi.monto(data.value, parametro_g_valor);
+						}
 					},
 					{
 						column: "IntValor",
 						summaryType: "sum",
 						displayFormat: "{0}",
+						customizeText: function (data) {
+							return FormatoHgi.monto(data.value, parametro_g_valor);
+						}
 					},
 					{
 						column: "IntSubtotal",
 						summaryType: "sum",
 						displayFormat: "{0}",
+						customizeText: function (data) {
+							return FormatoHgi.monto(data.value, parametro_g_valor);
+						}
 					}, {
 						column: "IntDDescuento",
 						summaryType: "sum",
 						displayFormat: "{0}",
+						customizeText: function (data) {
+							return FormatoHgi.monto(data.value, parametro_g_valor);
+						}
 					},
 					{
 						column: "IntVrImpuesto1",
 						summaryType: "sum",
 						displayFormat: "{0}",
+						customizeText: function (data) {
+							return FormatoHgi.monto(data.value, parametro_g_valor);
+						}
 					},
 					{
 						column: "IntIva",
 						summaryType: "sum",
 						displayFormat: "{0}",
+						customizeText: function (data) {
+							return FormatoHgi.monto(data.value, parametro_g_valor);
+						}
 					},
 					{
 						column: "IntNeto",
 						summaryType: "sum",
 						displayFormat: "{0}",
+						customizeText: function (data) {
+							return FormatoHgi.monto(data.value, parametro_g_valor);
+						}
 					},
 					{
 						column: "IntRetFte",
 						summaryType: "sum",
 						displayFormat: "{0}",
+						customizeText: function (data) {
+							return FormatoHgi.monto(data.value, parametro_g_valor);
+						}
 					}
 					]
 				}
@@ -510,7 +542,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 
 
-	
+
 	//Eliminar Documento
 	function EliminarDocumento(IdSeguridad) {
 		SrvDocumentos.Eliminar(IdSeguridad).then(function (data) {
@@ -1014,7 +1046,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						},
 						tabIndex: Documento_Indice,
 						accessKey: "codigo_producto",
-						format: "",
+						format: {
+							type: "fixedPoint",
+							precision: parametro_g_cantidad
+						},
 						onValueChanged: function (data) {
 							indice = options.row.rowIndex + 1;
 							detalle = options.data;

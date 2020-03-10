@@ -1,10 +1,10 @@
 ﻿//Parametros Generales
 //Formatos
-var parametro_g_valor = 2;
-var parametro_g_valor_d = 2;
-var parametro_g_precio = 2;
-var parametro_g_cantidad = 2;
-var parametro_g_porcentaje = 2;
+var parametro_g_valor = 3;
+var parametro_g_valor_d = 3;
+var parametro_g_precio = 3;
+var parametro_g_cantidad = 3;
+var parametro_g_porcentaje = 3;
 
 
 //Elimina la información contenida en la sessión stogare
@@ -130,8 +130,8 @@ document.addEventListener('keypress', function (evt) {
 
 
 var FormatoHgi = {
-	sepMil: ",", // separador para los miles
-	sepDec: '.', // separador para los decimales
+	sepMil: ".", // separador para los miles
+	sepDec: ',', // separador para los decimales
 	//simbol: "$" || '', //Simbolo de modena
 	simbol: "",
 	formatear: function (num) {
@@ -276,4 +276,9 @@ function ColocarEstadoAcuse(Estado, Descripcion) {
 
 function ColocarEstadoEmail(Estado, Descripcion, DescEstado, IdSeguridad) {
 	return "<span " + ((Estado == '0') ? " class='badge badge-Entregado'  title='" + Descripcion + "'" : (Estado == '1') ? " class='badge badge-Entregado'  title='" + Descripcion + "'" : (Estado == '2') ? " class='badge badge-Aprobado'  title='" + Descripcion + "'" : (Estado == '3') ? " class='badge badge-Rechazado'  title='" + Descripcion + "'" : (Estado == '4') ? " class='badge badge-Leído'   title='" + Descripcion + "'" : (Estado == '5') ? " class='badge badge-Bloqueado'  title='" + Descripcion + "'" : " class='badge badge-Entregado'  title='" + Descripcion + "'") + " style='border-radius: 0px !important;' target='_blank' data-toggle='modal' data-target='#modal_audit_documento' onClick=AuditoriaMail('" + IdSeguridad + "')>" + DescEstado + "</span>"
+}
+
+
+function ErrorGeneral(response) {
+	LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
 }

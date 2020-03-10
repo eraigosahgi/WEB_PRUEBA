@@ -8,7 +8,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/CambioEmpresa?anyo=' + anyo + '&periodo=' + periodo + '&empresa_codigo=' + empresa_codigo + '&modo=' + modo + '&valor_letras=' + valor_letras, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			console.log(response);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	};
@@ -17,34 +17,34 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Consultar').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
-	
+
 	this.Guardar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Insertar/', data: datos, method: 'Post' }).then(function (response) {			
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Insertar/', data: datos, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
 
 	this.Editar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + "/api/Usuarios/ActualizarGeneral", data: datos, method: 'Put' }).then(function (response) {			
+		return $http({ url: sessionStorage.getItem("RutaServicios") + "/api/Usuarios/ActualizarGeneral", data: datos, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
 
 	this.Eliminar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Eliminar?IdSeguridad=' + datos, method: 'DELETE' }).then(function (response) {			
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Eliminar?IdSeguridad=' + datos, method: 'DELETE' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}

@@ -9,7 +9,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ActividadesEconomicas/Consultar').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -19,7 +19,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ActividadesEconomicas/Consultar?valida_permiso=false').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -29,7 +29,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ActividadesEconomicas/Insertar/', data: datos, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -38,7 +38,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ActividadesEconomicas/Actualizar', data: datos, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -48,7 +48,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ActividadesEconomicas/Eliminar?StrIdActividadEco=' + datos, method: 'DELETE' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}

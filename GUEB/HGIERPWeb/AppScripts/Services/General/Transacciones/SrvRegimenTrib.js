@@ -9,7 +9,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/RegimenTribApi/Consultar').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}

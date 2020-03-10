@@ -8,7 +8,7 @@
 		return $http.get('/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + identificacion_empresa).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			 ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	};

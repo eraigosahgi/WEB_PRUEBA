@@ -69,6 +69,8 @@ namespace HGIWebApi.ApiControllers
 							//DOCUMENTOS
 							transaccion.IntDctoRef,
 							transaccion.IntManMoneda,
+							transaccion.IntIvaIncluido,
+							transaccion.IntManImpuesto1,
 							transaccion.IntIva,
 							transaccion.IntFactura,
 							transaccion.IntDecimalesDet,
@@ -265,6 +267,8 @@ namespace HGIWebApi.ApiControllers
 							//DOCUMENTOS
 							transaccion.IntDctoRef,
 							transaccion.IntManMoneda,
+							transaccion.IntIvaIncluido,
+							transaccion.IntManImpuesto1,
 							transaccion.IntIva,
 							transaccion.IntFactura,
 							transaccion.IntDecimalesDet,
@@ -304,7 +308,7 @@ namespace HGIWebApi.ApiControllers
 							//CARTERA
 							transaccion.IntDefaultCartera,
 							transaccion.IntDescuentoFinProd,
-							transaccion.IntTipoReciboPago,														
+							transaccion.IntTipoReciboPago,
 
 							//INVENTARIOS
 							transaccion.StrFactorTexto,
@@ -459,6 +463,8 @@ namespace HGIWebApi.ApiControllers
 							//DOCUMENTOS
 							transaccion.IntDctoRef,
 							transaccion.IntManMoneda,
+							transaccion.IntIvaIncluido,
+							transaccion.IntManImpuesto1,
 							transaccion.IntIva,
 							transaccion.IntFactura,
 							transaccion.IntDecimalesDet,
@@ -657,6 +663,8 @@ namespace HGIWebApi.ApiControllers
 							//DOCUMENTOS
 							transaccion.IntDctoRef,
 							transaccion.IntManMoneda,
+							transaccion.IntIvaIncluido,
+							transaccion.IntManImpuesto1,
 							transaccion.IntIva,
 							transaccion.IntFactura,
 							transaccion.IntDecimalesDet,
@@ -852,6 +860,8 @@ namespace HGIWebApi.ApiControllers
 						//DOCUMENTOS
 						transaccion.IntDctoRef,
 						transaccion.IntManMoneda,
+						transaccion.IntIvaIncluido,
+						transaccion.IntManImpuesto1,
 						transaccion.IntIva,
 						transaccion.IntFactura,
 						transaccion.IntDecimalesDet,

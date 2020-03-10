@@ -9,7 +9,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Monedas/Consultar').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -19,7 +19,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Monedas/Consultar?valida_permiso=false').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -29,7 +29,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Monedas/ConsultarISO').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -39,7 +39,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Monedas/Insertar/', data: datos, method: 'Post' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -49,7 +49,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Monedas/Actualizar?codigo=' + codigo, data: datos, method: 'Put' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -59,7 +59,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Monedas/Eliminar?codigo=' + datos, method: 'DELETE' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -69,7 +69,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CambioMonedas/Actualizar?fecha_cambio=' + fecha_cambio, data: datos, method: 'Put' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -79,7 +79,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CambioMonedas/Insertar/', data: datos, method: 'Post' }).then(function (response) {			
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -89,7 +89,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CambioMonedas/Eliminar?fecha_cambio=' + fecha_cambio + '&moneda=' + moneda, method: 'DELETE' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}

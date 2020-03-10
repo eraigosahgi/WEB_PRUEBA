@@ -1,6 +1,8 @@
-﻿/// <reference path="E:\Desarrollo\jzea\Proyectos\HGIERPWeb\Codigo\HGIERPWeb\Views/Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html" />
-/// <reference path="E:\Desarrollo\jzea\Proyectos\HGIERPWeb\Codigo\HGIERPWeb\Views/Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html" />
+﻿
+DevExpress.config({ decimalSeparator: '.' });
+DevExpress.config({ thousandsSeparator: ',' });
 
+DevExpress.localization.locale('es');
 
 var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas"]);
 
@@ -116,8 +118,8 @@ app.config(function ($routeProvider) {
 
 //Controlador principal del route
 app.controller("indexController", function ($scope, $location, $route, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios) {
-	//Cargar Menu
-	//DevExpress.localization.locale('es');
+		
+		
 	$('#lblRutaPagina').text("Inicio");
 
 	$scope.VersionAplicativo = "2020.1";

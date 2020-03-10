@@ -1,5 +1,5 @@
 ﻿
-DevExpress.localization.locale(navigator.language);
+////DevExpress.localization.locale(navigator.language);
 
 var Productos = [];
 var Agregar = false;
@@ -176,7 +176,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 				$("<div>")
 					.append(
 						$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-							onClick: function () {								
+							onClick: function () {
 								ProductosIrAGestion();
 								var data =
 								{
@@ -197,7 +197,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 				)
 				.append(
 						$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							onClick: function () {								
+							onClick: function () {
 								LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdProducto + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarProducto, options.data.StrIdProducto);
 							}
 						}).removeClass("dx-button dx-button-normal dx-widget")
@@ -235,7 +235,9 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			dataType: "string"
 		}, {
 			caption: "Precio 1",
-			dataField: "IntPrecio1"
+			dataField: "IntPrecio1",
+			datatype: "number",
+			format: { 0: d4 }
 		}]
 
 	});
@@ -415,7 +417,10 @@ app.controller('GestionProductosController', function GestionProductosController
 	$("#txtPrecioVenta").dxNumberBox({
 		value: 0,
 		tabIndex: 7,
-		format: "##,###,##0.00",
+		format: {
+			type: "fixedPoint",
+			precision: parametro_g_valor
+		},
 		onValueChanged: function (data) {
 			Datos_IntPrecioVenta = data.value;
 		}
@@ -424,20 +429,16 @@ app.controller('GestionProductosController', function GestionProductosController
 		validationRules: [{
 			type: "required",
 			message: "Debe Indicar el precio o ingresar el valor cero(0)"
-		}, {
-			type: "numeric",
-			message: "El campo sólo debe contener números."
-		}, {
-			type: 'pattern',
-			pattern: '^[0-9]+$',
-			message: 'No debe Incluir puntos(.) ni caracteres especiales'
 		}]
 	});
 
 	$("#txtImpConsumo").dxNumberBox({
 		value: 0,
 		tabIndex: 8,
-		format: "##,###,##0.00",
+		format: {
+			type: "fixedPoint",
+			precision: parametro_g_valor
+		},
 		onValueChanged: function (data) {
 			Datos_IntImpConsumo = data.value;
 		}

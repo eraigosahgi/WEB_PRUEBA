@@ -9,7 +9,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/OpcionesPorUsuario/Consultar?usuario='+usuario).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -20,7 +20,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/OpcionesPorUsuario/GestionarOpciones?usuario=' + usuario, data: datos, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}

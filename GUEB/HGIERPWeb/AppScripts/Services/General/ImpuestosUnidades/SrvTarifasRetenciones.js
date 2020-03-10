@@ -10,7 +10,7 @@ var AppSrvTarifasRetencion = angular.module('AppSrvTarifasRetenciones', ['dx'])
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/TarifasRetencion/Consultar').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -20,7 +20,7 @@ var AppSrvTarifasRetencion = angular.module('AppSrvTarifasRetenciones', ['dx'])
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/TarifasRetencion/Consultar?valida_permiso=false').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -30,7 +30,7 @@ var AppSrvTarifasRetencion = angular.module('AppSrvTarifasRetenciones', ['dx'])
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/TarifasRetencion/ConsultarPorCodigo?codigo=' + codigo).then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -42,7 +42,7 @@ var AppSrvTarifasRetencion = angular.module('AppSrvTarifasRetenciones', ['dx'])
 			//DevExpress.ui.notify("Unidad Creada con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -52,7 +52,7 @@ var AppSrvTarifasRetencion = angular.module('AppSrvTarifasRetenciones', ['dx'])
 			//DevExpress.ui.notify("Unidad Actualizada con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -63,7 +63,7 @@ var AppSrvTarifasRetencion = angular.module('AppSrvTarifasRetenciones', ['dx'])
 			//DevExpress.ui.notify("Unidad Eliminada con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}

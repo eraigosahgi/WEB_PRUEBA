@@ -11,7 +11,7 @@
 						return response.data;
 					},
 					function(response) {
-						DevExpress.ui.notify(response.data, 'error', 3000);
+						ErrorGeneral(response.data);
 						return $q.reject(response.data);
 					});
 		}
@@ -23,7 +23,7 @@
 			//return $http.get(sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/Enviar_List_FE?list_doc_idSeguridad=' + list_doc_idSeguridad + '&id_transaccion=' + codigo_transaccion,data: datos, method: 'Put' ).then(function (response) {
 				return response.data;
 			}, function (response) {
-				DevExpress.ui.notify(response.data, 'error', 3000);
+				ErrorGeneral(response.data);
 				return $q.reject(response.data);
 			});
 		}
@@ -34,7 +34,7 @@
 			return $http.get(sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/ObtenerDocumento?id_documento=' + id_documento + '&id_transaccion=' + id_transaccion).then(function (response) {
 				return response.data;
 			}, function (response) {
-				DevExpress.ui.notify(response.data, 'error', 3000);
+				ErrorGeneral(response.data);
 				return $q.reject(response.data);
 			});
 		}
@@ -45,7 +45,7 @@
 						return response.data;
 					},
 					function (response) {
-						DevExpress.ui.notify(response.data, 'error', 3000);
+						ErrorGeneral(response.data);
 						return $q.reject(response.data);
 					});
 		}
