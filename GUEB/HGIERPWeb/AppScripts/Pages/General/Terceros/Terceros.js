@@ -1,4 +1,4 @@
-﻿DevExpress.localization.locale(navigator.language);
+﻿//DevExpress.localization.locale(navigator.language);
 
 var Terceros = [];
 var Agregar = false;
