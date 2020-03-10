@@ -46,7 +46,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 						{
 							d.IntIdCodigo,
 							d.StrDescripcion,
-							intValor = d.intValor * 100,
+							intValor = d.intValor ,
 						})
 					};
 				}
@@ -101,7 +101,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 					{
 						datos.IntIdCodigo,
 						datos.StrDescripcion,
-						intValor = datos.intValor * 100,
+						intValor = datos.intValor ,
 					}
 				};
 
@@ -148,7 +148,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 					{
 						datos.IntIdCodigo,
 						datos.StrDescripcion,
-						intValor = datos.intValor * 100,
+						intValor = datos.intValor ,
 					}
 				};
 
@@ -190,7 +190,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 					{
 						datos.IntIdCodigo,
 						datos.StrDescripcion,
-						intValor = datos.intValor * 100,
+						intValor = datos.intValor ,
 					}
 				};
 
@@ -234,7 +234,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 					{
 						datos.IntIdCodigo,
 						datos.StrDescripcion,
-						intValor = datos.intValor * 100,
+						intValor = datos.intValor ,
 					}
 				};
 

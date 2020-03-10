@@ -161,11 +161,17 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 			}, {
 				caption: "% Com.Banco",
 				dataField: "IntComision",
-				dataType: "string"
+				format: {
+					type: "percent",
+					precision: ptro_gen_porcentaje_decimales,
+				},
 			}, {
 				caption: "% Ret.Banco",
 				dataField: "IntRetencion",
-				dataType: "string"
+				format: {
+					type: "percent",
+					precision: ptro_gen_porcentaje_decimales,
+				},
 			}]
 		});
 		$("#gridFormasPago").dxDataGrid("instance").refresh();
@@ -286,6 +292,10 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 	$("#txtFormaPago_ComBanco").dxNumberBox({
 		//tabIndex: 101431004,
 		format: "#0,##%",
+		format: {
+			type: "percent",
+			precision: ptro_gen_porcentaje_decimales
+		},
 		onValueChanged: function (data) {
 			Datos_IntComision = data.value;
 		}
@@ -293,7 +303,10 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 
 	$("#txtFormaPago_RetBanco").dxNumberBox({
 		//tabIndex: 101431005,
-		format: "#0,##%",
+		format: {
+			type: "percent",
+			precision: ptro_gen_porcentaje_decimales
+		},
 		onValueChanged: function (data) {
 			Datos_IntRetencion = data.value;
 		}

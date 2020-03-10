@@ -1,10 +1,10 @@
 ﻿//Parametros Generales
 //Formatos
-var ptro_gen_valor_decimales = 3;
-var ptro_gen_valor_decimales_d = 3;
-var ptro_gen_precio_decimales = 3;
-var ptro_gen_cantidad_decimales = 3;
-var ptro_gen_porcentaje_decimales = 3;
+var ptro_gen_valor_decimales = 2;
+var ptro_gen_valor_decimales_d = 2;
+var ptro_gen_precio_decimales = 2;
+var ptro_gen_cantidad_decimales = 2;
+var ptro_gen_porcentaje_decimales = 2;
 
 
 //Elimina la información contenida en la sessión stogare

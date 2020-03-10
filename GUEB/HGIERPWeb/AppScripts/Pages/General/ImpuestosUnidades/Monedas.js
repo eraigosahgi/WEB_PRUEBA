@@ -132,6 +132,20 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 				} catch (e) {
 					$("#gridMonedas").dxDataGrid("instance").refresh();
 				}
+			}, onCellPrepared: function (options) {
+				var fieldData = options.value,
+					fieldHtml = "";
+				try {
+
+					if (options.column.dataField == "IntCambioMoneda") {
+						if (fieldData != undefined) {
+							var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+							options.cellElement.html(resultado);
+						}
+					}
+				} catch (err) {
+				}
+
 			},
 			columns: [
 			{
@@ -196,10 +210,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 			},
 			{
 				caption: "Valor",
-				dataField: "IntCambioMoneda",
-				dataType: "number",
-				format: "currency",
-				alignment: "right",
+				dataField: "IntCambioMoneda",				
 			}]
 		});
 		$("#gridMonedas").dxDataGrid("instance").refresh();

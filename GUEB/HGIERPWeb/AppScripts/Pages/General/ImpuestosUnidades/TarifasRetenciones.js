@@ -186,7 +186,10 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 			{
 				caption: "Base RteFuente",
 				dataField: "IntBase",
-				dataType: "number"
+				format: {
+					type: "fixedPoint",
+					precision: ptro_gen_valor_decimales
+				},
 			},
 			{
 				caption: "Porcentaje ND",
@@ -199,7 +202,10 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 			{
 				caption: "Base RteFuente",
 				dataField: "IntBaseIca",
-				dataType: "number"
+				format: {
+					type: "fixedPoint",
+					precision: ptro_gen_valor_decimales
+				},
 			}]
 		});
 		$("#gridTarifasRetenciones").dxDataGrid("instance").refresh();
@@ -284,6 +290,10 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 
 	$("#txtTarifasRetencion_BaseRteFte").dxNumberBox({
 		tabIndex: 101421002,
+		format: {
+			type: "fixedPoint",
+			precision: ptro_gen_valor_decimales
+		},
 		onValueChanged: function (data) {
 			Datos_IntBase = data.value;
 		}
@@ -321,6 +331,10 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 
 	$("#txtTarifasRetencion_BaseRteIca").dxNumberBox({
 		tabIndex: 101421005,
+		format: {
+			type: "fixedPoint",
+			precision: ptro_gen_valor_decimales
+		},
 		onValueChanged: function (data) {
 			Datos_IntBaseIca = data.value;
 		}
