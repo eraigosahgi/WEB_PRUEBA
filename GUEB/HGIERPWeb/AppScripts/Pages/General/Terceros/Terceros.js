@@ -554,12 +554,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
-	$("#txtTercero_CodigoPostal").dxTextBox({
-		tabIndex: 101211016,
-		name: "controltxtTercero_CodigoPostal",
-		onValueChanged: function (data) {
-			Datos_Tercero_CodigoPostal = data.value;
-		}
+	//Códigos Postales DIAN
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: 'Códigos Postales DIAN',
+		Nombre: 'PostalCodigoDIAN',
+		urlapi: '/api/FEListasApi/Consultar?codigo_lista=1',
+		ValidarVacio: true,
+		index: 101211016,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Grupo_Validacion: GrupoValidarTerceroGestion
+	}
+	).then(function (Datos) {
+		$scope.txtTercero_CodigoPostalDIAN = Datos;
 	});
 
 	$("#txtTercero_Email").dxTextBox({
@@ -722,7 +729,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				IntRegimen: txt_hgi_RegimenVentas,
 				StrMailFE: Datos_Tercero_EmailFE,
 				StrMail: Datos_Tercero_Email,
-				StrCodPostal: Datos_Tercero_CodigoPostal,
+				StrCodPostal: txt_hgi_PostalCodigoDIAN,
 				IntAutoRetenedor: (Datos_Tercero_Resp15 == true) ? 1 : 0,
 				IntGranContribuyente: (Datos_Tercero_Resp13 == true) ? 1 : 0,
 				IntResp05: (Datos_Tercero_Resp05 == true) ? 1 : 0,
@@ -808,7 +815,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				IntRegimen: txt_hgi_RegimenVentas,
 				StrMailFE: Datos_Tercero_EmailFE,
 				StrMail: Datos_Tercero_Email,
-				StrCodPostal: Datos_Tercero_CodigoPostal,
+				StrCodPostal: txt_hgi_PostalCodigoDIAN,
 				IntAutoRetenedor: (Datos_Tercero_Resp15 == true) ? 1 : 0,
 				IntGranContribuyente: (Datos_Tercero_Resp13 == true) ? 1 : 0,
 				IntResp05: (Datos_Tercero_Resp05 == true) ? 1 : 0,
@@ -908,7 +915,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#txtTercero_Email").dxTextBox({ value: data.StrMail });
 		$("#txtTercero_EmailFE").dxTextBox({ value: data.StrMailFE });
 		Set_ActividadEconomica(data.StrActividadEco);
-		$("#txtTercero_CodigoPostal").dxTextBox({ value: data.StrCodPostal });
+		Set_PostalCodigoDIAN(data.StrCodPostal);
 		Set_RegimenVentas(data.IntRegimen);
 		$("#txtTercero_Resp05").dxCheckBox({ value: data.IntResp05 });
 		$("#txtTercero_Resp07").dxCheckBox({ value: data.IntResp07 });
@@ -946,7 +953,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#txtTercero_Email").dxTextBox({ value: "" });
 		$("#txtTercero_EmailFE").dxTextBox({ value: "" });
 		Set_ActividadEconomica("");
-		$("#txtTercero_CodigoPostal").dxTextBox({ value: "" });
+		Set_PostalCodigoDIAN("");
 		Set_RegimenVentas("");
 		$("#txtTercero_Resp05").dxCheckBox({ value: "" });
 		$("#txtTercero_Resp07").dxCheckBox({ value: "" });
