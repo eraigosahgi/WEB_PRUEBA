@@ -25,7 +25,7 @@ namespace HGIERPWeb.Controllers.Registro
 				Peticion objeto_peticion = new Peticion();
 				objeto_peticion.CodigoAplicativo = cod_app;
 				objeto_peticion.IdentificacionEmpresa = identificacion_empresa;
-				objeto_peticion.EdicionAplicativo = 0;
+				objeto_peticion.EdicionAplicativo = 99;
 
 				ValidarLicencia datos_licencia = new ValidarLicencia();
 				datos_licencia.CodigoAplicativo = cod_app;

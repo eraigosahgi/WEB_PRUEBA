@@ -2,14 +2,8 @@
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Data.Entity.Core.Metadata.Edm;
-using System.Data.Entity.Infrastructure;
-using System.Data.SqlClient;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace HGICtrlGeneral.Usuarios
 {
@@ -19,37 +13,23 @@ namespace HGICtrlGeneral.Usuarios
 
 		/// <summary>
 		/// Obtiene la lista de permisos por usuario.(Menu)
+		/// CONSULTA PARA OBTENER LOS PERMISOS DEL USUARIO
 		/// </summary>
 		/// <param name="StrIdUsuario"></param>
 		/// <returns></returns>
 		public List<TblOpcXUsuario> ConsultarPorUsuario(string StrIdUsuario)
 		{
 			try
-			{
+			{	// obtiene aplicaciones relacionadas
+				List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
+
 				var lista_permisos = (from item in context.TblOpcXUsuario
-									  .Include("TblOpciones")
+									  join opciones in context.TblOpciones on item.Opcion equals opciones.IdOpcion
 									  where item.Usuario.Equals(StrIdUsuario)
 									  && item.Activado == true
 									  && item.TblOpciones.Menu.Equals("Ppal")
-									  && item.TblOpciones.Edicion <= -1 // this.autenticacion.App_Edicion_Codigo, se comenta el codigo hasta que se pueda crear la edición correcta.
-									  select item).ToList();
-
-				return lista_permisos;
-			}
-			catch (Exception exception)
-			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
-			}
-		}
-
-		public List<TblOpcXUsuario> ConsultarPermisosPorUsuario(string StrIdUsuario)
-		{
-			try
-			{
-				var lista_permisos = (from item in context.TblOpcXUsuario
-									  .Include("TblOpciones")
-									  where item.Usuario.Equals(StrIdUsuario)
-									  //&& item.TblOpciones.Edicion <= -1 // this.autenticacion.App_Edicion_Codigo, se comenta el codigo hasta que se pueda crear la edición correcta.
+									  && ids_apps.Contains(opciones.Aplicacion) // opción de aplicación relacionada
+									  && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 									  select item).ToList();
 
 				return lista_permisos;
@@ -69,13 +49,18 @@ namespace HGICtrlGeneral.Usuarios
 		public TblOpcXUsuario Consultar(string StrIdUsuario, string Opcion)
 		{
 			try
-			{
-				var lista_permisos = (from item in context.TblOpcXUsuario
-									  where item.Usuario.Equals(StrIdUsuario)
-									  && item.Opcion.Equals(Opcion)
-									  select item).FirstOrDefault();
+			{// obtiene aplicaciones relacionadas
+				List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
 
-				return lista_permisos;
+				var datos = (from opciones_por_usuario in context.TblOpcXUsuario
+							 join opciones in context.TblOpciones on opciones_por_usuario.Opcion equals opciones.IdOpcion
+							 where opciones_por_usuario.Usuario.Equals(StrIdUsuario)
+							 && opciones_por_usuario.Opcion.Equals(Opcion)
+							 && ids_apps.Contains(opciones.Aplicacion) // opción de aplicación relacionada
+							 && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
+							 select opciones_por_usuario).FirstOrDefault();
+							 
+				return datos;
 			}
 			catch (Exception exception)
 			{
@@ -87,6 +72,7 @@ namespace HGICtrlGeneral.Usuarios
 
 		/// <summary>
 		/// Retorna la lista de opciones y permisos de un usuario especifico para crear el Treeview
+		/// CONSULTA PARA ASIGNAR PERMISOS AL USUARIO
 		/// </summary>
 		/// <param name="usuario">usuario</param>
 		/// <returns></returns>
@@ -94,12 +80,14 @@ namespace HGICtrlGeneral.Usuarios
 		{
 			try
 			{
+				// obtiene aplicaciones relacionadas
+				List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
 
 				var datos = (from opciones_por_usuario in context.TblOpcXUsuario
-							 join opciones in context.TblOpciones on opciones_por_usuario.Opcion equals opciones.IdOpcion 							 
+							 join opciones in context.TblOpciones on opciones_por_usuario.Opcion equals opciones.IdOpcion
 							 where opciones_por_usuario.Usuario.Equals(usuario)
-							 && opciones.Aplicacion == 1 // autenticacion.App_Codigo 										
-							 //Edicion									  
+							 && ids_apps.Contains(opciones.Aplicacion) // opción de aplicación relacionada
+							 && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 							 select new
 							 {
 								 Codigo = opciones.IdOpcion,
@@ -133,23 +121,25 @@ namespace HGICtrlGeneral.Usuarios
 		{
 			try
 			{
+				// obtiene aplicaciones relacionadas
+				List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
 
-				var datos = (from opciones in context.TblOpciones							
-							 where opciones.Aplicacion == 1 // autenticacion.App_Codigo 
-							 //Validar Edición																			  
-							 select  new
+				var datos = (from opciones in context.TblOpciones
+							 where ids_apps.Contains(opciones.Aplicacion) // opción de aplicación relacionada
+							 && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
+							 select new
 							 {
 								 Codigo = opciones.IdOpcion,
 								 Dependencia = opciones.OpcionPadre,
-								 opciones.Descripcion,								 
-								 Activado =false,
-								 Editar=false,
-								 Ingresar=false,
-								 Anular=false,
-								 Imprimir=false,
-								 Gestion=false,
-								 Servicios=false,
-								 Eliminar=false,
+								 opciones.Descripcion,
+								 Activado = false,
+								 Editar = false,
+								 Ingresar = false,
+								 Anular = false,
+								 Imprimir = false,
+								 Gestion = false,
+								 Servicios = false,
+								 Eliminar = false,
 							 }).ToList();
 
 
@@ -176,6 +166,32 @@ namespace HGICtrlGeneral.Usuarios
 			{
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
+		}
+
+		/// <summary>
+		/// Obtiene las aplicaciones relacionadas para la consulta de permisos
+		/// </summary>
+		/// <param name="id_aplicacion">id de la aplicación de licencia</param>
+		/// <returns>ids de aplicaciones</returns>
+		private List<int> ObtenerAplicacionesRelacionadas(int id_aplicacion)
+		{
+			List<int> ids_apps = new List<int>();
+
+			switch (id_aplicacion)
+			{
+				case 23:
+					ids_apps.Add(1);
+					ids_apps.Add(2);
+					ids_apps.Add(3);
+					ids_apps.Add(23);
+					break;
+
+				default:
+					ids_apps.Add(id_aplicacion);
+					break;
+			}
+
+			return ids_apps;
 		}
 
 		/// <summary>
@@ -212,7 +228,7 @@ namespace HGICtrlGeneral.Usuarios
 		}
 
 
-	
+
 		/// <summary>
 		/// Agrega las opciones de permiso del usuario.
 		/// </summary>
