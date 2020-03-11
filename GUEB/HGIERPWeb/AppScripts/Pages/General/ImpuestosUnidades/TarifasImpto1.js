@@ -158,7 +158,10 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 			}, {
 				caption: "Porcentaje",
 				dataField: "intValor",
-				dataType: "decimal"
+				format: {
+					type: "percent",
+					precision: ptro_gen_porcentaje_decimales,
+				},
 			}]
 		});
 		$("#gridTarifasImpto1").dxDataGrid("instance").refresh();
@@ -226,6 +229,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 
 	$("#txtTarifaImpto1_Descripcion").dxTextBox({
 		tabIndex: 1,
+		
 		onValueChanged: function (data) {
 			Datos_StrDescripcion = data.value;
 		}
@@ -247,6 +251,10 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		value: 0,
 		max: 100,
 		min: 0,
+		format: {
+			type: "percent",
+			precision: ptro_gen_porcentaje_decimales,
+		},
 		onValueChanged: function (data) {
 			Datos_intValor = data.value;
 		}
