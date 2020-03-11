@@ -72,15 +72,17 @@ namespace HGIWebApi.Controllers.Autenticacion
 				}
 				else
 				{
-					Ctrl_Opciones _opcion = new Ctrl_Opciones(modelo_autenticacion);
-					TblOpciones opcion = _opcion.Consultar(codigo_opcion);
-
-					if (opcion == null)
-						throw new Exception(string.Format("No se encontró el permiso de código '{0}' para esta ejecución.", codigo_opcion));
-						
 					if (valida_permiso)
-						throw new ApplicationException(string.Format("El usuario no tiene permisos para la ejecución '{0}' (cod. '{1}').", opcion.Descripcion, opcion.IdOpcion));
-											
+					{
+						Ctrl_Opciones _opcion = new Ctrl_Opciones(modelo_autenticacion);
+						TblOpciones opcion = _opcion.Consultar(codigo_opcion);
+
+						if (opcion == null)
+							throw new Exception(string.Format("No se encontró el permiso de código '{0}' para esta ejecución.", codigo_opcion));
+
+						if (valida_permiso)
+							throw new ApplicationException(string.Format("El usuario no tiene permisos para la ejecución '{0}' (cod. '{1}').", opcion.Descripcion, opcion.IdOpcion));
+					}					
 				}
 
 				return modelo_autenticacion;

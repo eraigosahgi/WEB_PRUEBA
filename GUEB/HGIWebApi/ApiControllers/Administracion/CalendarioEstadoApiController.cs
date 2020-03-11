@@ -46,7 +46,7 @@ namespace HGIWebApi.ApiControllers.Administracion
 						datos.IntAno,
 						datos.IntPeriodo,
 						datos.IntAplicativo,
-						IntCerrado = (datos.IntCerrado.HasValue) ? datos.IntCerrado : 0,
+						IntCerrado = (datos.IntCerrado.HasValue) ? datos.IntCerrado : 1,
 					}
 				};
 
@@ -91,7 +91,7 @@ namespace HGIWebApi.ApiControllers.Administracion
 						datos.IntAno,
 						datos.IntPeriodo,
 						datos.IntAplicativo,
-						IntCerrado = (datos.IntCerrado.HasValue) ? datos.IntCerrado : 0,
+						IntCerrado = (datos.IntCerrado.HasValue) ? datos.IntCerrado : 1,
 					}
 				};
 
