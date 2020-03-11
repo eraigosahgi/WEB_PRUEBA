@@ -30,6 +30,7 @@ namespace HGICtrlGeneral.Usuarios
 									  && item.TblOpciones.Menu.Equals("Ppal")
 									  && ids_apps.Contains(opciones.Aplicacion) // opción de aplicación relacionada
 									  && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
+									  && !string.IsNullOrEmpty(opciones.StrClaseCss)
 									  select item).ToList();
 
 				return lista_permisos;
