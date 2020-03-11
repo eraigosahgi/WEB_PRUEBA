@@ -97,6 +97,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					{
 						d.IdSeguridad,
 						IntTransaccion = string.Format("{0}-{1}", d.IntTransaccion, d.TblTransacciones.StrDescripcion),
+						StrTransaccion = d.IntTransaccion,
 						IntDocumento = string.Format("{0}{1}", (string.IsNullOrEmpty(d.TblTransacciones.StrPrefijo) ? "" : string.Format("{0} - ", d.TblTransacciones.StrPrefijo)), d.IntDocumento),
 						d.DatFecha,
 						d.DatVencimiento,

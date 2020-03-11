@@ -288,7 +288,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						fieldHtml = "";
 					try {
 
-						if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValor" || options.column.dataField == "IntSubtotal" || options.column.dataField == "IntDDescuento" || options.column.dataField == "IntVrImpuesto1" || options.column.dataField == "IntIva" || options.column.dataField == "IntNeto" || options.column.dataField == "IntRetFte") {							
+						if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValor" || options.column.dataField == "IntSubtotal" || options.column.dataField == "IntDDescuento" || options.column.dataField == "IntVrImpuesto1" || options.column.dataField == "IntIva" || options.column.dataField == "IntNeto" || options.column.dataField == "IntRetFte") {
 							if (fieldData != undefined) {
 								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 								options.cellElement.html(resultado);
@@ -305,7 +305,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					cellTemplate: function (container, options) {
 
 
-						var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
+						//var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
+						var linkPDF = '<a style="margin-top:-15px; margin-left:10px; display: inline-block; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="ver PDF"></a>';
 
 						var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
 
@@ -336,7 +337,19 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						).append(
 								$(linkPDF).dxButton({
 									onClick: function () {
+										if (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF) {
+											window.open(url_pdf);
+										} else {
 
+											if (options.data.IdSeguridad == null) {
+												LoadSwalBasic('error', 'Proceso', "Documento sin Id de Seguridad", 'btn btn-danger', 'Aceptar');
+											}else{
+												SrvDocumentosElectronicos.ObtenerDocumento(options.data.IdSeguridad, options.data.StrTransaccion).then(function (data) {
+													window.open("http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data);
+												});
+											}
+
+										}
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
 						).append(
@@ -390,48 +403,48 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				},
 				{
 					caption: "Total",
-					dataField: "IntTotal",					
-					
+					dataField: "IntTotal",
+
 				}, {
 					caption: "Valor",
 					dataField: "IntValor",
-					
+
 					visible: false
 				},
 				{
 					caption: "Sub total",
 					dataField: "IntSubtotal",
-					
+
 					visible: false
 				},
 				{
 					caption: "Descuento",
 					dataField: "IntDDescuento",
-					
+
 					visible: false
 				},
 				{
 					caption: "Imp. Consumo",
 					dataField: "IntVrImpuesto1",
-					
+
 					visible: false
 				},
 				{
 					caption: "Iva",
 					dataField: "IntIva",
-					
+
 					visible: false
 				},
 				{
 					caption: "Neto",
 					dataField: "IntNeto",
-					
+
 					visible: false
 				},
 				{
 					caption: "RetFte",
 					dataField: "IntRetFte",
-					
+
 					visible: false
 				}
 
@@ -1696,7 +1709,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				window.open(url_pdf);
 			} else {
 				SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
-					window.open("http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data);
+					window.open("http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data);					
 				});
 			}
 			//$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();			
