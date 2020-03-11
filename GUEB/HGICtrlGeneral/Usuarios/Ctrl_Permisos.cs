@@ -10,7 +10,7 @@ namespace HGICtrlGeneral.Usuarios
 	public class Ctrl_Permisos : BaseObject<TblOpcXUsuario>
 	{
 		public Ctrl_Permisos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
-
+		
 		/// <summary>
 		/// Obtiene la lista de permisos por usuario.(Menu)
 		/// CONSULTA PARA OBTENER LOS PERMISOS DEL USUARIO
