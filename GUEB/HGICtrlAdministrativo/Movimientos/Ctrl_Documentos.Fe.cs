@@ -215,6 +215,19 @@ namespace HGICtrlAdministrativo.Movimientos
 			{
 				documento_obj = new Factura();
 				documento_obj.FechaVence = documento.DatVencimiento;
+				documento_obj.Plazo = !string.IsNullOrEmpty(documento.StrPlazo) ? Convert.ToInt16(documento.StrPlazo) : 0;
+				//Se debe agregar la Forma que el cliente indique la opcion segun listados de la DIAN
+				if (documento.IntCartera == 0)
+				{
+					documento_obj.FormaPago = 1;
+					documento_obj.TerminoPago = Convert.ToInt16(documento.StrFormaDePagoDian);
+
+				}
+				else
+				{
+					documento_obj.FormaPago = 2;
+					documento_obj.TerminoPago = Convert.ToInt16(documento.StrFormaDePagoDian);
+				}
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioFactura.Formato();
 				if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
 					documento_obj.Trm = new HGInetFeAPI.ServicioFactura.TasaCambio();
@@ -289,7 +302,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.Cufe = string.Empty;
 				documento_obj.Nota = documento.StrObservaciones;
 				documento_obj.Moneda = documento.TblMonedas.StrCodigoMonedaIso;
-				documento_obj.Plazo = !string.IsNullOrEmpty(documento.StrPlazo) ? Convert.ToInt16(documento.StrPlazo) : 0;
+				
 
 				//Consulta la Version que fue generado el documento
 				Ctrl_Registro _registro = new Ctrl_Registro(autenticacion);
@@ -300,19 +313,6 @@ namespace HGICtrlAdministrativo.Movimientos
 				DateTime hora = documento.DatFechaGra.Value;
 				DateTime fecha_doc = new DateTime(documento.DatFecha.Year, documento.DatFecha.Month, documento.DatFecha.Day, hora.Hour, hora.Minute, hora.Second);
 				documento_obj.Fecha = fecha_doc;
-
-				//Se debe agregar la Forma que el cliente indique la opcion segun listados de la DIAN
-				if (documento.IntCartera == 0)
-				{
-					documento_obj.FormaPago = 1;
-					documento_obj.TerminoPago = Convert.ToInt16(documento.StrFormaDePagoDian);
-
-				}
-				else
-				{
-					documento_obj.FormaPago = 2;
-					documento_obj.TerminoPago = Convert.ToInt16(documento.StrFormaDePagoDian);
-				}
 
 				//Valores
 				documento_obj.Valor = Decimal.Round(documento.IntValor, 2, MidpointRounding.AwayFromZero);
