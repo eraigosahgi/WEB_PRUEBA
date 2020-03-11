@@ -29,7 +29,7 @@ namespace HGIWebApi.ApiControllers.Administracion
 
 				Ctrl_CalendarioEstado _parametros = new Ctrl_CalendarioEstado(auth);
 
-				TblCalendarioEstado datos = _parametros.Consultar(anyo, periodo, empresa);
+				TblCalendarioEstado datos = _parametros.Consultar(anyo, periodo, empresa, auth.App_Codigo);
 
 				if (datos == null)
 					datos = new TblCalendarioEstado();
@@ -77,6 +77,7 @@ namespace HGIWebApi.ApiControllers.Administracion
 
 				Ctrl_CalendarioEstado _parametros = new Ctrl_CalendarioEstado(auth);
 
+				TblCalendarioEstado.IntAplicativo = (short)auth.App_Codigo;
 				TblCalendarioEstado datos = _parametros.CerrarCalendario(TblCalendarioEstado);
 
 				object resultado = new

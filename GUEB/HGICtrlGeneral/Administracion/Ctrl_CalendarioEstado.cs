@@ -17,7 +17,7 @@ namespace HGICtrlGeneral.Administracion
 
 
 
-		public TblCalendarioEstado Consultar(short anyo, short periodo, int empresa)
+		public TblCalendarioEstado Consultar(short anyo, short periodo, int empresa, int aplicativo)
 		{
 			if (anyo == null)
 				throw new ApplicationException("No se encontró el año.");
@@ -29,6 +29,7 @@ namespace HGICtrlGeneral.Administracion
 						 where item.IntAno == anyo
 							&& item.IntPeriodo == periodo
 							&& item.IntEmpresa == empresa
+							&& item.IntAplicativo == aplicativo
 						 select item).FirstOrDefault();
 			return datos;
 		}
@@ -87,7 +88,7 @@ namespace HGICtrlGeneral.Administracion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = Consultar(objeto.IntAno, objeto.IntPeriodo, objeto.IntEmpresa);
+				objeto_retorno = Consultar(objeto.IntAno, objeto.IntPeriodo, objeto.IntEmpresa, objeto.IntAplicativo);
 
 				if (objeto_retorno == null)
 					throw new ApplicationException("Registro No encontrado.");
@@ -120,7 +121,7 @@ namespace HGICtrlGeneral.Administracion
 			TblCalendarioEstado objeto_retorno = null;
 			try
 			{
-				objeto_retorno = Consultar(objeto.IntAno, objeto.IntPeriodo, objeto.IntEmpresa);
+				objeto_retorno = Consultar(objeto.IntAno, objeto.IntPeriodo, objeto.IntEmpresa, objeto.IntAplicativo);
 
 				if (objeto_retorno == null)
 					objeto_retorno = Insertar(objeto);
