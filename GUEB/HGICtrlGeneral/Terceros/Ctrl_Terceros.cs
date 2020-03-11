@@ -81,18 +81,13 @@ namespace HGICtrlGeneral.Terceros
 		{
 			TblTerceros objeto_retorno = null;
 
+			
 			try
 			{
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto.StrSucursal = "0";
-				objeto.StrProvTecnologico = "0";
-				objeto.StrCategoriaPuntos = "0";
-				objeto.StrVendedor = "0";
-				objeto.IntTEstado = 1;
-				objeto.IntTipoTercero = "0";
-				objeto.IdSeguridad = Guid.NewGuid();
+				objeto = Convertir(objeto);
 
 				objeto_retorno = this.Add(objeto);
 			}
@@ -204,6 +199,65 @@ namespace HGICtrlGeneral.Terceros
 			}
 
 			return objeto_retorno;
+		}
+
+
+		public TblTerceros Convertir(TblTerceros objeto)
+		{
+			try
+			{
+				
+				objeto.StrSucursal = "0";
+				objeto.StrProvTecnologico = "0";
+				objeto.StrCategoriaPuntos = "0";
+				objeto.StrVendedor = "0";
+				objeto.IntTEstado = 1;
+				objeto.IntTipoTercero = "0";
+				objeto.IdSeguridad = Guid.NewGuid();
+				objeto.IntDvC = 0;
+				objeto.IntPlazo = 0;
+				objeto.IntDiasGracia = 0;
+				objeto.StrSector = "0";
+				objeto.StrBarrio = "0";
+				objeto.IntContratoEstabilidad = 0;
+				objeto.IntCupo = 0;
+				objeto.IntNoManejaBases = 0;
+				objeto.IntFacturaSerie = 0;
+				objeto.IntNoManejaBasesReteIva = 0;
+				objeto.IntTipoCuenta = 1;
+				objeto.StrEntidad = "0";
+				objeto.StrCiudadBanco = "0";
+				objeto.IntRetenedorIca = 0;
+				objeto.StrParametro1 = "0";
+				objeto.StrParametro2 = "0";
+				objeto.StrParametro3 = "0";
+				objeto.StrParametro4 = "0";
+				objeto.StrParametro5 = "0";
+				objeto.IntMarcado = 0;
+				objeto.IntActualizaNombre = 0;
+				objeto.StrRepresentante = "0";
+				objeto.DatFechaRetiro = new DateTime();
+				objeto.StrCausaRetiro = "0";
+				objeto.DatFechaAct = Cl_Fecha.GetFecha();
+				objeto.IntSms = 0;
+				objeto.IntTelefono = 0;
+				objeto.IntMail = 0;
+				objeto.IntDireccion = 0;
+				objeto.StrTarjetapuntos = "0";
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdTercero);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto;
+
 		}
 
 
