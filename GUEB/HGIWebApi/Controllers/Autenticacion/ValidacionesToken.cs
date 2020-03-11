@@ -38,7 +38,6 @@ namespace HGIWebApi.Controllers.Autenticacion
 				modelo_autenticacion.App_Parametros = LlenarParametros(datos_token);
 
 				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
-
 				TblOpcXUsuario opcion_usuario = clase_permisos.Consultar(datos_token.CodigoUsuario, codigo_opcion);
 				if (opcion_usuario != null)
 				{
@@ -70,6 +69,18 @@ namespace HGIWebApi.Controllers.Autenticacion
 								break;
 						}
 					}
+				}
+				else
+				{
+					Ctrl_Opciones _opcion = new Ctrl_Opciones(modelo_autenticacion);
+					TblOpciones opcion = _opcion.Consultar(codigo_opcion);
+
+					if (opcion == null)
+						throw new Exception(string.Format("No se encontró el permiso de código '{0}' para esta ejecución.", codigo_opcion));
+						
+					if (valida_permiso)
+						throw new ApplicationException(string.Format("El usuario no tiene permisos para la ejecución '{0}' (cod. '{1}').", opcion.Descripcion, opcion.IdOpcion));
+											
 				}
 
 				return modelo_autenticacion;
