@@ -890,6 +890,16 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	}
 
 	$rootScope.editarTercero = function (data) {
+
+
+	try {
+		if (txt_Error_hgi_PostalCodigoDIAN != "") {
+			$("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
+			}
+		} catch (e) {
+			$("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
+		}
+
 		CodigoTerceroGlobal = data.IdSeguridad;
 
 

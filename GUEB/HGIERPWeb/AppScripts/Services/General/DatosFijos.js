@@ -9,7 +9,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarModoCon/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -19,7 +19,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoDocumentoElectronico/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -28,7 +28,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoIva/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -37,7 +37,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarFactura/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -46,7 +46,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarFacturacionElectronica/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -55,7 +55,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/TipoIdentificacion/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -64,7 +64,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/TipoPersona/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -73,7 +73,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/AIU/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -82,7 +82,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoUsuario/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -91,7 +91,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarConsecutivo/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -100,7 +100,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarPlazo/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -109,7 +109,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarOperaciones/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -119,7 +119,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ManejaDescuento/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -129,7 +129,7 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/CapturaPorcentajeDescuento/').then(function (response) {
 			return response.data;
 		}, function (response) {
-			DevExpress.ui.notify(response.data, 'error', 3000);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}

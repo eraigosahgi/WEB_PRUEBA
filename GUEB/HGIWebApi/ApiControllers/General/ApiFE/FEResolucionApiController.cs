@@ -18,7 +18,7 @@ namespace HGIWebApi.ApiControllers.General.ApiFE
 	{
 		// GET: api/FEResolucion
 		[JwtAuthentication]
-		[HttpGet]
+		[HttpPost]
 		[Route("api/FEResolucion/Consultar")]
 		public HttpResponseMessage Consultar(TblTransacciones datos_transaccion)
 		{

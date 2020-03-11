@@ -498,6 +498,15 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 
 	//Editar
 	$rootScope.editarFormaPago = function (data) {
+
+		try {
+			if (txt_Error_hgi_FormaPagoFPagoDian != "") {
+				$("#lbl_Formas_de_Pago_Error_Serial_Factura").text(txt_Error_hgi_FormaPagoFPagoDian);
+			}
+		} catch (e) {
+			$("#lbl_Formas_de_Pago_Error_Serial_Factura").text(txt_Error_hgi_FormaPagoFPagoDian);
+		}
+
 		CodigoFormaPagoGlobal = data.IntIdFormaPago;
 		$("#txtFormaPago_Id").dxTextBox({ value: data.IntIdFormaPago });
 		$("#txtFormaPago_Descripcion").dxTextBox({ value: data.StrDescripcion });

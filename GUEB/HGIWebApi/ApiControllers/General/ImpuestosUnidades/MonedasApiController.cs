@@ -51,7 +51,7 @@ namespace HGIWebApi.ApiControllers
 							{	c.StrMoneda,
 								c.DatFecha,
 								c.IntCambio
-							})
+							}).OrderByDescending(x=>x.DatFecha)
 						})
 					};
 				}
@@ -150,7 +150,7 @@ namespace HGIWebApi.ApiControllers
 						d.StrMoneda,
 						d.DatFecha,
 						d.IntCambio
-					})
+					}).OrderByDescending(x=>x.DatFecha)
 				};
 
 

@@ -163,6 +163,15 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								onClick: function () {
 									abrirModal('modal_Monedas');
+
+									try {
+										if (txt_Error_hgi_MonedasISO != "") {
+											$("#lbl_MonedasISO_Error_Serial_Factura").text(txt_Error_hgi_MonedasISO);
+										}
+									} catch (e) {
+										$("#lbl_MonedasISO_Error_Serial_Factura").text(txt_Error_hgi_MonedasISO);
+									}
+
 									$rootScope.editarMoneda(options.data);
 									$rootScope.CargarCambiosMoneda(options.data.CambiosMoneda);
 									CambioMonedas_NuevaMoneda.StrMoneda = options.data.StrIdMoneda;
@@ -469,6 +478,15 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 				AlmacenMonedas.byKey(CodigoMonedaGlobal)
 					.done(function (data) {
 						abrirModal('modal_Monedas');
+						
+						try {
+							if (txt_Error_hgi_MonedasISO != "") {
+								$("#lbl_MonedasISO_Error_Serial_Factura").text(txt_Error_hgi_MonedasISO);
+							}
+						} catch (e) {
+							$("#lbl_MonedasISO_Error_Serial_Factura").text(txt_Error_hgi_MonedasISO);
+						}
+
 						$rootScope.editarMoneda(data);
 						$rootScope.CargarCambiosMoneda(data.CambiosMoneda);
 						CambioMonedas_NuevaMoneda.StrMoneda = data.StrIdMoneda;

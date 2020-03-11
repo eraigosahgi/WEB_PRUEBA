@@ -787,29 +787,29 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		onContentReady: function (e) {
 			$('#TxtTransaccion_Doc_Margen').keydown(function (data) {
 				if (data.keyCode == 13 || data.keyCode == 113) {
-					$("#TxtTransaccion_Doc_Consecutivo").focus();
-				}
-			});
-		}
-	});
-
-	$("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({
-		tabIndex: opcion_permiso + 1021,
-		items: datos_consecutivo,
-		layout: "vertical",
-		displayExpr: "Descripcion",
-		valueExpr: "Codigo",
-		onValueChanged: function (data) {
-			Datos_ControlConsecutivo = data.value;
-		},
-		onContentReady: function (e) {
-			$('#TxtTransaccion_Doc_Consecutivo').keydown(function (data) {
-				if (data.keyCode == 13 || data.keyCode == 113) {
 					$('textarea[name="controlTxtTransaccion_Observaciones"]').focus();
 				}
 			});
 		}
 	});
+
+	//$("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({
+	//	tabIndex: opcion_permiso + 1021,
+	//	items: datos_consecutivo,
+	//	layout: "vertical",
+	//	displayExpr: "Descripcion",
+	//	valueExpr: "Codigo",
+	//	onValueChanged: function (data) {
+	//		Datos_ControlConsecutivo = data.value;
+	//	},
+	//	onContentReady: function (e) {
+	//		$('#TxtTransaccion_Doc_Consecutivo').keydown(function (data) {
+	//			if (data.keyCode == 13 || data.keyCode == 113) {
+	//				$('textarea[name="controlTxtTransaccion_Observaciones"]').focus();
+	//			}
+	//		});
+	//	}
+	//});
 
 	$("#TxtTransaccion_Doc_Observaciones").dxTextArea({
 		tabIndex: opcion_permiso + 1022,

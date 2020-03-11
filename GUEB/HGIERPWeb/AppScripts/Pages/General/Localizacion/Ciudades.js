@@ -1,4 +1,4 @@
-﻿DevExpress.localization.locale(navigator.language);
+﻿//DevExpress.localization.locale(navigator.language);
 
 var Ciudades = [];
 var Agregar = false;
@@ -422,6 +422,15 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 
 	//Editar
 	$rootScope.editarCiudad = function (data) {
+
+		try {
+			if (txt_Error_hgi_PaisIsoDane != "") {
+				$("#lbl_PaisIsoDane_Error_Serial_Factura").text(txt_Error_hgi_PaisIsoDane);
+			}
+		} catch (e) {
+			$("#lbl_PaisIsoDane_Error_Serial_Factura").text(txt_Error_hgi_PaisIsoDane);
+		}
+
 		CodigoCiudadGlobal = data.StrIdCiudad;
 		$("#txtCiudad_Id").dxTextBox({ value: data.StrIdCiudad, disabled: true });
 		$("#txtCiudad_Descripcion").dxTextBox({ value: data.StrDescripcion });

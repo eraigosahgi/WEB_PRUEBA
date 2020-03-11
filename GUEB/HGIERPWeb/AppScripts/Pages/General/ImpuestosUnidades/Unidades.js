@@ -12,7 +12,7 @@ AlmacenUnidades = new DevExpress.data.ArrayStore({
 	key: "StrIdUnidad",
 	data: Unidades_Storage
 });
-
+//var txt_hgi_UnidadCodigoDIAN = "";
 app.controller('ConsultaUnidadesController', function ConsultaUnidadesController($scope, $rootScope, $location, SrvComboTabla, SrvUnidades) {
 
 	//Se definen titulos para la pagina y su ubicación
@@ -80,7 +80,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 				title: "Selector de Columnas"
 			},
 			onContentReady: function (e) {
-				
+
 			},
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
@@ -140,7 +140,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
 									//Eliminar
-									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdUnidad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarUnidad, options.data.StrIdUnidad);																											
+									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdUnidad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarUnidad, options.data.StrIdUnidad);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -296,7 +296,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				var NuevaUnidad = [{
 					StrIdUnidad: data.StrIdUnidad,
 					StrDescripcion: data.StrDescripcion,
-					StrCodigoDIAN: data.StrCodigoDIAN,					
+					StrCodigoDIAN: data.StrCodigoDIAN,
 				}];
 				CodigoUnidadGlobal = data.StrIdUnidad;
 				$rootScope.cargarUnidades(NuevaUnidad);
@@ -324,7 +324,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				var UnidadActualizada = {
 					StrIdUnidad: data.StrIdUnidad,
 					StrDescripcion: data.StrDescripcion,
-					StrCodigoDIAN: data.StrCodigoDIAN,					
+					StrCodigoDIAN: data.StrCodigoDIAN,
 				};
 
 				//Validamos si cambio la clave primaria del Maestro
@@ -357,7 +357,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				$('#txtStrIdUnidad').focus();
 			});
 		}
-		
+
 	}
 
 
@@ -372,7 +372,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	//Nuevo
 	$rootScope.nuevaUnidad = function () {
 		limpiarUnidad();
-		
+
 		Proceso = "Nuevo";
 		$('input[accesskey="StrIdUnidad"]').attr('id', 'txtStrIdUnidad');
 		setTimeout(function () {
@@ -382,10 +382,25 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 
 	//Editar
 	$rootScope.editarUnidad = function (data) {
+
+		try {
+			if (txt_Error_hgi_UnidadCodigoDIAN != "") {
+				$("#lbl_unidad_de_Medida_Error_Serial_Factura").text(txt_Error_hgi_UnidadCodigoDIAN);
+			}
+		} catch (e) {
+			$("#lbl_unidad_de_Medida_Error_Serial_Factura").text(txt_Error_hgi_UnidadCodigoDIAN);
+		}
+
 		CodigoUnidadGlobal = data.StrIdUnidad;
 		$("#txtUnidad_Id").dxTextBox({ value: data.StrIdUnidad });
 		$("#txtUnidad_Descripcion").dxTextBox({ value: data.StrDescripcion });
-		Set_UnidadCodigoDIAN(data.StrCodigoDIAN);
+
+		try {
+			Set_UnidadCodigoDIAN(data.StrCodigoDIAN);
+		} catch (e) {
+
+		}
+
 		Proceso = "Editar";
 		$('input[accesskey="StrIdUnidad"]').attr('id', 'txtStrIdUnidad');
 		setTimeout(function () {
@@ -396,7 +411,11 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	limpiarUnidad = function () {
 		$("#txtUnidad_Id").dxTextBox({ value: "" });
 		$("#txtUnidad_Descripcion").dxTextBox({ value: "" });
-		Set_UnidadCodigoDIAN("");
+		try {
+			Set_UnidadCodigoDIAN("");
+		} catch (e) {
+
+		}
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
 	}
