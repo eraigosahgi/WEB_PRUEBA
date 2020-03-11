@@ -86,6 +86,20 @@ namespace HGICtrlAdministrativo.Productos
 				objeto.StrClase = "0";
 				objeto.StrTipo = "0";
 				objeto.IntVigente = 1;
+				objeto.StrCodAlterno = objeto.StrIdProducto;
+				objeto.StrProductoPpal = objeto.StrIdProducto;
+				objeto.StrUndCompra = objeto.StrUnidad;
+				objeto.StrOrden = objeto.StrIdProducto;
+				objeto.StrPParametro1 = "0";
+				objeto.StrPParametro2 = "0";
+				objeto.StrPParametro3 = "0";
+				objeto.StrPParametro4 = "0";
+				objeto.StrPParametro5 = "0";
+				objeto.StrPParametro6 = "0";
+				objeto.IntPuntos = 0;
+				objeto.DatFechaAct = DateTime.Now;
+
+
 
 				objeto_retorno = this.Add(objeto);
 			}
