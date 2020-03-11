@@ -493,6 +493,8 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 					});
 
 					SrvOpcionesPorUsuario.GestionarOpciones(txt_hgi_UsuariosPermisos_Usuario, OpcionesUsuario).then(function (Datos) {
+
+						LoadSwalBasic('success', 'Notificación', 'Permisos almacenados correctamente.', 'btn btn-success', 'Aceptar');
 						AlmacenPermisosActualizados.clear();
 						PermisosUsuario = [];
 						OpcionesUsuario = [];

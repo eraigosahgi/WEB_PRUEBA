@@ -83,30 +83,6 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 	});
 
 
-	$("#txtCalendario_Estado").dxSwitch({
-		value: true,
-		width: "10%",
-		switchedOffText: "Cerrado",
-		switchedOnText: "Abierto",
-		onValueChanged: function (data) {
-
-			var TblCalendarioEstado = ({
-				IntEmpresa: datos_usuario[0].IntEmpresaAd,
-				IntAno: datos_usuario[0].IntAnoAd,
-				IntPeriodo: datos_usuario[0].IntPeriodoAd,
-				IntAplicativo: 1,
-				IntCerrado: (data.value == true) ? 1 : 0,
-			});
-
-			SrvCalendario.CerrarCalendario(TblCalendarioEstado).then(function (data) {
-				console.log(data);
-			}, function errorCallback(response) {
-				$('#wait').hide();
-				LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
-			});
-
-		}
-	});
 
 	//Guardar cambio periodo.
 	function GuardarPeriodo() {
@@ -183,7 +159,35 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
 			Actualiza_Maestro_Periodo(Datos_hgi_Periodo);
 			try {
-				$("#txtCalendario_Estado").dxSwitch({ value: data.Datos.IntCerrado, visible: data.Activado });
+				//$("#txtCalendario_Estado").dxSwitch({ value: data.Datos.IntCerrado, disabled: !data.Activado });
+
+				$("#txtCalendario_Estado").dxSwitch({
+					value: data.Datos.IntCerrado,
+					disabled: !data.Activado,
+					width: "14%",
+					switchedOffText: "Cerrado",
+					switchedOnText: "Abierto",
+					onValueChanged: function (data) {
+
+						var TblCalendarioEstado = ({
+							IntEmpresa: datos_usuario[0].IntEmpresaAd,
+							IntAno: datos_usuario[0].IntAnoAd,
+							IntPeriodo: datos_usuario[0].IntPeriodoAd,
+							IntAplicativo: 1,
+							IntCerrado: (data.value == true) ? 1 : 0,
+						});
+
+						SrvCalendario.CerrarCalendario(TblCalendarioEstado).then(function (data) {
+							console.log(data);
+						}, function errorCallback(response) {
+							$('#wait').hide();
+							LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
+						});
+
+					}
+				});
+
+
 			} catch (e) {
 				$('#wait').hide();
 				LoadSwalBasic('warning', 'Notificación', e.message, 'btn btn-warning', 'Aceptar');

@@ -106,14 +106,8 @@ app.config(function ($routeProvider) {
 		templateUrl: '/Views/Pages/General/Terceros/ActividadesEconomicasConsulta.html'
 	})
 	.otherwise({
-		template: "<h3>Pagina no existe</h3>"
+		templateUrl: '/Views'
 	});
-
-
-
-
-
-
 });
 
 //Controlador principal del route
