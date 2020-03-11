@@ -247,7 +247,7 @@ var Datos_Empresa_Codigo,
 	Datos_Apl4;
 
 
-app.controller('GestionEmpresasController', function GestionEmpresasController($scope, $rootScope, $location, SrvComboTabla, SrvEmpresas) {
+app.controller('GestionEmpresasController', function GestionEmpresasController($scope, $rootScope, $location, SrvComboTabla, SrvEmpresas, SrvTerceros) {
 
 
 	$("#summary_Empresas").dxValidationSummary(
@@ -303,11 +303,15 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		name: "controltxtEmpresa_Identificacion",
 		onValueChanged: function (data) {
 			Datos_Identificacion = data.value;
+			if (Datos_Identificacion != "" && Datos_Identificacion != undefined) {
+				CalcularDV();
+			}
 		}
 	});
 
 	$("#txtEmpresa_Dv").dxTextBox({
-		tabIndex: 101511005,
+		//tabIndex: 101511005,
+		disabled:true,
 		name: "controltxtEmpresa_Dv",
 		onValueChanged: function (data) {
 			Datos_Dv = data.value;
@@ -315,7 +319,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	});
 
 	$("#txtEmpresa_Direccion").dxTextBox({
-		tabIndex: 101511006,
+		tabIndex: 101511005,
 		name: "controltxtEmpresa_Direccion",
 		onValueChanged: function (data) {
 			Datos_Direccion = data.value;
@@ -324,7 +328,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 
 	$("#txtEmpresa_Telefono").dxTextBox({
-		tabIndex: 101511007,
+		tabIndex: 101511006,
 		name: "controltxtEmpresa_Telefono",
 		onValueChanged: function (data) {
 			Datos_StrTelefono = data.value;
@@ -336,7 +340,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		Nombre: 'TipoPersona',
 		urlapi: '/api/DatosFijos/TipoPersona/',
 		ValidarVacio: true,
-		index: 101511008,
+		index: 101511007,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
@@ -344,7 +348,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	});
 
 	$("#txtEmpresa_Fax").dxTextBox({
-		tabIndex: 101511009,
+		tabIndex: 101511008,
 		name: "controltxtEmpresa_Fax",
 		onValueChanged: function (data) {
 			Datos_Fax = data.value;
@@ -354,7 +358,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 
 	$("#txtEmpresa_Web").dxTextBox({
-		tabIndex: 101511010,
+		tabIndex: 101511009,
 		name: "controltxtEmpresa_Web",
 		onValueChanged: function (data) {
 			Datos_StrWeb = data.value;
@@ -365,7 +369,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		Nombre: 'Ciudades',
 		urlapi: '/api/Ciudades/Consultar?valida_permiso=false',
 		ValidarVacio: true,
-		index: 101511011,
+		index: 101511010,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: GrupoValidarEmpresaGestion
@@ -374,7 +378,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	});
 
 	$("#txtEmpresa_Email").dxTextBox({
-		tabIndex: 101511012,
+		tabIndex: 101511011,
 		name: "controltxtEmpresa_Email",
 		onValueChanged: function (data) {
 			Datos_Email = data.value;
@@ -382,7 +386,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	});
 
 	$("#txtEmpresa_Ean").dxTextBox({
-		tabIndex: 101511013,
+		tabIndex: 101511012,
 		name: "controltxtEmpresa_Ean",
 		onValueChanged: function (data) {
 			Datos_Ean = data.value;
@@ -394,7 +398,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		Nombre: 'ActividadEconomica',
 		urlapi: '/api/ActividadesEconomicas/Consultar?valida_permiso=false',
 		ValidarVacio: true,
-		index: 101511014,
+		index: 101511013,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: GrupoValidarEmpresaGestion
@@ -405,7 +409,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 
 	$("#txtEmpresa_Serial").dxTextBox({
-		tabIndex: 101511015,
+		tabIndex: 101511014,
 		name: "controltxtEmpresa_Serial",
 		onValueChanged: function (data) {
 			Datos_SerialFE = data.value;
@@ -413,7 +417,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	});
 
 	$("#txtEmpresa_Serial_Cloud").dxTextBox({
-		tabIndex: 101511016,
+		tabIndex: 101511015,
 		name: "controltxtEmpresa_Serial_Cloud",
 		onValueChanged: function (data) {
 			Datos_SerialCloud = data.value;
@@ -425,7 +429,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		Nombre: 'RegimenVentas',
 		urlapi: 'api/RegimenVentas/Consultar?valida_permiso=false',
 		ValidarVacio: true,
-		index: 101511017,
+		index: 101511016,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
@@ -433,7 +437,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	});
 
 	$("#txtEmpresa_Resp05").dxCheckBox({
-		tabIndex: 101511018,
+		tabIndex: 101511017,
 		value: false,
 		text: 'Impto. renta y compl. régimen ordinario',
 		onValueChanged: function (data) {
@@ -442,7 +446,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	});
 
 	$("#txtEmpresa_Resp07").dxCheckBox({
-		tabIndex: 101511019,
+		tabIndex: 101511018,
 		value: false,
 		text: 'Retención en la fuente a título de renta',
 		onValueChanged: function (data) {
@@ -451,7 +455,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	});
 
 	$("#txtEmpresa_Resp09").dxCheckBox({
-		tabIndex: 101511020,
+		tabIndex: 101511019,
 		value: false,
 		text: 'Retención en la fuente en el IVA',
 		onValueChanged: function (data) {
@@ -460,7 +464,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	});
 
 	$("#txtEmpresa_Resp13").dxCheckBox({
-		tabIndex: 101511021,
+		tabIndex: 101511020,
 		value: false,
 		text: 'Gran Contribuyente',
 		onValueChanged: function (data) {
@@ -469,7 +473,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	});
 
 	$("#txtEmpresa_Resp15").dxCheckBox({
-		tabIndex: 101511022,
+		tabIndex: 101511021,
 		value: false,
 		text: 'Auto Retenedor',
 		onValueChanged: function (data) {
@@ -478,7 +482,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	});
 
 	$("#txtEmpresa_Resp35").dxCheckBox({
-		tabIndex: 101511023,
+		tabIndex: 101511022,
 		value: false,
 		text: 'Impuesto sobre la renta para la equidad CREE',
 		onValueChanged: function (data) {
@@ -488,7 +492,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 	//Botoón guardar
 	$("#BtnGuardarEmpresa").dxButton({
-		tabIndex: 101511024,
+		tabIndex: 101511023,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -511,7 +515,13 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		}
 	});
 
-
+	function CalcularDV() {
+		SrvTerceros.ObtenerDv(Datos_Identificacion).then(function (response) {
+			$("#txtEmpresa_Dv").dxTextBox({
+				value: response.dv
+			});
+		});
+	}
 
 	function GuardarEmpresa() {
 		//Nuevo
