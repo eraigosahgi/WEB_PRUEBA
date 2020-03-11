@@ -305,11 +305,6 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 
 });
 
-
-
-
-
-
 var txt_hgi_Tercero_FechaIng = new Date().toDateString();
 
 app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvComboTabla, SrvTerceros) {
@@ -574,7 +569,12 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		name: "controltxtTercero_Email",
 		onValueChanged: function (data) {
 			Datos_Tercero_Email = data.value;
-		}
+		},
+		onKeyDown: function (data) {
+			if (data.event.keyCode == "13") {
+				CambiarTabTerceros("Tributaria");
+			}
+		},
 	}).dxValidator({
 		validationGroup: GrupoValidarTerceroGestion,
 		validationRules: [{
@@ -892,9 +892,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	$rootScope.editarTercero = function (data) {
 
 
-	try {
-		if (txt_Error_hgi_PostalCodigoDIAN != "") {
-			$("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
+		try {
+			if (txt_Error_hgi_PostalCodigoDIAN != "") {
+				$("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
 			}
 		} catch (e) {
 			$("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
@@ -1020,6 +1020,18 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	}
 
+
+	function CambiarTabTerceros(Tab) {
+		$("#tabs_tercero_General").removeClass("active");
+		$("#tabs_tercero_content_General").removeClass("active");
+
+		$("#tabs_tercero_Tributaria").removeClass("active");
+		$("#tabs_tercero_content_Tributaria").removeClass("active");
+
+		$("#tabs_tercero_" + Tab).addClass("active");
+		$("#tabs_tercero_content_" + Tab).addClass("active");
+		$("#tabs_tercero_" + Tab).click();
+	}
 
 });
 

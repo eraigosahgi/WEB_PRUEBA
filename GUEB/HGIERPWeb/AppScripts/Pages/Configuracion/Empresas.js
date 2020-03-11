@@ -712,9 +712,9 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		limpiarEmpresa();
 		Proceso = "Nuevo";
 		$('input[accesskey="IntIdEmpresa"]').attr('id', 'txtEmpresa_Id');
-		setTimeout(function () {
-			$('#txtEmpresa_Id').focus();
-		}, 500);
+		setTimeout(function () {			
+			$("input[name=controlTxtEmpresa_Codigo]").parent().focus()			
+		}, 1000);
 	}
 
 	$rootScope.editarEmpresa = function (data) {
@@ -787,7 +787,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
 			$('input[name="controlTxtEmpresa_Codigo"]').focus();
-		}, 100);
+		}, 500);
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
