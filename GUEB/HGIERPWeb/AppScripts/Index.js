@@ -42,13 +42,13 @@ app.config(function ($routeProvider) {
 	.when("/TarifasIva", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasIvaConsulta.html"
 	})
-	.when("/Tabla de Retención en la Fte", {
+	.when("/TarifasRtFte", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasRetencionesConsulta.html"
 	})
 	.when("/TarifasImpuesto1", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasImpto1Consulta.html"
 	})
-	.when("/Formas de Pago", {
+	.when("/FormasPago", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/FormasPagoConsulta.html"
 	})
 
@@ -102,7 +102,7 @@ app.config(function ($routeProvider) {
 	.when("/Terceros", {
 		templateUrl: '/Views/Pages/General/Terceros/TercerosConsulta.html'
 	})
-	.when("/Actividades Eco", {
+	.when("/ActividadesEconomicas", {
 		templateUrl: '/Views/Pages/General/Terceros/ActividadesEconomicasConsulta.html'
 	})
 	.otherwise({
