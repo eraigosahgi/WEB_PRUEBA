@@ -236,9 +236,10 @@ namespace HGICtrlGeneral.Terceros
 				objeto.IntMarcado = 0;
 				objeto.IntActualizaNombre = 0;
 				objeto.StrRepresentante = "0";
-				objeto.DatFechaRetiro = new DateTime();
+				//objeto.DatFechaRetiro = new DateTime();
 				objeto.StrCausaRetiro = "0";
-				objeto.DatFechaAct = Cl_Fecha.GetFecha();
+				//objeto.DatFechaAct = new DateTime();
+				objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
 				objeto.IntSms = 0;
 				objeto.IntTelefono = 0;
 				objeto.IntMail = 0;

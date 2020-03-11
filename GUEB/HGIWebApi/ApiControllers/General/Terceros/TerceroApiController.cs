@@ -9,6 +9,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web;
 using System.Web.Http;
+//using HGICtrlGeneral.Localizacion;
 using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers
@@ -277,6 +278,9 @@ namespace HGIWebApi.ApiControllers
 				//Guardamos registro
 				TblTerceros tercero = _tercero.Insertar(TblTercero);
 
+				HGICtrlGeneral.Localizacion.Ctrl_Ciudades _ciudad = new HGICtrlGeneral.Localizacion.Ctrl_Ciudades(auth);
+				TblCiudades ciudad = _ciudad.Consultar(TblTercero.StrCiudad);
+
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
@@ -303,7 +307,7 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntTipoTercero,
 						tercero.StrVendedor,
 						tercero.StrCiudad,
-						Nombre_ciudad = (tercero.TblCiudades == null) ? "" : "",
+						Nombre_ciudad = ciudad.StrDescripcion,
 						tercero.StrTipoId,
 						tercero.IntTipoPersona,
 						tercero.StrMailFE,
