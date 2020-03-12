@@ -2,8 +2,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Sockets;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using HGICtrlAdministrativo.Productos;
+using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.Terceros;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
 
@@ -349,30 +354,126 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto = detalle;
 				TblProductos producto = new TblProductos();
 
-				producto = (from item in context.TblProductos where item.StrIdProducto.Equals(objeto.StrProducto) select item).FirstOrDefault();
+				//producto = (from item in context.TblProductos where item.StrIdProducto.Equals(objeto.StrProducto) select item).FirstOrDefault();
 				//decimal iva = producto.TblIvas.intValor;
+				Ctrl_Productos _producto = new Ctrl_Productos(autenticacion);
+				producto = _producto.Consultar(objeto.StrProducto);
 
 				TblTransacciones transaccion = new TblTransacciones();
-				transaccion = (from item in context.TblTransacciones where item.IntIdTransaccion.Equals(objeto.IntTransaccion) && item.IntEmpresa.Equals(objeto.IntEmpresa) select item).FirstOrDefault();
+				//transaccion = (from item in context.TblTransacciones where item.IntIdTransaccion.Equals(objeto.IntTransaccion) && item.IntEmpresa.Equals(objeto.IntEmpresa) select item).FirstOrDefault();
+				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+				transaccion = _transaccion.Consultar(objeto.IntTransaccion);
 
+				Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
+				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
+
+				//Tercero encabezado
+				//TblTerceros tercero = new TblTerceros();
+				//Ctrl_Terceros _tercero = new Ctrl_Terceros(autenticacion);
+				//tercero = _tercero.Consultar(detalle.TblDocumentos.StrTercero);
 
 				int decimales_detalle = transaccion.IntDecimalesDet;
 
+				decimal iva_calculado = 0;
+				decimal val_unit_calculado = 0;
 
-				//este calculo tiene su proceso
-				objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
+
+				#region Calculo de Cantidad(Factor - Unidades)
+				//decimal cantidad_calculada = 0;
+				//Validar el calculo de la Cantidad
+				//if (transaccion.IntManFactor == 0)
+				//{
+
+				//} 
+				#endregion
+
+
+				#region Calculo Total
+				//Valida como se calcula el total del detalle
+				if (transaccion.IntIvaIncluido == 0)
+				{
+					objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
+				}
+				else
+				{
+					if (producto.TblIvas.intValor.Value > 0)
+					{
+						val_unit_calculado = decimal.Round((objeto.IntValorUnitario / (producto.TblIvas.intValor.Value + 1)), decimales_detalle, MidpointRounding.AwayFromZero);
+					}
+					else
+					{
+						val_unit_calculado = decimal.Round((objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
+					}
+					objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * val_unit_calculado), decimales_detalle, MidpointRounding.AwayFromZero);
+				}
+				#endregion
+
+
+				#region Calculo del Procentaje y valor del Descuento
 				objeto.IntPorDescuento = (objeto.IntPorDescuento == 0) && (objeto.IntValorDescuento > 0) ? decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal), 8, MidpointRounding.AwayFromZero) : objeto.IntPorDescuento;
 				objeto.IntValorDescuento = (objeto.IntPorDescuento > 0) && (objeto.IntValorDescuento == 0) ? decimal.Round((objeto.IntValorTotal * (objeto.IntPorDescuento)), decimales_detalle, MidpointRounding.AwayFromZero) : objeto.IntValorDescuento;
-				objeto.IntValorIva = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblIvas.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
+
+				#endregion
+
+				//Validacion Calculo de IVA para happgi solo aplica 0 - 1
+				switch (transaccion.IntIva)
+				{
+					//No Aplica IVA
+					case 0:
+						objeto.IntValorIva = decimal.Round(0, decimales_detalle, MidpointRounding.AwayFromZero);
+						break;
+					//Iva es calculado del detalle
+					case 1:
+						iva_calculado = CalculaIva(transaccion, producto, objeto,documento.TblTerceros);
+						objeto.IntValorIva = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblIvas.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
+						break;
+					//IVA es Calculado del Subtotal tomando la tarifa general
+					case 2:
+						objeto.IntValorIva = decimal.Round(0, decimales_detalle, MidpointRounding.AwayFromZero);
+						break;
+					//IVA es Calculado del Valor1 tomando la tarifa general
+					case 3:
+						objeto.IntValorIva = decimal.Round(0, decimales_detalle, MidpointRounding.AwayFromZero);
+						break;
+
+				}
+
+
+				//este calculo tiene su proceso
+				//objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
+
+				#region Asignacion segun el manejo de unidad(Presentacion)
 				objeto.StrUnidad = producto.StrUnidad;
+				#endregion
 
-				if (producto.TblImpuesto1.intValor.Value > 0)
-					objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
-				else if (producto.IntImpConsumo > 0)
-					objeto.IntVrImpuesto1 = decimal.Round((objeto.IntCantidad * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
+				#region Calcula Impuesto al consumo
+				if (transaccion.IntManImpuesto1 == 1)
+				{
+					if (producto.TblImpuesto1.intValor.Value > 0)
+						objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
+					else if (producto.IntImpConsumo > 0)
+						objeto.IntVrImpuesto1 = decimal.Round((objeto.IntCantidad * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
+				} 
+				#endregion
 
+				#region Calcula ReteFte
 
-				objeto.IntReteFte = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblRetencionFte.IntPorcentaje), decimales_detalle, MidpointRounding.AwayFromZero);
+				decimal rete_fte_det_calc = 0;
+				if (producto.TblRetencionFte.IntPorcentaje > 0 || producto.TblRetencionFte.IntPorcentajePn > 0)
+				{
+					if (documento.TblTerceros.IntResp05 == 1)
+					{
+						rete_fte_det_calc = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblRetencionFte.IntPorcentaje), decimales_detalle, MidpointRounding.AwayFromZero);
+					}
+					else
+					{
+						rete_fte_det_calc = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblRetencionFte.IntPorcentajePn), decimales_detalle, MidpointRounding.AwayFromZero);
+					}
+				}
+				objeto.IntReteFte = decimal.Round(rete_fte_det_calc, decimales_detalle, MidpointRounding.AwayFromZero);
+
+				#endregion
+
 				objeto.IntVlrBaseImpto = decimal.Round((objeto.IntValorTotal - objeto.IntValorDescuento), decimales_detalle, MidpointRounding.AwayFromZero);
 
 				if (objeto.IntGratis == true)
@@ -392,6 +493,46 @@ namespace HGICtrlAdministrativo.Movimientos
 			return objeto;
 
 		}
+
+		/// <summary>
+		/// Proceso para calcular IVA del detalle
+		/// </summary>
+		/// <param name="transaccion"></param>
+		/// <param name="producto"></param>
+		/// <param name="detalle"></param>
+		/// <param name="tercero"></param>
+		/// <returns></returns>
+		public decimal CalculaIva(TblTransacciones transaccion, TblProductos producto, TblDetalleDocumentos detalle, TblTerceros tercero)
+		{
+			decimal iva = 0;
+
+			if (transaccion.IntFactura == 0)
+			{
+				if (producto.TblIvas.intValor > 0)
+				{
+					Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
+					TblRetRegimen perfil_trib_iva = _perfil.ObtenerImptosTransacion(transaccion, tercero);
+
+					if (perfil_trib_iva != null)
+					{
+						if (perfil_trib_iva.IntIva == true)
+						{
+							iva = ((detalle.IntValorTotal - detalle.IntValorDescuento) * producto.TblIvas.intValor.Value);
+						}
+					}
+				}
+			}
+			else
+			{
+				if (producto.TblIvas.intValor > 0)
+					iva = ((detalle.IntValorTotal - detalle.IntValorDescuento) * producto.TblIvas.intValor.Value);
+			}
+
+			
+
+			return iva;
+		}
+
 
 		//Se comenta por si se cambia la forma de Calcular el detalle y los totales del documento
 		/*

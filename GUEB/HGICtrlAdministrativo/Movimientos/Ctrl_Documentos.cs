@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.Administracion;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -180,7 +181,9 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.StrObservaciones = objeto.StrObservaciones;
 					objeto_bd.IntVrImpuesto1 = objeto.IntVrImpuesto1;
 
-					objeto_bd = this.Edit(objeto_bd);
+					RecalcularValores(objeto_bd);
+
+					//objeto_bd = this.Edit(objeto_bd);
 
 				}
 
@@ -219,8 +222,9 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 
 			TblDocumentos objeto = documento;
-			TblTransacciones transaccion = new TblTransacciones();
-			transaccion = (from item in context.TblTransacciones where item.IntIdTransaccion.Equals(objeto.IntTransaccion) && item.IntEmpresa.Equals(objeto.IntEmpresa) select item).FirstOrDefault();
+			
+			Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+			TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
 
 			int decimales_totales = transaccion.IntDecimalesTotales;
 			int decimales_cartera = transaccion.IntDecimalesCartera;
@@ -240,7 +244,11 @@ namespace HGICtrlAdministrativo.Movimientos
 			documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
 			documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
 
+			#region Calculo Retención
 			//Falta por agregar las demas validaciones con respecto al calculo de la Rete Fte
+			decimal rete_fte_calculada = CalculaRetFte(transaccion, documento, detalles, documento.TblTerceros);
+			documento.IntRetFte = decimal.Round(rete_fte_calculada, decimales_totales, MidpointRounding.AwayFromZero);
+			/*
 			var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje > 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase > 0)).FirstOrDefault();
 			if (det != null)
 			{
@@ -255,10 +263,44 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (documento.IntRetFte != rete_fte)
 					documento.IntRetFte = decimal.Round(rete_fte, decimales_totales, MidpointRounding.AwayFromZero);
 			}
+			*/
+
+			#endregion
 
 
-			documento.IntNeto = documento.IntTotal - documento.IntRetFte;
+			#region Calculo ReteIVA
+
+			decimal rete_iva_calculada = CalculaReteIva(transaccion, documento, detalles, documento.TblTerceros);
+			documento.IntRetIva = decimal.Round(rete_iva_calculada, decimales_totales, MidpointRounding.AwayFromZero);
+
+			#endregion
+
+			#region Calcula el Neto
+
+			documento.IntNeto = documento.IntTotal;
+
+			Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
+			TblRetRegimen perfil_tributario = _perfil.ObtenerImptosTransacion(transaccion, documento.TblTerceros);
+
+			if (perfil_tributario != null)
+			{
+				//Valida si resta la retefte al total
+				if (perfil_tributario.IntRestaRetFte == true)
+				{
+					documento.IntNeto = documento.IntTotal - documento.IntRetFte;
+				}
+
+				//Valida si resta la reteiva al total
+				if (perfil_tributario.IntRestaRetIva == true)
+				{
+					documento.IntNeto = documento.IntTotal - documento.IntRetIva;
+				}
+
+			}
 			documento.IntNeto = decimal.Round(documento.IntNeto, decimales_cartera, MidpointRounding.AwayFromZero);
+			 
+			#endregion
+
 
 			this.Edit(documento);
 
@@ -445,7 +487,14 @@ namespace HGICtrlAdministrativo.Movimientos
 					throw new ApplicationException("Fecha del documento no pertenece al periodo");
 				}
 
-				//*****'valida si el perido esta guardado, agregarla cuando se tenga el controlador de TblCalendarioEstado(Guardar periodo)
+				//valida si el periodo esta guardado
+				Ctrl_CalendarioEstado _calendarioestado = new Ctrl_CalendarioEstado(autenticacion);
+				TblCalendarioEstado calendarioestado = _calendarioestado.Consultar(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo,autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Codigo);
+				if (calendarioestado != null)
+				{
+					if (calendarioestado.IntCerrado == 1)
+						throw new ApplicationException("El periodo se encuentra cerrado");
+				}
 
 				if (transaccion.IntManConsecutivo == 1 && seccion == 1)
 				{
@@ -559,6 +608,157 @@ namespace HGICtrlAdministrativo.Movimientos
 			}
 
 			//return objeto_retorno;
+		}
+
+
+
+		/// <summary>
+		/// Proceso para calcular ReteFte de los totales
+		/// </summary>
+		/// <param name="transaccion"></param>
+		/// <param name="producto"></param>
+		/// <param name="detalle"></param>
+		/// <param name="tercero"></param>
+		/// <returns></returns>
+		public decimal CalculaRetFte(TblTransacciones transaccion, TblDocumentos documento, List<TblDetalleDocumentos> detalles, TblTerceros tercero)
+		{
+			decimal retefte = 0;
+
+			Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
+			TblRetRegimen perfil_trib_retefte = _perfil.ObtenerImptosTransacion(transaccion, tercero);
+
+			if (perfil_trib_retefte != null)
+			{
+				if (perfil_trib_retefte.BolRetFuente == true)
+				{
+					//Obtengo del detalle la retefte con mayor base
+					var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje >= 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase >= 0)).OrderBy(x => x.TblProductos.TblRetencionFte.IntBase).FirstOrDefault();
+
+					//Indica Tipo transaccion: 1 - Documento, 2 - Pagos,  3 - Causaciones
+					if (transaccion.IntCausacion == 1)
+					{
+						if (tercero.IntNoManejaBases == 0)
+						{
+							if (det != null)
+							{
+								if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+									retefte = detalles.Sum(v => v.IntReteFte);
+
+							}
+						}
+						else if (transaccion.IntBaseReteFteXTercero == 1)
+						{
+							if (det != null)
+							{
+								retefte = detalles.Sum(v => v.IntReteFte);
+							}
+						}
+					}
+					
+				}
+			}
+
+			return retefte;
+		}
+
+		/// <summary>
+		/// Proceso para calcular ReteFte de los totales
+		/// </summary>
+		/// <param name="transaccion"></param>
+		/// <param name="producto"></param>
+		/// <param name="detalle"></param>
+		/// <param name="tercero"></param>
+		/// <returns></returns>
+		public decimal CalculaReteIva(TblTransacciones transaccion, TblDocumentos documento, List<TblDetalleDocumentos> detalles, TblTerceros tercero)
+		{
+			decimal reteiva = 0;
+			bool calcular_reteiva = false;
+
+			Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
+			TblRetRegimen perfil_trib_reteiva = _perfil.ObtenerImptosTransacion(transaccion, tercero);
+
+			//Se valida si esta parametrizado el perfil tributario en la transaccion
+			if (perfil_trib_reteiva != null)
+			{
+				//Obtengo del detalle la retefte con mayor base
+				var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje > 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase > 0)).OrderByDescending(x => x.TblProductos.TblRetencionFte.IntBase).FirstOrDefault();
+
+				if (det != null)
+				{
+					if (transaccion.IntBaseReteIvaXTercero == 0 )
+					{
+						if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+						{
+							calcular_reteiva = true;
+						}
+						else if (documento.IntRetFte > 0)
+						{
+							calcular_reteiva = true;
+						}
+					}
+					else
+					{
+						if (tercero.IntNoManejaBasesReteIva == 1)
+						{
+							calcular_reteiva = true;
+						}
+						else if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+						{
+							calcular_reteiva = true;
+						}
+						else if (documento.IntRetFte > 0)
+						{
+							calcular_reteiva = true;
+						}
+					}
+					
+				}
+				else
+				{
+					calcular_reteiva = true;
+				}
+
+				if (calcular_reteiva == true)
+				{
+					if (perfil_trib_reteiva.IntRetIva > 0 && documento.IntIva > 0)
+					{
+						reteiva = (decimal)(documento.IntIva * perfil_trib_reteiva.IntRetIva);
+					}
+					else if (perfil_trib_reteiva.IntRetIvaSubTotal > 0)
+					{
+						reteiva = (decimal)(documento.IntSubtotal * perfil_trib_reteiva.IntRetIvaSubTotal);
+					}
+				}
+				
+			}
+
+			return reteiva;
+		}
+
+
+		/// <summary>
+		/// Recalcula los valores del detalle y totales del documento
+		/// </summary>
+		/// <param name="objeto"></param>
+		public void RecalcularValores(TblDocumentos objeto)
+		{
+			if (objeto == null)
+				throw new ApplicationException("No se encontraron datos.");
+
+			if (objeto.TblDetalleDocumentos == null)
+			{
+				Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(autenticacion);
+				objeto.TblDetalleDocumentos = _detalle.Consultar(objeto.IntTransaccion, objeto.IntDocumento);
+			}
+
+			foreach (TblDetalleDocumentos item in objeto.TblDetalleDocumentos)
+			{
+				Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(autenticacion);
+				_detalle.Actualizar(item);
+			}
+
+			//Proceso que hace ERP
+			TotalesDocumento(ref objeto);
 		}
 
 

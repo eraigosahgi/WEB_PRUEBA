@@ -2307,6 +2307,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					$("#txtDocumento").val(data.IntDocumento);
 					txt_hgi_Documento_idSeguridad = data.IdSeguridad;
 					ConsultarDetalleProductos(data);
+					LlenarEncabezado_Documento(data);
 					setTimeout(function () {
 						$('input[accesskey="codigo_producto"]:last').focus();
 					}

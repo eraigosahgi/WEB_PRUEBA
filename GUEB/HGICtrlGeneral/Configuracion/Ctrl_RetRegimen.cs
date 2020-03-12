@@ -200,5 +200,32 @@ namespace HGICtrlGeneral.Configuracion
 			return datos;
 		}
 
+		/// <summary>
+		/// Obtiene un perfil tributario del tercero parametrizado en la transaccion
+		/// </summary>
+		/// <param name="transaccion"></param>
+		/// <param name="tercero"></param>
+		/// <returns></returns>
+		public TblRetRegimen ObtenerImptosTransacion(TblTransacciones transaccion, TblTerceros tercero)
+		{
+			//TblRetRegimen objeto_retorno = new TblRetRegimen();
+
+			bool tercero_resp07 = (tercero.IntResp07 == 1) ? true : false;
+			bool tercero_resp09 = (tercero.IntResp09 == 1) ? true : false;
+			bool tercero_granc = (tercero.IntGranContribuyente == 1) ? true : false;
+			bool tercero_aut = (tercero.IntAutoRetenedor == 1) ? true : false;
+
+			TblRetRegimen objeto_retorno = (from item in context.TblRetRegimen
+				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+				      && item.IntTransaccion == transaccion.IntIdTransaccion
+				      && item.IntTerceroReg == tercero.IntRegimen
+				      && item.IntTerceroResp07 == tercero_resp07
+				      && item.IntTerceroResp09 == tercero_resp09
+				      && item.IntTerceroGranC == tercero_granc
+				      && item.IntTerceroAutoR == tercero_aut
+				select item).FirstOrDefault();
+			return objeto_retorno;
+		}
+
 	}
 }
