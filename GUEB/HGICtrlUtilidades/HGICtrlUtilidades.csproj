@@ -37,6 +37,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Services" />
@@ -114,6 +115,7 @@
     <Compile Include="Objetos\Generales\Notificacion.cs" />
     <Compile Include="Objetos\Correos\ArchivoUrl.cs" />
     <Compile Include="Objetos\Correos\DestinatarioEmail.cs" />
+    <Compile Include="Objetos\Generales\ObjetoVistaPrevia.cs" />
     <Compile Include="Objetos\Logs\LogArchivo.cs" />
     <Compile Include="Objetos\Logs\LogClase.cs" />
     <Compile Include="Objetos\Logs\LogDetalle.cs" />

@@ -62,7 +62,7 @@ var detalle_en_blanco = {
 };
 
 //Controlador de consulta de documentos
-app.controller('DocumentosConsultaController', function DocumentosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvTransacciones) {
+app.controller('DocumentosConsultaController', function DocumentosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos) {
 
 
 	$('#lbltituloPagina').text("Consulta de Documentos");
@@ -343,9 +343,10 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 											if (options.data.IdSeguridad == null) {
 												LoadSwalBasic('error', 'Proceso', "Documento sin Id de Seguridad", 'btn btn-danger', 'Aceptar');
-											}else{
+											} else {
 												SrvDocumentosElectronicos.ObtenerDocumento(options.data.IdSeguridad, options.data.StrTransaccion).then(function (data) {
-													window.open("http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data);
+													//													window.open("http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
+													window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
 												});
 											}
 
@@ -1709,7 +1710,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				window.open(url_pdf);
 			} else {
 				SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
-					window.open("http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data);					
+					//													window.open("http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
+					window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
 				});
 			}
 			//$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();			

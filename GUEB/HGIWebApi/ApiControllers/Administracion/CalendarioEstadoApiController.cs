@@ -25,7 +25,7 @@ namespace HGIWebApi.ApiControllers.Administracion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				Ctrl_CalendarioEstado _parametros = new Ctrl_CalendarioEstado(auth);
 

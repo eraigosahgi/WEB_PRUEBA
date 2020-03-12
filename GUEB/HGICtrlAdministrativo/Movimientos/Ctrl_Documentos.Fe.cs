@@ -670,14 +670,11 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			return Tercero_obj;
 		}
+	
 
+		#region Vista Previa o Impresión
 
-
-
-
-		#region
-
-		public dynamic ObtenerDocumento(Guid id_documento, TblTransacciones transaccion)
+		public dynamic ObtenerDocumentoVistaPrevia(Guid id_documento, TblTransacciones transaccion,out string ruta_plataforma)
 		{
 
 			bool instanciar = true;
@@ -689,7 +686,8 @@ namespace HGICtrlAdministrativo.Movimientos
 			AmbientesUrl aenum_ambiente = Cl_Enumeracion.GetEnumObjectByValue<AmbientesUrl>(transaccion.IntEstadoFacturaE);
 			string ruta_plataforma_servicios = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
 			Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
-			string url_plataforma = clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, aenum_ambiente, 1);
+			ruta_plataforma = clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, aenum_ambiente, 1);
+
 
 			try
 			{
@@ -697,23 +695,29 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (id_documento == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+
+
+				Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
+				TblDocumentos documento = _documento.ConsultarPorCodigo(id_documento);
+
 				//Obtengo el serial de FE de la empresa
 				Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
 				TblEmpresas empresa = _empresa.Consultar(this.autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
-				if (empresa == null || string.IsNullOrEmpty(empresa.StrSerialFacturaE))
-					throw new ApplicationException("No se encontro Serial de FE configurado en la Empresa");
+				//if (empresa == null || string.IsNullOrEmpty(empresa.StrSerialFacturaE))
+				//	throw new ApplicationException("No se encontro Serial de FE configurado en la Empresa");
 
 				Ctrl_Terceros _obligado = new Ctrl_Terceros(autenticacion);
 				TblTerceros obligado = _obligado.Consultar(empresa.StrNit);
 
 
-				//se valida si hay que resetear por que ya se sincronizo segun la CantidadEnvioDoc 
-				if (instanciar == true)
-				{
+				////se valida si hay que resetear por que ya se sincronizo segun la CantidadEnvioDoc 
+				//if (instanciar == true)
+				//{
 
-					//Proceso para validar que tipo de documento se va a enviar
-					if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+				//Proceso para validar que tipo de documento se va a enviar
+				//if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+				if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode())
 					{
 						Lista_documentos = new List<HGInetFeAPI.ServicioFactura.Factura>();
 						respuesta_Fe = new List<HGInetFeAPI.ServicioFactura.DocumentoRespuesta>();
@@ -741,11 +745,10 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 
-					instanciar = false;
-				}
-
-
-				return ConvertirFe(id_documento, empresa, transaccion, obligado,true);
+				//	instanciar = false;
+				//}
+				
+				return ConvertirFeEncabezado(documento, transaccion, obligado, empresa);
 
 			}
 			catch (Exception e)
@@ -758,6 +761,5 @@ namespace HGICtrlAdministrativo.Movimientos
 			}
 		}
 		#endregion
-
 	}
 }

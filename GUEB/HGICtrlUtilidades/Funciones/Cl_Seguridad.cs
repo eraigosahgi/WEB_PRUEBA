@@ -297,5 +297,17 @@ namespace HGICtrlUtilidades
 			return sb.ToString();
 		}
 
+		/// <summary>
+		/// Encriptar Objeto para envio a Plataforma de servicios
+		/// </summary>
+		/// <param name="_cadenaAencriptar"></param>
+		/// <returns></returns>
+		public  static string EncriptarObjeto(string _cadenaAencriptar)
+		{
+			var plainTextBytes = System.Text.Encoding.UTF8.GetBytes(_cadenaAencriptar);
+			return System.Convert.ToBase64String(plainTextBytes);
+		}
+
+
 	}
 }

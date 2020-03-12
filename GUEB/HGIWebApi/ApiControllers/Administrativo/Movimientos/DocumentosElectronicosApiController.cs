@@ -14,6 +14,8 @@ using System.Web;
 using System.Web.Http;
 using HGICtrlUtilidades.Enumerables.DatosFijos;
 using WebApi.Jwt.Filters;
+using System.Drawing;
+using HGICtrlUtilidades.Objetos.Generales;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 {
@@ -157,12 +159,21 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(auth);
 				TblTransacciones transaccion = _transaccion.Consultar(id_transaccion);
 
-				var resultado = _documento.ObtenerDocumento(id_documento, transaccion);
+				string ruta_plataforma = string.Empty;
+				var resultado = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
 
-				string result = EncriptarObjeto(JsonConvert.SerializeObject(resultado));
+				ObjetoVistaPrevia Config = new ObjetoVistaPrevia();
+
+				Config.color = Color.Red;
+				Config.texto = "DOCUMENTO SIN VALIDAR POR LA DIAN";
+				Config.codigo_formato = 1;
+				Config.marca_de_agua = true;
+				Config.tipo_documento = (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode()) ? TipoDocumentoElectronico.Factura.GetHashCode() : transaccion.IntTipoDocumentoElectronico;
+
+				var Resultado = new { Documento = Cl_Seguridad.EncriptarObjeto(JsonConvert.SerializeObject(resultado)), Configuracion = Cl_Seguridad.EncriptarObjeto(JsonConvert.SerializeObject(Config)), Ruta_Plataforma = ruta_plataforma };
 
 				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, result);
+				return Request.CreateResponse(HttpStatusCode.OK, Resultado);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -177,13 +188,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 		}
 
-
-		private static string EncriptarObjeto(string _cadenaAencriptar)
-		{
-			var plainTextBytes = System.Text.Encoding.UTF8.GetBytes(_cadenaAencriptar);
-			return System.Convert.ToBase64String(plainTextBytes);
-		}
-
+		
+		
 
 		// GET: api/DocumentosApi
 		[JwtAuthentication]
@@ -197,7 +203,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
 
-				List<TblFacturaE> documentos = _documento.ConsultarPorFechas(codigo_transaccion,fecha_ini,fecha_fin);
+				List<TblFacturaE> documentos = _documento.ConsultarPorFechas(codigo_transaccion, fecha_ini, fecha_fin);
 
 				object resultado;
 				//Resultado de validación con permisos
