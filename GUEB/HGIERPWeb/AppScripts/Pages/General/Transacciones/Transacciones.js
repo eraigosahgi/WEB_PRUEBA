@@ -2258,6 +2258,7 @@ function TransaccionesIrAGestion() {
 
 
 function CambiarTab(Tab) {
+	cerrarModal("panelfondoComboTabla");
 	$("#tabs_documento_General").removeClass("active");
 	$("#tabs_transaccion_content_General").removeClass("active");
 

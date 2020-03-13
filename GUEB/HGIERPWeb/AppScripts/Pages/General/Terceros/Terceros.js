@@ -1022,6 +1022,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 
 	function CambiarTabTerceros(Tab) {
+
+		cerrarModal("panelfondoComboTabla");
 		$("#tabs_tercero_General").removeClass("active");
 		$("#tabs_tercero_content_General").removeClass("active");
 
