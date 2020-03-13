@@ -30,5 +30,31 @@ namespace HGICtrlUtilidades
 			return array;
 
 		}
+
+		/// <summary>
+		/// Convierte una lista de string a un string
+		/// </summary>
+		/// <param name="lista">lista de string</param>
+		/// <param name="seperador">caracter</param>
+		/// <returns></returns>
+		public static string ConvertirListToString(List<string> lista, string seperador)
+		{
+			string dato = string.Join(seperador, lista.ToList());
+
+			return dato;
+		}
+
+		/// <summary>
+		/// Convierte una lista de Guid a un string
+		/// </summary>
+		/// <param name="lista">lista de string</param>
+		/// <param name="seperador">caracter</param>
+		/// <returns></returns>
+		public static string ConvertirListGuidToString(List<Guid> lista, string seperador)
+		{
+			string dato = string.Join(seperador, lista.ToList());
+
+			return dato;
+		}
 	}
 }

@@ -1,6 +1,4 @@
 ﻿
-var list_doc_idSeguridad = [];
-
 //Controlador de consulta de documentos
 app.controller('DocumentosElectronicosConsultaController', function DocumentosElectronicosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvDocumentosElectronicos, SrvPSConfiguraciones) {
 
@@ -11,6 +9,8 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 	var txtDocumento_Electronico_RutaFE = "";
 	var fecha_inicio = new Date().toDateString();
 	var fecha_fin = new Date().toDateString();
+	var list_doc_idSeguridad = [];
+	var list_guid_estado = [];
 
 	var now = new Date().toDateString();
 
@@ -187,10 +187,6 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
 
 			});
-
-
-
-
 
 		});
 
@@ -380,136 +376,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 	function ObtenerPorFechas(codigo_transaccion, fecha_incial, fecha_final) {
 		SrvDocumentosElectronicos.ObtenerPorFechas(codigo_transaccion, fecha_incial, fecha_final).then(function (DocumentosE) {
 			//Documentos = Documentos.Datos;
-			$("#ListagridDocumentosElectronicosEnviados").dxDataGrid({
-				dataSource: DocumentosE,
-				rowAlternationEnabled: true,
-				showRowLines: true,
-				showColumnLines: true,
-				showBorders: true,
-				focusedRowEnabled: true,
-				allowColumnResizing: true,
-				keyExpr: "IdSeguridad",
-				filterRow: {
-					visible: true,
-					applyFilter: "auto"
-				},
-				headerFilter: {
-					visible: Agregar
-				},
-				paging: {
-					pageSize: 10
-				},
-				pager: {
-					showPageSizeSelector: true,
-					allowedPageSizes: [10, 15, 20],
-					showInfo: true
-				},
-				columnChooser: {
-					enabled: true,
-					mode: "select",
-					title: "Selector de Columnas"
-				},
-				onFocusedRowChanged: function (e) {
-					try {
-						CodigoProductoGlobal = e.row.key;
-					} catch (e) {
-						$("#ListagridDocumentosElectronicosEnviados").dxDataGrid("instance").refresh();
-					}
-				},
-				columns: [
-					{
-						dataField: "IdSeguridad",
-						visible: false
-					}, {
-						caption: "Gestión",
-						width: "auto",
-						cellTemplate: function (container, options) {
-
-
-							var linkPDF = (options.data.StrRutaPDF != null && options.data.StrRutaPDF != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"   href="' + options.data.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
-
-							var linkXML = (options.data.StrRutaXML != null && options.data.StrRutaXML != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"   href="' + options.data.StrRutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
-
-							var linkAud = (options.data.StrUrlAuditoria != null && options.data.StrUrlAuditoria != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"   href="' + options.data.StrUrlAuditoria + '" target="_blank"; class="icon-copy" title="ver Auditoria"></a>' : ""
-
-
-							$("<div>")
-								.append(
-									$(linkPDF).dxButton({
-										onClick: function () {
-
-										}
-									}).removeClass("dx-button dx-button-normal dx-widget")
-								).append(
-									$(linkXML).dxButton({
-										onClick: function () {
-
-										}
-									}).removeClass("dx-button dx-button-normal dx-widget")
-								).append(
-									$(linkAud).dxButton({
-										onClick: function () {
-
-										}
-									}).removeClass("dx-button dx-button-normal dx-widget")
-								)
-
-								.append($(""))
-								.appendTo(container);
-						}
-					},
-					{
-						caption: "Documento",
-						dataField: "IntDocumento",
-						dataType: "string"
-					}, {
-						caption: "Estado",
-						dataField: "descripcion_estado",
-						cellTemplate: function (container, options) {
-
-							$("<div>")
-
-								.append($(ColocarEstado(options.data.IntEstado, options.data.descripcion_estado)))
-								.appendTo(container);
-						}
-					}, {
-						caption: "Fecha Doc",
-						dataField: "DatFecha",
-						dataType: "date",
-						format: "yyyy-MM-dd",
-					}, {
-						caption: "Fecha Envío",
-						dataField: "DatFechaEnvio",
-						dataType: "date",
-						format: "yyyy-MM-dd",
-					}, {
-						caption: "Fecha Proceso",
-						dataField: "DatFechaProceso",
-						dataType: "date",
-						format: "yyyy-MM-dd",
-						visible: false,
-					}, {
-						caption: "Identificación Adquiriente",
-						dataField: "StrTercero",
-					}, {
-						caption: "Nombre Adquiriente",
-						dataField: "StrNombre",
-						dataType: "string"
-					}, {
-						caption: "Aceptación",
-						dataField: "IntAceptacionAdquiriente",
-						dataType: "string"
-					}, {
-						caption: "Observación",
-						dataField: "StrMotivoRechazo",
-						dataType: "string"
-					}
-				]
-
-
-			});
-
-
+			LlenarGridConsulta(DocumentosE);
 		});
 
 		$("#Documento_Electronico_Consulta_FechaInicial").dxDateBox({ value: fecha_incial });
@@ -552,9 +419,148 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 		icon: "refresh",
 		type: 'success',
 		onClick: function (e) {
-			ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
+			SrvDocumentosElectronicos.ActualizarEstados(list_guid_estado, txt_hgi_Documentos_Electronicos_Transaccion).then(function (data) {
+				list_guid_estado = [];
+				LlenarGridConsulta(data);
+			});
 		}
 	};
+
+
+	LlenarGridConsulta = function (datos) {
+		list_guid_estado = [];
+		datos.forEach(function callback(item) {
+			list_guid_estado.push(item.IdSeguridad);
+		});
+		$("#ListagridDocumentosElectronicosEnviados").dxDataGrid({
+			dataSource: datos,
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			focusedRowEnabled: true,
+			allowColumnResizing: true,
+			keyExpr: "IdSeguridad",
+			filterRow: {
+				visible: true,
+				applyFilter: "auto"
+			},
+			headerFilter: {
+				visible: Agregar
+			},
+			paging: {
+				pageSize: 10
+			},
+			pager: {
+				showPageSizeSelector: true,
+				allowedPageSizes: [10, 15, 20],
+				showInfo: true
+			},
+			columnChooser: {
+				enabled: true,
+				mode: "select",
+				title: "Selector de Columnas"
+			},
+			onFocusedRowChanged: function (e) {
+				try {
+					CodigoProductoGlobal = e.row.key;
+				} catch (e) {
+					$("#ListagridDocumentosElectronicosEnviados").dxDataGrid("instance").refresh();
+				}
+			},
+			columns: [
+				{
+					dataField: "IdSeguridad",
+					visible: false
+				}, {
+					caption: "Gestión",
+					width: "auto",
+					cellTemplate: function (container, options) {
+												
+						var linkPDF = (options.data.StrRutaPDF != null && options.data.StrRutaPDF != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"   href="' + options.data.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
+
+						var linkXML = (options.data.StrRutaXML != null && options.data.StrRutaXML != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"   href="' + options.data.StrRutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
+
+						var linkAud = (options.data.StrUrlAuditoria != null && options.data.StrUrlAuditoria != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"   href="' + options.data.StrUrlAuditoria + '" target="_blank"; class="icon-copy" title="ver Auditoria"></a>' : ""
+
+
+						$("<div>")
+							.append(
+								$(linkPDF).dxButton({
+									onClick: function () {
+
+									}
+								}).removeClass("dx-button dx-button-normal dx-widget")
+							).append(
+								$(linkXML).dxButton({
+									onClick: function () {
+
+									}
+								}).removeClass("dx-button dx-button-normal dx-widget")
+							).append(
+								$(linkAud).dxButton({
+									onClick: function () {
+
+									}
+								}).removeClass("dx-button dx-button-normal dx-widget")
+							)
+
+							.append($(""))
+							.appendTo(container);
+					}
+				},
+				{
+					caption: "Documento",
+					dataField: "IntDocumento",
+					dataType: "string"
+				}, {
+					caption: "Estado",
+					dataField: "descripcion_estado",
+					cellTemplate: function (container, options) {
+
+						$("<div>")
+
+							.append($(ColocarEstado(options.data.IntEstado, options.data.descripcion_estado)))
+							.appendTo(container);
+					}
+				}, {
+					caption: "Fecha Doc",
+					dataField: "DatFecha",
+					dataType: "date",
+					format: "yyyy-MM-dd",
+				}, {
+					caption: "Fecha Envío",
+					dataField: "DatFechaEnvio",
+					dataType: "date",
+					format: "yyyy-MM-dd",
+				}, {
+					caption: "Fecha Proceso",
+					dataField: "DatFechaProceso",
+					dataType: "date",
+					format: "yyyy-MM-dd",
+					visible: false,
+				}, {
+					caption: "Identificación Adquiriente",
+					dataField: "StrTercero",
+				}, {
+					caption: "Nombre Adquiriente",
+					dataField: "StrNombre",
+					dataType: "string"
+				}, {
+					caption: "Aceptación",
+					dataField: "IntAceptacionAdquiriente",
+					dataType: "string"
+				}, {
+					caption: "Observación",
+					dataField: "StrMotivoRechazo",
+					dataType: "string"
+				}
+			]
+
+
+		});
+
+	}
 
 
 });
@@ -564,6 +570,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 function TeclaEnterDocumentoElectronicoTransacciones() {
 
 	angular.element('#DocumentosElectronicosConsultaController').scope().TeclaEnterDocumentoElectronicoTransaccionesCtrl(txt_hgi_Documentos_Electronicos_Transaccion);
+	$('#tabs_documento_Envio').focus();
 }
 
 

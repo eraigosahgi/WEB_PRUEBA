@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 using HGIData.Modelo;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
+using System.Configuration;
+using HGICtrlGeneral;
+using HGInetFeAPI.ServicioDocumento;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -129,27 +132,15 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
 		/// <returns>objeto</returns>
-		public TblFacturaE Actualizar(object respuesta, TblTransacciones transaccion, string error_mensaje = "")
+		public void Actualizar(object respuesta, TblTransacciones transaccion, string error_mensaje = "")
 		{
 			if (respuesta == null)
 				throw new ApplicationException("No se encontraron datos.");
 
 			var respuesta_Fe = (dynamic)null;
 
-			if (transaccion.IntTipoDocumentoElectronico < 2 || transaccion.IntTipoDocumentoElectronico > 3)
-			{
-				respuesta_Fe = new List<HGInetFeAPI.ServicioFactura.DocumentoRespuesta>();
-			}
-			else if (transaccion.IntTipoDocumentoElectronico == 3)
-			{
-				respuesta_Fe = new List<HGInetFeAPI.ServicioNotaCredito.DocumentoRespuesta>();
-			}
-			else if (transaccion.IntTipoDocumentoElectronico == 2)
-			{
-				respuesta_Fe = new List<HGInetFeAPI.ServicioNotaDebito.DocumentoRespuesta>();
-			}
-
 			TblFacturaE objeto_bd = null;
+			string cufe = string.Empty;
 
 			respuesta_Fe = respuesta;
 
@@ -220,6 +211,7 @@ namespace HGICtrlAdministrativo.Movimientos
 							objeto_bd.StrRutaPDF = item.UrlPdf;
 							objeto_bd.StrUrlAnexos = item.UrlAnexo;
 							objeto_bd.IntVersionFe = (short)item.IdVersionDian;
+							cufe = item.Cufe;
 
 							if (!string.IsNullOrEmpty(item.UrlAuditoria))
 								objeto_bd.StrUrlAuditoria = item.UrlAuditoria;
@@ -252,9 +244,25 @@ namespace HGICtrlAdministrativo.Movimientos
 					if (Actualizar == true)
 					{
 						objeto_bd = this.Edit(objeto_bd);
+
+						if (objeto_bd.IntProceso > 2 && objeto_bd.IntProceso < 92)
+						{
+							//Actualiza documento el CUFE
+							try
+							{
+								Ctrl_Documentos _doc = new Ctrl_Documentos(autenticacion);
+								TblDocumentos obj_doc = _doc.ConsultarPorCodigo(objeto_bd.IdSeguridad);
+								if (string.IsNullOrEmpty(obj_doc.StrFacturaECufe) || !obj_doc.StrFacturaECufe.Equals(cufe))
+								{
+									obj_doc.StrFacturaECufe = cufe;
+									_doc.Edit(obj_doc);
+								}
+							}
+							catch (Exception)
+							{
+							}
+						}
 					}
-
-
 				}
 
 			}
@@ -267,8 +275,6 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
-
-			return objeto_bd;
 		}
 
 
@@ -368,6 +374,118 @@ namespace HGICtrlAdministrativo.Movimientos
 				select item).ToList();
 
 			return datos;
+		}
+
+
+		public List<TblFacturaE> ActualizarEstadoDocumento(List<Guid> list_id_documento, string idtransaccion)
+		{
+			List<TblFacturaE> objeto_retorno = null;
+			int cant_doc_peticion = 100;
+			List<Guid> paquete_peticion = null;
+			int LotePeticion = 0;
+
+			try
+			{
+				List<TblFacturaE> list_doc_enviados = Consultar(list_id_documento);
+				List<Guid> list_doc_consulta = list_doc_enviados.Where(v => v.IntProceso != 99 && v.IntProcesoFinalizado == 0).Select(x => x.IdSeguridad).ToList();
+
+				if (list_doc_consulta.Count > 0)
+				{
+					if (list_doc_consulta.Count <= cant_doc_peticion)
+					{
+						ConsultarEstadoFE(list_doc_consulta, idtransaccion);
+					}
+					else
+					{
+						foreach (Guid item in list_doc_consulta)
+						{
+							LotePeticion += 1;
+							paquete_peticion.Add(item);
+							if (paquete_peticion.Count == cant_doc_peticion)
+							{
+								ConsultarEstadoFE(paquete_peticion, idtransaccion);
+								paquete_peticion = new List<Guid>();
+
+							}
+							else if (LotePeticion == list_doc_consulta.Count)
+							{
+								ConsultarEstadoFE(paquete_peticion, idtransaccion);
+							}
+						}
+					}
+				}
+				else
+				{
+					throw new ApplicationException("No se encontraron datos para actualizar en FactuaE.");
+				}
+
+				objeto_retorno = Consultar(list_id_documento);
+
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				//if (objeto_retorno != null)
+				//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto_retorno.IntTransaccion, objeto_retorno.IntDocumento);
+
+				Cl_RegistroLog.Guardar(idtransaccion, "documentos_electronicos", e.Message, e.InnerException.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+
+		public void ConsultarEstadoFE(List<Guid> list_id_documento, string idtransaccion)
+		{
+			//List<TblFacturaE> objeto_respuesta = null;
+
+			List<DocumentoRespuesta> respuesta_Fe = new List<DocumentoRespuesta>();
+			var obeto_respuesta_Fe = (dynamic)null;
+			int tipo_doc = 1;
+
+			Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+			TblTransacciones transaccion = _transaccion.Consultar(idtransaccion);
+
+			if(transaccion == null || transaccion.IntTipoDocumentoElectronico == 0 || transaccion.IntEstadoFacturaE == 0)
+				throw new ApplicationException("Transacción mal parametrizada");
+
+			//Obtengo el serial de FE de la empresa
+			Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+			TblEmpresas empresa = _empresa.Consultar(this.autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+			if (empresa == null || string.IsNullOrEmpty(empresa.StrSerialFacturaE))
+				throw new ApplicationException("No se encontro Serial de FE configurado en la Empresa");
+
+			//Proceso para validar que tipo de documento se va a enviar
+			if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+			{
+				tipo_doc = TipoDocumentoElectronico.Factura.GetHashCode();
+			}
+			else
+			{
+				tipo_doc = transaccion.IntTipoDocumentoElectronico;
+			}
+
+			//Proceso para Obtener ruta de la plataforma segun el ambiente configurado en la transaccion
+			AmbientesUrl aenum_ambiente = Cl_Enumeracion.GetEnumObjectByValue<AmbientesUrl>(transaccion.IntEstadoFacturaE);
+			string ruta_plataforma_servicios = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
+			Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
+			string url_plataforma = clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, aenum_ambiente, 1);
+
+			//Convierto el listado de guid a un string separado por comas
+			string list_doc_peticion = Cl_Coleccion.ConvertirListGuidToString(list_id_documento, ",");
+			
+			respuesta_Fe = HGInetFeAPI.Ctl_Documentos.ObtenerPorCodigoRegistro(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, list_doc_peticion,tipo_doc);
+			obeto_respuesta_Fe = respuesta_Fe;
+
+			//objeto_respuesta = Actualizar(obeto_respuesta_Fe, transaccion);
+			Actualizar(obeto_respuesta_Fe, transaccion);
+
+			//return objeto_respuesta;
 		}
 
 

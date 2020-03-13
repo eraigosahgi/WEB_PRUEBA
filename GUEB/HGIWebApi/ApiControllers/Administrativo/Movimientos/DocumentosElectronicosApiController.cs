@@ -50,7 +50,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					d.TblDocumentos.StrTercero,
 					d.TblDocumentos.TblTerceros.StrNombre,
 					d.TblDocumentos.TblTerceros.StrMailFE,
-					d.Strmensaje,
+					Strmensaje = (string.IsNullOrEmpty(d.Strmensaje)) ? string.Empty : d.Strmensaje ,
 					d.TblDocumentos.IntNeto,
 					d.IdSeguridad,
 					Permiso = new
@@ -250,6 +250,67 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 		}
+
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/DocumentosElectronicos/ActualizarEstados")]
+		public HttpResponseMessage ActualizarEstados(string id_transaccion, List<Guid> list_doc_idSeguridad)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
+
+				List<TblFacturaE> documentos = _documento.ActualizarEstadoDocumento(list_doc_idSeguridad, id_transaccion);
+
+
+				//Generamos respuesta de la petición
+				//Resultado de validación con permisos
+				var resultado = documentos.Select(d => new
+				{
+					d.IntTransaccion,
+					d.IntDocumento,
+					d.IntProceso,
+					d.IntEstado,
+					d.TblDocumentos.DatFecha,
+					d.DatFechaProceso,
+					d.DatFechaEnvio,
+					d.TblDocumentos.StrTercero,
+					d.TblDocumentos.TblTerceros.StrNombre,
+					d.TblDocumentos.TblTerceros.StrMailFE,
+					descripcion_estado = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)d.IntEstado)),
+					IntAceptacionAdquiriente = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<AceptacionAdquiriente>((int)d.IntAceptacionAdquiriente)),
+					d.StrMotivoRechazo,
+					d.StrRutaPDF,
+					d.StrRutaXML,
+					d.StrUrlAuditoria,
+					d.IdSeguridad,
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+					}
+				});
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
 
 
 

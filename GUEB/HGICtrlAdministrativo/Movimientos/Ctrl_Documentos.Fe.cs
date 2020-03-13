@@ -35,7 +35,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			var respuesta_Fe = (dynamic)null;
 			var respuesta_error = (dynamic)null;
 			Ctrl_DocumentosElectronicos _facturae = null;
-			TblFacturaE doc_facturae = null;
+			//List<TblFacturaE> doc_facturae = null;
 
 			//Proceso para Obtener ruta de la plataforma segun el ambiente configurado en la transaccion
 			AmbientesUrl aenum_ambiente = Cl_Enumeracion.GetEnumObjectByValue<AmbientesUrl>(transaccion.IntEstadoFacturaE);
@@ -114,26 +114,60 @@ namespace HGICtrlAdministrativo.Movimientos
 						{
 							if (LotePeticion == CantidadEnvioDoc)
 							{
-								respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
+								if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+								{
+									respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
+								}
+								else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
+								{
+									respuesta_Fe = HGInetFeAPI.Ctl_NotaCredito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
+								}
+								else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+								{
+									respuesta_Fe = HGInetFeAPI.Ctl_NotaDebito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
+								}
+								
 								LotePeticion = Lista_documentos.count;
 								instanciar = true;
 
 								//Actualiza TblFacturaE
 								_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-								doc_facturae = _facturae.Actualizar(respuesta_Fe, transaccion);
+								_facturae.Actualizar(respuesta_Fe, transaccion);
 							}
 							else if (LotePeticion == id_documentos.Count)
 							{
-								respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
+								if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+								{
+									respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
+								}
+								else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
+								{
+									respuesta_Fe = HGInetFeAPI.Ctl_NotaCredito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
+								}
+								else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+								{
+									respuesta_Fe = HGInetFeAPI.Ctl_NotaDebito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
+								}
 								_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-								doc_facturae = _facturae.Actualizar(respuesta_Fe, transaccion);
+								_facturae.Actualizar(respuesta_Fe, transaccion);
 							}
 						}
 						else if (LotePeticion == id_documentos.Count)
 						{
-							respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
+							if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+							{
+								respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
+							}
+							else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
+							{
+								respuesta_Fe = HGInetFeAPI.Ctl_NotaCredito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
+							}
+							else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+							{
+								respuesta_Fe = HGInetFeAPI.Ctl_NotaDebito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
+							}
 							_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-							doc_facturae = _facturae.Actualizar(respuesta_Fe, transaccion);
+							_facturae.Actualizar(respuesta_Fe, transaccion);
 
 						}
 
@@ -141,14 +175,14 @@ namespace HGICtrlAdministrativo.Movimientos
 					catch (ExcepcionHgi e)
 					{
 						_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-						doc_facturae = _facturae.Actualizar(respuesta_Fe, transaccion, e.MensajeResultado);
+						_facturae.Actualizar(respuesta_Fe, transaccion, e.MensajeResultado);
 					}
 					catch (Exception e)
 					{
 						string mensaje_adicional = string.Empty;
 
 						_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-						doc_facturae = _facturae.Actualizar(respuesta_Fe, transaccion, e.Message);
+						_facturae.Actualizar(respuesta_Fe, transaccion, e.Message);
 
 						//if (objeto != null)
 						//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
@@ -237,8 +271,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj = new NotaCredito();
 
 				//Consultar documento Auxiliar para obtener CUFE y Fecha de generacion
-				documento_obj.CufeFactura = "";
-				documento_obj.FechaFactura = documento.DatVencimiento;
+				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, documento.IntDocRef);
+				documento_obj.CufeFactura = doc_factura.StrFacturaECufe;
+				documento_obj.FechaFactura = doc_factura.DatFecha;
+				documento_obj.Concepto = documento.IntConceptoNotasDian.ToString();
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioNotaCredito.Formato();
 			}
 			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
@@ -246,9 +282,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj = new NotaDebito();
 
 				//Consultar documento Auxiliar para obtener CUFE y Fecha de generacion
-				documento_obj.CufeFactura = "";
-				documento_obj.FechaFactura = documento.DatVencimiento;
-
+				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, documento.IntDocRef);
+				documento_obj.CufeFactura = doc_factura.StrFacturaECufe;
+				documento_obj.FechaFactura = doc_factura.DatFecha;
+				documento_obj.Concepto = documento.IntConceptoNotasDian.ToString();
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioNotaDebito.Formato();
 			}
 
