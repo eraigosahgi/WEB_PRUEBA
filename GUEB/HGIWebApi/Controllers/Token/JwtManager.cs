@@ -83,57 +83,115 @@ namespace WebApi.Jwt
 					List<TblUsuarios> lista_usuario = new List<TblUsuarios>();
 					lista_usuario.Add(datos_usuarios);
 
-					string json_usuario = JsonConvert.SerializeObject(lista_usuario.Select(item => new
+					///*********************************
+					///
+
+					int total_usuarios_conectados = ctrl_usuario.ConsultarNumConectados(usuario_codigo);
+
+					if (total_usuarios_conectados >= respuesta_licenciamiento.DatosAdicionales.NumeroAccesosApp)
 					{
-						item.StrIdUsuario,
-						item.StrNombre,
-						item.StrMail,
-						item.IntPerfil,
-						item.IntEmpresaAd,
-						item.IntAnoAd,
-						item.IntPeriodoAd,
-						item.IntModoCo,
-						item.StrMoneda
-					}));
-
-					respuesta_token.DatosUsuario = json_usuario;
-
-
-					Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(authentication);
-					List<TblEmpresas> listado_empresas = ctrl_empresas.Consultar();
-
-					string json_empresas = JsonConvert.SerializeObject(listado_empresas.Select(item => new
+						throw new ApplicationException("No hay accesos disponibles");
+					}
+					else
 					{
-						item.IntIdEmpresa,
-						item.StrEmpresa,
-						item.StrTipoId,
-						item.StrNit
-					}));
 
-					respuesta_token.ListadoEmpresas = json_empresas;
-
-					try
-					{
-						var symmetricKey = Convert.FromBase64String(Secret);
-						var tokenHandler = new JwtSecurityTokenHandler();
-
-						var now = Cl_Fecha.GetFecha();
-						//Se suman 330 minutos para la creación de la fecha de expiración del token ya que este es el rango minimo de tiempo en minutos
-						// Luego se restan estos minutos en la validacion de la fecha.
-
-						TblEmpresas empresa_actual = listado_empresas.Where(item => item.IntIdEmpresa == datos_usuarios.IntEmpresaAd).FirstOrDefault();
-
-						int tiempo_token = 1440;
-
-						if (empresa_actual.IntTiempoToken > 0)
-							tiempo_token = empresa_actual.IntTiempoToken;
-
-						var Exp = now.AddMinutes(Convert.ToInt32(tiempo_token + 330));
-
-						var tokenDescriptor = new SecurityTokenDescriptor
+						short Modulo = 0;
+						try
 						{
-							Subject = new ClaimsIdentity(new[]
-									{
+							datos_usuarios.IdToken = Guid.NewGuid();
+
+
+							List<UltimoIngreso> Lista_UltimoIngreso = new List<UltimoIngreso>()  {
+							new UltimoIngreso { modulo= 1,  fecha=datos_usuarios.DatUaAd.Value },
+							new UltimoIngreso { modulo= 2,  fecha=datos_usuarios.DatUaCo.Value },
+							new UltimoIngreso { modulo= 3,  fecha=datos_usuarios.DatUaNo.Value },
+							new UltimoIngreso { modulo= 4,  fecha=datos_usuarios.DatUaPo.Value }
+						};
+
+
+							Modulo = Lista_UltimoIngreso.OrderByDescending(x => x.fecha).FirstOrDefault().modulo;
+
+							datos_usuarios.IntEstadoAd = 0;
+							datos_usuarios.IntEstadoCo = 0;
+							datos_usuarios.IntEstadoNo = 0;
+							datos_usuarios.IntEstadoPo = 0;
+
+							switch (Modulo)
+							{
+								case 1:
+									datos_usuarios.IntEstadoAd = 1;
+									break;
+								case 2:
+									datos_usuarios.IntEstadoCo = 1;
+									break;
+								case 3:
+									datos_usuarios.IntEstadoNo = 1;
+									break;
+								case 4:
+									datos_usuarios.IntEstadoPo = 1;
+									break;
+								default:
+									break;
+							}
+
+							ctrl_usuario.Actualizar(datos_usuarios);
+						}
+						catch (Exception)
+						{
+						}
+						//***********************************
+
+						string json_usuario = JsonConvert.SerializeObject(lista_usuario.Select(item => new
+						{
+							item.StrIdUsuario,
+							item.StrNombre,
+							item.StrMail,
+							item.IntPerfil,
+							item.IntEmpresaAd,
+							item.IntAnoAd,
+							item.IntPeriodoAd,
+							item.IntModoCo,
+							item.StrMoneda
+						}));
+
+						respuesta_token.DatosUsuario = json_usuario;
+
+
+						Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(authentication);
+						List<TblEmpresas> listado_empresas = ctrl_empresas.Consultar();
+
+						string json_empresas = JsonConvert.SerializeObject(listado_empresas.Select(item => new
+						{
+							item.IntIdEmpresa,
+							item.StrEmpresa,
+							item.StrTipoId,
+							item.StrNit
+						}));
+
+						respuesta_token.ListadoEmpresas = json_empresas;
+
+						try
+						{
+							var symmetricKey = Convert.FromBase64String(Secret);
+							var tokenHandler = new JwtSecurityTokenHandler();
+
+							var now = Cl_Fecha.GetFecha();
+							//Se suman 330 minutos para la creación de la fecha de expiración del token ya que este es el rango minimo de tiempo en minutos
+							// Luego se restan estos minutos en la validacion de la fecha.
+
+							TblEmpresas empresa_actual = listado_empresas.Where(item => item.IntIdEmpresa == datos_usuarios.IntEmpresaAd).FirstOrDefault();
+
+							int tiempo_token = 1440;
+
+							if (empresa_actual.IntTiempoToken > 0)
+								tiempo_token = empresa_actual.IntTiempoToken;
+
+							var Exp = now.AddMinutes(Convert.ToInt32(tiempo_token + 330));
+
+							var tokenDescriptor = new SecurityTokenDescriptor
+							{
+								Subject = new ClaimsIdentity(new[]
+										{
 							new Claim("IdentificacionEmpresa",empresa_identificacion),
 							new Claim("CodigoUsuario",usuario_codigo),
 							new Claim("ClaveUsuario",usuario_clave),
@@ -150,29 +208,34 @@ namespace WebApi.Jwt
 							new Claim("UsuarioEstado",datos_usuarios.IntEstadoAd.ToString()),
 							new Claim("UsuarioEstacion",datos_usuarios.StrEstacionAd.ToString()),
 							new Claim("UsuarioFechaUa",datos_usuarios.DatUaAd.ToString()),
+							new Claim("UsuarioToken",datos_usuarios.IdToken.ToString()),
+							new Claim("UsuarioModulo",Modulo.ToString()),
+
 						}),
 
-							Expires = Exp,
-							SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(symmetricKey), SecurityAlgorithms.HmacSha256Signature)
-						};
+								Expires = Exp,
+								SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(symmetricKey), SecurityAlgorithms.HmacSha256Signature)
+							};
 
-						var stoken = tokenHandler.CreateToken(tokenDescriptor);
-						var token = tokenHandler.WriteToken(stoken);
+							var stoken = tokenHandler.CreateToken(tokenDescriptor);
+							var token = tokenHandler.WriteToken(stoken);
 
-						if (string.IsNullOrWhiteSpace(token))
-							throw new ApplicationException("Error al generar el token de acceso.");
+							if (string.IsNullOrWhiteSpace(token))
+								throw new ApplicationException("Error al generar el token de acceso.");
 
-						respuesta_token.JwtToken = token;
+							respuesta_token.JwtToken = token;
 
-						Ctrl_Menu Menu = new Ctrl_Menu();
-						respuesta_token.Menu = Menu.ActivarMenu(authentication, usuario_codigo);
+							Ctrl_Menu Menu = new Ctrl_Menu();
+							respuesta_token.Menu = Menu.ActivarMenu(authentication, usuario_codigo);
 
-						respuesta_token.PasswordExpiration = Cl_Fecha.GetFecha().AddMinutes(tiempo_token);
-					}
-					catch (Exception excepcion)
-					{
-						respuesta_token.JwtToken = string.Empty;
-						respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
+							respuesta_token.PasswordExpiration = Cl_Fecha.GetFecha().AddMinutes(tiempo_token);
+
+						}
+						catch (Exception excepcion)
+						{
+							respuesta_token.JwtToken = string.Empty;
+							respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
+						}
 					}
 				}
 				else
@@ -189,6 +252,15 @@ namespace WebApi.Jwt
 
 			return respuesta_token;
 		}
+
+
+
+		public class UltimoIngreso
+		{
+			public short modulo { get; set; }
+			public DateTime fecha { get; set; }
+		}
+
 
 		/// <summary>
 		/// Realiza la actualización de la empresa en el usuario y refresca el token de usuario.

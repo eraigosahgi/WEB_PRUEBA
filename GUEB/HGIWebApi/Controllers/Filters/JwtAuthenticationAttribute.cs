@@ -69,6 +69,9 @@ namespace WebApi.Jwt.Filters
 			var Claim_UsuarioEstado = identity.FindFirst("UsuarioEstado");
 			var Claim_UsuarioEstacion = identity.FindFirst("UsuarioEstacion");
 			var Claim_UsuarioFechaUa = identity.FindFirst("UsuarioFechaUa");
+			var Claim_UsuarioToken = identity.FindFirst("UsuarioToken");
+			var Claim_UsuarioModulo = identity.FindFirst("UsuarioModulo");
+			
 
 			//Se agrega este codigo para validar la fecha de expiración del token ya que no permite menos de 305 minutos, por lo que se le suma en la creación
 			//y luego se le resta en la validación.
@@ -100,6 +103,9 @@ namespace WebApi.Jwt.Filters
 			ObjToken.UsuarioEstado = Convert.ToInt16(Claim_UsuarioEstado.Value);
 			ObjToken.UsuarioEstacion = Claim_UsuarioEstacion?.Value;
 			ObjToken.UsuarioFechaUa = Convert.ToDateTime(Claim_UsuarioFechaUa.Value);
+			ObjToken.UsuarioToken = Claim_UsuarioToken?.Value;
+			ObjToken.UsuarioModulo = Convert.ToInt16(Claim_UsuarioModulo?.Value);
+			
 
 			if (string.IsNullOrEmpty(ObjToken.IdentificacionEmpresa) || string.IsNullOrEmpty(ObjToken.CodigoUsuario) || string.IsNullOrEmpty(ObjToken.ServidorBd) || string.IsNullOrEmpty(ObjToken.BaseDatos) || string.IsNullOrEmpty(ObjToken.ClaveBd) || string.IsNullOrEmpty(ObjToken.UsuarioBd))
 				return false;
@@ -132,6 +138,9 @@ namespace WebApi.Jwt.Filters
 							new Claim("UsuarioEstado",TokenUsuario.UsuarioEstado.ToString()),
 							new Claim("UsuarioEstacion",TokenUsuario.UsuarioEstacion.ToString()),
 							new Claim("UsuarioFechaUa",TokenUsuario.UsuarioFechaUa.ToString()),
+							new Claim("UsuarioToken",TokenUsuario.UsuarioToken.ToString()),
+							new Claim("UsuarioModulo",TokenUsuario.UsuarioModulo.ToString()),
+							
 				};
 
 

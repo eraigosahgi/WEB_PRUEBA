@@ -111,6 +111,8 @@ namespace HGIWebApi.ApiControllers
 				ObjtToken.UsuarioEstado = Convert.ToInt16(TokenClaims.FindFirst("UsuarioEstado").Value);
 				ObjtToken.UsuarioEstacion = TokenClaims.FindFirst("UsuarioEstacion").Value;
 				ObjtToken.UsuarioFechaUa = Convert.ToDateTime(TokenClaims.FindFirst("UsuarioFechaUa").Value);
+				ObjtToken.UsuarioToken = TokenClaims.FindFirst("UsuarioToken").Value;
+				ObjtToken.UsuarioModulo = Convert.ToInt16(TokenClaims.FindFirst("UsuarioModulo").Value);
 
 
 				return ObjtToken;

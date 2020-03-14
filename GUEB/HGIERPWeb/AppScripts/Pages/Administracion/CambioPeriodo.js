@@ -160,9 +160,9 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 			Actualiza_Maestro_Periodo(Datos_hgi_Periodo);
 			try {
 				//$("#txtCalendario_Estado").dxSwitch({ value: data.Datos.IntCerrado, disabled: !data.Activado });
-
+				console.log(data.Datos.IntCerrado);
 				$("#txtCalendario_Estado").dxSwitch({
-					value: data.Datos.IntCerrado,
+					value: !data.Datos.IntCerrado,
 					disabled: !data.Activado,
 					width: "14%",
 					switchedOffText: "Cerrado",
@@ -174,11 +174,11 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 							IntAno: datos_usuario[0].IntAnoAd,
 							IntPeriodo: datos_usuario[0].IntPeriodoAd,
 							IntAplicativo: 1,
-							IntCerrado: (data.value == true) ? 1 : 0,
+							IntCerrado: (data.value == true) ? 0 : 1,
 						});
 
 						SrvCalendario.CerrarCalendario(TblCalendarioEstado).then(function (data) {
-							console.log(data);
+							LoadSwalBasic('warning', 'Notificación', "Registro actualizado de manera correcta", 'btn btn-success', 'Aceptar');
 						}, function errorCallback(response) {
 							$('#wait').hide();
 							LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');

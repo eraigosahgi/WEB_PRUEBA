@@ -57,14 +57,14 @@ var myInterceptorToken = function ($q) {
 				return $q.reject(rejection);
 			} else {
 				if (rejection.data.ExceptionMessage == "No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.") {
-					sesionexpiro();
+					sesionexpiro("No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.");
 				}
-				if (rejection.data.ExceptionMessage == "Se ha iniciado sesión desde otra ubicación.") {
-					OtraUbicacion();
-				}
+				if (rejection.data == "Se ha iniciado sesión desde otra ubicación.") {
+					sesionexpiro("Se ha iniciado sesión desde otra ubicación.");
+				}				
 				if (rejection.statusText == "Invalid token") {
 					sesionexpiro();
-				}
+				}							
 				return $q.reject(rejection);
 			}
 		}

@@ -112,8 +112,8 @@ app.config(function ($routeProvider) {
 
 //Controlador principal del route
 app.controller("indexController", function ($scope, $location, $route, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios) {
-		
-		
+
+
 	$('#lblRutaPagina').text("Inicio");
 
 	$scope.VersionAplicativo = "2020.1";
@@ -192,13 +192,18 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 		}
 	};
 
-
+	$scope.CerrarSession = function () {				
+		SrvUsuarios.CerrarSession().then(function (Datos) {
+			sessionStorage.clear();
+		});
+	}	
 });
 
 
 app.controller("homeController", function ($scope, $location, $route) {
 	$('#lbltituloPagina').text("");
 	$('#lblRutaPagina').text("Inicio");
+
 });
 
 

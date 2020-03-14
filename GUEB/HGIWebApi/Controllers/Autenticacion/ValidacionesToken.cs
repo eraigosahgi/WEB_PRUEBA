@@ -39,50 +39,59 @@ namespace HGIWebApi.Controllers.Autenticacion
 
 				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
 				TblOpcXUsuario opcion_usuario = clase_permisos.Consultar(datos_token.CodigoUsuario, codigo_opcion);
-				if (opcion_usuario != null)
+
+				if (opcion_usuario.TblUsuarios.IdToken.ToString() == datos_token.UsuarioToken)
 				{
-					modelo_autenticacion.App_Opcion_Usuario = opcion_usuario;
 
-					if (valida_permiso)
+					if (opcion_usuario != null)
 					{
+						modelo_autenticacion.App_Opcion_Usuario = opcion_usuario;
 
-						switch (tipo_operacion)
+						if (valida_permiso)
 						{
-							case Crud.Consultar:
-								if (!opcion_usuario.Activado)
-									throw new Exception("El usuario no tiene permisos para esta ejecución.");
-								break;
 
-							case Crud.Insertar:
-								if (!opcion_usuario.Ingresar)
-									throw new Exception("El usuario no tiene permisos para esta ejecución.");
-								break;
+							switch (tipo_operacion)
+							{
+								case Crud.Consultar:
+									if (!opcion_usuario.Activado)
+										throw new Exception("El usuario no tiene permisos para esta ejecución.");
+									break;
 
-							case Crud.Actualizar:
-								if (!opcion_usuario.Editar)
-									throw new Exception("El usuario no tiene permisos para esta ejecución.");
-								break;
+								case Crud.Insertar:
+									if (!opcion_usuario.Ingresar)
+										throw new Exception("El usuario no tiene permisos para esta ejecución.");
+									break;
 
-							case Crud.Eliminar:
-								if (!opcion_usuario.Eliminar)
-									throw new Exception("El usuario no tiene permisos para esta ejecución.");
-								break;
+								case Crud.Actualizar:
+									if (!opcion_usuario.Editar)
+										throw new Exception("El usuario no tiene permisos para esta ejecución.");
+									break;
+
+								case Crud.Eliminar:
+									if (!opcion_usuario.Eliminar)
+										throw new Exception("El usuario no tiene permisos para esta ejecución.");
+									break;
+							}
+						}
+					}
+					else
+					{
+						if (valida_permiso)
+						{
+							Ctrl_Opciones _opcion = new Ctrl_Opciones(modelo_autenticacion);
+							TblOpciones opcion = _opcion.Consultar(codigo_opcion);
+
+							if (opcion == null)
+								throw new Exception(string.Format("No se encontró el permiso de código '{0}' para esta ejecución.", codigo_opcion));
+
+							if (valida_permiso)
+								throw new ApplicationException(string.Format("El usuario no tiene permisos para la ejecución '{0}' (cod. '{1}').", opcion.Descripcion, opcion.IdOpcion));
 						}
 					}
 				}
 				else
 				{
-					if (valida_permiso)
-					{
-						Ctrl_Opciones _opcion = new Ctrl_Opciones(modelo_autenticacion);
-						TblOpciones opcion = _opcion.Consultar(codigo_opcion);
-
-						if (opcion == null)
-							throw new Exception(string.Format("No se encontró el permiso de código '{0}' para esta ejecución.", codigo_opcion));
-
-						if (valida_permiso)
-							throw new ApplicationException(string.Format("El usuario no tiene permisos para la ejecución '{0}' (cod. '{1}').", opcion.Descripcion, opcion.IdOpcion));
-					}					
+					throw new Exception("Se ha iniciado sesión desde otra ubicación.");
 				}
 
 				return modelo_autenticacion;
@@ -107,7 +116,9 @@ namespace HGIWebApi.Controllers.Autenticacion
 				auth_parametros.UsuarioEstacion = datos_token.UsuarioEstacion;
 				auth_parametros.UsuarioFechaUa = datos_token.UsuarioFechaUa;
 				auth_parametros.RutaPlataformaServicios = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
-
+				auth_parametros.UsuarioToken = datos_token.UsuarioToken;
+				auth_parametros.UsuarioModulo = datos_token.UsuarioModulo;
+				
 				return auth_parametros;
 			}
 			catch (Exception excepcion)

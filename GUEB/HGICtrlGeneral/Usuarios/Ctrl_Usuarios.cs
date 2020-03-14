@@ -111,6 +111,27 @@ namespace HGICtrlGeneral.Usuarios
 		}
 
 
+
+
+		public int ConsultarNumConectados(string StrIdUsuario)
+		{
+			try
+			{
+
+
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where !item.StrIdUsuario.Equals(StrIdUsuario)
+									  select item.IntEstadoAd + item.IntEstadoCo + item.IntEstadoNo + item.IntEstadoPo).Sum();
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
 		#endregion
 
 		#region Solicitudes
@@ -373,6 +394,21 @@ namespace HGICtrlGeneral.Usuarios
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
 			return objeto_retorno;
+		}
+
+
+		public bool CerrarSession(string StrIdUsuario)
+		{
+			TblUsuarios datos_usuarios = Consultar(StrIdUsuario);
+
+			datos_usuarios.IntEstadoAd = 0;
+			datos_usuarios.IntEstadoCo = 0;
+			datos_usuarios.IntEstadoNo = 0;
+			datos_usuarios.IntEstadoPo = 0;
+
+			Edit(datos_usuarios);
+
+			return true;
 		}
 
 

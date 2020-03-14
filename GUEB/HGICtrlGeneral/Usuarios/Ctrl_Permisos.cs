@@ -53,8 +53,8 @@ namespace HGICtrlGeneral.Usuarios
 			{// obtiene aplicaciones relacionadas
 				List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
 
-				var datos = (from opciones_por_usuario in context.TblOpcXUsuario
-							 join opciones in context.TblOpciones on opciones_por_usuario.Opcion equals opciones.IdOpcion
+				var datos = (from opciones_por_usuario in context.TblOpcXUsuario.AsNoTracking()
+							 join opciones in context.TblOpciones.AsNoTracking() on opciones_por_usuario.Opcion equals opciones.IdOpcion
 							 where opciones_por_usuario.Usuario.Equals(StrIdUsuario)
 							 && opciones_por_usuario.Opcion.Equals(Opcion)
 							 && ids_apps.Contains(opciones.Aplicacion) // opción de aplicación relacionada

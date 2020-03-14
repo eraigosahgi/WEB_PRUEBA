@@ -244,12 +244,14 @@ function LoadSwalConfirm(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton
 }
 
 
-function sesionexpiro() {
+function sesionexpiro(mensaje) {
+	LoadSwalRedirect('warning', 'Alerta', mensaje, '', 'Aceptar', '/Index.html');
 
-	LoadSwalRedirect('warning', 'Alerta', 'No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.', '', 'Aceptar', '/Index.html');
+	setTimeout(function () {
+		window.location.assign("/Index.html");
+	}, 2000);
 
 }
-
 
 //Diferencia de dias entre fechas
 function dateDiff(fecha_1, fecha_2) {

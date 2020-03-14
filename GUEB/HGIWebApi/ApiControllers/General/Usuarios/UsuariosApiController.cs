@@ -222,13 +222,6 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-
-
-
-
-
-
-
 		// GET: api/UsuariosApi
 		[JwtAuthentication]
 		[HttpGet]
@@ -472,6 +465,37 @@ namespace HGIWebApi.ApiControllers
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Usuarios/CerrarSession")]
+		public HttpResponseMessage CerrarSession()
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
+
+				Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
+
+				bool Usuario = _usuario.CerrarSession(auth.App_Usuario);
+				
+				return Request.CreateResponse(HttpStatusCode.OK, "Session cerrada de manera exitosa");
 			}
 			catch (ExcepcionHgi e)
 			{
