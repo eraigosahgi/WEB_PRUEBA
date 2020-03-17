@@ -64,7 +64,13 @@ var myInterceptorToken = function ($q) {
 				}				
 				if (rejection.statusText == "Invalid token") {
 					sesionexpiro();
-				}							
+				}
+
+				if (rejection.data == "Otro usuario lo ha desconectado") {
+					sesionexpiro("Otro usuario lo ha desconectado.");
+				}				
+				
+
 				return $q.reject(rejection);
 			}
 		}

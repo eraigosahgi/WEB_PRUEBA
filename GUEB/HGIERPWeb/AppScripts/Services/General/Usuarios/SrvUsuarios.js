@@ -57,7 +57,14 @@
 			return $q.reject(response.data);
 		});
 	}
+
+	this.DesconectarUsuario = function (usuario) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/DesconectarUsuario?usuario='+usuario, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 	
-
-
 });

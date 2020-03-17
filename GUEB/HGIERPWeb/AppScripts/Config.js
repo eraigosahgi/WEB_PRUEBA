@@ -248,8 +248,9 @@ function sesionexpiro(mensaje) {
 	LoadSwalRedirect('warning', 'Alerta', mensaje, '', 'Aceptar', '/Index.html');
 
 	setTimeout(function () {
+		LimpiarSessionStorage();
 		window.location.assign("/Index.html");
-	}, 2000);
+	}, 6000);
 
 }
 

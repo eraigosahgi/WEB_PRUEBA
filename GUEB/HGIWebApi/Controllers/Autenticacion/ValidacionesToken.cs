@@ -40,8 +40,18 @@ namespace HGIWebApi.Controllers.Autenticacion
 				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
 				TblOpcXUsuario opcion_usuario = clase_permisos.Consultar(datos_token.CodigoUsuario, codigo_opcion);
 
-				if (opcion_usuario.TblUsuarios.IdToken.ToString() == datos_token.UsuarioToken)
+				//Validamos que el token del usuario(token id usuario), si es diferente es porque entraron a otra sesión con el mismo usuario
+				if (!string.IsNullOrEmpty(codigo_opcion) )
 				{
+					if((opcion_usuario.TblUsuarios.IdToken.ToString() != datos_token.UsuarioToken))
+					{
+						throw new Exception("Se ha iniciado sesión desde otra ubicación.");
+					}
+
+					if (opcion_usuario.TblUsuarios.IntEstadoAd == 0 && opcion_usuario.TblUsuarios.IntEstadoCo == 0 && opcion_usuario.TblUsuarios.IntEstadoNo == 0 && opcion_usuario.TblUsuarios.IntEstadoPo == 0)
+					{
+						throw new Exception("Otro usuario lo ha desconectado");
+					}
 
 					if (opcion_usuario != null)
 					{
@@ -89,10 +99,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 						}
 					}
 				}
-				else
-				{
-					throw new Exception("Se ha iniciado sesión desde otra ubicación.");
-				}
+				
 
 				return modelo_autenticacion;
 			}
@@ -118,7 +125,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 				auth_parametros.RutaPlataformaServicios = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
 				auth_parametros.UsuarioToken = datos_token.UsuarioToken;
 				auth_parametros.UsuarioModulo = datos_token.UsuarioModulo;
-				
+
 				return auth_parametros;
 			}
 			catch (Exception excepcion)

@@ -510,5 +510,36 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Usuarios/DesconectarUsuario")]
+		public HttpResponseMessage DesconectarUsuario(string usuario)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
+
+				Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
+
+				bool Usuario = _usuario.CerrarSession(usuario);
+
+				return Request.CreateResponse(HttpStatusCode.OK, "Session cerrada de manera exitosa");
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
 	}
 }

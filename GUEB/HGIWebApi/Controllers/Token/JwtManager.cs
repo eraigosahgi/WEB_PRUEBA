@@ -84,114 +84,109 @@ namespace WebApi.Jwt
 					lista_usuario.Add(datos_usuarios);
 
 					///*********************************
-					///
+					//obtenemos los usuarios conectados
+					var numero_usuarios_conectados = ctrl_usuario.NumUsuariosConectados(usuario_codigo);
 
-					int total_usuarios_conectados = ctrl_usuario.ConsultarNumConectados(usuario_codigo);
-
-					if (total_usuarios_conectados >= respuesta_licenciamiento.DatosAdicionales.NumeroAccesosApp)
+					int total_usuarios_conectados = numero_usuarios_conectados.Count();
+					short Modulo = 0;
+					try
 					{
-						throw new ApplicationException("No hay accesos disponibles");
-					}
-					else
-					{
+						//creamos un nuevo guid en el campo idToken, para validar en los permisos si ingreso el mismo usuario en otra sesión.
+						datos_usuarios.IdToken = Guid.NewGuid();
 
-						short Modulo = 0;
-						try
-						{
-							datos_usuarios.IdToken = Guid.NewGuid();
-
-
-							List<UltimoIngreso> Lista_UltimoIngreso = new List<UltimoIngreso>()  {
+						//Creamos una lista para valida rcual fue el ultimo modulo usado
+						List<UltimoIngreso> Lista_UltimoIngreso = new List<UltimoIngreso>()  {
 							new UltimoIngreso { modulo= 1,  fecha=datos_usuarios.DatUaAd.Value },
 							new UltimoIngreso { modulo= 2,  fecha=datos_usuarios.DatUaCo.Value },
 							new UltimoIngreso { modulo= 3,  fecha=datos_usuarios.DatUaNo.Value },
 							new UltimoIngreso { modulo= 4,  fecha=datos_usuarios.DatUaPo.Value }
 						};
 
+						//Validamos cual fue el ultimo modulo al que ingreso el usuario
+						Modulo = Lista_UltimoIngreso.OrderByDescending(x => x.fecha).FirstOrDefault().modulo;
 
-							Modulo = Lista_UltimoIngreso.OrderByDescending(x => x.fecha).FirstOrDefault().modulo;
-
-							datos_usuarios.IntEstadoAd = 0;
-							datos_usuarios.IntEstadoCo = 0;
-							datos_usuarios.IntEstadoNo = 0;
-							datos_usuarios.IntEstadoPo = 0;
-
-							switch (Modulo)
-							{
-								case 1:
-									datos_usuarios.IntEstadoAd = 1;
-									break;
-								case 2:
-									datos_usuarios.IntEstadoCo = 1;
-									break;
-								case 3:
-									datos_usuarios.IntEstadoNo = 1;
-									break;
-								case 4:
-									datos_usuarios.IntEstadoPo = 1;
-									break;
-								default:
-									break;
-							}
-
-							ctrl_usuario.Actualizar(datos_usuarios);
+						datos_usuarios.IntEstadoAd = 0;
+						datos_usuarios.IntEstadoCo = 0;
+						datos_usuarios.IntEstadoNo = 0;
+						datos_usuarios.IntEstadoPo = 0;
+						//Colocamos todos los modulos usados en cero(0) para colocar en 1(en uso o conectado) solo al modulo actual
+						switch (Modulo)
+						{
+							case 1:
+								datos_usuarios.IntEstadoAd = 1;
+								break;
+							case 2:
+								datos_usuarios.IntEstadoCo = 1;
+								break;
+							case 3:
+								datos_usuarios.IntEstadoNo = 1;
+								break;
+							case 4:
+								datos_usuarios.IntEstadoPo = 1;
+								break;
+							default:
+								break;
 						}
-						catch (Exception)
+						//Actualizamos la información del usaurio
+						ctrl_usuario.Actualizar(datos_usuarios);
+					}
+					catch (Exception e)
+					{
+						throw new ApplicationException(e.Message);
+					}
+					//***********************************
+
+					string json_usuario = JsonConvert.SerializeObject(lista_usuario.Select(item => new
+					{
+						item.StrIdUsuario,
+						item.StrNombre,
+						item.StrMail,
+						item.IntPerfil,
+						item.IntEmpresaAd,
+						item.IntAnoAd,
+						item.IntPeriodoAd,
+						item.IntModoCo,
+						item.StrMoneda
+					}));
+
+					respuesta_token.DatosUsuario = json_usuario;
+
+
+					Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(authentication);
+					List<TblEmpresas> listado_empresas = ctrl_empresas.Consultar();
+
+					string json_empresas = JsonConvert.SerializeObject(listado_empresas.Select(item => new
+					{
+						item.IntIdEmpresa,
+						item.StrEmpresa,
+						item.StrTipoId,
+						item.StrNit
+					}));
+
+					respuesta_token.ListadoEmpresas = json_empresas;
+
+					try
+					{
+						var symmetricKey = Convert.FromBase64String(Secret);
+						var tokenHandler = new JwtSecurityTokenHandler();
+
+						var now = Cl_Fecha.GetFecha();
+						//Se suman 330 minutos para la creación de la fecha de expiración del token ya que este es el rango minimo de tiempo en minutos
+						// Luego se restan estos minutos en la validacion de la fecha.
+
+						TblEmpresas empresa_actual = listado_empresas.Where(item => item.IntIdEmpresa == datos_usuarios.IntEmpresaAd).FirstOrDefault();
+
+						int tiempo_token = 1440;
+
+						if (empresa_actual.IntTiempoToken > 0)
+							tiempo_token = empresa_actual.IntTiempoToken;
+
+						var Exp = now.AddMinutes(Convert.ToInt32(tiempo_token + 330));
+
+						var tokenDescriptor = new SecurityTokenDescriptor
 						{
-						}
-						//***********************************
-
-						string json_usuario = JsonConvert.SerializeObject(lista_usuario.Select(item => new
-						{
-							item.StrIdUsuario,
-							item.StrNombre,
-							item.StrMail,
-							item.IntPerfil,
-							item.IntEmpresaAd,
-							item.IntAnoAd,
-							item.IntPeriodoAd,
-							item.IntModoCo,
-							item.StrMoneda
-						}));
-
-						respuesta_token.DatosUsuario = json_usuario;
-
-
-						Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(authentication);
-						List<TblEmpresas> listado_empresas = ctrl_empresas.Consultar();
-
-						string json_empresas = JsonConvert.SerializeObject(listado_empresas.Select(item => new
-						{
-							item.IntIdEmpresa,
-							item.StrEmpresa,
-							item.StrTipoId,
-							item.StrNit
-						}));
-
-						respuesta_token.ListadoEmpresas = json_empresas;
-
-						try
-						{
-							var symmetricKey = Convert.FromBase64String(Secret);
-							var tokenHandler = new JwtSecurityTokenHandler();
-
-							var now = Cl_Fecha.GetFecha();
-							//Se suman 330 minutos para la creación de la fecha de expiración del token ya que este es el rango minimo de tiempo en minutos
-							// Luego se restan estos minutos en la validacion de la fecha.
-
-							TblEmpresas empresa_actual = listado_empresas.Where(item => item.IntIdEmpresa == datos_usuarios.IntEmpresaAd).FirstOrDefault();
-
-							int tiempo_token = 1440;
-
-							if (empresa_actual.IntTiempoToken > 0)
-								tiempo_token = empresa_actual.IntTiempoToken;
-
-							var Exp = now.AddMinutes(Convert.ToInt32(tiempo_token + 330));
-
-							var tokenDescriptor = new SecurityTokenDescriptor
-							{
-								Subject = new ClaimsIdentity(new[]
-										{
+							Subject = new ClaimsIdentity(new[]
+									{
 							new Claim("IdentificacionEmpresa",empresa_identificacion),
 							new Claim("CodigoUsuario",usuario_codigo),
 							new Claim("ClaveUsuario",usuario_clave),
@@ -213,30 +208,57 @@ namespace WebApi.Jwt
 
 						}),
 
-								Expires = Exp,
-								SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(symmetricKey), SecurityAlgorithms.HmacSha256Signature)
+							Expires = Exp,
+							SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(symmetricKey), SecurityAlgorithms.HmacSha256Signature)
+						};
+
+						var stoken = tokenHandler.CreateToken(tokenDescriptor);
+						var token = tokenHandler.WriteToken(stoken);
+
+						if (string.IsNullOrWhiteSpace(token))
+							throw new ApplicationException("Error al generar el token de acceso.");
+
+						respuesta_token.JwtToken = token;
+
+						Ctrl_Menu Menu = new Ctrl_Menu();
+						respuesta_token.Menu = Menu.ActivarMenu(authentication, usuario_codigo);
+
+						respuesta_token.PasswordExpiration = Cl_Fecha.GetFecha().AddMinutes(tiempo_token);
+
+					}
+					catch (Exception excepcion)
+					{
+						respuesta_token.JwtToken = string.Empty;
+						respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
+					}
+
+					//Validamos si la cantidad de usuarios conectados es mayor o igual a la cantidad de usuarios de la licencia.
+					if (total_usuarios_conectados >= respuesta_licenciamiento.DatosAdicionales.NumeroAccesosApp)
+					{
+						//Si el usuario tiene el permiso de asignar permisos, entonces le permitimos desconectar usuarios.(Se debe definir el permiso)
+						var permiso = datos_usuarios.TblOpcXUsuario.Where(x => x.Opcion == "10512" && x.Activado == true).FirstOrDefault();
+						if (permiso != null)
+						{
+							var result = new
+							{
+								Mensaje = "No hay accesos disponibles",
+								respuesta_token,
+								Usuarios = numero_usuarios_conectados.Select(d => new
+								{
+									Codigo = d.StrIdUsuario,
+									Usuario = d.StrNombre
+
+								})
 							};
 
-							var stoken = tokenHandler.CreateToken(tokenDescriptor);
-							var token = tokenHandler.WriteToken(stoken);
-
-							if (string.IsNullOrWhiteSpace(token))
-								throw new ApplicationException("Error al generar el token de acceso.");
-
-							respuesta_token.JwtToken = token;
-
-							Ctrl_Menu Menu = new Ctrl_Menu();
-							respuesta_token.Menu = Menu.ActivarMenu(authentication, usuario_codigo);
-
-							respuesta_token.PasswordExpiration = Cl_Fecha.GetFecha().AddMinutes(tiempo_token);
-
+							throw new ApplicationException(JsonConvert.SerializeObject(result));
 						}
-						catch (Exception excepcion)
+						else
 						{
-							respuesta_token.JwtToken = string.Empty;
-							respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
+							throw new ApplicationException("No hay accesos disponibles");
 						}
 					}
+
 				}
 				else
 					throw new ApplicationException("No se encontraron los datos de conexión con el servidor.");

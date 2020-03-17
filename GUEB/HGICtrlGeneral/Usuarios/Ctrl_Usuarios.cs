@@ -112,7 +112,11 @@ namespace HGICtrlGeneral.Usuarios
 
 
 
-
+		/// <summary>
+		/// Retorna la cantidad de usuarios conectados
+		/// </summary>
+		/// <param name="StrIdUsuario">Usuario</param>
+		/// <returns>Numero de usuarios conectados</returns>
 		public int ConsultarNumConectados(string StrIdUsuario)
 		{
 			try
@@ -122,6 +126,27 @@ namespace HGICtrlGeneral.Usuarios
 				var lista_usuarios = (from item in context.TblUsuarios
 									  where !item.StrIdUsuario.Equals(StrIdUsuario)
 									  select item.IntEstadoAd + item.IntEstadoCo + item.IntEstadoNo + item.IntEstadoPo).Sum();
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+
+		public List<TblUsuarios> NumUsuariosConectados(string StrIdUsuario)
+		{
+			try
+			{
+
+
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where !item.StrIdUsuario.Equals(StrIdUsuario)
+									  && (item.IntEstadoAd == 1 || item.IntEstadoCo == 1 || item.IntEstadoNo == 1 || item.IntEstadoPo == 1)
+									  select item).ToList();
 
 				return lista_usuarios;
 			}

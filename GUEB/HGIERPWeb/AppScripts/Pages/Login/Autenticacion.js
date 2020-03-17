@@ -1,8 +1,8 @@
-﻿var app_autenticacion = angular.module("AppAutenticacion", ["dx", "AppSrvLicenciamiento", "AppSrvAutenticacion", "AppSrvRestablecerClave"]);
+﻿var app_autenticacion = angular.module("AppAutenticacion", ["dx", "AppSrvLicenciamiento", "AppSrvAutenticacion", "AppSrvRestablecerClave", "AppSrvUsuarios"]);
 
 
 var empresa_identificacion = "", usuario_codigo = "", usuario_clave = "";
-app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvRestablecerClave) {
+app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvRestablecerClave, SrvUsuarios) {
 
 
 	$("#summary").dxValidationSummary({});
@@ -103,9 +103,21 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 								try {
 									if (response != null) {
 
-										if (response.Notificacion != null)
-											throw new Error(response.Notificacion.Mensaje);
-										else {
+										if (response.Notificacion != null) {
+											var datos;
+
+											try {
+												datos = JSON.parse(response.Notificacion.Mensaje);
+												UsuariosConectados(datos.Usuarios);
+												console.log(datos.respuesta_token.JwtToken);
+												sessionStorage.setItem("Token", datos.respuesta_token.JwtToken);
+												abrirModal("modal_No_hay_Conexiones_Disponibles");
+											} catch (e) {
+												datos = response.Notificacion;
+												throw new Error(datos.Mensaje);
+											}
+
+										} else {
 											if (response.JwtToken != null && response.JwtToken != "") {
 												SessionStorageToken(response);
 
@@ -300,6 +312,66 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 		});
 
 	};
+
+
+	var AlmacenUsuariosConectados = new DevExpress.data.ArrayStore({
+		key: "Codigo"		
+	});
+
+	function UsuariosConectados(data) {
+
+		AlmacenUsuariosConectados = new DevExpress.data.ArrayStore({
+			key: "Codigo",
+			data: data
+		});
+
+		$("#Grid_Conexiones_Disponibles").dxDataGrid({
+			dataSource: {
+				store: AlmacenUsuariosConectados,
+				reshapeOnPush: true
+			},
+			keyExpr: "Codigo",
+			showBorders: true,
+			selection: {
+				mode: "single"
+			},
+			onSelectionChanged: function (selectedItems) {
+				var data = selectedItems.selectedRowsData[0];
+
+				$("#Btn_Descontar_Usuario").dxButton({
+					text: "Desconectar",
+					onClick: function (e) {
+						SrvUsuarios.DesconectarUsuario(data.Codigo).then(function (response) {
+							//cerrarModal("modal_No_hay_Conexiones_Disponibles");
+							swal.fire({ title: 'Notificación', text: "Usuario " + data.Usuario + " desconectado de manera correcta", type: 'sussess', buttonsStyling: false, confirmButtonClass: 'btn btn-success' });
+
+							AlmacenUsuariosConectados.push([{
+								type: "remove",
+								key: data.Codigo
+							}]);
+						});
+					}
+				});
+
+			},
+			columns: [
+			{
+				dataField: "Codigo",
+				caption: "Codigo",
+				width: "30%"
+			}, {
+				caption: "Usuario",
+				dataField: "Usuario"
+			}]
+		});
+
+
+
+
+
+
+	}
+
 
 
 });

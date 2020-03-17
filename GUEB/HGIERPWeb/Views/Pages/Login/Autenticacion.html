@@ -66,7 +66,7 @@
 	<script src="../../../AppScripts/Services/Registro/SrvLicenciamiento.js"></script>
 	<script src="../../../AppScripts/Services/Login/SrvAutenticacion.js"></script>
 	<script src="../../../AppScripts/Services/Login/SrvRestablecerClave.js"></script>
-
+	<script src="../../../AppScripts/Services/General/Usuarios/SrvUsuarios.js"></script>
 
 	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
 
@@ -139,6 +139,32 @@
 	<!-- /page content -->
 
 	<div class="goog-te-spinner-pos"><div class="goog-te-spinner-animation"><svg xmlns="http://www.w3.org/2000/svg" class="goog-te-spinner" width="96px" height="96px" viewBox="0 0 66 66"><circle class="goog-te-spinner-path" fill="none" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="30"></circle></svg></div></div>
+
+
+	<!--Modal No hay accesos disponibles-->
+	<div id="modal_No_hay_Conexiones_Disponibles" class="modal fade" style="display: none;">
+
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div id="EncabezadoModal" class="modal-header">
+					<h5 style="margin-bottom: 10px;" class="card-body align-items-md-left justify-content-md-between flex-md-wrap">No hay accesos disponibles, si desea desconectar a un usuario, debe seleccionarlo y presionar el botón Desconectar</h5>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_No_hay_Conexiones_Disponibles');">×</button>
+
+				</div>
+
+				<div class="row">					
+
+					<div style="padding:40px;" id="Grid_Conexiones_Disponibles"></div>
+					<div style="margin: 20px;padding-right: 60px;margin-top: -20px;" class="col-md-12 text-right">
+						<div id="Btn_Descontar_Usuario"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+
 
 
 
