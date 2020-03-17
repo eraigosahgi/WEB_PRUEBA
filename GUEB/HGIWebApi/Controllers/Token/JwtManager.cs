@@ -96,10 +96,10 @@ namespace WebApi.Jwt
 
 						//Creamos una lista para valida rcual fue el ultimo modulo usado
 						List<UltimoIngreso> Lista_UltimoIngreso = new List<UltimoIngreso>()  {
-							new UltimoIngreso { modulo= 1,  fecha=datos_usuarios.DatUaAd.Value },
-							new UltimoIngreso { modulo= 2,  fecha=datos_usuarios.DatUaCo.Value },
-							new UltimoIngreso { modulo= 3,  fecha=datos_usuarios.DatUaNo.Value },
-							new UltimoIngreso { modulo= 4,  fecha=datos_usuarios.DatUaPo.Value }
+							new UltimoIngreso { modulo= 1,  fecha=datos_usuarios.DatUaAd},
+							new UltimoIngreso { modulo= 2,  fecha=datos_usuarios.DatUaCo},
+							new UltimoIngreso { modulo= 3,  fecha=datos_usuarios.DatUaNo},
+							new UltimoIngreso { modulo= 4,  fecha=datos_usuarios.DatUaPo }
 						};
 
 						//Validamos cual fue el ultimo modulo al que ingreso el usuario
@@ -280,7 +280,7 @@ namespace WebApi.Jwt
 		public class UltimoIngreso
 		{
 			public short modulo { get; set; }
-			public DateTime fecha { get; set; }
+			public DateTime? fecha { get; set; }
 		}
 
 
