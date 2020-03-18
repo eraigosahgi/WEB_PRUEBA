@@ -50,7 +50,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					d.TblDocumentos.StrTercero,
 					d.TblDocumentos.TblTerceros.StrNombre,
 					d.TblDocumentos.TblTerceros.StrMailFE,
-					Strmensaje = (string.IsNullOrEmpty(d.Strmensaje)) ? string.Empty : d.Strmensaje ,
+					Strmensaje = (string.IsNullOrEmpty(d.Strmensaje)) ? string.Empty : d.Strmensaje,
 					d.TblDocumentos.IntNeto,
 					d.IdSeguridad,
 					Permiso = new
@@ -144,10 +144,57 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 
+		//[JwtAuthentication]
+		//[HttpGet]
+		//[Route("api/DocumentosElectronicos/ObtenerDocumento")]
+		//public HttpResponseMessage ObtenerDocumento(Guid id_documento, string id_transaccion)
+		//{
+
+		//	try
+		//	{
+		//		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+		//		Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
+
+		//		Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(auth);
+		//		TblTransacciones transaccion = _transaccion.Consultar(id_transaccion);
+
+		//		string ruta_plataforma = string.Empty;
+		//		var resultado = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
+
+		//		ObjetoVistaPrevia Config = new ObjetoVistaPrevia();
+
+		//		Config.color = Color.Red;
+		//		Config.texto = "DOCUMENTO SIN VALIDAR POR LA DIAN";
+		//		Config.codigo_formato = 1;
+		//		Config.marca_de_agua = true;
+		//		Config.tipo_documento = (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode()) ? TipoDocumentoElectronico.Factura.GetHashCode() : transaccion.IntTipoDocumentoElectronico;
+
+		//		var Resultado = new { Documento = Cl_Seguridad.EncriptarObjeto(JsonConvert.SerializeObject(resultado)), Configuracion = Cl_Seguridad.EncriptarObjeto(JsonConvert.SerializeObject(Config)), Ruta_Plataforma = ruta_plataforma };
+
+		//		//Respuesta correcta
+		//		return Request.CreateResponse(HttpStatusCode.OK, Resultado);
+		//	}
+		//	catch (ExcepcionHgi e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+		//	}
+		//	catch (Exception e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+		//	}
+
+		//}
+
+
+
+
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DocumentosElectronicos/ObtenerDocumento")]
-		public HttpResponseMessage ObtenerDocumento(Guid id_documento, string id_transaccion)
+		public HttpResponseMessage ObtenerDocumento(Guid id_documento, string id_transaccion, string token, string ruta_servicio)
 		{
 
 			try
@@ -159,18 +206,20 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(auth);
 				TblTransacciones transaccion = _transaccion.Consultar(id_transaccion);
 
-				string ruta_plataforma = string.Empty;
-				var resultado = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
 
-				ObjetoVistaPrevia Config = new ObjetoVistaPrevia();
+				PeticionVistaPrevia Config = new PeticionVistaPrevia();
 
+				Config.documento = id_documento;
+				Config.id_transaccion = id_transaccion;
+				Config.token = token;
+				Config.ruta_servicio = ruta_servicio;
+				Config.tipo_documento = (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode()) ? TipoDocumentoElectronico.Factura.GetHashCode() : transaccion.IntTipoDocumentoElectronico;
 				Config.color = Color.Red;
 				Config.texto = "DOCUMENTO SIN VALIDAR POR LA DIAN";
 				Config.codigo_formato = 1;
 				Config.marca_de_agua = true;
-				Config.tipo_documento = (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode()) ? TipoDocumentoElectronico.Factura.GetHashCode() : transaccion.IntTipoDocumentoElectronico;
 
-				var Resultado = new { Documento = Cl_Seguridad.EncriptarObjeto(JsonConvert.SerializeObject(resultado)), Configuracion = Cl_Seguridad.EncriptarObjeto(JsonConvert.SerializeObject(Config)), Ruta_Plataforma = ruta_plataforma };
+				var Resultado = new { Documento = Cl_Seguridad.EncriptarObjeto(JsonConvert.SerializeObject(Config)), Ruta_Plataforma = _documento.ObtenerRutaVistaPrevia(transaccion) };
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, Resultado);
@@ -188,8 +237,74 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 		}
 
-		
-		
+		public class PeticionVistaPrevia
+		{
+			public Guid documento { get; set; }
+			public string id_transaccion { get; set; }
+			public string token { get; set; }
+			public string ruta_servicio { get; set; }
+			public int tipo_documento { get; set; }
+			public Color color { get; set; }
+			public string texto { get; set; }
+			public int codigo_formato { get; set; }
+			public bool marca_de_agua { get; set; }
+			
+
+		}
+
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocumentosElectronicos/ObtenerDocumentoPI")]
+		public HttpResponseMessage ObtenerDocumentoPI(Guid id_documento, string id_transaccion)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
+
+				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(auth);
+				TblTransacciones transaccion = _transaccion.Consultar(id_transaccion);
+
+				string ruta_plataforma = string.Empty;
+				
+				int tipo_documento=(transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode()) ? TipoDocumentoElectronico.Factura.GetHashCode() : transaccion.IntTipoDocumentoElectronico;
+
+				switch (tipo_documento)
+				{
+					case 1:
+						HGInetFeAPI.ServicioFactura.Factura factura = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
+						return Request.CreateResponse(HttpStatusCode.OK, factura);						
+					case 2:
+						HGInetFeAPI.ServicioNotaCredito.NotaCredito nota_credito = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
+						return Request.CreateResponse(HttpStatusCode.OK, nota_credito);
+					case 3:
+						HGInetFeAPI.ServicioNotaDebito.NotaDebito nota_debito = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
+						return Request.CreateResponse(HttpStatusCode.OK, nota_debito);
+					default:
+						factura = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
+						return Request.CreateResponse(HttpStatusCode.OK, factura);
+				}
+								
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+
 
 		// GET: api/DocumentosApi
 		[JwtAuthentication]

@@ -344,8 +344,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 											if (options.data.IdSeguridad == null) {
 												LoadSwalBasic('error', 'Proceso', "Documento sin Id de Seguridad", 'btn btn-danger', 'Aceptar');
 											} else {
-												SrvDocumentosElectronicos.ObtenerDocumento(options.data.IdSeguridad, options.data.StrTransaccion).then(function (data) {
-													//													window.open("http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
+												SrvDocumentosElectronicos.ObtenerDocumento(options.data.IdSeguridad, options.data.StrTransaccion).then(function (data) {												
 													window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
 												});
 											}
@@ -1708,11 +1707,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		onClick: function (e) {
 			if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
 				window.open(url_pdf);
-			} else {
+			} else {				
 				SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
-					//													window.open("http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
 					window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
 				});
+
 			}
 			//$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();			
 		}
