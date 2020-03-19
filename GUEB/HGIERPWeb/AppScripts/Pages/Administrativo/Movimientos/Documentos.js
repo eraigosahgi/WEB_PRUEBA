@@ -338,7 +338,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 								$(linkPDF).dxButton({
 									onClick: function () {
 										if (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF) {
-											window.open(url_pdf);
+											window.open(options.data.facturae.StrRutaPDF);
 										} else {
 
 											if (options.data.IdSeguridad == null) {
