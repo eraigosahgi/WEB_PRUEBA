@@ -236,7 +236,8 @@ namespace HGICtrlGeneral.Terceros
 				objeto.IntMarcado = 0;
 				objeto.IntActualizaNombre = 0;
 				objeto.StrRepresentante = "0";
-				//objeto.DatFechaRetiro = new DateTime();
+				objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");	
+				objeto.DatFechaUNegocio = (DateTime)Cl_Fecha.GetFecha();
 				objeto.StrCausaRetiro = "0";
 				//objeto.DatFechaAct = new DateTime();
 				objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();

@@ -206,6 +206,14 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 					type: "fixedPoint",
 					precision: ptro_gen_valor_decimales
 				},
+			},
+			{
+				caption: "Porcentaje Decl",
+				dataField: "IntPorcentaje",
+				format: {
+					type: "percent",
+					precision: ptro_gen_porcentaje_decimales,
+				},
 			}]
 		});
 		$("#gridTarifasRetenciones").dxDataGrid("instance").refresh();

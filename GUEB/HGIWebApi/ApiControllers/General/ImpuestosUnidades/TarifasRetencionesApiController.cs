@@ -49,8 +49,7 @@ namespace HGIWebApi.ApiControllers
 							d.IntPorcentaje,
 							d.IntPorcentajePn,
 							d.IntBaseIca,
-							d.IntPorcentajeIca,
-
+							d.IntPorcentajeIca,							
 						})
 					};
 				}

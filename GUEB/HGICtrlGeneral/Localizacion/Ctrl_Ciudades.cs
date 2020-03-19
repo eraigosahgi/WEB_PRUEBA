@@ -33,6 +33,8 @@ namespace HGICtrlGeneral.Localizacion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+
+				objeto.StrZona = "0";
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
@@ -76,7 +78,7 @@ namespace HGICtrlGeneral.Localizacion
 				objeto_retorno.StrDivipola = objeto.StrDivipola;
 				objeto_retorno.StrMunicipio = objeto.StrMunicipio;
 				objeto_retorno.StrPais = objeto.StrPais;
-				objeto_retorno.StrZona = objeto.StrZona;
+				objeto_retorno.StrZona = "0";
 
 				objeto_retorno = this.Edit(objeto_retorno);
 			}
