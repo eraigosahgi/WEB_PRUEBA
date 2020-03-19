@@ -263,6 +263,18 @@ namespace HGICtrlAdministrativo.Movimientos
 					documento_obj.TerminoPago = Convert.ToInt16(documento.StrFormaDePagoDian);
 				}
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioFactura.Formato();
+				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
+				documento_obj.DocumentoFormato.CamposPredeterminados = new List<HGInetFeAPI.ServicioFactura.FormatoCampo>();
+
+				if (empresa.Logo != null)
+				{
+					HGInetFeAPI.ServicioFactura.FormatoCampo campo1_v = new HGInetFeAPI.ServicioFactura.FormatoCampo();
+					campo1_v.Valor = Convert.ToBase64String(empresa.Logo);					
+					campo1_v.Ubicacion = "campo1";
+					documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
+				}
+
+
 				if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
 					documento_obj.Trm = new HGInetFeAPI.ServicioFactura.TasaCambio();
 			}
@@ -276,6 +288,15 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.FechaFactura = doc_factura.DatFecha;
 				documento_obj.Concepto = documento.IntConceptoNotasDian.ToString();
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioNotaCredito.Formato();
+				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
+				documento_obj.DocumentoFormato.CamposPredeterminados = new List<HGInetFeAPI.ServicioNotaCredito.FormatoCampo>();
+				if (empresa.Logo != null)
+				{
+					HGInetFeAPI.ServicioNotaCredito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
+					campo1_v.Valor = Convert.ToBase64String(empresa.Logo);
+					campo1_v.Ubicacion = "campo1";
+					documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
+				}
 			}
 			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
 			{
@@ -287,6 +308,15 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.FechaFactura = doc_factura.DatFecha;
 				documento_obj.Concepto = documento.IntConceptoNotasDian.ToString();
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioNotaDebito.Formato();
+				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
+				documento_obj.DocumentoFormato.CamposPredeterminados = new List<HGInetFeAPI.ServicioNotaDebito.FormatoCampo>();
+				if (empresa.Logo != null)
+				{
+					HGInetFeAPI.ServicioNotaDebito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaDebito.FormatoCampo();
+					campo1_v.Valor = Convert.ToBase64String(empresa.Logo);
+					campo1_v.Ubicacion = "campo1";
+					documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
+				}
 			}
 
 
@@ -717,7 +747,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <param name="transaccion">TblTransaccion</param>
 		/// <returns>Url de la plataforma de servicios</returns>
 		public string ObtenerRutaVistaPrevia(TblTransacciones transaccion)
-		{			
+		{
 			//Proceso para Obtener ruta de la plataforma segun el ambiente configurado en la transaccion
 			AmbientesUrl aenum_ambiente = Cl_Enumeracion.GetEnumObjectByValue<AmbientesUrl>(transaccion.IntEstadoFacturaE);
 			string ruta_plataforma_servicios = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
