@@ -125,7 +125,10 @@ namespace HGIWebApi.Controllers.Autenticacion
 				auth_parametros.RutaPlataformaServicios = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
 				auth_parametros.UsuarioToken = datos_token.UsuarioToken;
 				auth_parametros.UsuarioModulo = datos_token.UsuarioModulo;
-
+				auth_parametros.NumeroAccesosApp = datos_token.NumeroAccesosApp;
+				auth_parametros.NumeroEmpresasApp = datos_token.NumeroEmpresasApp;
+				auth_parametros.NumeroCompaniasApp = datos_token.NumeroCompaniasApp;
+				
 				return auth_parametros;
 			}
 			catch (Exception excepcion)

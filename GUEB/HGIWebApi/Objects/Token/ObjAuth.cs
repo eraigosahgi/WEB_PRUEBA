@@ -27,7 +27,8 @@ namespace HGIWebApi.Objects
 		public DateTime UsuarioFechaUa { get; set; }
 		public string UsuarioToken { get; set; }
 		public short UsuarioModulo { get; set; }
-
+		public int NumeroAccesosApp { get; set; }
+		public int NumeroEmpresasApp { get; set; }
+		public int NumeroCompaniasApp { get; set; }
 	}
-
 }

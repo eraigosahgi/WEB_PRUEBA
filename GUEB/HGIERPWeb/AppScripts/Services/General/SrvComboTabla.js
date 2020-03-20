@@ -35,6 +35,7 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 		Nombre_Function = (data.Nombre_Function == undefined) ? "" : data.Nombre_Function;
 		Ocultar_Lista = (data.Ocultar_Lista == undefined) ? false : data.Ocultar_Lista;
 		Requerido = (data.Grupo_Validacion != undefined && data.Grupo_Validacion != "") ? ".dxValidator({ validationGroup: '" + data.Grupo_Validacion + "', validationRules: [{type: 'required',message: 'Debe seleccionar " + Titulo + "'}]})" : "";
+		Mensaje_Validacion = (data.Mensaje_Validacion == undefined) ? "Debe indicar un valor real" : data.Mensaje_Validacion;
 
 
 		//Html de vista modal        
@@ -61,7 +62,7 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 
 		//Campo Valido e Invalido
 		//var ValidarCampo = "<script> function Campo_Invalido_" + Nombre + " () {$('#" + Nombre + "').addClass('dx-invalid'); $('#txt_filtro_" + Nombre + "').attr('placeholder','Debe indicar un valor real');  setTimeout(function(){ Obtener_hgi_" + Nombre + "('0');	$('#txt_filtro_" + Nombre + "').focus();},1000);      }; function Campo_Valido_" + Nombre + " () {  $('#txt_lista_" + Nombre + "').dxSelectBox({ value: txt_hgi_" + Nombre + " });  $('#" + Nombre + "').removeClass('dx-invalid'); $('#txt_filtro_" + Nombre + "').attr('placeholder',''); };  </script>";
-		var ValidarCampo = "<script> function Campo_Invalido_" + Nombre + " () {$('#" + Nombre + "').addClass('dx-invalid'); $('#txt_filtro_" + Nombre + "').attr('placeholder','Debe indicar un valor real');   Set_" + Nombre + "('');   setTimeout(function(){ $('#txt_filtro_" + Nombre + "').focus();},200);       }; function Campo_Valido_" + Nombre + " () {  $('#txt_lista_" + Nombre + "').dxSelectBox({ value: txt_hgi_" + Nombre + " });  $('#" + Nombre + "').removeClass('dx-invalid'); $('#txt_filtro_" + Nombre + "').attr('placeholder',''); };  </script>";
+		var ValidarCampo = "<script> function Campo_Invalido_" + Nombre + " () {$('#" + Nombre + "').addClass('dx-invalid'); $('#txt_filtro_" + Nombre + "').attr('placeholder','" + Mensaje_Validacion + "');   Set_" + Nombre + "('');   setTimeout(function(){ $('#txt_filtro_" + Nombre + "').focus();},200);       }; function Campo_Valido_" + Nombre + " () {  $('#txt_lista_" + Nombre + "').dxSelectBox({ value: txt_hgi_" + Nombre + " });  $('#" + Nombre + "').removeClass('dx-invalid'); $('#txt_filtro_" + Nombre + "').attr('placeholder',''); };  </script>";
 
 		//Busca el valor ingresado en la lista de busqueda
 		var TeclaEnter = ' $("#txt_filtro_' + Nombre + '").keydown(function (event) { if (event.key == "Enter") {  Obtener_hgi_' + Nombre + '(txt_hgi_' + Nombre + ');  } });';

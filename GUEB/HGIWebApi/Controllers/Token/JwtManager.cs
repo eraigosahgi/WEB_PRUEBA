@@ -205,6 +205,10 @@ namespace WebApi.Jwt
 							new Claim("UsuarioFechaUa",datos_usuarios.DatUaAd.ToString()),
 							new Claim("UsuarioToken",datos_usuarios.IdToken.ToString()),
 							new Claim("UsuarioModulo",Modulo.ToString()),
+							new Claim("NumeroAccesosApp",respuesta_licenciamiento.DatosAdicionales.NumeroAccesosApp.ToString()),
+							new Claim("NumeroEmpresasApp",respuesta_licenciamiento.DatosAdicionales.NumeroEmpresasApp.ToString()),
+							new Claim("NumeroCompaniasApp",respuesta_licenciamiento.DatosAdicionales.NumeroCompaniasApp.ToString()),
+
 
 						}),
 
@@ -317,17 +321,21 @@ namespace WebApi.Jwt
 					RespuestaLicenciamiento respuesta_licenciamiento = new RespuestaLicenciamiento();
 					respuesta_licenciamiento.CodigoAplicativo = datos_token.CodigoAplicativo.ToString();
 					respuesta_licenciamiento.EdicionAplicativo = datos_token.EdicionAplicativo;
-
+				
 					InformacionServidor info_servidor = new InformacionServidor();
 
 					info_servidor.Servidor = datos_token.ServidorBd;
 					info_servidor.BaseDatos = datos_token.BaseDatos;
 					info_servidor.UsuarioBd = datos_token.UsuarioBd;
 					info_servidor.ClaveBaseDatos = datos_token.ClaveBd;
+					
 
 					respuesta_licenciamiento.DatosAdicionales = new InformacionAdicional();
 					respuesta_licenciamiento.DatosAdicionales.InfoServidor = new InformacionServidor();
 					respuesta_licenciamiento.DatosAdicionales.InfoServidor = info_servidor;
+					respuesta_licenciamiento.DatosAdicionales.NumeroAccesosApp = datos_token.NumeroAccesosApp;
+					respuesta_licenciamiento.DatosAdicionales.NumeroEmpresasApp = datos_token.NumeroEmpresasApp;
+					respuesta_licenciamiento.DatosAdicionales.NumeroCompaniasApp = datos_token.NumeroCompaniasApp;
 
 					respuesta_token = GenerateToken(respuesta_licenciamiento, datos_token.IdentificacionEmpresa, datos_token.CodigoUsuario, datos_token.ClaveUsuario);
 

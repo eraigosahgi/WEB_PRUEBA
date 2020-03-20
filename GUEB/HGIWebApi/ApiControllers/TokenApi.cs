@@ -113,8 +113,11 @@ namespace HGIWebApi.ApiControllers
 				ObjtToken.UsuarioFechaUa = Convert.ToDateTime(TokenClaims.FindFirst("UsuarioFechaUa").Value);
 				ObjtToken.UsuarioToken = TokenClaims.FindFirst("UsuarioToken").Value;
 				ObjtToken.UsuarioModulo = Convert.ToInt16(TokenClaims.FindFirst("UsuarioModulo").Value);
+				ObjtToken.NumeroAccesosApp = Convert.ToInt16(TokenClaims.FindFirst("NumeroAccesosApp").Value);
+				ObjtToken.NumeroEmpresasApp = Convert.ToInt16(TokenClaims.FindFirst("NumeroEmpresasApp").Value);
+				ObjtToken.NumeroCompaniasApp = Convert.ToInt16(TokenClaims.FindFirst("NumeroCompaniasApp").Value);
 
-
+				
 				return ObjtToken;
 			}
 			catch (Exception)

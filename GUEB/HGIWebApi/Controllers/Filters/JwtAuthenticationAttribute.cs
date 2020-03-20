@@ -71,7 +71,9 @@ namespace WebApi.Jwt.Filters
 			var Claim_UsuarioFechaUa = identity.FindFirst("UsuarioFechaUa");
 			var Claim_UsuarioToken = identity.FindFirst("UsuarioToken");
 			var Claim_UsuarioModulo = identity.FindFirst("UsuarioModulo");
-			
+			var Claim_NumeroAccesosApp = identity.FindFirst("NumeroAccesosApp");
+			var Claim_NumeroEmpresasApp = identity.FindFirst("NumeroEmpresasApp");
+			var Claim_NumeroCompaniasApp = identity.FindFirst("NumeroCompaniasApp");			
 
 			//Se agrega este codigo para validar la fecha de expiración del token ya que no permite menos de 305 minutos, por lo que se le suma en la creación
 			//y luego se le resta en la validación.
@@ -105,7 +107,9 @@ namespace WebApi.Jwt.Filters
 			ObjToken.UsuarioFechaUa = Convert.ToDateTime(Claim_UsuarioFechaUa.Value);
 			ObjToken.UsuarioToken = Claim_UsuarioToken?.Value;
 			ObjToken.UsuarioModulo = Convert.ToInt16(Claim_UsuarioModulo?.Value);
-			
+			ObjToken.NumeroAccesosApp = Convert.ToInt16(Claim_NumeroAccesosApp.Value);
+			ObjToken.NumeroEmpresasApp = Convert.ToInt16(Claim_NumeroEmpresasApp.Value);
+			ObjToken.NumeroCompaniasApp = Convert.ToInt16(Claim_NumeroCompaniasApp.Value);
 
 			if (string.IsNullOrEmpty(ObjToken.IdentificacionEmpresa) || string.IsNullOrEmpty(ObjToken.CodigoUsuario) || string.IsNullOrEmpty(ObjToken.ServidorBd) || string.IsNullOrEmpty(ObjToken.BaseDatos) || string.IsNullOrEmpty(ObjToken.ClaveBd) || string.IsNullOrEmpty(ObjToken.UsuarioBd))
 				return false;
@@ -140,7 +144,10 @@ namespace WebApi.Jwt.Filters
 							new Claim("UsuarioFechaUa",TokenUsuario.UsuarioFechaUa.ToString()),
 							new Claim("UsuarioToken",TokenUsuario.UsuarioToken.ToString()),
 							new Claim("UsuarioModulo",TokenUsuario.UsuarioModulo.ToString()),
-							
+							new Claim("NumeroAccesosApp",TokenUsuario.NumeroAccesosApp.ToString()),
+							new Claim("NumeroEmpresasApp",TokenUsuario.NumeroEmpresasApp.ToString()),
+							new Claim("NumeroCompaniasApp",TokenUsuario.NumeroCompaniasApp.ToString()),
+
 				};
 
 

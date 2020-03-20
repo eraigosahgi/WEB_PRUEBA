@@ -25,11 +25,12 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Nombre_Function: "CargarListaPeriodo();",
+		Mensaje_Validacion: "Debe seleccionar el Año",
 		Grupo_Validacion: GrupoValidarCambioPeriodo
 	}).then(function (Datos) {
 		$scope.TxtCambioPeriodo_Anyo = Datos;
 	});
-
+	
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'Periodo',
 		//urlapi: '/api/CalendarioAdmin/Consultar?anyo=' + datos_usuario[0].IntAnoAd + '&valida_permiso=false',
@@ -37,7 +38,8 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		index: 2,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Grupo_Validacion: GrupoValidarCambioPeriodo
+		Grupo_Validacion: GrupoValidarCambioPeriodo,
+		Mensaje_Validacion:"Debe seleccionar el Periodo"
 	}).then(function (Datos) {
 		$scope.TxtCambioPeriodo_Periodo = Datos;
 	});
@@ -49,6 +51,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		index: 3,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Mensaje_Validacion:"Debe seleccionar la empresa",
 		Grupo_Validacion: GrupoValidarCambioPeriodo
 	}).then(function (Datos) {
 		$scope.TxtCambioPeriodo_Empresa = Datos;
@@ -61,6 +64,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		index: 4,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Mensaje_Validacion: "Debe seleccionar el Modo",
 		Grupo_Validacion: GrupoValidarCambioPeriodo
 	}).then(function (Datos) {
 		$scope.TxtCambioPeriodo_ModoCon = Datos;
