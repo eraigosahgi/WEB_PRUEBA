@@ -50,6 +50,7 @@
     <None Include="Documentación\FUNCIONALIDADES HAPPGI.docx" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Liberaciones\v2020.0\20200320-Script_TblGuidsSeguridad.sql" />
     <Content Include="Librerias\HGInetFeAPI.dll" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
