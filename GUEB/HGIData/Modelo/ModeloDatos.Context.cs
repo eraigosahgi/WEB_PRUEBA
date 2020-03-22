@@ -27,11 +27,6 @@ namespace HGIData.Modelo
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<dblParametrosContabilidad> dblParametrosContabilidad { get; set; }
-        public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
-        public virtual DbSet<DblTransaccionTipoTercero> DblTransaccionTipoTercero { get; set; }
-        public virtual DbSet<DSysAudit> DSysAudit { get; set; }
-        public virtual DbSet<DTblIntereses> DTblIntereses { get; set; }
         public virtual DbSet<TblAcciones> TblAcciones { get; set; }
         public virtual DbSet<TblActividadEco> TblActividadEco { get; set; }
         public virtual DbSet<TblActividadEcoTercero> TblActividadEcoTercero { get; set; }
@@ -413,21 +408,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TblVotacionesDetalle> TblVotacionesDetalle { get; set; }
         public virtual DbSet<TblWap> TblWap { get; set; }
         public virtual DbSet<TblZonas> TblZonas { get; set; }
-        public virtual DbSet<TmpAcumulados> TmpAcumulados { get; set; }
-        public virtual DbSet<TmpCarteraEnvio> TmpCarteraEnvio { get; set; }
-        public virtual DbSet<TmPConActivos> TmPConActivos { get; set; }
-        public virtual DbSet<TmpConsaldo> TmpConsaldo { get; set; }
-        public virtual DbSet<TmpExtracto> TmpExtracto { get; set; }
-        public virtual DbSet<TmpInforme> TmpInforme { get; set; }
-        public virtual DbSet<TmpInforme1> TmpInforme1 { get; set; }
-        public virtual DbSet<TmpInforme2> TmpInforme2 { get; set; }
-        public virtual DbSet<TMPLiquidacionEmpleados> TMPLiquidacionEmpleados { get; set; }
-        public virtual DbSet<TmpMovCaja> TmpMovCaja { get; set; }
-        public virtual DbSet<TmpProductos> TmpProductos { get; set; }
-        public virtual DbSet<cdr> cdr { get; set; }
-        public virtual DbSet<QryFactor> QryFactor { get; set; }
-        public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
-        public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {
