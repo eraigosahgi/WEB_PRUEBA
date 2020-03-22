@@ -293,7 +293,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				//Valida si resta la reteiva al total
 				if (perfil_tributario.IntRestaRetIva == true)
 				{
-					documento.IntNeto = documento.IntTotal - documento.IntRetIva;
+					documento.IntNeto = documento.IntNeto - documento.IntRetIva;
 				}
 
 			}
@@ -330,8 +330,8 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			if (num_doc > 0)
 			{
-				var datos_Documento = (from Doc in context.TblDocumentos
-							 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+				var datos_Documento = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
+									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 							 && Doc.IntDocumento == num_doc
 							 select Doc).ToList();
 
@@ -361,8 +361,8 @@ namespace HGICtrlAdministrativo.Movimientos
 				tercero = "*";
 			}
 
-			var datos = (from Doc in context.TblDocumentos
-					 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+			var datos = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
+						 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 						 && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
 						 && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
 						 && ((Doc.StrTercero.Equals(tercero)) || tercero.Equals("*"))

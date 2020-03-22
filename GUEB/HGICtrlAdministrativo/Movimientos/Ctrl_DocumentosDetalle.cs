@@ -375,7 +375,6 @@ namespace HGICtrlAdministrativo.Movimientos
 				int decimales_detalle = transaccion.IntDecimalesDet;
 
 				decimal iva_calculado = 0;
-				decimal val_unit_calculado = 0;
 
 
 				#region Calculo de Cantidad(Factor - Unidades)
@@ -396,15 +395,23 @@ namespace HGICtrlAdministrativo.Movimientos
 				}
 				else
 				{
+					decimal resta_procentaje = 0;
+					decimal resta_valor = 0;
 					if (producto.TblIvas.intValor.Value > 0)
 					{
-						val_unit_calculado = decimal.Round((objeto.IntValorUnitario / (producto.TblIvas.intValor.Value + 1)), decimales_detalle, MidpointRounding.AwayFromZero);
+						resta_procentaje += producto.TblIvas.intValor.Value;
 					}
-					else
+					
+					if (producto.TblImpuesto1.intValor.Value > 0)
 					{
-						val_unit_calculado = decimal.Round((objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
+						resta_procentaje += producto.TblImpuesto1.intValor.Value;
 					}
-					objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * val_unit_calculado), decimales_detalle, MidpointRounding.AwayFromZero);
+					else if (producto.IntImpConsumo > 0)
+					{
+						resta_valor = producto.IntImpConsumo;
+					}
+					objeto.IntValorTotal = ((objeto.IntCantidad * objeto.IntValorUnitario) - resta_valor)/(1 + resta_procentaje);
+					objeto.IntValorTotal = decimal.Round(objeto.IntValorTotal, decimales_detalle, MidpointRounding.AwayFromZero);
 				}
 				#endregion
 
