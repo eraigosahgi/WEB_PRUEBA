@@ -9,10 +9,20 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Empresas/Consultar').then(function (response) {
 			return response.data;
 		}, function (response) {
-			 ErrorGeneral(response.data);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
+
+	this.ConsultarImagen = function (id_empresa) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Empresas/ConsultarImagen?id_empresa=' + id_empresa).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 
 	//Guardar empresas
 	this.Guardar = function (datos) {

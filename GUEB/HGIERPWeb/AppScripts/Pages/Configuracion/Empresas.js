@@ -28,6 +28,10 @@ var Datos_IntIdEmpresa,
 	Datos_StrWeb,
 	Proceso = "Nuevo";
 
+
+
+
+
 app.controller('ConsultaEmpresasController', function ConsultaEmpresasController($scope, $rootScope, $location, SrvEmpresas) {
 
 	//Se definen titulos para la pagina y su ubicación
@@ -250,6 +254,11 @@ var Datos_Empresa_Codigo,
 app.controller('GestionEmpresasController', function GestionEmpresasController($scope, $rootScope, $location, SrvComboTabla, SrvEmpresas, SrvTerceros) {
 
 
+	$scope.IdEmpresa = "";
+
+
+
+
 	$("#summary_Empresas").dxValidationSummary(
 		{
 			validationGroup: GrupoValidarEmpresaGestion
@@ -311,7 +320,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 	$("#txtEmpresa_Dv").dxTextBox({
 		//tabIndex: 101511005,
-		disabled:true,
+		disabled: true,
 		name: "controltxtEmpresa_Dv",
 		onValueChanged: function (data) {
 			Datos_Dv = data.value;
@@ -602,7 +611,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 				$("#gridEmpresas").dxDataGrid("instance").focus();
 
 				EmpresasIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');	
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 			}, function (response) {
 				$('#txtEmpresa_Id').focus();
 			});
@@ -711,9 +720,10 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 	$rootScope.nuevaEmpresa = function () {
 		limpiarEmpresa();
 		Proceso = "Nuevo";
+		$('#panel_imagen_empresa').hide();
 		$('input[accesskey="IntIdEmpresa"]').attr('id', 'txtEmpresa_Id');
-		setTimeout(function () {			
-			$("input[name=controlTxtEmpresa_Codigo]").parent().focus()			
+		setTimeout(function () {
+			$("input[name=controlTxtEmpresa_Codigo]").parent().focus()
 		}, 1000);
 	}
 
@@ -727,6 +737,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		Proceso = "Editar";
 		//Deshabilitamos el control de cogido
 		$("#txtEmpresa_Id").dxTextBox({ disabled: true, value: data.IntIdEmpresa });
+		$scope.IdEmpresa = data.IntIdEmpresa;
 		$("#txtEmpresa_Descripcion").dxTextBox({ value: data.StrEmpresa });
 		Set_TipoId(data.StrTipoId);
 		$("#txtEmpresa_Identificacion").dxTextBox({ value: data.StrNit });
@@ -749,6 +760,73 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		$("#txtEmpresa_Resp13").dxCheckBox({ value: data.IntGranContribuyente });
 		$("#txtEmpresa_Resp15").dxCheckBox({ value: data.IntAutoRetenedor });
 		$("#txtEmpresa_Resp35").dxCheckBox({ value: data.IntResp35 });
+
+
+		$('#panel_imagen_empresa').show();
+		if (data.Logo != undefined && data.Logo != "") {
+			$('#imagen_empresa').attr("src", "data:image/png;base64, " + data.Logo);
+			$('#imagen_empresa').show();
+			$('#imagen_empresa_blanco').hide();
+		} else {
+			$('#imagen_empresa').hide();
+			$('#imagen_empresa_blanco').show();
+		}
+
+
+		$("#logo_empresa").dxFileUploader({
+			multiple: false,
+			allowedFileExtensions: [".png"],
+			uploadMode: "instantly",
+			selectButtonText: "Seleccione la imagen de su empresa",
+			uploadedMessage: "Imagen actualizada de manera correcta",
+			uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Empresas/SubirLogo?id_empresa=" + CodigoEmpresaGlobal,
+			uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
+			onUploaded: function (e) {
+
+
+
+				SrvEmpresas.ConsultarImagen(CodigoEmpresaGlobal).then(function (data) {
+
+
+
+
+					$('#panel_imagen_empresa').show();
+					$('#imagen_empresa').removeAttr("src");
+					$('#imagen_empresa').attr("src", "data:image/png;base64, " + data.Logo);
+
+					if (data.Logo != undefined && data.Logo != "") {
+						$('#imagen_empresa').attr("src", "data:image/png;base64, " + data.Logo);
+						$('#imagen_empresa').show();
+						$('#imagen_empresa_blanco').hide();
+					} else {
+						$('#imagen_empresa').hide();
+						$('#imagen_empresa_blanco').show();
+					}
+
+
+
+					SrvEmpresas.Obtener().then(function (data) {
+						AlmacenEmpresas = new DevExpress.data.ArrayStore({
+							key: "IntIdEmpresa",
+							data: data.Datos
+						});
+						$rootScope.consultarEmpresas(data);
+					});
+
+
+
+				});
+			}
+					,
+			onUploadError: function (e) {
+				DevExpress.ui.notify("Error al guardar la imagen, verifique la clave", 'error', 6000);
+			}
+		});
+
+		$("#logo_empresa").dxFileUploader("instance").reset();
+
+
+
 
 
 		setTimeout(function () {

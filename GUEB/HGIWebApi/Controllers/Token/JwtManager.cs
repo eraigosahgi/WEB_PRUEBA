@@ -178,8 +178,12 @@ namespace WebApi.Jwt
 
 						int tiempo_token = 1440;
 
-						if (empresa_actual.IntTiempoToken > 0)
-							tiempo_token = empresa_actual.IntTiempoToken;
+						//Validamos que la ultima empresa donde estaba el usuario logeado exista, de lo contrario el tiempo del token debe quedar por defecto ya que si no esto genera un error.
+						if (empresa_actual != null)
+						{
+							if (empresa_actual.IntTiempoToken > 0)
+								tiempo_token = empresa_actual.IntTiempoToken;
+						}
 
 						var Exp = now.AddMinutes(Convert.ToInt32(tiempo_token + 330));
 
@@ -321,14 +325,14 @@ namespace WebApi.Jwt
 					RespuestaLicenciamiento respuesta_licenciamiento = new RespuestaLicenciamiento();
 					respuesta_licenciamiento.CodigoAplicativo = datos_token.CodigoAplicativo.ToString();
 					respuesta_licenciamiento.EdicionAplicativo = datos_token.EdicionAplicativo;
-				
+
 					InformacionServidor info_servidor = new InformacionServidor();
 
 					info_servidor.Servidor = datos_token.ServidorBd;
 					info_servidor.BaseDatos = datos_token.BaseDatos;
 					info_servidor.UsuarioBd = datos_token.UsuarioBd;
 					info_servidor.ClaveBaseDatos = datos_token.ClaveBd;
-					
+
 
 					respuesta_licenciamiento.DatosAdicionales = new InformacionAdicional();
 					respuesta_licenciamiento.DatosAdicionales.InfoServidor = new InformacionServidor();

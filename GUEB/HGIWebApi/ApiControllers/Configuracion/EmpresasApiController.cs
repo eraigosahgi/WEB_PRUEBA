@@ -5,9 +5,11 @@ using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 
@@ -86,6 +88,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						empresa.StrTipoId,
 						empresa.StrWeb,
 						empresa.strResolContri,
+						Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : ""
 					}
 				};
 
@@ -154,6 +157,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						empresa.StrTipoId,
 						empresa.StrWeb,
 						empresa.strResolContri,
+						Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : ""
 					}
 				};
 
@@ -171,6 +175,58 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 
 		}
+
+
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/Empresas/SubirLogo")]
+		public HttpResponseMessage SubirLogo(int id_empresa)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				if (id_empresa == 0)
+				{
+					throw new ApplicationException("Debe seleccionar el logo");
+				}
+
+				byte[] bytes = null;
+
+				var file = HttpContext.Current.Request.Files.Count > 0 ? HttpContext.Current.Request.Files[0] : null;
+
+				if (file != null && file.ContentLength > 0)
+				{
+					HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+
+					using (var stream = new MemoryStream())
+					{
+						file.InputStream.CopyTo(stream);
+						bytes = stream.ToArray();
+					}
+
+					TblEmpresas empresa = _empresa.ActualizarLogo(id_empresa, bytes);
+
+				}
+				else
+				{
+					throw new ApplicationException("Debe seleccionar el logo");
+				}
+
+				string Resultado = Convert.ToBase64String(bytes);
+
+
+				return Request.CreateResponse(HttpStatusCode.OK, Resultado);
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+
+
 		#endregion
 
 		#region Eliminar
@@ -605,7 +661,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 							d.IntVlrFondoSolidaridad,
 							d.IntWapFormato,
 							d.KardexDef,
-							d.Logo,
+							Logo = (d.Logo != null) ? Convert.ToBase64String(d.Logo) : "",
 							d.Logo1,
 							d.LogoEnInformes,
 							d.LogoSmart,
@@ -855,6 +911,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						empresa.StrTipoId,
 						empresa.StrWeb,
 						empresa.strResolContri,
+						Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : ""
 
 					}
 				};
@@ -874,6 +931,40 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Empresas/ConsultarImagen")]
+		public HttpResponseMessage ConsultarImagen(int id_empresa)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+
+				TblEmpresas empresa = _empresa.Consultar(id_empresa);
+
+				var resultado = new
+				{
+					Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : ""
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 		#endregion
 
 	}

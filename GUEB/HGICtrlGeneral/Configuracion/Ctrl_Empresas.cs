@@ -130,6 +130,24 @@ namespace HGICtrlGeneral
 
 
 		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <param name="codigo">código actual</param>
+		/// <returns>objeto</returns>
+		public TblEmpresas ActualizarLogo(int id_empresa, byte[] imagen)
+		{
+
+			var objeto_retorno = Consultar(id_empresa);
+
+			objeto_retorno.Logo = imagen;
+			this.Edit(objeto_retorno);
+
+			return objeto_retorno;
+		}
+
+
+		/// <summary>
 		/// Eliminar
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
