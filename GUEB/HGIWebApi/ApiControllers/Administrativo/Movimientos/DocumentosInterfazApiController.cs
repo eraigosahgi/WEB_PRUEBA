@@ -1,0 +1,144 @@
+﻿using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
+{
+	public class DocumentosInterfazApiController : ApiController
+	{
+
+		private string CodigoOpcion = CodigosPermisos.Contabilidad;
+
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocumentosInterfaz/ConsultaInterfaz")]
+		public HttpResponseMessage ConsultaInterfaz(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+				List<TblDocumentos> documentos = _documento.ConsultarGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero);
+
+				object resultado;
+				//Resultado de validación con permisos
+				resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
+					Datos = documentos.Select(d => new
+					{
+						d.IdSeguridad,
+						d.IntTransaccion,
+						d.IntDocumento,
+						d.IntAno,
+						d.IntPeriodo,
+						d.DatFecha,
+						d.StrTercero,
+						d.StrTerceroAux,
+						d.IntBodega,
+						d.StrClase,
+						d.StrSucursal,
+						d.StrCCosto,
+						d.StrSubCCosto,
+						d.IntDocRef,
+						d.StrLocal,
+						d.IntValor,
+						d.IntSubtotal,
+						d.IntDDescuento,
+						d.IntIva,
+						d.IntVrImpuesto1,
+						d.IntFletes,
+						d.IntIntereses,
+						d.IntTotal,
+						d.IntRetFte,
+						d.IntRetCree,
+						d.IntRetIva,
+						d.IntRetIca,
+						d.IntNeto,
+						d.IntCostoAgregado,
+						d.IntCambio,
+						d.StrObservaciones,
+						d.IntInteres,
+						d.IntCartera,
+						d.IntValorPar1,
+						d.IntValorPar2,
+						d.IntValorPar3,
+						d.IntValorPar4,
+						detalles = d.TblDetalleDocumentos.Select(det => new
+						{
+							det.IntEmpresa,
+							det.IntTransaccion,
+							det.IntDocumento,
+							det.StrProducto,
+							det.IntValorTotal,
+							det.IntValorDescuento,
+							det.IntValorIva,
+							det.IntVrImpuesto1,
+							det.IntValorCosto,
+							det.IntCostoAgregado,
+							det.IntReteFte,
+							det.StrSucursal,
+							det.StrCCosto,
+							det.StrSubCCosto,
+							det.StrDescripcion1,
+							det.StrTercero,
+							det.IntGratis,
+							det.IntVlrBaseImpto,
+							det.IdSeguridad,
+							StrClase_det = det.TblProductos.StrClase,
+							IntIdIva = det.TblProductos.IntIva,
+							IntIdImpuesto1 = det.TblProductos.IntImpuesto1,
+							IntIdRetencion = det.TblProductos.IntRetencion,
+						}),
+						pagos = d.TblDocumentosPago.Select(pag => new
+						{
+							pag.IntEmpresa,
+							pag.IntTransaccion,
+							pag.IntDocumento,
+							pag.IntForPago,
+							pag.StrDocref,
+							pag.IntValor,
+							pag.IdSeguridad
+						}),
+					})
+				};
+
+
+
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+
+	}
+}
