@@ -336,7 +336,7 @@ namespace HGICtrlGeneral.Usuarios
 				if (objeto.IdSeguridad != null)
 				{
 					//Si tiene guid de seguridad, entonces consultamos por guid				
-					objeto_retorno = Consultar(objeto.IdSeguridad.Value);
+					objeto_retorno = Consultar(objeto.IdSeguridad);
 				}
 				else
 				{
