@@ -176,6 +176,8 @@ namespace HGICtrlAdministrativo.Productos
 				objeto_retorno.Strauxiliar = objeto.Strauxiliar;
 				objeto_retorno.IntPrecio1 = objeto.IntPrecio1;
 				objeto_retorno.IntAIU = objeto.IntAIU;
+				objeto_retorno.IntImpConsumo = objeto.IntImpConsumo;
+				objeto_retorno.IntImpuesto1 = objeto.IntImpuesto1;
 
 				objeto_retorno = this.Edit(objeto_retorno);
 
