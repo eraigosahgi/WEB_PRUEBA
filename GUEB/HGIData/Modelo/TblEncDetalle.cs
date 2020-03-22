@@ -20,6 +20,7 @@ namespace HGIData.Modelo
         public int IntPregunta { get; set; }
         public Nullable<decimal> IntCalificacion { get; set; }
         public string StrObservacion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEncCabeza TblEncCabeza { get; set; }
     }

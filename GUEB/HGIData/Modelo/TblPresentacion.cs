@@ -31,6 +31,7 @@ namespace HGIData.Modelo
         public decimal IntPrecio6 { get; set; }
         public decimal IntPrecio7 { get; set; }
         public decimal IntPrecio8 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDetalleDocumentos> TblDetalleDocumentos { get; set; }

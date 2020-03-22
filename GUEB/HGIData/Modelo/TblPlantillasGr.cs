@@ -24,5 +24,6 @@ namespace HGIData.Modelo
         public Nullable<int> Intervalo { get; set; }
         public Nullable<int> Ancho { get; set; }
         public string ValorCampo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

@@ -18,5 +18,6 @@ namespace HGIData.Modelo
         public int IntTipo { get; set; }
         public Nullable<decimal> IntValorTotal { get; set; }
         public int IntPuntos { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

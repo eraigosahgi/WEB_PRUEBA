@@ -29,6 +29,7 @@ namespace HGIData.Modelo
         public int IntTipo { get; set; }
         public string StrIdBanco { get; set; }
         public string StrIdBancoTCredito { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblBancos TblBancos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public short IntIdEmpresa { get; set; }
         public string StrSerial { get; set; }
         public string StrHostEnvio { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

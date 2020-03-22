@@ -118,7 +118,7 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatFechaSmart { get; set; }
         public string Borrar { get; set; }
         public Nullable<short> IntCompuesto { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblClases TblClases { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

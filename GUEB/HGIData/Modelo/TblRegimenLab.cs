@@ -32,6 +32,7 @@ namespace HGIData.Modelo
         public short IntPrimaVacaciones { get; set; }
         public short IntDiasPrimaVacaciones { get; set; }
         public short IntLiquidaSalario { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblEmpleados> TblEmpleados { get; set; }

@@ -17,6 +17,7 @@ namespace HGIData.Modelo
         public string StrLocal { get; set; }
         public string StrPropietario { get; set; }
         public Nullable<decimal> IntPorcentaje { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblLocales TblLocales { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }

@@ -22,5 +22,6 @@ namespace HGIData.Modelo
         public string StrCCosto { get; set; }
         public string StrCAjInfl { get; set; }
         public Nullable<short> IntVisible { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

@@ -33,5 +33,6 @@ namespace HGIData.Modelo
         public int IntRegistrosMax { get; set; }
         public int IntRegistrosBloque { get; set; }
         public string StrUrlPlataformaServicios { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

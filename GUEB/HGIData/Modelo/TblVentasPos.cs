@@ -24,5 +24,6 @@ namespace HGIData.Modelo
         public Nullable<int> IntVentas { get; set; }
         public Nullable<int> IntRetiros { get; set; }
         public Nullable<int> IntSaldo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

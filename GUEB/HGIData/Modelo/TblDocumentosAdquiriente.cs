@@ -28,5 +28,6 @@ namespace HGIData.Modelo
         public Nullable<int> IntTipo { get; set; }
         public Nullable<int> IntEstado { get; set; }
         public bool IntGestion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

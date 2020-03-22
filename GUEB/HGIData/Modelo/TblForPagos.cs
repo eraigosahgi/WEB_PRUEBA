@@ -27,7 +27,7 @@ namespace HGIData.Modelo
         public int IntNaturaleza { get; set; }
         public string StrCaja { get; set; }
         public string IntTurno { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblBancos TblBancos { get; set; }
         public virtual TblDocPagos TblDocPagos { get; set; }

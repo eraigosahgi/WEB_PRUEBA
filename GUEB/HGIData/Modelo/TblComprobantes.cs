@@ -30,6 +30,7 @@ namespace HGIData.Modelo
         public Nullable<int> IntDiferencia { get; set; }
         public string IntRegistros { get; set; }
         public Nullable<int> IntContFecha { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblConDocumentos> TblConDocumentos { get; set; }

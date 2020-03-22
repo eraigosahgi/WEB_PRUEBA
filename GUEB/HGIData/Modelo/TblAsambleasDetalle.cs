@@ -21,6 +21,7 @@ namespace HGIData.Modelo
         public decimal IntVotos { get; set; }
         public string DatLLegada { get; set; }
         public decimal IntCoef { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblAsambleas TblAsambleas { get; set; }
         public virtual TblLocales TblLocales { get; set; }

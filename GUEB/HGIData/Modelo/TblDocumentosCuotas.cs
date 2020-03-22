@@ -23,7 +23,7 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntValor { get; set; }
         public Nullable<decimal> IntInteres { get; set; }
         public Nullable<decimal> IntCapital { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblDocumentos TblDocumentos { get; set; }
     }

@@ -23,6 +23,7 @@ namespace HGIData.Modelo
         public int IntTipoEncuesta { get; set; }
         public int IntIdTipoPregunta { get; set; }
         public string StrDescripcion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblEncPreguntas> TblEncPreguntas { get; set; }

@@ -29,6 +29,7 @@ namespace HGIData.Modelo
         public decimal IntInicial { get; set; }
         public bool IntImprimir { get; set; }
         public string StrObservaciones { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }
         public virtual TblCalendarioAdm TblCalendarioAdm { get; set; }

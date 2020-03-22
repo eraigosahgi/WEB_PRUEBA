@@ -30,5 +30,6 @@ namespace HGIData.Modelo
         public string StrUrlFtp { get; set; }
         public string StrUsuario { get; set; }
         public string StrClave { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

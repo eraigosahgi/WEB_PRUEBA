@@ -34,6 +34,7 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntValor11 { get; set; }
         public Nullable<decimal> IntValor12 { get; set; }
         public Nullable<decimal> IntValor13 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCCosto TblCCosto { get; set; }
         public virtual TblEmpresas TblEmpresas { get; set; }

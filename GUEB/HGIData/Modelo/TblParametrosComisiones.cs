@@ -34,6 +34,7 @@ namespace HGIData.Modelo
         public short IntRango6 { get; set; }
         public decimal IntComRecaudo7 { get; set; }
         public short IntRango7 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblVendedores TblVendedores { get; set; }
     }

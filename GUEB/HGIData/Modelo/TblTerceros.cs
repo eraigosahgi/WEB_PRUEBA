@@ -17,6 +17,7 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TblTerceros()
         {
+            this.TblActividadEcoTercero = new HashSet<TblActividadEcoTercero>();
             this.TblAplicativosServidores = new HashSet<TblAplicativosServidores>();
             this.TblAsambleasDetalle = new HashSet<TblAsambleasDetalle>();
             this.TblCitas = new HashSet<TblCitas>();
@@ -39,9 +40,8 @@ namespace HGIData.Modelo
             this.TblParDiferidos = new HashSet<TblParDiferidos>();
             this.TblProductosTercero = new HashSet<TblProductosTercero>();
             this.TblReferenciasTercero = new HashSet<TblReferenciasTercero>();
+            this.TblResponsabilidadesTerceros = new HashSet<TblResponsabilidadesTerceros>();
             this.TblVinculados = new HashSet<TblVinculados>();
-            this.TblActividadEco1 = new HashSet<TblActividadEco>();
-            this.TblResponsabilidadesDIAN = new HashSet<TblResponsabilidadesDIAN>();
         }
     
         public string StrIdTercero { get; set; }
@@ -106,6 +106,7 @@ namespace HGIData.Modelo
         public string StrCuenta { get; set; }
         public string StrEntidad { get; set; }
         public string StrCiudadBanco { get; set; }
+        public string StrCodigoBanco { get; set; }
         public decimal IntTSaldoInicial { get; set; }
         public decimal IntTSaldoFinal { get; set; }
         public Nullable<short> IntRetenedorIca { get; set; }
@@ -143,12 +144,14 @@ namespace HGIData.Modelo
         public Nullable<short> IntDireccion { get; set; }
         public string StrTarjetapuntos { get; set; }
         public string StrCategoriaPuntos { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
         public string Borar { get; set; }
         public string StrCodActividadComercial { get; set; }
         public string StrNomActividadComercial { get; set; }
     
         public virtual TblActividadEco TblActividadEco { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblActividadEcoTercero> TblActividadEcoTercero { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblAplicativosServidores> TblAplicativosServidores { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -195,6 +198,8 @@ namespace HGIData.Modelo
         public virtual ICollection<TblProductosTercero> TblProductosTercero { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblReferenciasTercero> TblReferenciasTercero { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblResponsabilidadesTerceros> TblResponsabilidadesTerceros { get; set; }
         public virtual TblSectores TblSectores { get; set; }
         public virtual TblTerParametro1 TblTerParametro1 { get; set; }
         public virtual TblTerParametro3 TblTerParametro3 { get; set; }
@@ -203,9 +208,5 @@ namespace HGIData.Modelo
         public virtual TblTiposTercero TblTiposTercero { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblVinculados> TblVinculados { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblActividadEco> TblActividadEco1 { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblResponsabilidadesDIAN> TblResponsabilidadesDIAN { get; set; }
     }
 }

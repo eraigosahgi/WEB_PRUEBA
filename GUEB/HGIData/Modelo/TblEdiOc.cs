@@ -36,5 +36,6 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntEmbalaje { get; set; }
         public string StrLocalizacion { get; set; }
         public Nullable<decimal> IntCantidad2 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

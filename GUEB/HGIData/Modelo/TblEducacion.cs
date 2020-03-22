@@ -23,6 +23,7 @@ namespace HGIData.Modelo
         public short IntidEducacion { get; set; }
         public string strEducacion { get; set; }
         public short BolFormal { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblProfesiones> TblProfesiones { get; set; }

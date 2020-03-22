@@ -20,6 +20,6 @@ namespace HGIData.Modelo
         public int IntEmpresa { get; set; }
         public string StrIdBanco { get; set; }
         public decimal IntValorPago { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

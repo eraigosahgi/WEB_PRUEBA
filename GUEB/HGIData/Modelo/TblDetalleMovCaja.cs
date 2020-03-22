@@ -29,6 +29,7 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntValor { get; set; }
         public string StrObs { get; set; }
         public int IntTurno { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblMovimientosCaja TblMovimientosCaja { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

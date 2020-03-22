@@ -28,5 +28,6 @@ namespace HGIData.Modelo
         public decimal IntDeterioroCal { get; set; }
         public decimal IntDeterioro { get; set; }
         public string StrDetalle { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

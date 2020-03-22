@@ -32,6 +32,7 @@ namespace HGIData.Modelo
         public decimal IntRetiros { get; set; }
         public decimal IntSaldo { get; set; }
         public Nullable<bool> IntEstado { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCajas TblCajas { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

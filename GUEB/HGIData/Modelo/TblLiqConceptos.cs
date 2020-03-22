@@ -16,6 +16,7 @@ namespace HGIData.Modelo
     {
         public string StrConceptoPPal { get; set; }
         public string StrConceptoLiq { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblConceptosNom TblConceptosNom { get; set; }
     }

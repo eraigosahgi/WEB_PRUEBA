@@ -23,5 +23,6 @@ namespace HGIData.Modelo
         public string StrEstacion { get; set; }
         public int IntAplicativo { get; set; }
         public string StrResultado { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

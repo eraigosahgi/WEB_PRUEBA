@@ -22,6 +22,7 @@ namespace HGIData.Modelo
         public Nullable<short> IntDias { get; set; }
         public Nullable<decimal> IntSalario { get; set; }
         public Nullable<decimal> intValor { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEmpleados TblEmpleados { get; set; }
     }

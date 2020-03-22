@@ -26,6 +26,7 @@ namespace HGIData.Modelo
         public Nullable<short> IntDigitos { get; set; }
         public string StrFormato { get; set; }
         public string StrLineaAV { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDetalleInformes> TblDetalleInformes { get; set; }

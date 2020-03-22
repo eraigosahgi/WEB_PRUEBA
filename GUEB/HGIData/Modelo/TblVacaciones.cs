@@ -34,6 +34,7 @@ namespace HGIData.Modelo
         public decimal IntValorP21 { get; set; }
         public decimal IntValorP31 { get; set; }
         public decimal IntBase1 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEmpleados TblEmpleados { get; set; }
     }

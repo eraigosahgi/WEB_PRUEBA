@@ -15,6 +15,6 @@ namespace HGIData.Modelo
     public partial class QryFactor
     {
         public string StrProducto { get; set; }
-        public Nullable<double> IntFactor { get; set; }
+        public Nullable<decimal> IntFactor { get; set; }
     }
 }

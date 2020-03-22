@@ -35,6 +35,7 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntPorDescuento { get; set; }
         public Nullable<decimal> IntValorTotal { get; set; }
         public Nullable<decimal> IntFactor { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblProductos TblProductos { get; set; }
         public virtual TblTransacciones TblTransacciones { get; set; }

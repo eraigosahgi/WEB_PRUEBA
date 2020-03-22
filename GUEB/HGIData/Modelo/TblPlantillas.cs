@@ -150,5 +150,6 @@ namespace HGIData.Modelo
         public Nullable<int> IntChk7 { get; set; }
         public Nullable<int> IntChk8 { get; set; }
         public Nullable<int> IntChk9 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

@@ -36,6 +36,6 @@ namespace HGIData.Modelo
         public string StrMensaje { get; set; }
         public string StrCodigoBancoPago { get; set; }
         public Nullable<short> IntDocPago { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

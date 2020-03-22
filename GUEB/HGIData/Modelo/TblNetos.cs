@@ -31,6 +31,7 @@ namespace HGIData.Modelo
         public short IntRiesgoAFP { get; set; }
         public string StrBancoOr { get; set; }
         public Nullable<decimal> IntSalario { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblBancos TblBancos { get; set; }
         public virtual TblCalendarioNom TblCalendarioNom { get; set; }

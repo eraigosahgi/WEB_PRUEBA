@@ -39,6 +39,7 @@ namespace HGIData.Modelo
         public string StrMoneda { get; set; }
         public decimal IntDescuento { get; set; }
         public string StrObservaciones { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblProductos TblProductos { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }

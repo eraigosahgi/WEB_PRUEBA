@@ -22,5 +22,6 @@ namespace HGIData.Modelo
         public byte[] Imagen { get; set; }
         public string StrArchivo { get; set; }
         public Nullable<System.DateTime> DatFechaAct { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

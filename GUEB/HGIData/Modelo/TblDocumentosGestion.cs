@@ -21,5 +21,6 @@ namespace HGIData.Modelo
         public string StrUsuario { get; set; }
         public string StrDetalle { get; set; }
         public Nullable<int> IntCodigoCita { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

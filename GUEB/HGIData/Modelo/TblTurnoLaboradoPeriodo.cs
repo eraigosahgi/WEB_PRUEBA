@@ -50,6 +50,7 @@ namespace HGIData.Modelo
         public Nullable<int> IntDia29 { get; set; }
         public Nullable<int> IntDia30 { get; set; }
         public Nullable<int> IntDia31 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblPuesto TblPuesto { get; set; }
     }

@@ -22,5 +22,6 @@ namespace HGIData.Modelo
         public Nullable<short> IntTipo { get; set; }
         public Nullable<int> IntValor { get; set; }
         public string StrAutorizo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

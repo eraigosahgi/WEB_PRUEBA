@@ -18,5 +18,6 @@ namespace HGIData.Modelo
         public string StrIdTipo { get; set; }
         public string StrIdProducto { get; set; }
         public Nullable<int> IntCantidad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

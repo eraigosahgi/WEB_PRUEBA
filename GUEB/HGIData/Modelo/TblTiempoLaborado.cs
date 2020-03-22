@@ -21,6 +21,7 @@ namespace HGIData.Modelo
         public System.DateTime DatHoraI { get; set; }
         public System.DateTime DatHoraF { get; set; }
         public int IntId { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEmpleados TblEmpleados { get; set; }
     }

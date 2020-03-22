@@ -18,5 +18,6 @@ namespace HGIData.Modelo
         public int IntAno { get; set; }
         public string StrFormato { get; set; }
         public int IntEstado { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

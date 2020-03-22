@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public string StrVendedor { get; set; }
         public string StrTipo { get; set; }
         public Nullable<int> IntTipoCom { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

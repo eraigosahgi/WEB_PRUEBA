@@ -18,20 +18,21 @@ namespace HGIData.Modelo
         public TblCargos()
         {
             this.TblCargoProfesion = new HashSet<TblCargoProfesion>();
+            this.TblContactosCargo = new HashSet<TblContactosCargo>();
             this.TblEmpleados = new HashSet<TblEmpleados>();
-            this.TblContactos = new HashSet<TblContactos>();
         }
     
         public string StrIdCargo { get; set; }
         public string StrNombre { get; set; }
         public string TxtFunciones { get; set; }
         public string TxtPerfil { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblCargoProfesion> TblCargoProfesion { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblEmpleados> TblEmpleados { get; set; }
+        public virtual ICollection<TblContactosCargo> TblContactosCargo { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblContactos> TblContactos { get; set; }
+        public virtual ICollection<TblEmpleados> TblEmpleados { get; set; }
     }
 }

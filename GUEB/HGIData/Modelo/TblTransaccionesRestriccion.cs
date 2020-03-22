@@ -21,6 +21,7 @@ namespace HGIData.Modelo
         public int IntValor { get; set; }
         public short IntAccion { get; set; }
         public string StrMensaje { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblTransacciones TblTransacciones { get; set; }
     }

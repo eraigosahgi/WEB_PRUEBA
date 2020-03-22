@@ -23,5 +23,6 @@ namespace HGIData.Modelo
         public byte[] Imagen { get; set; }
         public int IntUnido { get; set; }
         public string StrMesaUnida { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

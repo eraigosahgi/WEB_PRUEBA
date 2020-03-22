@@ -20,6 +20,7 @@ namespace HGIData.Modelo
         public System.DateTime DatFeclDescuentoFin { get; set; }
         public decimal IntPorDescuentoFin { get; set; }
         public decimal IntValDescuentoFin { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblDocumentos TblDocumentos { get; set; }
     }

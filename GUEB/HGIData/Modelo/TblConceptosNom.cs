@@ -17,6 +17,7 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TblConceptosNom()
         {
+            this.TblConceptoEmpleado = new HashSet<TblConceptoEmpleado>();
             this.TblLiqConceptos = new HashSet<TblLiqConceptos>();
             this.TblLiquidacion = new HashSet<TblLiquidacion>();
             this.TblNoLiquidables = new HashSet<TblNoLiquidables>();
@@ -25,7 +26,6 @@ namespace HGIData.Modelo
             this.TblNovedadesTurnoG = new HashSet<TblNovedadesTurnoG>();
             this.TblNovedadesTurnoP = new HashSet<TblNovedadesTurnoP>();
             this.TblSaldosNom = new HashSet<TblSaldosNom>();
-            this.TblEmpleados = new HashSet<TblEmpleados>();
         }
     
         public string StrIdConcepto { get; set; }
@@ -82,7 +82,10 @@ namespace HGIData.Modelo
         public short IntGenDeduccion { get; set; }
         public decimal IntPorcentajeBase { get; set; }
         public decimal IntPorBaseParaFiscales { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblConceptoEmpleado> TblConceptoEmpleado { get; set; }
         public virtual TblGruposUGPP TblGruposUGPP { get; set; }
         public virtual TblTipoConceptosNom TblTipoConceptosNom { get; set; }
         public virtual TblUnidades TblUnidades { get; set; }
@@ -102,7 +105,5 @@ namespace HGIData.Modelo
         public virtual ICollection<TblNovedadesTurnoP> TblNovedadesTurnoP { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblSaldosNom> TblSaldosNom { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblEmpleados> TblEmpleados { get; set; }
     }
 }

@@ -46,5 +46,6 @@ namespace HGIData.Modelo
         public string StrSucursalNom1 { get; set; }
         public string StrCCostoNom1 { get; set; }
         public string StrSubCCostoNom1 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

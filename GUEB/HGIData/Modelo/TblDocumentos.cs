@@ -128,7 +128,7 @@ namespace HGIData.Modelo
         public string StrParametroDoc { get; set; }
         public string StrFacturaECufe { get; set; }
         public string StrTipoCartera { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
         public string Borrar { get; set; }
         public Nullable<short> IntHAceRet1 { get; set; }
         public Nullable<decimal> IntMargen1 { get; set; }

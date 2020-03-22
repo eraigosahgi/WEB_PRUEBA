@@ -16,5 +16,8 @@ namespace HGIData.Modelo
     {
         public string StrIdTarea { get; set; }
         public string StrIdUsuario { get; set; }
+        public System.Guid IdSeguridad { get; set; }
+    
+        public virtual TblTareas TblTareas { get; set; }
     }
 }

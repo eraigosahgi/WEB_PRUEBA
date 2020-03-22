@@ -53,7 +53,7 @@ namespace HGIData.Modelo
         public string TelContacto2 { get; set; }
         public string StrCrmParametro1 { get; set; }
         public string StrCrmParametro2 { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCausas TblCausas { get; set; }
         public virtual TblCrmParametro1 TblCrmParametro1 { get; set; }

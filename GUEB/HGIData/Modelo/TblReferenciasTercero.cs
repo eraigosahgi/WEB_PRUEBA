@@ -28,6 +28,7 @@ namespace HGIData.Modelo
         public int IntMes { get; set; }
         public decimal IntPorcentaje { get; set; }
         public Nullable<bool> IntRenovacion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblReferencias TblReferencias { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }

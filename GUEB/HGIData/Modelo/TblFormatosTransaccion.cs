@@ -18,6 +18,7 @@ namespace HGIData.Modelo
         public string StrTransaccion { get; set; }
         public int IntFormato { get; set; }
         public string StrLinea { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblTransacciones TblTransacciones { get; set; }
     }

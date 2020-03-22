@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public string StrReferencia { get; set; }
         public System.DateTime DatFecha { get; set; }
         public string StrObservaciones { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

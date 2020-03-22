@@ -19,6 +19,7 @@ namespace HGIData.Modelo
         public decimal IntMaximo { get; set; }
         public decimal IntMinimo { get; set; }
         public string StrUbicacion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }
         public virtual TblProductos TblProductos { get; set; }

@@ -46,5 +46,6 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntPointRedeemed { get; set; }
         public Nullable<decimal> InttotalCashRedeemed { get; set; }
         public string ResultCode { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

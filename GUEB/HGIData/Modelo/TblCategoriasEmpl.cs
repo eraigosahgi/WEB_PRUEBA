@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public string StrIdCategoria { get; set; }
         public string StrNombre { get; set; }
         public Nullable<decimal> IntSalario { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

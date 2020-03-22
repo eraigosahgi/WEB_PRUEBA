@@ -41,5 +41,6 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntBase { get; set; }
         public Nullable<decimal> IntBase2 { get; set; }
         public string StrUsuario { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

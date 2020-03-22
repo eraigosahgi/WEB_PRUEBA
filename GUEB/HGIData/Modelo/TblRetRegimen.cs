@@ -32,6 +32,7 @@ namespace HGIData.Modelo
         public Nullable<bool> IntRestaRetIva { get; set; }
         public Nullable<bool> IntRestaRetIca { get; set; }
         public short IntPersonaReg { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEmpresas TblEmpresas { get; set; }
         public virtual TblTransacciones TblTransacciones { get; set; }

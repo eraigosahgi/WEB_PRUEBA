@@ -34,6 +34,7 @@ namespace HGIData.Modelo
         public short IntOrigen { get; set; }
         public string StrObservaciones { get; set; }
         public short IntProceso { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCalendarioNom TblCalendarioNom { get; set; }
         public virtual TblConceptosNom TblConceptosNom { get; set; }

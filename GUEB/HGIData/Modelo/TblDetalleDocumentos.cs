@@ -63,7 +63,7 @@ namespace HGIData.Modelo
         public string StrVendedor { get; set; }
         public short IntTipo { get; set; }
         public short IntImpresion { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
         public bool IntGratis { get; set; }
         public decimal IntVlrBaseImpto { get; set; }
     

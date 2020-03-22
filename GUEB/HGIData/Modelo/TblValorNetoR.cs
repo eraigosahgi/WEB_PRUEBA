@@ -21,5 +21,6 @@ namespace HGIData.Modelo
         public string StrProducto { get; set; }
         public string StrLote { get; set; }
         public Nullable<decimal> IntValorNeto { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

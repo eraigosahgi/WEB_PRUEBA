@@ -70,6 +70,7 @@ namespace HGIData.Modelo
         public string StrCuentaAI1 { get; set; }
         public string StrCuentaDepAi1 { get; set; }
         public string StrCuentaAIdep1 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblActParametro1 TblActParametro1 { get; set; }
         public virtual TblGrupoActivos TblGrupoActivos { get; set; }

@@ -23,6 +23,7 @@ namespace HGIData.Modelo
         public int IntIdTarifaCree { get; set; }
         public string StrDescripcion { get; set; }
         public Nullable<decimal> IntPorTar { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblActividadEco> TblActividadEco { get; set; }

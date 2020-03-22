@@ -34,5 +34,6 @@ namespace HGIData.Modelo
         public short IntAgrupaDetalle { get; set; }
         public string StrMarcaAgua { get; set; }
         public int IntNrCopias { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

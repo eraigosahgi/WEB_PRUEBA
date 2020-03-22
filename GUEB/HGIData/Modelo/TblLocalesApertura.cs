@@ -22,6 +22,7 @@ namespace HGIData.Modelo
         public string HoraAp { get; set; }
         public string Funcionario { get; set; }
         public string Observaciones { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblLocales TblLocales { get; set; }
     }

@@ -17,6 +17,7 @@ namespace HGIData.Modelo
         public int IntIdAplicativo { get; set; }
         public string StrVersion { get; set; }
         public Nullable<System.DateTime> DatFecha { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblAplicativos TblAplicativos { get; set; }
         public virtual TblVersiones TblVersiones { get; set; }

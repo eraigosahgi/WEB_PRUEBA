@@ -31,6 +31,7 @@ namespace HGIData.Modelo
         public Nullable<short> IntPos { get; set; }
         public Nullable<short> IntFpPuntosColombia { get; set; }
         public string StrCodigoDIAN { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblEmpleados> TblEmpleados { get; set; }

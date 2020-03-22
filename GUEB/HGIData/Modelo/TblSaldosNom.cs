@@ -24,6 +24,9 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntIngresos { get; set; }
         public Nullable<decimal> IntSalidas { get; set; }
         public Nullable<decimal> IntSaldoActual { get; set; }
+        public Nullable<decimal> IntCuota { get; set; }
+        public Nullable<decimal> IntInteres { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCalendarioNom TblCalendarioNom { get; set; }
         public virtual TblConceptosNom TblConceptosNom { get; set; }

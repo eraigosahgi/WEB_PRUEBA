@@ -48,6 +48,7 @@ namespace HGIData.Modelo
         public string StrTerceroDP1 { get; set; }
         public string StrTerceroDPS1 { get; set; }
         public string StrObservaciones { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblAplicativosActualizacion> TblAplicativosActualizacion { get; set; }

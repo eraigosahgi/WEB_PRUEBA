@@ -41,5 +41,6 @@ namespace HGIData.Modelo
         public Nullable<short> IntCambiar { get; set; }
         public Nullable<short> IntCuadre { get; set; }
         public Nullable<short> IntBeneficiario { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

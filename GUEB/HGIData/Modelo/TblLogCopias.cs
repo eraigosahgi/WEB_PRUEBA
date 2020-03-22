@@ -20,5 +20,6 @@ namespace HGIData.Modelo
         public string StrRutaCopias { get; set; }
         public Nullable<System.DateTime> DatFecha { get; set; }
         public string StrAplicativo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

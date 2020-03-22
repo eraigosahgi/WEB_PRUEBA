@@ -31,6 +31,7 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatApertura { get; set; }
         public Nullable<System.DateTime> DatCierre { get; set; }
         public Nullable<short> IntTipo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblAsambleasDetalle> TblAsambleasDetalle { get; set; }

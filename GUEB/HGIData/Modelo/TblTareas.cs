@@ -17,6 +17,8 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TblTareas()
         {
+            this.TblTareasEmailTerceros = new HashSet<TblTareasEmailTerceros>();
+            this.TblTareasEmailUsuarios = new HashSet<TblTareasEmailUsuarios>();
             this.TblTareasParametros = new HashSet<TblTareasParametros>();
             this.TblTareasProgramacion = new HashSet<TblTareasProgramacion>();
         }
@@ -35,7 +37,14 @@ namespace HGIData.Modelo
         public System.DateTime DatFecha { get; set; }
         public System.DateTime DatFechaUltEjec { get; set; }
         public System.DateTime DatFechaProxEjec { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
+        public virtual TblFrecuencias TblFrecuencias { get; set; }
+        public virtual TblTareasTipos TblTareasTipos { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblTareasEmailTerceros> TblTareasEmailTerceros { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblTareasEmailUsuarios> TblTareasEmailUsuarios { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblTareasParametros> TblTareasParametros { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

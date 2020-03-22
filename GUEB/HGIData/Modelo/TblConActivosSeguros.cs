@@ -22,5 +22,6 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatFechaI { get; set; }
         public Nullable<System.DateTime> DatFechaF { get; set; }
         public string StrObservaciones { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

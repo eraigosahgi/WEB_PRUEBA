@@ -19,5 +19,6 @@ namespace HGIData.Modelo
         public short IntFormaPago { get; set; }
         public decimal IntValor { get; set; }
         public decimal IntComision { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

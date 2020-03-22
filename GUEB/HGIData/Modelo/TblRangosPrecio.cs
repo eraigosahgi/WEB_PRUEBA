@@ -18,6 +18,7 @@ namespace HGIData.Modelo
         public short IntListaPrecios { get; set; }
         public decimal IntCantidad { get; set; }
         public decimal IntValorUnitario { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblProductos TblProductos { get; set; }
     }

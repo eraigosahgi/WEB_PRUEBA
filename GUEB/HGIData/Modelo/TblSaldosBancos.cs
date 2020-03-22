@@ -20,6 +20,7 @@ namespace HGIData.Modelo
         public short IntEmpresa { get; set; }
         public Nullable<decimal> IntSaldoI { get; set; }
         public Nullable<decimal> IntSaldoF { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblBancos TblBancos { get; set; }
         public virtual TblCalendarioAdm TblCalendarioAdm { get; set; }

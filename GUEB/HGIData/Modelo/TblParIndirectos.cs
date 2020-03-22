@@ -30,5 +30,6 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntPorcentaje { get; set; }
         public Nullable<bool> IntVisible { get; set; }
         public Nullable<short> IntGrupo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

@@ -19,5 +19,6 @@ namespace HGIData.Modelo
         public short IntPeriodo { get; set; }
         public Nullable<decimal> IntInicial { get; set; }
         public Nullable<decimal> IntFinal { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

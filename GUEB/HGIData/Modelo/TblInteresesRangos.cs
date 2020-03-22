@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public int IntIntervalo { get; set; }
         public int IntCuota { get; set; }
         public decimal IntPorcentaje { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

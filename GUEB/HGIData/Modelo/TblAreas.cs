@@ -30,6 +30,7 @@ namespace HGIData.Modelo
         public Nullable<bool> BitMostrarFotosAgenda { get; set; }
         public Nullable<bool> BitCargarFestivos { get; set; }
         public byte[] FotoArea { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblAgendaEstados> TblAgendaEstados { get; set; }

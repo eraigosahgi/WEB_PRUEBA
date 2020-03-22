@@ -29,6 +29,8 @@ namespace HGIData.Modelo
         public int IntCuota { get; set; }
         public decimal IntTasa { get; set; }
         public string StrObservaciones { get; set; }
+        public short IntTipo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEmpleados TblEmpleados { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

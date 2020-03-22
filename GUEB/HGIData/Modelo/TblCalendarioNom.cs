@@ -41,6 +41,7 @@ namespace HGIData.Modelo
         public string StrTexto1 { get; set; }
         public string StrTexto2 { get; set; }
         public Nullable<int> IntNovedadesP { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDeducciones> TblDeducciones { get; set; }

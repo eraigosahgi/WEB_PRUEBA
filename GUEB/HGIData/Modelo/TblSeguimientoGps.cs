@@ -30,5 +30,6 @@ namespace HGIData.Modelo
         public string StrObservaciones { get; set; }
         public string StrDeviceId { get; set; }
         public string StrImei { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

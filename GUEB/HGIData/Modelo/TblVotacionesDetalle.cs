@@ -18,5 +18,6 @@ namespace HGIData.Modelo
         public int IntIdVotacion { get; set; }
         public string StrInmueble { get; set; }
         public string StrRespuesta { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

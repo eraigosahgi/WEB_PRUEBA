@@ -21,6 +21,7 @@ namespace HGIData.Modelo
         public string StrSucursal { get; set; }
         public string StrCCosto { get; set; }
         public string StrSubCCosto { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblConceptosNom TblConceptosNom { get; set; }
     }

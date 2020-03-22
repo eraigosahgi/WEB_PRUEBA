@@ -23,6 +23,7 @@ namespace HGIData.Modelo
         public decimal IntCantidad { get; set; }
         public string StrDetalle { get; set; }
         public int IntId { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblProductos TblProductos { get; set; }
         public virtual TblProductos TblProductos1 { get; set; }

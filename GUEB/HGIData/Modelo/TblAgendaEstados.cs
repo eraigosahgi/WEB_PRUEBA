@@ -19,6 +19,7 @@ namespace HGIData.Modelo
         public short IntCodigo { get; set; }
         public string StrNombre { get; set; }
         public int StrValor { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblAreas TblAreas { get; set; }
     }

@@ -30,6 +30,7 @@ namespace HGIData.Modelo
         public string StrDepartamento { get; set; }
         public string StrPais { get; set; }
         public string StrCodigoPaisIso { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblZonas TblZonas { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

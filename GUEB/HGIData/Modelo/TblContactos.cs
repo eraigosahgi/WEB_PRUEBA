@@ -17,8 +17,8 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TblContactos()
         {
+            this.TblContactosCargo = new HashSet<TblContactosCargo>();
             this.TblContactosReferencia = new HashSet<TblContactosReferencia>();
-            this.TblCargos = new HashSet<TblCargos>();
         }
     
         public string StrIdContacto { get; set; }
@@ -35,13 +35,14 @@ namespace HGIData.Modelo
         public string StrCelular { get; set; }
         public Nullable<System.DateTime> DatFechaAct { get; set; }
         public Nullable<int> IntPerfil { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblParentesco TblParentesco { get; set; }
         public virtual TblProfesiones TblProfesiones { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblContactosReferencia> TblContactosReferencia { get; set; }
+        public virtual ICollection<TblContactosCargo> TblContactosCargo { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblCargos> TblCargos { get; set; }
+        public virtual ICollection<TblContactosReferencia> TblContactosReferencia { get; set; }
     }
 }

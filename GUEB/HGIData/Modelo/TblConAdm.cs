@@ -23,5 +23,6 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntSaldoC { get; set; }
         public Nullable<decimal> IntSaldoA { get; set; }
         public Nullable<decimal> IntDiferencia { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

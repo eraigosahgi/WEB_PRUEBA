@@ -20,5 +20,6 @@ namespace HGIData.Modelo
         public System.DateTime DatFechaInicial { get; set; }
         public System.DateTime DatFechaFinal { get; set; }
         public short IntFestivos { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

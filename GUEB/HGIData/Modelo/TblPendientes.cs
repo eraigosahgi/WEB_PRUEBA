@@ -16,5 +16,6 @@ namespace HGIData.Modelo
     {
         public int IntEmpresa { get; set; }
         public int IntDocumento { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

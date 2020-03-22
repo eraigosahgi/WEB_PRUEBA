@@ -17,6 +17,7 @@ namespace HGIData.Modelo
         public string Perfil { get; set; }
         public string Usuario { get; set; }
         public Nullable<short> Activado { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblUsuarios TblUsuarios { get; set; }
     }

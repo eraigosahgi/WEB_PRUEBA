@@ -32,6 +32,7 @@ namespace HGIData.Modelo
         public decimal IntAcu { get; set; }
         public short IntOrigen { get; set; }
         public string StrObservaciones { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblConceptosNom TblConceptosNom { get; set; }
         public virtual TblTurnos TblTurnos { get; set; }

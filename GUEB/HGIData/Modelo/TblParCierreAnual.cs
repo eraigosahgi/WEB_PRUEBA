@@ -23,5 +23,6 @@ namespace HGIData.Modelo
         public string StrCDestino { get; set; }
         public Nullable<short> IntVisible { get; set; }
         public Nullable<int> IntGrupo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

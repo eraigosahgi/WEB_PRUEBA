@@ -30,5 +30,6 @@ namespace HGIData.Modelo
         public int IdTurno { get; set; }
         public short IntCargar { get; set; }
         public short IntCerrado { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

@@ -27,6 +27,7 @@ namespace HGIData.Modelo
         public decimal IntPorcentajePn { get; set; }
         public int IntBaseIca { get; set; }
         public decimal IntPorcentajeIca { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblProductos> TblProductos { get; set; }

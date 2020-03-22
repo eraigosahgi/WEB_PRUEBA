@@ -60,6 +60,7 @@ namespace HGIData.Modelo
         public short IntEstadoAsamblea { get; set; }
         public decimal IntFactor1 { get; set; }
         public string Borrar { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblAsambleasDetalle> TblAsambleasDetalle { get; set; }

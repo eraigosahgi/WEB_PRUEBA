@@ -20,6 +20,7 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntValorDesde { get; set; }
         public Nullable<decimal> IntValorHasta { get; set; }
         public Nullable<decimal> IntCalificacion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblTiposAnalisis TblTiposAnalisis { get; set; }
     }

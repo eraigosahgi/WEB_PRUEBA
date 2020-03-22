@@ -24,6 +24,6 @@ namespace HGIData.Modelo
         public decimal IntPago { get; set; }
         public string StrDetalle { get; set; }
         public bool IntPagar { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

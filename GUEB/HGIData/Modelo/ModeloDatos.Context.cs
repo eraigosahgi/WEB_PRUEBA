@@ -27,13 +27,14 @@ namespace HGIData.Modelo
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<DblParametrosContabilidad> DblParametrosContabilidad { get; set; }
+        public virtual DbSet<dblParametrosContabilidad> dblParametrosContabilidad { get; set; }
         public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
         public virtual DbSet<DblTransaccionTipoTercero> DblTransaccionTipoTercero { get; set; }
         public virtual DbSet<DSysAudit> DSysAudit { get; set; }
         public virtual DbSet<DTblIntereses> DTblIntereses { get; set; }
         public virtual DbSet<TblAcciones> TblAcciones { get; set; }
         public virtual DbSet<TblActividadEco> TblActividadEco { get; set; }
+        public virtual DbSet<TblActividadEcoTercero> TblActividadEcoTercero { get; set; }
         public virtual DbSet<TblActividades> TblActividades { get; set; }
         public virtual DbSet<TblActividadTipoEvento> TblActividadTipoEvento { get; set; }
         public virtual DbSet<TblActParametro1> TblActParametro1 { get; set; }
@@ -81,6 +82,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblConActivos> TblConActivos { get; set; }
         public virtual DbSet<TblConActivosSeguros> TblConActivosSeguros { get; set; }
         public virtual DbSet<TblConAdm> TblConAdm { get; set; }
+        public virtual DbSet<TblConceptoEmpleado> TblConceptoEmpleado { get; set; }
         public virtual DbSet<TblConceptosDocAdicionalDIAN> TblConceptosDocAdicionalDIAN { get; set; }
         public virtual DbSet<TblConceptosNom> TblConceptosNom { get; set; }
         public virtual DbSet<TblConceptosNotasDIAN> TblConceptosNotasDIAN { get; set; }
@@ -91,6 +93,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblConsignacion> TblConsignacion { get; set; }
         public virtual DbSet<TblConsultas> TblConsultas { get; set; }
         public virtual DbSet<TblContactos> TblContactos { get; set; }
+        public virtual DbSet<TblContactosCargo> TblContactosCargo { get; set; }
         public virtual DbSet<TblContactosReferencia> TblContactosReferencia { get; set; }
         public virtual DbSet<TblCorreosBloqueados> TblCorreosBloqueados { get; set; }
         public virtual DbSet<TblCorreosCampanias> TblCorreosCampanias { get; set; }
@@ -163,6 +166,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblExtractoMov> TblExtractoMov { get; set; }
         public virtual DbSet<TblFacturaE> TblFacturaE { get; set; }
         public virtual DbSet<TblFacturaSerie> TblFacturaSerie { get; set; }
+        public virtual DbSet<TblFEListaItems> TblFEListaItems { get; set; }
         public virtual DbSet<TblFestivos> TblFestivos { get; set; }
         public virtual DbSet<TblFisico> TblFisico { get; set; }
         public virtual DbSet<TblFisicoInf> TblFisicoInf { get; set; }
@@ -197,6 +201,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblInventarioPeriodico> TblInventarioPeriodico { get; set; }
         public virtual DbSet<TblIvas> TblIvas { get; set; }
         public virtual DbSet<TblLineas> TblLineas { get; set; }
+        public virtual DbSet<TblLineasXTercero> TblLineasXTercero { get; set; }
         public virtual DbSet<TblLiqConceptos> TblLiqConceptos { get; set; }
         public virtual DbSet<TblLiqDef> TblLiqDef { get; set; }
         public virtual DbSet<TblLiquidacion> TblLiquidacion { get; set; }
@@ -210,6 +215,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblMaximoMinimo> TblMaximoMinimo { get; set; }
         public virtual DbSet<TblMaxMinInf> TblMaxMinInf { get; set; }
         public virtual DbSet<TblMMConceptos> TblMMConceptos { get; set; }
+        public virtual DbSet<TblMMConceptosFormato> TblMMConceptosFormato { get; set; }
         public virtual DbSet<TblMMDatos> TblMMDatos { get; set; }
         public virtual DbSet<TblMMDatosEnca> TblMMDatosEnca { get; set; }
         public virtual DbSet<TblMMFormatos> TblMMFormatos { get; set; }
@@ -316,6 +322,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblRegimenTrib> TblRegimenTrib { get; set; }
         public virtual DbSet<TblRegistro> TblRegistro { get; set; }
         public virtual DbSet<TblResponsabilidadesDIAN> TblResponsabilidadesDIAN { get; set; }
+        public virtual DbSet<TblResponsabilidadesTerceros> TblResponsabilidadesTerceros { get; set; }
         public virtual DbSet<TblResultados> TblResultados { get; set; }
         public virtual DbSet<TblRetencionFte> TblRetencionFte { get; set; }
         public virtual DbSet<TblRetencionIca> TblRetencionIca { get; set; }
@@ -421,122 +428,6 @@ namespace HGIData.Modelo
         public virtual DbSet<QryFactor> QryFactor { get; set; }
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
-        public virtual DbSet<QryAc> QryAc { get; set; }
-        public virtual DbSet<QryAcNov> QryAcNov { get; set; }
-        public virtual DbSet<QryAcPag> QryAcPag { get; set; }
-        public virtual DbSet<QryAcu> QryAcu { get; set; }
-        public virtual DbSet<QryAcumulados> QryAcumulados { get; set; }
-        public virtual DbSet<QryAcumuladosNov> QryAcumuladosNov { get; set; }
-        public virtual DbSet<QryAcumuladosPag> QryAcumuladosPag { get; set; }
-        public virtual DbSet<QryAcuNov> QryAcuNov { get; set; }
-        public virtual DbSet<QryAcuPag> QryAcuPag { get; set; }
-        public virtual DbSet<QryAplicativos> QryAplicativos { get; set; }
-        public virtual DbSet<QryAportes> QryAportes { get; set; }
-        public virtual DbSet<QryCampos> QryCampos { get; set; }
-        public virtual DbSet<QryCarGrupo> QryCarGrupo { get; set; }
-        public virtual DbSet<QryCartera> QryCartera { get; set; }
-        public virtual DbSet<QryCarteraDet> QryCarteraDet { get; set; }
-        public virtual DbSet<QryCarteraEdad> QryCarteraEdad { get; set; }
-        public virtual DbSet<QryCarteraIng1> QryCarteraIng1 { get; set; }
-        public virtual DbSet<QryCarteraIng10> QryCarteraIng10 { get; set; }
-        public virtual DbSet<QryCarteraPag> QryCarteraPag { get; set; }
-        public virtual DbSet<QryCarteraTercero> QryCarteraTercero { get; set; }
-        public virtual DbSet<QryCarteraTerceroealvarez> QryCarteraTerceroealvarez { get; set; }
-        public virtual DbSet<QryCarteraTercerojflores> QryCarteraTercerojflores { get; set; }
-        public virtual DbSet<QryCarteraTercerojzea> QryCarteraTercerojzea { get; set; }
-        public virtual DbSet<QryCarteraVencida> QryCarteraVencida { get; set; }
-        public virtual DbSet<QryCdr> QryCdr { get; set; }
-        public virtual DbSet<QryCelular> QryCelular { get; set; }
-        public virtual DbSet<QryComPagosealvarez> QryComPagosealvarez { get; set; }
-        public virtual DbSet<QryComVentasVendedorTipo> QryComVentasVendedorTipo { get; set; }
-        public virtual DbSet<QryConDetalleDocumentosAuxealvarez> QryConDetalleDocumentosAuxealvarez { get; set; }
-        public virtual DbSet<QryConDetalleDocumentosNIIF> QryConDetalleDocumentosNIIF { get; set; }
-        public virtual DbSet<QryConDetalleDocumentosPCGA> QryConDetalleDocumentosPCGA { get; set; }
-        public virtual DbSet<QryConDetalleDocumentosSalNIIF> QryConDetalleDocumentosSalNIIF { get; set; }
-        public virtual DbSet<QryConDetalleDocumentosSalPCGA> QryConDetalleDocumentosSalPCGA { get; set; }
-        public virtual DbSet<QryConSaldosNIIF> QryConSaldosNIIF { get; set; }
-        public virtual DbSet<QryConSaldosPCGA> QryConSaldosPCGA { get; set; }
-        public virtual DbSet<QryDetalleDocumentosCosto> QryDetalleDocumentosCosto { get; set; }
-        public virtual DbSet<QryDetalleDocumentosInv> QryDetalleDocumentosInv { get; set; }
-        public virtual DbSet<QryDiasSem> QryDiasSem { get; set; }
-        public virtual DbSet<QryDocs> QryDocs { get; set; }
-        public virtual DbSet<QryDocsComprobanteDiarioealvarez> QryDocsComprobanteDiarioealvarez { get; set; }
-        public virtual DbSet<QryDocumentos> QryDocumentos { get; set; }
-        public virtual DbSet<QryDocumentosDetalle> QryDocumentosDetalle { get; set; }
-        public virtual DbSet<QryDocumentosPago> QryDocumentosPago { get; set; }
-        public virtual DbSet<QryDocumentosSinDet> QryDocumentosSinDet { get; set; }
-        public virtual DbSet<QryDocumentosTurno> QryDocumentosTurno { get; set; }
-        public virtual DbSet<QryDP> QryDP { get; set; }
-        public virtual DbSet<QryEdiciones> QryEdiciones { get; set; }
-        public virtual DbSet<QryEstadosCaja> QryEstadosCaja { get; set; }
-        public virtual DbSet<QryExplosionMat> QryExplosionMat { get; set; }
-        public virtual DbSet<QryExplosionMat1> QryExplosionMat1 { get; set; }
-        public virtual DbSet<QryK1ealvarez> QryK1ealvarez { get; set; }
-        public virtual DbSet<QryK1jflores> QryK1jflores { get; set; }
-        public virtual DbSet<QryK2ealvarez> QryK2ealvarez { get; set; }
-        public virtual DbSet<QryK2jflores> QryK2jflores { get; set; }
-        public virtual DbSet<QryLiquidacion> QryLiquidacion { get; set; }
-        public virtual DbSet<QryLiquidacionFecha> QryLiquidacionFecha { get; set; }
-        public virtual DbSet<QryLotes> QryLotes { get; set; }
-        public virtual DbSet<QryMail> QryMail { get; set; }
-        public virtual DbSet<QryMMDatos> QryMMDatos { get; set; }
-        public virtual DbSet<QryMMDatos1> QryMMDatos1 { get; set; }
-        public virtual DbSet<QryMMTopes> QryMMTopes { get; set; }
-        public virtual DbSet<QryNovedades> QryNovedades { get; set; }
-        public virtual DbSet<QryNovedadesTurno> QryNovedadesTurno { get; set; }
-        public virtual DbSet<QryPagos> QryPagos { get; set; }
-        public virtual DbSet<QryPagosDoc> QryPagosDoc { get; set; }
-        public virtual DbSet<QryPagosDocPago> QryPagosDocPago { get; set; }
-        public virtual DbSet<QryPrAno> QryPrAno { get; set; }
-        public virtual DbSet<QryPresentacion> QryPresentacion { get; set; }
-        public virtual DbSet<QryPresupuesto> QryPresupuesto { get; set; }
-        public virtual DbSet<QryProductosPedadmin> QryProductosPedadmin { get; set; }
-        public virtual DbSet<QryProductosPedealvarez> QryProductosPedealvarez { get; set; }
-        public virtual DbSet<QryProductosPedHgi> QryProductosPedHgi { get; set; }
-        public virtual DbSet<QryProductosPedjflores> QryProductosPedjflores { get; set; }
-        public virtual DbSet<QryProductosPedjosorio> QryProductosPedjosorio { get; set; }
-        public virtual DbSet<QryProductosPedjzea> QryProductosPedjzea { get; set; }
-        public virtual DbSet<QryPuntos> QryPuntos { get; set; }
-        public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
-        public virtual DbSet<QrySaldoPedidosDet> QrySaldoPedidosDet { get; set; }
-        public virtual DbSet<QrySaldoPedidosIng> QrySaldoPedidosIng { get; set; }
-        public virtual DbSet<QrySaldoPedidosRet> QrySaldoPedidosRet { get; set; }
-        public virtual DbSet<QrySaldosInv> QrySaldosInv { get; set; }
-        public virtual DbSet<QrySaldosInv1> QrySaldosInv1 { get; set; }
-        public virtual DbSet<QrySaldosInvCant> QrySaldosInvCant { get; set; }
-        public virtual DbSet<QrySaldosInvCantGeneral> QrySaldosInvCantGeneral { get; set; }
-        public virtual DbSet<QrySaldosInvCosto> QrySaldosInvCosto { get; set; }
-        public virtual DbSet<QrySaldosInvCosto1> QrySaldosInvCosto1 { get; set; }
-        public virtual DbSet<QrySaldosInvCosto2> QrySaldosInvCosto2 { get; set; }
-        public virtual DbSet<QrySaldosInvCosto3> QrySaldosInvCosto3 { get; set; }
-        public virtual DbSet<QrySaldosInvCosto4> QrySaldosInvCosto4 { get; set; }
-        public virtual DbSet<QrySaldosInvealvarez> QrySaldosInvealvarez { get; set; }
-        public virtual DbSet<QrySaldosInvHgi> QrySaldosInvHgi { get; set; }
-        public virtual DbSet<QrySaldosInvjflores> QrySaldosInvjflores { get; set; }
-        public virtual DbSet<QrySaldosInvjosorio> QrySaldosInvjosorio { get; set; }
-        public virtual DbSet<QrySaldosInvPadmin> QrySaldosInvPadmin { get; set; }
-        public virtual DbSet<QrySaldosInvPealvarez> QrySaldosInvPealvarez { get; set; }
-        public virtual DbSet<QrySaldosInvPjflores> QrySaldosInvPjflores { get; set; }
-        public virtual DbSet<QrySaldosInvPjosorio> QrySaldosInvPjosorio { get; set; }
-        public virtual DbSet<QrySaldosInvPjzea> QrySaldosInvPjzea { get; set; }
-        public virtual DbSet<QrySaldosPuntos> QrySaldosPuntos { get; set; }
-        public virtual DbSet<QryTemporal> QryTemporal { get; set; }
-        public virtual DbSet<QryTercerosadmin> QryTercerosadmin { get; set; }
-        public virtual DbSet<QryTercerosealvarez> QryTercerosealvarez { get; set; }
-        public virtual DbSet<QryTercerosjflores> QryTercerosjflores { get; set; }
-        public virtual DbSet<QryTercerosjosorio> QryTercerosjosorio { get; set; }
-        public virtual DbSet<QryTercerosjzea> QryTercerosjzea { get; set; }
-        public virtual DbSet<QryTercerosVal> QryTercerosVal { get; set; }
-        public virtual DbSet<QryTipoAportes> QryTipoAportes { get; set; }
-        public virtual DbSet<QryTipoAusentismo> QryTipoAusentismo { get; set; }
-        public virtual DbSet<QryTipoBloqueo> QryTipoBloqueo { get; set; }
-        public virtual DbSet<QryTipoContrato> QryTipoContrato { get; set; }
-        public virtual DbSet<QryUltimocosto> QryUltimocosto { get; set; }
-        public virtual DbSet<QryVacacionesPendientes> QryVacacionesPendientes { get; set; }
-        public virtual DbSet<QryVentasPromealvarez> QryVentasPromealvarez { get; set; }
-        public virtual DbSet<QryVentasPromHgi> QryVentasPromHgi { get; set; }
-        public virtual DbSet<QryVentasPromjflores> QryVentasPromjflores { get; set; }
-        public virtual DbSet<QryVentasPromjosorio> QryVentasPromjosorio { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {
@@ -668,6 +559,19 @@ namespace HGIData.Modelo
                 new ObjectParameter("FirstName", typeof(string));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<uspGetEmployeesTest2_Result>("uspGetEmployeesTest2", lastNameParameter, firstNameParameter);
+        }
+    
+        public virtual ObjectResult<sp_GetErrorInfo_Result> sp_GetErrorInfo(string textoSQL, string tablaSQL)
+        {
+            var textoSQLParameter = textoSQL != null ?
+                new ObjectParameter("textoSQL", textoSQL) :
+                new ObjectParameter("textoSQL", typeof(string));
+    
+            var tablaSQLParameter = tablaSQL != null ?
+                new ObjectParameter("tablaSQL", tablaSQL) :
+                new ObjectParameter("tablaSQL", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_GetErrorInfo_Result>("sp_GetErrorInfo", textoSQLParameter, tablaSQLParameter);
         }
     }
 }

@@ -19,5 +19,6 @@ namespace HGIData.Modelo
         public Nullable<int> IntTipo { get; set; }
         public Nullable<System.DateTime> DatFecha { get; set; }
         public string StrDescripcion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

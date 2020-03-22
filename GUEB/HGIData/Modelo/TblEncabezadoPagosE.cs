@@ -41,5 +41,6 @@ namespace HGIData.Modelo
         public string StrTransDocPago { get; set; }
         public Nullable<int> IntDocPago { get; set; }
         public byte[] StrPeticionInicio { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

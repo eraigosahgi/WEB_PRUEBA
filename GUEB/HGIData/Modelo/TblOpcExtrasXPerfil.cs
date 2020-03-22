@@ -28,5 +28,6 @@ namespace HGIData.Modelo
         public bool Imprimir { get; set; }
         public bool Gestion { get; set; }
         public bool Seguimiento { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

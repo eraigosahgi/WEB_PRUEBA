@@ -28,6 +28,7 @@ namespace HGIData.Modelo
         public short IntAgrupa { get; set; }
         public decimal IntCantidadMinima { get; set; }
         public decimal IntValorMinimo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblTerceros> TblTerceros { get; set; }

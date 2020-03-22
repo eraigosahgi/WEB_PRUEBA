@@ -22,6 +22,7 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntValorUni { get; set; }
         public Nullable<decimal> IntValor { get; set; }
         public int IntTurno { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblDetalleMovCaja TblDetalleMovCaja { get; set; }
     }

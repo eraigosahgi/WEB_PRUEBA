@@ -28,6 +28,7 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntValorInicial { get; set; }
         public Nullable<decimal> IntIntereses { get; set; }
         public string StrPrefijo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblDocumentos TblDocumentos { get; set; }
     }

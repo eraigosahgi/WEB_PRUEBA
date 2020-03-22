@@ -20,5 +20,6 @@ namespace HGIData.Modelo
         public int IntDocumento { get; set; }
         public Nullable<decimal> IntValor { get; set; }
         public string StrDetalle { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

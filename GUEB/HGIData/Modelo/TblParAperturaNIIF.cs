@@ -19,5 +19,6 @@ namespace HGIData.Modelo
         public string StrCuentaNIIF { get; set; }
         public string StrDetalle { get; set; }
         public bool BolAplica { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

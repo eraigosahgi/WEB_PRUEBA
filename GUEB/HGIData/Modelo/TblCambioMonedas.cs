@@ -17,6 +17,7 @@ namespace HGIData.Modelo
         public string StrMoneda { get; set; }
         public System.DateTime DatFecha { get; set; }
         public Nullable<decimal> IntCambio { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblMonedas TblMonedas { get; set; }
     }

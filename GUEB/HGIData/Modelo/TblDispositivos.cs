@@ -20,5 +20,6 @@ namespace HGIData.Modelo
         public int IntModelo { get; set; }
         public int IntPuerto { get; set; }
         public int IntContrasena { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

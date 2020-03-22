@@ -17,6 +17,7 @@ namespace HGIData.Modelo
         public string StrProducto { get; set; }
         public string StrEquivalente { get; set; }
         public int IntProceso { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblProductos TblProductos { get; set; }
     }

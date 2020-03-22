@@ -24,6 +24,7 @@ namespace HGIData.Modelo
         public bool Imprimir { get; set; }
         public bool Gestion { get; set; }
         public bool Servicios { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblOpciones TblOpciones { get; set; }
         public virtual TblUsuarios TblUsuarios { get; set; }

@@ -24,6 +24,7 @@ namespace HGIData.Modelo
         public decimal IntTope { get; set; }
         public bool BitActiva { get; set; }
         public bool BitCambiaSigno { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblMMConceptos TblMMConceptos { get; set; }
         public virtual TblMMFormatos TblMMFormatos { get; set; }

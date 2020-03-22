@@ -27,5 +27,6 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntCuota { get; set; }
         public Nullable<decimal> IntCuotaFija { get; set; }
         public Nullable<decimal> IntTasa { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

@@ -24,6 +24,7 @@ namespace HGIData.Modelo
         public string StrDescripcion { get; set; }
         public string StrClaveBd { get; set; }
         public string StrUsuarioBd { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblTerceros TblTerceros { get; set; }
     }

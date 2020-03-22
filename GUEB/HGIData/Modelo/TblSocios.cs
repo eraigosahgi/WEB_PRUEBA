@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public string StrTercero { get; set; }
         public Nullable<int> IntVal { get; set; }
         public Nullable<int> IntVPar { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

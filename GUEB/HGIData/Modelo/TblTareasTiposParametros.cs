@@ -19,5 +19,6 @@ namespace HGIData.Modelo
         public string StrParametro { get; set; }
         public string StrTipoDato { get; set; }
         public string StrDescripcion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

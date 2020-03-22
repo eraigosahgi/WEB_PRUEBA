@@ -18,5 +18,6 @@ namespace HGIData.Modelo
         public string StrDescripcion { get; set; }
         public Nullable<decimal> IntBase { get; set; }
         public Nullable<decimal> IntRetencion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

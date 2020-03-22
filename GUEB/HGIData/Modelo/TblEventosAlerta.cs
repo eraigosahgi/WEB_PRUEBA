@@ -21,5 +21,6 @@ namespace HGIData.Modelo
         public Nullable<bool> BolMail { get; set; }
         public Nullable<bool> BolAlerta { get; set; }
         public Nullable<bool> BolTercero { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

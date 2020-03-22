@@ -30,5 +30,6 @@ namespace HGIData.Modelo
         public decimal intValor9 { get; set; }
         public decimal intValor10 { get; set; }
         public decimal intValorW { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

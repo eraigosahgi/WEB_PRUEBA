@@ -19,6 +19,6 @@ namespace HGIData.Modelo
         public int IntDocumento { get; set; }
         public string StrArchivo { get; set; }
         public string StrDescripcion { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

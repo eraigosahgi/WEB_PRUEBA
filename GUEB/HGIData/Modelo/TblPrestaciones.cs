@@ -22,5 +22,6 @@ namespace HGIData.Modelo
         public decimal IntVacacionesDiasBase { get; set; }
         public decimal IntVacacionesDias { get; set; }
         public decimal IntVacacionesValor { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

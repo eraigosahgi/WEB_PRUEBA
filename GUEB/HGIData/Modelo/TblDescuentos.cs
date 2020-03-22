@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public string StrIdDescuento { get; set; }
         public string StrDescripcion { get; set; }
         public decimal IntPorDescuento { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

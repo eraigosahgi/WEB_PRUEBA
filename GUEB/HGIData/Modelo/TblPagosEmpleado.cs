@@ -21,6 +21,7 @@ namespace HGIData.Modelo
         public int IntContrato { get; set; }
         public short IntNomina { get; set; }
         public Nullable<int> intValor { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCalendarioNom TblCalendarioNom { get; set; }
         public virtual TblEmpleados TblEmpleados { get; set; }

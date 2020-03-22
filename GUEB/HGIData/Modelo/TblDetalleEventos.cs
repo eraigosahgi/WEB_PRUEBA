@@ -28,7 +28,7 @@ namespace HGIData.Modelo
         public string IntEstadoEvento { get; set; }
         public Nullable<short> IntNivel { get; set; }
         public string StrTipoEvento { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
         public string StrUsuarioEmail { get; set; }
     
         public virtual TblEventos TblEventos { get; set; }

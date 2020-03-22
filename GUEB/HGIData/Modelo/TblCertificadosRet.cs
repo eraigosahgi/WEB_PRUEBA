@@ -22,5 +22,6 @@ namespace HGIData.Modelo
         public decimal IntValorRet { get; set; }
         public decimal IntValorCer { get; set; }
         public string StrObservaciones { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

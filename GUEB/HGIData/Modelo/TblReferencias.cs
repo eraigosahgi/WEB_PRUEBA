@@ -47,6 +47,7 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatFecha3 { get; set; }
         public Nullable<System.DateTime> DatFecha4 { get; set; }
         public short IntMarcado { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocumentos> TblDocumentos { get; set; }

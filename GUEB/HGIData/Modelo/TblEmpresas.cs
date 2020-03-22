@@ -44,6 +44,7 @@ namespace HGIData.Modelo
         public short IntResp09 { get; set; }
         public short IntResp35 { get; set; }
         public short IntTipoPersona { get; set; }
+        public short IntNaturalezaJuridica { get; set; }
         public short IntAutoRetenedor { get; set; }
         public short IntGranContribuyente { get; set; }
         public short IntNoManejaBasesReteFte { get; set; }
@@ -575,6 +576,7 @@ namespace HGIData.Modelo
         public int IntPuertoEnvio { get; set; }
         public bool BitSslEnvio { get; set; }
         public string StrMailEnvioCCO { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }

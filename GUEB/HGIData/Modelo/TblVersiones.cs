@@ -26,6 +26,7 @@ namespace HGIData.Modelo
         public short IntEstado { get; set; }
         public short IntVisibilidad { get; set; }
         public Nullable<System.DateTime> DatFecha { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblAplicativosActualizacion> TblAplicativosActualizacion { get; set; }

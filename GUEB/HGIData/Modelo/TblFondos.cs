@@ -25,6 +25,7 @@ namespace HGIData.Modelo
         public string StrNit { get; set; }
         public string StrDv { get; set; }
         public Nullable<short> IntTipo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblEmpleados> TblEmpleados { get; set; }

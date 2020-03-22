@@ -17,8 +17,8 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TblMMFormatos()
         {
+            this.TblMMConceptosFormato = new HashSet<TblMMConceptosFormato>();
             this.TblMMParametros = new HashSet<TblMMParametros>();
-            this.TblMMConceptos = new HashSet<TblMMConceptos>();
         }
     
         public string StrIdFormato { get; set; }
@@ -27,10 +27,11 @@ namespace HGIData.Modelo
         public short IntEstado { get; set; }
         public short IntManConcepto { get; set; }
         public short IntManTercero2 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblMMParametros> TblMMParametros { get; set; }
+        public virtual ICollection<TblMMConceptosFormato> TblMMConceptosFormato { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblMMConceptos> TblMMConceptos { get; set; }
+        public virtual ICollection<TblMMParametros> TblMMParametros { get; set; }
     }
 }

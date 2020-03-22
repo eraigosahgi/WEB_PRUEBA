@@ -25,6 +25,7 @@ namespace HGIData.Modelo
         public string StrMoneda { get; set; }
         public string StrRefTercero { get; set; }
         public int IntOrden { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblTerceros TblTerceros { get; set; }
     }

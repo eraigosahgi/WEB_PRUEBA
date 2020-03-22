@@ -17,8 +17,8 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TblActividadEco()
         {
+            this.TblActividadEcoTercero = new HashSet<TblActividadEcoTercero>();
             this.TblTerceros = new HashSet<TblTerceros>();
-            this.TblTerceros1 = new HashSet<TblTerceros>();
         }
     
         public string StrIdActividadEco { get; set; }
@@ -26,11 +26,12 @@ namespace HGIData.Modelo
         public Nullable<int> IntTarifaCree { get; set; }
         public string Borrar { get; set; }
         public decimal DIntTarCree { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblTarifasCree TblTarifasCree { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblTerceros> TblTerceros { get; set; }
+        public virtual ICollection<TblActividadEcoTercero> TblActividadEcoTercero { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblTerceros> TblTerceros1 { get; set; }
+        public virtual ICollection<TblTerceros> TblTerceros { get; set; }
     }
 }

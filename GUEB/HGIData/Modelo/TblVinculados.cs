@@ -28,6 +28,7 @@ namespace HGIData.Modelo
         public string StrEan { get; set; }
         public Nullable<int> IntCupo { get; set; }
         public string StrMail { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblTerceros TblTerceros { get; set; }
         public virtual TblVendedores TblVendedores { get; set; }

@@ -19,6 +19,7 @@ namespace HGIData.Modelo
         public string StrEmpleado { get; set; }
         public short IntEvaluacion { get; set; }
         public Nullable<short> IntCalificacion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEmpleados TblEmpleados { get; set; }
         public virtual TblEvaluacion TblEvaluacion { get; set; }

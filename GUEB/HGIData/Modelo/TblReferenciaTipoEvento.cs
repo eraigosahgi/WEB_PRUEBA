@@ -22,5 +22,6 @@ namespace HGIData.Modelo
         public Nullable<int> IntUltimoEvento { get; set; }
         public Nullable<System.DateTime> DatUltimoControl { get; set; }
         public Nullable<System.DateTime> DatUltimoEvento { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

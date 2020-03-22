@@ -14,7 +14,17 @@ namespace HGIData.Modelo
     
     public partial class TblFrecuencias
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public TblFrecuencias()
+        {
+            this.TblTareas = new HashSet<TblTareas>();
+        }
+    
         public string StrIdFrecuencia { get; set; }
         public string StrDescripcion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblTareas> TblTareas { get; set; }
     }
 }

@@ -19,6 +19,7 @@ namespace HGIData.Modelo
         public string StrSerial { get; set; }
         public string StrUbicacion { get; set; }
         public string StrEstablecimiento { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEstablecimientos TblEstablecimientos { get; set; }
     }

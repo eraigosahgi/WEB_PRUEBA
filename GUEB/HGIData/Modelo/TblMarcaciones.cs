@@ -19,5 +19,6 @@ namespace HGIData.Modelo
         public System.DateTime DatFecha { get; set; }
         public int IntDispositivo { get; set; }
         public int IntOperacion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

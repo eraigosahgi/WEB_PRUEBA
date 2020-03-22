@@ -21,5 +21,6 @@ namespace HGIData.Modelo
         public string StrPendiente { get; set; }
         public bool BitEstado { get; set; }
         public Nullable<System.DateTime> DateFechaCierre { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

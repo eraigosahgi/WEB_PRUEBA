@@ -23,5 +23,6 @@ namespace HGIData.Modelo
         public string StrCuentaCredito { get; set; }
         public string StrDetalle { get; set; }
         public bool BolAplica { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

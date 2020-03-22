@@ -27,7 +27,7 @@ namespace HGIData.Modelo
         public int IntPuntos { get; set; }
         public decimal IntValorUni { get; set; }
         public decimal IntValor { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblDocumentos TblDocumentos { get; set; }
     }

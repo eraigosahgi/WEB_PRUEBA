@@ -28,5 +28,6 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntHorasEN { get; set; }
         public Nullable<decimal> IntHorasEFD { get; set; }
         public Nullable<decimal> IntHorasEFN { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

@@ -26,6 +26,7 @@ namespace HGIData.Modelo
         public int IntAplicativo { get; set; }
         public string StrResultado { get; set; }
         public string StrIdServidor { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblTerceros TblTerceros { get; set; }
     }

@@ -25,5 +25,6 @@ namespace HGIData.Modelo
         public Nullable<int> StrNroPlanSF { get; set; }
         public Nullable<int> IntValSFCo { get; set; }
         public Nullable<int> IntValSFUa { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

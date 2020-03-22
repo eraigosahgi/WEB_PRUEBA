@@ -24,7 +24,7 @@ namespace HGIData.Modelo
         public string StrProducto { get; set; }
         public string StrEmpleado { get; set; }
         public string StrArchivo { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEmpleados TblEmpleados { get; set; }
     }

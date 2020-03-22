@@ -24,6 +24,7 @@ namespace HGIData.Modelo
         public int IntPuertoEnvio { get; set; }
         public bool BitSslEnvio { get; set; }
         public string StrMailEnvioCCO { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEmpresas TblEmpresas { get; set; }
         public virtual TblTiposCorreo TblTiposCorreo { get; set; }

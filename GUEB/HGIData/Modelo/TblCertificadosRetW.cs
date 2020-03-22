@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public string StrTercero { get; set; }
         public string StrCuenta { get; set; }
         public decimal IntValorRet { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

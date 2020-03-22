@@ -24,5 +24,6 @@ namespace HGIData.Modelo
         public Nullable<int> IntPuntosRedimidos { get; set; }
         public Nullable<int> IntPuntosvencidos { get; set; }
         public Nullable<int> IntSaldoFinal { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

@@ -27,6 +27,7 @@ namespace HGIData.Modelo
         public string StrUsuario { get; set; }
         public Nullable<System.DateTime> DatFecha { get; set; }
         public string StrRespondio { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEncuestas TblEncuestas { get; set; }
         public virtual TblReferencias TblReferencias { get; set; }

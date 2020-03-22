@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public string StrTipoEvento { get; set; }
         public string StrActividad { get; set; }
         public Nullable<int> IntOrden { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

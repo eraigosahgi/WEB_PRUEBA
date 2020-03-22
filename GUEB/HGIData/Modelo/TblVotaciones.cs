@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public System.DateTime DatFecha { get; set; }
         public int IntIdVotacion { get; set; }
         public string StrVotacion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

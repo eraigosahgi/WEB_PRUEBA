@@ -60,7 +60,7 @@ namespace HGIData.Modelo
         public Nullable<short> IntSatisfaccion { get; set; }
         public Nullable<short> IntEnvioEmail { get; set; }
         public int IntEventoOrigen { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCausas TblCausas { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

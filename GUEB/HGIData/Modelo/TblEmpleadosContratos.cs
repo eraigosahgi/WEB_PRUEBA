@@ -52,6 +52,7 @@ namespace HGIData.Modelo
         public string StrLiqIntCesantiasAnt { get; set; }
         public string StrOtrosPagos { get; set; }
         public string StrDeducciones { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEmpleados TblEmpleados { get; set; }
         public virtual TblTipoContrato TblTipoContrato { get; set; }

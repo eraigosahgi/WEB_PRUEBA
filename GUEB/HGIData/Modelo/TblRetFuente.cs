@@ -21,5 +21,6 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntPorcentaje { get; set; }
         public Nullable<short> IntUvtSuma { get; set; }
         public Nullable<short> IntUvtResta { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

@@ -18,5 +18,6 @@ namespace HGIData.Modelo
         public short IntTipoPlantilla { get; set; }
         public string StrTitulo { get; set; }
         public string StrMensaje { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

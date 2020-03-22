@@ -40,6 +40,7 @@ namespace HGIData.Modelo
         public Nullable<int> Intturno { get; set; }
         public Nullable<System.DateTime> DatFechaO { get; set; }
         public short IntPermiteCierreSaldo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblMovimientosCaja> TblMovimientosCaja { get; set; }

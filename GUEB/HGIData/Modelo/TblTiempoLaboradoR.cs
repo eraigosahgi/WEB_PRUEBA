@@ -23,5 +23,6 @@ namespace HGIData.Modelo
         public short IntPrioridad { get; set; }
         public Nullable<decimal> IntHoras { get; set; }
         public string StrTipo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

@@ -20,5 +20,6 @@ namespace HGIData.Modelo
         public string StrCDebito { get; set; }
         public string StrCCredito { get; set; }
         public Nullable<short> IntVisible { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

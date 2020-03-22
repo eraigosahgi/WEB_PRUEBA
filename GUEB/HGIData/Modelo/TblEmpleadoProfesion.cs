@@ -23,6 +23,7 @@ namespace HGIData.Modelo
         public string StrAno { get; set; }
         public string StrTermino { get; set; }
         public string StrEstudia { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEmpleados TblEmpleados { get; set; }
         public virtual TblProfesiones TblProfesiones { get; set; }

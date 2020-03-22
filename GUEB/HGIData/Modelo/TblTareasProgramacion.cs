@@ -18,6 +18,7 @@ namespace HGIData.Modelo
         public int IntPeriodicidad { get; set; }
         public Nullable<System.DateTime> DatHoraInicial { get; set; }
         public Nullable<System.DateTime> DatHoraFinal { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblTareas TblTareas { get; set; }
     }

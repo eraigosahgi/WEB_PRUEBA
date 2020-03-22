@@ -18,5 +18,6 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntValorU1 { get; set; }
         public Nullable<decimal> IntValorU2 { get; set; }
         public Nullable<decimal> IntValorU3 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

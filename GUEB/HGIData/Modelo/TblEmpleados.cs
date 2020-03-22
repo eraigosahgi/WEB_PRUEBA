@@ -18,6 +18,7 @@ namespace HGIData.Modelo
         public TblEmpleados()
         {
             this.TblCesantiasAno = new HashSet<TblCesantiasAno>();
+            this.TblConceptoEmpleado = new HashSet<TblConceptoEmpleado>();
             this.TblDeducciones = new HashSet<TblDeducciones>();
             this.TblEmpleadoEvaluacion = new HashSet<TblEmpleadoEvaluacion>();
             this.TblEmpleadoProfesion = new HashSet<TblEmpleadoProfesion>();
@@ -34,7 +35,6 @@ namespace HGIData.Modelo
             this.TblTiempoLaborado = new HashSet<TblTiempoLaborado>();
             this.TblTurnoLaborado = new HashSet<TblTurnoLaborado>();
             this.TblVacaciones = new HashSet<TblVacaciones>();
-            this.TblConceptosNom = new HashSet<TblConceptosNom>();
         }
     
         public string StrIdEmpleado { get; set; }
@@ -94,6 +94,7 @@ namespace HGIData.Modelo
         public short IntTipoCuenta { get; set; }
         public string StrCuentaBancaria { get; set; }
         public string StrCiudadBanco { get; set; }
+        public string StrCodigoBanco { get; set; }
         public short IntPagaTransporte { get; set; }
         public short IntPignoracion { get; set; }
         public short IntHorasDia { get; set; }
@@ -117,8 +118,10 @@ namespace HGIData.Modelo
         public string StrTipoIdAnt { get; set; }
         public string StrIdentificacionAnt { get; set; }
         public short IntRiesgoAFP { get; set; }
+        public short IntExtranjeroNoCotizaPension { get; set; }
+        public short IntColombianoExterior { get; set; }
         public string StrCondicionEspecial { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
         public string Borra { get; set; }
     
         public virtual TblCargos TblCargos { get; set; }
@@ -126,6 +129,8 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblCesantiasAno> TblCesantiasAno { get; set; }
         public virtual TblCiudades TblCiudades { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblConceptoEmpleado> TblConceptoEmpleado { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDeducciones> TblDeducciones { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -167,7 +172,5 @@ namespace HGIData.Modelo
         public virtual ICollection<TblTurnoLaborado> TblTurnoLaborado { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblVacaciones> TblVacaciones { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblConceptosNom> TblConceptosNom { get; set; }
     }
 }

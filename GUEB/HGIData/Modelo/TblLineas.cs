@@ -29,6 +29,7 @@ namespace HGIData.Modelo
         public decimal IntDescuentoMax { get; set; }
         public short IntVerGrupo { get; set; }
         public byte[] Imagen { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblListaChequeo> TblListaChequeo { get; set; }

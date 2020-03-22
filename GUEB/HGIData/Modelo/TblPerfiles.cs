@@ -16,5 +16,6 @@ namespace HGIData.Modelo
     {
         public string IdPerfil { get; set; }
         public string Descripcion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

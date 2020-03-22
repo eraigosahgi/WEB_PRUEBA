@@ -19,5 +19,6 @@ namespace HGIData.Modelo
         public string StrMensaje { get; set; }
         public string StrCampo1 { get; set; }
         public string StrCampo2 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

@@ -16,5 +16,6 @@ namespace HGIData.Modelo
     {
         public short IntIdRetenedor { get; set; }
         public string StrDescripcion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

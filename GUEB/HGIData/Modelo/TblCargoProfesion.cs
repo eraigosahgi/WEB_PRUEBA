@@ -17,6 +17,7 @@ namespace HGIData.Modelo
         public string StrCargo { get; set; }
         public string IntProfesion { get; set; }
         public Nullable<short> IntExperiencia { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCargos TblCargos { get; set; }
         public virtual TblProfesiones TblProfesiones { get; set; }

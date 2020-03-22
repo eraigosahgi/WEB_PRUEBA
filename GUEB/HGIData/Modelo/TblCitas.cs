@@ -34,7 +34,7 @@ namespace HGIData.Modelo
         public string StrUsuarioCreo { get; set; }
         public System.DateTime DatFechaCreo { get; set; }
         public string StrProducto { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblTerceros TblTerceros { get; set; }
         public virtual TblUsuarios TblUsuarios { get; set; }

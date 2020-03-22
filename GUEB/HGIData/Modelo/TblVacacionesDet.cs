@@ -36,5 +36,6 @@ namespace HGIData.Modelo
         public decimal IntValorPC2 { get; set; }
         public decimal IntValorPC3 { get; set; }
         public decimal IntBase { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

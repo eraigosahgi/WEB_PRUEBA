@@ -18,5 +18,6 @@ namespace HGIData.Modelo
         public string StrDescripcion { get; set; }
         public Nullable<decimal> PorRetIva { get; set; }
         public string StrCodigoDian { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

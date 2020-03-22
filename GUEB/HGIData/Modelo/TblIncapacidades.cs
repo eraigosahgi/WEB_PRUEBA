@@ -30,5 +30,6 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatFechaPago { get; set; }
         public decimal IntPago { get; set; }
         public decimal IntSaldo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

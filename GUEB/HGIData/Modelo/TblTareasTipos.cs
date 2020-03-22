@@ -14,10 +14,20 @@ namespace HGIData.Modelo
     
     public partial class TblTareasTipos
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public TblTareasTipos()
+        {
+            this.TblTareas = new HashSet<TblTareas>();
+        }
+    
         public string StrIdTipoTarea { get; set; }
         public string StrDescripcion { get; set; }
         public short IntEstado { get; set; }
         public short IntFormUsuarios { get; set; }
         public short IntFormTerceros { get; set; }
+        public System.Guid IdSeguridad { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblTareas> TblTareas { get; set; }
     }
 }

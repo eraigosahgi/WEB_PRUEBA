@@ -25,6 +25,7 @@ namespace HGIData.Modelo
         public string StrIdMoneda { get; set; }
         public string StrDescripcion { get; set; }
         public string StrCodigoMonedaIso { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblCambioMonedas> TblCambioMonedas { get; set; }

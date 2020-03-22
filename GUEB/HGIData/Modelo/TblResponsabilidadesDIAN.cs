@@ -17,14 +17,15 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TblResponsabilidadesDIAN()
         {
-            this.TblTerceros = new HashSet<TblTerceros>();
+            this.TblResponsabilidadesTerceros = new HashSet<TblResponsabilidadesTerceros>();
         }
     
         public string StrIdCodigo { get; set; }
         public string StrDescripcion { get; set; }
         public int IntTipo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblTerceros> TblTerceros { get; set; }
+        public virtual ICollection<TblResponsabilidadesTerceros> TblResponsabilidadesTerceros { get; set; }
     }
 }

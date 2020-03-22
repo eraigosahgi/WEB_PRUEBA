@@ -18,5 +18,6 @@ namespace HGIData.Modelo
         public string StrSucursal { get; set; }
         public int IntBaseIca { get; set; }
         public decimal IntPorcentajeIca { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

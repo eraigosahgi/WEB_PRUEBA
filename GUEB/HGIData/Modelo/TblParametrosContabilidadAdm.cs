@@ -51,6 +51,7 @@ namespace HGIData.Modelo
         public string IntBase { get; set; }
         public string IntBase2 { get; set; }
         public int IntVigente { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblTransacciones TblTransacciones { get; set; }
     }

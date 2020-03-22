@@ -17,6 +17,7 @@ namespace HGIData.Modelo
         public string StrProducto { get; set; }
         public string StrCategoria { get; set; }
         public Nullable<bool> IntValor { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCategoriasProd TblCategoriasProd { get; set; }
         public virtual TblProductos TblProductos { get; set; }

@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public string StrIdImpresora { get; set; }
         public string StrDescripcion { get; set; }
         public string StrRuta { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

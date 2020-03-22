@@ -31,6 +31,7 @@ namespace HGIData.Modelo
         public decimal IntValor { get; set; }
         public short IntActualizaValor { get; set; }
         public short IntValidasaldocartera { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDetallePagos> TblDetallePagos { get; set; }

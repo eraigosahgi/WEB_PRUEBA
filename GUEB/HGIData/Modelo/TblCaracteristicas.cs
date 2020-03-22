@@ -19,6 +19,7 @@ namespace HGIData.Modelo
         public int IntItem { get; set; }
         public string StrDescripcion { get; set; }
         public int IntCaracteristica { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblListaChequeo TblListaChequeo { get; set; }
     }

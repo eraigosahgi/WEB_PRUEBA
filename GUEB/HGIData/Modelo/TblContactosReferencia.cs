@@ -24,6 +24,7 @@ namespace HGIData.Modelo
         public Nullable<int> IntValor1 { get; set; }
         public Nullable<int> IntValor2 { get; set; }
         public string StrObservaciones { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblContactos TblContactos { get; set; }
     }

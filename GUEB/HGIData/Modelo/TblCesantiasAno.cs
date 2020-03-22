@@ -26,6 +26,7 @@ namespace HGIData.Modelo
         public decimal IntPago { get; set; }
         public decimal intCesantiasAnt { get; set; }
         public decimal IntInteresesAnt { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEmpleados TblEmpleados { get; set; }
     }

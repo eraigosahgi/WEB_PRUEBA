@@ -17,6 +17,7 @@ namespace HGIData.Modelo
         public string StrTransportador { get; set; }
         public string StrCiudad { get; set; }
         public Nullable<decimal> IntValor { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCiudades TblCiudades { get; set; }
         public virtual TblTransportadores TblTransportadores { get; set; }

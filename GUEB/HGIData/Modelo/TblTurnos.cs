@@ -32,6 +32,7 @@ namespace HGIData.Modelo
         public Nullable<short> IntBaseFactura { get; set; }
         public Nullable<decimal> IntTiempoTurno { get; set; }
         public int IntTiempo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblEmpleados> TblEmpleados { get; set; }

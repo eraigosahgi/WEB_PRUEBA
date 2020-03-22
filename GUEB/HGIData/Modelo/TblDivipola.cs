@@ -18,6 +18,7 @@ namespace HGIData.Modelo
         public string StrDescripcion { get; set; }
         public string StrDepartamento { get; set; }
         public string StrCiudad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblDepartamento TblDepartamento { get; set; }
     }

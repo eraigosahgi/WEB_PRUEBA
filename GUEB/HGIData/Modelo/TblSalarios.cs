@@ -18,6 +18,7 @@ namespace HGIData.Modelo
         public System.DateTime DatFecha { get; set; }
         public Nullable<decimal> IntSalario { get; set; }
         public short IntContrato { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEmpleados TblEmpleados { get; set; }
     }

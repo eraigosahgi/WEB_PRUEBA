@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public string StrIdConsulta { get; set; }
         public Nullable<short> IntTipo { get; set; }
         public string StrSql { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

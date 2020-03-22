@@ -27,6 +27,7 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatFechaInforme { get; set; }
         public string StrUsuarioInforme { get; set; }
         public string StrIdentificadorClic { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblUsuarios TblUsuarios { get; set; }
     }

@@ -15,5 +15,6 @@ namespace HGIData.Modelo
     public partial class TblExportacion
     {
         public short IntCodigo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

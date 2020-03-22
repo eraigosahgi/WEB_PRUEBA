@@ -18,6 +18,7 @@ namespace HGIData.Modelo
         public int IntTipoPregunta { get; set; }
         public int IntIdPregunta { get; set; }
         public string StrDescripcion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEncTipoPreguntas TblEncTipoPreguntas { get; set; }
     }

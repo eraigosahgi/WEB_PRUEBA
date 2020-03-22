@@ -26,5 +26,6 @@ namespace HGIData.Modelo
         public decimal IntCosto { get; set; }
         public short IntImprimir { get; set; }
         public string StrObservaciones { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

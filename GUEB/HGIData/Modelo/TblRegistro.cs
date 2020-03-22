@@ -20,5 +20,6 @@ namespace HGIData.Modelo
         public string IntVersionBd { get; set; }
         public short IntValAud { get; set; }
         public string StrNit { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

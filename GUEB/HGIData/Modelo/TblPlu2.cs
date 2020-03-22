@@ -38,15 +38,21 @@ namespace HGIData.Modelo
         public string SLN { get; set; }
         public Nullable<System.DateTime> DatFecIniSLN { get; set; }
         public Nullable<System.DateTime> DatFecFinSLN { get; set; }
+        public string IntDiasSLN { get; set; }
         public string IGE { get; set; }
         public Nullable<System.DateTime> DatFecIniIGE { get; set; }
         public Nullable<System.DateTime> DatFecFinIGE { get; set; }
+        public string IntdiasIGE { get; set; }
         public string LMA { get; set; }
         public Nullable<System.DateTime> DatFecIniLMA { get; set; }
         public Nullable<System.DateTime> DatFecFinLMA { get; set; }
+        public string IntDiasLMA { get; set; }
         public string VAC { get; set; }
         public Nullable<System.DateTime> DatFecIniVacLr { get; set; }
         public Nullable<System.DateTime> DatFecFinVacLr { get; set; }
+        public int IntDiasVAC { get; set; }
+        public string StrLicenciaRemunerada { get; set; }
+        public string IntDiasLicenciaRemunerada { get; set; }
         public string AVP { get; set; }
         public string VCP { get; set; }
         public Nullable<System.DateTime> DatFecIniVCT { get; set; }
@@ -103,12 +109,13 @@ namespace HGIData.Modelo
         public decimal IntValorNoIBC { get; set; }
         public int IntHorasLr { get; set; }
         public int IntHorasLaboradas { get; set; }
-        public int IntDiasVacaciones { get; set; }
         public int IntValorVacionesCom { get; set; }
         public int IntDiasVacionesCom { get; set; }
         public int IntDiasIncapacidad { get; set; }
+        public int IntDiasVacaciones { get; set; }
         public string StrRiesgoAFP { get; set; }
         public string StrBeneficiarioPacto { get; set; }
         public Nullable<short> IntRegPadre { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

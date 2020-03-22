@@ -37,6 +37,7 @@ namespace HGIData.Modelo
         public string Borrar { get; set; }
         public Nullable<int> IntTipoCom1 { get; set; }
         public string StrSucursal { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

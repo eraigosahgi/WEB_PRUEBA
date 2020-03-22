@@ -32,6 +32,7 @@ namespace HGIData.Modelo
         public string StrConcepto { get; set; }
         public int IntPrioridad { get; set; }
         public byte[] Imagen { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblProductos> TblProductos { get; set; }

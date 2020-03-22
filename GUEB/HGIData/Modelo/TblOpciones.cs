@@ -35,6 +35,7 @@ namespace HGIData.Modelo
         public string StrUrl { get; set; }
         public string StrClaseCss { get; set; }
         public short IntTipo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblOpcXPerfil> TblOpcXPerfil { get; set; }

@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public string StrEmpleado { get; set; }
         public string StrDotacion { get; set; }
         public string StrTalla { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

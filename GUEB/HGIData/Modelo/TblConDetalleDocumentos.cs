@@ -34,7 +34,7 @@ namespace HGIData.Modelo
         public decimal IntCredito { get; set; }
         public decimal IntBase { get; set; }
         public decimal IntBase2 { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCCosto TblCCosto { get; set; }
         public virtual TblConActivos TblConActivos { get; set; }

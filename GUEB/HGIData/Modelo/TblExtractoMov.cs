@@ -23,5 +23,6 @@ namespace HGIData.Modelo
         public Nullable<short> IntNaturaleza { get; set; }
         public Nullable<decimal> IntValor { get; set; }
         public Nullable<short> IntConciliado { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }
