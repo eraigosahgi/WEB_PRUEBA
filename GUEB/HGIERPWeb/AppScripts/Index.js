@@ -4,7 +4,9 @@ DevExpress.config({ thousandsSeparator: ',' });
 
 DevExpress.localization.locale('es');
 
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas"]);
+var dataSourceAyuda = [];
+
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas", "AppSrvAyuda"]);
 
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
@@ -111,7 +113,7 @@ app.config(function ($routeProvider) {
 });
 
 //Controlador principal del route
-app.controller("indexController", function ($scope, $location, $route, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios) {
+app.controller("indexController", function ($scope, $location, $route, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda) {
 
 
 	$('#lblRutaPagina').text("Inicio");
@@ -121,6 +123,23 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 	SrvMenu.ObtenerMenu().then(function (Datos) {
 		$scope.Menu = Datos;
 		CargarDatosMaster();
+
+
+		SrvAyuda.ObtenerDiccionarioAyuda().then(function (Datos) {
+			sessionStorage.setItem("DiccionarioAyuda", JSON.stringify(Datos));
+
+			//DIccionario de Ayuda
+			dataSourceAyuda = new DevExpress.data.DataSource({
+				store: {
+					type: "array",
+					key: "Etiqueta",
+					data: JSON.parse(sessionStorage.getItem("DiccionarioAyuda"))
+					//data: sessionStorage.getItem("DiccionarioAyuda")
+				},
+				pageSize: 10000
+			});
+
+		});
 	});
 
 
@@ -192,11 +211,11 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 		}
 	};
 
-	$scope.CerrarSession = function () {				
+	$scope.CerrarSession = function () {
 		SrvUsuarios.CerrarSession().then(function (Datos) {
 			sessionStorage.clear();
 		});
-	}	
+	}
 });
 
 

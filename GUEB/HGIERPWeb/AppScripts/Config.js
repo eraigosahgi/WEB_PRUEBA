@@ -1,4 +1,54 @@
-﻿//Parametros Generales
+﻿
+
+
+
+
+
+//DiccionarioAyuda =	[{ Etiqueta: "codigo_unidad", Descripcion: "Codigo de Unidad Abreviada" }, { Etiqueta: "descripcion_unidad", Descripcion: "Descripción de la Unidad" }, { Etiqueta: "codigo_unidad_dian", Descripcion: "Descripción de la Unidad ante la dian" }]
+
+
+
+//Buscamos la descripcion del codigo
+function ObtenerAyuda(Etiqueta) {
+	var descripcion = "";
+	dataSourceAyuda.filter("Etiqueta", "=", Etiqueta);
+	dataSourceAyuda.load().done(function (result) {
+		result.forEach(function callback(item) {
+			descripcion = item.Descripcion;
+		});
+	});
+	return descripcion;
+}
+//Creamos el tooltip de ayuda
+function CrearAyuda(Etiqueta) {
+	$("#tooltips_" + Etiqueta).dxPopover({
+		target: "#lbl_" + Etiqueta,
+		showEvent: {
+			name: "mouseenter",
+			delay: 500
+		},
+		hideEvent: "mouseleave",
+		position: "bottom",
+		width: 300,
+		showTitle: true,
+		title: "Detalle",
+		contentTemplate: function (data) {
+			data.html(ObtenerAyuda(Etiqueta));
+		}
+	});
+}
+
+
+
+
+
+
+
+
+
+
+
+//Parametros Generales
 //Formatos
 var ptro_gen_valor_decimales = 2;
 var ptro_gen_valor_decimales_d = 2;

@@ -230,6 +230,12 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		}]
 	});
 
+
+	
+
+	
+
+
 	$("#txtUnidad_Descripcion").dxTextBox({
 		tabIndex: 1,
 		onValueChanged: function (data) {
