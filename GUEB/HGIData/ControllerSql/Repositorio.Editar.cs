@@ -36,6 +36,17 @@ namespace HGIData.ControllerSql
 				T attachedEntity = this.context.Set<T>().Find(values);
 				if (attachedEntity != null)
 				{
+
+					try
+					{
+						// En el insertar y editar se agrega validación para asignar Guid al campo IdSeguridad
+						if (((dynamic)entity).IdSeguridad == Guid.Empty)
+							((dynamic)entity).IdSeguridad = Guid.NewGuid();
+					}
+					catch (Exception) { }
+
+
+
 					this.Validate(entity, Accion.actualizacion);
 					this.OnEditing(entity, attachedEntity);
 
