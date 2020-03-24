@@ -501,7 +501,15 @@ namespace HGICtrlAdministrativo.Movimientos
 					detalle_obj.UnidadCodigo = item.TblProductos.TblUnidades.StrCodigoDIAN;
 
 					detalle_obj.Cantidad = decimal.Round(item.IntCantidadDoc, empresa.IntDecimalesCan);
-					detalle_obj.ValorUnitario = decimal.Round(item.IntValorUnitario, 2, MidpointRounding.AwayFromZero);
+					if (transaccion.IntIvaIncluido == 0)
+					{
+						detalle_obj.ValorUnitario = decimal.Round(item.IntValorUnitario, 2, MidpointRounding.AwayFromZero);
+					}
+					else
+					{
+						detalle_obj.ValorUnitario = decimal.Round(item.IntValorTotal / item.IntCantidad, 2, MidpointRounding.AwayFromZero);
+					}
+					
 
 					if (item.TblProductos.IntAIU == 4 && item.IntValorUnitario == 0)
 					{
