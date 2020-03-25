@@ -180,10 +180,17 @@
     <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasIvaApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasRetencionesApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\UnidadesApiController.cs" />
+    <Compile Include="ApiControllers\General\Localizacion\CentrosCostosApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\CiudadesApiController.cs" />
-    <Compile Include="ApiControllers\General\MenuController.cs" />
+    <Compile Include="ApiControllers\General\Localizacion\SubCentrosCostosApiController.cs" />
+    <Compile Include="ApiControllers\General\Localizacion\SucursalesApiController.cs" />
     <Compile Include="ApiControllers\General\PlataformaServicios\PSConfiguracionesApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\ActividadesEconomicasApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\Parametro1TercerosApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\Parametro2TercerosApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\Parametro3TercerosApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\Parametro4TercerosApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\Parametro5TercerosApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\RegimenVentasApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\TerceroApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\TiposTercerosApiController.cs" />
@@ -227,6 +234,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Diccionarios\" />
     <Folder Include="Models\" />
   </ItemGroup>
   <ItemGroup>

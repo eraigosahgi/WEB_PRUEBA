@@ -1,0 +1,226 @@
+﻿using HGICtrlGeneral.Localizacion;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers.General.Localizacion
+{
+    public class SucursalesApiController : ApiController
+    {
+
+		private string CodigoOpcion = CodigosPermisos.Sucursales;
+
+		#region Consultar
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Sucursales/Consultar")]
+		public HttpResponseMessage Consultar(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_Sucursales _ciudad = new Ctrl_Sucursales(auth);
+
+				List<TblSucursales> datos = _ciudad.Consultar();
+
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(d => new
+						{
+							d.IdSeguridad,
+							d.StrIdSucursal,
+							d.StrDescripcion,
+							d.IntEstado,
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = datos.Select(d => new
+					{
+						Codigo = d.StrIdSucursal,
+						Descripcion = d.StrDescripcion,
+					});
+
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+		#endregion
+
+		#region Insertar
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/Sucursales/Insertar")]
+		public HttpResponseMessage Insertar(TblSucursales TblSucursales)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				Ctrl_Sucursales _objeto = new Ctrl_Sucursales(auth);
+
+				//Guardamos registro
+				TblSucursales datos = _objeto.Insertar(TblSucursales);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.IdSeguridad,
+						datos.StrIdSucursal,
+						datos.StrDescripcion,
+						datos.IntEstado,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		#endregion
+
+		#region Actualizar
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Sucursales/Actualizar")]
+		public HttpResponseMessage Actualizar(TblSucursales TblSucursales, string codigo)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				Ctrl_Sucursales _objeto = new Ctrl_Sucursales(auth);
+
+				TblSucursales datos = _objeto.Actualizar(TblSucursales, codigo);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.IdSeguridad,
+						datos.StrIdSucursal,
+						datos.StrDescripcion,
+						datos.IntEstado,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+		#endregion
+
+		#region Eliminar
+
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/Sucursales/Eliminar")]
+		public HttpResponseMessage Eliminar(string codigo)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+				Ctrl_Sucursales _objeto = new Ctrl_Sucursales(auth);
+
+				TblSucursales datos = _objeto.Consultar(codigo);
+
+				datos = _objeto.Eliminar(datos);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.IdSeguridad,
+						datos.StrIdSucursal,
+						datos.StrDescripcion,
+						datos.IntEstado,
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		#endregion
+	}
+}
