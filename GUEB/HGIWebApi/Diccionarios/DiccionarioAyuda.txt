@@ -1,0 +1,5 @@
+[
+	{ Etiqueta: "codigo_unidad", Descripcion: "Indica el codigo de la unidad de inventario del producto", Ubicacion:"Maestro de Unidades"}, 
+	{ Etiqueta: "descripcion_unidad", Descripcion: "Indica la unidad de inventario del producto",Ubicacion:"Maestro de Unidades"}, 
+	{ Etiqueta: "codigo_unidad_dian", Descripcion: "Indica la unidad de inventario del producto de la DIAN",Ubicacion:"Maestro de Unidades"}
+]
