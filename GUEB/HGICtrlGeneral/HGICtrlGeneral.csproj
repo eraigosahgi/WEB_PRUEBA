@@ -87,8 +87,14 @@
     <Compile Include="Localizacion\Ctrl_Divipola.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Terceros\Ctrl_ActividadesEconomicas.cs" />
+    <Compile Include="Terceros\Ctrl_Parametro1Terceros.cs" />
+    <Compile Include="Terceros\Ctrl_Parametro2Terceros.cs" />
+    <Compile Include="Terceros\Ctrl_Parametro3Terceros.cs" />
+    <Compile Include="Terceros\Ctrl_Parametro4Terceros.cs" />
+    <Compile Include="Terceros\Ctrl_Parametro5Terceros.cs" />
     <Compile Include="Terceros\Ctrl_RegimenVentas.cs" />
     <Compile Include="Terceros\Ctrl_Terceros.cs" />
+    <Compile Include="Terceros\Ctrl_TiposTerceros.cs" />
     <Compile Include="Usuarios\Ctrl_Menu.cs" />
     <Compile Include="Usuarios\Ctrl_Opciones.cs" />
     <Compile Include="Usuarios\Ctrl_Permisos.cs" />
