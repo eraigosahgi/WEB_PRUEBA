@@ -186,6 +186,7 @@
     <Compile Include="ApiControllers\General\Terceros\ActividadesEconomicasApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\RegimenVentasApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\TerceroApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\TiposTercerosApiController.cs" />
     <Compile Include="ApiControllers\General\Transacciones\RegimenTribApiController.cs" />
     <Compile Include="ApiControllers\General\Transacciones\RetRegimenApiController.cs" />
     <Compile Include="ApiControllers\General\Transacciones\TransaccionesApiController.cs" />

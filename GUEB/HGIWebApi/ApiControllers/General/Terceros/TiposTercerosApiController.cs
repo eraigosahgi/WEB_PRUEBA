@@ -1,0 +1,287 @@
+﻿using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Objects;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers
+{
+	public class TiposTercerosApiController : ApiController
+	{
+
+		private string CodigoOpcion = CodigosPermisos.TiposTerceros;
+
+		// GET: api/TiposTercerosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/TiposTerceros/Consultar")]
+		public HttpResponseMessage Consultar(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
+
+				List<TblTiposTercero> datos = _objeto.Consultar();
+
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(d => new
+						{
+							d.IntIdTipoTercero,
+							d.StrDescripcion,
+							d.IntPrecio,
+							d.IntDiasBloqueoCartera,
+							d.IntListaValor,
+							d.IntAgrupa,
+							d.IntCantidadMinima,
+							d.IntValorMinimo,
+							d.IdSeguridad
+
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = datos.Select(d => new
+					{
+						Codigo = d.IntIdTipoTercero,
+						Descripcion = d.StrDescripcion
+					});
+
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+		// GET: api/TiposTercerosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/TiposTerceros/ConsultarPorCodigo")]
+		public HttpResponseMessage ConsultarPorCodigo(string codigo_objeto)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
+
+				TblTiposTercero d = _objeto.Consultar(codigo_objeto);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						d.IntIdTipoTercero,
+						d.StrDescripcion,
+						d.IntPrecio,
+						d.IntDiasBloqueoCartera,
+						d.IntListaValor,
+						d.IntAgrupa,
+						d.IntCantidadMinima,
+						d.IntValorMinimo,
+						d.IdSeguridad
+					}
+				};
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/TiposTerceros/Insertar")]
+		public HttpResponseMessage Insertar(TblTiposTercero TblUnidad)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
+
+				//Guardamos registro
+				TblTiposTercero d = _objeto.Insertar(TblUnidad);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						d.IntIdTipoTercero,
+						d.StrDescripcion,
+						d.IntPrecio,
+						d.IntDiasBloqueoCartera,
+						d.IntListaValor,
+						d.IntAgrupa,
+						d.IntCantidadMinima,
+						d.IntValorMinimo,
+						d.IdSeguridad
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/TiposTerceros/Actualizar")]
+		public HttpResponseMessage Actualizar(TblTiposTercero TblUnidad, string Unidad)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
+
+				TblTiposTercero d = _objeto.Actualizar(TblUnidad, Unidad);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						d.IntIdTipoTercero,
+						d.StrDescripcion,
+						d.IntPrecio,
+						d.IntDiasBloqueoCartera,
+						d.IntListaValor,
+						d.IntAgrupa,
+						d.IntCantidadMinima,
+						d.IntValorMinimo,
+						d.IdSeguridad
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/TiposTerceros/Eliminar")]
+		public HttpResponseMessage Eliminar(string StrIdUnidad)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+				HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
+
+				TblTiposTercero d = _objeto.Consultar(StrIdUnidad);
+
+				d = _objeto.Eliminar(d);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						d.IntIdTipoTercero,
+						d.StrDescripcion,
+						d.IntPrecio,
+						d.IntDiasBloqueoCartera,
+						d.IntListaValor,
+						d.IntAgrupa,
+						d.IntCantidadMinima,
+						d.IntValorMinimo,
+						d.IdSeguridad
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+	}
+}

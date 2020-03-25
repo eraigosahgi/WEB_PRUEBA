@@ -264,4 +264,31 @@
   <data name="Monedas" xml:space="preserve">
     <value>10145</value>
   </data>
+  <data name="CentrosCosto" xml:space="preserve">
+    <value>10138</value>
+  </data>
+  <data name="Parametro1Tercero" xml:space="preserve">
+    <value>10125</value>
+  </data>
+  <data name="Parametro2Tercero" xml:space="preserve">
+    <value>10126</value>
+  </data>
+  <data name="Parametro3Tercero" xml:space="preserve">
+    <value>101261</value>
+  </data>
+  <data name="Parametro4Tercero" xml:space="preserve">
+    <value>101262</value>
+  </data>
+  <data name="Parametro5Tercero" xml:space="preserve">
+    <value>101263</value>
+  </data>
+  <data name="SubCentrosCosto" xml:space="preserve">
+    <value>10139</value>
+  </data>
+  <data name="Sucursales" xml:space="preserve">
+    <value>10136</value>
+  </data>
+  <data name="TiposTerceros" xml:space="preserve">
+    <value>10121</value>
+  </data>
 </root>
