@@ -30,6 +30,8 @@ Datos_Visible = 1,
 //Documentos
 Datos_Doc_ManejaDocRef = 0,
 Datos_Doc_ManejaMoneda = 0,
+Datos_Doc_CptoAdicional = 0,
+Datos_Doc_ProductoGratis = 0;
 Datos_Doc_IntIvaIncluido = 0,
 Datos_Doc_IntManImpuesto1 = 0,
 Datos_Doc_TributariosIva = 1,
@@ -339,6 +341,8 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			//Documentos
 			IntDctoRef: datos.IntDctoRef,
 			IntManMoneda: datos.IntManMoneda,
+			IntConceptoDocAdicional: datos.IntConceptoDocAdicional,
+			IntGratis: datos.IntGratis,
 			IntIvaIncluido: datos.IntIvaIncluido,
 			IntManImpuesto1: datos.IntManImpuesto1,
 			IntIva: datos.IntIva,
@@ -359,9 +363,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			IntParametro1: datos.IntParametro1,
 			IntOpControlReferencia: datos.IntOpControlReferencia,
 			IntPagos: datos.IntPagos,
-			IntForPagoDIAN: datos.IntForPagoDIAN,
-			IntConceptoDocAdicional: datos.IntConceptoDocAdicional,
-			IntGratis: datos.IntGratis,
+			IntForPagoDIAN: datos.IntForPagoDIAN,			
 			IntVlrBaseImpto: datos.IntVlrBaseImpto,
 			IntTalla: datos.IntTalla,
 			IntColor: datos.IntColor,
@@ -511,7 +513,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	$("#summary_transaccion").dxValidationSummary({ validationGroup: GrupoValidarTransaccionGestion });
 
 	$("#TxtTransaccion_Codigo").dxTextBox({
-		tabIndex: opcion_permiso + 1001,
+		tabIndex: opcion_permiso + 999,
 		name: "controlTxtTransaccion_Codigo",
 		accessKey: "IntIdTransaccion",
 		onValueChanged: function (data) {
@@ -531,7 +533,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Descripcion").dxTextBox({
-		tabIndex: opcion_permiso + 1002,
+		tabIndex: opcion_permiso + 1000,
 		name: "controlTxtTransaccion_Descripcion",
 		onValueChanged: function (data) {
 			Datos_Descripcion = data.value;
@@ -559,7 +561,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	/*PESTAÑA GENERAL*/
 
 	$("#TxtTransaccion_PuntoVenta").dxCheckBox({
-		tabIndex: opcion_permiso + 1003,
+		tabIndex: opcion_permiso + 1001,
 		text: 'Punto Venta',
 		onValueChanged: function (data) {
 			Datos_PuntoVenta = (data.value == true || data.value == "1") ? 1 : 0;
@@ -567,7 +569,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Activa").dxCheckBox({
-		tabIndex: opcion_permiso + 1004,
+		tabIndex: opcion_permiso + 1002,
 		text: 'Activa',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -582,7 +584,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		Nombre: 'Cuadre',
 		urlapi: '/api/DatosFijos/ConsultarOperaciones/',
 		ValidarVacio: true,
-		index: opcion_permiso + 1005,
+		index: opcion_permiso + 1003,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
@@ -594,7 +596,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		Titulo: 'Operación Documento',
 		urlapi: '/api/DatosFijos/ConsultarOperaciones/',
 		ValidarVacio: true,
-		index: opcion_permiso + 1006,
+		index: opcion_permiso + 1004,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
@@ -606,7 +608,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		Titulo: 'Tipo Documento Electrónico',
 		urlapi: '/api/DatosFijos/ConsultarTipoDocumentoElectronico/',
 		ValidarVacio: true,
-		index: opcion_permiso + 1007,
+		index: opcion_permiso + 1005,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
@@ -616,7 +618,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
 	$("#TxtTransaccion_ControlConsecutivo").dxCheckBox({
-		tabIndex: opcion_permiso + 1008,
+		tabIndex: opcion_permiso + 1006,
 		text: 'Control Consecutivo',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -628,7 +630,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Visible").dxCheckBox({
-		tabIndex: opcion_permiso + 1009,
+		tabIndex: opcion_permiso + 1007,
 		text: 'Visible',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -653,7 +655,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	/*PESTAÑA DOCUMENTOS*/
 
 	$("#TxtTransaccion_Doc_ManejaDocRef").dxCheckBox({
-		tabIndex: opcion_permiso + 1010,
+		tabIndex: opcion_permiso + 1008,
 		text: 'Maneja Doc Ref',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -666,7 +668,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
 	$("#TxtTransaccion_Doc_ManejaMoneda").dxCheckBox({
-		tabIndex: opcion_permiso + 1011,
+		tabIndex: opcion_permiso + 1009,
 		text: 'Maneja Moneda',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -676,6 +678,32 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			Datos_Doc_ManejaMoneda = data.value;
 		}
 	});
+
+	$("#TxtTransaccion_Doc_Cpto_Doc_Adicional").dxCheckBox({
+		tabIndex: opcion_permiso + 1010,
+		text: 'Cpto. Doc. Adicional',
+		onValueChanged: function (data) {
+			if (data.value == true)
+				data.value = 1;
+			else
+				data.value = 0;
+			Datos_Doc_CptoAdicional = data.value;			
+		}
+	});
+
+	$("#TxtTransaccion_Doc_Producto_Gratis").dxCheckBox({
+		tabIndex: opcion_permiso + 1011,
+		text: 'Producto Gratis',
+		onValueChanged: function (data) {
+			if (data.value == true)
+				data.value = 1;
+			else
+				data.value = 0;
+			Datos_Doc_ProductoGratis = data.value;
+		}
+	});
+
+	
 
 
 	SrvComboTabla.ObtenerFiltro({
@@ -1153,6 +1181,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				//Documentos
 				IntDctoRef: Datos_Doc_ManejaDocRef,
 				IntManMoneda: Datos_Doc_ManejaMoneda,
+				IntConceptoDocAdicional: Datos_Doc_CptoAdicional,
+				IntGratis: Datos_Doc_ProductoGratis,
 				IntIvaIncluido:Datos_Doc_IntIvaIncluido,
 				IntManImpuesto1:Datos_Doc_IntManImpuesto1,
 				IntIva: txt_hgi_TributariosIva,
@@ -1235,6 +1265,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				//Documentos
 				IntDctoRef: Datos_Doc_ManejaDocRef,
 				IntManMoneda: Datos_Doc_ManejaMoneda,
+				IntConceptoDocAdicional: Datos_Doc_CptoAdicional,
+				IntGratis: Datos_Doc_ProductoGratis,
 				IntIvaIncluido: Datos_Doc_IntIvaIncluido,
 				IntManImpuesto1: Datos_Doc_IntManImpuesto1,
 				IntIva: txt_hgi_TributariosIva,
@@ -1346,6 +1378,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		$("#TxtTransaccion_Doc_ManejaDocRef").dxCheckBox({ value: data.IntDctoRef });
 		$("#TxtTransaccion_Doc_ManejaMoneda").dxCheckBox({ value: data.IntManMoneda });
 
+		$("#TxtTransaccion_Doc_Cpto_Doc_Adicional").dxCheckBox({ value: data.IntConceptoDocAdicional });
+		$("#TxtTransaccion_Doc_Producto_Gratis").dxCheckBox({ value: data.IntGratis });
+		
 		$("#TxtTransaccion_Doc_IntIvaIncluido").dxCheckBox({ value: data.IntIvaIncluido });
 		$("#TxtTransaccion_Doc_IntManImpuesto1").dxCheckBox({ value: data.IntManImpuesto1 });
 		
@@ -2107,6 +2142,8 @@ function ContruirObjeto(data) {
 		//Documentos
 		IntDctoRef: data.IntDctoRef,
 		IntManMoneda: data.IntManMoneda,
+		IntConceptoDocAdicional: data.IntConceptoDocAdicional,
+		IntGratis: data.IntGratis,
 		IntIvaIncluido: data.IntIvaIncluido,
 		IntManImpuesto1: data.IntManImpuesto1,
 		IntIva: data.IntIva,
@@ -2127,9 +2164,7 @@ function ContruirObjeto(data) {
 		IntParametro1: 0,
 		IntOpControlReferencia: 0,
 		IntPagos: 0,
-		IntForPagoDIAN: 0,
-		IntConceptoDocAdicional: 0,
-		IntGratis: 0,
+		IntForPagoDIAN: 0,		
 		IntVlrBaseImpto: 0,
 		IntTalla: 0,
 		IntColor: 0,

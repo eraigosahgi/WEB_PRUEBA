@@ -92,7 +92,9 @@ namespace HGICtrlGeneral.Configuracion
 				//Documentos
 				objeto_retorno.IntDctoRef = objeto.IntDctoRef;
 				objeto_retorno.IntManMoneda = objeto.IntManMoneda;
-
+				objeto_retorno.IntConceptoDocAdicional = objeto.IntConceptoDocAdicional;
+				objeto_retorno.IntGratis = objeto.IntGratis;
+				
 				objeto_retorno.IntIvaIncluido = objeto.IntIvaIncluido;
 				objeto_retorno.IntManImpuesto1 = objeto.IntManImpuesto1;
 
