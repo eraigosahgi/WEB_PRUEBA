@@ -67,6 +67,7 @@
     <Compile Include="Movimientos\Ctrl_DocumentosElectronicos.cs" />
     <Compile Include="Productos\Ctrl_Productos.cs" />
     <Compile Include="Productos\Ctrl_ProductosCategoria.cs" />
+    <Compile Include="Productos\Ctrl_ProductosClase.cs" />
     <Compile Include="Productos\Ctrl_ProductosLote.cs" />
     <Compile Include="Productos\Ctrl_ProductosPresentacion.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
