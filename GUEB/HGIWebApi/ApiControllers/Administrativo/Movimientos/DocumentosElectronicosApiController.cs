@@ -279,11 +279,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						HGInetFeAPI.ServicioFactura.Factura factura = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
 						return Request.CreateResponse(HttpStatusCode.OK, factura);						
 					case 2:
-						HGInetFeAPI.ServicioNotaCredito.NotaCredito nota_credito = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
-						return Request.CreateResponse(HttpStatusCode.OK, nota_credito);
-					case 3:
 						HGInetFeAPI.ServicioNotaDebito.NotaDebito nota_debito = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
 						return Request.CreateResponse(HttpStatusCode.OK, nota_debito);
+					case 3:
+						HGInetFeAPI.ServicioNotaCredito.NotaCredito nota_credito = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
+						return Request.CreateResponse(HttpStatusCode.OK, nota_credito);
+						
 					default:
 						factura = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
 						return Request.CreateResponse(HttpStatusCode.OK, factura);
