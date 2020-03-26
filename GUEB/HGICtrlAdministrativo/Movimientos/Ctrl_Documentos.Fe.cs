@@ -507,7 +507,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					}
 					else
 					{
-						detalle_obj.ValorUnitario = decimal.Round(item.IntValorTotal / item.IntCantidad, 2, MidpointRounding.AwayFromZero);
+						detalle_obj.ValorUnitario = decimal.Round((item.IntValorTotal / item.IntCantidad), 2, MidpointRounding.AwayFromZero) + 0.00M;
 					}
 					
 
@@ -529,14 +529,14 @@ namespace HGICtrlAdministrativo.Movimientos
 						}
 					}
 
-					detalle_obj.ValorSubtotal = decimal.Round(item.IntValorTotal - item.IntValorDescuento, 2, MidpointRounding.AwayFromZero);
-					detalle_obj.ImpoConsumoPorcentaje = decimal.Round((decimal)item.TblProductos.TblImpuesto1.intValor * 100, 2, MidpointRounding.AwayFromZero);
+					detalle_obj.ValorSubtotal = decimal.Round((item.IntValorTotal - item.IntValorDescuento), 2, MidpointRounding.AwayFromZero);
+					detalle_obj.ImpoConsumoPorcentaje = decimal.Round(((decimal)item.TblProductos.TblImpuesto1.intValor * 100), 2, MidpointRounding.AwayFromZero);
 					detalle_obj.ValorImpuestoConsumo = decimal.Round(item.IntVrImpuesto1, 2, MidpointRounding.AwayFromZero);
 					detalle_obj.IvaValor = decimal.Round(item.IntValorIva, 2, MidpointRounding.AwayFromZero);
 
 					if (detalle_obj.IvaValor > 0)
 					{
-						detalle_obj.IvaPorcentaje = decimal.Round((decimal)item.TblProductos.TblIvas.intValor * 100, 2, MidpointRounding.AwayFromZero);
+						detalle_obj.IvaPorcentaje = decimal.Round(((decimal)item.TblProductos.TblIvas.intValor * 100), 2, MidpointRounding.AwayFromZero);
 					}
 					else
 					{
