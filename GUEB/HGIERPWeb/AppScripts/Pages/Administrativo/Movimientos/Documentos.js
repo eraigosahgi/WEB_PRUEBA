@@ -2817,6 +2817,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 			});
 		}
+
+		setTimeout(function () { $('#txt_filtro_Documento_Tercero').focus(); }, 1000);
+		
 	}
 
 	$scope.AsignarUltimoDocumento = function () {
