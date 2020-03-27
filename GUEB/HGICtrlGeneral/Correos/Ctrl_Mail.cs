@@ -101,6 +101,20 @@ namespace HGICtrlGeneral.Correos
 		{
 			try
 			{
+
+				string id_aplicacion_cloud = "";
+
+				try
+				{
+					id_aplicacion_cloud = ConfigurationManager.AppSettings["AplicacionPlataformaServicios"].ToString();
+				}
+				catch (Exception e)
+				{
+					string mensaje_adicional = "Error al obtener la configuración: 'AplicacionPlataformaServicios'";
+					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, mensaje_adicional);
+				}
+
+
 				//Valida el correo origen
 				//Valida que el correo no este en la lista de bloqueados
 
@@ -159,7 +173,7 @@ namespace HGICtrlGeneral.Correos
 					if (puerto_envio == 100)
 					{
 						lista_destinatarios.Add(remitente_mail);
-						EnvioRest(empresa_identificacion, datos_empresa.StrSerialCloudServices, asunto_envio, contenido_html, contenido_texto, lista_destinatarios, lista_adjuntos);
+						EnvioRest(id_aplicacion_cloud, empresa_identificacion, datos_empresa.StrSerialCloudServices, asunto_envio, contenido_html, contenido_texto, lista_destinatarios, lista_adjuntos);
 					}
 					else
 					{
@@ -181,7 +195,7 @@ namespace HGICtrlGeneral.Correos
 					}
 
 					lista_destinatarios.Add(remitente_mail);
-					EnvioRest(empresa_identificacion, serial_cloud_hgi, asunto_envio, contenido_html, contenido_texto, lista_destinatarios, lista_adjuntos);
+					EnvioRest(id_aplicacion_cloud, empresa_identificacion, serial_cloud_hgi, asunto_envio, contenido_html, contenido_texto, lista_destinatarios, lista_adjuntos);
 				}
 			}
 			catch (Exception excepcion)
@@ -203,7 +217,7 @@ namespace HGICtrlGeneral.Correos
 		/// <param name="lista_destinatarios">Lista de destinatarios (Contiene destinatarios, remitente, y copia)</param>
 		/// <param name="lista_adjuntos">lista de archivos adjuntos al correo</param>
 		/// <returns></returns>
-		private List<MensajeEnvio> EnvioRest(string empresa_identificacion, string empresa_serial, string asunto_envio, string contenido_html, string contenido_texto, List<DestinatarioEmail> lista_destinatarios, List<Adjunto> lista_adjuntos)
+		private List<MensajeEnvio> EnvioRest(string id_aplicacion_cloud, string empresa_identificacion, string empresa_serial, string asunto_envio, string contenido_html, string contenido_texto, List<DestinatarioEmail> lista_destinatarios, List<Adjunto> lista_adjuntos)
 		{
 			List<MensajeEnvio> resultado = null;
 
@@ -249,7 +263,7 @@ namespace HGICtrlGeneral.Correos
 				list_mensaje_contenido.Add(contenido_mensaje);
 
 				//Envío API
-				resultado = Cl_MailRest.Enviar(url_plataforma, empresa_serial, empresa_identificacion, list_mensaje_contenido, "5824e879-008c-4688-b7aa-28702ca37a4f");
+				resultado = Cl_MailRest.Enviar(url_plataforma, empresa_serial, empresa_identificacion, list_mensaje_contenido, id_aplicacion_cloud);
 
 				return resultado;
 			}
