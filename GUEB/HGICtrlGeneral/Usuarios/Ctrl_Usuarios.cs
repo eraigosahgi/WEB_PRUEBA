@@ -209,12 +209,12 @@ namespace HGICtrlGeneral.Usuarios
 						DestinatarioEmail destinatario = new DestinatarioEmail();
 						destinatario.Email = datos_nuevos.StrMail;
 						destinatario.Nombre = datos_nuevos.StrNombre;
-						destinatario.Tipo = 1;
+						destinatario.Tipo = TipoDestinatario.Para;
 
 						lista_destinatario.Add(destinatario);
 
 						Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
-						ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, null);
+						ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, null, true);
 					}
 				}
 				else

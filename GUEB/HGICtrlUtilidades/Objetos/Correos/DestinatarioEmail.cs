@@ -22,6 +22,6 @@ namespace HGICtrlUtilidades
 		/// Tipo destinatario 
 		/// 0:From, 1:To, 2:CC, 3:BCC, 4:Reply
 		/// </summary>
-		public int Tipo { get; set; }
+		public TipoDestinatario Tipo { get; set; }
 	}
 }

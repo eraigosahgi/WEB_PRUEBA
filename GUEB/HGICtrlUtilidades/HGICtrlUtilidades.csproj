@@ -111,6 +111,7 @@
     <Compile Include="Objetos\Correos\MensajeResumenGlobal.cs" />
     <Compile Include="Objetos\Correos\MensajeSeguimiento.cs" />
     <Compile Include="Objetos\Correos\RespuestaError.cs" />
+    <Compile Include="Objetos\Correos\TipoDestinatario.cs" />
     <Compile Include="Objetos\Generales\ExcepcionHgi.cs" />
     <Compile Include="Objetos\Generales\Notificacion.cs" />
     <Compile Include="Objetos\Correos\ArchivoUrl.cs" />
