@@ -36,9 +36,10 @@ namespace HGICtrlGeneral.Correos
 
 				return parametros_correo;
 			}
-			catch (Exception excepcion)
+			catch (Exception e)
 			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_NO_CONTROLADO, "Error al obtener los parámetros del correo (TblParametrosCorreo).");
+				throw excepcion;
 			}
 		}
 
@@ -79,9 +80,10 @@ namespace HGICtrlGeneral.Correos
 				}
 
 			}
-			catch (Exception excepcion)
+			catch (Exception e)
 			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_NO_CONTROLADO, e.Message);
+				throw excepcion;
 			}
 		}
 
@@ -126,7 +128,7 @@ namespace HGICtrlGeneral.Correos
 					throw new ApplicationException("No se encontraron los datos de la empresa.");
 
 				TblParametrosCorreo parametros_correo = Consultar(datos_empresa.IntIdEmpresa, "*");
-				
+
 				int puerto_envio = 0;
 				string remitente_nombre = string.Empty;
 				string remitente_correo = string.Empty;
@@ -160,11 +162,18 @@ namespace HGICtrlGeneral.Correos
 				if (string.IsNullOrWhiteSpace(contenido_html) && string.IsNullOrWhiteSpace(contenido_texto))
 					throw new ApplicationException("No se encontró un contenido para el mensaje.");
 
+				if (string.IsNullOrEmpty(remitente_correo))
+					throw new ApplicationException("Parámetro remitente_correo de tipo string inválido.");
+
+				if (string.IsNullOrEmpty(asunto_envio))
+					throw new ApplicationException("Parámetro asunto_envio de tipo string inválido.");
+
 				if (string.IsNullOrEmpty(asunto_envio))
 					throw new ApplicationException("Parámetro asunto_envio de tipo string inválido.");
 
 				if (lista_destinatarios == null)
 					throw new ApplicationException("Parámetro lista_destinatarios de tipo List<DestinatarioEmail> inválido.");
+
 				if (lista_destinatarios.Count == 0)
 					throw new ApplicationException("Parámetro lista_destinatarios de tipo List<DestinatarioEmail> inválido.");
 
@@ -182,8 +191,8 @@ namespace HGICtrlGeneral.Correos
 				}
 				else
 				{
-					string serial_cloud_hgi = ""; 
-				
+					string serial_cloud_hgi = "";
+
 					try
 					{
 						serial_cloud_hgi = ConfigurationManager.AppSettings["SerialPlataformaServicios"].ToString();
@@ -198,9 +207,13 @@ namespace HGICtrlGeneral.Correos
 					EnvioRest(id_aplicacion_cloud, empresa_identificacion, serial_cloud_hgi, asunto_envio, contenido_html, contenido_texto, lista_destinatarios, lista_adjuntos);
 				}
 			}
-			catch (Exception excepcion)
+			catch (ExcepcionHgi excepcion)
+			{	throw excepcion;
+			}
+			catch (Exception e)
 			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error al enviar el correo electrónico.");
+				throw excepcion;
 			}
 		}
 
@@ -302,17 +315,20 @@ namespace HGICtrlGeneral.Correos
 				{
 					foreach (DestinatarioEmail item in correos_destino)
 					{
-						if (!string.IsNullOrWhiteSpace(item.Email))
+						if (!string.IsNullOrWhiteSpace(item.Email) && !string.IsNullOrWhiteSpace(item.Nombre))
 						{
 							destinatarios.Add(new MailAddress(item.Email, item.Nombre));
 						}
+						else
+							throw new ApplicationException(string.Format("Indique correctamente Nombre: '{0}' - Email: {1}"));
 					}
 				}
 				return destinatarios;
 			}
-			catch (Exception excepcion)
+			catch (Exception e)
 			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error al enviar el correo electrónico.");
+				throw excepcion;
 			}
 
 		}

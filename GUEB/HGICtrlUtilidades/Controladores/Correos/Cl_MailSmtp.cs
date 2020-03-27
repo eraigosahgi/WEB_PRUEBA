@@ -243,6 +243,10 @@ namespace HGICtrlUtilidades
 					}
 				}
 			}
+			catch (ExcepcionHgi excepcion)
+			{
+				throw excepcion;
+			}
 			catch (Exception exec)
 			{
 				throw new ApplicationException(RecursoMensajes.MailSendError, exec);

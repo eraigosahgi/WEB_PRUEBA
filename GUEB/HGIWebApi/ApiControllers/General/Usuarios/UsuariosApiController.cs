@@ -30,7 +30,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-
+			
 				ModeloAutenticacion authentication = ConstruirModelo(respuesta_licenciamiento, usuario_codigo);
 
 				HGICtrlGeneral.Usuarios.Ctrl_Usuarios ctrl_usuarios = new HGICtrlGeneral.Usuarios.Ctrl_Usuarios(authentication);
@@ -107,6 +107,11 @@ namespace HGIWebApi.ApiControllers
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -133,6 +138,11 @@ namespace HGIWebApi.ApiControllers
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 
 			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -156,6 +166,11 @@ namespace HGIWebApi.ApiControllers
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 
 			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -174,6 +189,11 @@ namespace HGIWebApi.ApiControllers
 				AutenticacionRespuesta respuesta_token = JwtManager.CambiarEmpresa(anyo, periodo, empresa_codigo, modo, valor_letras, User);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception excepcion)
 			{
@@ -215,6 +235,10 @@ namespace HGIWebApi.ApiControllers
 				authentication.App_Parametros.RutaPlataformaServicios = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
 
 				return authentication;
+			}
+			catch (ExcepcionHgi e)
+			{
+				throw e;
 			}
 			catch (Exception excepcion)
 			{

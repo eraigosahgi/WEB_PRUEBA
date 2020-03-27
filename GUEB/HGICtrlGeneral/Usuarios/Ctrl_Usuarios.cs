@@ -222,9 +222,14 @@ namespace HGICtrlGeneral.Usuarios
 
 				return datos_usuario;
 			}
-			catch (Exception exception)
+			catch (ExcepcionHgi excepcion)
 			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
+				throw excepcion;
+			}
+			catch (Exception e)
+			{
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error en la solicitud.");
+				throw excepcion;
 			}
 		}
 
