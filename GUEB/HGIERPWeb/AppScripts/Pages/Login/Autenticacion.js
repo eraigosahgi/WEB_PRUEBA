@@ -189,13 +189,14 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 				//Configuración campo de identificación de la empresa.
 				{
 					dataField: "EmpresaIdentificacionRestablecer",
-					editorType: "dxTextBox",
+					editorType: "dxTextBox",					
 					label: {
 						visible: false
 					},
 					editorOptions: {
 						placeholder: 'Identificación Empresa',
 						showClearButton: true,
+						tabIndex: 10,
 						onInitialized: function (e) {
 							setTimeout(function () {
 								e.component.focus();
@@ -222,6 +223,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 					editorOptions: {
 						placeholder: 'Usuario',
 						showClearButton: true,
+						tabIndex: 11,
 					},
 					validationRules: [{
 						type: "required",
@@ -249,6 +251,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 			text: "Solicitar",
 			icon: "check",
 			type: "default",
+			tabIndex: 12,
 			useSubmitBehavior: true,
 			validationGroup: "DatosRestablecerClave"
 		};
