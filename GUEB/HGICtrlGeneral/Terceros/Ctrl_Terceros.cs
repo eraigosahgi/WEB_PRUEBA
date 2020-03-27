@@ -205,6 +205,7 @@ namespace HGICtrlGeneral.Terceros
 				objeto_retorno.IntResp07 = objeto.IntResp07;
 				objeto_retorno.IntResp09 = objeto.IntResp09;
 				objeto_retorno.IntResp35 = objeto.IntResp35;
+				objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
 
 				objeto_retorno = this.Edit(objeto_retorno);
 			}
@@ -259,8 +260,7 @@ namespace HGICtrlGeneral.Terceros
 				objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");
 				objeto.DatFechaUNegocio = (DateTime)Cl_Fecha.GetFecha();
 				objeto.StrCausaRetiro = "0";
-				//objeto.DatFechaAct = new DateTime();
-				objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
+				objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();				
 				objeto.IntSms = 0;
 				objeto.IntTelefono = 0;
 				objeto.IntMail = 0;
