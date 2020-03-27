@@ -19,13 +19,33 @@ namespace HGICtrlGeneral.Terceros
 
 		#endregion
 
+
+
+
+		/// <summary>
+		/// Obtiene lista de terceros segun su fecha de actualización
+		/// </summary>
+		/// <param name="desde">numero entero que indica desde que registro empieza a obtener información</param>
+		/// <param name="hasta">numero entero que indica hasta que registro empieza a obtener información</param>
+		/// <param name="fecha_actualizacion">fecha de actualizacion</param>
+		/// <returns>Lista de TblTerceros</returns>
+		public List<TblTerceros> ConsultarConPaginacion(int desde, int hasta, DateTime fecha_actualizacion)
+		{
+			var datos = (from item in context.TblTerceros
+						 where (item.DatFechaAct >= fecha_actualizacion
+						 || item.DatFechaAct == null)
+						 select item).OrderBy(x => x.DatFechaAct).Skip(desde).Take(hasta).ToList();
+
+			return datos;
+		}
+
 		/// <summary>
 		/// Obtiene todos los datos
 		/// </summary>
 		/// <returns>objetos</returns>
 		public List<TblTerceros> Consultar()
 		{
-			var datos = (from item in context.TblTerceros.AsNoTracking()									 
+			var datos = (from item in context.TblTerceros.AsNoTracking()
 						 select item).ToList();
 
 			return datos;
@@ -81,7 +101,7 @@ namespace HGICtrlGeneral.Terceros
 		{
 			TblTerceros objeto_retorno = null;
 
-			
+
 			try
 			{
 				if (objeto == null)
@@ -161,30 +181,30 @@ namespace HGICtrlGeneral.Terceros
 
 				//Falta poner los campos que se actualizan
 				objeto_retorno.StrNombre = objeto.StrNombre;
-				objeto_retorno.StrApellido1= (string.IsNullOrEmpty(objeto.StrApellido1)) ? string.Empty : objeto.StrApellido1;
-				objeto_retorno.StrApellido2= (string.IsNullOrEmpty(objeto.StrApellido2)) ? string.Empty : objeto.StrApellido2;
-				objeto_retorno.StrNombre1= (string.IsNullOrEmpty(objeto.StrNombre1)) ? string.Empty : objeto.StrNombre1;
-				objeto_retorno.StrNombre2= (string.IsNullOrEmpty(objeto.StrNombre2)) ? string.Empty : objeto.StrNombre2;
-				objeto_retorno.StrNombreComercial= objeto.StrNombreComercial;
-				objeto_retorno.DatFechaIngreso= objeto.DatFechaIngreso;
-				objeto_retorno.StrDireccion= objeto.StrDireccion;
-				objeto_retorno.StrTelefono= objeto.StrTelefono;
-				objeto_retorno.StrCelular= objeto.StrCelular;
-				objeto_retorno.IntTipoPersona= objeto.IntTipoPersona;
-				objeto_retorno.StrActividadEco= objeto.StrActividadEco;
-				objeto_retorno.StrCiudad= objeto.StrCiudad;
-				objeto_retorno.StrTipoId= objeto.StrTipoId;
-				objeto_retorno.StrWeb= objeto.StrWeb;
-				objeto_retorno.IntRegimen= objeto.IntRegimen;
-				objeto_retorno.StrMailFE= objeto.StrMailFE;
-				objeto_retorno.StrMail= objeto.StrMail;
-				objeto_retorno.StrCodPostal= objeto.StrCodPostal;
-				objeto_retorno.IntAutoRetenedor= objeto.IntAutoRetenedor;
-				objeto_retorno.IntGranContribuyente= objeto.IntGranContribuyente;
-				objeto_retorno.IntResp05= objeto.IntResp05;
-				objeto_retorno.IntResp07= objeto.IntResp07;
-				objeto_retorno.IntResp09= objeto.IntResp09;
-				objeto_retorno.IntResp35= objeto.IntResp35;
+				objeto_retorno.StrApellido1 = (string.IsNullOrEmpty(objeto.StrApellido1)) ? string.Empty : objeto.StrApellido1;
+				objeto_retorno.StrApellido2 = (string.IsNullOrEmpty(objeto.StrApellido2)) ? string.Empty : objeto.StrApellido2;
+				objeto_retorno.StrNombre1 = (string.IsNullOrEmpty(objeto.StrNombre1)) ? string.Empty : objeto.StrNombre1;
+				objeto_retorno.StrNombre2 = (string.IsNullOrEmpty(objeto.StrNombre2)) ? string.Empty : objeto.StrNombre2;
+				objeto_retorno.StrNombreComercial = objeto.StrNombreComercial;
+				objeto_retorno.DatFechaIngreso = objeto.DatFechaIngreso;
+				objeto_retorno.StrDireccion = objeto.StrDireccion;
+				objeto_retorno.StrTelefono = objeto.StrTelefono;
+				objeto_retorno.StrCelular = objeto.StrCelular;
+				objeto_retorno.IntTipoPersona = objeto.IntTipoPersona;
+				objeto_retorno.StrActividadEco = objeto.StrActividadEco;
+				objeto_retorno.StrCiudad = objeto.StrCiudad;
+				objeto_retorno.StrTipoId = objeto.StrTipoId;
+				objeto_retorno.StrWeb = objeto.StrWeb;
+				objeto_retorno.IntRegimen = objeto.IntRegimen;
+				objeto_retorno.StrMailFE = objeto.StrMailFE;
+				objeto_retorno.StrMail = objeto.StrMail;
+				objeto_retorno.StrCodPostal = objeto.StrCodPostal;
+				objeto_retorno.IntAutoRetenedor = objeto.IntAutoRetenedor;
+				objeto_retorno.IntGranContribuyente = objeto.IntGranContribuyente;
+				objeto_retorno.IntResp05 = objeto.IntResp05;
+				objeto_retorno.IntResp07 = objeto.IntResp07;
+				objeto_retorno.IntResp09 = objeto.IntResp09;
+				objeto_retorno.IntResp35 = objeto.IntResp35;
 
 				objeto_retorno = this.Edit(objeto_retorno);
 			}
@@ -206,7 +226,7 @@ namespace HGICtrlGeneral.Terceros
 		{
 			try
 			{
-				
+
 				objeto.StrSucursal = "0";
 				objeto.StrProvTecnologico = "0";
 				objeto.StrCategoriaPuntos = "0";
@@ -236,7 +256,7 @@ namespace HGICtrlGeneral.Terceros
 				objeto.IntMarcado = 0;
 				objeto.IntActualizaNombre = 0;
 				objeto.StrRepresentante = "0";
-				objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");	
+				objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");
 				objeto.DatFechaUNegocio = (DateTime)Cl_Fecha.GetFecha();
 				objeto.StrCausaRetiro = "0";
 				//objeto.DatFechaAct = new DateTime();

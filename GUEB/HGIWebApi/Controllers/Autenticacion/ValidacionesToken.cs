@@ -38,7 +38,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 				modelo_autenticacion.App_Parametros = LlenarParametros(datos_token);
 
 				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
-				TblOpcXUsuario opcion_usuario = clase_permisos.Consultar(datos_token.CodigoUsuario, codigo_opcion);
+				TblOpcXUsuario opcion_usuario = clase_permisos.Consultar(datos_token.CodigoUsuario, codigo_opcion);			
 
 				//Validamos que el token del usuario(token id usuario), si es diferente es porque entraron a otra sesión con el mismo usuario
 				if (!string.IsNullOrEmpty(codigo_opcion) )
