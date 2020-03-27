@@ -144,6 +144,11 @@ namespace HGIWebApi.ApiControllers.Herramientas.Interfaz
 						d.StrDescripcion,
 						d.IntEstado,
 					}),
+					TblClases = ListaClases.Select(d => new
+					{
+						d.StrIdClase,
+						d.StrDescripcion						
+					}),
 
 					TblIvas = ListaTarifasIva.Select(d => new
 					{
