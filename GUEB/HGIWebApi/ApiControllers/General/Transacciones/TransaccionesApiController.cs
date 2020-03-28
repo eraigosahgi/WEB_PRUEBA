@@ -1041,6 +1041,7 @@ namespace HGIWebApi.ApiControllers
 					codigo_transaccion = true,
 					//retorna el ultimo consecutivo de la transaccion selecciona y permite mostrarlo en el formulario
 					ultimo_consecutivo = consecutivo,
+					maneja_consecutivo = (transaccion.IntManConsecutivo == 1) ? true : false,
 					//habilita la opcion en el encabezado para ingresar o consultar el tercero a usar - debe ser asi por defecto
 					codigo_tercero = true,
 					//depende del resultado indica si el DocRef del encabezado esta permitido para ingresar informacion solo numerica

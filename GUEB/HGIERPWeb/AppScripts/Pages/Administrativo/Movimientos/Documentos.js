@@ -32,6 +32,7 @@ var txt_hgi_Documento_fecha3 = new Date().toDateString();
 var txt_hgi_Documento_fecha4 = new Date().toDateString();
 var txt_hgi_documento_observaciones = "";
 var configuracion_transaccion_documento = { det_mostrar_valordesc: false, det_mostrar_pordesc: false, configuracion_transaccion_documento: 0, det_cantidad_minima: 0, fecha_inicial_periodo: txt_hgi_Documento_fecha };
+var documento_maneja_consecutivo = false;
 
 var opciones_btndian = [
 	//{ id: 1, name: "Enviar", icon: "check" },
@@ -344,7 +345,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 											if (options.data.IdSeguridad == null) {
 												LoadSwalBasic('error', 'Proceso', "Documento sin Id de Seguridad", 'btn btn-danger', 'Aceptar');
 											} else {
-												SrvDocumentosElectronicos.ObtenerDocumento(options.data.IdSeguridad, options.data.StrTransaccion).then(function (data) {												
+												SrvDocumentosElectronicos.ObtenerDocumento(options.data.IdSeguridad, options.data.StrTransaccion).then(function (data) {
 													window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
 												});
 											}
@@ -1707,7 +1708,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		onClick: function (e) {
 			if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
 				window.open(url_pdf);
-			} else {				
+			} else {
 				SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
 					window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
 				});
@@ -2266,6 +2267,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//Guarda Encabezado del documento
 	GuardarEncabezado = function () {
 
+
+		if (documento_maneja_consecutivo==false) {
+			txt_hgi_Documento = $("#txtDocumento").val();
+		}
+
 		var ObjDocumento = ({
 			IdSeguridad: txt_hgi_Documento_idSeguridad,
 			IntDocumento: txt_hgi_Documento,
@@ -2769,8 +2775,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				$('#tabs_documento_General').click();
 				$('#txt_filtro_Documento_Tercero').focus();
 
-				//DevExpress.ui.notify("Ultimo documento: " + datos.ultimo_consecutivo, 'success', 6000);
 				$("#lbl_documento_ultimo_documento").text(datos.ultimo_consecutivo);
+				//Se valida si manesa control de consecutivo
+				documento_maneja_consecutivo = datos.maneja_consecutivo;
+				if (datos.maneja_consecutivo) {
+					$("#txtDocumento").val(datos.ultimo_consecutivo + 1); //datos.ultimo_consecutivo
+					txt_hgi_Documento = datos.ultimo_consecutivo + 1;
+				}
 
 				LimpiarDocumento();
 				configuracion_transaccion_documento = datos;
@@ -2819,7 +2830,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 
 		setTimeout(function () { $('#txt_filtro_Documento_Tercero').focus(); }, 1000);
-		
+
 	}
 
 	$scope.AsignarUltimoDocumento = function () {
