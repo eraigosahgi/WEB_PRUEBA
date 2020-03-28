@@ -30,8 +30,7 @@ function CrearAyuda(Etiqueta) {
 		hideEvent: "mouseleave",
 		position: "bottom",
 		width: 300,
-		showTitle: true,
-		title: "Detalle",
+		showTitle: false,		
 		contentTemplate: function (data) {
 			data.html(ObtenerAyuda(Etiqueta));
 		}

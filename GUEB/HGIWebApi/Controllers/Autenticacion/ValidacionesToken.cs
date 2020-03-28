@@ -38,12 +38,17 @@ namespace HGIWebApi.Controllers.Autenticacion
 				modelo_autenticacion.App_Parametros = LlenarParametros(datos_token);
 
 				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
-				TblOpcXUsuario opcion_usuario = clase_permisos.Consultar(datos_token.CodigoUsuario, codigo_opcion);			
+				TblOpcXUsuario opcion_usuario = clase_permisos.Consultar(datos_token.CodigoUsuario, codigo_opcion);
 
 				//Validamos que el token del usuario(token id usuario), si es diferente es porque entraron a otra sesión con el mismo usuario
-				if (!string.IsNullOrEmpty(codigo_opcion) )
+				if (!string.IsNullOrEmpty(codigo_opcion))
 				{
-					if((opcion_usuario.TblUsuarios.IdToken.ToString() != datos_token.UsuarioToken))
+
+					if (opcion_usuario == null)
+						throw new ApplicationException(string.Format("El usuario no tiene permisos para la ejecución"));
+
+
+					if ((opcion_usuario.TblUsuarios.IdToken.ToString() != datos_token.UsuarioToken))
 					{
 						throw new Exception("Se ha iniciado sesión desde otra ubicación.");
 					}
@@ -99,7 +104,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 						}
 					}
 				}
-				
+
 
 				return modelo_autenticacion;
 			}
@@ -128,7 +133,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 				auth_parametros.NumeroAccesosApp = datos_token.NumeroAccesosApp;
 				auth_parametros.NumeroEmpresasApp = datos_token.NumeroEmpresasApp;
 				auth_parametros.NumeroCompaniasApp = datos_token.NumeroCompaniasApp;
-				
+
 				return auth_parametros;
 			}
 			catch (Exception excepcion)
