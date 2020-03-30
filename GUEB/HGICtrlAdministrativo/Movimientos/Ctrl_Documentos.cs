@@ -104,7 +104,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrSucursal = "0";
 				objeto.StrCampo1 = "0";
 				objeto.StrClase = "0";
-				objeto.StrLocal = "0";				
+				objeto.StrLocal = "0";
 				objeto.IntFormaPago1 = 0;
 				objeto.IntHAceRet1 = 0;
 				objeto.StrFacturaECufe = "0";
@@ -123,8 +123,15 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrReferencia = "0";
 
 
+				Ctrl_Transacciones ctrl_T = new Ctrl_Transacciones(autenticacion);
+				int maneja_consecutivo = ctrl_T.Consultar(objeto.IntTransaccion).IntManConsecutivo;
 
-				objeto.IntDocumento = ConsultarDocumentoConsecutivo(objeto.IntTransaccion) + 1;
+				if (maneja_consecutivo == 1 || objeto.IntDocumento == 0)
+				{
+					objeto.IntDocumento = ConsultarDocumentoConsecutivo(objeto.IntTransaccion) + 1;
+				}
+
+
 			}
 			catch (Exception e)
 			{
@@ -209,7 +216,14 @@ namespace HGICtrlAdministrativo.Movimientos
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
 
-			return objeto_bd;
+			TblDocumentos objeto_bd2 = ConsultarPorCodigo(objeto_bd.IntTransaccion, objeto_bd.IntDocumento);
+
+			List<TblDetalleDocumentos> detalle = new List<TblDetalleDocumentos>();
+			Ctrl_DocumentosDetalle ctrl_detalle = new Ctrl_DocumentosDetalle(autenticacion);
+			detalle = ctrl_detalle.Consultar(objeto_bd.IntTransaccion, objeto_bd.IntDocumento);
+
+			objeto_bd2.TblDetalleDocumentos = detalle;
+			return objeto_bd2;
 		}
 
 
@@ -222,7 +236,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 
 			TblDocumentos objeto = documento;
-			
+
 			Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
 			TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
 
@@ -298,7 +312,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			}
 			documento.IntNeto = decimal.Round(documento.IntNeto, decimales_cartera, MidpointRounding.AwayFromZero);
-			 
+
 			#endregion
 
 
@@ -333,7 +347,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				var datos_Documento = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
 									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 							 && Doc.IntDocumento == num_doc
-							 select Doc).ToList();
+									   select Doc).ToList();
 
 				return datos_Documento;
 			}
@@ -366,7 +380,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						 && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
 						 && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
 						 && ((Doc.StrTercero.Equals(tercero)) || tercero.Equals("*"))
-					 select Doc).ToList();
+						 select Doc).ToList();
 
 			return datos;
 		}
@@ -397,7 +411,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 			var datos = (from item in context.TblDocumentos.Include("TblTerceros").Include("TblMonedas")
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							   && item.IdSeguridad== id_seguridad
+							   && item.IdSeguridad == id_seguridad
 						 select item).FirstOrDefault();
 
 			return datos;
@@ -432,7 +446,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
 				TblTransacciones transaccion = _transaccion.Consultar(idtransaccion);
 
-				
+
 				Fe_Enviar(list_id_documento, transaccion);
 
 				Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
@@ -489,7 +503,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				//valida si el periodo esta guardado
 				Ctrl_CalendarioEstado _calendarioestado = new Ctrl_CalendarioEstado(autenticacion);
-				TblCalendarioEstado calendarioestado = _calendarioestado.Consultar(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo,autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Codigo);
+				TblCalendarioEstado calendarioestado = _calendarioestado.Consultar(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Codigo);
 				if (calendarioestado != null)
 				{
 					if (calendarioestado.IntCerrado == 1)
@@ -499,7 +513,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (transaccion.IntManConsecutivo == 1 && seccion == 1)
 				{
 					int consecutivo = ConsultarDocumentoConsecutivo(documento.IntTransaccion);
-					if (consecutivo + 1 != documento.IntDocumento && operacion == 0 )
+					if (consecutivo + 1 != documento.IntDocumento && operacion == 0)
 					{
 						throw new ApplicationException("Consecutivo Invalido");
 					}
@@ -519,7 +533,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					if (doc_facturae != null && doc_facturae.IntProceso > 6)
 						throw new ApplicationException("El documento ya fue sincronizado a Facturación Electrónica.");
 
-					if(transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+					if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
 					{
 
 						if (string.IsNullOrEmpty(documento.IntTranAux) || documento.IntTranAux.Equals("0"))
@@ -654,7 +668,7 @@ namespace HGICtrlAdministrativo.Movimientos
 							}
 						}
 					}
-					
+
 				}
 			}
 
@@ -685,7 +699,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				if (det != null)
 				{
-					if (transaccion.IntBaseReteIvaXTercero == 0 )
+					if (transaccion.IntBaseReteIvaXTercero == 0)
 					{
 						if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
 						{
@@ -711,7 +725,7 @@ namespace HGICtrlAdministrativo.Movimientos
 							calcular_reteiva = true;
 						}
 					}
-					
+
 				}
 				else
 				{
@@ -729,7 +743,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						reteiva = (decimal)(documento.IntSubtotal * perfil_trib_reteiva.IntRetIvaSubTotal);
 					}
 				}
-				
+
 			}
 
 			return reteiva;

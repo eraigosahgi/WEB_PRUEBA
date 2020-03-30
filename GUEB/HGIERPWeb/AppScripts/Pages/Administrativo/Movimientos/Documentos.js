@@ -2778,10 +2778,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				$("#lbl_documento_ultimo_documento").text(datos.ultimo_consecutivo);
 				//Se valida si manesa control de consecutivo
 				documento_maneja_consecutivo = datos.maneja_consecutivo;
-				if (datos.maneja_consecutivo) {
+				//if (datos.maneja_consecutivo) {
 					$("#txtDocumento").val(datos.ultimo_consecutivo + 1); //datos.ultimo_consecutivo
 					txt_hgi_Documento = datos.ultimo_consecutivo + 1;
-				}
+				//}
 
 				LimpiarDocumento();
 				configuracion_transaccion_documento = datos;

@@ -467,6 +467,10 @@ namespace HGICtrlGeneral.Usuarios
 				objeto.IntEmpresaAd = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 				objeto.IntPeriodoAd = autenticacion.App_Parametros.UsuarioPeriodo;
 				objeto.IntAnoAd = autenticacion.App_Parametros.UsuarioAnyo;
+				objeto.DatUaAd = Cl_Fecha.GetFecha();
+				objeto.IntEstadoAd = 0;
+				objeto.StrEstacionAd = "0";
+				objeto.IdToken = Guid.NewGuid();
 
 				objeto_retorno = this.Add(objeto);
 			}
