@@ -35,22 +35,23 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				// obtiene el parámetro de configuración para consultar la URL de Plataforma
 				string url_plataforma = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
-								
+
 				Peticion objeto_peticion = new Peticion();
 				objeto_peticion.CodigoAplicativo = auth.App_Codigo.ToString();
 				objeto_peticion.IdentificacionEmpresa = auth.Empresa_Identificacion;
-				objeto_peticion.EdicionAplicativo = 0;
+				objeto_peticion.EdicionAplicativo = auth.App_Edicion_Codigo; //0;
 
 				ValidarLicencia datos_licencia = new ValidarLicencia();
 				datos_licencia.CodigoAplicativo = auth.App_Codigo.ToString();
-				datos_licencia.CodigoCompania = "1";
+				datos_licencia.CodigoCompania = auth.App_Parametros.UsuarioCodigoEmpresa.ToString();// "1";
 				datos_licencia.FechaConsulta = Cl_Fecha.GetFecha();
 				datos_licencia.IdentificacionEmpresa = auth.Empresa_Identificacion;
 
 				RespuestaLicenciamiento respuesta_licencia = null;
-				
+
 				try
-				{	Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
+				{
+					Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
 					respuesta_licencia = ctl_licencia.ValidarLicencia(objeto_peticion, datos_licencia, url_plataforma);
 				}
 				catch (Exception e)
@@ -58,12 +59,12 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					throw new ExcepcionHgi(string.Format("Error al obtener la licencia de la empresa con identificación '{0}' en '{1}'.", auth.Empresa_Identificacion, url_plataforma), e);
 				}
 
-				if(respuesta_licencia == null)
+				if (respuesta_licencia == null)
 					throw new ExcepcionHgi(string.Format("Error al obtener la licencia de la empresa con identificación '{0}' en '{1}'.", auth.Empresa_Identificacion, url_plataforma));
 
 				if (respuesta_licencia.DatosAdicionales == null)
 					throw new ExcepcionHgi(string.Format("Error al obtener los datos adicionales de la licencia de la empresa con identificación '{0}' en '{1}'.", auth.Empresa_Identificacion, url_plataforma));
-					
+
 				//Guardamos registro
 				TblEmpresas empresa = _empresa.Insertar(TblEmpresa, respuesta_licencia.DatosAdicionales.NumeroEmpresasApp);
 
