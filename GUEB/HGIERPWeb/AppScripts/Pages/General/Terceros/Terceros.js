@@ -146,7 +146,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 					options: {
 						icon: "refresh",
 						onClick: function () {
-							Maestro_Empresas_Obtener();
+							Maestro_Terceros_Obtener();
 						}
 					}
 				},
