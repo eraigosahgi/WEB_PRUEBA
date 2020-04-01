@@ -28,7 +28,7 @@ namespace HGICtrlGeneral.Configuracion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-
+				objeto.IdSeguridad = Guid.NewGuid();
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)

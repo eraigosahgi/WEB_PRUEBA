@@ -174,7 +174,8 @@ namespace HGIWebApi.ApiControllers
 
 							TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
 							{
-								IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+								//IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+								regimen.IdSeguridad,
 								regimen.IntEmpresa,
 								regimen.IntTransaccion,
 								regimen.IntTerceroReg,
@@ -372,7 +373,8 @@ namespace HGIWebApi.ApiControllers
 
 							TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
 							{
-								IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+								//string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+								regimen.IdSeguridad,
 								regimen.IntEmpresa,
 								regimen.IntTransaccion,
 								regimen.IntTerceroReg,
@@ -568,7 +570,8 @@ namespace HGIWebApi.ApiControllers
 
 							TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
 							{
-								IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+								//IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+								regimen.IdSeguridad,
 								regimen.IntEmpresa,
 								regimen.IntTransaccion,
 								regimen.IntTerceroReg,
@@ -768,7 +771,8 @@ namespace HGIWebApi.ApiControllers
 
 							TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
 							{
-								IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+								//IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+								regimen.IdSeguridad,
 								regimen.IntEmpresa,
 								regimen.IntTransaccion,
 								regimen.IntTerceroReg,
@@ -965,7 +969,8 @@ namespace HGIWebApi.ApiControllers
 
 						TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
 						{
-							IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+							//IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
+							regimen.IdSeguridad,
 							regimen.IntEmpresa,
 							regimen.IntTransaccion,
 							regimen.IntTerceroReg,

@@ -199,22 +199,23 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 					precision: ptro_gen_porcentaje_decimales,
 				},
 			},
-			{
-				caption: "Base RteFuente",
-				dataField: "IntBaseIca",
-				format: {
-					type: "fixedPoint",
-					precision: ptro_gen_valor_decimales
-				},
-			},
-			{
-				caption: "Porcentaje Decl",
-				dataField: "IntPorcentaje",
-				format: {
-					type: "percent",
-					precision: ptro_gen_porcentaje_decimales,
-				},
-			}]
+			//{
+			//	caption: "Base RteFuente",
+			//	dataField: "IntBaseIca",
+			//	format: {
+			//		type: "fixedPoint",
+			//		precision: ptro_gen_valor_decimales
+			//	},
+			//},
+			//{
+			//	caption: "Porcentaje Decl",
+			//	dataField: "IntPorcentaje",
+			//	format: {
+			//		type: "percent",
+			//		precision: ptro_gen_porcentaje_decimales,
+			//	},
+			//}
+			]
 		});
 		$("#gridTarifasRetenciones").dxDataGrid("instance").refresh();
 
@@ -365,7 +366,7 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 
 	//Botoón guardar
 	$("#BtnGuardarTarifasRetencion").dxButton({
-		tabIndex: 101421007,
+		tabIndex: 101421005,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
