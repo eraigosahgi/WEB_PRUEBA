@@ -478,6 +478,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		validationRules: [{
 			type: "required",
 			message: "La dirección es requerida."
+		}, {
+			type: "stringLength",
+			min: 9,
+			message: "La dirección es requerida."
 		}]
 	});
 
@@ -591,6 +595,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		index: 101211018,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Grupo_Validacion: GrupoValidarTerceroGestion
 	}).then(function (Datos) {
 		$scope.txtTercero_Regimen_Ventas = Datos;
 	});

@@ -106,6 +106,12 @@ namespace HGICtrlGeneral.Terceros
 			{
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
+				
+				if (objeto.StrTipoId.Equals(Cl_Enumeracion.GetAmbiente(TipoIdentificacion.CC)) && objeto.IntTipoPersona == TipoPersona.Juridica.GetHashCode())
+					throw new ApplicationException("Las Personas juridicas no deben tener como tipo de documento una cedula");
+
+				if (objeto.StrTipoId.Equals(Cl_Enumeracion.GetAmbiente(TipoIdentificacion.NI)) && objeto.IntTipoPersona == TipoPersona.Juridica.GetHashCode() && objeto.IntRegimen.Equals(1))
+					throw new ApplicationException("El Régimen No Responsable de IVA solo aplica para personas Naturales");
 
 				objeto = Convertir(objeto);
 

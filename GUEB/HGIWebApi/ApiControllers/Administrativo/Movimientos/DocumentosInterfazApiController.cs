@@ -34,21 +34,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				object resultado;
 				//Resultado de validación con permisos
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					auth.App_Opcion_Usuario.Imprimir,
-					Datos = documentos.Select(d => new
+				resultado = documentos.Select(d => new
 					{
+						Contabilizar = false,
 						d.IdSeguridad,
+						d.IntEmpresa,
 						d.IntTransaccion,
 						d.IntDocumento,
 						d.IntAno,
 						d.IntPeriodo,
 						d.DatFecha,
 						d.StrTercero,
+						strNombre = d.TblTerceros.StrNombre,
 						d.StrTerceroAux,
 						d.IntBodega,
 						d.StrClase,
@@ -105,7 +102,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 							IntIdImpuesto1 = det.TblProductos.IntImpuesto1,
 							IntIdRetencion = det.TblProductos.IntRetencion,
 						}),
-						pagos = d.TblDocumentosPago.Select(pag => new
+						/*pagos = d.TblDocumentosPago.Select(pag => new
 						{
 							pag.IntEmpresa,
 							pag.IntTransaccion,
@@ -114,9 +111,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 							pag.StrDocref,
 							pag.IntValor,
 							pag.IdSeguridad
-						}),
-					})
-				};
+						}),*/
+					});
 
 
 

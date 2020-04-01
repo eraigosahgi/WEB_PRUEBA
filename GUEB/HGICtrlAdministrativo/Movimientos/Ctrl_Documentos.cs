@@ -4,10 +4,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using HGICtrlGeneral;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Administracion;
+using HGICtrlGeneral.Terceros;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -287,6 +289,12 @@ namespace HGICtrlAdministrativo.Movimientos
 			decimal rete_iva_calculada = CalculaReteIva(transaccion, documento, detalles, documento.TblTerceros);
 			documento.IntRetIva = decimal.Round(rete_iva_calculada, decimales_totales, MidpointRounding.AwayFromZero);
 
+			#endregion
+
+			#region Calculo Autorete
+
+			decimal auto_retencion_calculada = CalculaAutoRetencion(transaccion, documento, detalles);
+			documento.IntRetCree = decimal.Round(auto_retencion_calculada, decimales_totales, MidpointRounding.AwayFromZero); 
 			#endregion
 
 			#region Calcula el Neto
@@ -747,6 +755,73 @@ namespace HGICtrlAdministrativo.Movimientos
 			}
 
 			return reteiva;
+		}
+
+
+		/// <summary>
+		/// Proceso para calcular Autoretencion(Retecree) de los totales
+		/// </summary>
+		/// <param name="transaccion"></param>
+		/// <param name="producto"></param>
+		/// <param name="detalle"></param>
+		/// <param name="tercero"></param>
+		/// <returns></returns>
+		public decimal CalculaAutoRetencion(TblTransacciones transaccion, TblDocumentos documento, List<TblDetalleDocumentos> detalles)
+		{
+			decimal autoret = 0;
+			decimal baseautoret = 0;
+			int basextercero = 0;
+
+			Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+			TblEmpresas empresa = _empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+			TblActividadEco actividad = null;
+
+			if (empresa.IntResp05 == 1)
+			{
+				Ctrl_ActividadesEconomicas _actividad = new Ctrl_ActividadesEconomicas(autenticacion);
+				actividad = _actividad.Consultar(empresa.StrActividad);
+
+			}
+
+			if (!actividad.StrIdActividadEco.Equals("0"))
+			{
+
+				if (transaccion.IntBaseReteCreeAIU.Equals(1))
+				{
+					baseautoret = detalles.Where(v => v.TblProductos.IntAIU == 1).Sum(x => (x.IntValorTotal - x.IntValorDescuento));
+				}
+				else
+				{
+					baseautoret = documento.IntSubtotal;
+				}
+
+				//en el momento este proceso es para la empresa con la autoretencion
+				basextercero = empresa.IntNoManejaBasesReteIva;
+
+
+				#region Proceso para validar si se toma de la empresa o del tercero
+				/*
+						if (transaccion.IntBaseReteIvaXTercero.Equals(1))
+						{
+							basextercero = (int)tercero.IntNoManejaBasesReteIva;
+						}
+						else
+						{
+							basextercero = empresa.IntNoManejaBasesReteIva;
+						}*/ 
+				#endregion
+
+				if (baseautoret > 0 || basextercero == 1 || transaccion.IntCausacion == 1)
+				{
+
+					if ((transaccion.IntFactura == 1 || transaccion.IntFactura == 2) && empresa.IntResp05 == 1)
+					{
+						autoret = baseautoret * (decimal)actividad.TblTarifasCree.IntPorTar;
+					}
+				}
+			}
+
+			return autoret;
 		}
 
 
