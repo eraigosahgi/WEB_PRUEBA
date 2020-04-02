@@ -206,8 +206,8 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 
 	var Datos_IntIdIva,
 		Datos_StrDescripcion,
-		Datos_intValor=0,
-		Datos_intValor2=0,
+		Datos_intValor = 0,
+		Datos_intValor2 = 0,
 		Proceso = "Nuevo";
 
 	var ValidarGestionTarifasIva = "ValidarGestionTarifasIva";
@@ -222,6 +222,11 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		onValueChanged: function (data) {
 			Datos_IntIdIva = data.value;
 		}
+			, onFocusOut: function (data) {
+				if (Proceso == "Nuevo") {
+					MaestroExiste(AlmacenTarifasIva, "IntIdIva", "StrDescripcion", data.component._changedValue);
+				}
+			}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasIva,
 		validationRules: [{

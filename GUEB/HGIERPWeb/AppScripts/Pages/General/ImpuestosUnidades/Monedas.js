@@ -279,6 +279,11 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 		onValueChanged: function (data) {
 			Datos_StrIdMoneda = data.value;
 		}
+		, onFocusOut: function (data) {
+			if (Proceso == "Nuevo") {
+				MaestroExiste(AlmacenMonedas, "StrIdMoneda", "StrDescripcion", data.component._changedValue);
+			}
+		}
 	}).dxValidator({
 		validationGroup: ValidarGestionMonedas,
 		validationRules: [{

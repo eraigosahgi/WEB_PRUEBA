@@ -519,6 +519,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		onValueChanged: function (data) {
 			Datos_Codigo = data.value;
 		}
+		, onFocusOut: function (data) {
+			if (Proceso == "Nuevo") {
+				MaestroExiste(AlmacenTransacciones, "IntIdTransaccion", "StrDescripcion", data.component._changedValue);
+			}
+		}
 	}).dxValidator({
 		validationGroup: GrupoValidarTransaccionGestion,
 		validationRules: [{

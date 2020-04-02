@@ -215,6 +215,12 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		onValueChanged: function (data) {
 			Datos_StrIdCiudad = data.value;
 		}
+		, onFocusOut: function (data) {
+
+			if (Proceso == "Nuevo") {
+				MaestroExiste(AlmacenCiudades, "StrIdCiudad", "StrDescripcion", data.component._changedValue);
+			}
+		}
 	}).dxValidator({
 		validationGroup: ValidarGestionCiudades,
 		validationRules: [{

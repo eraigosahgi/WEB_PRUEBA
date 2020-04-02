@@ -235,6 +235,12 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		onValueChanged: function (data) {
 			Datos_IntIdFormaPago = parseInt(data.value);
 		}
+		, onFocusOut: function (data) {
+
+			if (Proceso == "Nuevo") {
+				MaestroExiste(AlmacenFormasPago, "IntIdFormaPago", "StrDescripcion", data.component._changedValue);
+			}
+		}
 	}).dxValidator({
 		validationGroup: ValidarGestionFormasPago,
 		validationRules: [{

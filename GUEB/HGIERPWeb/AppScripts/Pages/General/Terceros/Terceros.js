@@ -326,6 +326,12 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				CalcularDV();
 			}
 		}
+			, onFocusOut: function (data) {
+
+				if (Proceso == "Nuevo") {
+					MaestroExiste(AlmacenTerceros, "StrIdTercero", "StrNombre", data.component._changedValue);
+				}
+			}
 	}).dxValidator({
 		validationGroup: GrupoValidarTerceroGestion,
 		validationRules: [{

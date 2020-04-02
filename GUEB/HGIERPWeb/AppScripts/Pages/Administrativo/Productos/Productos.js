@@ -333,6 +333,13 @@ app.controller('GestionProductosController', function GestionProductosController
 		onValueChanged: function (data) {
 			Datos_StrIdProducto = data.value;
 		}
+		, onFocusOut: function (data) {
+
+			if (Proceso == "Nuevo") {
+				MaestroExiste(AlmacenProductos, "StrIdProducto", "StrDescripcion", data.component._changedValue);
+			}
+		}
+
 	}).dxValidator({
 		validationGroup: ValidarGestionProductos,
 		validationRules: [{

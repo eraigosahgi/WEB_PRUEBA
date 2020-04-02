@@ -4,9 +4,31 @@
 
 
 
-//DiccionarioAyuda =	[{ Etiqueta: "codigo_unidad", Descripcion: "Codigo de Unidad Abreviada" }, { Etiqueta: "descripcion_unidad", Descripcion: "Descripción de la Unidad" }, { Etiqueta: "codigo_unidad_dian", Descripcion: "Descripción de la Unidad ante la dian" }]
+//Validacion para los codigos de maestros existentes ********************************************
+function MaestroExiste(Almacen, campo_clave, campo_descripcion, nuevo_codigo) {
+	var registro = false;
+	Almacen.load().done(function (result) {
+		var dataSource = new DevExpress.data.DataSource({
+			store: {
+				type: "array",
+				key: campo_clave,
+				data: result
+			},
+			pageSize: 10000000,
+		});
 
+		dataSource.filter(campo_clave, "=", nuevo_codigo);
 
+		dataSource.load().done(function (result) {
+			result.forEach(function callback(item) {
+				LoadSwalBasic('error', 'Notificación', "El codigo '" + nuevo_codigo + "- " + item[campo_descripcion] + "' ya existe.", 'btn btn-danger', 'Aceptar');
+			});
+		});
+
+	});
+	return registro;
+}
+//Validacion para los codigos de maestros existentes ********************************************
 
 //Buscamos la descripcion del codigo
 function ObtenerAyuda(Etiqueta) {
@@ -30,7 +52,7 @@ function CrearAyuda(Etiqueta) {
 		hideEvent: "mouseleave",
 		position: "bottom",
 		width: 300,
-		showTitle: false,		
+		showTitle: false,
 		contentTemplate: function (data) {
 			data.html(ObtenerAyuda(Etiqueta));
 		}

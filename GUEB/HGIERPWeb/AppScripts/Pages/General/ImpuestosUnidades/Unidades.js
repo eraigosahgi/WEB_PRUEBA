@@ -217,6 +217,13 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		onValueChanged: function (data) {
 			Datos_StrIdUnidad = data.value;
 		}
+		, onFocusOut: function (data) {
+
+			if (Proceso == "Nuevo") {
+				MaestroExiste(AlmacenUnidades, "StrIdUnidad", "StrDescripcion", data.component._changedValue);
+			}
+		}
+
 	}).dxValidator({
 		validationGroup: ValidarGestionUnidades,
 		validationRules: [{
@@ -231,9 +238,9 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	});
 
 
-	
 
-	
+
+
 
 
 	$("#txtUnidad_Descripcion").dxTextBox({
@@ -464,3 +471,4 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 
 
 });
+

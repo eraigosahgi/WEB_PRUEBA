@@ -214,6 +214,11 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		onValueChanged: function (data) {
 			Datos_IntIdCodigo = data.value;
 		}
+		, onFocusOut: function (data) {
+			if (Proceso == "Nuevo") {
+				MaestroExiste(AlmacenTarifasImpto1, "IntIdCodigo", "StrDescripcion", data.component._changedValue);
+			}
+		}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasImpto1,
 		validationRules: [{

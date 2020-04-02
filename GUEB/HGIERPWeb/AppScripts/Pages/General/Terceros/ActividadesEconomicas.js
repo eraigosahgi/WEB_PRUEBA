@@ -213,6 +213,12 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		onValueChanged: function (data) {
 			Datos_StrIdActividadEco = data.value;
 		}
+		, onFocusOut: function (data) {
+
+			if (Proceso == "Nuevo") {
+				MaestroExiste(AlmacenActividadesEconomicas, "StrIdActividadEco", "StrDescripcion", data.component._changedValue);
+			}
+		}
 	}).dxValidator({
 		validationGroup: ValidarGestionActividadesEconomicas,
 		validationRules: [{

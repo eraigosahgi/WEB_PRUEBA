@@ -266,6 +266,11 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		onValueChanged: function (data) {
 			Datos_IntIdRetencion = data.value;
 		}
+		, onFocusOut: function (data) {
+			if (Proceso == "Nuevo") {
+				MaestroExiste(AlmacenTarifasRetenciones, "IntIdRetencion", "StrDescripcion", data.component._changedValue);
+			}
+		}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasRetenciones,
 		validationRules: [{
