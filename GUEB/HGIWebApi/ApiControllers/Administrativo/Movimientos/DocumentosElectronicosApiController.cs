@@ -219,8 +219,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				Config.codigo_formato = 1;
 				Config.marca_de_agua = true;
 
-				var Resultado = new { Documento = Cl_Seguridad.EncriptarObjeto(JsonConvert.SerializeObject(Config)), Ruta_Plataforma = _documento.ObtenerRutaVistaPrevia(transaccion) };
+				//Se valida que el documento tenga detalles para no enviar la petición a la plataforma de vista previa
+				var documentos = _documento.ConsultarPorCodigo(id_documento);
+				if (documentos.TblDetalleDocumentos.Count() == 0)
+					throw new Exception("No se encontraron datos en el detalle.");
 
+				var Resultado = new { Documento = Cl_Seguridad.EncriptarObjeto(JsonConvert.SerializeObject(Config)), Ruta_Plataforma = _documento.ObtenerRutaVistaPrevia(transaccion) };
+				
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, Resultado);
 			}

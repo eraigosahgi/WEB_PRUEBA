@@ -285,7 +285,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				//Consultar documento Auxiliar para obtener CUFE y Fecha de generacion
 				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, documento.IntDocRef);
 				documento_obj.CufeFactura = doc_factura.StrFacturaECufe;
-				documento_obj.DocumentoRef = documento.IntDocRef;
+				documento_obj.DocumentoRef = documento.IntDocRef.ToString();
 				documento_obj.FechaFactura = doc_factura.DatFecha;
 				documento_obj.Concepto = documento.IntConceptoNotasDian.ToString();
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioNotaCredito.Formato();
@@ -306,7 +306,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				//Consultar documento Auxiliar para obtener CUFE y Fecha de generacion
 				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, documento.IntDocRef);
 				documento_obj.CufeFactura = doc_factura.StrFacturaECufe;
-				documento_obj.DocumentoRef = documento.IntDocRef;
+				documento_obj.DocumentoRef = documento.IntDocRef.ToString();
 				documento_obj.FechaFactura = doc_factura.DatFecha;
 				documento_obj.Concepto = documento.IntConceptoNotasDian.ToString();
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioNotaDebito.Formato();
