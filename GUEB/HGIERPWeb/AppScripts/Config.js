@@ -1,5 +1,16 @@
 ﻿
 
+Actualizar_Periodo_Master_Page = function (data) {
+	var Estado = (data.Datos.IntCerrado == 0) ? "Abierto" : "Cerrado";
+	$("#lbl_titulo_periodo").text("Periodo: " + data.Datos.IntPeriodo + " de    " + data.Datos.IntAno + "    (" + Estado + ")");
+
+
+	$("#icono_estado_calendario_master_page").removeClass("icon-unlocked");
+	$("#icono_estado_calendario_master_page").removeClass("icon-lock2");
+
+	$("#icono_estado_calendario_master_page").addClass((data.Datos.IntCerrado == 0) ? "icon-unlocked" : "icon-lock2");
+}
+
 
 
 

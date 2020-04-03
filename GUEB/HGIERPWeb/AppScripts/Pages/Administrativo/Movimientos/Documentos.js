@@ -2787,8 +2787,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				//Se valida si manesa control de consecutivo
 				documento_maneja_consecutivo = datos.maneja_consecutivo;
 				//if (datos.maneja_consecutivo) {
-					$("#txtDocumento").val(datos.ultimo_consecutivo + 1); //datos.ultimo_consecutivo
-					txt_hgi_Documento = datos.ultimo_consecutivo + 1;
+					//$("#txtDocumento").val(datos.ultimo_consecutivo + 1); //datos.ultimo_consecutivo
+					//txt_hgi_Documento = datos.ultimo_consecutivo + 1;
 				//}
 
 				LimpiarDocumento();

@@ -113,7 +113,7 @@ app.config(function ($routeProvider) {
 });
 
 //Controlador principal del route
-app.controller("indexController", function ($scope, $location, $route, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda) {
+app.controller("indexController", function ($scope, $location, $route, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario) {
 
 
 	$('#lblRutaPagina').text("Inicio");
@@ -216,6 +216,18 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 			sessionStorage.clear();
 		});
 	}
+
+
+	var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+
+
+	SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
+		Actualizar_Periodo_Master_Page(data);
+	});
+
+
+
 });
 
 
@@ -224,6 +236,9 @@ app.controller("homeController", function ($scope, $location, $route) {
 	$('#lblRutaPagina').text("Inicio");
 
 });
+
+
+
 
 
 

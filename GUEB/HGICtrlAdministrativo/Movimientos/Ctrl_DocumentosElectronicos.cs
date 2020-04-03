@@ -271,9 +271,18 @@ namespace HGICtrlAdministrativo.Movimientos
 				string mensaje_adicional = string.Empty;
 
 				if (objeto_bd != null)
+				{
 					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto_bd.IntTransaccion, objeto_bd.IntDocumento);
+				}else
+				{
+					mensaje_adicional = e.Message;
+				}
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+
+				throw excepcion;
+
+				
 			}
 		}
 

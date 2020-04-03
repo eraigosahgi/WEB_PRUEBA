@@ -17,6 +17,96 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 	$("#summaryCambioPeriodo").dxValidationSummary({ validationGroup: GrupoValidarCambioPeriodo });
 
 
+
+	$rootScope.cambiarPeriodo = function () {
+		Set_Anyo(datos_usuario[0].IntAnoAd);
+		Set_Periodo(datos_usuario[0].IntPeriodoAd);
+		Set_Empresa(datos_usuario[0].IntEmpresaAd);
+		Set_Modo(datos_usuario[0].IntModoCo);
+		$("#TxtCambioPeriodo_ValorLetras").dxTextBox({ value: (datos_usuario[0].StrMoneda == undefined || datos_usuario[0].StrMoneda == "undefined") ? "" : datos_usuario[0].StrMoneda });
+
+
+		SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
+
+			Actualiza_Maestro_Periodo(Datos_hgi_Periodo);
+			try {
+				//$("#txtCalendario_Estado").dxSwitch({ value: data.Datos.IntCerrado, disabled: !data.Activado });				
+				$("#txtCalendario_Estado").dxSwitch({
+					value: !data.Datos.IntCerrado,
+					disabled: !data.Activado,
+					width: "14%",
+					switchedOffText: "Cerrado",
+					switchedOnText: "Abierto",
+					onValueChanged: function (data) {
+
+						var TblCalendarioEstado = ({
+							IntEmpresa: datos_usuario[0].IntEmpresaAd,
+							IntAno: datos_usuario[0].IntAnoAd,
+							IntPeriodo: datos_usuario[0].IntPeriodoAd,
+							IntAplicativo: 1,
+							IntCerrado: (data.value == true) ? 0 : 1,
+						});
+
+						SrvCalendario.CerrarCalendario(TblCalendarioEstado).then(function (data) {
+							LoadSwalBasic('warning', 'Notificación', "Registro actualizado de manera correcta", 'btn btn-success', 'Aceptar');
+							Actualizar_Periodo_Master_Page(data);
+						}, function errorCallback(response) {
+							$('#wait').hide();
+							LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
+						});
+
+					}
+				});
+
+
+			} catch (e) {
+				$('#wait').hide();
+				LoadSwalBasic('warning', 'Notificación', e.message, 'btn btn-warning', 'Aceptar');
+			}
+
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
+		});
+
+
+	}
+
+	$scope.TeclaEnterAnyoCtrl = function (Codigo) {
+
+		SrvCalendario.ConsultarSinPermiso(Codigo).then(function (data) {
+
+			try {
+				Datos_hgi_Periodo = data;
+
+				$('#txt_lista_Periodo').dxSelectBox({
+					dataSource: data
+				});
+				if (data != '') {
+					//Actualiza el periodo en el MasterPage
+					//Actualizar_Periodo_Master_Page(data);
+
+					if (datos_usuario[0].IntAnoAd == Codigo) {
+						Set_Periodo(datos_usuario[0].IntPeriodoAd);
+					} else {
+						Set_Periodo(data[0].Codigo);
+					}
+				}
+			} catch (e) {
+				$('#wait').hide();
+				LoadSwalBasic('warning', 'Notificación', e.message, 'btn btn-warning', 'Aceptar');
+			}
+
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
+		});
+
+	};
+
+
+
+
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'Anyo',
 		urlapi: '/api/ParametrosAnyo/Consultar?valida_permiso=false',
@@ -28,7 +118,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		Mensaje_Validacion: "Debe seleccionar el Año",
 		Grupo_Validacion: GrupoValidarCambioPeriodo
 	}).then(function (Datos) {
-		$scope.TxtCambioPeriodo_Anyo = Datos;
+		$scope.TxtCambioPeriodo_Anyo = Datos;		
 	});
 	
 	SrvComboTabla.ObtenerFiltro({
@@ -42,6 +132,9 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		Mensaje_Validacion:"Debe seleccionar el Periodo"
 	}).then(function (Datos) {
 		$scope.TxtCambioPeriodo_Periodo = Datos;
+		setTimeout(function () {
+			$rootScope.cambiarPeriodo();
+		}, 1000);
 	});
 
 	SrvComboTabla.ObtenerFiltro({
@@ -100,7 +193,11 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 						throw new Error(data.Notificacion.Mensaje);
 					else {
 						if (data.JwtToken != null && data.JwtToken != "") {
-							SessionStorageToken(data);
+							SessionStorageToken(data);							
+							//Actualiza el periodo en el MasterPage
+							SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
+								Actualizar_Periodo_Master_Page(data);
+							});
 							cerrarModal('modal_CambioPeriodo');
 							//tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton
 							LoadSwalRedirect('success', 'Notificación', 'Cambio de periodo éxitoso.', 'btn btn-success', 'Aceptar', 'Master.html');
@@ -151,93 +248,10 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 	});
 
 
-	$rootScope.cambiarPeriodo = function () {
-		Set_Anyo(datos_usuario[0].IntAnoAd);
-		Set_Periodo(datos_usuario[0].IntPeriodoAd);
-		Set_Empresa(datos_usuario[0].IntEmpresaAd);
-		Set_Modo(datos_usuario[0].IntModoCo);
-		$("#TxtCambioPeriodo_ValorLetras").dxTextBox({ value: (datos_usuario[0].StrMoneda == undefined || datos_usuario[0].StrMoneda == "undefined") ? "" : datos_usuario[0].StrMoneda });
 
-
-		SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
-
-			Actualiza_Maestro_Periodo(Datos_hgi_Periodo);
-			try {
-				//$("#txtCalendario_Estado").dxSwitch({ value: data.Datos.IntCerrado, disabled: !data.Activado });
-				console.log(data.Datos.IntCerrado);
-				$("#txtCalendario_Estado").dxSwitch({
-					value: !data.Datos.IntCerrado,
-					disabled: !data.Activado,
-					width: "14%",
-					switchedOffText: "Cerrado",
-					switchedOnText: "Abierto",
-					onValueChanged: function (data) {
-
-						var TblCalendarioEstado = ({
-							IntEmpresa: datos_usuario[0].IntEmpresaAd,
-							IntAno: datos_usuario[0].IntAnoAd,
-							IntPeriodo: datos_usuario[0].IntPeriodoAd,
-							IntAplicativo: 1,
-							IntCerrado: (data.value == true) ? 0 : 1,
-						});
-
-						SrvCalendario.CerrarCalendario(TblCalendarioEstado).then(function (data) {
-							LoadSwalBasic('warning', 'Notificación', "Registro actualizado de manera correcta", 'btn btn-success', 'Aceptar');
-						}, function errorCallback(response) {
-							$('#wait').hide();
-							LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
-						});
-
-					}
-				});
-
-
-			} catch (e) {
-				$('#wait').hide();
-				LoadSwalBasic('warning', 'Notificación', e.message, 'btn btn-warning', 'Aceptar');
-			}
-
-		}, function errorCallback(response) {
-			$('#wait').hide();
-			LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
-		});
-
-
-	}
-
-	$scope.TeclaEnterAnyoCtrl = function (Codigo) {
-
-		SrvCalendario.ConsultarSinPermiso(Codigo).then(function (data) {
-
-			try {
-				Datos_hgi_Periodo = data;
-
-				$('#txt_lista_Periodo').dxSelectBox({
-					dataSource: data
-				});
-				if (data != '') {
-					Actualiza_Maestro_Periodo(Datos_hgi_Periodo);
-					if (datos_usuario[0].IntAnoAd == Codigo) {
-						Set_Periodo(datos_usuario[0].IntPeriodoAd);
-					} else {
-						Set_Periodo(data[0].Codigo);
-					}
-				}
-			} catch (e) {
-				$('#wait').hide();
-				LoadSwalBasic('warning', 'Notificación', e.message, 'btn btn-warning', 'Aceptar');
-			}
-
-		}, function errorCallback(response) {
-			$('#wait').hide();
-			LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
-		});
-
-	};
-
-	setTimeout(function () {
-		$rootScope.cambiarPeriodo();
-	}, 500);
+	//setTimeout(function () {
+	//	$rootScope.cambiarPeriodo();
+	//}, 500);
 
 });
 
