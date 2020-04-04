@@ -49,7 +49,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
 						SrvCalendario.CerrarCalendario(TblCalendarioEstado).then(function (data) {
 							LoadSwalBasic('warning', 'Notificación', "Registro actualizado de manera correcta", 'btn btn-success', 'Aceptar');
-							Actualizar_Periodo_Master_Page(data);
+							Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado);
 						}, function errorCallback(response) {
 							$('#wait').hide();
 							LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
@@ -196,7 +196,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 							SessionStorageToken(data);							
 							//Actualiza el periodo en el MasterPage
 							SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
-								Actualizar_Periodo_Master_Page(data);
+								Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado);
 							});
 							cerrarModal('modal_CambioPeriodo');
 							//tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton

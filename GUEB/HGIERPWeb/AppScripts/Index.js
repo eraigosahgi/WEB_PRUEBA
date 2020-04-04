@@ -223,7 +223,7 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 
 
 	SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
-		Actualizar_Periodo_Master_Page(data);
+		Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado);
 	});
 
 
