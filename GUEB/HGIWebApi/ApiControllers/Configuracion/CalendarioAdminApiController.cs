@@ -91,6 +91,68 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		}
 
 
+
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/CalendarioAdmin/ConsultarAnyo")]
+		public HttpResponseMessage ConsultarAnyo(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_Calendario _clase = new Ctrl_Calendario(auth);
+
+				var datos = _clase.Consultar().GroupBy(x=>x.IntAno);
+
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(d => new
+						{
+							d.Key
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = datos.Select(d => new
+					{
+						Codigo = d.Key.ToString(),
+						Descripcion = d.Key.ToString(),
+					});
+
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+
+
+
 		// GET: api/CalendarioAdminApi
 		[JwtAuthentication]
 		[HttpGet]
