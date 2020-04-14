@@ -1,5 +1,5 @@
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Opciones', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = 'NULL', [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '0'
-UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'HgiNet Administrativo', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = NULL, [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '1'
+UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Happgi', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = NULL, [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '1'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Archivos', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = NULL, [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '101'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Productos y/o Servicios', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = NULL, [StrClaseCss] = 'fas fa-box-open' WHERE [IdOpcion] = '1011'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Productos', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = 'Productos', [StrClaseCss] = 'fas fa-box-open' WHERE [IdOpcion] = '10115'
