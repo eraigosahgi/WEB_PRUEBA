@@ -604,7 +604,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				if (Validaciones_documento(objeto, objeto.IntTransaccion, 0, 1) == true)
+				if (Validaciones_documento(objeto, objeto.IntTransaccion, 2, 1) == true)
 				{
 					this.Delete(objeto);
 				}

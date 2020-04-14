@@ -283,7 +283,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
 
-				if (_documento.Validaciones_documento(documento, documento.IntTransaccion, 0, 2) == true)
+				if (_documento.Validaciones_documento(documento, documento.IntTransaccion, 2, 2) == true)
 				{
 					_detalle.Eliminar(detalle);
 
