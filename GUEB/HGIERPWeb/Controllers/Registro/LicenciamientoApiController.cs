@@ -29,7 +29,7 @@ namespace HGIERPWeb.Controllers.Registro
 
 				ValidarLicencia datos_licencia = new ValidarLicencia();
 				datos_licencia.CodigoAplicativo = cod_app;
-				datos_licencia.CodigoCompania = "99";
+				datos_licencia.CodigoCompania = "-1";
 				datos_licencia.FechaConsulta = Cl_Fecha.GetFecha();
 				datos_licencia.IdentificacionEmpresa = identificacion_empresa;
 
