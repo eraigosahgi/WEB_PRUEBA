@@ -46,7 +46,7 @@ namespace HGIWebApi.ApiControllers.Administracion
 						datos.IntAno,
 						datos.IntPeriodo,
 						datos.IntAplicativo,
-						IntCerrado = (datos.IntCerrado.HasValue) ? datos.IntCerrado : 1,
+						IntCerrado = (datos.IntCerrado == null) ? 0 : datos.IntCerrado
 					}
 				};
 
