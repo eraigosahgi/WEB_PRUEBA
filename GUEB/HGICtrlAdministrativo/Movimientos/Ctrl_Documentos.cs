@@ -431,6 +431,64 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
 
+		/// <summary>
+		/// Obtiene los documentos para el proceso de contabilizacion
+		/// </summary>
+		/// <param name="codigo_transaccion">numero de la transaccion</param>
+		/// <param name="fecha_inicial">rango de fecha incial</param>
+		/// <param name="fecha_final">rango de fecha final</param>
+		/// <param name="numero_documento">numero del documento</param>
+		/// <param name="incluye_sincronizado">Indica si incluye los documentos que ya fueron sinconronizados a contabilidad</param>
+		/// <returns></returns>
+		public List<TblDocumentos> ConsultarContabilizar(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, bool incluye_sincronizado)
+		{
+
+			long num_doc = -1;
+			long.TryParse(numero_documento, out num_doc);
+
+			if (num_doc > 0)
+			{
+				var datos_Documento = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
+					where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+					      && Doc.IntDocumento == num_doc
+					select Doc).ToList();
+
+				return datos_Documento;
+			}
+
+			List<string> Lstcodigo_transaccion = null;
+			if (string.IsNullOrEmpty(codigo_transaccion))
+			{
+				codigo_transaccion = "*";
+				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+			}
+			else
+			{
+				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+			}
+
+			fecha_inicial = fecha_inicial.Date;
+
+			fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
+
+
+			int contabilizado = 2;
+
+			if (incluye_sincronizado == true)
+			{
+				contabilizado = 0;
+			}
+
+			var datos = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
+				where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+				      && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
+				      && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
+				      && (Doc.IntGestion >= contabilizado)
+				select Doc).ToList();
+
+			return datos;
+		}
+
 
 		/// <summary>
 		/// Obtiene todos los datos

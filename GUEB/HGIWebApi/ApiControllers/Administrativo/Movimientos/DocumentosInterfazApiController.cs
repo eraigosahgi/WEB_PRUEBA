@@ -32,7 +32,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos _docfe = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos(auth);
 
-				List<TblDocumentos> documentos = _documento.ConsultarGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, string.Empty);
+				List<TblDocumentos> documentos = _documento.ConsultarContabilizar(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, incluye_sincronizado);
 
 				object resultado;
 				//Resultado de validación con permisos
