@@ -102,6 +102,31 @@ namespace HGICtrlGeneral.Usuarios
 									  && item.StrClave.Equals(StrClave)
 									  select item).FirstOrDefault();
 
+				//Proceso de evaluación para ejecutar script de actualización para el menu
+				try
+				{
+					string clase_tblOpciones = lista_usuarios.TblOpcXUsuario.FirstOrDefault().TblOpciones.StrClaseCss;
+
+					if (clase_tblOpciones == null)
+					{
+						string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
+						string archivo_ayuda = string.Format(@"{0}\Diccionarios\Script_TblOpciones.txt", raiz);
+						StreamReader reader = new StreamReader(archivo_ayuda, Encoding.Default);
+
+						string sql_script = reader.ReadToEnd();
+
+
+						var datos = context.Database.ExecuteSqlCommand(sql_script);
+
+
+					}
+				}
+				catch (Exception)
+				{
+					
+				}
+
+
 				return lista_usuarios;
 			}
 			catch (Exception exception)

@@ -229,6 +229,43 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
 
+
+		/// <summary>
+		/// Actualiza el codigo de gestión a 2 para indicar que el documento esta contabilizado
+		/// </summary>
+		/// <param name="lista_documentos">Lista de Guid de los documentos</param>
+		/// <returns>Lista de documentos</returns>
+		public List<TblDocumentos> ActualizarContabilizados(List<Guid> lista_documentos)
+		{
+
+			List<TblDocumentos> lista_de_documentos = new List<TblDocumentos>();
+			TblDocumentos Doc = new TblDocumentos();
+
+			foreach (Guid documento in lista_documentos)
+			{
+				try
+				{
+					Doc = ConsultarPorCodigo(documento);
+					Doc.IntGestion = 2;
+					Actualizar(Doc);
+					lista_de_documentos.Add(Doc);
+				}
+				catch (Exception e)
+				{
+					string mensaje_adicional = string.Empty;
+
+					if (Doc != null)
+						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", Doc.IntTransaccion, Doc.IntDocumento);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", Doc.IntTransaccion, Doc.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+				}
+			}
+
+
+			return lista_de_documentos;
+		}
+
+
 		//Public Shared Sub GetTotalesDocumento(ByVal PTransaccion As TblTransacciones, ByVal PDocumento As Long, ByVal PStrTercero As String, ByVal PstrTerceroAux As String, ByVal PStrTransportador As String, ByVal PstrSucursal As String, ByVal PDatFechaDoc As Date, ByVal PDatFechaVen As Date, ByVal PCuotas As Integer, ByVal PIntervaloCuotas As Byte, ByVal PEncabezado As Byte, ByRef PValor As Double, ByRef PDescuento As Double, ByRef PSubtotal As Double, ByRef PIva As Double, ByRef PImpuesto1 As Double, ByRef PFletes As Double, ByRef PValInteres As Long, ByRef PTotal As Double, ByRef PPorDesFin As Double, ByRef PValDesFin As Long, ByVal PTotalesManual As Integer, ByRef PRetFte As Double, ByRef PRetCree As Double, ByRef PRetIva As Double, ByRef PRetIca As Double, ByRef PNeto As Double, ByRef PCosto As Double, ByRef PValorPar1 As Double, ByRef PValorPar2 As Double, ByRef PValorPar3 As Double, ByRef PValorPar4 As Double, ByRef PPlazo As String, ByRef PRegistros As Integer, ByVal PTasaDoc As Double, Optional ByVal PGintAjuste As Byte = 0)
 		/*public void TotalesDocumento(TblTransacciones transaccion, int documento, string codigo_tercero, string codigo_terceroAux, string codigo_transportador,string codigo_sucursal, DateTime fecha_doc, DateTime fecha_vence_doc, int cuotas, byte intervalo_cuotas, byte encabezado,ref double valor,ref double valor_descuento,ref double valor_subtotal,ref double valor_iva,ref double valor_impconsumo,ref double fletes,ref long valor_intereses,ref double valor_total,ref double por_desc_financiero,ref double valor_desc_financiero, int totales_manuales,ref double valor_retefuente,ref double valor_retecree,ref double valor_reteiva,ref double valor_reteica,ref double valor_neto,ref double valor_costo_agregado,ref double valor_par1,ref double valor_par2, ref double valor_par3, ref double valor_par4, ref string plazo, ref int registros, double valor_tasa_doc, byte permite_ajuste = 0, bool erp = false)
 		{
@@ -294,7 +331,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			#region Calculo Autorete
 
 			decimal auto_retencion_calculada = CalculaAutoRetencion(transaccion, documento, detalles);
-			documento.IntRetCree = decimal.Round(auto_retencion_calculada, decimales_totales, MidpointRounding.AwayFromZero); 
+			documento.IntRetCree = decimal.Round(auto_retencion_calculada, decimales_totales, MidpointRounding.AwayFromZero);
 			#endregion
 
 			#region Calcula el Neto
@@ -808,7 +845,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						else
 						{
 							basextercero = empresa.IntNoManejaBasesReteIva;
-						}*/ 
+						}*/
 				#endregion
 
 				if (baseautoret > 0 || basextercero == 1 || transaccion.IntCausacion == 1)

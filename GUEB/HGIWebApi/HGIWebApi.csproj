@@ -145,6 +145,7 @@
     <Content Include="AppEmails\plantilla_restablecer_clave.html" />
     <Content Include="bg.png" />
     <Content Include="Diccionarios\DiccionarioAyuda.txt" />
+    <Content Include="Diccionarios\Script_TblOpciones.txt" />
     <Content Include="Global.asax" />
     <Content Include="index.html" />
     <Content Include="scripts\ai.0.22.9-build00167.js" />

@@ -137,5 +137,42 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 
 
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/DocumentosInterfaz/ActualizarContabilizados")]
+		public HttpResponseMessage ActualizarContabilizados(List<Guid> lista_de_documentos)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+				List<TblDocumentos> documentos = _documento.ActualizarContabilizados(lista_de_documentos);
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, true);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+
+
+
+
+
+
 	}
 }
