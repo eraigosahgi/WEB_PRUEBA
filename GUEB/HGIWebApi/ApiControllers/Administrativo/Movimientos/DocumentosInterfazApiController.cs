@@ -30,6 +30,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 
+				HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos _docfe = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos(auth);
+
 				List<TblDocumentos> documentos = _documento.ConsultarGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, string.Empty);
 
 				object resultado;
