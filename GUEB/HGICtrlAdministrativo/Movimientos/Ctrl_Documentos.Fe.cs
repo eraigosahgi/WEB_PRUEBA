@@ -244,6 +244,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			//Proceso para validar que tipo de documento se va a convertir
 			var documento_obj = (dynamic)null;
+			var monto_escrito = (dynamic)null;
 
 			if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
 			{
@@ -274,9 +275,10 @@ namespace HGICtrlAdministrativo.Movimientos
 					documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
 				}
 				campo = new HGInetFeAPI.ServicioFactura.FormatoCampo();
-				campo.Valor = transaccion.StrResolucion;
+				campo.Valor = string.Format("No. RESOLUCIÓN:{0}", transaccion.StrResolucion);
 				campo.Ubicacion = "campo2";
 				documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
+				monto_escrito = new HGInetFeAPI.ServicioFactura.FormatoCampo();
 
 
 				if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
@@ -302,6 +304,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					campo1_v.Ubicacion = "campo1";
 					documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
 				}
+				monto_escrito = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
 			}
 			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
 			{
@@ -323,6 +326,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					campo1_v.Ubicacion = "campo1";
 					documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
 				}
+				monto_escrito = new HGInetFeAPI.ServicioNotaDebito.FormatoCampo();
 			}
 
 
@@ -398,8 +402,13 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.Total = Decimal.Round(documento.IntTotal, 2, MidpointRounding.AwayFromZero);
 				documento_obj.Neto = Decimal.Round(documento.IntNeto, 2, MidpointRounding.AwayFromZero);
 
-				//Asignacion de Formato
-				//documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
+				//Asignacion del Monto escrito
+				Ctrl_FuncionesBD monto = new Ctrl_FuncionesBD(autenticacion);
+				HGICtrlGeneral.Usuarios.Ctrl_Usuarios ctrl_usuarios = new HGICtrlGeneral.Usuarios.Ctrl_Usuarios(autenticacion);
+				TblUsuarios usuario = ctrl_usuarios.Consultar(autenticacion.App_Usuario);
+				monto_escrito.Ubicacion = "campo3";
+				monto_escrito.Valor = string.Format("SON:{0}", monto.MontoEscrito(documento_obj.IntNeto, (string.IsNullOrEmpty(usuario.StrMoneda) || usuario.StrMoneda.Equals("null") ? "PESOS" : usuario.StrMoneda)));
+				documento_obj.DocumentoFormato.CamposPredeterminados.Add(monto_escrito);
 
 			}
 			catch (Exception e)
