@@ -265,14 +265,18 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioFactura.Formato();
 				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
 				documento_obj.DocumentoFormato.CamposPredeterminados = new List<HGInetFeAPI.ServicioFactura.FormatoCampo>();
-
+				HGInetFeAPI.ServicioFactura.FormatoCampo campo = new HGInetFeAPI.ServicioFactura.FormatoCampo();
 				if (empresa.Logo != null)
 				{
-					HGInetFeAPI.ServicioFactura.FormatoCampo campo1_v = new HGInetFeAPI.ServicioFactura.FormatoCampo();
-					campo1_v.Valor = Convert.ToBase64String(empresa.Logo);					
-					campo1_v.Ubicacion = "campo1";
-					documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
+
+					campo.Valor = Convert.ToBase64String(empresa.Logo);
+					campo.Ubicacion = "campo1";
+					documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
 				}
+				campo = new HGInetFeAPI.ServicioFactura.FormatoCampo();
+				campo.Valor = transaccion.StrResolucion;
+				campo.Ubicacion = "campo2";
+				documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
 
 
 				if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
@@ -395,7 +399,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.Neto = Decimal.Round(documento.IntNeto, 2, MidpointRounding.AwayFromZero);
 
 				//Asignacion de Formato
-				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
+				//documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
 
 			}
 			catch (Exception e)

@@ -22,7 +22,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DocumentosInterfaz/ConsultaInterfaz")]
-		public HttpResponseMessage ConsultaInterfaz(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
+		public HttpResponseMessage ConsultaInterfaz(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, bool incluye_sincronizado)
 		{
 			try
 			{
@@ -30,17 +30,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 
-				List<TblDocumentos> documentos = _documento.ConsultarGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero);
+				List<TblDocumentos> documentos = _documento.ConsultarGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, string.Empty);
 
 				object resultado;
 				//Resultado de validación con permisos
 				resultado = documentos.Select(d => new
 					{
-						Contabilizar = false,
+						Contabilizar = true,
 						d.IdSeguridad,
 						d.IntEmpresa,
 						d.IntTransaccion,
-						d.IntDocumento,
+						IntDocumento = d.IntDocumento.ToString(),
 						d.IntAno,
 						d.IntPeriodo,
 						d.DatFecha,
@@ -76,6 +76,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						d.IntValorPar2,
 						d.IntValorPar3,
 						d.IntValorPar4,
+						Pdf = _docfe.ConsultarPdf(d.IdSeguridad),
 						detalles = d.TblDetalleDocumentos.Select(det => new
 						{
 							det.IntEmpresa,

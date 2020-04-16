@@ -498,5 +498,30 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
 
+		/// <summary>
+		/// Obtiene un documento por guid de seguridad para retorna la ruta PDF
+		/// </summary>
+		/// <param name="id_seguridad">Guid de seguridad</param>
+		/// <returns>ruta PDF</returns>
+		public string ConsultarPdf(Guid id_seguridad)
+		{
+			var datos = (from item in context.TblFacturaE
+				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+				      && item.IdSeguridad == id_seguridad
+				select item).FirstOrDefault();
+
+			if (datos != null)
+			{
+				return datos.StrRutaPDF;
+			}
+			else
+			{
+				return null;
+			}
+
+			
+		}
+
+
 	}
 }
