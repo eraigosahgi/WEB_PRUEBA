@@ -407,7 +407,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				HGICtrlGeneral.Usuarios.Ctrl_Usuarios ctrl_usuarios = new HGICtrlGeneral.Usuarios.Ctrl_Usuarios(autenticacion);
 				TblUsuarios usuario = ctrl_usuarios.Consultar(autenticacion.App_Usuario);
 				monto_escrito.Ubicacion = "campo3";
-				monto_escrito.Valor = string.Format("SON:{0}", monto.MontoEscrito(documento_obj.IntNeto, (string.IsNullOrEmpty(usuario.StrMoneda) || usuario.StrMoneda.Equals("null") ? "PESOS" : usuario.StrMoneda)));
+				monto_escrito.Valor = string.Format("SON:{0}", monto.MontoEscrito(documento_obj.Neto, (string.IsNullOrEmpty(usuario.StrMoneda) || usuario.StrMoneda.Equals("null") ? "PESOS" : usuario.StrMoneda)));
 				documento_obj.DocumentoFormato.CamposPredeterminados.Add(monto_escrito);
 
 			}
