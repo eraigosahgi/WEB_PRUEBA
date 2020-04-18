@@ -19,7 +19,7 @@ namespace HGIWebApi.ApiControllers.Herramientas.Interfaz
 	public class InterfazContableApiController : ApiController
 	{
 		//Aqui debe ir el permiso de interfaz
-		private string CodigoOpcion = CodigosPermisos.Interfaz;
+		private string CodigoOpcion = CodigosPermisos.Documentos;
 
 		#region Consultar
 		[JwtAuthentication]

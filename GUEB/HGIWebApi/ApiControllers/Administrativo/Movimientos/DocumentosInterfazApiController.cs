@@ -16,7 +16,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 	public class DocumentosInterfazApiController : ApiController
 	{
 
-		private string CodigoOpcion = CodigosPermisos.Contabilidad;
+		private string CodigoOpcion = CodigosPermisos.Documentos;
 
 		// GET: api/DocumentosApi
 		[JwtAuthentication]
@@ -37,85 +37,85 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				object resultado;
 				//Resultado de validación con permisos
 				resultado = documentos.Select(d => new
+				{
+					Contabilizar = true,
+					d.IdSeguridad,
+					d.IntEmpresa,
+					d.IntTransaccion,
+					IntDocumento = d.IntDocumento.ToString(),
+					d.IntAno,
+					d.IntPeriodo,
+					d.DatFecha,
+					d.StrTercero,
+					strNombre = d.TblTerceros.StrNombre,
+					d.StrTerceroAux,
+					d.IntBodega,
+					d.StrClase,
+					d.StrSucursal,
+					d.StrCCosto,
+					d.StrSubCCosto,
+					d.IntDocRef,
+					d.StrLocal,
+					d.IntValor,
+					d.IntSubtotal,
+					d.IntDDescuento,
+					d.IntIva,
+					d.IntVrImpuesto1,
+					d.IntFletes,
+					d.IntIntereses,
+					d.IntTotal,
+					d.IntRetFte,
+					d.IntRetCree,
+					d.IntRetIva,
+					d.IntRetIca,
+					d.IntNeto,
+					d.IntCostoAgregado,
+					d.IntCambio,
+					d.StrObservaciones,
+					d.IntInteres,
+					d.IntCartera,
+					d.IntValorPar1,
+					d.IntValorPar2,
+					d.IntValorPar3,
+					d.IntValorPar4,
+					Pdf = _docfe.ConsultarPdf(d.IdSeguridad),
+					detalles = d.TblDetalleDocumentos.Select(det => new
 					{
-						Contabilizar = true,
-						d.IdSeguridad,
-						d.IntEmpresa,
-						d.IntTransaccion,
-						IntDocumento = d.IntDocumento.ToString(),
-						d.IntAno,
-						d.IntPeriodo,
-						d.DatFecha,
-						d.StrTercero,
-						strNombre = d.TblTerceros.StrNombre,
-						d.StrTerceroAux,
-						d.IntBodega,
-						d.StrClase,
-						d.StrSucursal,
-						d.StrCCosto,
-						d.StrSubCCosto,
-						d.IntDocRef,
-						d.StrLocal,
-						d.IntValor,
-						d.IntSubtotal,
-						d.IntDDescuento,
-						d.IntIva,
-						d.IntVrImpuesto1,
-						d.IntFletes,
-						d.IntIntereses,
-						d.IntTotal,
-						d.IntRetFte,
-						d.IntRetCree,
-						d.IntRetIva,
-						d.IntRetIca,
-						d.IntNeto,
-						d.IntCostoAgregado,
-						d.IntCambio,
-						d.StrObservaciones,
-						d.IntInteres,
-						d.IntCartera,
-						d.IntValorPar1,
-						d.IntValorPar2,
-						d.IntValorPar3,
-						d.IntValorPar4,
-						Pdf = _docfe.ConsultarPdf(d.IdSeguridad),
-						detalles = d.TblDetalleDocumentos.Select(det => new
-						{
-							det.IntEmpresa,
-							det.IntTransaccion,
-							det.IntDocumento,
-							det.StrProducto,
-							det.IntValorTotal,
-							det.IntValorDescuento,
-							det.IntValorIva,
-							det.IntVrImpuesto1,
-							det.IntValorCosto,
-							det.IntCostoAgregado,
-							det.IntReteFte,
-							det.StrSucursal,
-							det.StrCCosto,
-							det.StrSubCCosto,
-							det.StrDescripcion1,
-							det.StrTercero,
-							det.IntGratis,
-							det.IntVlrBaseImpto,
-							det.IdSeguridad,
-							StrClase_det = det.TblProductos.StrClase,
-							IntIdIva = det.TblProductos.IntIva,
-							IntIdImpuesto1 = det.TblProductos.IntImpuesto1,
-							IntIdRetencion = det.TblProductos.IntRetencion,
-						}),
-						/*pagos = d.TblDocumentosPago.Select(pag => new
-						{
-							pag.IntEmpresa,
-							pag.IntTransaccion,
-							pag.IntDocumento,
-							pag.IntForPago,
-							pag.StrDocref,
-							pag.IntValor,
-							pag.IdSeguridad
-						}),*/
-					});
+						det.IntEmpresa,
+						det.IntTransaccion,
+						det.IntDocumento,
+						det.StrProducto,
+						det.IntValorTotal,
+						det.IntValorDescuento,
+						det.IntValorIva,
+						det.IntVrImpuesto1,
+						det.IntValorCosto,
+						det.IntCostoAgregado,
+						det.IntReteFte,
+						det.StrSucursal,
+						det.StrCCosto,
+						det.StrSubCCosto,
+						det.StrDescripcion1,
+						det.StrTercero,
+						det.IntGratis,
+						det.IntVlrBaseImpto,
+						det.IdSeguridad,
+						StrClase_det = det.TblProductos.StrClase,
+						IntIdIva = det.TblProductos.IntIva,
+						IntIdImpuesto1 = det.TblProductos.IntImpuesto1,
+						IntIdRetencion = det.TblProductos.IntRetencion,
+					}),
+					/*pagos = d.TblDocumentosPago.Select(pag => new
+					{
+						pag.IntEmpresa,
+						pag.IntTransaccion,
+						pag.IntDocumento,
+						pag.IntForPago,
+						pag.StrDocref,
+						pag.IntValor,
+						pag.IdSeguridad
+					}),*/
+				});
 
 
 
@@ -140,21 +140,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 		[JwtAuthentication]
-		[HttpPut]
+		[HttpPost]
 		[Route("api/DocumentosInterfaz/ActualizarContabilizados")]
 		public HttpResponseMessage ActualizarContabilizados(List<Guid> lista_de_documentos)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 
-				List<TblDocumentos> documentos = _documento.ActualizarContabilizados(lista_de_documentos);
-
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, true);
+				List<Guid> lista_de_guid = _documento.ActualizarContabilizados(lista_de_documentos);
+								
+				return Request.CreateResponse(HttpStatusCode.OK, lista_de_guid);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -167,14 +165,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 
-
 		}
-
-
-
-
-
-
 
 	}
 }

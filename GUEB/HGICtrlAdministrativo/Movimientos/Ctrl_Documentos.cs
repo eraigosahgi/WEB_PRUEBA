@@ -235,10 +235,10 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// </summary>
 		/// <param name="lista_documentos">Lista de Guid de los documentos</param>
 		/// <returns>Lista de documentos</returns>
-		public List<TblDocumentos> ActualizarContabilizados(List<Guid> lista_documentos)
+		public List<Guid> ActualizarContabilizados(List<Guid> lista_documentos)
 		{
 
-			List<TblDocumentos> lista_de_documentos = new List<TblDocumentos>();
+			List<Guid> lista_de_documentos = new List<Guid>();
 			TblDocumentos Doc = new TblDocumentos();
 
 			foreach (Guid documento in lista_documentos)
@@ -246,9 +246,12 @@ namespace HGICtrlAdministrativo.Movimientos
 				try
 				{
 					Doc = ConsultarPorCodigo(documento);
-					Doc.IntGestion = 2;
-					Actualizar(Doc);
-					lista_de_documentos.Add(Doc);
+					if (Doc != null)
+					{
+						Doc.IntGestion = 2;
+						this.Edit(Doc);
+						lista_de_documentos.Add(Doc.IdSeguridad);
+					}
 				}
 				catch (Exception e)
 				{
@@ -260,7 +263,6 @@ namespace HGICtrlAdministrativo.Movimientos
 					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", Doc.IntTransaccion, Doc.IntDocumento), "documentos", e.Message, e.InnerException.Message);
 				}
 			}
-
 
 			return lista_de_documentos;
 		}
