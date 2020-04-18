@@ -956,6 +956,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
 		onValueChanged: function (data) {
+			Datos_Dian_FechaAprobacion = data.value;
 		}
 	});
 

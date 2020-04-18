@@ -99,20 +99,20 @@ namespace HGICtrlGeneral.ApiFE
 							throw new ApplicationException("Número de Resolución vacío.");
 
 
-						if (!Convert.IsDBNull(datos_transaccion.DatFechaIniResol))
+						if (datos_transaccion.DatFechaIniResol != null)
 							resolucion_ing.FechaVigenciaInicial = Convert.ToDateTime(datos_transaccion.DatFechaIniResol);
 						else
 							throw new ApplicationException("Fecha Inicial de Resolución vacía.");
 
 
-						if (!Convert.IsDBNull(datos_transaccion.DatFechaResol))
-							resolucion_ing.FechaVigenciaInicial = Convert.ToDateTime(datos_transaccion.DatFechaResol);
+						if (datos_transaccion.DatFechaResol != null)
+							resolucion_ing.FechaVigenciaFinal = Convert.ToDateTime(datos_transaccion.DatFechaResol);
 						else
 							throw new ApplicationException("Fecha Final de Resolución vacía.");
 
 
-						if (!Convert.IsDBNull(datos_transaccion.DatFechaAprob))
-							resolucion_ing.FechaVigenciaInicial = Convert.ToDateTime(datos_transaccion.DatFechaAprob);
+						if (datos_transaccion.DatFechaAprob != null)
+							resolucion_ing.FechaResolucion = Convert.ToDateTime(datos_transaccion.DatFechaAprob);
 						else
 							throw new ApplicationException("Fecha de Resolución vacía.");
 
@@ -124,7 +124,7 @@ namespace HGICtrlGeneral.ApiFE
 
 
 						if (datos_transaccion.IntDocF > 0)
-							resolucion_ing.RangoInicial = datos_transaccion.IntDocF;
+							resolucion_ing.RangoFinal = datos_transaccion.IntDocF;
 						else
 							throw new ApplicationException("Rango Final de Resolución vacío");
 
