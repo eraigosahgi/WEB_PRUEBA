@@ -123,7 +123,7 @@ namespace HGICtrlGeneral.Usuarios
 				}
 				catch (Exception)
 				{
-					
+
 				}
 
 
@@ -435,7 +435,7 @@ namespace HGICtrlGeneral.Usuarios
 				datos_usuario.IntAnoAd = anyo;
 				datos_usuario.IntPeriodoAd = periodo;
 				datos_usuario.IntModoCo = modo;
-				datos_usuario.StrMoneda = valor_letras;
+				datos_usuario.StrMoneda = (string.IsNullOrEmpty(valor_letras) || valor_letras.Equals("undefined") || valor_letras.Equals("null")) ? string.Empty : valor_letras;
 
 				objeto_retorno = Actualizar(datos_usuario);
 			}
