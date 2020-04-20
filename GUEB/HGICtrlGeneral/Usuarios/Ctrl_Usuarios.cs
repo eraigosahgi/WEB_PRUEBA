@@ -197,7 +197,7 @@ namespace HGICtrlGeneral.Usuarios
 		{
 			try
 			{
-				TblUsuarios datos_usuario = Consultar(usuario_codigo);
+				TblUsuarios datos_usuario = Consultar(usuario_codigo);				
 
 				if (datos_usuario == null)
 					throw new ApplicationException("El usuario no ha sido encontrado.");
@@ -210,6 +210,32 @@ namespace HGICtrlGeneral.Usuarios
 				datos_usuario.DatFechaSeguridad = Cl_Fecha.GetFecha();
 
 				TblUsuarios datos_nuevos = Actualizar(datos_usuario);
+
+				//Si el usuario no tiene correo, entonces se busca el de la ultima empresa logeada, o la empresa en la que se registro el usuario
+				if (string.IsNullOrEmpty(datos_usuario.StrMail))
+				{
+					Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
+					TblEmpresas datos_empresa = controlador_empresa.Consultar(datos_usuario.IntEmpresaAd);
+					if (datos_empresa == null)
+					{
+						//Si no consigue ninguna empresa(muy improbable)
+						throw new ApplicationException("Verifique los datos e intente nuevamente.");
+					}
+					else
+					{
+						if (string.IsNullOrEmpty(datos_empresa.StrMail))
+						{
+							//Si la empresa tampoco tiene Email.(muy improbable)
+							throw new ApplicationException("No existen correos para poder recuperar esta contraseña.");
+						}
+						else
+						{
+							//Se asigna el correo de la empresa al correo del usuario pero para continuar con el proceso ya que este correo no queda guardado en el usuario.
+							datos_usuario.StrMail = datos_empresa.StrMail;
+						}
+					}
+
+				}
 
 				string ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_restablecer_clave.html");
 
