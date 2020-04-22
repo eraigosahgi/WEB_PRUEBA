@@ -19,7 +19,7 @@ namespace HGIWebApi.ApiControllers
 	public class UsuariosApiController : ApiController
 	{
 
-		private string CodigoOpcion = CodigosPermisos.Usuarios;
+		private string CodigoOpcion = CodigosPermisos.Usuarios1;
 
 
 		// PUT: api/UsuariosApi

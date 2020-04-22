@@ -129,7 +129,7 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					Editar = (Editar || Editar == "visibility") ? "visibility" : "hidden";
+					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
