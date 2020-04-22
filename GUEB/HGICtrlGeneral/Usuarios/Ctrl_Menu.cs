@@ -36,9 +36,9 @@ namespace HGICtrlGeneral.Usuarios
 				try
 				{
 
-					int opcion_item = Convert.ToInt32(item.TblOpciones.IdOpcion);//.Replace("-", ""));
+					int opcion_item = Convert.ToInt32(item.Opcion);//.Replace("-", ""));
 
-					int opcion_item_padre = Convert.ToInt32(item.TblOpciones.OpcionPadre);//.Replace("-", ""));
+					int opcion_item_padre = Convert.ToInt32(item.OpcionPadre);//.Replace("-", ""));
 
 					if (i > 0)
 					{
@@ -49,12 +49,12 @@ namespace HGICtrlGeneral.Usuarios
 
 						//////Validar si el registro tiene un padre ya que si se ingresar un hijo sin padre, este genera un error al convertir la lista de Nodos
 						if (Padre.Count() > 0)
-							ListMenu.Add(new ObjMenu(opcion_item, opcion_item_padre, item.TblOpciones.Descripcion, item.TblOpciones.StrClaseCss, item.TblOpciones.StrUrl));
+							ListMenu.Add(new ObjMenu(opcion_item, opcion_item_padre, item.Descripcion, item.StrClaseCss, item.StrUrl));
 						i++;
 					}
 					else
 					{
-						ListMenu.Add(new ObjMenu(opcion_item, opcion_item_padre, item.TblOpciones.Descripcion, item.TblOpciones.StrClaseCss, item.TblOpciones.StrUrl));
+						ListMenu.Add(new ObjMenu(opcion_item, opcion_item_padre, item.Descripcion, item.StrClaseCss, item.StrUrl));
 						i++;
 					}
 				}

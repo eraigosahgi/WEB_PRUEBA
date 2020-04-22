@@ -130,6 +130,7 @@
     <Compile Include="Objetos\Sms\MensajeContenidoSms.cs" />
     <Compile Include="Objetos\Sms\MensajeDatos.cs" />
     <Compile Include="Objetos\Sms\MensajeEnvioSms.cs" />
+    <Compile Include="Objetos\Usuarios\PermisoUsuario.cs" />
     <Compile Include="Peticiones\Cl_ClienteRest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Recursos\RecursoArchivosParametros.Designer.cs">

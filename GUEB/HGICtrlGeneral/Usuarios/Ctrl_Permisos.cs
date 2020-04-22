@@ -1,4 +1,5 @@
 ﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Objetos;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -10,34 +11,177 @@ namespace HGICtrlGeneral.Usuarios
 	public class Ctrl_Permisos : BaseObject<TblOpcXUsuario>
 	{
 		public Ctrl_Permisos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
-		
+
 		/// <summary>
 		/// Obtiene la lista de permisos por usuario.(Menu)
 		/// CONSULTA PARA OBTENER LOS PERMISOS DEL USUARIO
 		/// </summary>
 		/// <param name="StrIdUsuario"></param>
 		/// <returns></returns>
-		public List<TblOpcXUsuario> ConsultarPorUsuario(string StrIdUsuario)
+		public List<PermisoUsuario> ConsultarPorUsuario(string StrIdUsuario, string opcion_usuario = "*")
 		{
 			try
-			{	// obtiene aplicaciones relacionadas
+			{   // obtiene aplicaciones relacionadas
 				List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
 
-				var lista_permisos = (from item in context.TblOpcXUsuario
-									  join opciones in context.TblOpciones on item.Opcion equals opciones.IdOpcion
-									  where item.Usuario.Equals(StrIdUsuario)
-									  && item.Activado == true
-									  && item.TblOpciones.Menu.Equals("Ppal")
-									  && ids_apps.Contains(opciones.Aplicacion) // opción de aplicación relacionada
-									  && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
-									  && !string.IsNullOrEmpty(opciones.StrClaseCss)
-									  select item).ToList();
+				List<PermisoUsuario> lista_permisos = (from OpcUsuario in context.TblOpcXUsuario
+													   join Opcion in context.TblOpciones on OpcUsuario.Opcion equals Opcion.IdOpcion
+													   where OpcUsuario.Usuario.Equals(StrIdUsuario)
+													   && OpcUsuario.Activado == true
+													   && OpcUsuario.TblOpciones.Menu.Equals("Ppal")
+													   && (OpcUsuario.Opcion.Equals(opcion_usuario) || opcion_usuario.Equals("*"))
+													   && ids_apps.Contains(Opcion.Aplicacion) // opción de aplicación relacionada
+													   && Opcion.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
+													   && !string.IsNullOrEmpty(Opcion.StrClaseCss)
+													   select new PermisoUsuario
+													   {
+														   Activado = OpcUsuario.Activado,
+														   Anular = OpcUsuario.Anular,
+														   Editar = OpcUsuario.Editar,
+														   Eliminar = OpcUsuario.Eliminar,
+														   Gestion = OpcUsuario.Gestion,
+														   Imprimir = OpcUsuario.Imprimir,
+														   Ingresar = OpcUsuario.Ingresar,
+														   Opcion = OpcUsuario.Opcion,
+														   Aplicacion = Opcion.Aplicacion.ToString(),
+														   Usuario = OpcUsuario.Usuario,
+														   Descripcion = Opcion.Descripcion,
+														   StrClaseCss = Opcion.StrClaseCss,
+														   StrUrl = Opcion.StrUrl,
+														   OpcionPadre = Opcion.OpcionPadre
+													   }).ToList();
 
+				List<PermisoPerfil> listadoPerfil = new List<PermisoPerfil>();
+
+				// obtiene los perfiles del usuario 
+				List<string> perfiles = (from OpcXprofile in context.TblOpcXPerfil
+										 join usuarioXPerfil in context.TblUsuariosXPerfil on OpcXprofile.Perfil equals usuarioXPerfil.Perfil
+										 where (usuarioXPerfil.Usuario.Equals(StrIdUsuario))
+										 select usuarioXPerfil.Perfil).Distinct().ToList();
+
+
+				// recorre los perfiles del usuario para obtener permisos por perfil
+				foreach (var item in perfiles)
+				{
+					listadoPerfil.AddRange(ObtenerPorPerfil(item, false, opcion_usuario));// obtiene los permisos por perfil
+																						  //listadoPerfil.Clear();
+				}
+
+
+				List<PermisoPerfil> listadoPermisoPerfil = new List<PermisoPerfil>();
+
+				// se unen los permisos por usuario y por perfil
+				foreach (var permisoUsuario in lista_permisos)
+				{
+					//listadoPermisoPerfil = listadoPerfil.Where(_opcion => _opcion.Opcion.Equals(permisoUsuario.Opcion) && _opcion.Aplicacion.Equals(permisoUsuario.Aplicacion)).ToList();
+					listadoPermisoPerfil = listadoPerfil.Where(_opcion => _opcion.Opcion.Equals(permisoUsuario.Opcion)).ToList();
+
+					foreach (var permisoPerfil in listadoPermisoPerfil)
+					{
+						if (!permisoUsuario.Activado && permisoPerfil.Activado)
+							permisoUsuario.Activado = true;
+
+						if (!permisoUsuario.Anular && permisoPerfil.Anular)
+							permisoUsuario.Anular = true;
+
+						if (!permisoUsuario.Editar && permisoPerfil.Editar)
+							permisoUsuario.Editar = true;
+
+						if (!permisoUsuario.Eliminar && permisoPerfil.Eliminar)
+							permisoUsuario.Eliminar = true;
+
+						if (!permisoUsuario.Gestion && permisoPerfil.Gestion)
+							permisoUsuario.Gestion = true;
+
+						if (!permisoUsuario.Imprimir && permisoPerfil.Imprimir)
+							permisoUsuario.Imprimir = true;
+
+						if (!permisoUsuario.Ingresar && permisoPerfil.Ingresar)
+							permisoUsuario.Ingresar = true;
+
+						listadoPerfil.Remove(permisoPerfil);
+					}
+				}
+
+				if (listadoPerfil.Count() > 0)
+				{
+					foreach (var permisoPerfil in listadoPerfil)
+					{
+						if (permisoPerfil.Activado || permisoPerfil.Anular || permisoPerfil.Editar || permisoPerfil.Eliminar ||
+							permisoPerfil.Gestion || permisoPerfil.Imprimir || permisoPerfil.Ingresar)
+						{
+							// agrega la opción en la lista de permisos del usuario
+							lista_permisos.Add(new PermisoUsuario
+							{
+								Activado = permisoPerfil.Activado,
+								Anular = permisoPerfil.Anular,
+								Editar = permisoPerfil.Editar,
+								Eliminar = permisoPerfil.Eliminar,
+								Gestion = permisoPerfil.Gestion,
+								Imprimir = permisoPerfil.Imprimir,
+								Ingresar = permisoPerfil.Ingresar,
+								Aplicacion = permisoPerfil.Aplicacion,
+								Opcion = permisoPerfil.Opcion,
+								Descripcion = permisoPerfil.Descripcion,
+								StrClaseCss = permisoPerfil.StrClaseCss,
+								StrUrl = permisoPerfil.StrUrl,
+								OpcionPadre = permisoPerfil.OpcionPadre
+							});
+						}
+					}
+				}
+
+				//return lista_permisos.OrderBy(x=>x.Opcion).ToList();
 				return lista_permisos;
 			}
 			catch (Exception exception)
 			{
 				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+		public List<PermisoPerfil> ObtenerPorPerfil(string perfil, bool es_servicio = false, string opcion_usuario = "*")
+		{
+			try
+			{
+
+				// obtiene aplicaciones relacionadas
+				List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
+
+				List<PermisoPerfil> listadoPerfil =
+						(from OpcPerfil in context.TblOpcXPerfil
+						 join Opcion in context.TblOpciones on OpcPerfil.Opcion equals Opcion.IdOpcion
+						 where (OpcPerfil.Perfil.Equals(perfil) || perfil.Equals("*"))
+						 && (Opcion.IdOpcion.Equals(opcion_usuario) || opcion_usuario.Equals("*"))
+						 && ids_apps.Contains(Opcion.Aplicacion) // opción de aplicación relacionada
+						 && Opcion.Menu.Equals("Ppal")
+						 && Opcion.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
+						 && !string.IsNullOrEmpty(Opcion.StrClaseCss)
+						 select new PermisoPerfil
+						 {
+							 Aplicacion = Opcion.Aplicacion.ToString(),
+							 Opcion = OpcPerfil.Opcion,
+							 Activado = OpcPerfil.Activado,
+							 Editar = OpcPerfil.Editar,
+							 Ingresar = OpcPerfil.Ingresar,
+							 Eliminar = OpcPerfil.Eliminar,
+							 Anular = OpcPerfil.Anular,
+							 Imprimir = OpcPerfil.Imprimir,
+							 Gestion = OpcPerfil.Gestion,
+							 Perfil = OpcPerfil.Perfil,
+							 Descripcion = Opcion.Descripcion,
+							 StrClaseCss = Opcion.StrClaseCss,
+							 StrUrl = Opcion.StrUrl,
+							 OpcionPadre = Opcion.OpcionPadre
+						 }).Distinct().ToList();
+
+
+				return listadoPerfil;
+			}
+			catch (Exception e)
+			{
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 		}
 
@@ -60,7 +204,7 @@ namespace HGICtrlGeneral.Usuarios
 							 && ids_apps.Contains(opciones.Aplicacion) // opción de aplicación relacionada
 							 && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 							 select opciones_por_usuario).FirstOrDefault();
-							 
+
 				return datos;
 			}
 			catch (Exception exception)
@@ -331,5 +475,8 @@ namespace HGICtrlGeneral.Usuarios
 		}
 
 
+
+	
 	}
 }
+

@@ -1,4 +1,5 @@
 ﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Objetos;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -98,12 +99,12 @@ namespace HGIData.Modelo
 		/// <summary>
 		/// Opción del usuario que está en ejecución
 		/// </summary>
-		private TblOpcXUsuario app_opcion_usuario;
+		private PermisoUsuario app_opcion_usuario;
 
 		/// <summary>
 		/// Opción del usuario que está en ejecución
 		/// </summary>
-		public TblOpcXUsuario App_Opcion_Usuario
+		public PermisoUsuario App_Opcion_Usuario
 		{
 			get { return app_opcion_usuario; }
 			set { app_opcion_usuario = value; }

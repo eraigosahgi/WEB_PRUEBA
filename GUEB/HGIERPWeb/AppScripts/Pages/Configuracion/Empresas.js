@@ -450,7 +450,9 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		value: false,
 		text: 'Impto. renta y compl. régimen ordinario',
 		onValueChanged: function (data) {
-			Datos_Resp05 = data.value;
+
+			Datos_Resp05 = (data.value) ? 1 : 0;
+
 		}
 	});
 
@@ -459,7 +461,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		value: false,
 		text: 'Retención en la fuente a título de renta',
 		onValueChanged: function (data) {
-			Datos_Resp07 = data.value;
+			Datos_Resp07 = (data.value) ? 1 : 0;
 		}
 	});
 
@@ -468,7 +470,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		value: false,
 		text: 'Retención en la fuente en el IVA',
 		onValueChanged: function (data) {
-			Datos_Resp09 = data.value;
+			Datos_Resp09 = (data.value) ? 1 : 0;
 		}
 	});
 
@@ -477,7 +479,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		value: false,
 		text: 'Gran Contribuyente',
 		onValueChanged: function (data) {
-			Datos_Resp13 = data.value;
+			Datos_Resp13 = (data.value) ? 1 : 0;
 		}
 	});
 
@@ -486,7 +488,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		value: false,
 		text: 'Auto Retenedor',
 		onValueChanged: function (data) {
-			Datos_Resp15 = data.value;
+			Datos_Resp15 = (data.value) ? 1 : 0;
 		}
 	});
 
@@ -495,7 +497,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		value: false,
 		text: 'Impuesto sobre la renta para la equidad CREE',
 		onValueChanged: function (data) {
-			Datos_Resp35 = data.value;
+			Datos_Resp35 = (data.value) ? 1 : 0;
 		}
 	});
 

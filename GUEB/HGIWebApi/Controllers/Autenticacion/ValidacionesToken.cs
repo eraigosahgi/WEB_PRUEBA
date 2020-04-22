@@ -1,5 +1,6 @@
 ﻿using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Objetos;
 using HGIData.Modelo;
 using HGIWebApi.ApiControllers;
 using HGIWebApi.Objects;
@@ -38,7 +39,15 @@ namespace HGIWebApi.Controllers.Autenticacion
 				modelo_autenticacion.App_Parametros = LlenarParametros(datos_token);
 
 				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
-				TblOpcXUsuario opcion_usuario = clase_permisos.Consultar(datos_token.CodigoUsuario, codigo_opcion);
+
+				//TblOpcXUsuario opcion_usuario = clase_permisos.Consultar(datos_token.CodigoUsuario, codigo_opcion);
+
+				//Se hace con validación de permisos para no enviar todas las peticiones a este metodo que es muy pesado
+				PermisoUsuario opcion_usuario = new PermisoUsuario();
+				if (valida_permiso)
+				{
+					opcion_usuario = clase_permisos.ConsultarPorUsuario(datos_token.CodigoUsuario, codigo_opcion).FirstOrDefault();
+				}
 
 				//Validamos que el token del usuario(token id usuario), si es diferente es porque entraron a otra sesión con el mismo usuario
 				if (!string.IsNullOrEmpty(codigo_opcion))
@@ -47,13 +56,16 @@ namespace HGIWebApi.Controllers.Autenticacion
 					if (opcion_usuario == null)
 						throw new ApplicationException(string.Format("El usuario no tiene permisos para la ejecución"));
 
+					Ctrl_Usuarios controlador_usuario = new Ctrl_Usuarios(modelo_autenticacion);
 
-					if ((opcion_usuario.TblUsuarios.IdToken.ToString() != datos_token.UsuarioToken))
+					TblUsuarios usuario = controlador_usuario.Consultar(datos_token.CodigoUsuario);
+
+					if ((usuario.IdToken.ToString() != datos_token.UsuarioToken))
 					{
 						throw new Exception("Se ha iniciado sesión desde otra ubicación.");
 					}
 
-					if (opcion_usuario.TblUsuarios.IntEstadoAd == 0 && opcion_usuario.TblUsuarios.IntEstadoCo == 0 && opcion_usuario.TblUsuarios.IntEstadoNo == 0 && opcion_usuario.TblUsuarios.IntEstadoPo == 0)
+					if (usuario.IntEstadoAd == 0 && usuario.IntEstadoCo == 0 && usuario.IntEstadoNo == 0 && usuario.IntEstadoPo == 0)
 					{
 						throw new Exception("Otro usuario lo ha desconectado");
 					}
