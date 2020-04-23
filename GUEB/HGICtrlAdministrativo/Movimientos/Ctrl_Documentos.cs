@@ -474,11 +474,11 @@ namespace HGICtrlAdministrativo.Movimientos
 			fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
 
 
-			int contabilizado = 2;
+			int contabilizado = 0;
 
 			if (incluye_sincronizado == true)
 			{
-				contabilizado = 0;
+				contabilizado = 2;
 			}
 
 			var datos = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
