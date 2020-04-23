@@ -16,6 +16,8 @@ using HGICtrlUtilidades.Enumerables.DatosFijos;
 using WebApi.Jwt.Filters;
 using System.Drawing;
 using HGICtrlUtilidades.Objetos.Generales;
+using HGICtrlGeneral.Terceros;
+using HGICtrlGeneral;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 {
@@ -206,6 +208,16 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(auth);
 				TblTransacciones transaccion = _transaccion.Consultar(id_transaccion);
 
+				Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
+				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
+				Ctrl_Terceros _obligado = new Ctrl_Terceros(auth);
+				TblTerceros obligado = _obligado.Consultar(empresa.StrNit);
+
+				if (obligado == null)
+				{
+					throw new Exception(string.Format("No se encontró información del obligado a Facturar con la identificacion: {0}", empresa.StrNit));
+				}
 
 				PeticionVistaPrevia Config = new PeticionVistaPrevia();
 
@@ -224,8 +236,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				if (documentos.TblDetalleDocumentos.Count() == 0)
 					throw new Exception("No se encontraron datos en el detalle.");
 
-				var Resultado = new { Documento = Cl_Seguridad.EncriptarObjeto(JsonConvert.SerializeObject(Config)), Ruta_Plataforma = _documento.ObtenerRutaVistaPrevia(transaccion) };
-				
+				var Resultado = new { Documento = Cl_Seguridad.EncriptarObjeto(JsonConvert.SerializeObject(Config)), Ruta_Plataforma = "http://localhost:61434/" };// _documento.ObtenerRutaVistaPrevia(transaccion) };
+
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, Resultado);
 			}
@@ -253,7 +265,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 			public string texto { get; set; }
 			public int codigo_formato { get; set; }
 			public bool marca_de_agua { get; set; }
-			
+
 
 		}
 
@@ -275,26 +287,26 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				TblTransacciones transaccion = _transaccion.Consultar(id_transaccion);
 
 				string ruta_plataforma = string.Empty;
-				
-				int tipo_documento=(transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode()) ? TipoDocumentoElectronico.Factura.GetHashCode() : transaccion.IntTipoDocumentoElectronico;
+
+				int tipo_documento = (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode()) ? TipoDocumentoElectronico.Factura.GetHashCode() : transaccion.IntTipoDocumentoElectronico;
 
 				switch (tipo_documento)
 				{
 					case 1:
 						HGInetFeAPI.ServicioFactura.Factura factura = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
-						return Request.CreateResponse(HttpStatusCode.OK, factura);						
+						return Request.CreateResponse(HttpStatusCode.OK, factura);
 					case 2:
 						HGInetFeAPI.ServicioNotaDebito.NotaDebito nota_debito = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
 						return Request.CreateResponse(HttpStatusCode.OK, nota_debito);
 					case 3:
 						HGInetFeAPI.ServicioNotaCredito.NotaCredito nota_credito = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
 						return Request.CreateResponse(HttpStatusCode.OK, nota_credito);
-						
+
 					default:
 						factura = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
 						return Request.CreateResponse(HttpStatusCode.OK, factura);
 				}
-								
+
 			}
 			catch (ExcepcionHgi e)
 			{
