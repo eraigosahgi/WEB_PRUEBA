@@ -9,7 +9,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 
 
 	$("#TxtEmpresaIdentificacion").dxTextBox({
-		tabIndex: 0,
+		tabIndex: 1000,
 		mode: "text",
 		placeholder: "Identificación Empresa",
 		onValueChanged: function (data) {
@@ -34,7 +34,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 
 
 	$("#TxtUsuarioCodigo").dxTextBox({
-		tabIndex: 1,
+		tabIndex: 1001,
 		mode: "text",
 		placeholder: "Usuario",
 		onValueChanged: function (data) {
@@ -49,7 +49,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 
 
 	$("#TxtUsuarioClave").dxTextBox({
-		tabIndex: 2,
+		tabIndex: 1002,
 		mode: "password",
 		placeholder: "Contraseña",
 		onValueChanged: function (data) {
@@ -64,7 +64,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 
 
 	$("#buttonAutenticar").dxButton({
-		tabIndex: 3,
+		tabIndex: 1003,
 		icon: "arrowright",
 		text: "Ingresar",
 		type: "default",
