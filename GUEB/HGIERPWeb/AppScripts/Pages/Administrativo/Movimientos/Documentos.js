@@ -129,6 +129,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 		};
 
 
+		
 		$("#filtros_Documento_Transaccion").dxDropDownBox({
 			dropDownOptions: { width: 500 },
 			valueExpr: "Codigo",
@@ -173,6 +174,34 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				e.component.on("valueChanged", function (args) {
 					var value = args.value;
 					dataGrid.selectRows(value, false);
+
+
+
+					$("#filtros_Documento_Transaccion").dxDropDownBox({
+						buttons: [{
+							name: "btnaceptar",
+							location: "before",
+							options: {
+								icon: "check",
+								type: "default",
+								visible: true,
+								onClick: function () {
+									$("#filtros_Documento_Transaccion").dxDropDownBox("instance").close();
+									$("#filtros_Documento_Transaccion").dxDropDownBox({
+										buttons: [{
+											options: {
+												visible: false,
+											}
+										}]
+									});
+
+								}
+							}
+						}]
+					});
+
+
+
 				});
 
 				return $dataGrid;
@@ -1062,9 +1091,19 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						onKeyDown: function (data) {
 							if (data.event.key == "F4") {
 								documento_detalle_activo = options.data;
-								AbrirModalDocumentoDetalleProductos(options.row.rowIndex + 1);
+								AbrirModalDocumentoDetalleProductos(options.row.rowIndex + 1, "");
 							}
-						}
+						},
+						buttons: [{
+							name: "BtnDocumento_Detalle_Producto_" + consecutivoProducto,
+							location: "after",
+							options: {
+								icon: "search",
+								onClick: function () {
+									AbrirModalDocumentoDetalleProductos(options.row.rowIndex + 1, "Boton");
+								}
+							}
+						}]
 
 
 					}).dxValidator({
@@ -2276,7 +2315,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	GuardarEncabezado = function () {
 
 
-		if (documento_maneja_consecutivo==false) {
+		if (documento_maneja_consecutivo == false) {
 			txt_hgi_Documento = $("#txtDocumento").val();
 		}
 
@@ -2787,8 +2826,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				//Se valida si manesa control de consecutivo
 				documento_maneja_consecutivo = datos.maneja_consecutivo;
 				//if (datos.maneja_consecutivo) {
-					//$("#txtDocumento").val(datos.ultimo_consecutivo + 1); //datos.ultimo_consecutivo
-					//txt_hgi_Documento = datos.ultimo_consecutivo + 1;
+				//$("#txtDocumento").val(datos.ultimo_consecutivo + 1); //datos.ultimo_consecutivo
+				//txt_hgi_Documento = datos.ultimo_consecutivo + 1;
 				//}
 
 				LimpiarDocumento();
@@ -2899,7 +2938,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 });
 
 //Controlador de Productos
+var foco_campo_actual_ = 1;
 app.controller('F4ProductosController', function F4ProductosController($scope, $rootScope, $location, SrvUnidades, SrvProductos, SrvConceptosNotasDIAN) {
+
+
+
 
 
 	$rootScope.ConsultarProductos = function () {
@@ -2925,7 +2968,11 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 				},
 				onContentReady: function (e) {
 					//Se coloca el foco en el filtro ya que se pierde cuando se hace una busqueda
-					$('#txtFiltroCodigo_F4Producto').focus();
+					if (foco_campo_actual_ == 'descripcion') {
+						$('#txtFiltroDescripcion_').focus();
+					} else {
+						$('#txtFiltroCodigo_').focus();
+					}
 				},
 				onKeyDown: function (data) {
 					if (data.event.originalEvent.key == 'Enter') {
@@ -2968,6 +3015,8 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 				//}
 				]
 			});
+
+
 		});
 	}
 
@@ -3093,14 +3142,12 @@ function ActualizarDocumentoDetalle(detalle, index) {
 	}
 }
 
-function AbrirModalDocumentoDetalleProductos(control) {
+function AbrirModalDocumentoDetalleProductos(control, tipo) {
 	//Asignamos el nombre del control que esta solicitando la busqueda del producto
 	documento_idControlProducto = control;
 
-	if (event.keyCode == "115") {
-		setTimeout(function () {
-			$('#gridF4Productos :input:first').focus();
-		}, 1000);
+	if (event.keyCode == "115" || tipo == "Boton") {
+
 
 		//Obtener_F4_Prodcuto(0);
 		abrirModal("modal_F4_Productos");
@@ -3112,19 +3159,58 @@ function AbrirModalDocumentoDetalleProductos(control) {
 		}
 
 
-		$('#txtFiltroCodigo_F4Producto').keydown(function (event) {
+		//$('#txtFiltroCodigo_F4Producto').keydown(function (event) {
+		//	if (event.keyCode == 40) {
+		//		$('#gridF4Productos tr:eq(2)').focus();
+		//	}
+		//});
+
+		//$('#gridF4Productos').dxDataGrid({ focusedRowIndex: 0 });
+
+		//try {
+		//	$('#txtFiltroCodigo_F4Producto').focus();
+		//} catch (e) {
+
+		//}
+
+
+
+		////*********Se agrega procedimiento para crear funciones de teclas en el grid
+		$('#gridF4Productos :input:eq(1)').focus();
+		$('#gridF4Productos :input:first').attr('id', 'txtFiltroCodigo_');
+		$('#gridF4Productos :input:first').attr('tabindex', '1000000');
+		$('#gridF4Productos :input:eq(1)').attr('tabindex', '1000001');
+		$('#gridF4Productos :input:eq(1)').attr('id', 'txtFiltroDescripcion_');
+		$('#txtFiltroCodigo_').attr('title', 'Para buscar por la descripción presione la tecla enter o la tecla Tab');
+		$('#txtFiltroCodigo_').keydown(function (event) {
+			if (event.keyCode == 39) {
+				$('#txtFiltroDescripcion_').focus();
+			}
 			if (event.keyCode == 40) {
+				$('#gridF4Productos').dxDataGrid({ focusedRowIndex: 0 });
 				$('#gridF4Productos tr:eq(2)').focus();
 			}
 		});
+		$('#txtFiltroDescripcion_').keydown(function (event) {
+			if (event.keyCode == 37) {
+				$('#txtFiltroCodigo_').focus();
+			} if (event.keyCode == 40) {
+				$('#gridF4Productos').dxDataGrid({ focusedRowIndex: 0 });
+				$('#gridF4Productos tr:eq(2)').focus();
+			}
+		});
+		$('#txtFiltroCodigo_').focus(function () {
+			$('#gridF4Productos').dxDataGrid({ focusedRowIndex: -1 });
+			foco_campo_actual_ = 'codigo';
+		});
+		$('#txtFiltroDescripcion_').focus(function () {
+			$('#gridF4Productos').dxDataGrid({ focusedRowIndex: -1 });
+			foco_campo_actual_ = 'descripcion';
+		});
 
-		$('#gridF4Productos').dxDataGrid({ focusedRowIndex: 0 });
+		$('#gridF4Productos').dxDataGrid("instance").clearFilter();
 
-		try {
-			$('#txtFiltroCodigo_F4Producto').focus();
-		} catch (e) {
 
-		}
 	}
 }
 
