@@ -236,7 +236,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				if (documentos.TblDetalleDocumentos.Count() == 0)
 					throw new Exception("No se encontraron datos en el detalle.");
 
-				var Resultado = new { Documento = Cl_Seguridad.EncriptarObjeto(JsonConvert.SerializeObject(Config)), Ruta_Plataforma = "http://localhost:61434/" };// _documento.ObtenerRutaVistaPrevia(transaccion) };
+				var Resultado = new { Documento = Cl_Seguridad.EncriptarObjeto(JsonConvert.SerializeObject(Config)), Ruta_Plataforma = _documento.ObtenerRutaVistaPrevia(transaccion) };
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, Resultado);
