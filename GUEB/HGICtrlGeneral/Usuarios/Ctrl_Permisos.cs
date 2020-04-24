@@ -103,9 +103,73 @@ namespace HGICtrlGeneral.Usuarios
 					}
 				}
 
-				if (listadoPerfil.Count() > 0)
+
+				//Se unen los permisos por perfil en uno solo/////*******************************
+				string permiso_anterior = string.Empty;
+				List<PermisoPerfil> listado_permiso_por_perfil_unificado = new List<PermisoPerfil>();
+				foreach (var permisoUsuario in listadoPerfil.OrderBy(x => x.Opcion))
 				{
-					foreach (var permisoPerfil in listadoPerfil)
+					if (!permisoUsuario.Opcion.Equals(permiso_anterior))
+					{						
+						listadoPermisoPerfil = listadoPerfil.Where(_opcion => _opcion.Opcion.Equals(permisoUsuario.Opcion)).ToList();
+
+						foreach (var permisoPerfil in listadoPermisoPerfil)
+						{
+							if (!permisoUsuario.Activado && permisoPerfil.Activado)
+								permisoUsuario.Activado = true;
+
+							if (!permisoUsuario.Anular && permisoPerfil.Anular)
+								permisoUsuario.Anular = true;
+
+							if (!permisoUsuario.Editar && permisoPerfil.Editar)
+								permisoUsuario.Editar = true;
+
+							if (!permisoUsuario.Eliminar && permisoPerfil.Eliminar)
+								permisoUsuario.Eliminar = true;
+
+							if (!permisoUsuario.Gestion && permisoPerfil.Gestion)
+								permisoUsuario.Gestion = true;
+
+							if (!permisoUsuario.Imprimir && permisoPerfil.Imprimir)
+								permisoUsuario.Imprimir = true;
+
+							if (!permisoUsuario.Ingresar && permisoPerfil.Ingresar)
+								permisoUsuario.Ingresar = true;
+
+							listadoPerfil.Remove(permisoPerfil);
+						}
+
+						listado_permiso_por_perfil_unificado.Add(new PermisoPerfil
+						{
+							Activado = permisoUsuario.Activado,
+							Anular = permisoUsuario.Anular,
+							Editar = permisoUsuario.Editar,
+							Eliminar = permisoUsuario.Eliminar,
+							Gestion = permisoUsuario.Gestion,
+							Imprimir = permisoUsuario.Imprimir,
+							Ingresar = permisoUsuario.Ingresar,
+							Aplicacion = permisoUsuario.Aplicacion,
+							Opcion = permisoUsuario.Opcion,
+							Descripcion = permisoUsuario.Descripcion,
+							StrClaseCss = permisoUsuario.StrClaseCss,
+							StrUrl = permisoUsuario.StrUrl,
+							OpcionPadre = permisoUsuario.OpcionPadre
+						});
+
+						permiso_anterior = permisoUsuario.Opcion;
+					}
+
+				}
+				//Se unen los permisos por perfil en uno solo/////***********************************
+
+
+
+
+
+
+				if (listado_permiso_por_perfil_unificado.Count() > 0)
+				{
+					foreach (var permisoPerfil in listado_permiso_por_perfil_unificado)
 					{
 						if (permisoPerfil.Activado || permisoPerfil.Anular || permisoPerfil.Editar || permisoPerfil.Eliminar ||
 							permisoPerfil.Gestion || permisoPerfil.Imprimir || permisoPerfil.Ingresar)
@@ -130,9 +194,8 @@ namespace HGICtrlGeneral.Usuarios
 						}
 					}
 				}
-
-				//return lista_permisos.OrderBy(x=>x.Opcion).ToList();
-				return lista_permisos;
+				
+				return lista_permisos.OrderBy(x => x.Opcion).ToList();
 			}
 			catch (Exception exception)
 			{
