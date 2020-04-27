@@ -59,7 +59,9 @@ namespace HGICtrlGeneral.Terceros
 		/// <returns></returns>
 		public List<TblTerceros> ConsultarConPaginacion(int desde, int hasta)
 		{
-			var datos = (from item in context.TblTerceros
+
+			context.Configuration.LazyLoadingEnabled = false;
+			var datos = (from item in context.TblTerceros.AsNoTracking()
 						 select item).OrderBy(x => x.StrIdTercero).Skip(desde).Take(hasta).ToList();
 
 			return datos;

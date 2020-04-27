@@ -50,6 +50,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			//*************************************************************************				
 			CantRegCargados = AlmacenProductos._array.length;
 			CargarAsyn();
+			imagen_de_carga = false;
 			function CargarAsyn() {
 				SrvProductos.ObtenerConPaginacion(CantRegCargados, TotalRegistros).then(function (data) {
 					CantRegCargados += data.Datos.length;
@@ -57,6 +58,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 						CargarProductos(data.Datos);
 						CargarAsyn();
 					} else {
+						imagen_de_carga = true;
 						$('#waitRegistros').hide();
 					}
 

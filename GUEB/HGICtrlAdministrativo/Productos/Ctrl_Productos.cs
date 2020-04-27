@@ -24,6 +24,7 @@ namespace HGICtrlAdministrativo.Productos
 		/// <returns>objetos</returns>
 		public List<TblProductos> Consultar()
 		{
+			context.Configuration.LazyLoadingEnabled = false;
 			var datos = (from item in context.TblProductos.AsNoTracking()
 						 select item).ToList();
 
@@ -38,7 +39,8 @@ namespace HGICtrlAdministrativo.Productos
 		/// <returns></returns>
 		public List<TblProductos> ConsultarConPaginacion(int desde, int hasta)
 		{
-			var datos = (from item in context.TblProductos
+			context.Configuration.LazyLoadingEnabled = false;			
+			var datos = (from item in context.TblProductos.AsNoTracking()
 						 select item).OrderBy(x=>x.StrIdProducto).Skip(desde).Take(hasta).ToList();
 
 			return datos;

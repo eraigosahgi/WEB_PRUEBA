@@ -46,12 +46,16 @@ Proceso = "Nuevo";
 
 
 
-app.controller('ConsultaTercerosController', function ConsultaTercerosController($scope, $rootScope, $location, SrvComboTabla, SrvTerceros) {
+app.controller('ConsultaTercerosController', function ConsultaTercerosController($scope, $rootScope, $location, SrvComboTabla, SrvTerceros, SrvCiudades) {
 
 	$('#lbltituloPagina').text("Maestro de Terceros");
 	$('#lblRutaPagina').text("Terceros");
 
+	var Lista_Ciudades = [];
+
 	Maestro_Terceros_Obtener();
+
+
 
 	function Maestro_Terceros_Obtener() {
 		Terceros_Storage = [];
@@ -59,26 +63,31 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 			key: "IdSeguridad",
 			data: Terceros_Storage
 		});
-		SrvTerceros.ObtenerConPaginacion(Desde, Hasta).then(function (response) {
+		SrvCiudades.Obtener().then(function (ciudades) {
+			Lista_Ciudades = ciudades.Datos;
+			SrvTerceros.ObtenerConPaginacion(Desde, Hasta).then(function (response) {
 
-			$rootScope.consultarTerceros(response);
-			//*************************************************************************				
-			CantRegCargados = AlmacenTerceros._array.length;
-			CargarAsyn();
-			function CargarAsyn() {
-				SrvTerceros.ObtenerConPaginacion(CantRegCargados, TotalRegistros).then(function (data) {
-					CantRegCargados += data.Datos.length;
-					data = data.Datos;
-					if (data.length > 0) {
-						CargarTerceros(data);
-						CargarAsyn();
-					} else {
-						$('#waitRegistros').hide();
-					}
+				$rootScope.consultarTerceros(response);
+				//*************************************************************************				
+				CantRegCargados = AlmacenTerceros._array.length;
+				CargarAsyn();
+				imagen_de_carga = false;
+				function CargarAsyn() {
+					SrvTerceros.ObtenerConPaginacion(CantRegCargados, TotalRegistros).then(function (data) {
+						CantRegCargados += data.Datos.length;
+						data = data.Datos;
+						if (data.length > 0) {
+							CargarTerceros(data);
+							CargarAsyn();
+						} else {
+							imagen_de_carga = true;
+							$('#waitRegistros').hide();
+						}
 
-				});
-			}
-			//*************************************************************************	
+					});
+				}
+				//*************************************************************************	
+			});
 		});
 	}
 
@@ -228,11 +237,18 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 				caption: "Teléfono",
 				dataField: "StrTelefono",
 				dataType: "string"
-			}, {
+			},
+
+			{
 				caption: "Ciudad",
-				dataField: "Nombre_ciudad",
-				dataType: "string"
-			}, {
+				dataField: "StrCiudad",
+				lookup: {
+					dataSource: Lista_Ciudades,
+					valueExpr: "StrIdCiudad",
+					displayExpr: "StrDescripcion"
+				}
+			},			
+			{
 				caption: "Código Ciudad",
 				dataField: "StrCiudad",
 				dataType: "string",

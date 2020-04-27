@@ -1,4 +1,6 @@
-﻿var Interceptor = function ($q) {
+﻿
+var imagen_de_carga = true;
+var Interceptor = function ($q) {
 	return {
 		//Inicia Proceso
 		request: function (config) {
@@ -25,7 +27,9 @@ var myInterceptorToken = function ($q) {
 		//Inicia Proceso
 		request: function (config) {
 
-			$('#wait').show();
+			if (imagen_de_carga) {
+				$('#wait').show();
+			}
 
 			//Se anexa codigo para la administracion del token.
 			config.headers = config.headers || {};
@@ -61,15 +65,15 @@ var myInterceptorToken = function ($q) {
 				}
 				if (rejection.data == "Se ha iniciado sesión desde otra ubicación.") {
 					sesionexpiro("Se ha iniciado sesión desde otra ubicación.");
-				}				
+				}
 				if (rejection.statusText == "Invalid token") {
 					sesionexpiro();
 				}
 
 				if (rejection.data == "Otro usuario lo ha desconectado") {
 					sesionexpiro("Otro usuario lo ha desconectado.");
-				}				
-				
+				}
+
 
 				return $q.reject(rejection);
 			}
