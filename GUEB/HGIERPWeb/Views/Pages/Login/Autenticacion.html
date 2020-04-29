@@ -72,7 +72,7 @@
 
 </head>
 
-<body style="background:#5b5b5f" ng-app="AppAutenticacion" ng-controller="ControllerAutenticacion">
+<body style="background-image:url(../../../assets/img/fondo.jpg);" ng-app="AppAutenticacion" ng-controller="ControllerAutenticacion">
 
 
 	<div id="wait" style="display: none; z-index: 9999;">
@@ -93,12 +93,12 @@
 
 				<!-- Login card -->
 				<form data-ng-submit="onFormSubmit($event)" class="login-form">
-					<div class="card mb-0">
+					<div class="card col-md-12 offset-11" style="background-color: rgba(100, 90, 60, 0.5);">
 						<div class="card-body">
 							<div class="text-center mb-3">
 								<img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%;" />
-								<h5 class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Inicio de Sesión</font></font></h5>
-								<span class="d-block text-muted"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Ingrese sus credenciales</font></font></span>
+								<h5 class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;  color:white" ">Inicio de Sesión</font></font></h5>
+								<span class="d-block text-muted"><font style="vertical-align: inherit;"><font style="vertical-align: inherit; color:white">Ingrese sus credenciales</font></font></span>
 							</div>
 
 							<div class="form-group">
@@ -123,7 +123,12 @@
 							</div>
 
 
-							<span class="form-text text-center text-muted"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Al continuar, confirma que ha leído nuestros </font></font><a href="#"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Términos y condiciones</font></font></a><font style="vertical-align: inherit;"><font style="vertical-align: inherit;"> y </font><font style="vertical-align: inherit;">nuestra </font></font><a href="#"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Política de cookies</font></font></a></span>
+							<span class="form-text text-center text-muted">
+								<font style="vertical-align: inherit;"><font style="vertical-align: inherit; color:white">Al continuar, confirma que ha leído nuestros </font></font>
+								<a href="#"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Términos y condiciones</font></font></a>
+								<font style="vertical-align: inherit;"><font style="vertical-align: inherit; color:white"> y </font><font style="vertical-align: inherit;color:white">nuestra </font></font>
+								<a href="#"><font style="vertical-align: inherit;"><font style="vertical-align: inherit; color:white">Política de cookies</font></font></a>
+							</span>
 						</div>
 					</div>
 				</form>
@@ -152,7 +157,7 @@
 
 				</div>
 
-				<div class="row">					
+				<div class="row">
 
 					<div style="padding:40px;" id="Grid_Conexiones_Disponibles"></div>
 					<div style="margin: 20px;padding-right: 60px;margin-top: -20px;" class="col-md-12 text-right">

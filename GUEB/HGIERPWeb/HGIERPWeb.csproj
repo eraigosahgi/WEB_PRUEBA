@@ -34,6 +34,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -223,6 +224,7 @@
     <Content Include="assets\css\layout.css" />
     <Content Include="assets\css\layout.min.css" />
     <Content Include="assets\css\style_happgi.css" />
+    <Content Include="assets\img\fondo.jpg" />
     <Content Include="assets\img\Loading.gif" />
     <Content Include="assets\img\LogoAplicacion.png" />
     <Content Include="assets\img\LogoAppBlanco.png" />
@@ -3220,7 +3222,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:56634/</IISUrl>
+          <IISUrl>http://localhost:52623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
