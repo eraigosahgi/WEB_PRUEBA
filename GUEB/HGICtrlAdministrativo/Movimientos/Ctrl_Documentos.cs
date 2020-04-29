@@ -541,6 +541,24 @@ namespace HGICtrlAdministrativo.Movimientos
 
 		}
 
+		/// <summary>
+		/// Obtiene Documentos que esten relacionados en transaccion auxiliar y doc ref
+		/// </summary>
+		/// <param name="codigo_transaccion_aux">Codigo transaccion auxiliar</param>
+		/// <param name="documento_ref">Documento referencia</param>
+		/// <returns></returns>
+		public List<TblDocumentos> ConsultarPorTransAux(string codigo_transaccion_aux, int documento_ref)
+		{
+			var datos = (from item in context.TblDocumentos
+					//.Include("TblDetalleDocumentos")
+				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+				      && item.IntTranAux.Equals(codigo_transaccion_aux)
+				      && item.IntDocRef == documento_ref
+						 select item).ToList();
+
+			return datos;
+		}
+
 
 		public TblFacturaE Enviar_FE(List<Guid> list_id_documento, string idtransaccion)
 		{
@@ -630,6 +648,13 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				}
 
+				//Si es punto de venta y va eliminar el documento se elimina el pago
+				if (transaccion.IntPuntoVenta == 1  && seccion == 1 && operacion == 2)
+				{
+					Ctrl_DocumentosPagos _pago = new Ctrl_DocumentosPagos(autenticacion);
+					_pago.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
+				}
+
 				//Validacion de sincronizacion y afectacion de notas credito
 				if (transaccion.IntTipoDocumentoElectronico > 0)
 				{
@@ -637,6 +662,35 @@ namespace HGICtrlAdministrativo.Movimientos
 					TblFacturaE doc_facturae = _facturae.ConsultarPorCodigo((Guid)documento.IdSeguridad);
 					if (doc_facturae != null && doc_facturae.IntProceso > 6)
 						throw new ApplicationException("El documento ya fue sincronizado a Facturación Electrónica.");
+					
+					//Validacion de la Factura
+					if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode())
+					{
+						//Valida que si se va eliminar no tenga una nota credito o debito asociada
+						if (seccion == 1 && operacion == 2)
+						{
+							List<TblDocumentos> list_doc_auxiliar = ConsultarPorTransAux(documento.IntTransaccion, documento.IntDocumento);
+							string lista_doc = string.Empty;
+							if (list_doc_auxiliar != null)
+							{
+								foreach (TblDocumentos item in list_doc_auxiliar)
+								{
+									if (string.IsNullOrEmpty(lista_doc))
+									{
+										lista_doc = string.Format("Tran:{0} - Doc:{1}", item.IntTransaccion, item.IntDocumento);
+									}
+									else
+									{
+										lista_doc = string.Format("{0},Tran:{1} - Doc:{2}", lista_doc, item.IntTransaccion, item.IntDocumento);
+									}
+										
+								}
+								throw new ApplicationException(String.Format("Acción no permitida, el documento se encuentra asociado en {0}",lista_doc));
+							}
+								
+						}
+
+					}
 
 					if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
 					{
@@ -651,6 +705,14 @@ namespace HGICtrlAdministrativo.Movimientos
 
 						if (!documento.StrTercero.Equals(doc_auxiliar.StrTercero))
 							throw new ApplicationException(string.Format("El documento {0} no corresponde al tercero", documento.IntDocRef));
+
+						//Si va eliminar el documento se elimina el pago cuando sea un nota
+						if (seccion == 1 && operacion == 2)
+						{
+							Ctrl_DocumentosPagos _pago = new Ctrl_DocumentosPagos(autenticacion);
+							_pago.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
+
+						}
 
 					}
 
@@ -946,8 +1008,6 @@ namespace HGICtrlAdministrativo.Movimientos
 			//Proceso que hace ERP
 			TotalesDocumento(ref objeto);
 		}
-
-
 
 	}
 }
