@@ -181,7 +181,7 @@ namespace WebApi.Jwt
 						//Validamos que la ultima empresa donde estaba el usuario logeado exista, de lo contrario el tiempo del token debe quedar por defecto ya que si no esto genera un error.
 						if (empresa_actual != null)
 						{
-							if (empresa_actual.IntTiempoToken > 0)
+							if (empresa_actual.IntTiempoToken > 720) 
 								tiempo_token = empresa_actual.IntTiempoToken;
 						}
 
