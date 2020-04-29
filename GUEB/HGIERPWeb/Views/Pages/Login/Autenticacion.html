@@ -72,7 +72,7 @@
 
 </head>
 
-<body style="background-image:url(../../../assets/img/fondo.jpg);" ng-app="AppAutenticacion" ng-controller="ControllerAutenticacion">
+<body style="background:url(../../../assets/img/fondo.jpg) no-repeat;background-size: cover; -moz-background-size: cover; -webkit-background-size: cover; -o-background-size: cover;" ng-app="AppAutenticacion" ng-controller="ControllerAutenticacion">
 
 
 	<div id="wait" style="display: none; z-index: 9999;">
@@ -98,7 +98,6 @@
 							<div class="text-center mb-3">
 								<img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%;" />
 								<h5 class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;  color:white" ">Inicio de Sesión</font></font></h5>
-								<span class="d-block text-muted"><font style="vertical-align: inherit;"><font style="vertical-align: inherit; color:white">Ingrese sus credenciales</font></font></span>
 							</div>
 
 							<div class="form-group">
@@ -115,20 +114,27 @@
 
 							<div id="summary"></div>
 							<div class="form-group d-flex align-items-center">
-								<a href="#" class="ml-auto" data-ng-click="AbirModalCambioClave();"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">¿Se te olvidó tu contraseña?</font></font></a>
+								<a href="#" class="ml-auto" style="vertical-align: inherit; text-decoration-line: underline; color:white" data-ng-click="AbirModalCambioClave();">
+									¿Se te olvidó tu contraseña?
+								</a>
 							</div>
 
 							<div class="form-group">
 								<div class="btn btn-block" id="buttonAutenticar"></div>
 							</div>
 
-
-							<span class="form-text text-center text-muted">
-								<font style="vertical-align: inherit;"><font style="vertical-align: inherit; color:white">Al continuar, confirma que ha leído nuestros </font></font>
-								<a href="#"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Términos y condiciones</font></font></a>
-								<font style="vertical-align: inherit;"><font style="vertical-align: inherit; color:white"> y </font><font style="vertical-align: inherit;color:white">nuestra </font></font>
-								<a href="#"><font style="vertical-align: inherit;"><font style="vertical-align: inherit; color:white">Política de cookies</font></font></a>
+							<!--<span class="form-text text-center" style="color:white">
+								Al continuar, confirma que ha leído nuestros
+								<a href="#" style="text-decoration-line: underline; color:white">Términos y condiciones</a>
+								y nuestra Política de cookies
+							</span>-->
+							<br />
+							<span class="form-text text-center" style="color:white">
+								Navegadores:<br />
+								Google Chrome v81 o superior<br />
+								Firefox v75 o superior
 							</span>
+
 						</div>
 					</div>
 				</form>
