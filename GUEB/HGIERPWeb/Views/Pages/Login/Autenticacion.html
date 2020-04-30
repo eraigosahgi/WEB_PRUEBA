@@ -72,7 +72,7 @@
 
 </head>
 
-<body style="background:url(../../../assets/img/fondo.jpg) no-repeat;background-size: cover; -moz-background-size: cover; -webkit-background-size: cover; -o-background-size: cover;" ng-app="AppAutenticacion" ng-controller="ControllerAutenticacion">
+<body style="background:url(../../../assets/img/FondoLogin.jpg); no-repeat; background-size: unset; -moz-background-size: cover; -webkit-background-size: cover; -o-background-size: cover;" ng-app="AppAutenticacion" ng-controller="ControllerAutenticacion">
 
 
 	<div id="wait" style="display: none; z-index: 9999;">
@@ -93,11 +93,11 @@
 
 				<!-- Login card -->
 				<form data-ng-submit="onFormSubmit($event)" class="login-form">
-					<div class="card col-md-12 offset-11" style="background-color: rgba(100, 90, 60, 0.5);">
+					<div class="card mb-0">
 						<div class="card-body">
 							<div class="text-center mb-3">
 								<img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%;" />
-								<h5 class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;  color:white" ">Inicio de Sesión</font></font></h5>
+								<h5 class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Inicio de Sesión</font></font></h5>
 							</div>
 
 							<div class="form-group">
@@ -114,7 +114,7 @@
 
 							<div id="summary"></div>
 							<div class="form-group d-flex align-items-center">
-								<a href="#" class="ml-auto" style="vertical-align: inherit; text-decoration-line: underline; color:white" data-ng-click="AbirModalCambioClave();">
+								<a href="#" class="ml-auto" style="vertical-align: inherit; text-decoration-line: underline;" data-ng-click="AbirModalCambioClave();">
 									¿Se te olvidó tu contraseña?
 								</a>
 							</div>
@@ -128,8 +128,9 @@
 								<a href="#" style="text-decoration-line: underline; color:white">Términos y condiciones</a>
 								y nuestra Política de cookies
 							</span>-->
+
 							<br />
-							<span class="form-text text-center" style="color:white">
+							<span class="form-text text-center text-muted">
 								Navegadores:<br />
 								Google Chrome v81 o superior<br />
 								Firefox v75 o superior
