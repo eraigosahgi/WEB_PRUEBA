@@ -5,8 +5,8 @@
 	.service('SrvCiudades', function ($http, $location, $q) {
 
 		//Obtener todas las Ciudades
-		this.Obtener = function () {
-			return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Ciudades/Consultar').then(function (response) {
+		this.Obtener = function (valida_permiso) {
+			return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Ciudades/Consultar?valida_permiso=' + valida_permiso).then(function (response) {
 				return response.data;
 			}, function (response) {
 				ErrorGeneral(response.data);

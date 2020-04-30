@@ -63,7 +63,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 			key: "IdSeguridad",
 			data: Terceros_Storage
 		});
-		SrvCiudades.Obtener().then(function (ciudades) {
+		SrvCiudades.Obtener(false).then(function (ciudades) {
 			Lista_Ciudades = ciudades.Datos;
 			SrvTerceros.ObtenerConPaginacion(Desde, Hasta).then(function (response) {
 
