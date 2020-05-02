@@ -43,8 +43,8 @@ namespace HGICtrlAdministrativo.Movimientos
 			Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
 			string url_plataforma = clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, aenum_ambiente, 1);
 
-			try
-			{
+			//try
+			//{
 
 				if (id_documentos == null)
 					throw new ApplicationException("No se encontraron datos.");
@@ -58,6 +58,8 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				Ctrl_Terceros _obligado = new Ctrl_Terceros(autenticacion);
 				TblTerceros obligado = _obligado.Consultar(empresa.StrNit);
+				if (obligado == null)
+					throw new ApplicationException(string.Format("No se encontraron datos del Obligado a facturar con identificación {0}", empresa.StrNit));
 
 				foreach (Guid item in id_documentos)
 				{
@@ -172,17 +174,24 @@ namespace HGICtrlAdministrativo.Movimientos
 						}
 
 					}
+					//catch (ExcepcionHgi e)
+					//{
+					//	_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+					//	_facturae.Actualizar(respuesta_Fe, transaccion, e.MensajeResultado);
+					//}
 					catch (ExcepcionHgi e)
-					{
-						_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-						_facturae.Actualizar(respuesta_Fe, transaccion, e.MensajeResultado);
-					}
-					catch (Exception e)
 					{
 						string mensaje_adicional = string.Empty;
 
-						_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-						_facturae.Actualizar(respuesta_Fe, transaccion, e.Message);
+						if (string.IsNullOrWhiteSpace(e.MensajeAdicional))
+						{
+							_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+							_facturae.Actualizar(respuesta_Fe, transaccion, e.Message);
+						}
+						else
+						{
+							mensaje_adicional = e.Excepcion.Message;
+						}
 
 						//if (objeto != null)
 						//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
@@ -195,15 +204,16 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Format("No se procesaron los documentos de la Transacción {0}", transaccion.IntIdTransaccion);
+			//}
+			//catch (ExcepcionHgi e)
+			//{
+			//	string mensaje_adicional = string.Format("No se procesaron los documentos de la Transacción {0}", transaccion.IntIdTransaccion);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-				return false;
-				throw excepcion;
-			}
+			//	ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				
+			//	return false;
+			//	throw excepcion;
+			//}
 		}
 
 
@@ -430,6 +440,8 @@ namespace HGICtrlAdministrativo.Movimientos
 			//Llenado del Adquiriente
 			Ctrl_Terceros _adquiriente = new Ctrl_Terceros(autenticacion);
 			TblTerceros Adquiriente = _adquiriente.Consultar(documento.StrTercero);
+			if (Adquiriente == null)
+				throw new ApplicationException(string.Format("No se encontraron datos del Adquiriente con identificación {0}", documento.StrTercero));
 			documento_obj.DatosAdquiriente = ConvertirFETerceros(Adquiriente, tipo_doc);
 			documento_obj.IdentificacionProveedor = Adquiriente.StrProvTecnologico;
 
@@ -822,6 +834,8 @@ namespace HGICtrlAdministrativo.Movimientos
 				Ctrl_Terceros _obligado = new Ctrl_Terceros(autenticacion);
 				TblTerceros obligado = _obligado.Consultar(empresa.StrNit);
 
+				if (obligado == null)
+					throw new ApplicationException(string.Format("No se encontraron datos del Obligado a facturar con identificación {0}", empresa.StrNit));
 
 				////se valida si hay que resetear por que ya se sincronizo segun la CantidadEnvioDoc 
 				//if (instanciar == true)

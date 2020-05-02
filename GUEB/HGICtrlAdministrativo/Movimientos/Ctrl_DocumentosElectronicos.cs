@@ -39,16 +39,16 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 			}
-			catch (Exception e)
+			catch (ExcepcionHgi e)
 			{
-				string mensaje_adicional = string.Empty;
+				try
+				{
+					Cl_RegistroLog.Guardar(string.Format(list_id_documento.FirstOrDefault().ToString()), "documentos", e.MensajeAdicional, e.MensajeResultado);
+				}
+				catch (Exception)
+				{ }
 
-				//if (objeto_retorno != null)
-				//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto_retorno.IntTransaccion, objeto_retorno.IntDocumento);
-
-				Cl_RegistroLog.Guardar(idtransaccion, "documentos_electronicos", e.Message, e.InnerException.Message);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, e.MensajeAdicional);
 			}
 
 			return objeto_retorno;
@@ -154,7 +154,55 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd = ConsultarPorCodigo(Guid.Parse(item.CodigoRegistro));
 
 					if (objeto_bd == null)
-						throw new ApplicationException("No se encontraron datos para actualizar en FactuaE.");
+					{
+						//Busco en la BD si el documento existe pero con otros criterios
+						Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
+						TblDocumentos doc_bd =_documento.ConsultarPorCodigo(transaccion.IntIdTransaccion, (int)item.Documento);
+						bool coincide = false;
+						if (doc_bd != null)
+						{
+							string numero_resolucion = transaccion.StrNumResolucion;
+							//Las notas no tienen resolucion y la plataforma es la que la crea, si este es el caso los dos parametros de actualizacion sera identificacion y prefijo del documento
+							if (item.DocumentoTipo == TipoDocumentoElectronico.NotaCredito.GetHashCode() || item.DocumentoTipo == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+							{
+								numero_resolucion = item.NumeroResolucion;
+							}
+							if (doc_bd.StrTercero.Equals(item.Identificacion) && transaccion.StrPrefijo.Equals(item.Prefijo) && numero_resolucion.Equals(item.NumeroResolucion))
+							{
+								//Obtengo el documento de TblFacturaE con el Idseguridad que esta en la BD local
+								objeto_bd = ConsultarPorCodigo(doc_bd.IdSeguridad);
+
+								//Actualizo el Idseguridad de TblDocumentos con el que fue enviado a plataforma
+								doc_bd.IdSeguridad = Guid.Parse(item.CodigoRegistro);
+								try
+								{
+									_documento.Edit(doc_bd);
+								}
+								catch (Exception)
+								{
+									throw new ApplicationException("No se actualizó resgistro en la base de datos");
+								}
+
+								//Actualizo el Idseguridad de TblFacturaE con el que fue enviado a plataforma
+								try
+								{
+									objeto_bd.IdSeguridad = Guid.Parse(item.CodigoRegistro);
+									objeto_bd = this.Edit(objeto_bd);
+								}
+								catch (Exception)
+								{
+									throw new ApplicationException("No se actualizó resgistro en la base de datos");
+								}
+								coincide = true;
+							}
+						}
+						
+						if (coincide == false)
+						{
+							throw new ApplicationException("No se encontraron datos para actualizar en FactuaE.");
+						}
+					}
+						
 
 					//Se valida si genero error el proceso antes de enviar para que solo actualice el mensaje que genero
 					if (!string.IsNullOrEmpty(error_mensaje))
