@@ -584,7 +584,12 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto_retorno != null)
 					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto_retorno.IntTransaccion, objeto_retorno.IntDocumento);
 
-				Cl_RegistroLog.Guardar(string.Format(list_id_documento.FirstOrDefault().ToString()), "documentos", e.Message, e.InnerException.Message);
+				try
+				{
+					Cl_RegistroLog.Guardar(string.Format(list_id_documento.FirstOrDefault().ToString()), "documentos", e.Message, e.InnerException.Message);
+				}
+				catch (Exception)
+				{}
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
@@ -671,7 +676,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						{
 							List<TblDocumentos> list_doc_auxiliar = ConsultarPorTransAux(documento.IntTransaccion, documento.IntDocumento);
 							string lista_doc = string.Empty;
-							if (list_doc_auxiliar != null)
+							if (list_doc_auxiliar != null && list_doc_auxiliar.Count > 0)
 							{
 								foreach (TblDocumentos item in list_doc_auxiliar)
 								{
