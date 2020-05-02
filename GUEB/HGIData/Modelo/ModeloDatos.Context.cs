@@ -250,7 +250,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TblParametrosComisiones> TblParametrosComisiones { get; set; }
         public virtual DbSet<TblParametrosComisionFPago> TblParametrosComisionFPago { get; set; }
         public virtual DbSet<TblParametrosContabilidadAdm> TblParametrosContabilidadAdm { get; set; }
-        public virtual DbSet<TblParametrosContabilidadNom> TblParametrosContabilidadNom { get; set; }
         public virtual DbSet<TblParametrosCorreo> TblParametrosCorreo { get; set; }
         public virtual DbSet<TblParametrosMesas> TblParametrosMesas { get; set; }
         public virtual DbSet<TblParametrosSms> TblParametrosSms { get; set; }
@@ -408,6 +407,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblVotacionesDetalle> TblVotacionesDetalle { get; set; }
         public virtual DbSet<TblWap> TblWap { get; set; }
         public virtual DbSet<TblZonas> TblZonas { get; set; }
+        public virtual DbSet<TblParametrosContabilidadNom> TblParametrosContabilidadNom { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {

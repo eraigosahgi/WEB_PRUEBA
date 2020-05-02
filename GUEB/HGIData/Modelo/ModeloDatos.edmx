@@ -973,6 +973,7 @@
           <Property Name="IntValor" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntEstado" Type="smallint" Nullable="false" />
           <Property Name="Impresiones" Type="int" Nullable="false" />
+          <Property Name="IntGestion" Type="smallint" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblConGrupos">
@@ -2566,6 +2567,9 @@
           <Property Name="IntMovilCampo2" Type="smallint" />
           <Property Name="IntMovilCampo3" Type="smallint" />
           <Property Name="IntMovilCampo4" Type="smallint" />
+          <Property Name="StrCondicionEspecial" Type="varchar" MaxLength="500" />
+          <Property Name="IntMostrarSaldoCero" Type="smallint" />
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="Borrar" Type="nchar" MaxLength="1" />
           <Property Name="StrCuentaEnvio" Type="varchar" MaxLength="50" />
           <Property Name="StrMailEnvio" Type="varchar" MaxLength="50" />
@@ -2575,7 +2579,6 @@
           <Property Name="IntPuertoEnvio" Type="int" Nullable="false" />
           <Property Name="BitSslEnvio" Type="bit" Nullable="false" />
           <Property Name="StrMailEnvioCCO" Type="varchar" MaxLength="50" />
-          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEncabezadoPagosE">
           <Key>
@@ -4570,11 +4573,9 @@
           <Property Name="IntRegimen" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrDetalle" Type="varchar" MaxLength="50" />
           <Property Name="IntVigente" Type="smallint" Nullable="false" />
-          <Property Name="Borrar" Type="nchar" MaxLength="10" />
-          <Property Name="StrSucursalNom1" Type="varchar" MaxLength="50" />
-          <Property Name="StrCCostoNom1" Type="varchar" MaxLength="50" />
-          <Property Name="StrSubCCostoNom1" Type="varchar" MaxLength="50" />
+          <Property Name="StrAgrupar" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="Borrar" Type="nchar" MaxLength="10" />
         </EntityType>
         <EntityType Name="TblParametrosCorreo">
           <Key>
@@ -7251,7 +7252,7 @@
           </Key>
           <Property Name="StrIdUsuario" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrNombre" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="StrClave" Type="varchar" MaxLength="50" />
+          <Property Name="StrClave" Type="varchar" MaxLength="256" />
           <Property Name="StrMail" Type="varchar" MaxLength="50" />
           <Property Name="IntPerfil" Type="smallint" Nullable="false" />
           <Property Name="IntMensajeEnNuevo" Type="smallint" Nullable="false" />
@@ -7875,7 +7876,7 @@
               <PropertyRef Name="StrIdBanco" />
             </Principal>
             <Dependent Role="TblClases">
-              <PropertyRef Name="StrIdBanco" />
+              <PropertyRef Name="StrIdBancoTCredito" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -8222,6 +8223,20 @@
             </Principal>
             <Dependent Role="TblCorreosEnvio">
               <PropertyRef Name="StrTercero" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblCorreosPos_TblUsuarios">
+          <End Role="TblUsuarios" Type="Self.TblUsuarios" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TblCorreosPos" Type="Self.TblCorreosPos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblCorreosPos">
+              <PropertyRef Name="StrUsuario" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -10341,18 +10356,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblPagoEDocumentos_TblBancos">
-          <End Role="TblBancos" Type="Self.TblBancos" Multiplicity="1" />
-          <End Role="TblPagoEDocumentos" Type="Self.TblPagoEDocumentos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblBancos">
-              <PropertyRef Name="StrIdBanco" />
-            </Principal>
-            <Dependent Role="TblPagoEDocumentos">
-              <PropertyRef Name="StrIdBanco" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblPagosEmpleado_TblCalendarioNom">
           <End Role="TblCalendarioNom" Type="Self.TblCalendarioNom" Multiplicity="1" />
           <End Role="TblPagosEmpleado" Type="Self.TblPagosEmpleado" Multiplicity="*" />
@@ -11073,56 +11076,10 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblTareas_TblFrecuencias">
-          <End Role="TblFrecuencias" Type="Self.TblFrecuencias" Multiplicity="1" />
-          <End Role="TblTareas" Type="Self.TblTareas" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblFrecuencias">
-              <PropertyRef Name="StrIdFrecuencia" />
-            </Principal>
-            <Dependent Role="TblTareas">
-              <PropertyRef Name="StrIdFrecuencia" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblTareas_TblTareasTipos">
-          <End Role="TblTareasTipos" Type="Self.TblTareasTipos" Multiplicity="1" />
-          <End Role="TblTareas" Type="Self.TblTareas" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTareasTipos">
-              <PropertyRef Name="StrIdTipoTarea" />
-            </Principal>
-            <Dependent Role="TblTareas">
-              <PropertyRef Name="StrIdTipoTarea" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblTareasEmailTerceros_TblTareas">
-          <End Role="TblTareas" Type="Self.TblTareas" Multiplicity="1" />
-          <End Role="TblTareasEmailTerceros" Type="Self.TblTareasEmailTerceros" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTareas">
-              <PropertyRef Name="StrIdTarea" />
-            </Principal>
-            <Dependent Role="TblTareasEmailTerceros">
-              <PropertyRef Name="StrIdTarea" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblTareasEmailUsuarios_TblTareas">
-          <End Role="TblTareas" Type="Self.TblTareas" Multiplicity="1" />
-          <End Role="TblTareasEmailUsuarios" Type="Self.TblTareasEmailUsuarios" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTareas">
-              <PropertyRef Name="StrIdTarea" />
-            </Principal>
-            <Dependent Role="TblTareasEmailUsuarios">
-              <PropertyRef Name="StrIdTarea" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblTareasParametros_TblTareas">
-          <End Role="TblTareas" Type="Self.TblTareas" Multiplicity="1" />
+        <Association Name="FK_TbltareasParametros_TblTareas">
+          <End Role="TblTareas" Type="Self.TblTareas" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="TblTareasParametros" Type="Self.TblTareasParametros" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="TblTareas">
@@ -11133,8 +11090,10 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblTareasProgramacion_TblTareas">
-          <End Role="TblTareas" Type="Self.TblTareas" Multiplicity="1" />
+        <Association Name="FK_TbltareasProgramacion_TblTareas">
+          <End Role="TblTareas" Type="Self.TblTareas" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="TblTareasProgramacion" Type="Self.TblTareasProgramacion" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="TblTareas">
@@ -11535,10 +11494,6 @@
           <Parameter Name="codigo_Vendedor" Type="varchar" Mode="In" />
           <Parameter Name="sql" Type="varchar(max)" Mode="In" />
           <Parameter Name="condicion" Type="varchar(max)" Mode="In" />
-        </Function>
-        <Function Name="sp_GetErrorInfo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="textoSQL" Type="varchar(max)" Mode="In" />
-          <Parameter Name="tablaSQL" Type="varchar(max)" Mode="In" />
         </Function>
         <Function Name="Sp_Inventario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="codigo_empresa" Type="varchar" Mode="In" />
@@ -12121,6 +12076,10 @@
           <AssociationSet Name="FK_TblCorreosEnvio_TblTerceros" Association="Self.FK_TblCorreosEnvio_TblTerceros">
             <End Role="TblTerceros" EntitySet="TblTerceros" />
             <End Role="TblCorreosEnvio" EntitySet="TblCorreosEnvio" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblCorreosPos_TblUsuarios" Association="Self.FK_TblCorreosPos_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblCorreosPos" EntitySet="TblCorreosPos" />
           </AssociationSet>
           <AssociationSet Name="FK_TblDeducciones_TblCalendarioNom" Association="Self.FK_TblDeducciones_TblCalendarioNom">
             <End Role="TblCalendarioNom" EntitySet="TblCalendarioNom" />
@@ -12766,10 +12725,6 @@
             <End Role="TblVendedores" EntitySet="TblVendedores" />
             <End Role="TblOportunidadesEntradas" EntitySet="TblOportunidadesEntradas" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblPagoEDocumentos_TblBancos" Association="Self.FK_TblPagoEDocumentos_TblBancos">
-            <End Role="TblBancos" EntitySet="TblBancos" />
-            <End Role="TblPagoEDocumentos" EntitySet="TblPagoEDocumentos" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblPagosEmpleado_TblCalendarioNom" Association="Self.FK_TblPagosEmpleado_TblCalendarioNom">
             <End Role="TblCalendarioNom" EntitySet="TblCalendarioNom" />
             <End Role="TblPagosEmpleado" EntitySet="TblPagosEmpleado" />
@@ -12994,27 +12949,11 @@
             <End Role="TblPrestamos" EntitySet="TblPrestamos" />
             <End Role="TblSaldosNom" EntitySet="TblSaldosNom" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblTareas_TblFrecuencias" Association="Self.FK_TblTareas_TblFrecuencias">
-            <End Role="TblFrecuencias" EntitySet="TblFrecuencias" />
-            <End Role="TblTareas" EntitySet="TblTareas" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblTareas_TblTareasTipos" Association="Self.FK_TblTareas_TblTareasTipos">
-            <End Role="TblTareasTipos" EntitySet="TblTareasTipos" />
-            <End Role="TblTareas" EntitySet="TblTareas" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblTareasEmailTerceros_TblTareas" Association="Self.FK_TblTareasEmailTerceros_TblTareas">
-            <End Role="TblTareas" EntitySet="TblTareas" />
-            <End Role="TblTareasEmailTerceros" EntitySet="TblTareasEmailTerceros" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblTareasEmailUsuarios_TblTareas" Association="Self.FK_TblTareasEmailUsuarios_TblTareas">
-            <End Role="TblTareas" EntitySet="TblTareas" />
-            <End Role="TblTareasEmailUsuarios" EntitySet="TblTareasEmailUsuarios" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblTareasParametros_TblTareas" Association="Self.FK_TblTareasParametros_TblTareas">
+          <AssociationSet Name="FK_TbltareasParametros_TblTareas" Association="Self.FK_TbltareasParametros_TblTareas">
             <End Role="TblTareas" EntitySet="TblTareas" />
             <End Role="TblTareasParametros" EntitySet="TblTareasParametros" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblTareasProgramacion_TblTareas" Association="Self.FK_TblTareasProgramacion_TblTareas">
+          <AssociationSet Name="FK_TbltareasProgramacion_TblTareas" Association="Self.FK_TbltareasProgramacion_TblTareas">
             <End Role="TblTareas" EntitySet="TblTareas" />
             <End Role="TblTareasProgramacion" EntitySet="TblTareasProgramacion" />
           </AssociationSet>
@@ -13398,7 +13337,6 @@
           <EntitySet Name="TblParametrosComisiones" EntityType="Modelo.TblParametrosComisiones" />
           <EntitySet Name="TblParametrosComisionFPago" EntityType="Modelo.TblParametrosComisionFPago" />
           <EntitySet Name="TblParametrosContabilidadAdm" EntityType="Modelo.TblParametrosContabilidadAdm" />
-          <EntitySet Name="TblParametrosContabilidadNom" EntityType="Modelo.TblParametrosContabilidadNom" />
           <EntitySet Name="TblParametrosCorreo" EntityType="Modelo.TblParametrosCorreo" />
           <EntitySet Name="TblParametrosMesas" EntityType="Modelo.TblParametrosMesas" />
           <EntitySet Name="TblParametrosSms" EntityType="Modelo.TblParametrosSms" />
@@ -14752,6 +14690,15 @@
             <End Role="TblVendedores" EntitySet="TblVendedores" />
             <End Role="TblVinculados" EntitySet="TblVinculados" />
           </AssociationSet>
+          <AssociationSet Name="FK_TblClases_TblBancos1" Association="Modelo.FK_TblClases_TblBancos1">
+            <End Role="TblBancos" EntitySet="TblBancos" />
+            <End Role="TblClases" EntitySet="TblClases" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblCorreosPos_TblUsuarios" Association="Modelo.FK_TblCorreosPos_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblCorreosPos" EntitySet="TblCorreosPos" />
+          </AssociationSet>
+          <EntitySet Name="TblParametrosContabilidadNom" EntityType="Modelo.TblParametrosContabilidadNom" />
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -15083,6 +15030,7 @@
           <NavigationProperty Name="TblPagoEDocumentos" Relationship="Modelo.FK_TblPagoEDocumentos_TblBancos" FromRole="TblBancos" ToRole="TblPagoEDocumentos" />
           <NavigationProperty Name="TblRecaudos" Relationship="Modelo.FK_TblRecaudos_TblBancos" FromRole="TblBancos" ToRole="TblRecaudos" />
           <NavigationProperty Name="TblSaldosBancos" Relationship="Modelo.FK_TblSaldosBancos_TblBancos" FromRole="TblBancos" ToRole="TblSaldosBancos" />
+          <NavigationProperty Name="TblClases1" Relationship="Modelo.FK_TblClases_TblBancos1" FromRole="TblBancos" ToRole="TblClases" />
         </EntityType>
         <EntityType Name="TblBarrios">
           <Key>
@@ -15511,6 +15459,7 @@
           <NavigationProperty Name="TblBancos" Relationship="Modelo.FK_TblClases_TblBancos" FromRole="TblClases" ToRole="TblBancos" />
           <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDocumentos_TblClases" FromRole="TblClases" ToRole="TblDocumentos" />
           <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblProductos_TblClases" FromRole="TblClases" ToRole="TblProductos" />
+          <NavigationProperty Name="TblBancos1" Relationship="Modelo.FK_TblClases_TblBancos1" FromRole="TblClases" ToRole="TblBancos" />
         </EntityType>
         <EntityType Name="TblClasesDoc">
           <Key>
@@ -15880,6 +15829,7 @@
           <NavigationProperty Name="TblCalendarioAdm" Relationship="Modelo.FK_TblConDocumentos_TblCalendarioAdm" FromRole="TblConDocumentos" ToRole="TblCalendarioAdm" />
           <NavigationProperty Name="TblComprobantes" Relationship="Modelo.FK_TblConDocumentos_TblComprobantes" FromRole="TblConDocumentos" ToRole="TblComprobantes" />
           <NavigationProperty Name="TblConDetalleDocumentos" Relationship="Modelo.FK_TblConDetalleDocumentos_TblConDocumentos" FromRole="TblConDocumentos" ToRole="TblConDetalleDocumentos" />
+          <Property Name="IntGestion" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblConGrupos">
           <Key>
@@ -16040,6 +15990,7 @@
           <Property Name="StrUsuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntTipoProceso" Type="Int16" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <NavigationProperty Name="TblUsuarios" Relationship="Modelo.FK_TblCorreosPos_TblUsuarios" FromRole="TblCorreosPos" ToRole="TblUsuarios" />
         </EntityType>
         <EntityType Name="TblCrmParametro1">
           <Key>
@@ -17613,6 +17564,8 @@
           <NavigationProperty Name="TblRetRegimen" Relationship="Modelo.FK_TblRetRegimen_TblEmpresas" FromRole="TblEmpresas" ToRole="TblRetRegimen" />
           <NavigationProperty Name="TblSaldosBancos" Relationship="Modelo.FK_TblSaldosBancos_TblEmpresas" FromRole="TblEmpresas" ToRole="TblSaldosBancos" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="Modelo.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
+          <Property Name="StrCondicionEspecial" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IntMostrarSaldoCero" Type="Int16" />
         </EntityType>
         <EntityType Name="TblEncabezadoPagosE">
           <Key>
@@ -19707,46 +19660,6 @@
           <Property Name="IntVigente" Type="Int32" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblTransacciones" Relationship="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" FromRole="TblParametrosContabilidadAdm" ToRole="TblTransacciones" />
-        </EntityType>
-        <EntityType Name="TblParametrosContabilidadNom">
-          <Key>
-            <PropertyRef Name="IntId" />
-            <PropertyRef Name="IntEmpresa" />
-            <PropertyRef Name="IntTipo" />
-          </Key>
-          <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="IntEmpresa" Type="Int32" Nullable="false" />
-          <Property Name="IntTipo" Type="Int16" Nullable="false" />
-          <Property Name="IntDestino" Type="Int32" Nullable="false" />
-          <Property Name="IntSeccion" Type="Int32" Nullable="false" />
-          <Property Name="StrConcepto" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
-          <Property Name="IntValor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrSucursal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrCcosto" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="StrSubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrEPPF" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntPorcentaje" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="StrNaturaleza" Type="Int32" Nullable="false" />
-          <Property Name="StrCuentaPCGA" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrCuentaNIIF" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrComprobante" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrFecha" Type="DateTime" Precision="3" />
-          <Property Name="StrDocumento" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDocRef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrNit" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrTercero2" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrSucursalCon" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrCcostoCon" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="StrSubCCostoCon" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntBase" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntRegimen" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDetalle" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntVigente" Type="Int16" Nullable="false" />
-          <Property Name="Borrar" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
-          <Property Name="StrSucursalNom1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrCCostoNom1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrSubCCostoNom1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
         </EntityType>
         <EntityType Name="TblParametrosCorreo">
           <Key>
@@ -22624,7 +22537,7 @@
           </Key>
           <Property Name="StrIdUsuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrNombre" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrClave" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrClave" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
           <Property Name="StrMail" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntPerfil" Type="Int16" Nullable="false" />
           <Property Name="IntMensajeEnNuevo" Type="Int16" Nullable="false" />
@@ -22685,6 +22598,7 @@
           <NavigationProperty Name="TblOpcXUsuario" Relationship="Modelo.FK_TblOpcXUsuario_TblUsuarios" FromRole="TblUsuarios" ToRole="TblOpcXUsuario" />
           <NavigationProperty Name="TblUsuariosCaja" Relationship="Modelo.FK_TblUsuariosCaja_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosCaja" />
           <NavigationProperty Name="TblUsuariosXPerfil" Relationship="Modelo.FK_TblUsuariosXPerfil_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosXPerfil" />
+          <NavigationProperty Name="TblCorreosPos" Relationship="Modelo.FK_TblCorreosPos_TblUsuarios" FromRole="TblUsuarios" ToRole="TblCorreosPos" />
         </EntityType>
         <EntityType Name="TblUsuariosCaja">
           <Key>
@@ -26903,6 +26817,70 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TblClases_TblBancos1">
+          <End Type="Modelo.TblBancos" Role="TblBancos" Multiplicity="1" />
+          <End Type="Modelo.TblClases" Role="TblClases" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblBancos">
+              <PropertyRef Name="StrIdBanco" />
+            </Principal>
+            <Dependent Role="TblClases">
+              <PropertyRef Name="StrIdBancoTCredito" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblCorreosPos_TblUsuarios">
+          <End Type="Modelo.TblUsuarios" Role="TblUsuarios" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblCorreosPos" Role="TblCorreosPos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblCorreosPos">
+              <PropertyRef Name="StrUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TblParametrosContabilidadNom">
+          <Key>
+            <PropertyRef Name="IntId" />
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntTipo" />
+          </Key>
+          <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IntEmpresa" Type="Int32" Nullable="false" />
+          <Property Name="IntTipo" Type="Int16" Nullable="false" />
+          <Property Name="IntDestino" Type="Int32" Nullable="false" />
+          <Property Name="IntSeccion" Type="Int32" Nullable="false" />
+          <Property Name="StrConcepto" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="IntValor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrSucursal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCcosto" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="StrSubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrEPPF" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntPorcentaje" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="StrNaturaleza" Type="Int32" Nullable="false" />
+          <Property Name="StrCuentaPCGA" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCuentaNIIF" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrComprobante" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrFecha" Type="DateTime" Precision="3" />
+          <Property Name="StrDocumento" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDocRef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrNit" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTercero2" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrSucursalCon" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCcostoCon" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="StrSubCCostoCon" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntBase" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntRegimen" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDetalle" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntVigente" Type="Int16" Nullable="false" />
+          <Property Name="StrAgrupar" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="Borrar" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -26954,20 +26932,6 @@
                 <ScalarProperty Name="IntValorFinal" ColumnName="IntValorFinal" />
                 <ScalarProperty Name="StrSKU" ColumnName="StrSKU" />
                 <ScalarProperty Name="StrEAN" ColumnName="StrEAN" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="sp_GetErrorInfo" FunctionName="Modelo.Store.sp_GetErrorInfo">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="Modelo.sp_GetErrorInfo_Result">
-                <ScalarProperty Name="ScriptSQL" ColumnName="ScriptSQL" />
-                <ScalarProperty Name="ScriptSQL1" ColumnName="ScriptSQL1" />
-                <ScalarProperty Name="ErrorNumber" ColumnName="ErrorNumber" />
-                <ScalarProperty Name="ErrorSeverity" ColumnName="ErrorSeverity" />
-                <ScalarProperty Name="ErrorState" ColumnName="ErrorState" />
-                <ScalarProperty Name="ErrorProcedure" ColumnName="ErrorProcedure" />
-                <ScalarProperty Name="ErrorLine" ColumnName="ErrorLine" />
-                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
@@ -27917,6 +27881,7 @@
           <EntitySetMapping Name="TblConDocumentos">
             <EntityTypeMapping TypeName="Modelo.TblConDocumentos">
               <MappingFragment StoreEntitySet="TblConDocumentos">
+                <ScalarProperty Name="IntGestion" ColumnName="IntGestion" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="Impresiones" ColumnName="Impresiones" />
                 <ScalarProperty Name="IntEstado" ColumnName="IntEstado" />
@@ -28956,6 +28921,8 @@
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
+                <ScalarProperty Name="IntMostrarSaldoCero" ColumnName="IntMostrarSaldoCero" />
+                <ScalarProperty Name="StrCondicionEspecial" ColumnName="StrCondicionEspecial" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrMailEnvioCCO" ColumnName="StrMailEnvioCCO" />
                 <ScalarProperty Name="BitSslEnvio" ColumnName="BitSslEnvio" />
@@ -31426,45 +31393,6 @@
                 <ScalarProperty Name="IntCabeza" ColumnName="IntCabeza" />
                 <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TblParametrosContabilidadNom">
-            <EntityTypeMapping TypeName="Modelo.TblParametrosContabilidadNom">
-              <MappingFragment StoreEntitySet="TblParametrosContabilidadNom">
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="StrSubCCostoNom1" ColumnName="StrSubCCostoNom1" />
-                <ScalarProperty Name="StrCCostoNom1" ColumnName="StrCCostoNom1" />
-                <ScalarProperty Name="StrSucursalNom1" ColumnName="StrSucursalNom1" />
-                <ScalarProperty Name="Borrar" ColumnName="Borrar" />
-                <ScalarProperty Name="IntVigente" ColumnName="IntVigente" />
-                <ScalarProperty Name="StrDetalle" ColumnName="StrDetalle" />
-                <ScalarProperty Name="IntRegimen" ColumnName="IntRegimen" />
-                <ScalarProperty Name="IntBase" ColumnName="IntBase" />
-                <ScalarProperty Name="StrSubCCostoCon" ColumnName="StrSubCCostoCon" />
-                <ScalarProperty Name="StrCcostoCon" ColumnName="StrCcostoCon" />
-                <ScalarProperty Name="StrSucursalCon" ColumnName="StrSucursalCon" />
-                <ScalarProperty Name="StrTercero2" ColumnName="StrTercero2" />
-                <ScalarProperty Name="StrNit" ColumnName="StrNit" />
-                <ScalarProperty Name="StrDocRef" ColumnName="StrDocRef" />
-                <ScalarProperty Name="StrDocumento" ColumnName="StrDocumento" />
-                <ScalarProperty Name="StrFecha" ColumnName="StrFecha" />
-                <ScalarProperty Name="StrComprobante" ColumnName="StrComprobante" />
-                <ScalarProperty Name="StrCuentaNIIF" ColumnName="StrCuentaNIIF" />
-                <ScalarProperty Name="StrCuentaPCGA" ColumnName="StrCuentaPCGA" />
-                <ScalarProperty Name="StrNaturaleza" ColumnName="StrNaturaleza" />
-                <ScalarProperty Name="IntPorcentaje" ColumnName="IntPorcentaje" />
-                <ScalarProperty Name="StrEPPF" ColumnName="StrEPPF" />
-                <ScalarProperty Name="StrSubCCosto" ColumnName="StrSubCCosto" />
-                <ScalarProperty Name="StrCcosto" ColumnName="StrCcosto" />
-                <ScalarProperty Name="StrSucursal" ColumnName="StrSucursal" />
-                <ScalarProperty Name="IntValor" ColumnName="IntValor" />
-                <ScalarProperty Name="StrConcepto" ColumnName="StrConcepto" />
-                <ScalarProperty Name="IntSeccion" ColumnName="IntSeccion" />
-                <ScalarProperty Name="IntDestino" ColumnName="IntDestino" />
-                <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
-                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
-                <ScalarProperty Name="IntId" ColumnName="IntId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -34446,6 +34374,43 @@
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
                 <ScalarProperty Name="StrIdZona" ColumnName="StrIdZona" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblParametrosContabilidadNom">
+            <EntityTypeMapping TypeName="Modelo.TblParametrosContabilidadNom">
+              <MappingFragment StoreEntitySet="TblParametrosContabilidadNom">
+                <ScalarProperty Name="Borrar" ColumnName="Borrar" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="StrAgrupar" ColumnName="StrAgrupar" />
+                <ScalarProperty Name="IntVigente" ColumnName="IntVigente" />
+                <ScalarProperty Name="StrDetalle" ColumnName="StrDetalle" />
+                <ScalarProperty Name="IntRegimen" ColumnName="IntRegimen" />
+                <ScalarProperty Name="IntBase" ColumnName="IntBase" />
+                <ScalarProperty Name="StrSubCCostoCon" ColumnName="StrSubCCostoCon" />
+                <ScalarProperty Name="StrCcostoCon" ColumnName="StrCcostoCon" />
+                <ScalarProperty Name="StrSucursalCon" ColumnName="StrSucursalCon" />
+                <ScalarProperty Name="StrTercero2" ColumnName="StrTercero2" />
+                <ScalarProperty Name="StrNit" ColumnName="StrNit" />
+                <ScalarProperty Name="StrDocRef" ColumnName="StrDocRef" />
+                <ScalarProperty Name="StrDocumento" ColumnName="StrDocumento" />
+                <ScalarProperty Name="StrFecha" ColumnName="StrFecha" />
+                <ScalarProperty Name="StrComprobante" ColumnName="StrComprobante" />
+                <ScalarProperty Name="StrCuentaNIIF" ColumnName="StrCuentaNIIF" />
+                <ScalarProperty Name="StrCuentaPCGA" ColumnName="StrCuentaPCGA" />
+                <ScalarProperty Name="StrNaturaleza" ColumnName="StrNaturaleza" />
+                <ScalarProperty Name="IntPorcentaje" ColumnName="IntPorcentaje" />
+                <ScalarProperty Name="StrEPPF" ColumnName="StrEPPF" />
+                <ScalarProperty Name="StrSubCCosto" ColumnName="StrSubCCosto" />
+                <ScalarProperty Name="StrCcosto" ColumnName="StrCcosto" />
+                <ScalarProperty Name="StrSucursal" ColumnName="StrSucursal" />
+                <ScalarProperty Name="IntValor" ColumnName="IntValor" />
+                <ScalarProperty Name="StrConcepto" ColumnName="StrConcepto" />
+                <ScalarProperty Name="IntSeccion" ColumnName="IntSeccion" />
+                <ScalarProperty Name="IntDestino" ColumnName="IntDestino" />
+                <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+                <ScalarProperty Name="IntId" ColumnName="IntId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

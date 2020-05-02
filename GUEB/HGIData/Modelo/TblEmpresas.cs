@@ -577,6 +577,8 @@ namespace HGIData.Modelo
         public bool BitSslEnvio { get; set; }
         public string StrMailEnvioCCO { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrCondicionEspecial { get; set; }
+        public Nullable<short> IntMostrarSaldoCero { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }

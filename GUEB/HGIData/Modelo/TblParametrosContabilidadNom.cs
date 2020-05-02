@@ -42,10 +42,8 @@ namespace HGIData.Modelo
         public string IntRegimen { get; set; }
         public string StrDetalle { get; set; }
         public short IntVigente { get; set; }
-        public string Borrar { get; set; }
-        public string StrSucursalNom1 { get; set; }
-        public string StrCCostoNom1 { get; set; }
-        public string StrSubCCostoNom1 { get; set; }
+        public string StrAgrupar { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string Borrar { get; set; }
     }
 }
