@@ -764,7 +764,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				string mensaje_adicional = string.Empty;
 
 				if (tercero_bd != null)
-					mensaje_adicional = string.Format("Error al convertir el tercero '{0}'", tercero_bd.StrIdTercero);
+					mensaje_adicional = string.Format("Error al convertir el tercero '{0}' - {1}", tercero_bd.StrIdTercero, e.Message);
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 				throw excepcion;
