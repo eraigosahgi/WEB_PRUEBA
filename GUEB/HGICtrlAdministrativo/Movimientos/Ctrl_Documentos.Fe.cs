@@ -877,9 +877,18 @@ namespace HGICtrlAdministrativo.Movimientos
 				return ConvertirFeEncabezado(documento, transaccion, obligado, empresa);
 
 			}
-			catch (Exception e)
+			catch (ExcepcionHgi e)
 			{
-				string mensaje_adicional = string.Format("No se procesaron los documentos de la Transacción {0}", transaccion.IntIdTransaccion);
+				string mensaje_adicional = string.Empty;
+				if (string.IsNullOrEmpty(e.MensajeAdicional))
+				{
+					mensaje_adicional = string.Format("No se procesaron los documentos de la Transacción {0}", transaccion.IntIdTransaccion);
+				}
+				else
+				{
+					mensaje_adicional = string.Format("No se procesaron los documentos de la Transacción {0} - {1}", transaccion.IntIdTransaccion, e.MensajeAdicional);
+				}
+				
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 				return false;

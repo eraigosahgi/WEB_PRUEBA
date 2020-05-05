@@ -498,7 +498,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <returns>objetos</returns>
 		public TblDocumentos ConsultarPorCodigo(string codigo_transaccion, int documento)
 		{
-			var datos = (from item in context.TblDocumentos
+			var datos = (from item in context.TblDocumentos.Include("TblTerceros")
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 							   && item.IntTransaccion.Equals(codigo_transaccion)
 							   && item.IntDocumento == documento
