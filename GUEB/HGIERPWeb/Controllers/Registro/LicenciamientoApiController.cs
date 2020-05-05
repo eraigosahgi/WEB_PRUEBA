@@ -34,10 +34,11 @@ namespace HGIERPWeb.Controllers.Registro
 				datos_licencia.IdentificacionEmpresa = identificacion_empresa;
 
 				string url_plataforma = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
-
+				string ruta_fisica = ConfigurationManager.AppSettings["RutaFisicaPlataforma"].ToString();
 				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
-				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ValidarLicencia(objeto_peticion, datos_licencia, url_plataforma);
 
+				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ProcesarLicencia(objeto_peticion, datos_licencia, url_plataforma, ruta_fisica);
+				
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_licencia);
 			}
 			catch (Exception excepcion)

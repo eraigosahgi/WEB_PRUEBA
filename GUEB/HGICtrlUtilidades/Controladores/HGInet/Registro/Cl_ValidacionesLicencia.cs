@@ -1,7 +1,9 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -87,5 +89,107 @@ namespace HGICtrlUtilidades
 				throw new ApplicationException(mensaje);
 			}
 		}
+
+
+		/// <summary>
+		/// Obtiene los datos de licencia.
+		/// </summary>
+		/// <param name="objeto_principal"></param>
+		/// <param name="datos_licencia"></param>
+		/// <param name="url_plataforma">url de plataforma de servicios para obtener la ruta de licencia.</param>
+		/// <param name="ruta_fisica">ruta fisica para el almacenamiento de la información</param>
+		/// <returns></returns>
+		public RespuestaLicenciamiento ProcesarLicencia(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_plataforma, string ruta_fisica)
+		{
+			try
+			{
+				RespuestaLicenciamiento respuesta_licencia = null;
+
+				string ruta_licencia = string.Format(@"{0}\dms\Licencias", ruta_fisica);
+
+				string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, objeto_principal.IdentificacionEmpresa);
+
+				bool valida_licencia = true;
+
+				//validar existencia de archivo.
+				if (File.Exists(ruta_licencia_completa))
+				{
+					var webRequest = WebRequest.Create(ruta_licencia_completa);
+
+					using (var response = webRequest.GetResponse())
+					using (var content = response.GetResponseStream())
+					using (var reader = new StreamReader(content))
+					{
+						string json = reader.ReadToEnd();
+
+						if (!string.IsNullOrWhiteSpace(json))
+						{
+							try
+							{
+								respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciamiento>(json);
+
+								if (respuesta_licencia != null)
+								{
+									if (respuesta_licencia.DatosAdicionales != null)
+									{
+										//Valida si se debe validar o no la licencia.
+										if (respuesta_licencia.DatosAdicionales.FechaProximaValidacion != null)
+											if (respuesta_licencia.DatosAdicionales.FechaProximaValidacion.Date >= Cl_Fecha.GetFecha().Date)
+												valida_licencia = false;
+									}
+									else
+										valida_licencia = true;
+								}
+							}
+							catch (Exception)
+							{
+								valida_licencia = true;
+							}
+						}
+					}
+				}
+
+				//sino existe, consultar ruta de licenciamiento y almacenar información si la licencia es éxitosa.
+				if (valida_licencia)
+				{
+					try
+					{
+						Cl_Archivo.Borrar(ruta_licencia_completa);
+					}
+					catch (Exception)
+					{
+					}
+
+
+					respuesta_licencia = ValidarLicencia(objeto_principal, datos_licencia, url_plataforma);
+
+					if (respuesta_licencia != null)
+					{
+						// si la respuesta es Ok, se almacena la información de la licencia.
+						if (respuesta_licencia.Notificacion != null)
+						{
+							if (respuesta_licencia.Notificacion.Codigo == NotificacionCodigo.OK)
+							{
+								string json_licencia = JsonConvert.SerializeObject(respuesta_licencia);
+
+								if (!Cl_Directorio.ValidarExistencia(ruta_licencia))
+									Cl_Directorio.CrearDirectorio(ruta_licencia);
+
+								//Almacena el archivo en los dms
+								System.IO.File.WriteAllText(ruta_licencia_completa, json_licencia);
+							}
+						}
+					}
+
+				}
+
+				return respuesta_licencia;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
 	}
 }
