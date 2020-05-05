@@ -397,6 +397,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				{
 					decimal resta_procentaje = 0;
 					decimal resta_valor = 0;
+					decimal val_unit_siniva = 0;
 					if (producto.TblIvas.intValor.Value > 0)
 					{
 						resta_procentaje += producto.TblIvas.intValor.Value;
@@ -411,6 +412,9 @@ namespace HGICtrlAdministrativo.Movimientos
 						resta_valor = producto.IntImpConsumo;
 					}
 					objeto.IntValorTotal = ((objeto.IntCantidad * objeto.IntValorUnitario) - resta_valor)/(1 + resta_procentaje);
+					val_unit_siniva = objeto.IntValorTotal / objeto.IntCantidad;
+					val_unit_siniva = decimal.Round(val_unit_siniva, decimales_detalle, MidpointRounding.AwayFromZero);
+					objeto.IntValorTotal = val_unit_siniva * objeto.IntCantidad;
 					objeto.IntValorTotal = decimal.Round(objeto.IntValorTotal, decimales_detalle, MidpointRounding.AwayFromZero);
 				}
 				#endregion
