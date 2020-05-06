@@ -29,8 +29,10 @@ namespace HGIWebApi.ApiControllers.General.PlataformaServicios
 				if (aenum_ambiente == null)
 					throw new ApplicationException("Ambiente no encontrado.");
 
-				string url_plataforma = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
-				string url_retorno = _configuraciones.ObtenerUrl(url_plataforma, aenum_ambiente, version);
+				// obtiene el parámetro de configuración para consultar la URL de Plataforma
+				string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+
+				string url_retorno = _configuraciones.ObtenerUrl(ruta_plataforma_servicios, aenum_ambiente, version);
 
 
 				//Respuesta exitosa

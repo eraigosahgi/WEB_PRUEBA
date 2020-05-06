@@ -33,11 +33,15 @@ namespace HGIERPWeb.Controllers.Registro
 				datos_licencia.FechaConsulta = Cl_Fecha.GetFecha();
 				datos_licencia.IdentificacionEmpresa = identificacion_empresa;
 
-				string url_plataforma = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
-				string ruta_fisica = ConfigurationManager.AppSettings["RutaFisicaPlataforma"].ToString();
+				// obtiene el parámetro de configuración para consultar la URL de Plataforma
+				string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+
+				// obtiene el parámetro de configuración para almacenar los archivos físicos
+				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+				
 				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
 
-				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ProcesarLicencia(objeto_peticion, datos_licencia, url_plataforma, ruta_fisica);
+				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ProcesarLicencia(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica);
 				
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_licencia);
 			}

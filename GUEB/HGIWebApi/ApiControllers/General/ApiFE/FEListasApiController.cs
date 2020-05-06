@@ -26,8 +26,10 @@ namespace HGIWebApi.ApiControllers.General.ApiFE
 
 				HGICtrlGeneral.ApiFE.Ctrl_FEListas _objeto = new HGICtrlGeneral.ApiFE.Ctrl_FEListas(auth);
 
-				string url_plataforma = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
-				List<HGInetFeAPI.ServicioListaFe.ListaFE> datos = _objeto.Consultar(url_plataforma, codigo_lista);
+				// obtiene el parámetro de configuración para consultar la URL de Plataforma
+				string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+
+				List<HGInetFeAPI.ServicioListaFe.ListaFE> datos = _objeto.Consultar(ruta_plataforma_servicios, codigo_lista);
 
 				//Resultado de validación sin permisos
 				var resultado = datos.Select(d => new

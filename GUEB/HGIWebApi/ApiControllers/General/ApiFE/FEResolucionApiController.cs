@@ -28,9 +28,10 @@ namespace HGIWebApi.ApiControllers.General.ApiFE
 
 				HGICtrlGeneral.ApiFE.Ctrl_Resolucion _transaccion = new HGICtrlGeneral.ApiFE.Ctrl_Resolucion(auth);
 
-				string url_plataforma = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
+				// obtiene el parámetro de configuración para consultar la URL de Plataforma
+				string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
 
-				Resolucion datos_resolucion = _transaccion.ConsultarResolucionPlataforma(url_plataforma, datos_transaccion);
+				Resolucion datos_resolucion = _transaccion.ConsultarResolucionPlataforma(ruta_plataforma_servicios, datos_transaccion);
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, datos_resolucion);

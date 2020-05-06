@@ -529,7 +529,10 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			//Proceso para Obtener ruta de la plataforma segun el ambiente configurado en la transaccion
 			AmbientesUrl aenum_ambiente = Cl_Enumeracion.GetEnumObjectByValue<AmbientesUrl>(transaccion.IntEstadoFacturaE);
-			string ruta_plataforma_servicios = ConfigurationManager.AppSettings["RutaPlataformaServicios"].ToString();
+
+			// obtiene el parámetro de configuración para consultar la URL de Plataforma
+			string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+
 			Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
 			string url_plataforma = clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, aenum_ambiente, 1);
 
