@@ -82,10 +82,11 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 		Nombre: 'Filtro_Documento_Tercero',
 		urlapi: '/api/Terceros/Consultar?valida_permiso=false',
 		ValidarVacio: true,
-		index: 1,
+		index: 4,
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Seguridad: "IdSeguridad",
+		EsFiltro: true
 	}
 	).then(function (Datos) {
 		$scope.Filtro_Documento_Tercero = Datos;
@@ -129,7 +130,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 		};
 
 
-		
+
 		$("#filtros_Documento_Transaccion").dxDropDownBox({
 			dropDownOptions: { width: 500 },
 			valueExpr: "Codigo",
@@ -223,10 +224,43 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 	$scope.ButtonOptionsConsultar = {
 		text: 'Consultar',
 		type: 'default',
+		tabIndex: 5,
 		onClick: function (e) {
 			ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
+
+			var filtros = {
+				transacciones: (txtDocumento_Lista_Transacciones == undefined || txtDocumento_Lista_Transacciones == "") ? "" : txtDocumento_Lista_Transacciones,
+				fecha_inicio: new Date(fecha_inicio).toDateString(),
+				fecha_fin: new Date(fecha_fin).toDateString(),
+				documento: (txtDocumento_Numero_Documento == undefined || txtDocumento_Numero_Documento == "") ? "" : txtDocumento_Numero_Documento,
+				tercero: (txt_hgi_Filtro_Documento_Tercero == undefined || txt_hgi_Filtro_Documento_Tercero == "") ? "" : txt_hgi_Filtro_Documento_Tercero
+			};
+			var filtrojson = JSON.stringify(filtros);
+			sessionStorage.setItem("Filtro_Documentos", filtrojson);
 		}
 	};
+
+
+	$scope.ButtonOptionsLimpiarFiltro = {
+		icon: "clearformat",
+		tabIndex: 6,
+		onClick: function (e) {
+			sessionStorage.removeItem("Filtro_Documentos");
+			$("#filtros_Documento_Transaccion").dxDropDownBox({ value: "" });
+			Set_Filtro_Documento_Tercero("");
+			txtDocumento_Lista_Transacciones = "";
+			$("#filtros_Documento_NumeroDocumento").dxNumberBox({ value: "" });
+			$("#Documento_Consulta_FechaInicial").dxDateBox({ value: new Date().toDateString() });
+			$("#Documento_Consulta_FechaFinal").dxDateBox({ value: new Date().toDateString() });
+
+		},
+		onInitialized: function (e) {			
+			setTimeout(function () {
+				$('div[data-dx-button="ButtonOptionsLimpiarFiltro"]').prop('title', 'Limpiar Filtros');
+			}, 1000);
+		}
+	};
+
 
 
 	//Obtener lista de documentos
@@ -556,12 +590,47 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 			});
 
+			//Se valida nuevamente porque el proceso se ejcuta mas rapido que la carga del tercero, por lo que se hace una segunda validación al terminar de cargar los datos del filtro
+			if (sessionStorage.getItem("Filtro_Documentos") != undefined) {
+				//Consulta la información guarda en cache
+				var datos = JSON.parse(sessionStorage.getItem("Filtro_Documentos"));
+				if (datos.tercero != "") {
+					try {
+						Set_Filtro_Documento_Tercero(datos.tercero);
+					} catch (e) {
+
+					}
+				}
+			}
+
+
 		});
 	}
 
-	//Consultar con la fecha actual por defecto
-	ObtenerDocumentos("", new Date().toDateString(), new Date().toDateString(), "", "");
+	if (sessionStorage.getItem("Filtro_Documentos") != undefined) {
+		//Consulta la información guarda en cache
+		var datos = JSON.parse(sessionStorage.getItem("Filtro_Documentos"));
+		ObtenerDocumentos(datos.transacciones, datos.fecha_inicio, datos.fecha_fin, datos.documento, datos.tercero);
 
+		setTimeout(function () {
+
+			txtDocumento_Lista_Transacciones = datos.transacciones;
+			$("#filtros_Documento_Transaccion").dxDropDownBox({ value: datos.transacciones });
+			$("#Documento_Consulta_FechaInicial").dxDateBox({ value: new Date(datos.fecha_inicio).toDateString() });
+			$("#Documento_Consulta_FechaFinal").dxDateBox({ value: new Date(datos.fecha_fin).toDateString() });
+			$("#filtros_Documento_NumeroDocumento").dxNumberBox({ value: datos.documento });
+			if (datos.tercero != "") {
+				try {
+					Set_Filtro_Documento_Tercero(datos.tercero);
+				} catch (e) {
+
+				}
+			}
+		}, 1000);
+	} else {
+		//Consultar con la fecha actual por defecto
+		ObtenerDocumentos("", new Date().toDateString(), new Date().toDateString(), "", "");
+	}
 
 
 
