@@ -25,7 +25,17 @@ namespace HGIWebApi.ApiControllers.Administracion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+				bool valida_permiso = true;
+				ModeloAutenticacion auth = null;
+
+				try
+				{
+					auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				}
+				catch (Exception)
+				{
+					auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+				}
 
 				Ctrl_CalendarioEstado _parametros = new Ctrl_CalendarioEstado(auth);
 
@@ -34,7 +44,9 @@ namespace HGIWebApi.ApiControllers.Administracion
 				if (datos == null)
 					datos = new TblCalendarioEstado();
 
-				object resultado = new
+				object resultado = null;
+
+				resultado = new
 				{
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
@@ -49,7 +61,6 @@ namespace HGIWebApi.ApiControllers.Administracion
 						IntCerrado = (datos.IntCerrado == null) ? 0 : datos.IntCerrado
 					}
 				};
-
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
