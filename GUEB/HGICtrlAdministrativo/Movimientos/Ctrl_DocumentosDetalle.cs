@@ -39,7 +39,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(autenticacion);
 				TblDocumentos documento = _documento.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 
-				if (_documento.Validaciones_documento(documento, objeto.IntTransaccion, 0,2) == true)
+				if (_documento.Validaciones_documento(documento, objeto.IntTransaccion, 0, 2) == true)
 				{
 					objeto = Convertir(objeto);
 					objeto = CalcularValores(objeto);
@@ -82,7 +82,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (detalle == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				
+
 				objeto = detalle;
 
 
@@ -90,7 +90,30 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrTalla = "0";
 				objeto.StrColor = "0";
 				objeto.IntBodega = "0";
-				objeto.StrSerie = (Consultar(objeto.IntTransaccion,objeto.IntDocumento).Count + 1).ToString();
+
+				//Se agrega logica para validar que la serie no se repita en algún producto
+				int numero_mas_alto = 0;
+				List<TblDetalleDocumentos> _detalles = ConsultarporProducto(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto).ToList();
+				try
+				{
+
+					if (_detalles.Count() > 0)
+					{
+						foreach (var item in _detalles)
+						{
+							if (numero_mas_alto < Convert.ToInt32(item.StrSerie))
+							{
+								numero_mas_alto = Convert.ToInt32(item.StrSerie);
+							}
+						}
+					}
+				}
+				catch (Exception)
+				{
+					objeto.StrSerie = "1";
+				}
+
+				objeto.StrSerie = Convert.ToString(numero_mas_alto + 1);
 				objeto.StrSerie1 = "0";
 				objeto.StrSerie2 = "0";
 				objeto.StrSerie3 = "0";
@@ -107,7 +130,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntSaldoF = 0;
 				objeto.IntVUSaldoI = 0;
 				objeto.IntVUSaldoF = 0;
-				
+
 				objeto.IntDocRefD = 0;
 				objeto.StrCCosto = "0";
 				objeto.StrSubCCosto = "0";
@@ -158,7 +181,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				bool act_valores = false;
 
 				objeto_bd.StrProducto = objeto.StrProducto;
-				
+
 				if (!objeto.IntCantidad.Equals(objeto_bd.IntCantidad))
 				{
 					objeto_bd.IntCantidad = objeto.IntCantidad;
@@ -201,7 +224,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				objeto_bd = Convertir(objeto_bd);
 				objeto_bd = CalcularValores(objeto_bd);
-				
+
 				objeto_bd = this.Add(objeto_bd);
 
 
@@ -231,11 +254,11 @@ namespace HGICtrlAdministrativo.Movimientos
 			TblDocumentos documento = new TblDocumentos();
 			try
 			{
-				
+
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(autenticacion);
 				documento = _documento.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 
-				if (_documento.Validaciones_documento(documento, objeto.IntTransaccion,1,2) == true)
+				if (_documento.Validaciones_documento(documento, objeto.IntTransaccion, 1, 2) == true)
 				{
 					TblDetalleDocumentos detalle = new TblDetalleDocumentos();
 					detalle = Actualizar(objeto);
@@ -319,10 +342,29 @@ namespace HGICtrlAdministrativo.Movimientos
 		public List<TblDetalleDocumentos> Consultar(string codigo_transaccion, int codigo_documento)
 		{
 			var datos = (from item in context.TblDetalleDocumentos
-				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && item.IntTransaccion.Equals(codigo_transaccion)
-				      && item.IntDocumento == codigo_documento
-				select item).ToList();
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IntTransaccion.Equals(codigo_transaccion)
+							   && item.IntDocumento == codigo_documento
+						 select item).ToList();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Retorna lista de productos de un mismo documento
+		/// </summary>
+		/// <param name="codigo_transaccion">Transacción</param>
+		/// <param name="codigo_documento">Documnento</param>
+		/// <param name="codigo_producto">Producto</param>
+		/// <returns>Lista de Detalles</returns>
+		public List<TblDetalleDocumentos> ConsultarporProducto(string codigo_transaccion, int codigo_documento, string codigo_producto)
+		{
+			var datos = (from item in context.TblDetalleDocumentos
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IntTransaccion.Equals(codigo_transaccion)
+							   && item.IntDocumento == codigo_documento
+							   && item.StrProducto.Equals(codigo_producto)
+						 select item).ToList();
 
 			return datos;
 		}
@@ -335,9 +377,9 @@ namespace HGICtrlAdministrativo.Movimientos
 		public TblDetalleDocumentos ConsultarPorCodigo(Guid id_seguridad)
 		{
 			var datos = (from item in context.TblDetalleDocumentos
-				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && item.IdSeguridad==id_seguridad
-				select item).FirstOrDefault();
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IdSeguridad == id_seguridad
+						 select item).FirstOrDefault();
 
 			return datos;
 		}
@@ -350,7 +392,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			try
 			{
-				
+
 				objeto = detalle;
 				TblProductos producto = new TblProductos();
 
@@ -402,7 +444,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					{
 						resta_procentaje += producto.TblIvas.intValor.Value;
 					}
-					
+
 					if (producto.TblImpuesto1.intValor.Value > 0)
 					{
 						resta_procentaje += producto.TblImpuesto1.intValor.Value;
@@ -411,7 +453,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					{
 						resta_valor = producto.IntImpConsumo;
 					}
-					objeto.IntValorTotal = ((objeto.IntCantidad * objeto.IntValorUnitario) - resta_valor)/(1 + resta_procentaje);
+					objeto.IntValorTotal = ((objeto.IntCantidad * objeto.IntValorUnitario) - resta_valor) / (1 + resta_procentaje);
 					val_unit_siniva = objeto.IntValorTotal / objeto.IntCantidad;
 					val_unit_siniva = decimal.Round(val_unit_siniva, decimales_detalle, MidpointRounding.AwayFromZero);
 					objeto.IntValorTotal = val_unit_siniva * objeto.IntCantidad;
@@ -435,7 +477,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						break;
 					//Iva es calculado del detalle
 					case 1:
-						iva_calculado = CalculaIva(transaccion, producto, objeto,documento.TblTerceros);
+						iva_calculado = CalculaIva(transaccion, producto, objeto, documento.TblTerceros);
 						objeto.IntValorIva = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblIvas.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
 						break;
 					//IVA es Calculado del Subtotal tomando la tarifa general
@@ -464,7 +506,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
 					else if (producto.IntImpConsumo > 0)
 						objeto.IntVrImpuesto1 = decimal.Round((objeto.IntCantidad * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
-				} 
+				}
 				#endregion
 
 				#region Calcula ReteFte
@@ -539,7 +581,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					iva = ((detalle.IntValorTotal - detalle.IntValorDescuento) * producto.TblIvas.intValor.Value);
 			}
 
-			
+
 
 			return iva;
 		}
