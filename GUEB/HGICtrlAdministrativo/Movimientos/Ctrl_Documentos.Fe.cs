@@ -265,7 +265,11 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.FechaVence = documento.DatVencimiento;
 				documento_obj.Plazo = !string.IsNullOrEmpty(documento.StrPlazo) ? Convert.ToInt16(documento.StrPlazo) : 0;
 				//Se debe agregar la Forma que el cliente indique la opcion segun listados de la DIAN
-				if (Convert.ToInt32(documento.StrPlazo) > 0)
+
+				int plazo = 0;
+				bool credito = Int32.TryParse(documento.StrPlazo, out plazo);
+
+				if (plazo == 0)
 				{
 					documento_obj.FormaPago = 1;
 					documento_obj.TerminoPago = Convert.ToInt16(documento.StrFormaDePagoDian);
@@ -276,6 +280,8 @@ namespace HGICtrlAdministrativo.Movimientos
 					documento_obj.FormaPago = 2;
 					documento_obj.TerminoPago = Convert.ToInt16(documento.StrFormaDePagoDian);
 				}
+
+
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioFactura.Formato();
 				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
 				documento_obj.DocumentoFormato.CamposPredeterminados = new List<HGInetFeAPI.ServicioFactura.FormatoCampo>();
