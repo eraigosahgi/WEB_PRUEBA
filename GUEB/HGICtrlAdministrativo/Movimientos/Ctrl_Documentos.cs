@@ -38,8 +38,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					throw new ApplicationException("No se encontraron datos.");
 
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
-				TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
-				objeto.StrFormaDePagoDian = transaccion.StrFormaDePagoDef;
+				TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);				
 
 				objeto = Convertir(objeto);
 
@@ -179,6 +178,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.DatFecha = objeto.DatFecha;
 					objeto_bd.DatVencimiento = objeto.DatVencimiento;
 					objeto_bd.StrPlazo = objeto.StrPlazo;
+					objeto_bd.StrFormaDePagoDian = objeto.StrFormaDePagoDian;
 					objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
 					objeto_bd.StrMoneda = objeto.StrMoneda;
 					objeto_bd.IntConceptoNotasDian = objeto.IntConceptoNotasDian;

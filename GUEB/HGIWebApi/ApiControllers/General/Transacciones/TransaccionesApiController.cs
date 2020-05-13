@@ -1069,6 +1069,8 @@ namespace HGIWebApi.ApiControllers
 					fechas_adicional = (transaccion.IntFechas == 1) ? true : false,
 					//Notas DIAN
 					notas_dian = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode()) ? true : false,
+					//Habilia las formas de pago
+					formas_pago = (transaccion.IntForPagoDIAN == 1) ? true : false,
 					//Retorna el tipo de documento electronico
 					tipo_documento = transaccion.IntTipoDocumentoElectronico,
 					//habilita la columna en el detalle del Valor unitario para mostrar el precio del producto - Por defecto Lista Precio1

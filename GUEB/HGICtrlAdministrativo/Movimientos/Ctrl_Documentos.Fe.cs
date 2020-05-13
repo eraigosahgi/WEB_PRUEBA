@@ -49,113 +49,95 @@ namespace HGICtrlAdministrativo.Movimientos
 			//try
 			//{
 
-				if (id_documentos == null)
-					throw new ApplicationException("No se encontraron datos.");
+			if (id_documentos == null)
+				throw new ApplicationException("No se encontraron datos.");
 
-				//Obtengo el serial de FE de la empresa
-				Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
-				TblEmpresas empresa = _empresa.Consultar(this.autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+			//Obtengo el serial de FE de la empresa
+			Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+			TblEmpresas empresa = _empresa.Consultar(this.autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
-				if (empresa == null || string.IsNullOrEmpty(empresa.StrSerialFacturaE))
-					throw new ApplicationException("No se encontro Serial de FE configurado en la Empresa");
+			if (empresa == null || string.IsNullOrEmpty(empresa.StrSerialFacturaE))
+				throw new ApplicationException("No se encontro Serial de FE configurado en la Empresa");
 
-				Ctrl_Terceros _obligado = new Ctrl_Terceros(autenticacion);
-				TblTerceros obligado = _obligado.Consultar(empresa.StrNit);
-				if (obligado == null)
-					throw new ApplicationException(string.Format("No se encontraron datos del Obligado a facturar con identificación {0}", empresa.StrNit));
+			Ctrl_Terceros _obligado = new Ctrl_Terceros(autenticacion);
+			TblTerceros obligado = _obligado.Consultar(empresa.StrNit);
+			if (obligado == null)
+				throw new ApplicationException(string.Format("No se encontraron datos del Obligado a facturar con identificación {0}", empresa.StrNit));
 
-				foreach (Guid item in id_documentos)
+			foreach (Guid item in id_documentos)
+			{
+				try
 				{
-					try
+					//se valida si hay que resetear por que ya se sincronizo segun la CantidadEnvioDoc 
+					if (instanciar == true)
 					{
-						//se valida si hay que resetear por que ya se sincronizo segun la CantidadEnvioDoc 
-						if (instanciar == true)
-						{
 
-							//Proceso para validar que tipo de documento se va a enviar
+						//Proceso para validar que tipo de documento se va a enviar
+						if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+						{
+							Lista_documentos = new List<HGInetFeAPI.ServicioFactura.Factura>();
+							respuesta_Fe = new List<HGInetFeAPI.ServicioFactura.DocumentoRespuesta>();
+							//Por si se presenta un error al momento de convertir el documento a objeto FE
+							respuesta_error = new HGInetFeAPI.ServicioFactura.DocumentoRespuesta();
+							respuesta_error.CodigoRegistro = item.ToString();
+							respuesta_Fe.Add(respuesta_error);
+						}
+						else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
+						{
+							Lista_documentos = new List<HGInetFeAPI.ServicioNotaCredito.NotaCredito>();
+							respuesta_Fe = new List<HGInetFeAPI.ServicioNotaCredito.DocumentoRespuesta>();
+							respuesta_error = new HGInetFeAPI.ServicioNotaCredito.DocumentoRespuesta();
+							respuesta_error.CodigoRegistro = item.ToString();
+							respuesta_Fe.Add(respuesta_error);
+						}
+						else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+						{
+							Lista_documentos = new List<HGInetFeAPI.ServicioNotaDebito.NotaDebito>();
+							respuesta_Fe = new List<HGInetFeAPI.ServicioNotaDebito.DocumentoRespuesta>();
+							respuesta_error = new HGInetFeAPI.ServicioNotaDebito.DocumentoRespuesta();
+							respuesta_error.CodigoRegistro = item.ToString();
+							respuesta_Fe.Add(respuesta_error);
+						}
+
+						//Si se requiere hacer modificaciones en las propiedades, comentar las validaciones anteriores y habilitar este codigo.
+						//Lista_documentos = new List<HGInetFeAPI.ServicioFactura.Factura>();
+						//List<DocumentoRespuesta> respuesta_Fe = new List<DocumentoRespuesta>();
+						//DocumentoRespuesta respuesta_error = new DocumentoRespuesta();
+						//respuesta_error.CodigoRegistro = item.ToString();
+						//respuesta_Fe.Add(respuesta_error);
+
+						instanciar = false;
+					}
+
+					var documento_Fe = (dynamic)null;
+
+					documento_Fe = ConvertirFe(item, empresa, transaccion, obligado);
+					Lista_documentos.Add(documento_Fe);
+					LotePeticion += 1;
+
+					if (id_documentos.Count > CantidadEnvioDoc)
+					{
+						if (LotePeticion == CantidadEnvioDoc)
+						{
 							if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
 							{
-								Lista_documentos = new List<HGInetFeAPI.ServicioFactura.Factura>();
-								respuesta_Fe = new List<HGInetFeAPI.ServicioFactura.DocumentoRespuesta>();
-								//Por si se presenta un error al momento de convertir el documento a objeto FE
-								respuesta_error = new HGInetFeAPI.ServicioFactura.DocumentoRespuesta();
-								respuesta_error.CodigoRegistro = item.ToString();
-								respuesta_Fe.Add(respuesta_error);
+								respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 							}
 							else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
 							{
-								Lista_documentos = new List<HGInetFeAPI.ServicioNotaCredito.NotaCredito>();
-								respuesta_Fe = new List<HGInetFeAPI.ServicioNotaCredito.DocumentoRespuesta>();
-								respuesta_error = new HGInetFeAPI.ServicioNotaCredito.DocumentoRespuesta();
-								respuesta_error.CodigoRegistro = item.ToString();
-								respuesta_Fe.Add(respuesta_error);
+								respuesta_Fe = HGInetFeAPI.Ctl_NotaCredito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 							}
 							else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
 							{
-								Lista_documentos = new List<HGInetFeAPI.ServicioNotaDebito.NotaDebito>();
-								respuesta_Fe = new List<HGInetFeAPI.ServicioNotaDebito.DocumentoRespuesta>();
-								respuesta_error = new HGInetFeAPI.ServicioNotaDebito.DocumentoRespuesta();
-								respuesta_error.CodigoRegistro = item.ToString();
-								respuesta_Fe.Add(respuesta_error);
+								respuesta_Fe = HGInetFeAPI.Ctl_NotaDebito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 							}
 
-							//Si se requiere hacer modificaciones en las propiedades, comentar las validaciones anteriores y habilitar este codigo.
-							//Lista_documentos = new List<HGInetFeAPI.ServicioFactura.Factura>();
-							//List<DocumentoRespuesta> respuesta_Fe = new List<DocumentoRespuesta>();
-							//DocumentoRespuesta respuesta_error = new DocumentoRespuesta();
-							//respuesta_error.CodigoRegistro = item.ToString();
-							//respuesta_Fe.Add(respuesta_error);
+							LotePeticion = Lista_documentos.count;
+							instanciar = true;
 
-							instanciar = false;
-						}
-
-						var documento_Fe = (dynamic)null;
-
-						documento_Fe = ConvertirFe(item, empresa, transaccion, obligado);
-						Lista_documentos.Add(documento_Fe);
-						LotePeticion += 1;
-
-						if (id_documentos.Count > CantidadEnvioDoc)
-						{
-							if (LotePeticion == CantidadEnvioDoc)
-							{
-								if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
-								{
-									respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
-								}
-								else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
-								{
-									respuesta_Fe = HGInetFeAPI.Ctl_NotaCredito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
-								}
-								else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
-								{
-									respuesta_Fe = HGInetFeAPI.Ctl_NotaDebito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
-								}
-
-								LotePeticion = Lista_documentos.count;
-								instanciar = true;
-
-								//Actualiza TblFacturaE
-								_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-								_facturae.Actualizar(respuesta_Fe, transaccion);
-							}
-							else if (LotePeticion == id_documentos.Count)
-							{
-								if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
-								{
-									respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
-								}
-								else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
-								{
-									respuesta_Fe = HGInetFeAPI.Ctl_NotaCredito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
-								}
-								else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
-								{
-									respuesta_Fe = HGInetFeAPI.Ctl_NotaDebito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
-								}
-								_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-								_facturae.Actualizar(respuesta_Fe, transaccion);
-							}
+							//Actualiza TblFacturaE
+							_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+							_facturae.Actualizar(respuesta_Fe, transaccion);
 						}
 						else if (LotePeticion == id_documentos.Count)
 						{
@@ -173,37 +155,55 @@ namespace HGICtrlAdministrativo.Movimientos
 							}
 							_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
 							_facturae.Actualizar(respuesta_Fe, transaccion);
-
 						}
-
 					}
-					//catch (ExcepcionHgi e)
-					//{
-					//	_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-					//	_facturae.Actualizar(respuesta_Fe, transaccion, e.MensajeResultado);
-					//}
-					catch (ExcepcionHgi e)
+					else if (LotePeticion == id_documentos.Count)
 					{
-						string mensaje_adicional = string.Empty;
-
-						if (string.IsNullOrWhiteSpace(e.MensajeAdicional))
+						if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
 						{
-							_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-							_facturae.Actualizar(respuesta_Fe, transaccion, e.Message);
+							respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 						}
-						else
+						else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
 						{
-							mensaje_adicional = e.Excepcion.Message;
+							respuesta_Fe = HGInetFeAPI.Ctl_NotaCredito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 						}
+						else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+						{
+							respuesta_Fe = HGInetFeAPI.Ctl_NotaDebito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
+						}
+						_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+						_facturae.Actualizar(respuesta_Fe, transaccion);
 
-						//if (objeto != null)
-						//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-
-						ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 					}
-				}
 
-				return true;
+				}
+				//catch (ExcepcionHgi e)
+				//{
+				//	_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+				//	_facturae.Actualizar(respuesta_Fe, transaccion, e.MensajeResultado);
+				//}
+				catch (ExcepcionHgi e)
+				{
+					string mensaje_adicional = string.Empty;
+
+					if (string.IsNullOrWhiteSpace(e.MensajeAdicional))
+					{
+						_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+						_facturae.Actualizar(respuesta_Fe, transaccion, e.Message);
+					}
+					else
+					{
+						mensaje_adicional = e.Excepcion.Message;
+					}
+
+					//if (objeto != null)
+					//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				}
+			}
+
+			return true;
 
 
 
@@ -213,7 +213,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			//	string mensaje_adicional = string.Format("No se procesaron los documentos de la Transacción {0}", transaccion.IntIdTransaccion);
 
 			//	ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-				
+
 			//	return false;
 			//	throw excepcion;
 			//}
@@ -265,7 +265,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.FechaVence = documento.DatVencimiento;
 				documento_obj.Plazo = !string.IsNullOrEmpty(documento.StrPlazo) ? Convert.ToInt16(documento.StrPlazo) : 0;
 				//Se debe agregar la Forma que el cliente indique la opcion segun listados de la DIAN
-				if (documento.IntCartera == 0)
+				if (Convert.ToInt32(documento.StrPlazo) > 0)
 				{
 					documento_obj.FormaPago = 1;
 					documento_obj.TerminoPago = Convert.ToInt16(documento.StrFormaDePagoDian);
@@ -539,7 +539,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					{
 						detalle_obj.ValorUnitario = decimal.Round((item.IntValorTotal / item.IntCantidad), 2, MidpointRounding.AwayFromZero) + 0.00M;
 					}
-					
+
 
 					if (item.TblProductos.IntAIU == 4 && item.IntValorUnitario == 0)
 					{
@@ -897,7 +897,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				{
 					mensaje_adicional = string.Format("No se procesaron los documentos de la Transacción {0} - {1}", transaccion.IntIdTransaccion, e.MensajeAdicional);
 				}
-				
+
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 				return false;

@@ -93,6 +93,7 @@ namespace HGICtrlGeneral.Configuracion
 				objeto_retorno.IntDctoRef = objeto.IntDctoRef;
 				objeto_retorno.IntManMoneda = objeto.IntManMoneda;
 				objeto_retorno.IntConceptoDocAdicional = objeto.IntConceptoDocAdicional;
+				objeto_retorno.IntForPagoDIAN = objeto.IntForPagoDIAN;
 				objeto_retorno.IntGratis = objeto.IntGratis;
 				
 				objeto_retorno.IntIvaIncluido = objeto.IntIvaIncluido;
@@ -241,8 +242,7 @@ namespace HGICtrlGeneral.Configuracion
 				objeto.IntCasos = 0;
 				objeto.IntParametro1 = 0;
 				objeto.IntOpControlReferencia = 0;
-				objeto.IntPagos = 0;
-				objeto.IntForPagoDIAN = 0;
+				objeto.IntPagos = 0;				
 				objeto.IntConceptoDocAdicional = 0;
 				objeto.IntGratis = 0;
 				objeto.IntVlrBaseImpto = 0;

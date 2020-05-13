@@ -254,7 +254,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 			$("#Documento_Consulta_FechaFinal").dxDateBox({ value: new Date().toDateString() });
 
 		},
-		onInitialized: function (e) {			
+		onInitialized: function (e) {
 			setTimeout(function () {
 				$('div[data-dx-button="ButtonOptionsLimpiarFiltro"]').prop('title', 'Limpiar Filtros');
 			}, 1000);
@@ -905,6 +905,26 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				Bloquear_Documento_NotasDIAN();
 			}, 1000);
 		});
+
+
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "F. Pago",
+		Nombre: 'Documento_FormasPagoDIAN',
+		urlapi: '/api/FEListasApi/Consultar?codigo_lista=2',
+		ValidarVacio: true,
+		index: 8,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Nombre_Function: "TeclaEnterDocumentoFormasPagoDIAN();",
+		Grupo_Validacion: "ValidarGestionDocumento"
+	}
+	).then(function (Datos) {
+		$scope.CboFormasPagoDIAN = Datos;
+	});
+
+
+
+
 
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Concepto Documento Adicional",
@@ -1966,6 +1986,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			Set_Documento_NotasDIAN(data.IntConceptoNotasDian);
 		}
 
+
+		if (data.StrFormaDePagoDian > 0) {
+			Set_Documento_FormasPagoDIAN(data.StrFormaDePagoDian);
+		}
+
 		try {
 			Set_Documento_Cpto_Doc_Adicional(data.StrConceptoDocAdicional);
 		} catch (e) {
@@ -2005,6 +2030,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			Bloquear_Documento_transaccion_ref();
 			Bloquear_Documento_NotasDIAN();
 			Bloquear_Documento_Cpto_Doc_Adicional();
+			Bloquear_Documento_FormasPagoDIAN();
 		} else {
 			//Se deben validar si realmente se deben habilitar estos campos según la configuración de la transacción
 			if (configuracion_transaccion_documento.codigo_transaccion_aux) {
@@ -2015,6 +2041,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 			if (configuracion_transaccion_documento.concepto_adicional) {
 				Desbloquear_Documento_Cpto_Doc_Adicional();
+			}
+
+			if (configuracion_transaccion_documento.formas_pago) {
+				setTimeout(function (e) { Desbloquear_Documento_FormasPagoDIAN(); }, 1000);
 			}
 
 		}
@@ -2219,6 +2249,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$('#txt_filtro_Documento_NotasDIAN').val(0);
 		txt_hgi_Documento_NotasDIAN = 0;
 
+		Set_Documento_FormasPagoDIAN(1);
+		$('#txt_filtro_Documento_FormasPagoDIAN').val(1);
+		txt_hgi_Documento_FormasPagoDIAN = 1;
+
 
 		Set_Documento_Cpto_Doc_Adicional("");
 		$('#txt_filtro_Documento_Cpto_Doc_Adicional').val(0);
@@ -2401,6 +2435,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			IntPorDescuento: txt_hgi_Documento_Descuento,
 			StrMoneda: txt_hgi_Documento_Moneda,
 			IntConceptoNotasDian: txt_hgi_Documento_NotasDIAN,
+			StrFormaDePagoDian: txt_hgi_Documento_FormasPagoDIAN,
 			StrConceptoDocAdicional: txt_hgi_Documento_Cpto_Doc_Adicional,
 			DatFecha1: txt_hgi_Documento_fecha1,
 			DatFecha2: txt_hgi_Documento_fecha2,
@@ -2543,6 +2578,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//Configura el documento habilitando y deshabilitando campos según la transacción
 	function ConfiguraDocumentoTransaccion(datos) {
+
+		Set_Documento_FormasPagoDIAN(1);
+
 		//General
 		if (datos.codigo_tercero) {
 			Desbloquear_Documento_Tercero();
@@ -2607,6 +2645,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			});
 		} else {
 			Bloquear_Documento_NotasDIAN();
+		}
+
+		//Formas de Pago
+		if (datos.formas_pago) {
+			setTimeout(function (e) { Desbloquear_Documento_FormasPagoDIAN(); }, 1000);
+		} else {
+			Bloquear_Documento_FormasPagoDIAN();
 		}
 
 		if (datos.concepto_adicional) {
@@ -2771,6 +2816,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					break;
 				}
 
+				if (configuracion_transaccion_documento.formas_pago) {
+					ActivarTabUbicacion();
+					setTimeout(function () { $('#txt_filtro_Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
+					break;
+				}
+
 				if (configuracion_transaccion_documento.concepto_adicional) {
 					ActivarTabUbicacion();
 					setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
@@ -2789,6 +2840,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				break;
 			case "txt_filtro_Documento_NotasDIAN":
 				TeclaEnterDocumentoUbicacion("txt_filtro_Documento_NotasDIAN");
+				break;
+			case "txt_filtro_Documento_FormasPagoDIAN":
+				TeclaEnterDocumentoUbicacion("txt_filtro_Documento_FormasPagoDIAN");
 				break;
 			case "txt_filtro_Documento_Cpto_Doc_Adicional":
 				TeclaEnterDocumentoUbicacion("txt_filtro_Documento_Cpto_Doc_Adicional");
@@ -2825,6 +2879,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					setTimeout(function () { $('#txt_filtro_Documento_NotasDIAN').focus(); }, intervalo_cambio);
 					break;
 				}
+
+				if (configuracion_transaccion_documento.formas_pago) {
+					setTimeout(function () { $('#txt_filtro_Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
+					break;
+				}
+
 				if (configuracion_transaccion_documento.concepto_adicional) {
 					setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
 					break;
@@ -2840,9 +2900,16 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				}
 			case "txt_filtro_Documento_NotasDIAN":
 				if (configuracion_transaccion_documento.concepto_adicional) {
+					setTimeout(function () { $('#txt_filtro_Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
+					break;
+				}
+
+			case "txt_filtro_Documento_FormasPagoDIAN":
+				if (configuracion_transaccion_documento.formas_pago) {
 					setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
 					break;
 				}
+
 			case "txt_filtro_Documento_Cpto_Doc_Adicional":
 				if (configuracion_transaccion_documento.fechas_adicional) {
 					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
@@ -2972,6 +3039,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$scope.TeclaEnterDocumentoNotasDIANCtrl = function (data) {
 		TeclaEnterDocumento("txt_filtro_Documento_NotasDIAN");
 	}
+
+	$scope.TeclaEnterDocumentoFormasPagoDIANCtrl = function (data) {
+		TeclaEnterDocumento("txt_filtro_Documento_FormasPagoDIAN");
+	}
+
 
 	//Tecla enter en  Documento Cpto Doc Adicional
 	$scope.TeclaEnterDocumento_Cpto_Doc_AdicionalCtrl = function (data) {
@@ -3151,6 +3223,12 @@ function TeclaEnterDocumentoNotasDIAN() {
 
 	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoNotasDIANCtrl(txt_hgi_Documento_NotasDIAN);
 }
+
+function TeclaEnterDocumentoFormasPagoDIAN() {
+
+	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoFormasPagoDIANCtrl(txt_hgi_Documento_FormasPagoDIAN);
+}
+
 
 function TeclaEnterDocumento_Cpto_Doc_Adicional() {
 
