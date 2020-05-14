@@ -2899,13 +2899,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					break;
 				}
 			case "txt_filtro_Documento_NotasDIAN":
-				if (configuracion_transaccion_documento.concepto_adicional) {
+				if (configuracion_transaccion_documento.formas_pago) {
 					setTimeout(function () { $('#txt_filtro_Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
 					break;
 				}
 
 			case "txt_filtro_Documento_FormasPagoDIAN":
-				if (configuracion_transaccion_documento.formas_pago) {
+				if (configuracion_transaccion_documento.concepto_adicional) {
 					setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
 					break;
 				}
