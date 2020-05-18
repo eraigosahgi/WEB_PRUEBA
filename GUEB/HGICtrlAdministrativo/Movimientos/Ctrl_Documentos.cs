@@ -485,7 +485,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 				      && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
 				      && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
-				      && (Doc.IntGestion >= contabilizado)
+				      && (Doc.IntGestion <= contabilizado)
 				select Doc).ToList();
 
 			return datos;
