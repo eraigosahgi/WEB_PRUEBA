@@ -453,6 +453,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				var datos_Documento = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
 					where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 					      && Doc.IntDocumento == num_doc
+						  && Doc.TblDetalleDocumentos.Count > 0
 					select Doc).ToList();
 
 				return datos_Documento;
@@ -486,7 +487,8 @@ namespace HGICtrlAdministrativo.Movimientos
 				      && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
 				      && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
 				      && (Doc.IntGestion <= contabilizado)
-				select Doc).ToList();
+				      && (Doc.TblDetalleDocumentos.Count > 0)
+					select Doc).ToList();
 
 			return datos;
 		}
