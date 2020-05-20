@@ -1,65 +1,104 @@
 ﻿
 
-<div ng-app="app" ng-controller="DemoController">
+<div class="card" ng-app="app" ng-controller="DemoController" id="DemoController">
 
-	<div class="menu dropdown-content wmin-xl- show">
 
-		<ul class="nav nav-tabs">
-			<li class="nav-item" data-ng-repeat="c in Tabs">
-				<a href="!#{{c.id}}" data-ng-class="{'active':$last }"  class="nav-link border-left-0" data-toggle="tab">{{ c.des }}  <i style="color:orangered; font-size:14px; " ng-click="removeItem($index)">X</i></a>
-			</li>
-		</ul>
 
-		<div class="tab-content">
-			<!--General-->
-			<div data-ng-repeat="c in Tabs" class="tab-pane p-0" data-ng-class="{'active':$last }" id="{{c.id}}">
-				<div data-ng-include="c.pages"></div>
+
+	<div class="card" style="margin-top:30px;margin-left:30px;margin-right:30px;">
+		<div class="row">
+			<div class="col-md-6">
+
+
+				<div class="dx-field" style="margin:20px">
+					<div class="dx-field-label">Informe</div>
+					<div class="dx-field-value">
+						<div id="Lista_Informes"></div>
+					</div>
+				</div>
+
+
+
+
+
+
+
+
+
+				<!--<div class="row" style="margin:10px">
+					<div class="col-md-2">Plantilla</div>
+					<div class="col-md-8">
+						<div id="txtPlantilla"></div>
+					</div>
+					<div class="col-md-2">
+						<div id="btnGuardarPlantilla"></div>
+						<div id="btnEliminarPlantilla"></div>
+						<div id="btnUsuariosPlantilla"></div>
+
+					</div>
+				</div>
+
+				<div class="row" style="margin:10px; text-align: right;">
+					<div class="col-md-2">Título</div>
+					<div class="col-md-10">
+						<div id="txtTitulo"></div>
+					</div>
+
+				</div>-->
+
+
+
 			</div>
 
+			<div class="col-md-6" style="margin-top:25px">
+				<div class="row">
+					<div class="col-md-5">
+						<div id="RBFechas"></div>
+					</div>
+					<div class="col-md-3" style="margin-top: -5px;">
+						<div id="FechaDesde"></div>
+					</div>
+					<div class="col-md-3" style="margin-top: -5px;">
+						<div id="FechaHasta"></div>
+					</div>
+				</div>
+			</div>
 		</div>
-
 	</div>
 
-	<!--<div class="col-md-6">
 
+	<div class="card" style="margin-left:30px;margin-right:30px; ">
+		<div class="row">
+			<div class="col-md-12">
 
-		<div class="form-group">
-			<div data-hgi-combo="CboUnidades"></div>
-		</div>
+				<div class="demo-container" style="margin:20px">
+					<div id="Informes"></div>
 
-		<div class="form-group">
-			<label>Descripción:</label>
-			<div class="">
-				<div id="simple"></div>
+				</div>
 			</div>
-		</div>
-		<div class="form-group">
-			<label>Descripción 2:</label>
-			<div class="">
-				<div id="simple2"></div>
+			<!--<div class="col-md-1" style="margin-top:180px">
+				<div class="col-md-12" style="margin-bottom:40px">
+					<div id="BtnSubir"></div>
+				</div>
+				<div class="col-md-12">
+					<div id="BtnBajar"></div>
+				</div>
+			</div>-->
+			<div class="col-md-12 text-right">
+				<div style="margin-bottom:-10px; margin-right: 20px; z-index:9999 ">
+					<div id="BtnGenerar"></div>
+				</div>
 			</div>
+
 		</div>
 
-		<div class="form-group">
-			<div data-hgi-combo="CboUnidades2"></div>
-		</div>
 
 		<div class="form-group">
-			<label>Descripción 3:</label>
 			<div class="">
-				<div id="simple3"></div>
+				<div id="Generar"></div>
 			</div>
-		</div>
-
-
-
-	</div>-->
-	<div class="form-group">
-		<div class="">
-			<div id="Guardar"></div>
 		</div>
 	</div>
-</div>
 
 
 
