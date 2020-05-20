@@ -1,132 +1,792 @@
 ﻿
+var dataGrid;
+
+var seleccion;
+var indexSeleccionado = 0;
+var IdSeleccionado;
+
+
+
 
 app.controller('DemoController', function DemoController($scope, $rootScope, $location, SrvComboTabla) {
 
-	$('#lbltituloPagina').text("Maestro de Demos");
-	$('#lblRutaPagina').text("Demo");
+	var txt_hgi_Fecha_Desde_Informe_Documentos = new Date().toDateString();
+	var txt_hgi_Fecha_Hasta_Informe_Documentos = new Date().toDateString();
+	var txt_hgi_Informe_Documentos;
+	var txt_hgi_Tipo_Fecha_Informe_Documentos="Periodo";
+	var combotablaGenerico;
 
+	$('#Lista_Informes').dxSelectBox({
+		dataSource: new DevExpress.data.ArrayStore({
+			data: data_informes,
+			key: "ID"
+		}),
+		displayExpr: "Descripcion",
+		valueExpr: "ID",
 
-	$scope.Tabs = [
-	{ id: "1", des: "Maestro de Unidades", pages: "../../../Views/Pages/General/ImpuestosUnidades/UnidadesConsulta.html" },
-	{ id: "2", des: "Maestro de Productos", pages: "../../../Views/Pages/Administrativo/Productos/ProductosConsulta.html" }];
+		onValueChanged: function (data) {
+			txt_hgi_Informe_Documentos = data.value;
+			//*******************
+			if (txt_hgi_Informe_Documentos) {
+				$.ajax({
 
+					url: sessionStorage.getItem("RutaServicios") + '/api/InformeDocumentos/ConsultarCampos', type: 'GET',
+					headers:
+					{
+						'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+					},
+					success: function (result) {
+						CargarFiltros(result);
+						dataGrid.option({ disabled: false });
+					}
+				});
+			}
+			//*******************
+		}
+	})
 
-	//Botoón guardar
-	$("#Guardar").dxButton({
-		tabIndex: 7,
-		text: "Documentos",
-		type: "default",
-		//useSubmitBehavior: true
+	$("#txtPlantilla").dxTextBox({
+		value: "Plantilla de Prueba"
+	});
+
+	$("#btnGuardarPlantilla").dxButton({
+		icon: "save",
 		onClick: function (e) {
+			DevExpress.ui.notify("The Done button was clicked");
+		}
+	});
 
-			$scope.add();
+	$("#btnEliminarPlantilla").dxButton({
+		icon: "remove",
+		onClick: function (e) {
+			DevExpress.ui.notify("The Done button was clicked");
+		}
+	});
+
+	$("#btnUsuariosPlantilla").dxButton({
+		icon: "search",
+		onClick: function (e) {
+			DevExpress.ui.notify("The Done button was clicked");
 		}
 	});
 
 
-	$scope.add = function () {
-		$(".nav-link.border-left-0.ng-binding.active").removeClass("active");
-		$(".tab-pane.p-0.ng-scope.active").removeClass("active");
-		$scope.Tabs.push({ id: "3", des: "Maestro de Productos", pages: "../../../Views/Pages/Administrativo/Documentos/DocumentosGestion.html" });
-		$scope.$digest();		
+
+
+	$("#txtTitulo").dxTextBox({
+		value: "Título de Prueba"
+	});
+
+
+
+
+	CargarFiltros();
+	dataGrid.option({ disabled: true });
+
+
+	/*
+	$("#BtnSubir").dxButton({
+		icon: "arrowup",
+		onClick: function (e) {
+			if (indexSeleccionado > 0) {
+				var seleccionTemporal = IdSeleccionado;
+				data_campos.splice(indexSeleccionado, 1);
+				data_campos.splice(indexSeleccionado - 1, 0, seleccion);
+				dataGrid.refresh();
+
+				indexSeleccionado = indexSeleccionado - 1;
+				dataGrid.option("focusedRowKey", 0);
+				dataGrid.option("focusedRowKey", IdSeleccionado);
+
+				$("#BtnSubir").dxButton({ disabled: true });
+				setTimeout(function () {
+					dataGrid.option("focusedRowKey", 0);
+					dataGrid.option("focusedRowKey", seleccionTemporal);
+					$("#BtnSubir").dxButton({ disabled: false });
+				}, 500);
+			}
+		}
+	});
+
+	$("#BtnBajar").dxButton({
+		icon: "arrowdown",
+		onClick: function (e) {
+			if (indexSeleccionado < 6) {
+				var seleccionTemporal = IdSeleccionado;
+				data_campos.splice(indexSeleccionado, 1);
+				data_campos.splice(indexSeleccionado + 1, 0, seleccion);
+				dataGrid.refresh();
+
+				indexSeleccionado = indexSeleccionado + 1;
+				dataGrid.option("focusedRowKey", 0);
+				dataGrid.option("focusedRowKey", IdSeleccionado);
+
+				$("#BtnBajar").dxButton({ disabled: true });
+				setTimeout(function () {
+					dataGrid.option("focusedRowKey", 0);
+					dataGrid.option("focusedRowKey", seleccionTemporal);
+					$("#BtnBajar").dxButton({ disabled: false });
+				}, 500);
+			}
+		}
+	});
+	*/
+
+
+	$("#BtnGenerar").dxButton({
+		stylingMode: "contained",
+		text: "Generar",
+		type: "success",
+		width: 120,
+		onClick: function (e) {
+
+			var datos = {
+				Informe: txt_hgi_Informe_Documentos,
+				Tipo_Fecha: txt_hgi_Tipo_Fecha_Informe_Documentos,
+				Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Documentos,
+				Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Documentos,
+				Grupo_Reporte: dataGrid._options.dataSource
+			}
+
+			console.log(datos);
+		}
+	});
+
+
+	var data_fechas = ["Periodo", "Rango", "Fecha"];
+
+	$("#RBFechas").dxRadioGroup({
+		items: data_fechas,
+		value: data_fechas[0],
+		layout: "horizontal",
+		onValueChanged: function (data) {
+			txt_hgi_Tipo_Fecha_Informe_Documentos = data.value;
+			if (data.value == "Periodo") {
+				$("#FechaDesde").dxDateBox({ visible: false });
+				$("#FechaHasta").dxDateBox({ visible: false });
+			}
+
+			if (data.value == "Rango") {
+				$("#FechaDesde").dxDateBox({ visible: true });
+				$("#FechaHasta").dxDateBox({ visible: true });
+			}
+
+			if (data.value == "Fecha") {
+				$("#FechaDesde").dxDateBox({ visible: true });
+				$("#FechaHasta").dxDateBox({ visible: false });
+			}
+
+		}
+	});
+
+	$("#FechaDesde").dxDateBox({
+		type: "date",
+		visible: false,
+		value: new Date().toDateString(),
+		displayFormat: "yyyy-MM-dd",
+		onValueChanged: function (data) {
+			if (data.value == "" || data.value == null) {
+				txt_hgi_Fecha_Desde_Informe_Documentos = null;
+			} else {
+				txt_hgi_Fecha_Desde_Informe_Documentos = new Date(data.value).toDateString();
+			}
+		}
+		, onKeyDown: function (data) {
+
+		}
+
+	});
+
+	$("#FechaHasta").dxDateBox({
+		type: "date",
+		visible: false,
+		value: new Date().toDateString(),
+		displayFormat: "yyyy-MM-dd",
+		onValueChanged: function (data) {
+			if (data.value == "" || data.value == null) {
+				txt_hgi_Fecha_Hasta_Informe_Documentos = null;
+			} else {
+				txt_hgi_Fecha_Hasta_Informe_Documentos = new Date(data.value).toDateString();
+			}
+		}
+		, onKeyDown: function (data) {
+
+		}
+
+	});
+
+
+	function CargarFiltros(Lista_Campos) {
+		dataGrid = $("#Informes").dxDataGrid({
+			height: 310,
+			dataSource: data_campos,
+			keyExpr: "ID",
+			//focusedRowEnabled: true,
+			showBorders: true,
+			onContentReady: function (e) {
+				$('#Informes .dx-row.dx-data-row.dx-column-lines').removeClass("dx-row dx-data-row dx-column-lines")
+			},
+			columns: [{
+				dataField: "ID",
+				width: 0,
+				visible: false
+
+			},
+
+			{
+				dataField: "ChkMuestra",
+				caption: "Muestra",
+				width: 50,
+				cellTemplate: function (container, options) {
+					$('<div id=ChkMuestra_"' + options.data.ID + 'style=" margin-top: 20%; "></div>').dxCheckBox({
+						value: options.data.ChkMuestra,
+						onValueChanged: function (data) {
+							options.data.ChkMuestra = data.value;
+
+						},
+					}).appendTo(container);
+				}
+			},
+			{
+				dataField: "Campo",
+				cellTemplate: function (container, options) {
+					$('<div id="tCampo_' + options.data.ID + '"></div>').dxSelectBox({
+						dataSource: new DevExpress.data.ArrayStore({
+							data: Lista_Campos,
+							key: "campo"
+						}),
+						inputAttr: {
+							id: "txtCampo_" + options.data.ID,
+						},
+						searchEnabled: true,
+						displayExpr: "campo",
+						valueExpr: "campo",
+						//value: options.data.Campo,
+						onSelectionChanged: function (data) {
+							console.log("Selecction", data);
+						},
+						onValueChanged: function (data) {
+							console.log("Cambio");
+							options.data.Campo = data.value;
+
+							if (data.value == null) {
+								LimpiarFiltro(options.data.ID);
+							} else {
+								cargarComboTabla(options.data.Campo, options.data.ID, Lista_Campos);
+							}
+
+						}
+						, onKeyDown: function (data) {
+							if (data.event.key == "Enter") {
+								$("#txt_filtro_Lista_Filtro_" + options.data.ID).focus();
+								$("#tCampo_" + options.data.ID).dxSelectBox("instance").close();
+							}
+						}
+					}).appendTo(container);
+				}
+
+			},
+
+
+			{
+				dataField: "Filtro",
+				caption: "Filtro",
+				cellTemplate: function (container, options) {
+
+
+					$('<div id="Texto_Filtro_' + options.data.ID + '"></div>').dxTextBox({
+						value: options.data.Filtro,
+						placeholder: "  *                                 TODOS",
+						visible: false,
+						onValueChanged: function (data) {
+							options.data.Filtro = data.value;
+						}
+
+					}).appendTo(container);
+
+					SrvComboTabla.ObtenerFiltro({
+						Titulo: "Datos",
+						Nombre: "Lista_Filtro_" + options.data.ID,
+						ValidarVacio: true,
+						LargoCodigo: 3,
+						LargoTexto: 9,
+						EsFiltro: true,
+						index: 99999999,
+						Nombre_Function: "TeclaEnterInformeDocumentos_" + options.data.ID + "();",
+					}).then(function (Datos) {
+						$(Datos).appendTo(container);
+						//asignarValorComboTabla(options.data.ID, options.data.Filtro);
+						setTimeout(function (e) {
+							LimpiarFiltro(options.data.ID);
+						}, 1000);
+
+					});
+
+
+
+				}
+
+			},
+			{
+				dataField: "SaltoP",
+				caption: "Salto de Página",
+				width: 50,
+				cellTemplate: function (container, options) {
+					$('<div id="ChkSaltoP_"' + options.data.ID + '></div>').dxCheckBox({
+						value: options.data.SaltoP,
+						onValueChanged: function (data) {
+							options.data.SaltoP = data.value;
+
+						},
+					}).appendTo(container);
+				}
+
+			},
+			{
+				dataField: "RepeticionP",
+				caption: "Repetición por Página",
+				width: 50,
+				cellTemplate: function (container, options) {
+					$('<div id="ChkRepeticion_"' + options.data.ID + '></div>').dxCheckBox({
+						value: options.data.RepeticionP,
+						onValueChanged: function (data) {
+							options.data.RepeticionP = data.value;
+
+						},
+					}).appendTo(container);
+				}
+
+			},
+			{
+				dataField: "AltoP",
+				caption: "Alto de Pagina",
+				width: 60,
+				cellTemplate: function (container, options) {
+					$("<div id='Alto_Pagina_'" + options.data.ID + "></div>").dxNumberBox({
+						value: options.data.AltoP,
+						onValueChanged: function (data) {
+							options.data.AltoP = data.value;
+						}
+					}).appendTo(container);
+				}
+			},
+			/*
+			{
+				dataField: "Borde",
+				caption: "Borde",
+				width: 100,
+				cellTemplate: function (container, options) {
+					$('<div id="Borde_"' + options.data.ID + '></div>').dxSelectBox({
+						dataSource: new DevExpress.data.ArrayStore({
+							data: data_bordes,
+							key: "ID"
+						}),
+						displayExpr: "Descripcion",
+						valueExpr: "ID",
+						value: options.data.Borde,
+						onValueChanged: function (data) {
+							options.data.Borde = data.value;
+						}
+					}).appendTo(container);
+				}
+
+			},
+			{
+				dataField: "CampoOrden",
+				cellTemplate: function (container, options) {
+					$('<div id="CampoOrden_"' + options.data.ID + '></div>').dxSelectBox({
+						dataSource: new DevExpress.data.ArrayStore({
+							data: Lista_Campos,
+							key: "ID"
+						}),
+						displayExpr: "Campo",
+						valueExpr: "ID",
+						value: options.data.CampoOrden,
+						onValueChanged: function (data) {
+							options.data.CampoOrden = data.value;
+						}
+					}).appendTo(container);
+				}
+
+			},
+			*/
+			],
+
+			//onFocusedRowChanged: function (e) {
+			//	const taskItem = getTaskDataItem(e.row);
+			//	const focusedRowKey = e.component.option("focusedRowKey");
+			//	seleccion = e.row.data;
+			//	IdSeleccionado = e.row.data.ID;
+			//	indexSeleccionado = e.rowIndex;
+			//}
+		}).dxDataGrid("instance");
 	}
 
 
-	$scope.CerrarTab = function (data) {
-		alert(data);
-		$scope.$digest();
-	};
 
-	$scope.addItem = function (item) {
-		$scope.Tabs.push(item);
-		$scope.$digest();
+
+
+
+
+
+
+
+
+
+
+	function LimpiarFiltro(id) {
+
+		$('#ComboTabla_Lista_Filtro_' + id).show();
+		$('#Texto_Filtro_' + id).dxTextBox({ visible: false });
+		dataGrid._options.dataSource[id - 1].Filtro = "";
+		switch (id) {
+			case 1:
+				Bloquear_Lista_Filtro_1();
+				Set_Lista_Filtro_1("");
+				$('#ComboTabla_Lista_Filtro_1').focus();
+				break;
+			case 2:
+				Bloquear_Lista_Filtro_2();
+				Set_Lista_Filtro_2("");
+				$('#ComboTabla_Lista_Filtro_2').focus();
+				break;
+			case 3:
+				Bloquear_Lista_Filtro_3();
+				Set_Lista_Filtro_3("");
+				$('#ComboTabla_Lista_Filtro_3').focus();
+				break;
+			case 4:
+				Bloquear_Lista_Filtro_4();
+				Set_Lista_Filtro_4("");
+				$('#ComboTabla_Lista_Filtro_4').focus();
+				break;
+			case 5:
+				Bloquear_Lista_Filtro_5();
+				Set_Lista_Filtro_5("");
+				$('#ComboTabla_Lista_Filtro_5').focus();
+				break;
+			case 6:
+				Bloquear_Lista_Filtro_6();
+				Set_Lista_Filtro_6("");
+				$('#ComboTabla_Lista_Filtro_6').focus();
+				break;
+			case 7:
+				Bloquear_Lista_Filtro_7();
+				Set_Lista_Filtro_7("");
+				$('#ComboTabla_Lista_Filtro_7').focus();
+				break;
+		}
+
 	}
 
-	$scope.removeItem = function (index) {
-		$scope.Tabs.splice(index, 1);
-		$scope.$digest();
+
+
+
+
+
+
+
+	function cargarComboTabla(campo, id, lista_campos) {
+
+		lista_campos.forEach(function (d) {
+			var datos_servicio;
+			if (campo == d.campo) {
+
+				if (d.ruta_servicio != "") {
+					//*******************
+					$.ajax({
+						url: sessionStorage.getItem("RutaServicios") + d.ruta_servicio + "?valida_permiso=false", type: 'GET',
+						headers:
+						{
+							'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+						},
+						success: function (result) {
+							datos_servicio = result;
+							switch (id) {
+								case 1:
+									Actualiza_Maestro_Lista_Filtro_1(datos_servicio);
+									Desbloquear_Lista_Filtro_1();
+									Set_Lista_Filtro_1("");
+									$('#ComboTabla_Lista_Filtro_1').focus();
+									break;
+								case 2:
+									Actualiza_Maestro_Lista_Filtro_2(datos_servicio);
+									Desbloquear_Lista_Filtro_2();
+									Set_Lista_Filtro_2("");
+									$('#ComboTabla_Lista_Filtro_2').focus();
+									break;
+								case 3:
+									Actualiza_Maestro_Lista_Filtro_3(datos_servicio);
+									Desbloquear_Lista_Filtro_3();
+									Set_Lista_Filtro_3("");
+									$('#ComboTabla_Lista_Filtro_3').focus();
+									break;
+								case 4:
+									Actualiza_Maestro_Lista_Filtro_4(datos_servicio);
+									Desbloquear_Lista_Filtro_4();
+									Set_Lista_Filtro_4("");
+									$('#ComboTabla_Lista_Filtro_4').focus();
+									break;
+								case 5:
+									Actualiza_Maestro_Lista_Filtro_5(datos_servicio);
+									Desbloquear_Lista_Filtro_5();
+									Set_Lista_Filtro_5("");
+									$('#ComboTabla_Lista_Filtro_5').focus();
+									break;
+								case 6:
+									Actualiza_Maestro_Lista_Filtro_6(datos_servicio);
+									Desbloquear_Lista_Filtro_6();
+									Set_Lista_Filtro_6("");
+									$('#ComboTabla_Lista_Filtro_6').focus();
+									break;
+								case 7:
+									Actualiza_Maestro_Lista_Filtro_7(datos_servicio);
+									Desbloquear_Lista_Filtro_7();
+									Set_Lista_Filtro_7("");
+									$('#ComboTabla_Lista_Filtro_7').focus();
+									break;
+							}
+						}
+					});
+
+					$('#ComboTabla_Lista_Filtro_' + id).show();
+					$('#Texto_Filtro_' + id).dxTextBox({ visible: false });
+				} else {
+					$('#ComboTabla_Lista_Filtro_' + id).hide();
+					$('#Texto_Filtro_' + id).dxTextBox({ visible: true });
+				}
+			}
+		});
+
 	}
 
+	$scope.TeclaEnterInformeDocumentos_1Ctrl = function (valor) {
+		dataGrid._options.dataSource[0].Filtro = valor;
+		setTimeout(function (e) {
+			$('#txtCampo_2').focus();
+		}, 1000);
 
+
+	}
+
+	$scope.TeclaEnterInformeDocumentos_2Ctrl = function (valor) {
+		dataGrid._options.dataSource[1].Filtro = valor;
+		setTimeout(function (e) {
+			$('#txtCampo_3').focus();
+		}, 1000);
+	}
+
+	$scope.TeclaEnterInformeDocumentos_3Ctrl = function (valor) {
+		dataGrid._options.dataSource[2].Filtro = valor;
+		setTimeout(function (e) {
+			$('#txtCampo_4').focus();
+		}, 1000);
+	}
+
+	$scope.TeclaEnterInformeDocumentos_4Ctrl = function (valor) {
+		dataGrid._options.dataSource[3].Filtro = valor;
+		setTimeout(function (e) {
+			$('#txtCampo_5').focus();
+		}, 1000);
+	}
+
+	$scope.TeclaEnterInformeDocumentos_5Ctrl = function (valor) {
+		dataGrid._options.dataSource[4].Filtro = valor;
+		setTimeout(function (e) {
+			$('#txtCampo_6').focus();
+		}, 1000);
+	}
+
+	$scope.TeclaEnterInformeDocumentos_6Ctrl = function (valor) {
+		dataGrid._options.dataSource[5].Filtro = valor;
+		setTimeout(function (e) {
+			$('#txtCampo_7').focus();
+		}, 1000);
+	}
+
+	$scope.TeclaEnterInformeDocumentos_7Ctrl = function (valor) {
+		dataGrid._options.dataSource[6].Filtro = valor;
+	}
+
+	function asignarValorComboTabla(ID, Valor) {
+
+		switch (ID) {
+			case 1:
+				Set_Lista_Filtro_1(Valor);
+				break;
+			case 2:
+				Set_Lista_Filtro_2(Valor);
+				break;
+			case 3:
+				Set_Lista_Filtro_3(Valor);
+				break;
+			case 4:
+				Set_Lista_Filtro_4(Valor);
+				break;
+			case 5:
+				Set_Lista_Filtro_5(Valor);
+				break;
+			case 6:
+				Set_Lista_Filtro_6(Valor);
+				break;
+			case 7:
+				Set_Lista_Filtro_7(Valor);
+				break;
+		}
+	}
 
 });
 
 
 
 
-//********************************
-/*
-        <html>
-<head>
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.8/angular.min.js">
-    </script>
-    <style>
-        h3 {
-            margin: 10px 0;
-        }
-
-        ul {
-            display: inline;
-            list-style-type: none;
-            padding: 0;
-        }
-    </style>
-
-   
-    <script src="index.js"></script>
-    <script src="vista1.js"></script>
-    <script src="Vista2.js"></script>
-</head>
-<body style="font:17px Consolas;">
-
-    <!--THE VIEW.-->
-    <div ng-app="myApp"
-         ng-init="list=[
-               
-               ]"
-         ng-controller="myController">
-
-        <div style="float:left;padding:10px;margin:0 auto;">
-
-            <h3>Books & Prices</h3>
+//Lista_Campos = [
+//{
+//	Campo: "Transaccion",
+//	ID: 1,
+//}, {
+//	Campo: "Documentos",
+//	ID: 2,
+//}, {
+//	Campo: "Ciudad",
+//	ID: 3,
+//}]
 
 
 
-            <!-- LOOP.-->
-            <div ng-repeat="a in list">
-                <div ng-include="a.name">
-                    <p>Prueba</p>
-                </div>
-            </div>
-        </div>
 
-        <div style="float:left;margin:30px;">
-            <input type="text" ng-model="name" placeholder="Enter the Book" /> -
-            <input type="text" ng-model="price" placeholder="Enter a Price" />
+data_campos = [
+{
+	TieneMaestro: false,
+	ChkMuestra: false,
+	Campo: "",
+	Filtro: "",
+	ID: 1,
+	SaltoP: false,
+	RepeticionP: false,
+	AltoP: "15",
+	Borde: 0,
+	CampoOrden: "Codigo",
+	OrdenAsc: true
+},
+{
+	TieneMaestro: false,
+	ChkMuestra: false,
+	Campo: "",
+	Filtro: "",
+	ID: 2,
+	SaltoP: false,
+	RepeticionP: false,
+	AltoP: "15",
+	Borde: 0,
+	CampoOrden: "Codigo",
+	OrdenAsc: true
+}, {
+	TieneMaestro: false,
+	ChkMuestra: false,
+	Campo: "",
+	Filtro: "",
+	ID: 3,
+	SaltoP: false,
+	RepeticionP: false,
+	AltoP: "15",
+	Borde: 0,
+	CampoOrden: "Codigo",
+	OrdenAsc: true
+}, {
+	TieneMaestro: false,
+	ChkMuestra: false,
+	Campo: "",
+	Filtro: "",
+	ID: 4,
+	SaltoP: false,
+	RepeticionP: false,
+	AltoP: "15",
+	Borde: 0,
+	CampoOrden: "Codigo",
+	OrdenAsc: true
+}, {
+	TieneMaestro: false,
+	ChkMuestra: false,
+	Campo: "",
+	Filtro: "",
+	ID: 5,
+	SaltoP: false,
+	RepeticionP: false,
+	AltoP: "15",
+	Borde: 0,
+	CampoOrden: "Codigo",
+	OrdenAsc: true
+}, {
+	TieneMaestro: false,
+	ChkMuestra: false,
+	Campo: "",
+	Filtro: "",
+	ID: 6,
+	SaltoP: false,
+	RepeticionP: false,
+	AltoP: "15",
+	Borde: 0,
+	CampoOrden: "Codigo",
+	OrdenAsc: true
+}, {
+	TieneMaestro: false,
+	ChkMuestra: false,
+	Campo: "",
+	Filtro: "",
+	ID: 7,
+	SaltoP: false,
+	RepeticionP: false,
+	AltoP: "15",
+	Borde: 0,
+	CampoOrden: "Codigo",
+	OrdenAsc: true
+}
+];
 
-            <p><button ng-click="add()">Add the Book</button></p>
-        </div>
-    </div>
+
+var data_bordes = [
+    { ID: 1, Descripcion: "Left", icon: "alignleft" },
+    { ID: 4, Descripcion: "Right", icon: "alignright" },
+    { ID: 2, Descripcion: "Center", icon: "aligncenter" },
+    { ID: 3, Descripcion: "Justify", icon: "alignjustify" }
+];
 
 
-    <script>
-        var myApp = angular.module('myApp', []);
-        myApp.controller('myController', ['$scope', function ($book) {
+var data_informes = [
+    { ID: 1, Descripcion: "Documentos" },
+    { ID: 2, Descripcion: "DocumentosT" },
+    { ID: 3, Descripcion: "Detalle" },
+    { ID: 4, Descripcion: "DetalleT" }
+];
 
-            $book.add = function () {
-                if (angular.isDefined($book.name) && $book.name != '' && $book.price != '') {
-                    // ADD A NEW ELEMENT.
-                    $book.list.push({ name: $book.name, price: $book.price });
 
-                    // CLEAR THE FIELDS.
-                    $book.name = '';
-                    $book.price = '';
-                }
-            }
-        }]
-        );
-    </script>
-</body>
+function TeclaEnterInformeDocumentos_1() {
 
-</html>
-*/
+	angular.element('#DemoController').scope().TeclaEnterInformeDocumentos_1Ctrl(txt_hgi_Lista_Filtro_1);
+}
+
+function TeclaEnterInformeDocumentos_2() {
+
+	angular.element('#DemoController').scope().TeclaEnterInformeDocumentos_2Ctrl(txt_hgi_Lista_Filtro_2);
+}
+function TeclaEnterInformeDocumentos_3() {
+
+	angular.element('#DemoController').scope().TeclaEnterInformeDocumentos_3Ctrl(txt_hgi_Lista_Filtro_3);
+}
+function TeclaEnterInformeDocumentos_4() {
+
+	angular.element('#DemoController').scope().TeclaEnterInformeDocumentos_4Ctrl(txt_hgi_Lista_Filtro_4);
+}
+function TeclaEnterInformeDocumentos_5() {
+
+	angular.element('#DemoController').scope().TeclaEnterInformeDocumentos_5Ctrl(txt_hgi_Lista_Filtro_5);
+}
+function TeclaEnterInformeDocumentos_6() {
+
+	angular.element('#DemoController').scope().TeclaEnterInformeDocumentos_6Ctrl(txt_hgi_Lista_Filtro_6);
+}
+function TeclaEnterInformeDocumentos_7() {
+
+	angular.element('#DemoController').scope().TeclaEnterInformeDocumentos_7Ctrl(txt_hgi_Lista_Filtro_7);
+}
