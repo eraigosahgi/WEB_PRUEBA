@@ -30,6 +30,7 @@ namespace HGIWebApi
 			GlobalConfiguration.Configure(WebApiConfig.Register);
 
 			RegisterRoutes(RouteTable.Routes);
+			DevExpress.XtraReports.Web.ASPxWebDocumentViewer.StaticInitialize();
 		}
 		void RegisterRoutes(RouteCollection routes)
 		{

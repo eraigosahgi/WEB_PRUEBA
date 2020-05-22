@@ -1,6 +1,7 @@
 ﻿using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Objects;
 using Newtonsoft.Json;
 using System;
@@ -44,6 +45,26 @@ namespace HGIWebApi.ApiControllers
 				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
 			}
 		}
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/ObtenerAutenticacion")]
+		public HttpResponseMessage ObtenerAutenticacion()
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos("1", false, Crud.Consultar, User);
+
+				return Request.CreateResponse(HttpStatusCode.OK, auth);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
+
 
 		/// <summary>
 		/// Obtiene el tiempo en minutos de la vigencia del token.

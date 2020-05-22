@@ -107,6 +107,10 @@ app.config(function ($routeProvider) {
 	.when("/ActividadesEconomicas", {
 		templateUrl: '/Views/Pages/General/Terceros/ActividadesEconomicasConsulta.html'
 	})
+	/*INFORMES*/
+	.when("/Informes", {
+		templateUrl: '/Views/Pages/General/Informes/Informes.aspx'
+	})
 	.otherwise({
 		templateUrl: '/Views'
 	});

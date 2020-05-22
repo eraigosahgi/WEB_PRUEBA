@@ -32,6 +32,8 @@ namespace HGIERPWeb.Views.Pages.General.Informes
 			this.PageFooter = new DevExpress.XtraReports.UI.PageFooterBand();
 			this.xrPageInfo1 = new DevExpress.XtraReports.UI.XRPageInfo();
 
+			Ctrl_IDocumentos IDocumentos = new Ctrl_IDocumentos();
+			Inf = IDocumentos.GenerarInforme(Inf);
 			ASPxWebDocumentViewerWeb.OpenReport(Inf);
 
 		}
