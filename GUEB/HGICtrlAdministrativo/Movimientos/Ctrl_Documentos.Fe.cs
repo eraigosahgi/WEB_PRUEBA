@@ -302,6 +302,17 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
 					documento_obj.Trm = new HGInetFeAPI.ServicioFactura.TasaCambio();
+
+				//***Esta validacion cambia de lugar cuando se habilite los demas campos referencia
+				if (transaccion.IntDctoRef == 1 && transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode())
+				{
+					//valida que tenga un concepto asociado
+					if (string.IsNullOrEmpty(documento.StrConceptoDocAdicional) || documento.StrConceptoDocAdicional.Equals("0"))
+						throw new ApplicationException("No se encontró parametrización del concepto de documento adicional para el tipo de documento electónico Contingencia");
+
+					GenerarDocumentoRef(ref documento_obj, documento, TipoDocumentoElectronico.Factura, transaccion);
+				}
+
 			}
 			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
 			{
@@ -363,11 +374,21 @@ namespace HGICtrlAdministrativo.Movimientos
 					//Permite indicar el tipo operación del documento según las opciones (0 - Factura, 1 - Contingencia, 2 - Exportación)
 					tipo_doc = TipoDocumentoElectronico.Factura;
 
+					//Valida que si este llevando informacion
+					if (transaccion.IntDctoRef == 0 || documento.IntDocRef == 0)
+						throw new ApplicationException("El documento adicional para el tipo de documento electónico Contingencia debe tener informacion");
+
+					//valida que tenga un concepto asociado
+					if (string.IsNullOrEmpty(documento.StrConceptoDocAdicional) || documento.StrConceptoDocAdicional.Equals("0"))
+						throw new ApplicationException("No se encontró parametrización del concepto de documento adicional para el tipo de documento electónico Contingencia");
+
 					documento_obj.TipoOperacion = 1;
 
 					//Se cambia a la fecha actual cuando es contingencia por si se hizo antes,solo para el envio a la DIAN
-
+					
 					documento.DatVencimiento = documento.DatFecha;
+
+					GenerarDocumentoRef(ref documento_obj,documento, tipo_doc,transaccion);
 
 				}//poner exportacion y TRM
 				else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
@@ -911,5 +932,50 @@ namespace HGICtrlAdministrativo.Movimientos
 			}
 		}
 		#endregion
+
+		/// <summary>
+		/// Metodo para llenar los documentos referencia, actualmente solo se hace para la Factura por que happgi solo permite el adicional
+		/// </summary>
+		/// <param name="documento_obj"></param>
+		/// <param name="documento"></param>
+		/// <param name="tipo_doc"></param>
+		/// <param name="transaccion"></param>
+		private void GenerarDocumentoRef( ref dynamic documento_obj ,TblDocumentos documento, TipoDocumentoElectronico tipo_doc, TblTransacciones transaccion)
+		{
+
+			//Proceso para validar que tipo de documento referencia se va a convertir
+			var DocAdicional = (dynamic) null;
+			
+
+			//Por tipo de documento se debe validar que opcion tiene habilitada en la transaccion por el momento happgi solo seria Additional
+			if (tipo_doc == TipoDocumentoElectronico.Factura)
+			{
+				documento_obj.DocumentosReferencia = new List<HGInetFeAPI.ServicioFactura.ReferenciaAdicional>();
+				DocAdicional = new HGInetFeAPI.ServicioFactura.ReferenciaAdicional();
+				DocAdicional.Documento = documento.IntDocRef.ToString();
+				DocAdicional.CodigoReferencia = documento.StrConceptoDocAdicional;
+				DocAdicional.FechaReferencia = (DateTime)documento.DatFecha;
+
+				//Se debe validar que Fecha usa de las 4 que se tiene disponibles
+				if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode())
+				{
+					DocAdicional.FechaReferencia = (DateTime)documento.DatFecha1;
+				}
+
+				documento_obj.DocumentosReferencia.Add(DocAdicional);
+			}
+			//else if (tipo_doc == TipoDocumentoElectronico.NotaCredito)
+			//{
+			//	documento_obj.DocumentosReferencia = new NotaCredito().DocumentosReferencia;
+			//	DocAdicional = new HGInetFeAPI.ServicioNotaCredito.ReferenciaAdicional();
+			//}
+			//else if (tipo_doc == TipoDocumentoElectronico.NotaDebito)
+			//{
+			//	documento_obj.DocumentosReferencia = new NotaDebito().DocumentosReferencia;
+			//	DocAdicional = new HGInetFeAPI.ServicioNotaCredito.ReferenciaAdicional();
+			//}
+
+			//**** Faltaria proceso para validar segun las opciones que tenga en la transaccion para saber cual lista llenar
+		}
 	}
 }
