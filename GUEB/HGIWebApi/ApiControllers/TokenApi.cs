@@ -54,7 +54,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos("1", false, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos("", false, Crud.Consultar, User);
 
 				return Request.CreateResponse(HttpStatusCode.OK, auth);
 			}

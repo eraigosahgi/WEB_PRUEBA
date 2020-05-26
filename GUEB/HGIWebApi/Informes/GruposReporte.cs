@@ -8,6 +8,15 @@ using System.Web;
 
 namespace HGIWebApi
 {
+
+
+	public class CondicionReporte
+	{
+
+	}
+
+
+
 	public class GruposReporte
 	{
 

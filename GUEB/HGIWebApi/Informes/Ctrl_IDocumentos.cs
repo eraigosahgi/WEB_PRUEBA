@@ -1,6 +1,7 @@
 ﻿using DevExpress.DataAccess.Sql;
 using DevExpress.XtraPrinting;
 using DevExpress.XtraReports.UI;
+using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -13,7 +14,7 @@ namespace HGIWebApi
 {
 	public class Ctrl_IDocumentos
 	{
-		// public DevExpress.XtraReports.UI.XtraReport Inf;
+		public DevExpress.XtraReports.UI.XtraReport Inf;
 		Int32 PintAlto = 0;
 		Int32 PintArr = 0;
 		long IntExpresado = 1;
@@ -99,7 +100,7 @@ namespace HGIWebApi
 		private Relaciones RelSubCCostoDet;
 
 
-		public DevExpress.XtraReports.UI.XtraReport GenerarInforme(DevExpress.XtraReports.UI.XtraReport Inf)
+		public DevExpress.XtraReports.UI.XtraReport GenerarInforme(DevExpress.XtraReports.UI.XtraReport Inf, ModeloAutenticacion auth)
 		{
 
 			GruposReporte GrupoReporte = new GruposReporte();
@@ -147,7 +148,7 @@ namespace HGIWebApi
 				//{
 				//    case "Documentos":
 				//        {
-				ImprimirDocumentos(ref Inf, GrupoReporte, Fuente, Tamano);
+				ImprimirDocumentos(ref Inf, GrupoReporte, Fuente, Tamano, auth);
 				//    break;
 				//}
 
@@ -286,13 +287,13 @@ namespace HGIWebApi
         */
 
 
-		private void ImprimirDocumentos(ref DevExpress.XtraReports.UI.XtraReport Inf, GruposReporte PGrupoReporte, string PFuente, float PTamano)
+		private void ImprimirDocumentos(ref DevExpress.XtraReports.UI.XtraReport Inf, GruposReporte PGrupoReporte, string PFuente, float PTamano, ModeloAutenticacion auth)
 		{
-			Cl_Informes Informe = new Cl_Informes();
+			Cl_Informes Informe = new Cl_Informes(Inf,auth);
 			string PstrInforme;
 			string PstrCaracteristicas = "";
 			//JAFM var Informe = new Cl_Informes(Forma);
-			//JAFM string StrSql="";
+			string StrSql="";
 			//JAFM Forma.GrupoReporte.ValidaGrupos();
 			var VCampos = new Cl_VariablesGlobales.CamposInf[31];
 			VCampos[1].Izquierda = 400;
@@ -328,7 +329,7 @@ namespace HGIWebApi
 
 
 
-			//JAFM StrSql = SqlDocumentos(Forma.GrupoReporte);
+			StrSql = SqlDocumentos(PGrupoReporte);
 			PstrInforme = "Documentos";//Forma.Informe.Titulo.Text;
 									   /*JAFM
 									   var switchExpr = Forma.Intervalo.OptIntervalo.SelectedIndex;            
@@ -363,7 +364,7 @@ namespace HGIWebApi
 			PstrCaracteristicas = PstrCaracteristicas.ToUpper();
 
 			//JAFM Informe.CrearInforme(StrSql, PstrInforme);
-			CrearInforme(ref Inf, "", "DOCUMENTOS"); //JAFM
+			CrearInforme(ref Inf, "", "DOCUMENTOS",auth); //JAFM
 
 
 			/*
@@ -426,7 +427,7 @@ namespace HGIWebApi
             }
             */
 
-			Informe.CrearEnc(ref Inf, "Encabezado", 100, PstrInforme, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
+			Informe.CrearEnc("Encabezado", 100, PstrInforme, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
 			Informe.StrScript += "Private Valor As Double = 0" + System.Environment.NewLine;
 
 
@@ -466,7 +467,7 @@ namespace HGIWebApi
             }
             */
 
-			Informe.CrearTotal(ref Inf, "Total", 5, Informe.ACampos);
+			Informe.CrearTotal( "Total", 5, Informe.ACampos);
 			//JAFM Informe.MostrarInformeScript();
 
 		}
@@ -595,18 +596,21 @@ namespace HGIWebApi
 					}
 			}
 
-			Informe.ImprimeSeccion(ref Inf, PGruposReporte, Pnivel, PintNivel, VCampos);
+			Informe.ImprimeSeccion(PGruposReporte, Pnivel, PintNivel, VCampos);
 		}
 
 
-		/*
+		
 		public string SqlDocumentos(GruposReporte PGruponivel)
-		{
+		{			
 			string Strsql;
 			string StrCondicion;
+			/*
 			QuitaRelaciones();
 			SetRelaciones();
 			EvaluarListas(PGruponivel);
+			
+
 			StrCondicion = " Where TblDocumentos.IntEmpresa = " + Cl_VariablesGlobales.EmpresaActual + System.Environment.NewLine;
 			var switchExpr = Forma.Intervalo.OptIntervalo.SelectedIndex;
 			switch (switchExpr)
@@ -643,6 +647,7 @@ namespace HGIWebApi
 			StrCondicion += Forma.GrupoReporte.GetCondicion + System.Environment.NewLine;
 			RelTransaccion.BolRelacion = true;
 			RelTercero.BolRelacion = true;
+			*/
 			Strsql = "SELECT  TblDocumentos.IntEmpresa" + System.Environment.NewLine;
 			Strsql += ",sum(TblDocumentos.IntValor * TblTransacciones.IntOperacionDoc) / " + IntExpresado + " as Valor" + System.Environment.NewLine;
 			Strsql += ",sum(TblDocumentos.IntDDescuento * TblTransacciones.IntOperacionDoc) / " + IntExpresado + " as Dscto" + System.Environment.NewLine;
@@ -663,16 +668,16 @@ namespace HGIWebApi
 			Strsql += ",Sum(TblDocumentos.IntValorPar3 * TblTransacciones.IntOperacionDoc) / " + IntExpresado + " as Valor3" + System.Environment.NewLine;
 			Strsql += ",Sum(TblDocumentos.IntValorPar4 * TblTransacciones.IntOperacionDoc) / " + IntExpresado + " as Valor4" + System.Environment.NewLine;
 			Strsql += ",Count(TblDocumentos.IntDocumento) as Documentos" + System.Environment.NewLine;
-			Strsql += Cl_Informes.SelectGNiveles(Forma.GrupoReporte, 1) + System.Environment.NewLine;
+			//JAFM Strsql += Cl_Informes.SelectGNiveles(Forma.GrupoReporte, 1) + System.Environment.NewLine;
 			Strsql += "FROM TblDocumentos " + System.Environment.NewLine;
 			Strsql += "lEFT JOIN QryDocumentosDetalle ON TblDocumentos.IntEmpresa = QryDocumentosDetalle.IntEmpresa   AND TblDocumentos.IntTransaccion = QryDocumentosDetalle.IntTransaccion  And TblDocumentos.IntDocumento  = QryDocumentosDetalle.IntDocumento ";
-			Strsql += EvaluarRelaciones() + System.Environment.NewLine;
-			Strsql += StrCondicion + System.Environment.NewLine;
+			//JAFM Strsql += EvaluarRelaciones() + System.Environment.NewLine;
+			//JAFM Strsql += StrCondicion + System.Environment.NewLine;
 			Strsql += "GROUP BY TblDocumentos.IntEmpresa" + System.Environment.NewLine;
-			Strsql += Cl_Informes.SelectGNiveles(Forma.GrupoReporte, 2) + System.Environment.NewLine;
+			//JAFM Strsql += Cl_Informes.SelectGNiveles(Forma.GrupoReporte, 2) + System.Environment.NewLine;
 			return Strsql;
 		}
-		*/
+		
 
 		private void QuitaRelaciones()
 		{
@@ -745,46 +750,59 @@ namespace HGIWebApi
 		}
 
 
-		public void CrearInforme(ref DevExpress.XtraReports.UI.XtraReport Inf, string StrSql, string NombreInf1)
+		public void CrearInforme(ref DevExpress.XtraReports.UI.XtraReport Inf, string StrSql, string NombreInf1, ModeloAutenticacion auth)
 		{
 
-			SqlCommand cmd = new SqlCommand();
-			SqlConnection cn = new SqlConnection();
-
-			cn.ConnectionString = "Data Source=DESAQA-PC\\SQL2014; User ID='Hgi';      Password = Hgi; Initial Catalog = QA; Trusted_Connection = True; MultipleActiveResultSets = True";
-			cn.Open();
-
-			SqlDataAdapter sqlDocumentosAdap = new SqlDataAdapter("SELECT  TblDocumentos.IntEmpresa,sum(TblDocumentos.IntValor * TblTransacciones.IntOperacionDoc) / 1 as Valor,sum(TblDocumentos.IntDDescuento * TblTransacciones.IntOperacionDoc) / 1 as Dscto,Sum(TblDocumentos.IntSubTotal * TblTransacciones.IntOperacionDoc) / 1 as SubTotal,Sum(QryDocumentosDetalle.IntCosto * TblTransacciones.IntOperacionDoc) / 1 as Costo,Sum(TblDocumentos.IntCostoAgregado * TblTransacciones.IntOperacionDoc) / 1 as CostoA,Sum(TblDocumentos.IntIntereses * TblTransacciones.IntOperacionDoc) / 1 as Intereses,Sum(TblDocumentos.IntRetFte * TblTransacciones.IntOperacionDoc) / 1 as RetFte,Sum(TblDocumentos.IntRetCree * TblTransacciones.IntOperacionDoc) / 1 as RetCree,Sum(TblDocumentos.IntRetIva * TblTransacciones.IntOperacionDoc) / 1 as RetIva,Sum(TblDocumentos.IntRetIca * TblTransacciones.IntOperacionDoc) / 1 as RetIca,Sum(TblDocumentos.IntIva * TblTransacciones.IntOperacionDoc) / 1 as Iva,Sum(TblDocumentos.IntVrImpuesto1 * TblTransacciones.IntOperacionDoc) / 1 as Impuesto1,Sum(TblDocumentos.IntNeto * TblTransacciones.IntOperacionDoc) / 1 as Neto,Sum(TblDocumentos.IntTotal * TblTransacciones.IntOperacionDoc) / 1 as Total,Sum(TblDocumentos.IntValorPar1 * TblTransacciones.IntOperacionDoc) / 1 as Valor1,Sum(TblDocumentos.IntValorPar2 * TblTransacciones.IntOperacionDoc) / 1 as Valor2,Sum(TblDocumentos.IntValorPar3 * TblTransacciones.IntOperacionDoc) / 1 as Valor3,Sum(TblDocumentos.IntValorPar4 * TblTransacciones.IntOperacionDoc) / 1 as Valor4,Count(TblDocumentos.IntDocumento) as Documentos, TblTransacciones.IntIdTransaccion  as StrCodigo1, TblTransacciones.StrDescripcion  as StrDescripcion1,TblDocumentos.IntTransaccion  as StrCodigo2,TblDocumentos.IntDocumento as StrDescripcion2,TblDocumentos.DatFecha as StrCampo12,TblDocumentos.IntDocRef as StrCampo22, TblTerceros.StrIdTercero  as StrCampo32, TblTerceros.StrNombre as StrCampo42 FROM TblDocumentos lEFT JOIN QryDocumentosDetalle ON TblDocumentos.IntEmpresa = QryDocumentosDetalle.IntEmpresa   AND TblDocumentos.IntTransaccion = QryDocumentosDetalle.IntTransaccion   And TblDocumentos.IntDocumento  = QryDocumentosDetalle.IntDocumento INNER JOIN TblTransacciones ON TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa and TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion LEFT JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero Where TblDocumentos.IntEmpresa = 1 And TblDocumentos.IntAno = 2020 And TblDocumentos.IntPeriodo = 4 And TblDocumentos.IntTransaccion <> '0' GROUP BY TblDocumentos.IntEmpresa, TblTransacciones.IntIdTransaccion , TblTransacciones.StrDescripcion ,TblDocumentos.IntTransaccion ,TblDocumentos.IntDocumento,TblDocumentos.DatFecha,TblDocumentos.IntDocRef, TblTerceros.StrIdTercero , TblTerceros.StrNombre", cn);
-
-			DataSet dtset = new DataSet("Pubs");
-
-			sqlDocumentosAdap.FillSchema(dtset, SchemaType.Source, "Datos");
-			sqlDocumentosAdap.Fill(dtset, "Datos");
+			try
+			{
+				SqlCommand cmd = new SqlCommand();
+				SqlConnection cn = new SqlConnection();
 
 
-			//cdm = new Cl_EjecutarSQL();
-			//BindingSource lector = new BindingSource();
-			int VMizq;
-			int VMDer;
-			int VMSup;
-			int VMInf;
-			VMizq = 25;// Cl_FuncionesBD'.GetEmpresaCampoInteger("IntMargenIzq");
-			VMDer = 25;// Cl_FuncionesBD.GetEmpresaCampoInteger("IntMargenDer");
-			VMSup = 25;// Cl_FuncionesBD.GetEmpresaCampoInteger("IntMargenSup");
-			VMInf = 25;// Cl_FuncionesBD.GetEmpresaCampoInteger("IntMargenInf");
-			Inf.ExportOptions.Xls.TextExportMode = TextExportMode.Text;
-			Inf.ExportOptions.Xls.SheetName = "HgiNet";
-			Inf.ExportOptions.Xlsx.TextExportMode = TextExportMode.Text;
-			Inf.ExportOptions.Xlsx.SheetName = "HgiNet";
-			Inf.ScriptLanguage = DevExpress.XtraReports.ScriptLanguage.VisualBasic;
-			Inf.Margins = new System.Drawing.Printing.Margins(VMizq, VMDer, VMSup, VMInf);
-			Inf.Name = NombreInf1;
-			Inf.Name = "INFORME";
-			Inf.PageHeight = 1100;
-			Inf.PageWidth = 850;
-			//lector.DataSource = cdm.SelectSql(StrSql);
-			Inf.DataSource = dtset;
-			Inf.Landscape = false;
+
+
+
+				cn.ConnectionString = string.Format("Data Source={0}; User ID={1}; Password= {2}; Initial Catalog= {3};", auth.BD_Servidor, auth.BD_Usuario, auth.BD_Clave, auth.BD_Nombre);
+				cn.Open();
+
+				//SqlDataAdapter sqlDocumentosAdap = new SqlDataAdapter("SELECT  TblDocumentos.IntEmpresa,sum(TblDocumentos.IntValor * TblTransacciones.IntOperacionDoc) / 1 as Valor,sum(TblDocumentos.IntDDescuento * TblTransacciones.IntOperacionDoc) / 1 as Dscto,Sum(TblDocumentos.IntSubTotal * TblTransacciones.IntOperacionDoc) / 1 as SubTotal,Sum(QryDocumentosDetalle.IntCosto * TblTransacciones.IntOperacionDoc) / 1 as Costo,Sum(TblDocumentos.IntCostoAgregado * TblTransacciones.IntOperacionDoc) / 1 as CostoA,Sum(TblDocumentos.IntIntereses * TblTransacciones.IntOperacionDoc) / 1 as Intereses,Sum(TblDocumentos.IntRetFte * TblTransacciones.IntOperacionDoc) / 1 as RetFte,Sum(TblDocumentos.IntRetCree * TblTransacciones.IntOperacionDoc) / 1 as RetCree,Sum(TblDocumentos.IntRetIva * TblTransacciones.IntOperacionDoc) / 1 as RetIva,Sum(TblDocumentos.IntRetIca * TblTransacciones.IntOperacionDoc) / 1 as RetIca,Sum(TblDocumentos.IntIva * TblTransacciones.IntOperacionDoc) / 1 as Iva,Sum(TblDocumentos.IntVrImpuesto1 * TblTransacciones.IntOperacionDoc) / 1 as Impuesto1,Sum(TblDocumentos.IntNeto * TblTransacciones.IntOperacionDoc) / 1 as Neto,Sum(TblDocumentos.IntTotal * TblTransacciones.IntOperacionDoc) / 1 as Total,Sum(TblDocumentos.IntValorPar1 * TblTransacciones.IntOperacionDoc) / 1 as Valor1,Sum(TblDocumentos.IntValorPar2 * TblTransacciones.IntOperacionDoc) / 1 as Valor2,Sum(TblDocumentos.IntValorPar3 * TblTransacciones.IntOperacionDoc) / 1 as Valor3,Sum(TblDocumentos.IntValorPar4 * TblTransacciones.IntOperacionDoc) / 1 as Valor4,Count(TblDocumentos.IntDocumento) as Documentos, TblTransacciones.IntIdTransaccion  as StrCodigo1, TblTransacciones.StrDescripcion  as StrDescripcion1,TblDocumentos.IntTransaccion  as StrCodigo2,TblDocumentos.IntDocumento as StrDescripcion2,TblDocumentos.DatFecha as StrCampo12,TblDocumentos.IntDocRef as StrCampo22, TblTerceros.StrIdTercero  as StrCampo32, TblTerceros.StrNombre as StrCampo42 FROM TblDocumentos lEFT JOIN QryDocumentosDetalle ON TblDocumentos.IntEmpresa = QryDocumentosDetalle.IntEmpresa   AND TblDocumentos.IntTransaccion = QryDocumentosDetalle.IntTransaccion   And TblDocumentos.IntDocumento  = QryDocumentosDetalle.IntDocumento INNER JOIN TblTransacciones ON TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa and TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion LEFT JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero Where TblDocumentos.IntEmpresa = 1 And TblDocumentos.IntAno = 2020 And TblDocumentos.IntPeriodo = 4 And TblDocumentos.IntTransaccion <> '0' GROUP BY TblDocumentos.IntEmpresa, TblTransacciones.IntIdTransaccion , TblTransacciones.StrDescripcion ,TblDocumentos.IntTransaccion ,TblDocumentos.IntDocumento,TblDocumentos.DatFecha,TblDocumentos.IntDocRef, TblTerceros.StrIdTercero , TblTerceros.StrNombre", cn);
+				SqlDataAdapter sqlDocumentosAdap = new SqlDataAdapter("SELECT  TblDocumentos.IntEmpresa,sum(TblDocumentos.IntValor * TblTransacciones.IntOperacionDoc) / 1 as Valor,sum(TblDocumentos.IntDDescuento * TblTransacciones.IntOperacionDoc) / 1 as Dscto,Sum(TblDocumentos.IntSubTotal * TblTransacciones.IntOperacionDoc) / 1 as SubTotal,Sum(QryDocumentosDetalle.IntCosto * TblTransacciones.IntOperacionDoc) / 1 as Costo,Sum(TblDocumentos.IntCostoAgregado * TblTransacciones.IntOperacionDoc) / 1 as CostoA,Sum(TblDocumentos.IntIntereses * TblTransacciones.IntOperacionDoc) / 1 as Intereses,Sum(TblDocumentos.IntRetFte * TblTransacciones.IntOperacionDoc) / 1 as RetFte,Sum(TblDocumentos.IntRetCree * TblTransacciones.IntOperacionDoc) / 1 as RetCree,Sum(TblDocumentos.IntRetIva * TblTransacciones.IntOperacionDoc) / 1 as RetIva,Sum(TblDocumentos.IntRetIca * TblTransacciones.IntOperacionDoc) / 1 as RetIca,Sum(TblDocumentos.IntIva * TblTransacciones.IntOperacionDoc) / 1 as Iva,Sum(TblDocumentos.IntVrImpuesto1 * TblTransacciones.IntOperacionDoc) / 1 as Impuesto1,Sum(TblDocumentos.IntNeto * TblTransacciones.IntOperacionDoc) / 1 as Neto,Sum(TblDocumentos.IntTotal * TblTransacciones.IntOperacionDoc) / 1 as Total,Sum(TblDocumentos.IntValorPar1 * TblTransacciones.IntOperacionDoc) / 1 as Valor1,Sum(TblDocumentos.IntValorPar2 * TblTransacciones.IntOperacionDoc) / 1 as Valor2,Sum(TblDocumentos.IntValorPar3 * TblTransacciones.IntOperacionDoc) / 1 as Valor3,Sum(TblDocumentos.IntValorPar4 * TblTransacciones.IntOperacionDoc) / 1 as Valor4,Count(TblDocumentos.IntDocumento) as Documentos, TblTransacciones.IntIdTransaccion  as StrCodigo1, TblTransacciones.StrDescripcion  as StrDescripcion1,TblDocumentos.IntTransaccion  as StrCodigo2,TblDocumentos.IntDocumento as StrDescripcion2,TblDocumentos.DatFecha as StrCampo12,TblDocumentos.IntDocRef as StrCampo22, TblTerceros.StrIdTercero  as StrCampo32, TblTerceros.StrNombre as StrCampo42 FROM TblDocumentos lEFT JOIN QryDocumentosDetalle ON TblDocumentos.IntEmpresa = QryDocumentosDetalle.IntEmpresa   AND TblDocumentos.IntTransaccion = QryDocumentosDetalle.IntTransaccion   And TblDocumentos.IntDocumento  = QryDocumentosDetalle.IntDocumento INNER JOIN TblTransacciones ON TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa and TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion LEFT JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero Where TblDocumentos.IntEmpresa = 1 GROUP BY TblDocumentos.IntEmpresa, TblTransacciones.IntIdTransaccion , TblTransacciones.StrDescripcion ,TblDocumentos.IntTransaccion ,TblDocumentos.IntDocumento,TblDocumentos.DatFecha,TblDocumentos.IntDocRef, TblTerceros.StrIdTercero , TblTerceros.StrNombre", cn);
+
+				DataSet dtset = new DataSet("Pubs");
+
+				sqlDocumentosAdap.FillSchema(dtset, SchemaType.Source, "Datos");
+				sqlDocumentosAdap.Fill(dtset, "Datos");
+
+
+				//cdm = new Cl_EjecutarSQL();
+				//BindingSource lector = new BindingSource();
+				int VMizq;
+				int VMDer;
+				int VMSup;
+				int VMInf;
+				VMizq = 25;// Cl_FuncionesBD'.GetEmpresaCampoInteger("IntMargenIzq");
+				VMDer = 25;// Cl_FuncionesBD.GetEmpresaCampoInteger("IntMargenDer");
+				VMSup = 25;// Cl_FuncionesBD.GetEmpresaCampoInteger("IntMargenSup");
+				VMInf = 25;// Cl_FuncionesBD.GetEmpresaCampoInteger("IntMargenInf");
+				Inf.ExportOptions.Xls.TextExportMode = TextExportMode.Text;
+				Inf.ExportOptions.Xls.SheetName = "HgiNet";
+				Inf.ExportOptions.Xlsx.TextExportMode = TextExportMode.Text;
+				Inf.ExportOptions.Xlsx.SheetName = "HgiNet";
+				Inf.ScriptLanguage = DevExpress.XtraReports.ScriptLanguage.VisualBasic;
+				Inf.Margins = new System.Drawing.Printing.Margins(VMizq, VMDer, VMSup, VMInf);
+				Inf.Name = NombreInf1;
+				Inf.Name = "INFORME";
+				Inf.PageHeight = 1100;
+				Inf.PageWidth = 850;
+				//lector.DataSource = cdm.SelectSql(StrSql);
+				Inf.DataSource = dtset;
+				Inf.Landscape = false;
+			}
+			catch (Exception ex)
+			{
+
+				throw;
+			}
 		}
 
 

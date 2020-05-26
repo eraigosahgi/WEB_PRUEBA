@@ -13,7 +13,7 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 	var txt_hgi_Fecha_Desde_Informe_Documentos = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Documentos = new Date().toDateString();
 	var txt_hgi_Informe_Documentos;
-	var txt_hgi_Tipo_Fecha_Informe_Documentos="Periodo";
+	var txt_hgi_Tipo_Fecha_Informe_Documentos = "Periodo";
 	var combotablaGenerico;
 
 	$('#Lista_Informes').dxSelectBox({
@@ -140,6 +140,18 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 		width: 120,
 		onClick: function (e) {
 
+			$.ajax({
+				url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+				headers:
+				{
+					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+				},
+				success: function (datos) {					
+					window.open(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx?auth=" + JSON.stringify(datos));
+				}
+			});
+
+
 			var datos = {
 				Informe: txt_hgi_Informe_Documentos,
 				Tipo_Fecha: txt_hgi_Tipo_Fecha_Informe_Documentos,
@@ -148,7 +160,7 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 				Grupo_Reporte: dataGrid._options.dataSource
 			}
 
-			console.log(datos);
+			
 		}
 	});
 
