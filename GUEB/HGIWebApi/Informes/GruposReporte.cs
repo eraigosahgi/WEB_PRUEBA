@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Web;
-
-
+using static HGIWebApi.GruposReporte;
 
 namespace HGIWebApi
 {
@@ -12,7 +11,12 @@ namespace HGIWebApi
 
 	public class CondicionReporte
 	{
-
+		public string Informe { get; set; }
+		public string OptIntervalo { get; set; }
+		public DateTime Fecha_Desde { get; set; }
+		public DateTime Fecha_Hasta { get; set; }
+		public GruposReporte GruposReporte { get; set; }
+		public List<GrupoRep> Lista_NivelReporteGen { get; set; }
 	}
 
 
@@ -85,16 +89,6 @@ namespace HGIWebApi
 
 		}
 		*/
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1471,6 +1465,14 @@ namespace HGIWebApi
 
 		//    return default;
 		//}
+
+		public void ValidaCamposSel(int J)
+		{
+			if (AGrupoRep[J].Muestra == false)
+			{
+				LimpiarCampos(J);
+			}
+		}
 
 		public bool ValidaCampos(string Pinforme, string PCampo)
 		{

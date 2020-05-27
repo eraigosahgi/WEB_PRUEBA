@@ -22,9 +22,15 @@ namespace HGIWebApi.Views
 		protected void Page_Load(object sender, EventArgs e)
 		{
 			
-			if (!string.IsNullOrWhiteSpace(Request.QueryString["auth"]))
+			if (!string.IsNullOrWhiteSpace(Request.Form["auth"]))
 			{
-				ModeloAutenticacion auth = JsonConvert.DeserializeObject<ModeloAutenticacion>(Request.QueryString["auth"]);
+
+				ModeloAutenticacion auth = JsonConvert.DeserializeObject<ModeloAutenticacion>(Request.Form["auth"]);
+
+				GruposReporte grupo = JsonConvert.DeserializeObject<GruposReporte>(Request.Form["grupo_reporte"]);
+
+				CondicionReporte condicion_grupo_reporte = JsonConvert.DeserializeObject<CondicionReporte>(Request.Form["grupo_reporte"]);
+
 				Inf = new DevExpress.XtraReports.UI.XtraReport();
 				////**********************************
 				this.Detail = new DevExpress.XtraReports.UI.DetailBand();
@@ -33,16 +39,12 @@ namespace HGIWebApi.Views
 				this.PageFooter = new DevExpress.XtraReports.UI.PageFooterBand();
 				this.xrPageInfo1 = new DevExpress.XtraReports.UI.XRPageInfo();
 
-				Ctrl_IDocumentos IDocumentos = new Ctrl_IDocumentos();
-				Inf = IDocumentos.GenerarInforme(Inf,auth);
+				Ctrl_IDocumentos IDocumentos = new Ctrl_IDocumentos(auth);
+				Inf = IDocumentos.GenerarInforme(Inf,auth, condicion_grupo_reporte);
 				ASPxWebDocumentViewerWeb.OpenReport(Inf);
 
 			}
-
-
-
-
-
+	
 
 		}
 	}

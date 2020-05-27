@@ -126,11 +126,11 @@ namespace HGIWebApi
 								break;
 							}
 					}
-					CrearDetalle( "Detalle", POrden, Asc, 5, Pnivel.PbolImprime, Pnivel.ChkSp.Checked, Psalto, 1);
+					CrearDetalle("Detalle", POrden, Asc, 5, Pnivel.PbolImprime, Pnivel.ChkSp.Checked, Psalto, 1);
 				}
 				else
 				{
-					CrearGrupo( "Grupo" + PintNivel, false, Visible, Campos, Orden, Asc, PintNivel, 5, Pnivel.ChkSp.Checked, Pnivel.ChkRepite.Checked);
+					CrearGrupo("Grupo" + PintNivel, false, Visible, Campos, Orden, Asc, PintNivel, 5, Pnivel.ChkSp.Checked, Pnivel.ChkRepite.Checked);
 				}
 			}
 			catch (Exception ex)
@@ -256,7 +256,7 @@ namespace HGIWebApi
 			Inf.Bands.Add(Grupo);
 			var loopTo1 = ACampos.Length - 1;
 			for (j = 0; j <= loopTo1; j++)
-				CrearCampoGrupo( ref Grupo, PNivel, ACampos[j].Nombre, ACampos[j].Campo, ACampos[j].Izq, ACampos[j].Arr, ACampos[j].Ancho, ACampos[j].Alto, ACampos[j].Objeto, ACampos[j].TipoDato, ACampos[j].Alin, ACampos[j].Total, ACampos[j].Fuente, ACampos[j].Tamano, ACampos[j].Negrilla, ACampos[j].Borde, ACampos[j].ColorFondo, ACampos[j].ColorBorde, ACampos[j].ColorTexto, ACampos[j].Rotacion, ACampos[j].Formato, ACampos[j].Crece, ACampos[j].AjusteLinea, ACampos[j].Script);
+				CrearCampoGrupo(ref Grupo, PNivel, ACampos[j].Nombre, ACampos[j].Campo, ACampos[j].Izq, ACampos[j].Arr, ACampos[j].Ancho, ACampos[j].Alto, ACampos[j].Objeto, ACampos[j].TipoDato, ACampos[j].Alin, ACampos[j].Total, ACampos[j].Fuente, ACampos[j].Tamano, ACampos[j].Negrilla, ACampos[j].Borde, ACampos[j].ColorFondo, ACampos[j].ColorBorde, ACampos[j].ColorTexto, ACampos[j].Rotacion, ACampos[j].Formato, ACampos[j].Crece, ACampos[j].AjusteLinea, ACampos[j].Script);
 
 			Grupo.Scripts.OnBeforePrint = Grupo.Name + "Before";
 		}
@@ -266,7 +266,7 @@ namespace HGIWebApi
 			dynamic Campo = null;
 			try
 			{
-				AdicionarCampo( 2, Pnivel, ref Campo, PCampo, PNombre, (DataSet)Inf.DataSource, izq, Arr, Ancho, Alto, PObjeto, PTipoDato, PAlin, PTotal, PFuente, PTamano, PNegrilla, Pborde, PColorFondo, PcolorBorde, PcolorTexto, PRotacion, PFormato, PCrece, PAjusteLinea, PScript);
+				AdicionarCampo(2, Pnivel, ref Campo, PCampo, PNombre, (DataSet)Inf.DataSource, izq, Arr, Ancho, Alto, PObjeto, PTipoDato, PAlin, PTotal, PFuente, PTamano, PNegrilla, Pborde, PColorFondo, PcolorBorde, PcolorTexto, PRotacion, PFormato, PCrece, PAjusteLinea, PScript);
 				Banda.Controls.Add((XRControl)Campo);
 			}
 			catch (Exception ex)
@@ -284,13 +284,13 @@ namespace HGIWebApi
 			Inf.Bands.Add(Total);
 			var loopTo = ACampos.Length - 1;
 			for (j = 0; j <= loopTo; j++)
-				CrearCampoTotal( ref Total, 0, ACampos[j].Campo, ACampos[j].Nombre, ACampos[j].Izq, ACampos[j].Arr, ACampos[j].Ancho, ACampos[j].Alto, ACampos[j].Objeto, ACampos[j].TipoDato, ACampos[j].Alin, ACampos[j].Total, ACampos[j].Fuente, ACampos[j].Tamano, ACampos[j].Negrilla, ACampos[j].Borde, ACampos[j].ColorFondo, ACampos[j].ColorBorde, ACampos[j].ColorTexto, ACampos[j].Rotacion, ACampos[j].Formato, ACampos[j].Crece, ACampos[j].AjusteLinea, ACampos[j].Script);
+				CrearCampoTotal(ref Total, 0, ACampos[j].Campo, ACampos[j].Nombre, ACampos[j].Izq, ACampos[j].Arr, ACampos[j].Ancho, ACampos[j].Alto, ACampos[j].Objeto, ACampos[j].TipoDato, ACampos[j].Alin, ACampos[j].Total, ACampos[j].Fuente, ACampos[j].Tamano, ACampos[j].Negrilla, ACampos[j].Borde, ACampos[j].ColorFondo, ACampos[j].ColorBorde, ACampos[j].ColorTexto, ACampos[j].Rotacion, ACampos[j].Formato, ACampos[j].Crece, ACampos[j].AjusteLinea, ACampos[j].Script);
 		}
 
 		private void CrearCampoTotal(ref DevExpress.XtraReports.UI.ReportFooterBand Banda, byte Pnivel, string PCampo, string PNombre, int izq, int Arr, int Ancho, int Alto, byte PObjeto, byte PTipoDato, byte PAlin, byte PTotal, string PFuente, float PTamano, bool PNegrilla, int Pborde, System.Drawing.Color PColorFondo, System.Drawing.Color PcolorTexto, System.Drawing.Color PcolorBorde, byte PRotacion, string PFormato, bool PCrece, bool PAjusteLinea, string PScript)
 		{
 			object Campo = null;
-			AdicionarCampo( 4, Pnivel, ref Campo, PCampo, "T" + PNombre, (DataSet)Inf.DataSource, izq, Arr, Ancho, Alto, PObjeto, PTipoDato, PAlin, PTotal, PFuente, PTamano, PNegrilla, Pborde, PColorFondo, PcolorBorde, PcolorTexto, PRotacion, PFormato, PCrece, PAjusteLinea, PScript);
+			AdicionarCampo(4, Pnivel, ref Campo, PCampo, "T" + PNombre, (DataSet)Inf.DataSource, izq, Arr, Ancho, Alto, PObjeto, PTipoDato, PAlin, PTotal, PFuente, PTamano, PNegrilla, Pborde, PColorFondo, PcolorBorde, PcolorTexto, PRotacion, PFormato, PCrece, PAjusteLinea, PScript);
 			Banda.Controls.Add((XRControl)Campo);
 		}
 
@@ -345,7 +345,7 @@ namespace HGIWebApi
 				{
 					var loopTo = ACampos.Length - 1;
 					for (j = 0; j <= loopTo; j++)
-						CrearCampoDet( ref Detalle, 1, ACampos[j].Nombre, ACampos[j].Campo, ACampos[j].Izq, ACampos[j].Arr, ACampos[j].Ancho, ACampos[j].Alto, ACampos[j].Objeto, ACampos[j].TipoDato, ACampos[j].Alin, ACampos[j].Total, ACampos[j].Fuente, ACampos[j].Tamano, ACampos[j].Negrilla, ACampos[j].Borde, ACampos[j].ColorFondo, ACampos[j].ColorBorde, ACampos[j].ColorTexto, ACampos[j].Rotacion, ACampos[j].Formato, ACampos[j].Crece, ACampos[j].AjusteLinea, ACampos[j].Script);
+						CrearCampoDet(ref Detalle, 1, ACampos[j].Nombre, ACampos[j].Campo, ACampos[j].Izq, ACampos[j].Arr, ACampos[j].Ancho, ACampos[j].Alto, ACampos[j].Objeto, ACampos[j].TipoDato, ACampos[j].Alin, ACampos[j].Total, ACampos[j].Fuente, ACampos[j].Tamano, ACampos[j].Negrilla, ACampos[j].Borde, ACampos[j].ColorFondo, ACampos[j].ColorBorde, ACampos[j].ColorTexto, ACampos[j].Rotacion, ACampos[j].Formato, ACampos[j].Crece, ACampos[j].AjusteLinea, ACampos[j].Script);
 				}
 				catch (Exception ex)
 				{
@@ -367,7 +367,7 @@ namespace HGIWebApi
 		private void CrearCampoDet(ref DevExpress.XtraReports.UI.DetailBand Banda, byte Pnivel, string PNombre, string PCampo, int izq, int Arr, int Ancho, int Alto, byte PObjeto, byte PTipoDato, byte PAlin, byte PTotal, string PFuente, float PTamano, bool PNegrilla, int Pborde, System.Drawing.Color PColorFondo, System.Drawing.Color PcolorTexto, System.Drawing.Color PcolorBorde, byte PRotacion, string PFormato, bool PCrece, bool PAjusteLinea, string PScript)
 		{
 			dynamic Campo = null;
-			AdicionarCampo( 3, Pnivel, ref Campo, PCampo, "D" + PNombre, (DataSet)Inf.DataSource, izq, Arr, Ancho, Alto, PObjeto, PTipoDato, PAlin, PTotal, PFuente, PTamano, PNegrilla, Pborde, PColorFondo, PcolorBorde, PcolorTexto, PRotacion, PFormato, PCrece, PAjusteLinea, PScript);
+			AdicionarCampo(3, Pnivel, ref Campo, PCampo, "D" + PNombre, (DataSet)Inf.DataSource, izq, Arr, Ancho, Alto, PObjeto, PTipoDato, PAlin, PTotal, PFuente, PTamano, PNegrilla, Pborde, PColorFondo, PcolorBorde, PcolorTexto, PRotacion, PFormato, PCrece, PAjusteLinea, PScript);
 			Banda.Controls.Add((XRControl)Campo);
 		}
 
@@ -395,7 +395,7 @@ namespace HGIWebApi
 			{
 				if (PoneLogo)
 				{
-					CrearCampoEnc( ref Encabezado, 0, "Logo", "Logo", 1, 1, 150, 78, 4, 0, 0, 0, PFuente, PTamano, false, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
+					CrearCampoEnc(ref Encabezado, 0, "Logo", "Logo", 1, 1, 150, 78, 4, 0, 0, 0, PFuente, PTamano, false, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
 					Izq = 152;
 				}
 
@@ -411,10 +411,10 @@ namespace HGIWebApi
 
 				//JAFM Nit += "-" + Cl_FuncionesBD.GetEmpresaCampoString("StrDv");                
 				//JAFM CrearCampoEnc(Encabezado, 0, Cl_FuncionesBD.GetEmpresaCampoString("StrEmpresa"), "Empresa", Izq, 0, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
-				CrearCampoEnc( ref Encabezado, 0, "811021438", "Empresa", Izq, 0, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
-				CrearCampoEnc( ref Encabezado, 0, "Nit  " + Nit, "Nit", Izq, 20, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
-				CrearCampoEnc( ref Encabezado, 0, PstrInforme, "Informe", Izq, 40, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
-				CrearCampoEnc( ref Encabezado, 0, PstrCaracteristicas, "Caracteristicas", Izq, 60, 600, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
+				CrearCampoEnc(ref Encabezado, 0, "811021438", "Empresa", Izq, 0, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
+				CrearCampoEnc(ref Encabezado, 0, "Nit  " + Nit, "Nit", Izq, 20, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
+				CrearCampoEnc(ref Encabezado, 0, PstrInforme, "Informe", Izq, 40, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
+				CrearCampoEnc(ref Encabezado, 0, PstrCaracteristicas, "Caracteristicas", Izq, 60, 600, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
 				Izq = 700;
 				if (Inf.Landscape)
 				{
@@ -430,16 +430,16 @@ namespace HGIWebApi
 
 				if (PBolPaginacion)
 				{
-					CrearCampoEnc( ref Encabezado, 0, "Fecha", "FechaPag", Izq, 0, 100, 20, 3, 2, 1, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
-					CrearCampoEnc( ref Encabezado, 0, "Hora", "HoraPag", Izq, 20, 100, 20, 3, 3, 1, 0, PFuente, PTamano, false, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
-					CrearCampoEnc( ref Encabezado, 0, "Pagina", "PaginaPag", Izq, 40, 100, 20, 3, 4, 1, 0, PFuente, PTamano, false, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
+					CrearCampoEnc(ref Encabezado, 0, "Fecha", "FechaPag", Izq, 0, 100, 20, 3, 2, 1, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
+					CrearCampoEnc(ref Encabezado, 0, "Hora", "HoraPag", Izq, 20, 100, 20, 3, 3, 1, 0, PFuente, PTamano, false, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
+					CrearCampoEnc(ref Encabezado, 0, "Pagina", "PaginaPag", Izq, 40, 100, 20, 3, 4, 1, 0, PFuente, PTamano, false, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
 				}
 			}
 
 			Inf.Bands.Add(Encabezado);
 			var loopTo = ACampos.Length - 1;
 			for (j = 0; j <= loopTo; j++)
-				CrearCampoEnc( ref Encabezado, 0, ACampos[j].Campo, ACampos[j].Nombre, ACampos[j].Izq, ACampos[j].Arr, ACampos[j].Ancho, ACampos[j].Alto, ACampos[j].Objeto, ACampos[j].TipoDato, ACampos[j].Alin, ACampos[j].Total, ACampos[j].Fuente, ACampos[j].Tamano, ACampos[j].Negrilla, ACampos[j].Borde, ACampos[j].ColorFondo, ACampos[j].ColorTexto, ACampos[j].ColorBorde, ACampos[j].Rotacion, ACampos[j].Formato, ACampos[j].Crece, ACampos[j].AjusteLinea, ACampos[j].Script);
+				CrearCampoEnc(ref Encabezado, 0, ACampos[j].Campo, ACampos[j].Nombre, ACampos[j].Izq, ACampos[j].Arr, ACampos[j].Ancho, ACampos[j].Alto, ACampos[j].Objeto, ACampos[j].TipoDato, ACampos[j].Alin, ACampos[j].Total, ACampos[j].Fuente, ACampos[j].Tamano, ACampos[j].Negrilla, ACampos[j].Borde, ACampos[j].ColorFondo, ACampos[j].ColorTexto, ACampos[j].ColorBorde, ACampos[j].Rotacion, ACampos[j].Formato, ACampos[j].Crece, ACampos[j].AjusteLinea, ACampos[j].Script);
 		}
 
 		public void LlenarArr(Cl_VariablesGlobales.CamposInf Campos, string PCampo, int Arr, int Alto, byte PObjeto, byte PTipoDato, byte PAlin, byte PTotal, string PFuente, double PTamano, bool PNegrilla, int PBorde, System.Drawing.Color PColorFondo, System.Drawing.Color PColorTexto, System.Drawing.Color PColorBorde, byte PRotacion, string PFormato, bool PCrece, string PScript = "", bool PAjusteLinea = false)
@@ -555,7 +555,7 @@ namespace HGIWebApi
 			try
 			{
 				PCampo = PCampo.ToUpper();
-				AdicionarCampo( 1, Pnivel, ref Campo, PCampo, "E" + PNombre, (DataSet)Inf.DataSource, izq, Arr, Ancho, Alto, PObjeto, PTipoDato, PAlin, PTotal, PFuente, PTamano, PNegrilla, Pborde, PColorFondo, PcolorBorde, PcolorTexto, PRotacion, PFormato, PCrece, PAjusteLinea, PScript);
+				AdicionarCampo(1, Pnivel, ref Campo, PCampo, "E" + PNombre, (DataSet)Inf.DataSource, izq, Arr, Ancho, Alto, PObjeto, PTipoDato, PAlin, PTotal, PFuente, PTamano, PNegrilla, Pborde, PColorFondo, PcolorBorde, PcolorTexto, PRotacion, PFormato, PCrece, PAjusteLinea, PScript);
 				Banda.Controls.Add((XRControl)Campo);
 			}
 			catch (Exception ex)
@@ -1171,6 +1171,202 @@ namespace HGIWebApi
 			}
 
 		}
+
+
+
+		public static string SelectGNiveles(GruposReporte pGrupoReporte, byte Ptipo)
+		{
+			string Strsql = "";
+			int i;
+			switch (Ptipo)
+			{
+				case 1:
+					{
+						var loopTo = pGrupoReporte.VItems;
+						int j = 1;
+						for (i = 0; i <= loopTo - 1; i++)
+						{
+							// If pGrupoReporte.AGrupoRep(j).Muestra = pGrupoReporte.AGrupoRep(j).Muestra Then
+							{
+
+								j = i + 1;
+								if (pGrupoReporte.ACampos[i].StrCampoC != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampoC + " as StrCodigo" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampoD != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampoD + " as StrDescripcion" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo1 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo1 + " as StrCampo1" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo2 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo2 + " as StrCampo2" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo3 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo3 + " as StrCampo3" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo4 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo4 + " as StrCampo4" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo5 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo5 + " as StrCampo5" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo6 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo6 + " as StrCampo6" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo7 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo7 + " as StrCampo7" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo8 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo8 + " as StrCampo8" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo9 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo9 + " as StrCampo9" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo10 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo10 + " as StrCampo10" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo11 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo11 + " as StrCampo11" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo12 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo12 + " as StrCampo12" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo13 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo13 + " as StrCampo13" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo14 != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampo14 + " as StrCampo14" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampo15 != "")
+								{
+									Strsql = Strsql + "," + pGrupoReporte.ACampos[i].StrCampo15 + " as StrCampo15" + j + System.Environment.NewLine;
+								}
+
+								if (pGrupoReporte.ACampos[i].StrCampoO != "")
+								{
+									Strsql += "," + pGrupoReporte.ACampos[i].StrCampoO + " as StrOrden" + j + System.Environment.NewLine;
+								}
+							}
+
+							// End If
+						}
+
+						break;
+					}
+
+				case 2:
+					{
+						var loopTo1 = pGrupoReporte.VItems;
+						int j = 1;
+						for (i = 0; i <= loopTo1-1 ; i++)
+						{
+							{
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampoC, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampoD, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo1, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo2, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo3, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo4, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo5, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo6, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo7, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo8, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo9, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo10, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo11, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo12, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo13, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo14, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampo15, ref Strsql);
+								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampoO, ref Strsql);
+							}
+						}
+
+						break;
+					}
+			}
+
+			return Strsql;
+		}
+
+
+		public static bool EvaluaTextoGrupo(string PTexto, ref string pStrSql)
+		{
+			bool EvaluaTextoGrupoRet;
+			bool Evaluar;
+			Evaluar = true;
+			EvaluaTextoGrupoRet = true;
+			if (string.IsNullOrEmpty(PTexto))
+			{
+				Evaluar = false;
+			}
+
+			if (PTexto == "''")
+			{
+				Evaluar = false;
+			}
+
+			if (PTexto == "''")
+			{
+				Evaluar = false;
+			}
+
+			if (PTexto == "'0'")
+			{
+				Evaluar = false;
+			}
+
+			//JAFM if (string.ToUpper(Strings.Left(PTexto, 3)) == "MIN")
+			if (PTexto.ToUpper() == "MIN")
+			{
+				Evaluar = false;
+			}
+
+			if (Evaluar)
+			{
+				pStrSql += "," + PTexto + System.Environment.NewLine;
+			}
+			else
+			{
+			}
+
+			return Evaluar;
+		}
+
+
 
 
 	}

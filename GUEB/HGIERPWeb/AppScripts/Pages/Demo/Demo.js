@@ -146,23 +146,52 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 				{
 					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
 				},
-				success: function (datos) {					
-					window.open(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx?auth=" + JSON.stringify(datos));
+				success: function (datos) {
+
+					var reporte = {
+						Informe: txt_hgi_Informe_Documentos,
+						OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Documentos,
+						Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Documentos,
+						Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Documentos,
+						Lista_NivelReporteGen: dataGrid._options.dataSource
+					}
+
+					//window.open(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx?auth=" + JSON.stringify(datos) + "&reporte=" + JSON.stringify(reporte));
+
+					openWindowWithPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
+						auth: JSON.stringify(datos),
+						grupo_reporte: JSON.stringify(reporte)
+					});
+
 				}
 			});
 
 
-			var datos = {
-				Informe: txt_hgi_Informe_Documentos,
-				Tipo_Fecha: txt_hgi_Tipo_Fecha_Informe_Documentos,
-				Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Documentos,
-				Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Documentos,
-				Grupo_Reporte: dataGrid._options.dataSource
-			}
 
-			
+
+
 		}
 	});
+
+	function openWindowWithPost(url, data) {
+		var form = document.createElement("form");
+		form.target = "_blank";
+		form.method = "POST";
+		form.action = url;
+		form.style.display = "none";
+
+		for (var key in data) {
+			var input = document.createElement("input");
+			input.type = "hidden";
+			input.name = key;
+			input.value = data[key];
+			form.appendChild(input);
+		}
+
+		document.body.appendChild(form);
+		form.submit();
+		document.body.removeChild(form);
+	}
 
 
 	var data_fechas = ["Periodo", "Rango", "Fecha"];
@@ -246,14 +275,14 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 			},
 
 			{
-				dataField: "ChkMuestra",
+				dataField: "Muestra",
 				caption: "Muestra",
 				width: 50,
 				cellTemplate: function (container, options) {
-					$('<div id=ChkMuestra_"' + options.data.ID + 'style=" margin-top: 20%; "></div>').dxCheckBox({
-						value: options.data.ChkMuestra,
+					$('<div id=Muestra_"' + options.data.ID + 'style=" margin-top: 20%; "></div>').dxCheckBox({
+						value: options.data.Muestra,
 						onValueChanged: function (data) {
-							options.data.ChkMuestra = data.value;
+							options.data.Muestra = data.value;
 
 						},
 					}).appendTo(container);
@@ -301,17 +330,17 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 
 
 			{
-				dataField: "Filtro",
-				caption: "Filtro",
+				dataField: "Texto",
+				caption: "Texto",
 				cellTemplate: function (container, options) {
 
 
 					$('<div id="Texto_Filtro_' + options.data.ID + '"></div>').dxTextBox({
-						value: options.data.Filtro,
+						value: options.data.Texto,
 						placeholder: "  *                                 TODOS",
 						visible: false,
 						onValueChanged: function (data) {
-							options.data.Filtro = data.value;
+							options.data.Texto = data.value;
 						}
 
 					}).appendTo(container);
@@ -327,7 +356,7 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 						Nombre_Function: "TeclaEnterInformeDocumentos_" + options.data.ID + "();",
 					}).then(function (Datos) {
 						$(Datos).appendTo(container);
-						//asignarValorComboTabla(options.data.ID, options.data.Filtro);
+						//asignarValorComboTabla(options.data.ID, options.data.Texto);
 						setTimeout(function (e) {
 							LimpiarFiltro(options.data.ID);
 						}, 1000);
@@ -340,14 +369,14 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 
 			},
 			{
-				dataField: "SaltoP",
-				caption: "Salto de Página",
+				dataField: "Sp",
+				caption: "Sp de Página",
 				width: 50,
 				cellTemplate: function (container, options) {
-					$('<div id="ChkSaltoP_"' + options.data.ID + '></div>').dxCheckBox({
-						value: options.data.SaltoP,
+					$('<div id="ChkSp_"' + options.data.ID + '></div>').dxCheckBox({
+						value: options.data.Sp,
 						onValueChanged: function (data) {
-							options.data.SaltoP = data.value;
+							options.data.Sp = data.value;
 
 						},
 					}).appendTo(container);
@@ -355,14 +384,14 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 
 			},
 			{
-				dataField: "RepeticionP",
+				dataField: "Repite",
 				caption: "Repetición por Página",
 				width: 50,
 				cellTemplate: function (container, options) {
 					$('<div id="ChkRepeticion_"' + options.data.ID + '></div>').dxCheckBox({
-						value: options.data.RepeticionP,
+						value: options.data.Repite,
 						onValueChanged: function (data) {
-							options.data.RepeticionP = data.value;
+							options.data.Repite = data.value;
 
 						},
 					}).appendTo(container);
@@ -370,14 +399,14 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 
 			},
 			{
-				dataField: "AltoP",
+				dataField: "Alto",
 				caption: "Alto de Pagina",
 				width: 60,
 				cellTemplate: function (container, options) {
 					$("<div id='Alto_Pagina_'" + options.data.ID + "></div>").dxNumberBox({
-						value: options.data.AltoP,
+						value: options.data.Alto,
 						onValueChanged: function (data) {
-							options.data.AltoP = data.value;
+							options.data.Alto = data.value;
 						}
 					}).appendTo(container);
 				}
@@ -404,18 +433,18 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 
 			},
 			{
-				dataField: "CampoOrden",
+				dataField: "OrdenC",
 				cellTemplate: function (container, options) {
-					$('<div id="CampoOrden_"' + options.data.ID + '></div>').dxSelectBox({
+					$('<div id="OrdenC_"' + options.data.ID + '></div>').dxSelectBox({
 						dataSource: new DevExpress.data.ArrayStore({
 							data: Lista_Campos,
 							key: "ID"
 						}),
 						displayExpr: "Campo",
 						valueExpr: "ID",
-						value: options.data.CampoOrden,
+						value: options.data.OrdenC,
 						onValueChanged: function (data) {
-							options.data.CampoOrden = data.value;
+							options.data.OrdenC = data.value;
 						}
 					}).appendTo(container);
 				}
@@ -450,7 +479,7 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 
 		$('#ComboTabla_Lista_Filtro_' + id).show();
 		$('#Texto_Filtro_' + id).dxTextBox({ visible: false });
-		dataGrid._options.dataSource[id - 1].Filtro = "";
+		dataGrid._options.dataSource[id - 1].Texto = "";
 		switch (id) {
 			case 1:
 				Bloquear_Lista_Filtro_1();
@@ -573,7 +602,7 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 	}
 
 	$scope.TeclaEnterInformeDocumentos_1Ctrl = function (valor) {
-		dataGrid._options.dataSource[0].Filtro = valor;
+		dataGrid._options.dataSource[0].Texto = valor;
 		setTimeout(function (e) {
 			$('#txtCampo_2').focus();
 		}, 1000);
@@ -582,42 +611,42 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 	}
 
 	$scope.TeclaEnterInformeDocumentos_2Ctrl = function (valor) {
-		dataGrid._options.dataSource[1].Filtro = valor;
+		dataGrid._options.dataSource[1].Texto = valor;
 		setTimeout(function (e) {
 			$('#txtCampo_3').focus();
 		}, 1000);
 	}
 
 	$scope.TeclaEnterInformeDocumentos_3Ctrl = function (valor) {
-		dataGrid._options.dataSource[2].Filtro = valor;
+		dataGrid._options.dataSource[2].Texto = valor;
 		setTimeout(function (e) {
 			$('#txtCampo_4').focus();
 		}, 1000);
 	}
 
 	$scope.TeclaEnterInformeDocumentos_4Ctrl = function (valor) {
-		dataGrid._options.dataSource[3].Filtro = valor;
+		dataGrid._options.dataSource[3].Texto = valor;
 		setTimeout(function (e) {
 			$('#txtCampo_5').focus();
 		}, 1000);
 	}
 
 	$scope.TeclaEnterInformeDocumentos_5Ctrl = function (valor) {
-		dataGrid._options.dataSource[4].Filtro = valor;
+		dataGrid._options.dataSource[4].Texto = valor;
 		setTimeout(function (e) {
 			$('#txtCampo_6').focus();
 		}, 1000);
 	}
 
 	$scope.TeclaEnterInformeDocumentos_6Ctrl = function (valor) {
-		dataGrid._options.dataSource[5].Filtro = valor;
+		dataGrid._options.dataSource[5].Texto = valor;
 		setTimeout(function (e) {
 			$('#txtCampo_7').focus();
 		}, 1000);
 	}
 
 	$scope.TeclaEnterInformeDocumentos_7Ctrl = function (valor) {
-		dataGrid._options.dataSource[6].Filtro = valor;
+		dataGrid._options.dataSource[6].Texto = valor;
 	}
 
 	function asignarValorComboTabla(ID, Valor) {
@@ -670,88 +699,88 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 data_campos = [
 {
 	TieneMaestro: false,
-	ChkMuestra: false,
+	Muestra: false,
 	Campo: "",
-	Filtro: "",
+	Texto: "",
 	ID: 1,
-	SaltoP: false,
-	RepeticionP: false,
-	AltoP: "15",
+	Sp: false,
+	Repite: false,
+	Alto: "15",
 	Borde: 0,
-	CampoOrden: "Codigo",
+	OrdenC: "Codigo",
 	OrdenAsc: true
 },
 {
 	TieneMaestro: false,
-	ChkMuestra: false,
+	Muestra: false,
 	Campo: "",
-	Filtro: "",
+	Texto: "",
 	ID: 2,
-	SaltoP: false,
-	RepeticionP: false,
-	AltoP: "15",
+	Sp: false,
+	Repite: false,
+	Alto: "15",
 	Borde: 0,
-	CampoOrden: "Codigo",
+	OrdenC: "Codigo",
 	OrdenAsc: true
 }, {
 	TieneMaestro: false,
-	ChkMuestra: false,
+	Muestra: false,
 	Campo: "",
-	Filtro: "",
+	Texto: "",
 	ID: 3,
-	SaltoP: false,
-	RepeticionP: false,
-	AltoP: "15",
+	Sp: false,
+	Repite: false,
+	Alto: "15",
 	Borde: 0,
-	CampoOrden: "Codigo",
+	OrdenC: "Codigo",
 	OrdenAsc: true
 }, {
 	TieneMaestro: false,
-	ChkMuestra: false,
+	Muestra: false,
 	Campo: "",
-	Filtro: "",
+	Texto: "",
 	ID: 4,
-	SaltoP: false,
-	RepeticionP: false,
-	AltoP: "15",
+	Sp: false,
+	Repite: false,
+	Alto: "15",
 	Borde: 0,
-	CampoOrden: "Codigo",
+	OrdenC: "Codigo",
 	OrdenAsc: true
 }, {
 	TieneMaestro: false,
-	ChkMuestra: false,
+	Muestra: false,
 	Campo: "",
-	Filtro: "",
+	Texto: "",
 	ID: 5,
-	SaltoP: false,
-	RepeticionP: false,
-	AltoP: "15",
+	Sp: false,
+	Repite: false,
+	Alto: "15",
 	Borde: 0,
-	CampoOrden: "Codigo",
+	OrdenC: "Codigo",
 	OrdenAsc: true
 }, {
 	TieneMaestro: false,
-	ChkMuestra: false,
+	Muestra: false,
 	Campo: "",
-	Filtro: "",
+	Texto: "",
 	ID: 6,
-	SaltoP: false,
-	RepeticionP: false,
-	AltoP: "15",
+	Sp: false,
+	Repite: false,
+	Alto: "15",
 	Borde: 0,
-	CampoOrden: "Codigo",
+	OrdenC: "Codigo",
 	OrdenAsc: true
 }, {
 	TieneMaestro: false,
-	ChkMuestra: false,
+	Muestra: false,
 	Campo: "",
-	Filtro: "",
+	Texto: "",
 	ID: 7,
-	SaltoP: false,
-	RepeticionP: false,
-	AltoP: "15",
+	Sp: false,
+	Repite: false,
+	Alto: "15",
 	Borde: 0,
-	CampoOrden: "Codigo",
+	OrdenC: "Codigo",
 	OrdenAsc: true
 }
 ];
