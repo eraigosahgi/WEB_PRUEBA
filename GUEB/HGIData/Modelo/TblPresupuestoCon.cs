@@ -22,8 +22,6 @@ namespace HGIData.Modelo
         public string StrCCosto { get; set; }
         public string StrSubCCosto { get; set; }
         public Nullable<decimal> IntValor { get; set; }
-        public string Borrar { get; set; }
-        public Nullable<decimal> IntValorA1 { get; set; }
         public System.Guid IdSeguridad { get; set; }
     }
 }

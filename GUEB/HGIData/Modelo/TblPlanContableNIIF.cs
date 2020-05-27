@@ -39,7 +39,6 @@ namespace HGIData.Modelo
         public short IntBase2 { get; set; }
         public short IntEstado { get; set; }
         public string StrCuentaEQ { get; set; }
-        public string Borrar { get; set; }
         public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

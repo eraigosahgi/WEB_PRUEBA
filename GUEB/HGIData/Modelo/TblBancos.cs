@@ -20,10 +20,8 @@ namespace HGIData.Modelo
             this.TblClases = new HashSet<TblClases>();
             this.TblForPagos = new HashSet<TblForPagos>();
             this.TblNetos = new HashSet<TblNetos>();
-            this.TblPagoEDocumentos = new HashSet<TblPagoEDocumentos>();
             this.TblRecaudos = new HashSet<TblRecaudos>();
             this.TblSaldosBancos = new HashSet<TblSaldosBancos>();
-            this.TblClases1 = new HashSet<TblClases>();
         }
     
         public string StrIdBanco { get; set; }
@@ -55,12 +53,8 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblNetos> TblNetos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblPagoEDocumentos> TblPagoEDocumentos { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblRecaudos> TblRecaudos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblSaldosBancos> TblSaldosBancos { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblClases> TblClases1 { get; set; }
     }
 }

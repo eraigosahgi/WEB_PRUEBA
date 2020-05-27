@@ -62,14 +62,6 @@ namespace HGIData.Modelo
         public decimal IntVrDesmantelamientoNiif { get; set; }
         public string StrParametro1 { get; set; }
         public string StrUbicacion { get; set; }
-        public string Borrar { get; set; }
-        public Nullable<decimal> IntVrAI1 { get; set; }
-        public Nullable<decimal> IntVrAIPeriodo1 { get; set; }
-        public Nullable<decimal> IntVrAIDep1 { get; set; }
-        public Nullable<decimal> IntVrAIDepPeriodo1 { get; set; }
-        public string StrCuentaAI1 { get; set; }
-        public string StrCuentaDepAi1 { get; set; }
-        public string StrCuentaAIdep1 { get; set; }
         public System.Guid IdSeguridad { get; set; }
     
         public virtual TblActParametro1 TblActParametro1 { get; set; }

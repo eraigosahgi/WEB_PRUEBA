@@ -567,18 +567,12 @@ namespace HGIData.Modelo
         public Nullable<short> IntMovilCampo2 { get; set; }
         public Nullable<short> IntMovilCampo3 { get; set; }
         public Nullable<short> IntMovilCampo4 { get; set; }
-        public string Borrar { get; set; }
-        public string StrCuentaEnvio { get; set; }
-        public string StrMailEnvio { get; set; }
-        public string StrMailEnvioNombre { get; set; }
-        public string StrPwdMailEnvio { get; set; }
-        public string StrHostEnvio { get; set; }
-        public int IntPuertoEnvio { get; set; }
-        public bool BitSslEnvio { get; set; }
-        public string StrMailEnvioCCO { get; set; }
-        public System.Guid IdSeguridad { get; set; }
         public string StrCondicionEspecial { get; set; }
         public Nullable<short> IntMostrarSaldoCero { get; set; }
+        public System.Guid IdSeguridad { get; set; }
+        public Nullable<short> IntPedidosEnCupoCartera { get; set; }
+        public Nullable<short> IntInformacionXempresa { get; set; }
+        public Nullable<short> IntMaestrosXempresa { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }

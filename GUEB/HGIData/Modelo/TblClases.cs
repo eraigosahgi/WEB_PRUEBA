@@ -36,6 +36,5 @@ namespace HGIData.Modelo
         public virtual ICollection<TblDocumentos> TblDocumentos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblProductos> TblProductos { get; set; }
-        public virtual TblBancos TblBancos1 { get; set; }
     }
 }

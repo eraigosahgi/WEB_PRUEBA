@@ -27,6 +27,10 @@ namespace HGIData.Modelo
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<DblParametrosContabilidad> DblParametrosContabilidad { get; set; }
+        public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
+        public virtual DbSet<DblTransaccionTipoTercero> DblTransaccionTipoTercero { get; set; }
+        public virtual DbSet<DTblIntereses> DTblIntereses { get; set; }
         public virtual DbSet<TblAcciones> TblAcciones { get; set; }
         public virtual DbSet<TblActividadEco> TblActividadEco { get; set; }
         public virtual DbSet<TblActividadEcoTercero> TblActividadEcoTercero { get; set; }
@@ -136,6 +140,8 @@ namespace HGIData.Modelo
         public virtual DbSet<TblEmpleadosContratos> TblEmpleadosContratos { get; set; }
         public virtual DbSet<TblEmpParametro1> TblEmpParametro1 { get; set; }
         public virtual DbSet<TblEmpresas> TblEmpresas { get; set; }
+        public virtual DbSet<TblEmpresasXPerfil> TblEmpresasXPerfil { get; set; }
+        public virtual DbSet<TblEmpresasXUsuario> TblEmpresasXUsuario { get; set; }
         public virtual DbSet<TblEncabezadoPagosE> TblEncabezadoPagosE { get; set; }
         public virtual DbSet<TblEncCabeza> TblEncCabeza { get; set; }
         public virtual DbSet<TblEncDetalle> TblEncDetalle { get; set; }
@@ -226,6 +232,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblNoLiquidables> TblNoLiquidables { get; set; }
         public virtual DbSet<TblNoServicio> TblNoServicio { get; set; }
         public virtual DbSet<TblNotasEF> TblNotasEF { get; set; }
+        public virtual DbSet<TblNotasUGPP> TblNotasUGPP { get; set; }
         public virtual DbSet<TblNovedadesDocumentos> TblNovedadesDocumentos { get; set; }
         public virtual DbSet<TblNovedadesG> TblNovedadesG { get; set; }
         public virtual DbSet<TblNovedadesP> TblNovedadesP { get; set; }
@@ -250,6 +257,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblParametrosComisiones> TblParametrosComisiones { get; set; }
         public virtual DbSet<TblParametrosComisionFPago> TblParametrosComisionFPago { get; set; }
         public virtual DbSet<TblParametrosContabilidadAdm> TblParametrosContabilidadAdm { get; set; }
+        public virtual DbSet<TblParametrosContabilidadNom> TblParametrosContabilidadNom { get; set; }
         public virtual DbSet<TblParametrosCorreo> TblParametrosCorreo { get; set; }
         public virtual DbSet<TblParametrosMesas> TblParametrosMesas { get; set; }
         public virtual DbSet<TblParametrosSms> TblParametrosSms { get; set; }
@@ -386,6 +394,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblTurnoLaboradoPeriodo> TblTurnoLaboradoPeriodo { get; set; }
         public virtual DbSet<TblTurnos> TblTurnos { get; set; }
         public virtual DbSet<TblUbicaciones> TblUbicaciones { get; set; }
+        public virtual DbSet<TblUGPP> TblUGPP { get; set; }
         public virtual DbSet<TblUnidades> TblUnidades { get; set; }
         public virtual DbSet<TblUsuarios> TblUsuarios { get; set; }
         public virtual DbSet<TblUsuariosCaja> TblUsuariosCaja { get; set; }
@@ -407,7 +416,20 @@ namespace HGIData.Modelo
         public virtual DbSet<TblVotacionesDetalle> TblVotacionesDetalle { get; set; }
         public virtual DbSet<TblWap> TblWap { get; set; }
         public virtual DbSet<TblZonas> TblZonas { get; set; }
-        public virtual DbSet<TblParametrosContabilidadNom> TblParametrosContabilidadNom { get; set; }
+        public virtual DbSet<TmpAcumulados> TmpAcumulados { get; set; }
+        public virtual DbSet<TmpCarteraEnvio> TmpCarteraEnvio { get; set; }
+        public virtual DbSet<TmPConActivos> TmPConActivos { get; set; }
+        public virtual DbSet<TmpConsaldo> TmpConsaldo { get; set; }
+        public virtual DbSet<TmpExtracto> TmpExtracto { get; set; }
+        public virtual DbSet<TmpInforme> TmpInforme { get; set; }
+        public virtual DbSet<TmpInforme1> TmpInforme1 { get; set; }
+        public virtual DbSet<TmpInforme2> TmpInforme2 { get; set; }
+        public virtual DbSet<TMPLiquidacionEmpleados> TMPLiquidacionEmpleados { get; set; }
+        public virtual DbSet<TmpMovCaja> TmpMovCaja { get; set; }
+        public virtual DbSet<TmpProductos> TmpProductos { get; set; }
+        public virtual DbSet<QryFactor> QryFactor { get; set; }
+        public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
+        public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {

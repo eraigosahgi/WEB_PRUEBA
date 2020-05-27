@@ -34,8 +34,6 @@ namespace HGIData.Modelo
         public string StrPwd { get; set; }
         public short IntEstado { get; set; }
         public string StrVendDato1 { get; set; }
-        public string Borrar { get; set; }
-        public Nullable<int> IntTipoCom1 { get; set; }
         public string StrSucursal { get; set; }
         public System.Guid IdSeguridad { get; set; }
     

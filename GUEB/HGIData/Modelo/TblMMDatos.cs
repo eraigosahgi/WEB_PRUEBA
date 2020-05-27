@@ -67,7 +67,6 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatFecha2 { get; set; }
         public Nullable<System.DateTime> DatFecha3 { get; set; }
         public string StrDpto3 { get; set; }
-        public string Borrar { get; set; }
         public System.Guid IdSeguridad { get; set; }
     }
 }

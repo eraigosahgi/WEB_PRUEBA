@@ -335,10 +335,6 @@ namespace HGIData.Modelo
         public short IntActPosVenta { get; set; }
         public Nullable<int> IntManPresupuesto { get; set; }
         public short IntEstado { get; set; }
-        public string Borrar { get; set; }
-        public Nullable<int> IntRegistros1 { get; set; }
-        public byte IntDescuentoLinea1 { get; set; }
-        public Nullable<decimal> IntPuntosX1000 { get; set; }
         public System.Guid IdSeguridad { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

@@ -29,9 +29,6 @@ namespace HGIData.Modelo
         public bool BolCumple { get; set; }
         public bool BolReqAccion { get; set; }
         public int IntAccion { get; set; }
-        public string Borrar { get; set; }
-        public decimal IntValorA1 { get; set; }
-        public decimal IntPresupuestoA1 { get; set; }
         public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCalendarioAdm TblCalendarioAdm { get; set; }

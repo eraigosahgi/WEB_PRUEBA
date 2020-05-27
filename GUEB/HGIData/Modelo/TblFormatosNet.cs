@@ -35,5 +35,7 @@ namespace HGIData.Modelo
         public string StrMarcaAgua { get; set; }
         public int IntNrCopias { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public byte[] ByteFormatoWeb { get; set; }
+        public int IntTipoDiseno { get; set; }
     }
 }

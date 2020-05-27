@@ -106,8 +106,6 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrCampo1 = "0";
 				objeto.StrClase = "0";
 				objeto.StrLocal = "0";
-				objeto.IntFormaPago1 = 0;
-				objeto.IntHAceRet1 = 0;
 				objeto.StrFacturaECufe = "0";
 				objeto.IntPasoCupo = 0;
 				//objeto.StrFormaDePagoDian = objeto.TblTransacciones.StrFormaDePagoDef;

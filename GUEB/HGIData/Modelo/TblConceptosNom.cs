@@ -78,8 +78,6 @@ namespace HGIData.Modelo
         public string StrPeriodicidad { get; set; }
         public string StrDescripcionPago { get; set; }
         public string StrBeneficiarioPago { get; set; }
-        public string Borrar { get; set; }
-        public short IntGenDeduccion { get; set; }
         public decimal IntPorcentajeBase { get; set; }
         public decimal IntPorBaseParaFiscales { get; set; }
         public System.Guid IdSeguridad { get; set; }

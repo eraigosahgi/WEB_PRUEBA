@@ -116,8 +116,6 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatFechaAct { get; set; }
         public Nullable<System.DateTime> DatFechaActMovil { get; set; }
         public Nullable<System.DateTime> DatFechaSmart { get; set; }
-        public string Borrar { get; set; }
-        public Nullable<short> IntCompuesto { get; set; }
         public System.Guid IdSeguridad { get; set; }
     
         public virtual TblClases TblClases { get; set; }

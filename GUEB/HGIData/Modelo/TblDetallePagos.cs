@@ -39,7 +39,6 @@ namespace HGIData.Modelo
         public string StrSubCCosto { get; set; }
         public string StrDetalle { get; set; }
         public System.Guid IdSeguridad { get; set; }
-        public string Borrar { get; set; }
     
         public virtual TblCCosto TblCCosto { get; set; }
         public virtual TblConceptosPago TblConceptosPago { get; set; }

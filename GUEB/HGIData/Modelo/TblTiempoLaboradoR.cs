@@ -24,5 +24,6 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntHoras { get; set; }
         public string StrTipo { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public Nullable<short> IntDescanso { get; set; }
     }
 }

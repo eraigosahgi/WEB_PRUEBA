@@ -30,8 +30,8 @@ namespace HGIData.Modelo
         public decimal IntValor { get; set; }
         public short IntEstado { get; set; }
         public int Impresiones { get; set; }
-        public System.Guid IdSeguridad { get; set; }
         public short IntGestion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCalendarioAdm TblCalendarioAdm { get; set; }
         public virtual TblComprobantes TblComprobantes { get; set; }

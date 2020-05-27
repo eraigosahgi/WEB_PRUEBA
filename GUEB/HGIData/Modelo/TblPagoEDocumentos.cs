@@ -22,7 +22,5 @@ namespace HGIData.Modelo
         public string StrIdBanco { get; set; }
         public decimal IntValorPago { get; set; }
         public System.Guid IdSeguridad { get; set; }
-    
-        public virtual TblBancos TblBancos { get; set; }
     }
 }

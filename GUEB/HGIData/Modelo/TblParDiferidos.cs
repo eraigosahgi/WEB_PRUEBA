@@ -32,8 +32,6 @@ namespace HGIData.Modelo
         public decimal IntAmortizacion { get; set; }
         public decimal IntAmortizacionMes { get; set; }
         public decimal IntSaldo { get; set; }
-        public string Borrar { get; set; }
-        public string StrCuentaDif { get; set; }
         public System.Guid IdSeguridad { get; set; }
     
         public virtual TblTerceros TblTerceros { get; set; }

@@ -44,6 +44,5 @@ namespace HGIData.Modelo
         public short IntVigente { get; set; }
         public string StrAgrupar { get; set; }
         public System.Guid IdSeguridad { get; set; }
-        public string Borrar { get; set; }
     }
 }
