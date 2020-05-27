@@ -1313,6 +1313,7 @@
     <Compile Include="Modelo\uspGetEmployeesTest2_Result.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Objetos\Contable\PlanContable.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
