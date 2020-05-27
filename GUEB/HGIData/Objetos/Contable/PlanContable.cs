@@ -42,5 +42,10 @@ namespace HGIData.Objetos
 
 		public string CuentaEQ { get; set; }
 
+		/// <summary>
+		/// Modo contable: 0 - PCGA, 1 - NIIF
+		/// </summary>
+		public int Modo { get; set; }
+
 	}
 }
