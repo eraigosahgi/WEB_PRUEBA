@@ -273,92 +273,106 @@ namespace HGICtrlAdministrativo.Movimientos
 
 		public void TotalesDocumento(ref TblDocumentos documento)
 		{
-
-			TblDocumentos objeto = documento;
-
-			Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
-			TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
-
-			int decimales_totales = transaccion.IntDecimalesTotales;
-			int decimales_cartera = transaccion.IntDecimalesCartera;
-
-			//Obtengo los detalles que se tienen del documento para generar los calculos de los totales
-			List<TblDetalleDocumentos> detalles = (from item in context.TblDetalleDocumentos where item.IntTransaccion.Equals(objeto.IntTransaccion) && item.IntEmpresa.Equals(objeto.IntEmpresa) && item.IntDocumento.Equals(objeto.IntDocumento) select item).ToList();
-
-
-			documento.IntValor = decimal.Round(detalles.Sum(v => v.IntValorTotal), decimales_totales, MidpointRounding.AwayFromZero);
-			documento.IntDDescuento = decimal.Round(detalles.Sum(v => v.IntValorDescuento), decimales_totales, MidpointRounding.AwayFromZero);
-			documento.IntSubtotal = decimal.Round(detalles.Sum(v => v.IntVlrBaseImpto), decimales_totales, MidpointRounding.AwayFromZero);
-			if ((documento.IntValor - documento.IntDDescuento) != documento.IntSubtotal)
-				documento.IntSubtotal = documento.IntValor - documento.IntDDescuento;
-
-			documento.IntIva = decimal.Round(detalles.Sum(v => v.IntValorIva), decimales_totales, MidpointRounding.AwayFromZero);
-			documento.IntVrImpuesto1 = decimal.Round(detalles.Sum(v => v.IntVrImpuesto1), decimales_totales, MidpointRounding.AwayFromZero);
-			documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
-			documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
-
-			#region Calculo Retención
-			//Falta por agregar las demas validaciones con respecto al calculo de la Rete Fte
-			decimal rete_fte_calculada = CalculaRetFte(transaccion, documento, detalles, documento.TblTerceros);
-			documento.IntRetFte = decimal.Round(rete_fte_calculada, decimales_totales, MidpointRounding.AwayFromZero);
-			/*
-			var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje > 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase > 0)).FirstOrDefault();
-			if (det != null)
+			try
 			{
+				TblDocumentos objeto = documento;
 
-				int tipo_persona = documento.TblTerceros.IntTipoPersona;
-				int resp05 = documento.TblTerceros.IntResp05;
-				decimal por_retfte = (tipo_persona == 2) ? det.TblProductos.TblRetencionFte.IntPorcentaje : ((resp05 == 1) ? det.TblProductos.TblRetencionFte.IntPorcentaje : det.TblProductos.TblRetencionFte.IntPorcentajePn);
-				decimal rete_fte = 0;
-				if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
-					rete_fte = documento.IntSubtotal * por_retfte;
+				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+				TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
 
-				if (documento.IntRetFte != rete_fte)
-					documento.IntRetFte = decimal.Round(rete_fte, decimales_totales, MidpointRounding.AwayFromZero);
+				int decimales_totales = transaccion.IntDecimalesTotales;
+				int decimales_cartera = transaccion.IntDecimalesCartera;
+
+				//Obtengo los detalles que se tienen del documento para generar los calculos de los totales
+				List<TblDetalleDocumentos> detalles = (from item in context.TblDetalleDocumentos where item.IntTransaccion.Equals(objeto.IntTransaccion) && item.IntEmpresa.Equals(objeto.IntEmpresa) && item.IntDocumento.Equals(objeto.IntDocumento) select item).ToList();
+
+
+				documento.IntValor = decimal.Round(detalles.Sum(v => v.IntValorTotal), decimales_totales, MidpointRounding.AwayFromZero);
+				documento.IntDDescuento = decimal.Round(detalles.Sum(v => v.IntValorDescuento), decimales_totales, MidpointRounding.AwayFromZero);
+				documento.IntSubtotal = decimal.Round(detalles.Sum(v => v.IntVlrBaseImpto), decimales_totales, MidpointRounding.AwayFromZero);
+				if ((documento.IntValor - documento.IntDDescuento) != documento.IntSubtotal)
+					documento.IntSubtotal = documento.IntValor - documento.IntDDescuento;
+
+				documento.IntIva = decimal.Round(detalles.Sum(v => v.IntValorIva), decimales_totales, MidpointRounding.AwayFromZero);
+				documento.IntVrImpuesto1 = decimal.Round(detalles.Sum(v => v.IntVrImpuesto1), decimales_totales, MidpointRounding.AwayFromZero);
+				documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
+				documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
+
+				#region Calculo Retención
+				//Falta por agregar las demas validaciones con respecto al calculo de la Rete Fte
+				decimal rete_fte_calculada = CalculaRetFte(transaccion, documento, detalles, documento.TblTerceros);
+				documento.IntRetFte = decimal.Round(rete_fte_calculada, decimales_totales, MidpointRounding.AwayFromZero);
+				/*
+				var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje > 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase > 0)).FirstOrDefault();
+				if (det != null)
+				{
+
+					int tipo_persona = documento.TblTerceros.IntTipoPersona;
+					int resp05 = documento.TblTerceros.IntResp05;
+					decimal por_retfte = (tipo_persona == 2) ? det.TblProductos.TblRetencionFte.IntPorcentaje : ((resp05 == 1) ? det.TblProductos.TblRetencionFte.IntPorcentaje : det.TblProductos.TblRetencionFte.IntPorcentajePn);
+					decimal rete_fte = 0;
+					if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+						rete_fte = documento.IntSubtotal * por_retfte;
+
+					if (documento.IntRetFte != rete_fte)
+						documento.IntRetFte = decimal.Round(rete_fte, decimales_totales, MidpointRounding.AwayFromZero);
+				}
+				*/
+
+				#endregion
+
+
+				#region Calculo ReteIVA
+
+				decimal rete_iva_calculada = CalculaReteIva(transaccion, documento, detalles, documento.TblTerceros);
+				documento.IntRetIva = decimal.Round(rete_iva_calculada, decimales_totales, MidpointRounding.AwayFromZero);
+
+				#endregion
+
+				#region Calculo Autorete
+
+				decimal auto_retencion_calculada = CalculaAutoRetencion(transaccion, documento, detalles);
+				documento.IntRetCree = decimal.Round(auto_retencion_calculada, decimales_totales, MidpointRounding.AwayFromZero);
+				#endregion
+
+				#region Calcula el Neto
+
+				documento.IntNeto = documento.IntTotal;
+
+				Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
+				TblRetRegimen perfil_tributario = _perfil.ObtenerImptosTransacion(transaccion, documento.TblTerceros);
+
+				if (perfil_tributario != null)
+				{
+					//Valida si resta la retefte al total
+					if (perfil_tributario.IntRestaRetFte == true)
+					{
+						documento.IntNeto = documento.IntTotal - documento.IntRetFte;
+					}
+
+					//Valida si resta la reteiva al total
+					if (perfil_tributario.IntRestaRetIva == true)
+					{
+						documento.IntNeto = documento.IntNeto - documento.IntRetIva;
+					}
+
+				}
+				documento.IntNeto = decimal.Round(documento.IntNeto, decimales_cartera, MidpointRounding.AwayFromZero);
+
+				#endregion
 			}
-			*/
-
-			#endregion
-
-
-			#region Calculo ReteIVA
-
-			decimal rete_iva_calculada = CalculaReteIva(transaccion, documento, detalles, documento.TblTerceros);
-			documento.IntRetIva = decimal.Round(rete_iva_calculada, decimales_totales, MidpointRounding.AwayFromZero);
-
-			#endregion
-
-			#region Calculo Autorete
-
-			decimal auto_retencion_calculada = CalculaAutoRetencion(transaccion, documento, detalles);
-			documento.IntRetCree = decimal.Round(auto_retencion_calculada, decimales_totales, MidpointRounding.AwayFromZero);
-			#endregion
-
-			#region Calcula el Neto
-
-			documento.IntNeto = documento.IntTotal;
-
-			Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
-			TblRetRegimen perfil_tributario = _perfil.ObtenerImptosTransacion(transaccion, documento.TblTerceros);
-
-			if (perfil_tributario != null)
+			catch (ExcepcionHgi e)
 			{
-				//Valida si resta la retefte al total
-				if (perfil_tributario.IntRestaRetFte == true)
-				{
-					documento.IntNeto = documento.IntTotal - documento.IntRetFte;
-				}
+				string mensaje_adicional = string.Format("Se presentó inconvenientes totalizando el documento. Detalle: {0}", e.Excepcion.Message);
 
-				//Valida si resta la reteiva al total
-				if (perfil_tributario.IntRestaRetIva == true)
-				{
-					documento.IntNeto = documento.IntNeto - documento.IntRetIva;
-				}
-
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
-			documento.IntNeto = decimal.Round(documento.IntNeto, decimales_cartera, MidpointRounding.AwayFromZero);
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Format("Se presentó inconvenientes totalizando el documento. Detalle: {0}", e.Message);
 
-			#endregion
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
 
 			this.Edit(documento);
@@ -810,39 +824,50 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 			decimal retefte = 0;
 
-			Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
-			TblRetRegimen perfil_trib_retefte = _perfil.ObtenerImptosTransacion(transaccion, tercero);
-
-			if (perfil_trib_retefte != null)
+			try
 			{
-				if (perfil_trib_retefte.BolRetFuente == true)
+				Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
+				TblRetRegimen perfil_trib_retefte = _perfil.ObtenerImptosTransacion(transaccion, tercero);
+
+				if (perfil_trib_retefte != null)
 				{
-					//Obtengo del detalle la retefte con mayor base
-					var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje >= 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase >= 0)).OrderBy(x => x.TblProductos.TblRetencionFte.IntBase).FirstOrDefault();
-
-					//Indica Tipo transaccion: 1 - Documento, 2 - Pagos,  3 - Causaciones
-					if (transaccion.IntCausacion == 1)
+					if (perfil_trib_retefte.BolRetFuente == true)
 					{
-						if (tercero.IntNoManejaBases == 0)
+						//Obtengo del detalle la retefte con mayor base
+						var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje >= 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase >= 0)).OrderBy(x => x.TblProductos.TblRetencionFte.IntBase).FirstOrDefault();
+
+						//Indica Tipo transaccion: 1 - Documento, 2 - Pagos,  3 - Causaciones
+						if (transaccion.IntCausacion == 1)
 						{
-							if (det != null)
+							if (tercero.IntNoManejaBases == 0)
 							{
-								if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+								if (det != null)
+								{
+									if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+										retefte = detalles.Sum(v => v.IntReteFte);
+
+								}
+							}
+							else if (transaccion.IntBaseReteFteXTercero == 1)
+							{
+								if (det != null)
+								{
 									retefte = detalles.Sum(v => v.IntReteFte);
+								}
+							}
+						}
 
-							}
-						}
-						else if (transaccion.IntBaseReteFteXTercero == 1)
-						{
-							if (det != null)
-							{
-								retefte = detalles.Sum(v => v.IntReteFte);
-							}
-						}
 					}
-
 				}
 			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Format("Se presentó inconvenientes calculando la ReteFte. Detalle: {0}", e.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+
 
 			return retefte;
 		}
@@ -860,63 +885,74 @@ namespace HGICtrlAdministrativo.Movimientos
 			decimal reteiva = 0;
 			bool calcular_reteiva = false;
 
-			Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
-			TblRetRegimen perfil_trib_reteiva = _perfil.ObtenerImptosTransacion(transaccion, tercero);
-
-			//Se valida si esta parametrizado el perfil tributario en la transaccion
-			if (perfil_trib_reteiva != null)
+			try
 			{
-				//Obtengo del detalle la retefte con mayor base
-				var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje > 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase > 0)).OrderByDescending(x => x.TblProductos.TblRetencionFte.IntBase).FirstOrDefault();
+				Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
+				TblRetRegimen perfil_trib_reteiva = _perfil.ObtenerImptosTransacion(transaccion, tercero);
 
-				if (det != null)
+				//Se valida si esta parametrizado el perfil tributario en la transaccion
+				if (perfil_trib_reteiva != null)
 				{
-					if (transaccion.IntBaseReteIvaXTercero == 0)
+					//Obtengo del detalle la retefte con mayor base
+					var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje > 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase > 0)).OrderByDescending(x => x.TblProductos.TblRetencionFte.IntBase).FirstOrDefault();
+
+					if (det != null)
 					{
-						if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+						if (transaccion.IntBaseReteIvaXTercero == 0)
 						{
-							calcular_reteiva = true;
+							if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+							{
+								calcular_reteiva = true;
+							}
+							else if (documento.IntRetFte > 0)
+							{
+								calcular_reteiva = true;
+							}
 						}
-						else if (documento.IntRetFte > 0)
+						else
 						{
-							calcular_reteiva = true;
+							if (tercero.IntNoManejaBasesReteIva == 1)
+							{
+								calcular_reteiva = true;
+							}
+							else if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+							{
+								calcular_reteiva = true;
+							}
+							else if (documento.IntRetFte > 0)
+							{
+								calcular_reteiva = true;
+							}
 						}
+
 					}
 					else
 					{
-						if (tercero.IntNoManejaBasesReteIva == 1)
-						{
-							calcular_reteiva = true;
-						}
-						else if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
-						{
-							calcular_reteiva = true;
-						}
-						else if (documento.IntRetFte > 0)
-						{
-							calcular_reteiva = true;
-						}
+						calcular_reteiva = true;
 					}
 
-				}
-				else
-				{
-					calcular_reteiva = true;
-				}
-
-				if (calcular_reteiva == true)
-				{
-					if (perfil_trib_reteiva.IntRetIva > 0 && documento.IntIva > 0)
+					if (calcular_reteiva == true)
 					{
-						reteiva = (decimal)(documento.IntIva * perfil_trib_reteiva.IntRetIva);
+						if (perfil_trib_reteiva.IntRetIva > 0 && documento.IntIva > 0)
+						{
+							reteiva = (decimal)(documento.IntIva * perfil_trib_reteiva.IntRetIva);
+						}
+						else if (perfil_trib_reteiva.IntRetIvaSubTotal > 0)
+						{
+							reteiva = (decimal)(documento.IntSubtotal * perfil_trib_reteiva.IntRetIvaSubTotal);
+						}
 					}
-					else if (perfil_trib_reteiva.IntRetIvaSubTotal > 0)
-					{
-						reteiva = (decimal)(documento.IntSubtotal * perfil_trib_reteiva.IntRetIvaSubTotal);
-					}
-				}
 
+				}
 			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Format("Se presentó inconvenientes calculando el ReteIva. Detalle: {0}", e.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+
 
 			return reteiva;
 		}
@@ -936,54 +972,65 @@ namespace HGICtrlAdministrativo.Movimientos
 			decimal baseautoret = 0;
 			int basextercero = 0;
 
-			Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
-			TblEmpresas empresa = _empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
-			TblActividadEco actividad = null;
-
-			if (empresa.IntResp05 == 1)
+			try
 			{
-				Ctrl_ActividadesEconomicas _actividad = new Ctrl_ActividadesEconomicas(autenticacion);
-				actividad = _actividad.Consultar(empresa.StrActividad);
+				Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas empresa = _empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+				TblActividadEco actividad = null;
 
-			}
-
-			if (!actividad.StrIdActividadEco.Equals("0"))
-			{
-
-				if (transaccion.IntBaseReteCreeAIU.Equals(1))
+				if (empresa.IntResp05 == 1)
 				{
-					baseautoret = detalles.Where(v => v.TblProductos.IntAIU == 1).Sum(x => (x.IntValorTotal - x.IntValorDescuento));
-				}
-				else
-				{
-					baseautoret = documento.IntSubtotal;
+					Ctrl_ActividadesEconomicas _actividad = new Ctrl_ActividadesEconomicas(autenticacion);
+					actividad = _actividad.Consultar(empresa.StrActividad);
+
 				}
 
-				//en el momento este proceso es para la empresa con la autoretencion
-				basextercero = empresa.IntNoManejaBasesReteIva;
-
-
-				#region Proceso para validar si se toma de la empresa o del tercero
-				/*
-						if (transaccion.IntBaseReteIvaXTercero.Equals(1))
-						{
-							basextercero = (int)tercero.IntNoManejaBasesReteIva;
-						}
-						else
-						{
-							basextercero = empresa.IntNoManejaBasesReteIva;
-						}*/
-				#endregion
-
-				if (baseautoret > 0 || basextercero == 1 || transaccion.IntCausacion == 1)
+				if (actividad != null && !actividad.StrIdActividadEco.Equals("0"))
 				{
 
-					if ((transaccion.IntFactura == 1 || transaccion.IntFactura == 2) && empresa.IntResp05 == 1)
+					if (transaccion.IntBaseReteCreeAIU.Equals(1))
 					{
-						autoret = baseautoret * (decimal)actividad.TblTarifasCree.IntPorTar;
+						baseautoret = detalles.Where(v => v.TblProductos.IntAIU == 1).Sum(x => (x.IntValorTotal - x.IntValorDescuento));
+					}
+					else
+					{
+						baseautoret = documento.IntSubtotal;
+					}
+
+					//en el momento este proceso es para la empresa con la autoretencion
+					basextercero = empresa.IntNoManejaBasesReteIva;
+
+
+					#region Proceso para validar si se toma de la empresa o del tercero
+					/*
+							if (transaccion.IntBaseReteIvaXTercero.Equals(1))
+							{
+								basextercero = (int)tercero.IntNoManejaBasesReteIva;
+							}
+							else
+							{
+								basextercero = empresa.IntNoManejaBasesReteIva;
+							}*/
+					#endregion
+
+					if (baseautoret > 0 || basextercero == 1 || transaccion.IntCausacion == 1)
+					{
+
+						if ((transaccion.IntFactura == 1 || transaccion.IntFactura == 2) && empresa.IntResp05 == 1)
+						{
+							autoret = baseautoret * (decimal)actividad.TblTarifasCree.IntPorTar;
+						}
 					}
 				}
 			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Format("Se presentó inconvenientes calculando la Autoretencion. Detalle: {0}", e.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+
 
 			return autoret;
 		}
