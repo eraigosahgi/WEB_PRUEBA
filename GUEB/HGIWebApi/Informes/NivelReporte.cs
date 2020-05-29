@@ -41,6 +41,8 @@ public class NivelReporte
         ChkSpClass ChkSp = new ChkSpClass();
         this.ChkSp = ChkSp;
 
+
+		
        
         //JAFM
         //// Llamada necesaria para el Diseñador de Windows Forms.

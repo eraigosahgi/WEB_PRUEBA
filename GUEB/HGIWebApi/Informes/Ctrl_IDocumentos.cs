@@ -1,6 +1,8 @@
 ﻿using DevExpress.DataAccess.Sql;
 using DevExpress.XtraPrinting;
 using DevExpress.XtraReports.UI;
+using HGICtrlGeneral;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -10,6 +12,7 @@ using System.Drawing;
 using System.Linq;
 using System.Web;
 using static HGIWebApi.GruposReporte;
+using static NivelReporte.ComboClass;
 
 namespace HGIWebApi
 {
@@ -24,9 +27,9 @@ namespace HGIWebApi
 		Int32 PintArr = 0;
 		long IntExpresado = 1;
 
-		public Ctrl_IDocumentos( ModeloAutenticacion modelo_auth)
+		public Ctrl_IDocumentos(ModeloAutenticacion modelo_auth)
 		{
-			autenticacion = modelo_auth;			
+			autenticacion = modelo_auth;
 		}
 
 		public struct Relaciones
@@ -116,43 +119,160 @@ namespace HGIWebApi
 
 			GrupoReporte = new GruposReporte();
 
+			//NivelReporte nivel1 = new NivelReporte();
+			//nivel1.CboNivel.Text = "Transaccion";
+			//nivel1.TxtAlto.EditValue = 30;
+			//nivel1.CboOrdenC.Text = "Codigo";
+			//nivel1.ChkAsc.Checked = false;
+			//nivel1.ChkMuestra.Checked = true;
+			//nivel1.PbolImprime = true;
+			//nivel1.ChkSp.Checked = false;
+			//nivel1.ChkRepite.Checked = false;
+			//nivel1.CboBorde.EditValue = 0;
+
+			//NivelReporte nivel2 = new NivelReporte();
+			//nivel2.CboNivel.Text = "Documento";
+			//nivel2.TxtAlto.EditValue = 15;
+			//nivel2.CboOrdenC.Text = "Codigo";
+			//nivel2.ChkAsc.Checked = false;
+			//nivel2.ChkMuestra.Checked = true;
+			//nivel2.PbolImprime = true;
+			//nivel2.ChkSp.Checked = false;
+			//nivel2.ChkRepite.Checked = false;
+			//nivel2.CboBorde.EditValue = 0;
+
+
+			TxtClaveClass TxtClave = new TxtClaveClass();
+
 			NivelReporte nivel1 = new NivelReporte();
-			nivel1.CboNivel.Text = "Transaccion";
-			nivel1.TxtAlto.EditValue = 30;
-			nivel1.CboOrdenC.Text = "Codigo";
-			nivel1.ChkAsc.Checked = false;
-			nivel1.ChkMuestra.Checked = true;
-			nivel1.PbolImprime = true;
-			nivel1.ChkSp.Checked = false;
-			nivel1.ChkRepite.Checked = false;
-			nivel1.CboBorde.EditValue = 0;
+			nivel1.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[0].Campo;
+			nivel1.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[0].Alto;
+			nivel1.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[0].OrdenC;
+			nivel1.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[0].OrdenAsc;
+			nivel1.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[0].Muestra;
+			nivel1.PbolImprime = condicion_grupo_reporte.AGrupoRep[0].Muestra;
+			nivel1.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[0].Sp;
+			nivel1.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[0].Repite;
+			nivel1.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[0].Borde;
+
+
+
+			nivel1.Combo.TxtClave = TxtClave;
+			nivel1.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[0].Texto;
+
 
 			NivelReporte nivel2 = new NivelReporte();
-			nivel2.CboNivel.Text = "Documento";
-			nivel2.TxtAlto.EditValue = 15;
-			nivel2.CboOrdenC.Text = "Codigo";
-			nivel2.ChkAsc.Checked = false;
-			nivel2.ChkMuestra.Checked = true;
-			nivel2.PbolImprime = true;
-			nivel2.ChkSp.Checked = false;
-			nivel2.ChkRepite.Checked = false;
-			nivel2.CboBorde.EditValue = 0;
+			nivel2.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[1].Campo;
+			nivel2.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[1].Alto;
+			nivel2.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[1].OrdenC;
+			nivel2.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[1].OrdenAsc;
+			nivel2.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[1].Muestra;
+			nivel2.PbolImprime = condicion_grupo_reporte.AGrupoRep[1].Muestra;
+			nivel2.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[1].Sp;
+			nivel2.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[1].Repite;
+			nivel2.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[1].Borde;
+
+			nivel2.Combo.TxtClave = TxtClave;
+			nivel2.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[1].Texto;
+
+
+			NivelReporte nivel3 = new NivelReporte();
+			nivel3.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[2].Campo;
+			nivel3.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[2].Alto;
+			nivel3.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[2].OrdenC;
+			nivel3.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[2].OrdenAsc;
+			nivel3.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[2].Muestra;
+			nivel3.PbolImprime = condicion_grupo_reporte.AGrupoRep[2].Muestra;
+			nivel3.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[2].Sp;
+			nivel3.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[2].Repite;
+			nivel3.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[2].Borde;
+
+			nivel3.Combo.TxtClave = TxtClave;
+			nivel3.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[2].Texto;
+
+
+
+			NivelReporte nivel4 = new NivelReporte();
+			nivel4.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[3].Campo;
+			nivel4.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[3].Alto;
+			nivel4.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[3].OrdenC;
+			nivel4.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[3].OrdenAsc;
+			nivel4.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[3].Muestra;
+			nivel4.PbolImprime = condicion_grupo_reporte.AGrupoRep[3].Muestra;
+			nivel4.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[3].Sp;
+			nivel4.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[3].Repite;
+			nivel4.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[3].Borde;
+
+			nivel4.Combo.TxtClave = TxtClave;
+			nivel4.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[3].Texto;
+
+
+			NivelReporte nivel5 = new NivelReporte();
+			nivel5.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[4].Campo;
+			nivel5.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[4].Alto;
+			nivel5.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[4].OrdenC;
+			nivel5.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[4].OrdenAsc;
+			nivel5.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[4].Muestra;
+			nivel5.PbolImprime = condicion_grupo_reporte.AGrupoRep[4].Muestra;
+			nivel5.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[4].Sp;
+			nivel5.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[4].Repite;
+			nivel5.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[4].Borde;
+
+			nivel5.Combo.TxtClave = TxtClave;
+			nivel5.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[4].Texto;
+
+			NivelReporte nivel6 = new NivelReporte();
+			nivel6.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[5].Campo;
+			nivel6.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[5].Alto;
+			nivel6.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[5].OrdenC;
+			nivel6.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[5].OrdenAsc;
+			nivel6.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[5].Muestra;
+			nivel6.PbolImprime = condicion_grupo_reporte.AGrupoRep[5].Muestra;
+			nivel6.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[5].Sp;
+			nivel6.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[5].Repite;
+			nivel6.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[5].Borde;
+
+			nivel6.Combo.TxtClave = TxtClave;
+			nivel6.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[5].Texto;
+
+			NivelReporte nivel7 = new NivelReporte();
+			nivel7.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[6].Campo;
+			nivel7.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[6].Alto;
+			nivel7.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[6].OrdenC;
+			nivel7.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[6].OrdenAsc;
+			nivel7.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[6].Muestra;
+			nivel7.PbolImprime = condicion_grupo_reporte.AGrupoRep[6].Muestra;
+			nivel7.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[6].Sp;
+			nivel7.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[6].Repite;
+			nivel7.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[6].Borde;
+
+			nivel7.Combo.TxtClave = TxtClave;
+			nivel7.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[6].Texto;
+
+
 
 			GrupoReporte.Nivel1 = nivel1;
 			GrupoReporte.Nivel2 = nivel2;
+			GrupoReporte.Nivel3 = nivel3;
+			GrupoReporte.Nivel4 = nivel4;
+			GrupoReporte.Nivel5 = nivel5;
+			GrupoReporte.Nivel6 = nivel6;
+			GrupoReporte.Nivel7 = nivel7;
+			
 			GrupoReporte.VUltimo = 2;
 
+
+			GrupoReporte.AGrupoRep = condicion_grupo_reporte.AGrupoRep;
 			condicion_grupo_reporte.GruposReporte = GrupoReporte;
 
-			condicion_grupo_reporte.GruposReporte.AGrupoRep = new GrupoRep[7];
 			condicion_grupo_reporte.GruposReporte.ACampos = new Campos[7];
 
 
 			for (int i = 0; i < condicion_grupo_reporte.GruposReporte.ACampos.Length; i++)
 			{
 				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoO = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoC="";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoD="";
+				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoC = "";
+				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoD = "";
 				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo1 = "";
 				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo2 = "";
 				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo3 = "";
@@ -173,13 +293,13 @@ namespace HGIWebApi
 				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoDD = "";
 				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoD1 = "";
 			}
-			
 
-			for (int i = 0; i < 7; i++)
-			{
 
-				condicion_grupo_reporte.GruposReporte.AGrupoRep[i] = condicion_grupo_reporte.Lista_NivelReporteGen[i];
-			}
+			//for (int i = 0; i < 7; i++)
+			//{
+
+			//	condicion_grupo_reporte.GruposReporte.AGrupoRep[i] = condicion_grupo_reporte.Lista_NivelReporteGen[i];
+			//}
 
 
 
@@ -340,6 +460,15 @@ namespace HGIWebApi
 
 		private void ImprimirDocumentos(ref DevExpress.XtraReports.UI.XtraReport Inf, CondicionReporte PGrupoReporte, string PFuente, float PTamano, ModeloAutenticacion auth)
 		{
+
+			Ctrl_Empresas empresa = new Ctrl_Empresas(autenticacion);
+
+			TblEmpresas tblempresa = empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+			Cl_VariablesGlobales.FormatoIValor = tblempresa.StrFormatoIValor;
+			PTamano = Convert.ToInt16(tblempresa.StrFuenteTamano);
+			PFuente = tblempresa.StrFuenteNombre;
+
 			Cl_Informes Informe = new Cl_Informes(Inf, auth);
 			string PstrInforme;
 			string PstrCaracteristicas = "";
@@ -398,13 +527,13 @@ namespace HGIWebApi
 
 				case "Rango":
 					{
-						PstrCaracteristicas = "Entre " + PGrupoReporte.Fecha_Desde + " y " + PGrupoReporte.Fecha_Hasta;
+						PstrCaracteristicas = "Entre " + PGrupoReporte.Fecha_Desde.ToString(Cl_Fecha.formato_fecha_hginet) + " y " + PGrupoReporte.Fecha_Hasta.ToString(Cl_Fecha.formato_fecha_hginet);
 						break;
 					}
 
 				case "Fecha":
 					{
-						PstrCaracteristicas = "Fecha " + PGrupoReporte.Fecha_Desde;
+						PstrCaracteristicas = "Fecha " + PGrupoReporte.Fecha_Desde.ToString(Cl_Fecha.formato_fecha_hginet);
 						break;
 					}
 			}
@@ -443,25 +572,25 @@ namespace HGIWebApi
 
 			PintAlto = 15;
 			PintArr = 82;
-			//if (PGrupoReporte.MuestraDetalle("Documento")) JAFM
-			//{                
-			Informe.LlenarArr(VCampos[11], "TR", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-			Informe.LlenarArr(VCampos[12], "DOCUMENTO", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-			Informe.LlenarArr(VCampos[13], "FECHA", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-			//JAFM Informe.LlenarArr(VCampos[14], CboColumna1.Text, "Col1", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-			Informe.LlenarArr(VCampos[14], "Doc Ref", "Col1", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);//JAFM
-			Informe.LlenarArr(VCampos[15], "", "Espacio1", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-			Informe.LlenarArr(VCampos[16], "", "Espacio2", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-			//}JAFM
-			//else
-			//{
-			//    Informe.LlenarArr(VCampos[21], "CODIGO", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-			//    Informe.LlenarArr(VCampos[22], "DESCRIPCION", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-			//}
+			if (PGrupoReporte.GruposReporte.MuestraDetalle("Documento"))
+			{
+				Informe.LlenarArr(VCampos[11], "TR", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
+				Informe.LlenarArr(VCampos[12], "DOCUMENTO", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
+				Informe.LlenarArr(VCampos[13], "FECHA", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
+				//JAFM Informe.LlenarArr(VCampos[14], CboColumna1.Text, "Col1", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
+				Informe.LlenarArr(VCampos[14], "Doc Ref", "Col1", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);//JAFM
+				Informe.LlenarArr(VCampos[15], "", "Espacio1", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
+				Informe.LlenarArr(VCampos[16], "", "Espacio2", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
+			}
+			else
+			{
+				Informe.LlenarArr(VCampos[21], "CODIGO", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
+				Informe.LlenarArr(VCampos[22], "DESCRIPCION", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
+			}
 
 			//JAFM DESDE LA COLUMNA 2 HASTA LA 6   Informe.LlenarArr(VCampos[1], CboColumna2.Text, "Col2", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			Informe.LlenarArr(VCampos[1], "Valor", "Col2", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-			Informe.LlenarArr(VCampos[2], "Dsto", "Col3", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
+			Informe.LlenarArr(VCampos[2], "Dscto", "Col3", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			Informe.LlenarArr(VCampos[3], "Sub Total", "Col4", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			Informe.LlenarArr(VCampos[4], "Iva", "Col5", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			Informe.LlenarArr(VCampos[5], "Total", "Col6", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
@@ -502,8 +631,8 @@ namespace HGIWebApi
 			Informe.LlenarArr(VCampos[22], "TOTALES", "TOTALES", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			//JAFM DESDE LA 2 HASTA 6 Informe.LlenarArr(VCampos[1], CboColumna2.Text, "Col2", PintArr, PintAlto, 1, 1, 1, 1, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false);
 			Informe.LlenarArr(VCampos[1], "Valor", "Col2", PintArr, PintAlto, 1, 1, 1, 1, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false);
-			Informe.LlenarArr(VCampos[2], "Dsto", "Col3", PintArr, PintAlto, 1, 1, 1, 1, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false);
-			Informe.LlenarArr(VCampos[3], "Sub Total", "Col4", PintArr, PintAlto, 1, 1, 1, 1, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false);
+			Informe.LlenarArr(VCampos[2], "Dscto", "Col3", PintArr, PintAlto, 1, 1, 1, 1, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false);
+			Informe.LlenarArr(VCampos[3], "SubTotal", "Col4", PintArr, PintAlto, 1, 1, 1, 1, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false);
 			Informe.LlenarArr(VCampos[4], "Iva", "Col5", PintArr, PintAlto, 1, 1, 1, 1, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false);
 			Informe.LlenarArr(VCampos[5], "Total", "Col6", PintArr, PintAlto, 1, 1, 1, 1, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false);
 			/*JAFM
@@ -533,7 +662,6 @@ namespace HGIWebApi
 		private void LlenarCamposGrupoDocumentos(ref DevExpress.XtraReports.UI.XtraReport Inf, Cl_Informes Informe, GruposReporte PGruposReporte, byte PintNivel, int PintArr, int PintAlto, string Pfuente, float Ptamano, Cl_VariablesGlobales.CamposInf[] VCampos)
 		{
 
-
 			//*****************************JAFM
 			string CboColumna2 = "Valor";
 			string CboColumna3 = "Dscto";
@@ -544,8 +672,6 @@ namespace HGIWebApi
 			string CboColumna8 = "";
 			string CboColumna9 = "";
 			//*********************************
-
-
 
 
 			NivelReporte Pnivel = new NivelReporte();
@@ -708,7 +834,7 @@ namespace HGIWebApi
 				case "Rango":
 				case "Fecha":
 					{
-						StrCondicion += " And cast(left(TblDocumentos.DatFecha,11) as datetime) BETWEEN '" + PGruponivel.Fecha_Desde + "' AND '" + PGruponivel.Fecha_Hasta + "'" + System.Environment.NewLine;
+						StrCondicion += " And cast(left(TblDocumentos.DatFecha,11) as datetime) BETWEEN '" + PGruponivel.Fecha_Desde.ToString(Cl_Fecha.formato_fecha_hginet) + "' AND '" + PGruponivel.Fecha_Hasta.ToString(Cl_Fecha.formato_fecha_hginet) + "'" + System.Environment.NewLine;
 						break;
 					}
 			}
@@ -730,9 +856,10 @@ namespace HGIWebApi
 			}
 			
 			StrCondicion += GrupoReporte.GetCondicion + System.Environment.NewLine;
+			*/
 			RelTransaccion.BolRelacion = true;
 			RelTercero.BolRelacion = true;
-			*/
+
 			Strsql = "SELECT  TblDocumentos.IntEmpresa" + System.Environment.NewLine;
 			Strsql += ",sum(TblDocumentos.IntValor * TblTransacciones.IntOperacionDoc) / " + IntExpresado + " as Valor" + System.Environment.NewLine;
 			Strsql += ",sum(TblDocumentos.IntDDescuento * TblTransacciones.IntOperacionDoc) / " + IntExpresado + " as Dscto" + System.Environment.NewLine;
@@ -1342,22 +1469,20 @@ namespace HGIWebApi
 				SqlCommand cmd = new SqlCommand();
 				SqlConnection cn = new SqlConnection();
 
-
-
-
-
 				cn.ConnectionString = string.Format("Data Source={0}; User ID={1}; Password= {2}; Initial Catalog= {3};", auth.BD_Servidor, auth.BD_Usuario, auth.BD_Clave, auth.BD_Nombre);
 				cn.Open();
-
-				//SqlDataAdapter sqlDocumentosAdap = new SqlDataAdapter("SELECT  TblDocumentos.IntEmpresa,sum(TblDocumentos.IntValor * TblTransacciones.IntOperacionDoc) / 1 as Valor,sum(TblDocumentos.IntDDescuento * TblTransacciones.IntOperacionDoc) / 1 as Dscto,Sum(TblDocumentos.IntSubTotal * TblTransacciones.IntOperacionDoc) / 1 as SubTotal,Sum(QryDocumentosDetalle.IntCosto * TblTransacciones.IntOperacionDoc) / 1 as Costo,Sum(TblDocumentos.IntCostoAgregado * TblTransacciones.IntOperacionDoc) / 1 as CostoA,Sum(TblDocumentos.IntIntereses * TblTransacciones.IntOperacionDoc) / 1 as Intereses,Sum(TblDocumentos.IntRetFte * TblTransacciones.IntOperacionDoc) / 1 as RetFte,Sum(TblDocumentos.IntRetCree * TblTransacciones.IntOperacionDoc) / 1 as RetCree,Sum(TblDocumentos.IntRetIva * TblTransacciones.IntOperacionDoc) / 1 as RetIva,Sum(TblDocumentos.IntRetIca * TblTransacciones.IntOperacionDoc) / 1 as RetIca,Sum(TblDocumentos.IntIva * TblTransacciones.IntOperacionDoc) / 1 as Iva,Sum(TblDocumentos.IntVrImpuesto1 * TblTransacciones.IntOperacionDoc) / 1 as Impuesto1,Sum(TblDocumentos.IntNeto * TblTransacciones.IntOperacionDoc) / 1 as Neto,Sum(TblDocumentos.IntTotal * TblTransacciones.IntOperacionDoc) / 1 as Total,Sum(TblDocumentos.IntValorPar1 * TblTransacciones.IntOperacionDoc) / 1 as Valor1,Sum(TblDocumentos.IntValorPar2 * TblTransacciones.IntOperacionDoc) / 1 as Valor2,Sum(TblDocumentos.IntValorPar3 * TblTransacciones.IntOperacionDoc) / 1 as Valor3,Sum(TblDocumentos.IntValorPar4 * TblTransacciones.IntOperacionDoc) / 1 as Valor4,Count(TblDocumentos.IntDocumento) as Documentos, TblTransacciones.IntIdTransaccion  as StrCodigo1, TblTransacciones.StrDescripcion  as StrDescripcion1,TblDocumentos.IntTransaccion  as StrCodigo2,TblDocumentos.IntDocumento as StrDescripcion2,TblDocumentos.DatFecha as StrCampo12,TblDocumentos.IntDocRef as StrCampo22, TblTerceros.StrIdTercero  as StrCampo32, TblTerceros.StrNombre as StrCampo42 FROM TblDocumentos lEFT JOIN QryDocumentosDetalle ON TblDocumentos.IntEmpresa = QryDocumentosDetalle.IntEmpresa   AND TblDocumentos.IntTransaccion = QryDocumentosDetalle.IntTransaccion   And TblDocumentos.IntDocumento  = QryDocumentosDetalle.IntDocumento INNER JOIN TblTransacciones ON TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa and TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion LEFT JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero Where TblDocumentos.IntEmpresa = 1 And TblDocumentos.IntAno = 2020 And TblDocumentos.IntPeriodo = 4 And TblDocumentos.IntTransaccion <> '0' GROUP BY TblDocumentos.IntEmpresa, TblTransacciones.IntIdTransaccion , TblTransacciones.StrDescripcion ,TblDocumentos.IntTransaccion ,TblDocumentos.IntDocumento,TblDocumentos.DatFecha,TblDocumentos.IntDocRef, TblTerceros.StrIdTercero , TblTerceros.StrNombre", cn);
-				//SqlDataAdapter sqlDocumentosAdap = new SqlDataAdapter("SELECT  TblDocumentos.IntEmpresa,sum(TblDocumentos.IntValor * TblTransacciones.IntOperacionDoc) / 1 as Valor,sum(TblDocumentos.IntDDescuento * TblTransacciones.IntOperacionDoc) / 1 as Dscto,Sum(TblDocumentos.IntSubTotal * TblTransacciones.IntOperacionDoc) / 1 as SubTotal,Sum(QryDocumentosDetalle.IntCosto * TblTransacciones.IntOperacionDoc) / 1 as Costo,Sum(TblDocumentos.IntCostoAgregado * TblTransacciones.IntOperacionDoc) / 1 as CostoA,Sum(TblDocumentos.IntIntereses * TblTransacciones.IntOperacionDoc) / 1 as Intereses,Sum(TblDocumentos.IntRetFte * TblTransacciones.IntOperacionDoc) / 1 as RetFte,Sum(TblDocumentos.IntRetCree * TblTransacciones.IntOperacionDoc) / 1 as RetCree,Sum(TblDocumentos.IntRetIva * TblTransacciones.IntOperacionDoc) / 1 as RetIva,Sum(TblDocumentos.IntRetIca * TblTransacciones.IntOperacionDoc) / 1 as RetIca,Sum(TblDocumentos.IntIva * TblTransacciones.IntOperacionDoc) / 1 as Iva,Sum(TblDocumentos.IntVrImpuesto1 * TblTransacciones.IntOperacionDoc) / 1 as Impuesto1,Sum(TblDocumentos.IntNeto * TblTransacciones.IntOperacionDoc) / 1 as Neto,Sum(TblDocumentos.IntTotal * TblTransacciones.IntOperacionDoc) / 1 as Total,Sum(TblDocumentos.IntValorPar1 * TblTransacciones.IntOperacionDoc) / 1 as Valor1,Sum(TblDocumentos.IntValorPar2 * TblTransacciones.IntOperacionDoc) / 1 as Valor2,Sum(TblDocumentos.IntValorPar3 * TblTransacciones.IntOperacionDoc) / 1 as Valor3,Sum(TblDocumentos.IntValorPar4 * TblTransacciones.IntOperacionDoc) / 1 as Valor4,Count(TblDocumentos.IntDocumento) as Documentos, TblTransacciones.IntIdTransaccion  as StrCodigo1, TblTransacciones.StrDescripcion  as StrDescripcion1,TblDocumentos.IntTransaccion  as StrCodigo2,TblDocumentos.IntDocumento as StrDescripcion2,TblDocumentos.DatFecha as StrCampo12,TblDocumentos.IntDocRef as StrCampo22, TblTerceros.StrIdTercero  as StrCampo32, TblTerceros.StrNombre as StrCampo42 FROM TblDocumentos lEFT JOIN QryDocumentosDetalle ON TblDocumentos.IntEmpresa = QryDocumentosDetalle.IntEmpresa   AND TblDocumentos.IntTransaccion = QryDocumentosDetalle.IntTransaccion   And TblDocumentos.IntDocumento  = QryDocumentosDetalle.IntDocumento INNER JOIN TblTransacciones ON TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa and TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion LEFT JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero Where TblDocumentos.IntEmpresa = 1 GROUP BY TblDocumentos.IntEmpresa, TblTransacciones.IntIdTransaccion , TblTransacciones.StrDescripcion ,TblDocumentos.IntTransaccion ,TblDocumentos.IntDocumento,TblDocumentos.DatFecha,TblDocumentos.IntDocRef, TblTerceros.StrIdTercero , TblTerceros.StrNombre", cn);
+				
 				SqlDataAdapter sqlDocumentosAdap = new SqlDataAdapter(StrSql, cn);
 
 				DataSet dtset = new DataSet("Pubs");
 
+				dtset.EnforceConstraints = false;
 				sqlDocumentosAdap.FillSchema(dtset, SchemaType.Source, "Datos");
 				sqlDocumentosAdap.Fill(dtset, "Datos");
 
+				Ctrl_Empresas empresa = new Ctrl_Empresas(autenticacion);
+
+				TblEmpresas tblempresa = empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
 				//cdm = new Cl_EjecutarSQL();
 				//BindingSource lector = new BindingSource();
@@ -1365,10 +1490,10 @@ namespace HGIWebApi
 				int VMDer;
 				int VMSup;
 				int VMInf;
-				VMizq = 25;// Cl_FuncionesBD'.GetEmpresaCampoInteger("IntMargenIzq");
-				VMDer = 25;// Cl_FuncionesBD.GetEmpresaCampoInteger("IntMargenDer");
-				VMSup = 25;// Cl_FuncionesBD.GetEmpresaCampoInteger("IntMargenSup");
-				VMInf = 25;// Cl_FuncionesBD.GetEmpresaCampoInteger("IntMargenInf");
+				VMizq = tblempresa.IntMargenIzq;
+				VMDer = tblempresa.IntMargenDer;
+				VMSup = tblempresa.IntMargenSup;
+				VMInf = tblempresa.IntMargenInf;
 				Inf.ExportOptions.Xls.TextExportMode = TextExportMode.Text;
 				Inf.ExportOptions.Xls.SheetName = "HgiNet";
 				Inf.ExportOptions.Xlsx.TextExportMode = TextExportMode.Text;

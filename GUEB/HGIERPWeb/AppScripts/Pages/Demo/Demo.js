@@ -153,7 +153,7 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 						OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Documentos,
 						Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Documentos,
 						Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Documentos,
-						Lista_NivelReporteGen: dataGrid._options.dataSource
+						AGrupoRep: dataGrid._options.dataSource
 					}
 
 					//window.open(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx?auth=" + JSON.stringify(datos) + "&reporte=" + JSON.stringify(reporte));

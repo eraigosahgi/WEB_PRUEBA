@@ -16,7 +16,7 @@ namespace HGIWebApi
 		public DateTime Fecha_Desde { get; set; }
 		public DateTime Fecha_Hasta { get; set; }
 		public GruposReporte GruposReporte { get; set; }
-		public List<GrupoRep> Lista_NivelReporteGen { get; set; }
+		public List<GrupoRep> AGrupoRep { get; set; }
 	}
 
 
@@ -152,7 +152,7 @@ namespace HGIWebApi
 			public string StrCampoD1;
 		}
 
-		public GrupoRep[] AGrupoRep;
+		public List<GrupoRep> AGrupoRep;
 		public Campos[] ACampos;
 
 		public byte BuscaUltimoNivel(bool PActivo)
@@ -308,171 +308,171 @@ namespace HGIWebApi
 			*/
 		}
 
-		public void GetParametros()
-		{
-			int j;
-			try
-			{
-				var loopTo = (int)VItems;
-				for (j = 1; j <= loopTo; j++)
-				{
-					ACampos[j].StrCampoC = "";
-					ACampos[j].StrCampoD = "";
-					ACampos[j].StrCampo1 = "";
-					ACampos[j].StrCampo2 = "";
-					ACampos[j].StrCampo3 = "";
-					ACampos[j].StrCampo4 = "";
-					ACampos[j].StrCampo5 = "";
-					ACampos[j].StrCampo6 = "";
-					ACampos[j].StrCampo7 = "";
-					ACampos[j].StrCampo8 = "";
-					ACampos[j].StrCampo9 = "";
-					ACampos[j].StrCampo10 = "";
-					ACampos[j].StrCampo11 = "";
-					ACampos[j].StrCampo12 = "";
-					ACampos[j].StrCampo13 = "";
-					ACampos[j].StrCampo14 = "";
-					ACampos[j].StrCampo15 = "";
-					ACampos[j].StrCampoDO = "";
-					ACampos[j].StrCampoDCA = "";
-					ACampos[j].StrCampoDD = "";
-					ACampos[j].StrCampoD1 = "";
-					switch (j)
-					{
-						case 1:
-							{
-								{
-									var withBlock = Nivel1;
-									AGrupoRep[j].Muestra = withBlock.ChkMuestra.Checked;
-									AGrupoRep[j].Campo = withBlock.CboNivel.Text;
-									AGrupoRep[j].Texto = withBlock.Combo.TxtClave.Text;
-									AGrupoRep[j].Sp = withBlock.ChkSp.Checked;
-									AGrupoRep[j].Repite = withBlock.ChkRepite.Checked;
-									AGrupoRep[j].Borde = Convert.ToByte(withBlock.CboBorde.EditValue);
-									AGrupoRep[j].OrdenC = withBlock.CboOrdenC.Text;
-									AGrupoRep[j].OrdenAsc = withBlock.ChkAsc.Checked;
-									AGrupoRep[j].Alto = Convert.ToInt32(withBlock.TxtAlto.Text);
-								}
+		//public void GetParametros()
+		//{
+		//	int j;
+		//	try
+		//	{
+		//		var loopTo = (int)VItems;
+		//		for (j = 1; j <= loopTo; j++)
+		//		{
+		//			ACampos[j].StrCampoC = "";
+		//			ACampos[j].StrCampoD = "";
+		//			ACampos[j].StrCampo1 = "";
+		//			ACampos[j].StrCampo2 = "";
+		//			ACampos[j].StrCampo3 = "";
+		//			ACampos[j].StrCampo4 = "";
+		//			ACampos[j].StrCampo5 = "";
+		//			ACampos[j].StrCampo6 = "";
+		//			ACampos[j].StrCampo7 = "";
+		//			ACampos[j].StrCampo8 = "";
+		//			ACampos[j].StrCampo9 = "";
+		//			ACampos[j].StrCampo10 = "";
+		//			ACampos[j].StrCampo11 = "";
+		//			ACampos[j].StrCampo12 = "";
+		//			ACampos[j].StrCampo13 = "";
+		//			ACampos[j].StrCampo14 = "";
+		//			ACampos[j].StrCampo15 = "";
+		//			ACampos[j].StrCampoDO = "";
+		//			ACampos[j].StrCampoDCA = "";
+		//			ACampos[j].StrCampoDD = "";
+		//			ACampos[j].StrCampoD1 = "";
+		//			switch (j)
+		//			{
+		//				case 1:
+		//					{
+		//						{
+		//							var withBlock = Nivel1;
+		//							AGrupoRep[j].Muestra = withBlock.ChkMuestra.Checked;
+		//							AGrupoRep[j].Campo = withBlock.CboNivel.Text;
+		//							AGrupoRep[j].Texto = withBlock.Combo.TxtClave.Text;
+		//							AGrupoRep[j].Sp = withBlock.ChkSp.Checked;
+		//							AGrupoRep[j].Repite = withBlock.ChkRepite.Checked;
+		//							AGrupoRep[j].Borde = Convert.ToByte(withBlock.CboBorde.EditValue);
+		//							AGrupoRep[j].OrdenC = withBlock.CboOrdenC.Text;
+		//							AGrupoRep[j].OrdenAsc = withBlock.ChkAsc.Checked;
+		//							AGrupoRep[j].Alto = Convert.ToInt32(withBlock.TxtAlto.Text);
+		//						}
 
-								break;
-							}
+		//						break;
+		//					}
 
-						case 2:
-							{
-								{
-									var withBlock1 = Nivel2;
-									AGrupoRep[j].Muestra = withBlock1.ChkMuestra.Checked;
-									AGrupoRep[j].Campo = withBlock1.CboNivel.Text;
-									AGrupoRep[j].Texto = withBlock1.Combo.TxtClave.Text;
-									AGrupoRep[j].Sp = withBlock1.ChkSp.Checked;
-									AGrupoRep[j].Repite = withBlock1.ChkRepite.Checked;
-									AGrupoRep[j].Borde = Convert.ToByte(withBlock1.CboBorde.EditValue);
-									AGrupoRep[j].OrdenC = withBlock1.CboOrdenC.Text;
-									AGrupoRep[j].OrdenAsc = withBlock1.ChkAsc.Checked;
-									AGrupoRep[j].Alto = Convert.ToInt32(withBlock1.TxtAlto.Text);
-								}
+		//				case 2:
+		//					{
+		//						{
+		//							var withBlock1 = Nivel2;
+		//							AGrupoRep[j].Muestra = withBlock1.ChkMuestra.Checked;
+		//							AGrupoRep[j].Campo = withBlock1.CboNivel.Text;
+		//							AGrupoRep[j].Texto = withBlock1.Combo.TxtClave.Text;
+		//							AGrupoRep[j].Sp = withBlock1.ChkSp.Checked;
+		//							AGrupoRep[j].Repite = withBlock1.ChkRepite.Checked;
+		//							AGrupoRep[j].Borde = Convert.ToByte(withBlock1.CboBorde.EditValue);
+		//							AGrupoRep[j].OrdenC = withBlock1.CboOrdenC.Text;
+		//							AGrupoRep[j].OrdenAsc = withBlock1.ChkAsc.Checked;
+		//							AGrupoRep[j].Alto = Convert.ToInt32(withBlock1.TxtAlto.Text);
+		//						}
 
-								break;
-							}
+		//						break;
+		//					}
 
-						case 3:
-							{
-								{
-									var withBlock2 = Nivel3;
-									AGrupoRep[j].Muestra = withBlock2.ChkMuestra.Checked;
-									AGrupoRep[j].Campo = withBlock2.CboNivel.Text;
-									AGrupoRep[j].Texto = withBlock2.Combo.TxtClave.Text;
-									AGrupoRep[j].Sp = withBlock2.ChkSp.Checked;
-									AGrupoRep[j].Repite = withBlock2.ChkRepite.Checked;
-									AGrupoRep[j].Borde = Convert.ToByte(withBlock2.CboBorde.EditValue);
-									AGrupoRep[j].OrdenC = withBlock2.CboOrdenC.Text;
-									AGrupoRep[j].OrdenAsc = withBlock2.ChkAsc.Checked;
-									AGrupoRep[j].Alto = Convert.ToInt32(withBlock2.TxtAlto.Text);
-								}
+		//				case 3:
+		//					{
+		//						{
+		//							var withBlock2 = Nivel3;
+		//							AGrupoRep[j].Muestra = withBlock2.ChkMuestra.Checked;
+		//							AGrupoRep[j].Campo = withBlock2.CboNivel.Text;
+		//							AGrupoRep[j].Texto = withBlock2.Combo.TxtClave.Text;
+		//							AGrupoRep[j].Sp = withBlock2.ChkSp.Checked;
+		//							AGrupoRep[j].Repite = withBlock2.ChkRepite.Checked;
+		//							AGrupoRep[j].Borde = Convert.ToByte(withBlock2.CboBorde.EditValue);
+		//							AGrupoRep[j].OrdenC = withBlock2.CboOrdenC.Text;
+		//							AGrupoRep[j].OrdenAsc = withBlock2.ChkAsc.Checked;
+		//							AGrupoRep[j].Alto = Convert.ToInt32(withBlock2.TxtAlto.Text);
+		//						}
 
-								break;
-							}
+		//						break;
+		//					}
 
-						case 4:
-							{
-								{
-									var withBlock3 = Nivel4;
-									AGrupoRep[j].Muestra = withBlock3.ChkMuestra.Checked;
-									AGrupoRep[j].Campo = withBlock3.CboNivel.Text;
-									AGrupoRep[j].Texto = withBlock3.Combo.TxtClave.Text;
-									AGrupoRep[j].Sp = withBlock3.ChkSp.Checked;
-									AGrupoRep[j].Repite = withBlock3.ChkRepite.Checked;
-									AGrupoRep[j].Borde = Convert.ToByte(withBlock3.CboBorde.EditValue);
-									AGrupoRep[j].OrdenC = withBlock3.CboOrdenC.Text;
-									AGrupoRep[j].OrdenAsc = withBlock3.ChkAsc.Checked;
-									AGrupoRep[j].Alto = Convert.ToInt32(withBlock3.TxtAlto.Text);
-								}
+		//				case 4:
+		//					{
+		//						{
+		//							var withBlock3 = Nivel4;
+		//							AGrupoRep[j].Muestra = withBlock3.ChkMuestra.Checked;
+		//							AGrupoRep[j].Campo = withBlock3.CboNivel.Text;
+		//							AGrupoRep[j].Texto = withBlock3.Combo.TxtClave.Text;
+		//							AGrupoRep[j].Sp = withBlock3.ChkSp.Checked;
+		//							AGrupoRep[j].Repite = withBlock3.ChkRepite.Checked;
+		//							AGrupoRep[j].Borde = Convert.ToByte(withBlock3.CboBorde.EditValue);
+		//							AGrupoRep[j].OrdenC = withBlock3.CboOrdenC.Text;
+		//							AGrupoRep[j].OrdenAsc = withBlock3.ChkAsc.Checked;
+		//							AGrupoRep[j].Alto = Convert.ToInt32(withBlock3.TxtAlto.Text);
+		//						}
 
-								break;
-							}
+		//						break;
+		//					}
 
-						case 5:
-							{
-								{
-									var withBlock4 = Nivel5;
-									AGrupoRep[j].Muestra = withBlock4.ChkMuestra.Checked;
-									AGrupoRep[j].Campo = withBlock4.CboNivel.Text;
-									AGrupoRep[j].Texto = withBlock4.Combo.TxtClave.Text;
-									AGrupoRep[j].Sp = withBlock4.ChkSp.Checked;
-									AGrupoRep[j].Repite = withBlock4.ChkRepite.Checked;
-									AGrupoRep[j].Borde = Convert.ToByte(withBlock4.CboBorde.EditValue);
-									AGrupoRep[j].OrdenC = withBlock4.CboOrdenC.Text;
-									AGrupoRep[j].OrdenAsc = withBlock4.ChkAsc.Checked;
-									AGrupoRep[j].Alto = Convert.ToInt32(withBlock4.TxtAlto.Text);
-								}
+		//				case 5:
+		//					{
+		//						{
+		//							var withBlock4 = Nivel5;
+		//							AGrupoRep[j].Muestra = withBlock4.ChkMuestra.Checked;
+		//							AGrupoRep[j].Campo = withBlock4.CboNivel.Text;
+		//							AGrupoRep[j].Texto = withBlock4.Combo.TxtClave.Text;
+		//							AGrupoRep[j].Sp = withBlock4.ChkSp.Checked;
+		//							AGrupoRep[j].Repite = withBlock4.ChkRepite.Checked;
+		//							AGrupoRep[j].Borde = Convert.ToByte(withBlock4.CboBorde.EditValue);
+		//							AGrupoRep[j].OrdenC = withBlock4.CboOrdenC.Text;
+		//							AGrupoRep[j].OrdenAsc = withBlock4.ChkAsc.Checked;
+		//							AGrupoRep[j].Alto = Convert.ToInt32(withBlock4.TxtAlto.Text);
+		//						}
 
-								break;
-							}
+		//						break;
+		//					}
 
-						case 6:
-							{
-								{
-									var withBlock5 = Nivel6;
-									AGrupoRep[j].Muestra = withBlock5.ChkMuestra.Checked;
-									AGrupoRep[j].Campo = withBlock5.CboNivel.Text;
-									AGrupoRep[j].Texto = withBlock5.Combo.TxtClave.Text;
-									AGrupoRep[j].Sp = withBlock5.ChkSp.Checked;
-									AGrupoRep[j].Repite = withBlock5.ChkRepite.Checked;
-									AGrupoRep[j].Borde = Convert.ToByte(withBlock5.CboBorde.EditValue);
-									AGrupoRep[j].OrdenC = withBlock5.CboOrdenC.Text;
-									AGrupoRep[j].OrdenAsc = withBlock5.ChkAsc.Checked;
-									AGrupoRep[j].Alto = Convert.ToInt32(withBlock5.TxtAlto.Text);
-								}
+		//				case 6:
+		//					{
+		//						{
+		//							var withBlock5 = Nivel6;
+		//							AGrupoRep[j].Muestra = withBlock5.ChkMuestra.Checked;
+		//							AGrupoRep[j].Campo = withBlock5.CboNivel.Text;
+		//							AGrupoRep[j].Texto = withBlock5.Combo.TxtClave.Text;
+		//							AGrupoRep[j].Sp = withBlock5.ChkSp.Checked;
+		//							AGrupoRep[j].Repite = withBlock5.ChkRepite.Checked;
+		//							AGrupoRep[j].Borde = Convert.ToByte(withBlock5.CboBorde.EditValue);
+		//							AGrupoRep[j].OrdenC = withBlock5.CboOrdenC.Text;
+		//							AGrupoRep[j].OrdenAsc = withBlock5.ChkAsc.Checked;
+		//							AGrupoRep[j].Alto = Convert.ToInt32(withBlock5.TxtAlto.Text);
+		//						}
 
-								break;
-							}
+		//						break;
+		//					}
 
-						case 7:
-							{
-								{
-									var withBlock6 = Nivel7;
-									AGrupoRep[j].Muestra = withBlock6.ChkMuestra.Checked;
-									AGrupoRep[j].Campo = withBlock6.CboNivel.Text;
-									AGrupoRep[j].Texto = withBlock6.Combo.TxtClave.Text;
-									AGrupoRep[j].Sp = withBlock6.ChkSp.Checked;
-									AGrupoRep[j].Repite = withBlock6.ChkRepite.Checked;
-									AGrupoRep[j].Borde = Convert.ToByte(withBlock6.CboBorde.EditValue);
-									AGrupoRep[j].OrdenC = withBlock6.CboOrdenC.Text;
-									AGrupoRep[j].OrdenAsc = withBlock6.ChkAsc.Checked;
-									AGrupoRep[j].Alto = Convert.ToInt32(withBlock6.TxtAlto.Text);
-								}
+		//				case 7:
+		//					{
+		//						{
+		//							var withBlock6 = Nivel7;
+		//							AGrupoRep[j].Muestra = withBlock6.ChkMuestra.Checked;
+		//							AGrupoRep[j].Campo = withBlock6.CboNivel.Text;
+		//							AGrupoRep[j].Texto = withBlock6.Combo.TxtClave.Text;
+		//							AGrupoRep[j].Sp = withBlock6.ChkSp.Checked;
+		//							AGrupoRep[j].Repite = withBlock6.ChkRepite.Checked;
+		//							AGrupoRep[j].Borde = Convert.ToByte(withBlock6.CboBorde.EditValue);
+		//							AGrupoRep[j].OrdenC = withBlock6.CboOrdenC.Text;
+		//							AGrupoRep[j].OrdenAsc = withBlock6.ChkAsc.Checked;
+		//							AGrupoRep[j].Alto = Convert.ToInt32(withBlock6.TxtAlto.Text);
+		//						}
 
-								break;
-							}
-					}
-				}
-			}
-			catch (Exception)
-			{
-				//jafm
-				//Cl_Funciones.DesplegarError(ex);
-			}
-		}
+		//						break;
+		//					}
+		//			}
+		//		}
+		//	}
+		//	catch (Exception)
+		//	{
+		//		//jafm
+		//		//Cl_Funciones.DesplegarError(ex);
+		//	}
+		//}
 
 		public void SetParametros()
 		{
@@ -697,129 +697,129 @@ namespace HGIWebApi
 			}
 		}
 
-		public void LlenarLista()
-		{
-			try
-			{
-				VItems = Niveles;
-				AGrupoRep = new GrupoRep[Niveles + 1];
-				ACampos = new Campos[Niveles + 1];
-				//JAFM int j;
-				{
-					var withBlock = Nivel1;
-					withBlock.CboNivel.Text = "";
-					withBlock.ChkMuestra.Checked = false;
-					withBlock.Combo.TxtClave.Text = "*";
-					withBlock.CboOrdenC.Text = "";
-					withBlock.TxtAlto.EditValue = 15;
-				}
+		//public void LlenarLista()
+		//{
+		//	try
+		//	{
+		//		VItems = Niveles;
+		//		AGrupoRep = new GrupoRep[Niveles + 1];
+		//		ACampos = new Campos[Niveles + 1];
+		//		//JAFM int j;
+		//		{
+		//			var withBlock = Nivel1;
+		//			withBlock.CboNivel.Text = "";
+		//			withBlock.ChkMuestra.Checked = false;
+		//			withBlock.Combo.TxtClave.Text = "*";
+		//			withBlock.CboOrdenC.Text = "";
+		//			withBlock.TxtAlto.EditValue = 15;
+		//		}
 
-				{
-					var withBlock1 = Nivel2;
-					withBlock1.CboNivel.Text = "";
-					withBlock1.ChkMuestra.Checked = false;
-					withBlock1.Combo.TxtClave.Text = "*";
-					withBlock1.CboOrdenC.Text = "";
-				}
+		//		{
+		//			var withBlock1 = Nivel2;
+		//			withBlock1.CboNivel.Text = "";
+		//			withBlock1.ChkMuestra.Checked = false;
+		//			withBlock1.Combo.TxtClave.Text = "*";
+		//			withBlock1.CboOrdenC.Text = "";
+		//		}
 
-				{
-					var withBlock2 = Nivel3;
-					withBlock2.CboNivel.Text = "";
-					withBlock2.ChkMuestra.Checked = false;
-					withBlock2.Combo.TxtClave.Text = "*";
-					withBlock2.CboOrdenC.Text = "";
-				}
+		//		{
+		//			var withBlock2 = Nivel3;
+		//			withBlock2.CboNivel.Text = "";
+		//			withBlock2.ChkMuestra.Checked = false;
+		//			withBlock2.Combo.TxtClave.Text = "*";
+		//			withBlock2.CboOrdenC.Text = "";
+		//		}
 
-				{
-					var withBlock3 = Nivel4;
-					withBlock3.CboNivel.Text = "";
-					withBlock3.ChkMuestra.Checked = false;
-					withBlock3.Combo.TxtClave.Text = "*";
-					withBlock3.CboOrdenC.Text = "";
-				}
+		//		{
+		//			var withBlock3 = Nivel4;
+		//			withBlock3.CboNivel.Text = "";
+		//			withBlock3.ChkMuestra.Checked = false;
+		//			withBlock3.Combo.TxtClave.Text = "*";
+		//			withBlock3.CboOrdenC.Text = "";
+		//		}
 
-				{
-					var withBlock4 = Nivel5;
-					withBlock4.CboNivel.Text = "";
-					withBlock4.ChkMuestra.Checked = false;
-					withBlock4.Combo.TxtClave.Text = "*";
-					withBlock4.CboOrdenC.Text = "";
-				}
+		//		{
+		//			var withBlock4 = Nivel5;
+		//			withBlock4.CboNivel.Text = "";
+		//			withBlock4.ChkMuestra.Checked = false;
+		//			withBlock4.Combo.TxtClave.Text = "*";
+		//			withBlock4.CboOrdenC.Text = "";
+		//		}
 
-				{
-					var withBlock5 = Nivel6;
-					withBlock5.CboNivel.Text = "";
-					withBlock5.ChkMuestra.Checked = false;
-					withBlock5.Combo.TxtClave.Text = "*";
-					withBlock5.CboOrdenC.Text = "";
-				}
+		//		{
+		//			var withBlock5 = Nivel6;
+		//			withBlock5.CboNivel.Text = "";
+		//			withBlock5.ChkMuestra.Checked = false;
+		//			withBlock5.Combo.TxtClave.Text = "*";
+		//			withBlock5.CboOrdenC.Text = "";
+		//		}
 
-				{
-					var withBlock6 = Nivel7;
-					withBlock6.CboNivel.Text = "";
-					withBlock6.ChkMuestra.Checked = false;
-					withBlock6.Combo.TxtClave.Text = "*";
-					withBlock6.CboOrdenC.Text = "";
-				}
+		//		{
+		//			var withBlock6 = Nivel7;
+		//			withBlock6.CboNivel.Text = "";
+		//			withBlock6.ChkMuestra.Checked = false;
+		//			withBlock6.Combo.TxtClave.Text = "*";
+		//			withBlock6.CboOrdenC.Text = "";
+		//		}
 
-				//JAFM
-				//Nivel1.CboNivel.Properties.Items.Clear();
-				//Nivel2.CboNivel.Properties.Items.Clear();
-				//Nivel3.CboNivel.Properties.Items.Clear();
-				//Nivel4.CboNivel.Properties.Items.Clear();
-				//Nivel5.CboNivel.Properties.Items.Clear();
-				//Nivel6.CboNivel.Properties.Items.Clear();
-				//Nivel7.CboNivel.Properties.Items.Clear();
-				//Nivel1.CboOrdenC.Properties.Items.Clear();
-				//Nivel2.CboOrdenC.Properties.Items.Clear();
-				//Nivel3.CboOrdenC.Properties.Items.Clear();
-				//Nivel4.CboOrdenC.Properties.Items.Clear();
-				//Nivel5.CboOrdenC.Properties.Items.Clear();
-				//Nivel6.CboOrdenC.Properties.Items.Clear();
-				//Nivel7.CboOrdenC.Properties.Items.Clear();
-				//try
-				//{
-				//    var loopTo = ALista.Length - 1;
-				//    for (j = 0; j <= loopTo; j++)
-				//    {
-				//        Nivel1.CboNivel.Properties.Items.Add(ALista[j]);
-				//        Nivel2.CboNivel.Properties.Items.Add(ALista[j]);
-				//        Nivel3.CboNivel.Properties.Items.Add(ALista[j]);
-				//        Nivel4.CboNivel.Properties.Items.Add(ALista[j]);
-				//        Nivel5.CboNivel.Properties.Items.Add(ALista[j]);
-				//        Nivel6.CboNivel.Properties.Items.Add(ALista[j]);
-				//        Nivel7.CboNivel.Properties.Items.Add(ALista[j]);
-				//    }
-				//}
-				//catch (Exception )
-				//{
-				//    //JAFM
-				//    // El vector de opciones de nivel es mayor
+		//		//JAFM
+		//		//Nivel1.CboNivel.Properties.Items.Clear();
+		//		//Nivel2.CboNivel.Properties.Items.Clear();
+		//		//Nivel3.CboNivel.Properties.Items.Clear();
+		//		//Nivel4.CboNivel.Properties.Items.Clear();
+		//		//Nivel5.CboNivel.Properties.Items.Clear();
+		//		//Nivel6.CboNivel.Properties.Items.Clear();
+		//		//Nivel7.CboNivel.Properties.Items.Clear();
+		//		//Nivel1.CboOrdenC.Properties.Items.Clear();
+		//		//Nivel2.CboOrdenC.Properties.Items.Clear();
+		//		//Nivel3.CboOrdenC.Properties.Items.Clear();
+		//		//Nivel4.CboOrdenC.Properties.Items.Clear();
+		//		//Nivel5.CboOrdenC.Properties.Items.Clear();
+		//		//Nivel6.CboOrdenC.Properties.Items.Clear();
+		//		//Nivel7.CboOrdenC.Properties.Items.Clear();
+		//		//try
+		//		//{
+		//		//    var loopTo = ALista.Length - 1;
+		//		//    for (j = 0; j <= loopTo; j++)
+		//		//    {
+		//		//        Nivel1.CboNivel.Properties.Items.Add(ALista[j]);
+		//		//        Nivel2.CboNivel.Properties.Items.Add(ALista[j]);
+		//		//        Nivel3.CboNivel.Properties.Items.Add(ALista[j]);
+		//		//        Nivel4.CboNivel.Properties.Items.Add(ALista[j]);
+		//		//        Nivel5.CboNivel.Properties.Items.Add(ALista[j]);
+		//		//        Nivel6.CboNivel.Properties.Items.Add(ALista[j]);
+		//		//        Nivel7.CboNivel.Properties.Items.Add(ALista[j]);
+		//		//    }
+		//		//}
+		//		//catch (Exception )
+		//		//{
+		//		//    //JAFM
+		//		//    // El vector de opciones de nivel es mayor
 
-				//}
-			}
-			// Try
+		//		//}
+		//	}
+		//	// Try
 
-			// For j = 0 To AOrden.Length - 1
-			// Nivel1.CboOrdenC.Properties.Items.Add(AOrden1(j))
-			// Nivel2.CboOrdenC.Properties.Items.Add(AOrden1(j))
-			// Nivel3.CboOrdenC.Properties.Items.Add(AOrden1(j))
-			// Nivel4.CboOrdenC.Properties.Items.Add(AOrden1(j))
-			// Nivel5.CboOrdenC.Properties.Items.Add(AOrden1(j))
-			// Nivel6.CboOrdenC.Properties.Items.Add(AOrden1(j))
-			// Next j
+		//	// For j = 0 To AOrden.Length - 1
+		//	// Nivel1.CboOrdenC.Properties.Items.Add(AOrden1(j))
+		//	// Nivel2.CboOrdenC.Properties.Items.Add(AOrden1(j))
+		//	// Nivel3.CboOrdenC.Properties.Items.Add(AOrden1(j))
+		//	// Nivel4.CboOrdenC.Properties.Items.Add(AOrden1(j))
+		//	// Nivel5.CboOrdenC.Properties.Items.Add(AOrden1(j))
+		//	// Nivel6.CboOrdenC.Properties.Items.Add(AOrden1(j))
+		//	// Next j
 
-			// Catch ex As Exception
+		//	// Catch ex As Exception
 
-			// End Try
+		//	// End Try
 
 
-			catch (Exception)
-			{
-				//JAFM
-				//Cl_Funciones.DesplegarError(ex);
-			}
-		}
+		//	catch (Exception)
+		//	{
+		//		//JAFM
+		//		//Cl_Funciones.DesplegarError(ex);
+		//	}
+		//}
 
 		//JAFM
 		//private void GruposReporte_Load(object sender, EventArgs e)
@@ -1051,7 +1051,7 @@ namespace HGIWebApi
 					}
 			}
 
-			return true;
+			return false;
 		}
 
 		public void EvaluaNivelGrupoNew(byte PintNivel, ref NivelReporte Pnivel, ref bool PNegrilla, ref int PArr, ref string StrCodigo, ref string StrDescripcion, ref string[] Campo)

@@ -384,7 +384,14 @@ namespace HGIWebApi
 			int j;
 			Encabezado.Height = PintAlto;
 			Encabezado.Name = PstrEncabezado;
-			PoneLogo = true;//JAFMCl_FuncionesBD.GetEmpresaCampoBoolean("LogoEnInformes");
+
+
+
+			Ctrl_Empresas empresa = new Ctrl_Empresas(autenticacion);
+
+			TblEmpresas tblempresa = empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+			PoneLogo = (tblempresa.LogoEnInformes == 1) ? true : false;//   ;//JAFMCl_FuncionesBD.GetEmpresaCampoBoolean("LogoEnInformes");
 			if (PBolLogo == false)
 			{
 				PoneLogo = false;
@@ -401,8 +408,7 @@ namespace HGIWebApi
 
 				try
 				{
-					//JAFM Nit = string.Format(Convert.ToInt32(Cl_FuncionesBD.GetEmpresaCampoString("StrNit")), "#,###");
-					Nit = "811021438";
+					Nit = string.Format(tblempresa.StrNit, "#,###");
 				}
 				catch (Exception)
 				{
@@ -411,7 +417,7 @@ namespace HGIWebApi
 
 				//JAFM Nit += "-" + Cl_FuncionesBD.GetEmpresaCampoString("StrDv");                
 				//JAFM CrearCampoEnc(Encabezado, 0, Cl_FuncionesBD.GetEmpresaCampoString("StrEmpresa"), "Empresa", Izq, 0, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
-				CrearCampoEnc(ref Encabezado, 0, "811021438", "Empresa", Izq, 0, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
+				CrearCampoEnc(ref Encabezado, 0, tblempresa.StrEmpresa, "Empresa", Izq, 0, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
 				CrearCampoEnc(ref Encabezado, 0, "Nit  " + Nit, "Nit", Izq, 20, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
 				CrearCampoEnc(ref Encabezado, 0, PstrInforme, "Informe", Izq, 40, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
 				CrearCampoEnc(ref Encabezado, 0, PstrCaracteristicas, "Caracteristicas", Izq, 60, 600, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
@@ -569,6 +575,7 @@ namespace HGIWebApi
 		private void AdicionarCampo(byte PSeccion, byte PNivel, ref dynamic Campo, string PCampo, string PNombre, DataSet Lector, int izq, int Arr, int Ancho, int Alto, byte PObjeto, byte PTipoDato, byte PAlin, byte PTotal, string PFuente, float PTamano, bool PBolNegrilla, int Pborde, System.Drawing.Color PColorFondo, System.Drawing.Color PcolorTexto, System.Drawing.Color PcolorBorde, byte PRotacion, string PFormato, bool PCrece, bool PAjusteLinea, string PScript)
 		{
 
+			
 			switch (PObjeto)
 			{
 				case 0:
@@ -589,6 +596,7 @@ namespace HGIWebApi
 						Campo.CanGrow = false;
 						Campo1.ProcessDuplicatesTarget = (ProcessDuplicatesTarget)ValueSuppressType.Suppress;
 						Campo.Text = PCampo;
+						var datos = Campo.Value;
 						break;
 					}
 
@@ -819,7 +827,7 @@ namespace HGIWebApi
 
 				if (!string.IsNullOrEmpty(PFormato))
 				{
-					Campo.Summary.FormatString = "{0:" + PFormato + "}";
+					Campo.Summary.FormatString = "{0:" + PFormato + "}";					
 				}
 				else
 				{
@@ -1291,7 +1299,7 @@ namespace HGIWebApi
 					{
 						var loopTo1 = pGrupoReporte.VItems;
 						int j = 1;
-						for (i = 0; i <= loopTo1-1 ; i++)
+						for (i = 0; i <= loopTo1 - 1; i++)
 						{
 							{
 								EvaluaTextoGrupo(pGrupoReporte.ACampos[i].StrCampoC, ref Strsql);
