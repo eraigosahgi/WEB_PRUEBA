@@ -1,4 +1,5 @@
 ﻿using DevExpress.XtraReports.UI;
+using HGICtrlGeneral;
 using HGIData.Modelo;
 using Newtonsoft.Json;
 using System;
@@ -27,8 +28,6 @@ namespace HGIWebApi.Views
 
 				ModeloAutenticacion auth = JsonConvert.DeserializeObject<ModeloAutenticacion>(Request.Form["auth"]);
 
-				GruposReporte grupo = JsonConvert.DeserializeObject<GruposReporte>(Request.Form["grupo_reporte"]);
-
 				CondicionReporte condicion_grupo_reporte = JsonConvert.DeserializeObject<CondicionReporte>(Request.Form["grupo_reporte"]);
 
 				Inf = new DevExpress.XtraReports.UI.XtraReport();
@@ -39,7 +38,11 @@ namespace HGIWebApi.Views
 				this.PageFooter = new DevExpress.XtraReports.UI.PageFooterBand();
 				this.xrPageInfo1 = new DevExpress.XtraReports.UI.XRPageInfo();
 
-				Ctrl_IDocumentos IDocumentos = new Ctrl_IDocumentos(auth);
+				Ctrl_Empresas empresa = new Ctrl_Empresas(auth);
+
+				TblEmpresas tblempresa = empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
+				Ctrl_IDocumentos IDocumentos = new Ctrl_IDocumentos(auth, tblempresa);
 				Inf = IDocumentos.GenerarInforme(Inf,auth, condicion_grupo_reporte);
 				ASPxWebDocumentViewerWeb.OpenReport(Inf);
 

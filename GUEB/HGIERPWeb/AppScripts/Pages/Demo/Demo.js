@@ -411,11 +411,11 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 					}).appendTo(container);
 				}
 			},
-			/*
+
 			{
 				dataField: "Borde",
 				caption: "Borde",
-				width: 100,
+				width: 300,
 				cellTemplate: function (container, options) {
 					$('<div id="Borde_"' + options.data.ID + '></div>').dxSelectBox({
 						dataSource: new DevExpress.data.ArrayStore({
@@ -434,10 +434,12 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 			},
 			{
 				dataField: "OrdenC",
+				caption: "Campo Orden",
+				width: 100,
 				cellTemplate: function (container, options) {
 					$('<div id="OrdenC_"' + options.data.ID + '></div>').dxSelectBox({
 						dataSource: new DevExpress.data.ArrayStore({
-							data: Lista_Campos,
+							data: Lista_Campo_Orden,
 							key: "ID"
 						}),
 						displayExpr: "Campo",
@@ -450,7 +452,28 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 				}
 
 			},
-			*/
+
+			{
+				dataField: "OrdenAsc",
+				caption: "Orden",
+				width: 100,
+				cellTemplate: function (container, options) {
+					$('<div id="OrdenAZ_"' + options.data.ID + '></div>').dxSelectBox({
+						dataSource: new DevExpress.data.ArrayStore({
+							data: Lista_Orden_AZ,
+							key: "ID"
+						}),
+						displayExpr: "Descripcion",
+						valueExpr: "ID",
+						value: options.data.OrdenAsc,
+						onValueChanged: function (data) {
+							options.data.OrdenAsc = data.value;
+						}
+					}).appendTo(container);
+				}
+
+			},
+
 			],
 
 			//onFocusedRowChanged: function (e) {
@@ -681,17 +704,14 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 
 
 
-//Lista_Campos = [
-//{
-//	Campo: "Transaccion",
-//	ID: 1,
-//}, {
-//	Campo: "Documentos",
-//	ID: 2,
-//}, {
-//	Campo: "Ciudad",
-//	ID: 3,
-//}]
+Lista_Campo_Orden = [
+{
+	Campo: "Codigo",
+	ID: "Codigo",
+}, {
+	Campo: "Descripcion",
+	ID: "Descripcion",
+}]
 
 
 
@@ -705,10 +725,10 @@ data_campos = [
 	ID: 1,
 	Sp: false,
 	Repite: false,
-	Alto: "15",
+	Alto: "30",
 	Borde: 0,
 	OrdenC: "Codigo",
-	OrdenAsc: true
+	OrdenAsc: false
 },
 {
 	TieneMaestro: false,
@@ -721,7 +741,7 @@ data_campos = [
 	Alto: "15",
 	Borde: 0,
 	OrdenC: "Codigo",
-	OrdenAsc: true
+	OrdenAsc: false
 }, {
 	TieneMaestro: false,
 	Muestra: false,
@@ -733,7 +753,7 @@ data_campos = [
 	Alto: "15",
 	Borde: 0,
 	OrdenC: "Codigo",
-	OrdenAsc: true
+	OrdenAsc: false
 }, {
 	TieneMaestro: false,
 	Muestra: false,
@@ -745,7 +765,7 @@ data_campos = [
 	Alto: "15",
 	Borde: 0,
 	OrdenC: "Codigo",
-	OrdenAsc: true
+	OrdenAsc: false
 }, {
 	TieneMaestro: false,
 	Muestra: false,
@@ -757,7 +777,7 @@ data_campos = [
 	Alto: "15",
 	Borde: 0,
 	OrdenC: "Codigo",
-	OrdenAsc: true
+	OrdenAsc: false
 }, {
 	TieneMaestro: false,
 	Muestra: false,
@@ -769,7 +789,7 @@ data_campos = [
 	Alto: "15",
 	Borde: 0,
 	OrdenC: "Codigo",
-	OrdenAsc: true
+	OrdenAsc: false
 }, {
 	TieneMaestro: false,
 	Muestra: false,
@@ -781,16 +801,22 @@ data_campos = [
 	Alto: "15",
 	Borde: 0,
 	OrdenC: "Codigo",
-	OrdenAsc: true
+	OrdenAsc: false
 }
 ];
 
 
+//0 Ninguno, 1 Izquierda, 2 Arriba, 4 Derecha, 8 Abajo, 15 todo, 14 Izquieda-Derecha, 28 Arriba-Abajo, 29 Izquieda-Derecha-Arriba</param>
 var data_bordes = [
-    { ID: 1, Descripcion: "Left", icon: "alignleft" },
-    { ID: 4, Descripcion: "Right", icon: "alignright" },
-    { ID: 2, Descripcion: "Center", icon: "aligncenter" },
-    { ID: 3, Descripcion: "Justify", icon: "alignjustify" }
+	{ ID: 0, Descripcion: "Ninguno", icon: "" },
+    { ID: 2, Descripcion: "Arriba", icon: "" },
+    { ID: 8, Descripcion: "Abajo", icon: "" },
+    { ID: 28, Descripcion: "Arriba-Abajo", icon: "" },
+    { ID: 15, Descripcion: "Todo", icon: "" },
+	{ ID: 1, Descripcion: "Izquierda", icon: "" },
+	{ ID: 4, Descripcion: "Derecha", icon: "" },
+	{ ID: 14, Descripcion: "Izquierda-Derecha", icon: "" },	
+	{ ID: 29, Descripcion: "Izquieda-Derecha-Arriba", icon: "" },	
 ];
 
 
@@ -799,6 +825,13 @@ var data_informes = [
     { ID: 2, Descripcion: "DocumentosT" },
     { ID: 3, Descripcion: "Detalle" },
     { ID: 4, Descripcion: "DetalleT" }
+];
+
+
+
+var Lista_Orden_AZ = [
+    { ID: false, Descripcion: "A-Z" },
+    { ID: true, Descripcion: "Z-A" }
 ];
 
 
