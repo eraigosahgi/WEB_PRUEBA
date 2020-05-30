@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral;
+﻿using HGICtrlFormatos;
+using HGICtrlGeneral;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -15,12 +16,92 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 {
 	public class FormatosNetApiController : ApiController
 	{
+		private string CodigoOpcion = CodigosPermisos.Configuración;
+
+		#region Consultar
+
+		// GET: api/FormatosNetApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/FormatosNet/ConsultarTodo")]
+		public HttpResponseMessage ConsultarTodo(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
+
+				List<TblFormatosNet> datos = _formatosNet.Consultar();
+
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(item => new
+						{
+							item.BitDetalleGrupo,
+							item.BitImprimeCartera,
+							item.BitSeparaDoc,
+							item.ByteFormato,
+							item.ByteFormato1,
+							item.ByteFormato2,
+							item.IntActualizaValores,
+							item.IntAgrupa,
+							item.IntAgrupaDetalle,
+							item.IntAnexoSoloTr,
+							item.IntDestino,
+							item.IntIdFormato,
+							item.IntImprimeImagenes,
+							item.IntNrCopias,
+							item.IntNroRegistros,
+							item.IntStickers,
+							item.IntTipo,
+							item.IntTipoCartera,
+							item.StrMarcaAgua,
+							item.StrNombre,
+							item.ByteFormatoWeb,
+							item.IdSeguridad,
+							item.IntTipoDiseno
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = datos.Select(item => new
+					{
+						Codigo = item.IntIdFormato.ToString(),
+						Descripcion = item.StrNombre
+					});
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 
 		// GET: api/FormatosNetApi
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/FormatosNet/Consultar")]
-		public HttpResponseMessage Consultar(string codigo, string tipo)
+		public HttpResponseMessage Consultar(string codigo, string tipo, bool valida_permiso = true)
 		{
 			try
 			{
@@ -28,42 +109,116 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 
 				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
 
-				List<TblFormatosNet> formatos = _formatosNet.Consultar(codigo, tipo);
+				List<TblFormatosNet> datos = _formatosNet.Consultar(codigo, tipo);
 
 				object resultado;
-				resultado = formatos.Select(d => new
+				//Resultado de validación con permisos
+				if (valida_permiso)
 				{
-
-				});
-
-				resultado = new
-				{
-					//auth.App_Opcion_Usuario.Ingresar,
-					//auth.App_Opcion_Usuario.Editar,
-					//auth.App_Opcion_Usuario.Eliminar,
-					Datos = formatos.Select(d => new
+					resultado = new
 					{
-						d.BitDetalleGrupo,
-						d.BitImprimeCartera,
-						d.BitSeparaDoc,
-						d.ByteFormato,
-						d.ByteFormato1,
-						d.ByteFormato2,
-						d.IntActualizaValores,
-						d.IntAgrupa,
-						d.IntAgrupaDetalle,
-						d.IntAnexoSoloTr,
-						d.IntDestino,
-						d.IntIdFormato,
-						d.IntImprimeImagenes,
-						d.IntNrCopias,
-						d.IntNroRegistros,
-						d.IntStickers,
-						d.IntTipo,
-						d.IntTipoCartera,
-						d.StrMarcaAgua,
-						d.StrNombre
-					})
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(item => new
+						{
+							item.BitDetalleGrupo,
+							item.BitImprimeCartera,
+							item.BitSeparaDoc,
+							item.ByteFormato,
+							item.ByteFormato1,
+							item.ByteFormato2,
+							item.IntActualizaValores,
+							item.IntAgrupa,
+							item.IntAgrupaDetalle,
+							item.IntAnexoSoloTr,
+							item.IntDestino,
+							item.IntIdFormato,
+							item.IntImprimeImagenes,
+							item.IntNrCopias,
+							item.IntNroRegistros,
+							item.IntStickers,
+							item.IntTipo,
+							item.IntTipoCartera,
+							item.StrMarcaAgua,
+							item.StrNombre,
+							item.ByteFormatoWeb,
+							item.IdSeguridad,
+							item.IntTipoDiseno
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = datos.Select(item => new
+					{
+						Codigo = item.IntIdFormato.ToString(),
+						Descripcion = item.StrNombre
+					});
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		// GET: api/FormatosNetApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/FormatosNet/ConsultarPorCodigo")]
+		public HttpResponseMessage ConsultarPorCodigo(int codigo)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
+
+				TblFormatosNet datos = _formatosNet.Consultar(codigo);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.BitDetalleGrupo,
+						datos.BitImprimeCartera,
+						datos.BitSeparaDoc,
+						datos.ByteFormato,
+						datos.ByteFormato1,
+						datos.ByteFormato2,
+						datos.IntActualizaValores,
+						datos.IntAgrupa,
+						datos.IntAgrupaDetalle,
+						datos.IntAnexoSoloTr,
+						datos.IntDestino,
+						datos.IntIdFormato,
+						datos.IntImprimeImagenes,
+						datos.IntNrCopias,
+						datos.IntNroRegistros,
+						datos.IntStickers,
+						datos.IntTipo,
+						datos.IntTipoCartera,
+						datos.StrMarcaAgua,
+						datos.StrNombre,
+						datos.ByteFormatoWeb,
+						datos.IdSeguridad,
+						datos.IntTipoDiseno
+					}
 				};
 
 				//Respuesta exitosa
@@ -80,6 +235,274 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
+
+		// GET: api/FormatosNetApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/FormatosNet/ConsultarIdSeguridad")]
+		public HttpResponseMessage ConsultarIdSeguridad(Guid IdSeguridad)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
+
+				TblFormatosNet datos = _formatosNet.Consultar(IdSeguridad);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.BitDetalleGrupo,
+						datos.BitImprimeCartera,
+						datos.BitSeparaDoc,
+						datos.ByteFormato,
+						datos.ByteFormato1,
+						datos.ByteFormato2,
+						datos.IntActualizaValores,
+						datos.IntAgrupa,
+						datos.IntAgrupaDetalle,
+						datos.IntAnexoSoloTr,
+						datos.IntDestino,
+						datos.IntIdFormato,
+						datos.IntImprimeImagenes,
+						datos.IntNrCopias,
+						datos.IntNroRegistros,
+						datos.IntStickers,
+						datos.IntTipo,
+						datos.IntTipoCartera,
+						datos.StrMarcaAgua,
+						datos.StrNombre,
+						datos.ByteFormatoWeb,
+						datos.IdSeguridad,
+						datos.IntTipoDiseno
+					}
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		#endregion
+
+
+		#region Insertar
+
+		// POST: api/FormatosNetApi
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/FormatosNet/Insertar")]
+		public HttpResponseMessage Insertar(TblFormatosNet TblFormatosNet)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Consultar, User);
+
+				Ctrl_FormatosNet _objeto = new Ctrl_FormatosNet(auth);
+
+				//Guardamos registro
+				TblFormatosNet datos = _objeto.Insertar(TblFormatosNet);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.BitDetalleGrupo,
+						datos.BitImprimeCartera,
+						datos.BitSeparaDoc,
+						datos.ByteFormato,
+						datos.ByteFormato1,
+						datos.ByteFormato2,
+						datos.IntActualizaValores,
+						datos.IntAgrupa,
+						datos.IntAgrupaDetalle,
+						datos.IntAnexoSoloTr,
+						datos.IntDestino,
+						datos.IntIdFormato,
+						datos.IntImprimeImagenes,
+						datos.IntNrCopias,
+						datos.IntNroRegistros,
+						datos.IntStickers,
+						datos.IntTipo,
+						datos.IntTipoCartera,
+						datos.StrMarcaAgua,
+						datos.StrNombre,
+						datos.ByteFormatoWeb,
+						datos.IdSeguridad,
+						datos.IntTipoDiseno
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		#endregion
+
+
+		#region Actualizar
+
+		// Put: api/FormatosNetApi
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/FormatosNet/Actualizar")]
+		public HttpResponseMessage Actualizar(TblFormatosNet TblFormatosNet)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Actualizar, User);
+
+				Ctrl_FormatosNet _objeto = new Ctrl_FormatosNet(auth);
+
+				TblFormatosNet datos = _objeto.Actualizar(TblFormatosNet);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.BitDetalleGrupo,
+						datos.BitImprimeCartera,
+						datos.BitSeparaDoc,
+						datos.ByteFormato,
+						datos.ByteFormato1,
+						datos.ByteFormato2,
+						datos.IntActualizaValores,
+						datos.IntAgrupa,
+						datos.IntAgrupaDetalle,
+						datos.IntAnexoSoloTr,
+						datos.IntDestino,
+						datos.IntIdFormato,
+						datos.IntImprimeImagenes,
+						datos.IntNrCopias,
+						datos.IntNroRegistros,
+						datos.IntStickers,
+						datos.IntTipo,
+						datos.IntTipoCartera,
+						datos.StrMarcaAgua,
+						datos.StrNombre,
+						datos.ByteFormatoWeb,
+						datos.IdSeguridad,
+						datos.IntTipoDiseno
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		#endregion
+
+
+		#region Eliminar
+
+		// DELETE: api/FormatosNetApi
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/FormasPago/Eliminar")]
+		public HttpResponseMessage Eliminar(Guid IdSeguridad)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Eliminar, User);
+
+				Ctrl_FormatosNet _objeto = new Ctrl_FormatosNet(auth);
+
+				TblFormatosNet datos = _objeto.Eliminar(IdSeguridad);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.BitDetalleGrupo,
+						datos.BitImprimeCartera,
+						datos.BitSeparaDoc,
+						datos.ByteFormato,
+						datos.ByteFormato1,
+						datos.ByteFormato2,
+						datos.IntActualizaValores,
+						datos.IntAgrupa,
+						datos.IntAgrupaDetalle,
+						datos.IntAnexoSoloTr,
+						datos.IntDestino,
+						datos.IntIdFormato,
+						datos.IntImprimeImagenes,
+						datos.IntNrCopias,
+						datos.IntNroRegistros,
+						datos.IntStickers,
+						datos.IntTipo,
+						datos.IntTipoCartera,
+						datos.StrMarcaAgua,
+						datos.StrNombre,
+						datos.ByteFormatoWeb,
+						datos.IdSeguridad,
+						datos.IntTipoDiseno
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		#endregion
 
 
 	}

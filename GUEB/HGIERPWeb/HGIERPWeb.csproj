@@ -183,6 +183,7 @@
     <Content Include="AppScripts\Config.js" />
     <Content Include="AppScripts\Index.js" />
     <Content Include="AppScripts\Pages\Administracion\CambioPeriodo.js" />
+    <Content Include="AppScripts\Pages\Administracion\FormatosNet.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosElectronicos.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Productos.js" />
     <Content Include="AppScripts\Pages\Configuracion\Calendario.js" />
@@ -203,6 +204,7 @@
     <Content Include="AppScripts\Pages\General\Usuarios\UsuariosPermisos.js" />
     <Content Include="AppScripts\Pages\Login\Autenticacion.js" />
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
+    <Content Include="AppScripts\Services\Administracion\SrvFormatosNet.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosDocAdicionalDIAN.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosNotasDIAN.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentos.js" />
@@ -3100,6 +3102,8 @@
     <Content Include="Site.Master" />
     <Content Include="ViewSwitcher.ascx" />
     <Content Include="Views\Pages\Administracion\CambioPeriodo.html" />
+    <Content Include="Views\Pages\Administracion\FormatosConsulta.html" />
+    <Content Include="Views\Pages\Administracion\FormatosGestion.html" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosGestion.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosElectronicosConsulta.html" />
@@ -3243,7 +3247,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55634/</IISUrl>
+          <IISUrl>http://localhost:55623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

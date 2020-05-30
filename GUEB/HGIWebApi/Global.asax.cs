@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using DevExpress.XtraReports.Web;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,6 +15,12 @@ namespace HGIWebApi
 
 		protected void Application_Start(object sender, EventArgs e)
 		{
+			DevExpress.XtraReports.Configuration.Settings.Default.UserDesignerOptions.DataBindingMode = DevExpress.XtraReports.UI.DataBindingMode.Expressions;
+			DevExpress.XtraReports.Web.WebDocumentViewer.Native.WebDocumentViewerBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default;
+			DevExpress.XtraReports.Web.QueryBuilder.Native.QueryBuilderBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default;
+			DevExpress.XtraReports.Web.ReportDesigner.Native.ReportDesignerBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default;
+			
+			DevExpress.Web.ASPxWebControl.CallbackError += new EventHandler(Application_Error);
 
 			HttpConfiguration configuration = GlobalConfiguration.Configuration;
 
@@ -31,6 +38,7 @@ namespace HGIWebApi
 
 			RegisterRoutes(RouteTable.Routes);
 			DevExpress.XtraReports.Web.ASPxWebDocumentViewer.StaticInitialize();
+			ASPxReportDesigner.StaticInitialize();
 		}
 		void RegisterRoutes(RouteCollection routes)
 		{

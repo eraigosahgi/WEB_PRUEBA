@@ -1313,7 +1313,15 @@
     <Compile Include="Modelo\uspGetEmployeesTest2_Result.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Objetos\Contable\ActivoContable.cs" />
+    <Compile Include="Objetos\Contable\ConDetalleDocumento.cs" />
+    <Compile Include="Objetos\Contable\ConDocumento.cs" />
     <Compile Include="Objetos\Contable\PlanContable.cs" />
+    <Compile Include="Objetos\General\Configuracion\Empresa.cs" />
+    <Compile Include="Objetos\General\Localizacion\CentroCosto.cs" />
+    <Compile Include="Objetos\General\Localizacion\SubcentroCosto.cs" />
+    <Compile Include="Objetos\General\Localizacion\Sucursal.cs" />
+    <Compile Include="Objetos\General\Terceros\Tercero.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -1352,6 +1360,7 @@
       <LastGenOutput>ModeloDatos.cs</LastGenOutput>
     </Content>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>

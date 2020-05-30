@@ -1,0 +1,90 @@
+﻿using DevExpress.XtraReports.Native;
+using HGICtrlFormatos;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace HGIWebApi.Views
+{
+	public partial class ReportDesignerWeb : System.Web.UI.Page
+	{
+		protected void Page_Load(object sender, EventArgs e)
+		{
+			if (!string.IsNullOrWhiteSpace(Request.Form["auth"]))
+			{
+				HttpRequest req = Request;
+
+				SerializeReport clase_serialize = new SerializeReport();
+
+				XtraReportDesigner report = new XtraReportDesigner();
+				report.CreateDocument(true);
+
+				ModeloAutenticacion auth = JsonConvert.DeserializeObject<ModeloAutenticacion>(Request.Form["auth"]);
+				HiddenFieldAuth.Value = Request.Form["auth"];
+
+				TblFormatosNet datos_formato = JsonConvert.DeserializeObject<TblFormatosNet>(Request.Form["datos_formato"]);
+				HiddenFieldFormato.Value = Request.Form["datos_formato"];
+
+				TipoFormato tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoFormato>(Convert.ToInt32(datos_formato.IntTipo));
+				clase_serialize = new SerializeReport(tipo_doc);
+				SerializationService.RegisterSerializer(SerializeReport.Name, clase_serialize);
+
+				if (datos_formato != null)
+				{
+					if (datos_formato.ByteFormatoWeb != null)
+					{
+						MemoryStream datos = new MemoryStream(datos_formato.ByteFormatoWeb);
+						report.LoadLayoutFromXml(datos);
+					}
+				}
+				
+				report.Extensions[SerializationService.Guid] = SerializeReport.Name;
+				report.DataSource = clase_serialize.GenerarColumnas();
+				report.DataMember = clase_serialize.DataMember;
+				ASPxReportDesignerWeb.OpenReport(report);
+			}
+		}
+
+		protected void ASPxReportDesignerWeb_SaveReportLayout(object sender, DevExpress.XtraReports.Web.SaveReportLayoutEventArgs e)
+		{
+			try
+			{
+				//captura los datos del diseñador
+				byte[] byte_formato = e.ReportLayout;
+
+				ModeloAutenticacion auth = JsonConvert.DeserializeObject<ModeloAutenticacion>(HiddenFieldAuth.Value);
+
+				TblFormatosNet datos_formato = JsonConvert.DeserializeObject<TblFormatosNet>(HiddenFieldFormato.Value);
+
+				datos_formato.ByteFormatoWeb = byte_formato;
+
+				Ctrl_FormatosNet clase_formatos = new Ctrl_FormatosNet(auth);
+
+				datos_formato = clase_formatos.Actualizar(datos_formato);
+
+				if (datos_formato != null)
+				{
+					string mensaje = string.Format("El formato Número {0}-{1} ha sido actualizado correctamente.", datos_formato.IntIdFormato, datos_formato.StrNombre);
+
+					ASPxReportDesignerWeb.JSProperties["cpTextoBtnNotificacion"] = "Salir";
+					ASPxReportDesignerWeb.JSProperties["cpMensajeNotificacion"] = mensaje;
+					ASPxReportDesignerWeb.JSProperties["cpTituloNotificacion"] = "Proceso éxitoso";
+				}
+
+			}
+			catch (Exception excepcion)
+			{
+				ASPxReportDesignerWeb.JSProperties["cpTextoBtnNotificacion"] = "Aceptar";
+				ASPxReportDesignerWeb.JSProperties["cpMensajeNotificacion"] = excepcion.Message;
+				ASPxReportDesignerWeb.JSProperties["cpTituloNotificacion"] = "Notificación";
+			}
+		}
+	}
+}

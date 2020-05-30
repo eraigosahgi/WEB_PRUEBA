@@ -161,6 +161,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="AppEmails\plantilla_restablecer_clave.html" />
+    <Content Include="AppScripts\Pages\Administracion\ReportDesignerWeb.js" />
+    <Content Include="AppScripts\Services\Administracion\SrvFormatosNet.js" />
     <Content Include="bg.png" />
     <Content Include="Diccionarios\DiccionarioAyuda.txt" />
     <Content Include="Diccionarios\Script_TblOpciones.txt" />
@@ -169,6 +171,7 @@
     <Content Include="scripts\ai.0.22.9-build00167.js" />
     <Content Include="scripts\ai.0.22.9-build00167.min.js" />
     <Content Include="Views\Informes.aspx" />
+    <Content Include="Views\ReportDesignerWeb.aspx" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -254,6 +257,13 @@
     <Compile Include="Views\Informes.aspx.designer.cs">
       <DependentUpon>Informes.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Views\ReportDesignerWeb.aspx.cs">
+      <DependentUpon>ReportDesignerWeb.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Views\ReportDesignerWeb.aspx.designer.cs">
+      <DependentUpon>ReportDesignerWeb.aspx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config" />
@@ -331,7 +341,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:50000/</IISUrl>
+          <IISUrl>http://localhost:54623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

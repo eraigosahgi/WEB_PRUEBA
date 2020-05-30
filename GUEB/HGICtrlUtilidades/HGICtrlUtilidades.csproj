@@ -80,6 +80,7 @@
     <Compile Include="Enumerables\DatosFijos\Operaciones.cs" />
     <Compile Include="Enumerables\DatosFijos\Plazo.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoDocumentoElectronico.cs" />
+    <Compile Include="Enumerables\DatosFijos\TipoFormato.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoIdentificacion.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoIva.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoPersona.cs" />
