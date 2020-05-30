@@ -89,6 +89,19 @@ namespace HGICtrlUtilidades
 			}
 		}
 
+		public static bool NumeroPar(int numero)
+		{
+			int resultado = 0;
+			bool respuesta = false;
+
+			resultado = (numero % 2);
+			if (resultado == 0)
+				respuesta = true;
+
+			return respuesta;
+
+		}
+
 
 	}
 }

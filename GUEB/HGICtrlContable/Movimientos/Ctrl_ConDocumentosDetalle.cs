@@ -1,0 +1,184 @@
+﻿using HGIData.ControllerSql;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using HGIData.Modelo;
+using HGICtrlUtilidades;
+
+namespace HGICtrlContable.Movimientos
+{
+	public class Ctrl_ConDocumentosDetalle : BaseObject<TblConDetalleDocumentos>
+	{
+
+		#region Constructores 
+
+		public Ctrl_ConDocumentosDetalle(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+		#endregion
+
+
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblConDetalleDocumentos Insertar(TblConDetalleDocumentos objeto)
+		{
+			TblConDetalleDocumentos objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _documento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(autenticacion);
+				TblConDocumentos documento = _documento.ConsultarPorCodigo(objeto.StrComprobante, objeto.IntDocumento);
+
+				if (_documento.Validar(documento, 0, 2) == true)
+				{
+					objeto = Convertir(objeto,0);
+					//objeto = CalcularValores(objeto);
+					objeto.IdSeguridad = Guid.NewGuid();
+
+					objeto_retorno = this.Add(objeto);
+				}
+
+			}
+			catch (ExcepcionHgi e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				//if (objeto != null)
+				//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+				}
+				else
+				{
+					mensaje_adicional = e.Excepcion.Message;
+				}
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+
+		/// <summary>
+		/// Eliminar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblConDetalleDocumentos Eliminar(TblConDetalleDocumentos objeto)
+		{
+			TblConDetalleDocumentos objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				this.Delete(objeto);
+				objeto_retorno = objeto;
+			}
+			catch (ExcepcionHgi e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				//if (objeto != null)
+				//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+				}
+				else
+				{
+					mensaje_adicional = e.Excepcion.Message;
+				}
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+
+		public TblConDetalleDocumentos Convertir(TblConDetalleDocumentos detalle, int modo_operacion)
+		{
+
+			TblConDetalleDocumentos objeto = new TblConDetalleDocumentos();
+
+			try
+			{
+				if (detalle == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+
+				objeto = detalle;
+
+				//***** obtener la cuenta del plan contable y validar si tiene base marcado y el porcentaje es mayor a 0
+
+				//Estos campos no estan activos para happgi
+				objeto.StrTercero2 = "0";
+				objeto.StrSucursal = "0";
+				objeto.StrCCosto = "0";
+				objeto.StrSubCCosto = "0";
+				objeto.StrActivo = "0";
+				objeto.IntBase2 = 0;
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto;
+		}
+
+
+
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public List<TblConDetalleDocumentos> Consultar(string codigo_comprobante, int codigo_documento)
+		{
+			var datos = (from item in context.TblConDetalleDocumentos
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.StrComprobante.Equals(codigo_comprobante)
+							   && item.IntDocumento == codigo_documento
+						 select item).ToList();
+
+			return datos;
+		}
+
+
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public TblConDetalleDocumentos ConsultarPorCodigo(Guid id_seguridad)
+		{
+			var datos = (from item in context.TblConDetalleDocumentos
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IdSeguridad == id_seguridad
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+
+	}
+}

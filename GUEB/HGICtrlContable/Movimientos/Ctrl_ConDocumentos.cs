@@ -1,0 +1,241 @@
+﻿using HGIData.ControllerSql;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using HGIData.Modelo;
+using HGICtrlUtilidades;
+using HGICtrlGeneral.Administracion;
+using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.Contable;
+using HGIData.Objetos;
+
+namespace HGICtrlContable.Movimientos
+{
+	public class Ctrl_ConDocumentos : BaseObject<TblConDocumentos>
+	{
+
+		#region Constructores 
+
+		public Ctrl_ConDocumentos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+		#endregion
+
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public List<TblConDocumentos> Consultar(string codigo_comprobante)
+		{
+			var datos = (from item in context.TblConDocumentos
+					.Include("TblConDetalleDocumentos")
+				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+				      && item.StrComprobante.Equals(codigo_comprobante)
+				select item).ToList();
+
+			return datos;
+		}
+
+
+		public int ConsultarDocumentoConsecutivo(string codigo_comprobante)
+		{
+
+			var datos = (from item in context.TblConDocumentos
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						&& item.StrComprobante.Equals(codigo_comprobante)
+						 select item).OrderByDescending(x => x.IntDocumento).Take(1).FirstOrDefault();
+
+			if (datos != null)
+			{
+				return datos.IntDocumento;
+			}
+			else
+			{
+				return 0;
+			}
+
+		}
+
+		/// <summary>
+		/// Obtiene los datos por comprobante y documento
+		/// </summary>
+		/// <returns>objetos</returns>
+		public TblConDocumentos ConsultarPorCodigo(string codigo_comprobante, int documento)
+		{
+			var datos = (from item in context.TblConDocumentos.Include("TblConDetalleDocumentos")
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+					  && item.StrComprobante.Equals(codigo_comprobante)
+					  && item.IntDocumento == documento
+				select item).FirstOrDefault();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Obtiene los datos por idseguridad
+		/// </summary>
+		/// <returns>objetos</returns>
+		public TblConDocumentos ConsultarPorCodigo(Guid id_seguridad)
+		{
+			var datos = (from item in context.TblConDocumentos
+				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+					  && item.IdSeguridad == id_seguridad
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblConDocumentos Insertar(TblConDocumentos objeto)
+		{
+			TblConDocumentos objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				Ctrl_Comprobantes _comprobante = new Ctrl_Comprobantes(autenticacion);
+				TblComprobantes comprobante = _comprobante.Consultar(objeto.StrComprobante);
+
+				objeto = Convertir(objeto);
+
+				if (Validar(objeto, 0, 1) == true)
+				{
+					objeto_retorno = this.Add(objeto);
+				}
+
+			}
+			catch (ExcepcionHgi e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.StrComprobante, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+
+				}
+				else
+				{
+					mensaje_adicional = e.Excepcion.Message;
+				}
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+		public TblConDocumentos Convertir(TblConDocumentos objeto)
+		{
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto.IntEmpresa = this.autenticacion.App_Parametros.UsuarioCodigoEmpresa;//1;
+				objeto.IntAno = this.autenticacion.App_Parametros.UsuarioAnyo;
+				objeto.IntPeriodo = this.autenticacion.App_Parametros.UsuarioPeriodo;
+				objeto.IntTipo = 0;
+				objeto.IntValor = 0;
+				objeto.IntEstado = 0;
+				objeto.Impresiones = 0;
+				objeto.IntGestion = 0;
+				objeto.IdSeguridad = Guid.NewGuid();
+
+				Ctrl_Comprobantes _comprobante = new Ctrl_Comprobantes(autenticacion);
+				int maneja_consecutivo = (int)_comprobante.Consultar(objeto.StrComprobante).IntManConsecutivo;
+
+				if (maneja_consecutivo == 1 || objeto.IntDocumento == 0)
+				{
+					objeto.IntDocumento = ConsultarDocumentoConsecutivo(objeto.StrComprobante) + 1;
+				}
+
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.StrComprobante, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto;
+		}
+
+
+		/// <summary>
+		/// Valida que el documento pueda tener modificaciones.
+		/// </summary>
+		/// <param name="documento"></param>
+		/// <param name="operacion">Proceso que se va hacer: 0 - Insertar, 1 - Editar, 2 - Eliminar</param>
+		/// <param name="seccion">1 - Encabezado, 2 - Detalle</param>
+		/// <returns></returns>
+		public bool Validar(TblConDocumentos documento, int operacion, int seccion)
+		{
+
+			try
+			{
+				if (documento == null)
+					throw new ApplicationException("No se encontraron datos");
+
+
+				if (documento.DatFecha.Month != this.autenticacion.App_Parametros.UsuarioPeriodo)
+				{
+					throw new ApplicationException("Fecha del documento no pertenece al periodo");
+				}
+
+				//valida si el periodo esta guardado
+				Ctrl_CalendarioEstado _calendarioestado = new Ctrl_CalendarioEstado(autenticacion);
+				TblCalendarioEstado calendarioestado = _calendarioestado.Consultar(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Codigo);
+				if (calendarioestado != null)
+				{
+					if (calendarioestado.IntCerrado == 1)
+						throw new ApplicationException("El periodo se encuentra cerrado");
+				}
+
+				Ctrl_Comprobantes _comprobante = new Ctrl_Comprobantes(autenticacion);
+				TblComprobantes comprobante = _comprobante.Consultar(documento.StrComprobante);
+
+				if (comprobante.IntManConsecutivo == 1 && seccion == 1)
+				{
+					int consecutivo = ConsultarDocumentoConsecutivo(documento.StrComprobante);
+					if (consecutivo + 1 != documento.IntDocumento && operacion == 0)
+					{
+						throw new ApplicationException("Consecutivo Invalido");
+					}
+
+					if (consecutivo != documento.IntDocumento && operacion == 2)
+					{
+						throw new ApplicationException("Accion no permitida con el documento por el control del consecutivo");
+					}
+
+				}
+
+				
+			}
+			catch (Exception e)
+			{
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, e.Message);
+			}
+
+			return true;
+
+		}
+
+	}
+}

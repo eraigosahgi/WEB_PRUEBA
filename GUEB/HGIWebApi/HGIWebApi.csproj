@@ -192,6 +192,8 @@
     <Compile Include="ApiControllers\Configuracion\CalendarioAdminApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\DatosFijosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\EmpresasApiController.cs" />
+    <Compile Include="ApiControllers\Contable\Movimientos\ConDocumentosApiController.cs" />
+    <Compile Include="ApiControllers\Contable\Movimientos\ConDocumentosDetalleApiController.cs" />
     <Compile Include="ApiControllers\DemoController.cs" />
     <Compile Include="ApiControllers\General\ApiFE\FEListasApiController.cs" />
     <Compile Include="ApiControllers\General\ApiFE\FEResolucionApiController.cs" />

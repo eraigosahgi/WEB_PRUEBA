@@ -68,11 +68,13 @@
     <Compile Include="ApiFE\Ctrl_FEListas.cs" />
     <Compile Include="ApiFE\Ctrl_Resolucion.cs" />
     <Compile Include="Configuracion\Ctrl_Calendario.cs" />
+    <Compile Include="Configuracion\Ctrl_Comprobantes.cs" />
     <Compile Include="Configuracion\Ctrl_RegimenTrib.cs" />
     <Compile Include="Configuracion\Ctrl_RetRegimen.cs" />
     <Compile Include="Configuracion\Ctrl_Transacciones.cs" />
     <Compile Include="Configuracion\Ctrl_Compania.cs" />
     <Compile Include="Configuracion\Ctrl_Empresas.cs" />
+    <Compile Include="Contable\Ctrl_PlanContable.cs" />
     <Compile Include="Correos\Ctrl_Mail.cs" />
     <Compile Include="ProgramacionBD\Ctrl_FuncionesBD.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_FormasPago.cs" />
