@@ -119,7 +119,7 @@ namespace HGICtrlGeneral.Contable
 		/// <param name="codigo_cuenta"></param>
 		/// <param name="modo_contable">Modo contable: 0 - PCGA, 1 - NIIF</param>
 		/// <returns></returns>
-		public bool Validaciones_cuenta(string codigo_cuenta, int modo_contable)
+		public bool Validar_cuenta(string codigo_cuenta, int modo_contable)
 		{
 			int longitud = 0;
 
