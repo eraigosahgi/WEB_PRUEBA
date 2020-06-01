@@ -17,7 +17,7 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 	{
 
 		//****Validar permiso que se va a manejar para agregarlo o va ser el mismo de contabilidad
-		private string CodigoOpcion = CodigosPermisos.Documentos;
+		private string CodigoOpcion = CodigosPermisos.Contabilidad;
 
 		// GET: api/ConDocumentosApi
 		[JwtAuthentication]
