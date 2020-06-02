@@ -122,7 +122,7 @@ namespace HGIWebApi
 
 			string sql = "";
 			byte UltSecc = 0;
-			string PstrCaracteristicas = "";			
+			string PstrCaracteristicas = "";
 			string Fuente = tblempresa.StrFuenteNombre;
 			float Tamano = Convert.ToInt16(tblempresa.StrFuenteTamano);
 			//GrupoReporte.GetParametros();
@@ -134,6 +134,9 @@ namespace HGIWebApi
 				//{
 				//    case "Documentos":
 				//        {
+
+
+				
 
 				ImprimirDocumentos(ref Inf, condicion_grupo_reporte, Fuente, Tamano, auth);
 				//    break;
@@ -277,7 +280,7 @@ namespace HGIWebApi
 		private void ImprimirDocumentos(ref DevExpress.XtraReports.UI.XtraReport Inf, CondicionReporte PGrupoReporte, string PFuente, float PTamano, ModeloAutenticacion auth)
 		{
 
-		
+
 			Cl_VariablesGlobales.FormatoIValor = tblempresa.StrFormatoIValor;
 			PTamano = Convert.ToInt16(tblempresa.StrFuenteTamano);
 			PFuente = tblempresa.StrFuenteNombre;
@@ -300,7 +303,7 @@ namespace HGIWebApi
 			Informe.SetAnchoCampo(ref VCampos, 8, 90);
 
 			Informe.SetAnchoCampo(ref VCampos, 11, 20);
-			Informe.SetAnchoCampo(ref VCampos, 12, 50);
+			Informe.SetAnchoCampo(ref VCampos, 12, 60);
 			Informe.SetAnchoCampo(ref VCampos, 13, 50);
 			Informe.SetAnchoCampo(ref VCampos, 14, 55);
 
@@ -323,11 +326,19 @@ namespace HGIWebApi
 			// JAFM
 			PGrupoReporte.Informe = "Documentos";
 			nombre_informe = "Documentos";
+			//Agrega nombre de tabla y tambien tabla con campo para hacer el where
+			LlenarCombo(PGrupoReporte.GruposReporte.Nivel1);
+			LlenarCombo(PGrupoReporte.GruposReporte.Nivel2);
+			LlenarCombo(PGrupoReporte.GruposReporte.Nivel3);
+			LlenarCombo(PGrupoReporte.GruposReporte.Nivel4);
+			LlenarCombo(PGrupoReporte.GruposReporte.Nivel5);
+			LlenarCombo(PGrupoReporte.GruposReporte.Nivel6);
+			LlenarCombo(PGrupoReporte.GruposReporte.Nivel7);
+
 			//JAFM
 
 			StrSql = SqlDocumentos(PGrupoReporte);
 			PstrInforme = PGrupoReporte.Informe;
-
 			var switchExpr = PGrupoReporte.OptIntervalo;
 			switch (switchExpr)
 			{
@@ -667,10 +678,12 @@ namespace HGIWebApi
 					StrCondicion += "And TblDocumentos.StrDVendedor = '" + Cl_FuncionesBD.GetUsuarioCampoString(Cl_VariablesGlobales.Usuario.Usuario, "StrVendedor") + "'" + System.Environment.NewLine;
 				}
 			}
-			
-			StrCondicion += GrupoReporte.GetCondicion + System.Environment.NewLine;
 			*/
-			 var datos = PGruponivel.GruposReporte.Nivel2.Combo.TxtClave.Text;
+			StrCondicion += GrupoReporte.GetCondicion() + System.Environment.NewLine;
+
+			var datos = PGruponivel.GruposReporte.Nivel2.Combo.TxtClave.Text;
+			datos = PGruponivel.GruposReporte.Nivel2.Combo.LblNombre.Text;
+
 			RelTransaccion.BolRelacion = true;
 			RelTercero.BolRelacion = true;
 
@@ -1294,7 +1307,7 @@ namespace HGIWebApi
 				sqlDocumentosAdap.FillSchema(dtset, SchemaType.Source, "Datos");
 				sqlDocumentosAdap.Fill(dtset, "Datos");
 
-				
+
 				//cdm = new Cl_EjecutarSQL();
 				//BindingSource lector = new BindingSource();
 				int VMizq;
@@ -3220,6 +3233,1332 @@ namespace HGIWebApi
 			public int Ancho;
 		}
 
+
+
+
+		public void LlenarCombo(NivelReporte Pnivel)
+		{
+			try
+			{
+				//Pnivel.Combo.TxtClave.Text = (Pnivel.Combo.TxtClave.Text=="")? "*": Pnivel.Combo.TxtClave.Text;
+				//Pnivel.Combo.CboDatos.Visible = true;
+				Pnivel.Combo.Tabla = "";
+				Pnivel.Combo.LblNombre.Text = "";
+				//JAFM Pnivel.CboOrdenC.Properties.Items.Clear();
+				//JAFM Pnivel.CboOrdenC.Properties.Items.Add("Codigo");
+				//JAFM Pnivel.CboOrdenC.Properties.Items.Add("Descripcion");
+				var switchExpr = nombre_informe;
+				switch (switchExpr)
+				{
+					case "Documentos":
+					case "DocumentosT":
+					case "Horas":
+						{
+							//JAFM Pnivel.CboOrdenC.Properties.Items.Add("Total");
+							var switchExpr1 = Pnivel.CboNivel.Text;
+							switch (switchExpr1)
+							{
+								case "Año":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "DatePart(year,TblDocumentos.DatFecha)";
+
+										break;
+									}
+
+								case "Mes":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "DatePart(month,TblDocumentos.DatFecha)";
+
+										break;
+									}
+
+								case "Dia":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "DatePart(Day,TblDocumentos.DatFecha)";
+
+										break;
+									}
+
+								case "DiaSem":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "DatePart(weekday,TblDocumentos.DatFecha)";
+
+										break;
+									}
+
+								case "Bodega":
+									{
+										Pnivel.Combo.Tabla = "TblBodegas";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntBodega";
+										break;
+									}
+
+								case "BodegaAux":
+									{
+										Pnivel.Combo.Tabla = "TblBodegas";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntBodegaDes";
+										break;
+									}
+
+								case "Caja":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntCaja";
+
+										break;
+									}
+
+								case "Cartera":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntCartera";
+
+										break;
+									}
+
+								case "CCosto":
+									{
+										Pnivel.Combo.Tabla = "TblCCosto";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrCCosto";
+										break;
+									}
+
+								case "Ciudad":
+									{
+										Pnivel.Combo.Tabla = "TblCiudades";
+										Pnivel.Combo.LblNombre.Text = "TblCiudades.StrIdCiudad";
+										break;
+									}
+
+								case "Clase":
+									{
+										Pnivel.Combo.Tabla = "TblClases";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrClase";
+										break;
+									}
+
+								case "Dependencia":
+									{
+										Pnivel.Combo.Tabla = "TblDependencias";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntVinculado";
+										break;
+									}
+
+								case "Documento":
+									{
+										//JAFM Pnivel.CboOrdenC.Properties.Items.Add("Descripcion3");
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntDocumento";
+
+										break;
+									}
+
+								case "DocRef":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntDocRef";
+
+										break;
+									}
+
+								case "Fecha":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.DatFecha";
+
+										break;
+									}
+
+								case "FormaPago":
+									{
+										Pnivel.Combo.Tabla = "TblFormasDePago";
+										Pnivel.Combo.LblNombre.Text = "TblFormasDePago.IntIdFormaPago";
+										break;
+									}
+
+								case "Gestionado":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntGestion";
+
+										break;
+									}
+
+								case "Imprimir":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.Impresiones";
+
+										break;
+									}
+
+								case "Inmueble":
+									{
+										Pnivel.Combo.Tabla = "TblLocales";
+										Pnivel.Combo.LblNombre.Text = "TblLocales.StrIdLocal";
+										break;
+									}
+
+								case "Pedido":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntPedido";
+
+										break;
+									}
+
+								case "Regimen":
+									{
+										Pnivel.Combo.Tabla = "TblRegimenTrib";
+										Pnivel.Combo.LblNombre.Text = "TblRegimenTrib.IntIdRegimen";
+										break;
+									}
+
+								case "Referencia":
+									{
+										Pnivel.Combo.Tabla = "TblReferencias";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrReferencia";
+										break;
+									}
+
+								case "Referencia1":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrReferencia1";
+
+										break;
+									}
+
+								case "Referencia2":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrReferencia2";
+
+										break;
+									}
+
+								case "Referencia3":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrReferencia3";
+
+										break;
+									}
+
+								case "Sector":
+									{
+										Pnivel.Combo.Tabla = "TblSectores";
+										Pnivel.Combo.LblNombre.Text = "TblSectores.StrIdSector";
+										break;
+									}
+
+								case "SectorDep":
+									{
+										Pnivel.Combo.Tabla = "TblSectores";
+										Pnivel.Combo.LblNombre.Text = "TblSectoresDep.StrIdSector";
+										break;
+									}
+
+								case "SubCCosto":
+									{
+										Pnivel.Combo.Tabla = "TblSubCCosto";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrSubCCosto";
+										break;
+									}
+
+								case "Sucursal":
+									{
+										Pnivel.Combo.Tabla = "TblSucursales";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrSucursal";
+										break;
+									}
+
+								case "Supervisor":
+									{
+										Pnivel.Combo.Tabla = "TblVendedores";
+										Pnivel.Combo.LblNombre.Text = "TblSupervisores.StrIDVendedor";
+										break;
+									}
+
+								case "Tercero":
+									{
+										Pnivel.Combo.Tabla = "TblTerceros";
+										Pnivel.Combo.LblNombre.Text = "TblTerceros.StrIdTercero";
+										break;
+									}
+
+								case "TerceroAux":
+									{
+										Pnivel.Combo.Tabla = "TblTerceros";
+										Pnivel.Combo.LblNombre.Text = "TblTercerosAux.StrIdTercero";
+										break;
+									}
+
+								case "TipoEvento":
+									{
+										Pnivel.Combo.Tabla = "TblTiposEvento";
+										Pnivel.Combo.LblNombre.Text = "TblTiposEvento.StrIdTipo";
+										break;
+									}
+
+								case "TipoTercero":
+									{
+										Pnivel.Combo.Tabla = "TblTiposTercero";
+										Pnivel.Combo.LblNombre.Text = "TblTiposTercero.IntIdTipoTercero";
+										break;
+									}
+
+								case "Transaccion":
+									{
+										Pnivel.Combo.Tabla = "TblTransacciones";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntTransaccion";
+										break;
+									}
+
+								case "Usuario":
+									{
+										Pnivel.Combo.Tabla = "TblUsuarios";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrUsuarioGra";
+										break;
+									}
+								// Case "Vendedor"
+								// Pnivel.Combo.Tabla = "TblVendedores"
+								// Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrDVendedor"
+								case "Vendedor":
+									{
+										Pnivel.Combo.Tabla = "TblVendedores";
+										Pnivel.Combo.LblNombre.Text = "TblVendedores.StrIdVendedor";
+										break;
+									}
+
+								case "Zona":
+									{
+										Pnivel.Combo.Tabla = "TblZonas";
+										Pnivel.Combo.LblNombre.Text = "TblZonas.StrIdZona";
+										break;
+									}
+								/*JAFM
+							case var @case when @case == Cl_VariablesGlobales.DocParametro1:
+						{
+									Pnivel.Combo.Tabla = "TblDocParametro1";
+									Pnivel.Combo.LblNombre.Text = "TblDocParametro1.StrIdCodigo";
+									break;
+								}
+
+							case var case1 when case1 == Cl_VariablesGlobales.TerParametro1:
+						{
+									Pnivel.Combo.Tabla = "TblTerParametro1";
+									Pnivel.Combo.LblNombre.Text = "TblTerParametro1.StrIdParametro";
+									break;
+								}
+
+							case var case2 when case2 == Cl_VariablesGlobales.TerParametro2:
+						{
+									Pnivel.Combo.Tabla = "TblTerParametro2";
+									Pnivel.Combo.LblNombre.Text = "TblTerParametro2.StrIdParametro";
+									break;
+								}
+
+							case var case3 when case3 == Cl_VariablesGlobales.TerParametro3:
+						{
+									Pnivel.Combo.Tabla = "TblTerParametro3";
+									Pnivel.Combo.LblNombre.Text = "TblTerParametro3.StrIdParametro";
+									break;
+								}
+
+							case var case4 when case4 == Cl_VariablesGlobales.TerParametro4:
+						{
+									Pnivel.Combo.Tabla = "TblTerParametro4";
+									Pnivel.Combo.LblNombre.Text = "TblTerParametro4.StrIdParametro";
+									break;
+								}
+
+							case var case5 when case5 == Cl_VariablesGlobales.TerParametro5:
+						{
+									Pnivel.Combo.Tabla = "TblTerParametro5";
+									Pnivel.Combo.LblNombre.Text = "TblTerParametro5.StrIdParametro";
+									break;
+								}
+								*/
+								case "":
+									{
+										break;
+									}
+
+								default:
+									{
+										//JAFM Cl_FuncionesForms.NoCampo(Pnivel.CboNivel.Text);
+										break;
+									}
+							}
+
+							break;
+						}
+
+					case "Detalle":
+					case "DetalleT":
+						{
+							var switchExpr2 = Pnivel.CboNivel.Text;
+							switch (switchExpr2)
+							{
+								case "Año":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "DatePart(year,TblDocumentos.DatFecha)";
+
+										break;
+									}
+
+								case "Mes":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "DatePart(month,TblDocumentos.DatFecha)";
+
+										break;
+									}
+
+								case "Dia":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "DatePart(Day,TblDocumentos.DatFecha)";
+
+										break;
+									}
+
+								case "DiaSem":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "DatePart(weekday,TblDocumentos.DatFecha)";
+
+										break;
+									}
+
+								case "Barrio":
+									{
+										Pnivel.Combo.Tabla = "TblBarrios";
+										Pnivel.Combo.LblNombre.Text = "TblBarrios.StrIdBarrio";
+										break;
+									}
+
+								case "Caja":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntCaja";
+
+										break;
+									}
+
+								case "Bodega":
+									{
+										Pnivel.Combo.Tabla = "TblBodegas";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntBodega";
+										break;
+									}
+
+								case "BodegaDet":
+									{
+										Pnivel.Combo.Tabla = "TblBodegas";
+										Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.IntBodega";
+										break;
+									}
+
+								case "CCosto":
+									{
+										Pnivel.Combo.Tabla = "TblCCosto";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrCCosto";
+										break;
+									}
+
+								case "CcostoDet":
+									{
+										Pnivel.Combo.Tabla = "TblCCosto";
+										Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.StrCCosto";
+										break;
+									}
+
+								case "Ciudad":
+									{
+										Pnivel.Combo.Tabla = "TblCiudades";
+										Pnivel.Combo.LblNombre.Text = "TblCiudades.StrIdCiudad";
+										break;
+									}
+
+								case "CiudadDepDet":
+									{
+										Pnivel.Combo.Tabla = "TblCiudades";
+										Pnivel.Combo.LblNombre.Text = "TblCiudadesDepDet.StrIdCiudad";
+										break;
+									}
+
+								case "Clase":
+									{
+										Pnivel.Combo.Tabla = "TblClases";
+										Pnivel.Combo.LblNombre.Text = "TblClases.StridClase";
+										break;
+									}
+
+								case "DocRef":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntDocRef";
+
+										break;
+									}
+
+								case "DocRefD":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.IntDocRefD";
+
+										break;
+									}
+
+								case "Documento":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntDocumento";
+
+										break;
+									}
+
+								case "Dependencia":
+									{
+										Pnivel.Combo.Tabla = "TblDependencias";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntVinculado";
+										break;
+									}
+
+								case "DependenciaDet":
+									{
+										Pnivel.Combo.Tabla = "TblDependencias";
+										Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.StrVinculado";
+										break;
+									}
+
+								case "Detalle":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.IntId";
+										Pnivel.Combo.TxtClave.Text = "*";
+										// Pnivel.Combo.TxtClave.Enabled = False
+
+
+										break;
+									}
+
+								case "Fecha1":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.DatFecha1";
+
+										break;
+									}
+
+								case "Grupo":
+									{
+										Pnivel.Combo.Tabla = "TblGrupos";
+										Pnivel.Combo.LblNombre.Text = "TblGrupos.StridGrupo";
+										break;
+									}
+
+								case "Inmueble":
+									{
+										Pnivel.Combo.Tabla = "TblLocales";
+										Pnivel.Combo.LblNombre.Text = "TblLocales.StrIdLocal";
+										break;
+									}
+
+								case "Linea":
+									{
+										Pnivel.Combo.Tabla = "TblLineas";
+										Pnivel.Combo.LblNombre.Text = "TblLineas.StrIdLinea";
+										break;
+									}
+								/*JAFM
+							case var case6 when case6 == Cl_VariablesGlobales.DesLote: // Lote
+						{
+									Pnivel.Combo.Tabla = "";
+									Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.StrLote";
+
+									break;
+								}*/
+
+								case "Producto":
+									{
+										Pnivel.Combo.Tabla = "TblProductos";
+										Pnivel.Combo.LblNombre.Text = "TblProductos.StrIdProducto";
+										//JAFM //JAFM Pnivel.CboOrdenC.Properties.Items.Add("Orden");
+										break;
+									}
+
+								case "ProductoP":
+									{
+										Pnivel.Combo.Tabla = "TblProductos";
+										Pnivel.Combo.LblNombre.Text = "TblProductosP.StrIdProducto";
+										break;
+									}
+
+								case "Pedido":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntPedido";
+
+										break;
+									}
+
+								case "Proveedor":
+									{
+										Pnivel.Combo.Tabla = "TblTerceros";
+										Pnivel.Combo.LblNombre.Text = "TblProveedores.StrIdTercero";
+										break;
+									}
+
+								case "Referencia":
+									{
+										Pnivel.Combo.Tabla = "TblReferencias";
+										Pnivel.Combo.LblNombre.Text = "TblReferencias.StrIdReferencia";
+										break;
+									}
+
+								case "Sector":
+									{
+										Pnivel.Combo.Tabla = "TblSectores";
+										Pnivel.Combo.LblNombre.Text = "TblSectores.StrIdSector";
+										break;
+									}
+
+								case "SectorDep":
+									{
+										Pnivel.Combo.Tabla = "TblSectores";
+										Pnivel.Combo.LblNombre.Text = "TblSectoresDep.StrIdSector";
+										break;
+									}
+
+								case "Serie":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.StrSerie";
+
+										break;
+									}
+
+								case "Sucursal":
+									{
+										Pnivel.Combo.Tabla = "TblSucursales";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrSucursal";
+										break;
+									}
+
+								case "SucursalDet":
+									{
+										Pnivel.Combo.Tabla = "TblSucursales";
+										Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.StrSucursal";
+										break;
+									}
+
+								case "SubCCosto":
+									{
+										Pnivel.Combo.Tabla = "TblSubCCosto";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrSubCCosto";
+										break;
+									}
+
+								case "SubCCostoDet":
+									{
+										Pnivel.Combo.Tabla = "TblSubCCosto";
+										Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.StrSubCCosto";
+										break;
+									}
+
+								case "Tarifa Iva":
+									{
+										Pnivel.Combo.Tabla = "TblIvas";
+										Pnivel.Combo.LblNombre.Text = "TblProductos.IntIva";
+										break;
+									}
+
+								case "Tercero":
+									{
+										Pnivel.Combo.Tabla = "TblTerceros";
+										Pnivel.Combo.LblNombre.Text = "TblTerceros.StrIdTercero";
+										break;
+									}
+
+								case "TerceroAux":
+									{
+										Pnivel.Combo.Tabla = "TblTerceros";
+										Pnivel.Combo.LblNombre.Text = "TblTercerosAux.StrIdTercero";
+										break;
+									}
+
+								case "TerceroDet":
+									{
+										Pnivel.Combo.Tabla = "TblTerceros";
+										Pnivel.Combo.LblNombre.Text = "TblTercerosDet.StrIdTercero";
+										break;
+									}
+
+								case "Tipo":
+									{
+										Pnivel.Combo.Tabla = "TblTipos";
+										Pnivel.Combo.LblNombre.Text = "TblTipos.StrIdTipo";
+										break;
+									}
+
+								case "TipoTercero":
+									{
+										Pnivel.Combo.Tabla = "TblTiposTercero";
+										Pnivel.Combo.LblNombre.Text = "TblTiposTercero.IntIdTipoTercero";
+										break;
+									}
+
+								case "Transaccion":
+									{
+										Pnivel.Combo.Tabla = "TblTransacciones";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntTransaccion";
+										break;
+									}
+
+								case "Unidad":
+									{
+										Pnivel.Combo.Tabla = "TblUnidades";
+										Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.StrUnidad";
+										break;
+									}
+
+								case "Usuario":
+									{
+										Pnivel.Combo.Tabla = "TblUsuarios";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrUsuarioGra";
+										break;
+									}
+
+								case "Vendedor":
+									{
+										Pnivel.Combo.Tabla = "TblVendedores";
+										Pnivel.Combo.LblNombre.Text = "TblVendedores.StrIdVendedor";
+										break;
+									}
+
+								case "VendedorDet":
+									{
+										Pnivel.Combo.Tabla = "TblVendedores";
+										Pnivel.Combo.LblNombre.Text = "TblVendedoresDet.StrIdVendedor";
+										break;
+									}
+
+								case "Zona":
+									{
+										Pnivel.Combo.Tabla = "TblZonas";
+										Pnivel.Combo.LblNombre.Text = "TblZonas.StrIdZona";
+										break;
+									}
+								/* JAFM
+							case var case7 when case7 == Cl_VariablesGlobales.TerParametro1:
+						{
+									Pnivel.Combo.Tabla = "TblTerParametro1";
+									Pnivel.Combo.LblNombre.Text = "TblTerParametro1.StrIdParametro";
+									break;
+								}
+
+							case var case8 when case8 == Cl_VariablesGlobales.ProdParametro2:
+						{
+									Pnivel.Combo.Tabla = "TblProdParametro2";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro2.StrIDPParametro";
+									break;
+								}
+
+							case var case9 when case9 == Cl_VariablesGlobales.ProdParametro3:
+						{
+									Pnivel.Combo.Tabla = "TblProdParametro3";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro3.StrIDPParametro";
+									break;
+								}
+
+							case var case10 when case10 == Cl_VariablesGlobales.ProdParametro4:
+						{
+									Pnivel.Combo.Tabla = "TblProdParametro4";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro4.StrIDPParametro";
+									break;
+								}
+
+						case var case11 when case11 == Cl_VariablesGlobales.ProdParametro5:
+					{
+								Pnivel.Combo.Tabla = "TblProdParametro5";
+								Pnivel.Combo.LblNombre.Text = "TblProdParametro5.StrIDPParametro";
+								break;
+							}
+
+						case var case12 when case12 == Cl_VariablesGlobales.ProdParametro6:
+					{
+								Pnivel.Combo.Tabla = "TblProdParametro6";
+								Pnivel.Combo.LblNombre.Text = "TblProdParametro6.StrIDPParametro";
+								break;
+							}
+
+						case var case13 when case13 == Cl_VariablesGlobales.Serie1:
+					{
+								Pnivel.Combo.Tabla = "";
+								Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.StrSerie1";
+
+								break;
+							}
+							*/
+								case "Imprimir":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.Impresiones";
+
+										break;
+									}
+
+								case "Gestionado":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntGestion";
+
+										break;
+									}
+
+								case "TerceroD":
+									{
+										Pnivel.Combo.Tabla = "TblTerceros";
+										Pnivel.Combo.LblNombre.Text = "TblTerceros.StridTercero";
+										break;
+									}
+
+								case "":
+									{
+										break;
+									}
+								/*JAFM
+																case var case14 when case14 == Cl_VariablesGlobales.Serie2:
+															{
+																		Pnivel.Combo.Tabla = "";
+																		Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.StrSerie2";
+
+																		break;
+																	}
+
+																case var case15 when case15 == Cl_VariablesGlobales.ProdParametro1:
+															{
+																		Pnivel.Combo.Tabla = "TblProdParametro1";
+																		Pnivel.Combo.LblNombre.Text = "TblProdParametro1.StrIDPParametro1";
+																		break;
+																	}
+																	*/
+								case "Talla":
+									{
+										Pnivel.Combo.Tabla = "TblTallas";
+										Pnivel.Combo.LblNombre.Text = "TblTallas.StrIdTalla";
+										break;
+									}
+
+								case "Color":
+									{
+										Pnivel.Combo.Tabla = "TblColores";
+										Pnivel.Combo.LblNombre.Text = "TblColores.StrIdColor";
+										break;
+									}
+
+								default:
+									{
+										//JAFM Cl_FuncionesForms.NoCampo(Pnivel.CboNivel.Text);
+										break;
+									}
+							}
+
+							break;
+						}
+
+					case "Consecutivos":
+						{
+							var switchExpr3 = Pnivel.CboNivel.Text;
+							switch (switchExpr3)
+							{
+								case "Transaccion":
+									{
+										Pnivel.Combo.Tabla = "TblTransacciones";
+										// Pnivel.Combo.LblNombre.Text = "QryDocs.IntTransaccion"
+										Pnivel.Combo.LblNombre.Text = "TblTransacciones.IntIdTransaccion";
+										break;
+									}
+
+								case "Documento":
+									{
+										Pnivel.Combo.Tabla = "";
+										// Pnivel.Combo.LblNombre.Text = "QryDocs.IntDocumento"
+										Pnivel.Combo.LblNombre.Text = "IntDocumento";
+
+										break;
+									}
+
+								case "":
+									{
+										break;
+									}
+
+								default:
+									{
+										//JAFM Cl_FuncionesForms.NoCampo(Pnivel.CboNivel.Text);
+										break;
+									}
+							}
+
+							break;
+						}
+
+					case "Comparativo":
+						{
+							break;
+						}
+
+					case "Comprobante Informe Diario":
+					case "Comprobante Informe Diario-T":
+						{
+							var switchExpr4 = Pnivel.CboNivel.Text;
+							switch (switchExpr4)
+							{
+								case "Transaccion":
+									{
+										Pnivel.Combo.Tabla = "TblTransacciones";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntTransaccion";
+										break;
+									}
+
+								case "Tarifa Iva":
+									{
+										Pnivel.Combo.Tabla = "TblIvas";
+										Pnivel.Combo.LblNombre.Text = "TblIvas.IntIdIva";
+										break;
+									}
+
+								case "Documento":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntDocumento";
+
+										break;
+									}
+
+								case "Establecimiento":
+									{
+										Pnivel.Combo.Tabla = "TblEstablecimientos";
+										Pnivel.Combo.LblNombre.Text = "TblEstablecimientos.StrIdEstablecimiento";
+										break;
+									}
+
+								case "Caja":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntCaja";
+
+										break;
+									}
+
+								case "Linea":
+									{
+										Pnivel.Combo.Tabla = "TblLineas";
+										Pnivel.Combo.LblNombre.Text = "TblLineas.StrIdLinea";
+										break;
+									}
+
+								case "Grupo":
+									{
+										Pnivel.Combo.Tabla = "TblGrupos";
+										Pnivel.Combo.LblNombre.Text = "TblGrupos.StrIdGrupo";
+										break;
+									}
+
+								case "Tipo":
+									{
+										Pnivel.Combo.Tabla = "TblTipos";
+										Pnivel.Combo.LblNombre.Text = "TblTipos.StrIdTipo";
+										break;
+									}
+
+								case "Producto":
+									{
+										Pnivel.Combo.Tabla = "TblProductos";
+										Pnivel.Combo.LblNombre.Text = "TblProductos.StrIdProducto";
+										break;
+									}
+
+								case "Usuario":
+									{
+										Pnivel.Combo.Tabla = "TblUsuarios";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrUsuarioGra";
+										break;
+									}
+
+								case "":
+									{
+										break;
+									}
+
+								default:
+									{
+										//JAFM Cl_FuncionesForms.NoCampo(Pnivel.CboNivel.Text);
+										break;
+									}
+							}
+
+							break;
+						}
+
+					case "Cuadre":
+						{
+							var switchExpr5 = Pnivel.CboNivel.Text;
+							switch (switchExpr5)
+							{
+								case "Transaccion":
+									{
+										Pnivel.Combo.Tabla = "TblTransacciones";
+										Pnivel.Combo.LblNombre.Text = "QryDocumentos.IntTransaccion";
+										break;
+									}
+
+								case "Documento":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "QryDocumentos.IntDocumento";
+
+										break;
+									}
+
+								case "Caja":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "QryDocumentos.IntCaja";
+										break;
+									}
+
+								case "Usuario":
+									{
+										Pnivel.Combo.Tabla = "TblUsuarios";
+										Pnivel.Combo.LblNombre.Text = "QryDocumentos.StrUsuario";
+										break;
+									}
+
+								case "":
+									{
+										break;
+									}
+
+								default:
+									{
+										//JAFM //JAFM Cl_FuncionesForms.NoCampo(Pnivel.CboNivel.Text);
+										break;
+									}
+							}
+
+							break;
+						}
+
+					case "Documentos-Pago":
+						{
+							var switchExpr6 = Pnivel.CboNivel.Text;
+							switch (switchExpr6)
+							{
+								case "Transaccion":
+									{
+										Pnivel.Combo.Tabla = "TblTransacciones";
+										Pnivel.Combo.LblNombre.Text = "QryDocumentosPago.IntTransaccion";
+										break;
+									}
+
+								case "Documento":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "QryDocumentosPago.IntDocumento";
+										break;
+									}
+
+								case "FormaPago":
+									{
+										Pnivel.Combo.Tabla = "TblFormasDePago";
+										Pnivel.Combo.LblNombre.Text = "TblFormasDePago.IntIdFormaPago";
+										break;
+									}
+
+								case "":
+									{
+										break;
+									}
+
+								default:
+									{
+										//JAFM //JAFM Cl_FuncionesForms.NoCampo(Pnivel.CboNivel.Text);
+										break;
+									}
+							}
+
+							break;
+						}
+
+					case "Documentos-Detalle":
+						{
+							var switchExpr7 = Pnivel.CboNivel.Text;
+							switch (switchExpr7)
+							{
+								case "Transaccion":
+									{
+										Pnivel.Combo.Tabla = "TblTransacciones";
+										Pnivel.Combo.LblNombre.Text = "QryDocumentosDetalle.IntTransaccion";
+										break;
+									}
+
+								case "Documento":
+									{
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "QryDocumentosDetalle.IntDocumento";
+										break;
+									}
+
+								case "":
+									{
+										break;
+									}
+
+								default:
+									{
+										//JAFM //JAFM Cl_FuncionesForms.NoCampo(Pnivel.CboNivel.Text);
+										break;
+									}
+							}
+
+							break;
+						}
+
+					case "Cierre Diario":
+						{
+							var switchExpr8 = Pnivel.CboNivel.Text;
+							switch (switchExpr8)
+							{
+								case "Caja":
+									{
+										Pnivel.Combo.Tabla = "TblEstacionesPos";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntCaja";
+										break;
+									}
+
+								case "Documento":
+									{
+										//JAFM //JAFM Pnivel.CboOrdenC.Properties.Items.Add("Descripcion3");
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntDocumento";
+										break;
+									}
+
+								case "FormaPago":
+									{
+										Pnivel.Combo.Tabla = "TblFormasDePago";
+										Pnivel.Combo.LblNombre.Text = "TblFormasDePago.IntIdFormaPago";
+										break;
+									}
+
+								case "Transaccion":
+									{
+										Pnivel.Combo.Tabla = "TblTransacciones";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntTransaccion";
+										break;
+									}
+
+								case "":
+									{
+										break;
+									}
+
+								default:
+									{
+										//JAFM Cl_FuncionesForms.NoCampo(Pnivel.CboNivel.Text);
+										break;
+									}
+							}
+
+							break;
+						}
+
+					case "Documentos Activos":
+						{
+							var switchExpr9 = Pnivel.CboNivel.Text;
+							switch (switchExpr9)
+							{
+								case "Documento":
+									{
+										//JAFM //JAFM Pnivel.CboOrdenC.Properties.Items.Add("Descripcion3");
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "QryDocumentos.IntDocumento";
+										break;
+									}
+
+								case "Transaccion":
+									{
+										Pnivel.Combo.Tabla = "TblTransacciones";
+										Pnivel.Combo.LblNombre.Text = "QryDocumentos.IntTransaccion";
+										break;
+									}
+
+								case "":
+									{
+										break;
+									}
+
+								default:
+									{
+										//JAFM //JAFM Cl_FuncionesForms.NoCampo(Pnivel.CboNivel.Text);
+										break;
+									}
+							}
+
+							break;
+						}
+
+					case "Admon Turno":
+						{
+							var switchExpr10 = Pnivel.CboNivel.Text;
+							switch (switchExpr10)
+							{
+								case "Caja":
+									{
+										Pnivel.Combo.Tabla = "TblCajas";
+										Pnivel.Combo.LblNombre.Text = "TblCajas.StrIdCaja";
+										break;
+									}
+
+								case "Producto":
+									{
+										Pnivel.Combo.Tabla = "TblProductos";
+										Pnivel.Combo.LblNombre.Text = "TblProductos.StrIdProducto";
+										break;
+									}
+
+								case "Turno":
+									{
+										Pnivel.Combo.Tabla = "TblTurnos";
+										Pnivel.Combo.LblNombre.Text = "TblTurnos.IntIdTurno";
+										break;
+									}
+
+								case "Vendedor":
+									{
+										Pnivel.Combo.Tabla = "TblVendedores";
+										Pnivel.Combo.LblNombre.Text = "TblVendedores.StrIdVendedor";
+										break;
+									}
+
+								case "":
+									{
+										break;
+									}
+
+								default:
+									{
+										//JAFM //JAFM Cl_FuncionesForms.NoCampo(Pnivel.CboNivel.Text);
+										break;
+									}
+							}
+
+							break;
+						}
+
+					case "Puntos Colombia":
+						{
+							// //JAFM Pnivel.CboOrdenC.Properties.Items.Add("Total")
+
+							var switchExpr11 = Pnivel.CboNivel.Text;
+							switch (switchExpr11)
+							{
+								case "CCosto":
+									{
+										Pnivel.Combo.Tabla = "TblCCosto";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrCCosto";
+										break;
+									}
+
+								case "Ciudad":
+									{
+										Pnivel.Combo.Tabla = "TblCiudades";
+										Pnivel.Combo.LblNombre.Text = "TblCiudades.StrIdCiudad";
+										break;
+									}
+
+								case "Documento":
+									{
+										//JAFM //JAFM Pnivel.CboOrdenC.Properties.Items.Add("Descripcion3");
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntDocumento";
+										//JAFM 
+										break;
+									}
+
+								case "SubCCosto":
+									{
+										Pnivel.Combo.Tabla = "TblSubCCosto";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrSubCCosto";
+										break;
+									}
+
+								case "Tercero":
+									{
+										Pnivel.Combo.Tabla = "TblTerceros";
+										Pnivel.Combo.LblNombre.Text = "TblTerceros.StrIdTercero";
+										break;
+									}
+
+								case "Transaccion":
+									{
+										Pnivel.Combo.Tabla = "TblTransacciones";
+										Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntTransaccion";
+										break;
+									}
+
+								case "Estatus":
+									{
+										// //JAFM Pnivel.CboOrdenC.Properties.Items.Add("Descripcion3")
+										Pnivel.Combo.Tabla = "";
+										Pnivel.Combo.LblNombre.Text = "tbltransaccionespuntoscolombia.IntExitoso";
+										break;
+									}
+
+								case "Tipo de Proceso":
+									{
+										Pnivel.Combo.Tabla = "TblTipoProcesoPuntosColombia";
+										Pnivel.Combo.LblNombre.Text = "TBLTRANSACCIONESPUNTOSCOLOMBIA.IntTipoTransaccion";
+										break;
+									}
+
+								case "":
+									{
+										break;
+									}
+
+								default:
+									{
+										//JAFM //JAFM Cl_FuncionesForms.NoCampo(Pnivel.CboNivel.Text);
+										break;
+									}
+							}
+
+							break;
+						}
+
+					default:
+						{
+							//JAFM Informe.CboInforme.Text = Informe.CboInforme.Text;
+							//JAFM //JAFM Cl_FuncionesForms.NoCampo(Pnivel.CboNivel.Text);
+							break;
+						}
+				}
+			}
+			catch (Exception ex)
+			{
+			}
+		}
 
 
 

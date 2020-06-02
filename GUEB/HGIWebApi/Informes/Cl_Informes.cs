@@ -9,6 +9,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Web;
+using Microsoft.VisualBasic;
 
 namespace HGIWebApi
 {
@@ -69,7 +70,7 @@ namespace HGIWebApi
 				return;
 			}
 
-			Asc = !Asc;
+			//JAFM Asc = !Asc;
 			try
 			{
 
@@ -575,7 +576,7 @@ namespace HGIWebApi
 		private void AdicionarCampo(byte PSeccion, byte PNivel, ref dynamic Campo, string PCampo, string PNombre, DataSet Lector, int izq, int Arr, int Ancho, int Alto, byte PObjeto, byte PTipoDato, byte PAlin, byte PTotal, string PFuente, float PTamano, bool PBolNegrilla, int Pborde, System.Drawing.Color PColorFondo, System.Drawing.Color PcolorTexto, System.Drawing.Color PcolorBorde, byte PRotacion, string PFormato, bool PCrece, bool PAjusteLinea, string PScript)
 		{
 
-			
+
 			switch (PObjeto)
 			{
 				case 0:
@@ -827,7 +828,7 @@ namespace HGIWebApi
 
 				if (!string.IsNullOrEmpty(PFormato))
 				{
-					Campo.Summary.FormatString = "{0:" + PFormato + "}";					
+					Campo.Summary.FormatString = "{0:" + PFormato + "}";
 				}
 				else
 				{
@@ -1372,6 +1373,184 @@ namespace HGIWebApi
 			}
 
 			return Evaluar;
+		}
+
+
+		//public static string GetCondCombo(HgiComboTabla hgicombo, string Pcond)
+		public static string GetCondCombo(NivelReporte.ComboClass hgicombo, string Pcond)
+		{
+			string GetCondComboRet;
+			GetCondComboRet = "";
+			string StrCond = "";
+			string Simbolo = string.Empty;
+			string Datos;
+			string Lista;
+			string RangoI;
+			string RangoF;
+			int Pos;
+			if (string.IsNullOrEmpty(Pcond))
+			{
+				return Pcond;
+			}
+
+			//Simbolo = Strings.Left(hgicombo.TxtClave.Text, 1);
+
+			hgicombo.TxtClave.Text = (hgicombo.TxtClave.Text == "") ? "*" : hgicombo.TxtClave.Text;
+
+			try
+			{
+				Simbolo = hgicombo.TxtClave.Text.Substring(0, 1);
+			}
+			catch (Exception)
+			{
+			}
+
+			try
+			{
+				Datos = hgicombo.TxtClave.Text.Substring(1, 1);
+			}
+			catch (Exception)
+			{
+			}
+
+			var switchExpr = hgicombo.TxtClave.Text;
+			switch (switchExpr)
+			{
+				case "*V":
+				case "*v":
+					{
+						if (hgicombo.Tabla == "TblTransacciones")
+						{
+							StrCond += "And " + Pcond + " IN " + System.Environment.NewLine;
+							StrCond += "(Select IntIdTransaccion From TblTransacciones " + System.Environment.NewLine;
+							StrCond += "Where  IntEmpresa = " + Cl_VariablesGlobales.EmpresaActual + System.Environment.NewLine;
+							StrCond += "And  IntFactura = 1)" + System.Environment.NewLine;
+						}
+
+						break;
+					}
+
+				default:
+					{
+						switch (Simbolo)
+						{
+
+							case "*":
+								{
+									break;
+								}
+							/*JAFM
+						case "=":
+							{
+								StrCond += " And " + Pcond + " = '" + Datos + "'" + System.Environment.NewLine;
+								break;
+							}
+
+					case "(":
+						{
+							Lista = "'" + Cl_FuncionesTexto.ReemplazaCaracter(Datos, ",", "','") + "'";
+							StrCond += "And " + Pcond + " IN (" + Lista + ")" + System.Environment.NewLine;
+							break;
+						}
+
+					case ")":
+						{
+							Lista = "'" + Cl_FuncionesTexto.ReemplazaCaracter(Datos, ",", "','") + "'";
+							StrCond += "And " + Pcond + " NOT IN (" + Lista + ")" + System.Environment.NewLine;
+							break;
+						}
+
+					case "-":
+						{
+							Pos = Strings.InStr(Datos, "-");
+							RangoI = Strings.Left(Datos, Pos - 1);
+							RangoF = Strings.Mid(Datos, Pos + 1);
+							StrCond += "And (" + Pcond + " >= '" + RangoI + "' And " + Pcond + " <= '" + RangoF + "')" + System.Environment.NewLine;
+							break;
+						}
+
+					case ".":
+						{
+							Pos = Strings.InStr(Datos, "-");
+							RangoI = Strings.Left(Datos, Pos - 1);
+							RangoF = Strings.Mid(Datos, Pos + 1);
+							StrCond += "And (" + Pcond + " <'" + RangoI + "' OR " + Pcond + " > '" + RangoF + "')" + System.Environment.NewLine;
+							break;
+						}
+
+					case ":":
+						{
+							StrCond += "And " + Pcond + " <> '" + Datos + "'" + System.Environment.NewLine;
+							break;
+						}
+
+					case ">":
+						{
+							StrCond += "And " + Pcond + " > '" + Datos + "'" + System.Environment.NewLine;
+							break;
+						}
+
+					case "<":
+						{
+							StrCond += "And " + Pcond + " < '" + Datos + "'" + System.Environment.NewLine;
+							break;
+						}
+
+					case "$":
+						{
+							if (hgicombo.Tabla == "TblBodegas")
+							{
+								StrCond += "And " + Pcond + " IN " + System.Environment.NewLine;
+								StrCond += "(Select IntIdBodega From TblBodegas " + System.Environment.NewLine;
+								StrCond += "Where  IntEstado = " + Datos + System.Environment.NewLine;
+								StrCond += ")" + System.Environment.NewLine;
+							}
+
+							break;
+						}
+						*/
+							default:
+								{
+									StrCond += "And " + Pcond + " = '" + hgicombo.TxtClave.Text + "'" + System.Environment.NewLine;
+									break;
+								}
+						}
+
+						break;
+					}
+			}
+			/*/*JAFM
+			var switchExpr1 = hgicombo.Tabla;
+			switch (switchExpr1)
+			{
+				
+				case "TblBodegas":
+					{
+						string Bodegas;
+						Bodegas = Cl_Versiones.PermisosExtras(3, 0, 0);
+						if (Bodegas != "NO")
+						{
+							StrCond += "And " + Pcond + " IN(" + Bodegas + ")" + System.Environment.NewLine;
+						}
+
+						break;
+					}
+					
+				case "TblTransacciones":
+					{
+						string Transacciones= string.Empty;
+						//JAFM Transacciones = Cl_Versiones.PermisosExtras(1, 0, 0);
+						if (Transacciones != "NO")
+						{
+							StrCond += "And " + Pcond + " IN(" + Transacciones + ")" + System.Environment.NewLine;
+							
+						}
+
+						break;
+					}
+			}
+			*/
+			return StrCond;
 		}
 
 

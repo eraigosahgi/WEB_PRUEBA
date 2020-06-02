@@ -232,8 +232,9 @@ public class NivelReporte
     {
         public TxtClaveClass TxtClave { get; set; }
         public LblNombreClass LblNombre { get; set; }
+		public string Tabla { get; set; }
 
-        public class TxtClaveClass
+		public class TxtClaveClass
         {
             public TxtClaveClass()
             {
@@ -249,7 +250,8 @@ public class NivelReporte
             }
             public string Text { get; set; }
         }
-    }
+		
+	}
 
 
 

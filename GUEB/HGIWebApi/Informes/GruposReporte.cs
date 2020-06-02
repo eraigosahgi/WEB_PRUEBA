@@ -27,161 +27,232 @@ namespace HGIWebApi
 
 		public GruposReporte(CondicionReporte condicion_grupo_reporte)
 		{
-			
 
-			TxtClaveClass TxtClave1 = new TxtClaveClass();
-
-			NivelReporte nivel1 = new NivelReporte();
-			nivel1.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[0].Campo;
-			nivel1.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[0].Alto;
-			nivel1.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[0].OrdenC;
-			nivel1.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[0].OrdenAsc;
-			nivel1.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[0].Muestra;
-			nivel1.PbolImprime = condicion_grupo_reporte.AGrupoRep[0].Muestra;
-			nivel1.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[0].Sp;
-			nivel1.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[0].Repite;
-			nivel1.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[0].Borde;			
-
-			nivel1.Combo.TxtClave = TxtClave1;
-			nivel1.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[0].Texto;
-
-			this.Nivel1 = nivel1;
-
-			NivelReporte nivel2 = new NivelReporte();
-			nivel2.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[1].Campo;
-			nivel2.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[1].Alto;
-			nivel2.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[1].OrdenC;
-			nivel2.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[1].OrdenAsc;
-			nivel2.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[1].Muestra;
-			nivel2.PbolImprime = condicion_grupo_reporte.AGrupoRep[1].Muestra;
-			nivel2.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[1].Sp;
-			nivel2.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[1].Repite;
-			nivel2.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[1].Borde;
-
-			TxtClaveClass TxtClave2 = new TxtClaveClass();
-			nivel2.Combo.TxtClave = TxtClave2;
-
-			nivel2.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[1].Texto;
-
-			this.Nivel2 = nivel2;
-
-			NivelReporte nivel3 = new NivelReporte();
-			nivel3.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[2].Campo;
-			nivel3.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[2].Alto;
-			nivel3.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[2].OrdenC;
-			nivel3.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[2].OrdenAsc;
-			nivel3.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[2].Muestra;
-			nivel3.PbolImprime = condicion_grupo_reporte.AGrupoRep[2].Muestra;
-			nivel3.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[2].Sp;
-			nivel3.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[2].Repite;
-			nivel3.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[2].Borde;
-
-			TxtClaveClass TxtClave3 = new TxtClaveClass();
-			nivel3.Combo.TxtClave = TxtClave3;
-			nivel3.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[2].Texto;
-
-			this.Nivel3 = nivel3;
-
-			NivelReporte nivel4 = new NivelReporte();
-			nivel4.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[3].Campo;
-			nivel4.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[3].Alto;
-			nivel4.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[3].OrdenC;
-			nivel4.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[3].OrdenAsc;
-			nivel4.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[3].Muestra;
-			nivel4.PbolImprime = condicion_grupo_reporte.AGrupoRep[3].Muestra;
-			nivel4.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[3].Sp;
-			nivel4.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[3].Repite;
-			nivel4.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[3].Borde;
-
-			TxtClaveClass TxtClave4 = new TxtClaveClass();			
-			nivel4.Combo.TxtClave = TxtClave4;
-			nivel4.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[3].Texto;
-
-			this.Nivel4 = nivel4;
-
-			NivelReporte nivel5 = new NivelReporte();
-			nivel5.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[4].Campo;
-			nivel5.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[4].Alto;
-			nivel5.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[4].OrdenC;
-			nivel5.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[4].OrdenAsc;
-			nivel5.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[4].Muestra;
-			nivel5.PbolImprime = condicion_grupo_reporte.AGrupoRep[4].Muestra;
-			nivel5.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[4].Sp;
-			nivel5.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[4].Repite;
-			nivel5.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[4].Borde;
-
-			TxtClaveClass TxtClave5 = new TxtClaveClass();
-			nivel5.Combo.TxtClave = TxtClave5;
-			nivel5.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[4].Texto;
-
-			this.Nivel5 = nivel5;
-
-			NivelReporte nivel6 = new NivelReporte();
-			nivel6.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[5].Campo;
-			nivel6.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[5].Alto;
-			nivel6.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[5].OrdenC;
-			nivel6.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[5].OrdenAsc;
-			nivel6.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[5].Muestra;
-			nivel6.PbolImprime = condicion_grupo_reporte.AGrupoRep[5].Muestra;
-			nivel6.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[5].Sp;
-			nivel6.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[5].Repite;
-			nivel6.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[5].Borde;
-
-			TxtClaveClass TxtClave6 = new TxtClaveClass();
-			nivel6.Combo.TxtClave = TxtClave6;
-			nivel6.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[5].Texto;
-
-			this.Nivel6 = nivel6;
-
-			NivelReporte nivel7 = new NivelReporte();
-			nivel7.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[6].Campo;
-			nivel7.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[6].Alto;
-			nivel7.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[6].OrdenC;
-			nivel7.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[6].OrdenAsc;
-			nivel7.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[6].Muestra;
-			nivel7.PbolImprime = condicion_grupo_reporte.AGrupoRep[6].Muestra;
-			nivel7.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[6].Sp;
-			nivel7.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[6].Repite;
-			nivel7.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[6].Borde;
-
-			TxtClaveClass TxtClave7 = new TxtClaveClass();
-			nivel7.Combo.TxtClave = TxtClave7;
-			nivel7.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[6].Texto;
-			this.Nivel7 = nivel7;
-			
-			this.VUltimo = 2;
-
-
-			this.AGrupoRep = condicion_grupo_reporte.AGrupoRep;
-			condicion_grupo_reporte.GruposReporte = this;
-
-			condicion_grupo_reporte.GruposReporte.ACampos = new Campos[7];
-
-
-			for (int i = 0; i < condicion_grupo_reporte.GruposReporte.ACampos.Length; i++)
+			try
 			{
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoO = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoC = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoD = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo1 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo2 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo3 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo4 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo5 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo6 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo7 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo8 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo9 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo10 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo11 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo12 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo13 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo14 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo15 = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoDO = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoDCA = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoDD = "";
-				condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoD1 = "";
+
+				TxtClaveClass TxtClave1 = new TxtClaveClass();
+
+
+				NivelReporte nivel1 = new NivelReporte();
+				nivel1.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[0].Campo;
+				nivel1.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[0].Alto;
+				nivel1.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[0].OrdenC;
+				nivel1.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[0].OrdenAsc;
+				nivel1.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[0].Muestra;
+				nivel1.PbolImprime = condicion_grupo_reporte.AGrupoRep[0].Muestra;
+				nivel1.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[0].Sp;
+				nivel1.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[0].Repite;
+				nivel1.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[0].Borde;
+
+				nivel1.Combo.TxtClave = TxtClave1;
+				nivel1.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[0].Texto;
+
+				LblNombreClass LblNombre1 = new LblNombreClass();
+				nivel1.Combo.LblNombre = LblNombre1;
+				nivel1.Combo.LblNombre.Text = condicion_grupo_reporte.AGrupoRep[0].Texto;
+
+				this.Nivel1 = nivel1;
+
+				NivelReporte nivel2 = new NivelReporte();
+				nivel2.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[1].Campo;
+				nivel2.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[1].Alto;
+				nivel2.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[1].OrdenC;
+				nivel2.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[1].OrdenAsc;
+				nivel2.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[1].Muestra;
+				nivel2.PbolImprime = condicion_grupo_reporte.AGrupoRep[1].Muestra;
+				nivel2.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[1].Sp;
+				nivel2.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[1].Repite;
+				nivel2.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[1].Borde;
+
+				TxtClaveClass TxtClave2 = new TxtClaveClass();
+				nivel2.Combo.TxtClave = TxtClave2;
+
+				nivel2.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[1].Texto;
+
+				LblNombreClass LblNombre2 = new LblNombreClass();
+				nivel2.Combo.LblNombre = LblNombre2;
+				nivel2.Combo.LblNombre.Text = condicion_grupo_reporte.AGrupoRep[1].Texto;
+
+				this.Nivel2 = nivel2;
+
+				NivelReporte nivel3 = new NivelReporte();
+				nivel3.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[2].Campo;
+				nivel3.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[2].Alto;
+				nivel3.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[2].OrdenC;
+				nivel3.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[2].OrdenAsc;
+				nivel3.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[2].Muestra;
+				nivel3.PbolImprime = condicion_grupo_reporte.AGrupoRep[2].Muestra;
+				nivel3.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[2].Sp;
+				nivel3.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[2].Repite;
+				nivel3.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[2].Borde;
+
+				TxtClaveClass TxtClave3 = new TxtClaveClass();
+				nivel3.Combo.TxtClave = TxtClave3;
+				nivel3.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[2].Texto;
+
+				LblNombreClass LblNombre3 = new LblNombreClass();
+				nivel3.Combo.LblNombre = LblNombre3;
+				nivel3.Combo.LblNombre.Text = condicion_grupo_reporte.AGrupoRep[2].Texto;
+
+				this.Nivel3 = nivel3;
+
+				NivelReporte nivel4 = new NivelReporte();
+				nivel4.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[3].Campo;
+				nivel4.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[3].Alto;
+				nivel4.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[3].OrdenC;
+				nivel4.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[3].OrdenAsc;
+				nivel4.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[3].Muestra;
+				nivel4.PbolImprime = condicion_grupo_reporte.AGrupoRep[3].Muestra;
+				nivel4.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[3].Sp;
+				nivel4.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[3].Repite;
+				nivel4.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[3].Borde;
+
+				TxtClaveClass TxtClave4 = new TxtClaveClass();
+				nivel4.Combo.TxtClave = TxtClave4;
+				nivel4.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[3].Texto;
+
+				LblNombreClass LblNombre4 = new LblNombreClass();
+				nivel4.Combo.LblNombre = LblNombre4;
+				nivel4.Combo.LblNombre.Text = condicion_grupo_reporte.AGrupoRep[3].Texto;
+
+				this.Nivel4 = nivel4;
+
+				NivelReporte nivel5 = new NivelReporte();
+				nivel5.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[4].Campo;
+				nivel5.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[4].Alto;
+				nivel5.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[4].OrdenC;
+				nivel5.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[4].OrdenAsc;
+				nivel5.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[4].Muestra;
+				nivel5.PbolImprime = condicion_grupo_reporte.AGrupoRep[4].Muestra;
+				nivel5.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[4].Sp;
+				nivel5.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[4].Repite;
+				nivel5.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[4].Borde;
+
+				TxtClaveClass TxtClave5 = new TxtClaveClass();
+				nivel5.Combo.TxtClave = TxtClave5;
+				nivel5.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[4].Texto;
+
+				LblNombreClass LblNombre5 = new LblNombreClass();
+				nivel5.Combo.LblNombre = LblNombre5;
+				nivel5.Combo.LblNombre.Text = condicion_grupo_reporte.AGrupoRep[4].Texto;
+
+				this.Nivel5 = nivel5;
+
+				NivelReporte nivel6 = new NivelReporte();
+				nivel6.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[5].Campo;
+				nivel6.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[5].Alto;
+				nivel6.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[5].OrdenC;
+				nivel6.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[5].OrdenAsc;
+				nivel6.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[5].Muestra;
+				nivel6.PbolImprime = condicion_grupo_reporte.AGrupoRep[5].Muestra;
+				nivel6.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[5].Sp;
+				nivel6.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[5].Repite;
+				nivel6.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[5].Borde;
+
+				TxtClaveClass TxtClave6 = new TxtClaveClass();
+				nivel6.Combo.TxtClave = TxtClave6;
+				nivel6.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[5].Texto;
+
+				LblNombreClass LblNombre6 = new LblNombreClass();
+				nivel6.Combo.LblNombre = LblNombre6;
+				nivel6.Combo.LblNombre.Text = condicion_grupo_reporte.AGrupoRep[5].Texto;
+
+				this.Nivel6 = nivel6;
+
+				NivelReporte nivel7 = new NivelReporte();
+				nivel7.CboNivel.Text = condicion_grupo_reporte.AGrupoRep[6].Campo;
+				nivel7.TxtAlto.EditValue = condicion_grupo_reporte.AGrupoRep[6].Alto;
+				nivel7.CboOrdenC.Text = condicion_grupo_reporte.AGrupoRep[6].OrdenC;
+				nivel7.ChkAsc.Checked = condicion_grupo_reporte.AGrupoRep[6].OrdenAsc;
+				nivel7.ChkMuestra.Checked = condicion_grupo_reporte.AGrupoRep[6].Muestra;
+				nivel7.PbolImprime = condicion_grupo_reporte.AGrupoRep[6].Muestra;
+				nivel7.ChkSp.Checked = condicion_grupo_reporte.AGrupoRep[6].Sp;
+				nivel7.ChkRepite.Checked = condicion_grupo_reporte.AGrupoRep[6].Repite;
+				nivel7.CboBorde.EditValue = condicion_grupo_reporte.AGrupoRep[6].Borde;
+
+				TxtClaveClass TxtClave7 = new TxtClaveClass();
+				nivel7.Combo.TxtClave = TxtClave7;
+				nivel7.Combo.TxtClave.Text = condicion_grupo_reporte.AGrupoRep[6].Texto;
+
+				LblNombreClass LblNombre7 = new LblNombreClass();
+				nivel7.Combo.LblNombre = LblNombre7;
+				nivel7.Combo.LblNombre.Text = condicion_grupo_reporte.AGrupoRep[6].Texto;
+
+				this.Nivel7 = nivel7;
+
+
+				if (Nivel1.CboNivel.Text != "")
+				{
+					this.VUltimo = 1;
+				}
+
+				if (Nivel2.CboNivel.Text != "")
+				{
+					this.VUltimo = 2;
+				}
+
+				if (Nivel3.CboNivel.Text != "")
+				{
+					this.VUltimo = 3;
+				}
+
+				if (Nivel4.CboNivel.Text != "")
+				{
+					this.VUltimo = 4;
+				}
+
+				if (Nivel5.CboNivel.Text != "")
+				{
+					this.VUltimo = 5;
+				}
+
+				if (Nivel6.CboNivel.Text != "")
+				{
+					this.VUltimo = 6;
+				}
+
+				if (Nivel7.CboNivel.Text != "")
+				{
+					this.VUltimo = 7;
+				}
+
+
+				this.AGrupoRep = condicion_grupo_reporte.AGrupoRep;
+				condicion_grupo_reporte.GruposReporte = this;
+
+				condicion_grupo_reporte.GruposReporte.ACampos = new Campos[7];
+
+
+				for (int i = 0; i < condicion_grupo_reporte.GruposReporte.ACampos.Length; i++)
+				{
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoO = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoC = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoD = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo1 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo2 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo3 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo4 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo5 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo6 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo7 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo8 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo9 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo10 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo11 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo12 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo13 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo14 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampo15 = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoDO = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoDCA = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoDD = "";
+					condicion_grupo_reporte.GruposReporte.ACampos[i].StrCampoD1 = "";
+				}
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(string.Format("Se ha producido un error inicializando GrupoReportes, ", ex.Message));
 			}
 
 
@@ -196,6 +267,53 @@ namespace HGIWebApi
 			//// Agregue cualquier inicialización después de la llamada a InitializeComponent().
 
 		}
+
+
+
+
+		public string GetCondicion()
+		{
+			string StrCondicion = "";
+			if (Nivel1.CboNivel.Text != "")
+			{
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel1.Combo, Nivel1.Combo.LblNombre.Text);
+			}
+
+			if (Nivel2.CboNivel.Text != "")
+			{
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel2.Combo, Nivel2.Combo.LblNombre.Text);
+			}
+
+			if (Nivel3.CboNivel.Text != "")
+			{
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel3.Combo, Nivel3.Combo.LblNombre.Text);
+			}
+
+			if (Nivel4.CboNivel.Text != "")
+			{
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel4.Combo, Nivel4.Combo.LblNombre.Text);
+			}
+
+			if (Nivel5.CboNivel.Text != "")
+			{
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel5.Combo, Nivel5.Combo.LblNombre.Text);
+			}
+
+			if (Nivel6.CboNivel.Text != "")
+			{
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel6.Combo, Nivel6.Combo.LblNombre.Text);
+			}
+
+			if (Nivel7.CboNivel.Text != "")
+			{
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel7.Combo, Nivel7.Combo.LblNombre.Text);
+			}
+
+			return StrCondicion;
+		}
+
+
+
 
 		/*
 		public class GruposReporte

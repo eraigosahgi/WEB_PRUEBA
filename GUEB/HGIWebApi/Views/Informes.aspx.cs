@@ -22,32 +22,49 @@ namespace HGIWebApi.Views
 		public string StrScript;
 		protected void Page_Load(object sender, EventArgs e)
 		{
-			
-			if (!string.IsNullOrWhiteSpace(Request.Form["auth"]))
+
+			try
 			{
+				if (!string.IsNullOrWhiteSpace(Request.Form["auth"]))
+				{
 
-				ModeloAutenticacion auth = JsonConvert.DeserializeObject<ModeloAutenticacion>(Request.Form["auth"]);
+					ModeloAutenticacion auth = JsonConvert.DeserializeObject<ModeloAutenticacion>(Request.Form["auth"]);
 
-				CondicionReporte condicion_grupo_reporte = JsonConvert.DeserializeObject<CondicionReporte>(Request.Form["grupo_reporte"]);
+					CondicionReporte condicion_grupo_reporte = JsonConvert.DeserializeObject<CondicionReporte>(Request.Form["grupo_reporte"]);
 
-				Inf = new DevExpress.XtraReports.UI.XtraReport();
-				////**********************************
-				this.Detail = new DevExpress.XtraReports.UI.DetailBand();
+					Inf = new DevExpress.XtraReports.UI.XtraReport();
+					////**********************************
+					this.Detail = new DevExpress.XtraReports.UI.DetailBand();
 
-				this.PageHeader = new DevExpress.XtraReports.UI.PageHeaderBand();
-				this.PageFooter = new DevExpress.XtraReports.UI.PageFooterBand();
-				this.xrPageInfo1 = new DevExpress.XtraReports.UI.XRPageInfo();
+					this.PageHeader = new DevExpress.XtraReports.UI.PageHeaderBand();
+					this.PageFooter = new DevExpress.XtraReports.UI.PageFooterBand();
+					this.xrPageInfo1 = new DevExpress.XtraReports.UI.XRPageInfo();
 
-				Ctrl_Empresas empresa = new Ctrl_Empresas(auth);
 
-				TblEmpresas tblempresa = empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+					Ctrl_Empresas empresa = new Ctrl_Empresas(auth);
 
-				Ctrl_IDocumentos IDocumentos = new Ctrl_IDocumentos(auth, tblempresa);
-				Inf = IDocumentos.GenerarInforme(Inf,auth, condicion_grupo_reporte);
-				ASPxWebDocumentViewerWeb.OpenReport(Inf);
+					TblEmpresas tblempresa = empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
+					Ctrl_IDocumentos IDocumentos = new Ctrl_IDocumentos(auth, tblempresa);
+
+					try
+					{
+						Inf = IDocumentos.GenerarInforme(Inf, auth, condicion_grupo_reporte);
+					}
+					catch (Exception ex)
+					{
+						throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes, ",ex));
+					}
+
+					ASPxWebDocumentViewerWeb.OpenReport(Inf);
+
+				}
 
 			}
-	
+			catch (Exception ex)
+			{
+				throw new ApplicationException(string.Format("Se ha producido un error al recibir los parametros del Informe, ", ex.Message));
+			}
 
 		}
 	}

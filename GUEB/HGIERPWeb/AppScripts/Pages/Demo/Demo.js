@@ -148,6 +148,35 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 				},
 				success: function (datos) {
 
+
+					if (dataGrid._options.dataSource[0].TieneMaestro && txt_hgi_Lista_Filtro_1 == "" && dataGrid._options.dataSource[0].Texto != "") {
+						dataGrid._options.dataSource[0].Texto = "*";
+					}
+
+					if (dataGrid._options.dataSource[1].TieneMaestro && txt_hgi_Lista_Filtro_2 == "" && dataGrid._options.dataSource[1].Texto != "") {
+						dataGrid._options.dataSource[1].Texto = "*";
+					}
+
+					if (dataGrid._options.dataSource[2].TieneMaestro && txt_hgi_Lista_Filtro_3 == "" && dataGrid._options.dataSource[2].Texto != "") {
+						dataGrid._options.dataSource[2].Texto = "*";
+					}
+
+					if (dataGrid._options.dataSource[3].TieneMaestro && txt_hgi_Lista_Filtro_4 == "" && dataGrid._options.dataSource[3].Texto != "") {
+						dataGrid._options.dataSource[3].Texto = "*";
+					}
+
+					if (dataGrid._options.dataSource[4].TieneMaestro && txt_hgi_Lista_Filtro_5 == "" && dataGrid._options.dataSource[4].Texto != "") {
+						dataGrid._options.dataSource[4].Texto = "*";
+					}
+
+					if (dataGrid._options.dataSource[5].TieneMaestro && txt_hgi_Lista_Filtro_6 == "" && dataGrid._options.dataSource[5].Texto != "") {
+						dataGrid._options.dataSource[5].Texto = "*";
+					}
+
+					if (dataGrid._options.dataSource[6].TieneMaestro && txt_hgi_Lista_Filtro_7 == "" && dataGrid._options.dataSource[6].Texto != "") {
+						dataGrid._options.dataSource[6].Texto = "*";
+					}
+
 					var reporte = {
 						Informe: txt_hgi_Informe_Documentos,
 						OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Documentos,
@@ -156,8 +185,7 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 						AGrupoRep: dataGrid._options.dataSource
 					}
 
-					//window.open(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx?auth=" + JSON.stringify(datos) + "&reporte=" + JSON.stringify(reporte));
-
+					
 					openWindowWithPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
 						auth: JSON.stringify(datos),
 						grupo_reporte: JSON.stringify(reporte)
@@ -302,12 +330,8 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 						searchEnabled: true,
 						displayExpr: "campo",
 						valueExpr: "campo",
-						//value: options.data.Campo,
-						onSelectionChanged: function (data) {
-							console.log("Selecction", data);
-						},
 						onValueChanged: function (data) {
-							console.log("Cambio");
+
 							options.data.Campo = data.value;
 
 							if (data.value == null) {
@@ -334,15 +358,16 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 				caption: "Texto",
 				cellTemplate: function (container, options) {
 
-
 					$('<div id="Texto_Filtro_' + options.data.ID + '"></div>').dxTextBox({
-						value: options.data.Texto,
-						placeholder: "  *                                 TODOS",
+						value: (options.data.Texto == "") ? "*" : options.data.Texto,
+						placeholder: "*",
+						inputAttr: {
+							style: "margin-left: 60px;"
+						},
 						visible: false,
 						onValueChanged: function (data) {
-							options.data.Texto = data.value;
+							options.data.Texto = (data.value == "") ? "*" : data.value;
 						}
-
 					}).appendTo(container);
 
 					SrvComboTabla.ObtenerFiltro({
@@ -356,14 +381,11 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 						Nombre_Function: "TeclaEnterInformeDocumentos_" + options.data.ID + "();",
 					}).then(function (Datos) {
 						$(Datos).appendTo(container);
-						//asignarValorComboTabla(options.data.ID, options.data.Texto);
 						setTimeout(function (e) {
 							LimpiarFiltro(options.data.ID);
 						}, 1000);
 
 					});
-
-
 
 				}
 
@@ -555,8 +577,9 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 		lista_campos.forEach(function (d) {
 			var datos_servicio;
 			if (campo == d.campo) {
-
+				dataGrid._options.dataSource[id - 1].Texto = "*";
 				if (d.ruta_servicio != "") {
+					dataGrid._options.dataSource[id - 1].TieneMaestro = true;
 					//*******************
 					$.ajax({
 						url: sessionStorage.getItem("RutaServicios") + d.ruta_servicio + "?valida_permiso=false", type: 'GET',
@@ -616,6 +639,7 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 					$('#ComboTabla_Lista_Filtro_' + id).show();
 					$('#Texto_Filtro_' + id).dxTextBox({ visible: false });
 				} else {
+					dataGrid._options.dataSource[id - 1].TieneMaestro = false;
 					$('#ComboTabla_Lista_Filtro_' + id).hide();
 					$('#Texto_Filtro_' + id).dxTextBox({ visible: true });
 				}
@@ -624,13 +648,17 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 
 	}
 
+
+
+
+
+
+
 	$scope.TeclaEnterInformeDocumentos_1Ctrl = function (valor) {
 		dataGrid._options.dataSource[0].Texto = valor;
 		setTimeout(function (e) {
 			$('#txtCampo_2').focus();
 		}, 1000);
-
-
 	}
 
 	$scope.TeclaEnterInformeDocumentos_2Ctrl = function (valor) {
@@ -815,16 +843,16 @@ var data_bordes = [
     { ID: 15, Descripcion: "Todo", icon: "" },
 	{ ID: 1, Descripcion: "Izquierda", icon: "" },
 	{ ID: 4, Descripcion: "Derecha", icon: "" },
-	{ ID: 14, Descripcion: "Izquierda-Derecha", icon: "" },	
-	{ ID: 29, Descripcion: "Izquieda-Derecha-Arriba", icon: "" },	
+	{ ID: 14, Descripcion: "Izquierda-Derecha", icon: "" },
+	{ ID: 29, Descripcion: "Izquieda-Derecha-Arriba", icon: "" },
 ];
 
 
 var data_informes = [
     { ID: 1, Descripcion: "Documentos" },
-    { ID: 2, Descripcion: "DocumentosT" },
-    { ID: 3, Descripcion: "Detalle" },
-    { ID: 4, Descripcion: "DetalleT" }
+    //{ ID: 2, Descripcion: "DocumentosT" },
+    //{ ID: 3, Descripcion: "Detalle" },
+    //{ ID: 4, Descripcion: "DetalleT" }
 ];
 
 
@@ -863,4 +891,45 @@ function TeclaEnterInformeDocumentos_6() {
 function TeclaEnterInformeDocumentos_7() {
 
 	angular.element('#DemoController').scope().TeclaEnterInformeDocumentos_7Ctrl(txt_hgi_Lista_Filtro_7);
+}
+
+function TeclaEnter_1Ctrl(valor) {
+	console.log(valor);
+	dataGrid._options.dataSource[0].Texto = valor;
+	setTimeout(function (e) {
+		$('#txtCampo_2').focus();
+	}, 1000);
+}
+function TeclaEnter_2Ctrl(valor) {
+	dataGrid._options.dataSource[1].Texto = valor;
+	setTimeout(function (e) {
+		$('#txtCampo_3').focus();
+	}, 1000);
+}
+function TeclaEnter_3Ctrl(valor) {
+	dataGrid._options.dataSource[2].Texto = valor;
+	setTimeout(function (e) {
+		$('#txtCampo_4').focus();
+	}, 1000);
+}
+function TeclaEnter_4Ctrl(valor) {
+	dataGrid._options.dataSource[3].Texto = valor;
+	setTimeout(function (e) {
+		$('#txtCampo_5').focus();
+	}, 1000);
+}
+function TeclaEnter_5Ctrl(valor) {
+	dataGrid._options.dataSource[4].Texto = valor;
+	setTimeout(function (e) {
+		$('#txtCampo_6').focus();
+	}, 1000);
+}
+function TeclaEnter_6Ctrl(valor) {
+	dataGrid._options.dataSource[5].Texto = valor;
+	setTimeout(function (e) {
+		$('#txtCampo_7').focus();
+	}, 1000);
+}
+function TeclaEnter_7Ctrl(valor) {
+	dataGrid._options.dataSource[6].Texto = valor;
 }
