@@ -143,7 +143,7 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _documento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
 
@@ -188,6 +188,99 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 			{
 				//Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
 
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/ConDocumentos/Actualizar")]
+		public HttpResponseMessage Actualizar(TblConDocumentos TblConDocumentos)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _documento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
+
+				//Guardamos registro
+				TblConDocumentos documento = _documento.Actualizar(TblConDocumentos);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					habilitar_documento = true,
+					documento.StrComprobante,
+					documento.IntDocumento,
+					documento.DatFecha,
+					detalles = documento.TblConDetalleDocumentos.Select(det => new
+					{
+						det.StrComprobante,
+						det.IntDocumento,
+						det.StrCuentaPCGA,
+						det.StrCuentaNIIF,
+						det.StrDetalle,
+						det.StrTercero,
+						det.StrReferencia,
+						det.IntDebito,
+						det.IntCredito,
+						det.IntBase,
+						det.IntBase2,
+						det.IdSeguridad,
+						det.IntId
+					}).OrderBy(d => d.IntId),
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/ConDocumentos/Eliminar")]
+		public HttpResponseMessage Eliminar(Guid doc_idSeguridad)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _documento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
+
+				TblConDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
+
+				_documento.Eliminar(documento);
+
+				return Request.CreateResponse(HttpStatusCode.OK, _documento);
+			}
+			catch (ExcepcionHgi e)
+			{
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}

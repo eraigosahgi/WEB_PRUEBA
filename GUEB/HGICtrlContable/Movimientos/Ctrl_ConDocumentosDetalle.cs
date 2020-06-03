@@ -47,21 +47,20 @@ namespace HGICtrlContable.Movimientos
 				}
 
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
 				string mensaje_adicional = string.Empty;
 
-				//if (objeto != null)
-				//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-
-				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				if (string.IsNullOrEmpty(e.Message))
 				{
 					if (objeto != null)
-						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+						mensaje_adicional = string.Format("Comprobante '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.StrComprobante, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
 				}
 				else
 				{
-					mensaje_adicional = e.Excepcion.Message;
+					mensaje_adicional = e.Message;
 				}
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
@@ -88,21 +87,20 @@ namespace HGICtrlContable.Movimientos
 				this.Delete(objeto);
 				objeto_retorno = objeto;
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
 				string mensaje_adicional = string.Empty;
 
-				//if (objeto != null)
-				//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-
-				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				if (string.IsNullOrEmpty(e.Message))
 				{
 					if (objeto != null)
-						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+						mensaje_adicional = string.Format("Comprobante '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.StrComprobante, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
 				}
 				else
 				{
-					mensaje_adicional = e.Excepcion.Message;
+					mensaje_adicional = e.Message;
 				}
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
@@ -179,13 +177,79 @@ namespace HGICtrlContable.Movimientos
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+				if (string.IsNullOrEmpty(e.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Comprobante '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.StrComprobante, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+				}
+				else
+				{
+					mensaje_adicional = e.Message;
+				}
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
 
 			return objeto;
+		}
+
+		/// <summary>
+		/// Actualiza el detalle y los totales del documento
+		/// </summary>
+		/// <param name="objeto">Objeto Tbl del detalle que tiene modificacion</param>
+		/// <returns>Objeto Tbl del documento con totales Actualizados</returns>
+		public TblConDocumentos ActualizarDocumentoDet(TblConDetalleDocumentos objeto)
+		{
+
+			TblConDocumentos documento = new TblConDocumentos();
+
+			try
+			{
+				Ctrl_ConDocumentos _documento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(autenticacion);
+				documento = _documento.ConsultarPorCodigo(objeto.StrComprobante, objeto.IntDocumento);
+
+				if (_documento.Validar(documento, 1, 2) == true)
+				{
+					TblConDetalleDocumentos objeto_bd = new TblConDetalleDocumentos();
+
+					objeto_bd = ConsultarPorCodigo(objeto.IdSeguridad);
+
+					if (objeto_bd == null)
+						throw new ApplicationException("No se encontraron datos para actualizar.");
+
+					Eliminar(objeto_bd);
+
+					//*******Se debe tomar el modo contable de la autenticacion del usuario
+					objeto_bd = Convertir(objeto, 0);
+
+					objeto_bd = this.Add(objeto_bd);
+
+				}
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (string.IsNullOrEmpty(e.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Comprobante '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.StrComprobante, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+				}
+				else
+				{
+					mensaje_adicional = e.Message;
+				}
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return documento;
+
 		}
 
 
