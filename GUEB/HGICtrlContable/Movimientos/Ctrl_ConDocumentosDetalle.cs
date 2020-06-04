@@ -39,7 +39,7 @@ namespace HGICtrlContable.Movimientos
 
 				if (_documento.Validar(documento, 0, 2) == true)
 				{
-					objeto = Convertir(objeto,0);
+					objeto = Convertir(objeto, autenticacion.App_Parametros.UsuarioModoContable);
 					//objeto = CalcularValores(objeto);
 					objeto.IdSeguridad = Guid.NewGuid();
 
@@ -140,7 +140,7 @@ namespace HGICtrlContable.Movimientos
 
 				//***** obtener la cuenta del plan contable y validar si tiene base marcado y el porcentaje es mayor a 0
 				Ctrl_PlanContable _cuenta = new Ctrl_PlanContable(autenticacion);
-				PlanContable cuenta = _cuenta.Consultar(cuenta_doc, 0);
+				PlanContable cuenta = _cuenta.Consultar(cuenta_doc, modo_operacion);
 
 				if (cuenta.Base > 0 && cuenta.Porcentaje > 0)
 					objeto.IntBase = (objeto.IntCredito > 0) ? (objeto.IntCredito * cuenta.Porcentaje) : (objeto.IntDebito * cuenta.Porcentaje);
@@ -222,7 +222,7 @@ namespace HGICtrlContable.Movimientos
 					Eliminar(objeto_bd);
 
 					//*******Se debe tomar el modo contable de la autenticacion del usuario
-					objeto_bd = Convertir(objeto, 0);
+					objeto_bd = Convertir(objeto, autenticacion.App_Parametros.UsuarioModoContable);
 
 					objeto_bd = this.Add(objeto_bd);
 
