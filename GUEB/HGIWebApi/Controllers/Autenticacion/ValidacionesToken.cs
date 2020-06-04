@@ -60,6 +60,9 @@ namespace HGIWebApi.Controllers.Autenticacion
 
 					TblUsuarios usuario = controlador_usuario.Consultar(datos_token.CodigoUsuario);
 
+					//*****Se debe agregar validacion si esta ingresando a contable para obtener el modo en que esta trabajando
+					modelo_autenticacion.App_Parametros.UsuarioModoContable = usuario.IntModoCo;
+
 					if ((usuario.IdToken.ToString() != datos_token.UsuarioToken))
 					{
 						throw new Exception("Se ha iniciado sesión desde otra ubicación.");
