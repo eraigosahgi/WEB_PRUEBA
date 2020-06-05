@@ -377,6 +377,39 @@ namespace HGICtrlGeneral.Usuarios
 			}
 		}
 
+
+
+
+
+		/// <summary>
+		/// Obtiene la lista de informes disponibles por usuario
+		/// </summary>
+		/// <param name="usuario"></param>
+		/// <returns></returns>
+		public List<PermisoUsuario> ConsultarListaInformes(string usuario,string informes)
+		{
+			try
+			{
+				// obtiene aplicaciones relacionadas
+				List<PermisoUsuario> datos = ConsultarPorUsuario(usuario, "*");
+
+				List<PermisoUsuario> resultado = new List<PermisoUsuario>();
+				foreach (var item in datos)
+				{
+					if (item.OpcionPadre == informes)
+					{
+						resultado.Add(item);
+					}
+				}
+
+				return resultado;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
 		/// <summary>
 		/// Obtiene las aplicaciones relacionadas para la consulta de permisos
 		/// </summary>
