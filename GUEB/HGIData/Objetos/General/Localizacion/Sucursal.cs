@@ -10,7 +10,7 @@ namespace HGIData.Objetos
 	{
 		public string Id { get; set; }
 		public string Descripcion { get; set; }
-		public string Dato1 { get; set; }
+		public int Dato1 { get; set; }
 		public short Estado { get; set; }
 
 	}

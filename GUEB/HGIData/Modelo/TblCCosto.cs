@@ -27,6 +27,7 @@ namespace HGIData.Modelo
             this.TblVariablesDetalle = new HashSet<TblVariablesDetalle>();
         }
     
+        public short IntEmpresa { get; set; }
         public string StrIdCCosto { get; set; }
         public string StrDescripcion { get; set; }
         public string StrGrupo { get; set; }

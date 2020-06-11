@@ -10,16 +10,25 @@ using System.Web.Security;
 using System.Web.SessionState;
 
 namespace HGIWebApi
-{	public class WebApiApplication : System.Web.HttpApplication
+{
+	public class WebApiApplication : System.Web.HttpApplication
 	{
 
 		protected void Application_Start(object sender, EventArgs e)
 		{
-			DevExpress.XtraReports.Configuration.Settings.Default.UserDesignerOptions.DataBindingMode = DevExpress.XtraReports.UI.DataBindingMode.Expressions;
-			DevExpress.XtraReports.Web.WebDocumentViewer.Native.WebDocumentViewerBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default;
-			DevExpress.XtraReports.Web.QueryBuilder.Native.QueryBuilderBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default;
-			DevExpress.XtraReports.Web.ReportDesigner.Native.ReportDesignerBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default;
-			
+
+			try
+			{
+				DevExpress.XtraReports.Configuration.Settings.Default.UserDesignerOptions.DataBindingMode = DevExpress.XtraReports.UI.DataBindingMode.Expressions;
+				DevExpress.XtraReports.Web.WebDocumentViewer.Native.WebDocumentViewerBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default;
+				DevExpress.XtraReports.Web.QueryBuilder.Native.QueryBuilderBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default;
+				DevExpress.XtraReports.Web.ReportDesigner.Native.ReportDesignerBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default;
+			}
+			catch (Exception exc)
+			{
+				throw new Exception(string.Format("Error al establecer la configuración Global.asax/DevExpress.XtraReports - {0}", exc.Message));
+			}
+
 			DevExpress.Web.ASPxWebControl.CallbackError += new EventHandler(Application_Error);
 
 			HttpConfiguration configuration = GlobalConfiguration.Configuration;

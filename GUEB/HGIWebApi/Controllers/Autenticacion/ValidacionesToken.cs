@@ -49,19 +49,22 @@ namespace HGIWebApi.Controllers.Autenticacion
 					opcion_usuario = clase_permisos.ConsultarPorUsuario(datos_token.CodigoUsuario, codigo_opcion).FirstOrDefault();
 				}
 
+
+				Ctrl_Usuarios controlador_usuario = new Ctrl_Usuarios(modelo_autenticacion);
+
+				TblUsuarios usuario = controlador_usuario.Consultar(datos_token.CodigoUsuario);
+				modelo_autenticacion.App_Parametros.UsuarioNombre = usuario.StrNombre;
+
+				//*****Se debe agregar validacion si esta ingresando a contable para obtener el modo en que esta trabajando
+				modelo_autenticacion.App_Parametros.UsuarioModoContable = usuario.IntModoCo;
+
+
 				//Validamos que el token del usuario(token id usuario), si es diferente es porque entraron a otra sesión con el mismo usuario
 				if (!string.IsNullOrEmpty(codigo_opcion))
 				{
 
 					if (opcion_usuario == null)
 						throw new ApplicationException(string.Format("El usuario no tiene permisos para la ejecución"));
-
-					Ctrl_Usuarios controlador_usuario = new Ctrl_Usuarios(modelo_autenticacion);
-
-					TblUsuarios usuario = controlador_usuario.Consultar(datos_token.CodigoUsuario);
-
-					//*****Se debe agregar validacion si esta ingresando a contable para obtener el modo en que esta trabajando
-					modelo_autenticacion.App_Parametros.UsuarioModoContable = usuario.IntModoCo;
 
 					if ((usuario.IdToken.ToString() != datos_token.UsuarioToken))
 					{

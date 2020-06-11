@@ -13,7 +13,7 @@ using HGIData.Objetos;
 
 namespace HGICtrlContable.Movimientos
 {
-	public class Ctrl_ConDocumentos : BaseObject<TblConDocumentos>
+	public partial class Ctrl_ConDocumentos : BaseObject<TblConDocumentos>
 	{
 
 		#region Constructores 
@@ -30,9 +30,9 @@ namespace HGICtrlContable.Movimientos
 		{
 			var datos = (from item in context.TblConDocumentos
 					.Include("TblConDetalleDocumentos")
-				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && item.StrComprobante.Equals(codigo_comprobante)
-				select item).ToList();
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.StrComprobante.Equals(codigo_comprobante)
+						 select item).ToList();
 
 			return datos;
 		}
@@ -67,7 +67,7 @@ namespace HGICtrlContable.Movimientos
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 					  && item.StrComprobante.Equals(codigo_comprobante)
 					  && item.IntDocumento == documento
-				select item).FirstOrDefault();
+						 select item).FirstOrDefault();
 
 			return datos;
 		}
@@ -232,7 +232,7 @@ namespace HGICtrlContable.Movimientos
 
 				}
 
-				
+
 			}
 			catch (Exception e)
 			{
@@ -267,7 +267,7 @@ namespace HGICtrlContable.Movimientos
 				if (Validar(objeto, 1, 1) == true)
 				{
 					objeto_bd.DatFecha = objeto.DatFecha;
-					
+
 					objeto_bd = this.Edit(objeto_bd);
 
 				}
@@ -293,7 +293,7 @@ namespace HGICtrlContable.Movimientos
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
 
-			
+
 			return objeto_bd;
 		}
 

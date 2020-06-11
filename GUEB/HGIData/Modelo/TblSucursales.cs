@@ -25,9 +25,9 @@ namespace HGIData.Modelo
             this.TblEmpleados = new HashSet<TblEmpleados>();
             this.TblPresupuesto = new HashSet<TblPresupuesto>();
             this.TblVariablesDetalle = new HashSet<TblVariablesDetalle>();
-            this.TblVendedores = new HashSet<TblVendedores>();
         }
     
+        public short IntEmpresa { get; set; }
         public string StrIdSucursal { get; set; }
         public string StrDescripcion { get; set; }
         public Nullable<int> IntDato1 { get; set; }
@@ -50,7 +50,5 @@ namespace HGIData.Modelo
         public virtual ICollection<TblPresupuesto> TblPresupuesto { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblVariablesDetalle> TblVariablesDetalle { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblVendedores> TblVendedores { get; set; }
     }
 }

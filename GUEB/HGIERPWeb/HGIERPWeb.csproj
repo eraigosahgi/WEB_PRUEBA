@@ -213,6 +213,7 @@
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProductos.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvCalendario.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvEmpresas.js" />
+    <Content Include="AppScripts\Services\Contable\Configuracion\SrvComprobantes.js" />
     <Content Include="AppScripts\Services\General\ApiFE\SrvFEResolucion.js" />
     <Content Include="AppScripts\Services\General\DatosFijos.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvFormasPago.js" />
@@ -3250,7 +3251,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54634/</IISUrl>
+          <IISUrl>http://localhost:55623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

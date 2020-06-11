@@ -8,7 +8,7 @@ namespace HGIData.Objetos
 {
 	public class SubcentroCosto
 	{
-		public string id { get; set; }
+		public string Id { get; set; }
 		public string Descripcion { get; set; }
 		public short Estado { get; set; }
 	}

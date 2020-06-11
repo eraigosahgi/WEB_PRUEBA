@@ -45,7 +45,6 @@ namespace HGIData.Modelo
         public virtual ICollection<TblOportunidadesEntradas> TblOportunidadesEntradas { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblParametrosComisiones> TblParametrosComisiones { get; set; }
-        public virtual TblSucursales TblSucursales { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblVinculados> TblVinculados { get; set; }
     }

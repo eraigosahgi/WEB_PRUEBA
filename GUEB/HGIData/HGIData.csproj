@@ -75,18 +75,6 @@
     <Compile Include="ControllerSql\Repositorio.Ordenar.cs" />
     <Compile Include="ControllerSql\Repositorio.Validar.cs" />
     <Compile Include="Modelo\AutenticacionParametros.cs" />
-    <Compile Include="Modelo\DblParametrosContabilidad.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Modelo\DblTiposLiquidacionNom.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Modelo\DblTransaccionTipoTercero.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Modelo\DTblIntereses.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
-    </Compile>
     <Compile Include="Modelo\ModeloAutenticacion.cs" />
     <Compile Include="Modelo\ModeloConexion.cs" />
     <Compile Include="Modelo\ModeloDatos.Context.cs">
@@ -103,9 +91,6 @@
       <DependentUpon>ModeloDatos.edmx</DependentUpon>
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-    </Compile>
-    <Compile Include="Modelo\QryFactor.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\Sp_Cartera_Result.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
@@ -381,6 +366,9 @@
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDiagnosticos.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\TblDiasSinIva.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDispositivos.cs">
@@ -1097,6 +1085,9 @@
     <Compile Include="Modelo\TblTerceros.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblTercerosXEmpresa.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblTerParametro1.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
@@ -1314,6 +1305,7 @@
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Objetos\Contable\ActivoContable.cs" />
+    <Compile Include="Objetos\Contable\ComprobanteDoc.cs" />
     <Compile Include="Objetos\Contable\ConDetalleDocumento.cs" />
     <Compile Include="Objetos\Contable\ConDocumento.cs" />
     <Compile Include="Objetos\Contable\PlanContable.cs" />

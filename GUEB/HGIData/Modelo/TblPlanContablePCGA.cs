@@ -23,6 +23,7 @@ namespace HGIData.Modelo
             this.TblPresupuesto = new HashSet<TblPresupuesto>();
         }
     
+        public short IntEmpresa { get; set; }
         public string StrIdCuenta { get; set; }
         public string StrDescripcion { get; set; }
         public short IntTercero { get; set; }

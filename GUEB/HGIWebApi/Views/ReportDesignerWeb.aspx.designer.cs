@@ -40,6 +40,15 @@ namespace HGIWebApi.Views {
         protected global::System.Web.UI.WebControls.HiddenField HiddenFieldFormato;
         
         /// <summary>
+        /// Control HiddenFieldUrl.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField HiddenFieldUrl;
+        
+        /// <summary>
         /// Control ASPxReportDesignerWeb.
         /// </summary>
         /// <remarks>

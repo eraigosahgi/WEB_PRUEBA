@@ -12,6 +12,7 @@
 	<title>Happgi</title>
 
 	<script src="../AppScripts/Pages/Administracion/ReportDesignerWeb.js"></script>
+	<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 
 </head>
 <body>
@@ -19,6 +20,7 @@
 		<div>
 			<asp:HiddenField ID="HiddenFieldAuth" runat="server" />
 			<asp:HiddenField ID="HiddenFieldFormato" runat="server" />
+			<asp:HiddenField ID="HiddenFieldUrl" runat="server" />
 
 			<dx:ASPxReportDesigner ID="ASPxReportDesignerWeb"
 				runat="server"

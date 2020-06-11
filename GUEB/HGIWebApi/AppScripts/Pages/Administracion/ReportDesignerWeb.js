@@ -14,12 +14,30 @@ function reportDesigner_OnServerError(s, e) {
 	DevExpress.ui.notify("Ha Ocurrido un Error Durante el Proceso: " + errorMessage, 'error', 20000);
 }
 
+/*
+setInterval(function () {
+	try {
+		if (reportDesigner.reportUrl) {
+			reportDesigner.SaveReport();
+		}
+	}
+	catch (ex) {
+	}
+
+}, 30000);
+*/
 
 //FUNCIÓN PARA EJECUTAR ALERTA DEL LADO DEL CLIENTE DESPUÉS DE UNA EJECUCIÓN SAVE.
 var isReportSavingCallback = false;
 
 function reportDesigner_SaveCommandExecute(s, e) {
 	isReportSavingCallback = true;
+}
+
+function CargarAlerta(mensaje) {
+	swal({
+		text: mensaje,
+	});
 }
 
 function reportDesigner_EndCallback(s, e) {
@@ -29,14 +47,18 @@ function reportDesigner_EndCallback(s, e) {
 
 		var ruta_regreso = s.cpRutaRegreso;
 
-
 		var myDialog = DevExpress.ui.dialog.custom({
 			title: s.cpTituloNotificacion,
 			message: s.cpMensajeNotificacion,
 			buttons: [{
 				text: s.cpTextoBtnNotificacion,
 				onClick: function (e) {
-					//window.location.href = '/Views/Pages/GestionReportes.aspx';
+					window.location.href = s.cpRutaRegreso;
+				}
+			}, {
+				text: 'Continuar Edición',
+				onClick: function (e) {
+					myDialog.hide();
 				}
 			}
 			]
@@ -49,5 +71,5 @@ function reportDesigner_EndCallback(s, e) {
 
 //Función del botón salir del diseñador
 function ExitDesignerfunction(s, e) {
-	//window.location.href = '/Views/Pages/GestionReportes.aspx';
+	window.location.href = s.cpRutaRegreso;
 }

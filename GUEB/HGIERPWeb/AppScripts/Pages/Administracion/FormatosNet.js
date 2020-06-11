@@ -8,11 +8,37 @@ var CodigoFormatoGlobal;
 
 Formatos_Storage = [];
 AlmacenFormato = new DevExpress.data.ArrayStore({
-	key: "IntIdFormato",
+	key: "IdSeguridad",
 	data: Formatos_Storage
 });
 
 app.controller('ConsultaFormatosController', function ConsultaFormatosController($scope, $rootScope, $location, SrvFormatosNet) {
+
+
+	$("#BtnVerFormato").dxButton({
+		text: "Ver Doc.Contable",
+		type: "normal",
+		onClick: function () {
+
+
+			$.ajax({
+				url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+				headers:
+				{
+					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+				},
+				success: function (datos) {
+					OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
+						auth: JSON.stringify(datos),
+						id_seguridad: '036a08f5-2080-4a9c-81ad-fbfa35741eb5',
+						tipo_documento: 4,
+					});
+				}
+			});
+
+
+		}
+	});
 
 	//Se definen titulos para la pagina y su ubicación
 	$('#lbltituloPagina').text("Formatos");
@@ -23,7 +49,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 	function Maestro_Formatos_Obtener() {
 		Formatos_Storage = [];
 		AlmacenFormatos = new DevExpress.data.ArrayStore({
-			key: "IntIdFormato",
+			key: "IdSeguridad",
 			data: Formatos_Storage
 		});
 		SrvFormatosNet.ConsultarTodo().then(function (response) {
@@ -59,7 +85,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 			showColumnLines: true,
 			showBorders: true,
 			focusedRowEnabled: true,
-			keyExpr: "IntIdFormato",
+			keyExpr: "IdSeguridad",
 			filterRow: {
 				visible: true,
 				applyFilter: "auto"
@@ -104,8 +130,9 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 					options: {
 						icon: "add",
 						onClick: function () {
-							abrirModal('modal_Formatos');
-							$rootScope.nuevaFormato();
+							$("#PnlGridFormatos").hide();
+							$("#PnlGestionFormatos").show();
+							$rootScope.nuevoFormato();
 						}
 					}
 				})
@@ -132,29 +159,15 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 					.append(
 							$("<a style='display: inline-block;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-file' ></a>&nbsp;&nbsp; ").dxButton({
 								onClick: function () {
-
-
-									$.ajax({
-										url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
-										headers:
-										{
-											'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-										},
-										success: function (datos) {
-											OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportDesignerWeb.aspx", {
-												auth: JSON.stringify(datos),
-												datos_formato: JSON.stringify(options.data),
-											});
-										}
-									});
-
+									$rootScope.OpenReportDesigner(options.data.IdSeguridad);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 						.append(
 							$("<a style='display: inline-block;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								onClick: function () {
-									abrirModal('modal_Formatos');
+									$("#PnlGridFormatos").hide();
+									$("#PnlGestionFormatos").show();
 									$rootScope.editarFormato(options.data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
@@ -163,7 +176,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
 									//Eliminar
-									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdFormato + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarFormato, options.data.IntIdFormato);
+									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdFormato + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarFormato, options.data.IdSeguridad);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
@@ -186,11 +199,11 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 	}
 
 	//Eliminar Formato
-	$rootScope.EliminarFormato = function (Formato) {
-		SrvFormatos.Eliminar(Formato).then(function (data) {
+	$rootScope.EliminarFormato = function (IdSeguridad) {
+		SrvFormatosNet.Eliminar(IdSeguridad).then(function (data) {
 			AlmacenFormatos.push([{
 				type: "remove",
-				key: Formato
+				key: IdSeguridad
 			}]);
 
 			$("#gridFormatos").dxDataGrid("instance").refresh();
@@ -219,5 +232,390 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 });
 
 
-app.controller('GestionFormatosController', function GestionFormatosController($scope, $rootScope, $location, SrvFormatosNet) {
+app.controller('GestionFormatosController', function GestionFormatosController($scope, $rootScope, $location, SrvComboTabla, SrvFormatosNet, SrvTransacciones, SrvComprobantes) {
+
+	var Datos_IntIdFormato,
+	Datos_StrNombre,
+	Datos_DocumentoPrueba;
+
+	var ValidarGestionFormatos = "ValidarGestionFormatos";
+	$("#summary_Formatos").dxValidationSummary({ validationGroup: ValidarGestionFormatos });
+
+
+	$("#txtFormato_Id").dxTextBox({
+		tabIndex: 1,
+		accessKey: "IntIdFormato",
+		onValueChanged: function (data) {
+			Datos_IntIdFormato = data.value;
+		}
+		, onFocusOut: function (data) {
+
+			if (Proceso == "Nuevo") {
+				MaestroExiste(AlmacenFormato, "StrIdUnidad", "StrNombre", data.component._changedValue);
+			}
+		}
+
+	}).dxValidator({
+		validationGroup: ValidarGestionFormatos,
+		validationRules: [{
+			type: "required",
+			message: "Ingrese el campo código"
+		}, {
+			type: "pattern",
+			pattern: "^[0-9]+$",
+			message: "El código no debe contener letras ni caracteres especiales."
+		}]
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: 'Tipo Formato',
+		Nombre: 'TipoFormato',
+		urlapi: '/api/DatosFijos/TipoFormato/',
+		ValidarVacio: true,
+		index: 2,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Nombre_Function: "CargarCamposPrueba();",
+		Grupo_Validacion: "ValidarGestionFormatos"
+	}).then(function (Datos) {
+		$scope.TxtFormato_TipoFormato = Datos;
+	});
+
+	$("#txtFormato_Descripcion").dxTextBox({
+		tabIndex: 3,
+		onValueChanged: function (data) {
+			Datos_StrNombre = data.value;
+		}
+	}).dxValidator({
+		validationGroup: ValidarGestionFormatos,
+		validationRules: [{
+			type: "required",
+			message: "Ingrese el campo descripción"
+		}, {
+			type: "stringLength",
+			max: 50,
+			min: 0,
+			message: "El campo descripción no permite más 50 caracteres"
+		}]
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'DatoPrueba',
+		ValidarVacio: false,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.TxtFormato_TransaccionPrueba = Datos;
+	});
+
+	$("#txtFormato_DocumentoPrueba").dxTextBox({
+		onValueChanged: function (data) {
+			Datos_DocumentoPrueba = data.value;
+		}
+	});
+
+	$("#PnlFormato_TransaccionPrueba").hide();
+	$("#PnlFormato_DocumentoPrueba").hide();
+
+
+	//Botoón guardar
+	$("#BtnGuardarFormato").dxButton({
+		tabIndex: 4,
+		icon: 'save',
+		text: "Guardar",
+		type: "default",
+		validationGroup: ValidarGestionFormatos,
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+				GuardarFormato();
+			}
+		}
+	});
+
+	$("#BtnCancelarFormato").dxButton({
+		icon: "close",
+		text: "Cerrar",
+		type: "normal",
+		onClick: function (e) {
+			$("#PnlGridFormatos").show();
+			$("#PnlGestionFormatos").hide();
+		}
+	});
+
+	$("#BtnImportarFormato").dxButton({
+		icon: "arrowdown",
+		text: "Importar",
+		type: "normal",
+		onClick: function (e) {
+			$("#PnlGridFormatos").show();
+			$("#PnlGestionFormatos").hide();
+		}
+	});
+
+	$("#BtnExportarFormato").dxButton({
+		icon: "arrowup",
+		text: "Exportar",
+		type: "normal",
+		onClick: function (e) {
+
+		}
+	});
+
+	$("#BtnEditarFormato").dxButton({
+		icon: "edit",
+		text: "Diseñar",
+		type: "normal",
+		validationGroup: ValidarGestionFormatos,
+		onClick: function (e) {
+
+			swal.fire({
+				type: 'info',
+				title: 'Notificación',
+				text: 'Debe almacenar la información para continuar con el diseño del formato.',
+				buttonsStyling: false,
+				confirmButtonClass: 'btn btn-info',
+				confirmButtonText: 'Guardar',
+				cancelButtonClass: 'btn btn-light',
+				cancelButtonText: 'Cancelar',
+			}).then(function (result) {
+				if (result.value) {
+
+					var result = e.validationGroup.validate();
+					if (result.isValid) {
+						GuardarFormato();
+					}
+				} else if (result.dismiss === swal.DismissReason.cancel) {
+					swal.close();
+				}
+			});
+
+
+		}
+	});
+
+
+	//Guardar Formato
+	function GuardarFormato() {
+		//Nuevo
+		if (Proceso == "Nuevo") {
+
+			var ObjFormatos = ({
+				IntIdFormato: Datos_IntIdFormato,
+				StrNombre: Datos_StrNombre,
+				IntTipo: txt_hgi_TipoFormato,
+			});
+
+			SrvFormatosNet.Guardar(ObjFormatos).then(function (data) {
+				data = data.Datos;
+				var nuevoFormato = [{
+					IntIdFormato: data.IntIdFormato,
+					StrNombre: data.StrNombre,
+					IntTipo: data.IntTipo,
+
+					IdSeguridad: data.IdSeguridad
+				}];
+
+				CodigoFormatoGlobal = data.IdSeguridad;
+				$rootScope.cargarFormatos(nuevoFormato);
+				FocoRegistro(data.IdSeguridad);
+
+				$("#gridFormatos").dxDataGrid("instance").refresh();
+				$("#gridFormatos").dxDataGrid("instance").focus();
+
+				$("#PnlGridFormatos").show();
+				$("#PnlGestionFormatos").hide();
+
+
+				LoadSwalConfirm('success', 'Proceso',
+				'Registro almacenado correctamente. ¿Desea editar el diseño del formato?',
+				'btn btn-success',
+				'Aceptar',
+				'btn btn-light',
+				'Cancelar',
+				$rootScope.OpenReportDesigner, CodigoFormatoGlobal);
+
+
+			}, function (response) {
+				$('#txtStrIdFormato').focus();
+			});
+		}
+		//Editar
+		if (Proceso == "Editar") {
+
+			var ObjFormatos = ({
+				IntIdFormato: Datos_IntIdFormato,
+				StrNombre: Datos_StrNombre,
+				IntTipo: txt_hgi_TipoFormato,
+				IdSeguridad: CodigoFormatoGlobal
+			});
+
+			SrvFormatosNet.Editar(ObjFormatos, CodigoFormatoGlobal).then(function (data) {
+				data = data.Datos;
+				var FormatoActualizada = {
+					IntIdFormato: data.IntIdFormato,
+					StrNombre: data.StrNombre,
+					IntTipo: data.IntTipo,
+					IdSeguridad: data.IdSeguridad
+				};
+
+				AlmacenFormatos.push([{
+					type: "update",
+					key: CodigoFormatoGlobal,
+					data: FormatoActualizada
+				}]);
+
+				CodigoFormatoGlobal = data.IdSeguridad;
+				limpiarFormato();
+				FocoRegistro(data.IntIdFormato);
+
+				$("#PnlGridFormatos").show();
+				$("#PnlGestionFormatos").hide();
+
+				LoadSwalConfirm('success', 'Proceso',
+				'Registro almacenado correctamente. ¿Desea editar el diseño del formato?',
+				'btn btn-success',
+				'Aceptar',
+				'btn btn-light',
+				'Cancelar',
+				$rootScope.OpenReportDesigner, CodigoFormatoGlobal);
+
+			}, function (response) {
+				$('#txtStrIdFormato').focus();
+			});
+		}
+
+	}
+
+	function FocoRegistro(registro) {
+		setTimeout(function () {
+			$("#gridFormatos").dxDataGrid({ focusedRowKey: registro });
+		}, 500);
+	}
+
+	//Nuevo
+	$rootScope.nuevoFormato = function () {
+		limpiarFormato();
+		Proceso = "Nuevo";
+		$('input[accesskey="IntIdFormato"]').attr('id', 'txtIntIdFormato');
+		setTimeout(function () {
+			$('#txtIntIdFormato').focus();
+		}, 500);
+	}
+
+	//Editar
+	$rootScope.editarFormato = function (data) {
+
+		CodigoFormatoGlobal = data.IdSeguridad;
+		$("#txtFormato_Id").dxTextBox({ value: data.IntIdFormato, disabled: true });
+		$("#txtFormato_Descripcion").dxTextBox({ value: data.StrNombre });
+		Set_TipoFormato(data.IntTipo);
+
+		Proceso = "Editar";
+		$('input[accesskey="IntIdFormato"]').attr('id', 'txtIntIdFormato');
+		setTimeout(function () {
+			$('#txtIntIdFormato').focus();
+		}, 100);
+	}
+
+	limpiarFormato = function () {
+
+		$("#txtFormato_Id").dxTextBox({ value: "", disabled: false });
+		$("#txtFormato_Descripcion").dxTextBox({ value: "" });
+		Set_TipoFormato(null);
+
+		Proceso = "Nuevo";
+		$('.validation-summary-errors').remove();
+	}
+
+	document.addEventListener('keyup', function (evt) {
+		//Validamos tecla F2 para actualizar
+		if (evt.key == 'F2' && Editar == "visibility") {
+			//Validamos si la clave primaria del maestro esta llena
+			if (CodigoFormatoGlobal != undefined && CodigoFormatoGlobal != "") {
+				AlmacenFormatos.byKey(CodigoFormatoGlobal)
+					.done(function (data) {
+						$("#PnlGridFormatos").hide();
+						$("#PnlGestionFormatos").show();
+						$rootScope.editarFormato(data);
+					})
+					.fail(function (error) {
+						console.log(error);
+					});
+			}
+		}
+	});
+
+
+	$scope.TeclaEnterTipoFormato = function (Codigo) {
+
+		$("#PnlFormato_TransaccionPrueba").hide();
+		$("#PnlFormato_DocumentoPrueba").hide();
+
+		if (Codigo == 1 || Codigo == 2 || Codigo == 3 || Codigo == 18) {
+			$("#PnlFormato_TransaccionPrueba").show();
+			$("#PnlFormato_DocumentoPrueba").show();
+
+			$scope.Formato_LblTransaccionPrueba = "Transaccion";
+			$scope.Formato_LblDocumentoPrueba = "Documento";
+
+			SrvTransacciones.ObtenerSinPermiso().then(function (data) {
+				Datos_hgi_DatoPrueba = data;
+
+				$('#txt_lista_DatoPrueba').dxSelectBox({
+					dataSource: data
+				});
+
+				Actualiza_Maestro_DatoPrueba(Datos_hgi_DatoPrueba);
+
+			});
+		}
+
+		else if (Codigo = 4) {
+			$("#PnlFormato_TransaccionPrueba").show();
+			$("#PnlFormato_DocumentoPrueba").show();
+
+			$scope.Formato_LblTransaccionPrueba = "Comprobante";
+			$scope.Formato_LblDocumentoPrueba = "Documento";
+
+			SrvComprobantes.ObtenerSinPermiso().then(function (data) {
+				
+				Datos_hgi_DatoPrueba = data;
+				$('#txt_lista_DatoPrueba').dxSelectBox({
+					dataSource: data
+				});
+
+				Actualiza_Maestro_DatoPrueba(Datos_hgi_DatoPrueba);
+			});
+
+		}
+
+	}
+
+
+	$rootScope.OpenReportDesigner = function (IdSeguridad) {
+
+		$.ajax({
+			url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+			headers:
+			{
+				'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+			},
+			success: function (datos) {
+				OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportDesignerWeb.aspx", {
+					auth: JSON.stringify(datos),
+					datos_formato: IdSeguridad,
+					url_retorno: window.location,
+					trx_prueba
+				});
+			}
+		});
+
+	}
+
+
 });
+
+function CargarCamposPrueba() {
+	angular.element('#GestionFormatosController').scope().TeclaEnterTipoFormato(txt_hgi_TipoFormato);
+}

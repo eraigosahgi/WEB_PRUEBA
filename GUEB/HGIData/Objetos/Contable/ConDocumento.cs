@@ -13,15 +13,12 @@ namespace HGIData.Objetos
 		public int Documento { get; set; }
 		public DateTime Fecha { get; set; }
 		public short Estado { get; set; }
-
+		public string Usuario { get; set; }
+		public string UsuarioNombre { get; set; }
 
 		//Relaciones
 		public List<ConDetalleDocumento> Detalles { get; set; }
-		public Tercero Tercero { get; set; }
-		public Sucursal Sucursal { get; set; }
-		public CentroCosto CentroCosto { get; set; }
-		public ActivoContable ActivoContable { get; set; }
-		public PlanContable PlanContable { get; set; }
 		public Empresa Empresa { get; set; }
+		public ComprobanteDoc ComprobanteDocumento { get; set; }
 	}
 }

@@ -67,7 +67,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 							item.StrNombre,
 							item.ByteFormatoWeb,
 							item.IdSeguridad,
-							item.IntTipoDiseno
+							item.IntTipoDiseno,
 						})
 					};
 				}
@@ -105,7 +105,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
 
@@ -182,7 +182,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
 
@@ -245,7 +245,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
 
@@ -312,7 +312,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_FormatosNet _objeto = new Ctrl_FormatosNet(auth);
 
@@ -380,7 +380,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Actualizar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_FormatosNet _objeto = new Ctrl_FormatosNet(auth);
 
@@ -442,13 +442,13 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		// DELETE: api/FormatosNetApi
 		[JwtAuthentication]
 		[HttpDelete]
-		[Route("api/FormasPago/Eliminar")]
+		[Route("api/FormatosNet/Eliminar")]
 		public HttpResponseMessage Eliminar(Guid IdSeguridad)
 		{
 			try
 			{
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Eliminar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				Ctrl_FormatosNet _objeto = new Ctrl_FormatosNet(auth);
 

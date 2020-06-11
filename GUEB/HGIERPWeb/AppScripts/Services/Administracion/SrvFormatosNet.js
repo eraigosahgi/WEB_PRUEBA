@@ -93,7 +93,7 @@
 
 	//Eliminar
 	this.Eliminar = function (IdSeguridad) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CalendarioAdmin/Eliminar?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/FormatosNet/Eliminar?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

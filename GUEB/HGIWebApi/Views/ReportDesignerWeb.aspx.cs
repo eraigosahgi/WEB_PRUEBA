@@ -17,38 +17,52 @@ namespace HGIWebApi.Views
 	{
 		protected void Page_Load(object sender, EventArgs e)
 		{
-			if (!string.IsNullOrWhiteSpace(Request.Form["auth"]))
+			try
 			{
-				HttpRequest req = Request;
-
-				SerializeReport clase_serialize = new SerializeReport();
-
-				XtraReportDesigner report = new XtraReportDesigner();
-				report.CreateDocument(true);
-
-				ModeloAutenticacion auth = JsonConvert.DeserializeObject<ModeloAutenticacion>(Request.Form["auth"]);
-				HiddenFieldAuth.Value = Request.Form["auth"];
-
-				TblFormatosNet datos_formato = JsonConvert.DeserializeObject<TblFormatosNet>(Request.Form["datos_formato"]);
-				HiddenFieldFormato.Value = Request.Form["datos_formato"];
-
-				TipoFormato tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoFormato>(Convert.ToInt32(datos_formato.IntTipo));
-				clase_serialize = new SerializeReport(tipo_doc);
-				SerializationService.RegisterSerializer(SerializeReport.Name, clase_serialize);
-
-				if (datos_formato != null)
+				if (!string.IsNullOrWhiteSpace(Request.Form["auth"]))
 				{
-					if (datos_formato.ByteFormatoWeb != null)
+					SerializeReport clase_serialize = new SerializeReport();
+
+					XtraReportDesigner report = new XtraReportDesigner();
+					report.CreateDocument(true);
+
+					ModeloAutenticacion auth = JsonConvert.DeserializeObject<ModeloAutenticacion>(Request.Form["auth"]);
+					HiddenFieldAuth.Value = Request.Form["auth"];
+
+					Guid id_seguridad = new Guid(Request.Form["datos_formato"]);
+					HiddenFieldFormato.Value = Request.Form["datos_formato"];
+
+					string url_retorno = Request.Form["url_retorno"];
+					HiddenFieldUrl.Value = Request.Form["url_retorno"];
+
+					ASPxReportDesignerWeb.JSProperties["cpRutaRegreso"] = url_retorno;
+
+					//Obtiene la información del formato.
+					Ctrl_FormatosNet clase_formatos = new Ctrl_FormatosNet(auth);
+					TblFormatosNet datos_formato = clase_formatos.Consultar(id_seguridad);
+
+					if (datos_formato != null)
 					{
-						MemoryStream datos = new MemoryStream(datos_formato.ByteFormatoWeb);
-						report.LoadLayoutFromXml(datos);
+						TipoFormato tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoFormato>(Convert.ToInt32(datos_formato.IntTipo));
+						clase_serialize = new SerializeReport(tipo_doc);
+						SerializationService.RegisterSerializer(SerializeReport.Name, clase_serialize);
+
+						if (datos_formato.ByteFormatoWeb != null)
+						{
+							MemoryStream datos = new MemoryStream(datos_formato.ByteFormatoWeb);
+							report.LoadLayoutFromXml(datos);
+						}
 					}
+
+					report.Extensions[SerializationService.Guid] = SerializeReport.Name;
+					report.DataSource = clase_serialize.GenerarColumnas();
+					report.DataMember = clase_serialize.DataMember;
+					ASPxReportDesignerWeb.OpenReport(report);
 				}
-				
-				report.Extensions[SerializationService.Guid] = SerializeReport.Name;
-				report.DataSource = clase_serialize.GenerarColumnas();
-				report.DataMember = clase_serialize.DataMember;
-				ASPxReportDesignerWeb.OpenReport(report);
+			}
+			catch (Exception excepcion)
+			{
+				Page.ClientScript.RegisterStartupScript(this.GetType(), "CallMyFunction", "CargarAlerta('" + excepcion.Message + "')", true);
 			}
 		}
 
@@ -61,22 +75,27 @@ namespace HGIWebApi.Views
 
 				ModeloAutenticacion auth = JsonConvert.DeserializeObject<ModeloAutenticacion>(HiddenFieldAuth.Value);
 
-				TblFormatosNet datos_formato = JsonConvert.DeserializeObject<TblFormatosNet>(HiddenFieldFormato.Value);
-
-				datos_formato.ByteFormatoWeb = byte_formato;
+				Guid id_seguridad = new Guid(HiddenFieldFormato.Value);
 
 				Ctrl_FormatosNet clase_formatos = new Ctrl_FormatosNet(auth);
-
-				datos_formato = clase_formatos.Actualizar(datos_formato);
+				TblFormatosNet datos_formato = clase_formatos.Consultar(id_seguridad);
 
 				if (datos_formato != null)
 				{
-					string mensaje = string.Format("El formato Número {0}-{1} ha sido actualizado correctamente.", datos_formato.IntIdFormato, datos_formato.StrNombre);
+					datos_formato.ByteFormatoWeb = byte_formato;
+					datos_formato = clase_formatos.Actualizar(datos_formato);
 
-					ASPxReportDesignerWeb.JSProperties["cpTextoBtnNotificacion"] = "Salir";
-					ASPxReportDesignerWeb.JSProperties["cpMensajeNotificacion"] = mensaje;
-					ASPxReportDesignerWeb.JSProperties["cpTituloNotificacion"] = "Proceso éxitoso";
+					if (datos_formato != null)
+					{
+						string mensaje = string.Format("El formato Número {0}-{1} ha sido actualizado correctamente.", datos_formato.IntIdFormato, datos_formato.StrNombre);
+
+						ASPxReportDesignerWeb.JSProperties["cpTextoBtnNotificacion"] = "Salir";
+						ASPxReportDesignerWeb.JSProperties["cpMensajeNotificacion"] = mensaje;
+						ASPxReportDesignerWeb.JSProperties["cpTituloNotificacion"] = "Proceso éxitoso";
+					}
 				}
+				else
+					throw new ApplicationException("No se encontró el formato.");
 
 			}
 			catch (Exception excepcion)

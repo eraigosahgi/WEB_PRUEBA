@@ -20,6 +20,7 @@ namespace HGIData.Modelo
             this.TblConActivos = new HashSet<TblConActivos>();
         }
     
+        public short IntEmpresa { get; set; }
         public string StrIdGrupoActivo { get; set; }
         public string StrDescripcion { get; set; }
         public System.Guid IdSeguridad { get; set; }

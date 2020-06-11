@@ -1,6 +1,9 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExpress.XtraReports.UI;
+using HGICtrlContable.Movimientos;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
+using HGIData.Objetos;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,6 +35,8 @@ namespace HGICtrlFormatos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				objeto = Completar(objeto);
+
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
@@ -45,6 +50,47 @@ namespace HGICtrlFormatos
 			}
 
 			return objeto_retorno;
+		}
+
+
+		public TblFormatosNet Completar(TblFormatosNet objeto)
+		{
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto.ByteFormato = null;
+				objeto.ByteFormato1 = null;
+				objeto.ByteFormato2 = null;
+				objeto.ByteFormatoWeb = null;
+				objeto.IntDestino = 0;
+				objeto.BitImprimeCartera = false;
+				objeto.BitSeparaDoc = false;
+				objeto.BitDetalleGrupo = false;
+				objeto.IntNroRegistros = 0;
+				objeto.IntTipoCartera = 0;
+				objeto.IntActualizaValores = 0;
+				objeto.IntStickers = 0;
+				objeto.IntImprimeImagenes = 0;
+				objeto.IntAnexoSoloTr = 1;
+				objeto.IntAgrupa = 0;
+				objeto.IntAgrupaDetalle = 0;
+				//objeto.StrMarcaAgua = null;
+				objeto.IdSeguridad = Guid.NewGuid();
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Formato '{0}'", objeto.IdSeguridad);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.VALIDACION, mensaje_adicional);
+			}
+
+			return objeto;
 		}
 
 		#endregion
@@ -233,5 +279,98 @@ namespace HGICtrlFormatos
 
 
 		#endregion
+
+
+		#region FormatoCompleto
+
+		/// <summary>
+		/// Construye el reporte completo (Diseño y Datos)
+		/// </summary>
+		/// <param name="IdSeguridad"></param>
+		/// <param name="TipoDocumento"></param>
+		/// <returns></returns>
+		public XtraReport ObtenerFormato(Guid IdSeguridad, int TipoDocumento)
+		{
+			XtraReport report = new XtraReport();
+			try
+			{
+				TipoFormato tipo_doc = TipoFormato.Documentos;
+				try
+				{
+					tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoFormato>(Convert.ToInt32(TipoDocumento));
+
+				}
+				catch (Exception)
+				{
+				}
+
+				dynamic data = null;
+
+				switch (tipo_doc)
+				{
+					case TipoFormato.Documentos:
+						break;
+					case TipoFormato.Pagos:
+						break;
+					case TipoFormato.Causaciones:
+						break;
+					case TipoFormato.Comprobante:
+
+						Ctrl_Contable ctrl_contable = new Ctrl_Contable(autenticacion);
+						report = ctrl_contable.Formato(tipo_doc);
+
+						Ctrl_ConDocumentos ctrl = new Ctrl_ConDocumentos(autenticacion);
+						data = ctrl.ConvertirFormato(IdSeguridad);
+
+						break;
+					case TipoFormato.Planilla:
+						break;
+					case TipoFormato.Caso:
+						break;
+					case TipoFormato.Productos:
+						break;
+					case TipoFormato.Terceros:
+						break;
+					case TipoFormato.Asamblea:
+						break;
+					case TipoFormato.Cesantias:
+						break;
+					case TipoFormato.LiquidacionDef:
+						break;
+					case TipoFormato.Recaudos:
+						break;
+					case TipoFormato.Prima:
+						break;
+					case TipoFormato.CesantiasAnt:
+						break;
+					case TipoFormato.ListaChequeo:
+						break;
+					case TipoFormato.CertificadoLaboral:
+						break;
+					case TipoFormato.SaldoContable:
+						break;
+					case TipoFormato.PagosConAnexo:
+						break;
+					case TipoFormato.Ven_Contratos:
+						break;
+					default:
+						break;
+				}
+
+
+				if (data != null)
+					report.DataSource = data;
+
+			}
+			catch (Exception e)
+			{
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
+			return report;
+		}
+
+		#endregion
+
+
 	}
 }

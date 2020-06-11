@@ -27,10 +27,6 @@ namespace HGIData.Modelo
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<DblParametrosContabilidad> DblParametrosContabilidad { get; set; }
-        public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
-        public virtual DbSet<DblTransaccionTipoTercero> DblTransaccionTipoTercero { get; set; }
-        public virtual DbSet<DTblIntereses> DTblIntereses { get; set; }
         public virtual DbSet<TblAcciones> TblAcciones { get; set; }
         public virtual DbSet<TblActividadEco> TblActividadEco { get; set; }
         public virtual DbSet<TblActividadEcoTercero> TblActividadEcoTercero { get; set; }
@@ -120,6 +116,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblDetallesPagoE> TblDetallesPagoE { get; set; }
         public virtual DbSet<TblDeterioroCartera> TblDeterioroCartera { get; set; }
         public virtual DbSet<TblDiagnosticos> TblDiagnosticos { get; set; }
+        public virtual DbSet<TblDiasSinIva> TblDiasSinIva { get; set; }
         public virtual DbSet<TblDispositivos> TblDispositivos { get; set; }
         public virtual DbSet<TblDivipola> TblDivipola { get; set; }
         public virtual DbSet<TblDocPagos> TblDocPagos { get; set; }
@@ -358,6 +355,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblTarifasCree> TblTarifasCree { get; set; }
         public virtual DbSet<TblTelefonos> TblTelefonos { get; set; }
         public virtual DbSet<TblTerceros> TblTerceros { get; set; }
+        public virtual DbSet<TblTercerosXEmpresa> TblTercerosXEmpresa { get; set; }
         public virtual DbSet<TblTerParametro1> TblTerParametro1 { get; set; }
         public virtual DbSet<TblTerParametro2> TblTerParametro2 { get; set; }
         public virtual DbSet<TblTerParametro3> TblTerParametro3 { get; set; }
@@ -427,7 +425,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TMPLiquidacionEmpleados> TMPLiquidacionEmpleados { get; set; }
         public virtual DbSet<TmpMovCaja> TmpMovCaja { get; set; }
         public virtual DbSet<TmpProductos> TmpProductos { get; set; }
-        public virtual DbSet<QryFactor> QryFactor { get; set; }
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
     

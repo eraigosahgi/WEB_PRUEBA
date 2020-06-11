@@ -21,8 +21,9 @@ namespace HGIData.Modelo
 		public int NumeroEmpresasApp { get; set; }
 		public int NumeroCompaniasApp { get; set; }
 		public int UsuarioModoContable { get; set; }
+		public string UsuarioNombre { get; set; }
 
-		public AutenticacionParametros(short UsuarioCodigoEmpresa, short UsuarioAnyo, short UsuarioPeriodo, short UsuarioEstado, string UsuarioEstacion, DateTime UsuarioFechaUa,string UsuarioToken,int UsuarioModulo,int NumeroAccesosApp,int NumeroEmpresasApp,int NumeroCompaniasApp, int UsuarioModoContable)
+		public AutenticacionParametros(short UsuarioCodigoEmpresa, short UsuarioAnyo, short UsuarioPeriodo, short UsuarioEstado, string UsuarioEstacion, DateTime UsuarioFechaUa, string UsuarioToken, int UsuarioModulo, int NumeroAccesosApp, int NumeroEmpresasApp, int NumeroCompaniasApp, int UsuarioModoContable, string UsuarioNombre)
 		{
 			this.UsuarioCodigoEmpresa = UsuarioCodigoEmpresa;
 			this.UsuarioAnyo = UsuarioAnyo;
@@ -36,7 +37,7 @@ namespace HGIData.Modelo
 			this.NumeroEmpresasApp = NumeroEmpresasApp;
 			this.NumeroCompaniasApp = NumeroCompaniasApp;
 			this.UsuarioModoContable = UsuarioModoContable;
-
+			this.UsuarioNombre = UsuarioNombre;
 
 		}
 
