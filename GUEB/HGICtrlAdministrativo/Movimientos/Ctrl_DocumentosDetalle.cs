@@ -533,8 +533,21 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto.IntGratis == true)
 					objeto.IntValorTotal = 0;
 
+				//Se valida que selecciono bien cubierto el documento tenga la fecha igual al dia de esta normatividad
 				if (objeto.IntBienCubierto == 1)
-					objeto.IntValorIva = 0;
+				{
+					Ctrl_Calendario _calendario = new Ctrl_Calendario(autenticacion);
+					bool dias_siniva = _calendario.ConsultarDiasSinIvas(documento.DatFecha);
+					if (dias_siniva == true)
+					{
+						objeto.IntValorIva = 0;
+					}
+					else
+					{
+						objeto.IntBienCubierto = 0;
+					}
+				}
+					
 
 			}
 			catch (Exception e)

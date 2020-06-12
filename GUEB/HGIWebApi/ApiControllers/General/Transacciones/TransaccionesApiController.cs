@@ -1041,6 +1041,10 @@ namespace HGIWebApi.ApiControllers
 				HGICtrlGeneral.Configuracion.Ctrl_Calendario _calendario = new Ctrl_Calendario(auth);
 				TblCalendarioAdm calendario = _calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
 				bool dias_siniva = _calendario.ConsultarDiasSinIvas(Cl_Fecha.GetFecha().Date);
+				if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.Factura.GetHashCode() && dias_siniva == true)
+				{
+					dias_siniva = false;
+				}
 				var resultado = new
 				{
 					//habilita la opcion en el encabezado para ingresar el codigo de la transaccion a usar - debe ser asi por defecto
