@@ -219,6 +219,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				objeto_bd.IntGratis = objeto.IntGratis;
 
+				objeto_bd.IntBienCubierto = objeto.IntBienCubierto;
 
 
 
@@ -478,7 +479,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					//Iva es calculado del detalle
 					case 1:
 						iva_calculado = CalculaIva(transaccion, producto, objeto, documento.TblTerceros);
-						objeto.IntValorIva = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblIvas.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
+						objeto.IntValorIva = decimal.Round(iva_calculado, decimales_detalle, MidpointRounding.AwayFromZero);
 						break;
 					//IVA es Calculado del Subtotal tomando la tarifa general
 					case 2:
@@ -531,6 +532,9 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				if (objeto.IntGratis == true)
 					objeto.IntValorTotal = 0;
+
+				if (objeto.IntBienCubierto == 1)
+					objeto.IntValorIva = 0;
 
 			}
 			catch (Exception e)

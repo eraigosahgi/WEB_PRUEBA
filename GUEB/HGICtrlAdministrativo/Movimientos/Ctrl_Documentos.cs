@@ -360,6 +360,18 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento.IntNeto = decimal.Round(documento.IntNeto, decimales_cartera, MidpointRounding.AwayFromZero);
 
 				#endregion
+
+				//Si un detalle tiene marcado producto cubierto el encabezado queda marcado tambien
+				if (detalles.Exists(x => x.IntBienCubierto == 1))
+				{
+					if (documento.IntBienCubierto == 0)
+						documento.IntBienCubierto = 1;
+				}
+				else if (documento.IntBienCubierto == 1)
+				{
+					documento.IntBienCubierto = 0;
+				}
+					
 			}
 			catch (ExcepcionHgi e)
 			{

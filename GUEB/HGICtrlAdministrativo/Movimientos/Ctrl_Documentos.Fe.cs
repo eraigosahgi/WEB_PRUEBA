@@ -304,11 +304,14 @@ namespace HGICtrlAdministrativo.Movimientos
 					documento_obj.Trm = new HGInetFeAPI.ServicioFactura.TasaCambio();
 
 				//***Esta validacion cambia de lugar cuando se habilite los demas campos referencia
-				if (transaccion.IntDctoRef == 1 && transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode())
+				if (transaccion.IntDctoRef == 1 && (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode()))
 				{
 					//valida que tenga un concepto asociado
-					if (string.IsNullOrEmpty(documento.StrConceptoDocAdicional) || documento.StrConceptoDocAdicional.Equals("0"))
+					if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() && (string.IsNullOrEmpty(documento.StrConceptoDocAdicional) || documento.StrConceptoDocAdicional.Equals("0")))
 						throw new ApplicationException("No se encontró parametrización del concepto de documento adicional para el tipo de documento electónico Contingencia");
+
+					if (string.IsNullOrEmpty(documento.StrConceptoDocAdicional) || documento.StrConceptoDocAdicional.Equals("0"))
+						throw new ApplicationException("No se encontró parametrización del concepto de documento adicional para el documento referencia");
 
 					GenerarDocumentoRef(ref documento_obj, documento, TipoDocumentoElectronico.Factura, transaccion);
 				}
@@ -554,7 +557,15 @@ namespace HGICtrlAdministrativo.Movimientos
 					detalle_obj.Codigo = id++;
 					detalle_obj.ProductoCodigo = item.StrProducto;
 					detalle_obj.ProductoNombre = item.TblProductos.StrDescripcion;
-					detalle_obj.ProductoDescripcion = (!string.IsNullOrEmpty(item.StrDescripcion1)) ? item.StrDescripcion1 : "";
+					if (item.IntBienCubierto == 0)
+					{
+						detalle_obj.ProductoDescripcion = (!string.IsNullOrEmpty(item.StrDescripcion1)) ? item.StrDescripcion1 : "";
+					}
+					else
+					{
+						detalle_obj.ProductoDescripcion = "Bienes Cubiertos";
+					}
+					
 					detalle_obj.UnidadCodigo = item.TblProductos.TblUnidades.StrCodigoDIAN;
 
 					detalle_obj.Cantidad = decimal.Round(item.IntCantidadDoc, empresa.IntDecimalesCan);

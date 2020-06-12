@@ -51,6 +51,7 @@ var detalle_en_blanco = {
 		"StrProducto": "",
 		"StrDescripcion": "",
 		"IntGratis": 0,
+		"IntBienCubierto": 0,
 		"IntCantidad": configuracion_transaccion_documento.det_cantidad_minima,
 		"IntValorUnitario": 0,
 		"IntValorTotal": 0,
@@ -1256,6 +1257,45 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							var indice = options.row.rowIndex + 1;
 							setTimeout(function () {
 								$("input[name='txtDocumento_Detalle_Producto_Gratis_cursor_" + indice + "']").parent().keydown(function () {
+									setTimeout(function () { $("#txtDocumento_Detalle_Cantidad_cursor_" + indice).focus() }, 200);
+								});
+
+							}, 1000);
+						}
+					}).appendTo(container);
+				}
+			},
+			//Producto Cubiertos (Dias sin Iva)
+			{
+				caption: "Cubierto",
+				dataField: "IntBienCubierto",
+				width: "6%",
+				visible: configuracion_transaccion_documento.det_producto_cubierto,
+				allowFiltering: false,
+				allowSorting: false,
+				disabled: !data.habilitar_documento,
+				cellTemplate: function (container, options) {
+					Documento_Indice++;
+					$('<div style=" margin-top: 20%; " id="txtDocumento_Detalle_Producto_Cubierto_' + consecutivoProducto + '"></div>').dxCheckBox({
+						value: (options.data.IntBienCubierto == 1) ? true : false,
+						name: "txtDocumento_Detalle_Producto_Cubierto_cursor_" + consecutivoProducto,
+						disabled: !data.habilitar_documento,
+						inputAttr: {
+							style: "text-align:center;",
+							accessKey: "txtDocumento_Detalle_Producto_Cubierto_" + consecutivoProducto,
+							id: "txtDocumento_Detalle_Producto_Cubierto_" + consecutivoProducto,
+						},
+						tabIndex: Documento_Indice,
+						onValueChanged: function (data) {
+							detalle = options.data;
+							detalle.IntBienCubierto = (data.value) ? 1 : 0;
+							options.value = data.component._parsedValue;
+							Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
+						},
+						onContentReady: function (data) {
+							var indice = options.row.rowIndex + 1;
+							setTimeout(function () {
+								$("input[name='txtDocumento_Detalle_Producto_Cubierto_cursor_" + indice + "']").parent().keydown(function () {
 									setTimeout(function () { $("#txtDocumento_Detalle_Cantidad_cursor_" + indice).focus() }, 200);
 								});
 
@@ -2562,6 +2602,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 				$("#txtDocumento_Detalle_Producto_" + index).dxTextBox({ value: documento_detalle_pendiente[i].StrProducto });
 				$("#txtDocumento_Detalle_Producto_Gratis_" + index).dxCheckBox({ value: documento_detalle_pendiente[i].IntGratis });
+				$("#txtDocumento_Detalle_Producto_Cubierto_" + index).dxCheckBox({ value: documento_detalle_pendiente[i].IntBienCubierto });
 				$("#txtDocumento_Detalle_Cantidad_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntCantidad });
 				$("#txtDocumento_Detalle_ValorUnitario_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntValorUnitario });
 				$("#txtDocumento_Detalle_total_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntValorTotal, ptro_gen_valor_decimales));
@@ -3124,6 +3165,11 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 						} else {
 							setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
 						}
+						if (configuracion_transaccion_documento.det_producto_cubierto) {
+							setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Cubierto_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+						} else {
+							setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
+						}
 					}
 				}
 				, onFocusedRowChanged: function (e) {
@@ -3138,6 +3184,11 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 					cerrarModal('modal_F4_Productos');
 					if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
 						setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Gratis_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+					} else {
+						setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
+					}
+					if (configuracion_transaccion_documento.det_producto_cubierto) {
+						setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Cubierto_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
 					} else {
 						setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
 					}
@@ -3254,6 +3305,7 @@ function GuardarDocumentoDetalle(detalle) {
 		"IntDocumento": txt_hgi_Documento,
 		"StrProducto": detalle.StrProducto,
 		"IntGratis": detalle.IntGratis,
+		"IntBienCubierto": detalle.IntBienCubierto,
 		"IntCantidad": detalle.IntCantidad,
 		"IntValorUnitario": detalle.IntValorUnitario,
 		"IdSeguridad": detalle.IdSeguridad,
@@ -3279,6 +3331,7 @@ function ActualizarDocumentoDetalle(detalle, index) {
 			"IntDocumento": detalle.IntDocumento,
 			"StrProducto": detalle.StrProducto,
 			"IntGratis": detalle.IntGratis,
+			"IntBienCubierto": detalle.IntBienCubierto,
 			"IntCantidad": detalle.IntCantidad,
 			"IntValorUnitario": detalle.IntValorUnitario,
 			"IdSeguridad": detalle.IdSeguridad,

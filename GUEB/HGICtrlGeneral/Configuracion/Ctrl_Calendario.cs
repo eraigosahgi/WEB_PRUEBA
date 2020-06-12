@@ -198,6 +198,26 @@ namespace HGICtrlGeneral.Configuracion
 
 			return datos;
 		}
+
+		/// <summary>
+		/// Valida si es un dia sin IVA
+		/// </summary>
+		/// <param name="fecha">Día que se quiere validar</param>
+		/// <returns>objetos</returns>
+		public bool ConsultarDiasSinIvas(DateTime fecha)
+		{
+			bool respuesta = false;
+
+			var datos = (from item in context.TblDiasSinIva
+				where item.DatFecha == fecha
+				select item).FirstOrDefault();
+
+			if (datos != null)
+				respuesta = true;
+
+			return respuesta;
+		}
+
 		#endregion
 
 	}

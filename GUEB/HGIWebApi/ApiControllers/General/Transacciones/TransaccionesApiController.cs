@@ -1040,6 +1040,7 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.Configuracion.Ctrl_Calendario _calendario = new Ctrl_Calendario(auth);
 				TblCalendarioAdm calendario = _calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
+				bool dias_siniva = _calendario.ConsultarDiasSinIvas(Cl_Fecha.GetFecha().Date);
 				var resultado = new
 				{
 					//habilita la opcion en el encabezado para ingresar el codigo de la transaccion a usar - debe ser asi por defecto
@@ -1089,6 +1090,8 @@ namespace HGIWebApi.ApiControllers
 					det_mostrar_producto_gratis = (transaccion.IntGratis == 1) ? true : false,
 					det_capturar_valor_unitario = true,
 					det_cantidad_minima = transaccion.IntCantidadMinima,
+					//Permite indicar que productos son cubiertos y se habilita siempre y cuando sea el dia que esta en tabla
+					det_producto_cubierto = dias_siniva,
 					fecha_inicial_periodo = calendario.DatFechaInicial,
 					fecha_final_periodo = calendario.DatFechaFinal
 				};
