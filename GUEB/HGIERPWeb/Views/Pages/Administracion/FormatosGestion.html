@@ -1,4 +1,10 @@
 ﻿
+<style>
+	input[type="file"] {
+		display: none;
+	}
+</style>
+
 <div class="demo-container" ng-app="app" ng-controller="GestionFormatosController" id="GestionFormatosController">
 
 	<form id="frmFormato">
@@ -34,7 +40,7 @@
 
 						<label class="font-weight-semibold">Datos para prueba</label>
 						<div class="dropdown-divider mb-2"></div>
-						
+
 						<div class="dx-field" id="PnlFormato_TransaccionPrueba">
 							<div class="dx-field-label">{{Formato_LblTransaccionPrueba}}</div>
 							<div class="dx-field-value">
@@ -49,28 +55,34 @@
 							</div>
 						</div>
 
-
-
-
-						<div id="summary_Formatos"></div>
-						<div class="dx-field">
-							<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-								<div id="BtnCancelarFormato"></div>
-								<div id="BtnGuardarFormato"></div>
-							</div>
-						</div>
-
 					</div>
 
 
 					<div class="col-md-3 text-right">
+						<input id="InputImportarFormato" type="file" accept="text/xml" name="InputImportarFormato" style="display: none;" />
 						<div id="BtnImportarFormato" style="margin-bottom:6%"></div><br />
 						<div id="BtnExportarFormato" style="margin-bottom:6%"></div><br />
-						<div id="BtnEditarFormato"></div>
+						<div id="BtnEditarFormato" style="margin-bottom:6%"></div><br />
+
+						<a href="" id="BtnEliminarFormatoImportado" style="margin-bottom:6%" class="text-danger-600" data-ng-click="">
+							<i class="icon-cancel-circle2"></i> Eliminar formato importado.
+						</a><br />
+
 					</div>
 
 				</div>
 
+
+
+
+
+				<div id="summary_Formatos"></div>
+				<div class="dx-field">
+					<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+						<div id="BtnCancelarFormato"></div>
+						<div id="BtnGuardarFormato"></div>
+					</div>
+				</div>
 
 			</div>
 		</div>

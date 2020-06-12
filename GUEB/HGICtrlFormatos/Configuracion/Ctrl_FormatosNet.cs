@@ -6,6 +6,7 @@ using HGIData.Modelo;
 using HGIData.Objetos;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -34,6 +35,19 @@ namespace HGICtrlFormatos
 			{
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
+
+				if (!string.IsNullOrWhiteSpace(objeto.StrMarcaAgua))
+				{
+					try
+					{
+						byte[] data = Convert.FromBase64String(objeto.StrMarcaAgua);
+						objeto.ByteFormatoWeb = data;
+						objeto.StrMarcaAgua = string.Empty;
+					}
+					catch (Exception)
+					{
+					}
+				}
 
 				objeto = Completar(objeto);
 
@@ -112,6 +126,21 @@ namespace HGICtrlFormatos
 			{
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
+
+
+				if (!string.IsNullOrWhiteSpace(objeto.StrMarcaAgua))
+				{
+					try
+					{
+						byte[] data = Convert.FromBase64String(objeto.StrMarcaAgua);
+						objeto.ByteFormatoWeb = data;
+						objeto.StrMarcaAgua = string.Empty;
+					}
+					catch (Exception)
+					{
+					}
+				}
+
 
 				objeto_retorno = this.Edit(objeto);
 
@@ -371,6 +400,38 @@ namespace HGICtrlFormatos
 
 		#endregion
 
+
+		#region Formato
+
+		public string ObtenerFormatoXml(Guid IdSeguridad)
+		{
+			try
+			{
+				TblFormatosNet formato = Consultar(IdSeguridad);
+
+				if (formato == null)
+					throw new ApplicationException("Formato no encontrado.");
+
+				if (formato.ByteFormatoWeb == null)
+					throw new ApplicationException(string.Format("No se encontró un diseño para el formato {0}.", formato.IntIdFormato));
+
+				string formato_xml = string.Empty;
+				using (var memoryStream = new MemoryStream(formato.ByteFormatoWeb))
+				using (var reader = new StreamReader(memoryStream))
+				{
+					formato_xml = reader.ReadToEnd();
+				}
+
+				return formato_xml;
+			}
+			catch (Exception)
+			{
+				throw;
+			}
+		}
+
+
+		#endregion
 
 	}
 }

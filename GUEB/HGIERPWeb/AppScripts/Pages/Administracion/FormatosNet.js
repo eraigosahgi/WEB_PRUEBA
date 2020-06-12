@@ -236,6 +236,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 
 	var Datos_IntIdFormato,
 	Datos_StrNombre,
+	Datos_ByteFormatoWeb,
 	Datos_DocumentoPrueba;
 
 	var ValidarGestionFormatos = "ValidarGestionFormatos";
@@ -316,7 +317,17 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 
 	$("#PnlFormato_TransaccionPrueba").hide();
 	$("#PnlFormato_DocumentoPrueba").hide();
+	$("#BtnEliminarFormatoImportado").hide();
 
+	$('input[name=InputImportarFormato]').change(function (ev) {
+		$("#BtnEliminarFormatoImportado").show();
+	});
+
+	$scope.EliminarFormatoImportado = new function () {
+		$("#BtnEliminarFormatoImportado").hide();
+		Datos_ByteFormatoWeb = "";
+		LoadSwalBasic('success', 'Notificación', 'El formato importado ha sido eliminado.', 'btn btn-success', 'Aceptar');
+	}
 
 	//Botoón guardar
 	$("#BtnGuardarFormato").dxButton({
@@ -328,7 +339,24 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
-				GuardarFormato();
+
+				var input = document.getElementById("InputImportarFormato");
+				var fReader = new FileReader();
+
+				if (input.files[0] != undefined) {
+
+					fReader.readAsDataURL(input.files[0]);
+
+					var contenido_archivo;
+					fReader.onloadend = function (event) {
+						contenido_archivo = event.target.result;
+						contenido_archivo = contenido_archivo.replace('data:text/xml;base64,', '')
+						Datos_ByteFormatoWeb = contenido_archivo;
+						GuardarFormato();
+					}
+				} else
+					GuardarFormato();
+
 			}
 		}
 	});
@@ -348,8 +376,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 		text: "Importar",
 		type: "normal",
 		onClick: function (e) {
-			$("#PnlGridFormatos").show();
-			$("#PnlGestionFormatos").hide();
+			$('#InputImportarFormato').trigger('click');
 		}
 	});
 
@@ -358,7 +385,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 		text: "Exportar",
 		type: "normal",
 		onClick: function (e) {
-
+			DownloadXmlFormato();
 		}
 	});
 
@@ -380,20 +407,16 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 				cancelButtonText: 'Cancelar',
 			}).then(function (result) {
 				if (result.value) {
-
 					var result = e.validationGroup.validate();
 					if (result.isValid) {
 						GuardarFormato();
 					}
-				} else if (result.dismiss === swal.DismissReason.cancel) {
-					swal.close();
 				}
 			});
 
 
 		}
 	});
-
 
 	//Guardar Formato
 	function GuardarFormato() {
@@ -404,6 +427,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 				IntIdFormato: Datos_IntIdFormato,
 				StrNombre: Datos_StrNombre,
 				IntTipo: txt_hgi_TipoFormato,
+				StrMarcaAgua: Datos_ByteFormatoWeb
 			});
 
 			SrvFormatosNet.Guardar(ObjFormatos).then(function (data) {
@@ -447,10 +471,11 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 				IntIdFormato: Datos_IntIdFormato,
 				StrNombre: Datos_StrNombre,
 				IntTipo: txt_hgi_TipoFormato,
-				IdSeguridad: CodigoFormatoGlobal
+				IdSeguridad: CodigoFormatoGlobal,
+				StrMarcaAgua: Datos_ByteFormatoWeb
 			});
 
-			SrvFormatosNet.Editar(ObjFormatos, CodigoFormatoGlobal).then(function (data) {
+			SrvFormatosNet.Editar(ObjFormatos).then(function (data) {
 				data = data.Datos;
 				var FormatoActualizada = {
 					IntIdFormato: data.IntIdFormato,
@@ -507,6 +532,8 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 	$rootScope.editarFormato = function (data) {
 
 		CodigoFormatoGlobal = data.IdSeguridad;
+		Datos_ByteFormatoWeb = data.ByteFormatoWeb;
+
 		$("#txtFormato_Id").dxTextBox({ value: data.IntIdFormato, disabled: true });
 		$("#txtFormato_Descripcion").dxTextBox({ value: data.StrNombre });
 		Set_TipoFormato(data.IntTipo);
@@ -579,7 +606,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 			$scope.Formato_LblDocumentoPrueba = "Documento";
 
 			SrvComprobantes.ObtenerSinPermiso().then(function (data) {
-				
+
 				Datos_hgi_DatoPrueba = data;
 				$('#txt_lista_DatoPrueba').dxSelectBox({
 					dataSource: data
@@ -592,9 +619,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 
 	}
 
-
 	$rootScope.OpenReportDesigner = function (IdSeguridad) {
-
 		$.ajax({
 			url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
 			headers:
@@ -606,13 +631,45 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 					auth: JSON.stringify(datos),
 					datos_formato: IdSeguridad,
 					url_retorno: window.location,
-					trx_prueba
+					trx_prueba: txt_hgi_DatoPrueba,
+					doc_prueba: Datos_DocumentoPrueba,
 				});
 			}
 		});
 
 	}
 
+	function DownloadXmlFormato() {
+
+
+		if (CodigoFormatoGlobal == undefined) {
+			LoadSwalBasic('warning', 'Notificación', 'No se encontró un formato para exportar.', 'btn btn-warning', 'Aceptar');
+		} else {
+			SrvFormatosNet.ConsultarFormatoXml(CodigoFormatoGlobal).then(function (data) {
+
+				var nombre_archivo = "Prueba " + CodigoFormatoGlobal + ".xml";
+
+				var pom = document.createElement('a');
+				pom.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(data));
+				pom.setAttribute('download', nombre_archivo);
+
+				if (document.createEvent) {
+					var event = document.createEvent('MouseEvents');
+					event.initEvent('click', true, true);
+					pom.dispatchEvent(event);
+				}
+				else {
+					pom.click();
+				}
+			}, function errorCallback(response) {
+				$('#wait').hide();
+				LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
+			});
+		}
+
+
+
+	}
 
 });
 

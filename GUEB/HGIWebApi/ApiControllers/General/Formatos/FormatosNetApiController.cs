@@ -299,6 +299,38 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 			}
 		}
 
+
+		// GET: api/FormatosNetApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/FormatosNet/ConsultarFormatoXml")]
+		public HttpResponseMessage ConsultarFormatoXml(Guid IdSeguridad)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
+
+				string formato_xml = _formatosNet.ObtenerFormatoXml(IdSeguridad);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, formato_xml);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+
 		#endregion
 
 

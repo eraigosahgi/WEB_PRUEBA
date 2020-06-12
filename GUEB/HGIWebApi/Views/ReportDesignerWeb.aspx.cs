@@ -2,6 +2,7 @@
 using HGICtrlFormatos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
+using HGIData.Objetos;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -34,6 +35,11 @@ namespace HGIWebApi.Views
 
 					string url_retorno = Request.Form["url_retorno"];
 					HiddenFieldUrl.Value = Request.Form["url_retorno"];
+
+
+					string trx_prueba = (Request.Form["trx_prueba"]);
+					string doc_prueba = (Request.Form["doc_prueba"]);
+
 
 					ASPxReportDesignerWeb.JSProperties["cpRutaRegreso"] = url_retorno;
 
@@ -105,5 +111,7 @@ namespace HGIWebApi.Views
 				ASPxReportDesignerWeb.JSProperties["cpTituloNotificacion"] = "Notificación";
 			}
 		}
+
+
 	}
 }

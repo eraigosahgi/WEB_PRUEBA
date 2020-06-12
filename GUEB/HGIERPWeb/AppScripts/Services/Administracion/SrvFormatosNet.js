@@ -69,6 +69,15 @@
 		});
 	}
 
+	this.ConsultarFormatoXml = function (IdSeguridad) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/FormatosNet/ConsultarFormatoXml?IdSeguridad=' + IdSeguridad).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 
 	//Insertar
 	this.Guardar = function (datos) {
@@ -82,7 +91,7 @@
 
 
 	//Editar
-	this.Editar = function (datos, anyo, periodo) {
+	this.Editar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/FormatosNet/Actualizar', data: datos, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
