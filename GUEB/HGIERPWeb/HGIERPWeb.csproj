@@ -188,6 +188,7 @@
     <Content Include="AppScripts\Pages\Administrativo\Productos\Productos.js" />
     <Content Include="AppScripts\Pages\Configuracion\Calendario.js" />
     <Content Include="AppScripts\Pages\Configuracion\Empresas.js" />
+    <Content Include="AppScripts\Pages\Contable\Movimientos\ConDocumentos.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\FormasPago.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Monedas.js" />
@@ -213,8 +214,11 @@
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProductos.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvCalendario.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvEmpresas.js" />
+    <Content Include="AppScripts\Services\Contable\Comprobantes\SrvComprobantes.js" />
     <Content Include="AppScripts\Services\Contable\Configuracion\SrvComprobantes.js" />
+    <Content Include="AppScripts\Services\Contable\Movimientos\SrvConDocumentos.js" />
     <Content Include="AppScripts\Services\General\ApiFE\SrvFEResolucion.js" />
+    <Content Include="AppScripts\Services\General\Contable\SrvPlanContable.js" />
     <Content Include="AppScripts\Services\General\DatosFijos.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvFormasPago.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvMonedas.js" />
@@ -3112,6 +3116,8 @@
     <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosElectronicosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosGestion.html" />
+    <Content Include="Views\Pages\Contable\Movimientos\ConDocumentosConsulta.html" />
+    <Content Include="Views\Pages\Contable\Movimientos\ConDocumentosGestion.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioConsulta.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioGestion.html" />
     <Content Include="Views\Pages\General\Configuracion\EmpresasConsulta.html" />
@@ -3251,7 +3257,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55623/</IISUrl>
+          <IISUrl>http://localhost:54622/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

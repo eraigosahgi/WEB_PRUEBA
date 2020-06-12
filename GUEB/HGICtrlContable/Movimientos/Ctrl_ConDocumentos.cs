@@ -38,6 +38,50 @@ namespace HGICtrlContable.Movimientos
 		}
 
 
+		public List<TblConDocumentos> ConsultarGeneral(string codigo_comprobante, DateTime fecha_inicial, DateTime fecha_final, string numero_documento)
+		{
+
+			long num_doc = -1;
+			long.TryParse(numero_documento, out num_doc);
+
+			if (num_doc > 0)
+			{
+				var datos_Documento = (from Doc in context.TblConDocumentos.Include("TblConDetalleDocumentos")//.Include("TblDocumentosPago")
+									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							 && Doc.IntDocumento == num_doc
+									   select Doc).ToList();
+
+				return datos_Documento;
+			}
+
+			List<string> Lstcodigo_transaccion = null;
+			if (string.IsNullOrEmpty(codigo_comprobante))
+			{
+				codigo_comprobante = "*";
+				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_comprobante, ',');
+			}
+			else
+			{
+				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_comprobante, ',');
+			}
+
+			fecha_inicial = fecha_inicial.Date;
+
+			fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
+
+
+
+
+			var datos = (from Doc in context.TblConDocumentos.Include("TblConDetalleDocumentos")//.Include("TblDocumentosPago")
+						 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
+						 && (Lstcodigo_transaccion.Contains(Doc.StrComprobante.ToString()) || codigo_comprobante.Equals("*"))
+						
+						 select Doc).ToList();
+
+			return datos;
+		}
+
 		public int ConsultarDocumentoConsecutivo(string codigo_comprobante)
 		{
 

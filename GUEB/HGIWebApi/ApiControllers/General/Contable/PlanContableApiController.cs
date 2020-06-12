@@ -1,0 +1,142 @@
+﻿using HGICtrlGeneral.Contable;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIData.Objetos;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers.General.Contable
+{
+
+	public class PlanContableApiController : ApiController
+	{
+		private string CodigoOpcion = CodigosPermisos.Contabilidad;
+
+
+		#region Consultar
+
+		// GET: api/PlanContable
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/PlanContable/Consultar")]
+		public HttpResponseMessage Consultar(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
+
+				List<PlanContable> plan = _plancontable.Consultar(auth.App_Parametros.UsuarioModoContable);
+
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = plan.Select(d => new
+						{
+							d.IdCuenta,
+							d.Descripcion,
+							d.Tercero,
+							d.SaldoTercero,
+							d.Tercero2,
+							d.SaldoTercero2,
+							d.Referencia,
+							d.SaldoRef,
+							d.Sucursal,
+							d.SubCCosto,
+							d.CCosto,
+							d.ActivoFijo,
+							d.Base,
+							d.Porcentaje,
+							d.Base2,
+							d.Estado,
+							d.CuentaEQ,
+							d.Modo,
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = plan.Select(d => new
+					{
+						Codigo = d.IdCuenta,
+						Descripcion = d.Descripcion
+					});
+
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+
+		// GET: api/PlanContable
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/PlanContable/ConsultarEQ")]
+		public HttpResponseMessage ConsultarEQ(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
+
+				List<PlanContable> plan = _plancontable.Consultar((auth.App_Parametros.UsuarioModoContable == 1) ? 0 : 1);
+
+				object resultado;
+				//Resultado de validación con permisos
+
+				resultado = plan.Select(d => new
+				{
+					Codigo = d.IdCuenta,
+					Descripcion = d.Descripcion
+				});
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
+
+	}
+}

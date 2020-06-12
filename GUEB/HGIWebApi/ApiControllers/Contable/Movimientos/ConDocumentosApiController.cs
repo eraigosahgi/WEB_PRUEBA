@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlContable.Movimientos;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -19,6 +20,66 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 		//****Validar permiso que se va a manejar para agregarlo o va ser el mismo de contabilidad
 		private string CodigoOpcion = CodigosPermisos.Contabilidad;
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/ConDocumentos/ConsultaGeneral")]
+		public HttpResponseMessage ConsultaGeneral(string codigo_comprobante, DateTime fecha_inicial, DateTime fecha_final, string numero_documento)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_ConDocumentos _condocumento = new Ctrl_ConDocumentos(auth);
+
+				List<TblConDocumentos> documentos = _condocumento.ConsultarGeneral(codigo_comprobante, fecha_inicial, fecha_final, numero_documento);
+
+				object resultado;
+				//Resultado de validación con permisos
+				resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
+					Datos = documentos.Select(d => new
+					{
+						d.IdSeguridad,
+						//IntDocumento = string.Format("{0}{1}", (string.IsNullOrEmpty(d.TblTransacciones.StrPrefijo) ? "" : string.Format("{0} - ", d.TblTransacciones.StrPrefijo)), d.IntDocumento),
+						d.DatFecha,
+						d.IntDocumento,
+						d.IntEstado,
+						d.StrComprobante,
+						Comprobante = d.TblComprobantes.StrDescripcion,
+						d.Impresiones,
+						d.IntValor,
+						Debito = d.TblConDetalleDocumentos.Sum(x => x.IntDebito),
+						Credito = d.TblConDetalleDocumentos.Sum(x => x.IntCredito),
+						Diferencia = d.TblConDetalleDocumentos.Sum(x => x.IntCredito)-d.TblConDetalleDocumentos.Sum(x => x.IntDebito) 
+					})
+				};
+
+
+
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+
 		// GET: api/ConDocumentosApi
 		[JwtAuthentication]
 		[HttpGet]
@@ -29,9 +90,9 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _documento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
+				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _condocumento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
 
-				List<TblConDocumentos> documentos = _documento.Consultar(codigo_comprobante);
+				List<TblConDocumentos> documentos = _condocumento.Consultar(codigo_comprobante);
 
 				object resultado;
 				//Resultado de validación con permisos
@@ -74,9 +135,9 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _documento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
+				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _condocumento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
 
-				TblConDocumentos documento = _documento.ConsultarPorCodigo(id_seguridad);
+				TblConDocumentos documento = _condocumento.ConsultarPorCodigo(id_seguridad);
 
 				if (documento == null)
 					throw new ApplicationException("Documento no encontrado");
@@ -145,10 +206,10 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _documento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
+				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _condocumento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
 
 				//Guardamos registro
-				TblConDocumentos documento = _documento.Insertar(TblconDocumentos);
+				TblConDocumentos documento = _condocumento.Insertar(TblconDocumentos);
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -209,10 +270,10 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _documento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
+				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _condocumento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
 
 				//Guardamos registro
-				TblConDocumentos documento = _documento.Actualizar(TblConDocumentos);
+				TblConDocumentos documento = _condocumento.Actualizar(TblConDocumentos);
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -271,13 +332,13 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _documento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
+				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _condocumento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
 
-				TblConDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
+				TblConDocumentos documento = _condocumento.ConsultarPorCodigo(doc_idSeguridad);
 
-				_documento.Eliminar(documento);
+				_condocumento.Eliminar(documento);
 
-				return Request.CreateResponse(HttpStatusCode.OK, _documento);
+				return Request.CreateResponse(HttpStatusCode.OK, _condocumento);
 			}
 			catch (ExcepcionHgi e)
 			{

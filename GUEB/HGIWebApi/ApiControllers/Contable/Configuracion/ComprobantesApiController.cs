@@ -1,4 +1,4 @@
-﻿using HGICtrlContable.Configuracion;
+﻿using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
