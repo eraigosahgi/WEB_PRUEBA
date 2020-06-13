@@ -319,16 +319,6 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 	$("#PnlFormato_DocumentoPrueba").hide();
 	$("#BtnEliminarFormatoImportado").hide();
 
-	$('input[name=InputImportarFormato]').change(function (ev) {
-		$("#BtnEliminarFormatoImportado").show();
-	});
-
-	$scope.EliminarFormatoImportado = new function () {
-		$("#BtnEliminarFormatoImportado").hide();
-		Datos_ByteFormatoWeb = "";
-		LoadSwalBasic('success', 'Notificación', 'El formato importado ha sido eliminado.', 'btn btn-success', 'Aceptar');
-	}
-
 	//Botoón guardar
 	$("#BtnGuardarFormato").dxButton({
 		tabIndex: 4,
