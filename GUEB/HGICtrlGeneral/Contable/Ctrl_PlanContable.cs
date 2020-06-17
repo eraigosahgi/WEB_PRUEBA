@@ -29,7 +29,8 @@ namespace HGICtrlGeneral.Contable
 			if (modo_contable == 0)
 			{
 				var datos = (from item in context.TblPlanContablePCGA
-					select item).ToList();
+							 where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							 select item).ToList();
 
 				foreach (var item in datos)
 				{
@@ -40,7 +41,8 @@ namespace HGICtrlGeneral.Contable
 			else
 			{
 				var datos = (from item in context.TblPlanContableNIIF
-					select item).ToList();
+							 where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							 select item).ToList();
 
 				foreach (var item in datos)
 				{
@@ -66,19 +68,19 @@ namespace HGICtrlGeneral.Contable
 			if (modo_contable == 0)
 			{
 				var datos = (from item in context.TblPlanContablePCGA
-					where item.StrIdCuenta.Equals(codigo_cuenta)
-					select item).FirstOrDefault();
+							 where item.StrIdCuenta.Equals(codigo_cuenta)
+							 select item).FirstOrDefault();
 				respuesta = Convertir(datos, modo_contable);
 			}
 			else
 			{
 				var datos = (from item in context.TblPlanContableNIIF
 							 where item.StrIdCuenta.Equals(codigo_cuenta)
-							select item).FirstOrDefault();
+							 select item).FirstOrDefault();
 				respuesta = Convertir(datos, modo_contable);
 			}
 
-			
+
 
 			return respuesta;
 		}
@@ -97,15 +99,15 @@ namespace HGICtrlGeneral.Contable
 			if (modo_contable == 0)
 			{
 				var datos = (from item in context.TblPlanContablePCGA
-					where item.IdSeguridad == id_seguridad
-					select item).FirstOrDefault();
+							 where item.IdSeguridad == id_seguridad
+							 select item).FirstOrDefault();
 				respuesta = Convertir(datos, modo_contable);
 			}
 			else
 			{
 				var datos = (from item in context.TblPlanContableNIIF
 							 where item.IdSeguridad == id_seguridad
-					select item).FirstOrDefault();
+							 select item).FirstOrDefault();
 				respuesta = Convertir(datos, modo_contable);
 			}
 
@@ -132,7 +134,7 @@ namespace HGICtrlGeneral.Contable
 
 				if (Cl_Generales.NumeroPar(longitud) == false)
 					throw new ApplicationException("El Número de Dígitos de la cuenta no es Válido");
-				
+
 				if (longitud < 2)
 					throw new ApplicationException("El Número de Dígitos de la cuenta no es Válido");
 
@@ -200,7 +202,7 @@ namespace HGICtrlGeneral.Contable
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Format("Se presentó inconsistencia convirtiendo el Plan contable. Detalle {0}",e.Message);
+				string mensaje_adicional = string.Format("Se presentó inconsistencia convirtiendo el Plan contable. Detalle {0}", e.Message);
 
 				if (objeto != null)
 					mensaje_adicional = string.Format("Se presentó inconsistencia convirtiendo el Plan contable. Detalle con la cuenta {0} - {1}", objeto.IdCuenta, e.Message);
