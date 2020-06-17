@@ -182,6 +182,34 @@ namespace HGICtrlGeneral.Usuarios
 		}
 
 
+		/// <summary>
+		/// Obtiene el modo contable segun la empresa contable en la que este el usuario
+		/// </summary>
+		/// <param name="usuario"></param>
+		/// <returns>entero que indica: 0-PCGA ó 1-NIIF</returns>
+		public int modo_contable(TblUsuarios usuario)
+		{
+
+			if (usuario == null)
+				throw new ApplicationException("El usuario no ha sido encontrado.");
+
+			int respuesta_modo = 0;
+
+			Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
+			TblEmpresas datos_empresa = controlador_empresa.Consultar(usuario.IntEmpresaCo);
+
+			if (datos_empresa.IntModoGral == 2)
+			{
+				respuesta_modo = usuario.IntModoCo;
+			}
+			else
+			{
+				respuesta_modo = datos_empresa.IntModoGral;
+			}
+
+			return respuesta_modo;
+		}
+
 		#endregion
 
 		#region Solicitudes

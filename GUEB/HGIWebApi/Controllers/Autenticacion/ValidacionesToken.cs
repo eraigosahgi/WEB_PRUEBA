@@ -55,8 +55,8 @@ namespace HGIWebApi.Controllers.Autenticacion
 				TblUsuarios usuario = controlador_usuario.Consultar(datos_token.CodigoUsuario);
 				modelo_autenticacion.App_Parametros.UsuarioNombre = usuario.StrNombre;
 
-				//*****Se debe agregar validacion si esta ingresando a contable para obtener el modo en que esta trabajando
-				modelo_autenticacion.App_Parametros.UsuarioModoContable = usuario.IntModoCo;
+				//valida el modo en que esta trabajando
+				modelo_autenticacion.App_Parametros.UsuarioModoContable = controlador_usuario.modo_contable(usuario);
 
 
 				//Validamos que el token del usuario(token id usuario), si es diferente es porque entraron a otra sesión con el mismo usuario
