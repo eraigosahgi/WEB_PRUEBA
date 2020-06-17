@@ -23,9 +23,11 @@ namespace HGICtrlGeneral.Contable
 		/// Obtiene todos los datos
 		/// <param name="modo_contable">Modo contable: 0 - PCGA, 1 - NIIF</param>
 		/// <returns>objetos</returns>
-		public List<PlanContable> Consultar(int modo_contable)
+		public List<PlanContable> Consultar(int modo_contable, bool cuenta_movimiento)
 		{
 			List<PlanContable> lista_respuesta = new List<PlanContable>();
+			bool movimiento = false;
+
 			if (modo_contable == 0)
 			{
 				var datos = (from item in context.TblPlanContablePCGA
@@ -34,8 +36,18 @@ namespace HGICtrlGeneral.Contable
 
 				foreach (var item in datos)
 				{
-					PlanContable cuenta = Convertir(item, modo_contable);
-					lista_respuesta.Add(cuenta);
+					PlanContable cuenta = Convertir(item, modo_contable,cuenta_movimiento);
+					if (cuenta_movimiento == true)
+					{
+						movimiento = Validar_cuenta(cuenta.IdCuenta, modo_contable, datos, null, false);
+						if (movimiento == true)
+							lista_respuesta.Add(cuenta);
+					}
+					else
+					{
+						lista_respuesta.Add(cuenta);
+					}
+					
 				}
 			}
 			else
@@ -46,8 +58,17 @@ namespace HGICtrlGeneral.Contable
 
 				foreach (var item in datos)
 				{
-					PlanContable cuenta = Convertir(item, modo_contable);
-					lista_respuesta.Add(cuenta);
+					PlanContable cuenta = Convertir(item, modo_contable,cuenta_movimiento);
+					if (cuenta_movimiento == true)
+					{
+						movimiento = Validar_cuenta(cuenta.IdCuenta, modo_contable, null, datos, false);
+						if (movimiento == true)
+							lista_respuesta.Add(cuenta);
+					}
+					else
+					{
+						lista_respuesta.Add(cuenta);
+					}
 				}
 			}
 
@@ -116,18 +137,21 @@ namespace HGICtrlGeneral.Contable
 
 
 		/// <summary>
-		/// Valida que el documento pueda tener modificaciones.
+		/// Valida la cuenta segun las condiciones.
 		/// </summary>
 		/// <param name="codigo_cuenta"></param>
 		/// <param name="modo_contable">Modo contable: 0 - PCGA, 1 - NIIF</param>
 		/// <returns></returns>
-		public bool Validar_cuenta(string codigo_cuenta, int modo_contable)
+		public bool Validar_cuenta(string codigo_cuenta, int modo_contable, List<TblPlanContablePCGA> pcga, List<TblPlanContableNIIF> niif, bool genera_excepcion)
 		{
 			int longitud = 0;
-
+			
 			try
 			{
 				if (codigo_cuenta == null)
+					throw new ApplicationException("No se encontraron datos");
+
+				if (codigo_cuenta.Equals("0"))
 					throw new ApplicationException("No se encontraron datos");
 
 				longitud = codigo_cuenta.Length;
@@ -138,25 +162,76 @@ namespace HGICtrlGeneral.Contable
 				if (longitud < 2)
 					throw new ApplicationException("El Número de Dígitos de la cuenta no es Válido");
 
-				List<PlanContable> plan_contable = Consultar(modo_contable);
+				//Si no envian la lista de los planes de cuenta lo obtiene segun el modo
+				if (pcga == null && niif == null)
+				{
+					List<PlanContable> plan_contable = Consultar(modo_contable, false);
 
-				if (plan_contable.Where(x => x.IdCuenta.Equals(codigo_cuenta)).Count() == 0)
-					throw new ApplicationException("La cuenta no es valida");
+					if (plan_contable.Where(x => x.IdCuenta.Equals(codigo_cuenta)).Count() == 0)
+						throw new ApplicationException("La cuenta no es valida");
 
-				if (plan_contable.Where(x => x.IdCuenta.Contains(codigo_cuenta)).Count() > 1)
-					throw new ApplicationException("La cuenta no está en el nivel de detalle");
+					if (plan_contable.Where(x => x.IdCuenta.Contains(codigo_cuenta)).Count() > 1)
+						throw new ApplicationException("La cuenta no está en el nivel de detalle");
 
-				if (plan_contable.Where(x => x.IdCuenta.Contains(codigo_cuenta) && x.Estado == 1).Count() > 1)
-					throw new ApplicationException("La cuenta no está en el nivel de detalle");
+					if (plan_contable.Where(x => x.IdCuenta.Contains(codigo_cuenta) && x.Estado == 1).Count() > 1)
+						throw new ApplicationException("La cuenta no está en el nivel de detalle");
 
-				string cuenta_superior = codigo_cuenta.Substring(0, (longitud - 2));
+					string cuenta_superior = codigo_cuenta.Substring(0, (longitud - 2));
 
-				if (plan_contable.Where(x => x.IdCuenta.Equals(cuenta_superior) && x.Estado == 1).Count() == 0)
-					throw new ApplicationException("la Cuenta de nivel superior no existe");
+					if (plan_contable.Where(x => x.IdCuenta.Equals(cuenta_superior) && x.Estado == 1).Count() == 0)
+						throw new ApplicationException("la Cuenta de nivel superior no existe");
+				}
+				else
+				{
+					//Hace la validacion segun el modo para identificar que sea una cuenta en la que se pueda registrar movimiento
+					if (modo_contable == 0)
+					{
+						if (pcga.Where(x => x.StrIdCuenta.Equals(codigo_cuenta)).Count() == 0)
+							throw new ApplicationException("La cuenta no es valida");
+
+						if (pcga.Where(x => x.StrIdCuenta.Contains(codigo_cuenta)).Count() > 1)
+							throw new ApplicationException("La cuenta no está en el nivel de detalle");
+
+						if (pcga.Where(x => x.StrIdCuenta.Contains(codigo_cuenta) && x.IntEstado == 1).Count() > 1)
+							throw new ApplicationException("La cuenta no está en el nivel de detalle");
+
+						string cuenta_superior = codigo_cuenta.Substring(0, (longitud - 2));
+
+						if (pcga.Where(x => x.StrIdCuenta.Equals(cuenta_superior) && x.IntEstado == 1).Count() == 0)
+							throw new ApplicationException("la Cuenta de nivel superior no existe");
+					}
+					else
+					{
+						if (niif.Where(x => x.StrIdCuenta.Equals(codigo_cuenta)).Count() == 0)
+							throw new ApplicationException("La cuenta no es valida");
+
+						if (niif.Where(x => x.StrIdCuenta.Contains(codigo_cuenta)).Count() > 1)
+							throw new ApplicationException("La cuenta no está en el nivel de detalle");
+
+						if (niif.Where(x => x.StrIdCuenta.Contains(codigo_cuenta) && x.IntEstado == 1).Count() > 1)
+							throw new ApplicationException("La cuenta no está en el nivel de detalle");
+
+						string cuenta_superior = codigo_cuenta.Substring(0, (longitud - 2));
+
+						if (niif.Where(x => x.StrIdCuenta.Equals(cuenta_superior) && x.IntEstado == 1).Count() == 0)
+							throw new ApplicationException("la Cuenta de nivel superior no existe");
+					}
+
+				}
+
+				
 			}
 			catch (Exception e)
 			{
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, e.Message);
+				if (genera_excepcion == true)
+				{
+					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, e.Message);
+				}
+				else
+				{
+					return false;
+				}
+				
 			}
 
 			return true;
@@ -169,7 +244,7 @@ namespace HGICtrlGeneral.Contable
 		/// <param name="plan_contable"></param>
 		/// <param name="modo_operacion"></param>
 		/// <returns></returns>
-		public PlanContable Convertir(dynamic plan_contable, int modo_operacion)
+		public PlanContable Convertir(dynamic plan_contable, int modo_operacion, bool cuenta_movimiento = false)
 		{
 
 			PlanContable objeto = new PlanContable();
@@ -197,7 +272,6 @@ namespace HGICtrlGeneral.Contable
 				objeto.Estado = plan_contable.IntEstado;
 				objeto.CuentaEQ = plan_contable.StrCuentaEQ;
 				objeto.Modo = modo_operacion;
-
 
 			}
 			catch (Exception e)

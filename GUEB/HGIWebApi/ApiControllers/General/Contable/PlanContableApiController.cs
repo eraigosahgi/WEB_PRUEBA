@@ -27,7 +27,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/PlanContable/Consultar")]
-		public HttpResponseMessage Consultar(bool valida_permiso = true)
+		public HttpResponseMessage Consultar(bool cuenta_movimiento = false, bool valida_permiso = true)
 		{
 			try
 			{
@@ -35,7 +35,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 
 				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
 
-				List<PlanContable> plan = _plancontable.Consultar(auth.App_Parametros.UsuarioModoContable);
+				List<PlanContable> plan = _plancontable.Consultar(auth.App_Parametros.UsuarioModoContable, cuenta_movimiento);
 
 				object resultado;
 				//Resultado de validación con permisos
@@ -102,7 +102,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/PlanContable/ConsultarEQ")]
-		public HttpResponseMessage ConsultarEQ(bool valida_permiso = true)
+		public HttpResponseMessage ConsultarEQ(bool cuenta_movimiento = false, bool valida_permiso = true)
 		{
 			try
 			{
@@ -110,7 +110,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 
 				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
 
-				List<PlanContable> plan = _plancontable.Consultar((auth.App_Parametros.UsuarioModoContable == 1) ? 0 : 1);
+				List<PlanContable> plan = _plancontable.Consultar(((auth.App_Parametros.UsuarioModoContable == 1) ? 0 : 1), cuenta_movimiento);
 
 				object resultado;
 				//Resultado de validación con permisos
