@@ -308,7 +308,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				{
 					dataField: "Muestra",
 					caption: "Muestra",
-					width: 50,
+					width: "5%",
 					cellTemplate: function (container, options) {
 						$('<div id=Muestra_"' + options.data.ID + 'style=" margin-top: 20%; "></div>').dxCheckBox({
 							value: options.data.Muestra,
@@ -321,6 +321,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				},
 				{
 					dataField: "Campo",
+					width: "15%",
 					cellTemplate: function (container, options) {
 						$('<div id="tCampo_' + options.data.ID + '"></div>').dxSelectBox({
 							placeholder: "Seleccione el Campo",
@@ -360,6 +361,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				{
 					dataField: "Texto",
 					caption: "Texto",
+					width: "30%",
 					cellTemplate: function (container, options) {
 
 						$('<div id="Texto_Filtro_' + options.data.ID + '"></div>').dxTextBox({
@@ -412,7 +414,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				{
 					dataField: "Repite",
 					caption: "Repetición por Página",
-					width: 50,
+					width: "5%",
 					cellTemplate: function (container, options) {
 						$('<div id="ChkRepeticion_"' + options.data.ID + '></div>').dxCheckBox({
 							value: options.data.Repite,
@@ -427,7 +429,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				{
 					dataField: "Alto",
 					caption: "Alto de Pagina",
-					width: 60,
+					width: "5%",
 					cellTemplate: function (container, options) {
 						$("<div id='Alto_Pagina_'" + options.data.ID + "></div>").dxNumberBox({
 							value: options.data.Alto,
@@ -441,7 +443,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				{
 					dataField: "Borde",
 					caption: "Borde",
-					width: 300,
+					width: "10%",
 					cellTemplate: function (container, options) {
 						$('<div id="Borde_"' + options.data.ID + '></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
@@ -461,7 +463,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				{
 					dataField: "OrdenC",
 					caption: "Campo Orden",
-					width: 100,
+					width: "10%",
 					cellTemplate: function (container, options) {
 						$('<div id="OrdenC_"' + options.data.ID + '></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
@@ -482,7 +484,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				{
 					dataField: "OrdenAsc",
 					caption: "Orden",
-					width: 100,
+					width: "10%",
 					cellTemplate: function (container, options) {
 						$('<div id="OrdenAZ_"' + options.data.ID + '></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
