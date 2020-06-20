@@ -36,18 +36,15 @@ namespace HGICtrlGeneral.Contable
 
 				foreach (var item in datos)
 				{
-					PlanContable cuenta = Convertir(item, modo_contable,cuenta_movimiento);
+					PlanContable cuenta = Convertir(item, modo_contable);
 					if (cuenta_movimiento == true)
 					{
 						movimiento = Validar_cuenta(cuenta.IdCuenta, modo_contable, datos, null, false);
 						if (movimiento == true)
-							lista_respuesta.Add(cuenta);
+							cuenta.CuentaMovimiento = true;
 					}
-					else
-					{
-						lista_respuesta.Add(cuenta);
-					}
-					
+					lista_respuesta.Add(cuenta);
+
 				}
 			}
 			else
@@ -58,17 +55,14 @@ namespace HGICtrlGeneral.Contable
 
 				foreach (var item in datos)
 				{
-					PlanContable cuenta = Convertir(item, modo_contable,cuenta_movimiento);
+					PlanContable cuenta = Convertir(item, modo_contable);
 					if (cuenta_movimiento == true)
 					{
 						movimiento = Validar_cuenta(cuenta.IdCuenta, modo_contable, null, datos, false);
 						if (movimiento == true)
-							lista_respuesta.Add(cuenta);
+							cuenta.CuentaMovimiento = true;
 					}
-					else
-					{
-						lista_respuesta.Add(cuenta);
-					}
+					lista_respuesta.Add(cuenta);
 				}
 			}
 
@@ -244,7 +238,7 @@ namespace HGICtrlGeneral.Contable
 		/// <param name="plan_contable"></param>
 		/// <param name="modo_operacion"></param>
 		/// <returns></returns>
-		public PlanContable Convertir(dynamic plan_contable, int modo_operacion, bool cuenta_movimiento = false)
+		public PlanContable Convertir(dynamic plan_contable, int modo_operacion)
 		{
 
 			PlanContable objeto = new PlanContable();
@@ -285,6 +279,111 @@ namespace HGICtrlGeneral.Contable
 			}
 
 			return objeto;
+		}
+
+		/// <summary>
+		/// Convierte TblPlanContablePCGA o TblPlanContableNIIF a objeto PlanContable
+		/// </summary>
+		/// <param name="plan_contable"></param>
+		/// <returns></returns>
+		public dynamic ConvertirTbl(PlanContable plan_contable)
+		{
+
+			var objeto = (dynamic)null;
+
+			try
+			{
+				if (plan_contable == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				if (plan_contable.Modo == 0)
+				{
+					TblPlanContablePCGA pcga = new TblPlanContablePCGA();
+					objeto = pcga;
+				}
+				else
+				{
+					TblPlanContableNIIF niif = new TblPlanContableNIIF();
+					objeto = niif;
+				}
+
+
+				objeto.StrIdCuenta = plan_contable.IdCuenta;
+				objeto.StrDescripcion = plan_contable.Descripcion;
+				objeto.IntTercero = (short)plan_contable.Tercero;
+				objeto.IntSaldoTercero = (short)plan_contable.SaldoTercero;
+				objeto.IntTercero2 = (short)plan_contable.Tercero2;
+				objeto.IntSaldoTercero2 = (short)plan_contable.SaldoTercero2;
+				objeto.IntReferencia = (short)plan_contable.Referencia;
+				objeto.IntSaldoRef = (short)plan_contable.SaldoRef;
+				objeto.IntSucursal = (short)plan_contable.Sucursal;
+				objeto.IntSubCCosto = (short)plan_contable.SubCCosto;
+				objeto.IntCCosto = (short)plan_contable.CCosto;
+				objeto.IntActivoFijo = (short)plan_contable.ActivoFijo;
+				objeto.IntBase = (short)plan_contable.Base;
+				objeto.IntPorcentaje = (short)plan_contable.Porcentaje;
+				objeto.IntBase2 = (short)plan_contable.Base2;
+				objeto.IntEstado = (short)plan_contable.Estado;
+				objeto.StrCuentaEQ = plan_contable.CuentaEQ;
+				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Format("Se presentó inconsistencia convirtiendo el Plan contable. Detalle {0}", e.Message);
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Se presentó inconsistencia convirtiendo el Plan contable. Detalle con la cuenta {0} - {1}", objeto.StrIdCuenta, e.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto;
+		}
+
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public PlanContable Insertar(PlanContable objeto)
+		{
+			PlanContable objeto_retorno = null;
+
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				if (objeto.Modo == 0)
+				{
+					TblPlanContablePCGA tbl_pcga = ConvertirTbl(objeto);
+					this.Add(tbl_pcga);
+					//objeto_retorno = Convertir(tbl_pcga,objeto.Modo);
+					objeto_retorno = objeto;
+
+				}
+				else
+				{
+					TblPlanContableNIIF tbl_niif = ConvertirTbl(objeto);
+					this.context.TblPlanContableNIIF.Add(tbl_niif);
+					objeto_retorno = objeto;
+				}
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IdCuenta);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
 		}
 
 

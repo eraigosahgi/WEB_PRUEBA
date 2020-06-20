@@ -47,5 +47,10 @@ namespace HGIData.Objetos
 		/// </summary>
 		public int Modo { get; set; }
 
+		/// <summary>
+		/// Indica si es una cuenta para hacer movimiento(cuenta detalle)
+		/// </summary>
+		public bool CuentaMovimiento { get; set; }
+
 	}
 }
