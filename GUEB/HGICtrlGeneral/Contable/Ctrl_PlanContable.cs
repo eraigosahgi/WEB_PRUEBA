@@ -26,20 +26,19 @@ namespace HGICtrlGeneral.Contable
 		public List<PlanContable> Consultar(int modo_contable, bool cuenta_movimiento)
 		{
 			List<PlanContable> lista_respuesta = new List<PlanContable>();
-			bool movimiento = false;
-
+			
 			if (modo_contable == 0)
 			{
-				var datos = (from item in context.TblPlanContablePCGA
-							 where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							 select item).ToList();
+				// consultar el plan de cuentas PCGA
+				Ctrl_PlanContable_PCGA _pcga = new Ctrl_PlanContable_PCGA(this.autenticacion);				
+				var datos = _pcga.Consultar();
 
 				foreach (var item in datos)
 				{
 					PlanContable cuenta = Convertir(item, modo_contable);
 					if (cuenta_movimiento == true)
 					{
-						movimiento = Validar_cuenta(cuenta.IdCuenta, modo_contable, datos, null, false);
+						bool movimiento = ValidarCuenta(cuenta.IdCuenta, modo_contable, datos, null, false);
 						if (movimiento == true)
 							cuenta.CuentaMovimiento = true;
 					}
@@ -49,16 +48,16 @@ namespace HGICtrlGeneral.Contable
 			}
 			else
 			{
-				var datos = (from item in context.TblPlanContableNIIF
-							 where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							 select item).ToList();
+				// consultar el plan de cuentas NIIF
+				Ctrl_PlanContable_NIIF _niif = new Ctrl_PlanContable_NIIF(this.autenticacion);
+				var datos = _niif.Consultar();
 
 				foreach (var item in datos)
 				{
 					PlanContable cuenta = Convertir(item, modo_contable);
 					if (cuenta_movimiento == true)
 					{
-						movimiento = Validar_cuenta(cuenta.IdCuenta, modo_contable, null, datos, false);
+						bool movimiento = ValidarCuenta(cuenta.IdCuenta, modo_contable, null, datos, false);
 						if (movimiento == true)
 							cuenta.CuentaMovimiento = true;
 					}
@@ -82,21 +81,21 @@ namespace HGICtrlGeneral.Contable
 
 			if (modo_contable == 0)
 			{
-				var datos = (from item in context.TblPlanContablePCGA
-							 where item.StrIdCuenta.Equals(codigo_cuenta)
-							 select item).FirstOrDefault();
+				// consultar la cuenta en PCGA
+				Ctrl_PlanContable_PCGA _pcga = new Ctrl_PlanContable_PCGA(this.autenticacion);
+				var datos = _pcga.Consultar(codigo_cuenta);
+
 				respuesta = Convertir(datos, modo_contable);
 			}
 			else
 			{
-				var datos = (from item in context.TblPlanContableNIIF
-							 where item.StrIdCuenta.Equals(codigo_cuenta)
-							 select item).FirstOrDefault();
+				// consultar la cuenta en NIIF
+				Ctrl_PlanContable_NIIF _niif = new Ctrl_PlanContable_NIIF(this.autenticacion);
+				var datos = _niif.Consultar(codigo_cuenta);
+
 				respuesta = Convertir(datos, modo_contable);
 			}
-
-
-
+			
 			return respuesta;
 		}
 
@@ -113,16 +112,18 @@ namespace HGICtrlGeneral.Contable
 
 			if (modo_contable == 0)
 			{
-				var datos = (from item in context.TblPlanContablePCGA
-							 where item.IdSeguridad == id_seguridad
-							 select item).FirstOrDefault();
+				// consultar la cuenta en PCGA
+				Ctrl_PlanContable_PCGA _pcga = new Ctrl_PlanContable_PCGA(this.autenticacion);
+				var datos = _pcga.Consultar(id_seguridad);
+
 				respuesta = Convertir(datos, modo_contable);
 			}
 			else
 			{
-				var datos = (from item in context.TblPlanContableNIIF
-							 where item.IdSeguridad == id_seguridad
-							 select item).FirstOrDefault();
+				// consultar la cuenta en NIIF por id seguridad
+				Ctrl_PlanContable_NIIF _niif = new Ctrl_PlanContable_NIIF(this.autenticacion);
+				var datos = _niif.Consultar(id_seguridad);
+
 				respuesta = Convertir(datos, modo_contable);
 			}
 
@@ -136,7 +137,7 @@ namespace HGICtrlGeneral.Contable
 		/// <param name="codigo_cuenta"></param>
 		/// <param name="modo_contable">Modo contable: 0 - PCGA, 1 - NIIF</param>
 		/// <returns></returns>
-		public bool Validar_cuenta(string codigo_cuenta, int modo_contable, List<TblPlanContablePCGA> pcga, List<TblPlanContableNIIF> niif, bool genera_excepcion)
+		public bool ValidarCuenta(string codigo_cuenta, int modo_contable, List<TblPlanContablePCGA> pcga, List<TblPlanContableNIIF> niif, bool genera_excepcion)
 		{
 			int longitud = 0;
 			
@@ -266,7 +267,7 @@ namespace HGICtrlGeneral.Contable
 				objeto.Estado = plan_contable.IntEstado;
 				objeto.CuentaEQ = plan_contable.StrCuentaEQ;
 				objeto.Modo = modo_operacion;
-
+				
 			}
 			catch (Exception e)
 			{
@@ -351,7 +352,6 @@ namespace HGICtrlGeneral.Contable
 		{
 			PlanContable objeto_retorno = null;
 
-
 			try
 			{
 				if (objeto == null)
@@ -360,15 +360,21 @@ namespace HGICtrlGeneral.Contable
 				if (objeto.Modo == 0)
 				{
 					TblPlanContablePCGA tbl_pcga = ConvertirTbl(objeto);
-					this.Add(tbl_pcga);
-					//objeto_retorno = Convertir(tbl_pcga,objeto.Modo);
+					
+					// insertar la cuenta en PCGA
+					Ctrl_PlanContable_PCGA _pcga = new Ctrl_PlanContable_PCGA(this.autenticacion);
+					var datos = _pcga.Insertar(tbl_pcga);
+					
 					objeto_retorno = objeto;
-
 				}
 				else
 				{
 					TblPlanContableNIIF tbl_niif = ConvertirTbl(objeto);
-					this.context.TblPlanContableNIIF.Add(tbl_niif);
+
+					// insertar la cuenta en NIIF
+					Ctrl_PlanContable_NIIF _niif = new Ctrl_PlanContable_NIIF(this.autenticacion);
+					var datos = _niif.Insertar(tbl_niif);
+
 					objeto_retorno = objeto;
 				}
 
