@@ -3296,6 +3296,7 @@ function CrearNuevoDetalle(data) {
 		});
 	}
 }
+
 //GuardarDocumentoDetalle
 function GuardarDocumentoDetalle(detalle) {
 

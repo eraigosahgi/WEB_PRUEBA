@@ -25,4 +25,15 @@
 		});
 	}
 
+	//Ontener Configuracion de la Comprobante
+	this.ConsultarConfiguracion = function (codigo_comprobante) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Comprobantes/ConsultarConfiguracion?codigo_comprobante=' + codigo_comprobante).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+
 });

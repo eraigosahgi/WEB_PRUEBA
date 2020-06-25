@@ -42,6 +42,16 @@ app.service('SrvConDocumentos', function ($http, $location, $q) {
 		});
 	}
 
+
+	this.ObtenerPorDocumento = function (codigo_comprobante, codigo_documento) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ConDocumentos/ConsultarPorDocumento?codigo_comprobante=' + codigo_comprobante + '&codigo_documento=' + codigo_documento).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Guardar ConDocumentos
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ConDocumentos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
@@ -65,6 +75,37 @@ app.service('SrvConDocumentos', function ($http, $location, $q) {
 	//Eliminar ConDocumentos
 	this.Eliminar = function (IdSeguridadDoc) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ConDocumentos/Eliminar?doc_idSeguridad=' + IdSeguridadDoc, method: 'DELETE' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//**********************************************************************************************************************************************************
+	//Guardar Detalle del Documento
+	this.GuardarDetalle = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ConDocumentosDetalle/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Editar  Documento
+	this.EditarDetalle = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ConDocumentosDetalle/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Eliminar Detalle del Documento
+	this.EliminarDetalle = function (IdSeguridad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ConDocumentosDetalle/Eliminar?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

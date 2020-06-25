@@ -10,6 +10,7 @@ using WebApi.Jwt.Filters;
 using HGIWebApi.Controllers.Autenticacion;
 using HGICtrlUtilidades;
 using System.Net;
+using HGICtrlContable.Movimientos;
 
 namespace HGIWebApi.ApiControllers.Contable.Movimientos
 {
@@ -17,7 +18,82 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 	{
 
 		//****Validar permiso que se va a manejar para agregarlo o va ser el mismo de contabilidad
-		private string CodigoOpcion = CodigosPermisos.Contabilidad;
+		private string CodigoOpcion = "20211";
+
+
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/ConDocumentosDetalle/Consultar")]
+		public HttpResponseMessage Consultar(string codigo_comprobante, int codigo_documento)
+		{
+
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				
+				HGICtrlContable.Movimientos.Ctrl_ConDocumentosDetalle _detalle = new HGICtrlContable.Movimientos.Ctrl_ConDocumentosDetalle(auth);
+				
+
+				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _documento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
+				TblConDocumentos documento = _documento.ConsultarPorCodigo(codigo_comprobante, codigo_documento);								
+
+				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					habilitar_documento,
+					documento.StrComprobante,
+					documento.IntDocumento,
+					documento.DatFecha,
+					Comprobante = documento.TblComprobantes.StrDescripcion,
+					debito = documento.TblConDetalleDocumentos.Sum(x => x.IntDebito),
+					credito = documento.TblConDetalleDocumentos.Sum(x => x.IntCredito),
+					diferencia = documento.TblConDetalleDocumentos.Sum(x => x.IntCredito) - documento.TblConDetalleDocumentos.Sum(x => x.IntDebito),
+					detalles = documento.TblConDetalleDocumentos.Select(det => new
+					{
+						det.StrComprobante,
+						det.IntDocumento,
+						det.StrCuentaPCGA,
+						DescripcionPCGA = det.TblPlanContablePCGA.StrDescripcion,
+						det.StrCuentaNIIF,
+						DescripcionNIIF = det.TblPlanContableNIIF.StrDescripcion,
+						det.StrDetalle,
+						det.StrTercero,
+						det.TblTerceros.StrNombre,
+						det.StrReferencia,
+						det.IntDebito,
+						det.IntCredito,
+						det.IntBase,
+						det.IntBase2,
+						det.IdSeguridad,
+						det.IntId
+					}).OrderBy(d => d.IntId),
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
 
 
 		[JwtAuthentication]
@@ -61,6 +137,11 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 					documento.StrComprobante,
 					documento.IntDocumento,
 					documento.DatFecha,
+					documento.IdSeguridad,
+					Comprobante = documento.TblComprobantes.StrDescripcion,
+					debito = documento.TblConDetalleDocumentos.Sum(x => x.IntDebito),
+					credito = documento.TblConDetalleDocumentos.Sum(x => x.IntCredito),
+					diferencia = documento.TblConDetalleDocumentos.Sum(x => x.IntCredito) - documento.TblConDetalleDocumentos.Sum(x => x.IntDebito),
 					detalles = documento.TblConDetalleDocumentos.Select(det => new
 					{
 						det.StrComprobante,
@@ -125,15 +206,20 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 				TblConDetalleDocumentos detalle = _detalle.ConsultarPorCodigo(IdSeguridad);
 
 				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _documento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
-				TblConDocumentos documento = _documento.ConsultarPorCodigo(detalle.StrComprobante, detalle.IntDocumento);
+				TblConDocumentos documento_validacion = _documento.ConsultarPorCodigo(detalle.StrComprobante, detalle.IntDocumento);
 
-				if (_documento.Validar(documento, 2, 2) == true)
+				if (_documento.Validar(documento_validacion, 2, 2) == true)
 				{
 					_detalle.Eliminar(detalle);
+					
 				}
 
-				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+				var habilitar_documento = (documento_validacion.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
 
+
+				//Se consulta nuevamente para poder actualizar realmente el encabezado y detalles en la vista
+				HGICtrlContable.Movimientos.Ctrl_ConDocumentos _documento_consulta = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(auth);
+				TblConDocumentos documento = _documento_consulta.ConsultarPorCodigo(detalle.StrComprobante, detalle.IntDocumento);
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -142,6 +228,11 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 					documento.StrComprobante,
 					documento.IntDocumento,
 					documento.DatFecha,
+					documento.IdSeguridad,
+					Comprobante = documento.TblComprobantes.StrDescripcion,
+					debito = documento.TblConDetalleDocumentos.Sum(x => x.IntDebito),
+					credito = documento.TblConDetalleDocumentos.Sum(x => x.IntCredito),
+					diferencia = documento.TblConDetalleDocumentos.Sum(x => x.IntCredito) - documento.TblConDetalleDocumentos.Sum(x => x.IntDebito),
 					detalles = documento.TblConDetalleDocumentos.Select(det => new
 					{
 						det.StrComprobante,
@@ -203,7 +294,9 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 				}
 
 				HGICtrlContable.Movimientos.Ctrl_ConDocumentosDetalle _detalle = new HGICtrlContable.Movimientos.Ctrl_ConDocumentosDetalle(auth);
-				TblConDetalleDocumentos detalle = _detalle.ConsultarPorCodigo(TblConDetalleDocumentos.IdSeguridad);
+
+				Ctrl_ConDocumentos _documento = new Ctrl_ConDocumentos(auth);
+				
 
 				//Guardamos registro
 				TblConDetalleDocumentos.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
@@ -213,6 +306,9 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
 
 
+				documento = _documento.ConsultarPorCodigo(TblConDetalleDocumentos.StrComprobante, TblConDetalleDocumentos.IntDocumento);
+
+
 				//Generamos respuesta de la petición
 				var resultado = new
 				{
@@ -220,6 +316,11 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 					documento.StrComprobante,
 					documento.IntDocumento,
 					documento.DatFecha,
+					documento.IdSeguridad,
+					Comprobante = documento.TblComprobantes.StrDescripcion,
+					debito = documento.TblConDetalleDocumentos.Sum(x => x.IntDebito),
+					credito = documento.TblConDetalleDocumentos.Sum(x => x.IntCredito),
+					diferencia = documento.TblConDetalleDocumentos.Sum(x => x.IntCredito) - documento.TblConDetalleDocumentos.Sum(x => x.IntDebito),
 					detalles = documento.TblConDetalleDocumentos.Select(det => new
 					{
 						det.StrComprobante,

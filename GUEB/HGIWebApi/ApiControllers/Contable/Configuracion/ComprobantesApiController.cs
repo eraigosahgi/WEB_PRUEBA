@@ -1,5 +1,8 @@
-﻿using HGICtrlGeneral.Configuracion;
+﻿using HGICtrlContable.Movimientos;
+using HGICtrlGeneral;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -36,26 +39,27 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
-					resultado = new
+
+					resultado = datos.Select(item => new
 					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						Datos = datos.Select(item => new
+						item.IdSeguridad,
+						item.IntConsecutivo,
+						item.IntContFecha,
+						item.IntDiferencia,
+						item.IntEmpresa,
+						item.IntFinal,
+						item.IntInicial,
+						item.IntManConsecutivo,
+						item.IntRegistros,
+						item.StrDescripcion,
+						item.StrIdComprobante,
+						Permiso = new
 						{
-							item.IdSeguridad,
-							item.IntConsecutivo,
-							item.IntContFecha,
-							item.IntDiferencia,
-							item.IntEmpresa,
-							item.IntFinal,
-							item.IntInicial,
-							item.IntManConsecutivo,
-							item.IntRegistros,
-							item.StrDescripcion,
-							item.StrIdComprobante
-						})
-					};
+							auth.App_Opcion_Usuario.Ingresar,
+							auth.App_Opcion_Usuario.Editar,
+							auth.App_Opcion_Usuario.Eliminar,
+						}
+					});
 				}
 				else
 				{
@@ -81,6 +85,69 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
+
+
+
+		// GET: api/TransaccionesApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Comprobantes/ConsultarConfiguracion")]
+		public HttpResponseMessage ConsultarConfiguracion(string codigo_comprobante)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_Comprobantes _comprobante = new Ctrl_Comprobantes(auth);
+
+				TblComprobantes comprobante = _comprobante.Consultar(codigo_comprobante);
+
+				if (comprobante == null)
+					throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el comprobante ", codigo_comprobante));
+
+
+				//Se obtiene el consecutivo de esta transaccion para no tener que consultarlo cuando se va empezar hacer el documento
+				Ctrl_ConDocumentos _documento = new Ctrl_ConDocumentos(auth);
+				int consecutivo = _documento.ConsultarDocumentoConsecutivo(codigo_comprobante);
+
+				//Obtenemos los datos del periodo actual
+				HGICtrlGeneral.Configuracion.Ctrl_Calendario _calendario = new Ctrl_Calendario(auth);
+				TblCalendarioAdm calendario = _calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
+
+				//Obtenemos el modo de la empresa
+				Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(auth);
+				TblEmpresas datos_empresa = controlador_empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
+				var resultado = new
+				{
+					//retorna el ultimo consecutivo del comprobante seleccionado y permite mostrarlo en el formulario
+					ultimo_consecutivo = consecutivo,
+					maneja_consecutivo = (comprobante.IntManConsecutivo == 1) ? true : false,
+
+					fecha_inicial_periodo = calendario.DatFechaInicial,
+					fecha_final_periodo = calendario.DatFechaFinal,
+					modo_contable_usuario =  auth.App_Parametros.UsuarioModoContable,
+					modo_contable_empresa = datos_empresa.IntModoGral,
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
 
 		#endregion
 

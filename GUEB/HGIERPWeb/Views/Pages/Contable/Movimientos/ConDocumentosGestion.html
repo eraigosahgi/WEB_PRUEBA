@@ -16,39 +16,40 @@
 		zoom: 1;
 		cursor: default;
 	}
+	
 </style>
 
 
 <div class="card" ng-app="app" ng-controller="ConDocumentosGestionController" id="ConDocumentosGestionController">
 
 	<form id="frmConDocumento">
-		<!--<div>
-			<div data-ng-include="'/Views/Pages/General/F4_Productos.html'"></div>
-		</div>-->
+		<div>
+			<div data-ng-include="'/Views/Pages/General/F4_MaestrosContabilidad.html'"></div>
+		</div>
 		<div class="card-body">
 			<!--Panel de selección de transacción-->
 			<div class="row">
 				<div class="col-md-2">
-					<div class="dx-field-label">Comprobante</div>
-					
+					<div class="dx-field-label" style="width: 100%;">Comprobante</div>
+
 				</div>
-				<div class="col-md-4">
+				<div class="col-md-3">
 					<div data-hgi-combo="ConDocumento_Gestion_Comprobante"></div>
 				</div>
 
 
 
-				
+
 				<div class="col-md-2 offset-2">
 					<div class="dx-field">
 						<div class="dx-field-label">Ult. Doc</div>
 						<div class="dx-field-value">
 							<!--<div id="txtDocumento"></div>-->
-							<label style="cursor: pointer; margin-top: 8px;" title="copiar documento " ng-click="AsignarUltimoDocumento()" id="lbl_ConDocumento_ultimo_ConDocumento"></label>
+							<label style="cursor: pointer; margin-top: 8px;" title="copiar documento " ng-click="AsignarUltimoConDocumento()" id="lbl_ConDocumento_ultimo_ConDocumento"></label>
 						</div>
 					</div>
 				</div>
-				<div class="col-md-2 ">
+				<div class="col-md-3 ">
 					<div class="dx-field">
 						<div class="dx-field-label">Documento</div>
 						<div class="dx-field-value">
@@ -60,14 +61,15 @@
 
 
 
-				<div class="col-md-2">
+				<div class="col-md-2" style="padding-top:5px">
 					<div class="dx-field-label">Fecha</div>
 
 				</div>
-				<div class="col-md-4">
+
+				<div class="col-md-4" style="padding-top:5px">
 					<div id="Fecha_ConDocumento_Gestion_Comprobante"></div>
 				</div>
-				
+
 
 			</div>
 			<hr />
@@ -101,8 +103,8 @@
 					<div class="card">
 						<div class="card-body">
 							<div class="row">
-								<div id="panel_Documento_Detalle"></div>
-								<div id="gridDocumentos" style="padding-top:10px; padding-left:0px; padding-right:0px "></div>
+								<div id="panel_ConDocumento_Detalle"></div>
+								<div id="gridConDocumentos" style="padding-top:10px; padding-left:0px; padding-right:0px; height:400px; "></div>
 
 							</div>
 						</div>
@@ -119,7 +121,7 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Cuenta</div>
 										<div class="dx-field-value">
-											<div id="txtDocumento_Valor"></div>
+											<div id="txtConDocumentoDescripcionCuenta"></div>
 										</div>
 									</div>
 								</div>
@@ -127,26 +129,26 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Tercero</div>
 										<div class="dx-field-value">
-											<div id="txt_documento_totales_Descuento"></div>
+											<div id="txtConDocumentoDescripcionTercero"></div>
 										</div>
 									</div>
 								</div>
-								<div>
+								<!--<div>
 									<div class="dx-field">
 										<div class="dx-field-label">C.Costo</div>
 										<div class="dx-field-value">
-											<div id="txtDocumento_SubTotal"></div>
+											<div id="txtConDocumentoDescripcionCCosto"></div>
 										</div>
 									</div>
-								</div>
-								<div>
+								</div>-->
+								<!--<div>
 									<div class="dx-field">
 										<div class="dx-field-label">Sub C.Costo</div>
 										<div class="dx-field-value">
-											<div id="txtDocumento_Iva"></div>
+											<div id="txtConDocumentoDescripcionSCCosto"></div>
 										</div>
 									</div>
-								</div>
+								</div>-->
 								<div>
 									<div class="dx-field">
 										<div class="dx-field-label">Archivo</div>
@@ -155,16 +157,16 @@
 										</div>
 									</div>
 								</div>
-								
+
 							</div>
-							
+
 
 							<div class="col-md-4" style="margin-bottom: -35px;">
 								<div>
 									<div class="dx-field">
 										<div class="dx-field-label">Crédito</div>
 										<div class="dx-field-value">
-											<div id="txtDocumento_RteFte"></div>
+											<div id="txtConDocumentoDescripcionCredito"></div>
 										</div>
 									</div>
 								</div>
@@ -172,28 +174,28 @@
 									<div class="dx-field">
 										<div class="dx-field-label">Débito</div>
 										<div class="dx-field-value">
-											<div id="txtDocumento_RetIva"></div>
+											<div id="txtConDocumentoDescripcionDebito"></div>
 										</div>
 									</div>
 								</div>
-								
-								
+
+
 							</div>
 							<div class="col-md-4" style="margin-bottom: -35px;">
 								<div>
 									<div class="dx-field">
 										<div class="dx-field-label">Diferencia</div>
 										<div class="dx-field-value">
-											<div id="txtConDocumento_Diferencia"></div>
+											<div id="txtConDocumentoDescripcionDiferencia"></div>
 										</div>
 									</div>
 								</div>
-								
+
 
 
 							</div>
 
-							
+
 						</div>
 					</div>
 
@@ -203,22 +205,22 @@
 		</div>
 	</form>
 
-	<div id="modal_Documento_validacion" class="modal fade" style="display: none;">
+	<div id="modal_ConDocumento_validacion" class="modal fade" style="display: none;">
 
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div id="EncabezadoModal" class="modal-header">
 					<h5 style="margin-bottom: 10px;">Observaciones del Documento</h5>
-					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_validacion');">×</button>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_ConDocumento_validacion');">×</button>
 
 				</div>
 
 				<div>
 					<hr />
 					<div class="card-body">
-						<div id="summary_documento"></div>
+						<div id="summary_condocumento"></div>
 						<hr />
-						<div id="summary_documento_detalle"></div>
+						<div id="summary_condocumento_detalle"></div>
 					</div>
 
 				</div>

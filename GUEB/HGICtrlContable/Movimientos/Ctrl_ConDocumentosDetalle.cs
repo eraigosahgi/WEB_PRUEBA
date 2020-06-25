@@ -212,19 +212,31 @@ namespace HGICtrlContable.Movimientos
 
 				if (_documento.Validar(documento, 1, 2) == true)
 				{
+
+
+					if (objeto == null)
+						throw new ApplicationException("No se encontraron datos para actualizar.");
+
+					//Eliminar(objeto_bd);
+
+					////*******Se debe tomar el modo contable de la autenticacion del usuario
+					objeto = Convertir(objeto, autenticacion.App_Parametros.UsuarioModoContable);
 					TblConDetalleDocumentos objeto_bd = new TblConDetalleDocumentos();
 
 					objeto_bd = ConsultarPorCodigo(objeto.IdSeguridad);
 
-					if (objeto_bd == null)
-						throw new ApplicationException("No se encontraron datos para actualizar.");
+					objeto_bd.StrCuentaNIIF = objeto.StrCuentaNIIF;
+					objeto_bd.StrCuentaPCGA = objeto.StrCuentaPCGA;
+					objeto_bd.StrDetalle = objeto.StrDetalle;
+					objeto_bd.StrTercero = objeto.StrTercero;
+					objeto_bd.StrReferencia = objeto.StrReferencia;
+					objeto_bd.IntDebito = objeto.IntDebito;
+					objeto_bd.IntCredito = objeto.IntCredito;
+					objeto_bd.IntBase = objeto.IntBase;
 
-					Eliminar(objeto_bd);
+					objeto_bd = this.Edit(objeto_bd);
 
-					//*******Se debe tomar el modo contable de la autenticacion del usuario
-					objeto_bd = Convertir(objeto, autenticacion.App_Parametros.UsuarioModoContable);
-
-					objeto_bd = this.Add(objeto_bd);
+				
 
 				}
 

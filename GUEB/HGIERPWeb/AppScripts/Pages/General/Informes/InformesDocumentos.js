@@ -187,7 +187,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							AGrupoRep: dataGrid._options.dataSource
 						}
 
-						console.log(dataGrid._options.dataSource);
+						
 
 						//window.open(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", "Happgi", "width=" + screen.width - 100 + ",height=" + screen.height - 100 + ",scrollbars=NO")
 						openWindowWithPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {

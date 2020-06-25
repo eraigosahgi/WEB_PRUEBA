@@ -55,6 +55,7 @@ var myInterceptorToken = function ($q) {
 		},
 		//Error en el proceso
 		responseError: function (rejection) {
+			imagen_de_carga = true;
 			$('#wait').hide();
 			if (rejection.data == undefined || rejection.data == null) {
 				rejection.data = "No fue posible la comunicación con el servidor, por favor intente nuevamente";

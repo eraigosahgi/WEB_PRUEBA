@@ -3122,6 +3122,7 @@
     <Content Include="Views\Pages\General\Configuracion\EmpresasConsulta.html" />
     <Content Include="Views\Pages\General\Configuracion\EmpresasGestion.html" />
     <Content Include="Views\Pages\Demo\Demo.html" />
+    <Content Include="Views\Pages\General\F4_MaestrosContabilidad.html" />
     <Content Include="Views\Pages\General\F4_Productos.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\FormasPagoConsulta.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\FormasPagoGestion.html" />
@@ -3256,7 +3257,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55623/</IISUrl>
+          <IISUrl>http://localhost:54634/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

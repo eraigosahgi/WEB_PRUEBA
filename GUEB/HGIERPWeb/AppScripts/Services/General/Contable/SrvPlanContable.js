@@ -14,9 +14,19 @@ app.service('SrvPlanContable', function ($http, $location, $q) {
 		});
 	}
 
+	//Obtiene solo las cuentas de detalle
+	this.ObtenerCuentasDetalle = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlanContable/Consultar?cuenta_movimiento=true').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Obtener el Plan Contable EQ
-	this.Obtener = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlanContable/ConsultarEQ').then(function (response) {
+	this.ObtenerEquivalente = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=true').then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

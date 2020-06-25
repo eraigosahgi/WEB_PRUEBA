@@ -49,7 +49,7 @@ namespace HGICtrlContable.Movimientos
 				var datos_Documento = (from Doc in context.TblConDocumentos.Include("TblConDetalleDocumentos")//.Include("TblDocumentosPago")
 									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 							 && Doc.IntDocumento == num_doc
-									   select Doc).ToList();
+									   select Doc).OrderByDescending(x => x.DatFecha).OrderByDescending(x => x.IntDocumento).ToList();
 
 				return datos_Documento;
 			}
@@ -77,7 +77,7 @@ namespace HGICtrlContable.Movimientos
 						 && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
 						 && (Lstcodigo_transaccion.Contains(Doc.StrComprobante.ToString()) || codigo_comprobante.Equals("*"))
 						
-						 select Doc).ToList();
+						 select Doc).OrderByDescending(x => x.DatFecha).OrderByDescending(x => x.IntDocumento).ToList();
 
 			return datos;
 		}
@@ -107,7 +107,7 @@ namespace HGICtrlContable.Movimientos
 		/// <returns>objetos</returns>
 		public TblConDocumentos ConsultarPorCodigo(string codigo_comprobante, int documento)
 		{
-			var datos = (from item in context.TblConDocumentos.Include("TblConDetalleDocumentos")
+			var datos = (from item in context.TblConDocumentos.Include("TblConDetalleDocumentos").Include("TblComprobantes")
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 					  && item.StrComprobante.Equals(codigo_comprobante)
 					  && item.IntDocumento == documento

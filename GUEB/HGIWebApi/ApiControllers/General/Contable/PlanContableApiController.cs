@@ -67,6 +67,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 							d.Estado,
 							d.CuentaEQ,
 							d.Modo,
+							d.CuentaMovimiento
 						})
 					};
 				}
@@ -101,8 +102,8 @@ namespace HGIWebApi.ApiControllers.General.Contable
 		// GET: api/PlanContable
 		[JwtAuthentication]
 		[HttpGet]
-		[Route("api/PlanContable/ConsultarEQ")]
-		public HttpResponseMessage ConsultarEQ(bool cuenta_movimiento = false, bool valida_permiso = true)
+		[Route("api/PlanContable/ConsultarCuentaEquivalente")]
+		public HttpResponseMessage ConsultarCuentaEquivalente(bool cuenta_movimiento = false, bool valida_permiso = true)
 		{
 			try
 			{
@@ -117,8 +118,9 @@ namespace HGIWebApi.ApiControllers.General.Contable
 
 				resultado = plan.Select(d => new
 				{
-					Codigo = d.IdCuenta,
-					Descripcion = d.Descripcion
+					d.IdCuenta,
+					d.Descripcion,
+					d.CuentaMovimiento
 				});
 
 
