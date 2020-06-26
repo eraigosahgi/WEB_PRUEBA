@@ -541,7 +541,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 	function EliminarConDocumento(IdSeguridad) {
 		SrvConDocumentos.Eliminar(IdSeguridad).then(function (data) {
 			ConDocumentosIrAConsulta();
-			
+
 			AlmacenConDocumentosGeneral.push([{
 				type: "remove",
 				key: IdSeguridad
@@ -1124,12 +1124,13 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 							detalle = options.data;
 							detalle.StrTercero = data.value;
 							ValidarConDocumentoTercero(indice);
-							if ($('#txtConDocumento_Detalle_Descripcion_Tercero_' + indice).text() != "") {
+							//if ($('#txtConDocumento_Detalle_Descripcion_Tercero_' + indice).text() != "") {
 								condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
-							}
+							//}
 						},
 						onFocusOut: function (data) {
 							if ($('#txtConDocumento_Detalle_Descripcion_Tercero_' + (options.row.rowIndex + 1)).text() == "" || $('#txtConDocumento_Detalle_Descripcion_Tercero_' + (options.row.rowIndex + 1)).text() == undefined) {
+								condocumento_idControlidCuenta = options.row.rowIndex + 1;
 								ValidarConDocumentoTercero(options.row.rowIndex + 1);
 							}
 
@@ -1137,6 +1138,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 						onKeyDown: function (data) {
 
 							if (data.event.key == "F4") {
+								condocumento_idControlidCuenta = options.row.rowIndex + 1;
 								condocumento_detalle_activo = options.data;
 								AbrirModalConDocumentoDetalleTerceros(options.row.rowIndex + 1, "");
 							}
@@ -1150,6 +1152,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 							options: {
 								icon: "search",
 								onClick: function () {
+									condocumento_idControlidCuenta = options.row.rowIndex + 1;
 									AbrirModalConDocumentoDetalleTerceros(options.row.rowIndex + 1, "Boton");
 								}
 							}
