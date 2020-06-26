@@ -63,6 +63,14 @@ namespace HGICtrlUtilidades
 					{	this.MensajeResultado = "Registro ya existe";
 						this.Throw = true;
 					}
+					//"statement conflicted with the FOREIGN KEY constraint"
+					if (mensaje.Contains("statement conflicted with the FOREIGN KEY constraint"))
+					{
+						this.MensajeResultado = "Registro no existe en el maestro ";
+						this.Throw = true;
+					}
+					
+					
 					// validación de clave primaria en base de datos
 					else if (mensaje.Contains("DELETE statement conflicted with the REFERENCE constraint"))
 					{

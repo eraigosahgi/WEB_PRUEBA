@@ -145,24 +145,38 @@ namespace HGICtrlContable.Movimientos
 				if (cuenta.Base > 0 && cuenta.Porcentaje > 0)
 					objeto.IntBase = (objeto.IntCredito > 0) ? (objeto.IntCredito * cuenta.Porcentaje) : (objeto.IntDebito * cuenta.Porcentaje);
 
+				//*****Se debe validar mas adelante con el equipo para validar este proceso*****//
 
-				if (modo_operacion == 1 && string.IsNullOrEmpty(objeto.StrCuentaPCGA) && !string.IsNullOrEmpty(cuenta.CuentaEQ))
-				{
-					objeto.StrCuentaPCGA = cuenta.CuentaEQ;
-				}
-				else if (string.IsNullOrEmpty(objeto.StrCuentaPCGA))
+				//if (modo_operacion == 1 && string.IsNullOrEmpty(objeto.StrCuentaPCGA) && !string.IsNullOrEmpty(cuenta.CuentaEQ))
+				//{
+				//	objeto.StrCuentaPCGA = cuenta.CuentaEQ;
+				//}
+				//else if (string.IsNullOrEmpty(objeto.StrCuentaPCGA))
+				//{
+				//	objeto.StrCuentaPCGA = "0";
+				//}
+
+				//if (modo_operacion == 0 && string.IsNullOrEmpty(objeto.StrCuentaNIIF) && !string.IsNullOrEmpty(cuenta.CuentaEQ))
+				//{
+				//	objeto.StrCuentaNIIF = cuenta.CuentaEQ;
+				//}
+				//else if (string.IsNullOrEmpty(objeto.StrCuentaPCGA))
+				//{
+				//	objeto.StrCuentaNIIF = "0";
+				//}
+
+
+				//*****Se debe validar mas adelante con el equipo para validar este proceso*****//
+				if (modo_operacion == 1)
 				{
 					objeto.StrCuentaPCGA = "0";
 				}
 
-				if (modo_operacion == 0 && string.IsNullOrEmpty(objeto.StrCuentaNIIF) && !string.IsNullOrEmpty(cuenta.CuentaEQ))
-				{
-					objeto.StrCuentaNIIF = cuenta.CuentaEQ;
-				}
-				else if (string.IsNullOrEmpty(objeto.StrCuentaPCGA))
+				if (modo_operacion == 0)
 				{
 					objeto.StrCuentaNIIF = "0";
 				}
+
 
 				//Estos campos no estan activos para happgi
 				objeto.StrTercero2 = "0";

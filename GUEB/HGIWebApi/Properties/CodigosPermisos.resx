@@ -291,4 +291,7 @@
   <data name="TiposTerceros" xml:space="preserve">
     <value>10121</value>
   </data>
+  <data name="DocumentosContables" xml:space="preserve">
+    <value>20211</value>
+  </data>
 </root>
