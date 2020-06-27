@@ -47,6 +47,7 @@ namespace HGICtrlContable.Movimientos
 					objeto_retorno.Empresa = new Empresa();
 					objeto_retorno.Empresa.Id = datos_empresa.IntIdEmpresa;
 					objeto_retorno.Empresa.Nit = datos_empresa.StrNit;
+					objeto_retorno.Empresa.Dv = datos_empresa.StrDV.Value;
 					objeto_retorno.Empresa.Nombre = datos_empresa.StrEmpresa;
 					objeto_retorno.Empresa.Telefono = datos_empresa.StrTelefono;
 					objeto_retorno.Empresa.Direccion = datos_empresa.StrDireccion;
