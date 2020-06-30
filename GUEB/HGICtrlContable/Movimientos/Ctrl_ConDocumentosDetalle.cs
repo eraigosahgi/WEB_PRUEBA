@@ -8,6 +8,7 @@ using HGIData.Modelo;
 using HGICtrlUtilidades;
 using HGICtrlGeneral.Contable;
 using HGIData.Objetos;
+using HGICtrlGeneral;
 
 namespace HGICtrlContable.Movimientos
 {
@@ -39,7 +40,11 @@ namespace HGICtrlContable.Movimientos
 
 				if (_documento.Validar(documento, 0, 2) == true)
 				{
-					objeto = Convertir(objeto, autenticacion.App_Parametros.UsuarioModoContable);
+					//Obtenemos el modo de la empresa
+					Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
+					TblEmpresas datos_empresa = controlador_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+					objeto = Convertir(objeto, datos_empresa.IntModoGral);
 					//objeto = CalcularValores(objeto);
 					objeto.IdSeguridad = Guid.NewGuid();
 
@@ -110,8 +115,16 @@ namespace HGICtrlContable.Movimientos
 		}
 
 
-		public TblConDetalleDocumentos Convertir(TblConDetalleDocumentos detalle, int modo_operacion)
+		/// <summary>
+		/// 
+		/// </summary>
+		/// <param name="detalle">Tabla</param>
+		/// <param name="modo_operacion_empresa">Indica el Modo general: 0 - Solo PCGA, 1 - Solo NIIF, 2 - Mixto</param>
+		/// <returns></returns>
+		public TblConDetalleDocumentos Convertir(TblConDetalleDocumentos detalle, int modo_operacion_empresa)
 		{
+			//Va indicar que plan de cuenta buscar llenado primero por la empresa si no por el usuario
+			int modo_operacion_usuario = 0;
 
 			TblConDetalleDocumentos objeto = new TblConDetalleDocumentos();
 
@@ -121,62 +134,86 @@ namespace HGICtrlContable.Movimientos
 					throw new ApplicationException("No se encontraron datos.");
 
 				string cuenta_doc = string.Empty;
-				if (modo_operacion == 0)
+				if (modo_operacion_empresa == 0)
 				{
 					if (string.IsNullOrEmpty(detalle.StrCuentaPCGA))
 						throw new ApplicationException("No se encontró cuenta.");
 
 					cuenta_doc = detalle.StrCuentaPCGA;
 				}
-				else
+				else if (modo_operacion_empresa == 1)
 				{
 					if (string.IsNullOrEmpty(detalle.StrCuentaNIIF))
 						throw new ApplicationException("No se encontró cuenta.");
 
 					cuenta_doc = detalle.StrCuentaNIIF;
+					modo_operacion_usuario = modo_operacion_empresa;
+				}
+				else
+				{
+					if (autenticacion.App_Parametros.UsuarioModoContable == 0)
+					{
+						if (string.IsNullOrEmpty(detalle.StrCuentaPCGA))
+							throw new ApplicationException("No se encontró cuenta.");
+
+						cuenta_doc = detalle.StrCuentaPCGA;
+						modo_operacion_usuario = autenticacion.App_Parametros.UsuarioModoContable;
+					}
+					else
+					{
+						if (string.IsNullOrEmpty(detalle.StrCuentaNIIF))
+							throw new ApplicationException("No se encontró cuenta.");
+
+						cuenta_doc = detalle.StrCuentaNIIF;
+						modo_operacion_usuario = autenticacion.App_Parametros.UsuarioModoContable;
+					}
+
 				}
 
 				objeto = detalle;
 
 				//***** obtener la cuenta del plan contable y validar si tiene base marcado y el porcentaje es mayor a 0
 				Ctrl_PlanContable _cuenta = new Ctrl_PlanContable(autenticacion);
-				PlanContable cuenta = _cuenta.Consultar(cuenta_doc, modo_operacion);
+				PlanContable cuenta = _cuenta.Consultar(cuenta_doc, modo_operacion_usuario);
 
 				if (cuenta.Base > 0 && cuenta.Porcentaje > 0)
 					objeto.IntBase = (objeto.IntCredito > 0) ? (objeto.IntCredito * cuenta.Porcentaje) : (objeto.IntDebito * cuenta.Porcentaje);
 
-				//*****Se debe validar mas adelante con el equipo para validar este proceso*****//
-
-				//if (modo_operacion == 1 && string.IsNullOrEmpty(objeto.StrCuentaPCGA) && !string.IsNullOrEmpty(cuenta.CuentaEQ))
-				//{
-				//	objeto.StrCuentaPCGA = cuenta.CuentaEQ;
-				//}
-				//else if (string.IsNullOrEmpty(objeto.StrCuentaPCGA))
-				//{
-				//	objeto.StrCuentaPCGA = "0";
-				//}
-
-				//if (modo_operacion == 0 && string.IsNullOrEmpty(objeto.StrCuentaNIIF) && !string.IsNullOrEmpty(cuenta.CuentaEQ))
-				//{
-				//	objeto.StrCuentaNIIF = cuenta.CuentaEQ;
-				//}
-				//else if (string.IsNullOrEmpty(objeto.StrCuentaPCGA))
-				//{
-				//	objeto.StrCuentaNIIF = "0";
-				//}
-
-
-				//*****Se debe validar mas adelante con el equipo para validar este proceso*****//
-				if (modo_operacion == 1)
+				//***** se hace validacion primero por empresa y luego por usuario 
+				if (modo_operacion_empresa == 2)
 				{
-					objeto.StrCuentaPCGA = "0";
+					if (modo_operacion_usuario == 1 && string.IsNullOrEmpty(objeto.StrCuentaPCGA) && !string.IsNullOrEmpty(cuenta.CuentaEQ))
+					{
+						objeto.StrCuentaPCGA = cuenta.CuentaEQ;
+					}
+					else if (string.IsNullOrEmpty(objeto.StrCuentaPCGA))
+					{
+						objeto.StrCuentaPCGA = "0";
+					}
+
+					if (modo_operacion_usuario == 0 && string.IsNullOrEmpty(objeto.StrCuentaNIIF) && !string.IsNullOrEmpty(cuenta.CuentaEQ))
+					{
+						objeto.StrCuentaNIIF = cuenta.CuentaEQ;
+					}
+					else if (string.IsNullOrEmpty(objeto.StrCuentaPCGA))
+					{
+						objeto.StrCuentaNIIF = "0";
+					}
+				}
+				else
+				{
+					if (modo_operacion_empresa == 1)
+					{
+						objeto.StrCuentaPCGA = "0";
+					}
+
+					if (modo_operacion_empresa == 0)
+					{
+						objeto.StrCuentaNIIF = "0";
+					}
 				}
 
-				if (modo_operacion == 0)
-				{
-					objeto.StrCuentaNIIF = "0";
-				}
-
+				
 
 				//Estos campos no estan activos para happgi
 				objeto.StrTercero2 = "0";
@@ -233,8 +270,11 @@ namespace HGICtrlContable.Movimientos
 
 					//Eliminar(objeto_bd);
 
-					////*******Se debe tomar el modo contable de la autenticacion del usuario
-					objeto = Convertir(objeto, autenticacion.App_Parametros.UsuarioModoContable);
+					//Obtenemos el modo de la empresa
+					Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
+					TblEmpresas datos_empresa = controlador_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+					objeto = Convertir(objeto, datos_empresa.IntModoGral);
 					TblConDetalleDocumentos objeto_bd = new TblConDetalleDocumentos();
 
 					objeto_bd = ConsultarPorCodigo(objeto.IdSeguridad);
