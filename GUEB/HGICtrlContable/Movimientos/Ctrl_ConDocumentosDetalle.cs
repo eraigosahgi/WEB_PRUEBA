@@ -114,6 +114,70 @@ namespace HGICtrlContable.Movimientos
 			return objeto_retorno;
 		}
 
+		/// <summary>
+		/// agrega el detalle de un comprobante a otro
+		/// </summary>
+		/// <returns>objetos</returns>
+		public TblConDocumentos DuplicarComprobante(string codigo_comprobante, int documento_real, string comprobante_referencia, int documento_referencia)
+		{
+
+			//Consulto los detalles
+			var datos = (from item in context.TblConDetalleDocumentos
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							&& item.StrComprobante.Equals(comprobante_referencia)
+							&& item.IntDocumento == documento_referencia
+						 select item).ToList();
+
+
+			Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
+
+			TblEmpresas datos_empresa = controlador_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+			
+
+			//Se agregan los detalles al documento real
+			foreach (var item in datos)
+			{
+
+				try
+				{
+					TblConDetalleDocumentos detalle = new TblConDetalleDocumentos();
+					detalle.IntEmpresa = this.autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+					detalle.IntDocumento = documento_real;
+					detalle.StrComprobante = codigo_comprobante;
+					detalle.StrCuentaNIIF = item.StrCuentaNIIF;
+					detalle.StrCuentaPCGA = item.StrCuentaPCGA;
+					detalle.StrDetalle = item.StrDetalle;
+					detalle.StrReferencia = item.StrReferencia;
+					detalle.StrTercero = item.StrTercero;
+					detalle.IntDebito = item.IntDebito;
+					detalle.IntCredito = item.IntCredito;
+					detalle.IntBase = item.IntBase;
+
+					detalle = Convertir(detalle, datos_empresa.IntModoGral);
+					//HGICtrlContable.Movimientos.Ctrl_ConDocumentos _documento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentos(autenticacion);
+
+					//if (_documento.Validar(detalle, 0, 1) == true)
+					//{
+					//	objeto_retorno = this.Add(objeto);
+					//}
+
+					Insertar(detalle);
+				}
+				catch (Exception e)
+				{
+					Cl_RegistroLog.Guardar(string.Format("codigo_comprobante: {0}- codigo_comprobante: {1}- documento_referencia: {2}", codigo_comprobante, documento_real, documento_referencia), "Duplicar Comprobante", e.Message, e.InnerException.Message);
+				}
+			}
+
+			//Se consulta nuevamente el documento, ya con los detalles agregados
+			var resultado = (from item in context.TblConDocumentos.Include("TblConDetalleDocumentos").Include("TblComprobantes")
+							 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+								&& item.StrComprobante.Equals(codigo_comprobante)
+								&& item.IntDocumento == documento_real
+							 select item).FirstOrDefault();
+
+			return resultado;
+		}
 
 		/// <summary>
 		/// 

@@ -44,39 +44,41 @@ namespace HGICtrlContable.Movimientos
 			long num_doc = -1;
 			long.TryParse(numero_documento, out num_doc);
 
-			if (num_doc > 0)
-			{
-				var datos_Documento = (from Doc in context.TblConDocumentos.Include("TblConDetalleDocumentos")//.Include("TblDocumentosPago")
-									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							 && Doc.IntDocumento == num_doc
-									   select Doc).OrderByDescending(x => x.DatFecha).OrderByDescending(x => x.IntDocumento).ToList();
 
-				return datos_Documento;
-			}
 
-			List<string> Lstcodigo_transaccion = null;
+			List<string> LstComprobantes = null;
 			if (string.IsNullOrEmpty(codigo_comprobante))
 			{
 				codigo_comprobante = "*";
-				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_comprobante, ',');
+				LstComprobantes = Cl_Coleccion.ConvertirLista(codigo_comprobante, ',');
 			}
 			else
 			{
-				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_comprobante, ',');
+				LstComprobantes = Cl_Coleccion.ConvertirLista(codigo_comprobante, ',');
 			}
 
 			fecha_inicial = fecha_inicial.Date;
 
 			fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
 
+			if (num_doc > 0)
+			{
+				var datos_Documento = (from Doc in context.TblConDocumentos.Include("TblConDetalleDocumentos")//.Include("TblDocumentosPago")
+									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+										&& Doc.IntDocumento == num_doc
+										 && (LstComprobantes.Contains(Doc.StrComprobante.ToString()) || codigo_comprobante.Equals("*"))
+									   select Doc).OrderByDescending(x => x.DatFecha).OrderByDescending(x => x.IntDocumento).ToList();
+
+				return datos_Documento;
+			}
 
 
 
 			var datos = (from Doc in context.TblConDocumentos.Include("TblConDetalleDocumentos")//.Include("TblDocumentosPago")
 						 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 						 && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
-						 && (Lstcodigo_transaccion.Contains(Doc.StrComprobante.ToString()) || codigo_comprobante.Equals("*"))
-						
+						 && (LstComprobantes.Contains(Doc.StrComprobante.ToString()) || codigo_comprobante.Equals("*"))
+
 						 select Doc).OrderByDescending(x => x.DatFecha).OrderByDescending(x => x.IntDocumento).ToList();
 
 			return datos;

@@ -53,7 +53,7 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 						d.IntValor,
 						debito = d.TblConDetalleDocumentos.Sum(x => x.IntDebito),
 						credito = d.TblConDetalleDocumentos.Sum(x => x.IntCredito),
-						diferencia = d.TblConDetalleDocumentos.Sum(x => x.IntCredito)-d.TblConDetalleDocumentos.Sum(x => x.IntDebito) 
+						diferencia = d.TblConDetalleDocumentos.Sum(x => x.IntCredito) - d.TblConDetalleDocumentos.Sum(x => x.IntDebito)
 					})
 				};
 
@@ -209,7 +209,7 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/ConDocumentos/ConsultarPorDocumento")]
-		public HttpResponseMessage ConsultarPorDocumento(string codigo_comprobante,int codigo_documento)
+		public HttpResponseMessage ConsultarPorDocumento(string codigo_comprobante, int codigo_documento)
 		{
 			try
 			{
@@ -221,7 +221,7 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 
 				if (documento == null)
 					throw new ApplicationException("Documento no encontrado");
-				
+
 				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
 
 				//Resultado de validación con permisos
@@ -233,7 +233,7 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 					documento.IntDocumento,
 					documento.DatFecha,
 					Comprobante = documento.TblComprobantes.StrDescripcion,
-					debito =documento.TblConDetalleDocumentos.Sum(x=>x.IntDebito),
+					debito = documento.TblConDetalleDocumentos.Sum(x => x.IntDebito),
 					credito = documento.TblConDetalleDocumentos.Sum(x => x.IntCredito),
 					diferencia = documento.TblConDetalleDocumentos.Sum(x => x.IntCredito) - documento.TblConDetalleDocumentos.Sum(x => x.IntDebito),
 					detalles = documento.TblConDetalleDocumentos.Select(det => new
@@ -250,7 +250,7 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 						det.IntBase,
 						det.IntBase2,
 						det.IdSeguridad,
-						det.IntId						
+						det.IntId
 					}).OrderBy(d => d.IntId),
 					Permiso = new
 					{
@@ -348,6 +348,80 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 			}
 
 		}
+
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/ConDocumentos/DuplicarComprobante")]
+		public HttpResponseMessage DuplicarComprobante(string comprobante, int documento_actual, string comprobante_referencia, int documento_referencia)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				HGICtrlContable.Movimientos.Ctrl_ConDocumentosDetalle _condocumento = new HGICtrlContable.Movimientos.Ctrl_ConDocumentosDetalle(auth);
+
+				//Guardamos registro
+				TblConDocumentos documento = new TblConDocumentos();
+
+				documento = _condocumento.DuplicarComprobante(comprobante, documento_actual, comprobante_referencia, documento_referencia);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					habilitar_documento = true,
+					documento.IdSeguridad,
+					documento.StrComprobante,
+					documento.IntDocumento,
+					documento.DatFecha,
+					Comprobante = documento.TblComprobantes.StrDescripcion,
+					debito = documento.TblConDetalleDocumentos.Sum(x => x.IntDebito),
+					credito = documento.TblConDetalleDocumentos.Sum(x => x.IntCredito),
+					diferencia = documento.TblConDetalleDocumentos.Sum(x => x.IntCredito) - documento.TblConDetalleDocumentos.Sum(x => x.IntDebito),
+					detalles = documento.TblConDetalleDocumentos.Select(det => new
+					{
+						det.StrComprobante,
+						det.IntDocumento,
+						det.StrCuentaPCGA,
+						det.StrCuentaNIIF,
+						det.StrDetalle,
+						det.StrTercero,
+						det.StrReferencia,
+						det.IntDebito,
+						det.IntCredito,
+						det.IntBase,
+						det.IntBase2,
+						det.IdSeguridad,
+						det.IntId
+					}).OrderBy(d => d.IntId),
+					Permiso = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
+
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
 
 		[JwtAuthentication]
 		[HttpPut]
