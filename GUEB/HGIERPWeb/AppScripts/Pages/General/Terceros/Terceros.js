@@ -625,7 +625,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	$("#txtTercero_Resp05").dxCheckBox({
 		tabIndex: 101211019,
 		value: false,
-		text: 'Impto. renta y compl. régimen ordinario',
+		text: '05 - Impto. renta y compl. régimen ordinario',
 		onValueChanged: function (data) {
 			Datos_Tercero_Resp05 = data.value;
 		}
@@ -634,7 +634,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	$("#txtTercero_Resp07").dxCheckBox({
 		tabIndex: 101211020,
 		value: false,
-		text: 'Retención en la fuente a título de renta',
+		text: '07 - Retención en la fuente a título de renta',
 		onValueChanged: function (data) {
 			Datos_Tercero_Resp07 = data.value;
 		}
@@ -643,7 +643,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	$("#txtTercero_Resp09").dxCheckBox({
 		tabIndex: 101211021,
 		value: false,
-		text: 'Retención en la fuente en el IVA',
+		text: '09 - Retención en la fuente en el IVA',
 		onValueChanged: function (data) {
 			Datos_Tercero_Resp09 = data.value;
 		}
@@ -652,7 +652,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	$("#txtTercero_Resp13").dxCheckBox({
 		tabIndex: 101211022,
 		value: false,
-		text: 'Gran Contribuyente',
+		text: '13 - Gran Contribuyente',
 		onValueChanged: function (data) {
 			Datos_Tercero_Resp13 = data.value;
 		}
@@ -661,7 +661,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	$("#txtTercero_Resp15").dxCheckBox({
 		tabIndex: 101211023,
 		value: false,
-		text: 'Auto Retenedor',
+		text: '15 - Auto Retenedor',
 		onValueChanged: function (data) {
 			Datos_Tercero_Resp15 = data.value;
 		}
@@ -670,7 +670,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	$("#txtTercero_Resp35").dxCheckBox({
 		tabIndex: 101211024,
 		value: false,
-		text: 'Impuesto sobre la renta para la equidad CREE',
+		text: '35 - Impuesto sobre la renta para la equidad CREE',
 		onValueChanged: function (data) {
 			Datos_Tercero_Resp35 = data.value;
 		}
