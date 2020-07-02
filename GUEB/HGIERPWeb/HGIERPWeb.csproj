@@ -206,6 +206,7 @@
     <Content Include="AppScripts\Pages\General\Usuarios\UsuariosPermisos.js" />
     <Content Include="AppScripts\Pages\Login\Autenticacion.js" />
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
+    <Content Include="AppScripts\Pages\PagosElectronicos\PagoExterno.js" />
     <Content Include="AppScripts\Services\Administracion\SrvFormatosNet.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosDocAdicionalDIAN.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosNotasDIAN.js" />
@@ -227,6 +228,7 @@
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvUnidades.js" />
     <Content Include="AppScripts\Services\General\Informes\SrvInformes.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvCiudades.js" />
+    <Content Include="AppScripts\Services\General\PagosElectronicos\SrvPagoExterno.js" />
     <Content Include="AppScripts\Services\General\PlataformaServicios\SrvPSConfiguraciones.js" />
     <Content Include="AppScripts\Services\General\SrvAyuda.js" />
     <Content Include="AppScripts\Services\General\SrvComboTabla.js" />
@@ -266,6 +268,7 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\dx.carmine.css" />
     <Content Include="Content\dx.common.css" />
+    <Content Include="Content\dx.light.css" />
     <Content Include="Content\Site.css" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="fonts\glyphicons-halflings-regular.woff" />
@@ -3150,6 +3153,7 @@
     <Content Include="Views\Pages\General\Usuarios\UsuariosPermisos.html" />
     <Content Include="Views\Pages\Login\Autenticacion.html" />
     <Content Include="Views\Pages\Login\RestablecerClave.html" />
+    <Content Include="Views\Pages\PagosElectronicos\PagoExterno.html" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -3192,6 +3196,7 @@
     <Compile Include="Contact.aspx.designer.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controllers\Pagos\PagosElectronicosApiController.cs" />
     <Compile Include="Controllers\Registro\LicenciamientoApiController.cs" />
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
@@ -3233,6 +3238,10 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\HGICtrlGeneral\HGICtrlGeneral.csproj">
+      <Project>{A5413CED-8E8E-4032-A59E-38304DCD1723}</Project>
+      <Name>HGICtrlGeneral</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGICtrlUtilidades\HGICtrlUtilidades.csproj">
       <Project>{4C1F6A31-DA22-4274-AAFB-D158ED00C22A}</Project>
       <Name>HGICtrlUtilidades</Name>
@@ -3257,7 +3266,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54634/</IISUrl>
+          <IISUrl>http://localhost:55623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

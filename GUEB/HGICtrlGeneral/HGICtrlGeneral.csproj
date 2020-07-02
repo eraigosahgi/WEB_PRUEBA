@@ -46,6 +46,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HGInetFeAPI.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Configuration" />
@@ -78,6 +82,7 @@
     <Compile Include="Contable\Ctrl_PlanContable_NIIF.cs" />
     <Compile Include="Contable\Ctrl_PlanContable_PCGA.cs" />
     <Compile Include="Correos\Ctrl_Mail.cs" />
+    <Compile Include="PagosElectronicos\Ctrl_Pagos.cs" />
     <Compile Include="ProgramacionBD\Ctrl_FuncionesBD.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_FormasPago.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_Monedas.cs" />

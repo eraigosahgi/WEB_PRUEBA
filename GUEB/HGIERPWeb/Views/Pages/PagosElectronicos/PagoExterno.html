@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<title>Pago Electrónico</title>
+
+
+	<!--Plantilla-->
+
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+
+	<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
+	<link href="../../../../global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/components.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/colors.min.css" rel="stylesheet" type="text/css">
+
+	<script src="../../../../global_assets/js/main/jquery.min.js"></script>
+	<script src="../../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/loaders/blockui.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/ui/slinky.min.js"></script>
+
+
+	<script src="../../../../global_assets/js/plugins/visualization/d3/d3.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
+	<script src="../../../../global_assets/js/plugins/forms/styling/switchery.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/ui/moment/moment.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/pickers/daterangepicker.js"></script>
+	<script src="../../../../global_assets/js/plugins/notifications/sweet_alert.min.js"></script>
+
+
+	<script src="../../../../global_assets/js/demo_pages/dashboard.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/streamgraph.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/sparklines.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/lines.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/areas.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/donuts.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bars.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
+
+
+	<!--<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />
+	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.Light.css" />-->
+	<link href="../../../Content/dx.common.css" rel="stylesheet" />
+	<link href="../../../Content/dx.light.css" rel="stylesheet" />
+	<script src="../../../assets/js/jquery.min.js"></script>
+
+
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.2/jszip.min.js"></script>
+	<!--<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>-->
+	<script src="../../../Scripts/dx.all.js"></script>
+	<!--<script src="https://cdn3.devexpress.com/jslib/19.1.6/js/localization/dx.messages.es.js"></script>-->
+
+
+	<script src="../../../AppScripts/Config.js"></script>
+	<script src="../../../AppScripts/Services/Interceptor.js"></script>
+	<script src="../../../AppScripts/Pages/PagosElectronicos/PagoExterno.js"></script>
+	<script src="../../../AppScripts/Services/General/PagosElectronicos/SrvPagoExterno.js"></script>
+
+
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+
+</head>
+
+<body ng-app="AppPagoElectronicoExterno" ng-controller="ControllerPagoElectronicoExterno" style="background-color:white !important ;">
+
+	<div class="page-content">
+
+		<!-- Main content -->
+		<div class="content-wrapper" style="margin-left:15%; margin-right:15%;margin-top:2%">
+
+			<!-- Content area -->
+			<div class="content justify-content-center align-items-center">
+
+				<div class="card col-md-12">
+
+					<div class="text-center mb-3" style="margin-top:2%">
+						<h3 class="mb-0" style="vertical-align: inherit;">Pago Electrónico</h3>
+					</div>
+
+					<form data-ng-submit="onFormSubmit($event)">
+
+						<div class="form-group">
+							<label style="margin-bottom:-1%">Tipo Identificación:<label class="alpaca-icon-required text-danger-400"></label></label>
+							<div id="TxtClienteTipoId"></div>
+						</div>
+
+						<div class="form-group">
+							<label style="margin-bottom:-1%">Número Identificación:<label class="alpaca-icon-required text-danger-400"></label></label>
+							<div id="TxtClienteIdentificacion"></div>
+						</div>
+
+						<div class="form-group">
+							<label style="margin-bottom:-1%">Nombre:<label class="alpaca-icon-required text-danger-400"></label></label>
+							<div id="TxtClienteNombre"></div>
+						</div>
+
+						<div class="form-group">
+							<label style="margin-bottom:-1%">E-mail:<label class="alpaca-icon-required text-danger-400"></label></label>
+							<div id="TxtClienteMail"></div>
+						</div>
+
+						<div class="form-group">
+							<label style="margin-bottom:-1%">Teléfono/Celular:<label class="alpaca-icon-required text-danger-400"></label></label>
+							<div id="TxtClienteTelefono"></div>
+						</div>
+
+						<div class="form-group">
+							<label style="margin-bottom:-1%">Observaciones:</label>
+							<div id="TxtObservaciones"></div>
+						</div>
+
+						<div class="form-group">
+							<label style="margin-bottom:-1%">Valor Pago:<label class="alpaca-icon-required text-danger-400"></label></label>
+							<div id="TxtValorPago"></div>
+						</div>
+
+						<div id="summary"></div>
+
+						<div class="text-right mb-3">
+							<div id="BtnIniciarPago"></div>
+						</div>
+
+					</form>
+
+				</div>
+
+			</div>
+			<!-- /content area -->
+
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+</body>
+
+</html>
