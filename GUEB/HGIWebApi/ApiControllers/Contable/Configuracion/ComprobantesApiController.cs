@@ -40,26 +40,28 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 				if (valida_permiso)
 				{
 
-					resultado = datos.Select(item => new
+					resultado = new
 					{
-						item.IdSeguridad,
-						item.IntConsecutivo,
-						item.IntContFecha,
-						item.IntDiferencia,
-						item.IntEmpresa,
-						item.IntFinal,
-						item.IntInicial,
-						item.IntManConsecutivo,
-						item.IntRegistros,
-						item.StrDescripcion,
-						item.StrIdComprobante,
-						Permiso = new
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(item => new
 						{
-							auth.App_Opcion_Usuario.Ingresar,
-							auth.App_Opcion_Usuario.Editar,
-							auth.App_Opcion_Usuario.Eliminar,
-						}
-					});
+							item.IdSeguridad,
+							item.IntConsecutivo,
+							item.IntContFecha,
+							item.IntDiferencia,
+							item.IntEmpresa,
+							item.IntFinal,
+							item.IntInicial,
+							item.IntManConsecutivo,
+							item.IntRegistros,
+							item.StrDescripcion,
+							item.StrIdComprobante
+						})
+
+					};
+
 				}
 				else
 				{
@@ -127,7 +129,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 
 					fecha_inicial_periodo = calendario.DatFechaInicial,
 					fecha_final_periodo = calendario.DatFechaFinal,
-					modo_contable_usuario =  auth.App_Parametros.UsuarioModoContable,
+					modo_contable_usuario = auth.App_Parametros.UsuarioModoContable,
 					modo_contable_empresa = datos_empresa.IntModoGral,
 				};
 
