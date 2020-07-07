@@ -15,6 +15,16 @@
 		});
 	}
 
+	//Obtener Configuracion de la Comprobante
+	this.ObtenerPorCodigo = function (codigo_comprobante) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + 'api/Comprobantes/ConsultarPorCodigo?codigo_comprobante=' + codigo_comprobante).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Consultar todo, no valida permiso
 	this.ObtenerSinPermiso = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Comprobantes/Consultar?valida_permiso=false').then(function (response) {
@@ -34,6 +44,11 @@
 			return $q.reject(response.data);
 		});
 	}
+	
+
+
+
+
 
 
 });

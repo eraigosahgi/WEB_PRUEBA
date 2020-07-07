@@ -1,5 +1,4 @@
 ﻿using HGICtrlGeneral.Configuracion;
-using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Recursos;
 using HGIData.Modelo;
@@ -195,7 +194,9 @@ namespace HGIWebApi.ApiControllers
 								regimen.IntRestaRetIca,
 								regimen.IntPersonaReg,
 							}),
-
+							//DEFECTO
+							transaccion.StrConceptoDocAdicionalDef,
+							//
 							transaccion.IntBaseReteFteXTercero,
 							transaccion.IntBaseReteIvaXTercero,
 							transaccion.IntBaseReteCreeAIU,
@@ -394,7 +395,9 @@ namespace HGIWebApi.ApiControllers
 								regimen.IntRestaRetIca,
 								regimen.IntPersonaReg,
 							}),
-
+							//DEFECTO
+							transaccion.StrConceptoDocAdicionalDef,
+							//
 							transaccion.IntBaseReteFteXTercero,
 							transaccion.IntBaseReteIvaXTercero,
 							transaccion.IntBaseReteCreeAIU,
@@ -591,7 +594,9 @@ namespace HGIWebApi.ApiControllers
 								regimen.IntRestaRetIca,
 								regimen.IntPersonaReg,
 							}),
-
+							//DEFECTO
+							transaccion.StrConceptoDocAdicionalDef,
+							//
 							transaccion.IntBaseReteFteXTercero,
 							transaccion.IntBaseReteIvaXTercero,
 							transaccion.IntBaseReteCreeAIU,
@@ -792,7 +797,9 @@ namespace HGIWebApi.ApiControllers
 								regimen.IntRestaRetIca,
 								regimen.IntPersonaReg,
 							}),
-
+							//DEFECTO
+							transaccion.StrConceptoDocAdicionalDef,
+							//
 							transaccion.IntBaseReteFteXTercero,
 							transaccion.IntBaseReteIvaXTercero,
 							transaccion.IntBaseReteCreeAIU,
@@ -990,7 +997,9 @@ namespace HGIWebApi.ApiControllers
 							regimen.IntRestaRetIca,
 							regimen.IntPersonaReg,
 						}),
-
+						//DEFECTO
+						transaccion.StrConceptoDocAdicionalDef,
+						//
 						transaccion.IntBaseReteFteXTercero,
 						transaccion.IntBaseReteIvaXTercero,
 						transaccion.IntBaseReteCreeAIU,
@@ -1094,6 +1103,8 @@ namespace HGIWebApi.ApiControllers
 					det_mostrar_producto_gratis = (transaccion.IntGratis == 1) ? true : false,
 					det_capturar_valor_unitario = true,
 					det_cantidad_minima = transaccion.IntCantidadMinima,
+					//Defecto
+					defecto_doc_adicional = transaccion.StrConceptoDocAdicionalDef,
 					//Permite indicar que productos son cubiertos y se habilita siempre y cuando sea el dia que esta en tabla
 					det_producto_cubierto = dias_siniva,
 					fecha_inicial_periodo = calendario.DatFechaInicial,

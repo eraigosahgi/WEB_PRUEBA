@@ -2688,6 +2688,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			Bloquear_Documento_NotasDIAN();
 		}
 
+		Set_Documento_Cpto_Doc_Adicional(datos.defecto_doc_adicional);
+
 		//Formas de Pago
 		if (datos.formas_pago) {
 			setTimeout(function (e) { Desbloquear_Documento_FormasPagoDIAN(); }, 1000);

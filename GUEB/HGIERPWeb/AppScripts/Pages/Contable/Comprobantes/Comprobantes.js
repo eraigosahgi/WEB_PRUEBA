@@ -1,44 +1,44 @@
 ﻿
 ////variables globales del documento
-//var condocumento_idControlidCuenta = "";
-//var condocumento_detalle_activo = {};
-//var condocumento_detalle_pendiente = [];
+//var Comprobante_idControlidCuenta = "";
+//var Comprobante_detalle_activo = {};
+//var Comprobante_detalle_pendiente = [];
 //var guardando_condetalle_en_proceso = false;
-//var ConDocumento_Indice = 100;
+var Comprobante_Indice = 100;
 //var EditandoDocumentoContable = false;
-//var detalle_comprobante_en_blanco = {
-//	habilitar_documento: true,
-//	detalles: [{
-//		"StrComprobante": "",
-//		"IntDocumento": "",
-//		"StrCuentaPCGA": "",
-//		"DescripcionPCGA": "",
-//		"StrCuentaNIIF": "",
-//		"DescripcionNIIF": "",
-//		"StrDetalle": "",
-//		"StrTercero": "0",
-//		"StrNombre": "",
-//		"StrReferencia": "0",
-//		"IntDebito": 0,
-//		"IntCredito": 0,
-//		"IntBase": 0,
-//		"IntBase2": 0,
-//		"IdSeguridad": "",
-//		"IntId": 0
-//	}]
-//};
-//var txt_hgi_ConDocumento_fecha = new Date().toDateString();
-//var configuracion_comprobante_condocumento = { modo_contable_empresa: "0", modo_contable_usuario: "0", configuracion_comprobante_condocumento: 0, fecha_inicial_periodo: txt_hgi_ConDocumento_fecha };
-//var condocumento_maneja_consecutivo = false;
-//var txt_hgi_ConDocumento = "";
-//var txt_hgi_ConDocumento_idSeguridad = "";
+var detalle_comprobante_encabezado_en_blanco = {
+	habilitar_documento: true,
+	detalles: [{
+		"StrComprobante": "",
+		"IntDocumento": "",
+		"StrCuentaPCGA": "",
+		"DescripcionPCGA": "",
+		"StrCuentaNIIF": "",
+		"DescripcionNIIF": "",
+		"StrDetalle": "",
+		"StrTercero": "0",
+		"StrNombre": "",
+		"StrReferencia": "0",
+		"IntDebito": 0,
+		"IntCredito": 0,
+		"IntBase": 0,
+		"IntBase2": 0,
+		"IdSeguridad": "",
+		"IntId": 0
+	}]
+};
+//var txt_hgi_Comprobante_fecha = new Date().toDateString();
+//var configuracion_comprobante_Comprobante = { modo_contable_empresa: "0", modo_contable_usuario: "0", configuracion_comprobante_Comprobante: 0, fecha_inicial_periodo: txt_hgi_Comprobante_fecha };
+//var Comprobante_maneja_consecutivo = false;
+//var txt_hgi_Comprobante = "";
+//var txt_hgi_Comprobante_idSeguridad = "";
 //var Datos_F4_PlanContable = [];
 
-//var ComprobantesGeneral = [];
-//AlmacenComprobantesGeneral = new DevExpress.data.ArrayStore({
-//	key: "IdSeguridad",
-//	data: ComprobantesGeneral
-//});
+var ComprobantesGeneral = [];
+AlmacenComprobantesGestionEncabezadoGeneral = new DevExpress.data.ArrayStore({
+	key: "IdSeguridad",
+	data: ComprobantesGeneral
+});
 
 //Controlador de consulta y gestión de Comprobantes Contables
 app.controller('ComprobantesConsultaController', function ComprobantesConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvComprobantes) {
@@ -59,7 +59,7 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 
 			Comprobantes = Comprobantes.Datos;
 
-			AlmacenComprobantesGeneral = new DevExpress.data.ArrayStore({
+			AlmacenComprobantesGestionEncabezadoGeneral = new DevExpress.data.ArrayStore({
 				key: "IdSeguridad",
 				data: Comprobantes
 			});
@@ -72,7 +72,7 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 					allowExportSelectedData: false
 				},
 				dataSource: {
-					store: AlmacenComprobantesGeneral,
+					store: AlmacenComprobantesGestionEncabezadoGeneral,
 					reshapeOnPush: true
 				},
 				//dataSource: Comprobantes,
@@ -124,7 +124,7 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 						options: {
 							icon: "add",
 							onClick: function () {
-								ComprobantesMaestroIrAGestion();								
+								ComprobantesMaestroIrAGestion();
 							}
 						}
 					})
@@ -192,15 +192,15 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 							.append(
 								$("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 									onClick: function () {
-										LimpiarConDocumento();
-										Set_ConDocumento_Gestion_Comprobante("");
-										ComprobantesIrAGestion();
-
+										//LimpiarComprobante();
+										//Set_Comprobante_Gestion_Comprobante("");
+										ComprobantesMaestroIrAGestion();
+										ConsultarComprobante(options.data.StrIdComprobante);
 										EditandoDocumentoContable = true;
-										Set_ConDocumento_Gestion_Comprobante(options.data.StrComprobante);
+										//Set_Comprobante_Gestion_Comprobante(options.data.StrComprobante);
 
-										$("#txtConDocumentoGestion").focus();
-										$("#txtConDocumentoGestion").val(options.data.IntDocumento);
+										$("#txtComprobanteGestion").focus();
+										$("#txtComprobanteGestion").val(options.data.IntDocumento);
 
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
@@ -209,7 +209,7 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 								$("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 									onClick: function () {
 
-										LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Comprobante: ' + options.data.Comprobante + ' Número: ' + options.data.IntDocumento + " ?", 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarConDocumento, options.data.IdSeguridad);
+										LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Comprobante: ' + options.data.Comprobante + ' Número: ' + options.data.IntDocumento + " ?", 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarComprobante, options.data.IdSeguridad);
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
 						).append(
@@ -254,7 +254,7 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 				},
 				//StrIdComprobante
 				{
-					width:"10%",
+					width: "10%",
 					caption: "Comprobante",
 					dataField: "StrIdComprobante",
 					dataType: "string",
@@ -263,14 +263,14 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 					caption: "Descripcion",
 					dataField: "StrDescripcion",
 					dataType: "string",
-				},				
+				},
 				//Maneja Consecutivo
 				{
 					width: "10%",
 					caption: "Maneja Consecutivo",
 					dataField: "IntManConsecutivo",
 					dataType: "boolean",
-				},
+				}
 
 				],
 
@@ -287,15 +287,15 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 	//if (sessionStorage.getItem("Filtro_Comprobantes") != undefined) {
 	//	//Consulta la información guarda en cache
 	//	var datos = JSON.parse(sessionStorage.getItem("Filtro_Comprobantes"));
-	//	ObtenerComprobantes(datos.Comprobantes, datos.fecha_inicio, datos.fecha_fin, datos.ConDocumento);
+	//	ObtenerComprobantes(datos.Comprobantes, datos.fecha_inicio, datos.fecha_fin, datos.Comprobante);
 
 	//	setTimeout(function () {
 
-	//		txtConDocumento_Lista_Comprobantes = datos.Comprobantes;
-	//		$("#filtros_ConDocumento_Comprobante").dxDropDownBox({ value: datos.Comprobantes });
-	//		$("#ConDocumento_Consulta_FechaInicial").dxDateBox({ value: new Date(datos.fecha_inicio).toDateString() });
-	//		$("#ConDocumento_Consulta_FechaFinal").dxDateBox({ value: new Date(datos.fecha_fin).toDateString() });
-	//		$("#filtros_ConDocumento_NumeroConDocumento").dxNumberBox({ value: datos.ConDocumento });
+	//		txtComprobante_Lista_Comprobantes = datos.Comprobantes;
+	//		$("#filtros_Comprobante_Comprobante").dxDropDownBox({ value: datos.Comprobantes });
+	//		$("#Comprobante_Consulta_FechaInicial").dxDateBox({ value: new Date(datos.fecha_inicio).toDateString() });
+	//		$("#Comprobante_Consulta_FechaFinal").dxDateBox({ value: new Date(datos.fecha_fin).toDateString() });
+	//		$("#filtros_Comprobante_NumeroComprobante").dxNumberBox({ value: datos.Comprobante });
 
 	//	}, 1000);
 	//} else {
@@ -305,10 +305,10 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 
 
 
-	//Eliminar ConDocumento
-	function EliminarConDocumento(IdSeguridad) {
+	//Eliminar Comprobante
+	function EliminarComprobante(IdSeguridad) {
 		SrvComprobantes.Eliminar(IdSeguridad).then(function (data) {
-			ObtenerComprobantes(txtConDocumento_Lista_Comprobantes, fecha_inicio, fecha_fin, txtConDocumento_Numero_ConDocumento);
+			ObtenerComprobantes(txtComprobante_Lista_Comprobantes, fecha_inicio, fecha_fin, txtComprobante_Numero_Comprobante);
 		});
 	}
 
@@ -324,12 +324,15 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 		tabIndex: opcion_permiso + 999,
 		name: "controlTxtComprobante_Codigo",
 		accessKey: "IntIdComprobante",
+		inputAttr: {
+			id: "TxtComprobante_Codigo_Cursor",
+		},
 		onValueChanged: function (data) {
 			Datos_Codigo = data.value;
 		}
 			, onFocusOut: function (data) {
 				if (Proceso == "Nuevo") {
-					MaestroExiste(AlmacenComprobantees, "IntIdComprobante", "StrDescripcion", data.component._changedValue);
+					MaestroExiste(AlmacenComprobantesGestionEncabezadoGeneral, "IntIdComprobante", "StrDescripcion", data.component._changedValue);
 				}
 			}
 	}).dxValidator({
@@ -370,6 +373,25 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 		}]
 	});
 
+
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "Transacción",
+		Nombre: 'Comprobante_Transaccion',
+		urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: opcion_permiso + 1001,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Nombre_Function: "TeclaEnterComprobanteTransacciones();",
+		//Grupo_Validacion: "ValidarGestionDocumento"
+	}
+		).then(function (Datos) {
+			$scope.Documento_Transaccion = Datos;
+		});
+
+
+
+
 	/*BOTONES FORMULARIO*/
 	$("#BtnGuardarComprobante").dxButton({
 		tabIndex: 1043,
@@ -396,11 +418,654 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 	});
 
 
+
+
+	function TeclaEnterComprobanteTransaccionesCtrl(transaccion) {
+
+		$("#BtnGuardarComprobante").focus();
+	}
+
+
+	ConsultarComprobantesDetalle("");
+	function ConsultarComprobantesDetalle(data) {
+		if (data == undefined || data == "") {
+			Comprobante_detalle = detalle_comprobante_encabezado_en_blanco.detalles;
+		} else {
+			Comprobante_detalle = data.detalles;
+		}
+		AlmacenComprobantesGestionEncabezado = new DevExpress.data.ArrayStore({
+			key: "IdSeguridad",
+			data: Comprobante_detalle
+		});
+
+		consecutivoComprobante = 0;
+		$("#gridParametrosComprobantesEncabezado").dxDataGrid({
+			dataSource: {
+				store: AlmacenComprobantesGestionEncabezado,
+				reshapeOnPush: true
+			},
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			scrolling: {
+				mode: "virtual"
+			},
+			//onFocusedCellChanging: function (e) {
+
+			//	var registro_anterior = e.prevRowIndex + 1;
+			//	var registro_actual = e.newRowIndex + 1;
+			//	if (registro_anterior != registro_actual) {
+
+
+			//		actualizar_descripcion_campos_encabezado(registro_actual);
+			//		if (registro_anterior > 0) {
+
+			//			try {
+			//				var datos = $("#txtComprobante_Detalle_Boton_" + registro_anterior);
+			//				if (datos[0].accessKey == "si") {
+			//					ActualizarComprobanteDetalle(e.rows[e.prevRowIndex].data, registro_anterior);
+			//				}
+			//			} catch (e) {
+			//			}
+			//		}
+			//	}
+			//},
+			onContentReady: function (e) {
+
+				$("input[type=text]").focus(function () {
+					this.select();
+				});
+				//Texto seleccionado al tener Foco
+				$("input[type=number]").focus(function () {
+					this.select();
+				});
+				$('#gridComprobantes tr td').keydown(function (data) {
+					if (data.keyCode == 13 || data.keyCode == 113) {
+						var dato = data.target;
+						var control = dato.querySelector('.dx-texteditor-input');
+						if (control != null) {
+							setTimeout(function () {
+								$('#' + control.id).focus();
+							}, 100);
+						} else {
+							control = dato.querySelector('input');
+							if (control != null) {
+								setTimeout(function () {
+									$("input[name=" + control.name + "]").parent().focus()
+								}, 100);
+							}
+						}
+					}
+				});
+
+				//RefrescarComprobanteContable(Comprobante_detalle);
+			},
+			allowColumnResizing: true,
+			columns: [
+			//Consecutivo
+			{
+
+				width: "0%",
+				visible: true,
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					consecutivoComprobante = (options.row.rowIndex + 1);
+					$('<div style=\"width: "100%"\">')
+						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  style=\"width: 100%;" >' + (options.row.rowIndex + 1) + '</label>'))
+						.appendTo(container);
+				},
+			},
+			//Id de Seguridad
+			{
+				caption: "",
+				dataField: "IdSeguridad",
+				width: "0%",
+				visible: true,
+				allowColumnResizing: false,
+				cellTemplate: function (container, options) {
+					$('<hidden>')
+						.append($('<hidden  id="txtIdSeguridad_' + consecutivoComprobante + '">' + options.data.IdSeguridad + '</hidden>'))
+						.appendTo(container);
+				},
+			},
+			////Cuenta 
+			//{
+			//	caption: "Cuenta",
+			//	dataField: (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? "StrCuentaPCGA" : "StrCuentaNIIF",
+			//	width: "15%",
+			//	allowFiltering: false,
+			//	allowSorting: false,
+			//	disabled: !data.habilitar_documento,
+			//	cellTemplate: function (container, options) {
+			//		Comprobante_Indice++;
+			//		$('<div id="txtComprobante_Detalle_CuentaContable_' + consecutivoComprobante + '"></div>').dxTextBox({
+			//			value: (configuracion_comprobante_Comprobante.modo_contable_usuario == "") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF,
+			//			name: "txtComprobante_Detalle_CuentaContable_" + consecutivoComprobante,
+			//			disabled: !data.habilitar_documento,
+			//			inputAttr: {
+			//				id: "txtComprobante_Detalle_CuentaContable_cursor_" + consecutivoComprobante,
+			//			},
+			//			tabIndex: Comprobante_Indice,
+			//			accessKey: "codigo_Cuenta",
+			//			format: {
+			//				type: "fixedPoint",
+			//				precision: ptro_gen_cantidad_decimales
+			//			},
+			//			onValueChanged: function (data) {
+			//				indice = options.row.rowIndex + 1;
+			//				detalle = options.data;
+			//				(configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? detalle.StrCuentaPCGA = data.value : detalle.StrCuentaNIIF = data.value;
+			//				ValidarComprobanteCodigoCuenta(indice);
+			//				if ($('#txtComprobante_Detalle_CuentaContable_cursor_' + indice).val() != "") {
+			//					//ActualizarComprobanteDetalle(detalle);
+			//					Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+			//				}
+			//			},
+			//			onFocusOut: function (data) {
+			//				//	if ($('#txtComprobante_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val() != "" && $('#txtComprobante_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val() != undefined) {
+			//				Comprobante_idControlidCuenta = (options.row.rowIndex + 1);
+			//				//Obtener_F4_PlanContable($('#txtComprobante_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val());
+			//				ValidarComprobanteCodigoCuenta(options.row.rowIndex + 1);
+			//				//}
+
+			//			},
+			//			onKeyDown: function (data) {
+			//				if (data.event.key == "F4") {
+			//					Comprobante_detalle_activo = options.data;
+			//					AbrirModalComprobanteDetallePlanContable(options.row.rowIndex + 1, "");
+			//				}
+			//				if (data.event.key == "Enter") {
+			//					Comprobante_idControlidCuenta = (options.row.rowIndex + 1);
+			//					//Obtener_F4_PlanContable($('#txtComprobante_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val());
+			//				}
+
+
+			//			},
+			//			buttons: [{
+			//				name: "BtnDocumento_Detalle_Cuenta_" + consecutivoComprobante,
+			//				location: "after",
+			//				options: {
+			//					icon: "search",
+			//					onClick: function () {
+			//						AbrirModalComprobanteDetallePlanContable(options.row.rowIndex + 1, "Boton");
+			//					}
+			//				}
+			//			}]
+
+
+			//		}).dxValidator({
+			//			validationGroup: "ValidarGestionComprobanteDetalle_" + consecutivoComprobante,
+			//			validationRules: [
+			//			{
+			//				type: "required",
+			//				message: "La cuenta es requerida "
+			//			},
+			//			]
+			//		}).appendTo(container);
+			//	}
+			//},
+			////Cuenta EQ
+			//{
+			//	caption: (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? "Cuenta NIIF" : "Cuenta PCGA",
+			//	dataField: (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? "StrCuentaNIIF" : "StrCuentaPCGA",
+			//	width: "15%",
+			//	visible: (configuracion_comprobante_Comprobante.modo_contable_empresa == "2") ? true : false,
+			//	allowFiltering: false,
+			//	allowSorting: false,
+			//	disabled: !data.habilitar_documento,
+			//	cellTemplate: function (container, options) {
+			//		Comprobante_Indice++;
+			//		$('<div id="txtComprobante_Detalle_CuentaEQ_' + consecutivoComprobante + '"></div>').dxTextBox({
+			//			value: (configuracion_comprobante_Comprobante.modo_contable_usuario == "") ? options.data.StrCuentaNIIF : options.data.StrCuentaPCGA,
+			//			name: "txtComprobante_Detalle_CuentaEQ_" + consecutivoComprobante,
+			//			disabled: !data.habilitar_documento,
+			//			inputAttr: {
+			//				id: "txtComprobante_Detalle_CuentaEQ_cursor_" + consecutivoComprobante,
+			//			},
+			//			tabIndex: Comprobante_Indice,
+			//			accessKey: "codigo_CuentaEQ",
+			//			format: {
+			//				type: "fixedPoint",
+			//				precision: ptro_gen_cantidad_decimales
+			//			},
+			//			onValueChanged: function (data) {
+			//				indice = options.row.rowIndex + 1;
+			//				detalle = options.data;
+			//				(configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? detalle.StrCuentaNIIF = data.value : detalle.StrCuentaPCGA = data.value;
+			//				//ValidarComprobanteCodigoCuenta(indice);
+			//				if ($('#txtComprobante_Detalle_CuentaEQ_cursor_' + indice).val() != "") {
+			//					//ActualizarComprobanteDetalle(detalle);
+			//					Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+			//				}
+			//			},
+			//			onFocusOut: function (data) {
+			//				if ($('#txtComprobante_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val() != "" && $('#txtComprobante_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val() != undefined) {
+			//					Comprobante_idControlidCuenta = (options.row.rowIndex + 1);
+			//					Obtener_F4_PlanContableEquivalente($('#txtComprobante_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val());
+			//				}
+
+			//			},
+			//			onKeyDown: function (data) {
+			//				if (data.event.key == "F4") {
+			//					Comprobante_detalle_activo = options.data;
+			//					AbrirModalComprobanteDetallePlanContableEquivalente(options.row.rowIndex + 1, "");
+			//				}
+			//				if (data.event.key == "Enter") {
+			//					Comprobante_idControlidCuenta = (options.row.rowIndex + 1);
+			//					Obtener_F4_PlanContableEquivalente($('#txtComprobante_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val());
+			//				}
+
+
+			//			},
+			//			buttons: [{
+			//				name: "BtnDocumento_Detalle_Cuenta_" + consecutivoComprobante,
+			//				location: "after",
+			//				options: {
+			//					icon: "search",
+			//					onClick: function () {
+			//						AbrirModalComprobanteDetallePlanContableEquivalente(options.row.rowIndex + 1, "Boton");
+			//					}
+			//				}
+			//			}]
+
+
+			//		}).dxValidator({
+			//			validationGroup: "ValidarGestionComprobanteDetalle_" + consecutivoComprobante,
+			//			validationRules: [
+			//			{
+			//				type: "required",
+			//				message: "La Cuenta Equivalente es requerida "
+			//			},
+			//			 {
+			//			 	type: "stringLength",
+			//			 	max: 50,
+			//			 	message: "Cuenta invalido"
+			//			 }]
+			//		}).appendTo(container);
+			//	}
+			//},
+			//Detalle
+			{
+				caption: "Detalle",
+				dataField: "StrDetalle",
+				width: "35%",
+				visible: true,
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Comprobante_Indice++;
+					$('<div id="txtComprobante_Detalle_' + consecutivoComprobante + '"></div>').dxTextBox({
+						value: options.data.StrDetalle,
+						name: "txtComprobante_Detalle_" + consecutivoComprobante,
+						disabled: !data.habilitar_documento,
+						inputAttr: {
+							id: "txtComprobante_Detalle_cursor_" + consecutivoComprobante,
+							style: "width: 100%;",
+						},
+
+						tabIndex: Comprobante_Indice,
+						onValueChanged: function (data) {
+							indice = options.row.rowIndex + 1;
+							detalle = options.data;
+							detalle.StrDetalle = data.value;
+							//if ($('#txtComprobante_Detalle_' + indice).text() != "") {								
+							Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+							//}
+						},
+						//onFocusOut: function (data) {
+						//	if (options.value != data.component._parsedValue) {
+						//		detalle = options.data;
+						//		detalle.StrDetalle = data.component._parsedValue;
+						//		options.value = data.component._parsedValue;
+						//		Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+						//	}
+						//},
+						onKeyDown: function (data) {
+							if (data.event.key == "Enter") {
+								irAlSiguienteCampoComprobante("Detalle", $("#txtComprobante_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 1)).val(), (options.row.rowIndex + 1));
+							}
+						}
+
+
+					}).appendTo(container);
+				}
+			},
+			//Tercero
+			{
+				caption: "Tercero",
+				dataField: "StrTercero",
+				width: "15%",
+				allowFiltering: false,
+				allowSorting: false,
+				disabled: !data.habilitar_documento,
+				cellTemplate: function (container, options) {
+					Comprobante_Indice++;
+					$('<div id="txtComprobante_Detalle_Tercero_' + consecutivoComprobante + '"></div>').dxTextBox({
+						value: options.data.StrTercero,
+						name: "txtComprobante_Detalle_Tercero_" + consecutivoComprobante,
+						disabled: !data.habilitar_documento,
+						inputAttr: {
+							id: "txtComprobante_Detalle_Tercero_cursor_" + consecutivoComprobante,
+						},
+						tabIndex: Comprobante_Indice,
+						accessKey: "codigo_Tercero",
+						format: {
+							type: "fixedPoint",
+							precision: ptro_gen_cantidad_decimales
+						},
+						onValueChanged: function (data) {
+							indice = options.row.rowIndex + 1;
+							detalle = options.data;
+							detalle.StrTercero = data.value;
+							ValidarComprobanteTercero(indice);
+							//if ($('#txtComprobante_Detalle_Descripcion_Tercero_' + indice).text() != "") {
+							Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+							//}
+						},
+						onFocusOut: function (data) {
+							if ($('#txtComprobante_Detalle_Descripcion_Tercero_' + (options.row.rowIndex + 1)).text() == "" || $('#txtComprobante_Detalle_Descripcion_Tercero_' + (options.row.rowIndex + 1)).text() == undefined) {
+								Comprobante_idControlidCuenta = options.row.rowIndex + 1;
+								ValidarComprobanteTercero(options.row.rowIndex + 1);
+							}
+
+						},
+						onKeyDown: function (data) {
+
+							if (data.event.key == "F4") {
+								Comprobante_idControlidCuenta = options.row.rowIndex + 1;
+								Comprobante_detalle_activo = options.data;
+								AbrirModalComprobanteDetalleTerceros(options.row.rowIndex + 1, "");
+							}
+							if (data.event.key == "Enter") {
+								irAlSiguienteCampoComprobante("Tercero", $("#txtComprobante_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 1)).val(), (options.row.rowIndex + 1));
+							}
+						},
+						buttons: [{
+							name: "BtnDocumento_Detalle_Cuenta_" + consecutivoComprobante,
+							location: "after",
+							options: {
+								icon: "search",
+								onClick: function () {
+									Comprobante_idControlidCuenta = options.row.rowIndex + 1;
+									AbrirModalComprobanteDetalleTerceros(options.row.rowIndex + 1, "Boton");
+								}
+							}
+						}]
+
+
+					}).dxValidator({
+						validationGroup: "ValidarGestionComprobanteDetalle_" + consecutivoComprobante,
+						validationRules: [
+						//{
+						//	type: "required",
+						//	//min: configuracion_Comprobante_documento.det_Debito_minima,
+						//	message: "La Debito minima es " + configuracion_Comprobante_documento.det_Debito_minima
+						//},
+							{
+								type: "stringLength",
+								max: 50,
+								message: "Cuenta invalido"
+							}]
+					}).appendTo(container);
+				}
+			},
+			//Referencia
+			{
+				caption: "Referencia",
+				dataField: "StrReferencia",
+				width: "9%",
+				allowFiltering: false,
+				allowSorting: false,
+				disabled: !data.habilitar_documento,
+				cellTemplate: function (container, options) {
+					Comprobante_Indice++;
+					$('<div id="txtComprobante_Detalle_Referencia_' + consecutivoComprobante + '"></div>').dxTextBox({
+						value: options.data.StrReferencia,
+						name: "txtComprobante_Detalle_Referencia_" + consecutivoComprobante,
+						disabled: !data.habilitar_documento,
+						inputAttr: {
+							id: "txtComprobante_Detalle_Referencia_cursor_" + consecutivoComprobante,
+							style: "width: 100%; text-align:right;",
+						},
+
+						tabIndex: Comprobante_Indice,
+						onValueChanged: function (data) {
+							indice = options.row.rowIndex + 1;
+							detalle = options.data;
+							detalle.StrReferencia = data.value;
+							Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+						},
+						//onFocusOut: function (data) {
+						//	if (options.value != data.component._parsedValue) {
+						//		detalle = options.data;
+						//		detalle.StrReferencia = data.component._parsedValue;
+						//		options.value = data.component._parsedValue;
+						//		Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+						//	}
+						//},
+						//onKeyDown: function (data) {
+						//	if (data.event.key == "Enter") {
+
+						//	}
+						//}
+
+
+					}).appendTo(container);
+				},
+
+
+			},
+
+			//Base
+			{
+				caption: "Base",
+				dataField: "IntBase",
+				width: "9%",
+				allowFiltering: false,
+				allowSorting: false,
+				disabled: !data.habilitar_documento,
+				cellTemplate: function (container, options) {
+					Comprobante_Indice++;
+					$('<div id="txtComprobante_Detalle_Base_' + consecutivoComprobante + '"></div>').dxNumberBox({
+						value: options.data.IntBase,
+						name: "txtComprobante_Detalle_Base_" + consecutivoComprobante,
+						disabled: !data.habilitar_documento,
+						inputAttr: {
+							id: "txtComprobante_Detalle_Base_cursor_" + consecutivoComprobante,
+							style: "width: 100%; text-align:right;",
+						},
+
+						tabIndex: Comprobante_Indice,
+						format: {
+							type: "fixedPoint",
+							precision: ptro_gen_cantidad_decimales
+						},
+						onValueChanged: function (data) {
+							indice = options.row.rowIndex + 1;
+							detalle = options.data;
+							detalle.IntBase = data.value;
+							Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+						},
+						//onFocusOut: function (data) {
+						//	if (options.value != data.component._parsedValue) {
+						//		detalle = options.data;
+						//		detalle.IntBase = data.component._parsedValue;
+						//		options.value = data.component._parsedValue;
+						//		Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+						//	}
+						//},
+						onKeyDown: function (data) {
+							if (data.event.key == "Enter") {
+								if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+									detalle = options.data;
+									detalle.IntBase = data.component._parsedValue;
+									GuardarComprobanteDetalle(detalle);
+									//$("#txtComprobante_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+
+								} else {
+									var datos = $("#txtComprobante_Detalle_Boton_" + (options.row.rowIndex + 1));
+									if (datos[0].accessKey == "si") {
+										detalle = options.data;
+										detalle.IntBase = data.component._parsedValue;
+										ActualizarComprobanteDetalle(detalle, (options.row.rowIndex + 1));
+									}
+								}
+
+
+
+							}
+						}
+
+
+					})
+					//.dxValidator({
+					//	validationGroup: ValidarGestionComprobanteDetalle,
+					//	validationRules: [{
+					//		type: "numeric",
+					//		message: "El campo debe ser numerico"
+					//	}]
+					//})
+					.appendTo(container);
+				},
+
+
+			},
+			//Botón Eliminar
+			{
+				caption: "",
+				width: "auto",
+				cellTemplate: function (container, options) {
+					Eliminar = (options.data.IdSeguridad != undefined && options.data.IdSeguridad != "" && data.habilitar_documento) ? "visibility" : "hidden";
+					$("<div>")
+					.append(
+							$('<a style="display: inline-block; visibility:' + Eliminar + '; margin-top:10px;" title="Eliminar Cuenta" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
+								onClick: function () {
+									var cuenta = (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF;
+
+									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + cuenta + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarConDetalle, options.data.IdSeguridad);
+									//LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarConDetalle, options.data.IdSeguridad);
+								}
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					)
+						.append($(""))
+						.appendTo(container);
+				}
+			},
+			//Botón
+			{
+				width: "5%",
+				disabled: !data.habilitar_documento,
+				cellTemplate: function (container, options) {
+					//Comprobante_Indice++;
+					$("<div id='txtComprobante_Detalle_Boton_" + consecutivoComprobante + "' style='display:none;'></div>").dxButton({
+						icon: "check",
+						type: "success",
+						name: "txtComprobante_Detalle_Boton" + consecutivoComprobante,
+						id: "txtComprobante_Detalle_Boton" + consecutivoComprobante,
+						disabled: !data.habilitar_documento,
+						validationGroup: "ValidarGestionComprobanteDetalle_" + consecutivoComprobante,
+						inputAttr: {
+							id: "txtComprobante_Detalle_Boton" + consecutivoComprobante,
+							style: "width: 100%; text-align:center;",
+						},
+						accessKey: "No",
+						onClick: function (e) {
+							var result = e.validationGroup.validate();
+							if (result.isValid) {
+								if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+									GuardarComprobanteDetalle(detalle);
+									//$("#txtComprobante_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+								} else {
+									ActualizarComprobanteDetalle(options.data, (options.row.rowIndex + 1));
+								}
+							} else {
+								DevExpress.ui.notify("Debe validar los campos que estan en color rojo para poder guardar", 'error', 3000);
+							}
+
+						},
+						onContentReady: function (e) {
+
+							setTimeout(function () {
+								$("#txtComprobante_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+							}
+							, 200);
+
+						}
+					}).appendTo(container);
+				}
+			}
+			]
+			//Totales	
+
+			//, summary: {
+			//	totalItems: [
+			//	{
+			//		column: "IntDebito",
+			//		summaryType: "sum",
+			//		displayFormat: "{0}",
+			//		customizeText: function (data) {
+			//			return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+			//		}
+			//	},
+			//	{
+			//		column: "IntCredito",
+			//		summaryType: "sum",
+			//		displayFormat: "{0}",
+			//		customizeText: function (data) {
+			//			return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+			//		}
+			//	}
+			//	]
+			//}
+		});
+
+		//Crear Nueva linea en blanco
+		//CrearNuevoConDetalle(detalle_comprobante_encabezado_en_blanco.detalles);
+	}
+
+
+
+
+
+
+
+
+	//Consultar Comprobante
+	ConsultarComprobante = function (Codigo) {
+
+		SrvComprobantes.ObtenerPorCodigo(Codigo).then(function (data) {
+			console.log(data);
+
+
+
+			$("#TxtComprobante_Codigo").dxTextBox({ value: data.Datos.StrIdComprobante });
+			$("#TxtComprobante_Descripcion").dxTextBox({ value: data.Datos.StrDescripcion });
+			
+			Set_Comprobante_Transaccion(data.Datos.transaccion);
+
+			//LimpiarComprobante();
+			//$("#txtComprobanteGestion").val(data.IntDocumento);
+			//try {
+			//	ConsultarComprobantesDetalle(data);
+
+			//} catch (e) { }
+
+			//try {
+			//	LlenarEncabezado_Comprobante(data);
+
+			//} catch (e) { }
+		});
+
+	}
+
+
 });
 
 
 //	//******************************Duplicar Comprobante
-//	$scope.ButtonOptionsDuplicarConDocumento = {
+//	$scope.ButtonOptionsDuplicarComprobante = {
 //		icon: "repeat",
 //		tabIndex: 6,
 //		onClick: function (e) {
@@ -408,7 +1073,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //		},
 //		onInitialized: function (e) {
 //			setTimeout(function () {
-//				$('div[data-dx-button="ButtonOptionsDuplicarConDocumento"]').prop('title', 'Duplicar Comprobante');
+//				$('div[data-dx-button="ButtonOptionsDuplicarComprobante"]').prop('title', 'Duplicar Comprobante');
 //			}, 1000);
 //		}
 //	};
@@ -416,53 +1081,53 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 //	SrvComboTabla.ObtenerFiltro({
 //		Titulo: "Comprobante",
-//		Nombre: 'Duplicar_ConDocumento_Gestion_Comprobante',
+//		Nombre: 'Duplicar_Comprobante_Gestion_Comprobante',
 //		urlapi: '/api/Comprobantes/Consultar?valida_permiso=false',
 //		ValidarVacio: true,
 //		index: 90000,
 //		LargoCodigo: 3,
 //		LargoTexto: 9,
-//		//Grupo_Validacion: "ValidarGestionDuplicarConDocumento"
+//		//Grupo_Validacion: "ValidarGestionDuplicarComprobante"
 //	}).then(function (Datos) {
-//		$scope.Duplicar_ConDocumento_Gestion_Comprobante = Datos;
+//		$scope.Duplicar_Comprobante_Gestion_Comprobante = Datos;
 //	});
 
-//	$("#Duplicar_ConDocumento_Gestion_Documento").keydown(function (data) {
+//	$("#Duplicar_Comprobante_Gestion_Documento").keydown(function (data) {
 
 //	});
 
 
 
-//	$("#BtnGuardarConDocumento_Duplicar_Comprobante").dxButton({
+//	$("#BtnGuardarComprobante_Duplicar_Comprobante").dxButton({
 //		tabIndex: 90002,
 //		icon: "save",
 //		text: "Aceptar",
 //		type: "default",
 //		onClick: function (e) {
-//			if (txt_hgi_Duplicar_ConDocumento_Gestion_Comprobante) {
-//				if ($("#Duplicar_ConDocumento_Gestion_Documento").val()) {
-//					SrvComprobantes.DuplicarComprobante(txt_hgi_ConDocumento_Gestion_Comprobante, $("#txtConDocumentoGestion").val(), txt_hgi_Duplicar_ConDocumento_Gestion_Comprobante, $("#Duplicar_ConDocumento_Gestion_Documento").val()).then(function (data) {
+//			if (txt_hgi_Duplicar_Comprobante_Gestion_Comprobante) {
+//				if ($("#Duplicar_Comprobante_Gestion_Documento").val()) {
+//					SrvComprobantes.DuplicarComprobante(txt_hgi_Comprobante_Gestion_Comprobante, $("#txtComprobanteGestion").val(), txt_hgi_Duplicar_Comprobante_Gestion_Comprobante, $("#Duplicar_Comprobante_Gestion_Documento").val()).then(function (data) {
 //						DevExpress.ui.notify("Documento duplicado con exito", 'success', 3000);
-//						$("#txtConDocumentoGestion").val(data.IntDocumento);
-//						txt_hgi_ConDocumento = data.IntDocumento;
-//						txt_hgi_ConDocumento_idSeguridad = data.IdSeguridad;
+//						$("#txtComprobanteGestion").val(data.IntDocumento);
+//						txt_hgi_Comprobante = data.IntDocumento;
+//						txt_hgi_Comprobante_idSeguridad = data.IdSeguridad;
 //						ConsultarComprobantesDetalle(data);
-//						LlenarEncabezado_ConDocumento(data);
+//						LlenarEncabezado_Comprobante(data);
 //						setTimeout(function () {
 //							$('input[accesskey="codigo_Cuenta"]:last').focus();
 //						}
 //							, 500);
 
 //						//Actualiza el grid de lista de documentos
-//						AlmacenComprobantesGeneral.push([{
+//						AlmacenComprobantesGestionEncabezadoGeneral.push([{
 //							type: "update",
-//							key: txt_hgi_ConDocumento_idSeguridad,
+//							key: txt_hgi_Comprobante_idSeguridad,
 //							data: data
 //						}]);
 
 //						$("#ListagridComprobantes").dxDataGrid("instance").refresh();
 
-//						cerrarModal('modal_ConDocumento_Duplicar_Comprobante');
+//						cerrarModal('modal_Comprobante_Duplicar_Comprobante');
 //					});
 //				} else {
 //					DevExpress.ui.notify("Debe seleccionar el documento referecencia", 'error', 3000);
@@ -476,7 +1141,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //	});
 
 
-//	$("#BtnCancelarConDocumento_Duplicar_Comprobante").dxButton({
+//	$("#BtnCancelarComprobante_Duplicar_Comprobante").dxButton({
 //		tabIndex: 503,
 //		icon: "close",
 //		text: "Cancelar",
@@ -489,13 +1154,13 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 //	function AbrirModalDuplicarComprobante() {
 
-//		if (txt_hgi_ConDocumento_Gestion_Comprobante) {
-//			if ($("#txtConDocumentoGestion").val()) {
-//				if (txt_hgi_ConDocumento_idSeguridad) {
-//					Set_Duplicar_ConDocumento_Gestion_Comprobante(txt_hgi_ConDocumento_Gestion_Comprobante);
-//					$("#Duplicar_ConDocumento_Gestion_Documento").val($("#txtConDocumentoGestion").val());
-//					abrirModal('modal_ConDocumento_Duplicar_Comprobante');
-//					$("#txt_filtro_Duplicar_ConDocumento_Gestion_Comprobante").focus();
+//		if (txt_hgi_Comprobante_Gestion_Comprobante) {
+//			if ($("#txtComprobanteGestion").val()) {
+//				if (txt_hgi_Comprobante_idSeguridad) {
+//					Set_Duplicar_Comprobante_Gestion_Comprobante(txt_hgi_Comprobante_Gestion_Comprobante);
+//					$("#Duplicar_Comprobante_Gestion_Documento").val($("#txtComprobanteGestion").val());
+//					abrirModal('modal_Comprobante_Duplicar_Comprobante');
+//					$("#txt_filtro_Duplicar_Comprobante_Gestion_Comprobante").focus();
 //				} else {
 //					DevExpress.ui.notify("Para duplicar un comprobante, debe crear el encabezado del documento", 'error', 3000);
 //				}
@@ -514,12 +1179,12 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 
 
-//	//Eliminar ConDocumento
-//	function EliminarConDocumento(IdSeguridad) {
+//	//Eliminar Comprobante
+//	function EliminarComprobante(IdSeguridad) {
 //		SrvComprobantes.Eliminar(IdSeguridad).then(function (data) {
 //			ComprobantesIrAConsulta();
 
-//			AlmacenComprobantesGeneral.push([{
+//			AlmacenComprobantesGestionEncabezadoGeneral.push([{
 //				type: "remove",
 //				key: IdSeguridad
 //			}]);
@@ -529,7 +1194,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //		});
 //	}
 
-//	function RefrescarComprobanteContableNivel2(Codigo, condocumento_idControlidCuenta) {
+//	function RefrescarComprobanteContableNivel2(Codigo, Comprobante_idControlidCuenta) {
 //		fLen = Datos_F4_PlanContable.length;
 //		var CuentaExiste = false;
 //		for (i = 0; i < fLen; i++) {
@@ -540,23 +1205,23 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //					//Activar Campos
 //					//Tercero
 //					if (Datos_F4_PlanContable[i].Tercero == 0) {
-//						$('#txtConDocumento_Detalle_Tercero_' + condocumento_idControlidCuenta).dxTextBox({ disabled: true });
+//						$('#txtComprobante_Detalle_Tercero_' + Comprobante_idControlidCuenta).dxTextBox({ disabled: true });
 //					} else {
-//						$('#txtConDocumento_Detalle_Tercero_' + condocumento_idControlidCuenta).dxTextBox({ disabled: false });
+//						$('#txtComprobante_Detalle_Tercero_' + Comprobante_idControlidCuenta).dxTextBox({ disabled: false });
 //					}
 
 //					//Documento Referencia
 //					if (Datos_F4_PlanContable[i].Referencia == 0) {
-//						$('#txtConDocumento_Detalle_Referencia_' + condocumento_idControlidCuenta).dxTextBox({ disabled: true });
+//						$('#txtComprobante_Detalle_Referencia_' + Comprobante_idControlidCuenta).dxTextBox({ disabled: true });
 //					} else {
-//						$('#txtConDocumento_Detalle_Referencia_' + condocumento_idControlidCuenta).dxTextBox({ disabled: false });
+//						$('#txtComprobante_Detalle_Referencia_' + Comprobante_idControlidCuenta).dxTextBox({ disabled: false });
 //					}
 
 //					//Documento Base
 //					if (Datos_F4_PlanContable[i].Base == 0) {
-//						$('#txtConDocumento_Detalle_Base_' + condocumento_idControlidCuenta).dxNumberBox({ disabled: true });
+//						$('#txtComprobante_Detalle_Base_' + Comprobante_idControlidCuenta).dxNumberBox({ disabled: true });
 //					} else {
-//						$('#txtConDocumento_Detalle_Base_' + condocumento_idControlidCuenta).dxNumberBox({ disabled: false });
+//						$('#txtComprobante_Detalle_Base_' + Comprobante_idControlidCuenta).dxNumberBox({ disabled: false });
 //					}
 //				}
 //				break;
@@ -565,19 +1230,19 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //		return true;
 //	}
 
-//	function RefrescarComprobanteContable(condocumento_detalle) {
+//	function RefrescarComprobanteContable(Comprobante_detalle) {
 
-//		var cant = condocumento_detalle.length;
+//		var cant = Comprobante_detalle.length;
 //		for (z = 0; z < cant; z++) {
-//			if (configuracion_comprobante_condocumento.modo_contable_usuario == "0") {
+//			if (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") {
 
 //				try {
-//					RefrescarComprobanteContableNivel2(condocumento_detalle[z].StrCuentaPCGA, (z + 1));
+//					RefrescarComprobanteContableNivel2(Comprobante_detalle[z].StrCuentaPCGA, (z + 1));
 //				} catch (e) {
 
 //				}
 //			} else {
-//				RefrescarComprobanteContableNivel2(condocumento_detalle[z].StrCuentaNIIF, (z + 1));
+//				RefrescarComprobanteContableNivel2(Comprobante_detalle[z].StrCuentaNIIF, (z + 1));
 //			}
 //		}
 
@@ -585,15 +1250,15 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //	}
 
 
-//	var ValidarGestionConDocumento = "ValidarGestionConDocumento";
-//	$("#summary_condocumento").dxValidationSummary({
-//		validationGroup: ValidarGestionConDocumento
+//	var ValidarGestionComprobante = "ValidarGestionComprobante";
+//	$("#summary_Comprobante").dxValidationSummary({
+//		validationGroup: ValidarGestionComprobante
 //	});
 
-//	var ValidarGestionConDocumentoDetalle = "ValidarGestionConDocumentoDetalle";
+//	var ValidarGestionComprobanteDetalle = "ValidarGestionComprobanteDetalle";
 
-//	$("#summary_condocumento_detalle").dxValidationSummary({
-//		validationGroup: ValidarGestionConDocumentoDetalle,
+//	$("#summary_Comprobante_detalle").dxValidationSummary({
+//		validationGroup: ValidarGestionComprobanteDetalle,
 //	});
 
 //	$('#lbltituloPagina').text("Documentos Contables");
@@ -601,21 +1266,21 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 
 
-//	$("#txtConDocumentoDescripcionCredito").dxNumberBox({
+//	$("#txtComprobanteDescripcionCredito").dxNumberBox({
 //		readOnly: true,
 //		value: 0,
 //		inputAttr: {
 //			style: "text-align:right;",
 //		}
 //	});
-//	$("#txtConDocumentoDescripcionDebito").dxNumberBox({
+//	$("#txtComprobanteDescripcionDebito").dxNumberBox({
 //		readOnly: true,
 //		value: 0,
 //		inputAttr: {
 //			style: "text-align:right;",
 //		}
 //	});
-//	$("#txtConDocumentoDescripcionDiferencia").dxNumberBox({
+//	$("#txtComprobanteDescripcionDiferencia").dxNumberBox({
 //		readOnly: true,
 //		value: 0,
 //		inputAttr: {
@@ -625,20 +1290,20 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 //	SrvComboTabla.ObtenerFiltro({
 //		Titulo: "Comprobante",
-//		Nombre: 'ConDocumento_Gestion_Comprobante',
+//		Nombre: 'Comprobante_Gestion_Comprobante',
 //		urlapi: '/api/Comprobantes/Consultar?valida_permiso=false',
 //		ValidarVacio: true,
 //		index: 0,
 //		LargoCodigo: 3,
 //		LargoTexto: 9,
-//		Nombre_Function: "TeclaEnterConDocumentoComprobantes();",
-//		Grupo_Validacion: "ValidarGestionConDocumento"
+//		Nombre_Function: "TeclaEnterComprobanteComprobantes();",
+//		Grupo_Validacion: "ValidarGestionComprobante"
 //	}
 //		).then(function (Datos) {
-//			$scope.ConDocumento_Gestion_Comprobante = Datos;
+//			$scope.Comprobante_Gestion_Comprobante = Datos;
 //			//setTimeout(function () {
 //			//	if ($routeParams.IdSeguridad == undefined || $routeParams.IdSeguridad == '') {
-//			//		$("#txt_filtro_ConDocumento_Gestion_Comprobante").focus();
+//			//		$("#txt_filtro_Comprobante_Gestion_Comprobante").focus();
 //			//	} else {
 //			//		//Se puede configurar el foco de algún control para la edición
 //			//	}
@@ -646,17 +1311,17 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 //		});
 
-//	$("#txtConDocumentoGestion").keydown(function (data) {
+//	$("#txtComprobanteGestion").keydown(function (data) {
 
 //		if (data.key == "Enter") {
 //			//Asignamos el valor del textbox a la variable
-//			txt_hgi_ConDocumento = $("#txtConDocumentoGestion").val();
+//			txt_hgi_Comprobante = $("#txtComprobanteGestion").val();
 
 //			//Consultamos el documento
-//			if (txt_hgi_ConDocumento != "") {
-//				ConsultarConDocumento(txt_hgi_ConDocumento);
+//			if (txt_hgi_Comprobante != "") {
+//				ConsultarComprobante(txt_hgi_Comprobante);
 //			} else {
-//				$("#Fecha_ConDocumento_Gestion_Comprobante_cursor").focus();
+//				$("#Fecha_Comprobante_Gestion_Comprobante_cursor").focus();
 //			}
 
 //		}
@@ -667,23 +1332,23 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 //	var now = new Date().toDateString();
 
-//	$("#Fecha_ConDocumento_Gestion_Comprobante").dxDateBox({
+//	$("#Fecha_Comprobante_Gestion_Comprobante").dxDateBox({
 //		value: now,
 //		width: '30%',
 //		displayFormat: "yyyy-MM-dd",
 //		inputAttr: {
-//			id: "Fecha_ConDocumento_Gestion_Comprobante_cursor",
+//			id: "Fecha_Comprobante_Gestion_Comprobante_cursor",
 //		},
 //		onValueChanged: function (data) {
-//			txt_hgi_ConDocumento_fecha = new Date(data.value).toDateString();
+//			txt_hgi_Comprobante_fecha = new Date(data.value).toDateString();
 //		},
 //		onKeyDown: function (data) {
 //			if (data.event.key == "Enter") {
-//				$("#BtnGuardarConDocumento").focus();
+//				$("#BtnGuardarComprobante").focus();
 //			}
 //		},
 //	}).dxValidator({
-//		validationGroup: "ValidarGestionConDocumento",
+//		validationGroup: "ValidarGestionComprobante",
 //		validationRules: [
 //		{
 //			type: "required",
@@ -695,34 +1360,34 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 
 //	//Botoón guardar
-//	$("#BtnGuardarConDocumento").dxButton({
+//	$("#BtnGuardarComprobante").dxButton({
 //		icon: "save",
 //		text: "Guardar",
 //		type: "success",
-//		validationGroup: ValidarGestionConDocumento,
+//		validationGroup: ValidarGestionComprobante,
 //		onClick: function (e) {
 //			var result = e.validationGroup.validate();
 //			if (result.isValid) {
-//				GuardarEncabezadoConDocumento();
+//				GuardarEncabezadoComprobante();
 //			} else {
-//				abrirModal("modal_ConDocumento_validacion");
+//				abrirModal("modal_Comprobante_validacion");
 //			}
 //		},
 
 //	});
 
-//	$("#BtnEliminarConDocumento").dxButton({
+//	$("#BtnEliminarComprobante").dxButton({
 //		icon: "close",
 //		text: "Eliminar",
 //		type: "danger",
 //		visible: false,
-//		validationGroup: ValidarGestionConDocumento,
+//		validationGroup: ValidarGestionComprobante,
 //		onClick: function (e) {
 //			var result = e.validationGroup.validate();
 //			if (result.isValid) {
-//				LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el documento: ' + $("#txtConDocumentoGestion").val() + ' ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarConDocumento, txt_hgi_ConDocumento_idSeguridad);
+//				LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el documento: ' + $("#txtComprobanteGestion").val() + ' ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarComprobante, txt_hgi_Comprobante_idSeguridad);
 //			} else {
-//				abrirModal("modal_ConDocumento_validacion");
+//				abrirModal("modal_Comprobante_validacion");
 //			}
 //		}
 //	});
@@ -734,7 +1399,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //		});
 //	}
 
-//	$("#BtnAtrasConDocumento").dxButton({
+//	$("#BtnAtrasComprobante").dxButton({
 //		icon: "undo",
 //		text: "Atras",
 //		type: "default",
@@ -743,7 +1408,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //		}
 //	});
 
-//	$("#BtnImprimirConDocumento").dxButton({
+//	$("#BtnImprimirComprobante").dxButton({
 //		icon: "print",
 //		text: "Imprimir",
 //		visible: false,
@@ -755,10 +1420,10 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
 //				},
 //				success: function (datos) {
-//					if (txt_hgi_ConDocumento_idSeguridad != undefined && txt_hgi_ConDocumento_idSeguridad != "") {
+//					if (txt_hgi_Comprobante_idSeguridad != undefined && txt_hgi_Comprobante_idSeguridad != "") {
 //						OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
 //							auth: JSON.stringify(datos),
-//							id_seguridad: txt_hgi_ConDocumento_idSeguridad,
+//							id_seguridad: txt_hgi_Comprobante_idSeguridad,
 //							tipo_documento: 4
 //						});
 //					}
@@ -773,19 +1438,19 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 //	function ConsultarComprobantesDetalle(data) {
 //		if (data == undefined || data == "") {
-//			condocumento_detalle = detalle_comprobante_en_blanco.detalles;
+//			Comprobante_detalle = detalle_comprobante_encabezado_en_blanco.detalles;
 //		} else {
-//			condocumento_detalle = data.detalles;
+//			Comprobante_detalle = data.detalles;
 //		}
-//		AlmacenComprobantes = new DevExpress.data.ArrayStore({
+//		AlmacenComprobantesGestionEncabezado = new DevExpress.data.ArrayStore({
 //			key: "IdSeguridad",
-//			data: condocumento_detalle
+//			data: Comprobante_detalle
 //		});
 
 //		consecutivoComprobante = 0;
 //		$("#gridComprobantes").dxDataGrid({
 //			dataSource: {
-//				store: AlmacenComprobantes,
+//				store: AlmacenComprobantesGestionEncabezado,
 //				reshapeOnPush: true
 //			},
 //			rowAlternationEnabled: true,
@@ -806,9 +1471,9 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //					if (registro_anterior > 0) {
 
 //						try {
-//							var datos = $("#txtConDocumento_Detalle_Boton_" + registro_anterior);
+//							var datos = $("#txtComprobante_Detalle_Boton_" + registro_anterior);
 //							if (datos[0].accessKey == "si") {
-//								ActualizarConDocumentoDetalle(e.rows[e.prevRowIndex].data, registro_anterior);
+//								ActualizarComprobanteDetalle(e.rows[e.prevRowIndex].data, registro_anterior);
 //							}
 //						} catch (e) {
 //						}
@@ -843,7 +1508,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //					}
 //				});
 
-//				RefrescarComprobanteContable(condocumento_detalle);
+//				RefrescarComprobanteContable(Comprobante_detalle);
 //			},
 //			allowColumnResizing: true,
 //			columns: [
@@ -877,21 +1542,21 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //			//Cuenta 
 //			{
 //				caption: "Cuenta",
-//				dataField: (configuracion_comprobante_condocumento.modo_contable_usuario == "0") ? "StrCuentaPCGA" : "StrCuentaNIIF",
+//				dataField: (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? "StrCuentaPCGA" : "StrCuentaNIIF",
 //				width: "15%",
 //				allowFiltering: false,
 //				allowSorting: false,
 //				disabled: !data.habilitar_documento,
 //				cellTemplate: function (container, options) {
-//					ConDocumento_Indice++;
-//					$('<div id="txtConDocumento_Detalle_CuentaContable_' + consecutivoComprobante + '"></div>').dxTextBox({
-//						value: (configuracion_comprobante_condocumento.modo_contable_usuario == "") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF,
-//						name: "txtConDocumento_Detalle_CuentaContable_" + consecutivoComprobante,
+//					Comprobante_Indice++;
+//					$('<div id="txtComprobante_Detalle_CuentaContable_' + consecutivoComprobante + '"></div>').dxTextBox({
+//						value: (configuracion_comprobante_Comprobante.modo_contable_usuario == "") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF,
+//						name: "txtComprobante_Detalle_CuentaContable_" + consecutivoComprobante,
 //						disabled: !data.habilitar_documento,
 //						inputAttr: {
-//							id: "txtConDocumento_Detalle_CuentaContable_cursor_" + consecutivoComprobante,
+//							id: "txtComprobante_Detalle_CuentaContable_cursor_" + consecutivoComprobante,
 //						},
-//						tabIndex: ConDocumento_Indice,
+//						tabIndex: Comprobante_Indice,
 //						accessKey: "codigo_Cuenta",
 //						format: {
 //							type: "fixedPoint",
@@ -900,29 +1565,29 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //						onValueChanged: function (data) {
 //							indice = options.row.rowIndex + 1;
 //							detalle = options.data;
-//							(configuracion_comprobante_condocumento.modo_contable_usuario == "0") ? detalle.StrCuentaPCGA = data.value : detalle.StrCuentaNIIF = data.value;
-//							ValidarConDocumentoCodigoCuenta(indice);
-//							if ($('#txtConDocumento_Detalle_CuentaContable_cursor_' + indice).val() != "") {
-//								//ActualizarConDocumentoDetalle(detalle);
-//								condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+//							(configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? detalle.StrCuentaPCGA = data.value : detalle.StrCuentaNIIF = data.value;
+//							ValidarComprobanteCodigoCuenta(indice);
+//							if ($('#txtComprobante_Detalle_CuentaContable_cursor_' + indice).val() != "") {
+//								//ActualizarComprobanteDetalle(detalle);
+//								Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 //							}
 //						},
 //						onFocusOut: function (data) {
-//							//	if ($('#txtConDocumento_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val() != "" && $('#txtConDocumento_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val() != undefined) {
-//							condocumento_idControlidCuenta = (options.row.rowIndex + 1);
-//							//Obtener_F4_PlanContable($('#txtConDocumento_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val());
-//							ValidarConDocumentoCodigoCuenta(options.row.rowIndex + 1);
+//							//	if ($('#txtComprobante_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val() != "" && $('#txtComprobante_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val() != undefined) {
+//							Comprobante_idControlidCuenta = (options.row.rowIndex + 1);
+//							//Obtener_F4_PlanContable($('#txtComprobante_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val());
+//							ValidarComprobanteCodigoCuenta(options.row.rowIndex + 1);
 //							//}
 
 //						},
 //						onKeyDown: function (data) {
 //							if (data.event.key == "F4") {
-//								condocumento_detalle_activo = options.data;
-//								AbrirModalConDocumentoDetallePlanContable(options.row.rowIndex + 1, "");
+//								Comprobante_detalle_activo = options.data;
+//								AbrirModalComprobanteDetallePlanContable(options.row.rowIndex + 1, "");
 //							}
 //							if (data.event.key == "Enter") {
-//								condocumento_idControlidCuenta = (options.row.rowIndex + 1);
-//								//Obtener_F4_PlanContable($('#txtConDocumento_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val());
+//								Comprobante_idControlidCuenta = (options.row.rowIndex + 1);
+//								//Obtener_F4_PlanContable($('#txtComprobante_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val());
 //							}
 
 
@@ -933,14 +1598,14 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //							options: {
 //								icon: "search",
 //								onClick: function () {
-//									AbrirModalConDocumentoDetallePlanContable(options.row.rowIndex + 1, "Boton");
+//									AbrirModalComprobanteDetallePlanContable(options.row.rowIndex + 1, "Boton");
 //								}
 //							}
 //						}]
 
 
 //					}).dxValidator({
-//						validationGroup: "ValidarGestionConDocumentoDetalle_" + consecutivoComprobante,
+//						validationGroup: "ValidarGestionComprobanteDetalle_" + consecutivoComprobante,
 //						validationRules: [
 //						{
 //							type: "required",
@@ -952,23 +1617,23 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //			},
 //			//Cuenta EQ
 //			{
-//				caption: (configuracion_comprobante_condocumento.modo_contable_usuario == "0") ? "Cuenta NIIF" : "Cuenta PCGA",
-//				dataField: (configuracion_comprobante_condocumento.modo_contable_usuario == "0") ? "StrCuentaNIIF" : "StrCuentaPCGA",
+//				caption: (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? "Cuenta NIIF" : "Cuenta PCGA",
+//				dataField: (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? "StrCuentaNIIF" : "StrCuentaPCGA",
 //				width: "15%",
-//				visible: (configuracion_comprobante_condocumento.modo_contable_empresa == "2") ? true : false,
+//				visible: (configuracion_comprobante_Comprobante.modo_contable_empresa == "2") ? true : false,
 //				allowFiltering: false,
 //				allowSorting: false,
 //				disabled: !data.habilitar_documento,
 //				cellTemplate: function (container, options) {
-//					ConDocumento_Indice++;
-//					$('<div id="txtConDocumento_Detalle_CuentaEQ_' + consecutivoComprobante + '"></div>').dxTextBox({
-//						value: (configuracion_comprobante_condocumento.modo_contable_usuario == "") ? options.data.StrCuentaNIIF : options.data.StrCuentaPCGA,
-//						name: "txtConDocumento_Detalle_CuentaEQ_" + consecutivoComprobante,
+//					Comprobante_Indice++;
+//					$('<div id="txtComprobante_Detalle_CuentaEQ_' + consecutivoComprobante + '"></div>').dxTextBox({
+//						value: (configuracion_comprobante_Comprobante.modo_contable_usuario == "") ? options.data.StrCuentaNIIF : options.data.StrCuentaPCGA,
+//						name: "txtComprobante_Detalle_CuentaEQ_" + consecutivoComprobante,
 //						disabled: !data.habilitar_documento,
 //						inputAttr: {
-//							id: "txtConDocumento_Detalle_CuentaEQ_cursor_" + consecutivoComprobante,
+//							id: "txtComprobante_Detalle_CuentaEQ_cursor_" + consecutivoComprobante,
 //						},
-//						tabIndex: ConDocumento_Indice,
+//						tabIndex: Comprobante_Indice,
 //						accessKey: "codigo_CuentaEQ",
 //						format: {
 //							type: "fixedPoint",
@@ -977,28 +1642,28 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //						onValueChanged: function (data) {
 //							indice = options.row.rowIndex + 1;
 //							detalle = options.data;
-//							(configuracion_comprobante_condocumento.modo_contable_usuario == "0") ? detalle.StrCuentaNIIF = data.value : detalle.StrCuentaPCGA = data.value;
-//							//ValidarConDocumentoCodigoCuenta(indice);
-//							if ($('#txtConDocumento_Detalle_CuentaEQ_cursor_' + indice).val() != "") {
-//								//ActualizarConDocumentoDetalle(detalle);
-//								condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+//							(configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? detalle.StrCuentaNIIF = data.value : detalle.StrCuentaPCGA = data.value;
+//							//ValidarComprobanteCodigoCuenta(indice);
+//							if ($('#txtComprobante_Detalle_CuentaEQ_cursor_' + indice).val() != "") {
+//								//ActualizarComprobanteDetalle(detalle);
+//								Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 //							}
 //						},
 //						onFocusOut: function (data) {
-//							if ($('#txtConDocumento_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val() != "" && $('#txtConDocumento_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val() != undefined) {
-//								condocumento_idControlidCuenta = (options.row.rowIndex + 1);
-//								Obtener_F4_PlanContableEquivalente($('#txtConDocumento_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val());
+//							if ($('#txtComprobante_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val() != "" && $('#txtComprobante_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val() != undefined) {
+//								Comprobante_idControlidCuenta = (options.row.rowIndex + 1);
+//								Obtener_F4_PlanContableEquivalente($('#txtComprobante_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val());
 //							}
 
 //						},
 //						onKeyDown: function (data) {
 //							if (data.event.key == "F4") {
-//								condocumento_detalle_activo = options.data;
-//								AbrirModalConDocumentoDetallePlanContableEquivalente(options.row.rowIndex + 1, "");
+//								Comprobante_detalle_activo = options.data;
+//								AbrirModalComprobanteDetallePlanContableEquivalente(options.row.rowIndex + 1, "");
 //							}
 //							if (data.event.key == "Enter") {
-//								condocumento_idControlidCuenta = (options.row.rowIndex + 1);
-//								Obtener_F4_PlanContableEquivalente($('#txtConDocumento_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val());
+//								Comprobante_idControlidCuenta = (options.row.rowIndex + 1);
+//								Obtener_F4_PlanContableEquivalente($('#txtComprobante_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val());
 //							}
 
 
@@ -1009,14 +1674,14 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //							options: {
 //								icon: "search",
 //								onClick: function () {
-//									AbrirModalConDocumentoDetallePlanContableEquivalente(options.row.rowIndex + 1, "Boton");
+//									AbrirModalComprobanteDetallePlanContableEquivalente(options.row.rowIndex + 1, "Boton");
 //								}
 //							}
 //						}]
 
 
 //					}).dxValidator({
-//						validationGroup: "ValidarGestionConDocumentoDetalle_" + consecutivoComprobante,
+//						validationGroup: "ValidarGestionComprobanteDetalle_" + consecutivoComprobante,
 //						validationRules: [
 //						{
 //							type: "required",
@@ -1039,23 +1704,23 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //				allowFiltering: false,
 //				allowSorting: false,
 //				cellTemplate: function (container, options) {
-//					ConDocumento_Indice++;
-//					$('<div id="txtConDocumento_Detalle_' + consecutivoComprobante + '"></div>').dxTextBox({
+//					Comprobante_Indice++;
+//					$('<div id="txtComprobante_Detalle_' + consecutivoComprobante + '"></div>').dxTextBox({
 //						value: options.data.StrDetalle,
-//						name: "txtConDocumento_Detalle_" + consecutivoComprobante,
+//						name: "txtComprobante_Detalle_" + consecutivoComprobante,
 //						disabled: !data.habilitar_documento,
 //						inputAttr: {
-//							id: "txtConDocumento_Detalle_cursor_" + consecutivoComprobante,
+//							id: "txtComprobante_Detalle_cursor_" + consecutivoComprobante,
 //							style: "width: 100%;",
 //						},
 
-//						tabIndex: ConDocumento_Indice,
+//						tabIndex: Comprobante_Indice,
 //						onValueChanged: function (data) {
 //							indice = options.row.rowIndex + 1;
 //							detalle = options.data;
 //							detalle.StrDetalle = data.value;
-//							//if ($('#txtConDocumento_Detalle_' + indice).text() != "") {								
-//							condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+//							//if ($('#txtComprobante_Detalle_' + indice).text() != "") {								
+//							Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 //							//}
 //						},
 //						//onFocusOut: function (data) {
@@ -1063,12 +1728,12 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //						//		detalle = options.data;
 //						//		detalle.StrDetalle = data.component._parsedValue;
 //						//		options.value = data.component._parsedValue;
-//						//		condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+//						//		Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 //						//	}
 //						//},
 //						onKeyDown: function (data) {
 //							if (data.event.key == "Enter") {
-//								irAlSiguienteCampoConDocumento("Detalle", $("#txtConDocumento_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 1)).val(), (options.row.rowIndex + 1));
+//								irAlSiguienteCampoComprobante("Detalle", $("#txtComprobante_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 1)).val(), (options.row.rowIndex + 1));
 //							}
 //						}
 
@@ -1085,15 +1750,15 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //				allowSorting: false,
 //				disabled: !data.habilitar_documento,
 //				cellTemplate: function (container, options) {
-//					ConDocumento_Indice++;
-//					$('<div id="txtConDocumento_Detalle_Tercero_' + consecutivoComprobante + '"></div>').dxTextBox({
+//					Comprobante_Indice++;
+//					$('<div id="txtComprobante_Detalle_Tercero_' + consecutivoComprobante + '"></div>').dxTextBox({
 //						value: options.data.StrTercero,
-//						name: "txtConDocumento_Detalle_Tercero_" + consecutivoComprobante,
+//						name: "txtComprobante_Detalle_Tercero_" + consecutivoComprobante,
 //						disabled: !data.habilitar_documento,
 //						inputAttr: {
-//							id: "txtConDocumento_Detalle_Tercero_cursor_" + consecutivoComprobante,
+//							id: "txtComprobante_Detalle_Tercero_cursor_" + consecutivoComprobante,
 //						},
-//						tabIndex: ConDocumento_Indice,
+//						tabIndex: Comprobante_Indice,
 //						accessKey: "codigo_Tercero",
 //						format: {
 //							type: "fixedPoint",
@@ -1103,27 +1768,27 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //							indice = options.row.rowIndex + 1;
 //							detalle = options.data;
 //							detalle.StrTercero = data.value;
-//							ValidarConDocumentoTercero(indice);
-//							//if ($('#txtConDocumento_Detalle_Descripcion_Tercero_' + indice).text() != "") {
-//							condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+//							ValidarComprobanteTercero(indice);
+//							//if ($('#txtComprobante_Detalle_Descripcion_Tercero_' + indice).text() != "") {
+//							Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 //							//}
 //						},
 //						onFocusOut: function (data) {
-//							if ($('#txtConDocumento_Detalle_Descripcion_Tercero_' + (options.row.rowIndex + 1)).text() == "" || $('#txtConDocumento_Detalle_Descripcion_Tercero_' + (options.row.rowIndex + 1)).text() == undefined) {
-//								condocumento_idControlidCuenta = options.row.rowIndex + 1;
-//								ValidarConDocumentoTercero(options.row.rowIndex + 1);
+//							if ($('#txtComprobante_Detalle_Descripcion_Tercero_' + (options.row.rowIndex + 1)).text() == "" || $('#txtComprobante_Detalle_Descripcion_Tercero_' + (options.row.rowIndex + 1)).text() == undefined) {
+//								Comprobante_idControlidCuenta = options.row.rowIndex + 1;
+//								ValidarComprobanteTercero(options.row.rowIndex + 1);
 //							}
 
 //						},
 //						onKeyDown: function (data) {
 
 //							if (data.event.key == "F4") {
-//								condocumento_idControlidCuenta = options.row.rowIndex + 1;
-//								condocumento_detalle_activo = options.data;
-//								AbrirModalConDocumentoDetalleTerceros(options.row.rowIndex + 1, "");
+//								Comprobante_idControlidCuenta = options.row.rowIndex + 1;
+//								Comprobante_detalle_activo = options.data;
+//								AbrirModalComprobanteDetalleTerceros(options.row.rowIndex + 1, "");
 //							}
 //							if (data.event.key == "Enter") {
-//								irAlSiguienteCampoConDocumento("Tercero", $("#txtConDocumento_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 1)).val(), (options.row.rowIndex + 1));
+//								irAlSiguienteCampoComprobante("Tercero", $("#txtComprobante_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 1)).val(), (options.row.rowIndex + 1));
 //							}
 //						},
 //						buttons: [{
@@ -1132,15 +1797,15 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //							options: {
 //								icon: "search",
 //								onClick: function () {
-//									condocumento_idControlidCuenta = options.row.rowIndex + 1;
-//									AbrirModalConDocumentoDetalleTerceros(options.row.rowIndex + 1, "Boton");
+//									Comprobante_idControlidCuenta = options.row.rowIndex + 1;
+//									AbrirModalComprobanteDetalleTerceros(options.row.rowIndex + 1, "Boton");
 //								}
 //							}
 //						}]
 
 
 //					}).dxValidator({
-//						validationGroup: "ValidarGestionConDocumentoDetalle_" + consecutivoComprobante,
+//						validationGroup: "ValidarGestionComprobanteDetalle_" + consecutivoComprobante,
 //						validationRules: [
 //						{
 //							type: "required",
@@ -1164,29 +1829,29 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //				allowSorting: false,
 //				disabled: !data.habilitar_documento,
 //				cellTemplate: function (container, options) {
-//					ConDocumento_Indice++;
-//					$('<div id="txtConDocumento_Detalle_Referencia_' + consecutivoComprobante + '"></div>').dxTextBox({
+//					Comprobante_Indice++;
+//					$('<div id="txtComprobante_Detalle_Referencia_' + consecutivoComprobante + '"></div>').dxTextBox({
 //						value: options.data.StrReferencia,
-//						name: "txtConDocumento_Detalle_Referencia_" + consecutivoComprobante,
+//						name: "txtComprobante_Detalle_Referencia_" + consecutivoComprobante,
 //						disabled: !data.habilitar_documento,
 //						inputAttr: {
-//							id: "txtConDocumento_Detalle_Referencia_cursor_" + consecutivoComprobante,
+//							id: "txtComprobante_Detalle_Referencia_cursor_" + consecutivoComprobante,
 //							style: "width: 100%; text-align:right;",
 //						},
 
-//						tabIndex: ConDocumento_Indice,
+//						tabIndex: Comprobante_Indice,
 //						onValueChanged: function (data) {
 //							indice = options.row.rowIndex + 1;
 //							detalle = options.data;
 //							detalle.StrReferencia = data.value;
-//							condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+//							Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 //						},
 //						//onFocusOut: function (data) {
 //						//	if (options.value != data.component._parsedValue) {
 //						//		detalle = options.data;
 //						//		detalle.StrReferencia = data.component._parsedValue;
 //						//		options.value = data.component._parsedValue;
-//						//		condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+//						//		Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 //						//	}
 //						//},
 //						//onKeyDown: function (data) {
@@ -1210,17 +1875,17 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //				allowSorting: false,
 //				disabled: !data.habilitar_documento,
 //				cellTemplate: function (container, options) {
-//					ConDocumento_Indice++;
-//					$('<div id="txtConDocumento_Detalle_Debito_' + consecutivoComprobante + '"></div>').dxNumberBox({
+//					Comprobante_Indice++;
+//					$('<div id="txtComprobante_Detalle_Debito_' + consecutivoComprobante + '"></div>').dxNumberBox({
 //						value: options.data.IntDebito,
-//						name: "txtConDocumento_Detalle_Debito_" + consecutivoComprobante,
+//						name: "txtComprobante_Detalle_Debito_" + consecutivoComprobante,
 //						disabled: !data.habilitar_documento,
 //						inputAttr: {
-//							id: "txtConDocumento_Detalle_Debito_cursor_" + consecutivoComprobante,
+//							id: "txtComprobante_Detalle_Debito_cursor_" + consecutivoComprobante,
 //							style: "width: 100%; text-align:right;",
 //						},
 
-//						tabIndex: ConDocumento_Indice,
+//						tabIndex: Comprobante_Indice,
 //						format: {
 //							type: "fixedPoint",
 //							precision: ptro_gen_cantidad_decimales
@@ -1229,14 +1894,14 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //							indice = options.row.rowIndex + 1;
 //							detalle = options.data;
 //							detalle.IntDebito = data.value;
-//							condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+//							Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 //						},
 //						onFocusOut: function (data) {
 //							if (options.value != data.component._parsedValue) {
 //								detalle = options.data;
 //								detalle.IntDebito = data.component._parsedValue;
 //								options.value = data.component._parsedValue;
-//								condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+//								Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 //							}
 //						},
 //						onKeyDown: function (data) {
@@ -1247,7 +1912,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 
 //					}).dxValidator({
-//						validationGroup: "ValidarGestionConDocumentoDetalle_" + consecutivoComprobante,
+//						validationGroup: "ValidarGestionComprobanteDetalle_" + consecutivoComprobante,
 //						validationRules: [{
 //							type: "numeric",
 //							message: "El campo debe ser numerico"
@@ -1266,17 +1931,17 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //				allowSorting: false,
 //				disabled: !data.habilitar_documento,
 //				cellTemplate: function (container, options) {
-//					ConDocumento_Indice++;
-//					$('<div id="txtConDocumento_Detalle_Credito_' + consecutivoComprobante + '"></div>').dxNumberBox({
+//					Comprobante_Indice++;
+//					$('<div id="txtComprobante_Detalle_Credito_' + consecutivoComprobante + '"></div>').dxNumberBox({
 //						value: options.data.IntCredito,
-//						name: "txtConDocumento_Detalle_Credito_" + consecutivoComprobante,
+//						name: "txtComprobante_Detalle_Credito_" + consecutivoComprobante,
 //						disabled: !data.habilitar_documento,
 //						inputAttr: {
-//							id: "txtConDocumento_Detalle_Credito_cursor_" + consecutivoComprobante,
+//							id: "txtComprobante_Detalle_Credito_cursor_" + consecutivoComprobante,
 //							style: "width: 100%; text-align:right;",
 //						},
 
-//						tabIndex: ConDocumento_Indice,
+//						tabIndex: Comprobante_Indice,
 //						format: {
 //							type: "fixedPoint",
 //							precision: ptro_gen_cantidad_decimales
@@ -1285,48 +1950,48 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //							indice = options.row.rowIndex + 1;
 //							detalle = options.data;
 //							detalle.IntCredito = data.value;
-//							condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+//							Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 //						},
 //						onFocusOut: function (data) {
 //							if (options.value != data.component._parsedValue) {
 //								detalle = options.data;
 //								detalle.IntCredito = data.component._parsedValue;
 //								options.value = data.component._parsedValue;
-//								condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+//								Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 //							}
 //						},
 //						onKeyDown: function (data) {
 //							if (data.event.key == "Enter") {
 
-//								var resultado = irAlSiguienteCampoConDocumento("Credito", $("#txtConDocumento_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 1)).val(), (options.row.rowIndex + 1));
+//								var resultado = irAlSiguienteCampoComprobante("Credito", $("#txtComprobante_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 1)).val(), (options.row.rowIndex + 1));
 
 //								if (resultado) {
 
 //									if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
 //										detalle = options.data;
 //										detalle.IntCredito = data.component._parsedValue;
-//										GuardarConDocumentoDetalle(detalle);
+//										GuardarComprobanteDetalle(detalle);
 
 
 //										setTimeout(function () {
-//											$("#txtConDocumento_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 2)).focus();
+//											$("#txtComprobante_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 2)).focus();
 //										}
 //										, 200);
 
 //									} else {
-//										var datos = $("#txtConDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+//										var datos = $("#txtComprobante_Detalle_Boton_" + (options.row.rowIndex + 1));
 //										if (datos[0].accessKey == "si") {
 //											detalle = options.data;
 //											detalle.IntCredito = data.component._parsedValue;
-//											ActualizarConDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+//											ActualizarComprobanteDetalle(detalle, (options.row.rowIndex + 1));
 //											setTimeout(function () {
-//												$("#txtConDocumento_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 2)).focus();
+//												$("#txtComprobante_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 2)).focus();
 //											}
 //										, 200);
 //										}
 //										else {
 //											setTimeout(function () {
-//												$("#txtConDocumento_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 2)).focus();
+//												$("#txtComprobante_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 2)).focus();
 //											}
 //										, 200);
 //										}
@@ -1339,7 +2004,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 
 //					}).dxValidator({
-//						validationGroup: "ValidarGestionConDocumentoDetalle_" + consecutivoComprobante,
+//						validationGroup: "ValidarGestionComprobanteDetalle_" + consecutivoComprobante,
 //						validationRules: [{
 //							type: "numeric",
 //							message: "El campo debe ser numerico"
@@ -1358,17 +2023,17 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //				allowSorting: false,
 //				disabled: !data.habilitar_documento,
 //				cellTemplate: function (container, options) {
-//					ConDocumento_Indice++;
-//					$('<div id="txtConDocumento_Detalle_Base_' + consecutivoComprobante + '"></div>').dxNumberBox({
+//					Comprobante_Indice++;
+//					$('<div id="txtComprobante_Detalle_Base_' + consecutivoComprobante + '"></div>').dxNumberBox({
 //						value: options.data.IntBase,
-//						name: "txtConDocumento_Detalle_Base_" + consecutivoComprobante,
+//						name: "txtComprobante_Detalle_Base_" + consecutivoComprobante,
 //						disabled: !data.habilitar_documento,
 //						inputAttr: {
-//							id: "txtConDocumento_Detalle_Base_cursor_" + consecutivoComprobante,
+//							id: "txtComprobante_Detalle_Base_cursor_" + consecutivoComprobante,
 //							style: "width: 100%; text-align:right;",
 //						},
 
-//						tabIndex: ConDocumento_Indice,
+//						tabIndex: Comprobante_Indice,
 //						format: {
 //							type: "fixedPoint",
 //							precision: ptro_gen_cantidad_decimales
@@ -1377,14 +2042,14 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //							indice = options.row.rowIndex + 1;
 //							detalle = options.data;
 //							detalle.IntBase = data.value;
-//							condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+//							Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 //						},
 //						//onFocusOut: function (data) {
 //						//	if (options.value != data.component._parsedValue) {
 //						//		detalle = options.data;
 //						//		detalle.IntBase = data.component._parsedValue;
 //						//		options.value = data.component._parsedValue;
-//						//		condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+//						//		Comprobante_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 //						//	}
 //						//},
 //						onKeyDown: function (data) {
@@ -1392,15 +2057,15 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //								if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
 //									detalle = options.data;
 //									detalle.IntBase = data.component._parsedValue;
-//									GuardarConDocumentoDetalle(detalle);
-//									//$("#txtConDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+//									GuardarComprobanteDetalle(detalle);
+//									//$("#txtComprobante_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
 
 //								} else {
-//									var datos = $("#txtConDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+//									var datos = $("#txtComprobante_Detalle_Boton_" + (options.row.rowIndex + 1));
 //									if (datos[0].accessKey == "si") {
 //										detalle = options.data;
 //										detalle.IntBase = data.component._parsedValue;
-//										ActualizarConDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+//										ActualizarComprobanteDetalle(detalle, (options.row.rowIndex + 1));
 //									}
 //								}
 
@@ -1411,7 +2076,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 
 //					}).dxValidator({
-//						validationGroup: ValidarGestionConDocumentoDetalle,
+//						validationGroup: ValidarGestionComprobanteDetalle,
 //						validationRules: [{
 //							type: "numeric",
 //							message: "El campo debe ser numerico"
@@ -1431,7 +2096,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //					.append(
 //							$('<a style="display: inline-block; visibility:' + Eliminar + '; margin-top:10px;" title="Eliminar Cuenta" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
 //								onClick: function () {
-//									var cuenta = (configuracion_comprobante_condocumento.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF;
+//									var cuenta = (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF;
 
 //									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + cuenta + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarConDetalle, options.data.IdSeguridad);
 //									//LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarConDetalle, options.data.IdSeguridad);
@@ -1447,16 +2112,16 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //				width: "5%",
 //				disabled: !data.habilitar_documento,
 //				cellTemplate: function (container, options) {
-//					//ConDocumento_Indice++;
-//					$("<div id='txtConDocumento_Detalle_Boton_" + consecutivoComprobante + "' style='display:none;'></div>").dxButton({
+//					//Comprobante_Indice++;
+//					$("<div id='txtComprobante_Detalle_Boton_" + consecutivoComprobante + "' style='display:none;'></div>").dxButton({
 //						icon: "check",
 //						type: "success",
-//						name: "txtConDocumento_Detalle_Boton" + consecutivoComprobante,
-//						id: "txtConDocumento_Detalle_Boton" + consecutivoComprobante,
+//						name: "txtComprobante_Detalle_Boton" + consecutivoComprobante,
+//						id: "txtComprobante_Detalle_Boton" + consecutivoComprobante,
 //						disabled: !data.habilitar_documento,
-//						validationGroup: "ValidarGestionConDocumentoDetalle_" + consecutivoComprobante,
+//						validationGroup: "ValidarGestionComprobanteDetalle_" + consecutivoComprobante,
 //						inputAttr: {
-//							id: "txtConDocumento_Detalle_Boton" + consecutivoComprobante,
+//							id: "txtComprobante_Detalle_Boton" + consecutivoComprobante,
 //							style: "width: 100%; text-align:center;",
 //						},
 //						accessKey: "No",
@@ -1464,10 +2129,10 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //							var result = e.validationGroup.validate();
 //							if (result.isValid) {
 //								if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
-//									GuardarConDocumentoDetalle(detalle);
-//									//$("#txtConDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+//									GuardarComprobanteDetalle(detalle);
+//									//$("#txtComprobante_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
 //								} else {
-//									ActualizarConDocumentoDetalle(options.data, (options.row.rowIndex + 1));
+//									ActualizarComprobanteDetalle(options.data, (options.row.rowIndex + 1));
 //								}
 //							} else {
 //								DevExpress.ui.notify("Debe validar los campos que estan en color rojo para poder guardar", 'error', 3000);
@@ -1477,7 +2142,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //						onContentReady: function (e) {
 
 //							setTimeout(function () {
-//								$("#txtConDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+//								$("#txtComprobante_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
 //							}
 //							, 200);
 
@@ -1511,86 +2176,79 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //		});
 
 //		//Crear Nueva linea en blanco
-//		CrearNuevoConDetalle(detalle_comprobante_en_blanco.detalles);
+//		CrearNuevoConDetalle(detalle_comprobante_encabezado_en_blanco.detalles);
 //	}
 
 
 
 
-//	//Limpia el formulario 
-//	LimpiarConDocumento = function () {
+//Limpia el formulario 
+LimpiarComprobante = function () {
 
-//		$("#BtnImprimirConDocumento").dxButton({ visible: false });
+	txt_hgi_Comprobante_idSeguridad = "";
 
-//		$("#BtnEliminarConDocumento").dxButton({ visible: false });
+	$("#lbl_Comprobante_ultimo_Comprobante").text("")
+	$("#txtComprobanteGestion").val("");
+	$("#Fecha_Comprobante_Gestion_Comprobante").dxDateBox({ value: txt_hgi_Comprobante_fecha });
+	//Detalle Comprobante
+	ConsultarComprobantesDetalle("");
 
-//		txt_hgi_ConDocumento_fecha = new Date().toDateString();
-//		txt_hgi_ConDocumento = "";
+	$("#txtComprobanteDescripcionCuenta").dxSelectBox({ value: "" });
+	$("#txtComprobanteDescripcionTercero").dxSelectBox({ value: "" });
 
-//		txt_hgi_ConDocumento_idSeguridad = "";
+	$("#txtComprobanteDescripcionCredito").dxNumberBox({
+		format: {
+			type: "fixedPoint",
+			precision: ptro_gen_valor_decimales_d
+		},
+		value: 0
+	});
+	$("#txtComprobanteDescripcionDebito").dxNumberBox({
+		format: {
+			type: "fixedPoint",
+			precision: ptro_gen_valor_decimales_d
+		},
+		value: 0
+	});
+	$("#txtComprobanteDescripcionDiferencia").dxNumberBox({
+		format: {
+			type: "fixedPoint",
+			precision: ptro_gen_valor_decimales_d
+		},
+		inputAttr: {
+			style: "background-color: white; color:black; text-align:right;"
+		},
+		value: 0
+	});
 
-//		$("#lbl_ConDocumento_ultimo_ConDocumento").text("")
-//		$("#txtConDocumentoGestion").val("");
-//		$("#Fecha_ConDocumento_Gestion_Comprobante").dxDateBox({ value: txt_hgi_ConDocumento_fecha });
-//		//Detalle condocumento
-//		ConsultarComprobantesDetalle("");
-
-//		$("#txtConDocumentoDescripcionCuenta").dxSelectBox({ value: "" });
-//		$("#txtConDocumentoDescripcionTercero").dxSelectBox({ value: "" });
-
-//		$("#txtConDocumentoDescripcionCredito").dxNumberBox({
-//			format: {
-//				type: "fixedPoint",
-//				precision: ptro_gen_valor_decimales_d
-//			},
-//			value: 0
-//		});
-//		$("#txtConDocumentoDescripcionDebito").dxNumberBox({
-//			format: {
-//				type: "fixedPoint",
-//				precision: ptro_gen_valor_decimales_d
-//			},
-//			value: 0
-//		});
-//		$("#txtConDocumentoDescripcionDiferencia").dxNumberBox({
-//			format: {
-//				type: "fixedPoint",
-//				precision: ptro_gen_valor_decimales_d
-//			},
-//			inputAttr: {
-//				style: "background-color: white; color:black; text-align:right;"
-//			},
-//			value: 0
-//		});
-
-//		$("#gridComprobantes").dxDataGrid({ disabled: false });
-//	}
+	$("#gridComprobantes").dxDataGrid({ disabled: false });
+}
 
 
 
 //	//Guarda Encabezado del documento
-//	GuardarEncabezadoConDocumento = function () {
+//	GuardarEncabezadoComprobante = function () {
 
 
-//		if (condocumento_maneja_consecutivo == false) {
-//			txt_hgi_ConDocumento = $("#txtConDocumentoGestion").val();
+//		if (Comprobante_maneja_consecutivo == false) {
+//			txt_hgi_Comprobante = $("#txtComprobanteGestion").val();
 //		}
 
 //		var ObjDocumento = ({
-//			IdSeguridad: txt_hgi_ConDocumento_idSeguridad,
-//			IntDocumento: txt_hgi_ConDocumento,
-//			StrComprobante: txt_hgi_ConDocumento_Gestion_Comprobante,
-//			DatFecha: txt_hgi_ConDocumento_fecha
+//			IdSeguridad: txt_hgi_Comprobante_idSeguridad,
+//			IntDocumento: txt_hgi_Comprobante,
+//			StrComprobante: txt_hgi_Comprobante_Gestion_Comprobante,
+//			DatFecha: txt_hgi_Comprobante_fecha
 //		});
 
-//		if (txt_hgi_ConDocumento_idSeguridad == "" || txt_hgi_ConDocumento_idSeguridad == undefined) {
+//		if (txt_hgi_Comprobante_idSeguridad == "" || txt_hgi_Comprobante_idSeguridad == undefined) {
 //			SrvComprobantes.Guardar(ObjDocumento).then(function (data) {
 //				DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
-//				$("#txtConDocumentoGestion").val(data.IntDocumento);
-//				txt_hgi_ConDocumento = data.IntDocumento;
-//				txt_hgi_ConDocumento_idSeguridad = data.IdSeguridad;
+//				$("#txtComprobanteGestion").val(data.IntDocumento);
+//				txt_hgi_Comprobante = data.IntDocumento;
+//				txt_hgi_Comprobante_idSeguridad = data.IdSeguridad;
 //				ConsultarComprobantesDetalle(data);
-//				LlenarEncabezado_ConDocumento(data);
+//				LlenarEncabezado_Comprobante(data);
 
 //				setTimeout(function () {
 //					$('input[accesskey="codigo_Cuenta"]:last').focus();
@@ -1599,7 +2257,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 
 //				//Actualiza el grid de lista de documentos
-//				AlmacenComprobantesGeneral.push([{
+//				AlmacenComprobantesGestionEncabezadoGeneral.push([{
 //					type: "insert",
 //					data: data
 //				}]);
@@ -1608,15 +2266,15 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 //			});
 //		} else {
-//			if (txt_hgi_ConDocumento == "" || txt_hgi_ConDocumento == undefined) {
+//			if (txt_hgi_Comprobante == "" || txt_hgi_Comprobante == undefined) {
 //				DevExpress.ui.notify("Documento invalido", 'error', 6000);
 //			} else {
 //				SrvComprobantes.Editar(ObjDocumento).then(function (data) {
 //					DevExpress.ui.notify("Documento actualizado con exito", 'success', 3000);
-//					$("#txtConDocumentoGestion").val(data.IntDocumento);
-//					txt_hgi_ConDocumento_idSeguridad = data.IdSeguridad;
+//					$("#txtComprobanteGestion").val(data.IntDocumento);
+//					txt_hgi_Comprobante_idSeguridad = data.IdSeguridad;
 //					ConsultarComprobantesDetalle(data);
-//					LlenarEncabezado_ConDocumento(data);
+//					LlenarEncabezado_Comprobante(data);
 
 
 
@@ -1626,9 +2284,9 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //					, 500);
 
 //					//Actualiza el grid de lista de documentos
-//					AlmacenComprobantesGeneral.push([{
+//					AlmacenComprobantesGestionEncabezadoGeneral.push([{
 //						type: "update",
-//						key: txt_hgi_ConDocumento_idSeguridad,
+//						key: txt_hgi_Comprobante_idSeguridad,
 //						data: data
 //					}]);
 
@@ -1641,7 +2299,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 
 //	//Guardar Detalle del documento
-//	$scope.GuardarDetalleConDocumentoCtrl = function (detalle, index) {
+//	$scope.GuardarDetalleComprobanteCtrl = function (detalle, index) {
 
 
 
@@ -1661,11 +2319,11 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //				guardando_condetalle_en_proceso = true;
 //			}
 //			SrvComprobantes.GuardarDetalle(detalle).then(function (data) {
-//				$("#txtConDocumento_Detalle_Boton_" + index).hide();
+//				$("#txtComprobante_Detalle_Boton_" + index).hide();
 //				consecutivoComprobante = 0;
 //				ConsultarComprobantesDetalle(data);
-//				LlenarEncabezado_ConDocumento(data);
-//				txt_hgi_ConDocumento_idSeguridad = data.IdSeguridad;
+//				LlenarEncabezado_Comprobante(data);
+//				txt_hgi_Comprobante_idSeguridad = data.IdSeguridad;
 
 //				setTimeout(function () {
 //					$('input[accesskey="codigo_Cuenta"]:last').focus();
@@ -1675,9 +2333,9 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 
 //				//Actualiza el grid de lista de documentos
-//				AlmacenComprobantesGeneral.push([{
+//				AlmacenComprobantesGestionEncabezadoGeneral.push([{
 //					type: "update",
-//					key: txt_hgi_ConDocumento_idSeguridad,
+//					key: txt_hgi_Comprobante_idSeguridad,
 //					data: data
 //				}]);
 
@@ -1689,14 +2347,14 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //			});
 //		} else {
 //			SrvComprobantes.EditarDetalle(detalle).then(function (data) {
-//				$("#txtConDocumento_Detalle_Boton_" + index).hide();
+//				$("#txtComprobante_Detalle_Boton_" + index).hide();
 //				var lista_detalles_actualizados = data.detalles;
 //				consecutivoComprobante = 0;
-//				LlenarEncabezado_ConDocumento(data)
-//				condocumento_detalle_modificado = true;
-//				condocumento_detalle_pendiente = data.detalles;
+//				LlenarEncabezado_Comprobante(data)
+//				Comprobante_detalle_modificado = true;
+//				Comprobante_detalle_pendiente = data.detalles;
 //				ActualizarGrid_DocumentoContable(index);
-//				txt_hgi_ConDocumento_idSeguridad = data.IdSeguridad;
+//				txt_hgi_Comprobante_idSeguridad = data.IdSeguridad;
 
 //				setTimeout(function () {
 //					$('#gridComprobantes').focus();
@@ -1704,9 +2362,9 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //					, 1000);
 
 //				//Actualiza el grid de lista de documentos
-//				AlmacenComprobantesGeneral.push([{
+//				AlmacenComprobantesGestionEncabezadoGeneral.push([{
 //					type: "update",
-//					key: txt_hgi_ConDocumento_idSeguridad,
+//					key: txt_hgi_Comprobante_idSeguridad,
 //					data: data
 //				}]);
 
@@ -1722,11 +2380,11 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //	//Eliminar Detalle Documento Contable
 //	function EliminarConDetalle(IdSeguridad) {
 //		SrvComprobantes.EliminarDetalle(IdSeguridad).then(function (data) {
-//			LlenarEncabezado_ConDocumento(data);
+//			LlenarEncabezado_Comprobante(data);
 //			ConsultarComprobantesDetalle(data);
 
 //			//Actualiza el grid de lista de documentos
-//			AlmacenComprobantesGeneral.push([{
+//			AlmacenComprobantesGestionEncabezadoGeneral.push([{
 //				type: "update",
 //				key: data.IdSeguridad,
 //				data: data
@@ -1740,9 +2398,9 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 //	//Actualizar Grid
 //	function ActualizarGrid_DocumentoContable(index) {
-//		var fLen = condocumento_detalle_pendiente.length;
+//		var fLen = Comprobante_detalle_pendiente.length;
 //		for (i = 0; i < fLen; i++) {
-//			if (condocumento_detalle_pendiente[i].IdSeguridad == detalle.IdSeguridad) {
+//			if (Comprobante_detalle_pendiente[i].IdSeguridad == detalle.IdSeguridad) {
 
 
 //				ConDetalle_actualizado(index);
@@ -1752,49 +2410,21 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //	}
 
 
-//	//Consultar ConDocumento
-//	ConsultarConDocumento = function (Codigo) {
 
 
-//		if (txt_hgi_ConDocumento_Gestion_Comprobante == undefined || txt_hgi_ConDocumento_Gestion_Comprobante == "") {
-//			DevExpress.ui.notify("Debe seleccionar la Comprobante", 'error', 3000);
-//			return false;
-//		}
-//		if (txt_hgi_ConDocumento == undefined || txt_hgi_ConDocumento == "") {
-//			//DevExpress.ui.notify("Debe ingresar el numero del documento", 'error', 3000);
-//			return false;
-//		}
 
-//		SrvComprobantes.ObtenerPorDocumento(txt_hgi_ConDocumento_Gestion_Comprobante, txt_hgi_ConDocumento).then(function (data) {
-//			LimpiarConDocumento();
+//	//LLenar Encabezado Comprobante
+//	function LlenarEncabezado_Comprobante(data) {
 
-//			$("#txtConDocumentoGestion").val(data.IntDocumento);
-//			try {
-//				ConsultarComprobantesDetalle(data);
+//		$("#BtnImprimirComprobante").dxButton({ visible: data.Permiso.Imprimir });
 
-//			} catch (e) { }
+//		$("#BtnEliminarComprobante").dxButton({ visible: data.Permiso.Eliminar });
 
-//			try {
-//				LlenarEncabezado_ConDocumento(data);
+//		txt_hgi_Comprobante_idSeguridad = data.IdSeguridad;
+//		txt_hgi_Comprobante_fecha = data.DatFecha;
+//		txt_hgi_Comprobante = data.IntDocumento;
 
-//			} catch (e) { }
-//		});
-
-//	}
-
-
-//	//LLenar Encabezado ConDocumento
-//	function LlenarEncabezado_ConDocumento(data) {
-
-//		$("#BtnImprimirConDocumento").dxButton({ visible: data.Permiso.Imprimir });
-
-//		$("#BtnEliminarConDocumento").dxButton({ visible: data.Permiso.Eliminar });
-
-//		txt_hgi_ConDocumento_idSeguridad = data.IdSeguridad;
-//		txt_hgi_ConDocumento_fecha = data.DatFecha;
-//		txt_hgi_ConDocumento = data.IntDocumento;
-
-//		$("#txtConDocumentoDescripcionCredito").dxNumberBox({
+//		$("#txtComprobanteDescripcionCredito").dxNumberBox({
 //			readOnly: true,
 //			format: {
 //				type: "fixedPoint",
@@ -1802,7 +2432,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //			},
 //			value: data.credito
 //		});
-//		$("#txtConDocumentoDescripcionDebito").dxNumberBox({
+//		$("#txtComprobanteDescripcionDebito").dxNumberBox({
 //			readOnly: true,
 //			format: {
 //				type: "fixedPoint",
@@ -1810,7 +2440,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //			},
 //			value: data.debito
 //		});
-//		$("#txtConDocumentoDescripcionDiferencia").dxNumberBox({
+//		$("#txtComprobanteDescripcionDiferencia").dxNumberBox({
 //			readOnly: true,
 //			format: {
 //				type: "fixedPoint",
@@ -1824,7 +2454,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 
 //		if (data.diferencia != 0) {
-//			$("#txtConDocumentoDescripcionDiferencia").dxNumberBox({
+//			$("#txtComprobanteDescripcionDiferencia").dxNumberBox({
 //				readOnly: true,
 //				inputAttr: {
 //					style: "background-color: red; color:white; text-align:right;"
@@ -1833,7 +2463,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //		}
 
 
-//		$("#Fecha_ConDocumento_Gestion_Comprobante").dxDateBox({
+//		$("#Fecha_Comprobante_Gestion_Comprobante").dxDateBox({
 //			type: "date",
 //			displayFormat: "yyyy-MM-dd",
 //			value: data.DatFecha
@@ -1843,36 +2473,36 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 
 
-//	$scope.AsignarUltimoConDocumento = function () {
-//		$("#txtConDocumentoGestion").val(configuracion_comprobante_condocumento.ultimo_consecutivo);
-//		$("#txtConDocumentoGestion").focus();
+//	$scope.AsignarUltimoComprobante = function () {
+//		$("#txtComprobanteGestion").val(configuracion_comprobante_Comprobante.ultimo_consecutivo);
+//		$("#txtComprobanteGestion").focus();
 //	}
 //	//Tecla Enter Comprobante
-//	$scope.TeclaEnterConDocumentoComprobantesCtrl = function (codigo_comprobante) {
+//	$scope.TeclaEnterComprobanteComprobantesCtrl = function (codigo_comprobante) {
 //		//Validamos que el comprobante no este vacio para ir a buscar la configuración
 //		if (codigo_comprobante != undefined && codigo_comprobante != "") {
 
-//			LimpiarConDocumento();
+//			LimpiarComprobante();
 
-//			$('#txtConDocumentoGestion').val("");
-//			txt_hgi_ConDocumento = "";
+//			$('#txtComprobanteGestion').val("");
+//			txt_hgi_Comprobante = "";
 //			SrvComprobantes.ConsultarConfiguracion(codigo_comprobante).then(function (datos) {
 
-//				$("#lbl_ConDocumento_ultimo_ConDocumento").text(datos.ultimo_consecutivo);
-//				configuracion_comprobante_condocumento.ultimo_consecutivo = datos.ultimo_consecutivo;
+//				$("#lbl_Comprobante_ultimo_Comprobante").text(datos.ultimo_consecutivo);
+//				configuracion_comprobante_Comprobante.ultimo_consecutivo = datos.ultimo_consecutivo;
 //				//Se valida si manesa control de consecutivo
-//				condocumento_maneja_consecutivo = datos.maneja_consecutivo;
+//				Comprobante_maneja_consecutivo = datos.maneja_consecutivo;
 
 
 
-//				configuracion_comprobante_condocumento = datos;
+//				configuracion_comprobante_Comprobante = datos;
 
 //				ConsultarComprobantesDetalle(detalle_en_blanco);
 
 //				if (EditandoDocumentoContable) {
 //					try {
-//						txt_hgi_ConDocumento = $('#txtConDocumentoGestion').val();
-//						ConsultarConDocumento(txt_hgi_ConDocumento);
+//						txt_hgi_Comprobante = $('#txtComprobanteGestion').val();
+//						ConsultarComprobante(txt_hgi_Comprobante);
 //						EditandoDocumentoContable = false;
 //					} catch (e) {
 //						EditandoDocumentoContable = false;
@@ -1882,16 +2512,16 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 //				////Edición del formulario desde la lista de documentos
 //				//if (documento != "" && documento != undefined) {
-//				//	txt_hgi_ConDocumento_idSeguridad = documento.IdSeguridad;
-//				//	txt_hgi_ConDocumento = documento.IntDocumento;
+//				//	txt_hgi_Comprobante_idSeguridad = documento.IdSeguridad;
+//				//	txt_hgi_Comprobante = documento.IntDocumento;
 
 
-//				//	$("#txtConDocumentoGestion").val(documento.IntDocumento);
+//				//	$("#txtComprobanteGestion").val(documento.IntDocumento);
 //				//	try {
 //				//		ConsultarComprobantesDetalle(documento);
 //				//	} catch (e) { }
 //				//	try {
-//				//		LlenarEncabezado_ConDocumento(documento);
+//				//		LlenarEncabezado_Comprobante(documento);
 //				//	} catch (e) { }
 
 //				//	setTimeout(function () {
@@ -1909,7 +2539,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 
 
-//			setTimeout(function () { $('#txtConDocumentoGestion').focus(); }, 1000);
+//			setTimeout(function () { $('#txtComprobanteGestion').focus(); }, 1000);
 //		}
 
 
@@ -1957,10 +2587,10 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //					Obtener_F4_PlanContable(CodigoCuentaGlobal);
 //					cerrarModal('modal_F4_PlanContable');
 //					//Se debe buscar el foco del siguiente campo
-//					if (configuracion_comprobante_condocumento.modo_contable_empresa == "2") { //Mixto						
-//						setTimeout(function () { $('#txtConDocumento_Detalle_CuentaEQ_cursor_' + condocumento_idControlidCuenta).focus() }, 200);
+//					if (configuracion_comprobante_Comprobante.modo_contable_empresa == "2") { //Mixto						
+//						setTimeout(function () { $('#txtComprobante_Detalle_CuentaEQ_cursor_' + Comprobante_idControlidCuenta).focus() }, 200);
 //					} else {
-//						setTimeout(function () { $('#txtConDocumento_Detalle_cursor_' + condocumento_idControlidCuenta).focus() }, 200);
+//						setTimeout(function () { $('#txtComprobante_Detalle_cursor_' + Comprobante_idControlidCuenta).focus() }, 200);
 //					}
 //				}
 //			}
@@ -1975,10 +2605,10 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //				Obtener_F4_PlanContable(e.key);
 //				cerrarModal('modal_F4_PlanContable');
 //				//Se debe buscar el foco del siguiente campo
-//				if (configuracion_comprobante_condocumento.modo_contable_empresa == "2") { //Mixto						
-//					setTimeout(function () { $('#txtConDocumento_Detalle_CuentaEQ_cursor_' + condocumento_idControlidCuenta).focus() }, 200);
+//				if (configuracion_comprobante_Comprobante.modo_contable_empresa == "2") { //Mixto						
+//					setTimeout(function () { $('#txtComprobante_Detalle_CuentaEQ_cursor_' + Comprobante_idControlidCuenta).focus() }, 200);
 //				} else {
-//					setTimeout(function () { $('#txtConDocumento_Detalle_cursor_' + condocumento_idControlidCuenta).focus() }, 200);
+//					setTimeout(function () { $('#txtComprobante_Detalle_cursor_' + Comprobante_idControlidCuenta).focus() }, 200);
 //				}
 //			},
 //			columns: [
@@ -1996,7 +2626,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //			]
 //		});
 
-//		$("#txtConDocumentoDescripcionCuenta").dxSelectBox({
+//		$("#txtComprobanteDescripcionCuenta").dxSelectBox({
 //			dataSource: new DevExpress.data.ArrayStore({
 //				data: Datos_F4_PlanContable,
 //				key: "IdCuenta"
@@ -2028,49 +2658,49 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //			if (Datos_F4_PlanContable[i].IdCuenta == Codigo) {
 
 //				if (Datos_F4_PlanContable[i].CuentaMovimiento) {
-//					$("#txtConDocumento_Detalle_CuentaContable_" + condocumento_idControlidCuenta).dxTextBox({ value: Datos_F4_PlanContable[i].IdCuenta });
-//					//$('#txtConDocumento_Detalle_CuentaContable_cursor_' + condocumento_idControlidCuenta).val(Datos_F4_PlanContable[i].IdCuenta);
+//					$("#txtComprobante_Detalle_CuentaContable_" + Comprobante_idControlidCuenta).dxTextBox({ value: Datos_F4_PlanContable[i].IdCuenta });
+//					//$('#txtComprobante_Detalle_CuentaContable_cursor_' + Comprobante_idControlidCuenta).val(Datos_F4_PlanContable[i].IdCuenta);
 //					//Cuenta Equivalente
-//					if (configuracion_comprobante_condocumento.modo_contable_empresa == "2") {
-//						if ($('#txtConDocumento_Detalle_CuentaEQ_cursor_' + condocumento_idControlidCuenta).val() == "" || $('#txtConDocumento_Detalle_CuentaEQ_cursor_' + condocumento_idControlidCuenta).val() == undefined) {
-//							$('#txtConDocumento_Detalle_CuentaEQ_' + condocumento_idControlidCuenta).dxTextBox({ value: Datos_F4_PlanContable[i].CuentaEQ });
+//					if (configuracion_comprobante_Comprobante.modo_contable_empresa == "2") {
+//						if ($('#txtComprobante_Detalle_CuentaEQ_cursor_' + Comprobante_idControlidCuenta).val() == "" || $('#txtComprobante_Detalle_CuentaEQ_cursor_' + Comprobante_idControlidCuenta).val() == undefined) {
+//							$('#txtComprobante_Detalle_CuentaEQ_' + Comprobante_idControlidCuenta).dxTextBox({ value: Datos_F4_PlanContable[i].CuentaEQ });
 //						}
 //					}
 
 //					//Activar Campos
 //					//Tercero
 //					if (Datos_F4_PlanContable[i].Tercero == 0) {
-//						$('#txtConDocumento_Detalle_Tercero_' + condocumento_idControlidCuenta).dxTextBox({ value: "0" });
-//						$("#txtConDocumentoDescripcionTercero").dxSelectBox({ value: 0 });
-//						$('#txtConDocumento_Detalle_Tercero_' + condocumento_idControlidCuenta).dxTextBox({ disabled: true });
+//						$('#txtComprobante_Detalle_Tercero_' + Comprobante_idControlidCuenta).dxTextBox({ value: "0" });
+//						$("#txtComprobanteDescripcionTercero").dxSelectBox({ value: 0 });
+//						$('#txtComprobante_Detalle_Tercero_' + Comprobante_idControlidCuenta).dxTextBox({ disabled: true });
 //					} else {
-//						$('#txtConDocumento_Detalle_Tercero_' + condocumento_idControlidCuenta).dxTextBox({ disabled: false });
+//						$('#txtComprobante_Detalle_Tercero_' + Comprobante_idControlidCuenta).dxTextBox({ disabled: false });
 //					}
 
 //					//Documento Referencia
 //					if (Datos_F4_PlanContable[i].Referencia == 0) {
-//						$('#txtConDocumento_Detalle_Referencia_' + condocumento_idControlidCuenta).dxTextBox({ value: "0" });
-//						$('#txtConDocumento_Detalle_Referencia_' + condocumento_idControlidCuenta).dxTextBox({ disabled: true });
+//						$('#txtComprobante_Detalle_Referencia_' + Comprobante_idControlidCuenta).dxTextBox({ value: "0" });
+//						$('#txtComprobante_Detalle_Referencia_' + Comprobante_idControlidCuenta).dxTextBox({ disabled: true });
 //					} else {
-//						$('#txtConDocumento_Detalle_Referencia_' + condocumento_idControlidCuenta).dxTextBox({ disabled: false });
+//						$('#txtComprobante_Detalle_Referencia_' + Comprobante_idControlidCuenta).dxTextBox({ disabled: false });
 //					}
 
 //					//Documento Base
 //					if (Datos_F4_PlanContable[i].Base == 0) {
-//						$('#txtConDocumento_Detalle_Base_' + condocumento_idControlidCuenta).dxNumberBox({ value: 0 });
-//						$('#txtConDocumento_Detalle_Base_' + condocumento_idControlidCuenta).dxNumberBox({ disabled: true });
+//						$('#txtComprobante_Detalle_Base_' + Comprobante_idControlidCuenta).dxNumberBox({ value: 0 });
+//						$('#txtComprobante_Detalle_Base_' + Comprobante_idControlidCuenta).dxNumberBox({ disabled: true });
 //					} else {
-//						$('#txtConDocumento_Detalle_Base_' + condocumento_idControlidCuenta).dxNumberBox({ disabled: false });
+//						$('#txtComprobante_Detalle_Base_' + Comprobante_idControlidCuenta).dxNumberBox({ disabled: false });
 //					}
 
 
 
-//					//condocumento_detalle_activo.StrCuenta = Codigo;
+//					//Comprobante_detalle_activo.StrCuenta = Codigo;
 
 //					CuentaExiste = true;
 
 //					//Asignar codigo a la lista inferior de cuenta
-//					$("#txtConDocumentoDescripcionCuenta").dxSelectBox({ value: Codigo });
+//					$("#txtComprobanteDescripcionCuenta").dxSelectBox({ value: Codigo });
 //				} else {
 //					DevExpress.ui.notify("Cuenta no existe o no es de nivel de detalle", 'error', 3000);
 //				}
@@ -2081,9 +2711,9 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 //		if (CuentaExiste == false) {
 
-//			$("#txtConDocumentoDescripcionCuenta").dxSelectBox({ value: "" });
+//			$("#txtComprobanteDescripcionCuenta").dxSelectBox({ value: "" });
 
-//			$('#txtConDocumento_Detalle_CuentaContable_cursor_' + condocumento_idControlidCuenta).focus();
+//			$('#txtComprobante_Detalle_CuentaContable_cursor_' + Comprobante_idControlidCuenta).focus();
 //			DevExpress.ui.notify("Cuenta no existe o no es de nivel de detalle", 'error', 3000);
 //			return false;
 //		}
@@ -2099,9 +2729,9 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 
 
-//function AbrirModalConDocumentoDetallePlanContable(control, tipo) {
+//function AbrirModalComprobanteDetallePlanContable(control, tipo) {
 //	//Asignamos el nombre del control que esta solicitando la busqueda del Cuenta
-//	condocumento_idControlidCuenta = control;
+//	Comprobante_idControlidCuenta = control;
 
 //	if (event.keyCode == "115" || tipo == "Boton") {
 
@@ -2156,26 +2786,26 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 ////************Validaciones
 ////Tecla Enter Cuenta principal
-//function ValidarConDocumentoCodigoCuenta(indice) {
+//function ValidarComprobanteCodigoCuenta(indice) {
 //	documento_idControlProducto = indice;
-//	var Cuenta = $('#txtConDocumento_Detalle_CuentaContable_cursor_' + indice).val();
-//	$("#txtConDocumentoDescripcionCuenta").dxSelectBox({ value: "" });
+//	var Cuenta = $('#txtComprobante_Detalle_CuentaContable_cursor_' + indice).val();
+//	$("#txtComprobanteDescripcionCuenta").dxSelectBox({ value: "" });
 //	if (Cuenta != undefined && Cuenta != "") {
 //		Obtener_F4_PlanContable(Cuenta);
 //	}
 //}
 
 ////Tecla Enter Tercero
-//function ValidarConDocumentoTercero(indice) {
-//	documento_idControlConDocumentoDetalle = indice;
-//	var Tercero = $('#txtConDocumento_Detalle_Tercero_cursor_' + indice).val();
-//	$("#txtConDocumentoDescripcionTercero").dxSelectBox({ value: "" });
+//function ValidarComprobanteTercero(indice) {
+//	documento_idControlComprobanteDetalle = indice;
+//	var Tercero = $('#txtComprobante_Detalle_Tercero_cursor_' + indice).val();
+//	$("#txtComprobanteDescripcionTercero").dxSelectBox({ value: "" });
 //	if (Tercero != undefined && Tercero != "") {
 //		Obtener_F4_ComprobantesTercero(Tercero);
 //	}
 //}
 
-//app.controller('F4ConDocumentoTerceroController', function F4ConDocumentoTerceroController($scope, $rootScope, $location, SrvTerceros) {
+//app.controller('F4ComprobanteTerceroController', function F4ComprobanteTerceroController($scope, $rootScope, $location, SrvTerceros) {
 
 
 //	//$rootScope.ConsultarCuentas = function () {
@@ -2183,7 +2813,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //	SrvTerceros.ObtenerSinPermiso().then(function (data) {
 //		imagen_de_carga = true;
 //		Datos_F4_ComprobantesTercero = data;
-//		$("#gridF4ConDocumentoTercero").dxDataGrid({
+//		$("#gridF4ComprobanteTercero").dxDataGrid({
 //			dataSource: data,
 //			rowAlternationEnabled: true,
 //			showRowLines: true,
@@ -2212,12 +2842,12 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //			onKeyDown: function (data) {
 //				if (data.event.originalEvent.key == 'Enter') {
 //					Obtener_F4_ComprobantesTercero(CodigoCuentaGlobal);
-//					cerrarModal('modal_F4_ConDocumentoTercero');
+//					cerrarModal('modal_F4_ComprobanteTercero');
 
-//					if (configuracion_comprobante_condocumento.Referencia == 1) {
-//						setTimeout(function () { $('#txtConDocumento_Detalle_Referencia_cursor_' + condocumento_idControlidCuenta).focus() }, 200);
+//					if (configuracion_comprobante_Comprobante.Referencia == 1) {
+//						setTimeout(function () { $('#txtComprobante_Detalle_Referencia_cursor_' + Comprobante_idControlidCuenta).focus() }, 200);
 //					} else {
-//						setTimeout(function () { $('#txtConDocumento_Detalle_Debito_cursor_' + condocumento_idControlidCuenta).focus(); }, 200);
+//						setTimeout(function () { $('#txtComprobante_Detalle_Debito_cursor_' + Comprobante_idControlidCuenta).focus(); }, 200);
 //					}
 //				}
 //			}
@@ -2225,16 +2855,16 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //				try {
 //					CodigoCuentaGlobal = e.row.key;
 //				} catch (e) {
-//					$("#gridF4ConDocumentoTercero").dxDataGrid("instance").refresh();
+//					$("#gridF4ComprobanteTercero").dxDataGrid("instance").refresh();
 //				}
 //			},
 //			onRowDblClick: function (e) {
 //				Obtener_F4_ComprobantesTercero(e.key);
-//				cerrarModal('modal_F4_ConDocumentoTercero');
-//				if (configuracion_comprobante_condocumento.Referencia == 1) {
-//					setTimeout(function () { $('#txtConDocumento_Detalle_Referencia_cursor_' + condocumento_idControlidCuenta).focus() }, 200);
+//				cerrarModal('modal_F4_ComprobanteTercero');
+//				if (configuracion_comprobante_Comprobante.Referencia == 1) {
+//					setTimeout(function () { $('#txtComprobante_Detalle_Referencia_cursor_' + Comprobante_idControlidCuenta).focus() }, 200);
 //				} else {
-//					setTimeout(function () { $('#txtConDocumento_Detalle_Debito_cursor_' + condocumento_idControlidCuenta).focus(); }, 200);
+//					setTimeout(function () { $('#txtComprobante_Detalle_Debito_cursor_' + Comprobante_idControlidCuenta).focus(); }, 200);
 //				}
 //			},
 //			columns: [
@@ -2250,7 +2880,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //		});
 
 
-//		$("#txtConDocumentoDescripcionTercero").dxSelectBox({
+//		$("#txtComprobanteDescripcionTercero").dxSelectBox({
 //			dataSource: new DevExpress.data.ArrayStore({
 //				data: Datos_F4_ComprobantesTercero,
 //				key: "Codigo"
@@ -2277,13 +2907,13 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //		var CuentaExiste = false;
 //		for (i = 0; i < fLen; i++) {
 //			if (Datos_F4_ComprobantesTercero[i].Codigo == Codigo) {
-//				$("#txtConDocumento_Detalle_Tercero_" + condocumento_idControlidCuenta).dxTextBox({ value: Datos_F4_ComprobantesTercero[i].Codigo });
-//				//condocumento_detalle_activo.StrTercero = Codigo;
+//				$("#txtComprobante_Detalle_Tercero_" + Comprobante_idControlidCuenta).dxTextBox({ value: Datos_F4_ComprobantesTercero[i].Codigo });
+//				//Comprobante_detalle_activo.StrTercero = Codigo;
 
 //				CuentaExiste = true;
 
 //				//Asignar codigo a la lista inferior de Tercero
-//				$("#txtConDocumentoDescripcionTercero").dxSelectBox({ value: Codigo });
+//				$("#txtComprobanteDescripcionTercero").dxSelectBox({ value: Codigo });
 
 //				break;
 //			}
@@ -2291,9 +2921,9 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 //		if (CuentaExiste == false) {
 
-//			$("#txtConDocumentoDescripcionTercero").dxSelectBox({ value: "" });
+//			$("#txtComprobanteDescripcionTercero").dxSelectBox({ value: "" });
 
-//			$('#txtConDocumento_Detalle_Tercero_cursor_' + condocumento_idControlidCuenta).focus();
+//			$('#txtComprobante_Detalle_Tercero_cursor_' + Comprobante_idControlidCuenta).focus();
 //			DevExpress.ui.notify("Tercero No Existe", 'error', 3000);
 //			return false;
 //		}
@@ -2303,56 +2933,56 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 //});
 
-//function AbrirModalConDocumentoDetalleTerceros(control, tipo) {
+//function AbrirModalComprobanteDetalleTerceros(control, tipo) {
 //	//Asignamos el nombre del control que esta solicitando la busqueda del Tercero
 //	documento_idControlTercero = control;
 
 //	if (event.keyCode == "115" || tipo == "Boton") {
 
 
-//		//Obtener_F4_ConDocumentoTercero(0);
-//		abrirModal("modal_F4_ConDocumentoTercero");
+//		//Obtener_F4_ComprobanteTercero(0);
+//		abrirModal("modal_F4_ComprobanteTercero");
 //		//Envio el foco al filtro de busqueda
-//		$('#txtFiltroCodigo_F4ConDocumentoTercero').val("");
-//		var txtconId = $('#txtFiltroCodigo_F4ConDocumentoTercero');
+//		$('#txtFiltroCodigo_F4ComprobanteTercero').val("");
+//		var txtconId = $('#txtFiltroCodigo_F4ComprobanteTercero');
 //		if (txtconId.length == 0) {
-//			$('#gridF4ConDocumentoTercero :input:first').attr('id', 'txtFiltroCodigo_F4ConDocumentoTercero');
+//			$('#gridF4ComprobanteTercero :input:first').attr('id', 'txtFiltroCodigo_F4ComprobanteTercero');
 //		}
 
 //		////*********Se agrega procedimiento para crear funciones de teclas en el grid
-//		$('#gridF4ConDocumentoTercero :input:eq(1)').focus();
-//		$('#gridF4ConDocumentoTercero :input:first').attr('id', 'txtFiltroCodigo_Tercero');
-//		$('#gridF4ConDocumentoTercero :input:first').attr('tabindex', '1100000');
-//		$('#gridF4ConDocumentoTercero :input:eq(1)').attr('tabindex', '1100001');
-//		$('#gridF4ConDocumentoTercero :input:eq(1)').attr('id', 'txtFiltroDescripcion_Tercero');
+//		$('#gridF4ComprobanteTercero :input:eq(1)').focus();
+//		$('#gridF4ComprobanteTercero :input:first').attr('id', 'txtFiltroCodigo_Tercero');
+//		$('#gridF4ComprobanteTercero :input:first').attr('tabindex', '1100000');
+//		$('#gridF4ComprobanteTercero :input:eq(1)').attr('tabindex', '1100001');
+//		$('#gridF4ComprobanteTercero :input:eq(1)').attr('id', 'txtFiltroDescripcion_Tercero');
 //		$('#txtFiltroCodigo_Tercero').attr('title', 'Para buscar por la descripción presione la tecla enter o la tecla Tab');
 //		$('#txtFiltroCodigo_Tercero').keydown(function (event) {
 //			if (event.keyCode == 39) {
 //				$('#txtFiltroDescripcion_Tercero').focus();
 //			}
 //			if (event.keyCode == 40) {
-//				$('#gridF4ConDocumentoTercero').dxDataGrid({ focusedRowIndex: 0 });
-//				$('#gridF4ConDocumentoTercero tr:eq(2)').focus();
+//				$('#gridF4ComprobanteTercero').dxDataGrid({ focusedRowIndex: 0 });
+//				$('#gridF4ComprobanteTercero tr:eq(2)').focus();
 //			}
 //		});
 //		$('#txtFiltroDescripcion_Tercero').keydown(function (event) {
 //			if (event.keyCode == 37) {
 //				$('#txtFiltroCodigo_Tercero').focus();
 //			} if (event.keyCode == 40) {
-//				$('#gridF4ConDocumentoTercero').dxDataGrid({ focusedRowIndex: 0 });
-//				$('#gridF4ConDocumentoTercero tr:eq(2)').focus();
+//				$('#gridF4ComprobanteTercero').dxDataGrid({ focusedRowIndex: 0 });
+//				$('#gridF4ComprobanteTercero tr:eq(2)').focus();
 //			}
 //		});
 //		$('#txtFiltroCodigo_Tercero').focus(function () {
-//			$('#gridF4ConDocumentoTercero').dxDataGrid({ focusedRowIndex: -1 });
+//			$('#gridF4ComprobanteTercero').dxDataGrid({ focusedRowIndex: -1 });
 //			foco_campo_actual_ = 'codigo';
 //		});
 //		$('#txtFiltroDescripcion_Tercero').focus(function () {
-//			$('#gridF4ConDocumentoTercero').dxDataGrid({ focusedRowIndex: -1 });
+//			$('#gridF4ComprobanteTercero').dxDataGrid({ focusedRowIndex: -1 });
 //			foco_campo_actual_ = 'descripcion';
 //		});
 
-//		$('#gridF4ConDocumentoTercero').dxDataGrid("instance").clearFilter();
+//		$('#gridF4ComprobanteTercero').dxDataGrid("instance").clearFilter();
 
 
 //	}
@@ -2368,13 +2998,13 @@ function ComprobantesMaestroIrAConsulta() {
 function ComprobantesMaestroIrAGestion() {
 	$("#PnlMaestroGridComprobantes").hide();
 	$("#PnlMaestroGestionComprobantes").show();
+	$("#TxtComprobante_Codigo_Cursor").focus();
 }
 
 ////Tecla Enter Comprobante
-//function TeclaEnterConDocumentoComprobantes() {
-
-//	angular.element('#ComprobantesGestionController').scope().TeclaEnterConDocumentoComprobantesCtrl(txt_hgi_ConDocumento_Gestion_Comprobante);
-//}
+function TeclaEnterComprobanteTransacciones() {
+	angular.element('#ComprobantesGestionController').scope().TeclaEnterComprobanteTransaccionesCtrl(txt_hgi_Comprobante_Transaccion);
+}
 
 ////Carga nuevo Producto
 //function CrearNuevoConDetalle(data) {
@@ -2382,18 +3012,18 @@ function ComprobantesMaestroIrAGestion() {
 //	if (data != "") {
 //		data.forEach(function (d) {
 //			Documentos = d;
-//			AlmacenComprobantes.push([{ type: "insert", data: Documentos }]);
+//			AlmacenComprobantesGestionEncabezado.push([{ type: "insert", data: Documentos }]);
 //		});
 //	}
 //}
 
-////GuardarConDocumentoDetalle
-//function GuardarConDocumentoDetalle(detalle) {
+////GuardarComprobanteDetalle
+//function GuardarComprobanteDetalle(detalle) {
 
 
 //	detalle = {
-//		"StrComprobante": txt_hgi_ConDocumento_Gestion_Comprobante,
-//		"IntDocumento": txt_hgi_ConDocumento,
+//		"StrComprobante": txt_hgi_Comprobante_Gestion_Comprobante,
+//		"IntDocumento": txt_hgi_Comprobante,
 //		"StrCuentaPCGA": detalle.StrCuentaPCGA,
 //		"StrCuentaNIIF": detalle.StrCuentaNIIF,
 //		"StrDetalle": detalle.StrDetalle,
@@ -2403,12 +3033,12 @@ function ComprobantesMaestroIrAGestion() {
 //		"IntCredito": detalle.IntCredito,
 //		"IntBase": detalle.IntBase,
 //	}
-//	angular.element('#ComprobantesGestionController').scope().GuardarDetalleConDocumentoCtrl(detalle);
+//	angular.element('#ComprobantesGestionController').scope().GuardarDetalleComprobanteCtrl(detalle);
 
 //}
 
 ////Actualizar Detalle fuera del controlador
-//function ActualizarConDocumentoDetalle(detalle, index) {
+//function ActualizarComprobanteDetalle(detalle, index) {
 
 //	if (detalle.IdSeguridad != "" && detalle.IdSeguridad != undefined) {
 
@@ -2419,8 +3049,8 @@ function ComprobantesMaestroIrAGestion() {
 
 //		detalle = {
 //			"IdSeguridad": detalle.IdSeguridad,
-//			"StrComprobante": txt_hgi_ConDocumento_Gestion_Comprobante,
-//			"IntDocumento": txt_hgi_ConDocumento,
+//			"StrComprobante": txt_hgi_Comprobante_Gestion_Comprobante,
+//			"IntDocumento": txt_hgi_Comprobante,
 //			"StrCuentaPCGA": detalle.StrCuentaPCGA,
 //			"StrCuentaNIIF": detalle.StrCuentaNIIF,
 //			"StrDetalle": detalle.StrDetalle,
@@ -2430,11 +3060,11 @@ function ComprobantesMaestroIrAGestion() {
 //			"IntCredito": detalle.IntCredito,
 //			"IntBase": detalle.IntBase,
 //		}
-//		angular.element('#ComprobantesGestionController').scope().GuardarDetalleConDocumentoCtrl(detalle, index);
+//		angular.element('#ComprobantesGestionController').scope().GuardarDetalleComprobanteCtrl(detalle, index);
 //	}
 //}
 
-//function irAlSiguienteCampoConDocumento(campo, Codigo, index) {
+//function irAlSiguienteCampoComprobante(campo, Codigo, index) {
 
 //	fLen = Datos_F4_PlanContable.length;
 //	var CuentaExiste = false;
@@ -2445,35 +3075,35 @@ function ComprobantesMaestroIrAGestion() {
 //				case "Detalle":
 //					//Tercero
 //					if (Datos_F4_PlanContable[i].Tercero == 1) {
-//						setTimeout(function () { $('#txtConDocumento_Detalle_Tercero_cursor' + index).focus(); }, 200);
+//						setTimeout(function () { $('#txtComprobante_Detalle_Tercero_cursor' + index).focus(); }, 200);
 //						break;
 //					}
 //					//Documento Referencia
 //					if (Datos_F4_PlanContable[i].Referencia == 1) {
-//						setTimeout(function () { $('#txtConDocumento_Detalle_Referencia_cursor' + index).focus(); }, 200);
+//						setTimeout(function () { $('#txtComprobante_Detalle_Referencia_cursor' + index).focus(); }, 200);
 //						break;
 //					}
-//					setTimeout(function () { $('#txtConDocumento_Detalle_Debito_cursor_' + index).focus(); }, 200);
+//					setTimeout(function () { $('#txtComprobante_Detalle_Debito_cursor_' + index).focus(); }, 200);
 
 //					break;
 //				case "Tercero":
 //					//Documento Referencia
 //					if (Datos_F4_PlanContable[i].Referencia == 1) {
-//						setTimeout(function () { $('#txtConDocumento_Detalle_Referencia_cursor' + index).focus(); }, 200);
+//						setTimeout(function () { $('#txtComprobante_Detalle_Referencia_cursor' + index).focus(); }, 200);
 //						break;
 //					}
-//					setTimeout(function () { $('#txtConDocumento_Detalle_Debito_cursor_' + index).focus(); }, 200);
+//					setTimeout(function () { $('#txtComprobante_Detalle_Debito_cursor_' + index).focus(); }, 200);
 
 //					break;
 //				case "Referencia":
-//					setTimeout(function () { $('#txtConDocumento_Detalle_Debito_cursor_' + index).focus(); }, 200);
+//					setTimeout(function () { $('#txtComprobante_Detalle_Debito_cursor_' + index).focus(); }, 200);
 //					break;
 //				case "Debito":
-//					setTimeout(function () { $('#txtConDocumento_Detalle_Credito_cursor_' + index).focus(); }, 200);
+//					setTimeout(function () { $('#txtComprobante_Detalle_Credito_cursor_' + index).focus(); }, 200);
 //					break;
 //				case "Credito":
 //					if (Datos_F4_PlanContable[i].Base == 1) {
-//						setTimeout(function () { $('#txtConDocumento_Detalle_Base_cursor_' + index).focus(); }, 200);
+//						setTimeout(function () { $('#txtComprobante_Detalle_Base_cursor_' + index).focus(); }, 200);
 //						break;
 //					} else {
 //						return true;
@@ -2494,29 +3124,29 @@ function ComprobantesMaestroIrAGestion() {
 //function actualizar_descripcion_campos_encabezado(registro_actual) {
 
 
-//	var cuenta = $("#txtConDocumento_Detalle_CuentaContable_cursor_" + registro_actual).val();
+//	var cuenta = $("#txtComprobante_Detalle_CuentaContable_cursor_" + registro_actual).val();
 //	if (cuenta != undefined) {
-//		$("#txtConDocumentoDescripcionCuenta").dxSelectBox({ value: cuenta });
+//		$("#txtComprobanteDescripcionCuenta").dxSelectBox({ value: cuenta });
 //	} else {
-//		$("#txtConDocumentoDescripcionCuenta").dxSelectBox({ value: "" });
+//		$("#txtComprobanteDescripcionCuenta").dxSelectBox({ value: "" });
 //	}
 
-//	var tercero = $("#txtConDocumento_Detalle_Tercero_cursor_" + registro_actual).val();
+//	var tercero = $("#txtComprobante_Detalle_Tercero_cursor_" + registro_actual).val();
 //	if (tercero != undefined) {
-//		$("#txtConDocumentoDescripcionTercero").dxSelectBox({ value: tercero });
+//		$("#txtComprobanteDescripcionTercero").dxSelectBox({ value: tercero });
 //	} else {
-//		$("#txtConDocumentoDescripcionTercero").dxSelectBox({ value: "" });
+//		$("#txtComprobanteDescripcionTercero").dxSelectBox({ value: "" });
 //	}
 //}
 
-//function condocumento_detalle_pendiente_Por_Actualizar(index) {
-//	$("#txtConDocumento_Detalle_Boton_" + index).show();
-//	$("#txtConDocumento_Detalle_Boton_" + index).dxButton({ accessKey: "si" });
+//function Comprobante_detalle_pendiente_Por_Actualizar(index) {
+//	$("#txtComprobante_Detalle_Boton_" + index).show();
+//	$("#txtComprobante_Detalle_Boton_" + index).dxButton({ accessKey: "si" });
 //}
 
 //function ConDetalle_actualizado(index) {
-//	$("#txtConDocumento_Detalle_Boton_" + index).hide();
-//	$("#txtConDocumento_Detalle_Boton_" + index).dxButton({ accessKey: "no" });
+//	$("#txtComprobante_Detalle_Boton_" + index).hide();
+//	$("#txtComprobante_Detalle_Boton_" + index).dxButton({ accessKey: "no" });
 //}
 
 //app.controller('F4PlanContableEquivalenteController', function F4PlanContableEquivalenteController($scope, $rootScope, $location, SrvPlanContable) {
@@ -2557,7 +3187,7 @@ function ComprobantesMaestroIrAGestion() {
 //					cerrarModal('modal_F4_PlanContableEquivalente');
 //					//Se debe buscar el foco del siguiente campo
 
-//					setTimeout(function () { $('#txtConDocumento_Detalle_cursor_' + condocumento_idControlidCuenta).focus() }, 200);
+//					setTimeout(function () { $('#txtComprobante_Detalle_cursor_' + Comprobante_idControlidCuenta).focus() }, 200);
 
 //				}
 //			}
@@ -2572,10 +3202,10 @@ function ComprobantesMaestroIrAGestion() {
 //				Obtener_F4_PlanContableEquivalente(e.key);
 //				cerrarModal('modal_F4_PlanContableEquivalente');
 //				//Se debe buscar el foco del siguiente campo
-//				if (configuracion_comprobante_condocumento.modo_contable_empresa == "2") { //Mixto						
-//					setTimeout(function () { $('#txtConDocumento_Detalle_CuentaEQ_cursor_' + condocumento_idControlidCuenta).focus() }, 200);
+//				if (configuracion_comprobante_Comprobante.modo_contable_empresa == "2") { //Mixto						
+//					setTimeout(function () { $('#txtComprobante_Detalle_CuentaEQ_cursor_' + Comprobante_idControlidCuenta).focus() }, 200);
 //				} else {
-//					setTimeout(function () { $('#txtConDocumento_Detalle_cursor_' + condocumento_idControlidCuenta).focus() }, 200);
+//					setTimeout(function () { $('#txtComprobante_Detalle_cursor_' + Comprobante_idControlidCuenta).focus() }, 200);
 //				}
 //			},
 //			columns: [
@@ -2593,7 +3223,7 @@ function ComprobantesMaestroIrAGestion() {
 //			]
 //		});
 
-//		$("#txtConDocumentoDescripcionCuenta").dxSelectBox({
+//		$("#txtComprobanteDescripcionCuenta").dxSelectBox({
 //			dataSource: new DevExpress.data.ArrayStore({
 //				data: Datos_F4_PlanContableEquivalente,
 //				key: "IdCuenta"
@@ -2619,7 +3249,7 @@ function ComprobantesMaestroIrAGestion() {
 //			if (Datos_F4_PlanContableEquivalente[i].IdCuenta == Codigo) {
 
 //				if (Datos_F4_PlanContableEquivalente[i].CuentaMovimiento) {
-//					$("#txtConDocumento_Detalle_CuentaEQ_" + condocumento_idControlidCuenta).dxTextBox({ value: Datos_F4_PlanContableEquivalente[i].IdCuenta });
+//					$("#txtComprobante_Detalle_CuentaEQ_" + Comprobante_idControlidCuenta).dxTextBox({ value: Datos_F4_PlanContableEquivalente[i].IdCuenta });
 
 
 //					CuentaExiste = true;
@@ -2634,7 +3264,7 @@ function ComprobantesMaestroIrAGestion() {
 //		}
 
 //		if (CuentaExiste == false) {
-//			$('#txtConDocumento_Detalle_CuentaEQ_cursor_' + condocumento_idControlidCuenta).focus();
+//			$('#txtComprobante_Detalle_CuentaEQ_cursor_' + Comprobante_idControlidCuenta).focus();
 //			DevExpress.ui.notify("Cuenta no existe o no es de nivel de detalle", 'error', 3000);
 //			return false;
 //		}
@@ -2648,9 +3278,9 @@ function ComprobantesMaestroIrAGestion() {
 
 //});
 
-//function AbrirModalConDocumentoDetallePlanContableEquivalente(control, tipo) {
+//function AbrirModalComprobanteDetallePlanContableEquivalente(control, tipo) {
 //	//Asignamos el nombre del control que esta solicitando la busqueda del Cuenta
-//	condocumento_idControlidCuenta = control;
+//	Comprobante_idControlidCuenta = control;
 
 //	if (event.keyCode == "115" || tipo == "Boton") {
 

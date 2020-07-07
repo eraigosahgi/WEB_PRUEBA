@@ -5,9 +5,9 @@
 	<form id="frmComprobanteGestion">
 		<div class="card-body">
 			<!--Panel de selección de transacción-->
-			<div class="row">
+			<div class="row" style="padding-bottom:5px;">
 
-				<div class="col-md-12">
+				<div class="col-md-6">
 					<div class="dx-field">
 						<div class="dx-field-label">Código<span class="text-danger" style="margin-left:1%">*</span></div>
 						<div class="dx-field-value">
@@ -15,8 +15,10 @@
 						</div>
 					</div>
 				</div>
-				<br /><br />
-				<div class="col-md-12">
+			</div>
+			
+			<div class="row" style="padding-bottom:5px;">
+				<div class="col-md-6">
 					<div class="dx-field">
 						<div class="dx-field-label">Descripción<span class="text-danger" style="margin-left:1%">*</span></div>
 						<div class="dx-field-value">
@@ -24,6 +26,19 @@
 						</div>
 					</div>
 				</div>
+			</div>
+			
+			<div class="row" style="padding-bottom:5px;">
+				<div class="col-md-6">
+					<div class="dx-field">
+						<div class="dx-field-label">Transacciones</div>
+						<div class="dx-field-value">
+							<div data-hgi-combo="Documento_Transaccion"></div>
+						</div>
+					</div>
+
+				</div>
+
 			</div>
 			<hr />
 
@@ -34,7 +49,7 @@
 
 						<ul class="nav nav-tabs ">
 							<li class="nav-item"><a href="!#tabs_Comprobante_content_Encabezado" id="tabs_documento_Encabezado" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> Encabezado</a></li>
-							<li class="nav-item"><a href="!#tabs_Comprobante_content_Detalle" id="tabs_documento_Detalle" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Detalle</a></li>							
+							<li class="nav-item"><a href="!#tabs_Comprobante_content_Detalle" id="tabs_documento_Detalle" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Detalle</a></li>
 						</ul>
 
 						<div class="tab-content">
@@ -42,19 +57,19 @@
 							<!--Encabezado-->
 							<div class="tab-pane p-0 active" id="tabs_Comprobante_content_Encabezado">
 
-								<div id="gridComprobanteEncabezado"></div>
+								<div id="gridParametrosComprobantesEncabezado"></div>
 
 							</div>
 
 							<!--Detalle-->
 							<div class="tab-pane p-0" id="tabs_Comprobante_content_Detalle">
 
-								<div id="gridComprobanteDetalle"></div>
+								<div id="gridParametrosComprobantesDetalle"></div>
 
 
 							</div>
 
-							
+
 
 						</div>
 

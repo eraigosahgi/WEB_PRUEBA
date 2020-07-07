@@ -70,6 +70,10 @@ Datos_Impto_ReteFteTercero = 0,
 Datos_Impto_ReteIvaTercero = 0,
 Datos_Impto_ReteCreeProducto = 0;
 
+//Defecto
+Datos_Defecto_DocAdicional = "";
+
+
 var tzoffset = (new Date()).getTimezoneOffset() * 60000;
 var fecha_actual = (new Date(Date.now() - tzoffset)).toISOString().slice(0, -1);
 
@@ -448,6 +452,9 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			IntBaseReteFteXTercero: datos.IntBaseReteFteXTercero,
 			IntBaseReteIvaXTercero: datos.IntBaseReteIvaXTercero,
 			IntBaseReteCreeAIU: datos.IntBaseReteCreeAIU,
+			//Defecto
+			StrConceptoDocAdicionalDef: datos.StrConceptoDocAdicionalDef
+
 		});
 
 		SrvTransacciones.Guardar(ObjTransacciones).then(function (data) {
@@ -1114,11 +1121,40 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		onContentReady: function (e) {
 			$('#TxtTransaccion_Impto_ReteCreeProducto').keydown(function (data) {
 				if (data.keyCode == 13 || data.keyCode == 113) {
-					$('#BtnGuardarTransaccion').focus();
+					CambiarTab("Defecto");
+					$("#txt_filtro_TxtTransaccion_CboCptoDocAdicional").focus();
 				}
 			});
 		}
 	});
+
+
+
+
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "Concepto Documento Adicional",
+		Nombre: 'TxtTransaccion_CboCptoDocAdicional',
+		urlapi: '/api/ConceptosDocAdicionalDIAN/Consultar',
+		ValidarVacio: true,
+		index: 9,
+		Nombre_Function: "TeclaEnterTransaccionDocAdicional();",
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Grupo_Validacion: GrupoValidarTransaccionGestion
+	}).then(function (Datos) {
+		$scope.TxtTransaccion_CboCptoDocAdicional = Datos;
+	});
+
+
+	//Tecla Enter Transacciones
+	$scope.TeclaEnterTransaccionDocAdicionalCtrl = function () {
+		
+		setTimeout(function () {
+			$("#BtnGuardarTransaccion").focus();
+		}, 500);
+		
+
+	}
 
 
 	/*BOTONES FORMULARIO*/
@@ -1242,7 +1278,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntBaseReteFteXTercero: Datos_Impto_ReteFteTercero,
 				IntBaseReteIvaXTercero: Datos_Impto_ReteIvaTercero,
 				IntBaseReteCreeAIU: Datos_Impto_ReteCreeProducto,
-				TblRetRegimen: Lista_Impuestos_Transaccion
+				TblRetRegimen: Lista_Impuestos_Transaccion,
+				//Defecto
+				StrConceptoDocAdicionalDef: txt_hgi_TxtTransaccion_CboCptoDocAdicional,
 			});
 
 
@@ -1327,7 +1365,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntBaseReteFteXTercero: Datos_Impto_ReteFteTercero,
 				IntBaseReteIvaXTercero: Datos_Impto_ReteIvaTercero,
 				IntBaseReteCreeAIU: Datos_Impto_ReteCreeProducto,
-				TblRetRegimen: Lista_Impuestos_Transaccion
+				TblRetRegimen: Lista_Impuestos_Transaccion,
+				//Defecto
+				StrConceptoDocAdicionalDef: txt_hgi_TxtTransaccion_CboCptoDocAdicional,
 			});
 
 
@@ -1446,6 +1486,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		$("#TxtTransaccion_Impto_ReteIvaTercero").dxCheckBox({ value: data.IntBaseReteIvaXTercero });
 		$("#TxtTransaccion_Impto_ReteCreeProducto").dxCheckBox({ value: data.IntBaseReteCreeAIU });
 
+		//Defecto
+		Set_TxtTransaccion_CboCptoDocAdicional(data.StrConceptoDocAdicionalDef);
+
+
 		//Deshabilitamos el control de cogido
 		AlmacenImpuestos.clear();
 		if (data.TblRetRegimen != "") {
@@ -1554,6 +1598,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		$("#TxtTransaccion_Impto_ReteFteTercero").dxCheckBox({ value: false });
 		$("#TxtTransaccion_Impto_ReteIvaTercero").dxCheckBox({ value: false });
 		$("#TxtTransaccion_Impto_ReteCreeProducto").dxCheckBox({ value: false });
+		//Defecto
+		Set_TxtTransaccion_CboCptoDocAdicional(0);
+		txt_hgi_TxtTransaccion_CboCptoDocAdicional = "0";
 
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
@@ -1618,6 +1665,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			StrIdSetDian: Datos_Dian_IdSetDia,
 			StrResolucion: Datos_Dian_FormatoResolucion,
 			IntFormatoFactura: Datos_Dian_Formato_Factura,
+			//Defecto
+			StrConceptoDocAdicionalDef: txt_hgi_TxtTransaccion_CboCptoDocAdicional,
 		});
 
 		SrvFEResolucion.Consultar(ObjTransacciones).then(function (data) {
@@ -2274,7 +2323,8 @@ function ContruirObjeto(data) {
 		IntBaseReteFteXTercero: data.IntBaseReteFteXTercero,
 		IntBaseReteIvaXTercero: data.IntBaseReteIvaXTercero,
 		IntBaseReteCreeAIU: data.IntBaseReteCreeAIU,
-
+		//Defecto
+		StrConceptoDocAdicionalDef: data.StrConceptoDocAdicionalDef,
 		Permiso: {
 			Agregar: Agregar,
 			Editar: Editar,
@@ -2337,6 +2387,9 @@ function CambiarTab(Tab) {
 	$("#tabs_documento_Impuestos").removeClass("active");
 	$("#tabs_transaccion_content_Impuestos").removeClass("active");
 
+	$("#tabs_documento_Defecto").removeClass("active");
+	$("#tabs_transaccion_content_Defecto").removeClass("active");
+
 	$("#tabs_documento_" + Tab).addClass("active");
 	$("#tabs_transaccion_content_" + Tab).addClass("active");
 	$("#tabs_documento_" + Tab).click();
@@ -2365,4 +2418,9 @@ function SeleccionarItem(miArray, ID) {
 			return i;
 		}
 	}
+}
+
+//Tecla Enter Documento Adicional
+function TeclaEnterTransaccionDocAdicional() {
+	angular.element('#TransaccionesGestionController').scope().TeclaEnterTransaccionDocAdicionalCtrl();
 }

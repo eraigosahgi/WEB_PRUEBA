@@ -28,7 +28,7 @@ var
 	Datos_Activa = 0
 
 
-app.controller('PlanContableConsultaController', function PlanContableConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvTransacciones) {
+app.controller('PlanContableConsultaController', function PlanContableConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvTransacciones,SrvPlanContable) {
 
 	$('#lbltituloPagina').text("Plan Contable");
 	$('#lblRutaPagina').text("PlanContable");

@@ -122,6 +122,9 @@ app.config(function ($routeProvider) {
 	.when("/Comprobantes", {
 		templateUrl: '/Views/Pages/Contable/Comprobantes/ComprobantesConsulta.html'
 	})
+	.when("/PlanContable", {
+		templateUrl: '/Views/Pages/General/Contable/PlanContableConsulta.html'
+	})	
 	.otherwise({
 		templateUrl: '/Views'
 	});

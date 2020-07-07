@@ -137,6 +137,9 @@ namespace HGICtrlGeneral.Configuracion
 				objeto_retorno.IntBaseReteIvaXTercero = objeto.IntBaseReteIvaXTercero;
 				objeto_retorno.IntBaseReteCreeAIU = objeto.IntBaseReteCreeAIU;
 
+				//Defecto
+				objeto_retorno.StrConceptoDocAdicionalDef = objeto.StrConceptoDocAdicionalDef;
+
 				objeto_retorno = this.Edit(objeto_retorno);
 			}
 			catch (Exception e)
@@ -218,6 +221,28 @@ namespace HGICtrlGeneral.Configuracion
 
 			return datos;
 		}
+
+
+		/// <summary>
+		/// Obtiene la transacción según el comprobante
+		/// </summary>
+		/// <param name="codigo">código</param>
+		/// <returns>objeto</returns>
+		public TblTransacciones ConsultarPorComprobante(string codigo_comprobante)
+		{
+			if (string.IsNullOrEmpty(codigo_comprobante))
+				throw new ApplicationException("No se encontró el código del comprobante.");
+
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							&& item.StrComprobante.Equals(codigo_comprobante)
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+
+
 
 
 		#endregion

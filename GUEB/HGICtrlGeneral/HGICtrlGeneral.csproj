@@ -73,6 +73,7 @@
     <Compile Include="ApiFE\Ctrl_Resolucion.cs" />
     <Compile Include="Configuracion\Ctrl_Calendario.cs" />
     <Compile Include="Configuracion\Ctrl_Comprobantes.cs" />
+    <Compile Include="Configuracion\Ctrl_ParametrosContabilidadAdm.cs" />
     <Compile Include="Configuracion\Ctrl_RegimenTrib.cs" />
     <Compile Include="Configuracion\Ctrl_RetRegimen.cs" />
     <Compile Include="Configuracion\Ctrl_Transacciones.cs" />
