@@ -199,5 +199,133 @@ namespace HGIWebApi.ApiControllers.General.Contable
 
 		}
 
+
+		#region Actualizar
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/PlanContable/Actualizar")]
+		public HttpResponseMessage Actualizar(PlanContable PlanContable)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
+
+				//Guardamos registro
+				PlanContable datos = _plancontable.Actualizar(PlanContable);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.IdCuenta,
+						datos.Descripcion,
+						datos.Tercero,
+						datos.SaldoTercero,
+						datos.Tercero2,
+						datos.SaldoTercero2,
+						datos.Referencia,
+						datos.SaldoRef,
+						datos.Sucursal,
+						datos.SubCCosto,
+						datos.CCosto,
+						datos.ActivoFijo,
+						datos.Base,
+						datos.Porcentaje,
+						datos.Base2,
+						datos.Estado,
+						datos.CuentaEQ,
+						datos.Modo,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		#endregion
+
+		#region Eliminar
+
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/PlanContable/Eliminar")]
+		public HttpResponseMessage Eliminar(string IdCuenta, int modo_contable)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
+
+				PlanContable datos = _plancontable.Consultar(IdCuenta,modo_contable);
+
+				datos = _plancontable.Eliminar(datos);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						datos.IdCuenta,
+						datos.Descripcion,
+						datos.Tercero,
+						datos.SaldoTercero,
+						datos.Tercero2,
+						datos.SaldoTercero2,
+						datos.Referencia,
+						datos.SaldoRef,
+						datos.Sucursal,
+						datos.SubCCosto,
+						datos.CCosto,
+						datos.ActivoFijo,
+						datos.Base,
+						datos.Porcentaje,
+						datos.Base2,
+						datos.Estado,
+						datos.CuentaEQ,
+						datos.Modo,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		#endregion
+
 	}
 }

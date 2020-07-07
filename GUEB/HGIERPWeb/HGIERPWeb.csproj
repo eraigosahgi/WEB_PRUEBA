@@ -191,6 +191,7 @@
     <Content Include="AppScripts\Pages\Contable\Comprobantes\Comprobantes.js" />
     <Content Include="AppScripts\Pages\Contable\Movimientos\ConDocumentos.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
+    <Content Include="AppScripts\Pages\General\Contable\PlanContable.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\FormasPago.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Monedas.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\TarifasImpto1.js" />
@@ -3128,6 +3129,8 @@
     <Content Include="Views\Pages\General\Configuracion\EmpresasConsulta.html" />
     <Content Include="Views\Pages\General\Configuracion\EmpresasGestion.html" />
     <Content Include="Views\Pages\Demo\Demo.html" />
+    <Content Include="Views\Pages\General\Contable\PlanContableConsulta.html" />
+    <Content Include="Views\Pages\General\Contable\PlanContableGestion.html" />
     <Content Include="Views\Pages\General\F4_MaestrosContabilidad.html" />
     <Content Include="Views\Pages\General\F4_Productos.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\FormasPagoConsulta.html" />

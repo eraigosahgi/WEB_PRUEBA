@@ -1,0 +1,612 @@
+﻿var opcion_permiso = 10153;
+var PlanContable = [];
+var Agregar = false;
+var Editar = false;
+var Eliminar = false;
+
+var CodigoPlanContableGlobal;
+var GrupoValidarPlanContableGestion = "GrupoValidarPlanContableGestion";
+
+
+
+PlanContable_Storage = [];
+AlmacenPlanContable = new DevExpress.data.ArrayStore({
+	key: "IdCuenta",
+	data: PlanContable_Storage
+});
+
+
+var
+	Datos_IdCuenta = "",
+	Datos_Descripcion = "",
+	Datos_Tercero = 0,
+	Datos_SaldoTercero = 0,
+	Datos_Referencia = 0,
+	Datos_SaldoRef = 0,
+	Datos_Base = 0,
+	Datos_Porcentaje = 0,
+	Datos_Activa = 0
+
+
+app.controller('PlanContableConsultaController', function PlanContableConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvTransacciones) {
+
+	$('#lbltituloPagina').text("Plan Contable");
+	$('#lblRutaPagina').text("PlanContable");
+
+
+	$rootScope.obtenerPlanContable = function () {
+		PlanContable_Storage = [];
+		AlmacenPlanContable = new DevExpress.data.ArrayStore({
+			key: "IdCuenta",
+			data: PlanContable_Storage
+		});
+		SrvPlanContable.Obtener().then(function (response) {
+			$rootScope.consultarPlanContable(response);
+		});
+	}
+
+	$rootScope.obtenerPlanContable();
+
+	$scope.CodigoPlanContable;
+
+	//Consultar PlanContable
+	$rootScope.consultarPlanContable = function (data) {
+		Agregar = data.Ingresar;
+		Editar = data.Editar;
+		Eliminar = data.Eliminar;
+
+		PlanContable = data.Datos;
+		$rootScope.cargarPlanContable(PlanContable);
+		$("#gridPlanContable").dxDataGrid({
+			dataSource: {
+				store: AlmacenPlanContable,
+				reshapeOnPush: true
+			},
+			"export": {
+				enabled: true,
+				fileName: "PlanContable",
+				id: "BtnExportar",
+				allowExportSelectedData: false
+			},
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			focusedRowEnabled: true,
+			keyExpr: "IdCuenta",
+			filterRow: {
+				visible: true,
+				applyFilter: "auto"
+			},
+			headerFilter: {
+				visible: true
+			},
+			paging: {
+				pageSize: 10
+			},
+			pager: {
+				showPageSizeSelector: true,
+				allowedPageSizes: [10, 15, 20],
+				showInfo: true
+			},
+			columnChooser: {
+				enabled: true,
+				mode: "select",
+				title: "Selector de Columnas"
+			},
+			onToolbarPreparing: function (e) {
+				var dataGrid = e.component;
+
+				e.toolbarOptions.items.unshift({
+
+					location: "after",
+					widget: "dxButton",
+					options: {
+						icon: "refresh",
+						onClick: function () {
+							$rootScope.obtenerPlanContable();
+						}
+					}
+				},
+				{
+					location: "after",
+					widget: "dxButton",
+					visible: Agregar,
+					options: {
+						icon: "add",
+						onClick: function () {
+							PlanContableIrAGestion();
+							$rootScope.NuevaCuenta();
+						}
+					}
+				});
+			},
+			onFocusedRowChanged: function (e) {
+				try {
+					CodigoPlanContableGlobal = e.row.key;
+				} catch (e) {
+					$("#gridPlanContable").dxDataGrid("instance").refresh();
+				}
+			},
+			columns: [
+			{
+				caption: "Gestión",
+				width: "auto",
+				cellTemplate: function (container, options) {
+
+					//Agregar = options.data.Permiso.Ingresar;
+
+					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+
+					$("<div>")
+						.append(
+							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								onClick: function () {
+									PlanContableIrAGestion();
+									$rootScope.editarPlanContable(options.data);
+								}
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					)
+					.append(
+							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								onClick: function () {
+									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IdCuenta + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCuenta, options.data.IdCuenta);
+								}
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					)
+					.append(
+							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:true;' class='dx-link dx-link-delete dx-icon-copy'></a>&nbsp;&nbsp;").dxButton({
+								onClick: function () {
+
+									swal.fire({
+										title: 'Nueva Cuenta',
+										text: 'Por favor ingrese el código para el nuevo registro.',
+										input: 'text',
+										showCancelButton: true,
+										inputClass: 'form-control',
+										confirmButtonClass: 'btn btn-warning',
+										confirmButtonText: 'Aceptar',
+										cancelButtonClass: 'btn btn-light',
+										cancelButtonText: 'Cerrar',
+										inputValidator: function (value) {
+											return !value && 'El código es requerido.'
+										}
+									}).then(function (result) {
+										if (result.value) {
+											CopiarPlanContable(options.data, result.value);
+										} else {
+											swal.close
+										}
+									});
+								}
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					)
+
+						.append($(""))
+						.appendTo(container);
+				}
+			},
+			{
+				dataField: "IdCuenta",
+				caption: "Código",
+				dataType: "string",
+				width: "10%"
+			}, {
+				caption: "Descripción",
+				dataField: "Descripcion",
+				dataType: "string"
+			},
+			 {
+			 	caption: "Maneja Tercero",
+			 	dataField: "IntTercero",
+			 	width: "10%",
+			 	alignment: "center",
+			 	cellTemplate: function (container, options) {
+			 		Documento_Indice++;
+			 		$('<div ></div>').dxCheckBox({
+			 			value: options.data.Tercero,
+			 			readOnly: true,
+			 		}).appendTo(container);
+			 	}
+			 }, {
+			 	caption: "Activo",
+			 	dataField: "IntEstado",
+			 	width: "10%",
+			 	alignment: "center",
+			 	cellTemplate: function (container, options) {
+			 		Documento_Indice++;
+			 		$('<div ></div>').dxCheckBox({
+			 			value: options.data.Estado,
+			 			readOnly: true,
+			 		}).appendTo(container);
+			 	}
+			 },
+
+			]
+		});
+		$("#gridTransacciones").dxDataGrid("instance").refresh();
+
+	}
+
+	//Eliminar Cuenta
+	$rootScope.EliminarCuenta = function (PlanContable) {
+		SrvPlanContable.Eliminar(PlanContable).then(function (data) {
+			AlmacenPlanContable.push([{
+				type: "remove",
+				key: PlanContable
+			}]);
+
+			$("#gridPlanContable").dxDataGrid("instance").refresh();
+		});
+	}
+
+	//Carga los Datos al array
+	$rootScope.cargarPlanContable = function (data) {
+		if (data != "") {
+			data.forEach(function (d) {
+				PlanContable_Storage = d;
+				AlmacenPlanContable.push([{ type: "insert", data: PlanContable_Storage }]);
+			});
+		}
+	}
+
+	SrvPlanContable.Guardar(ObjPlanContable).then(function (data) {
+		var NuevaCuenta = [];
+
+			NuevaCuenta.push(ContruirObjeto(data));
+
+			CodigoPlanContableGlobal = data.IdCuenta;
+			$rootScope.cargarPlanContable(NuevaCuenta);
+
+			setTimeout(function () {
+				$("#gridTransacciones").dxDataGrid({ focusedRowKey: data.IdCuenta });
+			}, 500);
+
+			$("#gridPlanContable").dxDataGrid("instance").refresh();
+			$("#gridPlanContable").dxDataGrid("instance").focus();
+
+
+		}, function (response) {
+			$('#txtIntIdTransaccion').focus();
+		});
+
+});
+
+
+app.controller('PlanContableGestionController', function PlanContableGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvPlanContable) {
+	
+
+	$("#summary_PlanContable").dxValidationSummary({ validationGroup: GrupoValidarPlanContableGestion });
+
+	$("#TxtPlanContable_Codigo").dxTextBox({
+		tabIndex: opcion_permiso + 999,
+		name: "controlTxtPlanContable_Codigo",
+		accessKey: "IdCuenta",
+		onValueChanged: function(data) {
+			Datos_Codigo = data.value;
+		},
+		onFocusOut: function(data) {
+			if (Proceso == "Nuevo") {
+				MaestroExiste(AlmacenPlanContable, "IdCuenta", "Descripcion", data.component._changedValue);
+			}
+		}
+	}).dxValidator({
+		validationGroup: GrupoValidarPlanContableGestion,
+		validationRules: [
+			{
+				type: "required",
+				message: "El código es requerido."
+			}, {
+				type: "stringLength",
+				max: 50,
+				min: 0,
+				message: "El valor en letras no puede ser mayor a 50 caracteres."
+			}
+		]
+	});
+
+	$("#TxtPlanContable_Descripcion").dxTextBox({
+		tabIndex: opcion_permiso + 1000,
+		name: "controlTxtPlanContable_Descripcion",
+		onValueChanged: function(data) {
+			Datos_Descripcion = data.value;
+		},
+		onKeyDown: function(data) {
+			if (data.event.keyCode == "13") {
+				CambiarTab("General");
+			}
+		},
+
+	}).dxValidator({
+		validationGroup: GrupoValidarPlanContableGestion,
+		validationRules: [
+			{
+				type: "required",
+				message: "La descripción es requerida."
+			}, {
+				type: "stringLength",
+				max: 200,
+				min: 0,
+				message: "El valor en letras no puede ser mayor a 200 caracteres"
+			}
+		]
+	});
+
+
+	/*PESTAÑA GENERAL*/
+
+	$("#TxtPlancontable_Tercero").dxCheckBox({
+		tabIndex: opcion_permiso + 1001,
+		text: 'Tercero',
+		onValueChanged: function(data) {
+			Datos_Tercero = (data.value == true || data.value == "1") ? 1 : 0;
+		}
+	});
+
+	$("#TxtPlancontable_DocRef").dxCheckBox({
+		tabIndex: opcion_permiso + 1002,
+		text: 'Doc Ref',
+		onValueChanged: function (data) {
+			Datos_Docref = (data.value == true || data.value == "1") ? 1 : 0;
+		}
+	});
+
+	$("#TxtPlancontable_Base").dxCheckBox({
+		tabIndex: opcion_permiso + 1003,
+		text: 'Base',
+		onValueChanged: function (data) {
+			Datos_Base = (data.value == true || data.value == "1") ? 1 : 0;
+		}
+	});
+
+	$("#TxtPlancontable_PorcentajeBase").dxNumberBox({
+		tabIndex: opcion_permiso + 1004,
+		value: 0,
+		max: 100,
+		min: 0,
+		format: {
+			type: "percent",
+			precision: ptro_gen_porcentaje_decimales,
+		},
+		onValueChanged: function (data) {
+			Datos_PorcentajeBase = data.value;
+		}
+	});
+
+	$("#TxtPlancontable_SaldoTercero").dxCheckBox({
+		tabIndex: opcion_permiso + 1005,
+		text: 'SaldoTercero',
+		onValueChanged: function (data) {
+			Datos_SaldoTercero = (data.value == true || data.value == "1") ? 1 : 0;
+		}
+	});
+
+	$("#TxtPlancontable_SaldoRef").dxCheckBox({
+		tabIndex: opcion_permiso + 1006,
+		text: 'SaldoRef',
+		onValueChanged: function (data) {
+			Datos_SaldoRef = (data.value == true || data.value == "1") ? 1 : 0;
+		}
+	});
+
+	$("#TxtPlancontable_Estado").dxCheckBox({
+		tabIndex: opcion_permiso + 1007,
+		text: 'Cuenta Activa',
+		onValueChanged: function(data) {
+			if (data.value == true)
+				data.value = 1;
+			else
+				data.value = 0;
+			Datos_CuentaActiva = data.value;
+		}
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'Cuenta Equivalente',
+		urlapi: 'api/PlanContable/ConsultarCuentaEquivalente/',
+		ValidarVacio: true,
+		index: opcion_permiso + 1008,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function(Datos) {
+		$scope.TxtPlancontable_CuentaEQ = Datos;
+	});
+
+	//Botón guardar
+	$("#BtnGuardarPlanContable").dxButton({
+		tabIndex: 4,
+		icon: 'save',
+		text: "Guardar",
+		type: "default",
+		validationGroup: ValidarGestionPlanContable,
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+				GuardarPlanContable();
+			}
+		}
+
+	});
+
+	//Guardar PlanContable
+	function GuardarPlanContable() {
+		//Nuevo
+		if (Proceso == "Nuevo") {
+
+			var ObjPlanContable = ({
+				Codigo: Datos_Codigo,
+				Descripcion: Datos_Descripcion,
+				Tercero: Datos_Tercero,
+				DocRef: Datos_DocRef,
+				Base: Datos_Base,
+				Porcentaje: Datos_PorcentajeBase,
+				SaldoTercero: Datos_SaldoTercero,
+				SaldoDocRef: Datos_SaldoDocRef,
+				CuentaEQ: txt_hgi_CuentaEQ,
+				Estado: Datos_CuentaActiva
+			});
+
+			SrvPlanContable.Guardar(ObjPlanContable).then(function (data) {
+				data = data.Datos;
+				var NuevaCuenta = [{
+					Codigo: data.Codigo,
+					Descripcion: data.Descripcion,
+					Tercero: data.Tercero,
+					DocRef: data.DocRef,
+					Base: data.Base,
+					Porcentaje: data.Porcentaje,
+					SaldoTercero: data.SaldoTercero,
+					SaldoDocRef: data.SaldoDocRef,
+					CuentaEQ: data.CuentaEQ,
+					Estado: Datos_CuentaActiva,
+				}];
+				CodigoCuentaGlobal = data.Codigo;
+				$rootScope.cargarCuenta(NuevaCuenta);
+				FocoRegistro(data.Codigo);
+
+				$("#gridPlanContable").dxDataGrid("instance").refresh();
+				$("#gridPlanContable").dxDataGrid("instance").focus();
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+
+				//Cierro la vista modal
+				cerrarModal('modal_PlanContable');
+			}, function (response) {
+				$('#TxtPlanContable_Codigo').focus();
+			});
+		}
+		//Editar
+		if (Proceso == "Editar") {
+
+			var ObjPlanContable = ({
+				Codigo: Datos_Codigo,
+				Descripcion: Datos_Descripcion,
+				Tercero: Datos_Tercero,
+				DocRef: Datos_DocRef,
+				Base: Datos_Base,
+				Porcentaje: Datos_PorcentajeBase,
+				SaldoTercero: Datos_SaldoTercero,
+				SaldoDocRef: Datos_SaldoDocRef,
+				CuentaEQ: txt_hgi_CuentaEQ,
+				Estado: Datos_CuentaActiva
+			});
+
+			SrvPlanContable.Editar(ObjPlanContable, CodigoCuentaGlobal).then(function (data) {
+				data = data.Datos;
+				var CuentaActualizada = {
+					Codigo: data.Codigo,
+					Descripcion: data.Descripcion,
+					Tercero: data.Tercero,
+					DocRef: data.DocRef,
+					Base: data.Base,
+					Porcentaje: data.Porcentaje,
+					SaldoTercero: data.SaldoTercero,
+					SaldoDocRef: data.SaldoDocRef,
+					CuentaEQ: data.CuentaEQ,
+					Estado: Datos_CuentaActiva,
+				};
+
+				//Validamos si cambio la clave primaria del Maestro
+				if (data.Codigo != CodigoCuentaGlobal) {
+
+					//Eliminamos la TarifaIva
+					AlmacenPlanContable.push([{
+						type: "remove",
+						key: CodigoCuentaGlobal
+					}]);
+					//Se carga nuevamente la TarifaIva					
+					$rootScope.cargarPlancontable([TarifaIvaActualizada]);
+				} else {
+					//Si solo cambio datos del maestro, entonces solo hacemos update
+					AlmacenPlanContable.push([{
+						type: "update",
+						key: CodigoCuentaGlobal,
+						data: TarifaIvaActualizada
+					}]);
+				}
+				CuentaActualizada = data.Codigo;
+				limpiarCuenta();
+				FocoRegistro(data.Codigo);
+
+				$("#gridPlanContable").dxDataGrid("instance").refresh();
+				$("#gridPlanContable").dxDataGrid("instance").focus();
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+
+				//Cierro la vista modal				
+				cerrarModal('modal_PlanContable');
+			}, function (response) {
+				$('#TxtPlanContable_Codigo').focus();
+			});
+		}
+
+	}
+
+	function FocoRegistro(registro) {
+		setTimeout(function () {
+			$("#gridPlanContable").dxDataGrid({ focusedRowKey: registro });
+		}, 500);
+	}
+
+
+
+	//Nuevo
+	$rootScope.NuevaCuenta = function () {
+		$("#TxtPlanContable_Codigo").dxTextBox({ value: "" });
+		$("#TxtPlanContable_Descripcion").dxTextBox({ value: "" });
+		$("#TxtPlancontable_Tercero").dxCheckBox({ value: 0 });
+		$("#TxtPlancontable_DocRef").dxCheckBox({ value: 0 });
+		$("#TxtPlancontable_Base").dxCheckBox({ value: 0 });
+		$("#TxtPlancontable_SaldoTercero").dxCheckBox({ value: 0 });
+		$("#TxtPlancontable_SaldoRef").dxCheckBox({ value: 0 });
+		$("#TxtPlancontable_PorcentajeBase").dxNumberBox({ value: "0" });
+		Proceso = "Nuevo";
+		$('input[accesskey="Codigo"]').attr('id', 'TxtCodigo');
+		setTimeout(function () {
+			$('#TxtCodigo').focus();
+		}, 500);
+	}
+
+	//Editar
+	$rootScope.editarCuenta = function (data) {
+		CodigoCuentaGlobal = data.codigo;
+
+		Proceso = "Editar";
+		CodigoCuentaGlobal = codigo;
+		$("#TxtPlanContable_Codigo").dxTextBox({ value: data.codigo });
+		$("#TxtPlanContable_Descripcion").dxTextBox({ value: data.descripcion });
+		$("#TxtPlancontable_Tercero").dxCheckBox({ value: data.Tercero });
+		$("#TxtPlancontable_DocRef").dxCheckBox({ value: data.DocRef });
+		$("#TxtPlancontable_Base").dxCheckBox({ value: data.Base });
+		$("#TxtPlancontable_SaldoTercero").dxCheckBox({ value: data.SaldoTercero });
+		$("#TxtPlancontable_SaldoRef").dxCheckBox({ value: data.SaldoRef });
+		$("#TxtPlancontable_PorcentajeBase").dxNumberBox({ value: porcentaje2 });
+		Proceso = "Editar";
+		$('input[accesskey="Codigo"]').attr('id', 'TxtCodigo');
+		setTimeout(function () {
+			$('#TxtCodigo').focus();
+		}, 100);
+	}
+
+	limpiarCuenta = function () {
+		$("#TxtPlanContable_Codigo").dxTextBox({ value: "" });
+		$("#TxtPlanContable_Descripcion").dxTextBox({ value: "" });
+		$("#TxtPlancontable_Tercero").dxCheckBox({ value: 0 });
+		$("#TxtPlancontable_DocRef").dxCheckBox({ value: 0 });
+		$("#TxtPlancontable_Base").dxCheckBox({ value: 0 });
+		$("#TxtPlancontable_SaldoTercero").dxCheckBox({ value: 0 });
+		$("#TxtPlancontable_SaldoRef").dxCheckBox({ value: 0 });
+		$("#TxtPlancontable_PorcentajeBase").dxNumberBox({ value: "0" });
+		Proceso = "Nuevo";
+		$('.validation-summary-errors').remove();
+	}
+
+	$("#BtnCancelarPlanContable").dxButton({
+		tabIndex: 5,
+		icon: "close",
+		text: "Cerrar",
+		type: "normal",
+		onClick: function (e) {
+		}
+	});
+
+})

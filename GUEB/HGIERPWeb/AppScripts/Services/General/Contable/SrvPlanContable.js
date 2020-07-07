@@ -45,6 +45,37 @@ app.service('SrvPlanContable', function ($http, $location, $q) {
 		});
 	}
 
+	//Guardar Cuenta
+	this.Guardar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/PlanContable/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Editar Cuenta
+	this.Editar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/PlanContable/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Eliminar Documento
+	this.Eliminar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/PlanContable/Eliminar?IdCuenta=' + datos, method: 'DELETE' }).then(function (response) {
+			DevExpress.ui.notify("Registro Eliminado con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 
 
 });

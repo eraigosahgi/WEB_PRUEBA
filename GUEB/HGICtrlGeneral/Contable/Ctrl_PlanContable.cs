@@ -363,7 +363,7 @@ namespace HGICtrlGeneral.Contable
 					
 					// insertar la cuenta en PCGA
 					Ctrl_PlanContable_PCGA _pcga = new Ctrl_PlanContable_PCGA(this.autenticacion);
-					var datos = _pcga.Insertar(tbl_pcga);
+					_pcga.Insertar(tbl_pcga);
 					
 					objeto_retorno = objeto;
 				}
@@ -373,9 +373,123 @@ namespace HGICtrlGeneral.Contable
 
 					// insertar la cuenta en NIIF
 					Ctrl_PlanContable_NIIF _niif = new Ctrl_PlanContable_NIIF(this.autenticacion);
-					var datos = _niif.Insertar(tbl_niif);
+					_niif.Insertar(tbl_niif);
 
 					objeto_retorno = objeto;
+				}
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IdCuenta);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+		/// <summary>
+		/// Eliminar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public PlanContable Eliminar(PlanContable objeto)
+		{
+			PlanContable objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				if (objeto.Modo == 0)
+				{
+					TblPlanContablePCGA tbl_pcga = ConvertirTbl(objeto);
+
+					// insertar la cuenta en PCGA
+					Ctrl_PlanContable_PCGA _pcga = new Ctrl_PlanContable_PCGA(this.autenticacion);
+					_pcga.Eliminar(tbl_pcga);
+					
+				}
+				else
+				{
+					TblPlanContableNIIF tbl_niif = ConvertirTbl(objeto);
+
+					// insertar la cuenta en NIIF
+					Ctrl_PlanContable_NIIF _niif = new Ctrl_PlanContable_NIIF(this.autenticacion);
+					_niif.Eliminar(tbl_niif);
+
+				}
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IdCuenta);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public PlanContable Actualizar(PlanContable objeto)
+		{
+			PlanContable objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+
+
+				objeto_retorno = Consultar(objeto.IdCuenta, objeto.Modo);
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
+
+
+				objeto_retorno.Descripcion = objeto.Descripcion;
+				objeto_retorno.Tercero = objeto.Tercero;
+				objeto_retorno.Tercero2 = objeto.Tercero2;
+				objeto_retorno.Referencia = objeto.Referencia;
+				objeto_retorno.SaldoTercero = objeto.SaldoTercero;
+				objeto_retorno.SaldoTercero2 = objeto.SaldoTercero2;
+				objeto_retorno.SaldoRef = objeto.SaldoRef;
+				objeto_retorno.Base = objeto.Base;
+				objeto_retorno.Porcentaje = objeto.Porcentaje;
+				objeto_retorno.CuentaEQ = objeto.CuentaEQ;
+				objeto_retorno.Estado = objeto.Estado;
+				objeto_retorno.ActivoFijo = objeto.ActivoFijo;
+				objeto_retorno.Modo = objeto.Modo;
+
+				if (objeto.Modo == 0)
+				{
+					TblPlanContablePCGA tbl_pcga = ConvertirTbl(objeto_retorno);
+
+					// insertar la cuenta en PCGA
+					Ctrl_PlanContable_PCGA _pcga = new Ctrl_PlanContable_PCGA(this.autenticacion);
+					_pcga.Actualizar(tbl_pcga);
+
+				}
+				else
+				{
+					TblPlanContableNIIF tbl_niif = ConvertirTbl(objeto_retorno);
+
+					// insertar la cuenta en NIIF
+					Ctrl_PlanContable_NIIF _niif = new Ctrl_PlanContable_NIIF(this.autenticacion);
+					_niif.Actualizar(tbl_niif);
+
 				}
 
 			}
