@@ -28,7 +28,7 @@ var
 	Datos_Activa = 0
 
 
-app.controller('PlanContableConsultaController', function PlanContableConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvTransacciones,SrvPlanContable) {
+app.controller('PlanContableConsultaController', function PlanContableConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvPlanContable) {
 
 	$('#lbltituloPagina').text("Plan Contable");
 	$('#lblRutaPagina').text("PlanContable");
@@ -155,33 +155,33 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
-					.append(
-							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:true;' class='dx-link dx-link-delete dx-icon-copy'></a>&nbsp;&nbsp;").dxButton({
-								onClick: function () {
+					//.append(
+					//		$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:true;' class='dx-link dx-link-delete dx-icon-copy'></a>&nbsp;&nbsp;").dxButton({
+					//			onClick: function () {
 
-									swal.fire({
-										title: 'Nueva Cuenta',
-										text: 'Por favor ingrese el código para el nuevo registro.',
-										input: 'text',
-										showCancelButton: true,
-										inputClass: 'form-control',
-										confirmButtonClass: 'btn btn-warning',
-										confirmButtonText: 'Aceptar',
-										cancelButtonClass: 'btn btn-light',
-										cancelButtonText: 'Cerrar',
-										inputValidator: function (value) {
-											return !value && 'El código es requerido.'
-										}
-									}).then(function (result) {
-										if (result.value) {
-											CopiarPlanContable(options.data, result.value);
-										} else {
-											swal.close
-										}
-									});
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
+					//				swal.fire({
+					//					title: 'Nueva Cuenta',
+					//					text: 'Por favor ingrese el código para el nuevo registro.',
+					//					input: 'text',
+					//					showCancelButton: true,
+					//					inputClass: 'form-control',
+					//					confirmButtonClass: 'btn btn-warning',
+					//					confirmButtonText: 'Aceptar',
+					//					cancelButtonClass: 'btn btn-light',
+					//					cancelButtonText: 'Cerrar',
+					//					inputValidator: function (value) {
+					//						return !value && 'El código es requerido.'
+					//					}
+					//				}).then(function (result) {
+					//					if (result.value) {
+					//						CopiarPlanContable(options.data, result.value);
+					//					} else {
+					//						swal.close
+					//					}
+					//				});
+					//			}
+					//		}).removeClass("dx-button dx-button-normal dx-widget")
+					//)
 
 						.append($(""))
 						.appendTo(container);
@@ -225,7 +225,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 
 			]
 		});
-		$("#gridTransacciones").dxDataGrid("instance").refresh();
+		$("#gridPlanContable").dxDataGrid("instance").refresh();
 
 	}
 
@@ -254,7 +254,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 	SrvPlanContable.Guardar(ObjPlanContable).then(function (data) {
 		var NuevaCuenta = [];
 
-			NuevaCuenta.push(ContruirObjeto(data));
+			NuevaCuenta.push(ConstruirObjeto(data));
 
 			CodigoPlanContableGlobal = data.IdCuenta;
 			$rootScope.cargarPlanContable(NuevaCuenta);
@@ -610,3 +610,38 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 	});
 
 })
+
+function ConstruirObjeto(data) {
+
+	var CuentaActualizada = {
+
+		//General
+		Codigo: data.Codigo,
+		Descripcion: data.Descripcion,
+		Tercero: data.Tercero,
+		DocRef: data.DocRef,
+		Base: data.Base,
+		Porcentaje: data.Porcentaje,
+		SaldoTercero: data.SaldoTercero,
+		SaldoDocRef: data.SaldoDocRef,
+		CuentaEQ: data.CuentaEQ,
+		Estado: data.Estado,
+		Permiso: {
+			Agregar: Agregar,
+			Editar: Editar,
+			Eliminar: Eliminar
+		}
+	}
+
+	return CuentaActualizada;
+}
+
+function PlanContableIrAConsulta() {
+	$("#PnlGridPlanContable").show();
+	$("#PnlGestionPlanContable").hide();
+}
+
+function PlanContableIrAGestion() {
+	$("#PnlGridPlanContable").hide();
+	$("#PnlGestionPlanContable").show();
+}
