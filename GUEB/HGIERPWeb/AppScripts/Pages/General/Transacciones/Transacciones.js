@@ -1148,11 +1148,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 	//Tecla Enter Transacciones
 	$scope.TeclaEnterTransaccionDocAdicionalCtrl = function () {
-		
+
 		setTimeout(function () {
 			$("#BtnGuardarTransaccion").focus();
 		}, 500);
-		
+
 
 	}
 
@@ -1300,7 +1300,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				$("#gridTransacciones").dxDataGrid("instance").focus();
 
 				TransaccionesIrAConsulta();
-
+				limpiarImpuesto();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 			}, function (response) {
 				$('#txtIntIdTransaccion').focus();
@@ -1394,6 +1394,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 				TransaccionesIrAConsulta();
 
+				limpiarImpuesto();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 			}, function (response) {
 				$('#txtIntIdTransaccion').focus();
@@ -1402,6 +1403,33 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		}
 
 	}
+
+
+
+	function limpiarImpuesto() {
+		NuevoImpuesto = {
+			"IntEmpresa": "",
+			"IntTransaccion": "",
+			"IntTerceroReg": "",
+			"IntTerceroResp05": "",
+			"IntTerceroResp07": "",
+			"IntTerceroResp09": "",
+			"IntTerceroGranC": "",
+			"IntTerceroAutoR": "",
+			"IntIva": 0,
+			"IntRetIva": 0,
+			"BolRetFuente": 0,
+			"BolRetCree": 0,
+			"IntRetIvaSubTotal": 0,
+			"IntRetIca": 0,
+			"IntRestaRetFte": 0,
+			"IntRestaRetIva": 0,
+			"IntRestaRetIca": 0,
+			"IntPersonaReg": 0,
+			"IdSeguridad": "1"
+		}
+	}
+
 
 	$rootScope.nuevaTransaccion = function () {
 		limpiarTransaccion();
