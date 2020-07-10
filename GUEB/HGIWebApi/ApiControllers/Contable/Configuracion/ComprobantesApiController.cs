@@ -134,6 +134,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 						tipo_comprobante = transaccion.IntTipoComprobante,
 						encabezado = encabezado.Select(e => new 
 						{
+							e.IdSeguridad,
 							e.IntValor,
 							e.IntResp05,
 							e.IntRegimenTercero,
@@ -143,7 +144,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 							e.StrCuentaNIIF,
 							e.StrDocumento,
 							e.StrDocRef,
-							//e.tercro,
+							e.StrNit,
 							e.IntBase,
 							e.StrDetalle,
 							e.StrAgrupar,
@@ -151,6 +152,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 						}),
 						detalle = detalle.Select(d => new
 						{
+							d.IdSeguridad,
 							d.IntValor,
 							d.IntResp05,
 							d.IntRegimenTercero,
@@ -160,7 +162,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 							d.StrCuentaNIIF,
 							d.StrDocumento,
 							d.StrDocRef,
-							//e.tercro,
+							d.StrNit,
 							d.IntBase,
 							d.StrDetalle,
 							d.StrAgrupar,

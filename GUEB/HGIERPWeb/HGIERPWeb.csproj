@@ -3124,6 +3124,7 @@
     <Content Include="Views\Pages\Administrativo\Productos\ProductosGestion.html" />
     <Content Include="Views\Pages\Contable\Comprobantes\ComprobantesConsulta.html" />
     <Content Include="Views\Pages\Contable\Comprobantes\ComprobantesGestion.html" />
+    <Content Include="Views\Pages\Contable\Comprobantes\ComprobantesGestionFormulario.html" />
     <Content Include="Views\Pages\Contable\Movimientos\ConDocumentosConsulta.html" />
     <Content Include="Views\Pages\Contable\Movimientos\ConDocumentosGestion.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesConsulta.html" />

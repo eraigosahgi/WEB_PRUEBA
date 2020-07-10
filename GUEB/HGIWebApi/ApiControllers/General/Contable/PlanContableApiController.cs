@@ -116,12 +116,26 @@ namespace HGIWebApi.ApiControllers.General.Contable
 				object resultado;
 				//Resultado de validación con permisos
 
-				resultado = plan.Select(d => new
+			
+				if (valida_permiso)
 				{
-					d.IdCuenta,
-					d.Descripcion,
-					d.CuentaMovimiento
-				});
+					resultado = plan.Select(d => new
+					{
+						d.IdCuenta,
+						d.Descripcion,
+						d.CuentaMovimiento
+					});
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = plan.Select(d => new
+					{
+						Codigo = d.IdCuenta,
+						Descripcion = d.Descripcion
+					});
+
+				}
 
 
 				//Respuesta exitosa

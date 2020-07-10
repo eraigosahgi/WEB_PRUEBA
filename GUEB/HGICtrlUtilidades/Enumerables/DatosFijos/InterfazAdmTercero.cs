@@ -9,13 +9,23 @@ namespace HGICtrlUtilidades
 {
 	public enum InterfazAdmTercero
 	{
-		[Description("=")]
-		Igual = 0,
+		[Description("Generico")]
+		Generico = 0,
 
-		[Description("Debito")]
-		Debito = 1,
+		[Description("Tercero")]
+		Tercero = 1,
 
-		[Description("Credito")]
-		Credito = 2,
+		[Description("TerceroDet2")]
+		TerceroDet2 = 2,
+
+		[Description("TerceroDet")]
+		TerceroDet = 3,
+
+		[Description("TerceroAux")]
+		TerceroAux = 4,
+
+		[Description("TerceroBanco")]
+		TerceroBanco = 5,
+
 	}
 }
