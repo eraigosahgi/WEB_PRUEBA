@@ -190,6 +190,7 @@
     <Content Include="AppScripts\Pages\Configuracion\Empresas.js" />
     <Content Include="AppScripts\Pages\Contable\Comprobantes\Comprobantes.js" />
     <Content Include="AppScripts\Pages\Contable\Movimientos\ConDocumentos.js" />
+    <Content Include="AppScripts\Pages\Contable\Procesos\GruposContables.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
     <Content Include="AppScripts\Pages\General\Contable\PlanContable.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\FormasPago.js" />
@@ -219,6 +220,7 @@
     <Content Include="AppScripts\Services\Configuracion\SrvEmpresas.js" />
     <Content Include="AppScripts\Services\Contable\Configuracion\SrvComprobantes.js" />
     <Content Include="AppScripts\Services\Contable\Movimientos\SrvConDocumentos.js" />
+    <Content Include="AppScripts\Services\Contable\Procesos\SrvGruposContables.js" />
     <Content Include="AppScripts\Services\General\ApiFE\SrvFEResolucion.js" />
     <Content Include="AppScripts\Services\General\Contable\SrvPlanContable.js" />
     <Content Include="AppScripts\Services\General\DatosFijos.js" />
@@ -3124,6 +3126,8 @@
     <Content Include="Views\Pages\Contable\Comprobantes\ComprobantesGestion.html" />
     <Content Include="Views\Pages\Contable\Movimientos\ConDocumentosConsulta.html" />
     <Content Include="Views\Pages\Contable\Movimientos\ConDocumentosGestion.html" />
+    <Content Include="Views\Pages\Contable\Procesos\GruposContablesConsulta.html" />
+    <Content Include="Views\Pages\Contable\Procesos\GruposContablesGestion.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioConsulta.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioGestion.html" />
     <Content Include="Views\Pages\General\Configuracion\EmpresasConsulta.html" />
@@ -3272,7 +3276,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54634/</IISUrl>
+          <IISUrl>http://localhost:55623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
