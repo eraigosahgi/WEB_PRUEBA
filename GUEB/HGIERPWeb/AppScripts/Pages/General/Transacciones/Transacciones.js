@@ -229,7 +229,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:true;' class='dx-link dx-link-delete dx-icon-copy'></a>&nbsp;&nbsp;").dxButton({
+							$("<a text='Copiar' style='display: inline-block; text-decoration: none; margin-right:10px; visibility:true;' class='dx-link dx-link-delete dx-icon-columnchooser'></a>&nbsp;&nbsp;").dxButton({
 								onClick: function () {
 
 									swal.fire({
@@ -425,7 +425,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			IntEstadoFacturaE: datos.IntEstadoFacturaE,
 			StrIdSetDian: datos.StrIdSetDian,
 			StrResolucion: datos.StrResolucion,
-			IntFormatoFactura: data.IntFormatoFactura,
+			IntFormatoFactura: datos.IntFormatoFactura,
 			IntVersionFe: datos.IntVersionFe,
 			IntDocRefDian: datos.IntDocRefDian,
 			InDespatchReference: datos.InDespatchReference,
@@ -458,19 +458,15 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 		});
 
 		SrvTransacciones.Guardar(ObjTransacciones).then(function (data) {
-			var NuevaTransaccion = [];
 
-			NuevaTransaccion.push(ContruirObjeto(data));
-
-			CodigoTransaccionGlobal = data.IntIdTransaccion;
-			$rootScope.cargarTransacciones(NuevaTransaccion);
-
-			setTimeout(function () {
-				$("#gridTransacciones").dxDataGrid({ focusedRowKey: data.IntIdTransaccion });
-			}, 500);
+			$rootScope.obtenerTransacciones();
+			FocoRegistro(data.IntIdTransaccion);
 
 			$("#gridTransacciones").dxDataGrid("instance").refresh();
 			$("#gridTransacciones").dxDataGrid("instance").focus();
+
+			TransaccionesIrAConsulta();
+			LoadSwalBasic('success', 'Notificación', 'Registro duplicado correctamente.', 'btn btn-success', 'Aceptar');
 
 
 		}, function (response) {
