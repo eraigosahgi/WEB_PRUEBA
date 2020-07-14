@@ -373,6 +373,9 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		value: 0,
 		max: 100,
 		min: 0,
+		inputAttr: {
+			style: "text-align: right;",
+		},
 		format: {
 			type: "percent",
 			precision: ptro_gen_porcentaje_decimales,
@@ -613,6 +616,7 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
+			PlanContableIrAConsulta();
 		}
 	});
 
