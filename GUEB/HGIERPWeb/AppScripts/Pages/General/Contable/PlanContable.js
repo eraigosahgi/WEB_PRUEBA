@@ -449,11 +449,11 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 				Codigo: Datos_Codigo,
 				Descripcion: Datos_Descripcion,
 				Tercero: Datos_Tercero,
-				DocRef: Datos_DocRef,
+				DocRef: Datos_Docref,
 				Base: Datos_Base,
 				Porcentaje: Datos_PorcentajeBase,
 				SaldoTercero: Datos_SaldoTercero,
-				SaldoDocRef: Datos_SaldoDocRef,
+				SaldoDocRef: Datos_SaldoRef,
 				CuentaEQ: txt_hgi_CuentaEQ,
 				Estado: Datos_CuentaActiva
 			});
@@ -493,11 +493,11 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 				Codigo: Datos_Codigo,
 				Descripcion: Datos_Descripcion,
 				Tercero: Datos_Tercero,
-				DocRef: Datos_DocRef,
+				DocRef: Datos_Docref,
 				Base: Datos_Base,
 				Porcentaje: Datos_PorcentajeBase,
 				SaldoTercero: Datos_SaldoTercero,
-				SaldoDocRef: Datos_SaldoDocRef,
+				SaldoDocRef: Datos_SaldoRef,
 				CuentaEQ: txt_hgi_CuentaEQ,
 				Estado: Datos_CuentaActiva
 			});
@@ -508,7 +508,7 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 					Codigo: data.Codigo,
 					Descripcion: data.Descripcion,
 					Tercero: data.Tercero,
-					DocRef: data.DocRef,
+					DocRef: data.Datos_Referencia,
 					Base: data.Base,
 					Porcentaje: data.Porcentaje,
 					SaldoTercero: data.SaldoTercero,
@@ -579,17 +579,17 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 
 	//Editar
 	$rootScope.editarCuenta = function (data) {
-		CodigoCuentaGlobal = data.codigo;
+		CodigoCuentaGlobal = data.IdCuenta;
 
 		Proceso = "Editar";
-		$("#TxtPlanContable_Codigo").dxTextBox({ value: data.codigo });
-		$("#TxtPlanContable_Descripcion").dxTextBox({ value: data.descripcion });
+		$("#TxtPlanContable_Codigo").dxTextBox({ value: data.IdCuenta });
+		$("#TxtPlanContable_Descripcion").dxTextBox({ value: data.Descripcion });
 		$("#TxtPlancontable_Tercero").dxCheckBox({ value: data.Tercero });
-		$("#TxtPlancontable_DocRef").dxCheckBox({ value: data.DocRef });
+		$("#TxtPlancontable_DocRef").dxCheckBox({ value: data.Referencia });
 		$("#TxtPlancontable_Base").dxCheckBox({ value: data.Base });
 		$("#TxtPlancontable_SaldoTercero").dxCheckBox({ value: data.SaldoTercero });
 		$("#TxtPlancontable_SaldoRef").dxCheckBox({ value: data.SaldoRef });
-		$("#TxtPlancontable_PorcentajeBase").dxNumberBox({ value: data.porcentaje });
+		$("#TxtPlancontable_PorcentajeBase").dxNumberBox({ value: data.Porcentaje });
 		Proceso = "Editar";
 		$('input[accesskey="Codigo"]').attr('id', 'txtCodigo');
 		setTimeout(function () {
