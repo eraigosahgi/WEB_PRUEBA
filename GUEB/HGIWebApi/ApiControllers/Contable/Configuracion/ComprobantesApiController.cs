@@ -18,7 +18,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 {
 	public class ComprobantesApiController : ApiController
 	{
-		private string CodigoOpcion = CodigosPermisos.Configuración;
+		private string CodigoOpcion = "20133"; //CodigosPermisos.Configuración;
 
 		#region Consultar
 
@@ -35,11 +35,12 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 				Ctrl_Comprobantes ctrl_comprobantes = new Ctrl_Comprobantes(auth);
 				List<TblComprobantes> datos = ctrl_comprobantes.Consultar();
 
+				Ctrl_Transacciones _transacciones = new Ctrl_Transacciones(auth);
+
 				object resultado;
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
-
 					resultado = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -57,11 +58,10 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 							item.IntManConsecutivo,
 							item.IntRegistros,
 							item.StrDescripcion,
-							item.StrIdComprobante
+							item.StrIdComprobante,
+							transaccion = (!string.IsNullOrEmpty(item.StrIdComprobante)) ? _transacciones.ConsultarTransaccionPorComprobante(item.StrIdComprobante) : ""
 						})
-
 					};
-
 				}
 				else
 				{
@@ -89,6 +89,97 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 		}
 
 
+		//// GET: api/ComprobantesApi
+		//[JwtAuthentication]
+		//[HttpGet]
+		//[Route("api/Comprobantes/ConsultarPorCodigo")]
+		//public HttpResponseMessage ConsultarPorCodigo(string codigo_comprobante)
+		//{
+		//	try
+		//	{
+		//		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+		//		Ctrl_Comprobantes ctrl_comprobantes = new Ctrl_Comprobantes(auth);
+		//		TblComprobantes datos = ctrl_comprobantes.Consultar(codigo_comprobante);
+		//		Ctrl_Transacciones _transacciones = new Ctrl_Transacciones(auth);
+		//		var transaccion = _transacciones.ConsultarPorComprobante(datos.StrIdComprobante);
+		//		Ctrl_ParametrosContabilidadAdm _paramentroscontabilidad = new Ctrl_ParametrosContabilidadAdm(auth);
+		//		var encabezado = _paramentroscontabilidad.Consultar(transaccion.IntIdTransaccion, 1);
+		//		var detalle = _paramentroscontabilidad.Consultar(transaccion.IntIdTransaccion, 0);
+		//		var resultado = new
+		//		{
+		//			auth.App_Opcion_Usuario.Ingresar,
+		//			auth.App_Opcion_Usuario.Editar,
+		//			auth.App_Opcion_Usuario.Eliminar,
+		//			Datos = new
+		//			{
+		//				datos.IdSeguridad,
+		//				datos.IntConsecutivo,
+		//				datos.IntContFecha,
+		//				datos.IntDiferencia,
+		//				datos.IntEmpresa,
+		//				datos.IntFinal,
+		//				datos.IntInicial,
+		//				datos.IntManConsecutivo,
+		//				datos.IntRegistros,
+		//				datos.StrDescripcion,
+		//				datos.StrIdComprobante,
+		//				transaccion = transaccion.IntIdTransaccion,
+		//				tipo_comprobante = transaccion.IntTipoComprobante,
+		//				encabezado = encabezado.Select(e => new
+		//				{
+		//					e.IdSeguridad,
+		//					e.IntValor,
+		//					e.IntResp05,
+		//					e.IntRegimenTercero,
+		//					e.StrNaturaleza,
+		//					e.IntPorcentaje,
+		//					e.StrCuentaPCGA,
+		//					e.StrCuentaNIIF,
+		//					e.StrDocumento,
+		//					e.StrDocRef,
+		//					e.StrNit,
+		//					e.IntBase,
+		//					e.StrDetalle,
+		//					e.StrAgrupar,
+		//					e.IntId
+		//					//e.grupo
+		//				}),
+		//				detalle = detalle.Select(d => new
+		//				{
+		//					d.IdSeguridad,
+		//					d.IntValor,
+		//					d.IntResp05,
+		//					d.IntRegimenTercero,
+		//					d.StrNaturaleza,
+		//					d.IntPorcentaje,
+		//					d.StrCuentaPCGA,
+		//					d.StrCuentaNIIF,
+		//					d.StrDocumento,
+		//					d.StrDocRef,
+		//					d.StrNit,
+		//					d.IntBase,
+		//					d.StrDetalle,
+		//					d.StrAgrupar,
+		//					d.IntId
+		//					//e.grupo
+		//				})
+		//			}
+		//		};
+		//		//Respuesta exitosa
+		//		return Request.CreateResponse(HttpStatusCode.OK, resultado);
+		//	}
+		//	catch (ExcepcionHgi e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+		//	}
+		//	catch (Exception e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+		//	}
+		//}
+
 		// GET: api/ComprobantesApi
 		[JwtAuthentication]
 		[HttpGet]
@@ -107,10 +198,14 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 
 				Ctrl_ParametrosContabilidadAdm _paramentroscontabilidad = new Ctrl_ParametrosContabilidadAdm(auth);
 
+				List<TblParametrosContabilidadAdm> encabezado = null;
+				List<TblParametrosContabilidadAdm> detalle = null;
 
-				var encabezado = _paramentroscontabilidad.Consultar(transaccion.IntIdTransaccion, 1);
-				var detalle = _paramentroscontabilidad.Consultar(transaccion.IntIdTransaccion, 0);
-
+				if (transaccion != null)
+				{
+					encabezado = _paramentroscontabilidad.Consultar(transaccion.IntIdTransaccion, 1);
+					detalle = _paramentroscontabilidad.Consultar(transaccion.IntIdTransaccion, 0);
+				}
 
 				var resultado = new
 				{
@@ -132,42 +227,44 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 						datos.StrIdComprobante,
 						transaccion = transaccion.IntIdTransaccion,
 						tipo_comprobante = transaccion.IntTipoComprobante,
-						encabezado = encabezado.Select(e => new 
-						{
-							e.IdSeguridad,
-							e.IntValor,
-							e.IntResp05,
-							e.IntRegimenTercero,
-							e.StrNaturaleza,
-							e.IntPorcentaje,
-							e.StrCuentaPCGA,
-							e.StrCuentaNIIF,
-							e.StrDocumento,
-							e.StrDocRef,
-							e.StrNit,
-							e.IntBase,
-							e.StrDetalle,
-							e.StrAgrupar,
-							//e.grupo
-						}),
-						detalle = detalle.Select(d => new
-						{
-							d.IdSeguridad,
-							d.IntValor,
-							d.IntResp05,
-							d.IntRegimenTercero,
-							d.StrNaturaleza,
-							d.IntPorcentaje,
-							d.StrCuentaPCGA,
-							d.StrCuentaNIIF,
-							d.StrDocumento,
-							d.StrDocRef,
-							d.StrNit,
-							d.IntBase,
-							d.StrDetalle,
-							d.StrAgrupar,
-							//e.grupo
-						})
+						//encabezado = encabezado.Select(e => new
+						//{
+						//	e.IdSeguridad,
+						//	e.IntValor,
+						//	e.IntResp05,
+						//	e.IntRegimenTercero,
+						//	e.StrNaturaleza,
+						//	e.IntPorcentaje,
+						//	e.StrCuentaPCGA,
+						//	e.StrCuentaNIIF,
+						//	e.StrDocumento,
+						//	e.StrDocRef,
+						//	e.StrNit,
+						//	e.IntBase,
+						//	e.StrDetalle,
+						//	e.StrAgrupar,
+						//	e.IntId
+						//	//e.grupo
+						//}),
+						//detalle = detalle.Select(d => new
+						//{
+						//	d.IdSeguridad,
+						//	d.IntValor,
+						//	d.IntResp05,
+						//	d.IntRegimenTercero,
+						//	d.StrNaturaleza,
+						//	d.IntPorcentaje,
+						//	d.StrCuentaPCGA,
+						//	d.StrCuentaNIIF,
+						//	d.StrDocumento,
+						//	d.StrDocRef,
+						//	d.StrNit,
+						//	d.IntBase,
+						//	d.StrDetalle,
+						//	d.StrAgrupar,
+						//	d.IntId
+						//	//e.grupo
+						//})
 					}
 
 				};
@@ -188,13 +285,6 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 			}
 		}
 
-
-
-
-
-
-
-		// GET: api/TransaccionesApi
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Comprobantes/ConsultarConfiguracion")]
@@ -256,6 +346,146 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 
 		#endregion
 
+		#region Actualizar
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Comprobantes/Actualizar")]
+		public HttpResponseMessage Actualizar(string codigo_transaccion, TblComprobantes comprobante)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_Comprobantes ctrl_comprobantes = new Ctrl_Comprobantes(auth);
+				TblComprobantes datos = ctrl_comprobantes.Actualizar(comprobante);
+
+
+
+				var resultado = new
+				{
+					datos.IdSeguridad,
+					datos.IntConsecutivo,
+					datos.IntContFecha,
+					datos.IntDiferencia,
+					datos.IntEmpresa,
+					datos.IntFinal,
+					datos.IntInicial,
+					datos.IntManConsecutivo,
+					datos.IntRegistros,
+					datos.StrDescripcion,
+					datos.StrIdComprobante
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		#endregion
+
+		#region Insertar
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/Comprobantes/Insertar")]
+		public HttpResponseMessage Insertar(string codigo_transaccion, TblComprobantes comprobante)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_Comprobantes ctrl_comprobantes = new Ctrl_Comprobantes(auth);
+				TblComprobantes datos = ctrl_comprobantes.Insertar(comprobante);
+
+				var resultado = new
+				{
+					datos.IdSeguridad,
+					datos.IntConsecutivo,
+					datos.IntContFecha,
+					datos.IntDiferencia,
+					datos.IntEmpresa,
+					datos.IntFinal,
+					datos.IntInicial,
+					datos.IntManConsecutivo,
+					datos.IntRegistros,
+					datos.StrDescripcion,
+					datos.StrIdComprobante
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
+
+		#region Eliminar
+
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/Comprobantes/Eliminar")]
+		public HttpResponseMessage Eliminar(Guid IdSeguridad)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				Ctrl_Comprobantes ctrl_comprobantes = new Ctrl_Comprobantes(auth);
+				TblComprobantes datos = ctrl_comprobantes.Eliminar(IdSeguridad);
+
+				var resultado = new
+				{
+					datos.IdSeguridad,
+					datos.IntConsecutivo,
+					datos.IntContFecha,
+					datos.IntDiferencia,
+					datos.IntEmpresa,
+					datos.IntFinal,
+					datos.IntInicial,
+					datos.IntManConsecutivo,
+					datos.IntRegistros,
+					datos.StrDescripcion,
+					datos.StrIdComprobante
+				};
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		#endregion
 
 	}
 }

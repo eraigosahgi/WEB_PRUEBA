@@ -95,7 +95,7 @@ namespace HGICtrlGeneral.Configuracion
 				objeto_retorno.IntConceptoDocAdicional = objeto.IntConceptoDocAdicional;
 				objeto_retorno.IntForPagoDIAN = objeto.IntForPagoDIAN;
 				objeto_retorno.IntGratis = objeto.IntGratis;
-				
+
 				objeto_retorno.IntIvaIncluido = objeto.IntIvaIncluido;
 				objeto_retorno.IntManImpuesto1 = objeto.IntManImpuesto1;
 
@@ -241,6 +241,31 @@ namespace HGICtrlGeneral.Configuracion
 			return datos;
 		}
 
+		/// <summary>
+		/// Obtiene la transacción según el comprobante
+		/// </summary>
+		/// <param name="codigo">código</param>
+		/// <returns>objeto</returns>
+		public string ConsultarTransaccionPorComprobante(string codigo_comprobante)
+		{
+			if (string.IsNullOrEmpty(codigo_comprobante))
+				throw new ApplicationException("No se encontró el código del comprobante.");
+
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							&& item.StrComprobante.Equals(codigo_comprobante)
+						 select item).FirstOrDefault();
+
+			if (datos != null)
+			{
+				return datos.IntIdTransaccion;
+			}
+			else
+			{
+				return "";
+			}
+		}
+
 
 
 
@@ -267,7 +292,7 @@ namespace HGICtrlGeneral.Configuracion
 				objeto.IntCasos = 0;
 				objeto.IntParametro1 = 0;
 				objeto.IntOpControlReferencia = 0;
-				objeto.IntPagos = 0;				
+				objeto.IntPagos = 0;
 				objeto.IntConceptoDocAdicional = 0;
 				objeto.IntGratis = 0;
 				objeto.IntVlrBaseImpto = 0;

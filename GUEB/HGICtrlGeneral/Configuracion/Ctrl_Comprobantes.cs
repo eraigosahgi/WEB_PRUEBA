@@ -12,13 +12,71 @@ namespace HGICtrlGeneral.Configuracion
 	public class Ctrl_Comprobantes : BaseObject<TblComprobantes>
 	{
 
-
 		#region Constructores 
 
 		public Ctrl_Comprobantes(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
 		#endregion
 
+		#region Actualizar
+		public TblComprobantes Actualizar(TblComprobantes objeto)
+		{
+
+			TblComprobantes objeto_bd = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+
+				objeto_bd = Consultar(objeto.StrIdComprobante);
+
+				if (objeto_bd == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+
+				objeto_bd.StrDescripcion = objeto.StrDescripcion;
+				objeto_bd.IntManConsecutivo = objeto.IntManConsecutivo;
+
+				this.Edit(objeto_bd);
+
+			}
+			catch (ExcepcionHgi e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Parametro Comprobante '{0}'", objeto.StrDescripcion);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}", objeto.StrIdComprobante), "Parametro Comprobante", e.Message, e.InnerException.Message);
+				}
+				else
+				{
+					mensaje_adicional = e.Excepcion.Message;
+				}
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			//TblComprobantes objeto_bd2 = ConsultarPorCodigo(objeto_bd.IntTransaccion, objeto_bd.IntDocumento);
+
+			//List<TblDetalleDocumentos> detalle = new List<TblDetalleDocumentos>();
+			//Ctrl_DocumentosDetalle ctrl_detalle = new Ctrl_DocumentosDetalle(autenticacion);
+			//detalle = ctrl_detalle.Consultar(objeto_bd.IntTransaccion, objeto_bd.IntDocumento);
+
+			//objeto_bd2.TblDetalleDocumentos = detalle;
+			return objeto_bd;
+		}
+
+
+
+
+		#endregion
+
+		#region Insertar
 		/// <summary>
 		/// Crear
 		/// </summary>
@@ -58,35 +116,41 @@ namespace HGICtrlGeneral.Configuracion
 
 			return objeto_retorno;
 		}
+		#endregion
 
+		#region Eliminar
 		/// <summary>
 		/// Eliminar
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
 		/// <returns>objeto</returns>
-		public TblComprobantes Eliminar(TblComprobantes objeto)
+		public TblComprobantes Eliminar(Guid IdSeguridad)
 		{
 			TblComprobantes objeto_retorno = null;
 
 			try
 			{
-				if (objeto == null)
+				objeto_retorno = Consultar(IdSeguridad);
+
+
+				if (objeto_retorno == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				this.Delete(objeto);
+				this.Delete(objeto_retorno);
 			}
 			catch (Exception e)
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdComprobante);
+				if (objeto_retorno != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto_retorno.StrIdComprobante);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
 			}
 
 			return objeto_retorno;
 		}
+		#endregion
 
 		#region Consultar
 
@@ -98,7 +162,7 @@ namespace HGICtrlGeneral.Configuracion
 		{
 			var datos = (from item in context.TblComprobantes
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				select item).ToList();
+						 select item).ToList();
 
 			return datos;
 		}
@@ -115,14 +179,38 @@ namespace HGICtrlGeneral.Configuracion
 
 			var datos = (from item in context.TblComprobantes
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && item.StrIdComprobante.Equals(codigo)
-				select item).FirstOrDefault();
+					  && item.StrIdComprobante.Equals(codigo)
+						 select item).FirstOrDefault();
 
 			if (datos.IntManConsecutivo == null)
 				datos.IntManConsecutivo = 0;
 
 			return datos;
 		}
+
+
+		/// <summary>
+		/// Obtiene datos por código
+		/// </summary>
+		/// <param name="codigo">código</param>
+		/// <returns>objeto</returns>
+		public TblComprobantes Consultar(Guid codigo)
+		{
+			if (string.IsNullOrEmpty(codigo.ToString()))
+				throw new ApplicationException("No se encontró el código.");
+
+			var datos = (from item in context.TblComprobantes
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+					  && item.IdSeguridad == codigo
+						 select item).FirstOrDefault();
+
+			if (datos.IntManConsecutivo == null)
+				datos.IntManConsecutivo = 0;
+
+			return datos;
+		}
+
+
 
 
 		#endregion
@@ -164,5 +252,6 @@ namespace HGICtrlGeneral.Configuracion
 		}
 
 		#endregion
+
 	}
 }

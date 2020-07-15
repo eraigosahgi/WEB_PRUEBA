@@ -44,11 +44,71 @@
 			return $q.reject(response.data);
 		});
 	}
-	
 
+	//Editar
+	this.Editar = function (codigo_transaccion, comprobante) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Comprobantes/Actualizar?codigo_transaccion=' + codigo_transaccion, data: comprobante, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 
-
-
-
-
+	//Insertar
+	this.Guardar = function (codigo_transaccion, comprobante) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Comprobantes/Insertar?codigo_transaccion=' + codigo_transaccion, data: comprobante, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+	//Eliminar 
+	this.Eliminar = function (IdSeguridad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Comprobantes/Eliminar?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+	//Detalle Comprobantes
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	//Consulta
+	this.ObtenerParametrosContabilidadAdm = function (codigo_transaccion, tipo) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ParametrosContabilidadAdm/Consultar?codigo_transaccion=' + codigo_transaccion + '&tipo=' + tipo).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+	//Editar
+	this.EditarParametrosContabilidadAdm = function (parametro_contable) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ParametrosContabilidadAdm/Actualizar/', data: parametro_contable, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+	//Insertar
+	this.GuardarParametrosContabilidadAdm = function (parametro_contable) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ParametrosContabilidadAdm/Insertar/', data: parametro_contable, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+	//Eliminar 
+	this.EliminarParametrosContabilidadAdm = function (IdSeguridad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ParametrosContabilidadAdm/Eliminar?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 });

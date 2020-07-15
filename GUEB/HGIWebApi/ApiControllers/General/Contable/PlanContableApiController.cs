@@ -77,7 +77,8 @@ namespace HGIWebApi.ApiControllers.General.Contable
 					resultado = plan.Select(d => new
 					{
 						Codigo = d.IdCuenta,
-						Descripcion = d.Descripcion
+						Descripcion = d.Descripcion,
+						CuentaMovimiento = d.CuentaMovimiento
 					});
 
 				}
@@ -116,7 +117,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 				object resultado;
 				//Resultado de validación con permisos
 
-			
+
 				if (valida_permiso)
 				{
 					resultado = plan.Select(d => new
@@ -132,7 +133,8 @@ namespace HGIWebApi.ApiControllers.General.Contable
 					resultado = plan.Select(d => new
 					{
 						Codigo = d.IdCuenta,
-						Descripcion = d.Descripcion
+						Descripcion = d.Descripcion,
+						CuentaMovimiento = d.CuentaMovimiento
 					});
 
 				}
@@ -291,7 +293,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 
 				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
 
-				PlanContable datos = _plancontable.Consultar(IdCuenta,modo_contable);
+				PlanContable datos = _plancontable.Consultar(IdCuenta, modo_contable);
 
 				datos = _plancontable.Eliminar(datos);
 

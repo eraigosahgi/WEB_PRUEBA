@@ -13,13 +13,13 @@ namespace HGICtrlGeneral.Configuracion
 {
 	public class Ctrl_ParametrosContabilidadAdm : BaseObject<TblParametrosContabilidadAdm>
 	{
-
-
 		#region Constructores 
 
 		public Ctrl_ParametrosContabilidadAdm(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
 		#endregion
+
+		#region Insertar
 
 		/// <summary>
 		/// Crear
@@ -35,7 +35,7 @@ namespace HGICtrlGeneral.Configuracion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				//objeto = Convertir(objeto);
+				objeto = Convertir(objeto);
 
 				objeto_retorno = this.Add(objeto);
 			}
@@ -59,36 +59,43 @@ namespace HGICtrlGeneral.Configuracion
 			}
 
 			return objeto_retorno;
-		}
+		} 
+		#endregion
 
+		#region Eliminar
 		/// <summary>
 		/// Eliminar
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
 		/// <returns>objeto</returns>
-		public TblParametrosContabilidadAdm Eliminar(TblParametrosContabilidadAdm objeto)
+		public TblParametrosContabilidadAdm Eliminar(Guid IdSeguridad)
 		{
 			TblParametrosContabilidadAdm objeto_retorno = null;
 
 			try
 			{
-				if (objeto == null)
+
+				objeto_retorno = Consultar(IdSeguridad);
+
+
+				if (objeto_retorno == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				this.Delete(objeto);
+				this.Delete(objeto_retorno);
 			}
 			catch (Exception e)
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.IntId);
+				if (objeto_retorno != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto_retorno.IntId);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
 			}
 
 			return objeto_retorno;
-		}
+		} 
+		#endregion
 
 		#region Consultar
 
@@ -106,6 +113,34 @@ namespace HGICtrlGeneral.Configuracion
 
 			return datos;
 		}
+
+
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public TblParametrosContabilidadAdm Consultar(Guid IdSeguridad)
+		{
+			var datos = (from item in context.TblParametrosContabilidadAdm
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && item.IdSeguridad == IdSeguridad
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+
+
+		public TblParametrosContabilidadAdm ConsultarPorCodigo(Guid codigo)
+		{
+			var datos = (from item in context.TblParametrosContabilidadAdm
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && item.IdSeguridad == codigo
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
 
 		/// <summary>
 		/// Obtiene datos por código
@@ -126,41 +161,114 @@ namespace HGICtrlGeneral.Configuracion
 
 		#endregion
 
+		#region Actualizar
+		public TblParametrosContabilidadAdm Actualizar(TblParametrosContabilidadAdm objeto)
+		{
+
+			TblParametrosContabilidadAdm objeto_bd = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+
+				objeto_bd = ConsultarPorCodigo(objeto.IdSeguridad);
+
+				if (objeto_bd == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+
+				objeto_bd.IntBase = objeto.IntBase;
+				objeto_bd.IntPorcentaje = objeto.IntPorcentaje;
+				objeto_bd.IntRegimenTercero = objeto.IntRegimenTercero;
+				objeto_bd.IntResp05 = objeto.IntResp05;
+				objeto_bd.IntValor = objeto.IntValor;
+				objeto_bd.StrAgrupar = objeto.StrAgrupar;
+				objeto_bd.StrCuentaNIIF = objeto.StrCuentaNIIF;
+				objeto_bd.StrCuentaPCGA = objeto.StrCuentaPCGA;
+				objeto_bd.StrDetalle = objeto.StrDetalle;
+				objeto_bd.StrDocRef = objeto.StrDocRef;
+				objeto_bd.StrDocumento = objeto.StrDocumento;
+				objeto_bd.StrNaturaleza = objeto.StrNaturaleza;
+
+				this.Edit(objeto_bd);
+
+			}
+			catch (ExcepcionHgi e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Parametro Comprobante '{0}'", objeto.IntTransaccion);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}", objeto.IntTransaccion), "Parametro Comprobante", e.Message, e.InnerException.Message);
+				}
+				else
+				{
+					mensaje_adicional = e.Excepcion.Message;
+				}
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			//TblParametrosContabilidadAdm objeto_bd2 = ConsultarPorCodigo(objeto_bd.IntTransaccion, objeto_bd.IntDocumento);
+
+			//List<TblDetalleDocumentos> detalle = new List<TblDetalleDocumentos>();
+			//Ctrl_DocumentosDetalle ctrl_detalle = new Ctrl_DocumentosDetalle(autenticacion);
+			//detalle = ctrl_detalle.Consultar(objeto_bd.IntTransaccion, objeto_bd.IntDocumento);
+
+			//objeto_bd2.TblDetalleDocumentos = detalle;
+			return objeto_bd;
+		}
+
+
+
+
+		#endregion
+
 		#region Convertir
 
 
-		//public TblParametrosContabilidadAdm Convertir(TblParametrosContabilidadAdm objeto)
-		//{
-		//	try
-		//	{
-		//		if (objeto == null)
-		//			throw new ApplicationException("No se encontraron datos.");
+		public TblParametrosContabilidadAdm Convertir(TblParametrosContabilidadAdm objeto)
+		{
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-		//		//General
-		//		objeto.IntEmpresa = this.autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-		//		objeto.IntConsecutivo = 0;
-		//		objeto.IntInicial = 0;
-		//		objeto.IntFinal = 0;
-		//		objeto.IntDiferencia = 0;
-		//		objeto.IntContFecha = 0;
-		//		objeto.IdSeguridad = Guid.NewGuid();
+				//General
+				objeto.IdSeguridad = Guid.NewGuid();
+				objeto.IntEmpresa = this.autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				objeto.StrSucursal = "0";
+				objeto.IntOriCCosto = 0;
+				objeto.StrCCosto = "0";
+				objeto.StrSubCCosto = "0";
+				objeto.StrTercero2 = "0";
+				objeto.IntBase2 = "";
+				objeto.IntVigente = 1;
+				objeto.StrFPago = "*";
+				objeto.IntTipoTercero = "";
+				objeto.StrParametro1Tercero = "";
+				objeto.StrTarActividad = "";
 
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-		//	}
-		//	catch (Exception e)
-		//	{
-		//		string mensaje_adicional = string.Empty;
+				if (objeto != null)
+					mensaje_adicional = string.Format("Comprobante '{0}'", objeto.IntTransaccion);
 
-		//		if (objeto != null)
-		//			mensaje_adicional = string.Format("Comprobante '{0}'", objeto.IntTransaccion);
+				Cl_RegistroLog.Guardar(objeto.IntTransaccion, "Comprobantes", e.Message, e.InnerException.Message);
 
-		//		Cl_RegistroLog.Guardar(objeto.IntTransaccion, "Comprobantes", e.Message, e.InnerException.Message);
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-		//		ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-		//	}
-
-		//	return objeto;
-		//}
+			return objeto;
+		}
 
 		#endregion
 	}
