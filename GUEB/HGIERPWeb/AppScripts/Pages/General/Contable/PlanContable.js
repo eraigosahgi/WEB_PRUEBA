@@ -221,7 +221,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 			 		}).appendTo(container);
 			 	}
 			 }, {
-			 	caption: "Activo",
+			 	caption: "Cuenta Activa",
 			 	dataField: "IntEstado",
 			 	width: "10%",
 			 	alignment: "center",
@@ -242,7 +242,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 
 	//Eliminar Cuenta
 	$rootScope.EliminarCuenta = function (PlanContable) {
-		SrvPlanContable.Eliminar(PlanContable).then(function (data) {
+		SrvPlanContable.Eliminar(PlanContable, modo_contable).then(function (data) {
 			AlmacenPlanContable.push([{
 				type: "remove",
 				key: PlanContable
@@ -267,7 +267,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 
 app.controller('PlanContableGestionController', function PlanContableGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvPlanContable) {
 	
-	var Datos_Codigo,
+	var Datos_IdCuenta,
 		Datos_Descripcion,
 		Datos_Tercero,
 		Datos_Docref,
@@ -275,6 +275,7 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		Datos_PorcentajeBase,
 		Datos_SaldoTercero,
 		Datos_SaldoRef,
+		Datos_CuentaEqui,
 		Datos_CuentaActiva,
 		Datos_Modo,
 		Proceso = "Nuevo";
@@ -292,7 +293,7 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		name: "controlTxtPlanContable_Codigo",
 		accessKey: "IdCuenta",
 		onValueChanged: function(data) {
-			Datos_Codigo = data.value;
+			Datos_IdCuenta = data.value;
 		},
 		onFocusOut: function(data) {
 			if (Proceso == "Nuevo") {
@@ -412,16 +413,17 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 			Datos_CuentaActiva = data.value;
 		}
 	});
-
+	//urlapi: 'api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=false&valida_permiso=true',
 	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Cuenta Equivalente',
-		urlapi: 'api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=false&valida_permiso=true',
+		Titulo:'Cuenta Equivalente',
+		Nombre: 'TxtPlancontable_CuentaEQ',
+		urlapi: 'api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=false&valida_permiso=false',
 		ValidarVacio: true,
 		index: opcion_permiso + 1008,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function(Datos) {
-		$scope.txtPlancontable_CuentaEQ = Datos;
+		$scope.TxtPlancontable_CuentaEQ = Datos;
 	});
 
 	//Botón guardar
@@ -446,7 +448,7 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		if (Proceso == "Nuevo") {
 
 			var ObjPlanContable = ({
-				Codigo: Datos_Codigo,
+				IdCuenta: Datos_IdCuenta,
 				Descripcion: Datos_Descripcion,
 				Tercero: Datos_Tercero,
 				DocRef: Datos_Docref,
@@ -454,14 +456,15 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 				Porcentaje: Datos_PorcentajeBase,
 				SaldoTercero: Datos_SaldoTercero,
 				SaldoDocRef: Datos_SaldoRef,
-				CuentaEQ: txt_hgi_CuentaEQ,
-				Estado: Datos_CuentaActiva
+				CuentaEQ: txt_hgi_TxtPlancontable_CuentaEQ,
+				Estado: Datos_CuentaActiva,
+				Modo: modo_contable
 			});
 
 			SrvPlanContable.Guardar(ObjPlanContable).then(function (data) {
 				data = data.Datos;
 				var NuevaCuenta = [{
-					Codigo: data.Codigo,
+					IdCuenta: data.IdCuenta,
 					Descripcion: data.Descripcion,
 					Tercero: data.Tercero,
 					DocRef: data.DocRef,
@@ -471,17 +474,20 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 					SaldoDocRef: data.SaldoDocRef,
 					CuentaEQ: data.CuentaEQ,
 					Estado: Datos_CuentaActiva,
+					Modo: modo_contable
 				}];
-				CodigoCuentaGlobal = data.Codigo;
-				$rootScope.cargarCuenta(NuevaCuenta);
-				FocoRegistro(data.Codigo);
+				//CodigoCuentaGlobal = data.IdCuenta;
+				//$rootScope.cargarCuenta(NuevaCuenta);
+
+				$rootScope.obtenerPlanContable();
+				FocoRegistro(data.IdCuenta);
 
 				$("#gridPlanContable").dxDataGrid("instance").refresh();
 				$("#gridPlanContable").dxDataGrid("instance").focus();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
-				//Cierro la vista modal
-				cerrarModal('modal_PlanContable');
+				PlanContableIrAConsulta();
+				limpiarCuenta();
 			}, function (response) {
 				$('#TxtPlanContable_Codigo').focus();
 			});
@@ -490,7 +496,7 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		if (Proceso == "Editar") {
 
 			var ObjPlanContable = ({
-				Codigo: Datos_Codigo,
+				IdCuenta: Datos_IdCuenta,
 				Descripcion: Datos_Descripcion,
 				Tercero: Datos_Tercero,
 				DocRef: Datos_Docref,
@@ -498,14 +504,15 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 				Porcentaje: Datos_PorcentajeBase,
 				SaldoTercero: Datos_SaldoTercero,
 				SaldoDocRef: Datos_SaldoRef,
-				CuentaEQ: txt_hgi_CuentaEQ,
-				Estado: Datos_CuentaActiva
+				CuentaEQ: txt_hgi_TxtPlancontable_CuentaEQ,
+				Estado: Datos_CuentaActiva,
+				Modo: modo_contable
 			});
 
 			SrvPlanContable.Editar(ObjPlanContable, CodigoCuentaGlobal).then(function (data) {
 				data = data.Datos;
 				var CuentaActualizada = {
-					Codigo: data.Codigo,
+					IdCuenta: data.IdCuenta,
 					Descripcion: data.Descripcion,
 					Tercero: data.Tercero,
 					DocRef: data.Datos_Referencia,
@@ -515,10 +522,12 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 					SaldoDocRef: data.SaldoDocRef,
 					CuentaEQ: data.CuentaEQ,
 					Estado: Datos_CuentaActiva,
+					Modo: modo_contable
 				};
 
+				/*
 				//Validamos si cambio la clave primaria del Maestro
-				if (data.Codigo != CodigoCuentaGlobal) {
+				if (data.IdCuenta != CodigoCuentaGlobal) {
 
 					//Eliminamos la TarifaIva
 					AlmacenPlanContable.push([{
@@ -526,25 +535,26 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 						key: CodigoCuentaGlobal
 					}]);
 					//Se carga nuevamente la TarifaIva					
-					$rootScope.cargarPlancontable([TarifaIvaActualizada]);
+					$rootScope.cargarPlancontable([CuentaActualizada]);
 				} else {
 					//Si solo cambio datos del maestro, entonces solo hacemos update
 					AlmacenPlanContable.push([{
 						type: "update",
 						key: CodigoCuentaGlobal,
-						data: TarifaIvaActualizada
+						data: CuentaActualizada
 					}]);
 				}
-				CuentaActualizada = data.Codigo;
-				limpiarCuenta();
-				FocoRegistro(data.Codigo);
+				CuentaActualizada = data.IdCuenta;
+				*/
+				$rootScope.obtenerPlanContable();
+				FocoRegistro(data.IdCuenta);
 
 				$("#gridPlanContable").dxDataGrid("instance").refresh();
 				$("#gridPlanContable").dxDataGrid("instance").focus();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
-				//Cierro la vista modal				
-				cerrarModal('modal_PlanContable');
+				PlanContableIrAConsulta();
+				limpiarCuenta();
 			}, function (response) {
 				$('#TxtPlanContable_Codigo').focus();
 			});
@@ -570,10 +580,12 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		$("#TxtPlancontable_SaldoTercero").dxCheckBox({ value: 0 });
 		$("#TxtPlancontable_SaldoRef").dxCheckBox({ value: 0 });
 		$("#TxtPlancontable_PorcentajeBase").dxNumberBox({ value: "0" });
+		$("#TxtPlancontable_Estado").dxCheckBox({ value: 1 });
+		Set_TxtPlancontable_CuentaEQ("0");
 		Proceso = "Nuevo";
-		$('input[accesskey="Codigo"]').attr('id', 'txtCodigo');
+		$('input[accesskey="Codigo"]').attr('id', 'TxtPlanContable_Codigo');
 		setTimeout(function () {
-			$('#txtCodigo').focus();
+			$('#TxtPlanContable_Codigo').focus();
 		}, 500);
 	}
 
@@ -590,10 +602,12 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		$("#TxtPlancontable_SaldoTercero").dxCheckBox({ value: data.SaldoTercero });
 		$("#TxtPlancontable_SaldoRef").dxCheckBox({ value: data.SaldoRef });
 		$("#TxtPlancontable_PorcentajeBase").dxNumberBox({ value: data.Porcentaje });
+		$("#TxtPlancontable_Estado").dxCheckBox({ value: data.Estado });
+		Set_TxtPlancontable_CuentaEQ(data.CuentaEQ);
 		Proceso = "Editar";
-		$('input[accesskey="Codigo"]').attr('id', 'txtCodigo');
+		$('input[accesskey="Codigo"]').attr('id', 'TxtPlanContable_Codigo');
 		setTimeout(function () {
-			$('#txtCodigo').focus();
+			$('#TxtPlanContable_Codigo').focus();
 		}, 100);
 	}
 
@@ -606,6 +620,8 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		$("#TxtPlancontable_SaldoTercero").dxCheckBox({ value: 0 });
 		$("#TxtPlancontable_SaldoRef").dxCheckBox({ value: 0 });
 		$("#TxtPlancontable_PorcentajeBase").dxNumberBox({ value: "0" });
+		$("#TxtPlancontable_Estado").dxCheckBox({ value: 0 });
+		Set_TxtPlancontable_CuentaEQ("0");
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
 	}

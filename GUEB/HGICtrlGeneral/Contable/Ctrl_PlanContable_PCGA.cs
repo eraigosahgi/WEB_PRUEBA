@@ -132,7 +132,7 @@ namespace HGICtrlGeneral.Contable
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Edit(objeto_retorno);
+				objeto_retorno = this.Edit(objeto);
 			}
 			catch (Exception e)
 			{
