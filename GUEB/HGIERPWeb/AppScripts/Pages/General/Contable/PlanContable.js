@@ -292,6 +292,9 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		tabIndex: opcion_permiso + 999,
 		name: "controlTxtPlanContable_Codigo",
 		accessKey: "IdCuenta",
+		inputAttr: {
+			id: "TxtPlanContable_Codigo_Cursor",
+		},
 		onValueChanged: function(data) {
 			Datos_IdCuenta = data.value;
 		},
@@ -583,9 +586,9 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		$("#TxtPlancontable_Estado").dxCheckBox({ value: 1 });
 		Set_TxtPlancontable_CuentaEQ("0");
 		Proceso = "Nuevo";
-		$('input[accesskey="Codigo"]').attr('id', 'TxtPlanContable_Codigo');
+		//$('input[accesskey="Codigo"]').attr('id', 'TxtPlanContable_Codigo');
 		setTimeout(function () {
-			$('#TxtPlanContable_Codigo').focus();
+			$('#TxtPlanContable_Codigo_Cursor').focus();
 		}, 500);
 	}
 
@@ -605,10 +608,10 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		$("#TxtPlancontable_Estado").dxCheckBox({ value: data.Estado });
 		Set_TxtPlancontable_CuentaEQ(data.CuentaEQ);
 		Proceso = "Editar";
-		$('input[accesskey="Codigo"]').attr('id', 'TxtPlanContable_Codigo');
+		//$('input[accesskey="Codigo"]').attr('id', 'TxtPlanContable_Codigo');
 		setTimeout(function () {
-			$('#TxtPlanContable_Codigo').focus();
-		}, 100);
+			$('#TxtPlanContable_Codigo_Cursor').focus();
+		}, 500);
 	}
 
 	limpiarCuenta = function () {
