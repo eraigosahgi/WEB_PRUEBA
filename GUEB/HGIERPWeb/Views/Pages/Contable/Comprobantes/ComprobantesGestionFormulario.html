@@ -3,19 +3,23 @@
 	<form id="frmComprobantes">
 		<div style="margin:20px">
 
+			<div class="dx-field-label" style="margin-top:-30px">Origen</div>
+			<hr>
+			<!--VALOR-->
 			<div class="dx-field">
 				<div class="dx-field-label">Valor</div>
 				<div class="dx-field-value">
 					<div data-hgi-combo="txtMaestroGestionFormulario_Valor"></div>
 				</div>
 			</div>
+			<!--Resp05-->
 			<div class="dx-field">
 				<div class="dx-field-label">Resp05</div>
 				<div class="dx-field-value">
 					<div id="txtMaestroGestionFormulario_Resp05"></div>
 				</div>
 			</div>
-
+			<!--Regimen Tercero-->
 			<div class="dx-field">
 				<div class="dx-field-label">Regimen Tercero</div>
 				<div class="dx-field-value">
@@ -23,6 +27,31 @@
 				</div>
 			</div>
 
+			<div id="MaestroComprobantesCamposAdicionales">
+				<!--Iva-->
+				<div class="dx-field">
+					<div class="dx-field-label">Iva</div>
+					<div class="dx-field-value">
+						<div data-hgi-combo="txtMaestroGestionFormulario_iva"></div>
+					</div>
+				</div>
+				<!--Impuesto 1-->
+				<div class="dx-field">
+					<div class="dx-field-label">Impuesto 1</div>
+					<div class="dx-field-value">
+						<div data-hgi-combo="txtMaestroGestionFormulario_impuesto1"></div>
+					</div>
+				</div>
+				<!--Rte Fte-->
+				<div class="dx-field">
+					<div class="dx-field-label">Rte Fte</div>
+					<div class="dx-field-value">
+						<div data-hgi-combo="txtMaestroGestionFormulario_retfte"></div>
+					</div>
+				</div>
+			</div>
+			<br>
+			<div class="dx-field-label" style="margin-top:-20px">Destino</div>
 			<hr>
 
 			<div class="row">
@@ -92,7 +121,7 @@
 						</div>
 					</div>
 
-					
+
 
 				</div>
 
@@ -109,7 +138,6 @@
 				</div>
 			</div>
 			<!--/Panel de botones-->
-
 		</div>
 	</form>
 </div>

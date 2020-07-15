@@ -360,7 +360,9 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 				Ctrl_Comprobantes ctrl_comprobantes = new Ctrl_Comprobantes(auth);
 				TblComprobantes datos = ctrl_comprobantes.Actualizar(comprobante);
 
-
+				Ctrl_Transacciones ctrlTransacciones = new Ctrl_Transacciones(auth);
+				//actualiza el comprobante en la transaccion
+				var comprobanteactualizado = ctrlTransacciones.ActualizarComprobante(comprobante.StrIdComprobante, codigo_transaccion);
 
 				var resultado = new
 				{
@@ -408,6 +410,10 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 				Ctrl_Comprobantes ctrl_comprobantes = new Ctrl_Comprobantes(auth);
 				TblComprobantes datos = ctrl_comprobantes.Insertar(comprobante);
 
+				Ctrl_Transacciones ctrlTransacciones = new Ctrl_Transacciones(auth);
+				//actualiza el comprobante en la transaccion
+				var comprobanteactualizado = ctrlTransacciones.ActualizarComprobante(comprobante.StrIdComprobante, codigo_transaccion);
+
 				var resultado = new
 				{
 					datos.IdSeguridad,
@@ -453,6 +459,10 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 
 				Ctrl_Comprobantes ctrl_comprobantes = new Ctrl_Comprobantes(auth);
 				TblComprobantes datos = ctrl_comprobantes.Eliminar(IdSeguridad);
+
+				Ctrl_Transacciones ctrlTransacciones = new Ctrl_Transacciones(auth);
+				//actualiza el comprobante en la transaccion
+				var comprobanteactualizado = ctrlTransacciones.limpiarComprobante(datos.StrIdComprobante);
 
 				var resultado = new
 				{

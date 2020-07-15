@@ -178,10 +178,12 @@ namespace HGICtrlGeneral.Configuracion
 				if (objeto_bd == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-
 				objeto_bd.IntBase = objeto.IntBase;
 				objeto_bd.IntPorcentaje = objeto.IntPorcentaje;
 				objeto_bd.IntRegimenTercero = objeto.IntRegimenTercero;
+				objeto_bd.StrIva = objeto.StrIva;
+				objeto_bd.StrImpuesto1 = objeto.StrImpuesto1;
+				objeto_bd.StrIRetFte = objeto.StrIRetFte;
 				objeto_bd.IntResp05 = objeto.IntResp05;
 				objeto_bd.IntValor = objeto.IntValor;
 				objeto_bd.StrAgrupar = objeto.StrAgrupar;

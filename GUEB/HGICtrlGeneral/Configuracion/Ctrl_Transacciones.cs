@@ -204,6 +204,15 @@ namespace HGICtrlGeneral.Configuracion
 			return datos;
 		}
 
+		public List<TblTransacciones> ConsultarMaestro()
+		{
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 select item).ToList();
+
+			return datos;
+		}
+
 		/// <summary>
 		/// Obtiene datos por código
 		/// </summary>
@@ -373,6 +382,122 @@ namespace HGICtrlGeneral.Configuracion
 
 			return objeto;
 		}
+
+		#endregion
+
+
+
+
+
+
+
+		#region Comprobantes
+
+		/// <summary>
+		/// Actualizar Comprobante en la tabla de transacciones
+		/// </summary>
+		/// <param name="codigo_comprobante">codigo de comprobante</param>
+		/// <param name="codigo_transaccion"> codigo de transacción</param>
+		/// <returns>true si se ejecuto con exito</returns>
+		public bool ActualizarComprobante(string codigo_comprobante, string codigo_transaccion)
+		{
+			try
+			{
+				if (string.IsNullOrEmpty(codigo_comprobante))
+					throw new ApplicationException("No se encontró el código del comprobante.");
+
+				if (string.IsNullOrEmpty(codigo_transaccion))
+					throw new ApplicationException("No se encontró el código de la transacción.");
+
+
+				//Consultamos la transacción
+				TblTransacciones transaccion = (from item in context.TblTransacciones
+												where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+												   && item.IntIdTransaccion.Equals(codigo_transaccion)
+												select item).FirstOrDefault();
+
+
+				//Si la transacción no existe, retornamos un false ya que no se puede hacer mas nada.
+				if (transaccion != null)
+				{
+					//Si la transacción existe, entonces validamos que realmente tenga el comprobante que se esta enviando.
+					if (transaccion.StrComprobante != codigo_comprobante)
+					{
+						transaccion.StrComprobante = codigo_comprobante;
+
+						this.Edit(transaccion);
+
+					}
+
+					//Luego necesitamos buscar todas las transacciones que tienen este comprobante para quitarlo ya que  debe estar este comprobante, solo en la transacción indicada
+					List<TblTransacciones> transacciones = (from item in context.TblTransacciones
+															where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+															&& item.StrComprobante.Equals(codigo_comprobante)
+															&& item.IntIdTransaccion != codigo_transaccion
+															select item).ToList();
+
+					//Recorro todas las transacciones que tienen el mismo comprobante y les asigno un string.empty
+					foreach (var item in transacciones)
+					{
+						item.StrComprobante = string.Empty;
+						this.Edit(item);
+					}
+
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			catch (Exception e)
+			{
+				Cl_RegistroLog.Guardar(codigo_transaccion, "codigo_transaccion", e.Message, e.InnerException.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.NINGUNO, e.Message);
+				throw e;
+			}
+		}
+
+
+		/// <summary>
+		/// Limpia el Comprobante en las transacciones
+		/// </summary>
+		/// <param name="codigo_comprobante">codigo de comprobante</param>
+		/// <param name="codigo_transaccion"> codigo de transacción</param>
+		/// <returns>true si se ejecuto con exito</returns>
+		public bool limpiarComprobante(string codigo_comprobante)
+		{
+			try
+			{
+				if (string.IsNullOrEmpty(codigo_comprobante))
+					throw new ApplicationException("No se encontró el código del comprobante.");
+
+				//Luego necesitamos buscar todas las transacciones que tienen este comprobante para quitarlo 
+				List<TblTransacciones> transacciones = (from item in context.TblTransacciones
+														where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+														&& item.StrComprobante.Equals(codigo_comprobante)
+														select item).ToList();
+
+				//Recorro todas las transacciones que tienen el mismo comprobante y les asigno un string.empty
+				foreach (var item in transacciones)
+				{
+					item.StrComprobante = string.Empty;
+					this.Edit(item);
+				}
+
+				return true;
+
+			}
+			catch (Exception e)
+			{
+				Cl_RegistroLog.Guardar(codigo_comprobante, "codigo_comprobante", e.Message, e.InnerException.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.NINGUNO, e.Message);
+				throw e;
+			}
+		}
+
 
 		#endregion
 

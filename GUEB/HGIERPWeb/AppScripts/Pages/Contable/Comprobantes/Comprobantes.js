@@ -1,6 +1,4 @@
-﻿
-
-var ComprobantesGeneral = [];
+﻿var ComprobantesGeneral = [];
 AlmacenComprobantesGestionEncabezadoGeneral = new DevExpress.data.ArrayStore({
 	key: "IdSeguridad",
 	data: ComprobantesGeneral
@@ -13,6 +11,7 @@ var AlmacenComprobantesGestionEncabezado = new DevExpress.data.ArrayStore({
 });
 
 var ProcesoComprobante;
+var MaestrodeComprobantesTipoDocumento;
 //Controlador de consulta y gestión de Comprobantes Contables
 app.controller('ComprobantesConsultaController', function ComprobantesConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvComprobantes) {
 
@@ -98,6 +97,7 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 							icon: "add",
 							onClick: function () {
 								ProcesoComprobante = "Nuevo";
+								LimpiarComprobante();
 								ComprobantesMaestroIrAGestion();
 							}
 						}
@@ -275,6 +275,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 			, onFocusOut: function (data) {
 				if (ProcesoComprobante == "Nuevo") {
 					MaestroExiste(AlmacenComprobantesGestionEncabezadoGeneral, "StrIdComprobante", "StrDescripcion", data.component._changedValue);
+
 				}
 			}
 	}).dxValidator({
@@ -337,17 +338,15 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Transacción",
 		Nombre: 'Comprobante_Transaccion',
-		urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+		urlapi: '/api/Transacciones/ConsultarMestro',
 		ValidarVacio: true,
 		index: opcion_permiso + 1002,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Nombre_Function: "TeclaEnterComprobanteTransacciones();",
-		//Grupo_Validacion: "ValidarGestionDocumento"
-	}
-		).then(function (Datos) {
-			$scope.Documento_Transaccion = Datos;
-		});
+	}).then(function (Datos) {
+		$scope.Documento_Transaccion = Datos;
+	});
 
 
 
@@ -728,7 +727,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 		//Eliminar 
 		$rootScope.EliminarParametroContable = function (IdSeguridad) {
 			SrvComprobantes.EliminarParametrosContabilidadAdm(IdSeguridad).then(function (data) {
-				
+
 				if (data.IntCabeza == 1) {
 					AlmacenComprobantesGestionEncabezado.push([{
 						type: "remove",
@@ -756,7 +755,8 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 	function ConsultarComprobantesDetalleDetalle(data) {
 		ComprobanteGestionDetalle = data.Datos;
 		var tipo = data.tipo;
-		var camposvisibles = (tipo == 1 || tipo == 2) ? true : false;
+		var camposvisibles = (tipo == 1 || tipo == 0) ? true : false;
+		MaestrodeComprobantesTipoDocumento = camposvisibles;
 		AlmacenComprobantesGestionDetalle = new DevExpress.data.ArrayStore({
 			key: "IdSeguridad",
 			data: ComprobanteGestionDetalle
@@ -1083,6 +1083,16 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 		Set_Comprobante_Transaccion(data.transaccion);
 	}
 
+	//Limpiar Comprobante
+	LimpiarComprobante = function (data) {
+		ProcesoComprobante = "";
+		IdSeguridad = "";
+		$("#txtMaestroComprobante_Codigo").dxTextBox({ value: "" });
+		$("#txtMaestroComprobante_Descripcion").dxTextBox({ value: "" })
+		$("#txtMaestroComprobante_ControlConsecutivo").dxCheckBox({ value: false });
+		Set_Comprobante_Transaccion("");
+	}
+
 
 
 
@@ -1178,6 +1188,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 	var Datos_Porcentaje;
 	var Datos_IntId;
 	var Datos_Cabeza;
+	$scope.MostrarCamposAdicionales = false;
 
 	var GrupoValidarComprobanteGestionFormulario = "GrupoValidarComprobanteGestionFormulario";
 	$("#summary_Comprobante_Formulario").dxValidationSummary(
@@ -1238,6 +1249,52 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 	}).then(function (Datos) {
 		$scope.txtMaestroGestionFormulario_RegimenTercero = Datos;
 	});
+
+	//Iva
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "Iva",
+		Nombre: 'txtMaestroGestionFormulario_iva',
+		urlapi: "/api/TarifasIva/Consultar?valida_permiso=false",
+		ValidarVacio: true,
+		index: opcion_permiso + 3002,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
+		//Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
+	}).then(function (Datos) {
+		$scope.txtMaestroGestionFormulario_iva = Datos;
+	});
+
+	//Iva
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "Impuesto 1",
+		Nombre: 'txtMaestroGestionFormulario_impuesto1',
+		urlapi: "/api/TarifasImpto1/Consultar?valida_permiso=false",
+		ValidarVacio: true,
+		index: opcion_permiso + 3002,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
+		//Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
+	}).then(function (Datos) {
+		$scope.txtMaestroGestionFormulario_impuesto1 = Datos;
+	});
+
+	//Rtefte
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "Ret Fte",
+		Nombre: 'txtMaestroGestionFormulario_retfte',
+		urlapi: "/api/TarifasRetencion/Consultar?valida_permiso=false",
+		ValidarVacio: true,
+		index: opcion_permiso + 3002,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
+		//Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
+	}).then(function (Datos) {
+		$scope.txtMaestroGestionFormulario_retfte = Datos;
+	});
+
 
 	//Naturaleza
 	SrvComboTabla.ObtenerFiltro({
@@ -1436,11 +1493,19 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 
 	//llenar el formulario detalle de parametrizacion
 	$rootScope.LLenarDetalleComprobantes = function (data) {
+		if (data.IntCabeza == 0 && MaestrodeComprobantesTipoDocumento == true) {
+			$("#MaestroComprobantesCamposAdicionales").show();
+		} else {
+			$("#MaestroComprobantesCamposAdicionales").hide();
+		}
 		Proceso = "Editar";
 		IdSeguridad = data.IdSeguridad;
 		Set_txtMaestroGestionFormulario_Valor(data.IntValor);
 		$("#txtMaestroGestionFormulario_Resp05").dxTextBox({ value: data.IntResp05 });
 		Set_txtMaestroGestionFormulario_RegimenTercero(data.IntRegimenTercero);
+		Set_txtMaestroGestionFormulario_iva(data.StrIva);
+		Set_txtMaestroGestionFormulario_impuesto1(data.StrImpuesto1);
+		Set_txtMaestroGestionFormulario_retfte(data.StrIRetFte);
 		Set_txtMaestroGestionFormulario_Naturaleza(data.StrNaturaleza);
 		$("#txtMaestroGestionFormulario_Porcentaje").dxNumberBox({ value: data.IntPorcentaje });
 		Set_txtMaestroGestionFormulario_Cuenta(data.StrCuentaPCGA);
@@ -1455,14 +1520,21 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 	}
 
 
-
 	//Limpiar el formulario detalle de parametrizacion
 	$rootScope.LimpiarDetalleComprobantes = function () {
+		if (MaestrodeComprobantesTipoDocumento == true) {
+			$("#MaestroComprobantesCamposAdicionales").show();
+		} else {
+			$("#MaestroComprobantesCamposAdicionales").hide();
+		}
 		Proceso = "";
 		IdSeguridad = "";
 		Set_txtMaestroGestionFormulario_Valor("");
 		$("#txtMaestroGestionFormulario_Resp05").dxTextBox({ value: "" });
 		Set_txtMaestroGestionFormulario_RegimenTercero("");
+		Set_txtMaestroGestionFormulario_iva("");
+		Set_txtMaestroGestionFormulario_impuesto1("");
+		Set_txtMaestroGestionFormulario_retfte("");
 		Set_txtMaestroGestionFormulario_Naturaleza("");
 		$("#txtMaestroGestionFormulario_Porcentaje").dxNumberBox({ value: "" });
 		Set_txtMaestroGestionFormulario_Cuenta("");
@@ -1495,6 +1567,9 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 				IntBase: txt_hgi_txtMaestroGestionFormulario_Base,
 				IntPorcentaje: Datos_Porcentaje,
 				IntRegimenTercero: txt_hgi_txtMaestroGestionFormulario_RegimenTercero,
+				StrIva: txt_hgi_txtMaestroGestionFormulario_iva,
+				StrImpuesto1: txt_hgi_txtMaestroGestionFormulario_impuesto1,
+				StrIRetFte: txt_hgi_txtMaestroGestionFormulario_retfte,
 				IntResp05: Datos_Resp05,
 				IntValor: txt_hgi_txtMaestroGestionFormulario_Valor,
 				StrAgrupar: txt_hgi_txtMaestroGestionFormulario_Agrupar,
@@ -1516,6 +1591,9 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 									IntBase: data.IntBase,
 									IntPorcentaje: data.IntPorcentaje,
 									IntRegimenTercero: data.IntRegimenTercero,
+									StrIva: data.StrIva,
+									StrImpuesto1: data.StrImpuesto1,
+									StrIRetFte: data.StrIRetFte,
 									IntResp05: data.IntResp05,
 									IntValor: data.IntValor,
 									StrAgrupar: data.StrAgrupar,
@@ -1564,6 +1642,9 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 				IntBase: txt_hgi_txtMaestroGestionFormulario_Base,
 				IntPorcentaje: Datos_Porcentaje,
 				IntRegimenTercero: txt_hgi_txtMaestroGestionFormulario_RegimenTercero,
+				StrIva: txt_hgi_txtMaestroGestionFormulario_iva,
+				StrImpuesto1: txt_hgi_txtMaestroGestionFormulario_impuesto1,
+				StrIRetFte: txt_hgi_txtMaestroGestionFormulario_retfte,
 				IntResp05: Datos_Resp05,
 				IntValor: txt_hgi_txtMaestroGestionFormulario_Valor,
 				StrAgrupar: txt_hgi_txtMaestroGestionFormulario_Agrupar,
@@ -1585,6 +1666,9 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 									IntBase: data.IntBase,
 									IntPorcentaje: data.IntPorcentaje,
 									IntRegimenTercero: data.IntRegimenTercero,
+									StrIva: data.StrIva,
+									StrImpuesto1: data.StrImpuesto1,
+									StrIRetFte: data.StrIRetFte,
 									IntResp05: data.IntResp05,
 									IntValor: data.IntValor,
 									StrAgrupar: data.StrAgrupar,
@@ -1595,9 +1679,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 									StrDocumento: data.StrDocumento,
 									StrNaturaleza: data.StrNaturaleza,
 									StrNit: data.StrNit,
-									StrIva: data.StrIva,
-									StrImpuesto1: data.StrImpuesto1,
-									StrIRetFte: data.StrIRetFte
+
 								}
 
 
@@ -1644,49 +1726,6 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 
 });
 
-//Limpia el formulario 
-LimpiarComprobante = function () {
-
-	txt_hgi_Comprobante_idSeguridad = "";
-
-	$("#lbl_Comprobante_ultimo_Comprobante").text("")
-	$("#txtComprobanteGestion").val("");
-	$("#Fecha_Comprobante_Gestion_Comprobante").dxDateBox({ value: txt_hgi_Comprobante_fecha });
-	//Detalle Comprobante
-	ConsultarComprobantesDetalle("");
-
-	$("#txtComprobanteDescripcionCuenta").dxSelectBox({ value: "" });
-	$("#txtComprobanteDescripcionTercero").dxSelectBox({ value: "" });
-
-	$("#txtComprobanteDescripcionCredito").dxNumberBox({
-		format: {
-			type: "fixedPoint",
-			precision: ptro_gen_valor_decimales_d
-		},
-		value: 0
-	});
-	$("#txtComprobanteDescripcionDebito").dxNumberBox({
-		format: {
-			type: "fixedPoint",
-			precision: ptro_gen_valor_decimales_d
-		},
-		value: 0
-	});
-	$("#txtComprobanteDescripcionDiferencia").dxNumberBox({
-		format: {
-			type: "fixedPoint",
-			precision: ptro_gen_valor_decimales_d
-		},
-		inputAttr: {
-			style: "background-color: white; color:black; text-align:right;"
-		},
-		value: 0
-	});
-
-	$("#gridComprobantes").dxDataGrid({ disabled: false });
-}
-
-
 
 ////Gestionar consulta y edición
 function ComprobantesMaestroIrAConsulta() {
@@ -1700,20 +1739,18 @@ function ComprobantesMaestroIrAGestion() {
 	$("#PnlMaestroGestionComprobantesFormulario").hide();
 	$("#PnlMaestroGridComprobantes").hide();
 	$("#PnlMaestroGestionComprobantes").show();
-	$("#txtMaestroComprobante_Codigo_Cursor").focus();
+	setTimeout(function (e) {
+		$("#txtMaestroComprobante_Codigo_Cursor").focus();
+	}, 1000
+	);
 }
-
 
 function ComprobantesMaestroIrAGestionFormulario() {
 	$("#PnlMaestroGridComprobantes").hide();
 	$("#PnlMaestroGestionComprobantes").hide();
 	$("#PnlMaestroGestionComprobantesFormulario").show();
-
 	$("#txt_filtro_txtMaestroGestionFormulario_Valor").focus();
 }
-
-
-
 
 ////Tecla Enter Comprobante
 function TeclaEnterComprobanteTransacciones() {

@@ -832,6 +832,45 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
+		// GET: api/TransaccionesApi
+		//Se crea nuevo metodo para consultar el maestro ya que desde algunos sitios se requieren algunas transacciones y desde otros sitios, se necesitan otras.
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Transacciones/ConsultarMestro")]
+		public HttpResponseMessage ConsultarMestro()
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+
+				List<TblTransacciones> transacciones = _transaccion.ConsultarMaestro();
+
+				
+				var resultado = transacciones.Select(d => new
+				{
+					Codigo = d.IntIdTransaccion,
+					Descripcion = d.StrDescripcion
+				});
+
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 
 		// GET: api/TransaccionesApi
 		[JwtAuthentication]
