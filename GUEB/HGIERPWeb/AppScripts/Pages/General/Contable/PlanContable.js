@@ -209,7 +209,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 				dataType: "string"
 			},
 			 {
-			 	caption: "Maneja Tercero",
+			 	caption: "Tercero",
 			 	dataField: "IntTercero",
 			 	width: "10%",
 			 	alignment: "center",
@@ -220,7 +220,34 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 			 			readOnly: true,
 			 		}).appendTo(container);
 			 	}
-			 }, {
+			 },
+				{
+					caption: "Referencia",
+					dataField: "IntReferencia",
+					width: "10%",
+					alignment: "center",
+					cellTemplate: function (container, options) {
+						Documento_Indice++;
+						$('<div ></div>').dxCheckBox({
+							value: options.data.Referencia,
+							readOnly: true,
+						}).appendTo(container);
+					}
+				},
+				{
+					caption: "Base",
+					dataField: "IntBase",
+					width: "10%",
+					alignment: "center",
+					cellTemplate: function (container, options) {
+						Documento_Indice++;
+						$('<div ></div>').dxCheckBox({
+							value: options.data.Base,
+							readOnly: true,
+						}).appendTo(container);
+					}
+				},
+				{
 			 	caption: "Cuenta Activa",
 			 	dataField: "IntEstado",
 			 	width: "10%",
