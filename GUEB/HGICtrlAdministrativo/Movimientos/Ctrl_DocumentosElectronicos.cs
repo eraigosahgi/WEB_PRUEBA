@@ -215,7 +215,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					}
 					else
 					{
-						if (item.IdProceso > 2 && item.IdProceso < 92)
+						if ((item.IdProceso > 2 && item.IdProceso < 92) || item.IdProceso > 96)
 						{
 							Actualizar = true;
 						}
