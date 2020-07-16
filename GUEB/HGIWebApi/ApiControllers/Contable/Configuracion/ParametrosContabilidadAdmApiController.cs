@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Configuracion;
+﻿using HGICtrlGeneral;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -37,9 +38,15 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 
 				TblTransacciones transaccion = ctrl_transaccion.Consultar(codigo_transaccion);
 
+
+				Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(auth);
+				TblEmpresas datos_empresa = controlador_empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
 				var resultado = new
 				{
 					tipo = transaccion.IntCausacion,
+					modo_contable_usuario = (datos_empresa.IntModoGral == 2) ? auth.App_Parametros.UsuarioModoContable : datos_empresa.IntModoGral,
+					modo_contable_empresa = datos_empresa.IntModoGral,
 					Datos = datos.Select(e => new
 					{
 						e.IntTipo,

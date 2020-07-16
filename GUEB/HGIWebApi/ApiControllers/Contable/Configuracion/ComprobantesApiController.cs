@@ -37,6 +37,10 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 
 				Ctrl_Transacciones _transacciones = new Ctrl_Transacciones(auth);
 
+				Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(auth);
+				TblEmpresas datos_empresa = controlador_empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
+
 				object resultado;
 				//Resultado de validación con permisos
 				if (valida_permiso)
@@ -46,6 +50,8 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
+						modo_contable_usuario = (datos_empresa.IntModoGral == 2) ? auth.App_Parametros.UsuarioModoContable : datos_empresa.IntModoGral,
+						modo_contable_empresa = datos_empresa.IntModoGral,
 						Datos = datos.Select(item => new
 						{
 							item.IdSeguridad,
@@ -86,99 +92,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-		}
-
-
-		//// GET: api/ComprobantesApi
-		//[JwtAuthentication]
-		//[HttpGet]
-		//[Route("api/Comprobantes/ConsultarPorCodigo")]
-		//public HttpResponseMessage ConsultarPorCodigo(string codigo_comprobante)
-		//{
-		//	try
-		//	{
-		//		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-		//		Ctrl_Comprobantes ctrl_comprobantes = new Ctrl_Comprobantes(auth);
-		//		TblComprobantes datos = ctrl_comprobantes.Consultar(codigo_comprobante);
-		//		Ctrl_Transacciones _transacciones = new Ctrl_Transacciones(auth);
-		//		var transaccion = _transacciones.ConsultarPorComprobante(datos.StrIdComprobante);
-		//		Ctrl_ParametrosContabilidadAdm _paramentroscontabilidad = new Ctrl_ParametrosContabilidadAdm(auth);
-		//		var encabezado = _paramentroscontabilidad.Consultar(transaccion.IntIdTransaccion, 1);
-		//		var detalle = _paramentroscontabilidad.Consultar(transaccion.IntIdTransaccion, 0);
-		//		var resultado = new
-		//		{
-		//			auth.App_Opcion_Usuario.Ingresar,
-		//			auth.App_Opcion_Usuario.Editar,
-		//			auth.App_Opcion_Usuario.Eliminar,
-		//			Datos = new
-		//			{
-		//				datos.IdSeguridad,
-		//				datos.IntConsecutivo,
-		//				datos.IntContFecha,
-		//				datos.IntDiferencia,
-		//				datos.IntEmpresa,
-		//				datos.IntFinal,
-		//				datos.IntInicial,
-		//				datos.IntManConsecutivo,
-		//				datos.IntRegistros,
-		//				datos.StrDescripcion,
-		//				datos.StrIdComprobante,
-		//				transaccion = transaccion.IntIdTransaccion,
-		//				tipo_comprobante = transaccion.IntTipoComprobante,
-		//				encabezado = encabezado.Select(e => new
-		//				{
-		//					e.IdSeguridad,
-		//					e.IntValor,
-		//					e.IntResp05,
-		//					e.IntRegimenTercero,
-		//					e.StrNaturaleza,
-		//					e.IntPorcentaje,
-		//					e.StrCuentaPCGA,
-		//					e.StrCuentaNIIF,
-		//					e.StrDocumento,
-		//					e.StrDocRef,
-		//					e.StrNit,
-		//					e.IntBase,
-		//					e.StrDetalle,
-		//					e.StrAgrupar,
-		//					e.IntId
-		//					//e.grupo
-		//				}),
-		//				detalle = detalle.Select(d => new
-		//				{
-		//					d.IdSeguridad,
-		//					d.IntValor,
-		//					d.IntResp05,
-		//					d.IntRegimenTercero,
-		//					d.StrNaturaleza,
-		//					d.IntPorcentaje,
-		//					d.StrCuentaPCGA,
-		//					d.StrCuentaNIIF,
-		//					d.StrDocumento,
-		//					d.StrDocRef,
-		//					d.StrNit,
-		//					d.IntBase,
-		//					d.StrDetalle,
-		//					d.StrAgrupar,
-		//					d.IntId
-		//					//e.grupo
-		//				})
-		//			}
-		//		};
-		//		//Respuesta exitosa
-		//		return Request.CreateResponse(HttpStatusCode.OK, resultado);
-		//	}
-		//	catch (ExcepcionHgi e)
-		//	{
-		//		//Aqui debemos colocar el objeto con el que se va a responder
-		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-		//	}
-		//	catch (Exception e)
-		//	{
-		//		//Aqui debemos colocar el objeto con el que se va a responder
-		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-		//	}
-		//}
+		}		
 
 		// GET: api/ComprobantesApi
 		[JwtAuthentication]
@@ -212,6 +126,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
+					tipo = transaccion.IntCausacion,
 					Datos = new
 					{
 						datos.IdSeguridad,
@@ -226,45 +141,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 						datos.StrDescripcion,
 						datos.StrIdComprobante,
 						transaccion = transaccion.IntIdTransaccion,
-						tipo_comprobante = transaccion.IntTipoComprobante,
-						//encabezado = encabezado.Select(e => new
-						//{
-						//	e.IdSeguridad,
-						//	e.IntValor,
-						//	e.IntResp05,
-						//	e.IntRegimenTercero,
-						//	e.StrNaturaleza,
-						//	e.IntPorcentaje,
-						//	e.StrCuentaPCGA,
-						//	e.StrCuentaNIIF,
-						//	e.StrDocumento,
-						//	e.StrDocRef,
-						//	e.StrNit,
-						//	e.IntBase,
-						//	e.StrDetalle,
-						//	e.StrAgrupar,
-						//	e.IntId
-						//	//e.grupo
-						//}),
-						//detalle = detalle.Select(d => new
-						//{
-						//	d.IdSeguridad,
-						//	d.IntValor,
-						//	d.IntResp05,
-						//	d.IntRegimenTercero,
-						//	d.StrNaturaleza,
-						//	d.IntPorcentaje,
-						//	d.StrCuentaPCGA,
-						//	d.StrCuentaNIIF,
-						//	d.StrDocumento,
-						//	d.StrDocRef,
-						//	d.StrNit,
-						//	d.IntBase,
-						//	d.StrDetalle,
-						//	d.StrAgrupar,
-						//	d.IntId
-						//	//e.grupo
-						//})
+						tipo_comprobante = transaccion.IntTipoComprobante,						
 					}
 
 				};

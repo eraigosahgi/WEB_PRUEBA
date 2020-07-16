@@ -12,8 +12,11 @@ var AlmacenComprobantesGestionEncabezado = new DevExpress.data.ArrayStore({
 
 var ProcesoComprobante;
 var MaestrodeComprobantesTipoDocumento;
+var ModoContableEmpresa;
+var ModoContableUsuario;
+var Proceso = "";
 //Controlador de consulta y gestión de Comprobantes Contables
-app.controller('ComprobantesConsultaController', function ComprobantesConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvComprobantes) {
+app.controller('ComprobantesConsultaController', function ComprobantesConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvComprobantes, SrvPlanContable) {
 
 	$('#lbltituloPagina').text("Maestro de Comprobantes");
 	$('#lblRutaPagina').text("Maestro de Comprobantes");
@@ -28,6 +31,24 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 			var Editar = Comprobantes.Editar;
 			var Agregar = Comprobantes.Ingresar;
 			var Imprimir = Comprobantes.Imprimir;
+
+			ModoContableEmpresa = Comprobantes.modo_contable_empresa;
+			ModoContableUsuario = Comprobantes.modo_contable_usuario;
+
+			//Se valida el modo contable de la empresa u el usuario para saber que campos deben estar activos y cual seria la etiqueta en la cuenta y cuenta equivalente.
+			if (Comprobantes.modo_contable_usuario == "0") {
+				$('#lblMaestroComprobantesCuentaEQ').text("Cuenta NIIF");
+			}
+
+			if (Comprobantes.modo_contable_usuario == "1") {
+				$('#lblMaestroComprobantesCuentaEQ').text("Cuenta PCGA");
+			}
+
+			if (Comprobantes.modo_contable_empresa != "2") {
+				$('#pnlMaestroComprobantesCuentaEQ').hide();
+			} else {
+				$('#pnlMaestroComprobantesCuentaEQ').show();
+			}
 
 			Comprobantes = Comprobantes.Datos;
 
@@ -229,6 +250,14 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 			});
 
 
+			//LLenar la cuenta del usuario
+			SrvPlanContable.ObtenerComboTabla().then(function (plancontable) {
+				Actualiza_Maestro_txtMaestroGestionFormulario_Cuenta(plancontable);
+			});
+			//LLenar la cuenta equivalente
+			SrvPlanContable.ObtenerEquivalenteComboTabla().then(function (plancontable) {
+				Actualiza_Maestro_txtMaestroGestionFormulario_CuentaEQ(plancontable);
+			});
 
 		});
 	}
@@ -376,10 +405,11 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 		}
 	});
 
-
+	//TEcla Enter Transacción
 	$scope.TeclaEnterComprobanteTransaccionesCtrl = function (transaccion) {
 
 		SrvComprobantes.ObtenerParametrosContabilidadAdm(transaccion, 1).then(function (data) {
+			console.log(data);
 			ConsultarComprobantesDetalle(data);
 		});
 
@@ -387,12 +417,10 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 			ConsultarComprobantesDetalleDetalle(data);
 		});
 
-
 		setTimeout(function () {
 			$("#BtnGuardarComprobante").focus();
 		}, 500);
 	}
-
 
 
 	datos_naturaleza = [
@@ -561,32 +589,14 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 						.appendTo(container);
 				}
 			},
-			//Consecutivo
-			{
 
-				width: "0%",
-				visible: true,
-				allowFiltering: false,
-				allowSorting: false,
-				cellTemplate: function (container, options) {
-					consecutivoMaestroComprobante = (options.row.rowIndex + 1);
-					$('<div style=\"width: "100%"\">')
-						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  style=\"width: 100%;" >' + (options.row.rowIndex + 1) + '</label>'))
-						.appendTo(container);
-				},
-			},
 			//Id de Seguridad
 			{
+				allowColumnResizing: false,
+				width: "0%",
 				caption: "",
 				dataField: "IdSeguridad",
-				width: "0%",
-				visible: true,
-				allowColumnResizing: false,
-				cellTemplate: function (container, options) {
-					$('<hidden>')
-						.append($('<hidden  id="txtIdSeguridad_' + consecutivoMaestroComprobante + '">' + options.data.IdSeguridad + '</hidden>'))
-						.appendTo(container);
-				},
+				visible: false,
 			},
 			//Valor			
 			{
@@ -651,20 +661,17 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 			//Cuenta 
 			{
 				caption: "Cuenta",
-				//dataField: (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? "StrCuentaPCGA" : "StrCuentaNIIF",
-				dataField: "StrCuentaPCGA",
+				dataField: (data.modo_contable_usuario == "0") ? "StrCuentaPCGA" : "StrCuentaNIIF",
 				width: "200",
 				allowFiltering: false,
 				allowSorting: false,
 			},
 			//Cuenta EQ
 			{
-				caption: "Cuenta NIIF",
-				dataField: "StrCuentaPCGA",
-				//caption: (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? "Cuenta NIIF" : "Cuenta PCGA",
-				//dataField: (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? "StrCuentaNIIF" : "StrCuentaPCGA",
+				caption: (data.modo_contable_usuario == "0") ? "Cuenta NIIF" : "Cuenta PCGA",
+				dataField: (data.modo_contable_usuario == "0") ? "StrCuentaNIIF" : "StrCuentaPCGA",
 				width: "200px",
-				//visible: (configuracion_comprobante_Comprobante.modo_contable_empresa == "2") ? true : false,
+				visible: (data.modo_contable_empresa == "2") ? true : false,
 				allowFiltering: false,
 				allowSorting: false,
 			},
@@ -690,6 +697,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 			{
 				caption: "Tercero",
 				dataField: "StrNit",
+				width: "150px",
 				allowFiltering: false,
 				allowSorting: false,
 			},
@@ -697,6 +705,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 			{
 				caption: "Base",
 				dataField: "IntBase",
+				width: "150px",
 				allowFiltering: false,
 				allowSorting: false,
 			},
@@ -754,6 +763,12 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 	//Detalle Detalle
 	function ConsultarComprobantesDetalleDetalle(data) {
 		ComprobanteGestionDetalle = data.Datos;
+
+
+
+		//visible: (data.modo_contable_empresa == "2") ? true : false,
+
+
 		var tipo = data.tipo;
 		var camposvisibles = (tipo == 1 || tipo == 0) ? true : false;
 		MaestrodeComprobantesTipoDocumento = camposvisibles;
@@ -852,20 +867,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 						.appendTo(container);
 				}
 			},
-			//Consecutivo
-			{
 
-				width: "0%",
-				visible: true,
-				allowFiltering: false,
-				allowSorting: false,
-				cellTemplate: function (container, options) {
-					consecutivoMaestroComprobante = (options.row.rowIndex + 1);
-					$('<div style=\"width: "100%"\">')
-						.append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  style=\"width: 100%;" >' + (options.row.rowIndex + 1) + '</label>'))
-						.appendTo(container);
-				},
-			},
 			//Id de Seguridad
 			{
 				caption: "",
@@ -972,20 +974,17 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 			//Cuenta 
 			{
 				caption: "Cuenta",
-				//dataField: (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? "StrCuentaPCGA" : "StrCuentaNIIF",
-				dataField: "StrCuentaPCGA",
+				dataField: (data.modo_contable_usuario == "0") ? "StrCuentaPCGA" : "StrCuentaNIIF",
 				width: "200",
 				allowFiltering: false,
 				allowSorting: false,
 			},
 			//Cuenta EQ
 			{
-				caption: "Cuenta NIIF",
-				dataField: "StrCuentaPCGA",
-				//caption: (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? "Cuenta NIIF" : "Cuenta PCGA",
-				//dataField: (configuracion_comprobante_Comprobante.modo_contable_usuario == "0") ? "StrCuentaNIIF" : "StrCuentaPCGA",
+				caption: (data.modo_contable_usuario == "0") ? "Cuenta NIIF" : "Cuenta PCGA",
+				dataField: (data.modo_contable_usuario == "0") ? "StrCuentaNIIF" : "StrCuentaPCGA",
 				width: "200px",
-				//visible: (configuracion_comprobante_Comprobante.modo_contable_empresa == "2") ? true : false,
+				visible: (data.modo_contable_empresa == "2") ? true : false,
 				allowFiltering: false,
 				allowSorting: false,
 			},
@@ -1011,6 +1010,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 			{
 				caption: "Tercero",
 				dataField: "StrNit",
+				width: "150px",
 				allowFiltering: false,
 				allowSorting: false,
 			},
@@ -1018,6 +1018,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 			{
 				caption: "Base",
 				dataField: "IntBase",
+				width: "150px",
 				allowFiltering: false,
 				allowSorting: false,
 			},
@@ -1224,10 +1225,12 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		}
 	}).dxValidator({
 		validationGroup: GrupoValidarComprobanteGestionFormulario,
-		validationRules: [{
-			type: "required",
-			message: "La Resp05 es requerida."
-		}, {
+		validationRules: [
+		//{
+		//	type: "required",
+		//	message: "La Resp05 es requerida."
+		//},
+		{
 			type: "stringLength",
 			max: 50,
 			min: 0,
@@ -1244,11 +1247,19 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		index: opcion_permiso + 3002,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
+		Nombre_Function: "TeclaEnterComprobanteRegimenTercero();",
 		//Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
 	}).then(function (Datos) {
 		$scope.txtMaestroGestionFormulario_RegimenTercero = Datos;
 	});
+
+	$scope.TeclaEnterComprobanteRegimenTerceroCtrl = function (transaccion) {
+		if (MaestrodeComprobantesTipoDocumento == true && Datos_Cabeza == 0) {
+			setTimeout(function (e) { $("#txt_filtro_txtMaestroGestionFormulario_iva").focus(); }, 500);
+		} else {
+			setTimeout(function (e) { $("#txt_filtro_txtMaestroGestionFormulario_Naturaleza").focus(); }, 500);
+		}
+	}
 
 	//Iva
 	SrvComboTabla.ObtenerFiltro({
@@ -1256,7 +1267,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Nombre: 'txtMaestroGestionFormulario_iva',
 		urlapi: "/api/TarifasIva/Consultar?valida_permiso=false",
 		ValidarVacio: true,
-		index: opcion_permiso + 3002,
+		index: opcion_permiso + 3003,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
@@ -1265,13 +1276,13 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		$scope.txtMaestroGestionFormulario_iva = Datos;
 	});
 
-	//Iva
+	//Impuesto1
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Impuesto 1",
 		Nombre: 'txtMaestroGestionFormulario_impuesto1',
 		urlapi: "/api/TarifasImpto1/Consultar?valida_permiso=false",
 		ValidarVacio: true,
-		index: opcion_permiso + 3002,
+		index: opcion_permiso + 3004,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
@@ -1286,7 +1297,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Nombre: 'txtMaestroGestionFormulario_retfte',
 		urlapi: "/api/TarifasRetencion/Consultar?valida_permiso=false",
 		ValidarVacio: true,
-		index: opcion_permiso + 3002,
+		index: opcion_permiso + 3005,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
@@ -1302,7 +1313,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Nombre: 'txtMaestroGestionFormulario_Naturaleza',
 		urlapi: '/api/DatosFijos/Naturaleza',
 		ValidarVacio: true,
-		index: opcion_permiso + 3003,
+		index: opcion_permiso + 3006,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
@@ -1313,7 +1324,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 
 	//Porcentaje
 	$("#txtMaestroGestionFormulario_Porcentaje").dxNumberBox({
-		tabIndex: opcion_permiso + 3004,
+		tabIndex: opcion_permiso + 3007,
 		value: 0,
 		max: 100,
 		min: 0,
@@ -1326,7 +1337,12 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		},
 		onValueChanged: function (data) {
 			Datos_Porcentaje = data.value;
-		}
+		},
+		onKeyDown: function (data) {
+			if (data.event.key == "Enter") {
+
+			}
+		},
 	}).dxValidator({
 		validationGroup: GrupoValidarComprobanteGestionFormulario,
 		validationRules: [{
@@ -1345,24 +1361,33 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Cuenta",
 		Nombre: 'txtMaestroGestionFormulario_Cuenta',
-		urlapi: '/api/PlanContable/Consultar?cuenta_movimiento=false&valida_permiso=false',
+		//urlapi: '/api/PlanContable/Consultar?cuenta_movimiento=false&valida_permiso=false',
 		ValidarVacio: true,
-		index: opcion_permiso + 3005,
+		index: opcion_permiso + 3008,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
+		Nombre_Function: "TeclaEnterComprobanteCuenta();",
 		Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
 	}).then(function (Datos) {
 		$scope.txtMaestroGestionFormulario_Cuenta = Datos;
 	});
 
+
+	$scope.TeclaEnterComprobanteCuentaCtrl = function () {
+		if (ModoContableEmpresa == "2") {
+			setTimeout(function (e) { $("#txt_filtro_txtMaestroGestionFormulario_CuentaEQ").focus(); }, 500);
+		} else {
+			setTimeout(function (e) { $("#txt_filtro_txtMaestroGestionFormulario_Documento").focus(); }, 500);
+		}
+	}
+
 	//Cuenta EQ
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Cuenta Equivalente",
 		Nombre: 'txtMaestroGestionFormulario_CuentaEQ',
-		urlapi: '/api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=false&valida_permiso=false',
+		//urlapi: '/api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=false&valida_permiso=false',
 		ValidarVacio: true,
-		index: opcion_permiso + 3006,
+		index: opcion_permiso + 3009,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
@@ -1378,7 +1403,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Nombre: 'txtMaestroGestionFormulario_Documento',
 		urlapi: '/api/DatosFijos/InterfazDocumento',
 		ValidarVacio: true,
-		index: opcion_permiso + 3007,
+		index: opcion_permiso + 3010,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
@@ -1393,7 +1418,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Nombre: 'txtMaestroGestionFormulario_DocRef',
 		urlapi: '/api/DatosFijos/InterfazDocumento',
 		ValidarVacio: true,
-		index: opcion_permiso + 3008,
+		index: opcion_permiso + 3011,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
@@ -1409,7 +1434,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Nombre: 'txtMaestroGestionFormulario_Tercero',
 		urlapi: '/api/DatosFijos/InterfazAdmTercero',
 		ValidarVacio: true,
-		index: opcion_permiso + 3009,
+		index: opcion_permiso + 3012,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
@@ -1418,28 +1443,13 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		$scope.txtMaestroGestionFormulario_Tercero = Datos;
 	});
 
-	//Detalle
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Detalle",
-		Nombre: 'txtMaestroGestionFormulario_Detalle',
-		urlapi: '/api/DatosFijos/InterfazDetalle',
-		ValidarVacio: true,
-		index: opcion_permiso + 3010,
-		LargoCodigo: 10,
-		LargoTexto: 2,
-		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
-		Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
-	}).then(function (Datos) {
-		$scope.txtMaestroGestionFormulario_Detalle = Datos;
-	});
-
 	//Base
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Base",
 		Nombre: 'txtMaestroGestionFormulario_Base',
 		urlapi: '/api/DatosFijos/InterfazBase',
 		ValidarVacio: true,
-		index: opcion_permiso + 3010,
+		index: opcion_permiso + 3013,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
@@ -1448,6 +1458,20 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		$scope.txtMaestroGestionFormulario_Base = Datos;
 	});
 
+	//Detalle
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "Detalle",
+		Nombre: 'txtMaestroGestionFormulario_Detalle',
+		urlapi: '/api/DatosFijos/InterfazDetalle',
+		ValidarVacio: true,
+		index: opcion_permiso + 3014,
+		LargoCodigo: 10,
+		LargoTexto: 2,
+		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
+		//Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
+	}).then(function (Datos) {
+		$scope.txtMaestroGestionFormulario_Detalle = Datos;
+	});
 
 	//Agrupar
 	SrvComboTabla.ObtenerFiltro({
@@ -1455,7 +1479,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Nombre: 'txtMaestroGestionFormulario_Agrupar',
 		urlapi: '/api/DatosFijos/InterfazAgrupar',
 		ValidarVacio: true,
-		index: opcion_permiso + 3011,
+		index: opcion_permiso + 3015,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
@@ -1467,7 +1491,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 
 	/*BOTONES FORMULARIO*/
 	$("#BtnGuardarComprobanteFormulario").dxButton({
-		tabIndex: opcion_permiso + 3012,
+		tabIndex: opcion_permiso + 3016,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -1516,13 +1540,11 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Set_txtMaestroGestionFormulario_Base(data.IntBase);
 		Set_txtMaestroGestionFormulario_Detalle(data.StrDetalle);
 		Set_txtMaestroGestionFormulario_Agrupar(data.StrAgrupar);
-
 	}
-
 
 	//Limpiar el formulario detalle de parametrizacion
 	$rootScope.LimpiarDetalleComprobantes = function () {
-		if (MaestrodeComprobantesTipoDocumento == true) {
+		if (MaestrodeComprobantesTipoDocumento == true && Datos_Cabeza == 0) {
 			$("#MaestroComprobantesCamposAdicionales").show();
 		} else {
 			$("#MaestroComprobantesCamposAdicionales").hide();
@@ -1547,15 +1569,15 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Set_txtMaestroGestionFormulario_Agrupar("");
 	}
 
-
 	//Agregar nuevo parametro de contabilidad
 	$rootScope.NuevoDetalleComprobantes = function (cabeza) {
-		Proceso = "Nuevo";
 		Datos_Cabeza = cabeza;
 		$rootScope.LimpiarDetalleComprobantes();
-		$("#txt_filtro_txtMaestroGestionFormulario_Valor").focus();
+		setTimeout(function (e) {
+			$("#txt_filtro_txtMaestroGestionFormulario_Valor").focus();
+		}, 500);
+		Proceso = "Nuevo";
 	}
-
 
 	//Guardar ParametrosContabilidadAdm
 	function GuardarParametrosContabilidadAdm() {
@@ -1722,10 +1744,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		}, 500);
 	}
 
-
-
 });
-
 
 ////Gestionar consulta y edición
 function ComprobantesMaestroIrAConsulta() {
@@ -1756,4 +1775,14 @@ function ComprobantesMaestroIrAGestionFormulario() {
 function TeclaEnterComprobanteTransacciones() {
 	angular.element('#ComprobantesGestionController').scope().TeclaEnterComprobanteTransaccionesCtrl(txt_hgi_Comprobante_Transaccion);
 }
+
+function TeclaEnterComprobanteRegimenTercero() {
+	angular.element('#ComprobantesGestionFormularioController').scope().TeclaEnterComprobanteRegimenTerceroCtrl(txt_hgi_txtMaestroGestionFormulario_RegimenTercero);
+}
+
+function TeclaEnterComprobanteCuenta() {
+	angular.element('#ComprobantesGestionFormularioController').scope().TeclaEnterComprobanteCuentaCtrl();
+}
+
+
 
