@@ -5,6 +5,15 @@
     <!-- SSDL content -->
     <edmx:StorageModels>
     <Schema Namespace="Modelo.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="QryFactor">
+          <Key>
+            <PropertyRef Name="StrProducto" />
+          </Key>
+          <Property Name="StrProducto" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntFactor" Type="float" />
+        </EntityType>
         <EntityType Name="TblAcciones">
           <Key>
             <PropertyRef Name="IntIdAccion" />
@@ -1002,7 +1011,7 @@
           </Key>
           <Property Name="StrIdConsulta" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntTipo" Type="smallint" />
-          <Property Name="StrSql" Type="varchar(max)" />
+          <Property Name="Strsql" Type="varchar(max)" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblContactos">
@@ -2566,10 +2575,10 @@
           <Property Name="StrCondicionEspecial" Type="varchar" MaxLength="500" />
           <Property Name="IntMostrarSaldoCero" Type="smallint" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrSeccionalDIAN" Type="varchar" MaxLength="3" />
           <Property Name="IntPedidosEnCupoCartera" Type="smallint" />
           <Property Name="IntInformacionXempresa" Type="smallint" />
           <Property Name="IntMaestrosXempresa" Type="smallint" />
-          <Property Name="StrSeccionalDIAN" Type="varchar" MaxLength="3" />
         </EntityType>
         <EntityType Name="TblEmpresasXPerfil">
           <Key>
@@ -3742,7 +3751,7 @@
             <PropertyRef Name="StrIdConcepto" />
           </Key>
           <Property Name="StrIdConcepto" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="StrDescripcion" Type="varchar" MaxLength="300" />
+          <Property Name="StrDescripcion" Type="varchar" MaxLength="500" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblMMConceptosFormato">
@@ -7932,7 +7941,7 @@
           <Property Name="IntValorTotalFinal" Type="numeric" Precision="17" Scale="5" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'QA.dbo.TmpSp_Cartera' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.TmpSp_Cartera' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="TmpSp_Cartera">
           <Key>
             <PropertyRef Name="IntEmpresa" />
@@ -7972,7 +7981,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpSp_Cartera' no tiene definida ning
           <Property Name="StrIdVendedor" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.TmpTemporal' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="TmpTemporal">
           <Key>
             <PropertyRef Name="IntAno" />
@@ -8609,20 +8618,6 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
             </Principal>
             <Dependent Role="TblCorreosEnvio">
               <PropertyRef Name="StrTercero" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblCorreosPos_TblUsuarios">
-          <End Role="TblUsuarios" Type="Self.TblUsuarios" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Role="TblCorreosPos" Type="Self.TblCorreosPos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblUsuarios">
-              <PropertyRef Name="StrIdUsuario" />
-            </Principal>
-            <Dependent Role="TblCorreosPos">
-              <PropertyRef Name="StrUsuario" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -12350,6 +12345,12 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
           <EntitySet Name="TMPLiquidacionEmpleados" EntityType="Self.TMPLiquidacionEmpleados" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TmpMovCaja" EntityType="Self.TmpMovCaja" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TmpProductos" EntityType="Self.TmpProductos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="QryFactor" EntityType="Self.QryFactor" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [QryFactor].[StrProducto] AS [StrProducto], 
+    [QryFactor].[IntFactor] AS [IntFactor]
+    FROM [dbo].[QryFactor] AS [QryFactor]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="TmpSp_Cartera" EntityType="Self.TmpSp_Cartera" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [TmpSp_Cartera].[IntEmpresa] AS [IntEmpresa], 
@@ -12579,10 +12580,6 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
           <AssociationSet Name="FK_TblCorreosEnvio_TblTerceros" Association="Self.FK_TblCorreosEnvio_TblTerceros">
             <End Role="TblTerceros" EntitySet="TblTerceros" />
             <End Role="TblCorreosEnvio" EntitySet="TblCorreosEnvio" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblCorreosPos_TblUsuarios" Association="Self.FK_TblCorreosPos_TblUsuarios">
-            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
-            <End Role="TblCorreosPos" EntitySet="TblCorreosPos" />
           </AssociationSet>
           <AssociationSet Name="FK_TblDeducciones_TblCalendarioNom" Association="Self.FK_TblDeducciones_TblCalendarioNom">
             <End Role="TblCalendarioNom" EntitySet="TblCalendarioNom" />
@@ -14015,6 +14012,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
           <EntitySet Name="TMPLiquidacionEmpleados" EntityType="Modelo.TMPLiquidacionEmpleados" />
           <EntitySet Name="TmpMovCaja" EntityType="Modelo.TmpMovCaja" />
           <EntitySet Name="TmpProductos" EntityType="Modelo.TmpProductos" />
+          <EntitySet Name="QryFactor" EntityType="Modelo.QryFactor" />
           <EntitySet Name="TmpSp_Cartera" EntityType="Modelo.TmpSp_Cartera" />
           <EntitySet Name="TmpTemporal" EntityType="Modelo.TmpTemporal" />
           <AssociationSet Name="FK_TblActividadEco_TblTarifasCree" Association="Modelo.FK_TblActividadEco_TblTarifasCree">
@@ -14404,10 +14402,6 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
           <AssociationSet Name="FK_TblCorreosEnvio_TblTerceros" Association="Modelo.FK_TblCorreosEnvio_TblTerceros">
             <End Role="TblTerceros" EntitySet="TblTerceros" />
             <End Role="TblCorreosEnvio" EntitySet="TblCorreosEnvio" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblCorreosPos_TblUsuarios" Association="Modelo.FK_TblCorreosPos_TblUsuarios">
-            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
-            <End Role="TblCorreosPos" EntitySet="TblCorreosPos" />
           </AssociationSet>
           <AssociationSet Name="FK_TblOportunidades_TblCrmParametro1" Association="Modelo.FK_TblOportunidades_TblCrmParametro1">
             <End Role="TblCrmParametro1" EntitySet="TblCrmParametro1" />
@@ -16352,7 +16346,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
           </Key>
           <Property Name="StrIdConsulta" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntTipo" Type="Int16" />
-          <Property Name="StrSql" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Strsql" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
         </EntityType>
         <EntityType Name="TblContactos">
@@ -16479,7 +16473,6 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
           <Property Name="StrUsuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntTipoProceso" Type="Int16" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-          <NavigationProperty Name="TblUsuarios" Relationship="Modelo.FK_TblCorreosPos_TblUsuarios" FromRole="TblCorreosPos" ToRole="TblUsuarios" />
         </EntityType>
         <EntityType Name="TblCrmParametro1">
           <Key>
@@ -18044,10 +18037,10 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
           <Property Name="StrCondicionEspecial" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="IntMostrarSaldoCero" Type="Int16" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="StrSeccionalDIAN" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
           <Property Name="IntPedidosEnCupoCartera" Type="Int16" />
           <Property Name="IntInformacionXempresa" Type="Int16" />
           <Property Name="IntMaestrosXempresa" Type="Int16" />
-          <Property Name="StrSeccionalDIAN" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TblFisico" Relationship="Modelo.FK_TblFisico_TblEmpresas" FromRole="TblEmpresas" ToRole="TblFisico" />
           <NavigationProperty Name="TblParametrosCorreo" Relationship="Modelo.FK_TblParametrosCorreo_TblEmpresas" FromRole="TblEmpresas" ToRole="TblParametrosCorreo" />
           <NavigationProperty Name="TblPresupuesto" Relationship="Modelo.FK_TblPresupuesto_TblEmpresas" FromRole="TblEmpresas" ToRole="TblPresupuesto" />
@@ -19303,7 +19296,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
             <PropertyRef Name="StrIdConcepto" />
           </Key>
           <Property Name="StrIdConcepto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDescripcion" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <Property Name="StrDescripcion" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblMMConceptosFormato" Relationship="Modelo.FK_TblMMConceptosFormato_TblMMConceptos" FromRole="TblMMConceptos" ToRole="TblMMConceptosFormato" />
           <NavigationProperty Name="TblMMParametros" Relationship="Modelo.FK_TblMMParametros_TblMMConceptos" FromRole="TblMMConceptos" ToRole="TblMMParametros" />
@@ -23194,7 +23187,6 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
           <Property Name="DatFechaSeguridad" Type="DateTime" Precision="3" />
           <Property Name="IntClick" Type="Int16" Nullable="false" />
           <NavigationProperty Name="TblCitas" Relationship="Modelo.FK_TblCitas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblCitas" />
-          <NavigationProperty Name="TblCorreosPos" Relationship="Modelo.FK_TblCorreosPos_TblUsuarios" FromRole="TblUsuarios" ToRole="TblCorreosPos" />
           <NavigationProperty Name="TblEncCabeza" Relationship="Modelo.FK_TblEncCabeza_TblUsuarios" FromRole="TblUsuarios" ToRole="TblEncCabeza" />
           <NavigationProperty Name="TblHistoricoClics" Relationship="Modelo.FK_TblHistoricoClics_TblUsuarios" FromRole="TblUsuarios" ToRole="TblHistoricoClics" />
           <NavigationProperty Name="TblOpcXUsuario" Relationship="Modelo.FK_TblOpcXUsuario_TblUsuarios" FromRole="TblUsuarios" ToRole="TblOpcXUsuario" />
@@ -23767,6 +23759,13 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
           <Property Name="IntCantidadFinal" Type="Decimal" Precision="17" Scale="5" />
           <Property Name="IntValorFinal" Type="Decimal" Precision="17" Scale="5" />
           <Property Name="IntValorTotalFinal" Type="Decimal" Precision="17" Scale="5" />
+        </EntityType>
+        <EntityType Name="QryFactor">
+          <Key>
+            <PropertyRef Name="StrProducto" />
+          </Key>
+          <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IntFactor" Type="Double" />
         </EntityType>
         <EntityType Name="TmpSp_Cartera">
           <Key>
@@ -25104,20 +25103,6 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
             </Principal>
             <Dependent Role="TblCorreosEnvio">
               <PropertyRef Name="StrTercero" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblCorreosPos_TblUsuarios">
-          <End Type="Modelo.TblUsuarios" Role="TblUsuarios" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblCorreosPos" Role="TblCorreosPos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblUsuarios">
-              <PropertyRef Name="StrIdUsuario" />
-            </Principal>
-            <Dependent Role="TblCorreosPos">
-              <PropertyRef Name="StrUsuario" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -28778,7 +28763,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
             <EntityTypeMapping TypeName="Modelo.TblConsultas">
               <MappingFragment StoreEntitySet="TblConsultas">
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="StrSql" ColumnName="StrSql" />
+                <ScalarProperty Name="Strsql" ColumnName="Strsql" />
                 <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
                 <ScalarProperty Name="StrIdConsulta" ColumnName="StrIdConsulta" />
               </MappingFragment>
@@ -29774,10 +29759,10 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
-                <ScalarProperty Name="StrSeccionalDIAN" ColumnName="StrSeccionalDIAN" />
                 <ScalarProperty Name="IntMaestrosXempresa" ColumnName="IntMaestrosXempresa" />
                 <ScalarProperty Name="IntInformacionXempresa" ColumnName="IntInformacionXempresa" />
                 <ScalarProperty Name="IntPedidosEnCupoCartera" ColumnName="IntPedidosEnCupoCartera" />
+                <ScalarProperty Name="StrSeccionalDIAN" ColumnName="StrSeccionalDIAN" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntMostrarSaldoCero" ColumnName="IntMostrarSaldoCero" />
                 <ScalarProperty Name="StrCondicionEspecial" ColumnName="StrCondicionEspecial" />
@@ -35554,6 +35539,14 @@ advertencia 6002: La tabla o vista 'QA.dbo.TmpTemporal' no tiene definida ningun
                 <ScalarProperty Name="IntSaldoI" ColumnName="IntSaldoI" />
                 <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
                 <ScalarProperty Name="StrUsuario" ColumnName="StrUsuario" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QryFactor">
+            <EntityTypeMapping TypeName="Modelo.QryFactor">
+              <MappingFragment StoreEntitySet="QryFactor">
+                <ScalarProperty Name="IntFactor" ColumnName="IntFactor" />
+                <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
