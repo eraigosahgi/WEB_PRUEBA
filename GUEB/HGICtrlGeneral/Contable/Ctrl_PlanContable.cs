@@ -357,6 +357,9 @@ namespace HGICtrlGeneral.Contable
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				if (string.IsNullOrEmpty(objeto.IdCuenta))
+					throw new ApplicationException("Cuenta Invalida");
+
 				if (objeto.Modo == 0)
 				{
 					TblPlanContablePCGA tbl_pcga = ConvertirTbl(objeto);

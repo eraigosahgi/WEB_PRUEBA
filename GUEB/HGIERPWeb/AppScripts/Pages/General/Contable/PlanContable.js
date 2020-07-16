@@ -207,6 +207,10 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 				caption: "Descripción",
 				dataField: "Descripcion",
 				dataType: "string"
+			}, {
+				caption: "Equivalente",
+				dataField: "CuentaEQ",
+				dataType: "string"
 			},
 			 {
 			 	caption: "Tercero",
@@ -222,6 +226,20 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 			 	}
 			 },
 				{
+					caption: "Saldo Tercero",
+					dataField: "IntSaldoTercero",
+					visible: false,
+					width: "10%",
+					alignment: "center",
+					cellTemplate: function (container, options) {
+						Documento_Indice++;
+						$('<div ></div>').dxCheckBox({
+							value: options.data.SaldoTercero,
+							readOnly: true,
+						}).appendTo(container);
+					}
+				},
+				{
 					caption: "Referencia",
 					dataField: "IntReferencia",
 					width: "10%",
@@ -230,6 +248,20 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 						Documento_Indice++;
 						$('<div ></div>').dxCheckBox({
 							value: options.data.Referencia,
+							readOnly: true,
+						}).appendTo(container);
+					}
+				},
+				{
+					caption: "Saldo Referencia",
+					dataField: "IntSaldoRef",
+					visible: false,
+					width: "10%",
+					alignment: "center",
+					cellTemplate: function (container, options) {
+						Documento_Indice++;
+						$('<div ></div>').dxCheckBox({
+							value: options.data.SaldoRef,
 							readOnly: true,
 						}).appendTo(container);
 					}
@@ -326,7 +358,23 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 			Datos_IdCuenta = data.value;
 		},
 		onFocusOut: function(data) {
-			if (Proceso == "Nuevo") {
+			if (Proceso == "Nuevo" && Datos_IdCuenta != undefined) {
+				var longitud = Datos_IdCuenta.length;
+				if (longitud > 2) {
+					var cuenta_padre = Datos_IdCuenta.substring(0, (longitud - 2));
+					var existe_padre = 0;
+					PlanContable.forEach(function (d) {
+						if (d.IdCuenta == cuenta_padre) {
+							existe_padre = 1;
+						}
+					});
+					if (existe_padre == 0) {
+						Datos_IdCuenta = "";
+						$("#TxtPlanContable_Codigo_Cursor").focus();
+						LoadSwalBasic('error', 'Notificación', "Cuenta nivel superior no existe.", 'btn btn-danger', 'Aceptar');
+					}
+				}
+				
 				MaestroExiste(AlmacenPlanContable, "IdCuenta", "Descripcion", data.component._changedValue);
 			}
 		}
@@ -443,7 +491,6 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 			Datos_CuentaActiva = data.value;
 		}
 	});
-	//urlapi: 'api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=false&valida_permiso=true',
 	SrvComboTabla.ObtenerFiltro({
 		Titulo:'Cuenta Equivalente',
 		Nombre: 'TxtPlancontable_CuentaEQ',
@@ -519,7 +566,7 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 				PlanContableIrAConsulta();
 				limpiarCuenta();
 			}, function (response) {
-				$('#TxtPlanContable_Codigo').focus();
+				$('#TxtPlanContable_Codigo_Cursor').focus();
 			});
 		}
 		//Editar
@@ -624,7 +671,7 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		CodigoCuentaGlobal = data.IdCuenta;
 
 		Proceso = "Editar";
-		$("#TxtPlanContable_Codigo").dxTextBox({ value: data.IdCuenta });
+		$("#TxtPlanContable_Codigo").dxTextBox({ disabled: true, value: data.IdCuenta });
 		$("#TxtPlanContable_Descripcion").dxTextBox({ value: data.Descripcion });
 		$("#TxtPlancontable_Tercero").dxCheckBox({ value: data.Tercero });
 		$("#TxtPlancontable_DocRef").dxCheckBox({ value: data.Referencia });
@@ -637,7 +684,9 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		Proceso = "Editar";
 		//$('input[accesskey="Codigo"]').attr('id', 'TxtPlanContable_Codigo');
 		setTimeout(function () {
-			$('#TxtPlanContable_Codigo_Cursor').focus();
+			//$('#TxtPlanContable_Codigo_Cursor').focus();
+			//Enviamos el foco a la descripción del registro
+			$('input[name="controlTxtPlanContable_Descripcion"]').focus();
 		}, 500);
 	}
 
@@ -662,6 +711,7 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
+			Proceso = "Nuevo";
 			PlanContableIrAConsulta();
 		}
 	});
