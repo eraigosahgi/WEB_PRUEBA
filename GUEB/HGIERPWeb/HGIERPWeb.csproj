@@ -189,6 +189,7 @@
     <Content Include="AppScripts\Pages\Configuracion\Calendario.js" />
     <Content Include="AppScripts\Pages\Configuracion\Empresas.js" />
     <Content Include="AppScripts\Pages\Contable\Comprobantes\Comprobantes.js" />
+    <Content Include="AppScripts\Pages\Contable\Informes\InformesContables.js" />
     <Content Include="AppScripts\Pages\Contable\Movimientos\ConDocumentos.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\GruposContables.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
@@ -3125,6 +3126,7 @@
     <Content Include="Views\Pages\Contable\Comprobantes\ComprobantesConsulta.html" />
     <Content Include="Views\Pages\Contable\Comprobantes\ComprobantesGestion.html" />
     <Content Include="Views\Pages\Contable\Comprobantes\ComprobantesGestionFormulario.html" />
+    <Content Include="Views\Pages\Contable\Informes\InformesContables.html" />
     <Content Include="Views\Pages\Contable\Movimientos\ConDocumentosConsulta.html" />
     <Content Include="Views\Pages\Contable\Movimientos\ConDocumentosGestion.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesConsulta.html" />

@@ -32,28 +32,46 @@ namespace HGIWebApi.Views
 
 					CondicionReporte condicion_grupo_reporte = JsonConvert.DeserializeObject<CondicionReporte>(Request.Form["grupo_reporte"]);
 
-					Inf = new DevExpress.XtraReports.UI.XtraReport();
+					Inf = new XtraReport();
 					////**********************************
-					this.Detail = new DevExpress.XtraReports.UI.DetailBand();
-
-					this.PageHeader = new DevExpress.XtraReports.UI.PageHeaderBand();
-					this.PageFooter = new DevExpress.XtraReports.UI.PageFooterBand();
-					this.xrPageInfo1 = new DevExpress.XtraReports.UI.XRPageInfo();
-
+					this.Detail = new DetailBand();
+					this.PageHeader = new PageHeaderBand();
+					this.PageFooter = new PageFooterBand();
+					this.xrPageInfo1 = new XRPageInfo();
 
 					Ctrl_Empresas empresa = new Ctrl_Empresas(auth);
 
 					TblEmpresas tblempresa = empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
 
-					Ctrl_IDocumentos IDocumentos = new Ctrl_IDocumentos(auth, tblempresa);
+					switch (condicion_grupo_reporte.InformePadre)
+					{
+						case "10411":
+							{
+								Ctrl_IDocumentos IDocumentos = new Ctrl_IDocumentos(auth, tblempresa);
+								try
+								{
+									Inf = IDocumentos.GenerarInforme(Inf, auth, condicion_grupo_reporte);
+								}
+								catch (Exception ex)
+								{
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes, ", ex));
+								}
+								break;
+							}
 
-					try
-					{
-						Inf = IDocumentos.GenerarInforme(Inf, auth, condicion_grupo_reporte);
-					}
-					catch (Exception ex)
-					{
-						throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes, ",ex));
+						case "20412":
+							{
+								Ctrl_IContable IContable = new Ctrl_IContable(auth, tblempresa);
+								try
+								{
+									Inf = IContable.GenerarInforme(Inf, auth, condicion_grupo_reporte);
+								}
+								catch (Exception ex)
+								{
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes, ", ex));
+								}
+								break;
+							}
 					}
 
 					ASPxWebDocumentViewerWeb.OpenReport(Inf);

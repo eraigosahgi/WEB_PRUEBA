@@ -180,6 +180,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 						}
 
 						var reporte = {
+							InformePadre: "10411",
 							Informe: txt_hgi_Informe_Documentos,
 							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Documentos,
 							Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Documentos,

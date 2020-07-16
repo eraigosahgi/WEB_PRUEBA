@@ -10,6 +10,7 @@ using System.IO;
 using System.Linq;
 using System.Web;
 using Microsoft.VisualBasic;
+using System.Data.SqlClient;
 
 namespace HGIWebApi
 {
@@ -1553,6 +1554,52 @@ namespace HGIWebApi
 			return StrCond;
 		}
 
+
+
+		public void CrearInforme(ref XtraReport Inf, string StrSql, string NombreInf1, ModeloAutenticacion auth, TblEmpresas tblempresa)
+		{
+			SqlCommand cmd = new SqlCommand();
+			SqlConnection cn = new SqlConnection();
+
+			cn.ConnectionString = string.Format("Data Source={0}; User ID={1}; Password= {2}; Initial Catalog= {3};", auth.BD_Servidor, auth.BD_Usuario, auth.BD_Clave, auth.BD_Nombre);
+			cn.Open();
+
+			SqlDataAdapter sqlDocumentosAdap = new SqlDataAdapter(StrSql, cn);
+
+			DataSet dtset = new DataSet("DatasetInformes");
+
+			dtset.EnforceConstraints = false;
+			sqlDocumentosAdap.FillSchema(dtset, SchemaType.Source, "Datos");
+			sqlDocumentosAdap.Fill(dtset, "Datos");
+
+			//cdm = new Cl_EjecutarSQL();
+			//BindingSource lector = new BindingSource();
+			int VMizq;
+			int VMDer;
+			int VMSup;
+			int VMInf;
+			VMizq = tblempresa.IntMargenIzq;
+			VMDer = tblempresa.IntMargenDer;
+			VMSup = tblempresa.IntMargenSup;
+			VMInf = tblempresa.IntMargenInf;
+			Inf.ExportOptions.Xls.TextExportMode = TextExportMode.Text;
+			Inf.ExportOptions.Xls.SheetName = "HgiNet";
+
+			Inf.ExportOptions.Xlsx.TextExportMode = TextExportMode.Text;
+			Inf.ExportOptions.Xlsx.SheetName = "HgiNet";
+
+			Inf.ScriptLanguage = DevExpress.XtraReports.ScriptLanguage.VisualBasic;
+
+			Inf.Margins = new System.Drawing.Printing.Margins(VMizq, VMDer, VMSup, VMInf);
+
+			Inf.Name = NombreInf1;
+			Inf.Name = "INFORME";
+			Inf.PageHeight = 1100;
+			Inf.PageWidth = 850;
+			//lector.DataSource = cdm.SelectSql(StrSql);
+			Inf.DataSource = dtset;
+			Inf.Landscape = false;
+		}
 
 
 

@@ -12,6 +12,7 @@ namespace HGIWebApi
 
 	public class CondicionReporte
 	{
+		public string InformePadre { get; set; }
 		public string Informe { get; set; }
 		public string OptIntervalo { get; set; }
 		public DateTime Fecha_Desde { get; set; }

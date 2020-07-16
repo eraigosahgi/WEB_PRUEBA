@@ -2,6 +2,7 @@
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Informes;
 using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;
@@ -48,12 +49,57 @@ namespace HGIWebApi
 
 		}
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/InformeDocumentos/ConsultarInformes")]
+		public HttpResponseMessage ConsultarInformes(string informe, bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				Ctrl_Permisos controlador_permisos = new Ctrl_Permisos(auth);
+
+				var resultado = controlador_permisos.ConsultarListaInformes(auth.App_Usuario, informe);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+
+		#region ListaCamposPorPermiso
+
 		public List<ObjListaCampos> ListaCampos(string Informe)
 		{
 
 			List<ObjListaCampos> Lista = new List<ObjListaCampos>();
-			if (Informe == "104111") //Documentos
+			switch (Informe)
 			{
+				//Documentos
+				case "104111":
+					Lista = ListaCampos104111();
+					break;
+			}
+			return Lista;
+		}
+
+		private List<ObjListaCampos> ListaCampos104111()
+		{
+			try
+			{
+				List<ObjListaCampos> Lista = new List<ObjListaCampos>();
 				Lista.Add(new ObjListaCampos() { campo = "Año", ruta_servicio = "" });
 				//Lista.Add(new ObjListaCampos() { campo = "Bodega", ruta_servicio = "TblBodegas" });
 				//Lista.Add(new ObjListaCampos() { campo = "BodegaAux", ruta_servicio = "TblBodegas" });
@@ -97,53 +143,17 @@ namespace HGIWebApi
 				//Forma.GrupoReporte.ALista(40) = Cl_VariablesGlobales.TerParametro3
 				//Forma.GrupoReporte.ALista(41) = Cl_VariablesGlobales.TerParametro4
 				//Forma.GrupoReporte.ALista(42) = Cl_VariablesGlobales.TerParametro5
+				return Lista;
 			}
-			return Lista;
+			catch (Exception)
+			{
+
+				throw;
+			}
 		}
 
+		#endregion
 
-
-
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/InformeDocumentos/ConsultarInformes")]
-		public HttpResponseMessage ConsultarInformes(string informe, bool valida_permiso = true)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-				Ctrl_Permisos controlador_permisos = new Ctrl_Permisos(auth);
-
-				var resultado = controlador_permisos.ConsultarListaInformes(auth.App_Usuario, informe);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
-
-
-
-
-	}
-
-
-	public class ObjListaCampos
-	{
-		public string campo { get; set; }
-		public string ruta_servicio { get; set; }
 	}
 
 }
