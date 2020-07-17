@@ -16,7 +16,7 @@ var ModoContableEmpresa;
 var ModoContableUsuario;
 var Proceso = "";
 //Controlador de consulta y gestión de Comprobantes Contables
-app.controller('ComprobantesConsultaController', function ComprobantesConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvComprobantes, SrvPlanContable) {
+app.controller('ComprobantesConsultaController', function ComprobantesConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvComprobantes) {
 
 	$('#lbltituloPagina').text("Maestro de Comprobantes");
 	$('#lblRutaPagina').text("Maestro de Comprobantes");
@@ -250,14 +250,14 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 			});
 
 
-			//LLenar la cuenta del usuario
-			SrvPlanContable.ObtenerComboTabla().then(function (plancontable) {
-				Actualiza_Maestro_txtMaestroGestionFormulario_Cuenta(plancontable);
-			});
-			//LLenar la cuenta equivalente
-			SrvPlanContable.ObtenerEquivalenteComboTabla().then(function (plancontable) {
-				Actualiza_Maestro_txtMaestroGestionFormulario_CuentaEQ(plancontable);
-			});
+			////LLenar la cuenta del usuario
+			//SrvPlanContable.ObtenerComboTabla().then(function (plancontable) {
+			//	Actualiza_Maestro_txtMaestroGestionFormulario_Cuenta(plancontable);
+			//});
+			////LLenar la cuenta equivalente
+			//SrvPlanContable.ObtenerEquivalenteComboTabla().then(function (plancontable) {
+			//	Actualiza_Maestro_txtMaestroGestionFormulario_CuentaEQ(plancontable);
+			//});
 
 		});
 	}
@@ -1361,7 +1361,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Cuenta",
 		Nombre: 'txtMaestroGestionFormulario_Cuenta',
-		//urlapi: '/api/PlanContable/Consultar?cuenta_movimiento=false&valida_permiso=false',
+		urlapi: '/api/PlanContable/Consultar?cuenta_movimiento=false&valida_permiso=false',
 		ValidarVacio: true,
 		index: opcion_permiso + 3008,
 		LargoCodigo: 3,
@@ -1385,7 +1385,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Cuenta Equivalente",
 		Nombre: 'txtMaestroGestionFormulario_CuentaEQ',
-		//urlapi: '/api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=false&valida_permiso=false',
+		urlapi: '/api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=false&valida_permiso=false',
 		ValidarVacio: true,
 		index: opcion_permiso + 3009,
 		LargoCodigo: 3,

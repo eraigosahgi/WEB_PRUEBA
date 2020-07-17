@@ -195,6 +195,7 @@
     <Compile Include="ApiControllers\Configuracion\EmpresasApiController.cs" />
     <Compile Include="ApiControllers\Contable\ActivosFijos\ActivosContablesApiController.cs" />
     <Compile Include="ApiControllers\Contable\Configuracion\ComprobantesApiController.cs" />
+    <Compile Include="ApiControllers\Contable\Configuracion\ParametrosContabilidadAdmApiController.cs" />
     <Compile Include="ApiControllers\Contable\Informes\InformeContableApiController.cs" />
     <Compile Include="ApiControllers\Contable\Movimientos\ConDocumentosApiController.cs" />
     <Compile Include="ApiControllers\Contable\Movimientos\ConDocumentosDetalleApiController.cs" />
@@ -359,7 +360,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54623/</IISUrl>
+          <IISUrl>http://localhost:50000/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
