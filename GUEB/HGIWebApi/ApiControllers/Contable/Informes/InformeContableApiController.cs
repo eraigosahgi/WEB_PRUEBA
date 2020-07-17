@@ -26,7 +26,7 @@ namespace HGIWebApi.ApiControllers.Contable.Informes
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-				var resultado = ListaCampos(Informe);
+				var resultado = Ctrl_IContable.ListaCampos(Informe);
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -75,23 +75,6 @@ namespace HGIWebApi.ApiControllers.Contable.Informes
 		}
 
 
-		#region ListaCamposPorPermiso
-
-		public List<ObjListaCampos> ListaCampos(string Informe)
-		{
-
-			List<ObjListaCampos> Lista = new List<ObjListaCampos>();
-			switch (Informe)
-			{
-				//Documentos
-				case "204121":
-					Lista = Ctrl_IContable.ListaCampos204121();
-					break;
-			}
-			return Lista;
-		}
-
-		#endregion
 
 	}
 }

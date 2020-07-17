@@ -203,7 +203,8 @@ namespace HGIWebApi
 			Strsql += ",Sum(TblConSaldos.IntSaldo) AS Saldo" + Environment.NewLine;
 			Strsql += ",Sum(TblConSaldos.IntValor) AS Valor" + Environment.NewLine;
 			Strsql += Cl_Informes.SelectGNiveles(PGruponivel.GruposReporte, 1) + Environment.NewLine;
-			if (Cl_VariablesGlobales.ModoActual == 1)
+
+			if (autenticacion.App_Parametros.UsuarioModoContable == 1)
 				Strsql += "From QryConsaldosNIIF as TblConsaldos" + Environment.NewLine;
 			else
 				Strsql += "From QryConsaldosPCGA as TblConsaldos" + Environment.NewLine;
@@ -295,7 +296,7 @@ namespace HGIWebApi
 		/// Crea la lista de campos (filtros) para el informe Balance de Prueba.
 		/// </summary>
 		/// <returns></returns>
-		public static List<ObjListaCampos> ListaCampos204121()
+		public static List<ObjListaCampos> ListaCamposBalancePrueba()
 		{
 			try
 			{

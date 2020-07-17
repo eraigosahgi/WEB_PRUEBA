@@ -2,6 +2,7 @@
 using DevExpress.XtraReports.UI;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
+using HGIWebApi.Informes;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -1027,7 +1028,7 @@ namespace HGIWebApi
 
 								RelCNivel3.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_4 ON Tblconsaldos.Intempresa = TblPlanContable_4.Intempresa and Left(TblConsaldos.StrCuenta,4) = TblPlanContable_4.strIdCuenta ";
 
-								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_6 ON Tblconsaldos.Intempresa = TblPlanContable_6Intempresa and Left(TblConsaldos.StrCuenta,6) = TblPlanContable_6.strIdCuenta ";
+								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_6 ON Tblconsaldos.Intempresa = TblPlanContable_6.Intempresa and Left(TblConsaldos.StrCuenta,6) = TblPlanContable_6.strIdCuenta ";
 
 								RelCNivel5.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_8 ON Tblconsaldos.Intempresa = TblPlanContable_8.Intempresa and Left(TblConsaldos.StrCuenta,8) = TblPlanContable_8.strIdCuenta ";
 
@@ -1154,6 +1155,25 @@ namespace HGIWebApi
 			{
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
+		}
+
+		#endregion
+
+
+		#region ListaCamposPorPermiso
+
+		public static List<ObjListaCampos> ListaCampos(string Informe)
+		{
+
+			List<ObjListaCampos> Lista = new List<ObjListaCampos>();
+			switch (Informe)
+			{
+				//Documentos
+				case "204121":
+					Lista = ListaCamposBalancePrueba();
+					break;
+			}
+			return Lista;
 		}
 
 		#endregion
