@@ -16,7 +16,7 @@ app.service('SrvPlanContable', function ($http, $location, $q) {
 
 	//Obtener el Plan Contable
 	this.ObtenerComboTabla = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlanContable/Consultar?cuenta_movimiento=false&valida_permiso=false').then(function (response) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlanContable/Consultar?cuenta_movimiento=true&valida_permiso=false').then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

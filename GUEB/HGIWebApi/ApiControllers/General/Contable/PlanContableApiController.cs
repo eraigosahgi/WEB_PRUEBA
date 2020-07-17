@@ -78,7 +78,8 @@ namespace HGIWebApi.ApiControllers.General.Contable
 					{
 						Codigo = d.IdCuenta,
 						Descripcion = d.Descripcion,
-						CuentaMovimiento = d.CuentaMovimiento
+						CuentaMovimiento = d.CuentaMovimiento,
+						d.CuentaEQ,
 					});
 
 				}
