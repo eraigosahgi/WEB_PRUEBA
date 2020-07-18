@@ -18,7 +18,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 {
 	public class ComprobantesApiController : ApiController
 	{
-		private string CodigoOpcion = "20133"; //CodigosPermisos.Configuración;
+		private string CodigoOpcion = CodigosPermisos.Comprobantes;
 
 		#region Consultar
 
@@ -287,9 +287,13 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 				Ctrl_Comprobantes ctrl_comprobantes = new Ctrl_Comprobantes(auth);
 				TblComprobantes datos = ctrl_comprobantes.Insertar(comprobante);
 
-				Ctrl_Transacciones ctrlTransacciones = new Ctrl_Transacciones(auth);
-				//actualiza el comprobante en la transaccion
-				var comprobanteactualizado = ctrlTransacciones.ActualizarComprobante(comprobante.StrIdComprobante, codigo_transaccion);
+				//Validamos si se esta creando el comporbante con una transacción.
+				if (!string.IsNullOrEmpty(codigo_transaccion)) {
+					Ctrl_Transacciones ctrlTransacciones = new Ctrl_Transacciones(auth);
+					//actualiza el comprobante en la transaccion
+					var comprobanteactualizado = ctrlTransacciones.ActualizarComprobante(comprobante.StrIdComprobante, codigo_transaccion);
+				}
+
 
 				var resultado = new
 				{

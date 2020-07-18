@@ -142,6 +142,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 20133.
+        /// </summary>
+        internal static string Comprobantes {
+            get {
+                return ResourceManager.GetString("Comprobantes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 1015.
         /// </summary>
         internal static string Configuración {
