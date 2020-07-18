@@ -1,4 +1,5 @@
 ﻿using DevExpress.XtraReports.Native;
+using HGIData.ControllerSql;
 using HGIData.Objetos;
 using System;
 using System.Collections.Generic;
@@ -12,8 +13,15 @@ namespace HGICtrlFormatos
 {
 	public partial class SerializeReport : IDataSerializer
 	{
-		private void ColumnasConDocumento(ref DataSet ds, ref DataColumn principal, string nombre_obj)
+		private void ColumnasConDocumento(ref DataSet ds, ref DataColumn principal, string nombre_obj, ConDocumentos datos = null)
 		{
+
+			datos = new ConDocumentos();
+			datos.CodigoEmpresa = 1;
+			datos.Comprobante = "11111";
+			datos.Documento = 1112;
+			datos.UsuarioNombre = "ana";
+
 			try
 			{
 				DataTable DtPrincipal = new DataTable(nombre_obj);
@@ -24,18 +32,29 @@ namespace HGICtrlFormatos
 						"Detalles", "Tercero", "Sucursal", "CentroCosto", "ActivoContable", "PlanContable", "Empresa", "ComprobanteDocumento"
 					};
 
+
 				foreach (PropertyInfo info in typeof(ConDocumentos).GetProperties())
 				{
 					if (!lista_excepciones.Contains(info.Name))
+					{
 						DtPrincipal.Columns.Add(info.Name.ToString());
+					}
 				}
+
+				DataRow row = DtPrincipal.NewRow();
+				row["CodigoEmpresa"] = datos.CodigoEmpresa;
+				row["Comprobante"] = datos.Comprobante;
+				row["Documento"] = datos.Documento;
+				row["UsuarioNombre"] = datos.UsuarioNombre;
+
+				DtPrincipal.Rows.Add(row);
+
 
 
 				//Agrega la tabla principal al dataset
 				ds.Tables.Add(DtPrincipal);
 				principal = ds.Tables[nombre_obj].Columns["Comprobante"];
 				DataMember = nombre_obj;
-
 
 				//Agrega la relación con Empresa
 				DataTable DatosEmpresa = new DataTable("Empresa");
@@ -52,6 +71,13 @@ namespace HGICtrlFormatos
 				relation_empresa.Nested = true;
 				ds.Tables["Empresa"].ParentRelations.Add(relation_empresa);
 
+				/*
+				Empresa data_empresa = new Empresa();
+				data_empresa.Id = 1;
+				data_empresa.Nit = "1152708377";
+				data_empresa.Nombre = "Ana T";
+				DatosEmpresa.Rows.Add(data_empresa);
+				*/
 
 				//Agrega la relación con ComprobanteDocumento
 				DataTable DatosComprobante = new DataTable("ComprobanteDocumento");

@@ -36,9 +36,14 @@ namespace HGIWebApi.Views
 					string url_retorno = Request.Form["url_retorno"];
 					HiddenFieldUrl.Value = Request.Form["url_retorno"];
 
-
-					string trx_prueba = (Request.Form["trx_prueba"]);
-					string doc_prueba = (Request.Form["doc_prueba"]);
+					try
+					{
+						string trx_prueba = (Request.Form["trx_prueba"]);
+						string doc_prueba = (Request.Form["doc_prueba"]);
+					}
+					catch (Exception)
+					{
+					}
 
 
 					ASPxReportDesignerWeb.JSProperties["cpRutaRegreso"] = url_retorno;
