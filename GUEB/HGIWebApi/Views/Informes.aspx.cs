@@ -1,4 +1,5 @@
 ﻿using DevExpress.XtraReports.UI;
+using HGICtrlFormatos.Informes;
 using HGICtrlGeneral;
 using HGIData.Modelo;
 using Newtonsoft.Json;

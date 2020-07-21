@@ -1,8 +1,8 @@
-﻿using HGICtrlGeneral.Usuarios;
+﻿using HGICtrlFormatos.Informes;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
-using HGIWebApi.Informes;
 using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;

@@ -5,6 +5,7 @@ app.controller('InformesContablesController', function InformesContablesControll
 	var txt_hgi_Fecha_Hasta_Informe_contable = new Date().toDateString();
 	var txt_hgi_Informe_contable;
 	var txt_hgi_Tipo_Fecha_Informe_contable = "Periodo";
+	var txt_hgi_Expresado_En = "Pesos";
 	var combotablaGenerico;
 
 	//Se definen titulos para la pagina y su ubicación
@@ -35,7 +36,6 @@ app.controller('InformesContablesController', function InformesContablesControll
 					SrvInformes.ObtenerCamposContables(txt_hgi_Informe_contable).then(function (result) {
 						CargarFiltros(result);
 						if (txt_hgi_Informe_contable == "204121")
-
 							$("#RBFechas").dxRadioGroup({ disabled: true });
 
 						dataGrid.option({ disabled: false });
@@ -44,33 +44,6 @@ app.controller('InformesContablesController', function InformesContablesControll
 				//*******************
 			}
 		})
-
-		$("#txtPlantilla").dxTextBox({
-			value: "Plantilla de Prueba"
-		});
-
-		$("#btnGuardarPlantilla").dxButton({
-			icon: "save",
-			onClick: function (e) {
-				DevExpress.ui.notify("The Done button was clicked");
-			}
-		});
-
-		$("#btnEliminarPlantilla").dxButton({
-			icon: "remove",
-			onClick: function (e) {
-				DevExpress.ui.notify("The Done button was clicked");
-			}
-		});
-
-		$("#btnUsuariosPlantilla").dxButton({
-			icon: "search",
-			onClick: function (e) {
-				DevExpress.ui.notify("The Done button was clicked");
-			}
-		});
-
-
 
 		CargarFiltros();
 		dataGrid.option({ disabled: true });
@@ -123,6 +96,7 @@ app.controller('InformesContablesController', function InformesContablesControll
 						var reporte = {
 							InformePadre: "20412",
 							Informe: txt_hgi_Informe_contable,
+							ExpresadoEn: txt_hgi_Expresado_En,
 							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_contable,
 							Fecha_Desde: txt_hgi_Fecha_Desde_Informe_contable,
 							Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_contable,
@@ -226,6 +200,15 @@ app.controller('InformesContablesController', function InformesContablesControll
 			}
 
 		});
+
+		$("#TxtExpresadoEn").dxSelectBox({
+			items: data_expresado_en,
+			value: data_expresado_en[0],
+			onValueChanged: function (data) {
+				txt_hgi_Expresado_En = data.value;
+			}
+		});
+
 
 		function CargarFiltros(Lista_Campos) {
 			dataGrid = $("#Informes").dxDataGrid({
@@ -734,7 +717,7 @@ app.controller('InformesContablesController', function InformesContablesControll
 
 	var data_fechas = ["Periodo", "Rango", "Fecha"];
 
-	var data_fechas = ["Periodo", "Rango", "Fecha"];
+	var data_expresado_en = ["Pesos", "Miles", "Millones"];
 
 	//0 Ninguno, 1 Izquierda, 2 Arriba, 4 Derecha, 8 Abajo, 15 todo, 14 Izquieda-Derecha, 28 Arriba-Abajo, 29 Izquieda-Derecha-Arriba</param>
 	var data_bordes = [
@@ -786,22 +769,27 @@ function TeclaEnterInformeContable_2() {
 
 	angular.element('#InformesContablesController').scope().TeclaEnterInformeContable_2Ctrl(txt_hgi_Lista_Filtro_2);
 }
+
 function TeclaEnterInformeContable_3() {
 
 	angular.element('#InformesContablesController').scope().TeclaEnterInformeContable_3Ctrl(txt_hgi_Lista_Filtro_3);
 }
+
 function TeclaEnterInformeContable_4() {
 
 	angular.element('#InformesContablesController').scope().TeclaEnterInformeContable_4Ctrl(txt_hgi_Lista_Filtro_4);
 }
+
 function TeclaEnterInformeContable_5() {
 
 	angular.element('#InformesContablesController').scope().TeclaEnterInformeContable_5Ctrl(txt_hgi_Lista_Filtro_5);
 }
+
 function TeclaEnterInformeContable_6() {
 
 	angular.element('#InformesContablesController').scope().TeclaEnterInformeContable_6Ctrl(txt_hgi_Lista_Filtro_6);
 }
+
 function TeclaEnterInformeContable_7() {
 
 	angular.element('#InformesContablesController').scope().TeclaEnterInformeContable_7Ctrl(txt_hgi_Lista_Filtro_7);

@@ -11,6 +11,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 	var txt_hgi_Fecha_Hasta_Informe_Documentos = new Date().toDateString();
 	var txt_hgi_Informe_Documentos;
 	var txt_hgi_Tipo_Fecha_Informe_Documentos = "Periodo";
+	var txt_hgi_Expresado_En = "Pesos";
 	var combotablaGenerico;
 
 	//Se definen titulos para la pagina y su ubicación
@@ -182,6 +183,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 						var reporte = {
 							InformePadre: "10411",
 							Informe: txt_hgi_Informe_Documentos,
+							ExpresadoEn: txt_hgi_Expresado_En,
 							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Documentos,
 							Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Documentos,
 							Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Documentos,
@@ -287,6 +289,14 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 
 			}
 
+		});
+
+		$("#TxtExpresadoEn").dxSelectBox({
+			items: data_expresado_en,
+			value: data_expresado_en[0],
+			onValueChanged: function (data) {
+				txt_hgi_Expresado_En = data.value;
+			}
 		});
 
 		function CargarFiltros(Lista_Campos) {
@@ -805,6 +815,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 	}
 	];
 
+	var data_expresado_en = ["Pesos", "Miles", "Millones"];
 
 	//0 Ninguno, 1 Izquierda, 2 Arriba, 4 Derecha, 8 Abajo, 15 todo, 14 Izquieda-Derecha, 28 Arriba-Abajo, 29 Izquieda-Derecha-Arriba</param>
 	var data_bordes = [

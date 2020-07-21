@@ -1,16 +1,15 @@
-﻿using DevExpress.XtraPrinting;
-using DevExpress.XtraReports.UI;
+﻿using DevExpress.XtraReports.UI;
+using HGICtrlFormatos.Informes;
+using HGICtrlGeneral;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
-using HGIWebApi.Informes;
 using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
 using System.Linq;
-using System.Web;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace HGIWebApi
+namespace HGICtrlFormatos.Informes
 {
 	public partial class Ctrl_IContable
 	{
@@ -45,7 +44,6 @@ namespace HGIWebApi
 			Informe.SetAnchoCampo(ref VCampos, 10, 100);
 
 			// AMTR
-			PGrupoReporte.Informe = "Balance de Prueba";
 			nombre_informe = "Balance de Prueba";
 
 			//Agrega nombre de tabla y tambien tabla con campo para hacer el where
@@ -62,8 +60,8 @@ namespace HGIWebApi
 
 			PstrCaracteristicas = "Periodo " + auth.App_Parametros.UsuarioPeriodo + " de " + auth.App_Parametros.UsuarioAnyo;
 
-			/*if (IntExpresado > 1)
-				PstrCaracteristicas = PstrCaracteristicas + "  Expresado en  " + Forma.ExpresadoEn.Text;*/
+			if (IntExpresado > 1)
+				PstrCaracteristicas = PstrCaracteristicas + "  Expresado en  " + PGrupoReporte.ExpresadoEn;
 
 			PstrInforme = PstrInforme.ToUpper();
 			PstrCaracteristicas = PstrCaracteristicas.ToUpper();
@@ -158,14 +156,14 @@ namespace HGIWebApi
 
 		public string SqlBalanceDePrueba(CondicionReporte PGruponivel)
 		{
-			CargarComboLista(nombre_informe);
+			CargarComboLista(PGruponivel.Informe);
 
 			string Strsql;
 			string StrCondicion;
 
 			QuitaRelaciones();
 			SetRelaciones();
-			EvaluarListas(PGruponivel.GruposReporte);
+			EvaluarListas(PGruponivel.GruposReporte, PGruponivel.ExpresadoEn);
 
 
 			StrCondicion = " Where TblConSaldos.IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + System.Environment.NewLine;
@@ -197,11 +195,11 @@ namespace HGIWebApi
 
 			RelPlanContable.BolRelacion = true;
 			Strsql = "SELECT TblConSaldos.intEmpresa" + Environment.NewLine;
-			Strsql += ",Sum(TblConSaldos.IntSaldoAnt) AS SaldoAnt" + Environment.NewLine;
-			Strsql += ",Sum(TblConSaldos.IntDebito) AS Debitos" + Environment.NewLine;
-			Strsql += ",Sum(TblConSaldos.IntCredito) AS Creditos" + Environment.NewLine;
-			Strsql += ",Sum(TblConSaldos.IntSaldo) AS Saldo" + Environment.NewLine;
-			Strsql += ",Sum(TblConSaldos.IntValor) AS Valor" + Environment.NewLine;
+			Strsql += ",Sum(TblConSaldos.IntSaldoAnt) / " + IntExpresado + " AS SaldoAnt" + Environment.NewLine;
+			Strsql += ",Sum(TblConSaldos.IntDebito) / " + IntExpresado + " AS Debitos" + Environment.NewLine;
+			Strsql += ",Sum(TblConSaldos.IntCredito) / " + IntExpresado + " AS Creditos" + Environment.NewLine;
+			Strsql += ",Sum(TblConSaldos.IntSaldo) / " + IntExpresado + " AS Saldo" + Environment.NewLine;
+			Strsql += ",Sum(TblConSaldos.IntValor) / " + IntExpresado + " AS Valor" + Environment.NewLine;
 			Strsql += Cl_Informes.SelectGNiveles(PGruponivel.GruposReporte, 1) + Environment.NewLine;
 
 			if (autenticacion.App_Parametros.UsuarioModoContable == 1)
@@ -289,7 +287,6 @@ namespace HGIWebApi
 
 			Informe.ImprimeSeccion(PGruposReporte, Pnivel, PintNivel, VCampos);
 		}
-
 
 
 		/// <summary>

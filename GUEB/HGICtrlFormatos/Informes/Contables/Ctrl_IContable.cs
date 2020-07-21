@@ -1,16 +1,13 @@
-﻿using DevExpress.XtraPrinting;
-using DevExpress.XtraReports.UI;
-using HGICtrlUtilidades;
+﻿using DevExpress.XtraReports.UI;
+using HGICtrlFormatos.Informes;
 using HGIData.Modelo;
-using HGIWebApi.Informes;
 using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
 using System.Linq;
-using System.Web;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace HGIWebApi
+namespace HGICtrlFormatos.Informes
 {
 	public partial class Ctrl_IContable
 	{
@@ -47,12 +44,6 @@ namespace HGIWebApi
 		private Relaciones PActivo;
 		private Relaciones PDocumento;
 		private Relaciones RelReferencia;
-
-		public struct Relaciones
-		{
-			public string StrRelacion;
-			public bool BolRelacion;
-		}
 
 		public XtraReport GenerarInforme(XtraReport Inf, ModeloAutenticacion auth, CondicionReporte condicion_grupo_reporte)
 		{
@@ -123,7 +114,7 @@ namespace HGIWebApi
 					case "204124":
 					case "204125":
 						{
-							GrupoReporte.ALista = new string[13];
+							GrupoReporte.ALista = new string[14];
 							GrupoReporte.ALista[0] = "Cuenta";
 							GrupoReporte.ALista[1] = "Nivel1";
 							GrupoReporte.ALista[2] = "Nivel2";
@@ -143,7 +134,7 @@ namespace HGIWebApi
 						}
 					case "204122":
 						{
-							GrupoReporte.ALista = new string[16];
+							GrupoReporte.ALista = new string[17];
 							GrupoReporte.ALista[0] = "Cuenta";
 							GrupoReporte.ALista[1] = "Nivel1";
 							GrupoReporte.ALista[2] = "Nivel2";
@@ -167,7 +158,7 @@ namespace HGIWebApi
 					case "204126":
 					case "204127":
 						{
-							GrupoReporte.ALista = new string[7];
+							GrupoReporte.ALista = new string[8];
 							GrupoReporte.ALista[0] = "Comprobante";
 							GrupoReporte.ALista[1] = "Nivel1";
 							GrupoReporte.ALista[2] = "Nivel2";
@@ -500,11 +491,11 @@ namespace HGIWebApi
 			}
 		}
 
-		public void EvaluarListas(GruposReporte PGrupoNivel)
+		public void EvaluarListas(GruposReporte PGrupoNivel, string StrExpresadoEn)
 		{
 			IntExpresado = 1;
-			var switchExpr = "Pesos"; //AMTR Forma.ExpresadoEn.Text;
-			switch (switchExpr)
+			//AMTR Forma.ExpresadoEn.Text;
+			switch (StrExpresadoEn)
 			{
 				case "Miles": { IntExpresado = 1000; break; }
 				case "Millones": { IntExpresado = 1000000; break; }
@@ -1159,7 +1150,6 @@ namespace HGIWebApi
 
 		#endregion
 
-
 		#region ListaCamposPorPermiso
 
 		public static List<ObjListaCampos> ListaCampos(string Informe)
@@ -1168,7 +1158,7 @@ namespace HGIWebApi
 			List<ObjListaCampos> Lista = new List<ObjListaCampos>();
 			switch (Informe)
 			{
-				//Documentos
+				////Balance de Prueba
 				case "204121":
 					Lista = ListaCamposBalancePrueba();
 					break;

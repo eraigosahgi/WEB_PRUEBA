@@ -54,6 +54,7 @@
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Xml.Linq" />
@@ -71,6 +72,7 @@
     <Compile Include="Administracion\Ctrl_ParametrosAnyo.cs" />
     <Compile Include="ApiFE\Ctrl_FEListas.cs" />
     <Compile Include="ApiFE\Ctrl_Resolucion.cs" />
+    <Compile Include="Cl_VariablesGlobales.cs" />
     <Compile Include="Configuracion\Ctrl_Calendario.cs" />
     <Compile Include="Configuracion\Ctrl_Comprobantes.cs" />
     <Compile Include="Configuracion\Ctrl_ParametrosContabilidadAdm.cs" />

@@ -5,17 +5,15 @@ using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Web;
-using Microsoft.VisualBasic;
-using System.Data.SqlClient;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace HGIWebApi
+namespace HGICtrlFormatos.Informes
 {
-
-
 	public class Cl_Informes
 	{
 		public ModeloAutenticacion autenticacion;
@@ -1600,8 +1598,6 @@ namespace HGIWebApi
 			Inf.DataSource = dtset;
 			Inf.Landscape = false;
 		}
-
-
-
 	}
+
 }

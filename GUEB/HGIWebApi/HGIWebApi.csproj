@@ -237,13 +237,6 @@
     <Compile Include="ApiControllers\TokenApi.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="ApiControllers\General\Informes\InformeDocumentosController.cs" />
-    <Compile Include="Informes\Cl_Informes.cs" />
-    <Compile Include="Informes\Cl_VariablesGlobales.cs" />
-    <Compile Include="Informes\Contables\Ctrl_IContable.cs" />
-    <Compile Include="Informes\Ctrl_IDocumentos.cs" />
-    <Compile Include="Informes\GruposReporte.cs" />
-    <Compile Include="Informes\NivelReporte.cs" />
-    <Compile Include="Informes\ObjListaCampos.cs" />
     <Compile Include="Properties\CodigosPermisos.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -288,7 +281,6 @@
     <Content Include="ApplicationInsights.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Compile Include="Informes\Contables\Ctrl_IContable.BalancePrueba.cs" />
     <None Include="Properties\PublishProfiles\Api.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -360,7 +352,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:50000/</IISUrl>
+          <IISUrl>http://localhost:54623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
