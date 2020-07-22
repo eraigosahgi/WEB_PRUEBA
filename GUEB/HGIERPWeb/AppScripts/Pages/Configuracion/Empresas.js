@@ -392,6 +392,12 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		onValueChanged: function (data) {
 			Datos_Email = data.value;
 		}
+	}).dxValidator({
+		validationGroup: GrupoValidarEmpresaGestion,
+		validationRules: [{
+			type: "required",
+			message: "El Email es requerido."
+		}]
 	});
 
 	$("#txtEmpresa_Ean").dxTextBox({
