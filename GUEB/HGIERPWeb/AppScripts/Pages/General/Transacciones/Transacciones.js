@@ -139,7 +139,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 				enabled: true,
 				fileName: "Transacciones",
 				id: "BtnExportar",
-				allowExportSelectedData: false
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -175,7 +175,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 					location: "after",
 					widget: "dxButton",
 					options: {
-						icon: "refresh",
+						icon: "refresh", elementAttr: { title: "Actualizar" },
 						onClick: function () {
 							$rootScope.obtenerTransacciones();
 						}
@@ -186,7 +186,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 					widget: "dxButton",
 					visible: Agregar,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							TransaccionesIrAGestion();
 							$rootScope.nuevaTransaccion();
@@ -215,6 +215,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 					$("<div>")
 						.append(
 							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								elementAttr: { title: "Editar" },
 								onClick: function () {
 									TransaccionesIrAGestion();
 									$rootScope.editarTransaccion(options.data);
@@ -223,6 +224,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 					)
 					.append(
 							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdTransaccion + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTransaccion, options.data.IntIdTransaccion);
 								}
@@ -230,6 +232,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 					)
 					.append(
 							$("<a text='Copiar' style='display: inline-block; text-decoration: none; margin-right:10px; visibility:true;' class='dx-link dx-link-delete dx-icon-columnchooser'></a>&nbsp;&nbsp;").dxButton({
+								elementAttr: { title: "Duplicar" },
 								onClick: function () {
 
 									swal.fire({

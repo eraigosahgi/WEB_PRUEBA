@@ -52,7 +52,7 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 				enabled: true,
 				fileName: "ActividadesEconomicas",
 				id: "BtnExportar",
-				allowExportSelectedData: false
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -91,7 +91,7 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 					location: "after",
 					widget: "dxButton",
 					options: {
-						icon: "refresh",
+						icon: "refresh", elementAttr: { title: "Actualizar" },
 						onClick: function () {
 							Maestro_ActividadesEconomicas_Obtener();
 						}
@@ -102,7 +102,7 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 					widget: "dxButton",
 					visible: Agregar,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							abrirModal('modal_ActividadesEconomicas');
 							$rootScope.nuevaActividadEconomica();
@@ -130,7 +130,8 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								elementAttr: { title: "Editar" },								
 								onClick: function () {
 									abrirModal('modal_ActividadesEconomicas');
 									$rootScope.editarActividadEconomica(options.data);
@@ -138,7 +139,8 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
+								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdActividadEco + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarActividadEconomica, options.data.StrIdActividadEco);
@@ -176,7 +178,7 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 	}
 	//Boton actualizar
 	$("#BtnActualizarActividadEconomica").dxButton({
-		icon: "refresh",
+		icon: "refresh", elementAttr: { title: "Actualizar" },
 		onClick: function (e) {
 			Maestro_ActividadesEconomicas_Obtener();
 		}

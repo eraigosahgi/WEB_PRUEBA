@@ -276,7 +276,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					enabled: true,
 					fileName: "Documentos",
 					id: "BtnExportar",
-					allowExportSelectedData: false
+					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 				},
 				dataSource: Documentos,
 				rowAlternationEnabled: true,
@@ -314,7 +314,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						location: "after",
 						widget: "dxButton",
 						options: {
-							icon: "refresh",
+							icon: "refresh", elementAttr: { title: "Actualizar" },
 							onClick: function () {
 								ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
 							}
@@ -325,7 +325,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						widget: "dxButton",
 						visible: Agregar,
 						options: {
-							icon: "add",
+							icon: "add", elementAttr: { title: "Nuevo" },
 							onClick: function () {
 								window.location.assign("../Masters/Master.html#!/DocumentosGestion");
 							}
@@ -388,6 +388,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						$("<div>")
 							.append(
 								$("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+									elementAttr: { title: "Editar" },
 									onClick: function () {
 										window.location.assign("../Masters/Master.html#!/DocumentosGestion/" + options.data.IdSeguridad);
 									}
@@ -395,12 +396,14 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						)
 						.append(
 								$("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+									elementAttr: { title: "Eliminar" },
 									onClick: function () {
 										LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDocumento, options.data.IdSeguridad);
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
 						).append(
 								$(linkPDF).dxButton({
+									elementAttr: { title: "Vista Previa" },
 									onClick: function () {
 										if (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF) {
 											window.open(options.data.facturae.StrRutaPDF);

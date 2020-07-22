@@ -74,7 +74,7 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 				enabled: true,
 				fileName: "Empresas",
 				id: "BtnExportar",
-				allowExportSelectedData: false
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -112,7 +112,7 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 					location: "after",
 					widget: "dxButton",
 					options: {
-						icon: "refresh",
+						icon: "refresh", elementAttr: { title: "Actualizar" },
 						onClick: function () {
 							Maestro_Empresas_Obtener();
 						}
@@ -123,7 +123,7 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 					widget: "dxButton",
 					visible: Agregar,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							EmpresasIrAGestion();
 							$rootScope.nuevaEmpresa();
@@ -151,7 +151,7 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
 								onClick: function () {
 									EmpresasIrAGestion();
 									$rootScope.editarEmpresa(options.data);
@@ -159,7 +159,7 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdEmpresa + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarEmpresa, options.data.IntIdEmpresa);
 								}

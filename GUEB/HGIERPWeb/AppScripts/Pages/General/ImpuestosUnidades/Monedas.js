@@ -68,7 +68,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 				enabled: true,
 				fileName: "Monedas",
 				id: "BtnExportar",
-				allowExportSelectedData: false
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -107,7 +107,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 					location: "after",
 					widget: "dxButton",
 					options: {
-						icon: "refresh",
+						icon: "refresh", elementAttr: { title: "Actualizar" },
 						onClick: function () {
 							$rootScope.Maestro_Monedas_Obtener();
 						}
@@ -118,7 +118,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 					widget: "dxButton",
 					visible: Agregar,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							abrirModal('modal_Monedas');
 							$rootScope.nuevaMoneda();
@@ -160,7 +160,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
 								onClick: function () {
 									abrirModal('modal_Monedas');
 
@@ -186,7 +186,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdMoneda + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarMoneda, options.data.StrIdMoneda);
@@ -241,7 +241,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 	}
 	//Boton actualizar
 	$("#BtnActualizarMoneda").dxButton({
-		icon: "refresh",
+		icon: "refresh", elementAttr: { title: "Actualizar" },
 		onClick: function (e) {
 			Maestro_Monedas_Obtener();
 		}
@@ -585,7 +585,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 						Eliminar = (options.key != "") ? "visibility" : "hidden";
 						$("<div>")
 						.append(
-								$("<a style='display: inline-block; margin-top:10px; text-align:center; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>").dxButton({
+								$("<a style='display: inline-block; text-decoration: none; margin-top:10px; text-align:center; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>").dxButton({
 									onClick: function () {
 										//Eliminar
 										LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro el registro seleccionado?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarCambiodeMoneda, options.data);

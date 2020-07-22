@@ -68,7 +68,7 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 					enabled: true,
 					fileName: "Comprobantes",
 					id: "BtnExportar",
-					allowExportSelectedData: false
+					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 				},
 				dataSource: {
 					store: AlmacenComprobantesGestionEncabezadoGeneral,
@@ -110,7 +110,7 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 						location: "after",
 						widget: "dxButton",
 						options: {
-							icon: "refresh",
+							icon: "refresh", elementAttr: { title: "Actualizar" },
 							onClick: function () {
 								ObtenerComprobantes();
 							}
@@ -121,7 +121,7 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 						widget: "dxButton",
 						visible: Agregar,
 						options: {
-							icon: "add",
+							icon: "add", elementAttr: { title: "Nuevo" },
 							onClick: function () {
 
 								LimpiarComprobante();
@@ -474,7 +474,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 					widget: "dxButton",
 					visible: true,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							ComprobantesMaestroIrAGestionFormulario();
 							//Nuevo Detalle Encabezado
@@ -803,7 +803,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 					widget: "dxButton",
 					visible: true,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							ComprobantesMaestroIrAGestionFormulario();
 							//Nuevo Detalle Encabezado

@@ -53,7 +53,7 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 				enabled: true,
 				fileName: "FormasPago",
 				id: "BtnExportar",
-				allowExportSelectedData: false
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -92,7 +92,7 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 					location: "after",
 					widget: "dxButton",
 					options: {
-						icon: "refresh",
+						icon: "refresh", elementAttr: { title: "Actualizar" },
 						onClick: function () {
 							Maestro_FormasPago_Obtener();
 						}
@@ -103,7 +103,7 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 					widget: "dxButton",
 					visible: Agregar,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							abrirModal('modal_FormasPago');
 							$rootScope.nuevaFormaPago();
@@ -131,7 +131,7 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
 								onClick: function () {
 									abrirModal('modal_FormasPago');
 									$rootScope.editarFormaPago(options.data);
@@ -139,7 +139,7 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdFormaPago + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarFormaPago, options.data.IntIdFormaPago);
@@ -192,7 +192,7 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 
 	//Boton actualizar
 	$("#BtnActualizarFormaPago").dxButton({
-		icon: "refresh",
+		icon: "refresh", elementAttr: { title: "Actualizar" },
 		onClick: function (e) {
 			Maestro_FormasPago_Obtener();
 		}

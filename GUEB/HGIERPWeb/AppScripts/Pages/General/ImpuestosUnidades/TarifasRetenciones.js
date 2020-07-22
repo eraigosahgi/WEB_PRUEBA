@@ -62,7 +62,7 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 				enabled: true,
 				fileName: "TarifasRetenciones",
 				id: "BtnExportar",
-				allowExportSelectedData: false
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -115,7 +115,7 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 					location: "after",
 					widget: "dxButton",
 					options: {
-						icon: "refresh",
+						icon: "refresh", elementAttr: { title: "Actualizar" },
 						onClick: function () {
 							Maestro_TarifasRetenciones_Obtener();
 						}
@@ -126,7 +126,7 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 					widget: "dxButton",
 					visible: Agregar,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							abrirModal('modal_TarifasRetenciones');
 							$rootScope.nuevaTarifasRetencion();
@@ -154,7 +154,7 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
 								onClick: function () {
 									abrirModal('modal_TarifasRetenciones');
 									$rootScope.editarTarifasRetencion(options.data);
@@ -162,7 +162,7 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block;  text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdRetencion + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTarifasRetencion, options.data.IntIdRetencion);
@@ -235,7 +235,7 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 
 	//Boton actualizar
 	$("#BtnActualizarTarifasRetencion").dxButton({
-		icon: "refresh",
+		icon: "refresh", elementAttr: { title: "Actualizar" },
 		onClick: function (e) {
 			Maestro_TarifasRetenciones_Obtener();
 		}

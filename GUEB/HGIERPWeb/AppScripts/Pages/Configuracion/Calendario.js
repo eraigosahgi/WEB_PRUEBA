@@ -54,7 +54,7 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 				enabled: true,
 				fileName: "Calendario",
 				id: "BtnExportar",
-				allowExportSelectedData: false
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -97,7 +97,7 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 					location: "after",
 					widget: "dxButton",
 					options: {
-						icon: "refresh",
+						icon: "refresh", elementAttr: { title: "Actualizar" },
 						onClick: function () {
 							Maestro_Calendario_Obtener();
 						}
@@ -108,7 +108,7 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 					widget: "dxButton",
 					visible: Agregar,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							abrirModal('modal_Calendario');
 							$rootScope.nuevaCalendario();
@@ -136,7 +136,7 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
 								onClick: function () {
 									abrirModal('modal_Calendario');
 									$rootScope.editarCalendario(options.data);
@@ -144,7 +144,7 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IdCalendario + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCalendario, options.data.IdCalendario);
@@ -199,7 +199,7 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 
 	//Boton actualizar
 	$("#BtnActualizarCalendario").dxButton({
-		icon: "refresh",
+		icon: "refresh", elementAttr: { title: "Actualizar" },
 		onClick: function (e) {
 			Maestro_Calendario_Obtener();
 		}

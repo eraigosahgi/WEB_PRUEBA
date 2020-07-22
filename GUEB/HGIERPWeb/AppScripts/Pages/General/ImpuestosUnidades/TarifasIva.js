@@ -51,7 +51,7 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 				enabled: true,
 				fileName: "TarifasIva",
 				id: "BtnExportar",
-				allowExportSelectedData: false
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -89,7 +89,7 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 					location: "after",
 					widget: "dxButton",
 					options: {
-						icon: "refresh",
+						icon: "refresh", elementAttr: { title: "Actualizar" },
 						onClick: function () {
 							Maestro_TarifasIva_Obtener();
 						}
@@ -100,7 +100,7 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 					widget: "dxButton",
 					visible: Agregar,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							abrirModal('modal_TarifasIva');
 							$rootScope.nuevaTarifaIva();
@@ -128,7 +128,7 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
 								onClick: function () {
 									abrirModal('modal_TarifasIva');
 									$rootScope.editarTarifaIva(options.data.IntIdIva, options.data.StrDescripcion, options.data.intValor, options.data.intValor2);
@@ -136,7 +136,7 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdIva + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTarifaIva, options.data.IntIdIva);
 								}

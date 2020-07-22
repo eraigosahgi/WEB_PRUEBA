@@ -78,7 +78,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 				enabled: true,
 				fileName: "Formatos",
 				id: "BtnExportar",
-				allowExportSelectedData: false
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -117,7 +117,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 					location: "after",
 					widget: "dxButton",
 					options: {
-						icon: "refresh",
+						icon: "refresh", elementAttr: { title: "Actualizar" },
 						onClick: function () {
 							Maestro_Formatos_Obtener();
 						}
@@ -128,7 +128,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 					widget: "dxButton",
 					visible: Agregar,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							$("#PnlGridFormatos").hide();
 							$("#PnlGestionFormatos").show();
@@ -157,14 +157,14 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 
 					$("<div>")
 					.append(
-							$("<a style='display: inline-block;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-file' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-file' ></a>&nbsp;&nbsp; ").dxButton({
 								onClick: function () {
 									$rootScope.OpenReportDesigner(options.data.IdSeguridad);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 						.append(
-							$("<a style='display: inline-block;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
 								onClick: function () {
 									$("#PnlGridFormatos").hide();
 									$("#PnlGestionFormatos").show();
@@ -173,7 +173,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdFormato + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarFormato, options.data.IdSeguridad);
@@ -212,7 +212,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 
 	//Boton actualizar
 	$("#BtnActualizarFormato").dxButton({
-		icon: "refresh",
+		icon: "refresh", elementAttr: { title: "Actualizar" },
 		onClick: function (e) {
 			Maestro_Formatos_Obtener();
 		}

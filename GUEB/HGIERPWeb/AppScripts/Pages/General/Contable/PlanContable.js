@@ -77,7 +77,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 				enabled: true,
 				fileName: "PlanContable",
 				id: "BtnExportar",
-				allowExportSelectedData: false
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -113,7 +113,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 					location: "after",
 					widget: "dxButton",
 					options: {
-						icon: "refresh",
+						icon: "refresh", elementAttr: { title: "Actualizar" },
 						onClick: function () {
 							$rootScope.obtenerPlanContable();
 						}
@@ -124,7 +124,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 					widget: "dxButton",
 					visible: Agregar,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							PlanContableIrAGestion();
 							$rootScope.NuevaCuenta();
@@ -152,7 +152,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
 								onClick: function () {
 									PlanContableIrAGestion();
 									$rootScope.editarCuenta(options.data);

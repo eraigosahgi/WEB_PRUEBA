@@ -51,7 +51,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 				enabled: true,
 				fileName: "Unidades",
 				id: "BtnExportar",
-				allowExportSelectedData: false
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -89,8 +89,9 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 
 					location: "after",
 					widget: "dxButton",
+					title: "Actualizar",
 					options: {
-						icon: "refresh",
+						icon: "refresh", elementAttr: { title: "Actualizar" }, elementAttr: { title: "Actualizar" },
 						onClick: function () {
 							Maestro_Unidades_Obtener();
 						}
@@ -100,8 +101,9 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 					location: "after",
 					widget: "dxButton",
 					visible: Agregar,
+					title: "Agregar",
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							abrirModal('modal_Unidades');
 							$rootScope.nuevaUnidad();
@@ -129,7 +131,8 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + "' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								elementAttr: { title: "Editar" },
 								onClick: function () {
 									abrirModal('modal_Unidades');
 									$rootScope.editarUnidad(options.data);
@@ -137,7 +140,8 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdUnidad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarUnidad, options.data.StrIdUnidad);
@@ -179,7 +183,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 	}
 	//Boton actualizar
 	$("#BtnActualizarUnidad").dxButton({
-		icon: "refresh",
+		icon: "refresh", elementAttr: { title: "Actualizar" },
 		onClick: function (e) {
 			Maestro_Unidades_Obtener();
 		}

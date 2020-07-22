@@ -245,7 +245,7 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 					enabled: true,
 					fileName: "ConDocumentos",
 					id: "BtnExportar",
-					allowExportSelectedData: false
+					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 				},
 				dataSource: {
 					store: AlmacenConDocumentosGeneral,
@@ -287,7 +287,7 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 						location: "after",
 						widget: "dxButton",
 						options: {
-							icon: "refresh",
+							icon: "refresh", elementAttr: { title: "Actualizar" },
 							onClick: function () {
 								ObtenerConDocumentos(txtConDocumento_Lista_Comprobantes, fecha_inicio, fecha_fin, txtConDocumento_Numero_ConDocumento);
 							}
@@ -298,7 +298,7 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 						widget: "dxButton",
 						visible: Agregar,
 						options: {
-							icon: "add",
+							icon: "add", elementAttr: { title: "Nuevo" },
 							onClick: function () {
 								ConDocumentosIrAGestion();
 								$("#txt_filtro_ConDocumento_Gestion_Comprobante").focus();
@@ -372,6 +372,7 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 						$("<div>")
 							.append(
 								$("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+									elementAttr: { title: "Editar" },
 									onClick: function () {
 										LimpiarConDocumento();
 										Set_ConDocumento_Gestion_Comprobante("");
@@ -388,6 +389,7 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 						)
 						.append(
 								$("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+									elementAttr: { title: "Eliminar" },
 									onClick: function () {
 
 										LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Comprobante: ' + options.data.Comprobante + ' Número: ' + options.data.IntDocumento + " ?", 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarConDocumento, options.data.IdSeguridad);
@@ -395,6 +397,7 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 								}).removeClass("dx-button dx-button-normal dx-widget")
 						).append(
 								$(linkPDF).dxButton({
+									elementAttr: { title: "Imprimir" },
 									onClick: function () {
 										//imprimir comprobante
 										if (options.data.IdSeguridad == null) {

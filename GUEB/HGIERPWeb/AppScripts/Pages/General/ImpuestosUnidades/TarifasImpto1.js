@@ -50,7 +50,7 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 				enabled: true,
 				fileName: "TarifasImpto1",
 				id: "BtnExportar",
-				allowExportSelectedData: false
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -88,7 +88,7 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 					location: "after",
 					widget: "dxButton",
 					options: {
-						icon: "refresh",
+						icon: "refresh", elementAttr: { title: "Actualizar" },
 						onClick: function () {
 							Maestro_TarifasImpto1_Obtener();
 						}
@@ -99,7 +99,7 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 					widget: "dxButton",
 					visible: Agregar,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							abrirModal('modal_TarifasImpto1');
 							$rootScope.nuevaTarifaImpto1();
@@ -127,7 +127,7 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
 								onClick: function () {
 									abrirModal('modal_TarifasImpto1');
 									$rootScope.editarTarifaImpto1(options.data.IntIdCodigo, options.data.StrDescripcion, options.data.intValor);
@@ -135,7 +135,7 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdCodigo + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTarifaImpto1, options.data.IntIdCodigo);

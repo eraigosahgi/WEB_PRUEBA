@@ -73,7 +73,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			enabled: true,
 			fileName: "Productos",
 			id: "BtnExportar",
-			allowExportSelectedData: false
+			allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 		},
 		rowAlternationEnabled: true,
 		showRowLines: true,
@@ -123,7 +123,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 						location: "after",
 						widget: "dxButton",
 						options: {
-							icon: "refresh",
+							icon: "refresh", elementAttr: { title: "Actualizar" },
 							onClick: function () {
 								ObtenerProductos();
 							}
@@ -134,7 +134,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 							widget: "dxButton",
 							visible: Agregar,
 							options: {
-								icon: "add",
+								icon: "add", elementAttr: { title: "Nuevo" },
 								onClick: function () {
 									ProductosIrAGestion();
 									$rootScope.nuevoProducto();
@@ -152,7 +152,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 				location: "after",
 				widget: "dxButton",
 				options: {
-					icon: "refresh",
+					icon: "refresh", elementAttr: { title: "Actualizar" },
 					onClick: function () {
 						ObtenerProductos();
 					}
@@ -163,7 +163,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 				widget: "dxButton",
 				visible: Agregar,
 				options: {
-					icon: "add",
+					icon: "add", elementAttr: { title: "Nuevo" },
 					onClick: function () {
 						ProductosIrAGestion();
 						$rootScope.nuevoProducto();
@@ -191,7 +191,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 
 				$("<div>")
 					.append(
-						$("<a style='display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+						$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
 							onClick: function () {
 								ProductosIrAGestion();
 								var data =
@@ -212,7 +212,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 						}).removeClass("dx-button dx-button-normal dx-widget")
 				)
 				.append(
-						$("<a style='display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+						$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
 							onClick: function () {
 								LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdProducto + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarProducto, options.data.StrIdProducto);
 							}
@@ -303,7 +303,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 	}
 	//Boton actualizar
 	$("#BtnActualizarProducto").dxButton({
-		icon: "refresh",
+		icon: "refresh", elementAttr: { title: "Actualizar" },
 		onClick: function (e) {
 			ObtenerProductos();
 		}

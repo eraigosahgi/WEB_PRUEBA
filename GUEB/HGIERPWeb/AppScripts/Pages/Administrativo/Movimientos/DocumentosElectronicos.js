@@ -416,7 +416,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
 	$scope.ButtonOptionsActualizar = {
 		text: 'Actualizar Estado',
-		icon: "refresh",
+		icon: "refresh", elementAttr: { title: "Actualizar" },
 		type: 'success',
 		onClick: function (e) {
 			SrvDocumentosElectronicos.ActualizarEstados(list_guid_estado, txt_hgi_Documentos_Electronicos_Transaccion).then(function (data) {

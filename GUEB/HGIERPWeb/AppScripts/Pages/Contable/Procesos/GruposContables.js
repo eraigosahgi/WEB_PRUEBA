@@ -51,7 +51,7 @@ app.controller('ConsultaGrupoContableController', function ConsultaGrupoContable
 				enabled: true,
 				fileName: "GruposContables",
 				id: "BtnExportar",
-				allowExportSelectedData: false
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -90,7 +90,7 @@ app.controller('ConsultaGrupoContableController', function ConsultaGrupoContable
 					location: "after",
 					widget: "dxButton",
 					options: {
-						icon: "refresh",
+						icon: "refresh", elementAttr: { title: "Actualizar" },
 						onClick: function () {
 							Maestro_GruposContables_Obtener();
 						}
@@ -101,7 +101,7 @@ app.controller('ConsultaGrupoContableController', function ConsultaGrupoContable
 					widget: "dxButton",
 					visible: Agregar,
 					options: {
-						icon: "add",
+						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
 							abrirModal('modal_GrupoContable');
 							$rootScope.nuevaGrupoContable();
@@ -129,7 +129,7 @@ app.controller('ConsultaGrupoContableController', function ConsultaGrupoContable
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
 								onClick: function () {
 									abrirModal('modal_GrupoContable');
 									$rootScope.editarGrupoContable(options.data);
@@ -137,7 +137,7 @@ app.controller('ConsultaGrupoContableController', function ConsultaGrupoContable
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdConGrupo + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarGrupoContable, options.data.IdSeguridad);
@@ -176,7 +176,7 @@ app.controller('ConsultaGrupoContableController', function ConsultaGrupoContable
 
 	//Boton actualizar
 	$("#BtnActualizarGrupoContable").dxButton({
-		icon: "refresh",
+		icon: "refresh", elementAttr: { title: "Actualizar" },
 		onClick: function (e) {
 			Maestro_GruposContables_Obtener();
 		}
