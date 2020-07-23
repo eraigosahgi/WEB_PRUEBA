@@ -36,7 +36,7 @@ app.service('SrvPlanContable', function ($http, $location, $q) {
 
 	//Obtener el Plan Contable EQ
 	this.ObtenerEquivalente = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=false').then(function (response) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=true').then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
