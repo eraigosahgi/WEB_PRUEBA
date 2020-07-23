@@ -105,7 +105,8 @@ namespace HGICtrlGeneral.Usuarios
 				//Proceso de evaluación para ejecutar script de actualización para el menu
 				try
 				{
-					string clase_tblOpciones = lista_usuarios.TblOpcXUsuario.FirstOrDefault().TblOpciones.StrClaseCss;
+					//Se consulta por la opión de Informes, ya que es lo ultimo en opciones de permisos que hemos agregado.
+					string clase_tblOpciones = lista_usuarios.TblOpcXUsuario.Where(x => x.Opcion.Equals("104")).FirstOrDefault().TblOpciones.StrClaseCss;
 
 					if (clase_tblOpciones == null)
 					{
