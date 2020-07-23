@@ -1,3 +1,6 @@
+IF OBJECT_ID ('TgAuditHgi_TblOpciones', 'TR') IS NOT NULL  
+  DROP TRIGGER TgAuditHgi_TblOpciones;
+
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Opciones', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = 'NULL', [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '0'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Happgi', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = NULL, [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '1'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Archivos', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = NULL, [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '101'
@@ -26,14 +29,16 @@ UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'DIAN', [Menu] = 'DIAN', [Edicion
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Facturación Electrónica', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = NULL, [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '1023'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'FacturaE', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = NULL, [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '10231'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Facturador', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = 'FacturaE', [StrClaseCss] = 'icon-file-upload' WHERE [IdOpcion] = '102311'
-UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Informes', [Menu] = 'Ppal', [Edicion] = '2', [StrUrl] = NULL, [StrClaseCss] = 'NULL' WHERE [IdOpcion] = '104'
+
+UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Informes', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = NULL, [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '104'
+UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Informes Movimiento', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = NULL, [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '1041'
+UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Documentos', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = 'InformesDeDocumentos', [StrClaseCss] = 'icon-file-presentation' WHERE [IdOpcion] = '10411'
+UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Documentos', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = NULL, [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '104111'
+
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Informes Maestros', [Menu] = 'Ppal', [Edicion] = '2', [StrUrl] = NULL, [StrClaseCss] = 'NULL' WHERE [IdOpcion] = '1040'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Maestros', [Menu] = 'Ppal', [Edicion] = '2', [StrUrl] = NULL, [StrClaseCss] = 'NULL' WHERE [IdOpcion] = '10401'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Productos', [Menu] = 'Ppal', [Edicion] = '2', [StrUrl] = NULL, [StrClaseCss] = 'NULL' WHERE [IdOpcion] = '104011'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Terceros', [Menu] = 'Ppal', [Edicion] = '2', [StrUrl] = NULL, [StrClaseCss] = 'NULL' WHERE [IdOpcion] = '104012'
-UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Informes Movimiento', [Menu] = 'Ppal', [Edicion] = '2', [StrUrl] = NULL, [StrClaseCss] = 'NULL' WHERE [IdOpcion] = '1041'
-UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Documentos', [Menu] = 'Ppal', [Edicion] = '2', [StrUrl] = NULL, [StrClaseCss] = 'NULL' WHERE [IdOpcion] = '10411'
-UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Documentos', [Menu] = 'Ppal', [Edicion] = '2', [StrUrl] = NULL, [StrClaseCss] = 'NULL' WHERE [IdOpcion] = '104111'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Detalle', [Menu] = 'Ppal', [Edicion] = '2', [StrUrl] = NULL, [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '104113'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Herramientas', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = NULL, [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '105'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Usuarios', [Menu] = 'Ppal', [Edicion] = '-1', [StrUrl] = NULL, [StrClaseCss] = 'icon-primitive-dot' WHERE [IdOpcion] = '1051'
@@ -48,3 +53,4 @@ UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Interfaz', [Menu] = 'Ppal', [Edi
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Contabilidad', [Menu] = 'Ppal', [Edicion] = '2', [StrUrl] = NULL, [StrClaseCss] = 'NULL' WHERE [IdOpcion] = '10541'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Movimiento', [Menu] = 'Ppal', [Edicion] = '2', [StrUrl] = NULL, [StrClaseCss] = 'NULL' WHERE [IdOpcion] = '10542'
 UPDATE [dbo].[TblOpciones] SET [Descripcion] = 'Archivos', [Menu] = 'Ppal', [Edicion] = '2', [StrUrl] = NULL, [StrClaseCss] = 'NULL' WHERE [IdOpcion] = '10543'
+
