@@ -30,12 +30,14 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-			
+
 				ModeloAutenticacion authentication = ConstruirModelo(respuesta_licenciamiento, usuario_codigo);
 
 				HGICtrlGeneral.Usuarios.Ctrl_Usuarios ctrl_usuarios = new HGICtrlGeneral.Usuarios.Ctrl_Usuarios(authentication);
 
-				TblUsuarios datos_usuario = ctrl_usuarios.SolicitarCambioClave(empresa_identificacion, usuario_codigo, url_plataforma);
+				string mail_defecto = Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp");
+
+				TblUsuarios datos_usuario = ctrl_usuarios.SolicitarCambioClave(empresa_identificacion, usuario_codigo, url_plataforma, mail_defecto);
 
 				List<TblUsuarios> lista_usuarios = new List<TblUsuarios>();
 
@@ -330,7 +332,7 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Datos =  new
+					Datos = new
 					{
 						Usuario.IdSeguridad,
 						Usuario.StrIdUsuario,
@@ -427,7 +429,7 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Datos =  new
+					Datos = new
 					{
 						Usuario.IdSeguridad,
 						Usuario.StrIdUsuario,
@@ -478,7 +480,7 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Datos =  new
+					Datos = new
 					{
 						Usuario.IdSeguridad,
 						Usuario.StrIdUsuario,
@@ -519,7 +521,7 @@ namespace HGIWebApi.ApiControllers
 				Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
 
 				bool Usuario = _usuario.CerrarSession(auth.App_Usuario);
-				
+
 				return Request.CreateResponse(HttpStatusCode.OK, "Session cerrada de manera exitosa");
 			}
 			catch (ExcepcionHgi e)

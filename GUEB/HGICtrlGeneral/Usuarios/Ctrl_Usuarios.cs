@@ -221,11 +221,11 @@ namespace HGICtrlGeneral.Usuarios
 		/// <param name="usuario_codigo"></param>
 		/// <param name="url_plataforma"></param>
 		/// <returns></returns>
-		public TblUsuarios SolicitarCambioClave(string empresa_identificacion, string usuario_codigo, string url_plataforma)
+		public TblUsuarios SolicitarCambioClave(string empresa_identificacion, string usuario_codigo, string url_plataforma, string destinatario_defecto)
 		{
 			try
 			{
-				TblUsuarios datos_usuario = Consultar(usuario_codigo);				
+				TblUsuarios datos_usuario = Consultar(usuario_codigo);
 
 				if (datos_usuario == null)
 					throw new ApplicationException("El usuario no ha sido encontrado.");
@@ -293,7 +293,7 @@ namespace HGICtrlGeneral.Usuarios
 						lista_destinatario.Add(destinatario);
 
 						Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
-						ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, null, true);
+						ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, null, true,destinatario_defecto);
 					}
 				}
 				else

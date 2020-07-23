@@ -99,7 +99,7 @@ namespace HGICtrlGeneral.Correos
 		/// <param name="lista_destinatarios">Lista de destinatarios (Contiene destinatarios, remitente, y copia)</param>
 		/// <param name="lista_adjuntos">lista de archivos adjuntos al correo</param>
 		/// 
-		public void Enviar(int codigo_empresa, string empresa_identificacion, string asunto_envio, string contenido_html, string contenido_texto, List<DestinatarioEmail> lista_destinatarios, List<Adjunto> lista_adjuntos, bool envio_free = false)
+		public void Enviar(int codigo_empresa, string empresa_identificacion, string asunto_envio, string contenido_html, string contenido_texto, List<DestinatarioEmail> lista_destinatarios, List<Adjunto> lista_adjuntos, bool envio_free = false, string correo_defecto = "")
 		{
 			try
 			{
@@ -133,25 +133,35 @@ namespace HGICtrlGeneral.Correos
 				string remitente_nombre = string.Empty;
 				string remitente_correo = string.Empty;
 
-				if (!envio_free && parametros_correo == null)
-					Consultar(datos_empresa.IntIdEmpresa, autenticacion.App_Codigo.ToString());
-
-				if (!envio_free && parametros_correo == null)
-					throw new ApplicationException("No se encontró una configuración para el envío del correo");
-
-				if (!envio_free && parametros_correo.IntPuertoEnvio <= 0)
-					throw new ApplicationException("Puerto para envío de correo inválido");
-
-				if (!envio_free)
+				if (!string.IsNullOrWhiteSpace(correo_defecto))
 				{
-					puerto_envio = parametros_correo.IntPuertoEnvio;
-					remitente_nombre = parametros_correo.StrMailEnvioNombre;
-					remitente_correo = parametros_correo.StrMailEnvio;
+					string nombre_app = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<CodigosAplicativo>(CodigosAplicativo.Happgi.GetHashCode()));
+
+					remitente_nombre = nombre_app;
+					remitente_correo = correo_defecto;
 				}
 				else
 				{
-					remitente_nombre = datos_empresa.StrEmpresa;
-					remitente_correo = datos_empresa.StrMail;
+					if (!envio_free && parametros_correo == null)
+						Consultar(datos_empresa.IntIdEmpresa, autenticacion.App_Codigo.ToString());
+
+					if (!envio_free && parametros_correo == null)
+						throw new ApplicationException("No se encontró una configuración para el envío del correo");
+
+					if (!envio_free && parametros_correo.IntPuertoEnvio <= 0)
+						throw new ApplicationException("Puerto para envío de correo inválido");
+
+					if (!envio_free)
+					{
+						puerto_envio = parametros_correo.IntPuertoEnvio;
+						remitente_nombre = parametros_correo.StrMailEnvioNombre;
+						remitente_correo = parametros_correo.StrMailEnvio;
+					}
+					else
+					{
+						remitente_nombre = datos_empresa.StrEmpresa;
+						remitente_correo = datos_empresa.StrMail;
+					}
 				}
 
 				DestinatarioEmail remitente_mail = new DestinatarioEmail();
@@ -208,7 +218,8 @@ namespace HGICtrlGeneral.Correos
 				}
 			}
 			catch (ExcepcionHgi excepcion)
-			{	throw excepcion;
+			{
+				throw excepcion;
 			}
 			catch (Exception e)
 			{
