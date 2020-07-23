@@ -92,6 +92,12 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
     </Compile>
+    <Compile Include="Modelo\QryConDetalleDocumentosNIIF.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\QryConDetalleDocumentosPCGA.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\QryFactor.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>

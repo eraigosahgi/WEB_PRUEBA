@@ -69,7 +69,7 @@ namespace HGICtrlFormatos.Informes
 						}
 					case "204122":
 						{
-							//AMTR ImprimirAuxiliar(Forma.GrupoReporte, Fuente, Tamano);
+							ImprimirAuxiliar(ref Inf, condicion_grupo_reporte, Fuente, Tamano, auth);
 							break;
 						}
 					case "204123":
@@ -177,7 +177,7 @@ namespace HGICtrlFormatos.Informes
 			}
 			catch (Exception exception)
 			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
+				throw new ApplicationException(exception.Message, exception);
 			}
 		}
 
@@ -486,22 +486,30 @@ namespace HGICtrlFormatos.Informes
 
 				}
 			}
-			catch (Exception ex)
+			catch (Exception exception)
 			{
+				throw new ApplicationException(exception.Message, exception);
 			}
 		}
 
 		public void EvaluarListas(GruposReporte PGrupoNivel, string StrExpresadoEn)
 		{
-			IntExpresado = 1;
-			//AMTR Forma.ExpresadoEn.Text;
-			switch (StrExpresadoEn)
+			try
 			{
-				case "Miles": { IntExpresado = 1000; break; }
-				case "Millones": { IntExpresado = 1000000; break; }
-			}
+				IntExpresado = 1;
+				//AMTR Forma.ExpresadoEn.Text;
+				switch (StrExpresadoEn)
+				{
+					case "Miles": { IntExpresado = 1000; break; }
+					case "Millones": { IntExpresado = 1000000; break; }
+				}
 
-			EvaluarCampos(ref PGrupoNivel, false);
+				EvaluarCampos(ref PGrupoNivel, false);
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception);
+			}
 		}
 
 		private void EvaluarCampos(ref GruposReporte PGrupoReporte, bool Ptip)
@@ -892,7 +900,7 @@ namespace HGICtrlFormatos.Informes
 			}
 			catch (Exception exception)
 			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
+				throw new ApplicationException(exception.Message, exception);
 			}
 		}
 
@@ -1144,7 +1152,7 @@ namespace HGICtrlFormatos.Informes
 			}
 			catch (Exception exception)
 			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
+				throw new ApplicationException(exception.Message, exception);
 			}
 		}
 
@@ -1158,10 +1166,29 @@ namespace HGICtrlFormatos.Informes
 			List<ObjListaCampos> Lista = new List<ObjListaCampos>();
 			switch (Informe)
 			{
-				////Balance de Prueba
+				//Balance de Prueba
 				case "204121":
-					Lista = ListaCamposBalancePrueba();
+					Lista = ListaCamposBalanceDePrueba();
 					break;
+				//Auxiliar
+				case "204122":
+					Lista = ListaCamposAuxiliar();
+					break;
+					/*//Comprobante Diario
+					case "204123":
+						break;
+					//Inventario y Balance
+					case "204124":
+						break;
+					//Libro Mayor
+					case "204125":
+						break;
+					//Caja Diario
+					case "204126":
+						break;
+					//Cuenta y Razón
+					case "204127":
+						break;*/
 			}
 			return Lista;
 		}

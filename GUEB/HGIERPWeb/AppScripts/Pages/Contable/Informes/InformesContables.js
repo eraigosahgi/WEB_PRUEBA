@@ -6,6 +6,7 @@ app.controller('InformesContablesController', function InformesContablesControll
 	var txt_hgi_Informe_contable;
 	var txt_hgi_Tipo_Fecha_Informe_contable = "Periodo";
 	var txt_hgi_Expresado_En = "Pesos";
+	var txt_hgi_Filtro1 = false;
 	var combotablaGenerico;
 
 	//Se definen titulos para la pagina y su ubicación
@@ -35,9 +36,6 @@ app.controller('InformesContablesController', function InformesContablesControll
 
 					SrvInformes.ObtenerCamposContables(txt_hgi_Informe_contable).then(function (result) {
 						CargarFiltros(result);
-						if (txt_hgi_Informe_contable == "204121")
-							$("#RBFechas").dxRadioGroup({ disabled: true });
-
 						dataGrid.option({ disabled: false });
 					});
 				}
@@ -46,6 +44,7 @@ app.controller('InformesContablesController', function InformesContablesControll
 		})
 
 		CargarFiltros();
+	
 		dataGrid.option({ disabled: true });
 
 
@@ -98,48 +97,21 @@ app.controller('InformesContablesController', function InformesContablesControll
 							Informe: txt_hgi_Informe_contable,
 							ExpresadoEn: txt_hgi_Expresado_En,
 							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_contable,
+							Filtro1: txt_hgi_Filtro1,
 							Fecha_Desde: txt_hgi_Fecha_Desde_Informe_contable,
 							Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_contable,
 							AGrupoRep: dataGrid._options.dataSource
 						}
 
-
-
-						//window.open(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", "Happgi", "width=" + screen.width - 100 + ",height=" + screen.height - 100 + ",scrollbars=NO")
-						openWindowWithPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
+						OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
 							auth: JSON.stringify(datos),
 							grupo_reporte: JSON.stringify(reporte)
 						});
 
 					}
 				});
-
-
-
-
-
 			}
 		});
-
-		function openWindowWithPost(url, data) {
-			var form = document.createElement("form");
-			form.target = "_blank";
-			form.method = "POST";
-			form.action = url;
-			form.style.display = "none";
-
-			for (var key in data) {
-				var input = document.createElement("input");
-				input.type = "hidden";
-				input.name = key;
-				input.value = data[key];
-				form.appendChild(input);
-			}
-
-			document.body.appendChild(form);
-			form.submit();
-			document.body.removeChild(form);
-		}
 
 		$("#RBFechas").dxRadioGroup({
 			items: data_fechas,
@@ -209,8 +181,16 @@ app.controller('InformesContablesController', function InformesContablesControll
 			}
 		});
 
+		$("#ChkFiltro1").dxCheckBox({
+			value: false,
+			onValueChanged: function (data) {
+				txt_hgi_Filtro1 = data.value;
+			}
+		});
 
 		function CargarFiltros(Lista_Campos) {
+
+			MostrarFiltros();
 			dataGrid = $("#Informes").dxDataGrid({
 				height: 310,
 				dataSource: data_campos,
@@ -427,6 +407,22 @@ app.controller('InformesContablesController', function InformesContablesControll
 				],
 
 			}).dxDataGrid("instance");
+		}
+
+		function MostrarFiltros() {
+
+			$('#TextChkFiltro1').text("");
+			$("#ChkFiltro1").dxCheckBox({ visible: false });
+
+			if (txt_hgi_Informe_contable == "204121") {
+				$("#RBFechas").dxRadioGroup({ disabled: true });
+			}
+
+			if (txt_hgi_Informe_contable == "204122") {
+				$("#RBFechas").dxRadioGroup({ disabled: true });
+				$('#TextChkFiltro1').text("Base");
+				$("#ChkFiltro1").dxCheckBox({ visible: true });
+			}
 		}
 
 		function LimpiarFiltro(id) {
@@ -730,16 +726,6 @@ app.controller('InformesContablesController', function InformesContablesControll
 		{ ID: 4, Descripcion: "Derecha", icon: "" },
 		{ ID: 14, Descripcion: "Izquierda-Derecha", icon: "" },
 		{ ID: 29, Descripcion: "Izquieda-Derecha-Arriba", icon: "" },
-	];
-
-	var data_informes = [
-		{ ID: 1, Descripcion: "Balance de Prueba" },
-		//{ ID: 2, Descripcion: "Auxiliar" },
-		//{ ID: 3, Descripcion: "Comprobante Diario" },
-		//{ ID: 4, Descripcion: "Inventario y Balance" },
-		//{ ID: 4, Descripcion: "Libro Mayor" },
-		//{ ID: 4, Descripcion: "Caja Diario" },
-		//{ ID: 4, Descripcion: "Cuenta y Razón" }
 	];
 
 	var Lista_Orden_AZ = [

@@ -13,6 +13,7 @@ namespace HGICtrlFormatos.Informes
 		public string Informe { get; set; }
 		public string ExpresadoEn { get; set; }
 		public string OptIntervalo { get; set; }
+		public bool Filtro1 { get; set; }
 		public DateTime Fecha_Desde { get; set; }
 		public DateTime Fecha_Hasta { get; set; }
 		public GruposReporte GruposReporte { get; set; }

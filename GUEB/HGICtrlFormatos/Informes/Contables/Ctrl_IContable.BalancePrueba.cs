@@ -293,7 +293,7 @@ namespace HGICtrlFormatos.Informes
 		/// Crea la lista de campos (filtros) para el informe Balance de Prueba.
 		/// </summary>
 		/// <returns></returns>
-		public static List<ObjListaCampos> ListaCamposBalancePrueba()
+		public static List<ObjListaCampos> ListaCamposBalanceDePrueba()
 		{
 			try
 			{
@@ -308,8 +308,8 @@ namespace HGICtrlFormatos.Informes
 				Lista.Add(new ObjListaCampos() { campo = "Tercero", ruta_servicio = "api/Terceros/Consultar" });
 				Lista.Add(new ObjListaCampos() { campo = "Tercero2", ruta_servicio = "api/Terceros/Consultar" });
 				Lista.Add(new ObjListaCampos() { campo = "Sucursal", ruta_servicio = "api/Sucursales/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "Centro Costo", ruta_servicio = "api/CentrosCostos/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "SubCentro Costo", ruta_servicio = "api/SubCentrosCostos/Consultar" });
+				Lista.Add(new ObjListaCampos() { campo = "CCosto", ruta_servicio = "api/CentrosCostos/Consultar" });
+				Lista.Add(new ObjListaCampos() { campo = "SubCCosto", ruta_servicio = "api/SubCentrosCostos/Consultar" });
 				Lista.Add(new ObjListaCampos() { campo = "Activo", ruta_servicio = "api/ActivosContables/Consultar" });
 				Lista.Add(new ObjListaCampos() { campo = "Referencia", ruta_servicio = "" });
 
