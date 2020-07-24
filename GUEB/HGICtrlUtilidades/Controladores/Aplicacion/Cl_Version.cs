@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace HGICtrlUtilidades
@@ -357,6 +359,32 @@ namespace HGICtrlUtilidades
 			}
 
 			return aplicativo;
+		}
+
+
+
+		public static void EstablecerConfiguracionRegional()
+		{
+
+			// Establecer configuracion regional 
+			Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture("es");
+			Thread.CurrentThread.CurrentCulture.DateTimeFormat.DateSeparator = "-";
+			Thread.CurrentThread.CurrentCulture.DateTimeFormat.ShortTimePattern = "HH:mm:ss";
+			Thread.CurrentThread.CurrentCulture.DateTimeFormat.LongTimePattern = "HH:mm:ss";
+			Thread.CurrentThread.CurrentCulture.DateTimeFormat.AMDesignator = "Am";
+			Thread.CurrentThread.CurrentCulture.DateTimeFormat.PMDesignator = "Pm";
+			Thread.CurrentThread.CurrentCulture.DateTimeFormat.ShortDatePattern = "yyyy-MM-dd";
+
+			Thread.CurrentThread.CurrentCulture.NumberFormat.CurrencyDecimalSeparator = ".";
+			Thread.CurrentThread.CurrentCulture.NumberFormat.CurrencyGroupSeparator = ",";
+			Thread.CurrentThread.CurrentCulture.NumberFormat.CurrencySymbol = "$";
+			Thread.CurrentThread.CurrentCulture.NumberFormat.NumberDecimalSeparator = ".";
+			Thread.CurrentThread.CurrentCulture.NumberFormat.NumberDecimalDigits = 0;
+			Thread.CurrentThread.CurrentCulture.NumberFormat.NumberGroupSeparator = ",";
+
+			Thread.CurrentThread.CurrentCulture.NumberFormat.PercentGroupSeparator = ",";
+			Thread.CurrentThread.CurrentCulture.NumberFormat.PercentDecimalSeparator = ".";
+			Thread.CurrentThread.CurrentCulture.NumberFormat.PercentSymbol = "%";
 		}
 
 

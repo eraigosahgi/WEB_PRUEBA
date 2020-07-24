@@ -3,6 +3,7 @@ using HGICtrlFormatos.Informes;
 using HGICtrlGeneral;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.ManejoDatos;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -89,7 +90,12 @@ namespace HGICtrlFormatos.Informes
 				StrSql = SqlAuxiliar(PGrupoReporte);
 				PstrInforme = PGrupoReporte.Informe; //PstrInforme = Forma.Informe.Titulo.Text;
 
-				PstrCaracteristicas = "Periodo " + auth.App_Parametros.UsuarioPeriodo + " de " + auth.App_Parametros.UsuarioAnyo;
+				if (PGrupoReporte.OptIntervalo.Equals("Periodo"))
+					PstrCaracteristicas = "Periodo " + auth.App_Parametros.UsuarioPeriodo + " de " + auth.App_Parametros.UsuarioAnyo;
+				else if (PGrupoReporte.OptIntervalo.Equals("Rango"))
+					PstrCaracteristicas = "Entre " + PGrupoReporte.Fecha_Desde.ToString(Cl_Fecha.formato_fecha_hginet) + " y " + PGrupoReporte.Fecha_Hasta.ToString(Cl_Fecha.formato_fecha_hginet);
+				else
+					PstrCaracteristicas = "Entre " + PGrupoReporte.Fecha_Desde.ToString(Cl_Fecha.formato_fecha_hginet) + " y " + PGrupoReporte.Fecha_Desde.ToString(Cl_Fecha.formato_fecha_hginet);
 
 				if (IntExpresado > 1)
 					PstrCaracteristicas = PstrCaracteristicas + "  Expresado en  " + PGrupoReporte.ExpresadoEn;
@@ -138,7 +144,7 @@ namespace HGICtrlFormatos.Informes
 				if (PGrupoReporte.Filtro1)
 					Informe.LlenarArr(VCampos[7], "BASE", "Col5", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 
-				Informe.CrearEnc("Encabezado", 100, PstrInforme, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
+				Informe.CrearEnc("Encabezado", 100, nombre_informe, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
 
 				Informe.StrScript += "Private Valor As Double = 0" + Environment.NewLine;
 				Informe.StrScript += "Private VSaldoAnt As Double = 0" + Environment.NewLine;
@@ -200,24 +206,24 @@ namespace HGICtrlFormatos.Informes
 				// StrCondicionSF2 = ""
 				if (PGruponivel.OptIntervalo == "Periodo")
 				{
-					PGruponivel.Fecha_Desde = Cl_VariablesGlobales.FechaInicial;
-					PGruponivel.Fecha_Hasta = Cl_VariablesGlobales.FechaFinal;
+					PGruponivel.Fecha_Desde = new DateTime(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, 1);
+					PGruponivel.Fecha_Hasta = new DateTime(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, 1).AddMonths(1);
 				}
 
 				if (PGruponivel.OptIntervalo == "Periodo1")
 				{
-					StrCondicionMov += " And IntAno = " + autenticacion.App_Parametros.UsuarioPeriodo + Environment.NewLine;
-					StrCondicionMov += " And IntPeriodo = " + autenticacion.App_Parametros.UsuarioAnyo + Environment.NewLine;
+					StrCondicionMov += " And IntAno = " + autenticacion.App_Parametros.UsuarioAnyo + Environment.NewLine;
+					StrCondicionMov += " And IntPeriodo = " + autenticacion.App_Parametros.UsuarioPeriodo + Environment.NewLine;
 				}
 				else
 				{
-					StrCondicionMov += " And cast(left(DatFechaDoc,11) as datetime) BETWEEN '" + PGruponivel.Fecha_Desde + "' AND '" + PGruponivel.Fecha_Hasta + "'" + Environment.NewLine; ;
+					StrCondicionMov += " And cast(left(DatFechaDoc,11) as datetime) BETWEEN '" + PGruponivel.Fecha_Desde.ToString(Cl_Fecha.formato_fecha_hginet) + "' AND '" + PGruponivel.Fecha_Hasta.ToString(Cl_Fecha.formato_fecha_hginet) + "'" + System.Environment.NewLine;
 					if (autenticacion.App_Parametros.UsuarioPeriodo <= 12)
 						StrCondicionMov += " AND IntPeriodo <= 12" + Environment.NewLine;
 					else
 					{
-						StrCondicionMov += " And IntAno = " + autenticacion.App_Parametros.UsuarioPeriodo + Environment.NewLine;
-						StrCondicionMov += " And IntPeriodo = " + autenticacion.App_Parametros.UsuarioAnyo + Environment.NewLine;
+						StrCondicionMov += " And IntAno = " + autenticacion.App_Parametros.UsuarioAnyo + Environment.NewLine;
+						StrCondicionMov += " And IntPeriodo = " + autenticacion.App_Parametros.UsuarioPeriodo + Environment.NewLine;
 					}
 
 					StrCondicionSI = StrCondicionMov;
@@ -281,13 +287,16 @@ namespace HGICtrlFormatos.Informes
 				Strsql += StrCondicionMov + Environment.NewLine;
 
 
-				//AMTR Cl_FuncionesBD.ActualizaConsulta("QryConDetalleDocumentosAux" + Cl_VariablesGlobales.Usuario.Usuario, Strsql);
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				Cl_FuncionesBD.ActualizaConsulta("QryConDetalleDocumentosAux" + autenticacion.App_Usuario, Strsql, conexion_sql);
+
 				StrCondicion = " Where QryConDetalleDocumentos.IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
 				StrCondicion += GrupoReporte.GetCondicion();
 				RelPlanContable.BolRelacion = true;
 				PTercero1.BolRelacion = true;
 
-				Strsql = "SELECT QryConDetalleDocumentos.intEmpresa " + Environment.NewLine;
+				Strsql = "SELECT QryConDetalleDocumentos.IntEmpresa " + Environment.NewLine;
 				Strsql += ",Sum(QryConDetalleDocumentos.IntSaldoAnt) / " + IntExpresado + " AS SaldoAnt " + Environment.NewLine;
 				Strsql += ",Sum(QryConDetalleDocumentos.IntDebito) / " + IntExpresado + " AS Debitos " + Environment.NewLine;
 				Strsql += ",Sum(QryConDetalleDocumentos.IntCredito) / " + IntExpresado + " AS Creditos " + Environment.NewLine;

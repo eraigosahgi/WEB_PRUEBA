@@ -44,7 +44,7 @@ app.controller('InformesContablesController', function InformesContablesControll
 		})
 
 		CargarFiltros();
-	
+
 		dataGrid.option({ disabled: true });
 
 
@@ -92,6 +92,9 @@ app.controller('InformesContablesController', function InformesContablesControll
 							dataGrid._options.dataSource[6].Texto = "*";
 						}
 
+						if (txt_hgi_Tipo_Fecha_Informe_contable == "Fecha")
+							txt_hgi_Fecha_Hasta_Informe_contable = txt_hgi_Fecha_Desde_Informe_contable;
+
 						var reporte = {
 							InformePadre: "20412",
 							Informe: txt_hgi_Informe_contable,
@@ -119,19 +122,36 @@ app.controller('InformesContablesController', function InformesContablesControll
 			layout: "horizontal",
 			onValueChanged: function (data) {
 				txt_hgi_Tipo_Fecha_Informe_contable = data.value;
+
+				var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+				var anyo = datos_usuario[0].IntAnoAd;
+				var periodo = datos_usuario[0].IntPeriodoAd;
+
+				var fecha_base = new Date();
+
 				if (data.value == "Periodo") {
-					$("#FechaDesde").dxDateBox({ visible: false });
-					$("#FechaHasta").dxDateBox({ visible: false });
+
+					txt_hgi_Fecha_Desde_Informe_contable = new Date(anyo, periodo, 1).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_contable = new Date(anyo, periodo + 1, 1).toDateString();
+
+					$("#FechaDesde").dxDateBox({ visible: false, value: txt_hgi_Fecha_Desde_Informe_contable });
+					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_contable });
 				}
 
 				if (data.value == "Rango") {
-					$("#FechaDesde").dxDateBox({ visible: true });
-					$("#FechaHasta").dxDateBox({ visible: true });
+					txt_hgi_Fecha_Desde_Informe_contable = new Date(anyo, periodo, 1).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_contable = new Date(fecha_base).toDateString();
+
+					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_contable });
+					$("#FechaHasta").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_contable });
 				}
 
 				if (data.value == "Fecha") {
-					$("#FechaDesde").dxDateBox({ visible: true });
-					$("#FechaHasta").dxDateBox({ visible: false });
+					txt_hgi_Fecha_Desde_Informe_contable = new Date(fecha_base).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_contable = new Date(fecha_base).toDateString();
+
+					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_contable });
+					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_contable });
 				}
 
 			}
@@ -419,7 +439,7 @@ app.controller('InformesContablesController', function InformesContablesControll
 			}
 
 			if (txt_hgi_Informe_contable == "204122") {
-				$("#RBFechas").dxRadioGroup({ disabled: true });
+				$("#RBFechas").dxRadioGroup({ disabled: false });
 				$('#TextChkFiltro1').text("Base");
 				$("#ChkFiltro1").dxCheckBox({ visible: true });
 			}
