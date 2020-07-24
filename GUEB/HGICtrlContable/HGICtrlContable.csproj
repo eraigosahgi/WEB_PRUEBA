@@ -61,6 +61,7 @@
     <Compile Include="Movimientos\Ctrl_ConDocumentos.Formato.cs" />
     <Compile Include="Movimientos\Ctrl_ConDocumentosDetalle.cs" />
     <Compile Include="Procesos\Ctrl_GruposContables.cs" />
+    <Compile Include="Procesos\Ctrl_ParCierreAnual.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
