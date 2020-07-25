@@ -1,9 +1,11 @@
 ﻿
 
-Actualizar_Periodo_Master_Page = function (periodo,ano,cerrado) {
+Actualizar_Periodo_Master_Page = function (periodo, anyo, cerrado, modo) {
 	var Estado = (cerrado == 0) ? "Abierto" : "Cerrado";
-	$("#lbl_titulo_periodo").text("Periodo: " + periodo + " de    " + ano + "    (" + Estado + ")");
+	$("#lbl_titulo_periodo").text("Periodo: " + periodo + " de    " + anyo + "    (" + Estado + ")");
 
+	var ModoCo = (modo == 0) ? "PCGA" : "NIIF";
+	$("#lbl_titulo_modoc").text("Modo: " + ModoCo);
 
 	$("#icono_estado_calendario_master_page").removeClass("icon-unlocked");
 	$("#icono_estado_calendario_master_page").removeClass("icon-lock2");

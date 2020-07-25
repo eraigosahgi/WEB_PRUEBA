@@ -48,8 +48,8 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 						});
 
 						SrvCalendario.CerrarCalendario(TblCalendarioEstado).then(function (data) {
-							LoadSwalBasic('warning', 'Notificación', "Registro actualizado de manera correcta", 'btn btn-success', 'Aceptar');
-							Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado);
+							LoadSwalBasic('success', 'Notificación', "Registro actualizado de manera correcta", 'btn btn-success', 'Aceptar');
+							Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado, datos_usuario[0].IntModoCo);
 						}, function errorCallback(response) {
 							$('#wait').hide();
 							LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
@@ -119,9 +119,9 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		Mensaje_Validacion: "Debe seleccionar el Año",
 		Grupo_Validacion: GrupoValidarCambioPeriodo
 	}).then(function (Datos) {
-		$scope.TxtCambioPeriodo_Anyo = Datos;		
+		$scope.TxtCambioPeriodo_Anyo = Datos;
 	});
-	
+
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'Periodo',
 		//urlapi: '/api/CalendarioAdmin/Consultar?anyo=' + datos_usuario[0].IntAnoAd + '&valida_permiso=false',
@@ -130,7 +130,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: GrupoValidarCambioPeriodo,
-		Mensaje_Validacion:"Debe seleccionar el Periodo"
+		Mensaje_Validacion: "Debe seleccionar el Periodo"
 	}).then(function (Datos) {
 		$scope.TxtCambioPeriodo_Periodo = Datos;
 		setTimeout(function () {
@@ -145,7 +145,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		index: 3,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Mensaje_Validacion:"Debe seleccionar la empresa",
+		Mensaje_Validacion: "Debe seleccionar la empresa",
 		Grupo_Validacion: GrupoValidarCambioPeriodo
 	}).then(function (Datos) {
 		$scope.TxtCambioPeriodo_Empresa = Datos;
@@ -194,10 +194,10 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 						throw new Error(data.Notificacion.Mensaje);
 					else {
 						if (data.JwtToken != null && data.JwtToken != "") {
-							SessionStorageToken(data);							
+							SessionStorageToken(data);
 							//Actualiza el periodo en el MasterPage
 							SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
-								Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado);
+								Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado, datos_usuario[0].IntModoCo);
 							});
 							cerrarModal('modal_CambioPeriodo');
 							//tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton
