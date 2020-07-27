@@ -208,12 +208,19 @@ app.controller('InformesContablesController', function InformesContablesControll
 			}
 		});
 
-		function CargarFiltros(Lista_Campos) {
+		function CargarFiltros(Lista_Datos) {
+
+			var Lista_Campos = [], Lista_Campos_Defecto = [];
+
+			if (Lista_Datos != undefined) {
+				Lista_Campos = Lista_Datos.ListaFiltros;
+				Lista_Campos_Defecto = Lista_Datos.ListaCamposDefecto;
+			}
 
 			MostrarFiltros();
 			dataGrid = $("#Informes").dxDataGrid({
 				height: 310,
-				dataSource: data_campos,
+				dataSource: ProcesarCamposDefecto(Lista_Campos_Defecto),
 				keyExpr: "ID",
 				//focusedRowEnabled: true,
 				showBorders: true,
@@ -249,26 +256,29 @@ app.controller('InformesContablesController', function InformesContablesControll
 							placeholder: "Seleccione el Campo",
 							dataSource: new DevExpress.data.ArrayStore({
 								data: Lista_Campos,
-								key: "campo"
+								key: "Campo"
 							}),
 							inputAttr: {
 								id: "txtCampo_" + options.data.ID,
 							},
 							searchEnabled: true,
-							displayExpr: "campo",
-							valueExpr: "campo",
+							displayExpr: "Campo",
+							valueExpr: "Campo",
+							value: SeleccionCampoDefecto(Lista_Campos, options.data.Campo).Campo,
 							onValueChanged: function (data) {
 
 								options.data.Campo = data.value;
-
 								if (data.value == null) {
 									LimpiarFiltro(options.data.ID);
 								} else {
 									cargarComboTabla(options.data.Campo, options.data.ID, Lista_Campos);
 								}
-
-							}
-							, onKeyDown: function (data) {
+							}, onSelectionChanged: function () {
+								setTimeout(function (e) {
+									cargarComboTabla(options.data.Campo, options.data.ID, Lista_Campos);
+								}, 1000);
+							}, 
+							onKeyDown: function (data) {
 								if (data.event.key == "Enter") {
 									$("#txt_filtro_Lista_Filtro_" + options.data.ID).focus();
 									$("#tCampo_" + options.data.ID).dxSelectBox("instance").close();
@@ -429,6 +439,69 @@ app.controller('InformesContablesController', function InformesContablesControll
 			}).dxDataGrid("instance");
 		}
 
+		function ProcesarCamposDefecto(Lista_Campos_Defecto) {
+			var campos_defecto = [];
+
+			if (Lista_Campos_Defecto != undefined) {
+				var contador = 1, data = {};;
+				for (var i = 0; i < Lista_Campos_Defecto.length; i++) {
+
+					data = {
+						TieneMaestro: false,
+						Muestra: Lista_Campos_Defecto[i].Muestra,
+						Campo: Lista_Campos_Defecto[i].Campo,
+						Texto: "",
+						ID: contador,
+						Sp: false,
+						Repite: false,
+						Alto: Lista_Campos_Defecto[i].Alto,
+						Borde: 0,
+						OrdenC: "Codigo",
+						OrdenAsc: true
+					};
+					contador++;
+					campos_defecto.push(data);
+				}
+
+				if (contador == 1)
+					return data_campos;
+
+				for (var i = contador; i < 8; i++) {
+					data = {
+						TieneMaestro: false,
+						Muestra: false,
+						Campo: "",
+						Texto: "",
+						ID: contador,
+						Sp: false,
+						Repite: false,
+						Alto: "15",
+						Borde: 0,
+						OrdenC: "Codigo",
+						OrdenAsc: true
+					};
+					contador++;
+					campos_defecto.push(data);
+				}
+
+			} else
+				return data_campos;
+
+			return campos_defecto;
+		}
+
+		function SeleccionCampoDefecto(Lista_Campos, OpcionItem) {
+
+			if (Lista_Campos != undefined) {
+				for (var i = 0; i < Lista_Campos.length; i++) {
+					if (Lista_Campos[i].Campo == OpcionItem)
+						return Lista_Campos[i];
+				}
+			}
+
+			return "";
+		}
+
 		function MostrarFiltros() {
 
 			$('#TextChkFiltro1').text("");
@@ -494,7 +567,7 @@ app.controller('InformesContablesController', function InformesContablesControll
 
 			lista_campos.forEach(function (d) {
 				var datos_servicio;
-				if (campo == d.campo) {
+				if (campo == d.Campo) {
 					dataGrid._options.dataSource[id - 1].Texto = "*";
 					if (d.ruta_servicio != "") {
 						dataGrid._options.dataSource[id - 1].TieneMaestro = true;
@@ -737,20 +810,38 @@ app.controller('InformesContablesController', function InformesContablesControll
 
 	//0 Ninguno, 1 Izquierda, 2 Arriba, 4 Derecha, 8 Abajo, 15 todo, 14 Izquieda-Derecha, 28 Arriba-Abajo, 29 Izquieda-Derecha-Arriba</param>
 	var data_bordes = [
-		{ ID: 0, Descripcion: "Ninguno", icon: "" },
-		{ ID: 2, Descripcion: "Arriba", icon: "" },
-		{ ID: 8, Descripcion: "Abajo", icon: "" },
-		{ ID: 28, Descripcion: "Arriba-Abajo", icon: "" },
-		{ ID: 15, Descripcion: "Todo", icon: "" },
-		{ ID: 1, Descripcion: "Izquierda", icon: "" },
-		{ ID: 4, Descripcion: "Derecha", icon: "" },
-		{ ID: 14, Descripcion: "Izquierda-Derecha", icon: "" },
-		{ ID: 29, Descripcion: "Izquieda-Derecha-Arriba", icon: "" },
+	{ ID: 0, Descripcion: "Ninguno", icon: "" },
+	{
+		ID: 2, Descripcion: "Arriba", icon: ""
+	},
+	{
+		ID: 8, Descripcion: "Abajo", icon: ""
+	},
+	{
+		ID: 28, Descripcion: "Arriba-Abajo", icon: ""
+	},
+	{
+		ID: 15, Descripcion: "Todo", icon: ""
+	},
+	{
+		ID: 1, Descripcion: "Izquierda", icon: ""
+	},
+	{
+		ID: 4, Descripcion: "Derecha", icon: ""
+	},
+	{
+		ID: 14, Descripcion: "Izquierda-Derecha", icon: ""
+	},
+	{
+		ID: 29, Descripcion: "Izquieda-Derecha-Arriba", icon: ""
+	},
 	];
 
 	var Lista_Orden_AZ = [
-		{ ID: true, Descripcion: "A-Z" },
-		{ ID: false, Descripcion: "Z-A" }
+	{ ID: true, Descripcion: "A-Z" },
+	{
+		ID: false, Descripcion: "Z-A"
+	}
 	];
 
 	Lista_Campo_Orden = [

@@ -60,7 +60,7 @@ namespace HGICtrlFormatos.Informes
 			// JAFM
 			PGrupoReporte.Informe = "Documentos";
 			nombre_informe = "Documentos";
-			//Agrega nombre de tabla y tambien tabla con campo para hacer el where
+			//Agrega nombre de tabla y tambien tabla con Campo para hacer el where
 			LlenarCombo(PGrupoReporte.GruposReporte.Nivel1);
 			LlenarCombo(PGrupoReporte.GruposReporte.Nivel2);
 			LlenarCombo(PGrupoReporte.GruposReporte.Nivel3);
@@ -420,7 +420,7 @@ namespace HGICtrlFormatos.Informes
 		}
 
 		/// <summary>
-		/// Crea la lista de campos (filtros) para el informe Documentos.
+		/// Crea la lista de Campos (filtros) para el informe Documentos.
 		/// </summary>
 		/// <returns></returns>
 		private static List<ObjListaCampos> ListaCamposDocumento()
@@ -428,43 +428,43 @@ namespace HGICtrlFormatos.Informes
 			try
 			{
 				List<ObjListaCampos> Lista = new List<ObjListaCampos>();
-				Lista.Add(new ObjListaCampos() { campo = "Año", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Bodega", ruta_servicio = "TblBodegas" });
-				//Lista.Add(new ObjListaCampos() { campo = "BodegaAux", ruta_servicio = "TblBodegas" });
-				//Lista.Add(new ObjListaCampos() { campo = "Caja", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Cartera", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "CCosto", ruta_servicio = "TblCCosto" });
-				Lista.Add(new ObjListaCampos() { campo = "Ciudad", ruta_servicio = "api/Ciudades/Consultar" });
-				//Lista.Add(new ObjListaCampos() { campo = "Clase", ruta_servicio = "TblClases" });
-				//Lista.Add(new ObjListaCampos() { campo = "Dependencia", ruta_servicio = "TblDependencias" });
-				Lista.Add(new ObjListaCampos() { campo = "Dia", ruta_servicio = "" });
-				Lista.Add(new ObjListaCampos() { campo = "DiaSem", ruta_servicio = "" });
-				Lista.Add(new ObjListaCampos() { campo = "Documento", ruta_servicio = "" });
-				Lista.Add(new ObjListaCampos() { campo = "DocRef", ruta_servicio = "" });
-				Lista.Add(new ObjListaCampos() { campo = "Fecha", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Gestionado", ruta_servicio = "" });
-				Lista.Add(new ObjListaCampos() { campo = "Imprimir", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Inmueble", ruta_servicio = "" });
-				Lista.Add(new ObjListaCampos() { campo = "Mes", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Pedido", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Regimen", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Referencia", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Referencia1", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Referencia2", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Referencia3", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Sector", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "SectorDep", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Sucursal", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "SubCCosto", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Supervisor", ruta_servicio = "" });
-				Lista.Add(new ObjListaCampos() { campo = "Tercero", ruta_servicio = "api/Terceros/Consultar" });
-				//Lista.Add(new ObjListaCampos() { campo = "TerceroAux", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "TipoEvento", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "TipoTercero", ruta_servicio = "TblTiposTercero" });
-				Lista.Add(new ObjListaCampos() { campo = "Transaccion", ruta_servicio = "api/Transacciones/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "Usuario", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Vendedor", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { campo = "Zona", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "Año", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Bodega", ruta_servicio = "TblBodegas" });
+				//Lista.Add(new ObjListaCampos() { Campo = "BodegaAux", ruta_servicio = "TblBodegas" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Caja", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Cartera", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "CCosto", ruta_servicio = "TblCCosto" });
+				Lista.Add(new ObjListaCampos() { Campo = "Ciudad", ruta_servicio = "api/Ciudades/Consultar" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Clase", ruta_servicio = "TblClases" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Dependencia", ruta_servicio = "TblDependencias" });
+				Lista.Add(new ObjListaCampos() { Campo = "Dia", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "DiaSem", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "Documento", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "DocRef", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "Fecha", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Gestionado", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "Imprimir", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Inmueble", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "Mes", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Pedido", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Regimen", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Referencia", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Referencia1", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Referencia2", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Referencia3", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Sector", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "SectorDep", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Sucursal", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "SubCCosto", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Supervisor", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "Tercero", ruta_servicio = "api/Terceros/Consultar" });
+				//Lista.Add(new ObjListaCampos() { Campo = "TerceroAux", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "TipoEvento", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "TipoTercero", ruta_servicio = "TblTiposTercero" });
+				Lista.Add(new ObjListaCampos() { Campo = "Transaccion", ruta_servicio = "api/Transacciones/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Usuario", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Vendedor", ruta_servicio = "" });
+				//Lista.Add(new ObjListaCampos() { Campo = "Zona", ruta_servicio = "" });
 				//Forma.GrupoReporte.ALista(37) = Cl_VariablesGlobales.DocParametro1
 				//Forma.GrupoReporte.ALista(38) = Cl_VariablesGlobales.TerParametro1
 				//Forma.GrupoReporte.ALista(39) = Cl_VariablesGlobales.TerParametro2
@@ -480,5 +480,22 @@ namespace HGICtrlFormatos.Informes
 			}
 		}
 
+
+		private static List<ObjListaCampos> ListaCamposDefectoDocumento()
+		{
+			try
+			{
+				List<ObjListaCampos> Lista = new List<ObjListaCampos>();
+				Lista.Add(new ObjListaCampos() { Campo = "Transaccion", ruta_servicio = "api/Transacciones/Consultar", Muestra = true, Alto = "30" });
+				Lista.Add(new ObjListaCampos() { Campo = "Documento", ruta_servicio = "", Muestra = true, Alto = "15" });
+
+				return Lista;
+			}
+			catch (Exception)
+			{
+
+				throw;
+			}
+		}
 	}
 }

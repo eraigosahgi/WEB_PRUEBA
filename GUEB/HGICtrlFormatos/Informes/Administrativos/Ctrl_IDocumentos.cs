@@ -4060,18 +4060,17 @@ namespace HGICtrlFormatos.Informes
 
 		#region ListaCamposPorPermiso
 
-		public static List<ObjListaCampos> ListaCampos(string Informe)
+		public static object ListaCampos(string Informe)
 		{
-
-			List<ObjListaCampos> Lista = new List<ObjListaCampos>();
+			object result = null;
 			switch (Informe)
 			{
 				//Documentos
 				case "104111":
-					Lista = ListaCamposDocumento();
+					result = new { ListaFiltros = ListaCamposDocumento(), ListaCamposDefecto = ListaCamposDefectoDocumento() };
 					break;
 			}
-			return Lista;
+			return result;
 		}
 
 		#endregion

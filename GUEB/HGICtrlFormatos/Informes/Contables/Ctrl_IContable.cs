@@ -1160,19 +1160,18 @@ namespace HGICtrlFormatos.Informes
 
 		#region ListaCamposPorPermiso
 
-		public static List<ObjListaCampos> ListaCampos(string Informe)
+		public static object ListaCampos(string Informe)
 		{
-
-			List<ObjListaCampos> Lista = new List<ObjListaCampos>();
+			object result = null;
 			switch (Informe)
 			{
 				//Balance de Prueba
 				case "204121":
-					Lista = ListaCamposBalanceDePrueba();
+					result = new { ListaFiltros = ListaCamposBalanceDePrueba(), ListaCamposDefecto = ListaCamposDefectoBalanceDePrueba() };
 					break;
 				//Auxiliar
 				case "204122":
-					Lista = ListaCamposAuxiliar();
+					result = new { ListaFiltros = ListaCamposAuxiliar(), ListaCamposDefecto = ListaCamposDefectoAuxiliar() };
 					break;
 					/*//Comprobante Diario
 					case "204123":
@@ -1190,7 +1189,7 @@ namespace HGICtrlFormatos.Informes
 					case "204127":
 						break;*/
 			}
-			return Lista;
+			return result;
 		}
 
 		#endregion

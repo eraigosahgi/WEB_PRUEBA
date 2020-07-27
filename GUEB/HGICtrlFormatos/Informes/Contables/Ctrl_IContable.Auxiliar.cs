@@ -78,7 +78,7 @@ namespace HGICtrlFormatos.Informes
 				// AMTR
 				nombre_informe = "Auxiliar";
 
-				//Agrega nombre de tabla y tambien tabla con campo para hacer el where
+				//Agrega nombre de tabla y tambien tabla con Campo para hacer el where
 				LlenarCombo(PGrupoReporte.GruposReporte.Nivel1);
 				LlenarCombo(PGrupoReporte.GruposReporte.Nivel2);
 				LlenarCombo(PGrupoReporte.GruposReporte.Nivel3);
@@ -488,7 +488,7 @@ namespace HGICtrlFormatos.Informes
 
 
 		/// <summary>
-		/// Crea la lista de campos (filtros) para el informe Auxiliar.
+		/// Crea la lista de Campos (filtros) para el informe Auxiliar.
 		/// </summary>
 		/// <returns></returns>
 		public static List<ObjListaCampos> ListaCamposAuxiliar()
@@ -496,23 +496,43 @@ namespace HGICtrlFormatos.Informes
 			try
 			{
 				List<ObjListaCampos> Lista = new List<ObjListaCampos>();
-				Lista.Add(new ObjListaCampos() { campo = "Nivel1", ruta_servicio = "api/PlanContable/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "Nivel2", ruta_servicio = "api/PlanContable/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "Nivel3", ruta_servicio = "api/PlanContable/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "Nivel4", ruta_servicio = "api/PlanContable/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "Nivel5", ruta_servicio = "api/PlanContable/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "Nivel6", ruta_servicio = "api/PlanContable/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "Cuenta", ruta_servicio = "api/PlanContable/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "Tercero", ruta_servicio = "api/Terceros/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "Tercero2", ruta_servicio = "api/Terceros/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "Sucursal", ruta_servicio = "api/Sucursales/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "CCosto", ruta_servicio = "api/CentrosCostos/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "SubCCosto", ruta_servicio = "api/SubCentrosCostos/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "Activo", ruta_servicio = "api/ActivosContables/Consultar" });
-				Lista.Add(new ObjListaCampos() { campo = "Documento", ruta_servicio = "" });
-				Lista.Add(new ObjListaCampos() { campo = "Referencia", ruta_servicio = "" });
-				Lista.Add(new ObjListaCampos() { campo = "Detalle", ruta_servicio = "" });
-				Lista.Add(new ObjListaCampos() { campo = "Comprobante", ruta_servicio = "api/Comprobantes/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Nivel1", ruta_servicio = "api/PlanContable/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Nivel2", ruta_servicio = "api/PlanContable/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Nivel3", ruta_servicio = "api/PlanContable/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Nivel4", ruta_servicio = "api/PlanContable/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Nivel5", ruta_servicio = "api/PlanContable/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Nivel6", ruta_servicio = "api/PlanContable/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Cuenta", ruta_servicio = "api/PlanContable/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Tercero", ruta_servicio = "api/Terceros/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Tercero2", ruta_servicio = "api/Terceros/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Sucursal", ruta_servicio = "api/Sucursales/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "CCosto", ruta_servicio = "api/CentrosCostos/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "SubCCosto", ruta_servicio = "api/SubCentrosCostos/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Activo", ruta_servicio = "api/ActivosContables/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Documento", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "Referencia", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "Detalle", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "Comprobante", ruta_servicio = "api/Comprobantes/Consultar" });
+
+				return Lista;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception);
+			}
+		}
+
+		public static List<ObjListaCampos> ListaCamposDefectoAuxiliar()
+		{
+			try
+			{
+				List<ObjListaCampos> Lista = new List<ObjListaCampos>();
+				Lista.Add(new ObjListaCampos() { Campo = "Nivel1", ruta_servicio = "api/PlanContable/Consultar", Muestra = true, Alto = "30" });
+				Lista.Add(new ObjListaCampos() { Campo = "Nivel2", ruta_servicio = "api/PlanContable/Consultar", Muestra = true, Alto = "30" });
+				Lista.Add(new ObjListaCampos() { Campo = "Nivel3", ruta_servicio = "api/PlanContable/Consultar", Muestra = true, Alto = "30", });
+				Lista.Add(new ObjListaCampos() { Campo = "Cuenta", ruta_servicio = "api/PlanContable/Consultar", Muestra = true, Alto = "30" });
+				Lista.Add(new ObjListaCampos() { Campo = "Tercero", ruta_servicio = "api/Terceros/Consultar", Muestra = true, Alto = "30" });
+				Lista.Add(new ObjListaCampos() { Campo = "Documento", ruta_servicio = "", Muestra = true, Alto = "15" });
 
 				return Lista;
 			}

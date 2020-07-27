@@ -190,7 +190,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							AGrupoRep: dataGrid._options.dataSource
 						}
 
-						
+
 
 						//window.open(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", "Happgi", "width=" + screen.width - 100 + ",height=" + screen.height - 100 + ",scrollbars=NO")
 						openWindowWithPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
@@ -299,10 +299,18 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			}
 		});
 
-		function CargarFiltros(Lista_Campos) {
+		function CargarFiltros(Lista_Datos) {
+
+			var Lista_Campos = [], Lista_Campos_Defecto = [];
+
+			if (Lista_Datos != undefined) {
+				Lista_Campos = Lista_Datos.ListaFiltros;
+				Lista_Campos_Defecto = Lista_Datos.ListaCamposDefecto;
+			}
+
 			dataGrid = $("#Informes").dxDataGrid({
 				height: 310,
-				dataSource: data_campos,
+				dataSource: ProcesarCamposDefecto(Lista_Campos_Defecto),
 				keyExpr: "ID",
 				//focusedRowEnabled: true,
 				showBorders: true,
@@ -338,14 +346,15 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							placeholder: "Seleccione el Campo",
 							dataSource: new DevExpress.data.ArrayStore({
 								data: Lista_Campos,
-								key: "campo"
+								key: "Campo"
 							}),
 							inputAttr: {
 								id: "txtCampo_" + options.data.ID,
 							},
 							searchEnabled: true,
-							displayExpr: "campo",
-							valueExpr: "campo",
+							displayExpr: "Campo",
+							valueExpr: "Campo",
+							value: SeleccionCampoDefecto(Lista_Campos, options.data.Campo).Campo,
 							onValueChanged: function (data) {
 
 								options.data.Campo = data.value;
@@ -356,8 +365,12 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 									cargarComboTabla(options.data.Campo, options.data.ID, Lista_Campos);
 								}
 
-							}
-							, onKeyDown: function (data) {
+							}, onSelectionChanged: function () {
+								setTimeout(function (e) {
+									cargarComboTabla(options.data.Campo, options.data.ID, Lista_Campos);
+								}, 1000);
+							},
+							onKeyDown: function (data) {
 								if (data.event.key == "Enter") {
 									$("#txt_filtro_Lista_Filtro_" + options.data.ID).focus();
 									$("#tCampo_" + options.data.ID).dxSelectBox("instance").close();
@@ -525,6 +538,70 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			}).dxDataGrid("instance");
 		}
 
+		function ProcesarCamposDefecto(Lista_Campos_Defecto) {
+			var campos_defecto = [];
+
+			if (Lista_Campos_Defecto != undefined) {
+				var contador = 1, data = {};;
+				for (var i = 0; i < Lista_Campos_Defecto.length; i++) {
+
+					data = {
+						TieneMaestro: false,
+						Muestra: Lista_Campos_Defecto[i].Muestra,
+						Campo: Lista_Campos_Defecto[i].Campo,
+						Texto: "",
+						ID: contador,
+						Sp: false,
+						Repite: false,
+						Alto: Lista_Campos_Defecto[i].Alto,
+						Borde: 0,
+						OrdenC: "Codigo",
+						OrdenAsc: true
+					};
+					contador++;
+					campos_defecto.push(data);
+				}
+
+				if (contador == 1)
+					return data_campos;
+
+				for (var i = contador; i < 8; i++) {
+					data = {
+						TieneMaestro: false,
+						Muestra: false,
+						Campo: "",
+						Texto: "",
+						ID: contador,
+						Sp: false,
+						Repite: false,
+						Alto: "15",
+						Borde: 0,
+						OrdenC: "Codigo",
+						OrdenAsc: true
+					};
+					contador++;
+					campos_defecto.push(data);
+				}
+
+			} else
+				return data_campos;
+
+			return campos_defecto;
+		}
+
+		function SeleccionCampoDefecto(Lista_Campos, OpcionItem) {
+
+			if (Lista_Campos != undefined) {
+				for (var i = 0; i < Lista_Campos.length; i++) {
+					if (Lista_Campos[i].Campo == OpcionItem)
+						return Lista_Campos[i];
+				}
+			}
+
+			return "";
+		}
+
+
 		function LimpiarFiltro(id) {
 
 			$('#ComboTabla_Lista_Filtro_' + id).show();
@@ -574,7 +651,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 
 			lista_campos.forEach(function (d) {
 				var datos_servicio;
-				if (campo == d.campo) {
+				if (campo == d.Campo) {
 					dataGrid._options.dataSource[id - 1].Texto = "*";
 					if (d.ruta_servicio != "") {
 						dataGrid._options.dataSource[id - 1].TieneMaestro = true;
