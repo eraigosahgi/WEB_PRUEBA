@@ -6,7 +6,7 @@ var CodigoGrupoContableGlobal;
 
 GruposContables_Storage = [];
 AlmacenGruposContables = new DevExpress.data.ArrayStore({
-	key: "IdSeguridad",
+	key: "IntIdConGrupo",
 	data: GruposContables_Storage
 });
 
@@ -22,7 +22,7 @@ app.controller('ConsultaGrupoContableController', function ConsultaGrupoContable
 	function Maestro_GruposContables_Obtener() {
 		GruposContables_Storage = [];
 		AlmacenGruposContables = new DevExpress.data.ArrayStore({
-			key: "IdSeguridad",
+			key: "IntIdConGrupo",
 			data: GruposContables_Storage
 		});
 		SrvGruposContables.Obtener().then(function (response) {
@@ -58,7 +58,7 @@ app.controller('ConsultaGrupoContableController', function ConsultaGrupoContable
 			showColumnLines: true,
 			showBorders: true,
 			focusedRowEnabled: true,
-			keyExpr: "IdSeguridad",
+			keyExpr: "IntIdConGrupo",
 			filterRow: {
 				visible: true,
 				applyFilter: "auto"
@@ -151,7 +151,7 @@ app.controller('ConsultaGrupoContableController', function ConsultaGrupoContable
 			{
 				caption: "Código",
 				dataField: "IntIdConGrupo",
-				dataType: "string"
+				dataType: "number"
 			}, {
 				caption: "Descripción",
 				dataField: "StrDescripcion",
@@ -167,7 +167,7 @@ app.controller('ConsultaGrupoContableController', function ConsultaGrupoContable
 		SrvGruposContables.Eliminar(GrupoContable).then(function (data) {
 			AlmacenGruposContables.push([{
 				type: "remove",
-				key: GrupoContable
+				key: data.Datos.IntIdConGrupo
 			}]);
 
 			$("#gridGruposContables").dxDataGrid("instance").refresh();
@@ -284,9 +284,9 @@ app.controller('GestionGruposContablesController', function GestionGruposContabl
 					IdSeguridad: data.IdSeguridad,
 				}];
 
-				CodigoGrupoContableGlobal = data.IdSeguridad;
+				CodigoGrupoContableGlobal = data.IntIdConGrupo;
 				$rootScope.cargarGruposContables(NuevoGrupoContable);
-				FocoRegistro(data.IdSeguridad);
+				FocoRegistro(data.IntIdConGrupo);
 
 				$("#gridGruposContables").dxDataGrid("instance").refresh();
 				$("#gridGruposContables").dxDataGrid("instance").focus();
@@ -304,8 +304,9 @@ app.controller('GestionGruposContablesController', function GestionGruposContabl
 			var ObjGruposContables = ({
 				IntIdConGrupo: Datos_IntIdConGrupo,
 				StrDescripcion: Datos_StrDescripcion,
+				StrIdSeguridad: CodigoGrupoContableGlobal,
 			});
-
+			
 			SrvGruposContables.Editar(ObjGruposContables).then(function (data) {
 				data = data.Datos;
 				var GrupoContableActualizada = {
@@ -315,15 +316,15 @@ app.controller('GestionGruposContablesController', function GestionGruposContabl
 				};
 
 				AlmacenGruposContables.push([{
-					type: "insert",
-					key: CodigoGrupoContableGlobal,
+					type: "update",
+					key: data.IntIdConGrupo,
 					data: GrupoContableActualizada
 				}]);
 
 
-				CodigoGrupoContableGlobal = data.IdSeguridad;
+				CodigoGrupoContableGlobal = data.IntIdConGrupo;
 				limpiarGrupoContable();
-				FocoRegistro(data.IdSeguridad);
+				FocoRegistro(data.IntIdConGrupo);
 
 				$("#gridGruposContables").dxDataGrid("instance").refresh();
 				$("#gridGruposContables").dxDataGrid("instance").focus();
