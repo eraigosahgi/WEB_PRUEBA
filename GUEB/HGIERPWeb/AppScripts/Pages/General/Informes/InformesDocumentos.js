@@ -368,7 +368,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							}, onSelectionChanged: function () {
 								setTimeout(function (e) {
 									cargarComboTabla(options.data.Campo, options.data.ID, Lista_Campos);
-								}, 1000);
+								}, 2000);
 							},
 							onKeyDown: function (data) {
 								if (data.event.key == "Enter") {
@@ -422,7 +422,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				},
 				{
 					dataField: "Sp",
-					caption: "Sp de Página",
+					caption: "Salto de Página",
 					width: 50,
 					cellTemplate: function (container, options) {
 						$('<div id="ChkSp_"' + options.data.ID + '></div>').dxCheckBox({
