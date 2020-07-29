@@ -68,6 +68,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 		}
 
 		$rootScope.cargarPlanContable(PlanContable);
+		console.log(PlanContable);
 		$("#gridPlanContable").dxDataGrid({
 			dataSource: {
 				store: AlmacenPlanContable,
@@ -214,7 +215,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 			},
 			 {
 			 	caption: "Tercero",
-			 	dataField: "IntTercero",
+			 	dataField: "Tercero",
 			 	width: "10%",
 			 	alignment: "center",
 			 	cellTemplate: function (container, options) {
@@ -227,7 +228,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 			 },
 				{
 					caption: "Saldo Tercero",
-					dataField: "IntSaldoTercero",
+					dataField: "SaldoTercero",
 					visible: false,
 					width: "10%",
 					alignment: "center",
@@ -241,7 +242,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 				},
 				{
 					caption: "Referencia",
-					dataField: "IntReferencia",
+					dataField: "Referencia",
 					width: "10%",
 					alignment: "center",
 					cellTemplate: function (container, options) {
@@ -254,7 +255,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 				},
 				{
 					caption: "Saldo Referencia",
-					dataField: "IntSaldoRef",
+					dataField: "SaldoRef",
 					visible: false,
 					width: "10%",
 					alignment: "center",
@@ -268,7 +269,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 				},
 				{
 					caption: "Base",
-					dataField: "IntBase",
+					dataField: "Base",
 					width: "10%",
 					alignment: "center",
 					cellTemplate: function (container, options) {
@@ -289,7 +290,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 				},
 				{
 					caption: "Cuenta Activa",
-					dataField: "IntEstado",
+					dataField: "Estado",
 					width: "10%",
 					alignment: "center",
 					cellTemplate: function (container, options) {
