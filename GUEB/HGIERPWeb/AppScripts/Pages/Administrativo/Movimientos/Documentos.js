@@ -1048,6 +1048,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			showRowLines: true,
 			showColumnLines: true,
 			showBorders: true,
+			paging: {
+				pageSize: 1000
+			},
 			scrolling: {
 				mode: "virtual"
 			},
