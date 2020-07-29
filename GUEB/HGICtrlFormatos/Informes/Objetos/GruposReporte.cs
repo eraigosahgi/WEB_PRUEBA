@@ -168,37 +168,37 @@ namespace HGICtrlFormatos.Informes
 				this.Nivel7 = nivel7;
 
 
-				if (Nivel1.CboNivel.Text != "")
+				if (!string.IsNullOrWhiteSpace(Nivel1.CboNivel.Text))
 				{
 					this.VUltimo = 1;
 				}
 
-				if (Nivel2.CboNivel.Text != "")
+				if (!string.IsNullOrWhiteSpace(Nivel2.CboNivel.Text))
 				{
 					this.VUltimo = 2;
 				}
 
-				if (Nivel3.CboNivel.Text != "")
+				if (!string.IsNullOrWhiteSpace(Nivel3.CboNivel.Text))
 				{
 					this.VUltimo = 3;
 				}
 
-				if (Nivel4.CboNivel.Text != "")
+				if (!string.IsNullOrWhiteSpace(Nivel4.CboNivel.Text))
 				{
 					this.VUltimo = 4;
 				}
 
-				if (Nivel5.CboNivel.Text != "")
+				if (!string.IsNullOrWhiteSpace(Nivel5.CboNivel.Text))
 				{
 					this.VUltimo = 5;
 				}
 
-				if (Nivel6.CboNivel.Text != "")
+				if (!string.IsNullOrWhiteSpace(Nivel6.CboNivel.Text))
 				{
 					this.VUltimo = 6;
 				}
 
-				if (Nivel7.CboNivel.Text != "")
+				if (!string.IsNullOrWhiteSpace(Nivel7.CboNivel.Text))
 				{
 					this.VUltimo = 7;
 				}

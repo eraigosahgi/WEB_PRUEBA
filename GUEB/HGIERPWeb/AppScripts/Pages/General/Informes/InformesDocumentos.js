@@ -366,9 +366,11 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 								}
 
 							}, onSelectionChanged: function () {
-								setTimeout(function (e) {
-									cargarComboTabla(options.data.Campo, options.data.ID, Lista_Campos);
-								}, 2000);
+								if (options.data.CargaDefecto) {
+									setTimeout(function (e) {
+										cargarComboTabla(options.data.Campo, options.data.ID, Lista_Campos);
+									}, 2000);
+								}
 							},
 							onKeyDown: function (data) {
 								if (data.event.key == "Enter") {
@@ -556,7 +558,8 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 						Alto: Lista_Campos_Defecto[i].Alto,
 						Borde: 0,
 						OrdenC: "Codigo",
-						OrdenAsc: true
+						OrdenAsc: true,
+						CargaDefecto: true,
 					};
 					contador++;
 					campos_defecto.push(data);
@@ -577,7 +580,8 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 						Alto: "15",
 						Borde: 0,
 						OrdenC: "Codigo",
-						OrdenAsc: true
+						OrdenAsc: true,
+						CargaDefecto: false
 					};
 					contador++;
 					campos_defecto.push(data);
@@ -815,7 +819,8 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		Alto: "30",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	},
 	{
 		TieneMaestro: false,
@@ -828,7 +833,8 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		Alto: "15",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	}, {
 		TieneMaestro: false,
 		Muestra: false,
@@ -840,7 +846,8 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		Alto: "15",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	}, {
 		TieneMaestro: false,
 		Muestra: false,
@@ -852,7 +859,8 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		Alto: "15",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	}, {
 		TieneMaestro: false,
 		Muestra: false,
@@ -864,7 +872,8 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		Alto: "15",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	}, {
 		TieneMaestro: false,
 		Muestra: false,
@@ -876,7 +885,8 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		Alto: "15",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	}, {
 		TieneMaestro: false,
 		Muestra: false,
@@ -888,7 +898,8 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		Alto: "15",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	}
 	];
 

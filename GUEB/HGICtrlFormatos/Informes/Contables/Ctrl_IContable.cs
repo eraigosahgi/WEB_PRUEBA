@@ -185,7 +185,7 @@ namespace HGICtrlFormatos.Informes
 		{
 			try
 			{
-				Pnivel.Combo.TxtClave.Text = "*";
+				//AMTR Pnivel.Combo.TxtClave.Text = "*";
 				//AMTR Pnivel.Combo.CboDatos.Visible = true;
 				Pnivel.Combo.Tabla = "";
 				Pnivel.Combo.LblNombre.Text = "";
@@ -564,15 +564,15 @@ namespace HGICtrlFormatos.Informes
 												}
 											case "Nivel5":
 												{
-													PGrupoReporte.ACampos[j].StrCampoC = "Left(TblConsaldos.StrCuenta,8)";
-													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable_8.StrDescripcion";
+													PGrupoReporte.ACampos[j].StrCampoC = "Left(TblConsaldos.StrCuenta,8) ";
+													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable_8.StrDescripcion ";
 													RelCNivel5.BolRelacion = true;
 													break;
 												}
 											case "Nivel6":
 												{
-													PGrupoReporte.ACampos[j].StrCampoC = "Left(TblConsaldos.StrCuenta,10)";
-													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable_10.StrDescripcion";
+													PGrupoReporte.ACampos[j].StrCampoC = "Left(TblConsaldos.StrCuenta,10) ";
+													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable_10.StrDescripcion ";
 													RelCNivel6.BolRelacion = true;
 													break;
 												}
@@ -633,13 +633,13 @@ namespace HGICtrlFormatos.Informes
 											case "Detalle":
 												{
 													PGrupoReporte.ACampos[j].StrCampoC = "TblPlanContable.strIdCuenta ";
-													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable.StrDescripcion";
+													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable.StrDescripcion ";
 
-													PGrupoReporte.ACampos[j].StrCampo1 = "TblTerceros.StrIdTercero";
-													PGrupoReporte.ACampos[j].StrCampo2 = "TblTerceros.StrNombre";
+													PGrupoReporte.ACampos[j].StrCampo1 = "TblTerceros.StrIdTercero ";
+													PGrupoReporte.ACampos[j].StrCampo2 = "TblTerceros.StrNombre ";
 
-													PGrupoReporte.ACampos[j].StrCampo3 = "TblCCosto.StrIdCCosto";
-													PGrupoReporte.ACampos[j].StrCampo4 = "TblCCosto.StrDescripcion";
+													PGrupoReporte.ACampos[j].StrCampo3 = "TblCCosto.StrIdCCosto ";
+													PGrupoReporte.ACampos[j].StrCampo4 = "TblCCosto.StrDescripcion ";
 
 													PTercero1.BolRelacion = true;
 
@@ -691,15 +691,15 @@ namespace HGICtrlFormatos.Informes
 												}
 											case "Nivel5":
 												{
-													PGrupoReporte.ACampos[j].StrCampoC = "Left(QryConDetalleDocumentos.StrCuenta,8)";
-													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable_8.StrDescripcion";
+													PGrupoReporte.ACampos[j].StrCampoC = "Left(QryConDetalleDocumentos.StrCuenta,8) ";
+													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable_8.StrDescripcion ";
 													RelCNivel5.BolRelacion = true;
 													break;
 												}
 											case "Nivel6":
 												{
-													PGrupoReporte.ACampos[j].StrCampoC = "Left(QryConDetalleDocumentos.StrCuenta,10)";
-													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable_10.StrDescripcion";
+													PGrupoReporte.ACampos[j].StrCampoC = "Left(QryConDetalleDocumentos.StrCuenta,10) ";
+													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable_10.StrDescripcion ";
 													RelCNivel6.BolRelacion = true;
 													break;
 												}
@@ -761,11 +761,11 @@ namespace HGICtrlFormatos.Informes
 												}
 											case "Documento":
 												{
-													PGrupoReporte.ACampos[j].StrCampoC = "QryConDetalleDocumentos.StrComprobante";
-													PGrupoReporte.ACampos[j].StrCampoD = "QryConDetalleDocumentos.IntDocumento";
-													PGrupoReporte.ACampos[j].StrCampo1 = "QryConDetalleDocumentos.DatFecha";
-													PGrupoReporte.ACampos[j].StrCampo2 = "QryConDetalleDocumentos.StrReferencia";
-													PGrupoReporte.ACampos[j].StrCampo3 = "QryConDetalleDocumentos.StrDetalle";
+													PGrupoReporte.ACampos[j].StrCampoC = "QryConDetalleDocumentos.StrComprobante ";
+													PGrupoReporte.ACampos[j].StrCampoD = "QryConDetalleDocumentos.IntDocumento ";
+													PGrupoReporte.ACampos[j].StrCampo1 = "QryConDetalleDocumentos.DatFecha ";
+													PGrupoReporte.ACampos[j].StrCampo2 = "QryConDetalleDocumentos.StrReferencia ";
+													PGrupoReporte.ACampos[j].StrCampo3 = "QryConDetalleDocumentos.StrDetalle ";
 													PGrupoReporte.ACampos[j].StrCampo4 = " QryConDetalleDocumentos.IntId ";
 													break;
 												}
@@ -773,7 +773,7 @@ namespace HGICtrlFormatos.Informes
 												{
 													PGrupoReporte.ACampos[j].StrCampoC = " QryConDetalleDocumentos.StrReferencia ";
 													if (j == PGrupoReporte.BuscaUltimoNivel(false))
-														PGrupoReporte.ACampos[j].StrCampoD = "Min(QryConDetalleDocumentos.DatFecha)";
+														PGrupoReporte.ACampos[j].StrCampoD = "Min(QryConDetalleDocumentos.DatFecha) ";
 
 													// PGrupoReporte.ACampos[j].StrCampoD = " TblConDetalleDocumentos.StrReferencia "
 													// PGrupoReporte.ACampos[j].StrCampo1 = " TblConDocumentos.DatFecha "
@@ -785,19 +785,19 @@ namespace HGICtrlFormatos.Informes
 												}
 											case "Detalle":
 												{
-													PGrupoReporte.ACampos[j].StrCampoC = "QryConDetalleDocumentos.StrComprobante";
-													PGrupoReporte.ACampos[j].StrCampoD = "QryConDetalleDocumentos.IntDocumento";
-													PGrupoReporte.ACampos[j].StrCampo1 = "QryConDetalleDocumentos.DatFecha";
-													PGrupoReporte.ACampos[j].StrCampo2 = "QryConDetalleDocumentos.StrReferencia";
-													PGrupoReporte.ACampos[j].StrCampo3 = "QryConDetalleDocumentos.StrDetalle";
+													PGrupoReporte.ACampos[j].StrCampoC = "QryConDetalleDocumentos.StrComprobante ";
+													PGrupoReporte.ACampos[j].StrCampoD = "QryConDetalleDocumentos.IntDocumento ";
+													PGrupoReporte.ACampos[j].StrCampo1 = "QryConDetalleDocumentos.DatFecha ";
+													PGrupoReporte.ACampos[j].StrCampo2 = "QryConDetalleDocumentos.StrReferencia ";
+													PGrupoReporte.ACampos[j].StrCampo3 = "QryConDetalleDocumentos.StrDetalle ";
 													PGrupoReporte.ACampos[j].StrCampo4 = "TblPlanContable.strIdCuenta ";
-													PGrupoReporte.ACampos[j].StrCampo5 = "TblPlanContable.StrDescripcion";
+													PGrupoReporte.ACampos[j].StrCampo5 = "TblPlanContable.StrDescripcion ";
 
-													PGrupoReporte.ACampos[j].StrCampo6 = "TblTerceros.StrIdTercero";
-													PGrupoReporte.ACampos[j].StrCampo7 = "TblTerceros.StrNombre";
+													PGrupoReporte.ACampos[j].StrCampo6 = "TblTerceros.StrIdTercero ";
+													PGrupoReporte.ACampos[j].StrCampo7 = "TblTerceros.StrNombre ";
 
-													PGrupoReporte.ACampos[j].StrCampo8 = "TblCCosto.StrIdCCosto";
-													PGrupoReporte.ACampos[j].StrCampo9 = "TblSubCCosto.StrIdSubCCosto";
+													PGrupoReporte.ACampos[j].StrCampo8 = "TblCCosto.StrIdCCosto ";
+													PGrupoReporte.ACampos[j].StrCampo9 = "TblSubCCosto.StrIdSubCCosto ";
 													PGrupoReporte.ACampos[j].StrCampo10 = " QryConDetalleDocumentos.IntId ";
 													// PGrupoReporte.ACampos[j].StrCampo9 = " QryConDetalleDocumentos.IntId "
 													PDocumento.BolRelacion = true;
@@ -852,22 +852,22 @@ namespace HGICtrlFormatos.Informes
 												}
 											case "Nivel5":
 												{
-													PGrupoReporte.ACampos[j].StrCampoC = "Left(TblConDetalleDocumentos.StrCuenta,8)";
-													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable_8.StrDescripcion";
+													PGrupoReporte.ACampos[j].StrCampoC = "Left(TblConDetalleDocumentos.StrCuenta,8) ";
+													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable_8.StrDescripcion ";
 													RelCNivel5.BolRelacion = true;
 													break;
 												}
 											case "Nivel6":
 												{
-													PGrupoReporte.ACampos[j].StrCampoC = "Left(TblConDetalleDocumentos.StrCuenta,10)";
-													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable_10.StrDescripcion";
+													PGrupoReporte.ACampos[j].StrCampoC = "Left(TblConDetalleDocumentos.StrCuenta,10) ";
+													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable_10.StrDescripcion ";
 													RelCNivel6.BolRelacion = true;
 													break;
 												}
 											case "Cuenta":
 												{
 													PGrupoReporte.ACampos[j].StrCampoC = "TblPlanContable.strIdCuenta ";
-													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable.StrDescripcion";
+													PGrupoReporte.ACampos[j].StrCampoD = "TblPlanContable.StrDescripcion ";
 													RelPlanContable.BolRelacion = true;
 													break;
 												}
@@ -1019,43 +1019,47 @@ namespace HGICtrlFormatos.Informes
 						{
 							if (this.autenticacion.App_Parametros.UsuarioModoContable == 1)
 							{
-								RelPlanContable.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblConsaldos.StrCuenta = TblPlanContable.strIdCuenta ";
+								RelPlanContable.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblConsaldos.StrCuenta = TblPlanContable.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel1.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_1 ON  Tblconsaldos.Intempresa = TblPlanContable_1.Intempresa and Left(TblConsaldos.StrCuenta,1) = TblPlanContable_1.strIdCuenta ";
+								RelCNivel1.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_1 ON  Tblconsaldos.Intempresa = TblPlanContable_1.Intempresa and Left(TblConsaldos.StrCuenta,1) = TblPlanContable_1.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel2.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_2 ON Tblconsaldos.Intempresa = TblPlanContable_2.Intempresa and Left(TblConsaldos.StrCuenta,2) = TblPlanContable_2.strIdCuenta ";
+								RelCNivel2.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_2 ON Tblconsaldos.Intempresa = TblPlanContable_2.Intempresa and Left(TblConsaldos.StrCuenta,2) = TblPlanContable_2.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel3.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_4 ON Tblconsaldos.Intempresa = TblPlanContable_4.Intempresa and Left(TblConsaldos.StrCuenta,4) = TblPlanContable_4.strIdCuenta ";
+								RelCNivel3.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_4 ON Tblconsaldos.Intempresa = TblPlanContable_4.Intempresa and Left(TblConsaldos.StrCuenta,4) = TblPlanContable_4.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_6 ON Tblconsaldos.Intempresa = TblPlanContable_6.Intempresa and Left(TblConsaldos.StrCuenta,6) = TblPlanContable_6.strIdCuenta ";
+								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_6 ON Tblconsaldos.Intempresa = TblPlanContable_6.Intempresa and Left(TblConsaldos.StrCuenta,6) = TblPlanContable_6.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel5.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_8 ON Tblconsaldos.Intempresa = TblPlanContable_8.Intempresa and Left(TblConsaldos.StrCuenta,8) = TblPlanContable_8.strIdCuenta ";
+								RelCNivel5.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_8 ON Tblconsaldos.Intempresa = TblPlanContable_8.Intempresa and Left(TblConsaldos.StrCuenta,8) = TblPlanContable_8.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel6.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_10 ON Tblconsaldos.Intempresa = TblPlanContable_10.Intempresa and Left(TblConsaldos.StrCuenta,10) = TblPlanContable_10.strIdCuenta ";
+								RelCNivel6.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_10 ON Tblconsaldos.Intempresa = TblPlanContable_10.Intempresa and Left(TblConsaldos.StrCuenta,10) = TblPlanContable_10.strIdCuenta " + Environment.NewLine;
 							}
 							else
 							{
-								RelPlanContable.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblConsaldos.StrCuenta = TblPlanContable.strIdCuenta ";
+								RelPlanContable.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblConsaldos.StrCuenta = TblPlanContable.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel1.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_1 ON Tblconsaldos.Intempresa = TblPlanContable_1.Intempresa and Left(TblConsaldos.StrCuenta,1) = TblPlanContable_1.strIdCuenta ";
+								RelCNivel1.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_1 ON Tblconsaldos.Intempresa = TblPlanContable_1.Intempresa and Left(TblConsaldos.StrCuenta,1) = TblPlanContable_1.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel2.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_2 ON Tblconsaldos.Intempresa = TblPlanContable_2.Intempresa and Left(TblConsaldos.StrCuenta,2) = TblPlanContable_2.strIdCuenta ";
+								RelCNivel2.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_2 ON Tblconsaldos.Intempresa = TblPlanContable_2.Intempresa and Left(TblConsaldos.StrCuenta,2) = TblPlanContable_2.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel3.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_4 ON Tblconsaldos.Intempresa = TblPlanContable_4.Intempresa and  Left(TblConsaldos.StrCuenta,4) = TblPlanContable_4.strIdCuenta ";
+								RelCNivel3.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_4 ON Tblconsaldos.Intempresa = TblPlanContable_4.Intempresa and  Left(TblConsaldos.StrCuenta,4) = TblPlanContable_4.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_6 ON Tblconsaldos.Intempresa = TblPlanContable_6.Intempresa and Left(TblConsaldos.StrCuenta,6) = TblPlanContable_6.strIdCuenta ";
+								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_6 ON Tblconsaldos.Intempresa = TblPlanContable_6.Intempresa and Left(TblConsaldos.StrCuenta,6) = TblPlanContable_6.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel5.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_8 ON Tblconsaldos.Intempresa = TblPlanContable_8.Intempresa and Left(TblConsaldos.StrCuenta,8) = TblPlanContable_8.strIdCuenta ";
+								RelCNivel5.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_8 ON Tblconsaldos.Intempresa = TblPlanContable_8.Intempresa and Left(TblConsaldos.StrCuenta,8) = TblPlanContable_8.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel6.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_10 ON Tblconsaldos.Intempresa = TblPlanContable_10.Intempresa and Left(TblConsaldos.StrCuenta,10) = TblPlanContable_10.strIdCuenta ";
+								RelCNivel6.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_10 ON Tblconsaldos.Intempresa = TblPlanContable_10.Intempresa and Left(TblConsaldos.StrCuenta,10) = TblPlanContable_10.strIdCuenta " + Environment.NewLine;
 							}
 
-							PTercero1.StrRelacion = "LEFT JOIN TblTerceros ON TblConsaldos.StrTercero = TblTerceros.StrIdTercero";
-							PTercero2.StrRelacion = "LEFT JOIN TblTerceros as TblTerceros2 ON TblConsaldos.StrTercero2 = TblTerceros2.StrIdTercero";
-							PSucursal.StrRelacion = "LEFT JOIN TblSucursales ON TblConsaldos.IntEmpresa = TblSucursales.IntEmpresa and TblConsaldos.StrSucursal = TblSucursales.StrIdSucursal";
-							PCCosto.StrRelacion = "LEFT JOIN TblCCosto ON TblConsaldos.IntEmpresa = TblCCosto.IntEmpresa And TblConsaldos.StrCCosto = TblCCosto.StrIdCcosto";
-							PSubCCosto.StrRelacion = "LEFT JOIN TblSubCCosto ON  TblConsaldos.IntEmpresa = TblSubCCosto.IntEmpresa and TblConsaldos.StrSubCCosto = TblSubCCosto.StrIdSubCcosto";
-							PActivo.StrRelacion = "LEFT JOIN TblConActivos ON TblConsaldos.StrActivo = TblConActivos.StrIdActivo and TblConsaldos.IntEmpresa = TblConActivos.IntEmpresa";
+							PTercero1.StrRelacion = "LEFT JOIN TblTerceros ON TblConsaldos.StrTercero = TblTerceros.StrIdTercero" + Environment.NewLine;
+							PTercero2.StrRelacion = "LEFT JOIN TblTerceros as TblTerceros2 ON TblConsaldos.StrTercero2 = TblTerceros2.StrIdTercero" + Environment.NewLine;
+
+							PSucursal.StrRelacion = "LEFT JOIN TblSucursales ON TblConsaldos.IntEmpresa = TblSucursales.IntEmpresa and TblConsaldos.StrSucursal = TblSucursales.StrIdSucursal" + Environment.NewLine;
+
+							PCCosto.StrRelacion = "LEFT JOIN TblCCosto ON TblConsaldos.IntEmpresa = TblCCosto.IntEmpresa And TblConsaldos.StrCCosto = TblCCosto.StrIdCcosto" + Environment.NewLine;
+
+							PSubCCosto.StrRelacion = "LEFT JOIN TblSubCCosto ON  TblConsaldos.IntEmpresa = TblSubCCosto.IntEmpresa and TblConsaldos.StrSubCCosto = TblSubCCosto.StrIdSubCcosto" + Environment.NewLine;
+
+							PActivo.StrRelacion = "LEFT JOIN TblConActivos ON TblConsaldos.StrActivo = TblConActivos.StrIdActivo and TblConsaldos.IntEmpresa = TblConActivos.IntEmpresa" + Environment.NewLine;
 
 							break;
 						}
@@ -1063,44 +1067,49 @@ namespace HGICtrlFormatos.Informes
 						{
 							if (this.autenticacion.App_Parametros.UsuarioModoContable == 1)
 							{
-								RelPlanContable.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable ON QryConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and QryConDetalleDocumentos.StrCuenta = TblPlanContable.strIdCuenta ";
+								RelPlanContable.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable ON QryConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and QryConDetalleDocumentos.StrCuenta = TblPlanContable.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel1.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_1 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_1.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,1) = TblPlanContable_1.strIdCuenta ";
+								RelCNivel1.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_1 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_1.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,1) = TblPlanContable_1.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel2.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_2 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_2.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,2) = TblPlanContable_2.strIdCuenta ";
+								RelCNivel2.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_2 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_2.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,2) = TblPlanContable_2.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel3.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_4 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_4.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,4) = TblPlanContable_4.strIdCuenta ";
+								RelCNivel3.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_4 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_4.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,4) = TblPlanContable_4.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_6 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_6.Intempresa and  Left(QryConDetalleDocumentos.StrCuenta,6) = TblPlanContable_6.strIdCuenta ";
+								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_6 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_6.Intempresa and  Left(QryConDetalleDocumentos.StrCuenta,6) = TblPlanContable_6.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel5.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_8 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_8.Intempresa and  Left(QryConDetalleDocumentos.StrCuenta,8) = TblPlanContable_8.strIdCuenta ";
+								RelCNivel5.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_8 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_8.Intempresa and  Left(QryConDetalleDocumentos.StrCuenta,8) = TblPlanContable_8.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel6.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_10 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_10.Intempresa and  Left(QryConDetalleDocumentos.StrCuenta,10) = TblPlanContable_10.strIdCuenta ";
+								RelCNivel6.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_10 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_10.Intempresa and  Left(QryConDetalleDocumentos.StrCuenta,10) = TblPlanContable_10.strIdCuenta " + Environment.NewLine;
 							}
 							else
 							{
-								RelPlanContable.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable ON QryConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and  QryConDetalleDocumentos.StrCuenta = TblPlanContable.strIdCuenta ";
+								RelPlanContable.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable ON QryConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and  QryConDetalleDocumentos.StrCuenta = TblPlanContable.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel1.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_1 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_1.Intempresa and  Left(QryConDetalleDocumentos.StrCuenta,1) = TblPlanContable_1.strIdCuenta ";
+								RelCNivel1.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_1 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_1.Intempresa and  Left(QryConDetalleDocumentos.StrCuenta,1) = TblPlanContable_1.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel2.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_2 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_2.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,2) = TblPlanContable_2.strIdCuenta ";
+								RelCNivel2.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_2 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_2.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,2) = TblPlanContable_2.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel3.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_4 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_4.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,4) = TblPlanContable_4.strIdCuenta ";
+								RelCNivel3.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_4 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_4.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,4) = TblPlanContable_4.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_6 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_6.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,6) = TblPlanContable_6.strIdCuenta ";
+								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_6 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_6.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,6) = TblPlanContable_6.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel5.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_8 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_8.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,8) = TblPlanContable_8.strIdCuenta ";
+								RelCNivel5.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_8 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_8.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,8) = TblPlanContable_8.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel6.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_10 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_10.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,10) = TblPlanContable_10.strIdCuenta ";
+								RelCNivel6.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_10 ON QryConDetalleDocumentos.Intempresa = TblPlanContable_10.Intempresa and Left(QryConDetalleDocumentos.StrCuenta,10) = TblPlanContable_10.strIdCuenta " + Environment.NewLine;
 							}
 
-							PTercero1.StrRelacion = "LEFT JOIN TblTerceros ON QryConDetalleDocumentos.StrTercero = TblTerceros.StrIdTercero";
-							PTercero2.StrRelacion = "LEFT JOIN TblTerceros  as TblTerceros2 ON QryConDetalleDocumentos.StrTercero2 = TblTerceros2.StrIdTercero";
-							PSucursal.StrRelacion = "LEFT JOIN TblSucursales ON QryConDetalleDocumentos.IntEmpresa = TblSucursales.IntEmpresa And QryConDetalleDocumentos.StrSucursal = TblSucursales.StrIdSucursal";
-							PCCosto.StrRelacion = "LEFT JOIN TblCCosto ON QryConDetalleDocumentos.IntEmpresa = TblCCosto.IntEmpresa and QryConDetalleDocumentos.StrCCosto = TblCCosto.StrIdCcosto";
-							PSubCCosto.StrRelacion = "LEFT JOIN TblSubCCosto ON QryConDetalleDocumentos.IntEmpresa = TblSubCCosto.IntEmpresa and QryConDetalleDocumentos.StrSubCCosto = TblSubCCosto.StrIdSubCcosto";
-							PActivo.StrRelacion = "LEFT JOIN TblConActivos ON QryConDetalleDocumentos.StrActivo = TblConActivos.StrIdActivo and QryConDetalleDocumentos.IntEmpresa = TblConActivos.IntEmpresa";
-							PComprobante.StrRelacion = "LEFT JOIN TblComprobantes ON QryConDetalleDocumentos.IntEmpresa = TblComprobantes.IntEmpresa and QryConDetalleDocumentos.StrComprobante = TblComprobantes.StrIdComprobante";
+							PTercero1.StrRelacion = "LEFT JOIN TblTerceros ON QryConDetalleDocumentos.StrTercero = TblTerceros.StrIdTercero" + Environment.NewLine;
+							PTercero2.StrRelacion = "LEFT JOIN TblTerceros  as TblTerceros2 ON QryConDetalleDocumentos.StrTercero2 = TblTerceros2.StrIdTercero" + Environment.NewLine;
+
+							PSucursal.StrRelacion = "LEFT JOIN TblSucursales ON QryConDetalleDocumentos.IntEmpresa = TblSucursales.IntEmpresa And QryConDetalleDocumentos.StrSucursal = TblSucursales.StrIdSucursal" + Environment.NewLine;
+
+							PCCosto.StrRelacion = "LEFT JOIN TblCCosto ON QryConDetalleDocumentos.IntEmpresa = TblCCosto.IntEmpresa and QryConDetalleDocumentos.StrCCosto = TblCCosto.StrIdCcosto" + Environment.NewLine;
+
+							PSubCCosto.StrRelacion = "LEFT JOIN TblSubCCosto ON QryConDetalleDocumentos.IntEmpresa = TblSubCCosto.IntEmpresa and QryConDetalleDocumentos.StrSubCCosto = TblSubCCosto.StrIdSubCcosto" + Environment.NewLine;
+
+							PActivo.StrRelacion = "LEFT JOIN TblConActivos ON QryConDetalleDocumentos.StrActivo = TblConActivos.StrIdActivo and QryConDetalleDocumentos.IntEmpresa = TblConActivos.IntEmpresa" + Environment.NewLine;
+
+							PComprobante.StrRelacion = "LEFT JOIN TblComprobantes ON QryConDetalleDocumentos.IntEmpresa = TblComprobantes.IntEmpresa and QryConDetalleDocumentos.StrComprobante = TblComprobantes.StrIdComprobante" + Environment.NewLine;
 
 							break;
 						}
@@ -1110,38 +1119,38 @@ namespace HGICtrlFormatos.Informes
 						{
 							if (this.autenticacion.App_Parametros.UsuarioModoContable == 1)
 							{
-								RelPlanContable.StrRelacion = "LEFT JOIN TblPlanContableNIIF as  TblPlanContable ON TblConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and TblConDetalleDocumentos.StrCuenta = TblPlanContable.strIdCuenta ";
+								RelPlanContable.StrRelacion = "LEFT JOIN TblPlanContableNIIF as  TblPlanContable ON TblConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and TblConDetalleDocumentos.StrCuenta = TblPlanContable.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel1.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_1 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_1.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,1) = TblPlanContable_1.strIdCuenta ";
+								RelCNivel1.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_1 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_1.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,1) = TblPlanContable_1.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel2.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_2 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_2.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,2) = TblPlanContable_2.strIdCuenta ";
+								RelCNivel2.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_2 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_2.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,2) = TblPlanContable_2.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel3.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_4 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_4.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,4) = TblPlanContable_4.strIdCuenta ";
+								RelCNivel3.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_4 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_4.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,4) = TblPlanContable_4.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_6 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_6.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,6) = TblPlanContable_6.strIdCuenta ";
+								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_6 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_6.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,6) = TblPlanContable_6.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel5.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_8 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_8.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,8) = TblPlanContable_8.strIdCuenta ";
+								RelCNivel5.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_8 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_8.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,8) = TblPlanContable_8.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel6.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_10 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_10.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,10) = TblPlanContable_10.strIdCuenta ";
+								RelCNivel6.StrRelacion = "LEFT JOIN TblPlanContableNIIF as TblPlanContable_10 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_10.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,10) = TblPlanContable_10.strIdCuenta " + Environment.NewLine;
 							}
 							else
 							{
-								RelPlanContable.StrRelacion = "LEFT JOIN TblPlanContablePCGA as  TblPlanContable ON TblConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and TblConDetalleDocumentos.StrCuenta = TblPlanContable.strIdCuenta ";
+								RelPlanContable.StrRelacion = "LEFT JOIN TblPlanContablePCGA as  TblPlanContable ON TblConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and TblConDetalleDocumentos.StrCuenta = TblPlanContable.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel1.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_1 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_1.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,1) = TblPlanContable_1.strIdCuenta ";
+								RelCNivel1.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_1 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_1.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,1) = TblPlanContable_1.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel2.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_2 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_2.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,2) = TblPlanContable_2.strIdCuenta ";
+								RelCNivel2.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_2 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_2.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,2) = TblPlanContable_2.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel3.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_4 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_4.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,4) = TblPlanContable_4.strIdCuenta ";
+								RelCNivel3.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_4 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_4.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,4) = TblPlanContable_4.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_6 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_6.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,6) = TblPlanContable_6.strIdCuenta ";
+								RelCNivel4.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_6 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_6.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,6) = TblPlanContable_6.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel5.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_8 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_8.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,8) = TblPlanContable_8.strIdCuenta ";
+								RelCNivel5.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_8 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_8.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,8) = TblPlanContable_8.strIdCuenta " + Environment.NewLine;
 
-								RelCNivel6.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_10 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_10.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,10) = TblPlanContable_10.strIdCuenta ";
+								RelCNivel6.StrRelacion = "LEFT JOIN TblPlanContablePCGA as TblPlanContable_10 ON TblConDetalleDocumentos.Intempresa = TblPlanContable_10.Intempresa and Left(TblConDetalleDocumentos.StrCuenta,10) = TblPlanContable_10.strIdCuenta " + Environment.NewLine;
 							}
 
-							PComprobante.StrRelacion = "LEFT JOIN TblComprobantes ON TblConDetalleDocumentos.IntEmpresa = TblComprobantes.IntEmpresa and TblConDetalleDocumentos.StrComprobante = TblComprobantes.StrIdComprobante";
+							PComprobante.StrRelacion = "LEFT JOIN TblComprobantes ON TblConDetalleDocumentos.IntEmpresa = TblComprobantes.IntEmpresa and TblConDetalleDocumentos.StrComprobante = TblComprobantes.StrIdComprobante" + Environment.NewLine;
 
 							break;
 						}

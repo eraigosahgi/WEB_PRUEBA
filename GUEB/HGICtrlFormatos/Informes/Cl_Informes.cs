@@ -1562,13 +1562,13 @@ namespace HGICtrlFormatos.Informes
 			cn.ConnectionString = string.Format("Data Source={0}; User ID={1}; Password= {2}; Initial Catalog= {3};", auth.BD_Servidor, auth.BD_Usuario, auth.BD_Clave, auth.BD_Nombre);
 			cn.Open();
 
-			SqlDataAdapter sqlDocumentosAdap = new SqlDataAdapter(StrSql, cn);
+			SqlDataAdapter sqlAdap = new SqlDataAdapter(StrSql, cn);
 
 			DataSet dtset = new DataSet("DatasetInformes");
 
 			dtset.EnforceConstraints = false;
-			sqlDocumentosAdap.FillSchema(dtset, SchemaType.Source, "Datos");
-			sqlDocumentosAdap.Fill(dtset, "Datos");
+			sqlAdap.FillSchema(dtset, SchemaType.Source, "Datos");
+			sqlAdap.Fill(dtset, "Datos");
 
 			//cdm = new Cl_EjecutarSQL();
 			//BindingSource lector = new BindingSource();

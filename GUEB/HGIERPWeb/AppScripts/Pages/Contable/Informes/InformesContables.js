@@ -274,10 +274,12 @@ app.controller('InformesContablesController', function InformesContablesControll
 									cargarComboTabla(options.data.Campo, options.data.ID, Lista_Campos);
 								}
 							}, onSelectionChanged: function () {
-								setTimeout(function (e) {
-									cargarComboTabla(options.data.Campo, options.data.ID, Lista_Campos);
-								}, 2000);
-							}, 
+								if (options.data.CargaDefecto) {
+									setTimeout(function (e) {
+										cargarComboTabla(options.data.Campo, options.data.ID, Lista_Campos);
+									}, 2000);
+								}
+							},
 							onKeyDown: function (data) {
 								if (data.event.key == "Enter") {
 									$("#txt_filtro_Lista_Filtro_" + options.data.ID).focus();
@@ -457,7 +459,8 @@ app.controller('InformesContablesController', function InformesContablesControll
 						Alto: Lista_Campos_Defecto[i].Alto,
 						Borde: 0,
 						OrdenC: "Codigo",
-						OrdenAsc: true
+						OrdenAsc: true,
+						CargaDefecto: true,
 					};
 					contador++;
 					campos_defecto.push(data);
@@ -478,7 +481,8 @@ app.controller('InformesContablesController', function InformesContablesControll
 						Alto: "15",
 						Borde: 0,
 						OrdenC: "Codigo",
-						OrdenAsc: true
+						OrdenAsc: true,
+						CargaDefecto: false,
 					};
 					contador++;
 					campos_defecto.push(data);
@@ -727,7 +731,8 @@ app.controller('InformesContablesController', function InformesContablesControll
 		Alto: "30",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	},
 	{
 		TieneMaestro: false,
@@ -740,7 +745,8 @@ app.controller('InformesContablesController', function InformesContablesControll
 		Alto: "15",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	}, {
 		TieneMaestro: false,
 		Muestra: false,
@@ -752,7 +758,8 @@ app.controller('InformesContablesController', function InformesContablesControll
 		Alto: "15",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	}, {
 		TieneMaestro: false,
 		Muestra: false,
@@ -764,7 +771,8 @@ app.controller('InformesContablesController', function InformesContablesControll
 		Alto: "15",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	}, {
 		TieneMaestro: false,
 		Muestra: false,
@@ -776,7 +784,8 @@ app.controller('InformesContablesController', function InformesContablesControll
 		Alto: "15",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	}, {
 		TieneMaestro: false,
 		Muestra: false,
@@ -788,7 +797,8 @@ app.controller('InformesContablesController', function InformesContablesControll
 		Alto: "15",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	}, {
 		TieneMaestro: false,
 		Muestra: false,
@@ -800,7 +810,8 @@ app.controller('InformesContablesController', function InformesContablesControll
 		Alto: "15",
 		Borde: 0,
 		OrdenC: "Codigo",
-		OrdenAsc: true
+		OrdenAsc: true,
+		CargaDefecto: false
 	}
 	];
 
