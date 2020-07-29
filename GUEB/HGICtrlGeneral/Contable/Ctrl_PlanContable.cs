@@ -322,7 +322,7 @@ namespace HGICtrlGeneral.Contable
 				objeto.IntCCosto = (short)plan_contable.CCosto;
 				objeto.IntActivoFijo = (short)plan_contable.ActivoFijo;
 				objeto.IntBase = (short)plan_contable.Base;
-				objeto.IntPorcentaje = (short)plan_contable.Porcentaje;
+				objeto.IntPorcentaje = (decimal)plan_contable.Porcentaje;
 				objeto.IntBase2 = (short)plan_contable.Base2;
 				objeto.IntEstado = (short)plan_contable.Estado;
 				objeto.StrCuentaEQ = plan_contable.CuentaEQ;
@@ -416,7 +416,8 @@ namespace HGICtrlGeneral.Contable
 					// insertar la cuenta en PCGA
 					Ctrl_PlanContable_PCGA _pcga = new Ctrl_PlanContable_PCGA(this.autenticacion);
 					_pcga.Eliminar(tbl_pcga);
-					
+					objeto_retorno = objeto;
+
 				}
 				else
 				{
