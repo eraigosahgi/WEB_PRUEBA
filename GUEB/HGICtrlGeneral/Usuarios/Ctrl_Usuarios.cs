@@ -199,13 +199,16 @@ namespace HGICtrlGeneral.Usuarios
 			Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
 			TblEmpresas datos_empresa = controlador_empresa.Consultar(usuario.IntEmpresaCo);
 
-			if (datos_empresa.IntModoGral == 2)
+			if (datos_empresa != null)
 			{
-				respuesta_modo = usuario.IntModoCo;
-			}
-			else
-			{
-				respuesta_modo = datos_empresa.IntModoGral;
+				if (datos_empresa.IntModoGral == 2)
+				{
+					respuesta_modo = usuario.IntModoCo;
+				}
+				else
+				{
+					respuesta_modo = datos_empresa.IntModoGral;
+				}
 			}
 
 			return respuesta_modo;
@@ -294,7 +297,7 @@ namespace HGICtrlGeneral.Usuarios
 						lista_destinatario.Add(destinatario);
 
 						Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
-						ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, null, true,destinatario_defecto);
+						ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, null, true, destinatario_defecto);
 					}
 				}
 				else
@@ -540,17 +543,8 @@ namespace HGICtrlGeneral.Usuarios
 					throw new ApplicationException("No se encontraron datos.");
 
 				objeto.StrClave = Cl_Seguridad.Encripta(objeto.StrClave);
-				objeto.IdSeguridad = Guid.NewGuid();
 
-				objeto.StrArea = (string.IsNullOrEmpty(objeto.StrArea)) ? "0" : objeto.StrArea;
-				objeto.StrVendedor = (string.IsNullOrEmpty(objeto.StrVendedor)) ? "0" : objeto.StrVendedor;
-				objeto.IntEmpresaAd = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-				objeto.IntPeriodoAd = autenticacion.App_Parametros.UsuarioPeriodo;
-				objeto.IntAnoAd = autenticacion.App_Parametros.UsuarioAnyo;
-				objeto.DatUaAd = Cl_Fecha.GetFecha();
-				objeto.IntEstadoAd = 0;
-				objeto.StrEstacionAd = "0";
-				objeto.IdToken = Guid.NewGuid();
+				objeto = Completar(objeto);
 
 				objeto_retorno = this.Add(objeto);
 			}
@@ -604,5 +598,48 @@ namespace HGICtrlGeneral.Usuarios
 			return objeto_retorno;
 		}
 		#endregion
+
+
+		#region Completar
+
+		private TblUsuarios Completar(TblUsuarios objeto)
+		{
+			try
+			{
+				objeto.IdSeguridad = Guid.NewGuid();
+
+				objeto.StrArea = (string.IsNullOrEmpty(objeto.StrArea)) ? "0" : objeto.StrArea;
+				objeto.StrVendedor = (string.IsNullOrEmpty(objeto.StrVendedor)) ? "0" : objeto.StrVendedor;
+				objeto.IntEmpresaAd = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				objeto.IntPeriodoAd = autenticacion.App_Parametros.UsuarioPeriodo;
+				objeto.IntAnoAd = autenticacion.App_Parametros.UsuarioAnyo;
+				objeto.DatUaAd = Cl_Fecha.GetFecha();
+				objeto.IntEstadoAd = 0;
+				objeto.StrEstacionAd = "0";
+				objeto.IdToken = Guid.NewGuid();
+
+				objeto.IntEmpresaCo = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				objeto.IntEmpresaNo = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				objeto.IntEmpresaPo = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				objeto.IntPeriodoCo = autenticacion.App_Parametros.UsuarioPeriodo;
+				objeto.IntPeriodoNo = autenticacion.App_Parametros.UsuarioPeriodo;
+				objeto.IntPeriodoPo = autenticacion.App_Parametros.UsuarioPeriodo;
+				objeto.IntAnoCo = autenticacion.App_Parametros.UsuarioAnyo;
+				objeto.IntAnoNo = autenticacion.App_Parametros.UsuarioAnyo;
+				objeto.IntAnoPo = autenticacion.App_Parametros.UsuarioAnyo;
+				objeto.DatUaCo = Cl_Fecha.GetFecha();
+				objeto.DatUaNo = Cl_Fecha.GetFecha();
+				objeto.DatUaPo = Cl_Fecha.GetFecha();
+
+				return objeto;
+			}
+			catch (Exception)
+			{
+				throw;
+			}
+		}
+
+		#endregion
+
 	}
 }
