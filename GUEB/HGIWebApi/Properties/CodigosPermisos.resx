@@ -297,4 +297,7 @@
   <data name="Comprobantes" xml:space="preserve">
     <value>20133</value>
   </data>
+  <data name="CierreAnual" xml:space="preserve">
+    <value>20317</value>
+  </data>
 </root>

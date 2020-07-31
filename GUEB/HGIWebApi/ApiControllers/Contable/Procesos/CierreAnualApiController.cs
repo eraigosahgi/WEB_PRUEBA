@@ -16,7 +16,7 @@ namespace HGIWebApi.ApiControllers.Contable.Procesos
 	public class CierreAnualApiController : ApiController
 	{
 
-		private string CodigoOpcion = CodigosPermisos.Contabilidad;
+		private string CodigoOpcion = CodigosPermisos.CierreAnual;
 
 		#region Consultar
 
@@ -52,7 +52,7 @@ namespace HGIWebApi.ApiControllers.Contable.Procesos
 						d.IntTipo,
 						d.StrCDestino,
 						d.IntVisible,
-						d.IntGrupo,																																				
+						d.IntGrupo,
 					})
 				};
 
@@ -70,7 +70,7 @@ namespace HGIWebApi.ApiControllers.Contable.Procesos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-	
+
 
 		[JwtAuthentication]
 		[HttpGet]
@@ -103,6 +103,56 @@ namespace HGIWebApi.ApiControllers.Contable.Procesos
 						d.IntVisible,
 						d.IntGrupo,
 					}
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/CierreAnual/ConsultarPorGrupo")]
+		public HttpResponseMessage ConsultarPorGrupo(int grupo)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_ParCierreAnual _objeto = new Ctrl_ParCierreAnual(auth);
+
+				List<TblParCierreAnual> datos = _objeto.Consultar(grupo);
+
+				object resultado;
+
+				resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = datos.Select(d => new
+					{
+						d.IdSeguridad,
+						d.IntId,
+						d.IntModo,
+						d.IntEmpresa,
+						d.StrCFinal,
+						d.StrCInicial,
+						d.IntTipo,
+						d.StrCDestino,
+						d.IntVisible,
+						d.IntGrupo,
+					})
 				};
 
 				//Respuesta exitosa
@@ -277,6 +327,42 @@ namespace HGIWebApi.ApiControllers.Contable.Procesos
 			}
 
 		}
+
+		#endregion
+
+
+
+		#region Cierre Anual
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/CierreAnual/Cierre")]
+		public HttpResponseMessage Cierre(string grupo, string comprobante, string documento, DateTime fecha, bool detalle, string tercero, string detalle_descripcion)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				//Proceso de cierre Anual
+				///------------------------------------
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, "Cierre Anual");
+
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 
 		#endregion
 	}

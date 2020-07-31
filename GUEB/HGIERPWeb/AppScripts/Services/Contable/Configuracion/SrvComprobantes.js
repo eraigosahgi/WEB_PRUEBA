@@ -15,6 +15,17 @@
 		});
 	}
 
+
+	//Consultar consecutivo
+	this.ObtenerConsecutivo = function (codigo_comprobante) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Comprobantes/ConsultarConsecutivo?codigo_comprobante=' + codigo_comprobante).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Obtener Configuracion de la Comprobante
 	this.ObtenerPorCodigo = function (codigo_comprobante) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + 'api/Comprobantes/ConsultarPorCodigo?codigo_comprobante=' + codigo_comprobante).then(function (response) {

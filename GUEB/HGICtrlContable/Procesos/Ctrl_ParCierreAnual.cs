@@ -32,7 +32,8 @@ namespace HGICtrlContable.Procesos
 					throw new ApplicationException("No se encontraron datos.");
 
 				objeto.IdSeguridad = Guid.NewGuid();
-
+				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				objeto.IntModo = autenticacion.App_Parametros.UsuarioModulo;
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
@@ -129,7 +130,7 @@ namespace HGICtrlContable.Procesos
 
 
 		/// <summary>
-		/// Obtiene la lista de Ciudades.
+		/// Obtiene la lista de CierreAnual.
 		/// </summary>
 		/// <returns></returns>
 		public List<TblParCierreAnual> Consultar()
@@ -146,7 +147,25 @@ namespace HGICtrlContable.Procesos
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
 			}
 		}
-		
+
+
+		public List<TblParCierreAnual> Consultar(int grupo)
+		{
+			try
+			{
+				var datos = (from item in context.TblParCierreAnual
+							 where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							 && item.IntGrupo == grupo
+							 select item).ToList();
+
+				return datos;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
 
 		/// <summary>
 		/// Obtiene el grupo contable de base de datos por id de seguridad.

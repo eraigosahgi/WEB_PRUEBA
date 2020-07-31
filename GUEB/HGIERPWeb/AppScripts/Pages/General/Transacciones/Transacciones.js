@@ -521,7 +521,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	$("#summary_transaccion").dxValidationSummary({ validationGroup: GrupoValidarTransaccionGestion });
 
 	$("#TxtTransaccion_Codigo").dxTextBox({
-		tabIndex: opcion_permiso + 999,
+		tabIndex: opcion_permiso + 1000,
 		name: "controlTxtTransaccion_Codigo",
 		accessKey: "IntIdTransaccion",
 		onValueChanged: function (data) {
@@ -546,7 +546,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 	});
 
 	$("#TxtTransaccion_Descripcion").dxTextBox({
-		tabIndex: opcion_permiso + 1000,
+		tabIndex: opcion_permiso + 1001,
 		name: "controlTxtTransaccion_Descripcion",
 		onValueChanged: function (data) {
 			Datos_Descripcion = data.value;
@@ -573,13 +573,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 	/*PESTAÑA GENERAL*/
 
-	$("#TxtTransaccion_PuntoVenta").dxCheckBox({
-		tabIndex: opcion_permiso + 1001,
-		text: 'Punto Venta',
-		onValueChanged: function (data) {
-			Datos_PuntoVenta = (data.value == true || data.value == "1") ? 1 : 0;
-		}
-	});
+	//$("#TxtTransaccion_PuntoVenta").dxCheckBox({
+	//	tabIndex: opcion_permiso + 1001,
+	//	text: 'Punto Venta',
+	//	onValueChanged: function (data) {
+	//		Datos_PuntoVenta = (data.value == true || data.value == "1") ? 1 : 0;
+	//	}
+	//});
 
 	$("#TxtTransaccion_Activa").dxCheckBox({
 		tabIndex: opcion_permiso + 1002,

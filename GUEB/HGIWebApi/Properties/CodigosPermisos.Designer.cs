@@ -133,6 +133,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 20317.
+        /// </summary>
+        internal static string CierreAnual {
+            get {
+                return ResourceManager.GetString("CierreAnual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 10133.
         /// </summary>
         internal static string Ciudades {

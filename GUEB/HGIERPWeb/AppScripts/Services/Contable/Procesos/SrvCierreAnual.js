@@ -14,6 +14,16 @@ app.service('SrvCierreAnual', function ($http, $location, $q) {
 		});
 	}
 
+
+	this.ObtenerPorGrupo = function (grupo) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CierreAnual/ConsultarPorGrupo?grupo=' + grupo).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Ontener todo
 	this.ObtenerSinPermiso = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CierreAnual/Consultar?valida_permiso=false').then(function (response) {
@@ -46,7 +56,7 @@ app.service('SrvCierreAnual', function ($http, $location, $q) {
 
 	//Actualizar
 	this.Editar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CierreAnual/Actualizar', data: datos, method: 'Put' }).then(function (response) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CierreAnual/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -64,5 +74,14 @@ app.service('SrvCierreAnual', function ($http, $location, $q) {
 		});
 	}
 
+	//Cierre Anual
+	this.CierreAnual = function (grupo, comprobante, documento, fecha, detalle, tercero, detalle_descripcion) {		
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CierreAnual/Cierre?grupo=' + grupo + '&comprobante=' + comprobante + '&documento=' + documento + '&fecha=' + fecha + '&detalle=' + detalle + '&tercero=' + tercero + '&detalle_descripcion=' + detalle_descripcion).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 
 });

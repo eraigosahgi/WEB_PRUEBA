@@ -1,5 +1,5 @@
 ﻿
-<div ng-app="app" ng-controller="CierreAnualGestionController">
+<div ng-app="app" ng-controller="CierreAnualGestionController" id="CierreAnualGestionController">
 
 
 	<div class="card">
@@ -21,7 +21,7 @@
 			<!--Panel detalle del documento-->
 			<div class="card">
 				<div class="card-body">
-					<div class="row">						
+					<div class="row">
 						<div id="gridCierreAnual" style="padding-top:10px; padding-left:0px; padding-right:0px; height:400px; "></div>
 
 					</div>
@@ -57,12 +57,12 @@
 				<div class="col-md-2">
 					<div id="txtCierreAnual_Fecha"></div>
 				</div>
-				
+
 				<div class="col-md-2" style="margin-top:8px;">
 					<div id="chkCierreAnual_Detalle"></div>
 				</div>
 			</div>
-	
+
 			<div class="row" style="padding-bottom:5px;">
 				<div class="col-md-2">
 					<div class="dx-field-label">Tercero</div>
@@ -80,10 +80,17 @@
 				<div class="col-md-4">
 					<div id="txtCierreAnual_Detalle"></div>
 				</div>
+				<div class="col-md-4">
+					<div id="BtnGenerarCierreAnual"></div>
+				</div>
 			</div>
-			
+
 
 			<div id="summary_GruposContables"></div>
+
+			<div>
+				<div data-ng-include="'/Views/Pages/General/F4_MaestrosContabilidad.html'"></div>
+			</div>
 
 		</div>
 	</div>

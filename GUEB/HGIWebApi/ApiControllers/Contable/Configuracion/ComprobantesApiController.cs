@@ -92,7 +92,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-		}		
+		}
 
 		// GET: api/ComprobantesApi
 		[JwtAuthentication]
@@ -141,7 +141,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 						datos.StrDescripcion,
 						datos.StrIdComprobante,
 						transaccion = transaccion.IntIdTransaccion,
-						tipo_comprobante = transaccion.IntTipoComprobante,						
+						tipo_comprobante = transaccion.IntTipoComprobante,
 					}
 
 				};
@@ -205,6 +205,41 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Comprobantes/ConsultarConsecutivo")]
+		public HttpResponseMessage ConsultarConsecutivo(string codigo_comprobante)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_Comprobantes _comprobante = new Ctrl_Comprobantes(auth);
+
+				//Se obtiene el consecutivo de esta transaccion para no tener que consultarlo cuando se va empezar hacer el documento
+				Ctrl_ConDocumentos _documento = new Ctrl_ConDocumentos(auth);
+				int consecutivo = _documento.ConsultarDocumentoConsecutivo(codigo_comprobante);
+
+				var ultimo_consecutivo = consecutivo;
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, ultimo_consecutivo);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -288,7 +323,8 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 				TblComprobantes datos = ctrl_comprobantes.Insertar(comprobante);
 
 				//Validamos si se esta creando el comporbante con una transacción.
-				if (!string.IsNullOrEmpty(codigo_transaccion)) {
+				if (!string.IsNullOrEmpty(codigo_transaccion))
+				{
 					Ctrl_Transacciones ctrlTransacciones = new Ctrl_Transacciones(auth);
 					//actualiza el comprobante en la transaccion
 					var comprobanteactualizado = ctrlTransacciones.ActualizarComprobante(comprobante.StrIdComprobante, codigo_transaccion);
