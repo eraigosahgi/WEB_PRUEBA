@@ -188,6 +188,7 @@
     <Content Include="AppScripts\Pages\Administrativo\Productos\Productos.js" />
     <Content Include="AppScripts\Pages\Configuracion\Calendario.js" />
     <Content Include="AppScripts\Pages\Configuracion\Empresas.js" />
+    <Content Include="AppScripts\Pages\Configuracion\ParametrosGenerales.js" />
     <Content Include="AppScripts\Pages\Contable\Comprobantes\Comprobantes.js" />
     <Content Include="AppScripts\Pages\Contable\Informes\InformesContables.js" />
     <Content Include="AppScripts\Pages\Contable\Movimientos\ConDocumentos.js" />
@@ -218,6 +219,7 @@
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentos.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosElectronicos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProductos.js" />
+    <Content Include="AppScripts\Services\Configuracion\ParametrosGenerales.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvCalendario.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvEmpresas.js" />
     <Content Include="AppScripts\Services\Contable\Configuracion\SrvComprobantes.js" />
@@ -3139,6 +3141,7 @@
     <Content Include="Views\Pages\General\Configuracion\EmpresasConsulta.html" />
     <Content Include="Views\Pages\General\Configuracion\EmpresasGestion.html" />
     <Content Include="Views\Pages\Demo\Demo.html" />
+    <Content Include="Views\Pages\General\Configuracion\ParametrosGenerales.html" />
     <Content Include="Views\Pages\General\Contable\PlanContableConsulta.html" />
     <Content Include="Views\Pages\General\Contable\PlanContableGestion.html" />
     <Content Include="Views\Pages\General\F4_MaestrosContabilidad.html" />
@@ -3282,7 +3285,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54634/</IISUrl>
+          <IISUrl>http://localhost:55623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

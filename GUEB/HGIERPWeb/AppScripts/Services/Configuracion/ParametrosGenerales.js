@@ -1,0 +1,27 @@
+﻿app.config(function ($httpProvider) {
+	$httpProvider.interceptors.push(myInterceptorToken);
+})
+app.service('SrvParametrosGenerales', function ($http, $location, $q) {
+
+
+	//Ontener todo
+	this.Obtener = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ParametrosGenerales/Consultar').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Actualizar
+	this.Editar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ParametrosGenerales/Actualizar', data: datos, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+});

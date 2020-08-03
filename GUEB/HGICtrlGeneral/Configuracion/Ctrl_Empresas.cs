@@ -37,15 +37,7 @@ namespace HGICtrlGeneral
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto.StrCargoCartera = "0";
-				objeto.StrDetCarteraCtaDeterioro = "0";
-				objeto.StrDetCarteraCtaGasto = "0";
-				objeto.StrIvaGeneral = "0";
-				objeto.StrPBalanzaComPesa = "";
-				objeto.StrPBalanzaComLector = "";
-				objeto.StrNombreActParametro1 = "";
-				objeto.StrTitulo1 = "";
-				objeto.StrBoton = string.Empty;
+				objeto = Completar(objeto);
 
 				objeto_retorno = this.Add(objeto);
 			}
@@ -220,5 +212,281 @@ namespace HGICtrlGeneral
 			}
 		}
 		#endregion
+
+
+		#region Completar 
+
+		public static TblEmpresas Completar(TblEmpresas objeto)
+		{
+			try
+			{
+				objeto.IntTiempoTareas = 60;
+				objeto.IntDiasCopia = 5;
+				objeto.LogoEnInformes = 1;
+				objeto.IntPlantillaDefault = 1;
+				objeto.IntPlantillaEcomerce = 1;
+				objeto.BitAutoGuardar = true;
+				objeto.IntProcesosAdm = 1;
+				objeto.BitEdadXFDoc = false;
+				objeto.IntFechaActualDoc = 0;
+				objeto.IntInfColumna1_1 = 30;
+				objeto.IntInfColumna2 = 30;
+				objeto.IntInfColumna2_1 = 60;
+				objeto.IntInfColumna3 = 60;
+				objeto.IntInfColumna3_1 = 90;
+				objeto.IntInfColumna4 = 90;
+				objeto.IntInfColumna4_1 = 120;
+				objeto.IntInfColumna5 = 120;
+				objeto.IntInfColumna5_1 = 180;
+				objeto.IntInfColumna6 = 180;
+				objeto.StrDescSerie = "Serie";
+				objeto.StrDescSerie1 = "Serie1";
+				objeto.StrDescSerie2 = "Serie2";
+				objeto.StrDescSerie3 = "Serie2";
+				objeto.StrDesAutoRetencion = "Aut. Rete Fte";
+				objeto.StrNombreLote = "Lote";
+				objeto.StrInvDesTalla = "Talla";
+				objeto.StrInvDesColor = "Color";
+				objeto.IntValidaCosteoSalidas = 1;
+				objeto.IntCasoAuto = 1;
+				objeto.StrIvaGeneral = "1";
+				objeto.IntPCajon = 1;
+				objeto.IntPCajonBS = 9600;
+				objeto.IntPCajonBDatos = 8;
+				objeto.IntPBalanzaBParada = 1;
+				objeto.IntPBalanzaFactor = 1;
+				objeto.StrPBalanzaComPesa = "S11";
+				objeto.StrPBalanzaComLector = "S08F";
+				objeto.StrConceptoComision = "01";
+				objeto.StrFormatoValor = "n";
+				objeto.StrFormatoValorD = "n";
+				objeto.StrFormatoPorcentaje = "p";
+				objeto.StrFormatoValorContable = "n";
+				objeto.StrFormatoValorN = "n";
+				objeto.StrFormatoCantidad = "n";
+				objeto.StrFormatoCantidadN = "n";
+				objeto.StrFormatoPrecio = "n";
+				objeto.IntDecimalesCan = 2;
+				objeto.IntDecimalesPrecio = 2;
+				objeto.IntDecimalesPorcentaje = 2;
+				objeto.StrNombreActParametro1 = "Aula";
+				objeto.IntBloqueoDocumentoInterfaz = 1;
+				objeto.StrRepLegal = "0";
+				objeto.StrContador = "0";
+				objeto.StrRevisorFiscal = "0";
+				objeto.IntPedidosSoloTercero = 1;
+				objeto.IntPeriodosNom = 24;
+				objeto.StrNovedadProducto = "0";
+				objeto.StrConceptoBasico = "0";
+				objeto.StrConceptoBasicoTurno = "0";
+				objeto.StrConceptoCesantias = "0";
+				objeto.StrConceptoIntCesantias = "0";
+				objeto.StrConceptoPrima = "0";
+				objeto.StrConceptoVacaciones = "0";
+				objeto.StrConceptoVacacionesDef = "0";
+				objeto.StrConceptoVacacionesCom = "0";
+				objeto.StrConceptoVacacionesAnt = "0";
+				objeto.StrConceptoVacaAnticipada = "0";
+				objeto.StrConceptoIndemnizacion = "0";
+				objeto.StrConceptoEG = "0";
+				objeto.StrConceptoEGFinal = "0";
+				objeto.IntDiasEGInicial = 2;
+				objeto.StrConceptoLM = "0";
+				objeto.StrConceptoLNR = "0";
+				objeto.StrConceptoAUS = "0";
+				objeto.StrConceptoAT = "0";
+				objeto.StrConceptoPriVac = "0";
+				objeto.IntPrimaAuxTte = 1;
+				objeto.IntCesantiasAuxTte = 1;
+				objeto.IntTipoAportante = 1;
+				objeto.IntFormulasLiqDef = 1;
+				objeto.IntVlrFondoSolidaridad = 1;
+				objeto.StrEmpleadoParametro1 = "Parametro 1";
+				objeto.IntFestivosVacComp = 1;
+				objeto.IntVacAnticipadas = 1;
+				objeto.IntVacacionesNomina = 1;
+				objeto.IntRecargoNovedad = 1;
+				objeto.IntDeduccionRteFte = 1;
+				objeto.TblActividadDef = "0";
+				objeto.TblBarriosDef = "0";
+				objeto.TblBancosDef = "0";
+				objeto.TblBodegasDef = "0";
+				objeto.TblCCostoDef = "0";
+				objeto.TblCausasDef = "0";
+				objeto.TblCiudadesDef = "0";
+				objeto.TblClasesDef = "0";
+				objeto.TblConceptosPagoDef = "0";
+				objeto.TblConceptosPagoDef = "0";
+				objeto.TblConceptoPagoMVPDef = "0";
+				objeto.TblCptoCambioMoneda = "0";
+				objeto.TblDiagnosticosDef = "0";
+				objeto.TblEntidadesDef = "0";
+				objeto.TblEstadosDef = "0";
+				objeto.TblEstadosCierre = "0";
+				objeto.TblFormasDePAgoDef = "0";
+				objeto.TblFormaDefPagoPSE = "0";
+				objeto.TblFormaDefPagoTaCredito = "0";
+				objeto.TblFPAnticipoDef = "0";
+				objeto.TblGruposDef = "0";
+				objeto.TblImpuesto1Def = "0";
+				objeto.TblIvasDef = "0";
+				objeto.TblLineasDef = "0";
+				objeto.TblMonedasDef = "0";
+				objeto.TblNivelEventoDef = "0";
+				objeto.TblProdParametro1Def = "0";
+				objeto.TblProdParametro2Def = "0";
+				objeto.TblProductosDef = "0";
+				objeto.TblReferenciasDef = "0";
+				objeto.TblRegimenLabDef = "0";
+				objeto.TblRetencionFteDef = "0";
+				objeto.TblSectoresDef = "0";
+				objeto.TblSubCCostoDef = "0";
+				objeto.TblSucursalesDef = "0";
+				objeto.TblTercerosDef = "0";
+				objeto.TblTerParametro1Def = "0";
+				objeto.TblTerParametro2Def = "0";
+				objeto.TblTiposDef = "0";
+				objeto.TblTiposEventoDef = "0";
+				objeto.TblTiposTerceroDef = "0";
+				objeto.TblTransportadoresDef = "0";
+				objeto.TblUnidadesDef = "0";
+				objeto.TblVendedoresDef = "0";
+				objeto.IntTipoPersonaDef = 1;
+				objeto.IntRegimenDef = 1;
+				objeto.TblTiposDocDef = "01";
+				objeto.IntPermiteDatoCero = 1;
+				objeto.IntPermiteDatoCeroTbl = 1;
+				objeto.KardexDef = 1;
+				objeto.CausacionImpuestos = true;
+				objeto.FotoAgenda = true;
+				objeto.StrFuenteNombre = "Arial";
+				objeto.StrFuenteTamano = 6.75000M;
+				objeto.StrFuenteDocNom = "Tahoma";
+				objeto.StrFuenteDocTam = 8.25000M;
+				objeto.StrFuenteNombrePOS = "Tahoma";
+				objeto.StrFuenteTamanoPOS = 28.00000M;
+				objeto.IntMargenSup = 25;
+				objeto.IntMargenInf = 25;
+				objeto.IntMargenDer = 25;
+				objeto.IntMargenIzq = 25;
+				objeto.IntGridAltoTit = 30;
+				objeto.IntGridAltoFila = 20;
+				objeto.IntGridAltoAnchar = true;
+				objeto.StrFormatoIValor = "#,###";
+				objeto.StrFormatoICantidad = "#,###";
+				objeto.StrFormatoIPrecio = "#,###";
+				objeto.StrDocParametro1 = "Parametro 1";
+				objeto.StrProductoParametro1 = "Parametro 1";
+				objeto.StrProductoParametro2 = "Parametro2";
+				objeto.StrProductoParametro3 = "Parametro3";
+				objeto.StrProductoParametro4 = "Parametro4";
+				objeto.StrProductoParametro5 = "Parametro5";
+				objeto.StrProductoParametro6 = "Parametro6";
+				objeto.StrTerceroParametro1 = "Parametro1";
+				objeto.StrTerceroParametro2 = "Parametro2";
+				objeto.StrTerceroParametro3 = "Parametro3";
+				objeto.StrTerceroParametro4 = "Parametro4";
+				objeto.StrTerceroParametro5 = "Parametro5";
+				objeto.StrCrmParametro1 = "Parametro1";
+				objeto.StrCrmParametro2 = "Parametro2";
+				objeto.StrCrmParametro3 = "Parametro1";
+				objeto.IntFecha1 = 1;
+				objeto.IntFecha2 = 1;
+				objeto.StrDesFecha1 = "FechaPr";
+				objeto.StrDesFecha2 = "Fecha2";
+				objeto.StrDesFecha3 = "Fecha3";
+				objeto.StrDesFecha4 = "Fecha4";
+				objeto.StrNombreContactoTecnico1 = "Tecnico 1";
+				objeto.StrNombreContactoTecnico2 = "Tecnico 2";
+				objeto.StrNombreContactoTecnico3 = "Tecnico 3";
+				objeto.StrNombreContactoTecnico4 = "Tecnico 4";
+				objeto.StrNombreContactoTecnico5 = "Tecnico 5";
+				objeto.StrTerceroDian = "Nit de La dian";
+				objeto.IntConcatenaNombreTercero = 1;
+				objeto.PhFacturaxInmueble = 1;
+				objeto.IntPhTiempoAsamblea = 30;
+				objeto.TblIncentivoProducto = "0";
+				objeto.IntEdiDocPedido = 1;
+				objeto.IntEdiCambiaPrecio = 1;
+				objeto.IntEdiCantidadPedido = 2;
+				objeto.StrTitulo1 = "AUTENTICACIÓN";
+				objeto.StrBoton = "INGRESAR";
+				objeto.IntMovilCampo1 = 0;
+				objeto.IntMovilCampo2 = 0;
+				objeto.IntMovilCampo3 = 0;
+				objeto.IntMovilCampo4 = 0;
+				objeto.IntMostrarSaldoCero = 1;
+				objeto.IntPedidosEnCupoCartera = 0;
+				objeto.IntInformacionXempresa = 1;
+				objeto.IntMaestrosXempresa = 0;
+				objeto.StrCargoCartera = "0";
+				objeto.StrDetCarteraCtaDeterioro = "0";
+				objeto.StrDetCarteraCtaGasto = "0";
+				objeto.StrIvaGeneral = "0";
+				objeto.StrPBalanzaComPesa = "";
+				objeto.StrPBalanzaComLector = "";
+				objeto.StrNombreActParametro1 = "";
+				objeto.StrTitulo1 = "";
+				objeto.StrBoton = string.Empty;
+
+				return objeto;
+			}
+			catch (Exception)
+			{
+
+				throw;
+			}
+		}
+
+		#endregion
+
+
+		#region ParametrosGenerales
+
+		public TblEmpresas ActualizarParametros(TblEmpresas objeto)
+		{
+			TblEmpresas objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = Consultar(objeto.IntIdEmpresa);
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
+
+				//Campos pestaña General
+				objeto_retorno.IntModoGral = objeto.IntModoGral;
+
+				//Campos pestaña Admin/General
+				objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
+				objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
+				objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
+				objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
+				objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
+				objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
+				objeto_retorno.IntDecimalesAdmD = objeto.IntDecimalesAdmD;
+				objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
+				objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
+				objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
+
+				objeto_retorno = this.Edit(objeto_retorno);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdEmpresa);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+		#endregion
+
 	}
 }

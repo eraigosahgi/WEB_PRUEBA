@@ -441,9 +441,9 @@ namespace HGIWebApi.Properties {
         /// <summary>
         ///   Busca una cadena traducida similar a 10532.
         /// </summary>
-        internal static string Parámetros {
+        internal static string Parametros {
             get {
-                return ResourceManager.GetString("Parámetros", resourceCulture);
+                return ResourceManager.GetString("Parametros", resourceCulture);
             }
         }
         

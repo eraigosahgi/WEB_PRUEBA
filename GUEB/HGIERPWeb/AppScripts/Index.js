@@ -88,6 +88,8 @@ app.config(function ($routeProvider) {
 	})
 	.when("/Formatos", {
 		templateUrl: "/Views/Pages/Administracion/FormatosConsulta.html"
+	}).when("/ParametrosGenerales", {
+		templateUrl: '/Views/Pages/General/Configuracion/ParametrosGenerales.html'
 	})
 
 
