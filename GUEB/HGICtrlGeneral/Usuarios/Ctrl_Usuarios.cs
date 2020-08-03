@@ -108,7 +108,7 @@ namespace HGICtrlGeneral.Usuarios
 					//Se consulta por la opión de Informes, ya que es lo ultimo en opciones de permisos que hemos agregado.
 					string clase_tblOpciones = lista_usuarios.TblOpcXUsuario.Where(x => x.Opcion.Equals("104")).FirstOrDefault().TblOpciones.StrClaseCss;
 
-					if (clase_tblOpciones == null)
+					if (clase_tblOpciones == null || clase_tblOpciones == "NULL")
 					{
 						string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
 						string archivo_ayuda = string.Format(@"{0}\Diccionarios\Script_TblOpciones.txt", raiz);
