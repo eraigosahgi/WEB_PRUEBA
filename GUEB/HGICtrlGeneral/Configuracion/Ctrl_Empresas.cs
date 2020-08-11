@@ -471,6 +471,14 @@ namespace HGICtrlGeneral
 				objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
 				objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
 
+				//Campos pestaña Contable
+				objeto_retorno.IntInterfazLinea = objeto.IntInterfazLinea;
+				objeto_retorno.IntConCuadra = objeto.IntConCuadra;
+				objeto_retorno.IntDescuadreInterfaz = objeto.IntDescuadreInterfaz;
+				objeto_retorno.IntDecimalesCon = objeto.IntDecimalesCon;
+				objeto_retorno.StrFormatoValorContable = objeto.StrFormatoValorContable;
+				objeto_retorno.IntFormatoDocumentoCon = objeto.IntFormatoDocumentoCon;
+
 				objeto_retorno = this.Edit(objeto_retorno);
 			}
 			catch (Exception e)
