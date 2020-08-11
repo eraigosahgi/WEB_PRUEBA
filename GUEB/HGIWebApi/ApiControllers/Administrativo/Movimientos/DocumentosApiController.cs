@@ -4,6 +4,8 @@ using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -517,11 +519,32 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Guardamos registro
 				TblDocumentos documento = _documento.Actualizar(TblDocumentos);
 
+				HGICtrlGeneral.Ctrl_Empresas _empresa  = new HGICtrlGeneral.Ctrl_Empresas(auth);
+				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+				//HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
+
+				//guarda el mensaje de excepcion si genera la contabilidad
+				string msg_excep = string.Empty;
+
+				//Proceso de Contabilizacion en Linea
+				if (empresa.IntInterfazLinea == 1)
+				{
+					try
+					{
+						FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(documento.IntDocumento, documento.IntTransaccion, auth, ref msg_excep);
+					}
+					catch (Exception e)
+					{
+						msg_excep = e.Message;
+					}
+				}
+
 				//Generamos respuesta de la petición
 				//Resultado de validación con permisos
 				var resultado = new
 				{
 					habilitar_documento = true,
+					mensaje_contable = msg_excep,
 					documento.IntTransaccion,
 					documento.IntDocumento,
 					documento.StrTercero,

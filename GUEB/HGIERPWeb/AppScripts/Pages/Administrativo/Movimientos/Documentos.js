@@ -276,7 +276,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					enabled: true,
 					fileName: "Documentos",
 					id: "BtnExportar",
-					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
+					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 				},
 				dataSource: Documentos,
 				rowAlternationEnabled: true,
@@ -1973,6 +1973,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 	//LLenar Encabezado
 	function LlenarEncabezado_Documento(data) {
+
+
+		try {
+			if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
+				LoadSwalBasic('error', 'Proceso', data.mensaje_contable, 'btn btn-danger', 'Aceptar');
+			}
+		} catch (e) {
+			//Se coloca esta validación ya que no siempre llega esta propiedad
+		}
 
 		$("#BtnImprimirDocumento").dxButton({ visible: data.Permiso.Imprimir });
 
