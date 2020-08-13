@@ -17,6 +17,24 @@ namespace HGIWebApi.ApiControllers.Configuracion
 	{
 		private string CodigoOpcion = CodigosPermisos.Calendario;
 
+		/// <summary>
+		/// actualiza el permiso según la aplicación actual del Token
+		/// </summary>
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+			switch (aplicacion)
+			{
+				case 24:
+					CodigoOpcion = CodigosPermisos.ConCalendario;//Permiso Contable
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.Calendario; //Permiso administrativo
+					break;
+			}
+		}
+
 		#region Consultar
 
 
@@ -28,6 +46,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		{
 			try
 			{
+
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Calendario _clase = new Ctrl_Calendario(auth);
@@ -90,10 +111,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 		}
 
-
-
-
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/CalendarioAdmin/ConsultarAnyo")]
@@ -101,6 +118,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		{
 			try
 			{
+
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Calendario _clase = new Ctrl_Calendario(auth);
@@ -150,9 +170,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 		}
 
-
-
-
 		// GET: api/CalendarioAdminApi
 		[JwtAuthentication]
 		[HttpGet]
@@ -161,6 +178,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		{
 			try
 			{
+
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Calendario _clase = new Ctrl_Calendario(auth);
@@ -228,6 +248,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		{
 			try
 			{
+
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_Calendario _clase = new Ctrl_Calendario(auth);
@@ -283,6 +306,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		{
 			try
 			{
+
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_Calendario _objeto = new Ctrl_Calendario(auth);
@@ -338,6 +364,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_Calendario _objeto = new Ctrl_Calendario(auth);
@@ -390,6 +418,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				Ctrl_Calendario _objeto = new Ctrl_Calendario(auth);

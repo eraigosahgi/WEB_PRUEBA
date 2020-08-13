@@ -16,7 +16,23 @@ namespace HGIWebApi.ApiControllers.Administracion
 	public class CalendarioEstadoApiController : ApiController
 	{
 		private string CodigoOpcion = CodigosPermisos.AbrirPeriodo;
+		/// <summary>
+		/// actualiza el permiso según la aplicación actual del Token
+		/// </summary>
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
+			switch (aplicacion)
+			{
+				case 24:
+					CodigoOpcion = CodigosPermisos.ConAbrirPeriodo;//Permiso Contable
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.AbrirPeriodo; //Permiso administrativo
+					break;
+			}
+		}
 
 		[JwtAuthentication]
 		[HttpGet]
@@ -25,6 +41,9 @@ namespace HGIWebApi.ApiControllers.Administracion
 		{
 			try
 			{
+
+				ActualizarPermisoAplicacion();
+
 				bool valida_permiso = true;
 				ModeloAutenticacion auth = null;
 
@@ -84,6 +103,8 @@ namespace HGIWebApi.ApiControllers.Administracion
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_CalendarioEstado _parametros = new Ctrl_CalendarioEstado(auth);

@@ -17,8 +17,24 @@ namespace HGIWebApi.ApiControllers.Configuracion
 {
 	public class EmpresasApiController : ApiController
 	{
-		private string CodigoOpcion = CodigosPermisos.Empresas;
+		private string CodigoOpcion = CodigosPermisos.Empresas;		
+		/// <summary>
+		/// actualiza el permiso según la aplicación actual del Token
+		/// </summary>
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
+			switch (aplicacion)
+			{
+				case 24:
+					CodigoOpcion = CodigosPermisos.ConEmpresas;//Permiso Contable
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.Empresas; //Permiso administrativo
+					break;
+			}
+		}
 
 		#region Insertar
 		[JwtAuthentication]
@@ -29,6 +45,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 			try
 			{
+
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
@@ -132,6 +151,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		{
 			try
 			{
+
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
@@ -201,6 +223,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		{
 			try
 			{
+
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				if (id_empresa == 0)
@@ -253,6 +278,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -325,6 +351,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		{
 			try
 			{
+
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
@@ -876,6 +905,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -946,6 +976,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 

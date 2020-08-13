@@ -161,5 +161,25 @@ namespace HGIWebApi.Controllers.Autenticacion
 			}
 		}
 
+
+
+		/// <summary>
+		/// Retonra el codigo de aplicacion del Token
+		/// </summary>
+		/// <param name="User"></param>
+		/// <returns></returns>
+		public static int ObtenerAplicacion(System.Security.Principal.IPrincipal User = null)
+		{
+
+			TokenApiController clase = new TokenApiController();
+			var identity = User?.Identity as ClaimsIdentity;
+
+			ObjAuth datos_token = new ObjAuth();
+
+			return clase.ObtenerClaims(identity).CodigoAplicativo;
+		}
+
+
+
 	}
 }

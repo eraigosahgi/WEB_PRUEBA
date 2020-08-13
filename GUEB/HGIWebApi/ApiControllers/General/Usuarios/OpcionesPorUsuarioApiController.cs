@@ -19,6 +19,24 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 
 		private string CodigoOpcion = CodigosPermisos.PermisosxUsuario;
 
+		/// <summary>
+		/// actualiza el permiso según la aplicación actual del Token
+		/// </summary>
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+			switch (aplicacion)
+			{
+				case 24:
+					CodigoOpcion = CodigosPermisos.ConPermisosXUsuario;//Permiso Contable
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.PermisosxUsuario; //Permiso administrativo
+					break;
+			}
+		}
+
 		[JwtAuthentication]
 		[HttpGet]
 
@@ -26,6 +44,8 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 
@@ -55,6 +75,8 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 

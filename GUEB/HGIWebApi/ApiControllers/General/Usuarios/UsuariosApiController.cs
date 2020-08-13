@@ -21,6 +21,23 @@ namespace HGIWebApi.ApiControllers
 
 		private string CodigoOpcion = CodigosPermisos.Usuarios1;
 
+		/// <summary>
+		/// actualiza el permiso según la aplicación actual del Token
+		/// </summary>
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+			switch (aplicacion)
+			{
+				case 24:
+					CodigoOpcion = CodigosPermisos.ConUsuarios;//Permiso Contable
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.Usuarios1; //Permiso administrativo
+					break;
+			}
+		}
 
 		// PUT: api/UsuariosApi
 		[AllowAnonymous]
@@ -29,7 +46,7 @@ namespace HGIWebApi.ApiControllers
 		public HttpResponseMessage SolicitarCambioClave(RespuestaLicenciamiento respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string url_plataforma)
 		{
 			try
-			{
+			{				
 
 				ModeloAutenticacion authentication = ConstruirModelo(respuesta_licenciamiento, usuario_codigo);
 
@@ -130,7 +147,7 @@ namespace HGIWebApi.ApiControllers
 		public HttpResponseMessage ValidarIdCambioClave(RespuestaLicenciamiento respuesta_licenciamiento, Guid id_seguridad)
 		{
 			try
-			{
+			{				
 				ModeloAutenticacion authentication = ConstruirModelo(respuesta_licenciamiento);
 
 				HGICtrlGeneral.Usuarios.Ctrl_Usuarios ctrl_usuarios = new HGICtrlGeneral.Usuarios.Ctrl_Usuarios(authentication);
@@ -279,6 +296,8 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
@@ -341,6 +360,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
@@ -393,6 +415,8 @@ namespace HGIWebApi.ApiControllers
 
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
@@ -439,6 +463,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -486,6 +511,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
@@ -529,7 +555,6 @@ namespace HGIWebApi.ApiControllers
 		}
 
 
-
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/Usuarios/CerrarSession")]
@@ -537,6 +562,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
 
@@ -567,6 +593,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
 
