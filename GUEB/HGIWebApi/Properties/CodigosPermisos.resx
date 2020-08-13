@@ -118,186 +118,219 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AbrirPeriodo" xml:space="preserve">
-    <value>10531</value>
+    <value>2310531</value>
   </data>
   <data name="ActividadesEco" xml:space="preserve">
-    <value>10127</value>
+    <value>2310127</value>
   </data>
   <data name="Administracion" xml:space="preserve">
-    <value>1053</value>
+    <value>231053</value>
   </data>
   <data name="Archivos" xml:space="preserve">
-    <value>101</value>
+    <value>23101</value>
   </data>
   <data name="Archivos1" xml:space="preserve">
-    <value>10543</value>
+    <value>2310543</value>
   </data>
   <data name="Calendario" xml:space="preserve">
-    <value>10152</value>
+    <value>2310152</value>
   </data>
   <data name="CambioClave" xml:space="preserve">
-    <value>10513</value>
+    <value>2310513</value>
   </data>
   <data name="Ciudades" xml:space="preserve">
-    <value>10133</value>
+    <value>2310133</value>
   </data>
   <data name="Configuración" xml:space="preserve">
-    <value>1015</value>
+    <value>231015</value>
   </data>
   <data name="Contabilidad" xml:space="preserve">
-    <value>10541</value>
+    <value>2310541</value>
   </data>
   <data name="Detalle" xml:space="preserve">
-    <value>104113</value>
+    <value>23104113</value>
   </data>
   <data name="DIAN" xml:space="preserve">
-    <value>102114</value>
+    <value>23102114</value>
   </data>
   <data name="Documentos" xml:space="preserve">
-    <value>10211</value>
+    <value>2310211</value>
   </data>
   <data name="Documentos1" xml:space="preserve">
-    <value>10411</value>
+    <value>2310411</value>
   </data>
   <data name="Documentos2" xml:space="preserve">
-    <value>104111</value>
+    <value>23104111</value>
   </data>
   <data name="Empresas" xml:space="preserve">
-    <value>10151</value>
+    <value>2310151</value>
   </data>
   <data name="FacturaciónElectrónica" xml:space="preserve">
-    <value>1023</value>
+    <value>231023</value>
   </data>
   <data name="FacturaE" xml:space="preserve">
-    <value>10231</value>
+    <value>2310231</value>
   </data>
   <data name="FacturaE1" xml:space="preserve">
-    <value>102311</value>
+    <value>23102311</value>
   </data>
   <data name="FormasdePago" xml:space="preserve">
-    <value>10143</value>
+    <value>2310143</value>
   </data>
   <data name="Herramientas" xml:space="preserve">
-    <value>105</value>
+    <value>23105</value>
   </data>
-  <data name="HgiNetAdministrativo" xml:space="preserve">
-    <value>1</value>
+  <data name="Happgi" xml:space="preserve">
+    <value>23</value>
   </data>
   <data name="ImpuestosyUnidades" xml:space="preserve">
-    <value>1014</value>
+    <value>231014</value>
   </data>
   <data name="Informes" xml:space="preserve">
-    <value>104</value>
+    <value>23104</value>
   </data>
   <data name="InformesMaestros" xml:space="preserve">
-    <value>1040</value>
+    <value>231040</value>
   </data>
   <data name="InformesMovimiento" xml:space="preserve">
-    <value>1041</value>
+    <value>231041</value>
   </data>
   <data name="Interfaz" xml:space="preserve">
-    <value>1054</value>
+    <value>231054</value>
   </data>
   <data name="Localización" xml:space="preserve">
-    <value>1013</value>
+    <value>231013</value>
   </data>
   <data name="Maestros" xml:space="preserve">
-    <value>10401</value>
+    <value>2310401</value>
   </data>
   <data name="Movimiento" xml:space="preserve">
-    <value>102</value>
+    <value>23102</value>
   </data>
   <data name="Movimiento1" xml:space="preserve">
-    <value>1021</value>
+    <value>231021</value>
   </data>
   <data name="Movimiento2" xml:space="preserve">
-    <value>10542</value>
+    <value>2310542</value>
   </data>
   <data name="ParametrosAño" xml:space="preserve">
-    <value>10533</value>
+    <value>2310533</value>
   </data>
   <data name="Parametros" xml:space="preserve">
-    <value>10532</value>
+    <value>2310532</value>
   </data>
   <data name="PermisosxUsuario" xml:space="preserve">
-    <value>10512</value>
+    <value>2310512</value>
   </data>
   <data name="Productos" xml:space="preserve">
-    <value>10115</value>
+    <value>2310115</value>
   </data>
   <data name="Productos1" xml:space="preserve">
-    <value>104011</value>
+    <value>23104011</value>
   </data>
   <data name="ProductosServicios" xml:space="preserve">
-    <value>1011</value>
+    <value>231011</value>
   </data>
   <data name="TabladeRetenciónenlaFte" xml:space="preserve">
-    <value>10142</value>
+    <value>2310142</value>
   </data>
   <data name="TarifasdeIva" xml:space="preserve">
-    <value>10141</value>
+    <value>2310141</value>
   </data>
   <data name="Terceros" xml:space="preserve">
-    <value>1012</value>
+    <value>231012</value>
   </data>
   <data name="Terceros1" xml:space="preserve">
-    <value>10122</value>
+    <value>2310122</value>
   </data>
   <data name="Terceros2" xml:space="preserve">
-    <value>104012</value>
+    <value>23104012</value>
   </data>
   <data name="Transacciones" xml:space="preserve">
-    <value>10153</value>
+    <value>2310153</value>
   </data>
   <data name="Unidades" xml:space="preserve">
-    <value>10147</value>
+    <value>2310147</value>
   </data>
   <data name="Usuarios" xml:space="preserve">
-    <value>1051</value>
+    <value>231051</value>
   </data>
   <data name="Usuarios1" xml:space="preserve">
-    <value>10511</value>
+    <value>2310511</value>
   </data>
   <data name="TarifasdeImpuesto1" xml:space="preserve">
-    <value>101491</value>
+    <value>23101491</value>
   </data>
   <data name="Monedas" xml:space="preserve">
-    <value>10145</value>
+    <value>2310145</value>
   </data>
   <data name="CentrosCosto" xml:space="preserve">
-    <value>10138</value>
+    <value>2310138</value>
   </data>
   <data name="Parametro1Tercero" xml:space="preserve">
-    <value>10125</value>
+    <value>2310125</value>
   </data>
   <data name="Parametro2Tercero" xml:space="preserve">
-    <value>10126</value>
+    <value>2310126</value>
   </data>
   <data name="Parametro3Tercero" xml:space="preserve">
-    <value>101261</value>
+    <value>23101261</value>
   </data>
   <data name="Parametro4Tercero" xml:space="preserve">
-    <value>101262</value>
+    <value>23101262</value>
   </data>
   <data name="Parametro5Tercero" xml:space="preserve">
-    <value>101263</value>
+    <value>23101263</value>
   </data>
   <data name="SubCentrosCosto" xml:space="preserve">
-    <value>10139</value>
+    <value>2310139</value>
   </data>
   <data name="Sucursales" xml:space="preserve">
-    <value>10136</value>
+    <value>2310136</value>
   </data>
   <data name="TiposTerceros" xml:space="preserve">
-    <value>10121</value>
+    <value>2310121</value>
   </data>
-  <data name="DocumentosContables" xml:space="preserve">
-    <value>20211</value>
+  <data name="ConDocumentosContables" xml:space="preserve">
+    <value>2420211</value>
   </data>
-  <data name="Comprobantes" xml:space="preserve">
-    <value>20133</value>
+  <data name="ConComprobantes" xml:space="preserve">
+    <value>2420133</value>
   </data>
-  <data name="CierreAnual" xml:space="preserve">
-    <value>20317</value>
+  <data name="ConCierreAnual" xml:space="preserve">
+    <value>2420317</value>
+  </data>
+  <data name="ConCalendario" xml:space="preserve">
+    <value>2420132</value>
+  </data>
+  <data name="ConEmpresas" xml:space="preserve">
+    <value>2420131</value>
+  </data>
+  <data name="ConGruposContables" xml:space="preserve">
+    <value>2420122</value>
+  </data>
+  <data name="ConInformesContables" xml:space="preserve">
+    <value>2420412</value>
+  </data>
+  <data name="ConInformesGenerales" xml:space="preserve">
+    <value>242041</value>
+  </data>
+  <data name="ConParametrosGenerales" xml:space="preserve">
+    <value>2420532</value>
+  </data>
+  <data name="ConPlandeCuentas" xml:space="preserve">
+    <value>2420111</value>
+  </data>
+  <data name="ConAbrirPeriodo" xml:space="preserve">
+    <value>2420531</value>
+  </data>
+  <data name="ConPermisosXUsuario" xml:space="preserve">
+    <value>2420512</value>
+  </data>
+  <data name="ConTerceros" xml:space="preserve">
+    <value>2420121</value>
+  </data>
+  <data name="ConUsuarios" xml:space="preserve">
+    <value>2420511</value>
   </data>
 </root>

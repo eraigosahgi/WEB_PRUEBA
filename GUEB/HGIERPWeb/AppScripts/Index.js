@@ -172,7 +172,7 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 	});
 
 
-	$scope.CambiarEmpresa = function AgregarProducto(datos_empresa) {
+	$scope.CambiarEmpresa = function CambiarEmpresa(datos_empresa) {
 
 		var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
@@ -219,6 +219,51 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 
 	};
 
+	$scope.CambiarAplicacion = function CambiarAplicacion(datos_app) {
+		$scope.ListadoAplicaciones = datos_apps;
+
+		for (var i = 0; i < datos_apps.length; i++) {
+			if (datos_apps[i].CodigoApp == datos_app.CodigoApp) {
+				$('#LblAplicacionActual').text(datos_apps[i].NombreApp);
+			}
+		}
+
+		SrvUsuarios.CambioModulo(datos_app.CodigoApp, datos_app.EdicionApp).then(function (response) {
+
+			try {
+				if (response != null) {
+
+					if (response.Notificacion != null)
+						throw new Error(response.Notificacion.Mensaje);
+					else {
+						if (response.JwtToken != null && response.JwtToken != "") {
+							sessionStorage.setItem("AplicacionCodigo", datos_app.CodigoApp)
+							SessionStorageToken(response);
+							//#!/Master.html
+							window.location.assign('Master.html');
+
+						} else {
+							LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
+						}
+					}
+
+				}
+			} catch (e) {
+				$('#wait').hide();
+				swal.fire({
+					title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
+			}
+
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			swal.fire({
+				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+			});
+		});
+
+	};
+
 	function CargarDatosMaster() {
 
 		var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
@@ -236,6 +281,21 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 					if (datos_usuario[0].IntEmpresaAd == lista_empresas[i].IntIdEmpresa)
 						$('#LblEmpresaAutenticada').text(lista_empresas[i].StrEmpresa);
 				}
+			}
+		}
+
+
+		$scope.ListadoAplicaciones = datos_apps;
+		console.log(datos_apps);
+		var cod_app = sessionStorage.getItem("AplicacionCodigo");
+		if (cod_app == null) {
+			sessionStorage.setItem("AplicacionCodigo", datos_apps[0].CodigoApp)
+			$('#LblAplicacionActual').text(datos_apps[0].NombreApp);
+		}
+		else {
+			for (var i = 0; i < datos_apps.length; i++) {
+				if (datos_apps[i].CodigoApp == cod_app)
+					$('#LblAplicacionActual').text(datos_apps[i].NombreApp);
 			}
 		}
 	};
@@ -259,7 +319,7 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 
 });
 
-
+var datos_apps = [{ CodigoApp: 23, NombreApp: "Happgi", EdicionApp: -1 }, { CodigoApp: 24, NombreApp: "Happgi Contable", EdicionApp: 1 }];
 app.controller("homeController", function ($scope, $location, $route) {
 	$('#lbltituloPagina').text("");
 	$('#lblRutaPagina').text("Inicio");

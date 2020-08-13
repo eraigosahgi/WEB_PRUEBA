@@ -15,7 +15,7 @@ namespace HGIWebApi.ApiControllers.Contable.Procesos
 {
 	public class GruposContablesApiController : ApiController
 	{
-		private string CodigoOpcion = CodigosPermisos.Contabilidad;
+		private string CodigoOpcion = CodigosPermisos.ConGruposContables;
 
 		#region Consultar
 

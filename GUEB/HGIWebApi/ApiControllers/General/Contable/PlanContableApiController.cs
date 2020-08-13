@@ -18,7 +18,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 
 	public class PlanContableApiController : ApiController
 	{
-		private string CodigoOpcion = CodigosPermisos.Contabilidad;
+		private string CodigoOpcion = CodigosPermisos.ConPlandeCuentas;
 
 
 		#region Consultar

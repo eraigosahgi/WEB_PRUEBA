@@ -203,6 +203,28 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Usuarios/CambioModulo")]
+		public HttpResponseMessage CambioModulo(int codigo_app, int edicion)
+		{
+			try
+			{
+				AutenticacionRespuesta respuesta_token = JwtManager.CambiarAplicacion(codigo_app, edicion, User);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
 
 		private ModeloAutenticacion ConstruirModelo(RespuestaLicenciamiento respuesta_licenciamiento, string usuario_codigo = "")
 		{

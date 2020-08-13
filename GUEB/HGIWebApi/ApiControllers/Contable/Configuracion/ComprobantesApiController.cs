@@ -18,7 +18,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 {
 	public class ComprobantesApiController : ApiController
 	{
-		private string CodigoOpcion = CodigosPermisos.Comprobantes;
+		private string CodigoOpcion = CodigosPermisos.ConComprobantes;
 
 		#region Consultar
 

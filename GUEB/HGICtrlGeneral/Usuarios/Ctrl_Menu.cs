@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace HGICtrlGeneral.Usuarios
 {
-	public class Ctrl_Menu 
+	public class Ctrl_Menu
 	{
 
 		//Menu Dinamico
@@ -93,11 +93,11 @@ namespace HGICtrlGeneral.Usuarios
 			foreach (var item in ListaGlobal)
 			{
 
-				if (item.Id > 1)
+				if (item.Id > 27)
 				{
 
 
-					
+
 					//Validamos si el padre tiene Hijos
 					var Hijo = from LMenu in ListaGlobal
 							   where LMenu.ParentId.Equals(item.Id)

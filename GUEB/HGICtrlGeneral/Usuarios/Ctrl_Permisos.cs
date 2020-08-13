@@ -21,8 +21,8 @@ namespace HGICtrlGeneral.Usuarios
 		public List<PermisoUsuario> ConsultarPorUsuario(string StrIdUsuario, string opcion_usuario = "*")
 		{
 			try
-			{   // obtiene aplicaciones relacionadas
-				List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
+			{  
+
 
 				List<PermisoUsuario> lista_permisos = (from OpcUsuario in context.TblOpcXUsuario
 													   join Opcion in context.TblOpciones on OpcUsuario.Opcion equals Opcion.IdOpcion
@@ -30,7 +30,7 @@ namespace HGICtrlGeneral.Usuarios
 													   && OpcUsuario.Activado == true
 													   && OpcUsuario.TblOpciones.Menu.Equals("Ppal")
 													   && (OpcUsuario.Opcion.Equals(opcion_usuario) || opcion_usuario.Equals("*"))
-													   && ids_apps.Contains(Opcion.Aplicacion) // opción de aplicación relacionada
+													   && Opcion.Aplicacion == this.autenticacion.App_Codigo //código de la aplicación en ejecución
 													   && Opcion.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 													   && !string.IsNullOrEmpty(Opcion.StrClaseCss)
 													   select new PermisoUsuario
@@ -110,7 +110,7 @@ namespace HGICtrlGeneral.Usuarios
 				foreach (var permisoUsuario in listadoPerfil.OrderBy(x => x.Opcion))
 				{
 					if (!permisoUsuario.Opcion.Equals(permiso_anterior))
-					{						
+					{
 						listadoPermisoPerfil = listadoPerfil.Where(_opcion => _opcion.Opcion.Equals(permisoUsuario.Opcion)).ToList();
 
 						foreach (var permisoPerfil in listadoPermisoPerfil)
@@ -194,7 +194,7 @@ namespace HGICtrlGeneral.Usuarios
 						}
 					}
 				}
-				
+
 				return lista_permisos.OrderBy(x => x.Opcion).ToList();
 			}
 			catch (Exception exception)

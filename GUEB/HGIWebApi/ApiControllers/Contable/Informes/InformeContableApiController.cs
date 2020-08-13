@@ -16,7 +16,7 @@ namespace HGIWebApi.ApiControllers.Contable.Informes
 {
     public class InformeContableApiController : ApiController
     {
-		private string CodigoOpcion = CodigosPermisos.Informes;
+		private string CodigoOpcion = CodigosPermisos.ConInformesGenerales;
 
 		[JwtAuthentication]
 		[HttpGet]

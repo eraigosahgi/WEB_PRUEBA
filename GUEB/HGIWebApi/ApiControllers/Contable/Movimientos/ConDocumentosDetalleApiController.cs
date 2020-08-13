@@ -17,7 +17,7 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 	public class ConDocumentosDetalleApiController : ApiController
 	{
 
-		private string CodigoOpcion = CodigosPermisos.DocumentosContables;
+		private string CodigoOpcion = CodigosPermisos.ConDocumentosContables;
 
 
 

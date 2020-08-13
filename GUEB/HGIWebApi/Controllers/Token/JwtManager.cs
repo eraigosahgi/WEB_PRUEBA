@@ -181,7 +181,7 @@ namespace WebApi.Jwt
 						//Validamos que la ultima empresa donde estaba el usuario logeado exista, de lo contrario el tiempo del token debe quedar por defecto ya que si no esto genera un error.
 						if (empresa_actual != null)
 						{
-							if (empresa_actual.IntTiempoToken > 720) 
+							if (empresa_actual.IntTiempoToken > 720)
 								tiempo_token = empresa_actual.IntTiempoToken;
 						}
 
@@ -353,6 +353,49 @@ namespace WebApi.Jwt
 			return respuesta_token;
 		}
 
+		public static AutenticacionRespuesta CambiarAplicacion(int codigo_app, int edicion, System.Security.Principal.IPrincipal User = null)
+		{
+			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
+
+			try
+			{
+				TokenApiController clase = new TokenApiController();
+				var identity = User?.Identity as ClaimsIdentity;
+
+				ObjAuth datos_token = new ObjAuth();
+				datos_token = clase.ObtenerClaims(identity);
+
+				ModeloAutenticacion modelo_autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
+				Ctrl_Usuarios ctrl_usuarios = new Ctrl_Usuarios(modelo_autenticacion);
+
+				RespuestaLicenciamiento respuesta_licenciamiento = new RespuestaLicenciamiento();
+				respuesta_licenciamiento.CodigoAplicativo = codigo_app.ToString();
+				respuesta_licenciamiento.EdicionAplicativo = edicion;
+
+				InformacionServidor info_servidor = new InformacionServidor();
+
+				info_servidor.Servidor = datos_token.ServidorBd;
+				info_servidor.BaseDatos = datos_token.BaseDatos;
+				info_servidor.UsuarioBd = datos_token.UsuarioBd;
+				info_servidor.ClaveBaseDatos = datos_token.ClaveBd;
+
+
+				respuesta_licenciamiento.DatosAdicionales = new InformacionAdicional();
+				respuesta_licenciamiento.DatosAdicionales.InfoServidor = new InformacionServidor();
+				respuesta_licenciamiento.DatosAdicionales.InfoServidor = info_servidor;
+				respuesta_licenciamiento.DatosAdicionales.NumeroAccesosApp = datos_token.NumeroAccesosApp;
+				respuesta_licenciamiento.DatosAdicionales.NumeroEmpresasApp = datos_token.NumeroEmpresasApp;
+				respuesta_licenciamiento.DatosAdicionales.NumeroCompaniasApp = datos_token.NumeroCompaniasApp;
+
+				respuesta_token = GenerateToken(respuesta_licenciamiento, datos_token.IdentificacionEmpresa, datos_token.CodigoUsuario, datos_token.ClaveUsuario);
+			}
+			catch (Exception excepcion)
+			{
+				respuesta_token.JwtToken = string.Empty;
+				respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
+			}
+			return respuesta_token;
+		}
 
 		public static ClaimsPrincipal GetPrincipal(string token)
 		{

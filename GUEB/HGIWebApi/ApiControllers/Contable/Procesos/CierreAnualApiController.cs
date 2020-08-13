@@ -16,7 +16,7 @@ namespace HGIWebApi.ApiControllers.Contable.Procesos
 	public class CierreAnualApiController : ApiController
 	{
 
-		private string CodigoOpcion = CodigosPermisos.CierreAnual;
+		private string CodigoOpcion = CodigosPermisos.ConCierreAnual;
 
 		#region Consultar
 

@@ -13,6 +13,15 @@
 		});
 	};
 
+	this.CambioModulo = function (codigo_app, edicion) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/CambioModulo?codigo_app=' + codigo_app + '&edicion=' + edicion, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	};
+
 	this.Obtener = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Consultar').then(function (response) {
 			return response.data;
@@ -59,12 +68,12 @@
 	}
 
 	this.DesconectarUsuario = function (usuario) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/DesconectarUsuario?usuario='+usuario, method: 'Put' }).then(function (response) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/DesconectarUsuario?usuario=' + usuario, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
-	
+
 });
