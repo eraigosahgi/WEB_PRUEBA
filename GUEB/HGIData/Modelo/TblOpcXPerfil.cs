@@ -15,6 +15,7 @@ namespace HGIData.Modelo
     public partial class TblOpcXPerfil
     {
         public string Opcion { get; set; }
+        public int Aplicacion { get; set; }
         public string Perfil { get; set; }
         public bool Activado { get; set; }
         public bool Editar { get; set; }

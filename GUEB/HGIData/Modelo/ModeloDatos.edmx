@@ -4244,6 +4244,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
         <EntityType Name="TblOpciones">
           <Key>
             <PropertyRef Name="IdOpcion" />
+            <PropertyRef Name="Aplicacion" />
           </Key>
           <Property Name="IdOpcion" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="Aplicacion" Type="int" Nullable="false" />
@@ -4273,9 +4274,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
         <EntityType Name="TblOpcXPerfil">
           <Key>
             <PropertyRef Name="Opcion" />
+            <PropertyRef Name="Aplicacion" />
             <PropertyRef Name="Perfil" />
           </Key>
           <Property Name="Opcion" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Aplicacion" Type="int" Nullable="false" />
           <Property Name="Perfil" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="Activado" Type="bit" Nullable="false" />
           <Property Name="Editar" Type="bit" Nullable="false" />
@@ -4290,9 +4293,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
         <EntityType Name="TblOpcXUsuario">
           <Key>
             <PropertyRef Name="Opcion" />
+            <PropertyRef Name="Aplicacion" />
             <PropertyRef Name="Usuario" />
           </Key>
           <Property Name="Opcion" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Aplicacion" Type="int" Nullable="false" />
           <Property Name="Usuario" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="Activado" Type="bit" Nullable="false" />
           <Property Name="Editar" Type="bit" Nullable="false" />
@@ -10698,30 +10703,30 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_TblOpcXPerfil_TblOpciones">
-          <End Role="TblOpciones" Type="Self.TblOpciones" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
+          <End Role="TblOpciones" Type="Self.TblOpciones" Multiplicity="1" />
           <End Role="TblOpcXPerfil" Type="Self.TblOpcXPerfil" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="TblOpciones">
               <PropertyRef Name="IdOpcion" />
+              <PropertyRef Name="Aplicacion" />
             </Principal>
             <Dependent Role="TblOpcXPerfil">
               <PropertyRef Name="Opcion" />
+              <PropertyRef Name="Aplicacion" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_TblOpcXUsuario_TblOpciones">
-          <End Role="TblOpciones" Type="Self.TblOpciones" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
+          <End Role="TblOpciones" Type="Self.TblOpciones" Multiplicity="1" />
           <End Role="TblOpcXUsuario" Type="Self.TblOpcXUsuario" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="TblOpciones">
               <PropertyRef Name="IdOpcion" />
+              <PropertyRef Name="Aplicacion" />
             </Principal>
             <Dependent Role="TblOpcXUsuario">
               <PropertyRef Name="Opcion" />
+              <PropertyRef Name="Aplicacion" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -13986,10 +13991,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
           <EntitySet Name="TblNovedadesTurnoP" EntityType="Modelo.TblNovedadesTurnoP" />
           <EntitySet Name="TblOpcExtrasXPerfil" EntityType="Modelo.TblOpcExtrasXPerfil" />
           <EntitySet Name="TblOpcExtrasXUsuario" EntityType="Modelo.TblOpcExtrasXUsuario" />
-          <EntitySet Name="TblOpciones" EntityType="Modelo.TblOpciones" />
           <EntitySet Name="TblOpcRapXUsuario" EntityType="Modelo.TblOpcRapXUsuario" />
-          <EntitySet Name="TblOpcXPerfil" EntityType="Modelo.TblOpcXPerfil" />
-          <EntitySet Name="TblOpcXUsuario" EntityType="Modelo.TblOpcXUsuario" />
           <EntitySet Name="TblOperaciones" EntityType="Modelo.TblOperaciones" />
           <EntitySet Name="TblOportunidades" EntityType="Modelo.TblOportunidades" />
           <EntitySet Name="TblOportunidadesEdades" EntityType="Modelo.TblOportunidadesEdades" />
@@ -15101,18 +15103,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
             <End Role="TblTurnos" EntitySet="TblTurnos" />
             <End Role="TblNovedadesTurnoP" EntitySet="TblNovedadesTurnoP" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblOpcXPerfil_TblOpciones" Association="Modelo.FK_TblOpcXPerfil_TblOpciones">
-            <End Role="TblOpciones" EntitySet="TblOpciones" />
-            <End Role="TblOpcXPerfil" EntitySet="TblOpcXPerfil" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblOpcXUsuario_TblOpciones" Association="Modelo.FK_TblOpcXUsuario_TblOpciones">
-            <End Role="TblOpciones" EntitySet="TblOpciones" />
-            <End Role="TblOpcXUsuario" EntitySet="TblOpcXUsuario" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblOpcXUsuario_TblUsuarios" Association="Modelo.FK_TblOpcXUsuario_TblUsuarios">
-            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
-            <End Role="TblOpcXUsuario" EntitySet="TblOpcXUsuario" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblOportunidades_TblResultados" Association="Modelo.FK_TblOportunidades_TblResultados">
             <End Role="TblResultados" EntitySet="TblResultados" />
             <End Role="TblOportunidades" EntitySet="TblOportunidades" />
@@ -15355,6 +15345,21 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
           </AssociationSet>
           <EntitySet Name="QryConDetalleDocumentosNIIF" EntityType="Modelo.QryConDetalleDocumentosNIIF" />
           <EntitySet Name="QryConDetalleDocumentosPCGA" EntityType="Modelo.QryConDetalleDocumentosPCGA" />
+          <EntitySet Name="TblOpciones" EntityType="Modelo.TblOpciones" />
+          <EntitySet Name="TblOpcXPerfil" EntityType="Modelo.TblOpcXPerfil" />
+          <EntitySet Name="TblOpcXUsuario" EntityType="Modelo.TblOpcXUsuario" />
+          <AssociationSet Name="FK_TblOpcXPerfil_TblOpciones" Association="Modelo.FK_TblOpcXPerfil_TblOpciones">
+            <End Role="TblOpciones" EntitySet="TblOpciones" />
+            <End Role="TblOpcXPerfil" EntitySet="TblOpcXPerfil" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblOpcXUsuario_TblOpciones" Association="Modelo.FK_TblOpcXUsuario_TblOpciones">
+            <End Role="TblOpciones" EntitySet="TblOpciones" />
+            <End Role="TblOpcXUsuario" EntitySet="TblOpcXUsuario" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblOpcXUsuario_TblUsuarios" Association="Modelo.FK_TblOpcXUsuario_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblOpcXUsuario" EntitySet="TblOpcXUsuario" />
+          </AssociationSet>
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -19980,28 +19985,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
           <Property Name="Seguimiento" Type="Boolean" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
         </EntityType>
-        <EntityType Name="TblOpciones">
-          <Key>
-            <PropertyRef Name="IdOpcion" />
-          </Key>
-          <Property Name="IdOpcion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Aplicacion" Type="Int32" Nullable="false" />
-          <Property Name="Descripcion" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Menu" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Edicion" Type="Int32" Nullable="false" />
-          <Property Name="control" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="OpcionPadre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IdImagen" Type="Int32" Nullable="false" />
-          <Property Name="Auditoria" Type="Boolean" Nullable="false" />
-          <Property Name="IntActual" Type="Int16" Nullable="false" />
-          <Property Name="IntHabAuditoria" Type="Int16" Nullable="false" />
-          <Property Name="StrUrl" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="StrClaseCss" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntTipo" Type="Int16" Nullable="false" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-          <NavigationProperty Name="TblOpcXPerfil" Relationship="Modelo.FK_TblOpcXPerfil_TblOpciones" FromRole="TblOpciones" ToRole="TblOpcXPerfil" />
-          <NavigationProperty Name="TblOpcXUsuario" Relationship="Modelo.FK_TblOpcXUsuario_TblOpciones" FromRole="TblOpciones" ToRole="TblOpcXUsuario" />
-        </EntityType>
         <EntityType Name="TblOpcRapXUsuario">
           <Key>
             <PropertyRef Name="Opcion" />
@@ -20010,43 +19993,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
           <Property Name="Opcion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Usuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-        </EntityType>
-        <EntityType Name="TblOpcXPerfil">
-          <Key>
-            <PropertyRef Name="Opcion" />
-            <PropertyRef Name="Perfil" />
-          </Key>
-          <Property Name="Opcion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Perfil" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Activado" Type="Boolean" Nullable="false" />
-          <Property Name="Editar" Type="Boolean" Nullable="false" />
-          <Property Name="Ingresar" Type="Boolean" Nullable="false" />
-          <Property Name="Eliminar" Type="Boolean" Nullable="false" />
-          <Property Name="Anular" Type="Boolean" Nullable="false" />
-          <Property Name="Imprimir" Type="Boolean" Nullable="false" />
-          <Property Name="Gestion" Type="Boolean" Nullable="false" />
-          <Property Name="Servicios" Type="Boolean" Nullable="false" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-          <NavigationProperty Name="TblOpciones" Relationship="Modelo.FK_TblOpcXPerfil_TblOpciones" FromRole="TblOpcXPerfil" ToRole="TblOpciones" />
-        </EntityType>
-        <EntityType Name="TblOpcXUsuario">
-          <Key>
-            <PropertyRef Name="Opcion" />
-            <PropertyRef Name="Usuario" />
-          </Key>
-          <Property Name="Opcion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Usuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Activado" Type="Boolean" Nullable="false" />
-          <Property Name="Editar" Type="Boolean" Nullable="false" />
-          <Property Name="Ingresar" Type="Boolean" Nullable="false" />
-          <Property Name="Eliminar" Type="Boolean" Nullable="false" />
-          <Property Name="Anular" Type="Boolean" Nullable="false" />
-          <Property Name="Imprimir" Type="Boolean" Nullable="false" />
-          <Property Name="Gestion" Type="Boolean" Nullable="false" />
-          <Property Name="Servicios" Type="Boolean" Nullable="false" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-          <NavigationProperty Name="TblOpciones" Relationship="Modelo.FK_TblOpcXUsuario_TblOpciones" FromRole="TblOpcXUsuario" ToRole="TblOpciones" />
-          <NavigationProperty Name="TblUsuarios" Relationship="Modelo.FK_TblOpcXUsuario_TblUsuarios" FromRole="TblOpcXUsuario" ToRole="TblUsuarios" />
         </EntityType>
         <EntityType Name="TblOperaciones">
           <Key>
@@ -23353,9 +23299,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
           <NavigationProperty Name="TblCitas" Relationship="Modelo.FK_TblCitas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblCitas" />
           <NavigationProperty Name="TblEncCabeza" Relationship="Modelo.FK_TblEncCabeza_TblUsuarios" FromRole="TblUsuarios" ToRole="TblEncCabeza" />
           <NavigationProperty Name="TblHistoricoClics" Relationship="Modelo.FK_TblHistoricoClics_TblUsuarios" FromRole="TblUsuarios" ToRole="TblHistoricoClics" />
-          <NavigationProperty Name="TblOpcXUsuario" Relationship="Modelo.FK_TblOpcXUsuario_TblUsuarios" FromRole="TblUsuarios" ToRole="TblOpcXUsuario" />
           <NavigationProperty Name="TblUsuariosCaja" Relationship="Modelo.FK_TblUsuariosCaja_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosCaja" />
           <NavigationProperty Name="TblUsuariosXPerfil" Relationship="Modelo.FK_TblUsuariosXPerfil_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosXPerfil" />
+          <NavigationProperty Name="TblOpcXUsuario" Relationship="Modelo.FK_TblOpcXUsuario_TblUsuarios" FromRole="TblUsuarios" ToRole="TblOpcXUsuario" />
         </EntityType>
         <EntityType Name="TblUsuariosCaja">
           <Key>
@@ -27058,48 +27004,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblOpcXPerfil_TblOpciones">
-          <End Type="Modelo.TblOpciones" Role="TblOpciones" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblOpcXPerfil" Role="TblOpcXPerfil" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblOpciones">
-              <PropertyRef Name="IdOpcion" />
-            </Principal>
-            <Dependent Role="TblOpcXPerfil">
-              <PropertyRef Name="Opcion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblOpcXUsuario_TblOpciones">
-          <End Type="Modelo.TblOpciones" Role="TblOpciones" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblOpcXUsuario" Role="TblOpcXUsuario" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblOpciones">
-              <PropertyRef Name="IdOpcion" />
-            </Principal>
-            <Dependent Role="TblOpcXUsuario">
-              <PropertyRef Name="Opcion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblOpcXUsuario_TblUsuarios">
-          <End Type="Modelo.TblUsuarios" Role="TblUsuarios" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblOpcXUsuario" Role="TblOpcXUsuario" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblUsuarios">
-              <PropertyRef Name="StrIdUsuario" />
-            </Principal>
-            <Dependent Role="TblOpcXUsuario">
-              <PropertyRef Name="Usuario" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblOportunidades_TblResultados">
           <End Type="Modelo.TblResultados" Role="TblResultados" Multiplicity="0..1" />
           <End Type="Modelo.TblOportunidades" Role="TblOportunidades" Multiplicity="*" />
@@ -27986,6 +27890,112 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
           <Property Name="IntBase" Type="Decimal" Precision="19" Scale="5" />
           <Property Name="IntBase2" Type="Decimal" Precision="19" Scale="5" />
         </EntityType>
+        <EntityType Name="TblOpciones">
+          <Key>
+            <PropertyRef Name="IdOpcion" />
+            <PropertyRef Name="Aplicacion" />
+          </Key>
+          <Property Name="IdOpcion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Aplicacion" Type="Int32" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Menu" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Edicion" Type="Int32" Nullable="false" />
+          <Property Name="control" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="OpcionPadre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdImagen" Type="Int32" Nullable="false" />
+          <Property Name="Auditoria" Type="Boolean" Nullable="false" />
+          <Property Name="IntActual" Type="Int16" Nullable="false" />
+          <Property Name="IntHabAuditoria" Type="Int16" Nullable="false" />
+          <Property Name="StrUrl" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="StrClaseCss" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntTipo" Type="Int16" Nullable="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <NavigationProperty Name="TblOpcXPerfil" Relationship="Modelo.FK_TblOpcXPerfil_TblOpciones" FromRole="TblOpciones" ToRole="TblOpcXPerfil" />
+          <NavigationProperty Name="TblOpcXUsuario" Relationship="Modelo.FK_TblOpcXUsuario_TblOpciones" FromRole="TblOpciones" ToRole="TblOpcXUsuario" />
+        </EntityType>
+        <EntityType Name="TblOpcXPerfil">
+          <Key>
+            <PropertyRef Name="Opcion" />
+            <PropertyRef Name="Aplicacion" />
+            <PropertyRef Name="Perfil" />
+          </Key>
+          <Property Name="Opcion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Aplicacion" Type="Int32" Nullable="false" />
+          <Property Name="Perfil" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Activado" Type="Boolean" Nullable="false" />
+          <Property Name="Editar" Type="Boolean" Nullable="false" />
+          <Property Name="Ingresar" Type="Boolean" Nullable="false" />
+          <Property Name="Eliminar" Type="Boolean" Nullable="false" />
+          <Property Name="Anular" Type="Boolean" Nullable="false" />
+          <Property Name="Imprimir" Type="Boolean" Nullable="false" />
+          <Property Name="Gestion" Type="Boolean" Nullable="false" />
+          <Property Name="Servicios" Type="Boolean" Nullable="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <NavigationProperty Name="TblOpciones" Relationship="Modelo.FK_TblOpcXPerfil_TblOpciones" FromRole="TblOpcXPerfil" ToRole="TblOpciones" />
+        </EntityType>
+        <EntityType Name="TblOpcXUsuario">
+          <Key>
+            <PropertyRef Name="Opcion" />
+            <PropertyRef Name="Aplicacion" />
+            <PropertyRef Name="Usuario" />
+          </Key>
+          <Property Name="Opcion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Aplicacion" Type="Int32" Nullable="false" />
+          <Property Name="Usuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Activado" Type="Boolean" Nullable="false" />
+          <Property Name="Editar" Type="Boolean" Nullable="false" />
+          <Property Name="Ingresar" Type="Boolean" Nullable="false" />
+          <Property Name="Eliminar" Type="Boolean" Nullable="false" />
+          <Property Name="Anular" Type="Boolean" Nullable="false" />
+          <Property Name="Imprimir" Type="Boolean" Nullable="false" />
+          <Property Name="Gestion" Type="Boolean" Nullable="false" />
+          <Property Name="Servicios" Type="Boolean" Nullable="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <NavigationProperty Name="TblOpciones" Relationship="Modelo.FK_TblOpcXUsuario_TblOpciones" FromRole="TblOpcXUsuario" ToRole="TblOpciones" />
+          <NavigationProperty Name="TblUsuarios" Relationship="Modelo.FK_TblOpcXUsuario_TblUsuarios" FromRole="TblOpcXUsuario" ToRole="TblUsuarios" />
+        </EntityType>
+        <Association Name="FK_TblOpcXPerfil_TblOpciones">
+          <End Type="Modelo.TblOpciones" Role="TblOpciones" Multiplicity="1" />
+          <End Type="Modelo.TblOpcXPerfil" Role="TblOpcXPerfil" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblOpciones">
+              <PropertyRef Name="IdOpcion" />
+              <PropertyRef Name="Aplicacion" />
+            </Principal>
+            <Dependent Role="TblOpcXPerfil">
+              <PropertyRef Name="Opcion" />
+              <PropertyRef Name="Aplicacion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblOpcXUsuario_TblOpciones">
+          <End Type="Modelo.TblOpciones" Role="TblOpciones" Multiplicity="1" />
+          <End Type="Modelo.TblOpcXUsuario" Role="TblOpcXUsuario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblOpciones">
+              <PropertyRef Name="IdOpcion" />
+              <PropertyRef Name="Aplicacion" />
+            </Principal>
+            <Dependent Role="TblOpcXUsuario">
+              <PropertyRef Name="Opcion" />
+              <PropertyRef Name="Aplicacion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblOpcXUsuario_TblUsuarios">
+          <End Type="Modelo.TblUsuarios" Role="TblUsuarios" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblOpcXUsuario" Role="TblOpcXUsuario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblOpcXUsuario">
+              <PropertyRef Name="Usuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -32194,65 +32204,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="TblOpciones">
-            <EntityTypeMapping TypeName="Modelo.TblOpciones">
-              <MappingFragment StoreEntitySet="TblOpciones">
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
-                <ScalarProperty Name="StrClaseCss" ColumnName="StrClaseCss" />
-                <ScalarProperty Name="StrUrl" ColumnName="StrUrl" />
-                <ScalarProperty Name="IntHabAuditoria" ColumnName="IntHabAuditoria" />
-                <ScalarProperty Name="IntActual" ColumnName="IntActual" />
-                <ScalarProperty Name="Auditoria" ColumnName="Auditoria" />
-                <ScalarProperty Name="IdImagen" ColumnName="IdImagen" />
-                <ScalarProperty Name="OpcionPadre" ColumnName="OpcionPadre" />
-                <ScalarProperty Name="control" ColumnName="control" />
-                <ScalarProperty Name="Edicion" ColumnName="Edicion" />
-                <ScalarProperty Name="Menu" ColumnName="Menu" />
-                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
-                <ScalarProperty Name="Aplicacion" ColumnName="Aplicacion" />
-                <ScalarProperty Name="IdOpcion" ColumnName="IdOpcion" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="TblOpcRapXUsuario">
             <EntityTypeMapping TypeName="Modelo.TblOpcRapXUsuario">
               <MappingFragment StoreEntitySet="TblOpcRapXUsuario">
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="Usuario" ColumnName="Usuario" />
-                <ScalarProperty Name="Opcion" ColumnName="Opcion" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TblOpcXPerfil">
-            <EntityTypeMapping TypeName="Modelo.TblOpcXPerfil">
-              <MappingFragment StoreEntitySet="TblOpcXPerfil">
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="Servicios" ColumnName="Servicios" />
-                <ScalarProperty Name="Gestion" ColumnName="Gestion" />
-                <ScalarProperty Name="Imprimir" ColumnName="Imprimir" />
-                <ScalarProperty Name="Anular" ColumnName="Anular" />
-                <ScalarProperty Name="Eliminar" ColumnName="Eliminar" />
-                <ScalarProperty Name="Ingresar" ColumnName="Ingresar" />
-                <ScalarProperty Name="Editar" ColumnName="Editar" />
-                <ScalarProperty Name="Activado" ColumnName="Activado" />
-                <ScalarProperty Name="Perfil" ColumnName="Perfil" />
-                <ScalarProperty Name="Opcion" ColumnName="Opcion" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TblOpcXUsuario">
-            <EntityTypeMapping TypeName="Modelo.TblOpcXUsuario">
-              <MappingFragment StoreEntitySet="TblOpcXUsuario">
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="Servicios" ColumnName="Servicios" />
-                <ScalarProperty Name="Gestion" ColumnName="Gestion" />
-                <ScalarProperty Name="Imprimir" ColumnName="Imprimir" />
-                <ScalarProperty Name="Anular" ColumnName="Anular" />
-                <ScalarProperty Name="Eliminar" ColumnName="Eliminar" />
-                <ScalarProperty Name="Ingresar" ColumnName="Ingresar" />
-                <ScalarProperty Name="Editar" ColumnName="Editar" />
-                <ScalarProperty Name="Activado" ColumnName="Activado" />
                 <ScalarProperty Name="Usuario" ColumnName="Usuario" />
                 <ScalarProperty Name="Opcion" ColumnName="Opcion" />
               </MappingFragment>
@@ -35919,6 +35874,63 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="IntId" ColumnName="IntId" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblOpciones">
+            <EntityTypeMapping TypeName="Modelo.TblOpciones">
+              <MappingFragment StoreEntitySet="TblOpciones">
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
+                <ScalarProperty Name="StrClaseCss" ColumnName="StrClaseCss" />
+                <ScalarProperty Name="StrUrl" ColumnName="StrUrl" />
+                <ScalarProperty Name="IntHabAuditoria" ColumnName="IntHabAuditoria" />
+                <ScalarProperty Name="IntActual" ColumnName="IntActual" />
+                <ScalarProperty Name="Auditoria" ColumnName="Auditoria" />
+                <ScalarProperty Name="IdImagen" ColumnName="IdImagen" />
+                <ScalarProperty Name="OpcionPadre" ColumnName="OpcionPadre" />
+                <ScalarProperty Name="control" ColumnName="control" />
+                <ScalarProperty Name="Edicion" ColumnName="Edicion" />
+                <ScalarProperty Name="Menu" ColumnName="Menu" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Aplicacion" ColumnName="Aplicacion" />
+                <ScalarProperty Name="IdOpcion" ColumnName="IdOpcion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblOpcXPerfil">
+            <EntityTypeMapping TypeName="Modelo.TblOpcXPerfil">
+              <MappingFragment StoreEntitySet="TblOpcXPerfil">
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="Servicios" ColumnName="Servicios" />
+                <ScalarProperty Name="Gestion" ColumnName="Gestion" />
+                <ScalarProperty Name="Imprimir" ColumnName="Imprimir" />
+                <ScalarProperty Name="Anular" ColumnName="Anular" />
+                <ScalarProperty Name="Eliminar" ColumnName="Eliminar" />
+                <ScalarProperty Name="Ingresar" ColumnName="Ingresar" />
+                <ScalarProperty Name="Editar" ColumnName="Editar" />
+                <ScalarProperty Name="Activado" ColumnName="Activado" />
+                <ScalarProperty Name="Perfil" ColumnName="Perfil" />
+                <ScalarProperty Name="Aplicacion" ColumnName="Aplicacion" />
+                <ScalarProperty Name="Opcion" ColumnName="Opcion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblOpcXUsuario">
+            <EntityTypeMapping TypeName="Modelo.TblOpcXUsuario">
+              <MappingFragment StoreEntitySet="TblOpcXUsuario">
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="Servicios" ColumnName="Servicios" />
+                <ScalarProperty Name="Gestion" ColumnName="Gestion" />
+                <ScalarProperty Name="Imprimir" ColumnName="Imprimir" />
+                <ScalarProperty Name="Anular" ColumnName="Anular" />
+                <ScalarProperty Name="Eliminar" ColumnName="Eliminar" />
+                <ScalarProperty Name="Ingresar" ColumnName="Ingresar" />
+                <ScalarProperty Name="Editar" ColumnName="Editar" />
+                <ScalarProperty Name="Activado" ColumnName="Activado" />
+                <ScalarProperty Name="Usuario" ColumnName="Usuario" />
+                <ScalarProperty Name="Aplicacion" ColumnName="Aplicacion" />
+                <ScalarProperty Name="Opcion" ColumnName="Opcion" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

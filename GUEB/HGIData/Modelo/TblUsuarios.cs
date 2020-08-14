@@ -20,9 +20,9 @@ namespace HGIData.Modelo
             this.TblCitas = new HashSet<TblCitas>();
             this.TblEncCabeza = new HashSet<TblEncCabeza>();
             this.TblHistoricoClics = new HashSet<TblHistoricoClics>();
-            this.TblOpcXUsuario = new HashSet<TblOpcXUsuario>();
             this.TblUsuariosCaja = new HashSet<TblUsuariosCaja>();
             this.TblUsuariosXPerfil = new HashSet<TblUsuariosXPerfil>();
+            this.TblOpcXUsuario = new HashSet<TblOpcXUsuario>();
         }
     
         public string StrIdUsuario { get; set; }
@@ -90,10 +90,10 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblHistoricoClics> TblHistoricoClics { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblOpcXUsuario> TblOpcXUsuario { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblUsuariosCaja> TblUsuariosCaja { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblUsuariosXPerfil> TblUsuariosXPerfil { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblOpcXUsuario> TblOpcXUsuario { get; set; }
     }
 }

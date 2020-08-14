@@ -237,10 +237,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblNovedadesTurnoP> TblNovedadesTurnoP { get; set; }
         public virtual DbSet<TblOpcExtrasXPerfil> TblOpcExtrasXPerfil { get; set; }
         public virtual DbSet<TblOpcExtrasXUsuario> TblOpcExtrasXUsuario { get; set; }
-        public virtual DbSet<TblOpciones> TblOpciones { get; set; }
         public virtual DbSet<TblOpcRapXUsuario> TblOpcRapXUsuario { get; set; }
-        public virtual DbSet<TblOpcXPerfil> TblOpcXPerfil { get; set; }
-        public virtual DbSet<TblOpcXUsuario> TblOpcXUsuario { get; set; }
         public virtual DbSet<TblOperaciones> TblOperaciones { get; set; }
         public virtual DbSet<TblOportunidades> TblOportunidades { get; set; }
         public virtual DbSet<TblOportunidadesEdades> TblOportunidadesEdades { get; set; }
@@ -430,6 +427,9 @@ namespace HGIData.Modelo
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
         public virtual DbSet<QryConDetalleDocumentosNIIF> QryConDetalleDocumentosNIIF { get; set; }
         public virtual DbSet<QryConDetalleDocumentosPCGA> QryConDetalleDocumentosPCGA { get; set; }
+        public virtual DbSet<TblOpciones> TblOpciones { get; set; }
+        public virtual DbSet<TblOpcXPerfil> TblOpcXPerfil { get; set; }
+        public virtual DbSet<TblOpcXUsuario> TblOpcXUsuario { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {

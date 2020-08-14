@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="37d075148b6942638c9672c4c7716ea1" Name="Diagram1" ZoomLevel="10">
+      <Diagram DiagramId="37d075148b6942638c9672c4c7716ea1" Name="Diagram1" ZoomLevel="63">
         <EntityTypeShape EntityType="Modelo.TblAcciones" Width="1.5" PointX="0.75" PointY="47.5" />
         <EntityTypeShape EntityType="Modelo.TblActividadEco" Width="1.5" PointX="3" PointY="135.125" />
         <EntityTypeShape EntityType="Modelo.TblActividadEcoTercero" Width="1.5" PointX="7.5" PointY="135.625" />
@@ -215,10 +215,7 @@
         <EntityTypeShape EntityType="Modelo.TblNovedadesTurnoP" Width="1.5" PointX="36" PointY="119.625" />
         <EntityTypeShape EntityType="Modelo.TblOpcExtrasXPerfil" Width="1.5" PointX="4.75" PointY="77.5" />
         <EntityTypeShape EntityType="Modelo.TblOpcExtrasXUsuario" Width="1.5" PointX="19.75" PointY="77.5" />
-        <EntityTypeShape EntityType="Modelo.TblOpciones" Width="1.5" PointX="11.25" PointY="69.375" />
         <EntityTypeShape EntityType="Modelo.TblOpcRapXUsuario" Width="1.5" PointX="21.75" PointY="77.5" />
-        <EntityTypeShape EntityType="Modelo.TblOpcXPerfil" Width="1.5" PointX="13.5" PointY="69.875" />
-        <EntityTypeShape EntityType="Modelo.TblOpcXUsuario" Width="1.5" PointX="13.5" PointY="77.75" />
         <EntityTypeShape EntityType="Modelo.TblOperaciones" Width="1.5" PointX="27.75" PointY="77.5" />
         <EntityTypeShape EntityType="Modelo.TblOportunidades" Width="1.5" PointX="7.5" PointY="202.75" />
         <EntityTypeShape EntityType="Modelo.TblOportunidadesEdades" Width="1.5" PointX="11.25" PointY="108.25" />
@@ -637,9 +634,6 @@
         <AssociationConnector Association="Modelo.FK_TblNovedadesDocumentos_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblNovedadesTurnoG_TblTurnos" />
         <AssociationConnector Association="Modelo.FK_TblNovedadesTurnoP_TblTurnos" />
-        <AssociationConnector Association="Modelo.FK_TblOpcXPerfil_TblOpciones" />
-        <AssociationConnector Association="Modelo.FK_TblOpcXUsuario_TblOpciones" />
-        <AssociationConnector Association="Modelo.FK_TblOpcXUsuario_TblUsuarios" />
         <AssociationConnector Association="Modelo.FK_TblOportunidades_TblResultados" />
         <AssociationConnector Association="Modelo.FK_TblOportunidadesEntradas_TblOportunidades" />
         <AssociationConnector Association="Modelo.FK_TblOportunidadesEntradas_TblOportunidadesEdades" />
@@ -702,6 +696,12 @@
         <AssociationConnector Association="Modelo.FK_TblVinculados_TblVendedores" />
         <EntityTypeShape EntityType="Modelo.QryConDetalleDocumentosNIIF" Width="1.5" PointX="0.75" PointY="0.75" />
         <EntityTypeShape EntityType="Modelo.QryConDetalleDocumentosPCGA" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblOpciones" Width="1.5" PointX="11.25" PointY="69.375" />
+        <EntityTypeShape EntityType="Modelo.TblOpcXPerfil" Width="1.5" PointX="13.5" PointY="92.75" />
+        <EntityTypeShape EntityType="Modelo.TblOpcXUsuario" Width="1.5" PointX="13.5" PointY="77.75" />
+        <AssociationConnector Association="Modelo.FK_TblOpcXPerfil_TblOpciones" />
+        <AssociationConnector Association="Modelo.FK_TblOpcXUsuario_TblOpciones" />
+        <AssociationConnector Association="Modelo.FK_TblOpcXUsuario_TblUsuarios" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

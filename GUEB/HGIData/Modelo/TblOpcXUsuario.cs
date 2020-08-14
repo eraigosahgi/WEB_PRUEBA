@@ -15,6 +15,7 @@ namespace HGIData.Modelo
     public partial class TblOpcXUsuario
     {
         public string Opcion { get; set; }
+        public int Aplicacion { get; set; }
         public string Usuario { get; set; }
         public bool Activado { get; set; }
         public bool Editar { get; set; }
