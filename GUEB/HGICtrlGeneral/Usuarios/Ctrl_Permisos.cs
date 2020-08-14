@@ -56,7 +56,8 @@ namespace HGICtrlGeneral.Usuarios
 				// obtiene los perfiles del usuario 
 				List<string> perfiles = (from OpcXprofile in context.TblOpcXPerfil
 										 join usuarioXPerfil in context.TblUsuariosXPerfil on OpcXprofile.Perfil equals usuarioXPerfil.Perfil
-										 where (usuarioXPerfil.Usuario.Equals(StrIdUsuario))
+										 where (usuarioXPerfil.Usuario.Equals(StrIdUsuario))	
+										 && OpcXprofile.Aplicacion ==this.autenticacion.App_Codigo
 										 select usuarioXPerfil.Perfil).Distinct().ToList();
 
 

@@ -22,151 +22,158 @@ namespace HGICtrlGeneral.Usuarios
 		public string ActivarMenu(ModeloAutenticacion authentication, string Usuario)
 		{
 
-			HGICtrlGeneral.Usuarios.Ctrl_Permisos _opiones = new HGICtrlGeneral.Usuarios.Ctrl_Permisos(authentication);
-
-			TblOpciones opciones = new TblOpciones();
-
-			//Obtengo los datos de la tabla para crear el Menu            
-			var DatosMenu = _opiones.ConsultarPorUsuario(Usuario);
-
-			List<ObjMenu> ListMenu = new List<ObjMenu>();
-			int i = 0;
-			foreach (var item in DatosMenu)
+			try
 			{
-				try
+				HGICtrlGeneral.Usuarios.Ctrl_Permisos _opiones = new HGICtrlGeneral.Usuarios.Ctrl_Permisos(authentication);
+
+				TblOpciones opciones = new TblOpciones();
+
+				//Obtengo los datos de la tabla para crear el Menu            
+				var DatosMenu = _opiones.ConsultarPorUsuario(Usuario);
+
+				List<ObjMenu> ListMenu = new List<ObjMenu>();
+				int i = 0;
+				foreach (var item in DatosMenu)
 				{
-
-					int opcion_item = Convert.ToInt32(item.Opcion);//.Replace("-", ""));
-
-					int opcion_item_padre = Convert.ToInt32(item.OpcionPadre);//.Replace("-", ""));
-
-					if (i > 0)
+					try
 					{
-						///Valido la existencia de padres en la lista
-						var Padre = from LMenu in ListMenu
-									where LMenu.Id.Equals(opcion_item_padre)
-									select LMenu;
 
-						//////Validar si el registro tiene un padre ya que si se ingresar un hijo sin padre, este genera un error al convertir la lista de Nodos
-						if (Padre.Count() > 0)
+						int opcion_item = Convert.ToInt32(item.Opcion);//.Replace("-", ""));
+
+						int opcion_item_padre = Convert.ToInt32(item.OpcionPadre);//.Replace("-", ""));
+
+						if (i > 0)
+						{
+							///Valido la existencia de padres en la lista
+							var Padre = from LMenu in ListMenu
+										where LMenu.Id.Equals(opcion_item_padre)
+										select LMenu;
+
+							//////Validar si el registro tiene un padre ya que si se ingresar un hijo sin padre, este genera un error al convertir la lista de Nodos
+							if (Padre.Count() > 0)
+								ListMenu.Add(new ObjMenu(opcion_item, opcion_item_padre, item.Descripcion, item.StrClaseCss, item.StrUrl));
+							i++;
+						}
+						else
+						{
 							ListMenu.Add(new ObjMenu(opcion_item, opcion_item_padre, item.Descripcion, item.StrClaseCss, item.StrUrl));
-						i++;
+							i++;
+						}
 					}
-					else
+					catch (Exception)
 					{
-						ListMenu.Add(new ObjMenu(opcion_item, opcion_item_padre, item.Descripcion, item.StrClaseCss, item.StrUrl));
-						i++;
 					}
 				}
-				catch (Exception)
+
+				if (DatosMenu.Count == 0)
 				{
+					return "";
 				}
-			}
+				///Convierte la lista en un Nodo         
+				var rootArbols = Arbol<ObjMenu>.CreateTree(ListMenu, l => l.Id, l => l.ParentId);
 
-			if (DatosMenu.Count == 0)
-			{
-				return "";
-			}
-			///Convierte la lista en un Nodo         
-			var rootArbols = Arbol<ObjMenu>.CreateTree(ListMenu, l => l.Id, l => l.ParentId);
+				var rootArbol = rootArbols.Single();
 
-			var rootArbol = rootArbols.Single();
+				NivelPrincipal = 1;
+				//ListaNodos += "-- Orden: " + Orden + " Nivel: " + NivelPrincipal + " Padre: " + rootArbol.Value.Descripcion;
+				ListaGlobal.Add(new ObjMenuGlobal(rootArbol.Value.Id, rootArbol.Value.ParentId, rootArbol.Value.Descripcion, rootArbol.Value.Clase, rootArbol.Value.Ruta, Orden, NivelPrincipal));
+				NivelPrincipal = 2;
+				foreach (var Arbol in rootArbol)
+				{
+					NodosHijosPadres(Arbol, NivelPrincipal);
+				}
 
-			NivelPrincipal = 1;
-			//ListaNodos += "-- Orden: " + Orden + " Nivel: " + NivelPrincipal + " Padre: " + rootArbol.Value.Descripcion;
-			ListaGlobal.Add(new ObjMenuGlobal(rootArbol.Value.Id, rootArbol.Value.ParentId, rootArbol.Value.Descripcion, rootArbol.Value.Clase, rootArbol.Value.Ruta, Orden, NivelPrincipal));
-			NivelPrincipal = 2;
-			foreach (var Arbol in rootArbol)
-			{
-				NodosHijosPadres(Arbol, NivelPrincipal);
-			}
-
-			/////////
-			int nivelActual = 0;
-			int nivelAnterior = 0;
+				/////////
+				int nivelActual = 0;
+				int nivelAnterior = 0;
 
 
-			//Se define cabecera del menú principal
-			string Menu = @"<ul class='navbar-nav' id='MenuPrincipal'>";
-			string TipoItemAnt = ""; //Menu, SubMenu,Opcion
-									 //Se itero la lista de permisos para ir creado los tag del menú
-			foreach (var item in ListaGlobal)
-			{
-
-				if (item.Id > 27)
+				//Se define cabecera del menú principal
+				string Menu = @"<ul class='navbar-nav' id='MenuPrincipal'>";
+				string TipoItemAnt = ""; //Menu, SubMenu,Opcion
+										 //Se itero la lista de permisos para ir creado los tag del menú
+				foreach (var item in ListaGlobal)
 				{
 
-
-
-					//Validamos si el padre tiene Hijos
-					var Hijo = from LMenu in ListaGlobal
-							   where LMenu.ParentId.Equals(item.Id)
-							   select LMenu;
-
-					if (Hijo.Count() > 0 || !string.IsNullOrEmpty(item.Ruta))
+					if (item.Id > 27)
 					{
 
-						//Cierra del tag cuando es submenu
-						if (nivelAnterior > 0)
-							// if (string.IsNullOrEmpty(item.Ruta))
-							if (item.Nivel < nivelAnterior)
-								for (int j = item.Nivel; j <= nivelAnterior - 1; j++)
+
+
+						//Validamos si el padre tiene Hijos
+						var Hijo = from LMenu in ListaGlobal
+								   where LMenu.ParentId.Equals(item.Id)
+								   select LMenu;
+
+						if (Hijo.Count() > 0 || !string.IsNullOrEmpty(item.Ruta))
+						{
+
+							//Cierra del tag cuando es submenu
+							if (nivelAnterior > 0)
+								// if (string.IsNullOrEmpty(item.Ruta))
+								if (item.Nivel < nivelAnterior)
+									for (int j = item.Nivel; j <= nivelAnterior - 1; j++)
+									{
+										if (TipoItemAnt.Equals("Opcion"))
+										{
+											Menu += CerrarTagSubMenu();
+											TipoItemAnt = "SubMenu";
+										}
+										else
+										{
+											Menu += CerrarTagMenu();
+											TipoItemAnt = "";
+										}
+									}
+
+							//////////////////////////////////////////////////////////////////////////////////////////////                                                                                                                
+							//opción para  submenu
+							//si ruta es vacia, creo un tag de menu
+							//Se abre un tag de opciones
+							if (string.IsNullOrEmpty(item.Ruta))
+							{
+								if ((item.Nivel > nivelAnterior && !TipoItemAnt.Equals("Menu")) || TipoItemAnt.Equals(""))
 								{
-									if (TipoItemAnt.Equals("Opcion"))
-									{
-										Menu += CerrarTagSubMenu();
-										TipoItemAnt = "SubMenu";
-									}
-									else
-									{
-										Menu += CerrarTagMenu();
-										TipoItemAnt = "";
-									}
+									//Menu += GenerarTagMenu(item.Id, item.Descripcion, item.Clase, (nivelAnterior == 0) ? "class='nav-item nav-item-levels mega-menu-full'" : "");
+									Menu += GenerarTagMenu(item.Id, item.Descripcion, item.Clase, "class='nav-item nav-item-levels mega-menu-full'");
+									TipoItemAnt = "Menu";
 								}
-
-						//////////////////////////////////////////////////////////////////////////////////////////////                                                                                                                
-						//opción para  submenu
-						//si ruta es vacia, creo un tag de menu
-						//Se abre un tag de opciones
-						if (string.IsNullOrEmpty(item.Ruta))
-						{
-							if ((item.Nivel > nivelAnterior && !TipoItemAnt.Equals("Menu")) || TipoItemAnt.Equals(""))
-							{
-								//Menu += GenerarTagMenu(item.Id, item.Descripcion, item.Clase, (nivelAnterior == 0) ? "class='nav-item nav-item-levels mega-menu-full'" : "");
-								Menu += GenerarTagMenu(item.Id, item.Descripcion, item.Clase, "class='nav-item nav-item-levels mega-menu-full'");
-								TipoItemAnt = "Menu";
+								else
+								{
+									//							Menu += GenerarSubTagMenu(item.Id, item.Descripcion, item.Clase, (nivelAnterior == 0) ? "class='nav-item nav-item-levels mega-menu-full'" : "");
+									Menu += GenerarSubTagMenu(item.Id, item.Descripcion, item.Clase, "class='nav-item nav-item-levels mega-menu-full'");
+									TipoItemAnt = "SubMenu";
+								}
 							}
-							else
+
+							//si tengo ruta, entonces creo una opcion
+							//Opción de Menú con opción a redirección
+							if (!string.IsNullOrEmpty(item.Ruta))
 							{
-								//							Menu += GenerarSubTagMenu(item.Id, item.Descripcion, item.Clase, (nivelAnterior == 0) ? "class='nav-item nav-item-levels mega-menu-full'" : "");
-								Menu += GenerarSubTagMenu(item.Id, item.Descripcion, item.Clase, "class='nav-item nav-item-levels mega-menu-full'");
-								TipoItemAnt = "SubMenu";
+								Menu += GenerarTagMenuopt(item.Id, item.Ruta, item.Clase, item.Descripcion);
+								TipoItemAnt = "Opcion";
 							}
-						}
 
-						//si tengo ruta, entonces creo una opcion
-						//Opción de Menú con opción a redirección
-						if (!string.IsNullOrEmpty(item.Ruta))
-						{
-							Menu += GenerarTagMenuopt(item.Id, item.Ruta, item.Clase, item.Descripcion);
-							TipoItemAnt = "Opcion";
+							nivelAnterior = item.Nivel;
+							//////////////////////////////////////////////////////////////////////////////////////////////
 						}
-
-						nivelAnterior = item.Nivel;
-						//////////////////////////////////////////////////////////////////////////////////////////////
 					}
+
 				}
 
+
+				var Resultado = Menu + CerrarTagSubMenu();
+
+				Resultado = Menu + "</div></div></div></div></div></div></div></li></ul>";
+				////Guardo el Menu en un Cookies para no tener que crear nuevamente el Menu
+				//string NuevoCokkies = Menu + "</ul> </li> </ul>";
+				//NuevoCokkies = NuevoCokkies.Replace("<", "xxx").Replace(">", "zzz");
+				return Resultado;
 			}
-
-
-			var Resultado = Menu + CerrarTagSubMenu();
-
-			Resultado = Menu + "</div></div></div></div></div></div></div></li></ul>";
-			////Guardo el Menu en un Cookies para no tener que crear nuevamente el Menu
-			//string NuevoCokkies = Menu + "</ul> </li> </ul>";
-			//NuevoCokkies = NuevoCokkies.Replace("<", "xxx").Replace(">", "zzz");
-			return Resultado;
+			catch (Exception ex)
+			{
+				throw ex;
+			}
 
 		}
 
