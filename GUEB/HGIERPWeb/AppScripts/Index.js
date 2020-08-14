@@ -303,6 +303,7 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 	$scope.CerrarSession = function () {
 		SrvUsuarios.CerrarSession().then(function (Datos) {
 			sessionStorage.clear();
+			window.location.assign("../../Views/Pages/Login/Autenticacion.html");
 		});
 	}
 
