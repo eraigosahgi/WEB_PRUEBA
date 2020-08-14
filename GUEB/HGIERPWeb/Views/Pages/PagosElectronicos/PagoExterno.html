@@ -60,8 +60,8 @@
 
 	<script src="../../../AppScripts/Config.js"></script>
 	<script src="../../../AppScripts/Services/Interceptor.js"></script>
-	<script src="../../../AppScripts/Pages/PagosElectronicos/PagoExterno.js"></script>
-	<script src="../../../AppScripts/Services/General/PagosElectronicos/SrvPagoExterno.js"></script>
+	<script src="../../../AppScripts/Pages/PagosElectronicos/PagoExterno.js?vjs2020610"></script>
+	<script src="../../../AppScripts/Services/General/PagosElectronicos/SrvPagoExterno.js?vjs2020610"></script>
 
 
 	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
@@ -267,77 +267,79 @@
 				<div class="qodef-content-inner">
 					<div class="qodef-full-width">
 						<div class="qodef-full-width-inner">
-							<div class="vc_row wpb_row vc_row-fluid qodef-section iwt-custom-fix vc_custom_1586019624292 qodef-content-aligment-left qodef-grid-section" style="">
-								<div class="clearfix qodef-section-inner">
-									<div class="qodef-section-inner-margin clearfix">
-										<div class="wpb_column vc_column_container vc_col-sm-12 vc_col-lg-6 vc_col-md-12">
-											<div class="vc_column-inner">
-												<div class="wpb_wrapper">
-												</div>
-											</div>
-										</div><div class="wpb_column vc_column_container vc_col-sm-12 vc_col-lg-6 vc_col-md-12 vc_col-has-fill">
-											<div class="vc_column-inner vc_custom_1585496564256">
-												<div class="wpb_wrapper">
-													<div role="form" class="wpcf7" id="wpcf7-f5877-p5763-o1" lang="es-ES" dir="ltr">
-														<div class="screen-reader-response"></div>
 
 
-														<div style="margin-bottom: 4%">
-															<h3 style="text-align: center; color: #000000 !important; ">Pago Electrónico</h3>
-														</div>
+							<div class="content d-flex justify-content-center align-items-center">
 
-														<form data-ng-submit="onFormSubmit($event)">
+								<!-- Login card -->
 
-															<div style="margin-bottom: 4%; ">
-																<label style="color: #000000 !important; ">Tipo Identificación:<label class="alpaca-icon-required text-danger-400"></label></label>
-																<div id="TxtClienteTipoId"></div>
-															</div>
+								<div class="col-md-6 col-md-offset-3 vc_custom_1585496564256">
 
-															<div style="margin-bottom: 4%; ">
-																<label style="color:#000000 !important;">Número Identificación:<label class="alpaca-icon-required text-danger-400"></label></label>
-																<div id="TxtClienteIdentificacion"></div>
-															</div>
-
-															<div style="margin-bottom: 4%; ">
-																<label style="color:#000000 !important;">Nombre:<label class="alpaca-icon-required text-danger-400"></label></label>
-																<div id="TxtClienteNombre"></div>
-															</div>
-
-															<div style="margin-bottom: 4%; ">
-																<label style="color:#000000 !important;">E-mail:<label class="alpaca-icon-required text-danger-400"></label></label>
-																<div id="TxtClienteMail"></div>
-															</div>
-
-															<div style="margin-bottom: 4%; ">
-																<label style="color:#000000 !important;">Teléfono/Celular:<label class="alpaca-icon-required text-danger-400"></label></label>
-																<div id="TxtClienteTelefono"></div>
-															</div>
-
-															<div style="margin-bottom: 4%; ">
-																<label style="color: #000000 !important; ">Observaciones:</label>
-																<div id="TxtObservaciones"></div>
-															</div>
-
-															<div style="margin-bottom: 4%; ">
-																<label style="color: #000000 !important; ">Valor Pago:<label class="alpaca-icon-required text-danger-400"></label></label>
-																<div id="TxtValorPago"></div>
-															</div>
-
-															<div id="summary"></div>
-
-															<div style="">
-																<div id="BtnIniciarPago"></div>
-															</div>
-
-														</form>
-
-													</div><div class="vc_empty_space" style="height: 40px"><span class="vc_empty_space_inner"></span></div>
-												</div>
+									<form data-ng-submit="onFormSubmit($event)" style="margin-top:2%; margin-bottom:2%">
+										<div style="margin-bottom: 2%">
+											<h3 style="text-align: center; color: #000000 !important; ">Pago Electrónico</h3>
+										</div>
+										<div class="dx-field">
+											<div class="dx-field-label" style="color:#000000 !important;">Tipo Identificación:<span style="margin-left:1%" class="text-danger-400">*</span></div>
+											<div class="dx-field-value">
+												<div id="TxtClienteTipoId"></div>
 											</div>
 										</div>
-									</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label" style="color:#000000 !important;">Número Identificación:<span style="margin-left:1%" class="text-danger-400">*</span></div>
+											<div class="dx-field-value">
+												<div id="TxtClienteIdentificacion"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label" style="color:#000000 !important;">Nombre:<span style="margin-left:1%" class="text-danger-400">*</span></div>
+											<div class="dx-field-value">
+												<div id="TxtClienteNombre"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label" style="color:#000000 !important;">E-mail:<span style="margin-left:1%" class="text-danger-400">*</span></div>
+											<div class="dx-field-value">
+												<div id="TxtClienteMail"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label" style="color:#000000 !important;">Teléfono/Celular:<span style="margin-left:1%" class="text-danger-400">*</span></div>
+											<div class="dx-field-value">
+												<div id="TxtClienteTelefono"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label" style="color:#000000 !important;">Observaciones:<span style="margin-left:1%" class="text-danger-400">*</span></div>
+											<div class="dx-field-value">
+												<div id="TxtObservaciones"></div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label" style="color:#000000 !important;">Valor Pago:<span style="margin-left:1%" class="text-danger-400">*</span></div>
+											<div class="dx-field-value">
+												<div id="TxtValorPago"></div>
+											</div>
+										</div>
+
+										<div id="summary"></div>
+
+										<div class="text-right">
+											<div id="BtnIniciarPago"></div>
+										</div>
+
+									</form>
+
 								</div>
 							</div>
+
+
 							<div class="vc_row wpb_row vc_row-fluid qodef-section qodef-content-aligment-left" style="">
 								<div class="clearfix qodef-full-section-inner">
 									<div class="wpb_column vc_column_container vc_col-sm-12">

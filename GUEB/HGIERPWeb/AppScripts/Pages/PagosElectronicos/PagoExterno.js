@@ -97,7 +97,6 @@ AppPagoElectronicoExterno.controller('ControllerPagoElectronicoExterno', functio
 		tabIndex: 100007,
 		format: {
 			type: "fixedPoint",
-			precision: ptro_gen_valor_decimales
 		},
 		onValueChanged: function (data) {
 			Dato_ValorPago = data.value;

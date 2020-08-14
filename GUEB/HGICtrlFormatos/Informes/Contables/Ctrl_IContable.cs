@@ -61,29 +61,29 @@ namespace HGICtrlFormatos.Informes
 
 				switch (switchExpr)
 				{
-					case "204121":
-					case "204125":
+					case "24204121":
+					case "24204125":
 						{
 							ImprimirBalanceDePrueba(ref Inf, condicion_grupo_reporte, Fuente, Tamano, auth);
 							break;
 						}
-					case "204122":
+					case "24204122":
 						{
 							ImprimirAuxiliar(ref Inf, condicion_grupo_reporte, Fuente, Tamano, auth);
 							break;
 						}
-					case "204123":
-					case "204126":
+					case "24204123":
+					case "24204126":
 						{
 							//AMTR ImprimirComprobanteDiario(Forma.GrupoReporte, Fuente, Tamano);
 							break;
 						}
-					case "204127":
+					case "24204127":
 						{
 							//AMTR ImprimirComprobanteDiario(Forma.GrupoReporte, Fuente, Tamano);
 							break;
 						}
-					case "204124":
+					case "24204124":
 						{
 							//AMTR ImprimirBalanceDePrueba(Forma.GrupoReporte, Fuente, Tamano, 2);
 							break;
@@ -110,9 +110,9 @@ namespace HGICtrlFormatos.Informes
 			{
 				switch (Pinforme)
 				{
-					case "204121":
-					case "204124":
-					case "204125":
+					case "24204121":
+					case "24204124":
+					case "24204125":
 						{
 							GrupoReporte.ALista = new string[14];
 							GrupoReporte.ALista[0] = "Cuenta";
@@ -132,7 +132,7 @@ namespace HGICtrlFormatos.Informes
 							//GrupoReporte.ALista[13] = "Detalle";
 							break;
 						}
-					case "204122":
+					case "24204122":
 						{
 							GrupoReporte.ALista = new string[17];
 							GrupoReporte.ALista[0] = "Cuenta";
@@ -154,9 +154,9 @@ namespace HGICtrlFormatos.Informes
 							GrupoReporte.ALista[16] = "Comprobante";
 							break;
 						}
-					case "204123":
-					case "204126":
-					case "204127":
+					case "24204123":
+					case "24204126":
+					case "24204127":
 						{
 							GrupoReporte.ALista = new string[8];
 							GrupoReporte.ALista[0] = "Comprobante";
@@ -1175,27 +1175,27 @@ namespace HGICtrlFormatos.Informes
 			switch (Informe)
 			{
 				//Balance de Prueba
-				case "204121":
+				case "24204121":
 					result = new { ListaFiltros = ListaCamposBalanceDePrueba(), ListaCamposDefecto = ListaCamposDefectoBalanceDePrueba() };
 					break;
 				//Auxiliar
-				case "204122":
+				case "24204122":
 					result = new { ListaFiltros = ListaCamposAuxiliar(), ListaCamposDefecto = ListaCamposDefectoAuxiliar() };
 					break;
 					/*//Comprobante Diario
-					case "204123":
+					case "24204123":
 						break;
 					//Inventario y Balance
-					case "204124":
+					case "24204124":
 						break;
 					//Libro Mayor
-					case "204125":
+					case "24204125":
 						break;
 					//Caja Diario
-					case "204126":
+					case "24204126":
 						break;
 					//Cuenta y Razón
-					case "204127":
+					case "24204127":
 						break;*/
 			}
 			return result;

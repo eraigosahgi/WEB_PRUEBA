@@ -23,7 +23,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		placeholder: "",
 	});
 	//Consultar lista de informes a los que tiene permiso	
-	SrvInformes.ObtenerInformes("10411").then(function (result) {
+	SrvInformes.ObtenerInformes("2310411").then(function (result) {
 
 		$('#Lista_Informes').dxSelectBox({
 			placeholder: "Seleccione el Informe",
@@ -181,7 +181,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 						}
 
 						var reporte = {
-							InformePadre: "10411",
+							InformePadre: "2310411",
 							Informe: txt_hgi_Informe_Documentos,
 							ExpresadoEn: txt_hgi_Expresado_En,
 							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Documentos,

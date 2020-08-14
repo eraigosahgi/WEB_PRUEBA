@@ -119,91 +119,91 @@ namespace HGICtrlFormatos.Informes
 				var switchExpr = condicion_grupo_reporte.Informe;
 				switch (switchExpr)
 				{
-					case "104111":
+					case "23104111":
 						{
 							ImprimirDocumentos(ref Inf, condicion_grupo_reporte, Fuente, Tamano, auth);
 							break;
 						}
 
-					case "104113":
+					case "23104113":
 						{
 							//ImprimirDetalle[GrupoReporte, Fuente, Tamano];
 							break;
 						}
 
-					case "104114":
+					case "23104114":
 						{
 							//ImprimirDetalleT[GrupoReporte, Fuente, Tamano];
 							break;
 						}
 
-					case "104115":
+					case "23104115":
 						{
 							//ImprimirComparativo[GrupoReporte, Fuente, Tamano];
 							break;
 						}
 
-					case "104116":
+					case "23104116":
 						{
 							//ImprimirConsecutivos[GrupoReporte, Fuente, Tamano, ChkFiltro1.Checked];
 							break;
 						}
 
-					case "104118":
+					case "23104118":
 						{
 							//ImprimirComprobanteDiarioT[GrupoReporte, Fuente, Tamano];
 							break;
 						}
 
-					case "104117":
+					case "23104117":
 						{
 							//ImprimirComprobanteDiario[GrupoReporte, Fuente, Tamano];
 							break;
 						}
 
-					case "104112":
+					case "23104112":
 						{
 							//ImprimirDocumentosT[GrupoReporte, Fuente, Tamano];
 							break;
 						}
 
-					case "104119":
+					case "23104119":
 						{
 							//ImprimirCuadre[GrupoReporte, Fuente, Tamano];
 							break;
 						}
 
-					case "1041191":
+					case "231041191":
 						{
 							//ImprimirDocumentosPago[GrupoReporte, Fuente, Tamano];
 							break;
 						}
 
-					case "1041192":
+					case "231041192":
 						{
 							//ImprimirDocumentosDetalle[GrupoReporte, Fuente, Tamano];
 							break;
 						}
 
-					case "1041193":
+					case "231041193":
 						{
 							//ImprimirHoras[GrupoReporte, Fuente, Tamano];
 							break;
 						}
 
-					case "1041194":
+					case "231041194":
 						{
 							//ImprimirCierreDiario[GrupoReporte, Fuente, Tamano];
 							break;
 						}
 
-					case "1041195":
+					case "231041195":
 						{
 							//ImprimirDocActivados[GrupoReporte, Fuente, Tamano];
 							break;
 						}
 
-					case "1041196":
+					case "231041196":
 						{
 							//ImprimirAdmonTurnos[GrupoReporte, Fuente, Tamano];
 							break;
@@ -4066,7 +4066,7 @@ namespace HGICtrlFormatos.Informes
 			switch (Informe)
 			{
 				//Documentos
-				case "104111":
+				case "23104111":
 					result = new { ListaFiltros = ListaCamposDocumento(), ListaCamposDefecto = ListaCamposDefectoDocumento() };
 					break;
 			}

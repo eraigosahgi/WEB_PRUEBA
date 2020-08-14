@@ -18,7 +18,7 @@ app.controller('InformesContablesController', function InformesContablesControll
 		placeholder: "",
 	});
 	//Consultar lista de informes a los que tiene permiso	
-	SrvInformes.ObtenerInformesContables("20412").then(function (result) {
+	SrvInformes.ObtenerInformesContables("2420412").then(function (result) {
 
 		$('#Lista_Informes').dxSelectBox({
 			placeholder: "Seleccione el Informe",
@@ -96,7 +96,7 @@ app.controller('InformesContablesController', function InformesContablesControll
 							txt_hgi_Fecha_Hasta_Informe_contable = txt_hgi_Fecha_Desde_Informe_contable;
 
 						var reporte = {
-							InformePadre: "20412",
+							InformePadre: "2420412",
 							Informe: txt_hgi_Informe_contable,
 							ExpresadoEn: txt_hgi_Expresado_En,
 							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_contable,
@@ -511,11 +511,11 @@ app.controller('InformesContablesController', function InformesContablesControll
 			$('#TextChkFiltro1').text("");
 			$("#ChkFiltro1").dxCheckBox({ visible: false });
 
-			if (txt_hgi_Informe_contable == "204121") {
+			if (txt_hgi_Informe_contable == "24204121") {
 				$("#RBFechas").dxRadioGroup({ disabled: true });
 			}
 
-			if (txt_hgi_Informe_contable == "204122") {
+			if (txt_hgi_Informe_contable == "24204122") {
 				$("#RBFechas").dxRadioGroup({ disabled: false });
 				$('#TextChkFiltro1').text("Base");
 				$("#ChkFiltro1").dxCheckBox({ visible: true });
