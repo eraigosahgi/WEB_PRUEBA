@@ -1,5 +1,7 @@
 ﻿using HGICtrlGeneral;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Objetos;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -46,17 +48,21 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			{
 				ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
 				Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
 
 				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
 
+				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(auth);
+				PermisoUsuario opcion_usuario = new PermisoUsuario();
+				opcion_usuario = clase_permisos.ConsultarPorUsuario(auth.App_Usuario, CodigoOpcion).FirstOrDefault();
+
 				object resultado = new
 				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
+					opcion_usuario.Ingresar,
+					opcion_usuario.Editar,
+					opcion_usuario.Eliminar,
 					Datos = Convertir(empresa)
 				};
 

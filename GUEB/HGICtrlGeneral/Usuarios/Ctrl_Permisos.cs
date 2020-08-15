@@ -21,7 +21,7 @@ namespace HGICtrlGeneral.Usuarios
 		public List<PermisoUsuario> ConsultarPorUsuario(string StrIdUsuario, string opcion_usuario = "*")
 		{
 			try
-			{  
+			{
 
 
 				List<PermisoUsuario> lista_permisos = (from OpcUsuario in context.TblOpcXUsuario
@@ -56,8 +56,8 @@ namespace HGICtrlGeneral.Usuarios
 				// obtiene los perfiles del usuario 
 				List<string> perfiles = (from OpcXprofile in context.TblOpcXPerfil
 										 join usuarioXPerfil in context.TblUsuariosXPerfil on OpcXprofile.Perfil equals usuarioXPerfil.Perfil
-										 where (usuarioXPerfil.Usuario.Equals(StrIdUsuario))	
-										 && OpcXprofile.Aplicacion ==this.autenticacion.App_Codigo
+										 where (usuarioXPerfil.Usuario.Equals(StrIdUsuario))
+										 && OpcXprofile.Aplicacion == this.autenticacion.App_Codigo
 										 select usuarioXPerfil.Perfil).Distinct().ToList();
 
 
@@ -289,13 +289,10 @@ namespace HGICtrlGeneral.Usuarios
 		{
 			try
 			{
-				// obtiene aplicaciones relacionadas
-				List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
-
 				var datos = (from opciones_por_usuario in context.TblOpcXUsuario
 							 join opciones in context.TblOpciones on opciones_por_usuario.Opcion equals opciones.IdOpcion
 							 where opciones_por_usuario.Usuario.Equals(usuario)
-							 && ids_apps.Contains(opciones.Aplicacion) // opción de aplicación relacionada
+							 && opciones.Aplicacion == this.autenticacion.App_Codigo // opción de aplicación relacionada
 							 && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 							 && !string.IsNullOrEmpty(opciones.StrClaseCss)
 							 select new
@@ -387,7 +384,7 @@ namespace HGICtrlGeneral.Usuarios
 		/// </summary>
 		/// <param name="usuario"></param>
 		/// <returns></returns>
-		public List<PermisoUsuario> ConsultarListaInformes(string usuario,string informes)
+		public List<PermisoUsuario> ConsultarListaInformes(string usuario, string informes)
 		{
 			try
 			{
@@ -573,7 +570,7 @@ namespace HGICtrlGeneral.Usuarios
 
 
 
-	
+
 	}
 }
 
