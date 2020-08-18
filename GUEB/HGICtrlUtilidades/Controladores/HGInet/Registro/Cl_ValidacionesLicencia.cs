@@ -99,7 +99,7 @@ namespace HGICtrlUtilidades
 				Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
 				url_licencia = clase_configuraciones.ObtenerUrl(url_plataforma, AmbientesUrl.HGInetLicencia, 1);
 
-				string ruta_rest = string.Format("{0}Api/ValidarLicenciamientoHappgi", "http://localhost:50721/");
+				string ruta_rest = string.Format("{0}Api/ValidarLicenciamientoHappgi", url_licencia);
 				RespuestaLicenciaHappgi respuesta = new RespuestaLicenciaHappgi();
 
 				if (objeto_principal == null)
