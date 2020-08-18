@@ -90,12 +90,11 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 						}
 					}
 
-					if (response.DatosAdicionales != null) {
-						if (response.DatosAdicionales.RutaServiciosWeb == null || response.DatosAdicionales.RutaServiciosWeb == "")
+					if (response.IP == null || response.IP == "")
 							throw new Error("No se encontró registrada una dirección IP en la licencia.");
 						else {
 
-							sessionStorage.setItem("RutaServicios", response.DatosAdicionales.RutaServiciosWeb);
+						sessionStorage.setItem("RutaServicios", response.IP);
 
 
 							SrvAutenticacion.Authentication(empresa_identificacion, usuario_codigo, usuario_clave, response).then(function (response) {
@@ -142,7 +141,6 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 								});
 							});
 						}
-					}
 				}
 				else
 					throw new Error("No se encontró la licencia de uso del producto.");

@@ -133,4 +133,46 @@ namespace HGICtrlUtilidades
 		public bool ProcesoExitoso { get; set; }
 		public Notificacion Notificacion { get; set; }
 	}
+
+	public class RespuestaLicenciaHappgi
+	{
+		public DateTime FechaContrato { get; set; }
+		public DateTime FechaVencimiento { get; set; }
+		public DateTime FechaProximaValidacion { get; set; }
+		public string TerceroTipoId { get; set; }
+		public string TerceroIdentificacion { get; set; }
+		public short TerceroDv { get; set; }
+		public string TerceroNombre { get; set; }
+		public string IP { get; set; }
+		/// <summary>
+		/// Información del servidor
+		/// </summary>
+		public InformacionServidor InfoServidor { get; set; }
+		/// <summary>
+		/// Lista de licencias registradas para el tercero
+		/// </summary>
+		public List<Licencia> LicenciasRegistradas { get; set; }
+		/// <summary>
+		/// Error Generado
+		/// </summary>
+		public Notificacion Notificacion { get; set; }
+	}
+
+	public class Licencia
+	{
+		public int LicenciaCodigo { get; set; }
+		public string AplicacionCodigo { get; set; }
+		public string AplicacionDescripcion { get; set; }
+		public int EdicionAplicativo { get; set; }
+		public string EdicionDescripcion { get; set; }
+		public int NumeroCompanias { get; set; }
+		public int NumeroEmpresas { get; set; }
+		public int NumeroAccesos { get; set; }
+		public int EstadoLicencia { get; set; }
+		/// <summary>
+		/// Error Generado
+		/// </summary>
+		public Notificacion Notificacion { get; set; }
+	}
+
 }

@@ -4,8 +4,8 @@
 })
 .service('SrvUsuarios', function ($http, $location, $q) {
 
-	this.CambioEmpresa = function (anyo, periodo, empresa_codigo, modo, valor_letras) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/CambioEmpresa?anyo=' + anyo + '&periodo=' + periodo + '&empresa_codigo=' + empresa_codigo + '&modo=' + modo + '&valor_letras=' + valor_letras, method: 'Put' }).then(function (response) {
+	this.CambioEmpresa = function (anyo, periodo, empresa_codigo, modo, valor_letras, aplicacion) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/CambioEmpresa?anyo=' + anyo + '&periodo=' + periodo + '&empresa_codigo=' + empresa_codigo + '&modo=' + modo + '&valor_letras=' + valor_letras + '&aplicacion=' + aplicacion, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -13,8 +13,8 @@
 		});
 	};
 
-	this.CambioModulo = function (codigo_app, edicion) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/CambioModulo?codigo_app=' + codigo_app + '&edicion=' + edicion, method: 'Put' }).then(function (response) {
+	this.CambioModulo = function (codigo_app) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/CambioModulo?codigo_app=' + codigo_app, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

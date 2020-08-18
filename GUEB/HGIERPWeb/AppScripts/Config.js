@@ -142,6 +142,7 @@ function SessionStorageToken(response) {
 		sessionStorage.setItem("Menu", response.Menu);
 		sessionStorage.setItem("DatosUsuario", response.DatosUsuario);
 		sessionStorage.setItem("ListadoEmpresas", response.ListadoEmpresas);
+		sessionStorage.setItem("ListadoModulos", response.ListadoModulos);
 	}
 }
 

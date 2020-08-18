@@ -182,9 +182,10 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 		empresa_codigo = datos_usuario[0].IntEmpresaAd,
 		modo = datos_usuario[0].IntModoCo,
 		valor_letras = datos_usuario[0].StrMoneda;
+		aplicacion = datos_usuario[0].Aplicacion;
 
 		//anyo, periodo, empresa_codigo, modo, valor_letras, empresa_identificacion
-		SrvUsuarios.CambioEmpresa(anyo, periodo, datos_empresa.IntIdEmpresa, modo, valor_letras).then(function (response) {
+		SrvUsuarios.CambioEmpresa(anyo, periodo, datos_empresa.IntIdEmpresa, modo, valor_letras, aplicacion).then(function (response) {
 
 			try {
 				if (response != null) {
@@ -220,15 +221,11 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 	};
 
 	$scope.CambiarAplicacion = function CambiarAplicacion(datos_app) {
-		$scope.ListadoAplicaciones = datos_apps;
 
-		for (var i = 0; i < datos_apps.length; i++) {
-			if (datos_apps[i].CodigoApp == datos_app.CodigoApp) {
-				$('#LblAplicacionActual').text(datos_apps[i].NombreApp);
-			}
-		}
+		if (datos_app.Notificacion)
 
-		SrvUsuarios.CambioModulo(datos_app.CodigoApp, datos_app.EdicionApp).then(function (response) {
+
+		SrvUsuarios.CambioModulo(datos_app.AplicacionCodigo).then(function (response) {
 
 			try {
 				if (response != null) {
@@ -237,7 +234,7 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 						throw new Error(response.Notificacion.Mensaje);
 					else {
 						if (response.JwtToken != null && response.JwtToken != "") {
-							sessionStorage.setItem("AplicacionCodigo", datos_app.CodigoApp)
+							sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
 							SessionStorageToken(response);
 							//#!/Master.html
 							window.location.assign('Master.html');
@@ -268,6 +265,7 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 
 		var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
 		var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+		var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
 
 		if (lista_empresas != undefined || lista_empresas != null) {
 			$scope.ListadoEmpresas = lista_empresas;
@@ -284,20 +282,24 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 			}
 		}
 
+		if (datos_usuario != undefined || datos_usuario != null)
+			sessionStorage.setItem("AplicacionCodigo", datos_usuario[0].Aplicacion);
 
-		$scope.ListadoAplicaciones = datos_apps;
-		console.log(datos_apps);
-		var cod_app = sessionStorage.getItem("AplicacionCodigo");
-		if (cod_app == null) {
-			sessionStorage.setItem("AplicacionCodigo", datos_apps[0].CodigoApp)
-			$('#LblAplicacionActual').text(datos_apps[0].NombreApp);
-		}
-		else {
-			for (var i = 0; i < datos_apps.length; i++) {
-				if (datos_apps[i].CodigoApp == cod_app)
-					$('#LblAplicacionActual').text(datos_apps[i].NombreApp);
+		if (lista_modulos != undefined || lista_modulos != null) {
+			$scope.ListadoAplicaciones = lista_modulos;
+
+			var cod_app = sessionStorage.getItem("AplicacionCodigo");
+			if (cod_app == null) {
+				$('#LblAplicacionActual').text(lista_modulos[0].AplicacionDescripcion);
+			}
+			else {
+				for (var i = 0; i < lista_modulos.length; i++) {
+					if (lista_modulos[i].AplicacionCodigo == cod_app)
+						$('#LblAplicacionActual').text(lista_modulos[i].AplicacionDescripcion);
+				}
 			}
 		}
+
 	};
 
 	$scope.CerrarSession = function () {
@@ -320,7 +322,6 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 
 });
 
-var datos_apps = [{ CodigoApp: 23, NombreApp: "Happgi", EdicionApp: -1 }, { CodigoApp: 24, NombreApp: "Happgi Contable", EdicionApp: 1 }];
 app.controller("homeController", function ($scope, $location, $route) {
 	$('#lbltituloPagina').text("");
 	$('#lblRutaPagina').text("Inicio");

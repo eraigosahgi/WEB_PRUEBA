@@ -46,7 +46,7 @@ namespace HGIWebApi.ApiControllers
 		public HttpResponseMessage SolicitarCambioClave(RespuestaLicenciamiento respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string url_plataforma)
 		{
 			try
-			{				
+			{
 
 				ModeloAutenticacion authentication = ConstruirModelo(respuesta_licenciamiento, usuario_codigo);
 
@@ -147,7 +147,7 @@ namespace HGIWebApi.ApiControllers
 		public HttpResponseMessage ValidarIdCambioClave(RespuestaLicenciamiento respuesta_licenciamiento, Guid id_seguridad)
 		{
 			try
-			{				
+			{
 				ModeloAutenticacion authentication = ConstruirModelo(respuesta_licenciamiento);
 
 				HGICtrlGeneral.Usuarios.Ctrl_Usuarios ctrl_usuarios = new HGICtrlGeneral.Usuarios.Ctrl_Usuarios(authentication);
@@ -201,11 +201,11 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/Usuarios/CambioEmpresa")]
-		public HttpResponseMessage CambioEmpresa(short anyo, short periodo, short empresa_codigo, short modo, string valor_letras)
+		public HttpResponseMessage CambioEmpresa(short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, string aplicacion)
 		{
 			try
 			{
-				AutenticacionRespuesta respuesta_token = JwtManager.CambiarEmpresa(anyo, periodo, empresa_codigo, modo, valor_letras, User);
+				AutenticacionRespuesta respuesta_token = JwtManager.CambiarEmpresa(anyo, periodo, empresa_codigo, modo, valor_letras, User, aplicacion);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
 			}
@@ -223,11 +223,11 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/Usuarios/CambioModulo")]
-		public HttpResponseMessage CambioModulo(int codigo_app, int edicion)
+		public HttpResponseMessage CambioModulo(string codigo_app)
 		{
 			try
 			{
-				AutenticacionRespuesta respuesta_token = JwtManager.CambiarAplicacion(codigo_app, edicion, User);
+				AutenticacionRespuesta respuesta_token = JwtManager.CambiarAplicacion(codigo_app, User);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
 			}

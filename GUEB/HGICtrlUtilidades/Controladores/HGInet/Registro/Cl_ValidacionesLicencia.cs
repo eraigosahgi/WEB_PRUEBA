@@ -90,6 +90,70 @@ namespace HGICtrlUtilidades
 			}
 		}
 
+		public RespuestaLicenciaHappgi ValidarLicenciaHappgi(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_plataforma)
+		{
+			string url_licencia = string.Empty;
+			try
+			{
+
+				Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
+				url_licencia = clase_configuraciones.ObtenerUrl(url_plataforma, AmbientesUrl.HGInetLicencia, 1);
+
+				string ruta_rest = string.Format("{0}Api/ValidarLicenciamientoHappgi", "http://localhost:50721/");
+				RespuestaLicenciaHappgi respuesta = new RespuestaLicenciaHappgi();
+
+				if (objeto_principal == null)
+					throw new ApplicationException("Datos de la petición inválidos.");
+
+				if (datos_licencia == null)
+					throw new ApplicationException("Datos de la licencia inválidos.");
+
+				if (string.IsNullOrWhiteSpace(objeto_principal.IdentificacionEmpresa) || objeto_principal.IdentificacionEmpresa.Equals("0"))
+					throw new ApplicationException("Identificación de la empresa inválido.");
+
+				try
+				{
+					string objeto_hijo = JsonConvert.SerializeObject(datos_licencia);
+
+					//Construye la llave para la encripción de los datos.
+
+					string llave_encripta = string.Empty;
+
+					llave_encripta = string.Format("{0}#{1}", datos_licencia.IdentificacionEmpresa, datos_licencia.CodigoAplicativo);
+
+					//Encripta el objeto de tipo datos_adicionales en formato json empleando la llave de seguridad.
+					string encripta = Cl_Seguridad.Encryption(objeto_hijo, llave_encripta);
+
+					//Asigna la encripción de los datos al objeto principal.
+					objeto_principal.DatosAdicionales = encripta;
+
+				}
+				catch (Exception excepcion)
+				{
+					throw new ApplicationException(string.Format("Error en la serialización de los datos de la licencia. {0}", excepcion.Message), excepcion.InnerException);
+				}
+
+				//Realiza la petición a la Api/ValidarLicenciamiento enviando los datos de la petición en b64.
+				Cl_ClienteRest<RespuestaLicenciaHappgi> cliente = new Cl_ClienteRest<RespuestaLicenciaHappgi>(string.Format("{0}", ruta_rest), TipoContenido.Applicationjson.GetHashCode(), "");
+				try
+				{
+					respuesta = cliente.POST(objeto_principal);
+				}
+				catch (Exception ex)
+				{
+					var cod = cliente.CodHttp;
+					throw new ApplicationException(ex.Message, ex.InnerException);
+				}
+
+				return respuesta;
+			}
+			catch (Exception excepcion)
+			{
+				//RegistroLog.RegistroLog.EscribirLog(new Exception(string.Format("ValidarLicencia: Ruta Conexión: {0}; {1}", url_principal, JsonConvert.SerializeObject(excepcion))), MensajeCategoria.Licencia, MensajeTipo.Ninguno, MensajeAccion.consulta);
+				string mensaje = excepcion.InnerException != null ? string.Format("{0} {1} {2}", excepcion.Message, excepcion.InnerException.Message, url_licencia) : string.Format("{0} {1}", excepcion.Message, url_licencia);
+				throw new ApplicationException(mensaje);
+			}
+		}
 
 		/// <summary>
 		/// Obtiene los datos de licencia.
@@ -162,6 +226,95 @@ namespace HGICtrlUtilidades
 
 
 					respuesta_licencia = ValidarLicencia(objeto_principal, datos_licencia, url_plataforma);
+
+					if (respuesta_licencia != null)
+					{
+						// si la respuesta es Ok, se almacena la información de la licencia.
+						if (respuesta_licencia.Notificacion != null)
+						{
+							if (respuesta_licencia.Notificacion.Codigo == NotificacionCodigo.OK)
+							{
+								string json_licencia = JsonConvert.SerializeObject(respuesta_licencia);
+
+								if (!Cl_Directorio.ValidarExistencia(ruta_licencia))
+									Cl_Directorio.CrearDirectorio(ruta_licencia);
+
+								//Almacena el archivo en los dms
+								System.IO.File.WriteAllText(ruta_licencia_completa, json_licencia);
+							}
+						}
+					}
+
+				}
+
+				return respuesta_licencia;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public RespuestaLicenciaHappgi ProcesarLicenciaHappgi(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_plataforma, string ruta_fisica)
+		{
+			try
+			{
+				RespuestaLicenciaHappgi respuesta_licencia = null;
+
+				string ruta_licencia = string.Format(@"{0}\dms\Licencias", ruta_fisica).Replace("\\", @"\");
+
+				string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, objeto_principal.IdentificacionEmpresa);
+
+				bool valida_licencia = true;
+
+				//validar existencia de archivo.
+				if (File.Exists(ruta_licencia_completa))
+				{
+					var webRequest = WebRequest.Create(ruta_licencia_completa);
+
+					using (var response = webRequest.GetResponse())
+					using (var content = response.GetResponseStream())
+					using (var reader = new StreamReader(content))
+					{
+						string json = reader.ReadToEnd();
+
+						if (!string.IsNullOrWhiteSpace(json))
+						{
+							try
+							{
+								respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciaHappgi>(json);
+
+								if (respuesta_licencia != null)
+								{
+									//Valida si se debe validar o no la licencia.
+									if (respuesta_licencia.FechaProximaValidacion != null)
+										if (respuesta_licencia.FechaProximaValidacion.Date >= Cl_Fecha.GetFecha().Date)
+											valida_licencia = false;
+										else
+											valida_licencia = true;
+								}
+							}
+							catch (Exception)
+							{
+								valida_licencia = true;
+							}
+						}
+					}
+				}
+
+				//sino existe, consultar ruta de licenciamiento y almacenar información si la licencia es éxitosa.
+				if (valida_licencia)
+				{
+					try
+					{
+						Cl_Archivo.Borrar(ruta_licencia_completa);
+					}
+					catch (Exception)
+					{
+					}
+
+
+					respuesta_licencia = ValidarLicenciaHappgi(objeto_principal, datos_licencia, url_plataforma);
 
 					if (respuesta_licencia != null)
 					{

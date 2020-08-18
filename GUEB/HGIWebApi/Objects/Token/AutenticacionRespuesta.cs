@@ -13,6 +13,7 @@ namespace HGIWebApi.Objects
 		public string Menu { get; set; }
 		public string DatosUsuario { get; set; }
 		public string ListadoEmpresas { get; set; }
+		public string ListadoModulos { get; set; }
 		public DateTime PasswordExpiration { get; set; }
 		public Notificacion Notificacion { get; set; }
 	}

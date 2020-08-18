@@ -32,7 +32,7 @@ namespace HGIWebApi.ApiControllers
 		[AllowAnonymous]
 		[HttpPost]
 		[Route("Api/Authentication")]
-		public HttpResponseMessage Authentication(RespuestaLicenciamiento respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string usuario_clave)
+		public HttpResponseMessage Authentication(RespuestaLicenciaHappgi respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string usuario_clave)
 		{
 			try
 			{

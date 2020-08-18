@@ -41,7 +41,7 @@ namespace HGIERPWeb.Controllers.Registro
 				
 				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
 
-				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ProcesarLicencia(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica);
+				RespuestaLicenciaHappgi respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica);
 				
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_licencia);
 			}

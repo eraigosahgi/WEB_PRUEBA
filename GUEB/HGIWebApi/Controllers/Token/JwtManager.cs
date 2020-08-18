@@ -32,7 +32,7 @@ namespace WebApi.Jwt
 		/// <param name="usuario_codigo"></param>
 		/// <param name="usuario_clave"></param>
 		/// <returns></returns>
-		public static AutenticacionRespuesta GenerateToken(RespuestaLicenciamiento respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string usuario_clave)
+		public static AutenticacionRespuesta GenerateToken(RespuestaLicenciaHappgi respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string usuario_clave, string codigo_app = "")
 		{
 			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
@@ -52,9 +52,9 @@ namespace WebApi.Jwt
 
 				InformacionServidor info_servidor = new InformacionServidor();
 
-				if (respuesta_licenciamiento.DatosAdicionales.InfoServidor != null)
+				if (respuesta_licenciamiento.InfoServidor != null)
 				{
-					info_servidor = respuesta_licenciamiento.DatosAdicionales.InfoServidor;
+					info_servidor = respuesta_licenciamiento.InfoServidor;
 
 					if (string.IsNullOrWhiteSpace(info_servidor.Servidor))
 						throw new ApplicationException("Servidor Requerido.");
@@ -68,7 +68,23 @@ namespace WebApi.Jwt
 					if (string.IsNullOrWhiteSpace(info_servidor.ClaveBaseDatos))
 						throw new ApplicationException("Clave de Base de Datos Requerida.");
 
-					ModeloAutenticacion authentication = new ModeloAutenticacion(empresa_identificacion, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.CodigoAplicativo), respuesta_licenciamiento.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
+					Licencia licencia_autenticacion = new Licencia();
+
+					if (string.IsNullOrWhiteSpace(codigo_app))
+					{
+						licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.Where(x => x.Notificacion.Codigo == NotificacionCodigo.OK).FirstOrDefault();
+					}
+					else
+					{
+						licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.Where(x => x.AplicacionCodigo.Equals(codigo_app)).FirstOrDefault();
+						if (licencia_autenticacion.Notificacion.Codigo != NotificacionCodigo.OK)
+							throw new ApplicationException(licencia_autenticacion.Notificacion.Mensaje);
+					}
+
+					if (licencia_autenticacion == null)
+						throw new ApplicationException("No se encontró la licencia de uso del producto.");
+
+					ModeloAutenticacion authentication = new ModeloAutenticacion(empresa_identificacion, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(licencia_autenticacion.AplicacionCodigo), licencia_autenticacion.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
 
 					Ctrl_Usuarios ctrl_usuario = new Ctrl_Usuarios(authentication);
 					TblUsuarios datos_usuarios = ctrl_usuario.Consultar(usuario_codigo, usuario_clave);
@@ -146,7 +162,8 @@ namespace WebApi.Jwt
 						item.IntAnoAd,
 						item.IntPeriodoAd,
 						item.IntModoCo,
-						item.StrMoneda
+						item.StrMoneda,
+						Aplicacion = licencia_autenticacion.AplicacionCodigo,
 					}));
 
 					respuesta_token.DatosUsuario = json_usuario;
@@ -164,6 +181,18 @@ namespace WebApi.Jwt
 					}));
 
 					respuesta_token.ListadoEmpresas = json_empresas;
+
+					string json_modulos = JsonConvert.SerializeObject(respuesta_licenciamiento.LicenciasRegistradas.Select(item => new
+					{
+						item.AplicacionCodigo,
+						item.AplicacionDescripcion,
+						item.EdicionAplicativo,
+						item.EdicionDescripcion,
+						item.EstadoLicencia,
+						item.Notificacion
+					}));
+
+					respuesta_token.ListadoModulos = json_modulos;
 
 					try
 					{
@@ -198,8 +227,8 @@ namespace WebApi.Jwt
 							new Claim("BaseDatos",info_servidor.BaseDatos),
 							new Claim("ClaveBd",info_servidor.ClaveBaseDatos),
 							new Claim("UsuarioBd",info_servidor.UsuarioBd),
-							new Claim("CodigoAplicativo",respuesta_licenciamiento.CodigoAplicativo.ToString()),
-							new Claim("EdicionAplicativo",respuesta_licenciamiento.EdicionAplicativo.ToString()),
+							new Claim("CodigoAplicativo",licencia_autenticacion.AplicacionCodigo.ToString()),
+							new Claim("EdicionAplicativo",licencia_autenticacion.EdicionAplicativo.ToString()),
 
 							new Claim("UsuarioCodigoEmpresa",datos_usuarios.IntEmpresaAd.ToString()),
 							new Claim("UsuarioAnyo",datos_usuarios.IntAnoAd.ToString()),
@@ -209,9 +238,9 @@ namespace WebApi.Jwt
 							new Claim("UsuarioFechaUa",(datos_usuarios.DatUaAd==null)? Cl_Fecha.GetFecha().ToString():datos_usuarios.DatUaAd.ToString()),
 							new Claim("UsuarioToken",datos_usuarios.IdToken.ToString()),
 							new Claim("UsuarioModulo",Modulo.ToString()),
-							new Claim("NumeroAccesosApp",respuesta_licenciamiento.DatosAdicionales.NumeroAccesosApp.ToString()),
-							new Claim("NumeroEmpresasApp",respuesta_licenciamiento.DatosAdicionales.NumeroEmpresasApp.ToString()),
-							new Claim("NumeroCompaniasApp",respuesta_licenciamiento.DatosAdicionales.NumeroCompaniasApp.ToString()),
+							new Claim("NumeroAccesosApp",licencia_autenticacion.NumeroAccesos.ToString()),
+							new Claim("NumeroEmpresasApp",licencia_autenticacion.NumeroEmpresas.ToString()),
+							new Claim("NumeroCompaniasApp",licencia_autenticacion.NumeroCompanias.ToString()),
 
 
 						}),
@@ -241,7 +270,7 @@ namespace WebApi.Jwt
 					}
 
 					//Validamos si la cantidad de usuarios conectados es mayor o igual a la cantidad de usuarios de la licencia.
-					if (total_usuarios_conectados >= respuesta_licenciamiento.DatosAdicionales.NumeroAccesosApp)
+					if (total_usuarios_conectados >= licencia_autenticacion.NumeroAccesos)
 					{
 						//Si el usuario tiene el permiso de asignar permisos, entonces le permitimos desconectar usuarios.(Se debe definir el permiso)
 						var permiso = datos_usuarios.TblOpcXUsuario.Where(x => x.Opcion == "10512" && x.Activado == true).FirstOrDefault();
@@ -302,7 +331,7 @@ namespace WebApi.Jwt
 		/// <param name="valor_letras"></param>
 		/// <param name="User"></param>
 		/// <returns></returns>
-		public static AutenticacionRespuesta CambiarEmpresa(short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, System.Security.Principal.IPrincipal User = null)
+		public static AutenticacionRespuesta CambiarEmpresa(short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, System.Security.Principal.IPrincipal User = null, string codigo_app = "")
 		{
 			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
@@ -322,27 +351,8 @@ namespace WebApi.Jwt
 
 				if (usuario_actualizado != null)
 				{
-					RespuestaLicenciamiento respuesta_licenciamiento = new RespuestaLicenciamiento();
-					respuesta_licenciamiento.CodigoAplicativo = datos_token.CodigoAplicativo.ToString();
-					respuesta_licenciamiento.EdicionAplicativo = datos_token.EdicionAplicativo;
-
-					InformacionServidor info_servidor = new InformacionServidor();
-
-					info_servidor.Servidor = datos_token.ServidorBd;
-					info_servidor.BaseDatos = datos_token.BaseDatos;
-					info_servidor.UsuarioBd = datos_token.UsuarioBd;
-					info_servidor.ClaveBaseDatos = datos_token.ClaveBd;
-
-
-					respuesta_licenciamiento.DatosAdicionales = new InformacionAdicional();
-					respuesta_licenciamiento.DatosAdicionales.InfoServidor = new InformacionServidor();
-					respuesta_licenciamiento.DatosAdicionales.InfoServidor = info_servidor;
-					respuesta_licenciamiento.DatosAdicionales.NumeroAccesosApp = datos_token.NumeroAccesosApp;
-					respuesta_licenciamiento.DatosAdicionales.NumeroEmpresasApp = datos_token.NumeroEmpresasApp;
-					respuesta_licenciamiento.DatosAdicionales.NumeroCompaniasApp = datos_token.NumeroCompaniasApp;
-
-					respuesta_token = GenerateToken(respuesta_licenciamiento, datos_token.IdentificacionEmpresa, datos_token.CodigoUsuario, datos_token.ClaveUsuario);
-
+					RespuestaLicenciaHappgi respuesta_licenciamiento = ObtenerLicencia(datos_token.IdentificacionEmpresa);
+					respuesta_token = GenerateToken(respuesta_licenciamiento, datos_token.IdentificacionEmpresa, datos_token.CodigoUsuario, datos_token.ClaveUsuario, codigo_app);
 				}
 			}
 			catch (Exception excepcion)
@@ -353,7 +363,7 @@ namespace WebApi.Jwt
 			return respuesta_token;
 		}
 
-		public static AutenticacionRespuesta CambiarAplicacion(int codigo_app, int edicion, System.Security.Principal.IPrincipal User = null)
+		public static AutenticacionRespuesta CambiarAplicacion(string codigo_app, System.Security.Principal.IPrincipal User = null)
 		{
 			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
@@ -368,26 +378,8 @@ namespace WebApi.Jwt
 				ModeloAutenticacion modelo_autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 				Ctrl_Usuarios ctrl_usuarios = new Ctrl_Usuarios(modelo_autenticacion);
 
-				RespuestaLicenciamiento respuesta_licenciamiento = new RespuestaLicenciamiento();
-				respuesta_licenciamiento.CodigoAplicativo = codigo_app.ToString();
-				respuesta_licenciamiento.EdicionAplicativo = edicion;
-
-				InformacionServidor info_servidor = new InformacionServidor();
-
-				info_servidor.Servidor = datos_token.ServidorBd;
-				info_servidor.BaseDatos = datos_token.BaseDatos;
-				info_servidor.UsuarioBd = datos_token.UsuarioBd;
-				info_servidor.ClaveBaseDatos = datos_token.ClaveBd;
-
-
-				respuesta_licenciamiento.DatosAdicionales = new InformacionAdicional();
-				respuesta_licenciamiento.DatosAdicionales.InfoServidor = new InformacionServidor();
-				respuesta_licenciamiento.DatosAdicionales.InfoServidor = info_servidor;
-				respuesta_licenciamiento.DatosAdicionales.NumeroAccesosApp = datos_token.NumeroAccesosApp;
-				respuesta_licenciamiento.DatosAdicionales.NumeroEmpresasApp = datos_token.NumeroEmpresasApp;
-				respuesta_licenciamiento.DatosAdicionales.NumeroCompaniasApp = datos_token.NumeroCompaniasApp;
-
-				respuesta_token = GenerateToken(respuesta_licenciamiento, datos_token.IdentificacionEmpresa, datos_token.CodigoUsuario, datos_token.ClaveUsuario);
+				RespuestaLicenciaHappgi respuesta_licenciamiento = ObtenerLicencia(datos_token.IdentificacionEmpresa);
+				respuesta_token = GenerateToken(respuesta_licenciamiento, datos_token.IdentificacionEmpresa, datos_token.CodigoUsuario, datos_token.ClaveUsuario, codigo_app);
 			}
 			catch (Exception excepcion)
 			{
@@ -427,6 +419,44 @@ namespace WebApi.Jwt
 			catch (Exception)
 			{
 				return null;
+			}
+		}
+
+
+		public static RespuestaLicenciaHappgi ObtenerLicencia(string identificacion_empresa)
+		{
+			try
+			{
+
+				string cod_app = CodigosAplicativo.Happgi.GetHashCode().ToString();
+
+				Peticion objeto_peticion = new Peticion();
+				objeto_peticion.CodigoAplicativo = cod_app;
+				objeto_peticion.IdentificacionEmpresa = identificacion_empresa;
+				objeto_peticion.EdicionAplicativo = 99;
+
+				ValidarLicencia datos_licencia = new ValidarLicencia();
+				datos_licencia.CodigoAplicativo = cod_app;
+				datos_licencia.CodigoCompania = "-1";
+				datos_licencia.FechaConsulta = Cl_Fecha.GetFecha();
+				datos_licencia.IdentificacionEmpresa = identificacion_empresa;
+
+				// obtiene el parámetro de configuración para consultar la URL de Plataforma
+				string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+
+				// obtiene el parámetro de configuración para almacenar los archivos físicos
+				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+
+				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
+
+				RespuestaLicenciaHappgi respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica);
+
+				return respuesta_licencia;
+			}
+			catch (Exception)
+			{
+
+				throw;
 			}
 		}
 	}
