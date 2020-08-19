@@ -16,7 +16,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 {
 	public class ParametrosContabilidadAdmApiController : ApiController
 	{
-		private string CodigoOpcion = CodigosPermisos.Configuración;
+		private string CodigoOpcion = CodigosPermisos.ConComprobantes;
 
 		// GET: api/ComprobantesApi
 		[JwtAuthentication]
