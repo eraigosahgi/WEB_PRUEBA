@@ -105,7 +105,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
 

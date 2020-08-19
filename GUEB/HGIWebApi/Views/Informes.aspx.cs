@@ -46,7 +46,7 @@ namespace HGIWebApi.Views
 
 					switch (condicion_grupo_reporte.InformePadre)
 					{
-						case "10411":
+						case "2310411":
 							{
 								Ctrl_IDocumentos IDocumentos = new Ctrl_IDocumentos(auth, tblempresa);
 								try
@@ -60,7 +60,7 @@ namespace HGIWebApi.Views
 								break;
 							}
 
-						case "20412":
+						case "2420412":
 							{
 								Ctrl_IContable IContable = new Ctrl_IContable(auth, tblempresa);
 								try

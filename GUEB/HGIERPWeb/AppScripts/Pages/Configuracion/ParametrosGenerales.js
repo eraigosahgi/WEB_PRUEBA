@@ -202,7 +202,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			//Campos Pestaña Contable
 			$("#TxtPrm_Contable_IntInterfazLinea").dxCheckBox({
 				tabIndex: opcion_permiso + 1011,
-				text: 'Contabilizacón en Línea',
+				text: 'Contabilización en Línea',
 				value: datos.IntInterfazLinea,
 				disabled: true,
 				onValueChanged: function (data) {
@@ -236,7 +236,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 			$("#TxtPrm_Contable_IntDescuadreInterfaz").dxCheckBox({
 				tabIndex: opcion_permiso + 1013,
-				text: 'Activa',
+				text: 'Descuadre Interfaz',
 				value: datos.IntDescuadreInterfaz,
 				disabled: true,
 				onValueChanged: function (data) {

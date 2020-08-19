@@ -143,6 +143,7 @@ namespace HGICtrlGeneral.Localizacion
 		public List<TblCCosto> Consultar()
 		{
 			var datos = (from item in context.TblCCosto
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 						 select item).ToList();
 
 			return datos;
@@ -160,6 +161,7 @@ namespace HGICtrlGeneral.Localizacion
 
 			var datos = (from item in context.TblCCosto
 						 where item.StrIdCCosto.Equals(codigo)
+						 && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 						 select item).FirstOrDefault();
 
 			return datos;

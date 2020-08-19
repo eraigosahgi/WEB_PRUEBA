@@ -328,11 +328,8 @@ namespace HGICtrlGeneral.Usuarios
 		{
 			try
 			{
-				// obtiene aplicaciones relacionadas
-				List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
-
 				var datos = (from opciones in context.TblOpciones
-							 where ids_apps.Contains(opciones.Aplicacion) // opción de aplicación relacionada
+							 where opciones.Aplicacion == this.autenticacion.App_Codigo // opción de aplicación relacionada
 							 && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 							 select new
 							 {
@@ -354,6 +351,7 @@ namespace HGICtrlGeneral.Usuarios
 				{
 					TblOpcXUsuario objeto = new TblOpcXUsuario();
 					objeto.Opcion = item.Codigo;
+					objeto.Aplicacion = this.autenticacion.App_Codigo;
 					objeto.Usuario = usuario;
 					objeto.Activado = item.Activado;
 					objeto.Editar = item.Editar;

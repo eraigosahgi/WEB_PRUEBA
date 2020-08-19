@@ -135,6 +135,7 @@ namespace HGICtrlContable.ActivosFijos
 			try
 			{
 				var datos = (from item in context.TblConActivos
+							 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 							 select item).ToList();
 
 				return datos;
@@ -182,6 +183,7 @@ namespace HGICtrlContable.ActivosFijos
 
 				var datos = (from item in context.TblConActivos
 							 where item.IdSeguridad == IdSeguridad
+							 && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 							 select item).FirstOrDefault();
 
 				return datos;

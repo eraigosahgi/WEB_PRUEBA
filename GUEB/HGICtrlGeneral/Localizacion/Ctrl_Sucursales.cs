@@ -144,6 +144,7 @@ namespace HGICtrlGeneral.Localizacion
 		public List<TblSucursales> Consultar()
 		{
 			var datos = (from item in context.TblSucursales
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 						 select item).ToList();
 
 			return datos;
@@ -161,6 +162,7 @@ namespace HGICtrlGeneral.Localizacion
 
 			var datos = (from item in context.TblSucursales
 						 where item.StrIdSucursal.Equals(codigo)
+						 && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 						 select item).FirstOrDefault();
 
 			return datos;
