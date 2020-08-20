@@ -477,6 +477,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 
 					resultado.forEach(function callback(Opcion) {
 						var ObjOpcion = ({
+							Aplicacion: Opcion.Aplicacion,
 							Opcion: Opcion.Codigo,
 							Usuario: txt_hgi_UsuariosPermisos_Usuario,
 							Activado: Opcion.Activado,

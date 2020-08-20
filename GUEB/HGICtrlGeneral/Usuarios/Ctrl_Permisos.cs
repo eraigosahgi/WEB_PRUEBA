@@ -300,6 +300,7 @@ namespace HGICtrlGeneral.Usuarios
 								 Codigo = opciones.IdOpcion,
 								 Dependencia = opciones.OpcionPadre,
 								 opciones.Descripcion,
+								 opciones_por_usuario.Aplicacion,
 								 opciones_por_usuario.Activado,
 								 opciones_por_usuario.Editar,
 								 opciones_por_usuario.Ingresar,
@@ -333,6 +334,7 @@ namespace HGICtrlGeneral.Usuarios
 							 && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 							 select new
 							 {
+								 Aplicacion = opciones.Aplicacion,
 								 Codigo = opciones.IdOpcion,
 								 Dependencia = opciones.OpcionPadre,
 								 opciones.Descripcion,
@@ -351,7 +353,7 @@ namespace HGICtrlGeneral.Usuarios
 				{
 					TblOpcXUsuario objeto = new TblOpcXUsuario();
 					objeto.Opcion = item.Codigo;
-					objeto.Aplicacion = this.autenticacion.App_Codigo;
+					objeto.Aplicacion = item.Aplicacion;
 					objeto.Usuario = usuario;
 					objeto.Activado = item.Activado;
 					objeto.Editar = item.Editar;
