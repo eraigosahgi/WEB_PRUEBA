@@ -285,7 +285,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 	var
 	Datos_Codigo = "",
 	Datos_Descripcion = "",
-	Datos_ControlConsecutivo = false;
+	Datos_ControlConsecutivo = 0;
 	opcion_permiso = 20133;
 	var Proceso;
 	var IdSeguridad;
