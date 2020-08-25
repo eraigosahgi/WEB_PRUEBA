@@ -72,7 +72,7 @@
     </Reference>
     <Reference Include="FworkHgi, Version=2020.6.1.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
+      <HintPath>..\..\..\HGInetERP\Codigo\HGInetFramework\bin\Debug\FworkHgi.dll</HintPath>
     </Reference>
     <Reference Include="HGInetFeAPI">
       <HintPath>..\Documentacion\Librerias\HGInetFeAPI.dll</HintPath>
@@ -362,7 +362,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54618/</IISUrl>
+          <IISUrl>http://localhost:51000/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

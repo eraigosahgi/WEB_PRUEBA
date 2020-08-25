@@ -79,6 +79,10 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\HGICtrlContable\HGICtrlContable.csproj">
+      <Project>{01B0FC5C-230C-4579-848E-5C9D433EE0E9}</Project>
+      <Name>HGICtrlContable</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGICtrlGeneral\HGICtrlGeneral.csproj">
       <Project>{a5413ced-8e8e-4032-a59e-38304dcd1723}</Project>
       <Name>HGICtrlGeneral</Name>

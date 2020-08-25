@@ -10,6 +10,7 @@ using HGICtrlUtilidades;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Administracion;
 using HGICtrlGeneral.Terceros;
+using HGICtrlContable.Movimientos;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -38,7 +39,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					throw new ApplicationException("No se encontraron datos.");
 
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
-				TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);				
+				TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
 
 				objeto = Convertir(objeto);
 
@@ -371,7 +372,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				{
 					documento.IntBienCubierto = 0;
 				}
-					
+
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -475,10 +476,10 @@ namespace HGICtrlAdministrativo.Movimientos
 			if (num_doc > 0)
 			{
 				var datos_Documento = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
-					where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-					      && Doc.IntDocumento == num_doc
-						  && Doc.TblDetalleDocumentos.Count > 0
-					select Doc).ToList();
+									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+											 && Doc.IntDocumento == num_doc
+											 && Doc.TblDetalleDocumentos.Count > 0
+									   select Doc).ToList();
 
 				return datos_Documento;
 			}
@@ -507,12 +508,12 @@ namespace HGICtrlAdministrativo.Movimientos
 			}
 
 			var datos = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
-				where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
-				      && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
-				      && (Doc.IntGestion <= contabilizado)
-				      && (Doc.TblDetalleDocumentos.Count > 0)
-					select Doc).ToList();
+						 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
+							   && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
+							   && (Doc.IntGestion <= contabilizado)
+							   && (Doc.TblDetalleDocumentos.Count > 0)
+						 select Doc).ToList();
 
 			return datos;
 		}
@@ -576,10 +577,10 @@ namespace HGICtrlAdministrativo.Movimientos
 		public List<TblDocumentos> ConsultarPorTransAux(string codigo_transaccion_aux, int documento_ref)
 		{
 			var datos = (from item in context.TblDocumentos
-					//.Include("TblDetalleDocumentos")
-				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && item.IntTranAux.Equals(codigo_transaccion_aux)
-				      && item.IntDocRef == documento_ref
+							 //.Include("TblDetalleDocumentos")
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IntTranAux.Equals(codigo_transaccion_aux)
+							   && item.IntDocRef == documento_ref
 						 select item).ToList();
 
 			return datos;
@@ -615,7 +616,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					Cl_RegistroLog.Guardar(string.Format(list_id_documento.FirstOrDefault().ToString()), "documentos", e.Message, e.InnerException.Message);
 				}
 				catch (Exception)
-				{}
+				{ }
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
@@ -680,7 +681,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				}
 
 				//Si es punto de venta y va eliminar el documento se elimina el pago
-				if (transaccion.IntPuntoVenta == 1  && seccion == 1 && operacion == 2)
+				if (transaccion.IntPuntoVenta == 1 && seccion == 1 && operacion == 2)
 				{
 					Ctrl_DocumentosPagos _pago = new Ctrl_DocumentosPagos(autenticacion);
 					_pago.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
@@ -693,7 +694,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					TblFacturaE doc_facturae = _facturae.ConsultarPorCodigo((Guid)documento.IdSeguridad);
 					if (doc_facturae != null && doc_facturae.IntProceso > 6)
 						throw new ApplicationException("El documento ya fue sincronizado a Facturación Electrónica.");
-					
+
 					//Validacion de la Factura
 					if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode())
 					{
@@ -714,11 +715,11 @@ namespace HGICtrlAdministrativo.Movimientos
 									{
 										lista_doc = string.Format("{0},Tran:{1} - Doc:{2}", lista_doc, item.IntTransaccion, item.IntDocumento);
 									}
-										
+
 								}
-								throw new ApplicationException(String.Format("Acción no permitida, el documento se encuentra asociado en {0}",lista_doc));
+								throw new ApplicationException(String.Format("Acción no permitida, el documento se encuentra asociado en {0}", lista_doc));
 							}
-								
+
 						}
 
 					}
@@ -797,6 +798,35 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (Validaciones_documento(objeto, objeto.IntTransaccion, 2, 1) == true)
 				{
 					this.Delete(objeto);
+
+					//Interfaz Contable
+					try
+					{
+						//Si tiene Interfaz contable, debe eliminar el documento contable.
+						Ctrl_Empresas empresa = new Ctrl_Empresas(autenticacion);
+						var datos = empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+						//Si maneja interfaz en linea
+						if (datos.IntInterfazLinea == 1)
+						{							
+							Ctrl_ConDocumentos ctrlcondocumentos = new Ctrl_ConDocumentos(autenticacion);
+							//Consultamos el documento contable
+							TblConDocumentos condocumentos = ctrlcondocumentos.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
+							//Si el documento existe
+							if (condocumentos != null)
+							{
+								//Se elimina, solo si estan en el mismo periodo
+								if (objeto.IntPeriodo == condocumentos.IntPeriodo)
+								{
+									//Eliminamos el documento
+									ctrlcondocumentos.Eliminar(condocumentos);
+								}
+							}
+						}
+					}
+					catch (Exception e)
+					{
+						Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "Eliminando documento contable", e.Message, e.InnerException.Message);
+					}
 				}
 
 			}
