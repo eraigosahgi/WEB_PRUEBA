@@ -185,7 +185,9 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 	//Guardar cambio periodo.
 	function GuardarPeriodo() {
 
-		SrvUsuarios.CambioEmpresa(txt_hgi_Anyo, txt_hgi_Periodo, txt_hgi_Empresa, txt_hgi_Modo, Datos_StrMoneda).then(function (data) {
+		var cod_app = sessionStorage.getItem("AplicacionCodigo");
+
+		SrvUsuarios.CambioEmpresa(txt_hgi_Anyo, txt_hgi_Periodo, txt_hgi_Empresa, txt_hgi_Modo, Datos_StrMoneda, cod_app).then(function (data) {
 
 			try {
 				if (data != null) {
