@@ -5,9 +5,7 @@ AppCarroCompras.controller('ControllerCarroCompras', function ControllerCarroCom
 	var codigo_tercero, lista_productos = [], lista_seleccion = [], codigo_categoria = "*", codigo_parametro1 = "*", numero_pagina = 0, cantidad_omision = 0, cantidad_registros = 20,
 	filtra_precios = false, menor_precio = 0, mayor_precio = 0, tipo_filtro = 0, texto_busqueda = "*", orden_datos = 0, codigo_transaccion = "", plantilla_ecommerce;
 
-
-
-	sessionStorage.setItem("PlantillaEcommerce", 1);
+	sessionStorage.setItem("PlantillaEcommerce", 2);
 
 	$(document).ready(function () {
 		//Check to see if the window is top if not then display button
@@ -39,7 +37,7 @@ AppCarroCompras.controller('ControllerCarroCompras', function ControllerCarroCom
 	CargarFiltros();
 
 	//SrvCategoriasProducto.ObtenerCategoriasProd(true, true).then(function (response) {
-	
+
 	var lista_categorias = [];
 
 	var data_default = {
@@ -151,6 +149,8 @@ AppCarroCompras.controller('ControllerCarroCompras', function ControllerCarroCom
 		$("#FiltrosEcommerce").show();
 		$("#ListaProductosEcommerce").show();
 
+		$('#items_carrito').text("Mi Carrito (0)");
+
 		//Filtro Ordenar.
 		$("#SelectOrdenBusqueda").dxSelectBox({
 			placeholder: "Ordenar por",
@@ -227,7 +227,7 @@ AppCarroCompras.controller('ControllerCarroCompras', function ControllerCarroCom
 				orden_datos = 0;
 
 				sessionStorage.removeItem("SeleccionEcommerce");
-				$('#texto_mi_carrito').text("Mi Carrito (0)");
+				$('#items_carrito').text("Mi Carrito (0)");
 
 				lista_productos = [];
 
@@ -285,7 +285,7 @@ AppCarroCompras.controller('ControllerCarroCompras', function ControllerCarroCom
 
 		$("#BotonContinuar").dxButton({
 			type: 'default',
-			icon: 'chevrondoubleright',
+			icon: 'arrowright',
 			text: 'Continuar',
 			onClick: function (e) {
 
@@ -332,48 +332,48 @@ AppCarroCompras.controller('ControllerCarroCompras', function ControllerCarroCom
 		//orden_datos orden ascendente 1: codigo, 2: descripción, 3: precio
 		//Código de la transacción, para calculo de valores
 		//codigo_producto, codigo_categoria, codigo_parametro1, ruta_ws, codigo_tercero, tipo_tercero, calcula_precio, cantidad_registros, cantidad_omision, filtra_precios, menor_precio, mayor_precio, cargar_todo, tipo_filtro, texto_filtro, orden_datos, codigo_transaccion
-		/*SrvEcommerce.ObtenerResumenEcommerce().then(function (response) {
+		//SrvEcommerce.ObtenerResumenEcommerce().then(function (response) {
 
 			$("#BotonCargarMas").dxButton({
 				text: 'Más Productos',
 				type: 'default',
 				icon: 'chevrondown',
-				visible: (response.length == 0 || response.length < cantidad_registros) ? false : true,
+				visible: (Productos.length == 0 || Productos.length < cantidad_registros) ? false : true,
 				onClick: function (e) {
 					numero_pagina = numero_pagina + 1;
 					CargarProductos();
 				}
 			});
 
-			if (numero_pagina == 0 && response.length == 0)
+			if (numero_pagina == 0 && Productos.length == 0)
 				CargarAlerta('Alerta', 'No se encontraron productos configurados para el carrito de compras', 'info', 'Aceptar');
 
-			if (limpiar_lista == true && response.length == 0) {
+			if (limpiar_lista == true && Productos.length == 0) {
 				CargarAlerta('Alerta', 'No se encontraron datos para los filtros especificados', 'info', 'Aceptar');
 				$scope.ListaProductos = null;
 			} else {
 
-				for (var i = 0; i < response.length; i++) {
+				for (var i = 0; i < Productos.length; i++) {
 
 					var find = ' ';
 					var re = new RegExp(find, 'g');
 					contador++;
 					var data = {
-						Categorias: response[i].Categorias,
-						CodigoProducto: response[i].CodigoProducto,
+						Categorias: Productos[i].Categorias,
+						CodigoProducto: Productos[i].CodigoProducto,
 						CodigoControl: "CodigoControl" + contador,
-						DescripcionProducto: response[i].DescripcionProducto,
-						ImagenPrincipalUrl: (response[i].ImagenPrincipalUrl == null || response[i].ImagenPrincipalUrl == "") ? "../../../assets-custom/images/ecommerce/producto-sin-imagen.png" : response[i].ImagenPrincipalUrl,
-						IvaProducto: response[i].IvaProducto,
-						Parametro1Codigo: response[i].Parametro1Codigo,
-						Parametro1Descripcion: response[i].Parametro1Descripcion,
-						PrecioBase: response[i].PrecioBase,
-						PrecioProducto: response[i].PrecioProducto,
-						ProductosImagenUrl: response[i].ProductosImagenUrl,
-						ValorDescuento: response[i].ValorDescuento,
-						ValorIva: response[i].ValorIva,
+						DescripcionProducto: Productos[i].DescripcionProducto,
+						ImagenPrincipalUrl: (Productos[i].ImagenPrincipalUrl == null || Productos[i].ImagenPrincipalUrl == "") ? "../../../assets/img/producto-sin-imagen.png" : response[i].ImagenPrincipalUrl,
+						IvaProducto: Productos[i].IvaProducto,
+						Parametro1Codigo: Productos[i].Parametro1Codigo,
+						Parametro1Descripcion: Productos[i].Parametro1Descripcion,
+						PrecioBase: Productos[i].PrecioBase,
+						PrecioProducto: Productos[i].PrecioProducto,
+						ProductosImagenUrl: Productos[i].ProductosImagenUrl,
+						ValorDescuento: Productos[i].ValorDescuento,
+						ValorIva: Productos[i].ValorIva,
 						CantidadProducto: 0,
-						CodigoUnidadPrincipal: response[i].CodigoUnidadPrincipal
+						CodigoUnidadPrincipal: Productos[i].CodigoUnidadPrincipal
 					};
 
 					lista_productos.push(data);
@@ -387,7 +387,7 @@ AppCarroCompras.controller('ControllerCarroCompras', function ControllerCarroCom
 			}
 
 		
-		}, function errorCallback(response) {
+		/*}, function errorCallback(response) {
 			$('#wait').hide();
 			CargarAlerta('Alerta', response, 'warning', 'Aceptar');
 
@@ -437,8 +437,7 @@ AppCarroCompras.controller('ControllerCarroCompras', function ControllerCarroCom
 
 			$("#" + id_dxNumber + lista_productos[i].CodigoControl).dxNumberBox({
 				min: 1,
-				value: (cantidad_item > 0) ? cantidad_item : 1,
-				width: "40%",
+				value: (cantidad_item > 0) ? cantidad_item : 1,				
 				name: "id_dxNumber" + lista_productos[i].CodigoControl,
 			});
 		}
@@ -519,7 +518,7 @@ AppCarroCompras.controller('ControllerCarroCompras', function ControllerCarroCom
 							swal.close();
 							lista_seleccion.splice(i, 1);
 							sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
-							$('#texto_mi_carrito').text("Mi Carrito (" + lista_seleccion.length + ")");
+							$('#items_carrito').text("Mi Carrito (" + lista_seleccion.length + ")");
 
 							document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + datos_producto.CodigoProducto).style.visibility = "hidde";
 
@@ -553,7 +552,9 @@ AppCarroCompras.controller('ControllerCarroCompras', function ControllerCarroCom
 
 			lista_seleccion.push(datos_producto);
 			sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
-			$('#texto_mi_carrito').text("Mi Carrito (" + lista_seleccion.length + ")");
+			$('#items_carrito').text("Mi Carrito (" + lista_seleccion.length + ")");
+
+			$scope.SeleccionProductos = lista_seleccion;
 
 			document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + datos_producto.CodigoProducto).style.visibility = "visible";
 
@@ -564,6 +565,17 @@ AppCarroCompras.controller('ControllerCarroCompras', function ControllerCarroCom
 });
 
 
+var Productos = [
+{ CodigoProducto: '0', CodigoControl: '0', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPrincipalUrl: '' },
+{ CodigoProducto: '1', CodigoControl: '1', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPrincipalUrl: '' },
+{ CodigoProducto: '2', CodigoControl: '2', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPrincipalUrl: '' },
+{ CodigoProducto: '3', CodigoControl: '3', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPrincipalUrl: '' },
+{ CodigoProducto: '4', CodigoControl: '4', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPrincipalUrl: '' },
+{ CodigoProducto: '5', CodigoControl: '6', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPrincipalUrl: '' },
+{ CodigoProducto: '6', CodigoControl: '6', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPrincipalUrl: '' },
+{ CodigoProducto: '7', CodigoControl: '7', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPrincipalUrl: '' },
+{ CodigoProducto: '8', CodigoControl: '8', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPrincipalUrl: '' },
+]
 
 var Categorias = [
 { IdCategoria: '0', IdCategoriaPadre: '0', Descripcion: 'No Categoria', Estado: true, Menu: true },
@@ -596,23 +608,13 @@ var Parametro1 = [
 
 var OrdenBusqueda =
 [
-{
-	Codigo: "1", Texto: 'Código'
-},
-{
-	Codigo: "2", Texto: 'Descripción'
-},
-{
-	Codigo: "3", Texto: 'Precio'
-}
+{ Codigo: "1", Texto: 'Código' },
+{ Codigo: "2", Texto: 'Descripción' },
+{ Codigo: "3", Texto: 'Precio' }
 ];
 
 var TipoFiltro =
 [
-{
-	Codigo: "1", Texto: 'Código'
-},
-{
-	Codigo: "2", Texto: 'Descripción'
-}
+{ Codigo: "1", Texto: 'Código' },
+{ Codigo: "2", Texto: 'Descripción' }
 ];

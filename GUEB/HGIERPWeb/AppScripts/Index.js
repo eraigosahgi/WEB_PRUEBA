@@ -19,6 +19,9 @@ app.config(function ($routeProvider) {
 	.when("/Productos", {
 		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosConsulta.html"
 	})
+        .when("/ProductosParametro1", {
+            templateUrl: "/Views/Pages/Administrativo/Productos/ProdParametro1Consulta.html"
+        })
 	.when("/ProductosGestion", {
 		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosGestion.html"
 	})
