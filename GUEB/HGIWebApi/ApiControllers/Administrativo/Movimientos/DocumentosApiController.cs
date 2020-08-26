@@ -53,7 +53,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						auth.App_Opcion_Usuario.Eliminar,
 						auth.App_Opcion_Usuario.Imprimir,
 					}
-				});				
+				});
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -118,7 +118,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						IntRetIca = d.IntRetIca * d.TblTransacciones.IntOperacionDoc,
 						IntRetFte = d.IntRetFte * d.TblTransacciones.IntOperacionDoc,
 						d.StrPlazo,
-						d.StrFormaDePagoDian,						
+						d.StrFormaDePagoDian,
 						d.IntPorDescuento,
 						IntDDescuento = d.IntDDescuento * d.TblTransacciones.IntOperacionDoc,
 						IntVrImpuesto1 = d.IntVrImpuesto1 * d.TblTransacciones.IntOperacionDoc,
@@ -519,7 +519,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Guardamos registro
 				TblDocumentos documento = _documento.Actualizar(TblDocumentos);
 
-				HGICtrlGeneral.Ctrl_Empresas _empresa  = new HGICtrlGeneral.Ctrl_Empresas(auth);
+				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
 				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
 				//HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
 
@@ -644,9 +644,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				TblDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
 
-				_documento.Eliminar(documento);
+				string mensaje = "";
 
-				return Request.CreateResponse(HttpStatusCode.OK, _documento);
+				_documento.Eliminar(documento, out mensaje);
+
+				return Request.CreateResponse(HttpStatusCode.OK, mensaje);
 			}
 			catch (ExcepcionHgi e)
 			{

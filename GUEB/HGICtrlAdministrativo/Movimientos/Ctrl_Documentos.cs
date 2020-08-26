@@ -786,8 +786,9 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
 		/// <returns>objeto</returns>
-		public void Eliminar(TblDocumentos objeto)
+		public void Eliminar(TblDocumentos objeto, out string mensaje)
 		{
+			mensaje = "";
 			//TblDocumentos objeto_retorno = null;
 
 			try
@@ -819,6 +820,9 @@ namespace HGICtrlAdministrativo.Movimientos
 								{
 									//Eliminamos el documento
 									ctrlcondocumentos.Eliminar(condocumentos);
+								}else
+								{
+									mensaje = "Documento contable no pertenece al periodo";
 								}
 							}
 						}

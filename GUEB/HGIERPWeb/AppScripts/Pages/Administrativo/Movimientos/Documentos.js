@@ -641,6 +641,13 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 	//Eliminar Documento
 	function EliminarDocumento(IdSeguridad) {
 		SrvDocumentos.Eliminar(IdSeguridad).then(function (data) {
+			try {
+				if (data != "" && data != undefined) {
+					LoadSwalBasic('error', 'Proceso', data, 'btn btn-danger', 'Aceptar');
+				}
+			} catch (e) {
+				//Se coloca esta validación ya que no siempre llega esta propiedad
+			}
 			ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
 		});
 	}
@@ -1865,6 +1872,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//Eliminar Documento
 	function EliminarDocumento(IdSeguridad) {
 		SrvDocumentos.Eliminar(IdSeguridad).then(function (data) {
+			try {
+				if (data != "" && data != undefined) {
+					LoadSwalBasic('error', 'Proceso', data, 'btn btn-danger', 'Aceptar');
+				}
+			} catch (e) {
+				//Se coloca esta validación ya que no siempre llega esta propiedad
+			}
 			window.location.assign("../Masters/Master.html#!/Documentos");
 		});
 	}
