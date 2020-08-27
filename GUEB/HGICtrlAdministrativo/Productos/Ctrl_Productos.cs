@@ -167,6 +167,7 @@ namespace HGICtrlAdministrativo.Productos
 					PrecioProducto = (transaccion.IntIvaIncluido == 0) ? item.IntPrecio1 + (item.IntPrecio1 * ((item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0)) : item.IntPrecio1,
 					ValorDescuento = 0,
 					ImagenPresentacion = string.Empty,
+					item.IdSeguridad
 				});
 
 

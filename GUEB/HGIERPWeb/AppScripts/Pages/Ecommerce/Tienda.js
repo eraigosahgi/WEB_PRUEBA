@@ -412,7 +412,8 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							ValorIva: response[i].ValorIva,
 							CantidadProducto: 0,
 							PrecioTotal: 0,
-							CodigoUnidadPrincipal: response[i].CodigoUnidadPrincipal
+							CodigoUnidadPrincipal: response[i].CodigoUnidadPrincipal,
+							IdSeguridad: response[i].IdSeguridad
 						};
 
 						lista_productos.push(data);
