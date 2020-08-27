@@ -4,6 +4,16 @@
 })
 .service('SrvProductos', function ($http, $location, $q) {
 
+	//Obtener 
+	this.ObtenerPorId = function (codigo_producto) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarPorId?codigo_producto=' + codigo_producto).then(function (response) {
+			return response.data;
+		}, function (response) {
+			rrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Obtener todos los Productos
 	this.Obtener = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/Consultar').then(function (response) {

@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlAdministrativo.Productos;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -431,6 +432,82 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 
 		#endregion
+
+
+		#region Ecommerce
+
+		// GET: api/ProductosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarPorId")]
+		public HttpResponseMessage ConsultarPorId(string codigo_producto)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+
+				TblProductos producto = _producto.Consultar(codigo_producto);
+
+				Ctrl_Imagenes _imagenes = new Ctrl_Imagenes(auth);
+
+				List<TblImagenes> lista_imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", codigo_producto);
+
+				string ruta_publica = "";
+				if (lista_imagenes != null)
+				{
+					//Esta ruta se debe agregar en la licencia
+					ruta_publica = Cl_Dms.ObtenerUrl("http://localhost:51000/", auth.Empresa_Identificacion, "1", 1, Cl_Dms.DmsTipo.ProductoImagen);
+				}
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						producto.StrIdProducto,
+						producto.StrDescripcion,
+						producto.StrUnidad,
+						producto.IntIva,
+						producto.IntRetencion,
+						producto.IntImpuesto1,
+						producto.Strauxiliar,
+						producto.IntPrecio1,
+						producto.IntImpConsumo,
+						producto.IntAIU,
+						producto.IdSeguridad,
+						producto.StrDescripcionCorta,
+						imagenes = lista_imagenes.Select(d => new
+						{
+							d.IntOrden,
+							imagen = string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)
+						}
+						)
+					}
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+			//select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
+		}
+
+		#endregion
+
 
 	}
 }

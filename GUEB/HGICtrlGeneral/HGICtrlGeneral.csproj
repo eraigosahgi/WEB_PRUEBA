@@ -86,6 +86,7 @@
     <Compile Include="Contable\Ctrl_PlanContable_NIIF.cs" />
     <Compile Include="Contable\Ctrl_PlanContable_PCGA.cs" />
     <Compile Include="Correos\Ctrl_Mail.cs" />
+    <Compile Include="Ctrl_Imagenes.cs" />
     <Compile Include="PagosElectronicos\Ctrl_Pagos.cs" />
     <Compile Include="ProgramacionBD\Ctrl_FuncionesBD.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_FormasPago.cs" />

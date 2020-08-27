@@ -196,6 +196,7 @@
     <Content Include="AppScripts\Pages\Contable\Procesos\CierreAnual.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\GruposContables.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
+    <Content Include="AppScripts\Pages\Ecommerce\DetalleProducto.js" />
     <Content Include="AppScripts\Pages\Ecommerce\Tienda.js" />
     <Content Include="AppScripts\Pages\General\Contable\PlanContable.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\FormasPago.js" />
@@ -256,6 +257,8 @@
     <Content Include="AppScripts\Services\Login\SrvAutenticacion.js" />
     <Content Include="AppScripts\Services\Login\SrvRestablecerClave.js" />
     <Content Include="AppScripts\Services\Registro\SrvLicenciamiento.js" />
+    <Content Include="assets\css\app-material.min.css" />
+    <Content Include="assets\css\bootstrap-material.min.css" />
     <Content Include="assets\css\bootstrap.css" />
     <Content Include="assets\css\bootstrap.min.css" />
     <Content Include="assets\css\bootstrap_limitless.css" />
@@ -268,6 +271,7 @@
     <Content Include="assets\css\layout.css" />
     <Content Include="assets\css\layout.min.css" />
     <Content Include="assets\css\style_happgi.css" />
+    <Content Include="assets\css\zoomy.css" />
     <Content Include="assets\img\fondo.jpg" />
     <Content Include="assets\img\FondoLogin.jpg" />
     <Content Include="assets\img\Loading.gif" />
@@ -277,6 +281,8 @@
     <Content Include="assets\js\app.js" />
     <Content Include="assets\js\custom.js" />
     <Content Include="assets\js\jquery.min.js" />
+    <Content Include="assets\js\vendor.min.js" />
+    <Content Include="assets\js\zoomy.min.js" />
     <Content Include="Contact.aspx" />
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
@@ -3143,6 +3149,7 @@
     <Content Include="Views\Pages\Contable\Procesos\CierreAnualGestion.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesConsulta.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesGestion.html" />
+    <Content Include="Views\Pages\Ecommerce\DetalleProducto.html" />
     <Content Include="Views\Pages\Ecommerce\Tienda.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioConsulta.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioGestion.html" />
@@ -3293,7 +3300,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55623/</IISUrl>
+          <IISUrl>http://localhost:55634/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
