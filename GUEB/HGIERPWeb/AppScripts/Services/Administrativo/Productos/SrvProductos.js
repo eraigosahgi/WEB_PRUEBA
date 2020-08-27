@@ -9,12 +9,12 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/Consultar').then(function (response) {
 			return response.data;
 		}, function (response) {
-			 rrorGeneral(response.data); 
+			rrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
 	//Obtener Con Paginacion
-	this.ObtenerConPaginacion = function (desde,hasta) {
+	this.ObtenerConPaginacion = function (desde, hasta) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarConPaginacion?desde=' + desde + '&hasta=' + hasta).then(function (response) {
 			return response.data;
 		}, function (response) {
@@ -33,6 +33,20 @@
 		});
 	}
 
+
+	this.ObtenerEcommerce = function (codigo_producto, codigo_categoria, codigo_parametro1, ip_imagenes, cantidad_registros, cantidad_omision, filtra_precios,
+	menor_precio, mayor_precio, tipo_filtro, texto_filtro, orden_datos, valida_permiso) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarEcommerce?codigo_producto=' + codigo_producto + '&codigo_categoria=' + codigo_categoria
+	+ '&codigo_parametro1=' + codigo_parametro1 + '&ip_imagenes=' + ip_imagenes + '&cantidad_registros=' + cantidad_registros + '&cantidad_omision=' + cantidad_omision + '&filtra_precios=' + filtra_precios
+	+ '&menor_precio=' + menor_precio + '&mayor_precio=' + mayor_precio + '&tipo_filtro=' + tipo_filtro
+	+ '&texto_filtro=' + texto_filtro + '&orden_datos=' + orden_datos + '&valida_permiso=' + valida_permiso).then(function (response) {
+		return response.data;
+	}, function (response) {
+		rrorGeneral(response.data);
+		return $q.reject(response.data);
+	});
+	}
+
 	//Guardar Producto
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
@@ -46,7 +60,7 @@
 
 	//Editar  Producto
 	this.Editar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/Actualizar' , data: datos, method: 'Put' }).then(function (response) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/Actualizar', data: datos, method: 'Put' }).then(function (response) {
 			//DevExpress.ui.notify("Producto Actualizado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
@@ -54,7 +68,7 @@
 			return $q.reject(response.data);
 		});
 	}
-	
+
 	//Eliminar Producto
 	this.Eliminar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/Eliminar?codigo_producto=' + datos, method: 'DELETE' }).then(function (response) {

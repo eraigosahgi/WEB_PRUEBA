@@ -192,6 +192,7 @@
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosDetalleApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosElectronicosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosInterfazApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\Generales\CategoriasProdApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProdParametro1ApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CalendarioAdminApiController.cs" />
@@ -361,7 +362,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:51000/</IISUrl>
+          <IISUrl>http://localhost:52623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

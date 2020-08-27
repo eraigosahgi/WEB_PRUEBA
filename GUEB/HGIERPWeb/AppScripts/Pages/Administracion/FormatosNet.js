@@ -15,30 +15,30 @@ AlmacenFormato = new DevExpress.data.ArrayStore({
 app.controller('ConsultaFormatosController', function ConsultaFormatosController($scope, $rootScope, $location, SrvFormatosNet) {
 
 
-	$("#BtnVerFormato").dxButton({
-		text: "Ver Doc.Contable",
-		type: "normal",
-		onClick: function () {
+	//$("#BtnVerFormato").dxButton({
+	//	text: "Ver Doc.Contable",
+	//	type: "normal",
+	//	onClick: function () {
 
 
-			$.ajax({
-				url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
-				headers:
-				{
-					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-				},
-				success: function (datos) {
-					OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
-						auth: JSON.stringify(datos),
-						id_seguridad: '036a08f5-2080-4a9c-81ad-fbfa35741eb5',
-						tipo_documento: 4,
-					});
-				}
-			});
+	//		$.ajax({
+	//			url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+	//			headers:
+	//			{
+	//				'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+	//			},
+	//			success: function (datos) {
+	//				OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
+	//					auth: JSON.stringify(datos),
+	//					id_seguridad: '036a08f5-2080-4a9c-81ad-fbfa35741eb5',
+	//					tipo_documento: 4,
+	//				});
+	//			}
+	//		});
 
 
-		}
-	});
+	//	}
+	//});
 
 	//Se definen titulos para la pagina y su ubicación
 	$('#lbltituloPagina').text("Formatos");

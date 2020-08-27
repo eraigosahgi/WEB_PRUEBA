@@ -6,6 +6,9 @@ using System.Text;
 using System.Threading.Tasks;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
+using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral;
+using HGICtrlAdministrativo.Movimientos;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -17,6 +20,8 @@ namespace HGICtrlAdministrativo.Productos
 		public Ctrl_Productos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
 		#endregion
+
+		#region Consultar
 
 		/// <summary>
 		/// Obtiene todos los datos
@@ -39,9 +44,9 @@ namespace HGICtrlAdministrativo.Productos
 		/// <returns></returns>
 		public List<TblProductos> ConsultarConPaginacion(int desde, int hasta)
 		{
-			context.Configuration.LazyLoadingEnabled = false;			
+			context.Configuration.LazyLoadingEnabled = false;
 			var datos = (from item in context.TblProductos.AsNoTracking()
-						 select item).OrderBy(x=>x.StrIdProducto).Skip(desde).Take(hasta).ToList();
+						 select item).OrderBy(x => x.StrIdProducto).Skip(desde).Take(hasta).ToList();
 
 			return datos;
 		}
@@ -65,6 +70,126 @@ namespace HGICtrlAdministrativo.Productos
 			return datos;
 		}
 
+		public object ConsultarEcommerce(string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0)
+		{
+			try
+			{
+				List<TblProductos> datos_retorno = new List<TblProductos>();
+
+				TblTransacciones transaccion = new TblTransacciones();
+				//Obtiene la transacción configurada en los parametros cia para ecommerce, para obtener el valor del producto aplicando descuentos.
+
+				Ctrl_ParametrosCia ctrl_param_cia = new Ctrl_ParametrosCia(autenticacion);
+				TblParametrosCia datos_cia = ctrl_param_cia.Consultar();
+
+				string codigo_transaccion = string.Empty;
+
+				if (!string.IsNullOrEmpty(datos_cia.StrTransaccionDoc))
+					codigo_transaccion = datos_cia.StrTransaccionDoc;
+				else
+					throw new ApplicationException("No se encontró una transacción configurada para el usuario en los parámetros de la compañía.");
+
+				Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
+				transaccion = ctrl_transaccion.Consultar(codigo_transaccion);
+
+				if (transaccion == null)
+					throw new ApplicationException(string.Format("No se encontró la transacción {0}.", codigo_transaccion));
+
+
+				List<string> codigos_categorias = Cl_Coleccion.ConvertirLista(codigo_categoria, ',');
+				List<string> codigos_productos = Cl_Coleccion.ConvertirLista(codigo_producto, ',');
+				List<string> codigos_parametros1 = Cl_Coleccion.ConvertirLista(codigo_parametro1, ',');
+
+				Ctrl_Productos ctrl_productos = new Ctrl_Productos(autenticacion);
+
+				string filtro = string.Empty;
+
+				if (orden_datos == 1)
+					filtro = "x => x.StrIdProducto";
+				else if (orden_datos == 2)
+					filtro = "x => x.StrDescripcion";
+				else if (orden_datos == 3)
+					filtro = "x => x.IntPrecio1";
+
+
+
+				//Construye la lista de categorias, incluyendo las dependencias
+				if (!codigo_categoria.Equals("*"))
+				{
+					Ctrl_Categorias clase_categorias = new Ctrl_Categorias(autenticacion);
+					List<string> categorias_adicionales = new List<string>();
+
+					foreach (var item in codigos_categorias)
+					{
+						IEnumerable<TblCategoriasProd> dependencias = clase_categorias.ConsultarDependencias(item);
+						categorias_adicionales.AddRange(dependencias.Select(x => x.StrIdCategoria));
+					}
+
+					codigos_categorias.AddRange(categorias_adicionales);
+				}
+
+				IEnumerable<TblProductos> productos = (from producto in context.TblProductos
+													   join categoria in context.TblProductosXCategoria on producto.StrIdProducto equals categoria.StrProducto
+													   join parametro1 in context.TblProdParametro1 on producto.StrPParametro1 equals parametro1.StrIdPParametro1
+													   where producto.IntHabilitarProd == 1 && producto.IntVigente == 1 && categoria.IntValor.Value == true
+													   && (codigos_productos.Contains(producto.StrIdProducto) || codigo_producto.Equals("*"))
+													   && (codigos_categorias.Contains(categoria.StrCategoria) || codigo_categoria.Equals("*"))
+													   && (codigos_parametros1.Contains(parametro1.StrIdPParametro1) || codigo_parametro1.Equals("*"))
+													   && ((tipo_filtro == 1) ? producto.StrIdProducto.Contains(texto_filtro) : (tipo_filtro == 2) ? producto.StrDescripcion.Contains(texto_filtro) : producto.StrIdProducto != null)
+													   select producto).Distinct().OrderBy(x => x.StrIdProducto).Skip(cantidad_omision).Take(cantidad_registros).ToList();
+
+				List<TblProductos> productos_filtro = new List<TblProductos>();
+
+				// validación para filtros del tipo  (1020&1021&999 donde el producto esté en todas las categorías indicadas
+				if (codigo_categoria.Contains("&") && codigo_categoria.Contains("("))
+				{
+					codigo_categoria = "(" + String.Join("&", codigos_categorias.OrderBy(x => x).Select(x => x));
+
+					foreach (TblProductos item in productos)
+					{
+						string categorias = "(" + String.Join("&", item.TblProductosXCategoria.Where(x => x.IntValor == true).OrderBy(x => x.StrCategoria).Select(x => x.StrCategoria));
+
+						if (codigo_categoria.Equals(categorias))
+							productos_filtro.Add(item);
+					}
+					//añade los productos filtrados por las categorías a la lista de productos principal.
+					productos = productos_filtro;
+				}
+
+				var respuesta = productos.Select(item => new
+				{
+					CodigoProducto = item.StrIdProducto,
+					DescripcionProducto = item.StrDescripcion,
+					CodigoUnidadPrincipal = item.StrUnidad,
+					PorcentajeIva = (item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0,
+					ValorIva = (item.IntPrecio1 * ((item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0)),
+					PrecioBase = item.IntPrecio1,
+					PrecioProducto = (transaccion.IntIvaIncluido == 0) ? item.IntPrecio1 + (item.IntPrecio1 * ((item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0)) : item.IntPrecio1,
+					ValorDescuento = 0,
+					ImagenPresentacion = string.Empty,
+				});
+
+
+				if (filtra_precios)
+					respuesta = respuesta.Where(x => x.PrecioProducto >= menor_precio && x.PrecioProducto <= mayor_precio).ToList();
+
+				return respuesta;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+		private decimal CalcularPrecio(decimal precio_base, decimal iva)
+		{
+			if (iva == 0)
+				return precio_base;
+			else
+				return precio_base + (precio_base * iva);
+		}
+
+		#endregion
 
 		/// <summary>
 		/// Crear

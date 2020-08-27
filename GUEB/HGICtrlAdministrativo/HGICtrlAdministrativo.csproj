@@ -76,6 +76,7 @@
     <Compile Include="Productos\Ctrl_ProductosClase.cs" />
     <Compile Include="Productos\Ctrl_ProductosLote.cs" />
     <Compile Include="Productos\Ctrl_ProductosPresentacion.cs" />
+    <Compile Include="Productos\Generales\Ctrl_Categorias.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

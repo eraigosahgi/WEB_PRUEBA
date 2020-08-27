@@ -1,4 +1,4 @@
-﻿var AppSrvUnidades = angular.module('AppSrvLicenciamiento', ['dx'])
+﻿var AppSrvLicenciamiento = angular.module('AppSrvLicenciamiento', ['dx'])
 .config(function ($httpProvider) {
 	$httpProvider.interceptors.push(Interceptor);
 })
