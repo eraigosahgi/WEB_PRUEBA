@@ -156,6 +156,21 @@ namespace HGICtrlAdministrativo.Productos
 					productos = productos_filtro;
 				}
 
+
+				#region Imagenes
+				Ctrl_Imagenes _imagenes = new Ctrl_Imagenes(autenticacion);
+
+				List<TblImagenes> lista_imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", codigo_producto);
+
+				string ruta_publica = "";
+				if (lista_imagenes != null)
+				{
+					//Esta ruta se debe agregar en la licencia
+					ruta_publica = Cl_Dms.ObtenerUrl("http://localhost:51000/", autenticacion.Empresa_Identificacion, "1", 1, Cl_Dms.DmsTipo.ProductoImagen);
+				}
+				#endregion
+
+
 				var respuesta = productos.Select(item => new
 				{
 					CodigoProducto = item.StrIdProducto,
@@ -167,7 +182,14 @@ namespace HGICtrlAdministrativo.Productos
 					PrecioProducto = (transaccion.IntIvaIncluido == 0) ? item.IntPrecio1 + (item.IntPrecio1 * ((item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0)) : item.IntPrecio1,
 					ValorDescuento = 0,
 					ImagenPresentacion = string.Empty,
-					item.IdSeguridad
+					item.IdSeguridad,
+					#region Imagenes
+					imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", item.StrIdProducto).Select(d => new
+					{
+						d.IntOrden,
+						imagen = string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)
+					})
+					#endregion
 				});
 
 
