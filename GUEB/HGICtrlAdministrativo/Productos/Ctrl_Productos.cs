@@ -9,6 +9,7 @@ using HGICtrlUtilidades;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral;
 using HGICtrlAdministrativo.Movimientos;
+using HGICtrlUtilidades.Funciones;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -164,7 +165,7 @@ namespace HGICtrlAdministrativo.Productos
 
 				string ruta_publica = "";
 				if (lista_imagenes != null)
-				{					
+				{
 					ruta_publica = Cl_Dms.ObtenerUrl(ip_imagenes, autenticacion.Empresa_Identificacion, "1", 1, Cl_Dms.DmsTipo.ProductoImagen);
 				}
 				#endregion
@@ -187,7 +188,7 @@ namespace HGICtrlAdministrativo.Productos
 					imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", item.StrIdProducto).Select(d => new
 					{
 						d.IntOrden,
-						imagen = string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)
+						imagen = Cl_Archivos.ValidarExistenciaArchivoUrl(string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)) ? string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad) : string.Empty
 					})
 					#endregion
 				});

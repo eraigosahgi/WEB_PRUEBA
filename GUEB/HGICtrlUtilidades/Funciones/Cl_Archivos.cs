@@ -268,5 +268,25 @@ namespace HGICtrlUtilidades.Funciones
 				}
 			}
 		}
+
+		/// <summary>
+		/// Valida la existencia de archivos virtuales.
+		/// </summary>
+		/// <param name="ruta"></param>
+		/// <returns></returns>
+		public static bool ValidarExistenciaArchivoUrl(string ruta)
+		{
+			try
+			{
+				var request = WebRequest.Create(new Uri(ruta));
+				var response = request.GetResponse();
+				return true;
+			}
+			catch (Exception ex)
+			{
+				return false;
+			}
+		}
+
 	}
 }

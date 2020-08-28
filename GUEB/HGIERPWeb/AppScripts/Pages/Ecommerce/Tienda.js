@@ -1,8 +1,15 @@
 ﻿var app = angular.module('app', ['dx', 'AppSrvLicenciamiento', 'AppSrvAutenticacion', "AppSrvProductos"]);
 app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvProdParametro1, SrvCategoriasProd, SrvProductos) {
 
+
+
+	//REVISAR ORDERBY EN CONSULTA DE PRODUCTOS.
+	//ELIMINAR SESSION STORAGE - VALIDAR LIMPIAR FILTROS Y ELIMINAR CARRITO SUPERIOR.
+
+
+
 	var contador = 0;
-	var codigo_tercero, lista_productos = [], lista_seleccion = [], codigo_categoria = "*", codigo_parametro1 = "*", numero_pagina = 0, cantidad_omision = 0, cantidad_registros = 50,
+	var codigo_tercero, lista_productos = [], lista_seleccion = [], codigo_categoria = "*", codigo_parametro1 = "*", numero_pagina = 0, cantidad_omision = 0, cantidad_registros = 20,
 	filtra_precios = false, menor_precio = 0, mayor_precio = 0, tipo_filtro = 0, texto_busqueda = "*", orden_datos = 0, codigo_transaccion = "", plantilla_ecommerce;
 
 	SrvLicenciamiento.ValidacionLicencia("1152708377").then(function (response) {
@@ -181,8 +188,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			});
 		}
 
-
-
 		function CargarFiltros() {
 			$("#FiltrosEcommerce").show();
 			$("#ListaProductosEcommerce").show();
@@ -209,6 +214,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				}
 			});
 			$scope.TextoPrm1 = "Marca";
+
 			/*SrvDatosSesion.ObtenerEmpresaSesion().then(function (response) {
 	
 				if (response.ProductoDescripcionPrm1 == null || response.ProductoDescripcionPrm1 == '') {
@@ -270,9 +276,9 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 					sessionStorage.removeItem("SeleccionEcommerce");
 					$('#items_carrito').text("Mi Carrito (0)");
-
 					lista_productos = [];
-
+					lista_seleccion = []
+					$scope.SeleccionProductos = lista_seleccion;
 					CargarProductos(true);
 				}
 			});
@@ -375,7 +381,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			//Código de la transacción, para calculo de valores
 			//codigo_producto, codigo_categoria, codigo_parametro1, ruta_ws, calcula_precio, cantidad_registros, cantidad_omision, filtra_precios, menor_precio, mayor_precio, , tipo_filtro, texto_filtro, orden_datos,valida_permiso
 			SrvProductos.ObtenerEcommerce("*", codigo_categoria, codigo_parametro1, sessionStorage.getItem("RutaServicios"), cantidad_registros, cantidad_omision, filtra_precios, menor_precio, mayor_precio, tipo_filtro, texto_busqueda, orden_datos, true).then(function (response) {
-
+				console.log(response);
 				$("#BotonCargarMas").dxButton({
 					text: 'Más Productos',
 					type: 'default',
@@ -404,7 +410,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							CodigoControl: "CodigoControl" + contador,
 							CodigoProducto: response[i].CodigoProducto,
 							DescripcionProducto: response[i].DescripcionProducto,
-							ImagenPresentacion: (response[i].ImagenPresentacion == null || response[i].ImagenPresentacion == "") ? "../../../assets/img/producto-sin-imagen.png" : response[i].ImagenPresentacion,
+							ImagenPresentacion: GestionarImgPresentacion(response[i].imagenes),
 							PorcentajeIva: response[i].PorcentajeIva,
 							PrecioBase: response[i].PrecioBase,
 							PrecioProducto: response[i].PrecioProducto,
@@ -413,7 +419,8 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							CantidadProducto: 0,
 							PrecioTotal: 0,
 							CodigoUnidadPrincipal: response[i].CodigoUnidadPrincipal,
-							IdSeguridad: response[i].IdSeguridad
+							IdSeguridad: response[i].IdSeguridad,
+							Imagenes: response[i].imagenes
 						};
 
 						lista_productos.push(data);
@@ -423,9 +430,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 						$scope.ListaProductosPlantilla1 = lista_productos;
 					else if (plantilla_ecommerce == 2)
 						$scope.ListaProductosPlantilla2 = lista_productos;
-
 				}
-
 
 			}, function errorCallback(response) {
 				$('#wait').hide();
@@ -437,10 +442,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				$("#BotonContinuar").dxButton({
 					disabled: true
 				});
-
 			});
-
-
 		}
 
 		$scope.CargarControlesCantidad = function () {
@@ -520,6 +522,17 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				return true;
 			}
 		};
+
+		function GestionarImgPresentacion(imagenes) {
+			var url_img = "../../../assets/img/producto-sin-imagen.png";
+
+			if (imagenes != null && imagenes.length > 0) {
+				if (imagenes[0].imagen != "")
+					url_img = imagenes[0].imagen
+			}
+
+			return url_img;
+		}
 
 		$scope.AgregarProducto = function AgregarProducto(datos_producto) {
 
