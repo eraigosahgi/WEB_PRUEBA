@@ -182,6 +182,7 @@ namespace HGICtrlAdministrativo.Productos
 					ValorDescuento = 0,
 					ImagenPresentacion = string.Empty,
 					item.IdSeguridad,
+					DescrcipcionCorta=item.StrDescripcionCorta,
 					#region Imagenes
 					imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", item.StrIdProducto).Select(d => new
 					{
