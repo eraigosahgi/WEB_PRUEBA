@@ -164,9 +164,8 @@ namespace HGICtrlAdministrativo.Productos
 
 				string ruta_publica = "";
 				if (lista_imagenes != null)
-				{
-					//Esta ruta se debe agregar en la licencia
-					ruta_publica = Cl_Dms.ObtenerUrl("http://localhost:51000/", autenticacion.Empresa_Identificacion, "1", 1, Cl_Dms.DmsTipo.ProductoImagen);
+				{					
+					ruta_publica = Cl_Dms.ObtenerUrl(ip_imagenes, autenticacion.Empresa_Identificacion, "1", 1, Cl_Dms.DmsTipo.ProductoImagen);
 				}
 				#endregion
 
