@@ -333,4 +333,10 @@
   <data name="ConUsuarios" xml:space="preserve">
     <value>2420511</value>
   </data>
+  <data name="ConFormatos" xml:space="preserve">
+    <value>2420534</value>
+  </data>
+  <data name="Formatos" xml:space="preserve">
+    <value>2310534</value>
+  </data>
 </root>

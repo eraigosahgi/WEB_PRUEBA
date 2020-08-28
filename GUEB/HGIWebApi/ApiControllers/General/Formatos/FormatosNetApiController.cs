@@ -16,7 +16,25 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 {
 	public class FormatosNetApiController : ApiController
 	{
-		private string CodigoOpcion = CodigosPermisos.Configuración;
+		private string CodigoOpcion = CodigosPermisos.Formatos;
+
+		/// <summary>
+		/// actualiza el permiso según la aplicación actual del Token
+		/// </summary>
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+			switch (aplicacion)
+			{
+				case 24:
+					CodigoOpcion = CodigosPermisos.ConFormatos;//Permiso Contable
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.Formatos; //Permiso administrativo
+					break;
+			}
+		}
 
 		#region Consultar
 
@@ -28,6 +46,9 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
@@ -105,6 +126,9 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
@@ -182,6 +206,9 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
@@ -245,6 +272,9 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
@@ -308,6 +338,9 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
 				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
@@ -344,6 +377,9 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_FormatosNet _objeto = new Ctrl_FormatosNet(auth);
@@ -412,6 +448,9 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_FormatosNet _objeto = new Ctrl_FormatosNet(auth);
@@ -479,6 +518,8 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		{
 			try
 			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 

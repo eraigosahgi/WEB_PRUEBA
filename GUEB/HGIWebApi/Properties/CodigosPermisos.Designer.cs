@@ -205,6 +205,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2420534.
+        /// </summary>
+        internal static string ConFormatos {
+            get {
+                return ResourceManager.GetString("ConFormatos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2420122.
         /// </summary>
         internal static string ConGruposContables {
@@ -372,6 +381,15 @@ namespace HGIWebApi.Properties {
         internal static string FormasdePago {
             get {
                 return ResourceManager.GetString("FormasdePago", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2310534.
+        /// </summary>
+        internal static string Formatos {
+            get {
+                return ResourceManager.GetString("Formatos", resourceCulture);
             }
         }
         
