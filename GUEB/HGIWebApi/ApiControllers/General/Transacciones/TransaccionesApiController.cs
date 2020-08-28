@@ -1147,7 +1147,8 @@ namespace HGIWebApi.ApiControllers
 					//Permite indicar que productos son cubiertos y se habilita siempre y cuando sea el dia que esta en tabla
 					det_producto_cubierto = dias_siniva,
 					fecha_inicial_periodo = calendario.DatFechaInicial,
-					fecha_final_periodo = calendario.DatFechaFinal
+					fecha_final_periodo = calendario.DatFechaFinal,
+					observaciones = transaccion.StrObservaciones
 				};
 
 				//Respuesta exitosa

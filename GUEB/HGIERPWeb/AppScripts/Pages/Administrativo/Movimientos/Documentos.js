@@ -2658,6 +2658,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			Bloquear_Documento_Tercero();
 		}
 
+		$("#txtDocumento_Observaciones").dxTextArea(
+		{
+			value: datos.observaciones
+		});
+
 		$("#txtDocumento_Referencia").dxNumberBox(
 		{
 			disabled: !datos.documento_referencia
