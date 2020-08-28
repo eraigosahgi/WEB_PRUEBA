@@ -1,0 +1,228 @@
+﻿/*.navbar-dark {
+			background-color: #3cbab2;
+		}*/
+
+		.border-warning-400 {
+			border-color: #3cbab2;
+		}
+
+		.text-warning-400 {
+			color: #3cbab2;
+		}
+
+		.bg-orange-400 {
+			background-color: #3cbab2 !important;
+		}
+
+		.border-bottom-orange-400 {
+			border-bottom-color: #3cbab2;
+		}
+
+		.border-top-orange-400 {
+			border-top-color: #3cbab2;
+		}
+
+		.producto {
+			/*width: 80%;
+			height: 220px;*/
+			margin: 0 auto;
+			/*border: 10px solid #fff;*/
+			overflow: hidden;
+			position: relative;
+			/*text-align: center;*/
+			box-shadow: 1px 1px 2px #e6e6e6;
+		}
+
+			.producto .mask, .producto .content {
+				width: 100%;
+				height: 200px;
+				position: absolute;
+				overflow: hidden;
+				top: 0;
+				left: 0;
+			}
+
+		.producto {
+			display: block;
+			position: relative;
+		}
+
+			.producto h6 {
+				text-transform: uppercase;
+				color: #fff;
+				text-align: center;
+				position: relative;
+				font-size: 12px;
+				padding: 10px;
+				background: rgba(0, 0, 0, 0.6);
+				margin: 20px 0 0 0;
+			}
+
+			.producto p {
+				font-family: Georgia, serif;
+				font-style: italic;
+				font-size: 10px;
+				position: relative;
+				color: #fff;
+				padding: 10px 20px 20px;
+				text-align: center;
+			}
+
+			.producto a.info {
+				display: inline-block;
+				text-decoration: none;
+				padding: 7px 14px;
+				background: #000;
+				color: #fff;
+				text-transform: uppercase;
+				box-shadow: 0 0 1px #000;
+			}
+
+				.producto a.info:hover {
+					box-shadow: 0 0 10px #000;
+				}
+
+		/* clases para el primer producto  */
+		.prod-first img {
+			-webkit-transition: all 0.2s linear;
+			-moz-transition: all 0.2s linear;
+			-o-transition: all 0.2s linear;
+			-ms-transition: all 0.2s linear;
+			transition: all 0.2s linear;
+		}
+
+		.prod-first .mask {
+			-ms-filter: "progid: DXImageTransform.Microsoft.Alpha(Opacity=0)";
+			filter: alpha(opacity=0);
+			opacity: 0;
+			background-color: rgba(255, 255, 255,0.8);
+			-webkit-transition: all 0.4s ease-in-out;
+			-moz-transition: all 0.4s ease-in-out;
+			-o-transition: all 0.4s ease-in-out;
+			-ms-transition: all 0.4s ease-in-out;
+			transition: all 0.4s ease-in-out;
+		}
+
+		.prod-first h6 {
+			-webkit-transform: translateY(-100px);
+			-moz-transform: translateY(-100px);
+			-o-transform: translateY(-100px);
+			-ms-transform: translateY(-100px);
+			transform: translateY(-100px);
+			-ms-filter: "progid: DXImageTransform.Microsoft.Alpha(Opacity=0)";
+			filter: alpha(opacity=0);
+			opacity: 0;
+			-webkit-transition: all 0.2s ease-in-out;
+			-moz-transition: all 0.2s ease-in-out;
+			-o-transition: all 0.2s ease-in-out;
+			-ms-transition: all 0.2s ease-in-out;
+			transition: all 0.2s ease-in-out;
+		}
+
+		.prod-first p {
+			-webkit-transform: translateY(100px);
+			-moz-transform: translateY(100px);
+			-o-transform: translateY(100px);
+			-ms-transform: translateY(100px);
+			transform: translateY(100px);
+			-ms-filter: "progid: DXImageTransform.Microsoft.Alpha(Opacity=0)";
+			filter: alpha(opacity=0);
+			opacity: 0;
+			-webkit-transition: all 0.2s linear;
+			-moz-transition: all 0.2s linear;
+			-o-transition: all 0.2s linear;
+			-ms-transition: all 0.2s linear;
+			transition: all 0.2s linear;
+		}
+
+		.prod-first:hover img {
+			-webkit-transform: scale(1.1,1.1);
+			-moz-transform: scale(1.1,1.1);
+			-o-transform: scale(1.1,1.1);
+			-ms-transform: scale(1.1,1.1);
+			transform: scale(1.1,1.1);
+		}
+
+		.prod-first a.info {
+			-ms-filter: "progid: DXImageTransform.Microsoft.Alpha(Opacity=0)";
+			filter: alpha(opacity=0);
+			opacity: 0;
+			-webkit-transition: all 0.2s ease-in-out;
+			-moz-transition: all 0.2s ease-in-out;
+			-o-transition: all 0.2s ease-in-out;
+			-ms-transition: all 0.2s ease-in-out;
+			transition: all 0.2s ease-in-out;
+		}
+
+		.prod-first:hover .mask {
+			-ms-filter: "progid: DXImageTransform.Microsoft.Alpha(Opacity=100)";
+			filter: alpha(opacity=100);
+			opacity: 1;
+		}
+
+		.prod-first:hover h6,
+		.prod-first:hover p,
+		.prod-first:hover a.info {
+			-ms-filter: "progid: DXImageTransform.Microsoft.Alpha(Opacity=100)";
+			filter: alpha(opacity=100);
+			opacity: 1;
+			-webkit-transform: translateY(0px);
+			-moz-transform: translateY(0px);
+			-o-transform: translateY(0px);
+			-ms-transform: translateY(0px);
+			transform: translateY(0px);
+		}
+
+		.prod-first:hover p {
+			-webkit-transition-delay: 0.1s;
+			-moz-transition-delay: 0.1s;
+			-o-transition-delay: 0.1s;
+			-ms-transition-delay: 0.1s;
+			transition-delay: 0.1s;
+		}
+
+		.prod-first:hover a.info {
+			-webkit-transition-delay: 0.2s;
+			-moz-transition-delay: 0.2s;
+			-o-transition-delay: 0.2s;
+			-ms-transition-delay: 0.2s;
+			transition-delay: 0.2s;
+		}
+
+		.box:hover {
+			box-shadow: 0 0 14px rgba(33,33,33,.6);
+		}
+
+		.ProductoAdd {
+			width: 100%;
+			position: absolute;
+			overflow: hidden;
+			top: 0;
+			left: 0;
+			-ms-filter: "progid: DXImageTransform.Microsoft.Alpha(Opacity=0)";
+			filter: alpha(opacity=0);
+			opacity: 0;
+			background-color: rgba(255, 255, 255,0.6);
+			-webkit-transition: all 0.4s ease-in-out;
+			-moz-transition: all 0.4s ease-in-out;
+			-o-transition: all 0.4s ease-in-out;
+			-ms-transition: all 0.4s ease-in-out;
+			transition: all 0.4s ease-in-out;
+			-ms-filter: "progid: DXImageTransform.Microsoft.Alpha(Opacity=100)";
+			filter: alpha(opacity=100);
+			opacity: 1;
+		}
+
+		.TextProductoAdd {
+			position: absolute;
+			left: 0;
+			right: 0;
+			padding: 10px;
+			margin: 50% 0 0 0;
+			text-align: center;
+			color: red;
+			background: rgba(255, 255, 255,0.8);
+			font-size: 12px;
+			text-transform: uppercase;
+			transition: all 0.3s ease-out;
+		}

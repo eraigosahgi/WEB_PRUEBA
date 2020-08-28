@@ -270,6 +270,7 @@
     <Content Include="assets\css\dx_happgi.css" />
     <Content Include="assets\css\layout.css" />
     <Content Include="assets\css\layout.min.css" />
+    <Content Include="assets\css\style_ecommerce.css" />
     <Content Include="assets\css\style_happgi.css" />
     <Content Include="assets\css\zoomy.css" />
     <Content Include="assets\img\fondo.jpg" />
@@ -289,6 +290,7 @@
     <Content Include="Content\dx.carmine.css" />
     <Content Include="Content\dx.common.css" />
     <Content Include="Content\dx.light.css" />
+    <Content Include="Content\dx.greenmist.css" />
     <Content Include="Content\Site.css" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="fonts\glyphicons-halflings-regular.woff" />
@@ -3300,7 +3302,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55634/</IISUrl>
+          <IISUrl>http://localhost:55623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

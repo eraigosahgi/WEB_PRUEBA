@@ -1,5 +1,5 @@
 ﻿var app = angular.module('app', ['dx', 'AppSrvLicenciamiento', 'AppSrvAutenticacion', "AppSrvProductos"]);
-app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvProdParametro1, SrvCategoriasProd, SrvProductos) {
+app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope, $rootScope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvProdParametro1, SrvCategoriasProd, SrvProductos) {
 
 
 
@@ -192,12 +192,9 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			$("#FiltrosEcommerce").show();
 			$("#ListaProductosEcommerce").show();
 
-
 			//Validar información en sessionStorage para la carga de items en mi carrito
 
-			$('#items_carrito').text("Mi Carrito (" + lista_seleccion.length + ")");
-			$scope.SeleccionProductos = lista_seleccion;
-			$('#items_carrito').text("Mi Carrito (0)");
+			CargarResumenCarrito();
 
 			//Filtro Ordenar.
 			$("#SelectOrdenBusqueda").dxSelectBox({
@@ -251,7 +248,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			$("#BotonLimpiarSeleccion").dxButton({
 				type: 'default',
 				icon: 'trash',
-				text: 'Vaciar Carrito',
+				text: 'Limpiar Carrito',
 				useSubmitBehavior: false,
 				onClick: function (e) {
 
@@ -275,10 +272,9 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					orden_datos = 0;
 
 					sessionStorage.removeItem("SeleccionEcommerce");
-					$('#items_carrito').text("Mi Carrito (0)");
 					lista_productos = [];
 					lista_seleccion = []
-					$scope.SeleccionProductos = lista_seleccion;
+					CargarResumenCarrito();
 					CargarProductos(true);
 				}
 			});
@@ -331,10 +327,32 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				}
 			});
 
+			$("#BotonFinalizarCompra").dxButton({
+				type: 'default',
+				icon: 'arrowright',
+				text: 'Finalizar Compra',
+				onClick: function (e) {
+					var seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
+
+					if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
+
+						$('#InfoSeleccionProductos').hide();
+						LoadSwalBasic('warning', 'Notificación', 'Debe seleccionar al menos un producto para continuar con el proceso', 'btn btn-warning', 'Aceptar');
+					} else {
+						lista_seleccion = JSON.parse(seleccion_session);
+						if (lista_seleccion.length == 0) {
+							LoadSwalBasic('warning', 'Notificación', 'Debe seleccionar al menos un producto para continuar con el proceso', 'btn btn-warning', 'Aceptar');
+						} else {
+							window.location.assign("DocumentoDetalles.aspx");
+						}
+					}
+				}
+			});
+
 			$("#BotonContinuar").dxButton({
 				type: 'default',
 				icon: 'arrowright',
-				text: 'Continuar',
+				text: 'Finalizar Compra',
 				onClick: function (e) {
 
 					var seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
@@ -381,7 +399,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			//Código de la transacción, para calculo de valores
 			//codigo_producto, codigo_categoria, codigo_parametro1, ruta_ws, calcula_precio, cantidad_registros, cantidad_omision, filtra_precios, menor_precio, mayor_precio, , tipo_filtro, texto_filtro, orden_datos,valida_permiso
 			SrvProductos.ObtenerEcommerce("*", codigo_categoria, codigo_parametro1, sessionStorage.getItem("RutaServicios"), cantidad_registros, cantidad_omision, filtra_precios, menor_precio, mayor_precio, tipo_filtro, texto_busqueda, orden_datos, true).then(function (response) {
-				console.log(response);
+
 				$("#BotonCargarMas").dxButton({
 					text: 'Más Productos',
 					type: 'default',
@@ -449,7 +467,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 			var id_dxNumber = "CantPlantilla" + plantilla_ecommerce, cantidad_item;
 
-
 			var seleccion_session = [], lista_seleccion = [], count;
 			seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
 
@@ -459,8 +476,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				count = lista_seleccion.length;
 				lista_seleccion = JSON.parse(seleccion_session);
 
-				$('#items_carrito').text("Mi Carrito (" + lista_seleccion.length + ")");
-				$scope.SeleccionProductos = lista_seleccion;
+				CargarResumenCarrito();
 			}
 
 			for (var i = 0; i < lista_productos.length; i++) {
@@ -534,6 +550,32 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			return url_img;
 		}
 
+		function CargarResumenCarrito() {
+
+			var total_compra = 0;
+
+			var seleccion_session = [];
+			seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
+
+			if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
+				$('#items_carrito').text("Mi Carrito (0)");
+				$scope.SeleccionProductos = [];
+				$('#PanelCarritoVacio').show();
+			} else {
+				i = lista_seleccion.length;
+				lista_seleccion = JSON.parse(seleccion_session);
+				$('#PanelCarritoVacio').hide();
+				$('#items_carrito').text("Mi Carrito (" + lista_seleccion.length + ")");
+				$scope.SeleccionProductos = lista_seleccion;
+
+				for (var i = 0; i < lista_seleccion.length; i++) {
+					total_compra = lista_seleccion[i].PrecioTotal + total_compra;
+				}
+			}
+
+			$scope.TotalCompra = total_compra;
+		}
+
 		$scope.AgregarProducto = function AgregarProducto(datos_producto) {
 
 			var i, agrega_producto = true;
@@ -588,8 +630,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 							sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
 
-							$('#items_carrito').text("Mi Carrito (" + lista_seleccion.length + ")");
-							$scope.SeleccionProductos = lista_seleccion;
+							CargarResumenCarrito();
 
 							DevExpress.ui.notify("El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " ha sido actualizado.", 'info', 5000);
 						}
@@ -609,8 +650,8 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 				lista_seleccion.push(datos_producto);
 				sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
-				$('#items_carrito').text("Mi Carrito (" + lista_seleccion.length + ")");
-				$scope.SeleccionProductos = lista_seleccion;
+
+				CargarResumenCarrito();
 
 				document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + datos_producto.CodigoProducto).style.visibility = "visible";
 
