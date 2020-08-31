@@ -8,7 +8,16 @@
 		return $http.get('/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + identificacion_empresa).then(function (response) {
 			return response.data;
 		}, function (response) {
-			 ErrorGeneral(response.data);
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	};
+
+	this.ValidacionLicenciaEcommerce = function () {
+		return $http.get('/Api/Licenciamiento/ValidacionLicenciaEcommerce').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	};

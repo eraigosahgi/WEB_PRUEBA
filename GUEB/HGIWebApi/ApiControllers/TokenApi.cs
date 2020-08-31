@@ -46,6 +46,22 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
+		[AllowAnonymous]
+		[HttpPost]
+		[Route("Api/AuthenticationEcommerce")]
+		public HttpResponseMessage AuthenticationEcommerce(RespuestaLicenciamiento respuesta_licenciamiento)
+		{
+			try
+			{
+				AutenticacionRespuesta respuesta_token = JwtManager.GenerateTokenEcommerce(respuesta_licenciamiento);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
 
 		[JwtAuthentication]
 		[HttpGet]

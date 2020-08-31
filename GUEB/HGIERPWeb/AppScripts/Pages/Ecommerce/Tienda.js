@@ -1,18 +1,13 @@
 ﻿var app = angular.module('app', ['dx', 'AppSrvLicenciamiento', 'AppSrvAutenticacion', "AppSrvProductos"]);
 app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope, $rootScope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvProdParametro1, SrvCategoriasProd, SrvProductos) {
 
-
-
 	//REVISAR ORDERBY EN CONSULTA DE PRODUCTOS.
-	//ELIMINAR SESSION STORAGE - VALIDAR LIMPIAR FILTROS Y ELIMINAR CARRITO SUPERIOR.
-
-
 
 	var contador = 0;
-	var codigo_tercero, lista_productos = [], lista_seleccion = [], codigo_categoria = "*", codigo_parametro1 = "*", numero_pagina = 0, cantidad_omision = 0, cantidad_registros = 20,
+	var codigo_tercero, lista_productos = [], lista_seleccion = [], codigo_categoria = "*", codigo_parametro1 = "*", numero_pagina = 0, cantidad_omision = 0, cantidad_registros = 30,
 	filtra_precios = false, menor_precio = 0, mayor_precio = 0, tipo_filtro = 0, texto_busqueda = "*", orden_datos = 0, codigo_transaccion = "", plantilla_ecommerce;
 
-	SrvLicenciamiento.ValidacionLicencia("1152708377").then(function (response) {
+	SrvLicenciamiento.ValidacionLicenciaEcommerce().then(function (response) {
 
 		try {
 
@@ -23,159 +18,160 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					}
 				}
 
-				if (response.IP == null || response.IP == "")
-					throw new Error("No se encontró registrada una dirección IP en la licencia.");
-				else {
+				if (response.DatosAdicionales != null) {
+					if (response.DatosAdicionales.RutaServiciosWeb == null || response.DatosAdicionales.RutaServiciosWeb == "")
+						throw new Error("No se encontró registrada una dirección IP en la licencia.");
+					else {
+						sessionStorage.setItem("RutaServicios", response.DatosAdicionales.RutaServiciosWeb);
 
-					sessionStorage.setItem("RutaServicios", response.IP);
+						SrvAutenticacion.AuthenticationEcommerce(response).then(function (response) {
 
-					SrvAutenticacion.Authentication("1152708377", "atamayo", "1", response).then(function (response) {
+							sessionStorage.setItem("Token", response.JwtToken);
+							sessionStorage.setItem("PlantillaEcommerce", 2);
 
-						sessionStorage.setItem("Token", response.JwtToken);
-						sessionStorage.setItem("PlantillaEcommerce", 2);
-
-						$(document).ready(function () {
-							//Check to see if the window is top if not then display button
-							$(window).scroll(function () {
-								if ($(this).scrollTop() > 100) {
-									$('.scrollToTop').fadeIn();
-								} else {
-									$('.scrollToTop').fadeOut();
-								}
+							$(document).ready(function () {
+								//Check to see if the window is top if not then display button
+								$(window).scroll(function () {
+									if ($(this).scrollTop() > 100) {
+										$('.scrollToTop').fadeIn();
+									} else {
+										$('.scrollToTop').fadeOut();
+									}
+								});
+								//Click event to scroll to top
+								$('.scrollToTop').click(function () {
+									$('html, body').animate({ scrollTop: 0 }, 800);
+									return false;
+								});
 							});
-							//Click event to scroll to top
-							$('.scrollToTop').click(function () {
-								$('html, body').animate({ scrollTop: 0 }, 800);
-								return false;
+
+							$('#DivMenu').animate({
+								width: 'toggle'
 							});
-						});
 
-						$('#DivMenu').animate({
-							width: 'toggle'
-						});
+							plantilla_ecommerce = sessionStorage.getItem("PlantillaEcommerce");
 
-						plantilla_ecommerce = sessionStorage.getItem("PlantillaEcommerce");
+							if (plantilla_ecommerce == null || plantilla_ecommerce == undefined || plantilla_ecommerce == '')
+								plantilla_ecommerce = 1;
 
-						if (plantilla_ecommerce == null || plantilla_ecommerce == undefined || plantilla_ecommerce == '')
-							plantilla_ecommerce = 1;
+							CargarProductos(false);
 
-						CargarProductos(false);
+							CargarFiltros();
 
-						CargarFiltros();
+							SrvCategoriasProd.ObtenerSinPermiso(true, true).then(function (response) {
+								var lista_categorias = [];
 
-						SrvCategoriasProd.ObtenerSinPermiso(true, true).then(function (response) {
-							var lista_categorias = [];
-
-							var data_default = {
-								StrDescripcion: "Todos",
-								Estado: true,
-								StrIdCategoria: "*",
-								StrIdCategoriaPadre: -1,
-								IntMenu: true,
-							};
-
-							lista_categorias.push(data_default);
-
-							for (var i = 0; i < response.length; i++) {
-
-								var id_padre = 0;
-
-								if (response[i].StrIdCategoriaPadre == "0" || (response[i].StrIdCategoria == response[i].StrIdCategoriaPadre))
-									id_padre = -1;
-								else
-									id_padre = response[i].StrIdCategoriaPadre;
-
-								var data = {
-									StrDescripcion: response[i].StrDescripcion,
-									Estado: response[i].IntEstado,
-									StrIdCategoria: response[i].StrIdCategoria,
-									StrIdCategoriaPadre: id_padre,
-									IntMenu: response[i].IntMenu,
+								var data_default = {
+									StrDescripcion: "Todos",
+									Estado: true,
+									StrIdCategoria: "*",
+									StrIdCategoriaPadre: -1,
+									IntMenu: true,
 								};
 
-								lista_categorias.push(data);
-							}
+								lista_categorias.push(data_default);
 
-							$("#ListCategorias").dxTreeList({
-								dataSource: lista_categorias,
-								keyExpr: "StrIdCategoria",
-								parentIdExpr: "StrIdCategoriaPadre",
-								autoExpandAll: false,
-								rootValue: -1,
-								showBorders: false,
-								showColumnHeaders: false,
-								showColumnLines: false,
-								showRowLines: false,
-								wordWrapEnabled: true,
-								selection: {
-									mode: "single",
-									recursive: false
-								},
-								columns: [{
-									dataField: "StrDescripcion"
+								for (var i = 0; i < response.length; i++) {
+
+									var id_padre = 0;
+
+									if (response[i].StrIdCategoriaPadre == "0" || (response[i].StrIdCategoria == response[i].StrIdCategoriaPadre))
+										id_padre = -1;
+									else
+										id_padre = response[i].StrIdCategoriaPadre;
+
+									var data = {
+										StrDescripcion: response[i].StrDescripcion,
+										Estado: response[i].IntEstado,
+										StrIdCategoria: response[i].StrIdCategoria,
+										StrIdCategoriaPadre: id_padre,
+										IntMenu: response[i].IntMenu,
+									};
+
+									lista_categorias.push(data);
 								}
-								],
-								onSelectionChanged: function (e) {
-									codigo_categoria = e.selectedRowsData[0].StrIdCategoria;
-									CargarProductos(true);
-								}
+
+								$("#ListCategorias").dxTreeList({
+									dataSource: lista_categorias,
+									keyExpr: "StrIdCategoria",
+									parentIdExpr: "StrIdCategoriaPadre",
+									autoExpandAll: false,
+									rootValue: -1,
+									showBorders: false,
+									showColumnHeaders: false,
+									showColumnLines: false,
+									showRowLines: false,
+									wordWrapEnabled: true,
+									selection: {
+										mode: "single",
+										recursive: false
+									},
+									columns: [{
+										dataField: "StrDescripcion"
+									}
+									],
+									onSelectionChanged: function (e) {
+										codigo_categoria = e.selectedRowsData[0].StrIdCategoria;
+										CargarProductos(true);
+									}
+								});
+
 							});
 
-						});
+							SrvProdParametro1.ObtenerSinPermiso().then(function (response) {
 
-						SrvProdParametro1.ObtenerSinPermiso().then(function (response) {
+								var lista_parametros = [];
 
-							var lista_parametros = [];
-
-							var data_default = {
-								Codigo: "*",
-								IdCategoriaPadre: -1,
-								Descripcion: "Todos",
-							};
-							lista_parametros.push(data_default);
-
-							for (var i = 0; i < response.length; i++) {
-								var data = {
-									Codigo: response[i].Codigo,
+								var data_default = {
+									Codigo: "*",
 									IdCategoriaPadre: -1,
-									Descripcion: response[i].Descripcion,
-								}
-								lista_parametros.push(data);
-							}
+									Descripcion: "Todos",
+								};
+								lista_parametros.push(data_default);
 
-							$("#ListParametros").dxTreeList({
-								dataSource: lista_parametros,
-								keyExpr: "Codigo",
-								parentIdExpr: "IdCategoriaPadre",
-								autoExpandAll: false,
-								rootValue: -1,
-								showBorders: false,
-								showColumnHeaders: false,
-								showColumnLines: false,
-								showRowLines: false,
-								wordWrapEnabled: true,
-								selection: {
-									mode: "single",
-									recursive: false
-								},
-								columns: [{
-									dataField: "Descripcion"
-								},
-								],
-								onSelectionChanged: function (e) {
-									codigo_parametro1 = e.selectedRowsData[0].Codigo;
-									CargarProductos(true);
+								for (var i = 0; i < response.length; i++) {
+									var data = {
+										Codigo: response[i].Codigo,
+										IdCategoriaPadre: -1,
+										Descripcion: response[i].Descripcion,
+									}
+									lista_parametros.push(data);
 								}
+
+								$("#ListParametros").dxTreeList({
+									dataSource: lista_parametros,
+									keyExpr: "Codigo",
+									parentIdExpr: "IdCategoriaPadre",
+									autoExpandAll: false,
+									rootValue: -1,
+									showBorders: false,
+									showColumnHeaders: false,
+									showColumnLines: false,
+									showRowLines: false,
+									wordWrapEnabled: true,
+									selection: {
+										mode: "single",
+										recursive: false
+									},
+									columns: [{
+										dataField: "Descripcion"
+									},
+									],
+									onSelectionChanged: function (e) {
+										codigo_parametro1 = e.selectedRowsData[0].Codigo;
+										CargarProductos(true);
+									}
+								});
+
 							});
 
+						}, function errorCallback(response) {
+							$('#wait').hide();
+							swal.fire({
+								title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+							});
 						});
-
-					}, function errorCallback(response) {
-						$('#wait').hide();
-						swal.fire({
-							title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-						});
-					});
+					}
 				}
 			}
 			else

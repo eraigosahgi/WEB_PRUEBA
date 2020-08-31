@@ -49,6 +49,7 @@
 	<link href="../../../Content/dx.greenmist.css" rel="stylesheet" />
 	<script src="../../../assets/js/jquery.min.js"></script>
 	<link href="../../../assets/css/style_ecommerce.css" rel="stylesheet" />
+	<link href="../../../assets/css/style_happgi.css" rel="stylesheet" />
 
 	<!--<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>-->
 	<script src="../../../Scripts/angular.js"></script>
@@ -74,6 +75,13 @@
 
 </head>
 <body ng-app="app" ng-controller="ControllerCarroCompras" style="background-color:white">
+
+	<div id="wait" style="display: none; z-index: 9999;">
+		<div class="modal" style="opacity: 0.4; display: block;"></div>
+		<div>
+			<img class="divImgLoading" style="position: absolute; left: 25%; top: 10%; z-index: 9999; width: 50%; height: auto;" src="../../../assets/img/LoadingEcommerce.gif" />
+		</div>
+	</div>
 
 
 	<div class="navbar navbar-expand-md navbar-dark">
@@ -118,8 +126,7 @@
 							</div>
 						</div>
 
-
-						<div class="dropdown-content-footer bg-light">
+						<div class="dropdown-content-footer bg-light text-center">
 							<div>
 								<a href="#" class="font-size-sm line-height-sm text-uppercase font-weight-semibold text-grey mr-auto">Total</a>
 								<a href="#" class="text-grey" data-popup="tooltip" title="">{{TotalCompra | currency:"$"}}</a>
@@ -181,24 +188,18 @@
 			</div>
 			<div class="row">
 				<div class="col-lg-2 col-md-3 col-sm-4 col-xs-12" data-ng-repeat="item in ListaProductosPlantilla1">
-					<div class="panel panel-flat border-top-orange-400 border-bottom-orange-400 box">
+					<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
 
 						<div class="thumbnail">
-							<div class="thumb producto prod-first">
-								<img class="img" src="{{item.ImagenPresentacion}}" style="width: 100%; height: 220px" />
+							<div class="thumb producto prod-first text-center img-responsive">
+								<img src="{{item.ImagenPresentacion}}" style="width: 90%; height: 150px; margin-top: 2%; " />
 
 								<div class="ProductoAdd" id="PanelAgregadoPlantilla1{{item.CodigoProducto}}" style="visibility: hidden; height: 220px;">
 									<label class="TextProductoAdd">Producto Agregado</label>
 								</div>
-
-								<div class="caption-overflow">
-									<span>
-										<a href="{{item.ImagenPresentacion}}" data-popup="lightbox" class="btn border-white text-white btn-flat btn-icon btn-rounded legitRipple"><i class="icon-plus3"></i></a>
-									</span>
-								</div>
 							</div>
 
-							<div class="caption mask">
+							<div class="caption">
 								<div class="text-danger text-semibold" style="font-size: medium">
 									{{item.PrecioProducto | currency:"$"}}
 								</div>
@@ -210,16 +211,17 @@
 									{{item.CodigoProducto}}
 								</label>
 
-								<div style="margin-bottom: 6%; height: 80px;">
+								<div style="margin-bottom: 6%; height: 50px;">
 									<label>{{item.DescripcionProducto}}</label>
 								</div>
 							</div>
 
-							<div style="float: right; margin-right: 3%; margin-bottom: 3%">
-								<a id="BtnAgregarPlantilla1{{item.CodigoControl}}" class="btn bg-orange-400 btn-raised  btn-xs active legitRipple" data-ng-click="AgregarProducto(item)">Agregar</a>
+							<div class="row" style="margin: 2%">
+								<div class="col-md-5"><div id="CantPlantilla1{{item.CodigoControl}}"></div></div>
+								<div class="col-md-7">
+									<a style="padding: .2375rem .675rem !important; margin-top:4%" id="BtnAgregarPlantilla1{{item.CodigoControl}}" class="btn bg-orange-400 btn-raised  btn-xs active legitRipple" data-ng-click="AgregarProducto(item)">Agregar</a>
+								</div>
 							</div>
-							<div style="margin-left: 3%; margin-bottom: 3%" id="CantPlantilla1{{item.CodigoControl}}"></div>
-
 
 						</div>
 

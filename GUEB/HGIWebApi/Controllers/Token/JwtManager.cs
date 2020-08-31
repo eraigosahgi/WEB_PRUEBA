@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HGIWebApi.ApiControllers;
 using HGIWebApi.Controllers.Autenticacion;
+using HGICtrlGeneral.Configuracion;
 
 namespace WebApi.Jwt
 {
@@ -312,7 +313,121 @@ namespace WebApi.Jwt
 			return respuesta_token;
 		}
 
+		public static AutenticacionRespuesta GenerateTokenEcommerce(RespuestaLicenciamiento respuesta_licenciamiento)
+		{
+			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
+			try
+			{
+				if (respuesta_licenciamiento == null)
+					throw new ApplicationException("Datos de conexión inválidos.");
+
+				InformacionServidor info_servidor = new InformacionServidor();
+
+				if (respuesta_licenciamiento.DatosAdicionales.InfoServidor != null)
+				{
+					info_servidor = respuesta_licenciamiento.DatosAdicionales.InfoServidor;
+
+					if (string.IsNullOrWhiteSpace(info_servidor.Servidor))
+						throw new ApplicationException("Servidor Requerido.");
+
+					if (string.IsNullOrWhiteSpace(info_servidor.BaseDatos))
+						throw new ApplicationException("Base de Datos Requerida.");
+
+					if (string.IsNullOrWhiteSpace(info_servidor.UsuarioBd))
+						throw new ApplicationException("Usuario de Base de Datos Requerido.");
+
+					if (string.IsNullOrWhiteSpace(info_servidor.ClaveBaseDatos))
+						throw new ApplicationException("Clave de Base de Datos Requerida.");
+
+					ModeloAutenticacion authentication = new ModeloAutenticacion(respuesta_licenciamiento.IdentificacionEmpresa, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.CodigoAplicativo), respuesta_licenciamiento.EdicionAplicativo, string.Empty, MotorBd.Sql);
+
+					Ctrl_Compania ctrl_cia = new Ctrl_Compania(authentication);
+					TblParametrosCia prm_cia = ctrl_cia.Consultar(1);
+
+					if (string.IsNullOrWhiteSpace(prm_cia.StrUsuarioHgi))
+						throw new ApplicationException("No se encontró un usuario configurado en los parametros de la compañía.");
+
+					authentication.App_Usuario = prm_cia.StrUsuarioHgi;
+
+					Ctrl_Usuarios ctrl_usuario = new Ctrl_Usuarios(authentication);
+					TblUsuarios datos_usuarios = ctrl_usuario.Consultar(prm_cia.StrUsuarioHgi);
+
+					if (datos_usuarios == null)
+						throw new ApplicationException("Usuario o clave incorrectos.");
+
+					if (datos_usuarios.IntEstadoUsuario == 0)
+						throw new ApplicationException("El usuario se encuentra inactivo.");
+
+					try
+					{
+						var symmetricKey = Convert.FromBase64String(Secret);
+						var tokenHandler = new JwtSecurityTokenHandler();
+
+						var now = Cl_Fecha.GetFecha();
+						//Se suman 330 minutos para la creación de la fecha de expiración del token ya que este es el rango minimo de tiempo en minutos
+						// Luego se restan estos minutos en la validacion de la fecha.
+
+						int tiempo_token = 14400;
+
+						var Exp = now.AddMinutes(Convert.ToInt32(tiempo_token + 330));
+
+						var tokenDescriptor = new SecurityTokenDescriptor
+						{
+							Subject = new ClaimsIdentity(new[]
+									{
+							new Claim("IdentificacionEmpresa",respuesta_licenciamiento.IdentificacionEmpresa),
+							new Claim("CodigoUsuario",datos_usuarios.StrIdUsuario),
+							new Claim("ClaveUsuario",datos_usuarios.StrClave),
+							new Claim("ServidorBd", info_servidor.Servidor),
+							new Claim("BaseDatos",info_servidor.BaseDatos),
+							new Claim("ClaveBd",info_servidor.ClaveBaseDatos),
+							new Claim("UsuarioBd",info_servidor.UsuarioBd),
+							new Claim("CodigoAplicativo",respuesta_licenciamiento.CodigoAplicativo.ToString()),
+							new Claim("EdicionAplicativo",respuesta_licenciamiento.EdicionAplicativo.ToString()),
+
+							new Claim("UsuarioCodigoEmpresa",datos_usuarios.IntEmpresaAd.ToString()),
+							new Claim("UsuarioAnyo",datos_usuarios.IntAnoAd.ToString()),
+							new Claim("UsuarioPeriodo",datos_usuarios.IntPeriodoAd.ToString()),
+							new Claim("UsuarioEstado",datos_usuarios.IntEstadoAd.ToString()),
+							new Claim("UsuarioEstacion",(datos_usuarios.StrEstacionAd==null)?string.Empty:datos_usuarios.StrEstacionAd.ToString()),
+							new Claim("UsuarioFechaUa",(datos_usuarios.DatUaAd==null)? Cl_Fecha.GetFecha().ToString():datos_usuarios.DatUaAd.ToString()),
+							new Claim("UsuarioToken",datos_usuarios.IdToken.ToString()),
+							new Claim("UsuarioModulo","0"),
+							new Claim("NumeroAccesosApp",respuesta_licenciamiento.DatosAdicionales.NumeroAccesosApp.ToString()),
+							new Claim("NumeroEmpresasApp",respuesta_licenciamiento.DatosAdicionales.NumeroEmpresasApp.ToString()),
+							new Claim("NumeroCompaniasApp",respuesta_licenciamiento.DatosAdicionales.NumeroCompaniasApp.ToString()),
+						}),
+							Expires = Exp,
+							SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(symmetricKey), SecurityAlgorithms.HmacSha256Signature)
+						};
+
+						var stoken = tokenHandler.CreateToken(tokenDescriptor);
+						var token = tokenHandler.WriteToken(stoken);
+
+						if (string.IsNullOrWhiteSpace(token))
+							throw new ApplicationException("Error al generar el token de acceso.");
+
+						respuesta_token.JwtToken = token;
+						respuesta_token.PasswordExpiration = Cl_Fecha.GetFecha().AddMinutes(tiempo_token);
+					}
+					catch (Exception excepcion)
+					{
+						respuesta_token.JwtToken = string.Empty;
+						respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
+					}
+				}
+				else
+					throw new ApplicationException("No se encontraron los datos de conexión con el servidor.");
+			}
+			catch (Exception excepcion)
+			{
+				respuesta_token.JwtToken = string.Empty;
+				respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
+			}
+
+			return respuesta_token;
+		}
 
 		public class UltimoIngreso
 		{
