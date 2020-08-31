@@ -1,26 +1,72 @@
 ﻿
+<style>
+	* {
+		box-sizing: border-box;
+	}
+
+	.img-zoom-container {
+		position: relative;
+	}
+
+	.img-zoom-lens {
+		position: absolute;
+		border: 1px solid #d4d4d4;
+		/*set the size of the lens:*/
+		width: 40px;
+		height: 40px;
+	}
+
+	.img-zoom-result {
+		border: 1px solid #d4d4d4;
+		/*set the size of the result div:*/
+		width: 600px;
+		height: 600px;
+	}
+</style>
+
+
+
+
+
+
+
+
+
 <div ng-app="app" ng-controller="ControllerDetalleProdutos">
 	<div class="row">
 		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
 			<div id="btnCerrarDetalle"></div>
 		</div>
-		<div class="col-lg-5">
-			<div class="tab-content pt-0" style="width:100%; height:100%; max-height:700px">
-				<div class="tab-pane card card-flat border-top-orange-400 border-bottom-orange-400 box" id="product-{{item.IntOrden}}-item" data-ng-repeat="item in Datos.imagenes" style="width:100%; height:100%; max-height:700px">
-					<img src="{{item.imagen}}" alt="" class="img-fluid mx-auto d-block rounded" style="width:100%; height:100%; max-height:700px">
-					<div data-ng-if="$last" data-ng-init="ActicaPrimeraImagen()"></div>
+		<div class="col-md-5">
+			<div class="col-md-12">
+				<div class="tab-content pt-0" style="width:100%; height:100%; ">
+					<div class="tab-pane card card-flat border-top-orange-400 border-bottom-orange-400 box" id="product-{{item.IntOrden}}-item" data-ng-repeat="item in Datos.imagenes" style="width:100%; height:100%;">
+						<img src="{{item.imagen}}" id="imagen-{{item.IntOrden}}-item" alt="" class="img-fluid mx-auto d-block rounded" style="width:100%; height:100%; max-height:400px; ">
+						<div data-ng-if="$last" data-ng-init="ActivaPrimeraImagen()"></div>
+					</div>
 				</div>
+
+				<ul class="nav nav-pills nav-justified" data-ng-if="Datos.imagenes.length>1">
+					<li class="nav-item card card-flat border-top-orange-400 border-bottom-orange-400 box" style="max-width:100px; max-height:100px;  margin-left: 6px;" data-ng-repeat="item in Datos.imagenes">
+						<a href="#product-{{item.IntOrden}}-item" data-toggle="tab" aria-expanded="false" class="nav-link product-thumb" style="width:100%; height:100%;    padding: 2px; ">
+
+							<img src="{{item.imagen}}" alt="" class="img-fluid mx-auto d-block rounded" style="width:100%; height:100%; max-width:100px; max-height:100px; ">
+
+						</a>
+					</li>
+
+				</ul>
 			</div>
-			<!--/Otra forma de ver la plantilla/-->
 		</div>
-		<div class="col-lg-7">
+
+
+		<div class="col-md-7">
 			<div class="pl-xl-3 mt-3 mt-xl-0">
 
 				<h4 class="mb-3">{{Datos.DescripcionProducto}}</h4>
 
 				<h5 class="mb-4">Codigo :  <b class="text-muted mb-4">{{Datos.CodigoProducto}}</b></h5>
 				<h4 class="mb-4">Precio :  <b>{{Datos.PrecioProducto | currency:"$"}}</b></h4>
-				<p class="text-muted mb-4">{{Datos.DescrcipcionCorta}}</p>
 				<form class="form-inline mb-4">
 					<label class="my-1 mr-2" for="quantityinput">Cantidad</label>
 					<div id="intcantidad"></div>
@@ -29,15 +75,9 @@
 						<div id="btnAgregarCarrito"></div>
 					</div>
 				</form>
+				<p class="text-muted mb-4">{{Datos.DescrcipcionCorta}}</p>
 
-				<ul class="nav nav-pills nav-justified" data-ng-if="Datos.imagenes.length>1" style="padding: 2px;">
-					<li class="nav-item card card-flat border-top-orange-400 border-bottom-orange-400 box" style="margin-left: 6px;" data-ng-repeat="item in Datos.imagenes">
-						<a href="#product-{{item.IntOrden}}-item" data-toggle="tab" aria-expanded="false" class="nav-link product-thumb" style="width:100%; height:100%;  max-height:300px;   padding: 2px; ">
-							<img src="{{item.imagen}}" alt="" class="img-fluid mx-auto d-block rounded" style="width:100%; height:100%; ">
-						</a>
-					</li>
-
-				</ul>
+				<!--<div id="myresult" class="img-zoom-result" style="position:absolute; top:0px; width:300px;height:300px;"></div>-->
 			</div>
 		</div>
 	</div>
