@@ -150,7 +150,7 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 
 	$('#lblRutaPagina').text("Inicio");
 
-	$scope.VersionAplicativo = "2020.1";
+	$scope.VersionAplicativo = "2020.7";
 
 	SrvMenu.ObtenerMenu().then(function (Datos) {
 		$scope.Menu = Datos;
