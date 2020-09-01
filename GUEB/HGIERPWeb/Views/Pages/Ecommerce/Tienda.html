@@ -72,6 +72,7 @@
 	<script src="../../../AppScripts/Services/Administrativo/Productos/SrvProductos.js?vjs2020610"></script>
 	<script src="../../../AppScripts/Services/Registro/SrvLicenciamiento.js?vjs2020610"></script>
 
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleProducto.js"></script>
 
 </head>
 <body ng-app="app" ng-controller="ControllerCarroCompras" style="background-color:white">
@@ -282,6 +283,8 @@
 		</div>
 
 	</div>
-
+	<div id="PnlDetalleProducto" class="card-box" style="padding:40px; display:none;">
+		<div data-ng-include="'/Views/Pages/Ecommerce/DetalleProducto.html'"></div>
+	</div>
 
 </body>
