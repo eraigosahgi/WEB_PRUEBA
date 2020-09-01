@@ -147,7 +147,7 @@ namespace HGICtrlGeneral.Contable
 					throw new ApplicationException("No se encontraron datos");
 
 				if (codigo_cuenta.Equals("0"))
-					throw new ApplicationException("No se encontraron datos");
+					return true;
 
 				longitud = codigo_cuenta.Length;
 
