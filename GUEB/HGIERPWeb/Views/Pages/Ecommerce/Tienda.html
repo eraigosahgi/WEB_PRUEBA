@@ -64,6 +64,7 @@
 	<script src="../../../AppScripts/Config.js?vjs2020610"></script>
 	<script src="../../../AppScripts/Pages/Ecommerce/Tienda.js?vjs2020610"></script>
 	<script src="../../../AppScripts/Pages/Ecommerce/DetalleProducto.js?vjs2020610"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleOrden.js?vjs2020610"></script>
 
 	<script src="../../../AppScripts/Services/Interceptor.js?vjs2020610"></script>
 	<script src="../../../AppScripts/Services/Login/SrvAutenticacion.js?vjs2020610"></script>
@@ -131,7 +132,8 @@
 							<div>
 								<a href="#" class="font-size-sm line-height-sm text-uppercase font-weight-semibold text-grey mr-auto">Total</a>
 								<a href="#" class="text-grey" data-popup="tooltip" title="">{{TotalCompra | currency:"$"}}</a>
-								<br /><br /><div id="BotonFinalizarCompra" style="margin-bottom: 1%"></div>
+								<br /><br />
+								<a class="btn bg-orange-400 btn-raised  btn-xs active legitRipple" data-ng-click="ConsultarDetalleOrden()">Finalizar Compra</a>
 							</div>
 						</div>
 					</div>
@@ -185,7 +187,7 @@
 			<div class="col-lg-12 col-sm-12 col-xs-12 text-right">
 				<div id="BotonLimpiarSeleccion" style="margin-bottom: 1%"></div>
 				<div id="BotonLimpiarFiltros" style="margin-bottom: 1%"></div>
-				<div id="BotonContinuar" style="margin-bottom: 1%"></div>
+				<div id="BotonFinalizarCompra" style="margin-bottom: 1%"></div>
 			</div>
 			<div class="row">
 				<div class="col-lg-2 col-md-3 col-sm-4 col-xs-12" data-ng-repeat="item in ListaProductosPlantilla1">
@@ -255,8 +257,11 @@
 							</div>
 
 							<div class="mask">
-								<div style="height: 80px;">
+								<div style="height: 80px;" class="text-center">
 									<h6>{{item.DescripcionProducto}}</h6>
+									<div style="margin-top:10%">
+										<a href="#" id="BtnVerPlantilla2{{item.CodigoControl}}" data-ng-click="consultarDetalleProducto(item.CodigoProducto, 'Plantilla2', item.CodigoControl)"><span class="icon-list"></span>&nbsp;Ver Detalles</a>
+									</div>
 								</div>
 							</div>
 
@@ -285,6 +290,10 @@
 	</div>
 	<div id="PnlDetalleProducto" class="card-box" style="padding:40px; display:none;">
 		<div data-ng-include="'/Views/Pages/Ecommerce/DetalleProducto.html'"></div>
+	</div>
+
+	<div id="PnlDetalleOrden" class="card-box" style="padding:40px; display:none;">
+		<div data-ng-include="'/Views/Pages/Ecommerce/DetalleOrden.html'"></div>
 	</div>
 
 </body>

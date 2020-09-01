@@ -163,7 +163,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.ProdParametro1
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
 

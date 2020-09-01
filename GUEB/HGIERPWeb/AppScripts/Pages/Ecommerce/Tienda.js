@@ -206,7 +206,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					}
 				}
 			});
-			$scope.TextoPrm1 = "Marca";
+			$scope.TextoPrm1 = "Parámetro 1";
 
 			/*SrvDatosSesion.ObtenerEmpresaSesion().then(function (response) {
 	
@@ -328,43 +328,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				icon: 'arrowright',
 				text: 'Finalizar Compra',
 				onClick: function (e) {
-					var seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
-
-					if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
-
-						$('#InfoSeleccionProductos').hide();
-						LoadSwalBasic('warning', 'Notificación', 'Debe seleccionar al menos un producto para continuar con el proceso', 'btn btn-warning', 'Aceptar');
-					} else {
-						lista_seleccion = JSON.parse(seleccion_session);
-						if (lista_seleccion.length == 0) {
-							LoadSwalBasic('warning', 'Notificación', 'Debe seleccionar al menos un producto para continuar con el proceso', 'btn btn-warning', 'Aceptar');
-						} else {
-							window.location.assign("DocumentoDetalles.aspx");
-						}
-					}
-				}
-			});
-
-			$("#BotonContinuar").dxButton({
-				type: 'default',
-				icon: 'arrowright',
-				text: 'Finalizar Compra',
-				onClick: function (e) {
-
-					var seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
-
-					if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
-
-						$('#InfoSeleccionProductos').hide();
-						LoadSwalBasic('warning', 'Notificación', 'Debe seleccionar al menos un producto para continuar con el proceso', 'btn btn-warning', 'Aceptar');
-					} else {
-						lista_seleccion = JSON.parse(seleccion_session);
-						if (lista_seleccion.length == 0) {
-							LoadSwalBasic('warning', 'Notificación', 'Debe seleccionar al menos un producto para continuar con el proceso', 'btn btn-warning', 'Aceptar');
-						} else {
-							window.location.assign("DocumentoDetalles.aspx");
-						}
-					}
+					$rootScope.ConsultarDetalleOrden();
 				}
 			});
 		}
@@ -408,10 +372,9 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				});
 
 				if (numero_pagina == 0 && response.length == 0)
-					LoadSwalBasic('warning', 'Notificación', 'No se encontraron productos configurados para el carrito de compras', 'btn btn-warning', 'Aceptar');
-
+					LoadSwalBasic('info', 'Notificación', 'No se encontraron productos configurados para el carrito de compras.', 'btn btn-info', 'Aceptar');
 				if (limpiar_lista == true && response.length == 0) {
-					LoadSwalBasic('warning', 'Notificación', 'No se encontraron datos para los filtros especificados', 'btn btn-warning', 'Aceptar');
+					LoadSwalBasic('info', 'Notificación', 'No se encontraron datos para los filtros especificados.', 'btn btn-info', 'Aceptar');
 					$scope.ListaProductos = null;
 				} else {
 
@@ -424,7 +387,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							CodigoControl: "CodigoControl" + contador,
 							CodigoProducto: response[i].CodigoProducto,
 							DescripcionProducto: response[i].DescripcionProducto,
-							ImagenPresentacion: GestionarImgPresentacion(response[i].imagenes),
+							ImagenPresentacion: $rootScope.GestionarImgPresentacion(response[i].imagenes),
 							PorcentajeIva: response[i].PorcentajeIva,
 							PrecioBase: response[i].PrecioBase,
 							PrecioProducto: response[i].PrecioProducto,
@@ -453,7 +416,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				$("#BotonFiltrar").dxButton({
 					disabled: true
 				});
-				$("#BotonContinuar").dxButton({
+				$("#BotonFinalizarCompra").dxButton({
 					disabled: true
 				});
 			});
@@ -535,7 +498,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			}
 		};
 
-		function GestionarImgPresentacion(imagenes) {
+		$rootScope.GestionarImgPresentacion = function (imagenes) {
 			var url_img = "../../../assets/img/producto-sin-imagen.png";
 
 			if (imagenes != null && imagenes.length > 0) {
@@ -569,10 +532,10 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				}
 			}
 
-			$scope.TotalCompra = total_compra;
+			$scope.TotalCompra = FormatoHgi.monto(total_compra, 2);
 		}
 
-		$scope.AgregarProducto = function AgregarProducto(datos_producto) {
+		$rootScope.AgregarProducto = function (datos_producto) {
 
 			var i, agrega_producto = true;
 			var seleccion_session = [];
@@ -662,77 +625,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		});
 	});
 
-
-	/*
-	
-						$("<div>").append(
-						$("<label></label>").dxNumberBox({
-							showSpinButtons: true,
-							min: 1,
-							value: options.data.CantidadProducto,
-							disabled: (options.data.SaldoFinal < 0) ? true : false,
-							onValueChanged: function (data) {
-
-								var valor_total = options.data.PrecioBase * data.value;
-								$('#ValorTotal' + options.data.CodigoProducto).text(fNumber.go(valor_total));
-
-								for (var i = 0; i < lista_seleccion.length; i++) {
-
-									if (lista_seleccion[i].CodigoProducto == options.data.CodigoProducto) {
-										lista_seleccion[i].CantidadProducto = data.value;
-										sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
-										CargarTotales();
-										break;
-									}
-								}
-							}
-						})).appendTo(container);
-	*/
-
-
 });
-
-
-var Productos = [
-{ CodigoProducto: '0', CodigoControl: '0', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPresentacion: '' },
-{ CodigoProducto: '1', CodigoControl: '1', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPresentacion: '' },
-{ CodigoProducto: '2', CodigoControl: '2', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPresentacion: '' },
-{ CodigoProducto: '3', CodigoControl: '3', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPresentacion: '' },
-{ CodigoProducto: '4', CodigoControl: '4', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPresentacion: '' },
-{ CodigoProducto: '5', CodigoControl: '6', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPresentacion: '' },
-{ CodigoProducto: '6', CodigoControl: '6', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPresentacion: '' },
-{ CodigoProducto: '7', CodigoControl: '7', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPresentacion: '' },
-{ CodigoProducto: '8', CodigoControl: '8', DescripcionProducto: 'Descripción Producto', PrecioProducto: 10000, ImagenPresentacion: '' },
-]
-
-var Categorias = [
-{ IdCategoria: '0', IdCategoriaPadre: '0', Descripcion: 'No Categoria', Estado: true, Menu: true },
-{ IdCategoria: '1', IdCategoriaPadre: '0', Descripcion: 'Canasta Familiar', Estado: true, Menu: true },
-{ IdCategoria: '10', IdCategoriaPadre: '1', Descripcion: 'Enlatados', Estado: true, Menu: true },
-{ IdCategoria: '101', IdCategoriaPadre: '1', Descripcion: 'Confitería', Estado: true, Menu: true },
-{ IdCategoria: '1020', IdCategoriaPadre: '1020', Descripcion: 'Accesorios', Estado: true, Menu: true },
-{ IdCategoria: '1021', IdCategoriaPadre: '1020', Descripcion: 'Relojería', Estado: true, Menu: true },
-{ IdCategoria: '1022', IdCategoriaPadre: '1020', Descripcion: 'Joyería', Estado: true, Menu: true },
-{ IdCategoria: '1023', IdCategoriaPadre: '1020', Descripcion: 'Repuestos', Estado: true, Menu: true },
-{ IdCategoria: '1024', IdCategoriaPadre: '1020', Descripcion: 'Hombre', Estado: true, Menu: true },
-{ IdCategoria: '1025', IdCategoriaPadre: '1020', Descripcion: 'Mujer', Estado: true, Menu: true },
-{ IdCategoria: '1026', IdCategoriaPadre: '1020', Descripcion: 'Unisex', Estado: true, Menu: true },
-{ IdCategoria: '11', IdCategoriaPadre: '1', Descripcion: 'Congelados', Estado: true, Menu: true },
-{ IdCategoria: '12', IdCategoriaPadre: '1', Descripcion: 'Pastas', Estado: true, Menu: true },
-{ IdCategoria: '13', IdCategoriaPadre: '1', Descripcion: 'Granos', Estado: true, Menu: true },
-{ IdCategoria: '14', IdCategoriaPadre: '1', Descripcion: 'Carnes frías', Estado: true, Menu: true },
-{ IdCategoria: '15', IdCategoriaPadre: '1', Descripcion: 'Lácteos', Estado: true, Menu: true },
-];
-
-var Parametro1 = [
-{ Codigo: '0', Descripcion: 'General' },
-{ Codigo: '1', Descripcion: 'Marca 1' },
-{ Codigo: '2', Descripcion: 'Marca 2' },
-{ Codigo: '3', Descripcion: 'Marca 3' },
-{ Codigo: '4', Descripcion: 'Marca 4' },
-{ Codigo: '5', Descripcion: 'Marca 5' },
-{ Codigo: '6', Descripcion: 'Marca 6' },
-];
 
 var OrdenBusqueda =
 [

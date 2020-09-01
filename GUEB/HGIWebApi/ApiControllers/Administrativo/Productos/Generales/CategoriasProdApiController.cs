@@ -27,7 +27,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Categorias ctr_categorias = new Ctrl_Categorias(auth);
 				List<TblCategoriasProd> categorias = ctr_categorias.Consultar();
