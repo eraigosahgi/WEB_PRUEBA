@@ -3155,6 +3155,7 @@
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesConsulta.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesGestion.html" />
     <Content Include="Views\Pages\Ecommerce\ConfirmarCompra.html" />
+    <Content Include="Views\Pages\Ecommerce\DetalleOrden.html" />
     <Content Include="Views\Pages\Ecommerce\DetalleProducto.html" />
     <Content Include="Views\Pages\Ecommerce\Tienda.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioConsulta.html" />
