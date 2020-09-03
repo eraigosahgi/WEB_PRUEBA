@@ -1,0 +1,48 @@
+﻿app.config(function ($httpProvider) {
+	$httpProvider.interceptors.push(myInterceptorToken);
+})
+app.service('SrvEcommerceDoc', function ($http, $location, $q) {
+		
+	//Guardar ConDocumentos
+	this.Guardar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	////Duplicar Comprobante
+	//this.DuplicarComprobante = function (comprobante, documento_actual, comprobante_referencia, documento_referencia) {
+	//	return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ConDocumentos/DuplicarComprobante?comprobante=' + comprobante + '&documento_actual=' + documento_actual + '&comprobante_referencia=' + comprobante_referencia + '&documento_referencia=' + documento_referencia).then(function (response) {
+	//		return response.data;
+	//	}, function (response) {
+	//		ErrorGeneral(response.data);
+	//		return $q.reject(response.data);
+	//	});
+	//}
+
+	////Editar  ConDocumentos
+	//this.Editar = function (datos) {
+	//	return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ConDocumentos/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
+	//		return response.data;
+	//	}, function (response) {
+	//		ErrorGeneral(response.data);
+	//		return $q.reject(response.data);
+	//	});
+	//}
+
+	////Eliminar ConDocumentos
+	//this.Eliminar = function (IdSeguridadDoc) {
+	//	return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ConDocumentos/Eliminar?doc_idSeguridad=' + IdSeguridadDoc, method: 'DELETE' }).then(function (response) {
+	//		return response.data;
+	//	}, function (response) {
+	//		ErrorGeneral(response.data);
+	//		return $q.reject(response.data);
+	//	});
+	//}
+
+	
+
+});
