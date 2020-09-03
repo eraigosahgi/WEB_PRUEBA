@@ -213,37 +213,37 @@ namespace HGICtrlFormatos.Informes
 								case "Nivel2":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta  ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_2.strIdCuenta  ";
 										break;
 									}
 								case "Nivel3":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta  ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_4.strIdCuenta  ";
 										break;
 									}
 								case "Nivel4":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta  ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_6.strIdCuenta  ";
 										break;
 									}
 								case "Nivel5":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta  ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_8.strIdCuenta  ";
 										break;
 									}
 								case "Nivel6":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta  ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_10.strIdCuenta  ";
 										break;
 									}
 								case "Cuenta":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta  ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable.strIdCuenta  ";
 										break;
 									}
 								case "Tercero":
@@ -318,37 +318,37 @@ namespace HGICtrlFormatos.Informes
 								case "Nivel2":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta  ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_2.strIdCuenta  ";
 										break;
 									}
 								case "Nivel3":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta  ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_4.strIdCuenta  ";
 										break;
 									}
 								case "Nivel4":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta  ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_6.strIdCuenta  ";
 										break;
 									}
 								case "Nivel5":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta  ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_8.strIdCuenta  ";
 										break;
 									}
 								case "Nivel6":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta  ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_10.strIdCuenta  ";
 										break;
 									}
 								case "Cuenta":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable.strIdCuenta ";
 										break;
 									}
 								case "Tercero":
@@ -429,43 +429,43 @@ namespace HGICtrlFormatos.Informes
 								case "Nivel1":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta  ";
 										break;
 									}
 								case "Nivel2":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_2.strIdCuenta  ";
 										break;
 									}
 								case "Nivel3":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_4.strIdCuenta  ";
 										break;
 									}
 								case "Nivel4":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_6.strIdCuenta  ";
 										break;
 									}
 								case "Nivel5":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_8.strIdCuenta  ";
 										break;
 									}
 								case "Nivel6":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable_10.strIdCuenta  ";
 										break;
 									}
 								case "Cuenta":
 									{
 										Pnivel.Combo.Tabla = "TblPlanContable";
-										Pnivel.Combo.LblNombre.Text = "TblPlanContable_1.strIdCuenta ";
+										Pnivel.Combo.LblNombre.Text = "TblPlanContable.strIdCuenta ";
 										break;
 									}
 								case "Comprobante":
