@@ -9,7 +9,8 @@
 		if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
 
 			LoadSwalBasic('info', 'Notificación', 'Debe seleccionar al menos un producto para continuar.', 'btn btn-info', 'Aceptar');
-
+			$("#ListaProductosEcommerce").show();
+			$("#PnlDetalleOrden").hide();
 		} else {
 
 			$("#ListaProductosEcommerce").hide();
@@ -25,10 +26,14 @@
 		icon: 'close',
 		useSubmitBehavior: false,
 		onClick: function (e) {
-			$("#ListaProductosEcommerce").show();
-			$("#PnlDetalleOrden").hide();
+
 		}
 	});
+
+	$scope.CerrarDetalle = function () {
+		$("#ListaProductosEcommerce").show();
+		$("#PnlDetalleOrden").hide();
+	}
 
 
 	$rootScope.CargarDatos = function () {
@@ -45,11 +50,7 @@
 			},
 			pager: {
 				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
-				showInfo: true
-			},
-			pager: {
-				showPageSizeSelector: false,
+				allowedPageSizes: [5, 10, 15, 20],
 				showInfo: true
 			},
 			loadPanel: {
@@ -109,7 +110,7 @@
 							disabled: (options.data.SaldoFinal < 0) ? true : false,
 							onValueChanged: function (data) {
 
-								var valor_total = options.data.PrecioProducto * data.value;
+								var valor_total = FormatoHgi.monto(options.data.PrecioProducto * data.value, 2);
 								$('#ValorTotal' + options.data.CodigoControl).text(valor_total);
 
 								var nombre_control = "Plantilla" + sessionStorage.getItem("PlantillaEcommerce") + options.data.CodigoControl;
@@ -149,18 +150,18 @@
 						$("<label id=Eliminar" + options.data.CodigoControl + "' style='margin-left:5%; display: inline-block; font-size: 20px' class='dx-link dx-link-delete dx-icon-trash'></label>").dxButton({
 							value: options.data.CantidadProducto,
 							onClick: function (data) {
-								swal({
+								swal.fire({
 									title: 'Edición de Compra',
-									text: "¿Desea eliminar el producto del carrito de compras?",
+									text: '¿Desea eliminar el producto del carrito de compras?',
 									type: 'warning',
+									buttonsStyling: false,
 									showCancelButton: true,
 									confirmButtonText: 'Aceptar',
 									cancelButtonText: 'Cancelar',
-									animation: 'pop',
-									html: true,
-									closeOnConfirm: false
-								}, function (isConfirm) {
-									if (isConfirm) {
+									confirmButtonClass: 'btn btn-warning',
+									cancelButtonClass: 'btn btn-light',
+								}).then(function (result) {
+									if (result.value) {
 
 										var i;
 										var seleccion_session = [];
@@ -172,14 +173,16 @@
 											i = lista_seleccion.length;
 											lista_seleccion = JSON.parse(seleccion_session);
 										}
-
+										
 										for (var i = 0; i < lista_seleccion.length; i++) {
-
 											if (lista_seleccion[i].CodigoProducto == options.data.CodigoProducto) {
-												lista_seleccion.splice(i, 1);
+												lista_seleccion[i].CantidadProducto = 0;
+												lista_seleccion[i].PrecioTotal = 0 * lista_seleccion[i].PrecioProducto;
 												sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
-												$('#texto_mi_carrito').text("Mi Carrito (" + lista_seleccion.length + ")");
-												CargarDatos();
+
+												var nombre_control = "Plantilla" + sessionStorage.getItem("PlantillaEcommerce") + options.data.CodigoControl;
+												$("#BtnAgregar" + nombre_control).click();
+												$rootScope.ConsultarDetalleOrden();
 												swal.close();
 											}
 										}

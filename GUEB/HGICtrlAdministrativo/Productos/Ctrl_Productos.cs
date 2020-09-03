@@ -127,6 +127,7 @@ namespace HGICtrlAdministrativo.Productos
 					}
 
 					codigos_categorias.AddRange(categorias_adicionales);
+					codigos_categorias = codigos_categorias.Distinct().ToList();
 				}
 
 				IEnumerable<TblProductos> productos = (from producto in context.TblProductos
