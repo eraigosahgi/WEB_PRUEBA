@@ -4,8 +4,8 @@
 app.service('SrvEcommerceDoc', function ($http, $location, $q) {
 		
 	//Guardar ConDocumentos
-	this.Guardar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+	this.Guardar = function (EcommerceDoc) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/Insertar/', data: EcommerceDoc, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

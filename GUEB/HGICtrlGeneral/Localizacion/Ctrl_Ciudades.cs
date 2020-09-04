@@ -169,6 +169,31 @@ namespace HGICtrlGeneral.Localizacion
 			}
 		}
 
+
+
+
+		/// <summary>
+		/// Obtiene los datos de la ciudad por departamento
+		/// </summary>
+		/// <param name="departamento">departamento</param>
+		/// <returns></returns>
+		public List<TblCiudades> ConsultarPorDepartamento(string departamento)
+		{
+			try
+			{
+				var datos = (from item in context.TblCiudades
+							 where item.StrDepartamento.Equals(departamento)
+							 select item).ToList();
+
+				return datos;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+
 		#endregion
 	}
 }

@@ -35,6 +35,11 @@
 		$("#PnlDetalleOrden").hide();
 	}
 
+	$scope.FinalizarCompra = function () {		
+		$("#PnlConfirmarCompra").show();
+		$("#PnlDetalleOrden").hide();
+	}
+
 
 	$rootScope.CargarDatos = function () {
 

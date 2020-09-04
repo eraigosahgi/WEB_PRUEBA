@@ -75,6 +75,9 @@
 	<script src="../../../AppScripts/Services/Registro/SrvLicenciamiento.js?vjs2020610"></script>
 
 	<script src="../../../AppScripts/Pages/Ecommerce/DetalleProducto.js?vjs2020610"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/ConfirmarCompra.js?vjs2020610"></script>
+	<script src="../../../AppScripts/Services/General/Localizacion/SrvCiudades.js?vjs2020610"></script>
+	<script src="../../../AppScripts/Services/Ecommerce/SrvEcommerceDoc.js?vjs2020610"></script>
 
 </head>
 <body ng-app="app" ng-controller="ControllerCarroCompras" style="background-color:white">
@@ -294,6 +297,10 @@
 
 	<div id="PnlDetalleOrden" class="card-box" style="padding:40px; display:none;">
 		<div data-ng-include="'/Views/Pages/Ecommerce/DetalleOrden.html'"></div>
+	</div>
+
+	<div id="PnlConfirmarCompra" class="card-box" style="padding:40px; display:none;">
+		<div data-ng-include="'/Views/Pages/Ecommerce/ConfirmarCompra.html'"></div>
 	</div>
 
 </body>

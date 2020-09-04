@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.Ecommerce;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using System;
@@ -17,14 +18,16 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/EcommerceDoc/Insertar")]
-		public HttpResponseMessage Insertar(object EcommerceDoc)
+		public HttpResponseMessage Insertar(TblEcommerceDoc EcommerceDoc)
 		{
 
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
 
-				var resultado = Guid.NewGuid();
+				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
+
+				var resultado = _ecommerceDoc.Insertar(EcommerceDoc);
 
 
 
