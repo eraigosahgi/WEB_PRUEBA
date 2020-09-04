@@ -18,6 +18,7 @@ namespace HGIData.Modelo
         public TblTiposEvento()
         {
             this.TblDocumentos = new HashSet<TblDocumentos>();
+            this.TblEstadosXTipoEvento = new HashSet<TblEstadosXTipoEvento>();
             this.TblEventos = new HashSet<TblEventos>();
         }
     
@@ -32,6 +33,8 @@ namespace HGIData.Modelo
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocumentos> TblDocumentos { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblEstadosXTipoEvento> TblEstadosXTipoEvento { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblEventos> TblEventos { get; set; }
     }

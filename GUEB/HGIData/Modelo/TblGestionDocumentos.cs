@@ -15,7 +15,7 @@ namespace HGIData.Modelo
     public partial class TblGestionDocumentos
     {
         public int IntId { get; set; }
-        public Nullable<int> IntEmpresa { get; set; }
+        public Nullable<short> IntEmpresa { get; set; }
         public string StrDocumento { get; set; }
         public Nullable<System.DateTime> DatFecha { get; set; }
         public string StrClaseDoc { get; set; }
@@ -25,6 +25,7 @@ namespace HGIData.Modelo
         public string StrEmpleado { get; set; }
         public string StrArchivo { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public int IntEvento { get; set; }
     
         public virtual TblEmpleados TblEmpleados { get; set; }
     }

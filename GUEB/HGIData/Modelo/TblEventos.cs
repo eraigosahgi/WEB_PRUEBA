@@ -61,12 +61,16 @@ namespace HGIData.Modelo
         public Nullable<short> IntEnvioEmail { get; set; }
         public int IntEventoOrigen { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public Nullable<System.DateTime> DatFechaInicio { get; set; }
+        public string StrParametro4 { get; set; }
+        public Nullable<int> IntPorAvance { get; set; }
     
         public virtual TblCausas TblCausas { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDetalleEventos> TblDetalleEventos { get; set; }
         public virtual TblEstado TblEstado { get; set; }
         public virtual TblNivelEvento TblNivelEvento { get; set; }
+        public virtual TblPrioridadesEventos TblPrioridadesEventos { get; set; }
         public virtual TblReferencias TblReferencias { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }
         public virtual TblTiposEvento TblTiposEvento { get; set; }

@@ -17,6 +17,7 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TblEstado()
         {
+            this.TblEstadosXTipoEvento = new HashSet<TblEstadosXTipoEvento>();
             this.TblEventos = new HashSet<TblEventos>();
             this.TblOportunidades = new HashSet<TblOportunidades>();
         }
@@ -30,6 +31,8 @@ namespace HGIData.Modelo
         public int IntColor { get; set; }
         public System.Guid IdSeguridad { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblEstadosXTipoEvento> TblEstadosXTipoEvento { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblEventos> TblEventos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
