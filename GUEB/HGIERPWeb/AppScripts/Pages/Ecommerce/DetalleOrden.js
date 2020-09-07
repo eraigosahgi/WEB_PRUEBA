@@ -179,7 +179,7 @@
 											i = lista_seleccion.length;
 											lista_seleccion = JSON.parse(seleccion_session);
 										}
-										
+
 										for (var i = 0; i < lista_seleccion.length; i++) {
 											if (lista_seleccion[i].CodigoProducto == options.data.CodigoProducto) {
 												lista_seleccion[i].CantidadProducto = 0;
@@ -218,9 +218,9 @@
 			subtotal = total_compra - total_iva;
 		}
 
-		$('#SubtotalCompra').text(FormatoHgi.monto(subtotal, 2));
-		$('#IvaCompra').text(FormatoHgi.monto(total_iva, 2));
-		$('#TotalCompra').text(FormatoHgi.monto(total_compra, 2));
+		$('#SubtotalCompra').text("$ " + FormatoHgi.monto(subtotal, 2));
+		$('#IvaCompra').text("$ " + FormatoHgi.monto(total_iva, 2));
+		$('#TotalOrden').text("$ " + FormatoHgi.monto(total_compra, 2));
 	}
 
 });
