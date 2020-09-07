@@ -237,7 +237,7 @@
 
 	
 
-	$rootScope.CargarResumenCarrito = function () {
+	$rootScope.ConfirmarCompraCargarResumenCarrito = function () {
 
 		var total_compra = 0;
 
@@ -261,9 +261,23 @@
 			}
 		}
 
-		$scope.TotalCompra = total_compra;//FormatoHgi.monto(total_compra, 2);
+		CargarValores(lista_seleccion);
+	}
 
+	function CargarValores(lista_seleccion) {
 
+		var subtotal = 0, total_iva = 0, total_compra = 0, total_dto = 0;
+
+		for (var i = 0; i < lista_seleccion.length; i++) {
+			total_iva = total_iva + (lista_seleccion[i].CantidadProducto * lista_seleccion[i].ValorIva);
+			total_compra = total_compra + lista_seleccion[i].PrecioTotal;
+			total_dto = total_dto + (lista_seleccion[i].CantidadProducto * lista_seleccion[i].ValorDescuento);
+			subtotal = total_compra - total_iva;
+		}
+
+		$('#ConfirmarCompra_SubtotalCompra').text(FormatoHgi.monto(subtotal, 2));
+		$('#ConfirmarCompra_IvaCompra').text(FormatoHgi.monto(total_iva, 2));
+		$('#ConfirmarCompra_TotalCompra').text(FormatoHgi.monto(total_compra, 2));		
 	}
 
 	
@@ -279,6 +293,9 @@
 		}
 
 	}
+
+
+	
 
 });
 

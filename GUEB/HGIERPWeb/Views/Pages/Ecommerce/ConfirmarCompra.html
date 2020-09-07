@@ -37,7 +37,15 @@
 														<h6 class="m-0">Sub Total:</h6>
 													</td>
 													<td class="text-right">
-														{{TotalCompra | currency:"$"}}
+														<label id="ConfirmarCompra_SubtotalCompra"></label>
+													</td>
+												</tr>
+												<tr class="text-right">
+													<td colspan="2">
+														<h6 class="m-0">Iva:</h6>
+													</td>
+													<td class="text-right">
+														<label id="ConfirmarCompra_IvaCompra"></label>
 													</td>
 												</tr>
 												<tr class="text-right">
@@ -45,7 +53,7 @@
 														<h5 class="m-0">Total:</h5>
 													</td>
 													<td class="text-right font-weight-semibold">
-														{{TotalCompra | currency:"$"}}
+														<label id="ConfirmarCompra_TotalCompra"></label>
 													</td>
 												</tr>
 											</tbody>
