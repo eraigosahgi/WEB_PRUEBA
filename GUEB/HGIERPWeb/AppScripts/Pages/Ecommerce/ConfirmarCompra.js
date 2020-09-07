@@ -168,14 +168,14 @@
 
 				var ObjEcommerceComprador = ({
 					StrTipoId: txt_hgi_Tipo_Identificacion,
-					StrIdentificacion: $("#txtConfirmarCompraIdentificacion").dxNumberBox("instance").option().value,
+					IntIdentificacion: $("#txtConfirmarCompraIdentificacion").dxNumberBox("instance").option().value,
 					StrNombres: $("#txtConfirmarCompraNombres").dxTextBox("instance").option().value,
 					StrApellidos: $("#txtConfirmarCompraApellidos").dxTextBox("instance").option().value,
 					StrMail: $("#txtConfirmarCompraCorreo").dxTextBox("instance").option().value,
 					StrTelefono: $("#txtConfirmarCompraTelefono").dxTextBox("instance").option().value,
 					StrDireccion: $("#txtConfirmarCompraDireccion").dxTextArea("instance").option().value,
 					StrCiudad: txt_hgi_Ciudad,
-					StrCodigoPostal: $("#txtConfirmarCompraCodigoPostal").dxNumberBox("instance").option().value,
+					StrCodPostal: $("#txtConfirmarCompraCodigoPostal").dxNumberBox("instance").option().value,
 				});
 
 				var TblEcommerceDoc =
@@ -204,7 +204,7 @@
 					$("#txtConfirmarCompraCodigoPostal").dxNumberBox({ readOnly: true });
 					$("#txtConfirmarCompraObservaciones").dxTextArea({ readOnly: true });
 					$("#chkAceptoTerminosYCondiciones").dxCheckBox({ readOnly: true });
-
+					.2
 				});
 			}
 		}
@@ -266,7 +266,7 @@
 
 	}
 
-	$rootScope.CargarResumenCarrito();
+	
 
 	//Tecla enter Departamento
 	$scope.TeclaEnterConfirmarCompra_DeparamentoCtrl = function () {

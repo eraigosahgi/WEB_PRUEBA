@@ -86,6 +86,7 @@
     <Compile Include="Contable\Ctrl_PlanContable_PCGA.cs" />
     <Compile Include="Correos\Ctrl_Mail.cs" />
     <Compile Include="Ctrl_Imagenes.cs" />
+    <Compile Include="Ecommerce\Ctrl_EcommerceComprador.cs" />
     <Compile Include="Ecommerce\Ctrl_EcommerceDoc.cs" />
     <Compile Include="PagosElectronicos\Ctrl_Pagos.cs" />
     <Compile Include="ProgramacionBD\Ctrl_FuncionesBD.cs" />

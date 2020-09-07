@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.Contable;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -31,7 +32,16 @@ namespace HGICtrlGeneral.Ecommerce
 			return datos;
 		}
 
-		
+
+		public TblEcommerceDoc Consultar(Guid id_seguridad)
+		{
+			var datos = (from item in context.TblEcommerceDoc
+						 where item.Guid==id_seguridad
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
 		#endregion
 
 		#region Insertar
@@ -58,6 +68,7 @@ namespace HGICtrlGeneral.Ecommerce
 				
 
 				objeto_retorno = this.Add(objeto);
+				
 			}
 			catch (Exception e)
 			{
