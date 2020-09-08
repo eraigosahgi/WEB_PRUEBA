@@ -40,7 +40,8 @@ var Datos_Datos_Tercero_Codigo,
 	Datos_Tercero_Resp09,
 	Datos_Tercero_Resp13,
 	Datos_Tercero_Resp15,
-	Datos_Tercero_Resp35;
+	Datos_Tercero_Resp35,
+	Datos_Tercero_Estado;
 
 Proceso = "Nuevo";
 
@@ -64,7 +65,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 			data: Terceros_Storage
 		});
 		SrvCiudades.Obtener(false).then(function (ciudades) {
-			Lista_Ciudades = ciudades.Datos;
+			Lista_Ciudades = ciudades;
 			SrvTerceros.ObtenerConPaginacion(Desde, Hasta).then(function (response) {
 
 				$rootScope.consultarTerceros(response);
@@ -244,8 +245,8 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 				dataField: "StrCiudad",
 				lookup: {
 					dataSource: Lista_Ciudades,
-					valueExpr: "StrIdCiudad",
-					displayExpr: "StrDescripcion"
+					valueExpr: "Codigo",
+					displayExpr: "Descripcion"
 				}
 			},			
 			{
@@ -274,6 +275,12 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 			, {
 				caption: "Tipo Persona",
 				dataField: "IntTipoPersona",
+				dataType: "string",
+				visible: false
+			},
+			{
+				caption: "Estado",
+				dataField: "IntTEstado",
 				dataType: "string",
 				visible: false
 			}
@@ -575,13 +582,26 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: 'Estado',
+		Nombre: 'TerceroEstado',
+		urlapi: '/api/EstadoTerceros/Consultar',
+		ValidarVacio: true,
+		index: 101211016,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Grupo_Validacion: GrupoValidarTerceroGestion
+	}).then(function (Datos) {
+		$scope.txtTercero_Estado = Datos;
+	});
+
 	//Códigos Postales DIAN
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: 'Códigos Postales DIAN',
 		Nombre: 'PostalCodigoDIAN',
 		urlapi: '/api/FEListasApi/Consultar?codigo_lista=1',
 		ValidarVacio: true,
-		index: 101211016,
+		index: 101211017,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: GrupoValidarTerceroGestion
@@ -591,7 +611,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	});
 
 	$("#txtTercero_Email").dxTextBox({
-		tabIndex: 101211017,
+		tabIndex: 101211018,
 		name: "controltxtTercero_Email",
 		onValueChanged: function (data) {
 			Datos_Tercero_Email = data.value;
@@ -614,7 +634,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		Nombre: 'RegimenVentas',
 		urlapi: 'api/RegimenVentas/Consultar?valida_permiso=false',
 		ValidarVacio: true,
-		index: 101211018,
+		index: 101211019,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: GrupoValidarTerceroGestion
@@ -623,7 +643,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	});
 
 	$("#txtTercero_Resp05").dxCheckBox({
-		tabIndex: 101211019,
+		tabIndex: 101211020,
 		value: false,
 		text: '05 - Impto. renta y compl. régimen ordinario',
 		onValueChanged: function (data) {
@@ -632,7 +652,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	});
 
 	$("#txtTercero_Resp07").dxCheckBox({
-		tabIndex: 101211020,
+		tabIndex: 101211021,
 		value: false,
 		text: '07 - Retención en la fuente a título de renta',
 		onValueChanged: function (data) {
@@ -641,7 +661,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	});
 
 	$("#txtTercero_Resp09").dxCheckBox({
-		tabIndex: 101211021,
+		tabIndex: 101211022,
 		value: false,
 		text: '09 - Retención en la fuente en el IVA',
 		onValueChanged: function (data) {
@@ -650,7 +670,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	});
 
 	$("#txtTercero_Resp13").dxCheckBox({
-		tabIndex: 101211022,
+		tabIndex: 101211023,
 		value: false,
 		text: '13 - Gran Contribuyente',
 		onValueChanged: function (data) {
@@ -659,7 +679,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	});
 
 	$("#txtTercero_Resp15").dxCheckBox({
-		tabIndex: 101211023,
+		tabIndex: 101211024,
 		value: false,
 		text: '15 - Auto Retenedor',
 		onValueChanged: function (data) {
@@ -668,7 +688,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	});
 
 	$("#txtTercero_Resp35").dxCheckBox({
-		tabIndex: 101211024,
+		tabIndex: 101211025,
 		value: false,
 		text: '35 - Impuesto sobre la renta para la equidad CREE',
 		onValueChanged: function (data) {
@@ -681,7 +701,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		Nombre: 'ActividadEconomica',
 		urlapi: '/api/ActividadesEconomicas/Consultar?valida_permiso=false',
 		ValidarVacio: true,
-		index: 101211025,
+		index: 101211026,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: GrupoValidarTerceroGestion
@@ -691,7 +711,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	//Botoón guardar
 	$("#BtnGuardarTercero").dxButton({
-		tabIndex: 101211026,
+		tabIndex: 101211027,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -763,6 +783,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				IntResp07: (Datos_Tercero_Resp07 == true) ? 1 : 0,
 				IntResp09: (Datos_Tercero_Resp09 == true) ? 1 : 0,
 				IntResp35: (Datos_Tercero_Resp35 == true) ? 1 : 0,
+				IntTEstado: txt_hgi_TerceroEstado,
 
 			});
 
@@ -800,6 +821,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					IntResp07: data.IntResp07,
 					IntResp09: data.IntResp09,
 					IntResp35: data.IntResp35,
+					IntTEstado: data.IntTEstado,
 				}];
 
 				CodigoTerceroGlobal = data.IdSeguridad;
@@ -849,6 +871,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				IntResp07: (Datos_Tercero_Resp07 == true) ? 1 : 0,
 				IntResp09: (Datos_Tercero_Resp09 == true) ? 1 : 0,
 				IntResp35: (Datos_Tercero_Resp35 == true) ? 1 : 0,
+				IntTEstado: txt_hgi_TerceroEstado
 			});
 
 			SrvTerceros.Editar(ObjTercero).then(function (data) {
@@ -885,6 +908,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					IntResp07: data.IntResp07,
 					IntResp09: data.IntResp09,
 					IntResp35: data.IntResp35,
+					IntTEstado: txt_hgi_TerceroEstado,
 				};
 
 				//Si solo cambio datos de la unidad, entonces solo hacemos update
@@ -960,6 +984,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#txtTercero_Resp13").dxCheckBox({ value: data.IntGranContribuyente });
 		$("#txtTercero_Resp15").dxCheckBox({ value: data.IntAutoRetenedor });
 		$("#txtTercero_Resp35").dxCheckBox({ value: data.IntResp35 });
+		Set_TerceroEstado(data.IntTEstado);
 
 
 		setTimeout(function () {
@@ -998,6 +1023,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#txtTercero_Resp13").dxCheckBox({ value: "" });
 		$("#txtTercero_Resp15").dxCheckBox({ value: "" });
 		$("#txtTercero_Resp35").dxCheckBox({ value: "" });
+		Set_TerceroEstado("");
 
 
 		setTimeout(function () {

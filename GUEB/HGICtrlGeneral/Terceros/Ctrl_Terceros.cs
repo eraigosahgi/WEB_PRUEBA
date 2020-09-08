@@ -46,6 +46,7 @@ namespace HGICtrlGeneral.Terceros
 		public List<TblTerceros> Consultar()
 		{
 			var datos = (from item in context.TblTerceros.AsNoTracking()
+						 where item.IntTEstado == 1
 						 select item).ToList();
 
 			return datos;
@@ -214,6 +215,7 @@ namespace HGICtrlGeneral.Terceros
 				objeto_retorno.IntResp09 = objeto.IntResp09;
 				objeto_retorno.IntResp35 = objeto.IntResp35;
 				objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
+				objeto_retorno.IntTEstado = objeto.IntTEstado;
 
 				objeto_retorno = this.Edit(objeto_retorno);
 			}
@@ -274,6 +276,7 @@ namespace HGICtrlGeneral.Terceros
 				objeto.IntMail = 0;
 				objeto.IntDireccion = 0;
 				objeto.StrTarjetapuntos = "0";
+				objeto.IntTEstado = 1;
 
 			}
 			catch (Exception e)
