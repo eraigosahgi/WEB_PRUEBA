@@ -2,7 +2,7 @@
 	$httpProvider.interceptors.push(myInterceptorToken);
 })
 app.service('SrvEcommerceDoc', function ($http, $location, $q) {
-		
+
 	//Guardar ConDocumentos
 	this.Guardar = function (EcommerceDoc) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/Insertar/', data: EcommerceDoc, method: 'Post' }).then(function (response) {
@@ -12,6 +12,17 @@ app.service('SrvEcommerceDoc', function ($http, $location, $q) {
 			return $q.reject(response.data);
 		});
 	}
+
+	this.ConfirmarCompra = function (id_seguridad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/ConfirmarCompra?id_seguridad=' + id_seguridad, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+
 
 	////Duplicar Comprobante
 	//this.DuplicarComprobante = function (comprobante, documento_actual, comprobante_referencia, documento_referencia) {
@@ -43,6 +54,6 @@ app.service('SrvEcommerceDoc', function ($http, $location, $q) {
 	//	});
 	//}
 
-	
+
 
 });

@@ -9,9 +9,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HGICtrlGeneral.Contable
+namespace HGICtrlGeneral.Ecommerce
 {
-	class Ctrl_EcommerceComprador : BaseObject<TblEcommerceComprador>
+	public class Ctrl_EcommerceComprador : BaseObject<TblEcommerceComprador>
 	{
 		#region Constructores 
 
@@ -19,6 +19,7 @@ namespace HGICtrlGeneral.Contable
 
 		#endregion
 
+		#region Consultar
 		/// <summary>
 		/// Obtiene todos los datos
 		/// <returns>objetos</returns>
@@ -44,7 +45,60 @@ namespace HGICtrlGeneral.Contable
 			return datos;
 		}
 
-		
+		/// <summary>
+		/// Obitne un comprador 
+		/// </summary>
+		/// <param name="tipo_identificacion">tipo_identificacion</param>
+		/// <param name="identificacion">identificacion</param>
+		/// <returns>TblEcommerceComprador</returns>
+		public TblEcommerceComprador Consultar(string tipo_identificacion, string identificacion)
+		{
+
+			var datos = (from comprador in context.TblEcommerceComprador
+						 where comprador.StrTipoId.Equals(tipo_identificacion)
+						 && comprador.IntIdentificacion.Equals(identificacion)
+						 select comprador).FirstOrDefault();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// obtiene un comprador desde la tabla de documentos ecommerce
+		/// </summary>
+		/// <param name="id_seguridad">id de segurdiad del documento ecommerce</param>
+		/// <returns>TblEcommerceComprador</returns>
+		public TblEcommerceComprador ConsultarCompradorEnDocumento(Guid id_seguridad)
+		{
+			TblEcommerceComprador comprador = null;
+
+			try
+			{
+				if (id_seguridad == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				Ctrl_EcommerceDoc _doc = new Ctrl_EcommerceDoc(autenticacion);
+
+				TblEcommerceDoc tabla_doc = _doc.Consultar(id_seguridad);
+
+				if (tabla_doc == null)
+					throw new ApplicationException("No se encontro documento con el id indicado");
+
+				comprador = JsonConvert.DeserializeObject<TblEcommerceComprador>(tabla_doc.StrDataComprador);
+
+				return comprador;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (comprador != null)
+					mensaje_adicional = string.Format("Identificacion '{0}'", comprador.IntIdentificacion);
+			}
+
+			return comprador;
+		} 
+		#endregion
+
 		/// <summary>
 		/// Crear
 		/// </summary>
