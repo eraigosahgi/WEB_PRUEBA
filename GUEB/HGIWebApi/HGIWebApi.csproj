@@ -223,6 +223,7 @@
     <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasRetencionesApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\UnidadesApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\DepartamentosApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\EstadoTercerosApiController.cs" />
     <Compile Include="ApiControllers\Herramientas\Interfaz\InterfazContableApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\CentrosCostosApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\CiudadesApiController.cs" />
