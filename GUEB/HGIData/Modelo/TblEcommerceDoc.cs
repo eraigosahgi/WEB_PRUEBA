@@ -21,9 +21,9 @@ namespace HGIData.Modelo
         public string StrDataPagoE { get; set; }
         public short IntEstadoPagoE { get; set; }
         public string StrObservaciones { get; set; }
-        public short IntEmpresa { get; set; }
+        public Nullable<short> IntEmpresa { get; set; }
         public string IntTransaccion { get; set; }
-        public int IntDocumento { get; set; }
+        public Nullable<int> IntDocumento { get; set; }
         public Nullable<System.Guid> GuidComprador { get; set; }
         public Nullable<System.Guid> GuidDocumento { get; set; }
         public Nullable<System.DateTime> DatFechaDocumento { get; set; }

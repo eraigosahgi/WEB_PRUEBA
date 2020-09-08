@@ -1973,9 +1973,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrDataPagoE" Type="varchar(max)" />
           <Property Name="IntEstadoPagoE" Type="smallint" Nullable="false" />
           <Property Name="StrObservaciones" Type="varchar" MaxLength="1000" />
-          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
-          <Property Name="IntTransaccion" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="IntDocumento" Type="int" Nullable="false" />
+          <Property Name="IntEmpresa" Type="smallint" />
+          <Property Name="IntTransaccion" Type="varchar" MaxLength="50" />
+          <Property Name="IntDocumento" Type="int" />
           <Property Name="GuidComprador" Type="uniqueidentifier" />
           <Property Name="GuidDocumento" Type="uniqueidentifier" />
           <Property Name="DatFechaDocumento" Type="datetime" />
@@ -8323,6 +8323,100 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
           <Property Name="IntBase" Type="numeric" Precision="19" Scale="5" />
           <Property Name="IntBase2" Type="numeric" Precision="19" Scale="5" />
         </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalNIIF' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="QryConDetalleDocumentosSalNIIF">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrComprobante" />
+            <PropertyRef Name="IntDocumento" />
+            <PropertyRef Name="StrCuenta" />
+            <PropertyRef Name="DatFechaDoc" />
+            <PropertyRef Name="StrTercero" />
+            <PropertyRef Name="StrTercero2" />
+            <PropertyRef Name="StrReferencia" />
+            <PropertyRef Name="StrSucursal" />
+            <PropertyRef Name="StrCCosto" />
+            <PropertyRef Name="StrSubCCosto" />
+            <PropertyRef Name="StrActivo" />
+            <PropertyRef Name="IntDebito" />
+            <PropertyRef Name="IntCredito" />
+            <PropertyRef Name="IntBase" />
+            <PropertyRef Name="IntBase2" />
+          </Key>
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="IntAno" Type="smallint" Nullable="false" />
+          <Property Name="IntPeriodo" Type="smallint" Nullable="false" />
+          <Property Name="StrComprobante" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntDocumento" Type="int" Nullable="false" />
+          <Property Name="StrCuenta" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DatFechaDoc" Type="datetime" Nullable="false" />
+          <Property Name="DatFecha" Type="datetime" />
+          <Property Name="StrTercero" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrTercero2" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrReferencia" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrSucursal" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrCCosto" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrSubCCosto" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrActivo" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrDetalle" Type="varchar" MaxLength="500" />
+          <Property Name="IntSaldoAnt" Type="numeric" Precision="17" Scale="5" />
+          <Property Name="IntDebito" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntCredito" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntSaldo" Type="numeric" Precision="19" Scale="5" />
+          <Property Name="IntValor" Type="numeric" Precision="18" Scale="5" />
+          <Property Name="IntBase" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntBase2" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="QryConDetalleDocumentosSalPCGA">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrComprobante" />
+            <PropertyRef Name="IntDocumento" />
+            <PropertyRef Name="StrCuenta" />
+            <PropertyRef Name="DatFechaDoc" />
+            <PropertyRef Name="StrTercero" />
+            <PropertyRef Name="StrTercero2" />
+            <PropertyRef Name="StrReferencia" />
+            <PropertyRef Name="StrSucursal" />
+            <PropertyRef Name="StrCCosto" />
+            <PropertyRef Name="StrSubCCosto" />
+            <PropertyRef Name="StrActivo" />
+            <PropertyRef Name="IntDebito" />
+            <PropertyRef Name="IntCredito" />
+            <PropertyRef Name="IntBase" />
+            <PropertyRef Name="IntBase2" />
+          </Key>
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="IntAno" Type="smallint" Nullable="false" />
+          <Property Name="IntPeriodo" Type="smallint" Nullable="false" />
+          <Property Name="StrComprobante" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntDocumento" Type="int" Nullable="false" />
+          <Property Name="StrCuenta" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DatFechaDoc" Type="datetime" Nullable="false" />
+          <Property Name="DatFecha" Type="datetime" />
+          <Property Name="StrTercero" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrTercero2" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrReferencia" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrSucursal" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrCCosto" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrSubCCosto" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrActivo" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrDetalle" Type="varchar" MaxLength="500" />
+          <Property Name="IntSaldoAnt" Type="numeric" Precision="17" Scale="5" />
+          <Property Name="IntDebito" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntCredito" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntSaldo" Type="numeric" Precision="19" Scale="5" />
+          <Property Name="IntValor" Type="numeric" Precision="18" Scale="5" />
+          <Property Name="IntBase" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntBase2" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+        </EntityType>
         <Association Name="FK_TblActividadEco_TblTarifasCree">
           <End Role="TblTarifasCree" Type="Self.TblTarifasCree" Multiplicity="0..1" />
           <End Role="TblActividadEco" Type="Self.TblActividadEco" Multiplicity="*" />
@@ -12877,6 +12971,60 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
     [QryConDetalleDocumentosPCGA].[IntBase2] AS [IntBase2]
     FROM [dbo].[QryConDetalleDocumentosPCGA] AS [QryConDetalleDocumentosPCGA]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="QryConDetalleDocumentosSalNIIF" EntityType="Self.QryConDetalleDocumentosSalNIIF" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [QryConDetalleDocumentosSalNIIF].[IntEmpresa] AS [IntEmpresa], 
+    [QryConDetalleDocumentosSalNIIF].[IntAno] AS [IntAno], 
+    [QryConDetalleDocumentosSalNIIF].[IntPeriodo] AS [IntPeriodo], 
+    [QryConDetalleDocumentosSalNIIF].[StrComprobante] AS [StrComprobante], 
+    [QryConDetalleDocumentosSalNIIF].[IntDocumento] AS [IntDocumento], 
+    [QryConDetalleDocumentosSalNIIF].[StrCuenta] AS [StrCuenta], 
+    [QryConDetalleDocumentosSalNIIF].[DatFechaDoc] AS [DatFechaDoc], 
+    [QryConDetalleDocumentosSalNIIF].[DatFecha] AS [DatFecha], 
+    [QryConDetalleDocumentosSalNIIF].[StrTercero] AS [StrTercero], 
+    [QryConDetalleDocumentosSalNIIF].[StrTercero2] AS [StrTercero2], 
+    [QryConDetalleDocumentosSalNIIF].[StrReferencia] AS [StrReferencia], 
+    [QryConDetalleDocumentosSalNIIF].[StrSucursal] AS [StrSucursal], 
+    [QryConDetalleDocumentosSalNIIF].[StrCCosto] AS [StrCCosto], 
+    [QryConDetalleDocumentosSalNIIF].[StrSubCCosto] AS [StrSubCCosto], 
+    [QryConDetalleDocumentosSalNIIF].[StrActivo] AS [StrActivo], 
+    [QryConDetalleDocumentosSalNIIF].[StrDetalle] AS [StrDetalle], 
+    [QryConDetalleDocumentosSalNIIF].[IntSaldoAnt] AS [IntSaldoAnt], 
+    [QryConDetalleDocumentosSalNIIF].[IntDebito] AS [IntDebito], 
+    [QryConDetalleDocumentosSalNIIF].[IntCredito] AS [IntCredito], 
+    [QryConDetalleDocumentosSalNIIF].[IntSaldo] AS [IntSaldo], 
+    [QryConDetalleDocumentosSalNIIF].[IntValor] AS [IntValor], 
+    [QryConDetalleDocumentosSalNIIF].[IntBase] AS [IntBase], 
+    [QryConDetalleDocumentosSalNIIF].[IntBase2] AS [IntBase2]
+    FROM [dbo].[QryConDetalleDocumentosSalNIIF] AS [QryConDetalleDocumentosSalNIIF]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="QryConDetalleDocumentosSalPCGA" EntityType="Self.QryConDetalleDocumentosSalPCGA" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [QryConDetalleDocumentosSalPCGA].[IntEmpresa] AS [IntEmpresa], 
+    [QryConDetalleDocumentosSalPCGA].[IntAno] AS [IntAno], 
+    [QryConDetalleDocumentosSalPCGA].[IntPeriodo] AS [IntPeriodo], 
+    [QryConDetalleDocumentosSalPCGA].[StrComprobante] AS [StrComprobante], 
+    [QryConDetalleDocumentosSalPCGA].[IntDocumento] AS [IntDocumento], 
+    [QryConDetalleDocumentosSalPCGA].[StrCuenta] AS [StrCuenta], 
+    [QryConDetalleDocumentosSalPCGA].[DatFechaDoc] AS [DatFechaDoc], 
+    [QryConDetalleDocumentosSalPCGA].[DatFecha] AS [DatFecha], 
+    [QryConDetalleDocumentosSalPCGA].[StrTercero] AS [StrTercero], 
+    [QryConDetalleDocumentosSalPCGA].[StrTercero2] AS [StrTercero2], 
+    [QryConDetalleDocumentosSalPCGA].[StrReferencia] AS [StrReferencia], 
+    [QryConDetalleDocumentosSalPCGA].[StrSucursal] AS [StrSucursal], 
+    [QryConDetalleDocumentosSalPCGA].[StrCCosto] AS [StrCCosto], 
+    [QryConDetalleDocumentosSalPCGA].[StrSubCCosto] AS [StrSubCCosto], 
+    [QryConDetalleDocumentosSalPCGA].[StrActivo] AS [StrActivo], 
+    [QryConDetalleDocumentosSalPCGA].[StrDetalle] AS [StrDetalle], 
+    [QryConDetalleDocumentosSalPCGA].[IntSaldoAnt] AS [IntSaldoAnt], 
+    [QryConDetalleDocumentosSalPCGA].[IntDebito] AS [IntDebito], 
+    [QryConDetalleDocumentosSalPCGA].[IntCredito] AS [IntCredito], 
+    [QryConDetalleDocumentosSalPCGA].[IntSaldo] AS [IntSaldo], 
+    [QryConDetalleDocumentosSalPCGA].[IntValor] AS [IntValor], 
+    [QryConDetalleDocumentosSalPCGA].[IntBase] AS [IntBase], 
+    [QryConDetalleDocumentosSalPCGA].[IntBase2] AS [IntBase2]
+    FROM [dbo].[QryConDetalleDocumentosSalPCGA] AS [QryConDetalleDocumentosSalPCGA]</DefiningQuery>
+          </EntitySet>
           <AssociationSet Name="FK_TblActividadEco_TblTarifasCree" Association="Self.FK_TblActividadEco_TblTarifasCree">
             <End Role="TblTarifasCree" EntitySet="TblTarifasCree" />
             <End Role="TblActividadEco" EntitySet="TblActividadEco" />
@@ -15730,6 +15878,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
             <End Role="TblVendedores" EntitySet="TblVendedores" />
             <End Role="TblVinculados" EntitySet="TblVinculados" />
           </AssociationSet>
+          <EntitySet Name="QryConDetalleDocumentosSalNIIF" EntityType="Modelo.QryConDetalleDocumentosSalNIIF" />
+          <EntitySet Name="QryConDetalleDocumentosSalPCGA" EntityType="Modelo.QryConDetalleDocumentosSalPCGA" />
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -17894,9 +18044,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
           <Property Name="StrDataPagoE" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="IntEstadoPagoE" Type="Int16" Nullable="false" />
           <Property Name="StrObservaciones" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
-          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
-          <Property Name="IntTransaccion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntDocumento" Type="Int32" Nullable="false" />
+          <Property Name="IntEmpresa" Type="Int16" />
+          <Property Name="IntTransaccion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntDocumento" Type="Int32" />
           <Property Name="GuidComprador" Type="Guid" />
           <Property Name="GuidDocumento" Type="Guid" />
           <Property Name="DatFechaDocumento" Type="DateTime" Precision="3" />
@@ -28647,6 +28797,96 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="QryConDetalleDocumentosSalNIIF">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrComprobante" />
+            <PropertyRef Name="IntDocumento" />
+            <PropertyRef Name="StrCuenta" />
+            <PropertyRef Name="DatFechaDoc" />
+            <PropertyRef Name="StrTercero" />
+            <PropertyRef Name="StrTercero2" />
+            <PropertyRef Name="StrReferencia" />
+            <PropertyRef Name="StrSucursal" />
+            <PropertyRef Name="StrCCosto" />
+            <PropertyRef Name="StrSubCCosto" />
+            <PropertyRef Name="StrActivo" />
+            <PropertyRef Name="IntDebito" />
+            <PropertyRef Name="IntCredito" />
+            <PropertyRef Name="IntBase" />
+            <PropertyRef Name="IntBase2" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="StrComprobante" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntDocumento" Type="Int32" Nullable="false" />
+          <Property Name="StrCuenta" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatFechaDoc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DatFecha" Type="DateTime" Precision="3" />
+          <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTercero2" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrReferencia" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrSucursal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrSubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrActivo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDetalle" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IntSaldoAnt" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntDebito" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntCredito" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntSaldo" Type="Decimal" Precision="19" Scale="5" />
+          <Property Name="IntValor" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="IntBase" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntBase2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+        </EntityType>
+        <EntityType Name="QryConDetalleDocumentosSalPCGA">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrComprobante" />
+            <PropertyRef Name="IntDocumento" />
+            <PropertyRef Name="StrCuenta" />
+            <PropertyRef Name="DatFechaDoc" />
+            <PropertyRef Name="StrTercero" />
+            <PropertyRef Name="StrTercero2" />
+            <PropertyRef Name="StrReferencia" />
+            <PropertyRef Name="StrSucursal" />
+            <PropertyRef Name="StrCCosto" />
+            <PropertyRef Name="StrSubCCosto" />
+            <PropertyRef Name="StrActivo" />
+            <PropertyRef Name="IntDebito" />
+            <PropertyRef Name="IntCredito" />
+            <PropertyRef Name="IntBase" />
+            <PropertyRef Name="IntBase2" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="StrComprobante" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntDocumento" Type="Int32" Nullable="false" />
+          <Property Name="StrCuenta" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatFechaDoc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DatFecha" Type="DateTime" Precision="3" />
+          <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTercero2" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrReferencia" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrSucursal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrSubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrActivo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDetalle" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IntSaldoAnt" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntDebito" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntCredito" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntSaldo" Type="Decimal" Precision="19" Scale="5" />
+          <Property Name="IntValor" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="IntBase" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntBase2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -36790,6 +37030,64 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="IntId" ColumnName="IntId" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QryConDetalleDocumentosSalNIIF">
+            <EntityTypeMapping TypeName="Modelo.QryConDetalleDocumentosSalNIIF">
+              <MappingFragment StoreEntitySet="QryConDetalleDocumentosSalNIIF">
+                <ScalarProperty Name="IntBase2" ColumnName="IntBase2" />
+                <ScalarProperty Name="IntBase" ColumnName="IntBase" />
+                <ScalarProperty Name="IntValor" ColumnName="IntValor" />
+                <ScalarProperty Name="IntSaldo" ColumnName="IntSaldo" />
+                <ScalarProperty Name="IntCredito" ColumnName="IntCredito" />
+                <ScalarProperty Name="IntDebito" ColumnName="IntDebito" />
+                <ScalarProperty Name="IntSaldoAnt" ColumnName="IntSaldoAnt" />
+                <ScalarProperty Name="StrDetalle" ColumnName="StrDetalle" />
+                <ScalarProperty Name="StrActivo" ColumnName="StrActivo" />
+                <ScalarProperty Name="StrSubCCosto" ColumnName="StrSubCCosto" />
+                <ScalarProperty Name="StrCCosto" ColumnName="StrCCosto" />
+                <ScalarProperty Name="StrSucursal" ColumnName="StrSucursal" />
+                <ScalarProperty Name="StrReferencia" ColumnName="StrReferencia" />
+                <ScalarProperty Name="StrTercero2" ColumnName="StrTercero2" />
+                <ScalarProperty Name="StrTercero" ColumnName="StrTercero" />
+                <ScalarProperty Name="DatFecha" ColumnName="DatFecha" />
+                <ScalarProperty Name="DatFechaDoc" ColumnName="DatFechaDoc" />
+                <ScalarProperty Name="StrCuenta" ColumnName="StrCuenta" />
+                <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
+                <ScalarProperty Name="StrComprobante" ColumnName="StrComprobante" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QryConDetalleDocumentosSalPCGA">
+            <EntityTypeMapping TypeName="Modelo.QryConDetalleDocumentosSalPCGA">
+              <MappingFragment StoreEntitySet="QryConDetalleDocumentosSalPCGA">
+                <ScalarProperty Name="IntBase2" ColumnName="IntBase2" />
+                <ScalarProperty Name="IntBase" ColumnName="IntBase" />
+                <ScalarProperty Name="IntValor" ColumnName="IntValor" />
+                <ScalarProperty Name="IntSaldo" ColumnName="IntSaldo" />
+                <ScalarProperty Name="IntCredito" ColumnName="IntCredito" />
+                <ScalarProperty Name="IntDebito" ColumnName="IntDebito" />
+                <ScalarProperty Name="IntSaldoAnt" ColumnName="IntSaldoAnt" />
+                <ScalarProperty Name="StrDetalle" ColumnName="StrDetalle" />
+                <ScalarProperty Name="StrActivo" ColumnName="StrActivo" />
+                <ScalarProperty Name="StrSubCCosto" ColumnName="StrSubCCosto" />
+                <ScalarProperty Name="StrCCosto" ColumnName="StrCCosto" />
+                <ScalarProperty Name="StrSucursal" ColumnName="StrSucursal" />
+                <ScalarProperty Name="StrReferencia" ColumnName="StrReferencia" />
+                <ScalarProperty Name="StrTercero2" ColumnName="StrTercero2" />
+                <ScalarProperty Name="StrTercero" ColumnName="StrTercero" />
+                <ScalarProperty Name="DatFecha" ColumnName="DatFecha" />
+                <ScalarProperty Name="DatFechaDoc" ColumnName="DatFechaDoc" />
+                <ScalarProperty Name="StrCuenta" ColumnName="StrCuenta" />
+                <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
+                <ScalarProperty Name="StrComprobante" ColumnName="StrComprobante" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>

@@ -116,6 +116,12 @@
     <Compile Include="Modelo\QryConDetalleDocumentosPCGA.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\QryConDetalleDocumentosSalNIIF.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\QryConDetalleDocumentosSalPCGA.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\QryFactor.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
