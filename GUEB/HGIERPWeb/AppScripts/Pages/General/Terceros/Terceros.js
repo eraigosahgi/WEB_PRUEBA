@@ -360,12 +360,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		validationRules: [{
 			type: "required",
 			message: "La Identificación es requerida."
-		}, {
-			//Valida que el campo solo contenga números
-			type: "pattern",
-			pattern: "^[0-9]+$",
-			message: "El código no debe contener letras ni caracteres especiales."
-		}, {
+		},
+			//{
+			////Valida que el campo solo contenga números
+			//type: "pattern",
+			//pattern: "^[0-9]+$",
+			//message: "El código no debe contener letras ni caracteres especiales."
+			//}, 
+		{
 			type: "stringLength",
 			max: 50,
 			min: 6,
