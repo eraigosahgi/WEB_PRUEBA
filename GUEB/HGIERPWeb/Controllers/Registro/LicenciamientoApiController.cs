@@ -63,7 +63,7 @@ namespace HGIERPWeb.Controllers.Registro
 
 				string cod_app = CodigosAplicativo.Happgi.GetHashCode().ToString();
 
-				Peticion objeto_peticion = new Peticion();
+				/*Peticion objeto_peticion = new Peticion();
 				objeto_peticion.CodigoAplicativo = cod_app;
 				objeto_peticion.IdentificacionEmpresa = identificacion_empresa;
 				objeto_peticion.EdicionAplicativo = 99;
@@ -76,13 +76,12 @@ namespace HGIERPWeb.Controllers.Registro
 
 				// obtiene el parámetro de configuración para consultar la URL de Plataforma
 				string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
-
+				*/
 				// obtiene el parámetro de configuración para almacenar los archivos físicos
 				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
 
 				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
-
-				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ProcesarLicenciaEcommerce(ruta_fisica);
+				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ProcesarLicenciaEcommerce(identificacion_empresa, ruta_fisica);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_licencia);
 			}

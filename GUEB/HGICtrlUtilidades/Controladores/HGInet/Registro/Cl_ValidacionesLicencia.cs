@@ -345,15 +345,15 @@ namespace HGICtrlUtilidades
 		}
 
 
-		public RespuestaLicenciamiento ProcesarLicenciaEcommerce(string ruta_fisica)
+		public RespuestaLicenciamiento ProcesarLicenciaEcommerce(string identificacion_empresa, string ruta_fisica)
 		{
 			try
 			{
 				RespuestaLicenciamiento respuesta_licencia = null;
 
-				string ruta_licencia = string.Format(@"{0}\dms\Licencias", ruta_fisica);
+				string ruta_licencia = string.Format(@"{0}\dms\Licencias\Ecommerce\", ruta_fisica);
 
-				string ruta_licencia_completa = string.Format(@"{0}\Ecommerce.json", ruta_licencia);
+				string ruta_licencia_completa = string.Format(@"{0}{1}.json", ruta_licencia, identificacion_empresa);
 
 				//validar existencia de archivo.
 				if (File.Exists(ruta_licencia_completa))
@@ -378,7 +378,7 @@ namespace HGICtrlUtilidades
 						}
 					}
 				}
-			
+
 				return respuesta_licencia;
 			}
 			catch (Exception exception)
