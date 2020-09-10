@@ -18,15 +18,12 @@
 
 	$("#txtConfirmarCompraIdentificacion").dxNumberBox({
 		tabIndex: 10001,
-		value: "",
-		inputAttr: {
-			style: "text-align: right;",
-		},
+		value: "",		
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
 			type: "required",
-			message: "El Codigo Postal es requerido."
+			message: "La Identificación es requerida"
 		},
 		]
 	});
@@ -126,7 +123,7 @@
 	});
 
 
-	$("#txtConfirmarCompraCodigoPostal").dxNumberBox({
+	$("#txtConfirmarCompraCodigoPostal").dxTextBox({
 		tabIndex: 10009,
 		value: ""
 	}).dxValidator({
@@ -175,7 +172,7 @@
 					StrTelefono: $("#txtConfirmarCompraTelefono").dxTextBox("instance").option().value,
 					StrDireccion: $("#txtConfirmarCompraDireccion").dxTextArea("instance").option().value,
 					StrCiudad: txt_hgi_Ciudad,
-					StrCodPostal: $("#txtConfirmarCompraCodigoPostal").dxNumberBox("instance").option().value,
+					StrCodPostal: $("#txtConfirmarCompraCodigoPostal").dxTextBox("instance").option().value,
 				});
 
 				var TblEcommerceDoc =
@@ -201,7 +198,7 @@
 					$("#txtConfirmarCompraDireccion").dxTextArea({ readOnly: true });
 					Bloquear_Ciudad();
 					Bloquear_Departamento()
-					$("#txtConfirmarCompraCodigoPostal").dxNumberBox({ readOnly: true });
+					$("#txtConfirmarCompraCodigoPostal").dxTextBox({ readOnly: true });
 					$("#txtConfirmarCompraObservaciones").dxTextArea({ readOnly: true });
 					$("#chkAceptoTerminosYCondiciones").dxCheckBox({ readOnly: true });
 				});
@@ -210,22 +207,16 @@
 	});
 
 
-
-	$("#btnConfirmarCompraCrearDocumento").dxButton({
-		tabIndex: 10012,
-		icon: 'todo',
-		text: "Crear Documento",
-		type: "default",
-		onClick: function (e) {
-
-
-			SrvEcommerceDoc.ConfirmarCompra(sessionStorage.getItem("IdCompra")).then(function (data) {
-
-
-			});
-
-		}
-	});
+	//$("#btnConfirmarCompraCrearDocumento").dxButton({
+	//	tabIndex: 10012,
+	//	icon: 'todo',
+	//	text: "Crear Documento",
+	//	type: "default",
+	//	onClick: function (e) {
+	//		SrvEcommerceDoc.ConfirmarCompra(sessionStorage.getItem("IdCompra")).then(function (data) {
+	//		});
+	//	}
+	//});
 
 
 	$("#btnConfirmarCompraVerDetalle").dxButton({

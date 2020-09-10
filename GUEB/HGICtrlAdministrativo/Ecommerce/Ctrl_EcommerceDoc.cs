@@ -207,6 +207,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 						_detalleDocumento.Insertar(detalle);
 					}
 
+					context.Configuration.LazyLoadingEnabled = true;
 					documento = _documento.ConsultarPorCodigo(documento.IntTransaccion, documento.IntDocumento);
 					//Proceso que hace ERP
 					_documento.TotalesDocumento(ref documento);

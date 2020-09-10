@@ -284,6 +284,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				int decimales_totales = transaccion.IntDecimalesTotales;
 				int decimales_cartera = transaccion.IntDecimalesCartera;
 
+				context.Configuration.LazyLoadingEnabled = true;
 				//Obtengo los detalles que se tienen del documento para generar los calculos de los totales
 				List<TblDetalleDocumentos> detalles = (from item in context.TblDetalleDocumentos where item.IntTransaccion.Equals(objeto.IntTransaccion) && item.IntEmpresa.Equals(objeto.IntEmpresa) && item.IntDocumento.Equals(objeto.IntDocumento) select item).ToList();
 
@@ -526,6 +527,22 @@ namespace HGICtrlAdministrativo.Movimientos
 		public TblDocumentos ConsultarPorCodigo(string codigo_transaccion, int documento)
 		{
 			var datos = (from item in context.TblDocumentos.Include("TblTerceros")
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IntTransaccion.Equals(codigo_transaccion)
+							   && item.IntDocumento == documento
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public TblDocumentos ConsultarPorCodigoEcommerce(string codigo_transaccion, int documento)
+		{
+			context.Configuration.LazyLoadingEnabled = true;
+			var datos = (from item in context.TblDocumentos
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 							   && item.IntTransaccion.Equals(codigo_transaccion)
 							   && item.IntDocumento == documento
@@ -879,6 +896,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				{
 					if (perfil_trib_retefte.BolRetFuente == true)
 					{
+
 						//Obtengo del detalle la retefte con mayor base
 						var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje >= 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase >= 0)).OrderBy(x => x.TblProductos.TblRetencionFte.IntBase).FirstOrDefault();
 
