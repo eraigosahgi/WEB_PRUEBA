@@ -32,16 +32,22 @@ namespace HGICtrlGeneral.PagosElectronicos
 			}
 		}
 
-
-		private TblPasarelaPagosPI Completar(TblPasarelaPagosPI objeto_base)
+		public TblPasarelaPagosPI Completar(TblPasarelaPagosPI objeto_base)
 		{
 			try
 			{
 				objeto_base.StrIdSeguridadRegistro = Guid.NewGuid();
 				objeto_base.StrIdSeguridad = objeto_base.StrIdSeguridadRegistro.ToString();
-				objeto_base.StrIdSeguridadDoc = objeto_base.StrIdSeguridadRegistro;
-				objeto_base.DatFechaDocumento = Cl_Fecha.GetFecha();
-				objeto_base.DatFechaVencDocumento = Cl_Fecha.GetFecha();
+
+				if (objeto_base.StrIdSeguridadDoc == Guid.Empty)
+					objeto_base.StrIdSeguridadDoc = objeto_base.StrIdSeguridadRegistro;
+
+				if (objeto_base.DatFechaDocumento == DateTime.MinValue)
+					objeto_base.DatFechaDocumento = Cl_Fecha.GetFecha();
+
+				if (objeto_base.DatFechaVencDocumento == DateTime.MinValue)
+					objeto_base.DatFechaVencDocumento = Cl_Fecha.GetFecha();
+
 				objeto_base.DatFechaRegistro = Cl_Fecha.GetFecha();
 				objeto_base.StrComercioData = null;
 

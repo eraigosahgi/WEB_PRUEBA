@@ -1,5 +1,6 @@
 ﻿using HGICtrlAdministrativo.Movimientos;
 using HGICtrlGeneral;
+using HGICtrlGeneral.PagosElectronicos;
 using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
@@ -7,8 +8,9 @@ using HGIData.Modelo;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
-
+using System.Text;
 
 namespace HGICtrlAdministrativo.Ecommerce
 {
@@ -320,6 +322,128 @@ namespace HGICtrlAdministrativo.Ecommerce
 			}
 
 			return objeto_retorno;
+		}
+
+		#endregion
+
+		#region Pagos
+
+		/// <summary>
+		/// construye la petición para el pago electrónico y almacena la información en TblEcommerceDoc
+		/// </summary>
+		/// <param name="id_seguridad"></param>
+		/// <returns></returns>
+		public string IniciarPago(Guid id_seguridad)
+		{
+			try
+			{
+				string id_comercio = string.Empty;
+				try
+				{
+					id_comercio = Cl_InfoConfiguracionServer.ObtenerAppSettings("IdComercioPagoE");
+				}
+				catch (Exception)
+				{
+					throw new ApplicationException("No se encontró un comercio asociado a la plataforma.");
+				}
+
+				string url_plataforma = string.Empty;
+				try
+				{
+					url_plataforma = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+				}
+				catch (Exception)
+				{
+					throw new ApplicationException("No se encontró una configuración para RutaPlataformaServicios.");
+				}
+
+				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(autenticacion);
+				Ctrl_EcommerceComprador _comprador = new Ctrl_EcommerceComprador(autenticacion);
+
+				TblPasarelaPagosPI datos_pago = new TblPasarelaPagosPI();
+				TblEcommerceDoc documento_ecommerce = _ecommerceDoc.Consultar(id_seguridad);
+				List<TblDetalleDocumentos> detalles_doc = _ecommerceDoc.ObtenerDocumentoEcommerceDoc(id_seguridad);
+				TblEcommerceComprador datos_comprador = _comprador.ConsultarCompradorEnDocumento(id_seguridad);
+
+				datos_pago.StrIdSeguridadComercio = new Guid(id_comercio);
+				datos_pago.StrIdSeguridadDoc = id_seguridad;
+				datos_pago.StrClienteTipoId = datos_comprador.StrTipoId;
+				datos_pago.StrClienteIdentificacion = datos_comprador.IntIdentificacion;
+				datos_pago.StrClienteNombre = string.Format("{0} {1}", datos_comprador.StrNombres, datos_comprador.StrApellidos);
+				datos_pago.StrClienteTelefono = datos_comprador.StrTelefono;
+				datos_pago.StrClienteEmail = datos_comprador.StrMail;
+				datos_pago.StrRutaSync = "http://localhost:52623/" + "api/EcommerceDoc/VerificarPago";
+				datos_pago.StrDescripcionPago = documento_ecommerce.StrObservaciones;
+
+				decimal valor_pago = 0;
+				foreach (var item in detalles_doc)
+				{
+					valor_pago += item.IntValorTotal;
+				}
+
+				datos_pago.IntValor = valor_pago;
+
+				Ctrl_Pagos ctrl_pagos = new Ctrl_Pagos();
+				datos_pago = ctrl_pagos.Completar(datos_pago);
+
+				documento_ecommerce.IntEstadoPagoE = (short)datos_pago.IntPagoEstado;
+				documento_ecommerce.StrDataPagoE = JsonConvert.SerializeObject(datos_pago);
+				_ecommerceDoc.Actualizar(documento_ecommerce);
+
+				var bytes = Encoding.UTF8.GetBytes(documento_ecommerce.StrDataPagoE);
+				string datos_retorno_peticion = Convert.ToBase64String(bytes);
+
+				string ruta_completa = string.Format("{0}/Views/Pago.aspx?IdSeguridad={1}", url_plataforma, datos_retorno_peticion);
+
+				return ruta_completa;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public TblEcommerceDoc VerificarPago(string Pago)
+		{
+			try
+			{
+				var ObjetoPago = JsonConvert.DeserializeObject<TblPasarelaPagosPI>(Pago);
+
+				//Obtiene la información de licencia para capturar los datos del servidor.
+				
+
+				//Obtener registro en TblEcommerceDoc
+				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(autenticacion);
+				TblEcommerceDoc documento_ecommerce = _ecommerceDoc.Consultar(ObjetoPago.StrIdSeguridadDoc);
+
+				TblDocumentos documento = null;
+
+				//Valida si el pago fue éxitoso para proceder a generar el documento.
+				if (ObjetoPago.IntPagoEstado == EstadoPago.Aprobado.GetHashCode())
+				{
+					documento = _ecommerceDoc.CrearDocumentoCompra(ObjetoPago.StrIdSeguridadDoc);
+
+					if (documento != null)
+					{
+						documento_ecommerce.GuidDocumento = documento.IdSeguridad;
+						documento_ecommerce.IntTransaccion = documento.IntTransaccion;
+						documento_ecommerce.IntDocumento = documento.IntDocumento;
+						documento_ecommerce.DatFechaDocumento = documento.DatFecha;
+					}
+				}
+
+				//Actualiza informción del pago en TblEcommerceDoc, según información recibida de plataforma intermedia.
+				documento_ecommerce.StrDataPagoE = Pago;
+				documento_ecommerce.IntEstadoPagoE = (short)ObjetoPago.IntPagoEstado;
+				documento_ecommerce = _ecommerceDoc.Actualizar(documento_ecommerce);
+
+				return documento_ecommerce;
+
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
 		}
 
 		#endregion

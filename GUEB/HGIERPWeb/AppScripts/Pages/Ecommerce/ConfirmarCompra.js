@@ -152,6 +152,17 @@
 		]
 	});
 
+	$("#btnIniciarPago").dxButton({
+		tabIndex: 10012,
+		icon: 'money',
+		text: "Pagar",
+		type: "default",
+		visible: false,
+		onClick: function () {
+			IniciarPagoElectronico();
+		}
+	});
+
 
 	$("#btnConfirmarCompraContinuar").dxButton({
 		tabIndex: 10012,
@@ -201,6 +212,11 @@
 					$("#txtConfirmarCompraCodigoPostal").dxTextBox({ readOnly: true });
 					$("#txtConfirmarCompraObservaciones").dxTextArea({ readOnly: true });
 					$("#chkAceptoTerminosYCondiciones").dxCheckBox({ readOnly: true });
+
+					$("#btnIniciarPago").dxButton({
+						visible: true,
+					});
+
 				});
 			}
 		}
@@ -239,6 +255,12 @@
 			$("#ListaProductosEcommerce").show();
 		}
 	});
+
+	function IniciarPagoElectronico() {
+		SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra")).then(function (data) {
+			window.location.assign(data);
+		});
+	}
 
 	$rootScope.ConfirmarCompraCargarResumenCarrito = function () {
 
