@@ -48,7 +48,7 @@ namespace HGICtrlGeneral.Ecommerce
 		}
 
 
-		
+
 
 
 
@@ -137,6 +137,7 @@ namespace HGICtrlGeneral.Ecommerce
 				detalle.IntCantidad = item_carro.CantidadProducto;
 				detalle.IntValorIva = item_carro.ValorIva;
 				detalle.IntValorUnitario = item_carro.PrecioBase;
+				detalle.IntValorTotal = item_carro.PrecioTotal;
 
 				//Completar con el administrativo
 
@@ -171,6 +172,39 @@ namespace HGICtrlGeneral.Ecommerce
 
 		#endregion
 
+		#region Actualizar
+
+		/// <summary>
+		/// Actualiza la información en base de datos
+		/// </summary>
+		/// <param name="objeto"></param>
+		/// <returns></returns>
+		public TblEcommerceDoc Actualizar(TblEcommerceDoc objeto)
+		{
+			TblEcommerceDoc objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = this.Edit(objeto);
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.Guid);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+		#endregion
 
 	}
 }
