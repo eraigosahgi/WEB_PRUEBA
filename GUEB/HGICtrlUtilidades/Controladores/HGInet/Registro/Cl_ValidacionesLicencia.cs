@@ -345,7 +345,7 @@ namespace HGICtrlUtilidades
 		}
 
 
-		public RespuestaLicenciamiento ProcesarLicenciaEcommerce(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_plataforma, string ruta_fisica)
+		public RespuestaLicenciamiento ProcesarLicenciaEcommerce(string ruta_fisica)
 		{
 			try
 			{
@@ -378,34 +378,7 @@ namespace HGICtrlUtilidades
 						}
 					}
 				}
-
-
-				try
-				{
-					Cl_Archivo.Borrar(ruta_licencia_completa);
-				}
-				catch (Exception) { }
-
-				respuesta_licencia = ValidarLicencia(objeto_principal, datos_licencia, url_plataforma);
-
-				if (respuesta_licencia != null)
-				{
-					// si la respuesta es Ok, se almacena la información de la licencia.
-					if (respuesta_licencia.Notificacion != null)
-					{
-						if (respuesta_licencia.Notificacion.Codigo == NotificacionCodigo.OK)
-						{
-							string json_licencia = JsonConvert.SerializeObject(respuesta_licencia);
-
-							if (!Cl_Directorio.ValidarExistencia(ruta_licencia))
-								Cl_Directorio.CrearDirectorio(ruta_licencia);
-
-							//Almacena el archivo en los dms
-							System.IO.File.WriteAllText(ruta_licencia_completa, json_licencia);
-						}
-					}
-				}
-				
+			
 				return respuesta_licencia;
 			}
 			catch (Exception exception)

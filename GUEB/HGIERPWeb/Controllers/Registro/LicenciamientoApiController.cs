@@ -82,7 +82,7 @@ namespace HGIERPWeb.Controllers.Registro
 
 				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
 
-				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ProcesarLicenciaEcommerce(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica);
+				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ProcesarLicenciaEcommerce(ruta_fisica);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_licencia);
 			}
