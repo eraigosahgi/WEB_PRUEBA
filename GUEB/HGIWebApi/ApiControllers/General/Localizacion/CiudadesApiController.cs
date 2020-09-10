@@ -61,6 +61,40 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/CiudadesEcommerce/ConsultarDepartamentosEcommerce")]
+		public HttpResponseMessage ConsultarDepartamentosEcommerce()
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_Departamentos _objeto = new Ctrl_Departamentos(auth);
+
+				List<TblDepartamento> datos = _objeto.Consultar();
+				var resultado =
+					datos.Select(d => new
+					{
+						Codigo = d.StrIdCodigo,
+						Descripcion = d.StrDescripcion,
+					});
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 		// GET: api/CiudadesApi
 		[JwtAuthentication]
 		[HttpGet]

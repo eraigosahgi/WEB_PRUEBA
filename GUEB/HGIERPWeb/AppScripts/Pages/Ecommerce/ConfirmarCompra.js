@@ -1,11 +1,11 @@
-﻿app.controller('ControllerConfirmarCompra', function ControllerConfirmarCompra($scope, $rootScope, $http, $location, SrvComboTabla, SrvEcommerceDoc, SrvCiudades) {
+﻿app.controller('ControllerConfirmarCompra', function ControllerConfirmarCompra($scope, $rootScope, $http, $location, SrvComboTabla, SrvEcommerceDoc, SrvCiudades, SrvDatosFijos) {
 
 
 	var ValidarConfirmarCompra = "ValidarConfirmarCompra";
 
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'Tipo_Identificacion',
-		urlapi: '/api/DatosFijos/TipoIdentificacion',
+		//urlapi: '/api/Combotabla',
 		ValidarVacio: true,
 		index: 10000,
 		LargoCodigo: 3,
@@ -100,7 +100,7 @@
 
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'Departamento',
-		urlapi: '/api/Departamentos/Consultar',
+		//urlapi: '/api/Departamentos/Consultar',
 		ValidarVacio: true,
 		index: 10007,
 		LargoCodigo: 3,
@@ -204,9 +204,26 @@
 					$("#txtConfirmarCompraCodigoPostal").dxNumberBox({ readOnly: true });
 					$("#txtConfirmarCompraObservaciones").dxTextArea({ readOnly: true });
 					$("#chkAceptoTerminosYCondiciones").dxCheckBox({ readOnly: true });
-					.2
 				});
 			}
+		}
+	});
+
+
+
+	$("#btnConfirmarCompraCrearDocumento").dxButton({
+		tabIndex: 10012,
+		icon: 'todo',
+		text: "Crear Documento",
+		type: "default",
+		onClick: function (e) {
+
+
+			SrvEcommerceDoc.ConfirmarCompra(sessionStorage.getItem("IdCompra")).then(function (data) {
+
+
+			});
+
 		}
 	});
 
@@ -231,11 +248,6 @@
 			$("#ListaProductosEcommerce").show();
 		}
 	});
-
-
-
-
-	
 
 	$rootScope.ConfirmarCompraCargarResumenCarrito = function () {
 
@@ -262,6 +274,21 @@
 		}
 
 		CargarValores(lista_seleccion);
+
+		//Actualizar lista de departamentos
+		SrvCiudades.ObtenerDepartamentosEcommerce().then(function (data) {
+			Actualiza_Maestro_Departamento(data);
+		});
+
+		//Actualizar tipo de identificación
+		SrvDatosFijos.ConsultarTipoId().then(function (data) {
+			Actualiza_Maestro_Tipo_Identificacion(data);
+		});
+
+		
+
+		
+
 	}
 
 	function CargarValores(lista_seleccion) {
@@ -277,10 +304,10 @@
 
 		$('#ConfirmarCompra_SubtotalCompra').text(FormatoHgi.monto(subtotal, 2));
 		$('#ConfirmarCompra_IvaCompra').text(FormatoHgi.monto(total_iva, 2));
-		$('#ConfirmarCompra_TotalCompra').text(FormatoHgi.monto(total_compra, 2));		
+		$('#ConfirmarCompra_TotalCompra').text(FormatoHgi.monto(total_compra, 2));
 	}
 
-	
+
 
 	//Tecla enter Departamento
 	$scope.TeclaEnterConfirmarCompra_DeparamentoCtrl = function () {
@@ -295,7 +322,7 @@
 	}
 
 
-	
+
 
 });
 

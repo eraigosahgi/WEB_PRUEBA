@@ -1,5 +1,4 @@
-﻿using HGICtrlGeneral.Ecommerce;
-using HGICtrlUtilidades;
+﻿using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using Newtonsoft.Json;
@@ -9,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HGICtrlGeneral.Ecommerce
+namespace HGICtrlAdministrativo.Ecommerce
 {
 	public class Ctrl_EcommerceComprador : BaseObject<TblEcommerceComprador>
 	{
@@ -96,7 +95,7 @@ namespace HGICtrlGeneral.Ecommerce
 			}
 
 			return comprador;
-		} 
+		}
 		#endregion
 
 		/// <summary>

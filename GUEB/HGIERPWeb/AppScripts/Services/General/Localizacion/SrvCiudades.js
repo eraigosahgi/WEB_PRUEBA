@@ -65,8 +65,17 @@
 				return $q.reject(response.data);
 			});
 		}
+		
 
-
+		//Obtener Por departamentos ecommerce
+		this.ObtenerDepartamentosEcommerce = function (departamento) {
+			return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CiudadesEcommerce/ConsultarDepartamentosEcommerce').then(function (response) {
+				return response.data;
+			}, function (response) {
+				ErrorGeneral(response.data);
+				return $q.reject(response.data);
+			});
+		}
 
 		//Obtener departamentos
 		this.ObtenerDepartamentos = function () {

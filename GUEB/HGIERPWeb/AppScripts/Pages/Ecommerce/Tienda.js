@@ -1,5 +1,5 @@
-﻿var app = angular.module('app', ['dx', "ngRoute", "AppSrvComboTabla", 'AppSrvLicenciamiento', 'AppSrvAutenticacion', "AppSrvProductos","AppSrvCiudades"]);
-app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope, $rootScope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvProdParametro1, SrvCategoriasProd, SrvProductos) {
+﻿var app = angular.module('app', ['dx', "ngRoute", "AppSrvComboTabla", 'AppSrvLicenciamiento', 'AppSrvAutenticacion', "AppSrvProductos", "AppSrvCiudades", "AppSrvDatosFijos"]);
+app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope, $rootScope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvProdParametro1, SrvCategoriasProd, SrvProductos,SrvDatosFijos) {
 
 	//REVISAR ORDERBY EN CONSULTA DE PRODUCTOS.
 

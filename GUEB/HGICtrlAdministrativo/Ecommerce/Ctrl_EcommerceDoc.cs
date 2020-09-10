@@ -1,0 +1,328 @@
+﻿using HGICtrlAdministrativo.Movimientos;
+using HGICtrlGeneral;
+using HGICtrlGeneral.Terceros;
+using HGICtrlUtilidades;
+using HGIData.ControllerSql;
+using HGIData.Modelo;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+
+namespace HGICtrlAdministrativo.Ecommerce
+{
+	public class Ctrl_EcommerceDoc : BaseObject<TblEcommerceDoc>
+	{
+
+		#region Constructores		
+		public Ctrl_EcommerceDoc(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+		#endregion
+
+		#region Consultar
+
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public List<TblEcommerceDoc> Consultar()
+		{
+			var datos = (from item in context.TblEcommerceDoc
+						 select item).ToList();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Obtiene el ecommerce doc segun el id de seguridad
+		/// </summary>
+		/// <param name="id_seguridad">id de seguridad</param>
+		/// <returns>TblEcommerceDoc</returns>
+		public TblEcommerceDoc Consultar(Guid id_seguridad)
+		{
+			var datos = (from item in context.TblEcommerceDoc
+						 where item.Guid == id_seguridad
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Obtiene un TblDocumento desde el id de seguridad de TblEcommerceDoc
+		/// </summary>
+		/// <param name="id_seguridad">Id de seguridad</param>
+		/// <returns>TblDocumento</returns>
+		public List<TblDetalleDocumentos> ObtenerDocumentoEcommerceDoc(Guid id_seguridad)
+		{
+
+			Ctrl_EcommerceDoc _doc = new Ctrl_EcommerceDoc(autenticacion);
+
+			TblEcommerceDoc tabla_doc = _doc.Consultar(id_seguridad);
+
+			if (tabla_doc == null)
+				throw new ApplicationException("No se encontro documento con el id indicado");
+
+			List<ObjCarroCompras> carro_de_compras = JsonConvert.DeserializeObject<List<ObjCarroCompras>>(tabla_doc.StrDataCarroCompras);
+
+			List<TblDetalleDocumentos> lista_detalle = ConvertirDetalleDocumento(carro_de_compras);
+
+			return lista_detalle;
+		}
+
+		#endregion
+
+		#region Insertar
+
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblEcommerceDoc Insertar(TblEcommerceDoc objeto)
+		{
+			TblEcommerceDoc objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto.Guid = Guid.NewGuid();
+				objeto.DatFecha = Cl_Fecha.GetFecha();
+				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				objeto_retorno = this.Add(objeto);
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntDocumento);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+
+		public TblDocumentos CrearDocumentoCompra(Guid id_seguridad)
+		{
+			TblDocumentos documento = new TblDocumentos();
+
+			try
+			{
+
+				if (id_seguridad == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+
+				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(autenticacion);
+
+				//Prueba insertando el documento en la tabla de comprador
+				Ctrl_EcommerceComprador _comprador = new Ctrl_EcommerceComprador(autenticacion);
+
+				//Consulto el Comprador que esta en json con el id de seguridad de la tabla EcommerceDoc
+				TblEcommerceComprador comprador = _comprador.ConsultarCompradorEnDocumento(id_seguridad);
+
+				//Si no existe en la tabla de comprador, entonces creamos el comprador
+
+				if (comprador == null)
+					throw new ApplicationException("No se encontro el comprador en ecommerce");
+
+
+				//Consulto el comprador en la tabla EcommerceComprador
+				comprador = _comprador.Consultar(comprador.StrTipoId, comprador.IntIdentificacion);
+
+				//Insertamos el comprador ya que si existe en Json, pero no existe como comprador en la tabla Ecommerce Comprador
+				if (comprador == null)
+				{
+					comprador = _comprador.InsertarDesdeDoc(id_seguridad);
+				}
+
+				if (comprador == null)
+					throw new ApplicationException("No se encontro el comprador en ecommerce");
+
+				Ctrl_Terceros _terceros = new Ctrl_Terceros(autenticacion);
+
+				TblTerceros tercero = new TblTerceros();
+
+				//Consultamos los parametros de Ecommerce de la compañia
+				Ctrl_Compania compania = new Ctrl_Compania(autenticacion);
+				TblParametrosCia paramtros = compania.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+				bool compra_con_tercero_generico = false;
+				//Validamos si el comprador esta validado como tercero
+				if (comprador.BitValidadoTercero)
+				{
+					//Consultamos el tercero con los datos del comprador
+					tercero = _terceros.Consultar(comprador.IntIdentificacion);
+
+					if (tercero == null)
+					{
+						//Si no existe en la tabla de terceros, entonces consultamos el generico que esta configurado en la tabla de parametros de la compañia
+						tercero = _terceros.Consultar(paramtros.StrTerceroDoc);
+						compra_con_tercero_generico = true;
+					}
+				}
+				else
+				{
+					//Si no esta validado como tercero, entonces consultamos el generico que esta configurado en la tabla de parametros de la compañia
+					tercero = _terceros.Consultar(paramtros.StrTerceroDoc);
+					compra_con_tercero_generico = true;
+				}
+				//Luego creamos la instancia del documento que vamos a crear
+				Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
+
+
+				documento.IntTransaccion = paramtros.StrTransaccionDoc;
+				documento.StrTercero = paramtros.StrTerceroDoc;
+				documento.DatFecha = Cl_Fecha.GetFecha();
+				documento.DatVencimiento = Cl_Fecha.GetFecha();
+				documento.StrMoneda = "0";
+				documento.IntTranAux = "0";
+				documento.IntBodega = paramtros.StrBodegaDoc;
+
+				if (compra_con_tercero_generico)
+				{
+					documento.StrObservaciones = string.Format(" Datos del Comprador{0} Identificación:{1} {2} Nombre:{3} ", System.Environment.NewLine, comprador.IntIdentificacion, System.Environment.NewLine, comprador.StrNombres);
+				}
+
+				//Guardar Documento
+				documento = _documento.Insertar(documento);
+
+				if (documento != null)
+				{
+					//Obtenermos la lista de detalle de documento del carro de compras que esta en json en la tabla EcommerceDoc
+					List<TblDetalleDocumentos> lista_detalle_documento = _ecommerceDoc.ObtenerDocumentoEcommerceDoc(id_seguridad);
+
+					Ctrl_DocumentosDetalle _detalleDocumento = new Ctrl_DocumentosDetalle(autenticacion);
+					foreach (TblDetalleDocumentos detalle in lista_detalle_documento)
+					{
+						detalle.IntEmpresa = documento.IntEmpresa;
+						detalle.IntTransaccion = documento.IntTransaccion;
+						detalle.IntDocumento = documento.IntDocumento;
+						detalle.IntBodega = paramtros.StrBodegaDoc;
+						_detalleDocumento.Insertar(detalle);
+					}
+
+					documento = _documento.ConsultarPorCodigo(documento.IntTransaccion, documento.IntDocumento);
+					//Proceso que hace ERP
+					_documento.TotalesDocumento(ref documento);
+				}
+
+				//Respuesta correcta
+				return documento;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (documento != null)
+					mensaje_adicional = string.Format("Código '{0}'", documento.IntDocumento);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
+			}
+
+			return documento;
+
+		}
+
+
+
+		#endregion
+
+
+
+
+
+		/// <summary>
+		/// Convierte un carro de compras en una lista de detalle de documentos
+		/// </summary>
+		/// <param name="carro_de_compras">ObjCarroCompras</param>
+		/// <returns>List<TblDetalleDocumentos></returns>
+		public List<TblDetalleDocumentos> ConvertirDetalleDocumento(List<ObjCarroCompras> carro_de_compras)
+		{
+			List<TblDetalleDocumentos> lista_detalles = new List<TblDetalleDocumentos>();
+			foreach (var item_carro in carro_de_compras)
+			{
+				TblDetalleDocumentos detalle = new TblDetalleDocumentos();
+				detalle.IdSeguridad = item_carro.IdSeguridad;
+				detalle.StrProducto = item_carro.CodigoProducto;
+				detalle.IntValorDescuento = item_carro.ValorDescuento;
+				detalle.IntCantidad = item_carro.CantidadProducto;
+				detalle.IntValorIva = item_carro.ValorIva;
+				detalle.IntValorUnitario = item_carro.PrecioBase;
+				detalle.IntValorTotal = item_carro.PrecioTotal;
+
+				//Completar con el administrativo
+
+
+				lista_detalles.Add(detalle);
+			}
+
+			return lista_detalles;
+		}
+
+
+		/// <summary>
+		/// Objeto carro de compras
+		/// </summary>
+		public class ObjCarroCompras
+		{
+			public string CodigoControl { get; set; }
+			public string CodigoProducto { get; set; }
+			public string DescripcionProducto { get; set; }
+			public string ImagenPresentacion { get; set; }
+			public decimal PorcentajeIva { get; set; }
+			public decimal PrecioBase { get; set; }
+			public decimal PrecioProducto { get; set; }
+			public decimal ValorDescuento { get; set; }
+			public decimal ValorIva { get; set; }
+			public int CantidadProducto { get; set; }
+			public decimal PrecioTotal { get; set; }
+			public string CodigoUnidadPrincipal { get; set; }
+			public Guid IdSeguridad { get; set; }
+
+		}
+
+
+
+		#region Actualizar
+
+		/// <summary>
+		/// Actualiza la información en base de datos
+		/// </summary>
+		/// <param name="objeto"></param>
+		/// <returns></returns>
+		public TblEcommerceDoc Actualizar(TblEcommerceDoc objeto)
+		{
+			TblEcommerceDoc objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = this.Edit(objeto);
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.Guid);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+		#endregion
+	}
+}
+
+
