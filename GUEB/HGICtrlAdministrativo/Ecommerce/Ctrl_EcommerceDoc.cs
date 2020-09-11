@@ -1,5 +1,6 @@
 ﻿using HGICtrlAdministrativo.Movimientos;
 using HGICtrlGeneral;
+using HGICtrlGeneral.Localizacion;
 using HGICtrlGeneral.PagosElectronicos;
 using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
@@ -122,7 +123,6 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(autenticacion);
 
-				//Prueba insertando el documento en la tabla de comprador
 				Ctrl_EcommerceComprador _comprador = new Ctrl_EcommerceComprador(autenticacion);
 
 				//Consulto el Comprador que esta en json con el id de seguridad de la tabla EcommerceDoc
@@ -186,9 +186,38 @@ namespace HGICtrlAdministrativo.Ecommerce
 				documento.IntTranAux = "0";
 				documento.IntBodega = paramtros.StrBodegaDoc;
 
+
+				TblEcommerceDoc ecommercedoc = _ecommerceDoc.Consultar(id_seguridad);
+
 				if (compra_con_tercero_generico)
 				{
-					documento.StrObservaciones = string.Format(" Datos del Comprador{0} Identificación:{1} {2} Nombre:{3} ", System.Environment.NewLine, comprador.IntIdentificacion, System.Environment.NewLine, comprador.StrNombres);
+					try
+					{
+						Ctrl_Ciudades _ciudad = new Ctrl_Ciudades(autenticacion);
+						TblCiudades ciudad = _ciudad.Consultar(comprador.StrCiudad);
+						string descripcion_ciudad = "";
+						string descripcion_departamento = "";
+						try
+						{
+							descripcion_ciudad = ciudad.StrDescripcion;
+
+							Ctrl_Departamentos _departamento = new Ctrl_Departamentos(autenticacion);
+							TblDepartamento departamento = _departamento.Consultar(ciudad.StrDepartamento);
+							descripcion_departamento = departamento.StrDescripcion;
+						}
+						catch (Exception)
+						{
+						}
+						documento.StrObservaciones = string.Format(" Datos del Comprador{0} Tipo de Identificación: {1} {2} Identificación: {3} {4} Nombres y Apellidos: {5} {6} {7} Correo: {8} {9} Teléfono: {10} {11} Dirección: {12} {13} Departamento: {14} {15} Ciudad: {16} {17} Codígo Postal: {18} {19} Observaciones: {20}  ",
+											   System.Environment.NewLine, comprador.StrTipoId, System.Environment.NewLine, comprador.IntIdentificacion, System.Environment.NewLine, comprador.StrNombres, comprador.StrApellidos, System.Environment.NewLine, comprador.StrMail, System.Environment.NewLine, comprador.StrTelefono, System.Environment.NewLine, comprador.StrDireccion, System.Environment.NewLine, descripcion_departamento, System.Environment.NewLine, descripcion_ciudad, System.Environment.NewLine, comprador.StrCodPostal, System.Environment.NewLine, ecommercedoc.StrObservaciones);
+					}
+					catch (Exception)
+					{						
+					}
+				}
+				else
+				{
+					documento.StrObservaciones = ecommercedoc.StrObservaciones;
 				}
 
 				//Guardar Documento
