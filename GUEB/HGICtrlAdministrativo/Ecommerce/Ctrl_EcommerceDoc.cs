@@ -357,16 +357,12 @@ namespace HGICtrlAdministrativo.Ecommerce
 					throw new ApplicationException("No se encontró una configuración para RutaPlataformaServicios.");
 				}
 
-				string url_plataforma = string.Empty;
-				try
-				{
-					url_plataforma = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublicaServicios");
-				}
-				catch (Exception)
-				{
-					throw new ApplicationException("No se encontró una configuración para RutaPublicaServicios.");
-				}
+				string identificacion_empresa = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaEcommerce");
+				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
+				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ProcesarLicenciaEcommerce(identificacion_empresa, ruta_fisica);
 
+				string ruta_servicios_api = respuesta_licencia.DatosAdicionales.RutaServiciosWeb;
 
 				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(autenticacion);
 				Ctrl_EcommerceComprador _comprador = new Ctrl_EcommerceComprador(autenticacion);
@@ -383,7 +379,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				datos_pago.StrClienteNombre = string.Format("{0} {1}", datos_comprador.StrNombres, datos_comprador.StrApellidos);
 				datos_pago.StrClienteTelefono = datos_comprador.StrTelefono;
 				datos_pago.StrClienteEmail = datos_comprador.StrMail;
-				datos_pago.StrRutaSync = string.Format("{0}{1}", url_plataforma, "/api/EcommerceDoc/VerificarPago");
+				datos_pago.StrRutaSync = string.Format("{0}{1}", ruta_servicios_api, "/api/EcommerceDoc/VerificarPago");
 				datos_pago.StrDescripcionPago = documento_ecommerce.StrObservaciones;
 
 				decimal valor_pago = 0;
