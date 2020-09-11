@@ -347,15 +347,26 @@ namespace HGICtrlAdministrativo.Ecommerce
 					throw new ApplicationException("No se encontró un comercio asociado a la plataforma.");
 				}
 
-				string url_plataforma = string.Empty;
+				string url_plataforma_servicios = string.Empty;
 				try
 				{
-					url_plataforma = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+					url_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
 				}
 				catch (Exception)
 				{
 					throw new ApplicationException("No se encontró una configuración para RutaPlataformaServicios.");
 				}
+
+				string url_plataforma = string.Empty;
+				try
+				{
+					url_plataforma = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublicaServicios");
+				}
+				catch (Exception)
+				{
+					throw new ApplicationException("No se encontró una configuración para RutaPublicaServicios.");
+				}
+
 
 				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(autenticacion);
 				Ctrl_EcommerceComprador _comprador = new Ctrl_EcommerceComprador(autenticacion);
@@ -372,7 +383,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				datos_pago.StrClienteNombre = string.Format("{0} {1}", datos_comprador.StrNombres, datos_comprador.StrApellidos);
 				datos_pago.StrClienteTelefono = datos_comprador.StrTelefono;
 				datos_pago.StrClienteEmail = datos_comprador.StrMail;
-				datos_pago.StrRutaSync = "http://localhost:52623/" + "api/EcommerceDoc/VerificarPago";
+				datos_pago.StrRutaSync = string.Format("{0}{1}", url_plataforma, "/api/EcommerceDoc/VerificarPago");
 				datos_pago.StrDescripcionPago = documento_ecommerce.StrObservaciones;
 
 				decimal valor_pago = 0;
@@ -393,7 +404,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				var bytes = Encoding.UTF8.GetBytes(documento_ecommerce.StrDataPagoE);
 				string datos_retorno_peticion = Convert.ToBase64String(bytes);
 
-				string ruta_completa = string.Format("{0}/Views/Pago.aspx?IdSeguridad={1}", url_plataforma, datos_retorno_peticion);
+				string ruta_completa = string.Format("{0}/Views/Pago.aspx?IdSeguridad={1}", url_plataforma_servicios, datos_retorno_peticion);
 
 				return ruta_completa;
 			}
@@ -410,7 +421,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				var ObjetoPago = JsonConvert.DeserializeObject<TblPasarelaPagosPI>(Pago);
 
 				//Obtiene la información de licencia para capturar los datos del servidor.
-				
+
 
 				//Obtener registro en TblEcommerceDoc
 				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(autenticacion);
