@@ -439,11 +439,11 @@ namespace HGICtrlAdministrativo.Ecommerce
 			}
 		}
 
-		public TblEcommerceDoc VerificarPago(string Pago)
+		public TblEcommerceDoc VerificarPago(TblPasarelaPagosPI ObjetoPago)
 		{
 			try
 			{
-				var ObjetoPago = JsonConvert.DeserializeObject<TblPasarelaPagosPI>(Pago);
+				//var ObjetoPago = JsonConvert.DeserializeObject<TblPasarelaPagosPI>(Pago);
 
 				//Obtiene la información de licencia para capturar los datos del servidor.
 
@@ -469,7 +469,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				}
 
 				//Actualiza informción del pago en TblEcommerceDoc, según información recibida de plataforma intermedia.
-				documento_ecommerce.StrDataPagoE = Pago;
+				documento_ecommerce.StrDataPagoE = JsonConvert.SerializeObject(ObjetoPago);;
 				documento_ecommerce.IntEstadoPagoE = (short)ObjetoPago.IntPagoEstado;
 				documento_ecommerce = _ecommerceDoc.Actualizar(documento_ecommerce);
 

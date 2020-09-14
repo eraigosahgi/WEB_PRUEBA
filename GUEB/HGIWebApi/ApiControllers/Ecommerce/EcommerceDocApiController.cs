@@ -6,6 +6,7 @@ using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Objects;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -17,6 +18,7 @@ using System.Text;
 using System.Web;
 using System.Web.Http;
 using System.Web.Script.Serialization;
+using WebApi.Jwt;
 using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers
@@ -58,20 +60,19 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/EcommerceDoc/ConfirmarCompra")]
-		public HttpResponseMessage ConfirmarCompra(Guid id_seguridad)
+		public HttpResponseMessage ConfirmarCompra(TblPasarelaPagosPI datos_pago)
 		{
-
 			try
 			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
 
-				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
-
-				TblDocumentos documento = _ecommerceDoc.CrearDocumentoCompra(id_seguridad);
+				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
+				TblEcommerceDoc doc_ecommerce = ctrl_ecommerce_doc.VerificarPago(datos_pago);
 
 				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, documento.IntDocumento);
+				return Request.CreateResponse(HttpStatusCode.OK, doc_ecommerce);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -125,8 +126,28 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+				TblEcommerceDoc doc_ecommerce = ProcesarPago(this.Request.Headers);
+
+				return Request.CreateResponse(HttpStatusCode.OK, doc_ecommerce);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		private TblEcommerceDoc ProcesarPago(System.Net.Http.Headers.HttpRequestHeaders headers)
+		{
+			try
+			{
 				//Obtiene datos del header
-				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
 				string Pago = string.Empty;
 				string CodValidacion = string.Empty;
 				string ContrasenaActual = string.Empty;
@@ -156,27 +177,32 @@ namespace HGIWebApi.ApiControllers
 				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ProcesarLicenciaEcommerce(identificacion_empresa, ruta_fisica);
 
 				InformacionServidor data_servidor = respuesta_licencia.DatosAdicionales.InfoServidor;
+				AutenticacionRespuesta respuesta_token = JwtManager.GenerateTokenEcommerce(respuesta_licencia);
 
 				ModeloAutenticacion auth = new ModeloAutenticacion(respuesta_licencia.IdentificacionEmpresa, data_servidor.Servidor, data_servidor.BaseDatos, data_servidor.UsuarioBd, data_servidor.ClaveBaseDatos, CodigosAplicativo.Happgi.GetHashCode(), 99, string.Empty);
 
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
-				TblEcommerceDoc doc_ecommerce = ctrl_ecommerce_doc.VerificarPago(Pago);
+				TblEcommerceDoc doc_ecommerce = null;
 
-				return Request.CreateResponse(HttpStatusCode.OK, doc_ecommerce);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+				//Realiza la petición a la Api/ValidarLicenciamiento enviando los datos de la petición en b64.
+				Cl_ClienteRest<TblEcommerceDoc> cliente = new Cl_ClienteRest<TblEcommerceDoc>(string.Format("{0}/api/EcommerceDoc/ConfirmarCompra", respuesta_licencia.DatosAdicionales.RutaServiciosWeb), TipoContenido.Applicationjson.GetHashCode(), respuesta_token.JwtToken);
+				try
+				{
+					doc_ecommerce = cliente.POST(ConfigPago);
+				}
+				catch (Exception ex)
+				{
+					var cod = cliente.CodHttp;
+					throw new ApplicationException(ex.Message, ex.InnerException);
+				}
 
+				return doc_ecommerce;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
 		}
-
 
 	}
 }
