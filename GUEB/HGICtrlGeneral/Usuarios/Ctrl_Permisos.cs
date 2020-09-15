@@ -211,14 +211,15 @@ namespace HGICtrlGeneral.Usuarios
 			{
 
 				// obtiene aplicaciones relacionadas
-				List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
+				//List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
 
 				List<PermisoPerfil> listadoPerfil =
 						(from OpcPerfil in context.TblOpcXPerfil
 						 join Opcion in context.TblOpciones on OpcPerfil.Opcion equals Opcion.IdOpcion
 						 where (OpcPerfil.Perfil.Equals(perfil) || perfil.Equals("*"))
 						 && (Opcion.IdOpcion.Equals(opcion_usuario) || opcion_usuario.Equals("*"))
-						 && ids_apps.Contains(Opcion.Aplicacion) // opción de aplicación relacionada
+						//&& ids_apps.Contains(Opcion.Aplicacion) // opción de aplicación relacionada
+						&& OpcPerfil.Aplicacion == this.autenticacion.App_Codigo
 						 && Opcion.Menu.Equals("Ppal")
 						 && Opcion.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 						 && !string.IsNullOrEmpty(Opcion.StrClaseCss)
@@ -258,14 +259,16 @@ namespace HGICtrlGeneral.Usuarios
 		public TblOpcXUsuario Consultar(string StrIdUsuario, string Opcion)
 		{
 			try
-			{// obtiene aplicaciones relacionadas
-				List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
+			{
+				// obtiene aplicaciones relacionadas
+				//List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
 
 				var datos = (from opciones_por_usuario in context.TblOpcXUsuario.AsNoTracking()
 							 join opciones in context.TblOpciones.AsNoTracking() on opciones_por_usuario.Opcion equals opciones.IdOpcion
 							 where opciones_por_usuario.Usuario.Equals(StrIdUsuario)
 							 && opciones_por_usuario.Opcion.Equals(Opcion)
-							 && ids_apps.Contains(opciones.Aplicacion) // opción de aplicación relacionada
+							 //&& ids_apps.Contains(opciones.Aplicacion) // opción de aplicación relacionada
+							 && opciones_por_usuario.Aplicacion == this.autenticacion.App_Codigo
 							 && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 							 select opciones_por_usuario).FirstOrDefault();
 
@@ -413,26 +416,26 @@ namespace HGICtrlGeneral.Usuarios
 		/// </summary>
 		/// <param name="id_aplicacion">id de la aplicación de licencia</param>
 		/// <returns>ids de aplicaciones</returns>
-		private List<int> ObtenerAplicacionesRelacionadas(int id_aplicacion)
-		{
-			List<int> ids_apps = new List<int>();
+		//private List<int> ObtenerAplicacionesRelacionadas(int id_aplicacion)
+		//{
+		//	List<int> ids_apps = new List<int>();
 
-			switch (id_aplicacion)
-			{
-				case 23:
-					ids_apps.Add(1);
-					ids_apps.Add(2);
-					ids_apps.Add(3);
-					ids_apps.Add(23);
-					break;
+		//	switch (id_aplicacion)
+		//	{
+		//		case 23:
+		//			//ids_apps.Add(1);
+		//			//ids_apps.Add(2);
+		//			//ids_apps.Add(3);
+		//			ids_apps.Add(23);
+		//			break;
 
-				default:
-					ids_apps.Add(id_aplicacion);
-					break;
-			}
+		//		default:
+		//			ids_apps.Add(id_aplicacion);
+		//			break;
+		//	}
 
-			return ids_apps;
-		}
+		//	return ids_apps;
+		//}
 
 		/// <summary>
 		/// Actualiza los cambios que el usuario gestiono en el Treeview de permisos

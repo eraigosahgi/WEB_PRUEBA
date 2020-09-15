@@ -13,7 +13,35 @@
 			$("#ListaProductosEcommerce").hide();
 			$("#PnlDetalleProducto").show();
 			ObtenerCantidaddelCarrito(data[0].IdSeguridad);
+
+			console.log(data[0].imagenes);
+
+			var lista_imagenes = [];
+			var imagenes = data[0].imagenes;
+			for (var i = 0; i < imagenes.length; i++) {
+				lista_imagenes.push(imagenes[i].imagen);
+			}
+
+			$("#targetGallery").dxGallery({
+				dataSource: new DevExpress.data.DataSource({ store: lista_imagenes }),
+				showNavButtons: true,
+				width: "100%",
+				height: "100%",
+				swipeEnabled: true,
+				showIndicator: true,				
+				onContentReady: function () {
+					$('.dx-gallery-item-image')
+						.on('dxpinch', function (args) {
+							this._currentScale = this._currentScale ? this._currentScale * args.deltaScale : args.scale;
+							$(this).css('transform', 'scale(' + this._currentScale + ')');
+						});
+				}
+			});
 		});
+	}
+
+	$scope.ActivarImagenDetalle = function (index) {
+		$("#targetGallery").dxGallery({ selectedIndex: index });
 	}
 
 	$("#intcantidad").dxNumberBox({
@@ -59,7 +87,7 @@
 		//	console.log("Dentro");
 		//});
 
-		
+
 
 	}
 
@@ -81,18 +109,6 @@
 			}
 		}
 	}
-
-
-
-
-
-
-	
-
-
-
-
-
 });
 
 function imageZoom(imgID, resultID) {
