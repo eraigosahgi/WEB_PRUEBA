@@ -45,11 +45,11 @@
 
 
 	this.ObtenerEcommerce = function (codigo_producto, codigo_categoria, codigo_parametro1, ip_imagenes, cantidad_registros, cantidad_omision, filtra_precios,
-	menor_precio, mayor_precio, tipo_filtro, texto_filtro, orden_datos, valida_permiso) {
+	menor_precio, mayor_precio, tipo_filtro, texto_filtro, orden_datos) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarEcommerce?codigo_producto=' + codigo_producto + '&codigo_categoria=' + codigo_categoria
 	+ '&codigo_parametro1=' + codigo_parametro1 + '&ip_imagenes=' + ip_imagenes + '&cantidad_registros=' + cantidad_registros + '&cantidad_omision=' + cantidad_omision + '&filtra_precios=' + filtra_precios
 	+ '&menor_precio=' + menor_precio + '&mayor_precio=' + mayor_precio + '&tipo_filtro=' + tipo_filtro
-	+ '&texto_filtro=' + texto_filtro + '&orden_datos=' + orden_datos + '&valida_permiso=' + valida_permiso).then(function (response) {
+	+ '&texto_filtro=' + texto_filtro + '&orden_datos=' + orden_datos).then(function (response) {
 		return response.data;
 	}, function (response) {
 		rrorGeneral(response.data);
