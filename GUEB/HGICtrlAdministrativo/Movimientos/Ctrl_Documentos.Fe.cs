@@ -744,6 +744,16 @@ namespace HGICtrlAdministrativo.Movimientos
 					Tercero_obj.CodigoTributo = "01";
 				}
 
+				//Se agrega esta validacion para que se muestre si es o no responsable de IVA el Facturador
+				if (tercero_bd.IntRegimen == 0 || tercero_bd.IntRegimen == 1 || tercero_bd.IntRegimen == 3 || tercero_bd.IntRegimen == 4)
+				{
+					Tercero_obj.RegimenFiscal = "49";
+				}
+				else
+				{
+					Tercero_obj.RegimenFiscal = "48";
+				}
+
 				//Responsabilidades
 				List<string> ListaResponsabilidades = new List<string>();
 
