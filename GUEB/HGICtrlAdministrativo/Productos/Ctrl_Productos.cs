@@ -10,6 +10,7 @@ using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlUtilidades.Funciones;
+using System.ComponentModel;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -21,6 +22,28 @@ namespace HGICtrlAdministrativo.Productos
 		public Ctrl_Productos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
 		#endregion
+
+		public class ProductoEcommerce
+		{
+			public string CodigoProducto { get; set; }
+			public string DescripcionProducto { get; set; }
+			public string CodigoUnidadPrincipal { get; set; }
+			public decimal PorcentajeIva { get; set; }
+			public decimal ValorIva { get; set; }
+			public decimal PrecioBase { get; set; }
+			public decimal PrecioProducto { get; set; }
+			public decimal ValorDescuento { get; set; }
+			public string ImagenPresentacion { get; set; }
+			public Guid IdSeguridad { get; set; }
+			public string DescrcipcionCorta { get; set; }
+			public List<Imagenes> imagenes { get; set; }
+		}
+
+		public class Imagenes
+		{
+			public int IntOrden { get; set; }
+			public string imagen { get; set; }
+		}
 
 		#region Consultar
 
@@ -171,28 +194,51 @@ namespace HGICtrlAdministrativo.Productos
 				}
 				#endregion
 
+				int lista_precio = (datos_cia.IntListaPreciosDef == 0) ? 1 : datos_cia.IntListaPreciosDef;
 
-				var respuesta = productos.Select(item => new
+				List<ProductoEcommerce> respuesta = new List<ProductoEcommerce>();
+				foreach (var item in productos)
 				{
-					CodigoProducto = item.StrIdProducto,
-					DescripcionProducto = item.StrDescripcion,
-					CodigoUnidadPrincipal = item.StrUnidad,
-					PorcentajeIva = (item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0,
-					ValorIva = (item.IntPrecio1 * ((item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0)),
-					PrecioBase = item.IntPrecio1,
-					PrecioProducto = (transaccion.IntIvaIncluido == 0) ? item.IntPrecio1 + (item.IntPrecio1 * ((item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0)) : item.IntPrecio1,
-					ValorDescuento = 0,
-					ImagenPresentacion = string.Empty,
-					item.IdSeguridad,
-					DescrcipcionCorta=item.StrDescripcionCorta,
-					#region Imagenes
-					imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", item.StrIdProducto).Select(d => new
+					ProductoEcommerce item_producto = new ProductoEcommerce();
+
+					item_producto.CodigoProducto = item.StrIdProducto;
+					item_producto.DescripcionProducto = item.StrDescripcion;
+					item_producto.CodigoUnidadPrincipal = item.StrUnidad;
+					item_producto.PorcentajeIva = (item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0;
+					item_producto.ValorIva = (item.IntPrecio1 * ((item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0));
+
+					//Obtiene el precio del producto según la lista configurada en los parametros de la compañía
+					string col_precio = string.Format("IntPrecio{0}", lista_precio);
+					PropertyDescriptorCollection cols = TypeDescriptor.GetProperties((item));
+					PropertyDescriptor campo = cols.Find(col_precio, true);
+					decimal precio_base = Convert.ToDecimal(campo.GetValue(item));
+
+					item_producto.PrecioBase = precio_base;
+					item_producto.PrecioProducto = precio_base;
+
+					if (transaccion.IntIvaIncluido == 0)
 					{
-						d.IntOrden,
+						decimal iva = item.TblIvas.intValor.Value;
+
+						if (iva != 0)
+							item_producto.PrecioProducto = precio_base + (precio_base * item.TblIvas.intValor.Value);							
+					}
+
+					item_producto.ValorDescuento = 0;
+					item_producto.ImagenPresentacion = string.Empty;
+					item_producto.IdSeguridad = item.IdSeguridad;
+					item_producto.DescrcipcionCorta = item.StrDescripcionCorta;
+
+					#region Imagenes
+					item_producto.imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", item.StrIdProducto).Select(d => new Imagenes
+					{
+						IntOrden = d.IntOrden,
 						imagen = Cl_Archivos.ValidarExistenciaArchivoUrl(string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)) ? string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad) : string.Empty
-					})
+					}).ToList();
 					#endregion
-				});
+
+					respuesta.Add(item_producto);
+				}
 
 
 				if (filtra_precios)
@@ -204,14 +250,6 @@ namespace HGICtrlAdministrativo.Productos
 			{
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
 			}
-		}
-
-		private decimal CalcularPrecio(decimal precio_base, decimal iva)
-		{
-			if (iva == 0)
-				return precio_base;
-			else
-				return precio_base + (precio_base * iva);
 		}
 
 		#endregion
