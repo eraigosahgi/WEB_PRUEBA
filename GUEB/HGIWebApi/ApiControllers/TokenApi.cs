@@ -36,7 +36,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave);
+				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
 			}
@@ -134,7 +134,7 @@ namespace HGIWebApi.ApiControllers
 				ObjAuth ObjtToken = new ObjAuth();
 				ObjtToken.IdentificacionEmpresa = TokenClaims.FindFirst("IdentificacionEmpresa").Value;
 				ObjtToken.CodigoUsuario = TokenClaims.FindFirst("CodigoUsuario").Value;
-				ObjtToken.ClaveUsuario = TokenClaims.FindFirst("ClaveUsuario").Value; ;
+				ObjtToken.ClaveUsuario = TokenClaims.FindFirst("ClaveUsuario").Value;
 				ObjtToken.ServidorBd = TokenClaims.FindFirst("ServidorBd").Value;
 				ObjtToken.BaseDatos = TokenClaims.FindFirst("BaseDatos").Value;
 				ObjtToken.ClaveBd = TokenClaims.FindFirst("ClaveBd").Value;
@@ -153,8 +153,8 @@ namespace HGIWebApi.ApiControllers
 				ObjtToken.NumeroAccesosApp = Convert.ToInt16(TokenClaims.FindFirst("NumeroAccesosApp").Value);
 				ObjtToken.NumeroEmpresasApp = Convert.ToInt16(TokenClaims.FindFirst("NumeroEmpresasApp").Value);
 				ObjtToken.NumeroCompaniasApp = Convert.ToInt16(TokenClaims.FindFirst("NumeroCompaniasApp").Value);
-
 				
+
 				return ObjtToken;
 			}
 			catch (Exception)

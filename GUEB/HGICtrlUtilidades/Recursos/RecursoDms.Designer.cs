@@ -22,7 +22,7 @@ namespace HGICtrlUtilidades.Recursos {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class RecursoDms {
+    public class RecursoDms {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace HGICtrlUtilidades.Recursos {
         ///   Devuelve la instancia de ResourceManager almacenada en caché utilizada por esta clase.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("HGICtrlUtilidades.Recursos.RecursoDms", typeof(RecursoDms).Assembly);
@@ -51,7 +51,7 @@ namespace HGICtrlUtilidades.Recursos {
         ///   búsquedas de recursos mediante esta clase de recurso fuertemente tipado.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -63,7 +63,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a {num_caso}.
         /// </summary>
-        internal static string ArchivoCaso {
+        public static string ArchivoCaso {
             get {
                 return ResourceManager.GetString("ArchivoCaso", resourceCulture);
             }
@@ -72,7 +72,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a {anyo}-{doc}.
         /// </summary>
-        internal static string ArchivoCesantias {
+        public static string ArchivoCesantias {
             get {
                 return ResourceManager.GetString("ArchivoCesantias", resourceCulture);
             }
@@ -81,7 +81,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a {cod_trans}-{num_doc}.
         /// </summary>
-        internal static string ArchivoDocumento {
+        public static string ArchivoDocumento {
             get {
                 return ResourceManager.GetString("ArchivoDocumento", resourceCulture);
             }
@@ -90,7 +90,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a ParametrosConfiguracion.
         /// </summary>
-        internal static string ArchivoParametrosSmart {
+        public static string ArchivoParametrosSmart {
             get {
                 return ResourceManager.GetString("ArchivoParametrosSmart", resourceCulture);
             }
@@ -99,7 +99,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a {anyo}-{periodo}-{doc}.
         /// </summary>
-        internal static string ArchivoPlanillaPago {
+        public static string ArchivoPlanillaPago {
             get {
                 return ResourceManager.GetString("ArchivoPlanillaPago", resourceCulture);
             }
@@ -108,7 +108,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a Casos.
         /// </summary>
-        internal static string CarpetaCasos {
+        public static string CarpetaCasos {
             get {
                 return ResourceManager.GetString("CarpetaCasos", resourceCulture);
             }
@@ -117,7 +117,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a {ruta_app}dms\{nit}\.
         /// </summary>
-        internal static string CarpetaCliente {
+        public static string CarpetaCliente {
             get {
                 return ResourceManager.GetString("CarpetaCliente", resourceCulture);
             }
@@ -126,7 +126,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a cia{cod_cia}.
         /// </summary>
-        internal static string CarpetaCompania {
+        public static string CarpetaCompania {
             get {
                 return ResourceManager.GetString("CarpetaCompania", resourceCulture);
             }
@@ -135,7 +135,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a comprobantes.
         /// </summary>
-        internal static string CarpetaComprobantes {
+        public static string CarpetaComprobantes {
             get {
                 return ResourceManager.GetString("CarpetaComprobantes", resourceCulture);
             }
@@ -144,7 +144,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a ArchivosDat.
         /// </summary>
-        internal static string CarpetaDatConfiguracion {
+        public static string CarpetaDatConfiguracion {
             get {
                 return ResourceManager.GetString("CarpetaDatConfiguracion", resourceCulture);
             }
@@ -153,7 +153,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a documentos.
         /// </summary>
-        internal static string CarpetaDocumentos {
+        public static string CarpetaDocumentos {
             get {
                 return ResourceManager.GetString("CarpetaDocumentos", resourceCulture);
             }
@@ -162,7 +162,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a emp{cod_emp}.
         /// </summary>
-        internal static string CarpetaEmpresa {
+        public static string CarpetaEmpresa {
             get {
                 return ResourceManager.GetString("CarpetaEmpresa", resourceCulture);
             }
@@ -171,7 +171,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a FacturaEAnexos.
         /// </summary>
-        internal static string CarpetaFacturaEAnexos {
+        public static string CarpetaFacturaEAnexos {
             get {
                 return ResourceManager.GetString("CarpetaFacturaEAnexos", resourceCulture);
             }
@@ -180,7 +180,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a FacturaEConsultaDian.
         /// </summary>
-        internal static string CarpetaFacturaEConsultaDian {
+        public static string CarpetaFacturaEConsultaDian {
             get {
                 return ResourceManager.GetString("CarpetaFacturaEConsultaDian", resourceCulture);
             }
@@ -189,7 +189,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a FacturaEDian.
         /// </summary>
-        internal static string CarpetaFacturaEDian {
+        public static string CarpetaFacturaEDian {
             get {
                 return ResourceManager.GetString("CarpetaFacturaEDian", resourceCulture);
             }
@@ -198,7 +198,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a FacturaEFirmado.
         /// </summary>
-        internal static string CarpetaFacturaEFirmado {
+        public static string CarpetaFacturaEFirmado {
             get {
                 return ResourceManager.GetString("CarpetaFacturaEFirmado", resourceCulture);
             }
@@ -207,7 +207,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a FormatosPdf.
         /// </summary>
-        internal static string CarpetaFormatosPdf {
+        public static string CarpetaFormatosPdf {
             get {
                 return ResourceManager.GetString("CarpetaFormatosPdf", resourceCulture);
             }
@@ -216,7 +216,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a HgiNetEmailLogs.
         /// </summary>
-        internal static string CarpetaHGInetMailLogs {
+        public static string CarpetaHGInetMailLogs {
             get {
                 return ResourceManager.GetString("CarpetaHGInetMailLogs", resourceCulture);
             }
@@ -225,7 +225,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a Licencias.
         /// </summary>
-        internal static string CarpetaLicencia {
+        public static string CarpetaLicencia {
             get {
                 return ResourceManager.GetString("CarpetaLicencia", resourceCulture);
             }
@@ -234,7 +234,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a login.
         /// </summary>
-        internal static string CarpetaLogin {
+        public static string CarpetaLogin {
             get {
                 return ResourceManager.GetString("CarpetaLogin", resourceCulture);
             }
@@ -243,7 +243,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a PdfFacturaE.
         /// </summary>
-        internal static string CarpetaPdfFacturaE {
+        public static string CarpetaPdfFacturaE {
             get {
                 return ResourceManager.GetString("CarpetaPdfFacturaE", resourceCulture);
             }
@@ -252,7 +252,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a PlanillasPago.
         /// </summary>
-        internal static string CarpetaPlanillaPago {
+        public static string CarpetaPlanillaPago {
             get {
                 return ResourceManager.GetString("CarpetaPlanillaPago", resourceCulture);
             }
@@ -261,7 +261,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a dms.
         /// </summary>
-        internal static string CarpetaPrincipal {
+        public static string CarpetaPrincipal {
             get {
                 return ResourceManager.GetString("CarpetaPrincipal", resourceCulture);
             }
@@ -270,7 +270,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a productos.
         /// </summary>
-        internal static string CarpetaProductos {
+        public static string CarpetaProductos {
             get {
                 return ResourceManager.GetString("CarpetaProductos", resourceCulture);
             }
@@ -279,7 +279,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a Request.
         /// </summary>
-        internal static string CarpetaPuntosColombiaRequest {
+        public static string CarpetaPuntosColombiaRequest {
             get {
                 return ResourceManager.GetString("CarpetaPuntosColombiaRequest", resourceCulture);
             }
@@ -288,7 +288,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a Response.
         /// </summary>
-        internal static string CarpetaPuntosColombiaResponse {
+        public static string CarpetaPuntosColombiaResponse {
             get {
                 return ResourceManager.GetString("CarpetaPuntosColombiaResponse", resourceCulture);
             }
@@ -297,7 +297,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a terceros.
         /// </summary>
-        internal static string CarpetaTerceros {
+        public static string CarpetaTerceros {
             get {
                 return ResourceManager.GetString("CarpetaTerceros", resourceCulture);
             }
@@ -306,7 +306,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a XmlAcuse.
         /// </summary>
-        internal static string CarpetaXmlAcuse {
+        public static string CarpetaXmlAcuse {
             get {
                 return ResourceManager.GetString("CarpetaXmlAcuse", resourceCulture);
             }
@@ -315,7 +315,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a XmlFacturaE.
         /// </summary>
-        internal static string CarpetaXmlFacturaE {
+        public static string CarpetaXmlFacturaE {
             get {
                 return ResourceManager.GetString("CarpetaXmlFacturaE", resourceCulture);
             }
@@ -324,7 +324,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a XmlFacturaERecepcion.
         /// </summary>
-        internal static string CarpetaXmlFacturaERecepcion {
+        public static string CarpetaXmlFacturaERecepcion {
             get {
                 return ResourceManager.GetString("CarpetaXmlFacturaERecepcion", resourceCulture);
             }
@@ -333,7 +333,7 @@ namespace HGICtrlUtilidades.Recursos {
         /// <summary>
         ///   Busca una cadena traducida similar a XmlFacturaEResoluciones.
         /// </summary>
-        internal static string CarpetaXmlFacturaEResoluciones {
+        public static string CarpetaXmlFacturaEResoluciones {
             get {
                 return ResourceManager.GetString("CarpetaXmlFacturaEResoluciones", resourceCulture);
             }

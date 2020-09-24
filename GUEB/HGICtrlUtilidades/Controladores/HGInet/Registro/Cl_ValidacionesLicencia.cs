@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using HGICtrlUtilidades.Recursos;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -169,8 +170,7 @@ namespace HGICtrlUtilidades
 			{
 				RespuestaLicenciamiento respuesta_licencia = null;
 
-				string ruta_licencia = string.Format(@"{0}\dms\Licencias", ruta_fisica);
-
+				string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
 				string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, objeto_principal.IdentificacionEmpresa);
 
 				bool valida_licencia = true;
@@ -216,15 +216,6 @@ namespace HGICtrlUtilidades
 				//sino existe, consultar ruta de licenciamiento y almacenar información si la licencia es éxitosa.
 				if (valida_licencia)
 				{
-					try
-					{
-						Cl_Archivo.Borrar(ruta_licencia_completa);
-					}
-					catch (Exception)
-					{
-					}
-
-
 					respuesta_licencia = ValidarLicencia(objeto_principal, datos_licencia, url_plataforma);
 
 					if (respuesta_licencia != null)
@@ -234,13 +225,7 @@ namespace HGICtrlUtilidades
 						{
 							if (respuesta_licencia.Notificacion.Codigo == NotificacionCodigo.OK)
 							{
-								string json_licencia = JsonConvert.SerializeObject(respuesta_licencia);
-
-								if (!Cl_Directorio.ValidarExistencia(ruta_licencia))
-									Cl_Directorio.CrearDirectorio(ruta_licencia);
-
-								//Almacena el archivo en los dms
-								System.IO.File.WriteAllText(ruta_licencia_completa, json_licencia);
+								AlmacenarLicencia(ruta_licencia, ruta_licencia_completa, respuesta_licencia);
 							}
 						}
 					}
@@ -261,7 +246,7 @@ namespace HGICtrlUtilidades
 			{
 				RespuestaLicenciaHappgi respuesta_licencia = null;
 
-				string ruta_licencia = string.Format(@"{0}\dms\Licencias", ruta_fisica).Replace("\\", @"\");
+				string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
 
 				string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, objeto_principal.IdentificacionEmpresa);
 
@@ -305,15 +290,6 @@ namespace HGICtrlUtilidades
 				//sino existe, consultar ruta de licenciamiento y almacenar información si la licencia es éxitosa.
 				if (valida_licencia)
 				{
-					try
-					{
-						Cl_Archivo.Borrar(ruta_licencia_completa);
-					}
-					catch (Exception)
-					{
-					}
-
-
 					respuesta_licencia = ValidarLicenciaHappgi(objeto_principal, datos_licencia, url_plataforma);
 
 					if (respuesta_licencia != null)
@@ -323,13 +299,7 @@ namespace HGICtrlUtilidades
 						{
 							if (respuesta_licencia.Notificacion.Codigo == NotificacionCodigo.OK)
 							{
-								string json_licencia = JsonConvert.SerializeObject(respuesta_licencia);
-
-								if (!Cl_Directorio.ValidarExistencia(ruta_licencia))
-									Cl_Directorio.CrearDirectorio(ruta_licencia);
-
-								//Almacena el archivo en los dms
-								System.IO.File.WriteAllText(ruta_licencia_completa, json_licencia);
+								AlmacenarLicencia(ruta_licencia, ruta_licencia_completa, respuesta_licencia);
 							}
 						}
 					}
@@ -344,6 +314,35 @@ namespace HGICtrlUtilidades
 			}
 		}
 
+		public static bool AlmacenarLicencia(string ruta_licencia, string ruta_licencia_completa, object respuesta_licencia)
+		{
+			try
+			{
+				try
+				{
+					Cl_Archivo.Borrar(ruta_licencia_completa);
+				}
+				catch (Exception)
+				{
+				}
+
+				if (!Cl_Directorio.ValidarExistencia(ruta_licencia))
+					Cl_Directorio.CrearDirectorio(ruta_licencia);
+
+
+				string json_licencia = JsonConvert.SerializeObject(respuesta_licencia);
+
+				//Almacena el archivo en los dms
+				System.IO.File.WriteAllText(ruta_licencia_completa, json_licencia);
+
+				return true;
+			}
+			catch (Exception)
+			{
+
+				throw;
+			}
+		}
 
 		public RespuestaLicenciamiento ProcesarLicenciaEcommerce(string identificacion_empresa, string ruta_fisica)
 		{

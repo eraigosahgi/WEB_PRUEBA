@@ -13,6 +13,7 @@ using System.Linq;
 using HGIWebApi.ApiControllers;
 using HGIWebApi.Controllers.Autenticacion;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlUtilidades.Recursos;
 
 namespace WebApi.Jwt
 {
@@ -33,12 +34,26 @@ namespace WebApi.Jwt
 		/// <param name="usuario_codigo"></param>
 		/// <param name="usuario_clave"></param>
 		/// <returns></returns>
-		public static AutenticacionRespuesta GenerateToken(RespuestaLicenciaHappgi respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string usuario_clave, string codigo_app = "")
+		public static AutenticacionRespuesta GenerateToken(RespuestaLicenciaHappgi respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string usuario_clave, string codigo_app = "", bool almacenar_licencia = false)
 		{
 			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
 			try
 			{
+				if (almacenar_licencia)
+				{
+					try
+					{
+						string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+						string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
+						string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, empresa_identificacion);
+						Cl_ValidacionesLicencia.AlmacenarLicencia(ruta_licencia, ruta_licencia_completa, respuesta_licenciamiento);
+					}
+					catch (Exception)
+					{
+					}
+				}
+
 				if (string.IsNullOrWhiteSpace(empresa_identificacion))
 					throw new ApplicationException("Identificación de la empresa inválido.");
 
@@ -214,7 +229,7 @@ namespace WebApi.Jwt
 							if (empresa_actual.IntTiempoToken > 720)
 								tiempo_token = empresa_actual.IntTiempoToken;
 						}
-
+						
 						var Exp = now.AddMinutes(Convert.ToInt32(tiempo_token + 330));
 
 						var tokenDescriptor = new SecurityTokenDescriptor
@@ -358,7 +373,7 @@ namespace WebApi.Jwt
 
 					if (datos_usuarios.IntEstadoUsuario == 0)
 						throw new ApplicationException("El usuario se encuentra inactivo.");
-
+				
 					try
 					{
 						var symmetricKey = Convert.FromBase64String(Secret);
@@ -570,9 +585,10 @@ namespace WebApi.Jwt
 			}
 			catch (Exception)
 			{
-
 				throw;
 			}
 		}
+
+
 	}
 }

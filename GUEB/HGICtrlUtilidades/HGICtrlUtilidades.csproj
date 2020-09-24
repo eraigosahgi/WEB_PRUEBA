@@ -167,7 +167,7 @@
       <LastGenOutput>RecursoArchivosParametros.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Recursos\RecursoDms.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
+      <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>RecursoDms.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Recursos\RecursoMensajes.resx">

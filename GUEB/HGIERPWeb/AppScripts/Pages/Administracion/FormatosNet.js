@@ -158,6 +158,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 					$("<div>")
 					.append(
 							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-file' ></a>&nbsp;&nbsp; ").dxButton({
+								elementAttr: { title: "Editar Diseño" },
 								onClick: function () {
 									$rootScope.OpenReportDesigner(options.data.IdSeguridad);
 								}
