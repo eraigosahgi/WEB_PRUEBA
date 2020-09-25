@@ -31,7 +31,7 @@ namespace HGICtrlGeneral.Usuarios
 													   && OpcUsuario.TblOpciones.Menu.Equals("Ppal")
 													   && (OpcUsuario.Opcion.Equals(opcion_usuario) || opcion_usuario.Equals("*"))
 													   && Opcion.Aplicacion == this.autenticacion.App_Codigo //código de la aplicación en ejecución
-													   && Opcion.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
+													   && Opcion.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 													   && !string.IsNullOrEmpty(Opcion.StrClaseCss)
 													   select new PermisoUsuario
 													   {
