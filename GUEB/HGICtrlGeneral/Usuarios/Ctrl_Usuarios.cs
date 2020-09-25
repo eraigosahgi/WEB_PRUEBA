@@ -97,6 +97,8 @@ namespace HGICtrlGeneral.Usuarios
 			{
 				StrClave = Cl_Seguridad.Encripta(StrClave);
 
+				context.Configuration.LazyLoadingEnabled = false;
+
 				var lista_usuarios = (from item in context.TblUsuarios
 									  where item.StrIdUsuario.Equals(StrIdUsuario)
 									  && item.StrClave.Equals(StrClave)
@@ -104,11 +106,13 @@ namespace HGICtrlGeneral.Usuarios
 
 				//Proceso de evaluación para ejecutar script de actualización para el menu
 				try
-				{
-					//Se consulta por la opión de Informes, ya que es lo ultimo en opciones de permisos que hemos agregado.
-					int clase_tblOpciones = lista_usuarios.TblOpcXUsuario.Where(x => x.Opcion.Equals("2310145")).FirstOrDefault().TblOpciones.Edicion;
-
-					if (clase_tblOpciones != 1)
+				{					
+					var edicion = (from permiso in context.TblOpciones
+								   where permiso.IdOpcion.Equals("2310145")
+								   && permiso.Edicion != -1
+								   select permiso).FirstOrDefault();
+					
+					if (edicion != null)
 					{
 						string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
 						string archivo_ayuda = string.Format(@"{0}\Diccionarios\Script_TblOpciones.txt", raiz);
