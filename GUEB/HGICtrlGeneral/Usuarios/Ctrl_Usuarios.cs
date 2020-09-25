@@ -106,9 +106,9 @@ namespace HGICtrlGeneral.Usuarios
 				try
 				{
 					//Se consulta por la opión de Informes, ya que es lo ultimo en opciones de permisos que hemos agregado.
-					string clase_tblOpciones = lista_usuarios.TblOpcXUsuario.Where(x => x.Opcion.Equals("104")).FirstOrDefault().TblOpciones.StrClaseCss;
+					int clase_tblOpciones = lista_usuarios.TblOpcXUsuario.Where(x => x.Opcion.Equals("2310145")).FirstOrDefault().TblOpciones.Edicion;
 
-					if (clase_tblOpciones == null || clase_tblOpciones == "NULL")
+					if (clase_tblOpciones != 1)
 					{
 						string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
 						string archivo_ayuda = string.Format(@"{0}\Diccionarios\Script_TblOpciones.txt", raiz);
@@ -116,17 +116,13 @@ namespace HGICtrlGeneral.Usuarios
 
 						string sql_script = reader.ReadToEnd();
 
-
 						var datos = context.Database.ExecuteSqlCommand(sql_script);
-
-
 					}
 				}
 				catch (Exception)
 				{
 
 				}
-
 
 				return lista_usuarios;
 			}
