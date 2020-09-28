@@ -129,7 +129,6 @@ namespace HGICtrlAdministrativo.Ecommerce
 				TblEcommerceComprador comprador = _comprador.ConsultarCompradorEnDocumento(id_seguridad);
 
 				//Si no existe en la tabla de comprador, entonces creamos el comprador
-
 				if (comprador == null)
 					throw new ApplicationException("No se encontro el comprador en ecommerce");
 
@@ -155,20 +154,19 @@ namespace HGICtrlAdministrativo.Ecommerce
 				TblParametrosCia paramtros = compania.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
 				bool compra_con_tercero_generico = false;
-				//Validamos si el comprador esta validado como tercero
-				if (comprador.BitValidadoTercero)
-				{
-					//Consultamos el tercero con los datos del comprador
-					tercero = _terceros.Consultar(comprador.IntIdentificacion);
 
-					if (tercero == null)
+				//Consultamos el tercero con los datos del comprador
+				tercero = _terceros.Consultar(comprador.IntIdentificacion);
+				if (tercero != null)
+				{
+					//se valida si no esta validado y existe para entonces validarlo de manera automatica
+					if (!comprador.BitValidadoTercero)
 					{
-						//Si no existe en la tabla de terceros, entonces consultamos el generico que esta configurado en la tabla de parametros de la compañia
-						tercero = _terceros.Consultar(paramtros.StrTerceroDoc);
-						compra_con_tercero_generico = true;
+						comprador.BitValidadoTercero = true;
+						comprador = _comprador.Edit(comprador);
 					}
 				}
-				else
+				else				
 				{
 					//Si no esta validado como tercero, entonces consultamos el generico que esta configurado en la tabla de parametros de la compañia
 					tercero = _terceros.Consultar(paramtros.StrTerceroDoc);
@@ -179,7 +177,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 
 				documento.IntTransaccion = paramtros.StrTransaccionDoc;
-				documento.StrTercero = paramtros.StrTerceroDoc;
+				documento.StrTercero = tercero.IntIdentificacion;
 				documento.DatFecha = Cl_Fecha.GetFecha();
 				documento.DatVencimiento = Cl_Fecha.GetFecha();
 				documento.StrMoneda = "0";
@@ -212,7 +210,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 											   System.Environment.NewLine, comprador.StrTipoId, System.Environment.NewLine, comprador.IntIdentificacion, System.Environment.NewLine, comprador.StrNombres, comprador.StrApellidos, System.Environment.NewLine, comprador.StrMail, System.Environment.NewLine, comprador.StrTelefono, System.Environment.NewLine, comprador.StrDireccion, System.Environment.NewLine, descripcion_departamento, System.Environment.NewLine, descripcion_ciudad, System.Environment.NewLine, comprador.StrCodPostal, System.Environment.NewLine, ecommercedoc.StrObservaciones);
 					}
 					catch (Exception)
-					{						
+					{
 					}
 				}
 				else
