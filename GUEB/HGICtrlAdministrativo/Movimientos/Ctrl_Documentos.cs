@@ -1042,7 +1042,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				TblEmpresas empresa = _empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 				TblActividadEco actividad = null;
 
-				if (empresa.IntResp05 == 1)
+				if (empresa.IntResp35 == 1)
 				{
 					Ctrl_ActividadesEconomicas _actividad = new Ctrl_ActividadesEconomicas(autenticacion);
 					actividad = _actividad.Consultar(empresa.StrActividad);
@@ -1080,7 +1080,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					if (baseautoret > 0 || basextercero == 1 || transaccion.IntCausacion == 1)
 					{
 
-						if ((transaccion.IntFactura == 1 || transaccion.IntFactura == 2) && empresa.IntResp05 == 1)
+						if ((transaccion.IntFactura == 1 || transaccion.IntFactura == 2) && empresa.IntResp35 == 1)
 						{
 							autoret = baseautoret * (decimal)actividad.TblTarifasCree.IntPorTar;
 						}
