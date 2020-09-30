@@ -91,56 +91,56 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 					}
 
 					if (response.IP == null || response.IP == "")
-							throw new Error("No se encontró registrada una dirección IP en la licencia.");
-						else {
+						throw new Error("No se encontró registrada una dirección IP en la licencia.");
+					else {
 
 						sessionStorage.setItem("RutaServicios", response.IP);
 
 
-							SrvAutenticacion.Authentication(empresa_identificacion, usuario_codigo, usuario_clave, response).then(function (response) {
+						SrvAutenticacion.Authentication(empresa_identificacion, usuario_codigo, usuario_clave, response).then(function (response) {
 
-								try {
-									if (response != null) {
+							try {
+								if (response != null) {
 
-										if (response.Notificacion != null) {
-											var datos;
+									if (response.Notificacion != null) {
+										var datos;
 
-											try {
-												datos = JSON.parse(response.Notificacion.Mensaje);
-												UsuariosConectados(datos.Usuarios);
-												console.log(datos.respuesta_token.JwtToken);
-												sessionStorage.setItem("Token", datos.respuesta_token.JwtToken);
-												abrirModal("modal_No_hay_Conexiones_Disponibles");
-											} catch (e) {
-												datos = response.Notificacion;
-												throw new Error(datos.Mensaje);
-											}
-
-										} else {
-											if (response.JwtToken != null && response.JwtToken != "") {
-												SessionStorageToken(response);
-
-												window.location.assign("../../Masters/Master.html");
-
-											} else
-												throw new Error("Autenticación inválida.");
+										try {
+											datos = JSON.parse(response.Notificacion.Mensaje);
+											UsuariosConectados(datos.Usuarios);
+											console.log(datos.respuesta_token.JwtToken);
+											sessionStorage.setItem("Token", datos.respuesta_token.JwtToken);
+											abrirModal("modal_No_hay_Conexiones_Disponibles");
+										} catch (e) {
+											datos = response.Notificacion;
+											throw new Error(datos.Mensaje);
 										}
 
-									}
-								} catch (e) {
-									$('#wait').hide();
-									swal.fire({
-										title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',//cancelButtonClass: 'btn btn-light'
-									});
-								}
+									} else {
+										if (response.JwtToken != null && response.JwtToken != "") {
+											SessionStorageToken(response);
 
-							}, function errorCallback(response) {
+											window.location.assign("../../Masters/Master.html");
+
+										} else
+											throw new Error("Autenticación inválida.");
+									}
+
+								}
+							} catch (e) {
 								$('#wait').hide();
 								swal.fire({
-									title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+									title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',//cancelButtonClass: 'btn btn-light'
 								});
+							}
+
+						}, function errorCallback(response) {
+							$('#wait').hide();
+							swal.fire({
+								title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
 							});
-						}
+						});
+					}
 				}
 				else
 					throw new Error("No se encontró la licencia de uso del producto.");
@@ -187,7 +187,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 				//Configuración campo de identificación de la empresa.
 				{
 					dataField: "EmpresaIdentificacionRestablecer",
-					editorType: "dxTextBox",					
+					editorType: "dxTextBox",
 					label: {
 						visible: false
 					},
@@ -272,28 +272,26 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 						}
 					}
 
-					if (response.DatosAdicionales != null) {
-						if (response.DatosAdicionales.RutaServiciosWeb == null || response.DatosAdicionales.RutaServiciosWeb == "")
-							throw new Error("No se encontró registrada una dirección IP en la licencia.");
-						else {
+					if (response.IP == null || response.IP == "")
+						throw new Error("No se encontró registrada una dirección IP en la licencia.");
+					else {
 
-							sessionStorage.setItem("RutaServicios", response.DatosAdicionales.RutaServiciosWeb);
+						sessionStorage.setItem("RutaServicios", response.IP);
 
-							var url_redireccion = location.origin + '/Views/Pages/Login/RestablecerClave.Html';
+						var url_redireccion = location.origin + '/Views/Pages/Login/RestablecerClave.Html';
 
-							SrvRestablecerClave.UsuarioSolicitarCambioClave(response, doc_empresa, cod_usuario, url_redireccion).then(function (response) {
-								cerrarModal("modal_solicitar_cambio_clave");
-								swal.fire({
-									title: 'Solicitud Éxitosa', text: 'Se ha enviado un correo electrónico a la siguiente dirección: "' + response[0].StrMail + '" para el restablecimiento de la contraseña de su cuenta.', type: 'success', buttonsStyling: false, confirmButtonClass: 'btn btn-success',
-								});
-							}, function errorCallback(response) {
-								$('#wait').hide();
-								cerrarModal("modal_solicitar_cambio_clave");
-								swal.fire({
-									title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-								});
+						SrvRestablecerClave.UsuarioSolicitarCambioClave(response, doc_empresa, cod_usuario, url_redireccion).then(function (response) {
+							cerrarModal("modal_solicitar_cambio_clave");
+							swal.fire({
+								title: 'Solicitud Éxitosa', text: 'Se ha enviado un correo electrónico a la siguiente dirección: "' + response[0].StrMail + '" para el restablecimiento de la contraseña de su cuenta.', type: 'success', buttonsStyling: false, confirmButtonClass: 'btn btn-success',
 							});
-						}
+						}, function errorCallback(response) {
+							$('#wait').hide();
+							cerrarModal("modal_solicitar_cambio_clave");
+							swal.fire({
+								title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+							});
+						});
 					}
 				}
 			} catch (e) {
@@ -316,7 +314,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 
 
 	var AlmacenUsuariosConectados = new DevExpress.data.ArrayStore({
-		key: "Codigo"		
+		key: "Codigo"
 	});
 
 	function UsuariosConectados(data) {

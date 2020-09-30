@@ -38,100 +38,98 @@ app_restablecer_clave.controller("ControllerRestablecerClave", function ($scope,
 							}
 						}
 
-						if (response.DatosAdicionales != null) {
-							if (response.DatosAdicionales.RutaServiciosWeb == null || response.DatosAdicionales.RutaServiciosWeb == "")
-								throw new Error("No se encontró registrada una dirección IP en la licencia.");
-							else {
+						if (response.IP == null || response.IP == "")
+							throw new Error("No se encontró registrada una dirección IP en la licencia.");
+						else {
 
-								sessionStorage.setItem("RutaServicios", response.DatosAdicionales.RutaServiciosWeb);
-								datos_licencia = response;
+							sessionStorage.setItem("RutaServicios", response.IP);
+							datos_licencia = response;
 
-								SrvRestablecerClave.ValidarIdCambioClave(response, usuario_id_seguridad).then(function (response) {
+							SrvRestablecerClave.ValidarIdCambioClave(response, usuario_id_seguridad).then(function (response) {
 
-									try {
-										if (response == true) {
+								try {
+									if (response == true) {
 
-											$('#ContenidoFrmCambioClave').show();
+										$('#ContenidoFrmCambioClave').show();
 
-											$("#summary").dxValidationSummary({});
+										$("#summary").dxValidationSummary({});
 
-											$("#TxtClavePrincipal").dxTextBox({
-												tabIndex: 0,
-												mode: "password",
-												placeholder: "Contraseña",
-												onValueChanged: function (data) {
-													usuario_clave = data.value;
+										$("#TxtClavePrincipal").dxTextBox({
+											tabIndex: 0,
+											mode: "password",
+											placeholder: "Contraseña",
+											onValueChanged: function (data) {
+												usuario_clave = data.value;
+											},
+											onInitialized: function (e) {
+												setTimeout(function () {
+													e.component.focus();
+												}, 0);
+											}
+										}).dxValidator({
+											validationRules: [{
+												type: "required",
+												message: "La contraseña es requerida."
+											}]
+										});
+
+										$("#TxtClaveConfirmacion").dxTextBox({
+											tabIndex: 1,
+											mode: "password",
+											placeholder: "Confirmación",
+											onValueChanged: function (data) {
+												usuario_clave_confirmacion = data.value;
+											}
+										}).dxValidator({
+											validationRules: [{
+												type: "compare",
+												comparisonTarget: function () {
+													var password = $("#TxtClavePrincipal").dxTextBox("instance");
+													if (password) {
+														return password.option("value");
+													}
 												},
-												onInitialized: function (e) {
-													setTimeout(function () {
-														e.component.focus();
-													}, 0);
-												}
-											}).dxValidator({
-												validationRules: [{
-													type: "required",
-													message: "La contraseña es requerida."
-												}]
+												message: "La confirmación debe coincidir con la contraseña principal."
+											},
+											{
+												type: "required",
+												message: "La confirmación es requerida."
+											}]
+										});
+
+										$("#buttonCambiarClave").dxButton({
+											tabIndex: 2,
+											icon: "check",
+											text: "Aplicar Cambio",
+											type: "default",
+											useSubmitBehavior: true
+										});
+
+										$scope.onFormSubmit = function (e) {
+
+											SrvRestablecerClave.RestablecerClave(datos_licencia, usuario_id_seguridad, usuario_clave_confirmacion).then(function (response) {
+
+												var mensaje_notificacion = "";
+
+												if (response == true)
+													mensaje_notificacion = "La contraseña ha sido restablecida exitosamente.";
+												else
+													mensaje_notificacion = "La contraseña no fue restablecida, por favor intente nuevamente";
+
+												CargarAlerta('Solicitud Éxitosa', mensaje_notificacion, 'success', 'btn btn-success');
 											});
 
-											$("#TxtClaveConfirmacion").dxTextBox({
-												tabIndex: 1,
-												mode: "password",
-												placeholder: "Confirmación",
-												onValueChanged: function (data) {
-													usuario_clave_confirmacion = data.value;
-												}
-											}).dxValidator({
-												validationRules: [{
-													type: "compare",
-													comparisonTarget: function () {
-														var password = $("#TxtClavePrincipal").dxTextBox("instance");
-														if (password) {
-															return password.option("value");
-														}
-													},
-													message: "La confirmación debe coincidir con la contraseña principal."
-												},
-												{
-													type: "required",
-													message: "La confirmación es requerida."
-												}]
-											});
+										};
 
-											$("#buttonCambiarClave").dxButton({
-												tabIndex: 2,
-												icon: "check",
-												text: "Aplicar Cambio",
-												type: "default",
-												useSubmitBehavior: true
-											});
-
-											$scope.onFormSubmit = function (e) {
-
-												SrvRestablecerClave.RestablecerClave(datos_licencia, usuario_id_seguridad, usuario_clave_confirmacion).then(function (response) {
-
-													var mensaje_notificacion = "";
-
-													if (response == true)
-														mensaje_notificacion = "La contraseña ha sido restablecida exitosamente.";
-													else
-														mensaje_notificacion = "La contraseña no fue restablecida, por favor intente nuevamente";
-
-													CargarAlerta('Solicitud Éxitosa', mensaje_notificacion, 'success', 'btn btn-success');
-												});
-
-											};
-
-										}
-									} catch (e) {
-
-										CargarAlerta('Notificación', e.message, 'warning', 'btn btn-warning');
 									}
+								} catch (e) {
 
-								}, function errorCallback(response) {
-									CargarAlerta('Notificación', response, 'warning', 'btn btn-warning');
-								});
-							}
+									CargarAlerta('Notificación', e.message, 'warning', 'btn btn-warning');
+								}
+
+							}, function errorCallback(response) {
+								CargarAlerta('Notificación', response, 'warning', 'btn btn-warning');
+							});
 						}
 					}
 					else

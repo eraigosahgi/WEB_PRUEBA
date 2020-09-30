@@ -43,7 +43,7 @@ namespace HGIWebApi.ApiControllers
 		[AllowAnonymous]
 		[HttpPut]
 		[Route("api/Usuarios/SolicitarCambioClave")]
-		public HttpResponseMessage SolicitarCambioClave(RespuestaLicenciamiento respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string url_plataforma)
+		public HttpResponseMessage SolicitarCambioClave(RespuestaLicenciaHappgi respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string url_plataforma)
 		{
 			try
 			{
@@ -144,7 +144,7 @@ namespace HGIWebApi.ApiControllers
 		[AllowAnonymous]
 		[HttpPut]
 		[Route("api/Usuarios/ValidarIdCambioClave")]
-		public HttpResponseMessage ValidarIdCambioClave(RespuestaLicenciamiento respuesta_licenciamiento, Guid id_seguridad)
+		public HttpResponseMessage ValidarIdCambioClave(RespuestaLicenciaHappgi respuesta_licenciamiento, Guid id_seguridad)
 		{
 			try
 			{
@@ -173,7 +173,7 @@ namespace HGIWebApi.ApiControllers
 		[AllowAnonymous]
 		[HttpPut]
 		[Route("api/Usuarios/RestablecerClave")]
-		public HttpResponseMessage RestablecerClave(RespuestaLicenciamiento respuesta_licenciamiento, Guid id_seguridad, string usuario_clave)
+		public HttpResponseMessage RestablecerClave(RespuestaLicenciaHappgi respuesta_licenciamiento, Guid id_seguridad, string usuario_clave)
 		{
 			try
 			{
@@ -243,7 +243,7 @@ namespace HGIWebApi.ApiControllers
 		}
 
 
-		private ModeloAutenticacion ConstruirModelo(RespuestaLicenciamiento respuesta_licenciamiento, string usuario_codigo = "")
+		private ModeloAutenticacion ConstruirModelo(RespuestaLicenciaHappgi respuesta_licenciamiento, string usuario_codigo = "")
 		{
 			try
 			{
@@ -252,9 +252,9 @@ namespace HGIWebApi.ApiControllers
 
 				InformacionServidor info_servidor = new InformacionServidor();
 
-				if (respuesta_licenciamiento.DatosAdicionales.InfoServidor != null)
+				if (respuesta_licenciamiento.InfoServidor != null)
 				{
-					info_servidor = respuesta_licenciamiento.DatosAdicionales.InfoServidor;
+					info_servidor = respuesta_licenciamiento.InfoServidor;
 
 					if (string.IsNullOrWhiteSpace(info_servidor.Servidor))
 						throw new ApplicationException("Servidor Requerido.");
@@ -270,7 +270,12 @@ namespace HGIWebApi.ApiControllers
 
 				}
 
-				ModeloAutenticacion authentication = new ModeloAutenticacion(string.Empty, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.CodigoAplicativo), respuesta_licenciamiento.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
+				Licencia licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.Where(x => x.Notificacion.Codigo == NotificacionCodigo.OK).FirstOrDefault();
+
+				if (licencia_autenticacion == null)
+					throw new ApplicationException("No se encontró la licencia de uso del producto.");
+
+				ModeloAutenticacion authentication = new ModeloAutenticacion(string.Empty, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(licencia_autenticacion.AplicacionCodigo), licencia_autenticacion.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
 
 				authentication.App_Parametros = new AutenticacionParametros();
 				// obtiene el parámetro de configuración para consultar la URL de Plataforma 
