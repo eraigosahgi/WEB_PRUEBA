@@ -391,3 +391,11 @@ function OpenNewWindowPost(url, data) {
 	form.submit();
 	document.body.removeChild(form);
 }
+
+
+function ObtenerParametroGet(nombre_parametro) {
+	nombre_parametro = nombre_parametro.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+	var regex = new RegExp("[\\?&]" + nombre_parametro + "=([^&#]*)"),
+results = regex.exec(location.search);
+	return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+}

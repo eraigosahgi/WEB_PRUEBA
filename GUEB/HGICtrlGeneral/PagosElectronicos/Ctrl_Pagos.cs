@@ -76,7 +76,9 @@ namespace HGICtrlGeneral.PagosElectronicos
 				objeto_base.StrMensajeVerificacion = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoPago>(objeto_base.IntPagoEstado));
 				objeto_base.IntIdAplicativo = 0;
 				objeto_base.StrRutaProcedencia = CodigosAplicativo.Happgi.GetHashCode().ToString();
-				objeto_base.StrRutaDestino = "";
+
+				if (string.IsNullOrWhiteSpace(objeto_base.StrRutaDestino))
+					objeto_base.StrRutaDestino = "";
 
 				objeto_base.StrAuthToken = "811021438";
 

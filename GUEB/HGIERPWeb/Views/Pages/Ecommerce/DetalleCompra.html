@@ -1,0 +1,152 @@
+﻿<div ng-app="app" ng-controller="ControllerDetalleCompra" id="ControllerDetalleCompra">
+
+	<div class="row">
+		<div class="col-lg-12">
+			<div class="card">
+				<div class="card-body">
+					<div class="row">
+
+						<div class="col-lg-6">
+							<div class="tab-content p-3">
+								<div id="custom-v-pills-billing" role="tabpanel" aria-labelledby="custom-v-pills-billing-tab">
+									<div>
+										<h4 class="header-title">Datos del Comprador</h4>
+										<hr />
+										<label class="text-body font-weight-semibold">Identificación:</label>
+										<label id="DetalleCompra_IdComprador"></label><br />
+
+										<label class="text-body font-weight-semibold">Nombre:</label>
+										<label id="DetalleCompra_NombreComprador"></label><br />
+
+										<label class="text-body font-weight-semibold">E-Mail:</label>
+										<label id="DetalleCompra_IdMail"></label><br />
+
+										<label class="text-body font-weight-semibold">Teléfono:</label>
+										<label id="DetalleCompra_IdTelefono"></label><br />
+
+										<label class="text-body font-weight-semibold">Dirección:</label>
+										<label id="DetalleCompra_IdDireccion"></label>
+									</div>
+								</div>
+
+							</div>
+						</div>
+
+						<div class="col-lg-6">
+							<div class="tab-content p-3">
+								<div id="custom-v-pills-billing" role="tabpanel" aria-labelledby="custom-v-pills-billing-tab">
+									<h4 class="header-title">Datos del Pago</h4>
+									<hr />
+									<label class="text-body font-weight-semibold">Id Pago:</label>
+									<label id="DetalleCompra_IdPago"></label><br />
+
+									<label class="text-body font-weight-semibold">N.Transacción:</label>
+									<label id="DetalleCompra_NTransaccion"></label><br />
+
+									<label class="text-body font-weight-semibold">Banco:</label>
+									<label id="DetalleCompra_DesBanco"></label><br />
+
+									<label class="text-body font-weight-semibold">Valor:</label>
+									<label id="DetalleCompra_ValorPago"></label><br />
+
+									<label class="text-body font-weight-semibold">Mensaje:</label>
+									<label id="DetalleCompra_MensajePago"></label>
+								</div>
+
+							</div>
+						</div>
+
+						<div class="col-lg-12" id="PnlDatosCompra">
+							<div class="tab-content p-3">
+								<div id="custom-v-pills-billing" role="tabpanel" aria-labelledby="custom-v-pills-billing-tab">
+									<h4 class="header-title">Datos de la Compra</h4>
+									<hr />
+									<label class="text-body font-weight-semibold">Documento Generado:</label>
+									<label id="DetalleCompra_DocumentoGenerado"></label><br />
+
+									<label class="text-body font-weight-semibold">Observaciones:</label>
+									<label id="DetalleCompra_Observaciones"></label>
+
+								</div>
+							</div>
+
+							<div class="border rounded">
+								<div class="table-responsive">
+
+									<table class="table table-centered table-nowrap mb-0">
+										<thead>
+											<tr>
+												<th></th>
+												<th>Descripción</th>
+												<th class="text-right">Cantidad</th>
+												<th class="text-right">Precio</th>
+												<th class="text-center">Unidad</th>
+												<th class="text-right">Total</th>
+											</tr>
+										</thead>
+										<tbody>
+
+											<tr data-ng-repeat="item in SeleccionProductos">
+												<td style="width: 90px;">
+													<img src="{{item.ImagenPresentacion}}" alt="product-img" title="product-img" class="rounded" style="width:100%" height="48">
+												</td>
+												<td>
+													<a href="ecommerce-product-detail.html" class="text-body font-weight-light">{{item.DescripcionProducto}}</a>
+												</td>
+												<td class="text-right">
+													<a href="ecommerce-product-detail.html" class="text-body font-weight-light">{{item.CantidadProducto}}</a>
+												</td>
+												<td class="text-right">
+													<a href="ecommerce-product-detail.html" class="text-body font-weight-light">{{item.PrecioProducto | currency:"$"}}</a>
+												</td>
+												<td class="text-center">
+													<a href="ecommerce-product-detail.html" class="text-body font-weight-light">{{item.CodigoUnidadPrincipal}}</a>
+												</td>
+
+												<td class="text-right">
+													<a href="ecommerce-product-detail.html" class="text-body font-weight-light">{{item.PrecioTotal | currency:"$"}}</a>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<table class="table table-centered table-nowrap mb-0">
+										<tbody>
+											<tr class="text-right">
+												<td colspan="2">
+													<h6 class="m-0">Sub Total:</h6>
+												</td>
+												<td class="text-right">
+													<label id="DetalleCompra_SubtotalCompra"></label>
+												</td>
+											</tr>
+											<tr class="text-right">
+												<td colspan="2">
+													<h6 class="m-0">Iva:</h6>
+												</td>
+												<td class="text-right">
+													<label id="DetalleCompra_IvaCompra"></label>
+												</td>
+											</tr>
+											<tr class="text-right">
+												<td colspan="2">
+													<h5 class="m-0">Total:</h5>
+												</td>
+												<td class="text-right font-weight-semibold">
+													<label id="DetalleCompra_TotalCompra"></label>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>

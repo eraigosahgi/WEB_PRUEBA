@@ -3,6 +3,15 @@
 })
 app.service('SrvEcommerceDoc', function ($http, $location, $q) {
 
+	this.Obtener = function (IdSeguridad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/Obtener?IdSeguridad=' + IdSeguridad, method: 'Get' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Guardar ConDocumentos
 	this.Guardar = function (EcommerceDoc) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/Insertar/', data: EcommerceDoc, method: 'Post' }).then(function (response) {

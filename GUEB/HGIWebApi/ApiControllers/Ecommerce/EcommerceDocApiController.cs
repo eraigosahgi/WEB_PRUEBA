@@ -27,6 +27,36 @@ namespace HGIWebApi.ApiControllers
 	{
 
 		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/EcommerceDoc/Obtener")]
+		public HttpResponseMessage Obtener(Guid IdSeguridad)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
+				TblEcommerceDoc doc_ecommerce = ctrl_ecommerce_doc.Consultar(IdSeguridad);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, doc_ecommerce);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/EcommerceDoc/Insertar")]
 		public HttpResponseMessage Insertar(TblEcommerceDoc EcommerceDoc)
