@@ -167,10 +167,12 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 									}
 								});
 
-							});
-							
+							});			
+
+
 							if (ObtenerParametroGet("ref_doc") != "") {
 								$rootScope.CargarDetalleCompra();
+								sessionStorage.setItem("IdCompra", ObtenerParametroGet("ref_doc"));
 							}
 
 						}, function errorCallback(response) {

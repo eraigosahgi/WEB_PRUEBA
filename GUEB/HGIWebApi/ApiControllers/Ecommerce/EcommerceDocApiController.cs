@@ -99,7 +99,7 @@ namespace HGIWebApi.ApiControllers
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
 
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
-				TblEcommerceDoc doc_ecommerce = ctrl_ecommerce_doc.VerificarPago(datos_pago);
+				TblEcommerceDoc doc_ecommerce = ctrl_ecommerce_doc.VerificarPago(datos_pago, Guid.Empty);
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, doc_ecommerce);
@@ -117,7 +117,43 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/EcommerceDoc/VerificarPagoPS")]
+		public HttpResponseMessage VerificarPagoPS(Guid GuidEcommerceDoc)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+				string ruta_plataforma = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
 
+				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
+				TblEcommerceDoc documento_ecommerce = _ecommerceDoc.Consultar(GuidEcommerceDoc);
+
+				if (string.IsNullOrWhiteSpace(documento_ecommerce.StrDataPagoE))
+					throw new ApplicationException("No se encontraron datos para el pago asociados a la compra.");
+
+				TblPasarelaPagosPI datos_pago_bd = JsonConvert.DeserializeObject<TblPasarelaPagosPI>(documento_ecommerce.StrDataPagoE);
+				TblPasarelaPagosPI datos_pago = Ctrl_Pagos.VerificarPagoApi(datos_pago_bd.StrIdSeguridadDoc, datos_pago_bd.StrIdSeguridadRegistro, ruta_plataforma);
+
+				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
+				TblEcommerceDoc doc_ecommerce = ctrl_ecommerce_doc.VerificarPago(datos_pago, GuidEcommerceDoc);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, doc_ecommerce);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
 
 
 		[JwtAuthentication]

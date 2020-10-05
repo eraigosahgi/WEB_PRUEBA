@@ -40,6 +40,15 @@ app.service('SrvEcommerceDoc', function ($http, $location, $q) {
 		});
 	}
 
+	this.VerificarPagoPS = function (GuidEcommerceDoc) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/VerificarPagoPS?GuidEcommerceDoc=' + GuidEcommerceDoc, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 
 
 	////Duplicar Comprobante

@@ -100,7 +100,46 @@ namespace HGICtrlGeneral.PagosElectronicos
 			}
 		}
 
+		/// <summary>
+		///Valida el estado del pago en plataforma de servicios
+		/// </summary>
+		/// <param name="IdSeguridadPago"></param>
+		/// <param name="StrIdSeguridadRegistro"></param>
+		/// <param name="ruta_plataforma">ruta de plataforma intermedia</param>
+		/// <returns></returns>
+		public static TblPasarelaPagosPI VerificarPagoApi(Guid IdSeguridadPago, Guid StrIdSeguridadRegistro, string ruta_plataforma)
+		{
+			try
+			{
+				TblPasarelaPagosPI objeto_verificacion = new TblPasarelaPagosPI();
 
+				Cl_ClienteRest<TblPasarelaPagosPI> cliente = new Cl_ClienteRest<TblPasarelaPagosPI>(string.Format("{0}/Api/VerificarEstado?IdSeguridadPago={1}&StrIdSeguridadRegistro={2}", ruta_plataforma, IdSeguridadPago, StrIdSeguridadRegistro), TipoContenido.Applicationjson.GetHashCode(), "");
+				try
+				{
+					objeto_verificacion = cliente.GET();
+				}
+				catch (Exception ex)
+				{
+					var cod = cliente.CodHttp;
+					throw new ApplicationException(ex.Message, ex.InnerException);
+				}
+
+				if (objeto_verificacion != null)
+				{
+					string cifado_validacion = Cl_Seguridad.Encriptar_SHA256(objeto_verificacion.StrIdSeguridadRegistro.ToString() + "-" + objeto_verificacion.StrClienteIdentificacion + "-" + objeto_verificacion.DatFechaRegistro.ToString("dd/MM/yyyy h:m:s.F t", CultureInfo.InvariantCulture) + objeto_verificacion.StrIdSeguridadComercio + "-" + objeto_verificacion.IntValor.ToString("0.##"));
+
+					if (objeto_verificacion.StrAuthIdEmpresa != null)
+						if (!objeto_verificacion.StrAuthIdEmpresa.Equals(cifado_validacion))
+							throw new ApplicationException("Solicitud no procesada; el pago no fue verificado.");
+				}
+
+				return objeto_verificacion;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(string.Format("{Error en la verificación del pago en la plataforma .0}", excepcion.Message), excepcion.InnerException);
+			}
+		}
 
 	}
 }

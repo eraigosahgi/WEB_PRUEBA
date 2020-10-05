@@ -441,36 +441,42 @@ namespace HGICtrlAdministrativo.Ecommerce
 			}
 		}
 
-		public TblEcommerceDoc VerificarPago(TblPasarelaPagosPI ObjetoPago)
+		public TblEcommerceDoc VerificarPago(TblPasarelaPagosPI ObjetoPago, Guid StrIdSeguridadDoc)
 		{
 			try
 			{
+				if (StrIdSeguridadDoc == Guid.Empty)
+					StrIdSeguridadDoc = ObjetoPago.StrIdSeguridadDoc;
+
 				//Obtener registro en TblEcommerceDoc
 				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(autenticacion);
-				TblEcommerceDoc documento_ecommerce = _ecommerceDoc.Consultar(ObjetoPago.StrIdSeguridadDoc);
+				TblEcommerceDoc documento_ecommerce = _ecommerceDoc.Consultar(StrIdSeguridadDoc);
 
-				if (documento_ecommerce.IntEstadoPagoE != EstadoPago.Aprobado.GetHashCode() && documento_ecommerce.IntEstadoPagoE != EstadoPago.Rechazado.GetHashCode())
+				if (documento_ecommerce != null)
 				{
-					TblDocumentos documento = null;
-
-					//Valida si el pago fue éxitoso para proceder a generar el documento.
-					if (ObjetoPago.IntPagoEstado == EstadoPago.Aprobado.GetHashCode())
+					if (documento_ecommerce.IntEstadoPagoE != EstadoPago.Aprobado.GetHashCode() && documento_ecommerce.IntEstadoPagoE != EstadoPago.Rechazado.GetHashCode())
 					{
-						documento = _ecommerceDoc.CrearDocumentoCompra(ObjetoPago.StrIdSeguridadDoc);
+						TblDocumentos documento = null;
 
-						if (documento != null)
+						//Valida si el pago fue éxitoso para proceder a generar el documento.
+						if (ObjetoPago.IntPagoEstado == EstadoPago.Aprobado.GetHashCode())
 						{
-							documento_ecommerce.GuidDocumento = documento.IdSeguridad;
-							documento_ecommerce.IntTransaccion = documento.IntTransaccion;
-							documento_ecommerce.IntDocumento = documento.IntDocumento;
-							documento_ecommerce.DatFechaDocumento = documento.DatFecha;
-						}
-					}
+							documento = _ecommerceDoc.CrearDocumentoCompra(ObjetoPago.StrIdSeguridadDoc);
 
-					//Actualiza informción del pago en TblEcommerceDoc, según información recibida de plataforma intermedia.
-					documento_ecommerce.StrDataPagoE = JsonConvert.SerializeObject(ObjetoPago); ;
-					documento_ecommerce.IntEstadoPagoE = (short)ObjetoPago.IntPagoEstado;
-					documento_ecommerce = _ecommerceDoc.Actualizar(documento_ecommerce);
+							if (documento != null)
+							{
+								documento_ecommerce.GuidDocumento = documento.IdSeguridad;
+								documento_ecommerce.IntTransaccion = documento.IntTransaccion;
+								documento_ecommerce.IntDocumento = documento.IntDocumento;
+								documento_ecommerce.DatFechaDocumento = documento.DatFecha;
+							}
+						}
+
+						//Actualiza informción del pago en TblEcommerceDoc, según información recibida de plataforma intermedia.
+						documento_ecommerce.StrDataPagoE = JsonConvert.SerializeObject(ObjetoPago);
+						documento_ecommerce.IntEstadoPagoE = (short)ObjetoPago.IntPagoEstado;
+						documento_ecommerce = _ecommerceDoc.Actualizar(documento_ecommerce);
+					}
 				}
 
 				return documento_ecommerce;
