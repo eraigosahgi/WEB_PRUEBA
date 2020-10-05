@@ -7,7 +7,7 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		text: 'Nueva Compra',
 		onClick: function (e) {
 			$("#ListaProductosEcommerce").show();
-			$("#PnlDetalleCompra").show();
+			$("#PnlDetalleCompra").hide();
 			window.history.pushState('Tienda.html?ref_doc=' + ObtenerParametroGet("ref_doc"), 'Title', '/Views/Pages/Ecommerce/Tienda.html');
 		}
 	});
@@ -46,6 +46,7 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 			$('#DetalleCompra_IdDireccion').text(datos_comprador.StrDireccion);
 		}
 
+
 		//Carga la información de la compra
 		if (data.StrDataPagoE != null) {
 			var datos_pago = JSON.parse(data.StrDataPagoE);
@@ -75,6 +76,10 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 			$('#DetalleCompra_DocumentoGenerado').text("N/A");
 
 		$('#DetalleCompra_Observaciones').text(data.StrObservaciones);
+
+		//Si el pago se encuentra aprobado Carga los detalles de la compra
+		if (data.IntEstadoPagoE == 1 || data.IntEstadoPagoE == 0)
+			$("#BotonRefescarDatos").dxButton({ visible: false });
 
 		//Si el pago se encuentra aprobado Carga los detalles de la compra
 		if (data.IntEstadoPagoE == 1) {
