@@ -30,6 +30,8 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		$("#ListaProductosEcommerce").hide();
 		$("#PnlDetalleCompra").show();
 
+		$rootScope.CargarResumenCarrito();
+
 		SrvEcommerceDoc.Obtener(ObtenerParametroGet("ref_doc")).then(function (data) {
 			CargarInformacion(data);
 		});
