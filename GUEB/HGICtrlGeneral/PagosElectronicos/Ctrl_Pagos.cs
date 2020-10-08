@@ -90,7 +90,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 				objeto_base.StrIdPlataforma = null;
 
 				/******************** CONSTRUYE LA ENCRIPCIÓN DE LOS DATOS DE LA EMPRESA PARA EL INICIO DE LA PETICIÓN ********************/
-				objeto_base.StrAuthIdEmpresa = Cl_Seguridad.Encriptar_SHA256(objeto_base.StrIdSeguridadRegistro.ToString() + "-" + objeto_base.StrClienteIdentificacion + "-" + objeto_base.DatFechaRegistro.ToString("dd/MM/yyyy h:m:s.F t", CultureInfo.InvariantCulture) + objeto_base.StrIdSeguridadComercio + "-" + objeto_base.IntValor.ToString("0.##"));
+				objeto_base.StrAuthIdEmpresa = Cl_Seguridad.Encriptar_SHA256(objeto_base.StrIdSeguridadRegistro.ToString() + "-" + objeto_base.StrClienteIdentificacion + "-" + objeto_base.DatFechaRegistro.ToString("dd/MM/yyyy h:m:s.F t", CultureInfo.InvariantCulture) + objeto_base.StrIdSeguridadComercio + "-" + objeto_base.IntValor.ToString("0.##").Replace(",", "."));
 
 				return objeto_base;
 			}
@@ -126,7 +126,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 
 				if (objeto_verificacion != null)
 				{
-					string cifado_validacion = Cl_Seguridad.Encriptar_SHA256(objeto_verificacion.StrIdSeguridadRegistro.ToString() + "-" + objeto_verificacion.StrClienteIdentificacion + "-" + objeto_verificacion.DatFechaRegistro.ToString("dd/MM/yyyy h:m:s.F t", CultureInfo.InvariantCulture) + objeto_verificacion.StrIdSeguridadComercio + "-" + objeto_verificacion.IntValor.ToString("0.##"));
+					string cifado_validacion = Cl_Seguridad.Encriptar_SHA256(objeto_verificacion.StrIdSeguridadRegistro.ToString() + "-" + objeto_verificacion.StrClienteIdentificacion + "-" + objeto_verificacion.DatFechaRegistro.ToString("dd/MM/yyyy h:m:s.F t", CultureInfo.InvariantCulture) + objeto_verificacion.StrIdSeguridadComercio + "-" + objeto_verificacion.IntValor.ToString("0.##").Replace(",", "."));
 
 					if (objeto_verificacion.StrAuthIdEmpresa != null)
 						if (!objeto_verificacion.StrAuthIdEmpresa.Equals(cifado_validacion))

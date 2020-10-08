@@ -109,7 +109,13 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrLocal = "0";
 				objeto.StrFacturaECufe = "0";
 				objeto.IntPasoCupo = 0;
-				//objeto.StrFormaDePagoDian = objeto.TblTransacciones.StrFormaDePagoDef;
+
+				objeto.StrFormaDePagoDian = (!string.IsNullOrWhiteSpace(objeto.StrFormaDePagoDian)) ? objeto.StrFormaDePagoDian
+					: (objeto.TblTransacciones != null) ? objeto.TblTransacciones.StrFormaDePagoDef : "0";
+
+				objeto.StrConceptoDocAdicional = (!string.IsNullOrWhiteSpace(objeto.StrConceptoDocAdicional)) ? objeto.StrConceptoDocAdicional
+					: (objeto.TblTransacciones != null) ? objeto.TblTransacciones.StrConceptoDocAdicionalDef : "0";
+
 				objeto.StrParametroDoc = "0";
 				objeto.StrTipoEvento = "0";
 				objeto.IntAno = this.autenticacion.App_Parametros.UsuarioAnyo;
@@ -825,7 +831,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						var datos = empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 						//Si maneja interfaz en linea
 						if (datos.IntInterfazLinea == 1)
-						{							
+						{
 							Ctrl_ConDocumentos ctrlcondocumentos = new Ctrl_ConDocumentos(autenticacion);
 							//Consultamos el documento contable
 							TblConDocumentos condocumentos = ctrlcondocumentos.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
@@ -837,7 +843,8 @@ namespace HGICtrlAdministrativo.Movimientos
 								{
 									//Eliminamos el documento
 									ctrlcondocumentos.Eliminar(condocumentos);
-								}else
+								}
+								else
 								{
 									mensaje = "Documento contable no pertenece al periodo";
 								}

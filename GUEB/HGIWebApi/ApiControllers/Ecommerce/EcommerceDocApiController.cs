@@ -100,7 +100,6 @@ namespace HGIWebApi.ApiControllers
 
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
 				TblEcommerceDoc doc_ecommerce = ctrl_ecommerce_doc.VerificarPago(datos_pago, Guid.Empty);
-
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, doc_ecommerce);
 			}
@@ -198,11 +197,13 @@ namespace HGIWebApi.ApiControllers
 			}
 			catch (ExcepcionHgi e)
 			{
+				Cl_RegistroLog.Guardar("pago", "ecommerce", "VerificarPago Exc1", e.Message);
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
+				Cl_RegistroLog.Guardar("pago", "ecommerce", "VerificarPago Exc2", e.Message);
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
@@ -230,11 +231,14 @@ namespace HGIWebApi.ApiControllers
 
 				var ConfigPago = JsonConvert.DeserializeObject<TblPasarelaPagosPI>(Pago);
 
-				string CifradoSecundario = Cl_Seguridad.Encriptar_SHA256(ConfigPago.StrIdSeguridadRegistro.ToString() + "-" + ConfigPago.StrClienteIdentificacion + "-" + ConfigPago.DatFechaRegistro.ToString("dd/MM/yyyy h:m:s.F t", CultureInfo.InvariantCulture) + ConfigPago.StrIdSeguridadComercio + "-" + ConfigPago.IntValor.ToString("0.##"));
+				string CifradoSecundario = Cl_Seguridad.Encriptar_SHA256(ConfigPago.StrIdSeguridadRegistro.ToString() + "-" + ConfigPago.StrClienteIdentificacion + "-" + ConfigPago.DatFechaRegistro.ToString("dd/MM/yyyy h:m:s.F t", CultureInfo.InvariantCulture) + ConfigPago.StrIdSeguridadComercio + "-" + ConfigPago.IntValor.ToString("0.##").Replace(",", "."));
 
 				if (CodValidacion != CifradoSecundario)
 				{
-					throw new ApplicationException("");
+					CifradoSecundario = Cl_Seguridad.Encriptar_SHA256(ConfigPago.StrIdSeguridadRegistro.ToString() + "-" + ConfigPago.StrClienteIdentificacion + "-" + ConfigPago.DatFechaRegistro.ToString("dd/MM/yyyy h:m:s.F t", CultureInfo.InvariantCulture) + ConfigPago.StrIdSeguridadComercio + "-" + ConfigPago.IntValor.ToString("0,##").Replace(".", ","));
+
+					if (CodValidacion != CifradoSecundario)
+						throw new ApplicationException("Error validación cifrado.");
 				}
 
 				string identificacion_empresa = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaEcommerce");

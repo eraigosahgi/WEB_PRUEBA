@@ -8,7 +8,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 	filtra_precios = false, menor_precio = 0, mayor_precio = 0, tipo_filtro = 0, texto_busqueda = "*", orden_datos = 0, codigo_transaccion = "", plantilla_ecommerce;
 
 	SrvLicenciamiento.ValidacionLicenciaEcommerce().then(function (response) {
-
+		console.log(response);
 		try {
 
 			if (response != null) {
