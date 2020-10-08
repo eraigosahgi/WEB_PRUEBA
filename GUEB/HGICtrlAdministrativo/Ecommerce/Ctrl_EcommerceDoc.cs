@@ -462,13 +462,17 @@ namespace HGICtrlAdministrativo.Ecommerce
 						if (ObjetoPago.IntPagoEstado == EstadoPago.Aprobado.GetHashCode())
 						{
 							documento = _ecommerceDoc.CrearDocumentoCompra(ObjetoPago.StrIdSeguridadDoc);
-
+							
 							if (documento != null)
 							{
 								documento_ecommerce.GuidDocumento = documento.IdSeguridad;
 								documento_ecommerce.IntTransaccion = documento.IntTransaccion;
 								documento_ecommerce.IntDocumento = documento.IntDocumento;
 								documento_ecommerce.DatFechaDocumento = documento.DatFecha;
+
+								//Se realiza el pago del documento en TblDocumentoPago
+								Ctrl_DocumentosPagos _controlador_pago = new Ctrl_DocumentosPagos(autenticacion);
+								_controlador_pago.Insertar(ObjetoPago, documento);
 							}
 						}
 

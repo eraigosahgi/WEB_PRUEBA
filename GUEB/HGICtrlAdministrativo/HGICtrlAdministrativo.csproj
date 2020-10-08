@@ -68,6 +68,7 @@
     <Compile Include="Ecommerce\Ctrl_EcommerceDoc.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosDocAdicionalDIAN.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosNotasDIAN.cs" />
+    <Compile Include="Movimientos\Ctrl_DocPagos.cs" />
     <Compile Include="Movimientos\Ctrl_Documentos.cs" />
     <Compile Include="Movimientos\Ctrl_Documentos.Fe.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosDetalle.cs" />

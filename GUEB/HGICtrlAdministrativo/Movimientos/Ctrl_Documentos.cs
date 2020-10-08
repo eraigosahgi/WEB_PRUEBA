@@ -706,7 +706,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				//Si es punto de venta y va eliminar el documento se elimina el pago
 				if (transaccion.IntPuntoVenta == 1 && seccion == 1 && operacion == 2)
 				{
-					Ctrl_DocumentosPagos _pago = new Ctrl_DocumentosPagos(autenticacion);
+					Ctrl_DocPagos _pago = new Ctrl_DocPagos(autenticacion);
 					_pago.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
 				}
 
@@ -764,7 +764,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						//Si va eliminar el documento se elimina el pago cuando sea un nota
 						if (seccion == 1 && operacion == 2)
 						{
-							Ctrl_DocumentosPagos _pago = new Ctrl_DocumentosPagos(autenticacion);
+							Ctrl_DocPagos _pago = new Ctrl_DocPagos(autenticacion);
 							_pago.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
 
 						}
