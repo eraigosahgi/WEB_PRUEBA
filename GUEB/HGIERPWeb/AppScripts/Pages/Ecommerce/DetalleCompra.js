@@ -6,9 +6,8 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		icon: 'arrowright',
 		text: 'Nueva Compra',
 		onClick: function (e) {
-			$("#ListaProductosEcommerce").show();
-			$("#PnlDetalleCompra").hide();
-			window.history.pushState('Tienda.html?ref_doc=' + ObtenerParametroGet("ref_doc"), 'Title', '/Views/Pages/Ecommerce/Tienda.html');
+			sessionStorage.clear();
+			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
 		}
 	});
 
