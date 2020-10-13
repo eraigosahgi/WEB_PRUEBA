@@ -1923,6 +1923,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntValorUni" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntValor" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrObservaciones" Type="varchar" MaxLength="1000" />
         </EntityType>
         <EntityType Name="TblDotacionEmpleados">
           <Key>
@@ -17992,6 +17993,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="IntValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDocumentosPago_TblDocumentos" FromRole="TblDocumentosPago" ToRole="TblDocumentos" />
+          <Property Name="StrObservaciones" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblDotacionEmpleados">
           <Key>
@@ -30753,6 +30755,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <EntitySetMapping Name="TblDocumentosPago">
             <EntityTypeMapping TypeName="Modelo.TblDocumentosPago">
               <MappingFragment StoreEntitySet="TblDocumentosPago">
+                <ScalarProperty Name="StrObservaciones" ColumnName="StrObservaciones" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntValor" ColumnName="IntValor" />
                 <ScalarProperty Name="IntValorUni" ColumnName="IntValorUni" />
