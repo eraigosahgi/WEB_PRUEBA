@@ -180,7 +180,7 @@ namespace HGICtrlAdministrativo.Movimientos
 								}
 								catch (Exception)
 								{
-									throw new ApplicationException("No se actualizó resgistro en la base de datos");
+									throw new ApplicationException("No se actualizó registro en la base de datos");
 								}
 
 								//Actualizo el Idseguridad de TblFacturaE con el que fue enviado a plataforma
@@ -191,7 +191,7 @@ namespace HGICtrlAdministrativo.Movimientos
 								}
 								catch (Exception)
 								{
-									throw new ApplicationException("No se actualizó resgistro en la base de datos");
+									throw new ApplicationException("No se actualizó registro en la base de datos");
 								}
 								coincide = true;
 							}
@@ -208,18 +208,21 @@ namespace HGICtrlAdministrativo.Movimientos
 					if (!string.IsNullOrEmpty(error_mensaje))
 					{
 						Actualizar = true;
-						objeto_bd.IntProceso = 0;
+						if (item.IdProceso == 94)
+						{
+							objeto_bd.IntProceso = item.IdProceso;
+						}
+						else
+						{
+							objeto_bd.IntProceso = 0;
+						}
 						objeto_bd.IntEstado = 0;
 						objeto_bd.Strmensaje = error_mensaje;
 
 					}
 					else
 					{
-						if ((item.IdProceso > 2 && item.IdProceso < 92) || item.IdProceso > 96)
-						{
-							Actualizar = true;
-						}
-						else if (item.IdProceso == 94)
+						if ((item.IdProceso > 2 && item.IdProceso < 92) || item.IdProceso == 94 || item.IdProceso > 96)
 						{
 							Actualizar = true;
 						}
@@ -228,9 +231,11 @@ namespace HGICtrlAdministrativo.Movimientos
 						{
 							if (item.Error == null)
 							{
-								if (item.IdProceso == 94)
+								//Se valida si llega la repsuesta con ese estado o el documento en bd lo estaba
+								if (item.IdProceso == 94 || objeto_bd.IntProceso == 94)
 								{
 									objeto_bd.IntProceso = item.IdProceso;
+									objeto_bd.Strmensaje = error_mensaje;
 									Actualizar = true;
 								}
 

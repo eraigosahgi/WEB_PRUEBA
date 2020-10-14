@@ -119,7 +119,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					d.StrRutaPDF,
 					d.StrRutaXML,
 					d.StrUrlAuditoria,
-					Enviado = (d.IntProceso > 7 || d.IntEstado > EstadoFacturaE.Recibido.GetHashCode()) ? true : false,
+					Enviado = (d.IntProceso > 7 && d.IntProceso < 92 || d.IntEstado > EstadoFacturaE.Recibido.GetHashCode()) ? true : false,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
