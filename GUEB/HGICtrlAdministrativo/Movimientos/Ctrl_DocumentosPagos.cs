@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
 using HGICtrlGeneral;
+using HGICtrlUtilidades.Enumerables.PagosElectronicos;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -43,15 +44,36 @@ namespace HGICtrlAdministrativo.Movimientos
 				pago.IntDocumento = documento.IntDocumento;
 				try
 				{
-					pago.IntForPago = Convert.ToInt16(paramtros.TblFormasDePAgoDef);//  (short)obj_pago.IntPagoFormaPago;
+					pago.IntForPago = Convert.ToInt16(paramtros.TblFormasDePAgoDef);
 				}
 				catch (Exception)
 				{
 				}
-				pago.StrDocref = documento.IntDocRef.ToString();
-				pago.StrBanco = paramtros.TblBancosDef;// obj_pago.StrPagoCodBanco;
+				pago.StrDocref = obj_pago.StrIdSeguridadPago; //Pago de 9 digitos generado por plataforma de servicios
+				pago.StrBanco = paramtros.TblBancosDef;
 				pago.StrTransref = documento.IntTranAux;
 				pago.IntValor = obj_pago.IntValor;
+				string FormaDePago = "";
+				try
+				{
+					FormaDePago = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FormasPago>(obj_pago.IntPagoFormaPago));
+				}
+				catch (Exception)
+				{
+				}
+
+				pago.StrObservaciones = string.Format("Id Pago: {0}{1}Franquicia: {2}{3}F. Pago: {4}", obj_pago.StrPagoTransaccionCUS, System.Environment.NewLine, obj_pago.StrPagoCodFranquicia, System.Environment.NewLine, FormaDePago);
+				try
+				{
+					if (pago.StrObservaciones.Length > 100)
+					{
+						pago.StrObservaciones = pago.StrObservaciones.Substring(0, 100);
+					}
+				}
+				catch (Exception)
+				{
+					pago.StrObservaciones = string.Format("Id Pago: {0}{1}Franquicia: {2}", obj_pago.StrPagoTransaccionCUS, System.Environment.NewLine, obj_pago.StrPagoCodFranquicia);
+				}
 				pago.IdSeguridad = Guid.NewGuid();
 
 				pago = this.Add(pago);
