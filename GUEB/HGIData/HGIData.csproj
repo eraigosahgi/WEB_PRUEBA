@@ -87,10 +87,10 @@
     <Compile Include="Modelo\DblTransaccionTipoTercero.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
-    <Compile Include="Modelo\DTblIntereses.cs">
+    <Compile Include="Modelo\DSysAudit.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
-    <Compile Include="Modelo\dtproperties.cs">
+    <Compile Include="Modelo\DTblIntereses.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\ModeloAutenticacion.cs" />

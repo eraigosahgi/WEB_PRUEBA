@@ -21,8 +21,8 @@ namespace HGIData.Modelo
             this.TblOpcXUsuario = new HashSet<TblOpcXUsuario>();
         }
     
-        public string IdOpcion { get; set; }
         public int Aplicacion { get; set; }
+        public string IdOpcion { get; set; }
         public string Descripcion { get; set; }
         public string Menu { get; set; }
         public int Edicion { get; set; }

@@ -29,6 +29,7 @@ namespace HGIData.Modelo
         public Nullable<short> Tipo { get; set; }
         public Nullable<short> Grupo { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public decimal IntDescuento { get; set; }
     
         public virtual TblLocales TblLocales { get; set; }
         public virtual TblProductos TblProductos { get; set; }

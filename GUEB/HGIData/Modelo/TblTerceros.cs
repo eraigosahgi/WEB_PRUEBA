@@ -145,6 +145,7 @@ namespace HGIData.Modelo
         public string StrTarjetapuntos { get; set; }
         public string StrCategoriaPuntos { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrLineaNegocio { get; set; }
     
         public virtual TblActividadEco TblActividadEco { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

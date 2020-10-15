@@ -30,6 +30,7 @@ namespace HGIData.Modelo
         public virtual DbSet<DblParametrosContabilidad> DblParametrosContabilidad { get; set; }
         public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
         public virtual DbSet<DblTransaccionTipoTercero> DblTransaccionTipoTercero { get; set; }
+        public virtual DbSet<DSysAudit> DSysAudit { get; set; }
         public virtual DbSet<DTblIntereses> DTblIntereses { get; set; }
         public virtual DbSet<TblAcciones> TblAcciones { get; set; }
         public virtual DbSet<TblActividadEco> TblActividadEco { get; set; }
@@ -437,7 +438,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TmpMovCaja> TmpMovCaja { get; set; }
         public virtual DbSet<TmpProductos> TmpProductos { get; set; }
         public virtual DbSet<cdr> cdr { get; set; }
-        public virtual DbSet<dtproperties> dtproperties { get; set; }
         public virtual DbSet<QryFactor> QryFactor { get; set; }
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }

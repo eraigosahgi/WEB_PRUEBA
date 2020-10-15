@@ -28,7 +28,6 @@ namespace HGIData.Modelo
         public decimal IntValorUni { get; set; }
         public decimal IntValor { get; set; }
         public System.Guid IdSeguridad { get; set; }
-        public string StrObservaciones { get; set; }
     
         public virtual TblDocumentos TblDocumentos { get; set; }
     }

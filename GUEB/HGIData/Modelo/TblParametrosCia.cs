@@ -16,7 +16,6 @@ namespace HGIData.Modelo
     {
         public int IntCompania { get; set; }
         public string StrRutaPublica { get; set; }
-        public string StrRutaFisica { get; set; }
         public string StrUsuario { get; set; }
         public string StrClave { get; set; }
         public int IntTPProductos { get; set; }
@@ -35,5 +34,6 @@ namespace HGIData.Modelo
         public int IntRegistrosBloque { get; set; }
         public string StrUrlPlataformaServicios { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrRutaFisica { get; set; }
     }
 }

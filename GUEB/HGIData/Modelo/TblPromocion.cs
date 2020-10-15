@@ -26,5 +26,8 @@ namespace HGIData.Modelo
         public string StrTercero { get; set; }
         public string IntTipoTercero { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrClase { get; set; }
+        public string StrTipo { get; set; }
+        public string StrPParametro1 { get; set; }
     }
 }
