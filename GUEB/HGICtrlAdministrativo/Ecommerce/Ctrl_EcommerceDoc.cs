@@ -284,7 +284,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				detalle.IntValorDescuento = item_carro.ValorDescuento;
 				detalle.IntCantidad = item_carro.CantidadProducto;
 				detalle.IntValorIva = item_carro.ValorIva;
-				detalle.IntValorUnitario = item_carro.PrecioBase;
+				detalle.IntValorUnitario = item_carro.PrecioLista;
 				detalle.IntValorTotal = item_carro.PrecioTotal;
 
 				//Completar con el administrativo
@@ -307,8 +307,8 @@ namespace HGICtrlAdministrativo.Ecommerce
 			public string DescripcionProducto { get; set; }
 			public string ImagenPresentacion { get; set; }
 			public decimal PorcentajeIva { get; set; }
-			public decimal PrecioBase { get; set; }
-			public decimal PrecioProducto { get; set; }
+			public decimal PrecioLista { get; set; }
+			public decimal PrecioConIva { get; set; }
 			public decimal ValorDescuento { get; set; }
 			public decimal ValorIva { get; set; }
 			public int CantidadProducto { get; set; }
@@ -462,7 +462,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 						if (ObjetoPago.IntPagoEstado == EstadoPago.Aprobado.GetHashCode())
 						{
 							documento = _ecommerceDoc.CrearDocumentoCompra(ObjetoPago.StrIdSeguridadDoc);
-							
+
 							if (documento != null)
 							{
 								documento_ecommerce.GuidDocumento = documento.IdSeguridad;
@@ -473,6 +473,17 @@ namespace HGICtrlAdministrativo.Ecommerce
 								//Se realiza el pago del documento en TblDocumentoPago
 								Ctrl_DocumentosPagos _controlador_pago = new Ctrl_DocumentosPagos(autenticacion);
 								_controlador_pago.Insertar(ObjetoPago, documento);
+
+								Ctrl_Documentos ctrl_documentos = new Ctrl_Documentos(autenticacion);
+
+								decimal valordiferencia = ObjetoPago.IntValor - documento.IntTotal;
+
+								documento.IntTotal = documento.IntTotal + valordiferencia;
+								documento.IntNeto = documento.IntNeto + valordiferencia;
+								documento.IntPago = ObjetoPago.IntValor;
+								documento.IntValorPar4 = valordiferencia;
+
+								ctrl_documentos.Edit(documento);
 							}
 						}
 

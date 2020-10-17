@@ -89,14 +89,18 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 			var lista_productos = JSON.parse(data.StrDataCarroCompras);
 			$scope.SeleccionProductos = lista_productos;
 
+
+			console.log(lista_productos);
+
+
 			var subtotal = 0, total_iva = 0, total_compra = 0, total_dto = 0;
 
 			for (var i = 0; i < lista_productos.length; i++) {
-				total_iva = total_iva + (lista_productos[i].CantidadProducto * lista_productos[i].ValorIva);
 				total_compra = total_compra + lista_productos[i].PrecioTotal;
-				total_dto = total_dto + (lista_productos[i].CantidadProducto * lista_productos[i].ValorDescuento);
-				subtotal = total_compra - total_iva;
+				subtotal = lista_productos[i].PrecioSinIva * lista_productos[i].CantidadProducto;
 			}
+
+			total_iva = total_compra - subtotal;
 
 			$('#DetalleCompra_SubtotalCompra').text(FormatoHgi.monto(subtotal, 2));
 			$('#DetalleCompra_IvaCompra').text(FormatoHgi.monto(total_iva, 2));

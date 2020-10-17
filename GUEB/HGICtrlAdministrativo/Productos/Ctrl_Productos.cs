@@ -30,8 +30,9 @@ namespace HGICtrlAdministrativo.Productos
 			public string CodigoUnidadPrincipal { get; set; }
 			public decimal PorcentajeIva { get; set; }
 			public decimal ValorIva { get; set; }
-			public decimal PrecioBase { get; set; }
-			public decimal PrecioProducto { get; set; }
+			public decimal PrecioLista { get; set; }
+			public decimal PrecioConIva { get; set; }
+			public decimal PrecioSinIva { get; set; }
 			public decimal ValorDescuento { get; set; }
 			public string ImagenPresentacion { get; set; }
 			public Guid IdSeguridad { get; set; }
@@ -201,13 +202,12 @@ namespace HGICtrlAdministrativo.Productos
 
 				List<ProductoEcommerce> respuesta = new List<ProductoEcommerce>();
 				foreach (var item in productos)
-				{
-
+				{					
 					//Obtiene el precio del producto según la lista configurada en los parametros de la compañía
 					string col_precio = string.Format("IntPrecio{0}", lista_precio);
 					PropertyDescriptorCollection cols = TypeDescriptor.GetProperties((item));
 					PropertyDescriptor campo = cols.Find(col_precio, true);
-					decimal precio_base = Convert.ToDecimal(campo.GetValue(item));
+					decimal precio_lista = Convert.ToDecimal(campo.GetValue(item));
 
 					ProductoEcommerce item_producto = new ProductoEcommerce();
 
@@ -215,22 +215,24 @@ namespace HGICtrlAdministrativo.Productos
 					item_producto.DescripcionProducto = item.StrDescripcion;
 					item_producto.CodigoUnidadPrincipal = item.StrUnidad;
 					item_producto.PorcentajeIva = (item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0;
-					item_producto.PrecioBase = decimal.Round(precio_base, decimales_detalle, MidpointRounding.AwayFromZero);
+					item_producto.PrecioLista = decimal.Round(precio_lista, decimales_detalle, MidpointRounding.AwayFromZero);
 
 					// Los precios no incluyen IVA
 					if (transaccion.IntIvaIncluido == 0)
 					{
 						if (item_producto.PorcentajeIva != 0)
 						{
-							item_producto.PrecioProducto = decimal.Round((precio_base + (precio_base * item_producto.PorcentajeIva)), decimales_detalle, MidpointRounding.AwayFromZero);
-							item_producto.ValorIva = decimal.Round((precio_base * item_producto.PorcentajeIva), decimales_detalle, MidpointRounding.AwayFromZero);
+							item_producto.PrecioConIva = decimal.Round((precio_lista + (precio_lista * item_producto.PorcentajeIva)), decimales_detalle, MidpointRounding.AwayFromZero);
+							item_producto.ValorIva = decimal.Round((precio_lista * item_producto.PorcentajeIva), decimales_detalle, MidpointRounding.AwayFromZero);
 						}
 					}
 					else
 					{	
-						item_producto.PrecioProducto = decimal.Round(precio_base, decimales_detalle, MidpointRounding.AwayFromZero);
-						item_producto.ValorIva = item_producto.PrecioProducto - decimal.Round((precio_base / (1+item_producto.PorcentajeIva)), decimales_detalle, MidpointRounding.AwayFromZero);
-					}					
+						item_producto.PrecioConIva = decimal.Round(precio_lista, decimales_detalle, MidpointRounding.AwayFromZero);
+						item_producto.ValorIva = item_producto.PrecioConIva - decimal.Round((precio_lista / (1+item_producto.PorcentajeIva)), decimales_detalle, MidpointRounding.AwayFromZero);
+					}
+
+					item_producto.PrecioSinIva = item_producto.PrecioConIva - item_producto.ValorIva;
 
 					item_producto.ValorDescuento = 0;
 					item_producto.ImagenPresentacion = string.Empty;
@@ -251,7 +253,7 @@ namespace HGICtrlAdministrativo.Productos
 
 
 				if (filtra_precios)
-					respuesta = respuesta.Where(x => x.PrecioProducto >= menor_precio && x.PrecioProducto <= mayor_precio).ToList();
+					respuesta = respuesta.Where(x => x.PrecioConIva >= menor_precio && x.PrecioConIva <= mayor_precio).ToList();
 
 				return respuesta;
 			}

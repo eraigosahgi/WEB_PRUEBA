@@ -8,7 +8,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 	filtra_precios = false, menor_precio = 0, mayor_precio = 0, tipo_filtro = 0, texto_busqueda = "*", orden_datos = 0, codigo_transaccion = "", plantilla_ecommerce;
 
 	SrvLicenciamiento.ValidacionLicenciaEcommerce().then(function (response) {
-		console.log(response);
+
 		try {
 
 			if (response != null) {
@@ -167,7 +167,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 									}
 								});
 
-							});			
+							});
 
 
 							if (ObtenerParametroGet("ref_doc") != "") {
@@ -399,15 +399,16 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							DescripcionProducto: response[i].DescripcionProducto,
 							ImagenPresentacion: $rootScope.GestionarImgPresentacion(response[i].imagenes),
 							PorcentajeIva: response[i].PorcentajeIva,
-							PrecioBase: response[i].PrecioBase,
-							PrecioProducto: response[i].PrecioProducto,
+							PrecioLista: response[i].PrecioLista,
+							PrecioConIva: response[i].PrecioConIva,
+							PrecioSinIva: response[i].PrecioSinIva,
 							ValorDescuento: response[i].ValorDescuento,
 							ValorIva: response[i].ValorIva,
 							CantidadProducto: 0,
 							PrecioTotal: 0,
 							CodigoUnidadPrincipal: response[i].CodigoUnidadPrincipal,
 							IdSeguridad: response[i].IdSeguridad,
-							Imagenes: response[i].imagenes
+							Imagenes: response[i].imagenes,
 						};
 
 						lista_productos.push(data);
@@ -584,8 +585,10 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					} else {
 						//Valida si la cantidad es diferente de la actual y actualiza.
 						if (datos_producto.CantidadProducto != cantidad_item) {
+
 							lista_seleccion[i].CantidadProducto = cantidad_item;
-							lista_seleccion[i].PrecioTotal = cantidad_item * lista_seleccion[i].PrecioProducto;
+							lista_seleccion[i].PrecioTotal = cantidad_item * lista_seleccion[i].PrecioConIva;
+
 							sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
 							$rootScope.CargarResumenCarrito();
 							DevExpress.ui.notify("El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " ha sido actualizado.", 'info', 3000);
@@ -598,7 +601,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			if (agrega_producto) {
 
 				datos_producto.CantidadProducto = cantidad_item;
-				datos_producto.PrecioTotal = cantidad_item * datos_producto.PrecioProducto;
+				datos_producto.PrecioTotal = cantidad_item * datos_producto.PrecioConIva;
 
 				$("#" + id_dxNumber).dxNumberBox({
 					value: datos_producto.CantidadProducto
