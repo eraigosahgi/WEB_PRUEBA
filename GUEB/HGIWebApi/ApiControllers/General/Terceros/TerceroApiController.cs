@@ -98,7 +98,8 @@ namespace HGIWebApi.ApiControllers
 							d.IntAutoRetenedor,
 							d.IntGranContribuyente,
 							d.StrParametro1,
-							d.IntTEstado
+							d.IntTEstado,
+							d.StrLineaNegocio
 
 						})
 					};
@@ -192,7 +193,8 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntAutoRetenedor,
 						tercero.IntGranContribuyente,
 						tercero.StrParametro1,
-						tercero.IntTEstado
+						tercero.IntTEstado,
+						tercero.StrLineaNegocio
 					}
 				};
 
@@ -274,7 +276,8 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntAutoRetenedor,
 						tercero.IntGranContribuyente,
 						tercero.StrParametro1,
-						tercero.IntTEstado
+						tercero.IntTEstado,
+						tercero.StrLineaNegocio
 					}
 				};
 
@@ -359,7 +362,8 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntAutoRetenedor,
 						tercero.IntGranContribuyente,
 						tercero.StrParametro1,
-						tercero.IntTEstado
+						tercero.IntTEstado,
+						tercero.StrLineaNegocio
 					}
 				};
 				//Respuesta correcta
@@ -441,7 +445,8 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntAutoRetenedor,
 						tercero.IntGranContribuyente,
 						tercero.StrParametro1,
-						tercero.IntTEstado
+						tercero.IntTEstado,
+						tercero.StrLineaNegocio
 					}
 				};
 
@@ -563,7 +568,8 @@ namespace HGIWebApi.ApiControllers
 						d.IntAutoRetenedor,
 						d.IntGranContribuyente,
 						d.StrParametro1,
-						d.IntTEstado
+						d.IntTEstado,
+						d.StrLineaNegocio
 
 					})
 				};

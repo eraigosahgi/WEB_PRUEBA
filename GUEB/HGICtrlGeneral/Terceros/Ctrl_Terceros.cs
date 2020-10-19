@@ -216,6 +216,7 @@ namespace HGICtrlGeneral.Terceros
 				objeto_retorno.IntResp35 = objeto.IntResp35;
 				objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
 				objeto_retorno.IntTEstado = objeto.IntTEstado;
+				objeto_retorno.StrLineaNegocio = objeto.StrLineaNegocio;
 
 				objeto_retorno = this.Edit(objeto_retorno);
 			}

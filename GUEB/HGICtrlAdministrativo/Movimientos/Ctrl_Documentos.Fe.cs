@@ -529,6 +529,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				throw new ApplicationException(string.Format("No se encontraron datos del Adquiriente con identificación {0}", documento.StrTercero));
 			documento_obj.DatosAdquiriente = ConvertirFETerceros(Adquiriente, tipo_doc);
 			documento_obj.IdentificacionProveedor = Adquiriente.StrProvTecnologico;
+			documento_obj.LineaNegocio = Adquiriente.StrLineaNegocio;
 
 			//Determina el calculo de los impuestos
 			bool excluido = false;
