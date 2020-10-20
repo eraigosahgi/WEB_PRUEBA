@@ -370,9 +370,18 @@ namespace HGICtrlUtilidades
 							try
 							{
 								respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciamiento>(json);
+
+								if (respuesta_licencia != null)
+								{
+									//Valida si se debe validar o no la licencia.
+									if (respuesta_licencia.DatosAdicionales.FechaProximaValidacion != null)
+										if (respuesta_licencia.DatosAdicionales.FechaProximaValidacion.Date < Cl_Fecha.GetFecha().Date)
+											throw new ApplicationException("No se encontraró la licencia de uso del producto.");
+								}
 							}
-							catch (Exception)
+							catch (Exception exception)
 							{
+								throw new ApplicationException(exception.Message, exception.InnerException);
 							}
 						}
 					}
