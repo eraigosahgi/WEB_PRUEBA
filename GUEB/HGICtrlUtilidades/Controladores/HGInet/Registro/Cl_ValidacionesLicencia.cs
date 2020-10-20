@@ -376,7 +376,7 @@ namespace HGICtrlUtilidades
 									//Valida si se debe validar o no la licencia.
 									if (respuesta_licencia.DatosAdicionales.FechaProximaValidacion != null)
 										if (respuesta_licencia.DatosAdicionales.FechaProximaValidacion.Date < Cl_Fecha.GetFecha().Date)
-											throw new ApplicationException("No se encontraró la licencia de uso del producto.");
+											throw new ApplicationException("No se encontraron contratos vigentes asociados al producto.");
 								}
 							}
 							catch (Exception exception)
