@@ -179,8 +179,8 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 				documento.IntTransaccion = paramtros.StrTransaccionDoc;
 				documento.StrTercero = tercero.StrIdTercero;
-				documento.DatFecha = Cl_Fecha.GetFecha();
-				documento.DatVencimiento = Cl_Fecha.GetFecha();
+				documento.DatFecha = Cl_Fecha.GetFecha().Date;
+				documento.DatVencimiento = Cl_Fecha.GetFecha().Date;
 				documento.StrMoneda = "0";
 				documento.IntTranAux = "0";
 				documento.IntBodega = paramtros.StrBodegaDoc;
