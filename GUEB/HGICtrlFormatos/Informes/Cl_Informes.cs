@@ -933,6 +933,12 @@ namespace HGICtrlFormatos.Informes
 										Campo.Borders = DevExpress.XtraPrinting.BorderSide.Right;
 										break;
 									}
+								case 8:
+									{
+										//Abajo
+										Campo.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
+										break;
+									}
 								case 14:
 									{
 										borde = (DevExpress.XtraPrinting.BorderSide)(DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Right);
