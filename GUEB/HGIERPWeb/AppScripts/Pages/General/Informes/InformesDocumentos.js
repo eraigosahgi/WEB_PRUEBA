@@ -180,6 +180,9 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							dataGrid._options.dataSource[6].Texto = "*";
 						}
 
+						if (txt_hgi_Tipo_Fecha_Informe_Documentos == "Fecha")
+							txt_hgi_Fecha_Hasta_Informe_Documentos = txt_hgi_Fecha_Desde_Informe_Documentos;
+
 						var reporte = {
 							InformePadre: "2310411",
 							Informe: txt_hgi_Informe_Documentos,
