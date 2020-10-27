@@ -219,6 +219,7 @@
     <Content Include="AppScripts\Pages\Login\Autenticacion.js" />
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
     <Content Include="AppScripts\Pages\PagosElectronicos\PagoExterno.js" />
+    <Content Include="AppScripts\Pages\Utilitarios\Hgi\Registro.js" />
     <Content Include="AppScripts\Services\Administracion\SrvFormatosNet.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosDocAdicionalDIAN.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosNotasDIAN.js" />
@@ -3198,6 +3199,7 @@
     <Content Include="Views\Pages\Login\Autenticacion.html" />
     <Content Include="Views\Pages\Login\RestablecerClave.html" />
     <Content Include="Views\Pages\PagosElectronicos\PagoExterno.html" />
+    <Content Include="Views\Pages\Utilitarios\Hgi\Registro.html" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>

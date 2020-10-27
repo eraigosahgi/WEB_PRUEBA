@@ -4,8 +4,8 @@
 })
 .service('SrvLicenciamiento', function ($http, $location, $q) {
 
-	this.ValidacionLicencia = function (identificacion_empresa) {
-		return $http.get('/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + identificacion_empresa).then(function (response) {
+	this.ValidacionLicencia = function (identificacion_empresa, eliminar_archivo) {
+		return $http.get('/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + identificacion_empresa + '&eliminar_archivo=' + eliminar_archivo).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

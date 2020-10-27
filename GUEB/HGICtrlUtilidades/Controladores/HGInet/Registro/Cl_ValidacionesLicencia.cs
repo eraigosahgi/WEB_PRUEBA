@@ -164,7 +164,7 @@ namespace HGICtrlUtilidades
 		/// <param name="url_plataforma">url de plataforma de servicios para obtener la ruta de licencia.</param>
 		/// <param name="ruta_fisica">ruta fisica para el almacenamiento de la información</param>
 		/// <returns></returns>
-		public RespuestaLicenciamiento ProcesarLicencia(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_plataforma, string ruta_fisica)
+		public RespuestaLicenciamiento ProcesarLicencia(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_plataforma, string ruta_fisica, bool eliminar_archivo = false)
 		{
 			try
 			{
@@ -175,39 +175,50 @@ namespace HGICtrlUtilidades
 
 				bool valida_licencia = true;
 
-				//validar existencia de archivo.
-				if (File.Exists(ruta_licencia_completa))
+				if (eliminar_archivo)
 				{
-					var webRequest = WebRequest.Create(ruta_licencia_completa);
-
-					using (var response = webRequest.GetResponse())
-					using (var content = response.GetResponseStream())
-					using (var reader = new StreamReader(content))
+					try
 					{
-						string json = reader.ReadToEnd();
+						Cl_Archivo.Borrar(ruta_licencia_completa);
+					}
+					catch (Exception) { }
+				}
+				else
+				{
+					//validar existencia de archivo.
+					if (File.Exists(ruta_licencia_completa))
+					{
+						var webRequest = WebRequest.Create(ruta_licencia_completa);
 
-						if (!string.IsNullOrWhiteSpace(json))
+						using (var response = webRequest.GetResponse())
+						using (var content = response.GetResponseStream())
+						using (var reader = new StreamReader(content))
 						{
-							try
-							{
-								respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciamiento>(json);
+							string json = reader.ReadToEnd();
 
-								if (respuesta_licencia != null)
-								{
-									if (respuesta_licencia.DatosAdicionales != null)
-									{
-										//Valida si se debe validar o no la licencia.
-										if (respuesta_licencia.DatosAdicionales.FechaProximaValidacion != null)
-											if (respuesta_licencia.DatosAdicionales.FechaProximaValidacion.Date >= Cl_Fecha.GetFecha().Date)
-												valida_licencia = false;
-									}
-									else
-										valida_licencia = true;
-								}
-							}
-							catch (Exception)
+							if (!string.IsNullOrWhiteSpace(json))
 							{
-								valida_licencia = true;
+								try
+								{
+									respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciamiento>(json);
+
+									if (respuesta_licencia != null)
+									{
+										if (respuesta_licencia.DatosAdicionales != null)
+										{
+											//Valida si se debe validar o no la licencia.
+											if (respuesta_licencia.DatosAdicionales.FechaProximaValidacion != null)
+												if (respuesta_licencia.DatosAdicionales.FechaProximaValidacion.Date >= Cl_Fecha.GetFecha().Date)
+													valida_licencia = false;
+										}
+										else
+											valida_licencia = true;
+									}
+								}
+								catch (Exception)
+								{
+									valida_licencia = true;
+								}
 							}
 						}
 					}
@@ -229,7 +240,6 @@ namespace HGICtrlUtilidades
 							}
 						}
 					}
-
 				}
 
 				return respuesta_licencia;
@@ -240,7 +250,7 @@ namespace HGICtrlUtilidades
 			}
 		}
 
-		public RespuestaLicenciaHappgi ProcesarLicenciaHappgi(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_plataforma, string ruta_fisica)
+		public RespuestaLicenciaHappgi ProcesarLicenciaHappgi(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_plataforma, string ruta_fisica, bool eliminar_archivo = false)
 		{
 			try
 			{
@@ -252,36 +262,46 @@ namespace HGICtrlUtilidades
 
 				bool valida_licencia = true;
 
-				//validar existencia de archivo.
-				if (File.Exists(ruta_licencia_completa))
+				if (eliminar_archivo)
 				{
-					var webRequest = WebRequest.Create(ruta_licencia_completa);
-
-					using (var response = webRequest.GetResponse())
-					using (var content = response.GetResponseStream())
-					using (var reader = new StreamReader(content))
+					try
 					{
-						string json = reader.ReadToEnd();
+						Cl_Archivo.Borrar(ruta_licencia_completa);
+					}
+					catch (Exception) { }
+				}
+				else
+				{               //validar existencia de archivo.
+					if (File.Exists(ruta_licencia_completa))
+					{
+						var webRequest = WebRequest.Create(ruta_licencia_completa);
 
-						if (!string.IsNullOrWhiteSpace(json))
+						using (var response = webRequest.GetResponse())
+						using (var content = response.GetResponseStream())
+						using (var reader = new StreamReader(content))
 						{
-							try
-							{
-								respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciaHappgi>(json);
+							string json = reader.ReadToEnd();
 
-								if (respuesta_licencia != null)
-								{
-									//Valida si se debe validar o no la licencia.
-									if (respuesta_licencia.FechaProximaValidacion != null)
-										if (respuesta_licencia.FechaProximaValidacion.Date >= Cl_Fecha.GetFecha().Date)
-											valida_licencia = false;
-										else
-											valida_licencia = true;
-								}
-							}
-							catch (Exception)
+							if (!string.IsNullOrWhiteSpace(json))
 							{
-								valida_licencia = true;
+								try
+								{
+									respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciaHappgi>(json);
+
+									if (respuesta_licencia != null)
+									{
+										//Valida si se debe validar o no la licencia.
+										if (respuesta_licencia.FechaProximaValidacion != null)
+											if (respuesta_licencia.FechaProximaValidacion.Date >= Cl_Fecha.GetFecha().Date)
+												valida_licencia = false;
+											else
+												valida_licencia = true;
+									}
+								}
+								catch (Exception)
+								{
+									valida_licencia = true;
+								}
 							}
 						}
 					}

@@ -15,11 +15,10 @@ namespace HGIERPWeb.Controllers.Registro
 		[AllowAnonymous]
 		[HttpGet]
 		[Route("Api/Licenciamiento/ValidacionLicencia")]
-		public HttpResponseMessage ValidacionLicencia(string identificacion_empresa)
+		public HttpResponseMessage ValidacionLicencia(string identificacion_empresa, bool eliminar_archivo = false)
 		{
 			try
 			{
-
 				string cod_app = CodigosAplicativo.Happgi.GetHashCode().ToString();
 
 				Peticion objeto_peticion = new Peticion();
@@ -41,7 +40,7 @@ namespace HGIERPWeb.Controllers.Registro
 
 				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
 
-				RespuestaLicenciaHappgi respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica);
+				RespuestaLicenciaHappgi respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica, eliminar_archivo);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_licencia);
 			}
