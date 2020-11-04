@@ -639,3 +639,15 @@ var TipoFiltro =
 { Codigo: "1", Texto: 'Código' },
 { Codigo: "2", Texto: 'Descripción' }
 ];
+
+function nobackbutton() {
+
+	window.location.hash = "Ecommerce";
+
+	window.location.hash = "Again-No-back-button"; //chrome
+
+	window.onhashchange = function () {
+		window.location.hash = "Ecommerce";
+	}
+
+}
