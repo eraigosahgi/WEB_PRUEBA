@@ -17,7 +17,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 {
 	public class EmpresasApiController : ApiController
 	{
-		private string CodigoOpcion = CodigosPermisos.Empresas;		
+		private string CodigoOpcion = CodigosPermisos.Empresas;
 		/// <summary>
 		/// actualiza el permiso según la aplicación actual del Token
 		/// </summary>
@@ -968,6 +968,69 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Empresas/ConsultarPorCodigoSinPermiso")]
+		public HttpResponseMessage ConsultarPorCodigoSinPermiso(int codigo_empresa)
+		{
+			try
+			{
+				ActualizarPermisoAplicacion();
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+
+				TblEmpresas empresa = _empresa.Consultar(codigo_empresa);
+
+				var resultado = new
+				{
+					empresa.IntApl1,
+					empresa.IntApl2,
+					empresa.IntApl3,
+					empresa.IntApl4,
+					empresa.IntAutoRetenedor,
+					empresa.IntIdEmpresa,
+					empresa.IntGranContribuyente,
+					empresa.IntRegimen,
+					empresa.IntResp05,
+					empresa.IntResp07,
+					empresa.IntResp09,
+					empresa.IntResp35,
+					empresa.IntTipoPersona,
+					empresa.StrActividad,
+					empresa.StrCiudad,
+					empresa.StrDireccion,
+					empresa.StrDV,
+					empresa.StrEan,
+					empresa.StrEmpresa,
+					empresa.StrFax,
+					empresa.StrMail,
+					empresa.StrNit,
+					empresa.StrSerialCloudServices,
+					empresa.StrSerialFacturaE,
+					empresa.StrTelefono,
+					empresa.StrTipoId,
+					empresa.StrWeb,
+					empresa.strResolContri,
+					Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : ""
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 
 		[JwtAuthentication]
 		[HttpGet]

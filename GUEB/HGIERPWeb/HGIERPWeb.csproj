@@ -236,6 +236,7 @@
     <Content Include="AppScripts\Services\Contable\Procesos\SrvCierreAnual.js" />
     <Content Include="AppScripts\Services\Contable\Procesos\SrvGruposContables.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceDoc.js" />
+    <Content Include="AppScripts\Services\Ecommerce\SrvProcesosEcommerce.js" />
     <Content Include="AppScripts\Services\General\ApiFE\SrvFEResolucion.js" />
     <Content Include="AppScripts\Services\General\Contable\SrvPlanContable.js" />
     <Content Include="AppScripts\Services\General\DatosFijos.js" />
@@ -3242,6 +3243,7 @@
     <Compile Include="Contact.aspx.designer.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controllers\Ecommerce\ProcesosEcommerceController.cs" />
     <Compile Include="Controllers\Pagos\PagosElectronicosApiController.cs" />
     <Compile Include="Controllers\Registro\LicenciamientoApiController.cs" />
     <Compile Include="Default.aspx.cs">
@@ -3284,6 +3286,10 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\HGICtrlAdministrativo\HGICtrlAdministrativo.csproj">
+      <Project>{D013F0B4-5666-433C-A4DF-6C9B87D5675E}</Project>
+      <Name>HGICtrlAdministrativo</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGICtrlGeneral\HGICtrlGeneral.csproj">
       <Project>{A5413CED-8E8E-4032-A59E-38304DCD1723}</Project>
       <Name>HGICtrlGeneral</Name>

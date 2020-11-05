@@ -82,3 +82,20 @@ var myInterceptorToken = function ($q) {
 	}
 }
 
+
+var Interceptor2 = function ($q) {
+	return {
+		//Inicia Proceso
+		request: function (config) {
+			config.headers = config.headers || {};
+			return config;
+		},
+		//Termina correctamente
+		response: function (result) {
+			return result;
+		},
+		responseError: function (rejection) {
+			return $q.reject(rejection);
+		}
+	}
+}

@@ -1,4 +1,4 @@
-﻿app.controller('ControllerConfirmarCompra', function ControllerConfirmarCompra($scope, $rootScope, $http, $location, SrvComboTabla, SrvEcommerceDoc, SrvCiudades, SrvDatosFijos) {
+﻿app.controller('ControllerConfirmarCompra', function ControllerConfirmarCompra($scope, $rootScope, $http, $location, SrvComboTabla, SrvEcommerceDoc, SrvCiudades, SrvDatosFijos, SrvProcesosEcommerce) {
 
 
 	var ValidarConfirmarCompra = "ValidarConfirmarCompra";
@@ -18,7 +18,7 @@
 
 	$("#txtConfirmarCompraIdentificacion").dxNumberBox({
 		tabIndex: 10001,
-		value: "",		
+		value: "",
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
@@ -277,13 +277,22 @@
 		} else {
 
 			lista_seleccion = JSON.parse(seleccion_session);
-			$scope.SeleccionProductos = lista_seleccion;
 
-			i = lista_seleccion.length;
+			SrvProcesosEcommerce.ValidarItems(lista_seleccion).then(function (data) {
+				$scope.SeleccionProductos = data;
 
-			for (var i = 0; i < lista_seleccion.length; i++) {
-				total_compra = lista_seleccion[i].PrecioTotal + total_compra;
-			}
+				i = lista_seleccion.length;
+
+				for (var i = 0; i < lista_seleccion.length; i++) {
+					total_compra = lista_seleccion[i].PrecioTotal + total_compra;
+				}
+			}, function errorCallback(response) {
+				$('#wait').hide();
+				swal.fire({
+					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
+			});
+
 		}
 
 		CargarValores(lista_seleccion);
@@ -298,9 +307,9 @@
 			Actualiza_Maestro_Tipo_Identificacion(data);
 		});
 
-		
 
-		
+
+
 
 	}
 

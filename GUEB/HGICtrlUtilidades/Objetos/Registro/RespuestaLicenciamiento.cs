@@ -117,6 +117,11 @@ namespace HGICtrlUtilidades
 		public int NumeroAccesosApp { get; set; }
 
 		/// <summary>
+		/// Código de la empresa para la autenticación
+		/// </summary>
+		public short CodigoEmpresa { get; set; }
+
+		/// <summary>
 		/// Indica la fecha de la próxima validación de la licencia
 		/// </summary>
 		public DateTime FechaProximaValidacion { get; set; }

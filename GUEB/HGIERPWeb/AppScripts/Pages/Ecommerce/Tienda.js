@@ -1,5 +1,5 @@
-﻿var app = angular.module('app', ['dx', "ngRoute", "AppSrvComboTabla", 'AppSrvLicenciamiento', 'AppSrvAutenticacion', "AppSrvProductos", "AppSrvCiudades", "AppSrvDatosFijos"]);
-app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope, $rootScope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvProdParametro1, SrvCategoriasProd, SrvProductos, SrvDatosFijos) {
+﻿var app = angular.module('app', ['dx', "ngRoute", "AppSrvComboTabla", 'AppSrvLicenciamiento', 'AppSrvAutenticacion', "AppSrvProductos", "AppSrvCiudades", "AppSrvDatosFijos", "AppSrvEmpresas"]);
+app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope, $rootScope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvProdParametro1, SrvCategoriasProd, SrvProductos, SrvDatosFijos, SrvProcesosEcommerce, SrvEmpresas) {
 
 	//REVISAR ORDERBY EN CONSULTA DE PRODUCTOS.
 
@@ -57,6 +57,19 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							CargarProductos(false);
 
 							CargarFiltros();
+
+							SrvEmpresas.ObtenerPorCodigoSinPermiso(1).then(function (response) {
+								$('#LblEmailEmpresa').text(response.StrMail);
+								$('#LblTelefonoEmpresa').text(response.StrTelefono);
+								
+								if (response.Logo != undefined && response.Logo != "") {
+									$('#logo_empresa').attr("src", "data:image/png;base64, " + response.Logo);
+									$('#logo_empresa').show();
+								} else {
+									$('#logo_empresa').hide();
+								}
+							});
+
 
 							SrvCategoriasProd.ObtenerSinPermiso(true, true).then(function (response) {
 								var lista_categorias = [];
@@ -409,6 +422,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							CodigoUnidadPrincipal: response[i].CodigoUnidadPrincipal,
 							IdSeguridad: response[i].IdSeguridad,
 							Imagenes: response[i].imagenes,
+							ClaveSeguridad: "",
 						};
 
 						lista_productos.push(data);
@@ -589,9 +603,13 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							lista_seleccion[i].CantidadProducto = cantidad_item;
 							lista_seleccion[i].PrecioTotal = cantidad_item * lista_seleccion[i].PrecioConIva;
 
-							sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
-							$rootScope.CargarResumenCarrito();
-							DevExpress.ui.notify("El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " ha sido actualizado.", 'info', 3000);
+							SrvProcesosEcommerce.GenerarClave(lista_seleccion[i]).then(function (data) {
+								lista_seleccion[i].ClaveSeguridad = data.ClaveSeguridad;
+
+								sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
+								$rootScope.CargarResumenCarrito();
+								DevExpress.ui.notify("El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " ha sido actualizado.", 'info', 3000);
+							});
 						}
 					}
 					break;
@@ -607,14 +625,15 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					value: datos_producto.CantidadProducto
 				});
 
-				lista_seleccion.push(datos_producto);
-				sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
+				SrvProcesosEcommerce.GenerarClave(datos_producto).then(function (data) {
+					datos_producto.ClaveSeguridad = data.ClaveSeguridad;
+					lista_seleccion.push(datos_producto);
+					sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
+					$rootScope.CargarResumenCarrito();
+					document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + datos_producto.CodigoControl).style.visibility = "visible";
+					DevExpress.ui.notify("El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " fue agregado a su carrito.", 'warning', 3000);
+				});
 
-				$rootScope.CargarResumenCarrito();
-
-				document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + datos_producto.CodigoControl).style.visibility = "visible";
-
-				DevExpress.ui.notify("El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " fue agregado a su carrito.", 'warning', 3000);
 			}
 		}
 

@@ -315,9 +315,49 @@ namespace HGICtrlAdministrativo.Ecommerce
 			public decimal PrecioTotal { get; set; }
 			public string CodigoUnidadPrincipal { get; set; }
 			public Guid IdSeguridad { get; set; }
+			public string ClaveSeguridad { get; set; }
 
 		}
 
+		public class Ctrl_ValidacionesEcommerce
+		{
+
+			public string GenerarClave(ObjCarroCompras producto)
+			{
+				try
+				{
+					string texto = string.Format("{0}{1}{2}{3}", producto.CodigoProducto, producto.CantidadProducto, producto.PrecioConIva, producto.IdSeguridad);
+					string clave = Cl_Seguridad.Encriptar_SHA512(texto);
+
+					return clave;
+				}
+				catch (Exception exception)
+				{
+					throw new ApplicationException(exception.Message, exception.InnerException);
+				}
+			}
+
+
+			public List<ObjCarroCompras> ValidarItems(List<ObjCarroCompras> carro_de_compras)
+			{
+				try
+				{
+					foreach (var item in carro_de_compras)
+					{
+						string clave_validacion = GenerarClave(item);
+
+						if (!item.ClaveSeguridad.Equals(clave_validacion))
+							throw new ApplicationException("Se ha detectado una infracción de seguridad.");
+					}
+
+					return carro_de_compras;
+				}
+				catch (Exception exception)
+				{
+					throw new ApplicationException(exception.Message, exception.InnerException);
+				}
+			}
+		}
 
 
 		#region Actualizar
@@ -505,6 +545,8 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 		#endregion
 	}
+
+
 }
 
 

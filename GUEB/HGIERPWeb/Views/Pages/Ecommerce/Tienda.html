@@ -80,7 +80,12 @@
 	<script src="../../../AppScripts/Services/General/Localizacion/SrvCiudades.js?vjs2020611"></script>
 	<script src="../../../AppScripts/Services/Ecommerce/SrvEcommerceDoc.js?vjs2020611"></script>
 	<script src="../../../AppScripts/Services/General/DatosFijos.js?vjs2020611"></script>
+	<script src="../../../AppScripts/Services/Ecommerce/SrvProcesosEcommerce.js?vjs2020611"></script>
+	<script src="../../../AppScripts/Services/Configuracion/SrvEmpresas.js?vjs2020611"></script>
+
 </head>
+
+
 <body ng-app="app" ng-controller="ControllerCarroCompras" style="background-color:white" onload="nobackbutton();">
 
 	<div id="wait" style="display: none; z-index: 9999;">
@@ -89,225 +94,253 @@
 			<img class="divImgLoading" style="position: absolute; left: 25%; top: 10%; z-index: 9999; width: 50%; height: auto;" src="../../../assets/img/LoadingEcommerce.gif" />
 		</div>
 	</div>
+	<div class="content-wrapper">
+		<div class="content">
 
-
-	<div class="navbar navbar-expand-md navbar-dark">
-		<div class="d-md-none">
-			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-mobile">
-				<i class="icon-tree5"></i>
-			</button>
-		</div>
-		<div class="collapse navbar-collapse" id="navbar-mobile">
-
-			<span class="navbar-text ml-md-3">
-
-			</span>
-
-			<ul class="navbar-nav ml-md-auto">
-				<li class="nav-item dropdown dropdown-user" style="margin-top:3px;">
-					<a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
-						<span class="icon-cart5" style="margin-right:1%"></span>
-						<span id="items_carrito"></span>
+			<div class="navbar navbar-expand-md navbar-default" style="border-bottom-color:lightgray">
+				<div class="wmin-0 mr-0">
+					<a href="Master.html" class="d-inline-block">
+						<img class="img-responsive" style="width:10% !important;" id="logo_empresa" />
 					</a>
-					<div class="dropdown-menu dropdown-menu-right">
-
-
-						<div class="dropdown-content-body dropdown-scrollable">
-
-							<div id="PanelCarritoVacio" class="text-center">
-								<div class="font-size-lg text-muted" style="margin-bottom: -3%">
-									<a href="#" class="btn bg-transparent border-warning-400 text-warning-400 rounded-round border-2 btn-icon mr-3 legitRipple">
-										<i class="icon-cart5"></i>
-									</a><br />
-									El carrito está vacío
-								</div>
-							</div>
-							<div class="dropdown-item" data-ng-repeat="item in SeleccionProductos">
-								<img class="img-responsive" src="{{item.ImagenPresentacion}}" />
-								<div class="media-body">
-									<a href="#" style="margin-bottom: -4%">{{item.DescripcionProducto}}</a>
-									<div class="font-size-sm text-muted" style="margin-bottom: -3%">{{item.CantidadProducto}} - {{item.CodigoUnidadPrincipal}}</div>
-									<div class="font-size-sm text-muted" style="margin-bottom: -3%">{{item.PrecioTotal | currency:"$"}}</div>
-								</div>
-							</div>
-						</div>
-
-						<div class="dropdown-content-footer bg-light text-center">
-							<div>
-								<a href="#" class="font-size-sm line-height-sm text-uppercase font-weight-semibold text-grey mr-auto">Total</a>
-								<label class="text-grey" id="TotalCompra"></label>
-								<br /><br />
-								<a class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer" data-ng-click="ConsultarDetalleOrden()">Ver Detalle</a>
-							</div>
-						</div>
-					</div>
-				</li>
-			</ul>
-		</div>
-	</div>
-
-	<ul class="fab-menu fab-menu-fixed fab-menu-bottom-right" data-fab-toggle="click">
-		<li>
-			<a class="fab-menu-btn btn bg-orange-400 btn-float btn-rounded btn-icon legitRipple scrollToTop">
-				<i class="fab-icon-open icon-arrow-up16"></i>
-			</a>
-		</li>
-	</ul>
-
-	<div id="ListaProductosEcommerce" class="row" style="margin:1%">
-
-		<div class="card card-flat border-top-orange-400 col-md-2">
-
-			<!--<div style="margin-bottom: 1%; margin-top: 5%">
-				<div id="SelectOrdenBusqueda"></div>
-			</div>-->
-
-			<div style="margin-bottom: 1%;margin-top: 5%">
-				<i class="icon-search4"></i>
-				<label>Buscar por:</label>
-				<div id="SelectTipoFiltro"></div>
-			</div>
-
-			<div style="margin-bottom: 1%">
-				<label>Filtro Búsqueda:</label>
-				<div id="TextoBusqueda"></div>
-			</div>
-
-			<div id="BotonFiltrar" style="margin-bottom: 5%; margin-top: 5%"></div>
-
-			<label class="text-semibold text-uppercase" style="margin-top: 3%;"><i class="icon-list"></i>&nbsp;&nbsp;Categorías</label>
-			<div style="overflow-y: auto; max-height: 400px">
-				<div id="ListCategorias"></div>
-			</div>
-			<label class="text-semibold text-uppercase" style="margin-top: 5%"><i class="icon-list"></i>&nbsp;&nbsp;{{TextoPrm1}}</label>
-			<div style="overflow-y: auto; max-height: 400px">
-				<div id="ListParametros"></div>
-			</div>
-
-			<br />
-		</div>
-
-		<div class="col-md-10">
-			<div class="col-lg-12 col-sm-12 col-xs-12 text-right">
-				<div id="BotonLimpiarSeleccion" style="margin-bottom: 1%"></div>
-				<div id="BotonLimpiarFiltros" style="margin-bottom: 1%"></div>
-				<div id="BotonVerDetalle" style="margin-bottom: 1%"></div>
-			</div>
-
-			<div class="row">
-				<div class="col-lg-2 col-md-3 col-sm-4 col-xs-12" data-ng-repeat="item in ListaProductosPlantilla1">
-					<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
-
-						<div class="thumbnail">
-							<div class="thumb producto prod-first text-center img-responsive">
-								<img src="{{item.ImagenPresentacion}}" style="width: 90%; height: 150px; margin-top: 2%; " />
-
-								<div class="ProductoAdd" id="PanelAgregadoPlantilla1{{item.CodigoControl}}" style="visibility: hidden; height: 220px;">
-									<label class="TextProductoAdd">Producto Agregado</label>
-								</div>
-							</div>
-
-							<div class="caption">
-								<div class="text-danger text-semibold" style="font-size: medium">
-									{{item.PrecioConIva | currency:"$"}}
-								</div>
-								<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%">
-									Código:
-								</label>
-								<br />
-								<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%">
-									{{item.CodigoProducto}}
-								</label>
-
-								<div style="margin-bottom: 6%; height: 50px;">
-									<label>{{item.DescripcionProducto}}</label>
-								</div>
-							</div>
-
-							<div class="row" style="margin: 2%">
-								<div class="col-md-5"><div id="CantPlantilla1{{item.CodigoControl}}"></div></div>
-								<div class="col-md-7">
-									<a style="padding: .2375rem .675rem !important; margin-top:4%" id="BtnAgregarPlantilla1{{item.CodigoControl}}" class="btn bg-orange-400 btn-raised  btn-xs active legitRipple" data-ng-click="AgregarProducto(item)">Agregar</a>
-								</div>
-							</div>
-
-						</div>
-
-					</div>
-					<div data-ng-if="$last" data-ng-init="CargarControlesCantidad()"></div>
 				</div>
-			</div>
+				<div class="d-md-none">
+					<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-mobile">
+						<i class="icon-tree5"></i>
+					</button>
+				</div>
+				<div class="collapse navbar-collapse" id="navbar-mobile">
+					<ul class="navbar-nav">
+						<li class="nav-item">
+							<a class="badge mr-md-auto" style="cursor:pointer; margin-top:14%">
+								<span class="icon-mention" style="margin-right:1%"></span>
+								<span id="LblEmailEmpresa"></span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="badge mr-md-auto" style="cursor:pointer; margin-top:14%">
+								<span class="icon-phone" style="margin-right:1%;"></span>
+								<span id="LblTelefonoEmpresa"></span>
+							</a>
+						</li>
+						<li class="nav-item dropdown dropdown-user" style="margin-top:3px;">
+							<a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
+								<span class="icon-cart5" style="margin-right:1%"></span>
+								<span id="items_carrito"></span>
+							</a>
+							<div class="dropdown-menu dropdown-menu-right">
 
-			<div class="row">
 
-				<div class="col-lg-2 col-md-3 col-sm-4 col-xs-12" data-ng-repeat="item in ListaProductosPlantilla2">
-					<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
+								<div class="dropdown-content-body dropdown-scrollable">
 
-						<div class="producto prod-first">
+									<div id="PanelCarritoVacio" class="text-center">
+										<div class="font-size-lg text-muted" style="margin-bottom: -3%">
+											<a href="#" class="btn bg-transparent border-warning-400 text-warning-400 rounded-round border-2 btn-icon mr-3 legitRipple">
+												<i class="icon-cart5"></i>
+											</a><br />
+											El carrito está vacío
+										</div>
+									</div>
+									<div class="dropdown-item" data-ng-repeat="item in SeleccionProductos">
+										<img class="img-responsive" src="{{item.ImagenPresentacion}}" />
+										<div class="media-body">
+											<a href="#" style="margin-bottom: -4%">{{item.DescripcionProducto}}</a>
+											<div class="font-size-sm text-muted" style="margin-bottom: -3%">{{item.CantidadProducto}} - {{item.CodigoUnidadPrincipal}}</div>
+											<div class="font-size-sm text-muted" style="margin-bottom: -3%">{{item.PrecioTotal | currency:"$"}}</div>
+										</div>
+									</div>
+								</div>
 
-							<div class="text-center img-responsive">
-								<img src="{{item.ImagenPresentacion}}" style="width: 90%; height: 150px; margin-top: 2%; " />
-							</div>
-
-							<div class="text-danger text-semibold" style="font-size: 15px; margin-top: 10%; margin-left: 2%;">
-								{{item.PrecioConIva | currency:"$"}}
-							</div>
-							<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">Código:</label>
-							<div style="margin-bottom: 4%; height: 30px;">
-								<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">{{item.CodigoProducto}}</label>
-							</div>
-
-							<div class="ProductoAdd" id="PanelAgregadoPlantilla2{{item.CodigoControl}}" style="visibility: hidden; height: 170px;">
-								<label class="TextProductoAdd">Producto Agregado</label>
-							</div>
-
-							<div class="mask">
-								<div style="height: 80px;" class="text-center">
-									<h6>{{item.DescripcionProducto}}</h6>
-									<div style="margin-top:10%">
-										<a href="#" id="BtnVerPlantilla2{{item.CodigoControl}}" data-ng-click="consultarDetalleProducto(item.CodigoProducto, 'Plantilla2', item.CodigoControl)"><span class="icon-list"></span>&nbsp;Ver Detalles</a>
+								<div class="dropdown-content-footer bg-light text-center">
+									<div>
+										<a href="#" class="font-size-sm line-height-sm text-uppercase font-weight-semibold text-grey mr-auto">Total</a>
+										<label class="text-grey" id="TotalCompra"></label>
+										<br /><br />
+										<a class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer" data-ng-click="ConsultarDetalleOrden()">Ver Detalle</a>
 									</div>
 								</div>
 							</div>
+						</li>
+					</ul>
 
-						</div>
+				</div>
+			</div>
 
-						<div class="row" style="margin: 2%">
-							<div class="col-md-5"><div id="CantPlantilla2{{item.CodigoControl}}"></div></div>
-							<div class="col-md-7">
-								<a style="padding: .2375rem .675rem !important; margin-top:4%; cursor:pointer" id="BtnAgregarPlantilla2{{item.CodigoControl}}" class="btn bg-orange-400 btn-raised  btn-xs active legitRipple" data-ng-click="AgregarProducto(item)">Agregar</a>
+			<ul class="fab-menu fab-menu-fixed fab-menu-bottom-right" data-fab-toggle="click">
+				<li>
+					<a class="fab-menu-btn btn bg-orange-400 btn-float btn-rounded btn-icon legitRipple scrollToTop">
+						<i class="fab-icon-open icon-arrow-up16"></i>
+					</a>
+				</li>
+			</ul>
+
+			<div id="ListaProductosEcommerce" class="row" style="margin:1%">
+
+				<div class="card card-flat border-top-orange-400 col-md-2">
+
+					<!--<div style="margin-bottom: 1%; margin-top: 5%">
+						<div id="SelectOrdenBusqueda"></div>
+					</div>-->
+
+					<div style="margin-bottom: 1%;margin-top: 5%">
+						<i class="icon-search4"></i>
+						<label>Buscar por:</label>
+						<div id="SelectTipoFiltro"></div>
+					</div>
+
+					<div style="margin-bottom: 1%">
+						<label>Filtro Búsqueda:</label>
+						<div id="TextoBusqueda"></div>
+					</div>
+
+					<div id="BotonFiltrar" style="margin-bottom: 5%; margin-top: 5%"></div>
+
+					<label class="text-semibold text-uppercase" style="margin-top: 3%;"><i class="icon-list"></i>&nbsp;&nbsp;Categorías</label>
+					<div style="overflow-y: auto; max-height: 400px">
+						<div id="ListCategorias"></div>
+					</div>
+					<label class="text-semibold text-uppercase" style="margin-top: 5%"><i class="icon-list"></i>&nbsp;&nbsp;{{TextoPrm1}}</label>
+					<div style="overflow-y: auto; max-height: 400px">
+						<div id="ListParametros"></div>
+					</div>
+
+					<br />
+				</div>
+
+				<div class="col-md-10">
+					<div class="col-lg-12 col-sm-12 col-xs-12 text-right">
+						<div id="BotonLimpiarSeleccion" style="margin-bottom: 1%"></div>
+						<div id="BotonLimpiarFiltros" style="margin-bottom: 1%"></div>
+						<div id="BotonVerDetalle" style="margin-bottom: 1%"></div>
+					</div>
+
+					<div class="row">
+						<div class="col-lg-2 col-md-3 col-sm-4 col-xs-12" data-ng-repeat="item in ListaProductosPlantilla1">
+							<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
+
+								<div class="thumbnail">
+									<div class="thumb producto prod-first text-center img-responsive">
+										<img src="{{item.ImagenPresentacion}}" style="width: 90%; height: 150px; margin-top: 2%; " />
+
+										<div class="ProductoAdd" id="PanelAgregadoPlantilla1{{item.CodigoControl}}" style="visibility: hidden; height: 220px;">
+											<label class="TextProductoAdd">Producto Agregado</label>
+										</div>
+									</div>
+
+									<div class="caption">
+										<div class="text-danger text-semibold" style="font-size: medium">
+											{{item.PrecioConIva | currency:"$"}}
+										</div>
+										<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%">
+											Código:
+										</label>
+										<br />
+										<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%">
+											{{item.CodigoProducto}}
+										</label>
+
+										<div style="margin-bottom: 6%; height: 50px;">
+											<label>{{item.DescripcionProducto}}</label>
+										</div>
+									</div>
+
+									<div class="row" style="margin: 2%">
+										<div class="col-md-5"><div id="CantPlantilla1{{item.CodigoControl}}"></div></div>
+										<div class="col-md-7">
+											<a style="padding: .2375rem .675rem !important; margin-top:4%" id="BtnAgregarPlantilla1{{item.CodigoControl}}" class="btn bg-orange-400 btn-raised  btn-xs active legitRipple" data-ng-click="AgregarProducto(item)">Agregar</a>
+										</div>
+									</div>
+
+								</div>
+
 							</div>
+							<div data-ng-if="$last" data-ng-init="CargarControlesCantidad()"></div>
 						</div>
+					</div>
 
+					<div class="row">
+
+						<div class="col-lg-2 col-md-3 col-sm-4 col-xs-12" data-ng-repeat="item in ListaProductosPlantilla2">
+							<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
+
+								<div class="producto prod-first">
+
+									<div class="text-center img-responsive">
+										<img src="{{item.ImagenPresentacion}}" style="width: 90%; height: 150px; margin-top: 2%; " />
+									</div>
+
+									<div class="text-danger text-semibold" style="font-size: 15px; margin-top: 10%; margin-left: 2%;">
+										{{item.PrecioConIva | currency:"$"}}
+									</div>
+									<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">Código:</label>
+									<div style="margin-bottom: 4%; height: 30px;">
+										<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">{{item.CodigoProducto}}</label>
+									</div>
+
+									<div class="ProductoAdd" id="PanelAgregadoPlantilla2{{item.CodigoControl}}" style="visibility: hidden; height: 170px;">
+										<label class="TextProductoAdd">Producto Agregado</label>
+									</div>
+
+									<div class="mask">
+										<div style="height: 80px;" class="text-center">
+											<h6>{{item.DescripcionProducto}}</h6>
+											<div style="margin-top:10%">
+												<a href="#" id="BtnVerPlantilla2{{item.CodigoControl}}" data-ng-click="consultarDetalleProducto(item.CodigoProducto, 'Plantilla2', item.CodigoControl)"><span class="icon-list"></span>&nbsp;Ver Detalles</a>
+											</div>
+										</div>
+									</div>
+
+								</div>
+
+								<div class="row" style="margin: 2%">
+									<div class="col-md-5"><div id="CantPlantilla2{{item.CodigoControl}}"></div></div>
+									<div class="col-md-7">
+										<a style="padding: .2375rem .675rem !important; margin-top:4%; cursor:pointer" id="BtnAgregarPlantilla2{{item.CodigoControl}}" class="btn bg-orange-400 btn-raised  btn-xs active legitRipple" data-ng-click="AgregarProducto(item)">Agregar</a>
+									</div>
+								</div>
+
+
+							</div>
+							<div data-ng-if="$last" data-ng-init="CargarControlesCantidad()"></div>
+						</div>
 
 					</div>
-					<div data-ng-if="$last" data-ng-init="CargarControlesCantidad()"></div>
+
+
+					<div class="text-center col-md-12 col-sm-12 col-xs-12" id="PanelBotonCarga">
+						<div id="BotonCargarMas"></div>
+					</div>
 				</div>
 
 			</div>
 
-
-			<div class="text-center col-md-12 col-sm-12 col-xs-12" id="PanelBotonCarga">
-				<div id="BotonCargarMas"></div>
+			<div id="PnlDetalleProducto" class="card-box" style="padding:40px; display:none;">
+				<div data-ng-include="'/Views/Pages/Ecommerce/DetalleProducto.html'"></div>
 			</div>
+
+			<div id="PnlDetalleOrden" class="card-box" style="padding:40px; display:none;">
+				<div data-ng-include="'/Views/Pages/Ecommerce/DetalleOrden.html'"></div>
+			</div>
+
+			<div id="PnlConfirmarCompra" class="card-box" style="padding:40px; display:none;">
+				<div data-ng-include="'/Views/Pages/Ecommerce/ConfirmarCompra.html'"></div>
+			</div>
+
+			<div id="PnlDetalleCompra" class="card-box" style="padding:40px; display:none;">
+				<div data-ng-include="'/Views/Pages/Ecommerce/DetalleCompra.html'"></div>
+			</div>
+
 		</div>
-
 	</div>
 
-	<div id="PnlDetalleProducto" class="card-box" style="padding:40px; display:none;">
-		<div data-ng-include="'/Views/Pages/Ecommerce/DetalleProducto.html'"></div>
+
+	<div class="navbar navbar-expand-lg navbar-light">
+		<div class="navbar-collapse collapse" id="navbar-footer">
+			<span class="navbar-text">
+				Copyright © 2020 E-commerce by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a> Todos los derechos reservados.
+			</span>
+		</div>
 	</div>
 
-	<div id="PnlDetalleOrden" class="card-box" style="padding:40px; display:none;">
-		<div data-ng-include="'/Views/Pages/Ecommerce/DetalleOrden.html'"></div>
-	</div>
 
-	<div id="PnlConfirmarCompra" class="card-box" style="padding:40px; display:none;">
-		<div data-ng-include="'/Views/Pages/Ecommerce/ConfirmarCompra.html'"></div>
-	</div>
-
-	<div id="PnlDetalleCompra" class="card-box" style="padding:40px; display:none;">
-		<div data-ng-include="'/Views/Pages/Ecommerce/DetalleCompra.html'"></div>
-	</div>
 
 </body>

@@ -1,189 +1,188 @@
 ﻿
-	<div  ng-app="app" ng-controller="ControllerConfirmarCompra" id="ControllerConfirmarCompra">
+<div ng-app="app" ng-controller="ControllerConfirmarCompra" id="ControllerConfirmarCompra">
 
-		<div class="row" style="max-width:99%">
-			<div class="col-lg-12" style="padding:40px">
-				<div class="card">
-					<div class="card-body">
-						<div class="row">
-							<div class="col-lg-4">
+	<div class="row" style="max-width:99%">
+		<div class="col-lg-12" style="margin-left:4%;margin-right:4%">
+			<div class="card">
+				<div class="card-body">
+					<div class="row">
+						<div class="col-lg-4">
 
+							<div class="border mt-4 rounded">
+								<h4 class="header-title p-2 mb-0">Detalle de la compra</h4>
 
-								<div class="border mt-4 rounded">
-									<h4 class="header-title p-2 mb-0">Detalle de la compra</h4>
+								<div class="table-responsive">
 
-									<div class="table-responsive">
+									<table class="table table-centered table-nowrap mb-0">
 
-										<table class="table table-centered table-nowrap mb-0">
+										<tbody>
 
-											<tbody>
+											<tr data-ng-repeat="item in SeleccionProductos">
+												<td style="width: 90px;">
+													<img src="{{item.ImagenPresentacion}}" alt="product-img" title="product-img" class="rounded" style="width:100%" height="48">
+												</td>
+												<td>
+													<a href="ecommerce-product-detail.html" class="text-body font-weight-semibold">{{item.DescripcionProducto}}</a>
+													<small class="d-block">{{item.CantidadProducto}} x {{item.PrecioProducto | currency:"$"}}</small>
+												</td>
 
-												<tr data-ng-repeat="item in SeleccionProductos">
-													<td style="width: 90px;">
-														<img src="{{item.ImagenPresentacion}}" alt="product-img" title="product-img" class="rounded" style="width:100%" height="48">
-													</td>
-													<td>
-														<a href="ecommerce-product-detail.html" class="text-body font-weight-semibold">{{item.DescripcionProducto}}</a>
-														<small class="d-block">{{item.CantidadProducto}} x {{item.PrecioProducto | currency:"$"}}</small>
-													</td>
-
-													<td class="text-right">
-														{{item.PrecioTotal | currency:"$"}}
-													</td>
-												</tr>
-												<tr class="text-right">
-													<td colspan="2">
-														<h5 class="m-0">Total:</h5>
-													</td>
-													<td class="text-right font-weight-semibold">
-														<label id="ConfirmarCompra_TotalCompra"></label>
-													</td>
-												</tr>
-											</tbody>
-										</table>
-									</div>
-
+												<td class="text-right">
+													{{item.PrecioTotal | currency:"$"}}
+												</td>
+											</tr>
+											<tr class="text-right">
+												<td colspan="2">
+													<h5 class="m-0">Total:</h5>
+												</td>
+												<td class="text-right font-weight-semibold">
+													<label id="ConfirmarCompra_TotalCompra"></label>
+												</td>
+											</tr>
+										</tbody>
+									</table>
 								</div>
-							</div>
-							<div class="col-lg-8">
-								<div class="tab-content p-3">
-									<div id="custom-v-pills-billing" role="tabpanel" aria-labelledby="custom-v-pills-billing-tab">
-										<div>
-											<h4 class="header-title">Datos del Comprador</h4>
-											<hr />
-											<form>
-												<div class="row">
-													<div class="col-md-6">
-														<div class="form-group">
-															<label for="billing-first-name">Tipo de Identificación</label>
-															<div data-hgi-combo="txtConfirmarCompraTipoIdentificacion"></div>
-														</div>
-													</div>
-													<div class="col-md-6">
-														<div class="form-group">
-															<label for="billing-last-name">Identificación</label>
-															<div id="txtConfirmarCompraIdentificacion"> </div>
-														</div>
-													</div>
-												</div>
-												<div class="row">
-													<div class="col-md-6">
-														<div class="form-group">
-															<label for="billing-first-name">Nombres</label>
-															<div id="txtConfirmarCompraNombres"></div>
-														</div>
-													</div>
-													<div class="col-md-6">
-														<div class="form-group">
-															<label for="billing-last-name">Apellidos</label>
-															<div id="txtConfirmarCompraApellidos"></div>
-														</div>
-													</div>
-												</div>
-												<div class="row">
-													<div class="col-md-6">
-														<div class="form-group">
-															<label for="billing-email-address">Correo electrónico<span class="text-danger">*</span></label>
-															<div id="txtConfirmarCompraCorreo"></div>
-														</div>
-													</div>
-													<div class="col-md-6">
-														<div class="form-group">
-															<label for="billing-phone">Teléfono <span class="text-danger">*</span></label>
-															<div id="txtConfirmarCompraTelefono"></div>
-														</div>
-													</div>
-												</div>
-												<hr />
-												<div class="row">
-													<div class="col-12">
-														<div class="form-group">
-															<label for="billing-address">Dirección </label>
-															<div id="txtConfirmarCompraDireccion"> </div>
-														</div>
-													</div>
-												</div>
-												<div class="row">
 
-													<div class="col-md-6">
-														<div class="form-group">
-															<label for="billing-state">Departamento </label>
-															<div data-hgi-combo="txtConfirmarCompraDepartamento"></div>
-														</div>
-													</div>
-													<div class="col-md-6">
-														<div class="form-group">
-															<label for="billing-town-city">Ciudad </label>
-															<div data-hgi-combo="txtConfirmarCompraCiudades"></div>
-														</div>
-													</div>
-													<div class="col-md-6">
-														<div class="form-group">
-															<label for="billing-town-zip-postal">Codigo Postal </label>
-															<div id="txtConfirmarCompraCodigoPostal"></div>
-														</div>
-													</div>
-												</div>
-												<div class="row">
-													<div class="col-12">
-														<div class="form-group">
-															<label for="billing-address">Observaciones </label>
-															<div id="txtConfirmarCompraObservaciones"> </div>
-														</div>
-													</div>
-												</div>
-												<div class="roww">
-													<div class="form-group">
-														<div id="chkAceptoTerminosYCondiciones"></div>
-													</div>
-
-												</div>
-
-
-												<div class="row" id="PnlConfirmarCompraBotonesContinuar">
-
-
-													<div class="col-md-2">
-														<div class="text-sm-left mt-2 mt-sm-0">
-															<div id="btnConfirmarCompraVerDetalle"></div>
-														</div>
-													</div>
-													<div class="col-md-4">
-														<div class="text-sm-left mt-2 mt-sm-0">
-															<div id="btnConfirmarCompraVSeguirComprando"></div>
-														</div>
-													</div>
-													<div class="col-md-6">
-														<div class="text-sm-right mt-2 mt-sm-0">
-															<div id="btnConfirmarCompraContinuar"></div>
-														</div>
-													</div>
-
-													<div class="col-md-6">
-														<div class="text-sm-right mt-2 mt-sm-0">
-															<div id="btnConfirmarCompraCrearDocumento"></div>
-														</div>
-													</div>
-													
-
-
-												</div>
-												<div class="col-md-12 text-right">
-													<div class="text-sm-right mt-2 mt-sm-0">
-														<div id="btnIniciarPago"></div>
-													</div>
-												</div>
-											</form>
-										</div>
-									</div>
-
-								</div>
 							</div>
 						</div>
+						<div class="col-lg-8">
+							<div class="tab-content p-3">
+								<div id="custom-v-pills-billing" role="tabpanel" aria-labelledby="custom-v-pills-billing-tab">
+									<div>
+										<h4 class="header-title">Datos del Comprador</h4>
+										<hr />
+										<form>
+											<div class="row">
+												<div class="col-md-6">
+													<div class="form-group">
+														<label for="billing-first-name">Tipo de Identificación</label>
+														<div data-hgi-combo="txtConfirmarCompraTipoIdentificacion"></div>
+													</div>
+												</div>
+												<div class="col-md-6">
+													<div class="form-group">
+														<label for="billing-last-name">Identificación</label>
+														<div id="txtConfirmarCompraIdentificacion"> </div>
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-6">
+													<div class="form-group">
+														<label for="billing-first-name">Nombres</label>
+														<div id="txtConfirmarCompraNombres"></div>
+													</div>
+												</div>
+												<div class="col-md-6">
+													<div class="form-group">
+														<label for="billing-last-name">Apellidos</label>
+														<div id="txtConfirmarCompraApellidos"></div>
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-6">
+													<div class="form-group">
+														<label for="billing-email-address">Correo electrónico<span class="text-danger">*</span></label>
+														<div id="txtConfirmarCompraCorreo"></div>
+													</div>
+												</div>
+												<div class="col-md-6">
+													<div class="form-group">
+														<label for="billing-phone">Teléfono <span class="text-danger">*</span></label>
+														<div id="txtConfirmarCompraTelefono"></div>
+													</div>
+												</div>
+											</div>
+											<hr />
+											<div class="row">
+												<div class="col-12">
+													<div class="form-group">
+														<label for="billing-address">Dirección </label>
+														<div id="txtConfirmarCompraDireccion"> </div>
+													</div>
+												</div>
+											</div>
+											<div class="row">
 
+												<div class="col-md-6">
+													<div class="form-group">
+														<label for="billing-state">Departamento </label>
+														<div data-hgi-combo="txtConfirmarCompraDepartamento"></div>
+													</div>
+												</div>
+												<div class="col-md-6">
+													<div class="form-group">
+														<label for="billing-town-city">Ciudad </label>
+														<div data-hgi-combo="txtConfirmarCompraCiudades"></div>
+													</div>
+												</div>
+												<div class="col-md-6">
+													<div class="form-group">
+														<label for="billing-town-zip-postal">Codigo Postal </label>
+														<div id="txtConfirmarCompraCodigoPostal"></div>
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-12">
+													<div class="form-group">
+														<label for="billing-address">Observaciones </label>
+														<div id="txtConfirmarCompraObservaciones"> </div>
+													</div>
+												</div>
+											</div>
+											<div class="roww">
+												<div class="form-group">
+													<div id="chkAceptoTerminosYCondiciones"></div>
+												</div>
+
+											</div>
+
+
+											<div class="row" id="PnlConfirmarCompraBotonesContinuar">
+
+
+												<div class="col-md-2">
+													<div class="text-sm-left mt-2 mt-sm-0">
+														<div id="btnConfirmarCompraVerDetalle"></div>
+													</div>
+												</div>
+												<div class="col-md-4">
+													<div class="text-sm-left mt-2 mt-sm-0">
+														<div id="btnConfirmarCompraVSeguirComprando"></div>
+													</div>
+												</div>
+												<div class="col-md-6">
+													<div class="text-sm-right mt-2 mt-sm-0">
+														<div id="btnConfirmarCompraContinuar"></div>
+													</div>
+												</div>
+
+												<div class="col-md-6">
+													<div class="text-sm-right mt-2 mt-sm-0">
+														<div id="btnConfirmarCompraCrearDocumento"></div>
+													</div>
+												</div>
+
+
+
+											</div>
+											<div class="col-md-12 text-right">
+												<div class="text-sm-right mt-2 mt-sm-0">
+													<div id="btnIniciarPago"></div>
+												</div>
+											</div>
+										</form>
+									</div>
+								</div>
+
+							</div>
+						</div>
 					</div>
+
 				</div>
 			</div>
 		</div>
-
 	</div>
+
+</div>
