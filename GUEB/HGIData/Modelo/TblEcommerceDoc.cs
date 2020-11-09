@@ -29,5 +29,6 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatFechaDocumento { get; set; }
     
         public virtual TblEcommerceComprador TblEcommerceComprador { get; set; }
+        public virtual TblEcommerceComprador TblEcommerceComprador1 { get; set; }
     }
 }

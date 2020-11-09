@@ -275,6 +275,11 @@ namespace HGICtrlUtilidades
 		public bool NuevoRegistro { get; set; }
 
 		/// <summary>
+		/// Código de la empresa configurada para ecommerce
+		/// </summary>
+		public short CodigoEmpresaEcommerce { get; set; }
+
+		/// <summary>
 		/// Error Generado
 		/// </summary>
 		public Notificacion Notificacion { get; set; }

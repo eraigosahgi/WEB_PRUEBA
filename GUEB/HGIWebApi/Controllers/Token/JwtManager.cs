@@ -358,15 +358,18 @@ namespace WebApi.Jwt
 					ModeloAutenticacion authentication = new ModeloAutenticacion(respuesta_licenciamiento.IdentificacionEmpresa, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.CodigoAplicativo), respuesta_licenciamiento.EdicionAplicativo, string.Empty, MotorBd.Sql);
 
 					Ctrl_Compania ctrl_cia = new Ctrl_Compania(authentication);
-					TblParametrosCia prm_cia = ctrl_cia.Consultar(1);
+					TblParametrosCia prm_cia = ctrl_cia.Consultar();
 
-					if (string.IsNullOrWhiteSpace(prm_cia.StrUsuarioHgi))
+					Ctrl_Empresas compania = new Ctrl_Empresas(authentication);
+					TblEmpresas parametros_empresa = compania.Consultar(info_servidor.CodigoEmpresaEcommerce);
+
+					if (string.IsNullOrWhiteSpace(parametros_empresa.StrUsuarioHgiEcommerce))
 						throw new ApplicationException("No se encontró un usuario configurado en los parametros de la compañía.");
 
-					authentication.App_Usuario = prm_cia.StrUsuarioHgi;
+					authentication.App_Usuario = parametros_empresa.StrUsuarioHgiEcommerce;
 
 					Ctrl_Usuarios ctrl_usuario = new Ctrl_Usuarios(authentication);
-					TblUsuarios datos_usuarios = ctrl_usuario.Consultar(prm_cia.StrUsuarioHgi);
+					TblUsuarios datos_usuarios = ctrl_usuario.Consultar(parametros_empresa.StrUsuarioHgiEcommerce);
 
 					if (datos_usuarios == null)
 						throw new ApplicationException("Usuario o clave incorrectos.");

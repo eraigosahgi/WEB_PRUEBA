@@ -63,6 +63,7 @@ namespace HGIData.Modelo
         public string StrParametro1 { get; set; }
         public string StrUbicacion { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public short IntDesmantelamientoNiif { get; set; }
     
         public virtual TblActParametro1 TblActParametro1 { get; set; }
         public virtual TblGrupoActivos TblGrupoActivos { get; set; }

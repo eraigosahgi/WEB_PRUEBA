@@ -28,6 +28,5 @@ namespace HGIData.Modelo
         public int IntEvento { get; set; }
     
         public virtual TblEmpleados TblEmpleados { get; set; }
-        public virtual TblEventos TblEventos { get; set; }
     }
 }

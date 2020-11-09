@@ -23,17 +23,11 @@ namespace HGIData.Modelo
         public int IntTPDocumentos { get; set; }
         public int IntListaPreciosDef { get; set; }
         public int IntEmpresaDoc { get; set; }
-        public string StrTransaccionDoc { get; set; }
-        public string StrTerceroDoc { get; set; }
-        public string StrVendedorDoc { get; set; }
-        public string StrBodegaDoc { get; set; }
-        public string StrUsuarioHgi { get; set; }
         public int IntNivelesRep { get; set; }
         public short IntValAud { get; set; }
         public int IntRegistrosMax { get; set; }
         public int IntRegistrosBloque { get; set; }
         public string StrUrlPlataformaServicios { get; set; }
         public System.Guid IdSeguridad { get; set; }
-        public string StrRutaFisica { get; set; }
     }
 }

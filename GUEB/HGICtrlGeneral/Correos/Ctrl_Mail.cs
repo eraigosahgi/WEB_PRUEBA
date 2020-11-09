@@ -256,7 +256,7 @@ namespace HGICtrlGeneral.Correos
 					else
 					{
 						Ctrl_Compania ctrl_compania = new Ctrl_Compania(autenticacion);
-						TblParametrosCia datos_cia = ctrl_compania.Consultar(1);
+						TblParametrosCia datos_cia = ctrl_compania.Consultar();
 
 						if (datos_cia != null)
 							url_plataforma = datos_cia.StrUrlPlataformaServicios;

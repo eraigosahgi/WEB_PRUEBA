@@ -104,13 +104,16 @@ namespace HGICtrlAdministrativo.Productos
 				TblTransacciones transaccion = new TblTransacciones();
 				//Obtiene la transacción configurada en los parametros cia para ecommerce, para obtener el valor del producto aplicando descuentos.
 
+				Ctrl_Empresas compania = new Ctrl_Empresas(autenticacion);
+				TblEmpresas parametros_empresa = compania.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
 				Ctrl_Compania ctrl_param_cia = new Ctrl_Compania(autenticacion);
-				TblParametrosCia datos_cia = ctrl_param_cia.Consultar(1);
+				TblParametrosCia datos_cia = ctrl_param_cia.Consultar();
 
 				string codigo_transaccion = string.Empty;
 
-				if (!string.IsNullOrEmpty(datos_cia.StrTransaccionDoc))
-					codigo_transaccion = datos_cia.StrTransaccionDoc;
+				if (!string.IsNullOrEmpty(parametros_empresa.StrTransaccionDocEcommerce))
+					codigo_transaccion = parametros_empresa.StrTransaccionDocEcommerce;
 				else
 					throw new ApplicationException("No se encontró una transacción configurada para el usuario en los parámetros de la compañía.");
 

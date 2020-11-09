@@ -91,6 +91,11 @@ namespace HGICtrlAdministrativo.Ecommerce
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				List<ObjCarroCompras> carro_de_compras = JsonConvert.DeserializeObject<List<ObjCarroCompras>>(objeto.StrDataCarroCompras);
+
+				Ctrl_ValidacionesEcommerce ctrl_validaciones = new Ctrl_ValidacionesEcommerce();
+				ctrl_validaciones.ValidarItems(carro_de_compras);
+
 				objeto.Guid = Guid.NewGuid();
 				objeto.DatFecha = Cl_Fecha.GetFecha();
 				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
@@ -150,9 +155,9 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 				TblTerceros tercero = new TblTerceros();
 
-				//Consultamos los parametros de Ecommerce de la compañia
-				Ctrl_Compania compania = new Ctrl_Compania(autenticacion);
-				TblParametrosCia paramtros = compania.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+				//Consultamos los parametros de Ecommerce de la empresa
+				Ctrl_Empresas compania = new Ctrl_Empresas(autenticacion);
+				TblEmpresas parametros_empresa = compania.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
 				bool compra_con_tercero_generico = false;
 
@@ -170,20 +175,20 @@ namespace HGICtrlAdministrativo.Ecommerce
 				else
 				{
 					//Si no esta validado como tercero, entonces consultamos el generico que esta configurado en la tabla de parametros de la compañia
-					tercero = _terceros.Consultar(paramtros.StrTerceroDoc);
+					tercero = _terceros.Consultar(parametros_empresa.StrTerceroDocEcommerce);
 					compra_con_tercero_generico = true;
 				}
 				//Luego creamos la instancia del documento que vamos a crear
 				Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
 
 
-				documento.IntTransaccion = paramtros.StrTransaccionDoc;
+				documento.IntTransaccion = parametros_empresa.StrTransaccionDocEcommerce;
 				documento.StrTercero = tercero.StrIdTercero;
 				documento.DatFecha = Cl_Fecha.GetFecha().Date;
 				documento.DatVencimiento = Cl_Fecha.GetFecha().Date;
 				documento.StrMoneda = "0";
 				documento.IntTranAux = "0";
-				documento.IntBodega = paramtros.StrBodegaDoc;
+				documento.IntBodega = parametros_empresa.StrBodegaDocEcommerce;
 
 
 				TblEcommerceDoc ecommercedoc = _ecommerceDoc.Consultar(id_seguridad);
@@ -233,7 +238,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 						detalle.IntEmpresa = documento.IntEmpresa;
 						detalle.IntTransaccion = documento.IntTransaccion;
 						detalle.IntDocumento = documento.IntDocumento;
-						detalle.IntBodega = paramtros.StrBodegaDoc;
+						detalle.IntBodega = parametros_empresa.StrBodegaDocEcommerce;
 						_detalleDocumento.Insertar(detalle);
 					}
 

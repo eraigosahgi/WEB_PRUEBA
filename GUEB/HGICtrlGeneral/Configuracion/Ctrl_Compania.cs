@@ -37,6 +37,21 @@ namespace HGICtrlGeneral
 			}
 		}
 
+		public TblParametrosCia Consultar()
+		{
+			try
+			{
+				var datos_empresas = (from item in context.TblParametrosCia
+									  select item).FirstOrDefault();
+
+				return datos_empresas;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
 		#endregion
 
 	}

@@ -217,6 +217,14 @@
 						visible: true,
 					});
 
+				}, function errorCallback(response) {
+					$('#wait').hide();
+					$("#PnlConfirmarCompra").hide();
+					$("#ListaProductosEcommerce").show();
+					sessionStorage.removeItem("SeleccionEcommerce");
+					swal.fire({
+						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+					});
 				});
 			}
 		}
@@ -288,6 +296,9 @@
 				}
 			}, function errorCallback(response) {
 				$('#wait').hide();
+				$("#PnlConfirmarCompra").hide();
+				$("#ListaProductosEcommerce").show();
+				sessionStorage.removeItem("SeleccionEcommerce");
 				swal.fire({
 					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
 				});
