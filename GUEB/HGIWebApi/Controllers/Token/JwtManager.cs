@@ -229,7 +229,7 @@ namespace WebApi.Jwt
 							if (empresa_actual.IntTiempoToken > 720)
 								tiempo_token = empresa_actual.IntTiempoToken;
 						}
-						
+
 						var Exp = now.AddMinutes(Convert.ToInt32(tiempo_token + 330));
 
 						var tokenDescriptor = new SecurityTokenDescriptor
@@ -376,7 +376,7 @@ namespace WebApi.Jwt
 
 					if (datos_usuarios.IntEstadoUsuario == 0)
 						throw new ApplicationException("El usuario se encuentra inactivo.");
-				
+
 					try
 					{
 						var symmetricKey = Convert.FromBase64String(Secret);
@@ -404,9 +404,9 @@ namespace WebApi.Jwt
 							new Claim("CodigoAplicativo",respuesta_licenciamiento.CodigoAplicativo.ToString()),
 							new Claim("EdicionAplicativo",respuesta_licenciamiento.EdicionAplicativo.ToString()),
 
-							new Claim("UsuarioCodigoEmpresa",datos_usuarios.IntEmpresaAd.ToString()),
-							new Claim("UsuarioAnyo",datos_usuarios.IntAnoAd.ToString()),
-							new Claim("UsuarioPeriodo",datos_usuarios.IntPeriodoAd.ToString()),
+							new Claim("UsuarioCodigoEmpresa",respuesta_licenciamiento.DatosAdicionales.InfoServidor.CodigoEmpresaEcommerce.ToString()),
+							new Claim("UsuarioAnyo",now.Year.ToString()),
+							new Claim("UsuarioPeriodo",now.Month.ToString()),
 							new Claim("UsuarioEstado",datos_usuarios.IntEstadoAd.ToString()),
 							new Claim("UsuarioEstacion",(datos_usuarios.StrEstacionAd==null)?string.Empty:datos_usuarios.StrEstacionAd.ToString()),
 							new Claim("UsuarioFechaUa",(datos_usuarios.DatUaAd==null)? Cl_Fecha.GetFecha().ToString():datos_usuarios.DatUaAd.ToString()),

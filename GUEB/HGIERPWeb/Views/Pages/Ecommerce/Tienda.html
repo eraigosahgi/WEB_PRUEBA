@@ -165,7 +165,7 @@
 				</div>
 			</div>
 
-			<ul class="fab-menu fab-menu-fixed fab-menu-bottom-right" data-fab-toggle="click">
+			<ul class="fab-menu fab-menu-fixed fab-menu-bottom-right" data-fab-toggle="click" style="cursor:pointer">
 				<li>
 					<a class="fab-menu-btn btn bg-orange-400 btn-float btn-rounded btn-icon legitRipple scrollToTop">
 						<i class="fab-icon-open icon-arrow-up16"></i>
@@ -219,7 +219,7 @@
 
 								<div class="thumbnail">
 									<div class="thumb producto prod-first text-center img-responsive">
-										<img src="{{item.ImagenPresentacion}}" style="width: 90%; height: 150px; margin-top: 2%; " />
+										<img src="{{item.ImagenPresentacion}}" style="width: 100%; height: 150px;" />
 
 										<div class="ProductoAdd" id="PanelAgregadoPlantilla1{{item.CodigoControl}}" style="visibility: hidden; height: 220px;">
 											<label class="TextProductoAdd">Producto Agregado</label>
@@ -227,26 +227,27 @@
 									</div>
 
 									<div class="caption">
-										<div class="text-danger text-semibold" style="font-size: medium">
+										<div class="text-danger text-semibold" style="font-size: 15px; margin-top: 10%; margin-left: 2%;">
 											{{item.PrecioConIva | currency:"$"}}
 										</div>
-										<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%">
-											Código:
-										</label>
-										<br />
-										<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%">
-											{{item.CodigoProducto}}
-										</label>
-
-										<div style="margin-bottom: 6%; height: 50px;">
-											<label>{{item.DescripcionProducto}}</label>
+										<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">Código:</label>
+										<div style="margin-bottom: 4%; height: 30px;">
+											<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">{{item.CodigoProducto}}</label>
 										</div>
+
+										<div style="margin-bottom: 4%; height: 50px;">
+											<label style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">{{item.DescripcionProducto}}</label>
+										</div>
+									</div>
+
+									<div style="margin-top:10%" class="text-center">
+										<a href="#" id="BtnVerPlantilla1{{item.CodigoControl}}" data-ng-click="consultarDetalleProducto(item.CodigoProducto, 'Plantilla1', item.CodigoControl)">Ver Detalles</a>
 									</div>
 
 									<div class="row" style="margin: 2%">
 										<div class="col-md-5"><div id="CantPlantilla1{{item.CodigoControl}}"></div></div>
 										<div class="col-md-7">
-											<a style="padding: .2375rem .675rem !important; margin-top:4%" id="BtnAgregarPlantilla1{{item.CodigoControl}}" class="btn bg-orange-400 btn-raised  btn-xs active legitRipple" data-ng-click="AgregarProducto(item)">Agregar</a>
+											<a style="cursor:pointer; padding: .2375rem .675rem !important; margin-top:4%" id="BtnAgregarPlantilla1{{item.CodigoControl}}" class="btn bg-orange-400 btn-raised  btn-xs active legitRipple" data-ng-click="AgregarProducto(item)">Agregar</a>
 										</div>
 									</div>
 
@@ -294,7 +295,7 @@
 								<div class="row" style="margin: 2%">
 									<div class="col-md-5"><div id="CantPlantilla2{{item.CodigoControl}}"></div></div>
 									<div class="col-md-7">
-										<a style="padding: .2375rem .675rem !important; margin-top:4%; cursor:pointer" id="BtnAgregarPlantilla2{{item.CodigoControl}}" class="btn bg-orange-400 btn-raised  btn-xs active legitRipple" data-ng-click="AgregarProducto(item)">Agregar</a>
+										<a style="cursor:pointer; padding: .2375rem .675rem !important; margin-top:4%; cursor:pointer" id="BtnAgregarPlantilla2{{item.CodigoControl}}" class="btn bg-orange-400 btn-raised  btn-xs active legitRipple" data-ng-click="AgregarProducto(item)">Agregar</a>
 									</div>
 								</div>
 

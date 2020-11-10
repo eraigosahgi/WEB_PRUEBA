@@ -86,7 +86,11 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto.IntEmpresa = 1;
+				if (autenticacion.App_Parametros != null)
+					objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				else
+					objeto.IntEmpresa = 1;
+
 				objeto.IntBodega = "0";
 				objeto.IntVinculado = "0";
 				objeto.StrTerceroAux = "0";

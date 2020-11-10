@@ -222,6 +222,7 @@
 					$("#PnlConfirmarCompra").hide();
 					$("#ListaProductosEcommerce").show();
 					sessionStorage.removeItem("SeleccionEcommerce");
+					$rootScope.CargarResumenCarrito();
 					swal.fire({
 						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
 					});
@@ -299,6 +300,7 @@
 				$("#PnlConfirmarCompra").hide();
 				$("#ListaProductosEcommerce").show();
 				sessionStorage.removeItem("SeleccionEcommerce");
+				$rootScope.CargarResumenCarrito();
 				swal.fire({
 					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
 				});

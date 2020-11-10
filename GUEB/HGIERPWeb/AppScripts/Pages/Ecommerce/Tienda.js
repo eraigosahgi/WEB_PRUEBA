@@ -7,27 +7,26 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 	var codigo_tercero, lista_productos = [], lista_seleccion = [], codigo_categoria = "*", codigo_parametro1 = "*", numero_pagina = 0, cantidad_omision = 0, cantidad_registros = 20,
 	filtra_precios = false, menor_precio = 0, mayor_precio = 0, tipo_filtro = 0, texto_busqueda = "*", orden_datos = 0, codigo_transaccion = "", plantilla_ecommerce;
 
-	SrvLicenciamiento.ValidacionLicenciaEcommerce().then(function (response) {
+	SrvLicenciamiento.ValidacionLicenciaEcommerce().then(function (response_lic) {
 
 		try {
 
-			if (response != null) {
-				if (response.Notificacion != null) {
-					if (response.Notificacion.Codigo != 0) {
-						throw new Error(response.Notificacion.Mensaje);
+			if (response_lic != null) {
+				if (response_lic.Notificacion != null) {
+					if (response_lic.Notificacion.Codigo != 0) {
+						throw new Error(response_lic.Notificacion.Mensaje);
 					}
 				}
 
-				if (response.DatosAdicionales != null) {
-					if (response.DatosAdicionales.RutaServiciosWeb == null || response.DatosAdicionales.RutaServiciosWeb == "")
+				if (response_lic.DatosAdicionales != null) {
+					if (response_lic.DatosAdicionales.RutaServiciosWeb == null || response_lic.DatosAdicionales.RutaServiciosWeb == "")
 						throw new Error("No se encontró registrada una dirección IP en la licencia.");
 					else {
-						sessionStorage.setItem("RutaServicios", response.DatosAdicionales.RutaServiciosWeb);
+						sessionStorage.setItem("RutaServicios", response_lic.DatosAdicionales.RutaServiciosWeb);
 
-						SrvAutenticacion.AuthenticationEcommerce(response).then(function (response) {
+						SrvAutenticacion.AuthenticationEcommerce(response_lic).then(function (response) {
 
 							sessionStorage.setItem("Token", response.JwtToken);
-							sessionStorage.setItem("PlantillaEcommerce", 2);
 
 							$(document).ready(function () {
 								//Check to see if the window is top if not then display button
@@ -48,20 +47,22 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							$('#DivMenu').animate({
 								width: 'toggle'
 							});
-
-							plantilla_ecommerce = sessionStorage.getItem("PlantillaEcommerce");
-
-							if (plantilla_ecommerce == null || plantilla_ecommerce == undefined || plantilla_ecommerce == '')
-								plantilla_ecommerce = 1;
-
+							
 							CargarProductos(false);
 
 							CargarFiltros();
 
-							SrvEmpresas.ObtenerPorCodigoSinPermiso(1).then(function (response) {
+							SrvEmpresas.ObtenerPorCodigoSinPermiso(response_lic.DatosAdicionales.InfoServidor.CodigoEmpresaEcommerce).then(function (response) {
+								
+								if (response.IntPlantillaEcomerce == null || response.IntPlantillaEcomerce == undefined || response.IntPlantillaEcomerce == '' || response.IntPlantillaEcomerce == 0)
+									plantilla_ecommerce = 1;
+
+								plantilla_ecommerce = response.IntPlantillaEcomerce;
+								sessionStorage.setItem("PlantillaEcommerce", plantilla_ecommerce);
+
 								$('#LblEmailEmpresa').text(response.StrMail);
 								$('#LblTelefonoEmpresa').text(response.StrTelefono);
-								
+
 								if (response.Logo != undefined && response.Logo != "") {
 									$('#logo_empresa').attr("src", "data:image/png;base64, " + response.Logo);
 									$('#logo_empresa').show();

@@ -948,8 +948,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						empresa.StrTipoId,
 						empresa.StrWeb,
 						empresa.strResolContri,
-						Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : ""
-
+						Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : "",
+						empresa.IntPlantillaEcomerce
 					}
 				};
 
@@ -1014,7 +1014,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.StrTipoId,
 					empresa.StrWeb,
 					empresa.strResolContri,
-					Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : ""
+					Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : "",
+					empresa.IntPlantillaEcomerce
 				};
 
 				//Respuesta exitosa
