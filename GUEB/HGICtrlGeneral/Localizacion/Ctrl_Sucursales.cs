@@ -18,15 +18,15 @@ namespace HGICtrlGeneral.Localizacion
 
 		public Ctrl_Sucursales(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
-
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblSucursales Insertar(TblSucursales objeto)
+        #region Insertar
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblSucursales Insertar(TblSucursales objeto)
 		{
 			TblSucursales objeto_retorno = null;
 
@@ -35,7 +35,9 @@ namespace HGICtrlGeneral.Localizacion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Add(objeto);
+                objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+                objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
 			{
@@ -49,14 +51,16 @@ namespace HGICtrlGeneral.Localizacion
 
 			return objeto_retorno;
 		}
+        #endregion
 
-		/// <summary>
-		/// Actualizar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <param name="codigo">código actual</param>
-		/// <returns>objeto</returns>
-		public TblSucursales Actualizar(TblSucursales objeto, string codigo)
+        #region Actualizar
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <param name="codigo">código actual</param>
+        /// <returns>objeto</returns>
+        public TblSucursales Actualizar(TblSucursales objeto, string codigo)
 		{
 			TblSucursales objeto_retorno = null;
 
@@ -76,7 +80,6 @@ namespace HGICtrlGeneral.Localizacion
 					new SqlParameter("@StrDescripcion", Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
 					new SqlParameter("@IntDato1", (objeto.IntDato1.HasValue) ? objeto.IntDato1 : 0),
 					new SqlParameter("@IntEstado", objeto.IntEstado),
-					new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
 				};
 
 				string cambio_codigo = (codigo != objeto.StrIdSucursal) ? "StrIdSucursal = @StrIdSucursal," : string.Empty;
@@ -84,8 +87,7 @@ namespace HGICtrlGeneral.Localizacion
 				string sql_script = string.Format("UPDATE TblSucursales set {0} ", cambio_codigo)
 				+ "StrDescripcion = @StrDescripcion, "
 				+ "IntDato1 = @IntDato1, "
-				+ "IntEstado = @IntEstado, "
-				+ "IdSeguridad = @IdSeguridad "
+				+ "IntEstado = @IntEstado "
 				+ "WHERE StrIdSucursal = @codigo";
 
 				var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
@@ -105,13 +107,15 @@ namespace HGICtrlGeneral.Localizacion
 
 			return objeto_retorno;
 		}
+        #endregion
 
-		/// <summary>
-		/// Eliminar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblSucursales Eliminar(TblSucursales objeto)
+        #region Eliminar
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblSucursales Eliminar(TblSucursales objeto)
 		{
 			TblSucursales objeto_retorno = null;
 
@@ -136,12 +140,14 @@ namespace HGICtrlGeneral.Localizacion
 			return objeto_retorno;
 		}
 
+        #endregion
 
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblSucursales> Consultar()
+
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblSucursales> Consultar()
 		{
 			var datos = (from item in context.TblSucursales
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa

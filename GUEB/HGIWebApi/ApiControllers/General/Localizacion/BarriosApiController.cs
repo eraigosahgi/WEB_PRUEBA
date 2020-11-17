@@ -1,0 +1,265 @@
+﻿using HGICtrlGeneral.Localizacion;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers.General.Localizacion
+{
+    public class BarriosApiController : ApiController
+    {
+        private string CodigoOpcion = CodigosPermisos.Barrios;
+
+
+        #region Consultar
+        // GET: api/BarriosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Barrios/Consultar")]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Barrios _barrio = new Ctrl_Barrios(auth);
+
+                List<TblBarrios> Barrios = _barrio.Consultar();
+
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        Datos = Barrios.Select(d => new
+                        {
+                            d.StrIdBarrio,
+                            d.StrDescripcion,
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = Barrios.Select(d => new
+                    {
+                        Codigo = d.StrIdBarrio,
+                        Descripcion = d.StrDescripcion,
+                    });
+
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+        #endregion
+
+        #region ConsultarCodigo
+        // GET: api/BarriosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Barrios/ConsultarPorCodigo")]
+        public HttpResponseMessage ConsultarPorCodigo(string codigo_barrio)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_Barrios _barrio = new Ctrl_Barrios(auth);
+
+                TblBarrios barrio = _barrio.Consultar(codigo_barrio);
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        barrio.StrIdBarrio,
+                        barrio.StrDescripcion,
+
+                    }
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        #endregion
+
+        #region Insertar
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/Barrios/Insertar")]
+        public HttpResponseMessage Insertar(TblBarrios TblBarrios)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                Ctrl_Barrios _objeto = new Ctrl_Barrios(auth);
+
+                //Guardamos registro
+                TblBarrios datos = _objeto.Insertar(TblBarrios);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        datos.StrIdBarrio,
+                        datos.StrDescripcion,
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        #endregion
+
+        #region Actualizar
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/Barrios/Actualizar")]
+        public HttpResponseMessage Actualizar(TblBarrios TblBarrios)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_Barrios _objeto = new Ctrl_Barrios(auth);
+
+                TblBarrios datos = _objeto.Actualizar(TblBarrios);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        datos.StrIdBarrio,
+                        datos.StrDescripcion,
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        #endregion
+
+        #region Eliminar
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/Barrios/Eliminar")]
+        public HttpResponseMessage Eliminar(string StrIdBarrio)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                Ctrl_Barrios _objeto = new Ctrl_Barrios(auth);
+
+                TblBarrios datos = _objeto.Consultar(StrIdBarrio);
+
+                datos = _objeto.Eliminar(datos);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        datos.StrIdBarrio,
+                        datos.StrDescripcion,
+
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        #endregion
+
+    }
+}

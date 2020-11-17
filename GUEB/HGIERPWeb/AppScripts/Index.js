@@ -6,7 +6,10 @@ DevExpress.localization.locale('es');
 
 var dataSourceAyuda = [];
 
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas", "AppSrvAyuda", "AppSrvFormatosNet", "AppSrvComprobantes", "AppSrvLicenciamiento"]);
+
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas", "AppSrvAyuda", "AppSrvFormatosNet", "AppSrvComprobantes", "AppSrvConceptosPago", "AppSrvTiposTerceros"]);
+
+var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas", "AppSrvAyuda", "AppSrvFormatosNet", "AppSrvComprobantes", "AppSrvLicenciamiento", "AppSrvConceptosPago", "AppSrvTiposTerceros"]);
 
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
@@ -19,9 +22,24 @@ app.config(function ($routeProvider) {
 	.when("/Productos", {
 		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosConsulta.html"
 	})
-        .when("/ProductosParametro1", {
-            templateUrl: "/Views/Pages/Administrativo/Productos/ProdParametro1Consulta.html"
-        })
+	.when("/Tipos", {
+		templateUrl: "/Views/Pages/Administrativo/Productos/TiposConsulta.html"
+	})
+
+    .when("/Lineas", {
+    	templateUrl: "/Views/Pages/Administrativo/Productos/LineasConsulta.html"
+    })
+
+     .when("/Clases", {
+     	templateUrl: "/Views/Pages/Administrativo/Productos/ClasesConsulta.html"
+     })
+
+    .when("/Grupos", {
+    	templateUrl: "/Views/Pages/Administrativo/Productos/GruposConsulta.html"
+    })
+    .when("/ProductosParametro1", {
+        templateUrl: "/Views/Pages/Administrativo/Productos/ProdParametro1Consulta.html"
+    })
 	.when("/ProductosGestion", {
 		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosGestion.html"
 	})
@@ -55,6 +73,9 @@ app.config(function ($routeProvider) {
 	})
 	.when("/FormasPago", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/FormasPagoConsulta.html"
+	})
+	.when("/ConceptosPago", {
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/ConceptosPagoConsulta.html"
 	})
 
 	/*DOCUMENTOS*/
@@ -116,6 +137,9 @@ app.config(function ($routeProvider) {
 	.when("/ActividadesEconomicas", {
 		templateUrl: '/Views/Pages/General/Terceros/ActividadesEconomicasConsulta.html'
 	})
+	.when("/TiposTercero", {
+		templateUrl: '/Views/Pages/General/Terceros/TiposTercerosConsulta.html'
+	})
 	/*INFORMES*/
 	.when("/InformesDeDocumentos", {
 		templateUrl: '/Views/Pages/General/Informes/InformesDocumentos.html'
@@ -144,6 +168,21 @@ app.config(function ($routeProvider) {
 	.when("/Ciudades", {
 		templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'
 	})
+	 .when("/Barrios", {
+	 	templateUrl: '/Views/Pages/General/Localizacion/BarriosConsulta.html'
+	 })
+
+    .when("/Sucursales", {
+    	templateUrl: '/Views/Pages/General/Localizacion/SucursalesConsulta.html'
+    })
+
+   .when("/Zonas", {
+   	templateUrl: '/Views/Pages/General/Localizacion/ZonasConsulta.html'
+   })
+
+   .when("/Sectores", {
+   	templateUrl: '/Views/Pages/General/Localizacion/SectoresConsulta.html'
+   })
 
 	.otherwise({
 		templateUrl: '/Views'
@@ -234,39 +273,39 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 		if (datos_app.Notificacion)
 
 
-		SrvUsuarios.CambioModulo(datos_app.AplicacionCodigo).then(function (response) {
+			SrvUsuarios.CambioModulo(datos_app.AplicacionCodigo).then(function (response) {
 
-			try {
-				if (response != null) {
+				try {
+					if (response != null) {
 
-					if (response.Notificacion != null)
-						throw new Error(response.Notificacion.Mensaje);
-					else {
-						if (response.JwtToken != null && response.JwtToken != "") {
-							sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
-							SessionStorageToken(response);
-							//#!/Master.html
-							window.location.assign('Master.html');
+						if (response.Notificacion != null)
+							throw new Error(response.Notificacion.Mensaje);
+						else {
+							if (response.JwtToken != null && response.JwtToken != "") {
+								sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
+								SessionStorageToken(response);
+								//#!/Master.html
+								window.location.assign('Master.html');
 
-						} else {
-							LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
+							} else {
+								LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
+							}
 						}
-					}
 
+					}
+				} catch (e) {
+					$('#wait').hide();
+					swal.fire({
+						title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+					});
 				}
-			} catch (e) {
+
+			}, function errorCallback(response) {
 				$('#wait').hide();
 				swal.fire({
-					title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
 				});
-			}
-
-		}, function errorCallback(response) {
-			$('#wait').hide();
-			swal.fire({
-				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
 			});
-		});
 
 	};
 

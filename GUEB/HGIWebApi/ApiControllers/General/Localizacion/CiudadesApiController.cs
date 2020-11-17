@@ -164,12 +164,12 @@ namespace HGIWebApi.ApiControllers
 						{
 							d.StrIdCiudad,
 							d.StrDescripcion,
-							d.StrCodigoPaisIso,
-							d.StrDepartamento,
+							d.StrZona,
 							d.StrDivipola,
 							d.StrMunicipio,
+							d.StrDepartamento,
 							d.StrPais,
-							d.StrZona,
+							d.StrCodigoPaisIso,
 						})
 					};
 				}
@@ -338,7 +338,9 @@ namespace HGIWebApi.ApiControllers
 					Codigo = datos.StrIdCodigo,
 					Descripcion = datos.StrDescripcion,
 					datos.StrDepartamento,
-					datos.StrCiudad
+                    Zona = datos.StrZona,
+
+                    datos.StrCiudad
 				};
 
 				//Respuesta exitosa
@@ -385,12 +387,12 @@ namespace HGIWebApi.ApiControllers
 					{
 						datos.StrIdCiudad,
 						datos.StrDescripcion,
-						datos.StrCodigoPaisIso,
-						datos.StrDepartamento,
+						datos.StrZona,
 						datos.StrDivipola,
 						datos.StrMunicipio,
+						datos.StrDepartamento,
 						datos.StrPais,
-						datos.StrZona,
+						datos.StrCodigoPaisIso,
 					}
 				};
 				//Respuesta correcta
@@ -434,15 +436,15 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
-						datos.StrIdCiudad,
-						datos.StrDescripcion,
-						datos.StrCodigoPaisIso,
-						datos.StrDepartamento,
-						datos.StrDivipola,
-						datos.StrMunicipio,
-						datos.StrPais,
-						datos.StrZona,
-					}
+                        datos.StrIdCiudad,
+                        datos.StrDescripcion,
+                        datos.StrZona,
+                        datos.StrDivipola,
+                        datos.StrMunicipio,
+                        datos.StrDepartamento,
+                        datos.StrPais,
+                        datos.StrCodigoPaisIso,
+                    }
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -489,15 +491,15 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
-						datos.StrIdCiudad,
-						datos.StrDescripcion,
-						datos.StrCodigoPaisIso,
-						datos.StrDepartamento,
-						datos.StrDivipola,
-						datos.StrMunicipio,
-						datos.StrPais,
-						datos.StrZona,
-					}
+                        datos.StrIdCiudad,
+                        datos.StrDescripcion,
+                        datos.StrZona,
+                        datos.StrDivipola,
+                        datos.StrMunicipio,
+                        datos.StrDepartamento,
+                        datos.StrPais,
+                        datos.StrCodigoPaisIso,
+                    }
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

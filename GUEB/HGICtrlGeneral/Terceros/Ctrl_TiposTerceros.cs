@@ -76,10 +76,6 @@ namespace HGICtrlGeneral.Terceros
 					new SqlParameter("@StrDescripcion", Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
 					new SqlParameter("@IntPrecio", (objeto.IntPrecio.HasValue) ? objeto.IntPrecio.Value : 0),
 					new SqlParameter("@IntDiasBloqueoCartera", objeto.IntDiasBloqueoCartera),
-					new SqlParameter("@IntListaValor", objeto.IntListaValor),
-					new SqlParameter("@IntAgrupa", objeto.IntAgrupa),
-					new SqlParameter("@IntCantidadMinima", objeto.IntCantidadMinima),
-					new SqlParameter("@IntValorMinimo", objeto.IntValorMinimo),
 					new SqlParameter("@IdSeguridad", objeto.IdSeguridad)
 				};
 
@@ -89,10 +85,6 @@ namespace HGICtrlGeneral.Terceros
 				+ "StrDescripcion = @StrDescripcion, "
 				+ "IntPrecio = @IntPrecio, "
 				+ "IntDiasBloqueoCartera = @IntDiasBloqueoCartera, "
-				+ "IntListaValor = @IntListaValor, "
-				+ "IntAgrupa = @IntAgrupa, "
-				+ "IntCantidadMinima = @IntCantidadMinima, "
-				+ "IntValorMinimo = @IntValorMinimo, "
 				+ "IdSeguridad = @IdSeguridad "
 				+ "WHERE IntIdTipoTercero = @codigo";
 

@@ -47,10 +47,6 @@ namespace HGIWebApi.ApiControllers
 							d.StrDescripcion,
 							d.IntPrecio,
 							d.IntDiasBloqueoCartera,
-							d.IntListaValor,
-							d.IntAgrupa,
-							d.IntCantidadMinima,
-							d.IntValorMinimo,
 							d.IdSeguridad
 
 						})
@@ -105,16 +101,12 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
-						d.IntIdTipoTercero,
-						d.StrDescripcion,
-						d.IntPrecio,
-						d.IntDiasBloqueoCartera,
-						d.IntListaValor,
-						d.IntAgrupa,
-						d.IntCantidadMinima,
-						d.IntValorMinimo,
-						d.IdSeguridad
-					}
+                        d.IntIdTipoTercero,
+                        d.StrDescripcion,
+                        d.IntPrecio,
+                        d.IntDiasBloqueoCartera,
+                        d.IdSeguridad
+                    }
 				};
 
 
@@ -158,16 +150,12 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
-						d.IntIdTipoTercero,
-						d.StrDescripcion,
-						d.IntPrecio,
-						d.IntDiasBloqueoCartera,
-						d.IntListaValor,
-						d.IntAgrupa,
-						d.IntCantidadMinima,
-						d.IntValorMinimo,
-						d.IdSeguridad
-					}
+                        d.IntIdTipoTercero,
+                        d.StrDescripcion,
+                        d.IntPrecio,
+                        d.IntDiasBloqueoCartera,
+                        d.IdSeguridad
+                    }
 				};
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -206,16 +194,12 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
-						d.IntIdTipoTercero,
-						d.StrDescripcion,
-						d.IntPrecio,
-						d.IntDiasBloqueoCartera,
-						d.IntListaValor,
-						d.IntAgrupa,
-						d.IntCantidadMinima,
-						d.IntValorMinimo,
-						d.IdSeguridad
-					}
+                        d.IntIdTipoTercero,
+                        d.StrDescripcion,
+                        d.IntPrecio,
+                        d.IntDiasBloqueoCartera,
+                        d.IdSeguridad
+                    }
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -257,16 +241,12 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
-						d.IntIdTipoTercero,
-						d.StrDescripcion,
-						d.IntPrecio,
-						d.IntDiasBloqueoCartera,
-						d.IntListaValor,
-						d.IntAgrupa,
-						d.IntCantidadMinima,
-						d.IntValorMinimo,
-						d.IdSeguridad
-					}
+                        d.IntIdTipoTercero,
+                        d.StrDescripcion,
+                        d.IntPrecio,
+                        d.IntDiasBloqueoCartera,
+                        d.IdSeguridad
+                    }
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

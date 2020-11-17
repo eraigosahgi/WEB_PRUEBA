@@ -69,6 +69,7 @@
     <Compile Include="Enumerables\DatosFijos\AceptacionAdquiriente.cs" />
     <Compile Include="Enumerables\DatosFijos\AIU.cs" />
     <Compile Include="Enumerables\DatosFijos\CapturaDescuento.cs" />
+    <Compile Include="Enumerables\DatosFijos\Clases.cs" />
     <Compile Include="Enumerables\DatosFijos\Consecutivo.cs" />
     <Compile Include="Enumerables\DatosFijos\EstadoFacturaE.cs" />
     <Compile Include="Enumerables\DatosFijos\Factura.cs" />
@@ -86,11 +87,13 @@
     <Compile Include="Enumerables\DatosFijos\Naturaleza.cs" />
     <Compile Include="Enumerables\DatosFijos\Operaciones.cs" />
     <Compile Include="Enumerables\DatosFijos\Plazo.cs" />
+    <Compile Include="Enumerables\DatosFijos\TipoConceptoPago.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoDocumentoElectronico.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoFormato.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoIdentificacion.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoIva.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoPersona.cs" />
+    <Compile Include="Enumerables\DatosFijos\TiposTerceros.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoUsuario.cs" />
     <Compile Include="Enumerables\Generales\Accion.cs" />
     <Compile Include="Enumerables\Generales\Crud.cs" />

@@ -21,5 +21,6 @@ namespace HGIData.Modelo
         public System.Guid IdSeguridad { get; set; }
     
         public virtual TblDepartamento TblDepartamento { get; set; }
+        public object StrZona { get; set; }
     }
 }

@@ -339,4 +339,31 @@
   <data name="Formatos" xml:space="preserve">
     <value>2310534</value>
   </data>
+  <data name="Lineas" xml:space="preserve">
+    <value>2310111</value>
+  </data>
+  <data name="Grupos" xml:space="preserve">
+    <value>2310112</value>
+  </data>
+  <data name="ConceptosdePago" xml:space="preserve">
+    <value>2310144</value>
+  </data>
+  <data name="Tipos" xml:space="preserve">
+    <value>2310114</value>
+  </data>
+  <data name="Clases" xml:space="preserve">
+    <value>2310113</value>
+  </data>
+  <data name="Bancos" xml:space="preserve">
+    <value>2310149</value>
+  </data>
+  <data name="Barrios" xml:space="preserve">
+    <value>2310134</value>
+  </data>
+  <data name="Zonas" xml:space="preserve">
+    <value>2310132</value>
+  </data>
+  <data name="Sectores" xml:space="preserve">
+    <value>2310135</value>
+  </data>
 </root>

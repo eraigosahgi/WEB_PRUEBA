@@ -1,0 +1,279 @@
+﻿using HGICtrlAdministrativo.Productos;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers.Administrativo.Grupos
+{
+    public class GruposApiController : ApiController
+    {
+        //Se debe ubicar el permiso real
+        private string CodigoOpcion = CodigosPermisos.Grupos;
+
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/Grupos/Insertar")]
+        public HttpResponseMessage Insertar(TblGrupos TblGrupos)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                Ctrl_ProductosGrupos _ProductosGrupos = new Ctrl_ProductosGrupos(auth);
+
+                //Guardamos registro
+                TblGrupos TblGrupo = _ProductosGrupos.Insertar(TblGrupos);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+
+                    Datos = new
+                    {
+                        TblGrupos.IdSeguridad,
+                        TblGrupos.StrIdGrupo,
+                        TblGrupos.StrDescripcion
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Actualizar
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/Grupos/Actualizar")]
+        public HttpResponseMessage Actualizar(TblGrupos TblGrupos)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_ProductosGrupos _TblGrupos = new Ctrl_ProductosGrupos(auth);
+
+                TblGrupos TblGrupo = _TblGrupos.Actualizar(TblGrupos);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+
+                    Datos = new
+                    {
+                        TblGrupos.IdSeguridad,
+                        TblGrupos.StrIdGrupo,
+                        TblGrupos.StrDescripcion
+                 
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/Grupos/Eliminar")]
+        public HttpResponseMessage Eliminar(string codigo_producto)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                Ctrl_ProductosGrupos _TblGrupos = new Ctrl_ProductosGrupos(auth);
+
+                TblGrupos TblGrupos = _TblGrupos.Consultar(codigo_producto);
+
+                TblGrupos = _TblGrupos.Eliminar(TblGrupos);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+
+                    Datos = new
+                    {
+                        TblGrupos.IdSeguridad,
+                        TblGrupos.StrIdGrupo,
+                        TblGrupos.StrDescripcion
+                  
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Consultar
+        // GET: api/Grupos
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Grupos/Consultar")]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_ProductosGrupos _productoGrupos = new Ctrl_ProductosGrupos(auth);
+
+                List<TblGrupos> ProductoGrupos = _productoGrupos.Consultar();
+
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        auth.App_Opcion_Usuario.Imprimir,
+
+                        Datos = ProductoGrupos.Select(productoGrupos => new
+                        {
+                            productoGrupos.IdSeguridad,
+                            productoGrupos.StrIdGrupo,
+                            productoGrupos.StrDescripcion
+                            
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = ProductoGrupos.Select(d => new
+                    {
+                        Codigo = d.StrIdGrupo,
+                        Descripcion = d.StrDescripcion
+                        
+                    });
+
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+
+        // GET: api/GruposApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Grupos/ConsultarPorCodigo")]
+        public HttpResponseMessage ConsultarPorCodigo(string codigo_linea)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_ProductosGrupos _productoGrupos = new Ctrl_ProductosGrupos(auth);
+
+                TblGrupos productoGrupos = _productoGrupos.Consultar(codigo_linea);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+
+                    Datos = new
+                    {
+                        productoGrupos.IdSeguridad,
+                        productoGrupos.StrIdGrupo,
+                        productoGrupos.StrDescripcion,
+                        
+                    }
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+    }
+}

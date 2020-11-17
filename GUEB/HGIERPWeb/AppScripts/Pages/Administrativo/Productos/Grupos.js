@@ -1,0 +1,483 @@
+﻿Grupos_Storage = [];
+AlmacenGrupos = new DevExpress.data.ArrayStore({
+    key: "StrIdUnidad",
+
+    data: Grupos_Storage
+});
+//Cotrolador de Consulta de Grid
+app.controller('ConsultaGruposController', function ConsultaGruposController($scope, $rootScope, $location, SrvGrupos) {
+
+    //Se definen titulos para la pagina y su ubicación
+    $('#lbltituloPagina').text("Maestro de Grupos de Productos");
+    $('#lblRutaPagina').text("Grupos de Productos");
+
+    ObtenerGrupos();
+
+    function ObtenerGrupos() {
+        Grupos_Storage = [];
+
+        SrvGrupos.Obtener().then(function (response) {
+
+            Eliminar = response.Eliminar;
+            Agregar = response.Ingresar;
+            Editar = response.Editar
+            AlmacenGrupos = new DevExpress.data.ArrayStore({
+                key: "StrIdGrupo",
+                data: response.Datos
+            });
+
+            //Cargar Grid
+            $("#gridGrupos").dxDataGrid({
+                dataSource: {
+                    store: AlmacenGrupos,
+                    reshapeOnPush: true
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "Grupos",
+                    id: "BtnExportar",
+                    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+                },
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                keyExpr: "StrIdGrupo",
+                filterRow: {
+                    visible: true,
+                    applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 15, 20],
+                    showInfo: true
+                },
+                columnChooser: {
+                    enabled: true,
+                    mode: "select",
+                    title: "Selector de Columnas"
+                },
+                onContentReady: function (e) {
+                    $("#gridGrupos").dxDataGrid({
+                        onToolbarPreparing: function (e) {
+                            e.toolbarOptions.items.unshift({
+
+                                location: "after",
+                                widget: "dxButton",
+                                options: {
+                                    icon: "refresh", elementAttr: { title: "Actualizar" },
+                                    onClick: function () {
+                                        ObtenerGrupos();
+                                    }
+                                }
+                            },
+                                {
+                                    location: "after",
+                                    widget: "dxButton",
+                                    options: {
+                                        icon: "add", elementAttr: { title: "Nuevo" },
+                                        onClick: function () {
+                                            GruposIrAGestion();
+                                            $rootScope.nuevoGrupo();
+                                        }
+                                    }
+                                })
+                        }
+                    });
+                },
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
+
+                    e.toolbarOptions.items.unshift({
+
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                ObtenerGrupos();
+                            }
+                        }
+                    },
+                    {
+                        location: "after",
+                        widget: "dxButton",
+                        visible: Agregar,
+                        options: {
+                            icon: "add", elementAttr: { title: "Nuevo" },
+                            onClick: function () {
+                                GruposIrAGestion();
+                                $rootScope.nuevoGrupo();
+                            }
+                        }
+                    })
+                },
+                onFocusedRowChanged: function (e) {
+                    try {
+                        CodigoGrupoGlobal = e.row.key;
+                    } catch (e) {
+                        $("#gridGrupos").dxDataGrid("instance").refresh();
+                    }
+                },
+                columns: [
+                {
+                    caption: "Gestión",
+                    width: "auto",
+                    cellTemplate: function (container, options) {
+
+                        Agregar = options.data.Ingresar;
+
+                        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+                        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+
+                        $("<div>")
+                            .append(
+                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    elementAttr: { title: "Editar" },
+                                    onClick: function () {
+                                        GruposIrAGestion();
+                                        var data =
+                                        {
+                                            StrIdGrupo: options.data.StrIdGrupo,
+                                            StrDescripcion: options.data.StrDescripcion
+                                            
+                                        };
+                                        $rootScope.editarGrupo(data);
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                        )
+                        .append(
+                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                    elementAttr: { title: "Eliminar" },
+                                    onClick: function () {
+                                        LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdGrupo + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarGrupo, options.data.StrIdGrupo);
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                        )
+                            .append($(""))
+                            .appendTo(container);
+                    }
+                },
+
+                {
+                    dataField: "StrIdGrupo",
+                    caption: "Codigo",
+                    dataType: "string",
+                    width: "20%",
+                },
+                {
+                    caption: "Descripción",
+                    dataField: "StrDescripcion",
+                    dataType: "string"
+                }
+                ]
+
+
+
+            });
+
+
+        });
+
+
+
+    }
+
+    function CargarGrupos(data) {
+        if (data != "") {
+            data.forEach(function (d) {
+                Documentos = d;
+                AlmacenGrupos.push([{ type: "insert", data: Documentos }]);
+            });
+        }
+    }
+    ////**************************************************************************
+
+
+
+    $scope.CodigoGrupo;
+    //Consultar Grupos
+    $rootScope.consultarGrupos = function (data) {
+        Grupos = data;
+        $rootScope.cargarGrupos(Grupos);
+        $("#gridGrupos").dxDataGrid({
+            dataSource: {
+                store: AlmacenGrupos,
+                reshapeOnPush: true
+            }
+        });
+        $("#gridGrupos").dxDataGrid("instance").refresh();
+
+    }
+    //Eliminar Grupo
+    $rootScope.EliminarGrupo = function (Grupo) {
+        SrvGrupos.Eliminar(Grupo).then(function (data) {
+            AlmacenGrupos.push([{
+                type: "remove",
+                key: Grupo
+            }]);
+
+            $("#gridGrupos").dxDataGrid("instance").refresh();
+        });
+    }
+    //Boton actualizar
+    $("#BtnActualizarGrupo").dxButton({
+        icon: "refresh", elementAttr: { title: "Actualizar" },
+        onClick: function (e) {
+            ObtenerGrupos();
+        }
+    });
+    //Carga los Datos al array
+    $rootScope.cargarGrupos = function (data) {
+        if (data != "") {
+            data.forEach(function (d) {
+                Grupos_Storage = d;
+                AlmacenGrupos.push([{ type: "insert", data: Grupos_Storage }]);
+            });
+        }
+    }
+
+});
+
+//Controlador de gestión del Grupo
+app.controller('GestionGruposController', function GestionGruposController($scope, $rootScope, $location, SrvGrupos, SrvComboTabla) {
+    var Datos_StrIdGrupo;
+    var Datos_StrDescripcion;
+
+    var ValidarGestionGrupos = "ValidarGestionGrupos";
+    $("#summary_Grupos").dxValidationSummary(
+	{
+	    validationGroup: ValidarGestionGrupos
+	});
+
+    $("#txtIdGrupo").dxTextBox({
+        tabIndex: 23101110,
+        accessKey: "StrIdGrupo",
+        onValueChanged: function (data) {
+            Datos_StrIdGrupo = data.value;
+        }
+		, onFocusOut: function (data) {
+		    if (Proceso == "Nuevo") {
+		        MaestroExiste(AlmacenGrupos, "StrIdGrupo", "StrDescripcion", data.component._changedValue);
+		    }
+		}
+
+    }).dxValidator({
+        validationGroup: ValidarGestionGrupos,
+        validationRules: [{
+            type: "required",
+            message: "Debe Indicar el código del Grupo de Productos"
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "El código del Grupo de Productos no puede ser mayor a 50 caracteres"
+        }]
+    });
+
+    $("#txtIdGrupo").focus();
+    $("#txtDescripcion").dxTextBox({
+        tabIndex: 23101111,
+        name: "Descripcion",
+        onValueChanged: function (data) {
+            Datos_StrDescripcion = data.value;
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionGrupos,
+        validationRules: [{
+            type: "required",
+            message: "Debe indicar la descripción del Grupo de Productos"
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "La descripción del Grupo de Productos no puede ser mayor a 50 caracteres"
+        }]
+    });
+
+
+
+    //Botón guardar
+    $("#BtnGuardarGrupos").dxButton({
+        tabIndex: 23101112,
+        icon: 'save',
+        text: "Guardar",
+        type: "default",
+        validationGroup: ValidarGestionGrupos,
+        onClick: function (e) {
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                GuardarGrupos();
+            }
+        }
+    });
+
+   
+    //Guardar Grupo
+    function GuardarGrupos() {
+        //Nuevo
+        if (Proceso == "Nuevo") {
+            var ObjGrupo = ({
+                StrIdGrupo: Datos_StrIdGrupo,
+                StrDescripcion: Datos_StrDescripcion
+            });
+
+            SrvGrupos.Guardar(ObjGrupo).then(function (data) {
+
+
+                var nuevoGrupo = [
+								{
+								    StrIdGrupo: Datos_StrIdGrupo,
+								    StrDescripcion: Datos_StrDescripcion,
+
+								}];
+                CodigoGrupoGlobal = data.Datos.StrIdGrupo;
+                $rootScope.cargarGrupos(nuevoGrupo);
+                FocoRegistro(data.Datos.StrIdGrupo);
+                $("#gridGrupos").dxDataGrid("instance").refresh();
+                $("#gridGrupos").dxDataGrid("instance").focus();
+
+                //Cierro la vista modal
+                //cerrarModal('modal_Grupos');
+                $("#PnlGridGrupos").show();
+                $("#PnlGestionGrupos").hide();
+                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+            }, function (response) {
+                $('#txtStrIdGrupo').focus();
+            });
+        }
+        //Editar
+        if (Proceso == "Editar") {
+
+            var ObjGrupo = ({
+                StrIdGrupo: Datos_StrIdGrupo,
+                StrDescripcion: Datos_StrDescripcion
+            });
+
+            SrvGrupos.Editar(ObjGrupo, CodigoGrupoGlobal).then(function (data) {
+
+                var GrupoActualizado =
+
+
+								{
+								    StrIdGrupo: Datos_StrIdGrupo,
+								    StrDescripcion: Datos_StrDescripcion,
+								}
+
+
+
+                //Si solo cambio datos del Grupo, entonces solo hacemos update
+                AlmacenGrupos.push([{
+                    type: "update",
+                    key: data.Datos.StrIdGrupo,
+                    data: GrupoActualizado
+                }]);
+
+                limpiarGrupo();
+                FocoRegistro(data.Datos.StrIdGrupo);
+                $("#gridGrupos").dxDataGrid("instance").refresh();
+                $("#gridGrupos").dxDataGrid("instance").focus();
+                //Cierro la vista modal				
+                //cerrarModal('modal_Grupos');
+                $("#PnlGridGrupos").show();
+                $("#PnlGestionGrupos").hide();
+                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+            }, function (response) {
+                $('#txtStrIdGrupo').focus();
+            });
+        }
+
+    }
+
+
+    function FocoRegistro(registro) {
+        setTimeout(function () {
+            $("#gridGrupos").dxDataGrid({ focusedRowKey: registro });
+        }, 500);
+    }
+
+    //Nuevo
+    $rootScope.nuevoGrupo = function () {
+        limpiarGrupo();
+        Proceso = "Nuevo";
+        $('input[accesskey="StrIdGrupo"]').attr('id', 'txtStrIdGrupo');
+        setTimeout(function () {
+            $('#txtStrIdGrupo').focus();
+        }, 500);
+    }
+
+    //Editar
+    $rootScope.editarGrupo = function (data) {
+        CodigoGrupoGlobal = data.Grupo;
+        $("#txtIdGrupo").dxTextBox({ value: data.StrIdGrupo });
+        $("#txtDescripcion").dxTextBox({ value: data.StrDescripcion });
+        Proceso = "Editar";
+        //Deshabilitamos el control de cogido
+        $("#txtIdGrupo").dxTextBox({ disabled: true });
+        setTimeout(function () {
+            //Enviamos el foco a la descripción del registro
+            $('input[name="controlDescripcion"]').focus();
+        }, 500);
+    }
+
+    //Limpia la pantalla para crear nuevo registro
+    limpiarGrupo = function () {
+        $("#txtIdGrupo").dxTextBox({ disabled: false });
+        $("#txtIdGrupo").dxTextBox({ value: "" });
+        $("#txtDescripcion").dxTextBox({ value: "" }); 
+        Proceso = "Nuevo";
+        $('.validation-summary-errors').remove();
+    }
+
+    $("#BtnCancelarGrupos").dxButton({
+        tabIndex: 4,
+        icon: "close",
+        text: "Cerrar",
+        type: "normal",
+        onClick: function (e) {
+            $("#PnlGridGrupos").show();
+            $("#PnlGestionGrupos").hide();
+        }
+    });
+
+    document.addEventListener('keyup', function (evt) {
+        //Validamos tecla F2 para actualizar
+        if (evt.key == 'F2' && Editar == "visibility") {
+            //Validamos si la clave primaria del maestro esta llena
+            if (CodigoGrupoGlobal != undefined && CodigoGrupoGlobal != "") {
+                AlmacenGrupos.byKey(CodigoGrupoGlobal)
+					.done(function (data) {
+					    //abrirModal('modal_Grupos');
+					    $("#PnlGridGrupos").hide();
+					    $("#PnlGestionGrupos").show();
+					    $rootScope.editarGrupo(data);
+					})
+					.fail(function (error) {
+					    console.log(error);
+					});
+            }
+        }
+
+    });
+
+
+
+});
+
+//Gestionar consulta y edición
+function GruposIrAConsulta() {
+    $("#PnlGridGrupos").show();
+    $("#PnlGestionGrupos").hide();
+}
+
+function GruposIrAGestion() {
+    $("#PnlGridGrupos").hide();
+    $("#PnlGestionGrupos").show();
+}

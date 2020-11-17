@@ -1,0 +1,306 @@
+﻿using HGICtrlAdministrativo.Productos;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers.Administrativo.Productos
+{
+    public class ClasesApiController : ApiController
+    {
+        //Se debe ubicar el permiso real
+        private string CodigoOpcion = CodigosPermisos.Clases;
+
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/Clases/Insertar")]
+        public HttpResponseMessage Insertar(TblClases TblClases)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_ProductosClase _ProductosClase = new Ctrl_ProductosClase(auth);
+
+                //Guardamos registro
+                TblClases TblClase = _ProductosClase.Insertar(TblClases);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = new
+                    {
+
+                        TblClases.StrIdClase,
+                        TblClases.StrDescripcion,
+                        TblClases.StrConcepto,
+                        TblClases.StrCuentaNIIF,
+                        TblClases.StrCuentaPCGA,
+                        TblClases.IntTipo,
+                        TblClases.StrIdBanco,
+                        TblClases.StrIdBancoTCredito,
+                        TblClases.IdSeguridad,
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/Clases/Actualizar")]
+        public HttpResponseMessage Actualizar( TblClases TblClases, string codigo)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_ProductosClase _ProductosClase = new Ctrl_ProductosClase(auth);
+
+                //Guardamos registro
+                TblClases TblClase = _ProductosClase.Actualizar(TblClases, codigo);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = new
+                    {
+
+                        TblClases.StrIdClase,
+                        TblClases.StrDescripcion,
+                        TblClases.StrConcepto,
+                        TblClases.StrCuentaNIIF,
+                        TblClases.StrCuentaPCGA,
+                        TblClases.IntTipo,
+                        TblClases.StrIdBanco,
+                        TblClases.StrIdBancoTCredito,
+                        TblClases.IdSeguridad,
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/Clases/Eliminar")]
+        public HttpResponseMessage Eliminar(string codigo_clase)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_ProductosClase _TblClases = new Ctrl_ProductosClase(auth);
+
+                TblClases TblClases = _TblClases.Consultar(codigo_clase);
+
+                TblClases = _TblClases.Eliminar(TblClases);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = new
+                    {
+
+                        TblClases.StrIdClase,
+                        TblClases.StrDescripcion,
+                        TblClases.StrConcepto,
+                        TblClases.StrCuentaNIIF,
+                        TblClases.StrCuentaPCGA,
+                        TblClases.IntTipo,
+                        TblClases.StrIdBanco,
+                        TblClases.StrIdBancoTCredito,
+                        TblClases.IdSeguridad,
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Consultar
+        // GET: api/Clases
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Clases/Consultar")]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_ProductosClase _productoClase = new Ctrl_ProductosClase(auth);
+
+                 List<TblClases> productoClase = _productoClase.Consultar();
+
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        auth.App_Opcion_Usuario.Imprimir,
+                        Datos = productoClase.Select(productoClases => new
+
+                        {
+                         
+                            productoClases.StrIdClase,
+                            productoClases.StrDescripcion,
+                            productoClases.StrConcepto,
+                            productoClases.StrCuentaNIIF,
+                            productoClases.StrCuentaPCGA,
+                            productoClases.IntTipo,
+                            productoClases.StrIdBanco,
+                            productoClases.StrIdBancoTCredito,
+                            productoClases.IdSeguridad,
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = productoClase.Select(d => new
+                    {
+                        Codigo = d.StrIdClase,
+                        Descripcion = d.StrDescripcion,
+
+                    });
+
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+
+        // GET: api/LineaApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Clases/ConsultarPorCodigo")]
+        public HttpResponseMessage ConsultarPorCodigo(string codigo_clase)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_ProductosClase _productoClase = new Ctrl_ProductosClase(auth);
+
+                TblClases productoClase = _productoClase.Consultar(codigo_clase);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = new
+                    {
+                        productoClase.StrIdClase,
+                        productoClase.StrDescripcion,
+                        productoClase.StrConcepto,
+                        productoClase.StrCuentaNIIF,
+                        productoClase.StrCuentaPCGA,
+                        productoClase.IntTipo,
+                        productoClase.StrIdBanco,
+                        productoClase.StrIdBancoTCredito,
+                        productoClase.IdSeguridad,
+                    }
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+        
+    }
+}

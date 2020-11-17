@@ -17,14 +17,15 @@ namespace HGICtrlGeneral.Localizacion
 		{
 		}
 
-		#endregion
+        #endregion
 
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblCiudades Insertar(TblCiudades objeto)
+        #region Insertar
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblCiudades Insertar(TblCiudades objeto)
 		{
 			TblCiudades objeto_retorno = null;
 
@@ -34,7 +35,7 @@ namespace HGICtrlGeneral.Localizacion
 					throw new ApplicationException("No se encontraron datos.");
 
 
-				objeto.StrZona = "0";
+				
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
@@ -49,14 +50,15 @@ namespace HGICtrlGeneral.Localizacion
 
 			return objeto_retorno;
 		}
+        #endregion
 
-
-		/// <summary>
-		/// Actualizar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblCiudades Actualizar(TblCiudades objeto)
+        #region Actualizar
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblCiudades Actualizar(TblCiudades objeto)
 		{
 			TblCiudades objeto_retorno = null;
 
@@ -72,15 +74,16 @@ namespace HGICtrlGeneral.Localizacion
 					throw new ApplicationException("Registro No encontrado.");
 
 
-				objeto_retorno.StrCodigoPaisIso = objeto.StrCodigoPaisIso;
-				objeto_retorno.StrDepartamento = objeto.StrDepartamento;
-				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+                objeto_retorno.StrIdCiudad = objeto.StrIdCiudad;
+                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+				objeto_retorno.StrZona = objeto.StrZona;
 				objeto_retorno.StrDivipola = objeto.StrDivipola;
 				objeto_retorno.StrMunicipio = objeto.StrMunicipio;
-				objeto_retorno.StrPais = objeto.StrPais;
-				objeto_retorno.StrZona = "0";
+				objeto_retorno.StrDepartamento = objeto.StrDepartamento;
+                objeto_retorno.StrPais = objeto.StrPais;
+                objeto_retorno.StrCodigoPaisIso = objeto.StrCodigoPaisIso;
 
-				objeto_retorno = this.Edit(objeto_retorno);
+                objeto_retorno = this.Edit(objeto_retorno);
 			}
 			catch (Exception e)
 			{
@@ -94,14 +97,15 @@ namespace HGICtrlGeneral.Localizacion
 
 			return objeto_retorno;
 		}
+        #endregion
 
-
-		/// <summary>
-		/// Eliminar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblCiudades Eliminar(TblCiudades objeto)
+        #region Eliminar
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblCiudades Eliminar(TblCiudades objeto)
 		{
 			TblCiudades objeto_retorno = null;
 
@@ -125,15 +129,15 @@ namespace HGICtrlGeneral.Localizacion
 
 			return objeto_retorno;
 		}
+        #endregion
 
+        #region Consultar
 
-		#region Consultar
-
-		/// <summary>
-		/// Obtiene la lista de Ciudades.
-		/// </summary>
-		/// <returns></returns>
-		public List<TblCiudades> Consultar()
+        /// <summary>
+        /// Obtiene la lista de Ciudades.
+        /// </summary>
+        /// <returns></returns>
+        public List<TblCiudades> Consultar()
 		{
 			try
 			{

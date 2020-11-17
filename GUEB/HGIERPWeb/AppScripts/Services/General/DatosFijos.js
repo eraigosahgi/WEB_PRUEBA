@@ -134,5 +134,32 @@
 		});
 	}
 
+	this.ConsultarTipoConceptoPago = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/TipoConceptoPago/').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
+	this.ConsultarTipoClase = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoClase/').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
+	this.ConsultarTiposTerceros = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTiposTerceros/').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
 
 });

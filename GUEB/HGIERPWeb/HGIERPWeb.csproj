@@ -185,8 +185,12 @@
     <Content Include="AppScripts\Pages\Administracion\CambioPeriodo.js" />
     <Content Include="AppScripts\Pages\Administracion\FormatosNet.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosElectronicos.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Productos\Clases.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Productos\Grupos.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Productos\Lineas.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\ProdParametro1.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Productos.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Productos\Tipos.js" />
     <Content Include="AppScripts\Pages\Configuracion\Calendario.js" />
     <Content Include="AppScripts\Pages\Configuracion\Empresas.js" />
     <Content Include="AppScripts\Pages\Configuracion\ParametrosGenerales.js" />
@@ -202,6 +206,7 @@
     <Content Include="AppScripts\Pages\Ecommerce\DetalleProducto.js" />
     <Content Include="AppScripts\Pages\Ecommerce\Tienda.js" />
     <Content Include="AppScripts\Pages\General\Contable\PlanContable.js" />
+    <Content Include="AppScripts\Pages\General\ImpuestosUnidades\ConceptosPago.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\FormasPago.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Monedas.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\TarifasImpto1.js" />
@@ -210,9 +215,14 @@
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Unidades.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Documentos.js" />
     <Content Include="AppScripts\Pages\General\Informes\InformesDocumentos.js" />
+    <Content Include="AppScripts\Pages\General\Localizacion\Barrios.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Ciudades.js" />
+    <Content Include="AppScripts\Pages\General\Localizacion\Sectores.js" />
+    <Content Include="AppScripts\Pages\General\Localizacion\Sucursales.js" />
+    <Content Include="AppScripts\Pages\General\Localizacion\Zonas.js" />
     <Content Include="AppScripts\Pages\General\Terceros\ActividadesEconomicas.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Terceros.js" />
+    <Content Include="AppScripts\Pages\General\Terceros\TiposTerceros.js" />
     <Content Include="AppScripts\Pages\General\Transacciones\Transacciones.js" />
     <Content Include="AppScripts\Pages\General\Usuarios\Usuarios.js" />
     <Content Include="AppScripts\Pages\General\Usuarios\UsuariosPermisos.js" />
@@ -226,8 +236,12 @@
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentos.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosElectronicos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\Generales\SrvCategoriasProd.js" />
+    <Content Include="AppScripts\Services\Administrativo\Productos\SrvClases.js" />
+    <Content Include="AppScripts\Services\Administrativo\Productos\SrvGrupos.js" />
+    <Content Include="AppScripts\Services\Administrativo\Productos\SrvLineas.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProdParametro1.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProductos.js" />
+    <Content Include="AppScripts\Services\Administrativo\Productos\SrvTipos.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvParametrosGenerales.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvCalendario.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvEmpresas.js" />
@@ -240,6 +254,7 @@
     <Content Include="AppScripts\Services\General\ApiFE\SrvFEResolucion.js" />
     <Content Include="AppScripts\Services\General\Contable\SrvPlanContable.js" />
     <Content Include="AppScripts\Services\General\DatosFijos.js" />
+    <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvConceptosPago.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvFormasPago.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvMonedas.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvTarifasImpto1.js" />
@@ -247,7 +262,11 @@
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvTarifasRetenciones.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvUnidades.js" />
     <Content Include="AppScripts\Services\General\Informes\SrvInformes.js" />
+    <Content Include="AppScripts\Services\General\Localizacion\SrvBarrios.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvCiudades.js" />
+    <Content Include="AppScripts\Services\General\Localizacion\SrvSectores.js" />
+    <Content Include="AppScripts\Services\General\Localizacion\SrvSucursales.js" />
+    <Content Include="AppScripts\Services\General\Localizacion\SrvZonas.js" />
     <Content Include="AppScripts\Services\General\PagosElectronicos\SrvPagoExterno.js" />
     <Content Include="AppScripts\Services\General\PlataformaServicios\SrvPSConfiguraciones.js" />
     <Content Include="AppScripts\Services\General\SrvAyuda.js" />
@@ -255,6 +274,7 @@
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvActividadesEconomicas.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTerceros.js" />
+    <Content Include="AppScripts\Services\General\Terceros\SrvTiposTerceros.js" />
     <Content Include="AppScripts\Services\General\Transacciones\SrvRegimenTrib.js" />
     <Content Include="AppScripts\Services\General\Transacciones\SrvTransacciones.js" />
     <Content Include="AppScripts\Services\General\Usuarios\SrvOpcionesPorUsuario.js" />
@@ -3145,10 +3165,18 @@
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosGestion.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosElectronicosConsulta.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\ClasesConsulta.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\ClasesGestion.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\GruposConsulta.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\GruposGestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProdParametro1Consulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProdParametro1Gestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosGestion.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\LineasConsulta.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\LineasGestion.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\TiposConsulta.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\TiposGestion.html" />
     <Content Include="Views\Pages\Contable\Comprobantes\ComprobantesConsulta.html" />
     <Content Include="Views\Pages\Contable\Comprobantes\ComprobantesGestion.html" />
     <Content Include="Views\Pages\Contable\Comprobantes\ComprobantesGestionFormulario.html" />
@@ -3173,6 +3201,8 @@
     <Content Include="Views\Pages\General\Contable\PlanContableGestion.html" />
     <Content Include="Views\Pages\General\F4_MaestrosContabilidad.html" />
     <Content Include="Views\Pages\General\F4_Productos.html" />
+    <Content Include="Views\Pages\General\ImpuestosUnidades\ConceptosPagoConsulta.html" />
+    <Content Include="Views\Pages\General\ImpuestosUnidades\ConceptosPagoGestion.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\FormasPagoConsulta.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\FormasPagoGestion.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\MonedasConsulta.html" />
@@ -3186,12 +3216,22 @@
     <Content Include="Views\Pages\General\ImpuestosUnidades\UnidadesConsulta.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\UnidadesGestion.html" />
     <Content Include="Views\Pages\General\Informes\InformesDocumentos.html" />
+    <Content Include="Views\Pages\General\Localizacion\BarriosConsulta.html" />
+    <Content Include="Views\Pages\General\Localizacion\BarriosGestion.html" />
     <Content Include="Views\Pages\General\Localizacion\CiudadesConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\CiudadesGestion.html" />
+    <Content Include="Views\Pages\General\Localizacion\SectoresConsulta.html" />
+    <Content Include="Views\Pages\General\Localizacion\SectoresGestion.html" />
+    <Content Include="Views\Pages\General\Localizacion\SucursalesConsulta.html" />
+    <Content Include="Views\Pages\General\Localizacion\SucursalesGestion.html" />
+    <Content Include="Views\Pages\General\Localizacion\ZonasConsulta.html" />
+    <Content Include="Views\Pages\General\Localizacion\ZonasGestion.html" />
     <Content Include="Views\Pages\General\Terceros\ActividadesEconomicasConsulta.html" />
     <Content Include="Views\Pages\General\Terceros\ActividadesEconomicasGestion.html" />
     <Content Include="Views\Pages\General\Terceros\TercerosConsulta.html" />
     <Content Include="Views\Pages\General\Terceros\TercerosGestion.html" />
+    <Content Include="Views\Pages\General\Terceros\TiposTercerosConsulta.html" />
+    <Content Include="Views\Pages\General\Terceros\TiposTercerosGestion.html" />
     <Content Include="Views\Pages\General\Transacciones\TransaccionesConsulta.html" />
     <Content Include="Views\Pages\General\Transacciones\TransaccionesGestion.html" />
     <Content Include="Views\Pages\General\Usuarios\UsuariosConsulta.html" />
@@ -3318,7 +3358,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55623/</IISUrl>
+          <IISUrl>http://localhost:55635/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
