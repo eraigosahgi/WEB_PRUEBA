@@ -328,7 +328,7 @@ namespace WebApi.Jwt
 			return respuesta_token;
 		}
 
-		public static AutenticacionRespuesta GenerateTokenEcommerce(RespuestaLicenciamiento respuesta_licenciamiento)
+		public static AutenticacionRespuesta GenerateTokenEcommerce(RespuestaLicenciamiento respuesta_licenciamiento, bool almacenar_licencia = false)
 		{
 			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
@@ -336,6 +336,20 @@ namespace WebApi.Jwt
 			{
 				if (respuesta_licenciamiento == null)
 					throw new ApplicationException("Datos de conexión inválidos.");
+
+				if (almacenar_licencia)
+				{
+					try
+					{
+						string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+						string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
+						string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, respuesta_licenciamiento.IdentificacionEmpresa);
+						Cl_ValidacionesLicencia.AlmacenarLicencia(ruta_licencia, ruta_licencia_completa, respuesta_licenciamiento);
+					}
+					catch (Exception)
+					{
+					}
+				}
 
 				InformacionServidor info_servidor = new InformacionServidor();
 
@@ -360,16 +374,13 @@ namespace WebApi.Jwt
 					Ctrl_Compania ctrl_cia = new Ctrl_Compania(authentication);
 					TblParametrosCia prm_cia = ctrl_cia.Consultar();
 
-					Ctrl_Empresas compania = new Ctrl_Empresas(authentication);
-					TblEmpresas parametros_empresa = compania.Consultar(info_servidor.CodigoEmpresaEcommerce);
-
-					if (string.IsNullOrWhiteSpace(parametros_empresa.StrUsuarioHgiEcommerce))
+					if (string.IsNullOrWhiteSpace(prm_cia.StrUsuarioHgi))
 						throw new ApplicationException("No se encontró un usuario configurado en los parametros de la compañía.");
 
-					authentication.App_Usuario = parametros_empresa.StrUsuarioHgiEcommerce;
+					authentication.App_Usuario = prm_cia.StrUsuarioHgi;
 
 					Ctrl_Usuarios ctrl_usuario = new Ctrl_Usuarios(authentication);
-					TblUsuarios datos_usuarios = ctrl_usuario.Consultar(parametros_empresa.StrUsuarioHgiEcommerce);
+					TblUsuarios datos_usuarios = ctrl_usuario.Consultar(prm_cia.StrUsuarioHgi);
 
 					if (datos_usuarios == null)
 						throw new ApplicationException("Usuario o clave incorrectos.");

@@ -47,18 +47,23 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							$('#DivMenu').animate({
 								width: 'toggle'
 							});
-							
+
 							CargarProductos(false);
 
 							CargarFiltros();
 
-							SrvEmpresas.ObtenerPorCodigoSinPermiso(response_lic.DatosAdicionales.InfoServidor.CodigoEmpresaEcommerce).then(function (response) {
-								
+							SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
+
 								if (response.IntPlantillaEcomerce == null || response.IntPlantillaEcomerce == undefined || response.IntPlantillaEcomerce == '' || response.IntPlantillaEcomerce == 0)
 									plantilla_ecommerce = 1;
 
 								plantilla_ecommerce = response.IntPlantillaEcomerce;
 								sessionStorage.setItem("PlantillaEcommerce", plantilla_ecommerce);
+
+								if (response.StrProductoParametro1 != null || response.StrProductoParametro1 != undefined || response.StrProductoParametro1 != '')
+									$scope.TextoPrm1 = response.StrProductoParametro1;
+								else
+									$scope.TextoPrm1 = "Parámetro 1";
 
 								$('#LblEmailEmpresa').text(response.StrMail);
 								$('#LblTelefonoEmpresa').text(response.StrTelefono);
@@ -229,20 +234,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					}
 				}
 			});
-			$scope.TextoPrm1 = "Parámetro 1";
-
-			/*SrvDatosSesion.ObtenerEmpresaSesion().then(function (response) {
-	
-				if (response.ProductoDescripcionPrm1 == null || response.ProductoDescripcionPrm1 == '') {
-					$scope.TextoPrm1 = "Parámetros";
-				} else {
-					$scope.TextoPrm1 = response.ProductoDescripcionPrm1;
-				}
-	
-			}, function errorCallback(response) {
-				$('#wait').hide();
-				CargarAlerta('Alerta', response, 'warning', 'Aceptar');
-			});*/
 
 			//Filtros de búsqueda.
 			$("#SelectTipoFiltro").dxSelectBox({

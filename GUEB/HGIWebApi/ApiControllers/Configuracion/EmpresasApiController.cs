@@ -949,7 +949,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						empresa.StrWeb,
 						empresa.strResolContri,
 						Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : "",
-						empresa.IntPlantillaEcomerce
+						empresa.IntPlantillaEcomerce,
+						empresa.StrProductoParametro1
 					}
 				};
 
@@ -971,8 +972,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 		[JwtAuthentication]
 		[HttpGet]
-		[Route("api/Empresas/ConsultarPorCodigoSinPermiso")]
-		public HttpResponseMessage ConsultarPorCodigoSinPermiso(int codigo_empresa)
+		[Route("api/Empresas/ConsultarAutenticadaSinPermiso")]
+		public HttpResponseMessage ConsultarPorCodigoSinPermiso()
 		{
 			try
 			{
@@ -982,7 +983,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
 
-				TblEmpresas empresa = _empresa.Consultar(codigo_empresa);
+				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
 
 				var resultado = new
 				{
@@ -1015,7 +1016,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.StrWeb,
 					empresa.strResolContri,
 					Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : "",
-					empresa.IntPlantillaEcomerce
+					empresa.IntPlantillaEcomerce,
+					empresa.StrProductoParametro1
 				};
 
 				//Respuesta exitosa

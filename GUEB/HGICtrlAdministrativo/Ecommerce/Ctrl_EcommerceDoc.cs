@@ -189,7 +189,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				documento.StrMoneda = "0";
 				documento.IntTranAux = "0";
 				documento.IntBodega = parametros_empresa.StrBodegaDocEcommerce;
-
+				documento.StrDVendedor = parametros_empresa.StrVendedorDocEcommerce;
 
 				TblEcommerceDoc ecommercedoc = _ecommerceDoc.Consultar(id_seguridad);
 

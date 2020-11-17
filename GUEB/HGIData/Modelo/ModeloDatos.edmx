@@ -2785,7 +2785,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrTerceroDocEcommerce" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrVendedorDocEcommerce" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrBodegaDocEcommerce" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="StrUsuarioHgiEcommerce" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrRutaFisica" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="TblEmpresasXPerfil">
@@ -4712,13 +4711,13 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntTPImgProductos" Type="int" Nullable="false" />
           <Property Name="IntTPDocumentos" Type="int" Nullable="false" />
           <Property Name="IntListaPreciosDef" Type="int" Nullable="false" />
-          <Property Name="IntEmpresaDoc" Type="int" Nullable="false" />
           <Property Name="IntNivelesRep" Type="int" Nullable="false" />
           <Property Name="IntValAud" Type="smallint" Nullable="false" />
           <Property Name="IntRegistrosMax" Type="int" Nullable="false" />
           <Property Name="IntRegistrosBloque" Type="int" Nullable="false" />
           <Property Name="StrUrlPlataformaServicios" Type="varchar" MaxLength="200" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrUsuarioHgi" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="TblParametrosComisiones">
           <Key>
@@ -8293,11 +8292,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosNIIF' no t
           <Property Name="StrSubCCosto" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrActivo" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrDetalle" Type="varchar" MaxLength="500" />
-          <Property Name="IntSaldoAnt" Type="numeric" Precision="17" Scale="5" />
-          <Property Name="IntDebito" Type="numeric" Precision="17" Scale="5" Nullable="false" />
-          <Property Name="IntCredito" Type="numeric" Precision="17" Scale="5" Nullable="false" />
-          <Property Name="IntSaldo" Type="numeric" Precision="19" Scale="5" />
-          <Property Name="IntValor" Type="numeric" Precision="18" Scale="5" />
+          <Property Name="IntSaldoAnt" Type="numeric" Precision="20" Scale="5" />
+          <Property Name="IntDebito" Type="numeric" Precision="20" Scale="5" Nullable="false" />
+          <Property Name="IntCredito" Type="numeric" Precision="20" Scale="5" Nullable="false" />
+          <Property Name="IntSaldo" Type="numeric" Precision="22" Scale="5" />
+          <Property Name="IntValor" Type="numeric" Precision="21" Scale="5" />
           <Property Name="IntBase" Type="numeric" Precision="19" Scale="5" />
           <Property Name="IntBase2" Type="numeric" Precision="19" Scale="5" />
         </EntityType>
@@ -8344,11 +8343,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosPCGA' no t
           <Property Name="StrSubCCosto" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrActivo" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrDetalle" Type="varchar" MaxLength="500" />
-          <Property Name="IntSaldoAnt" Type="numeric" Precision="17" Scale="5" />
-          <Property Name="IntDebito" Type="numeric" Precision="17" Scale="5" Nullable="false" />
-          <Property Name="IntCredito" Type="numeric" Precision="17" Scale="5" Nullable="false" />
-          <Property Name="IntSaldo" Type="numeric" Precision="19" Scale="5" />
-          <Property Name="IntValor" Type="numeric" Precision="18" Scale="5" />
+          <Property Name="IntSaldoAnt" Type="numeric" Precision="20" Scale="5" />
+          <Property Name="IntDebito" Type="numeric" Precision="20" Scale="5" Nullable="false" />
+          <Property Name="IntCredito" Type="numeric" Precision="20" Scale="5" Nullable="false" />
+          <Property Name="IntSaldo" Type="numeric" Precision="22" Scale="5" />
+          <Property Name="IntValor" Type="numeric" Precision="21" Scale="5" />
           <Property Name="IntBase" Type="numeric" Precision="19" Scale="5" />
           <Property Name="IntBase2" Type="numeric" Precision="19" Scale="5" />
         </EntityType>
@@ -8391,11 +8390,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalNIIF' n
           <Property Name="StrSubCCosto" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrActivo" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrDetalle" Type="varchar" MaxLength="500" />
-          <Property Name="IntSaldoAnt" Type="numeric" Precision="17" Scale="5" />
-          <Property Name="IntDebito" Type="numeric" Precision="17" Scale="5" Nullable="false" />
-          <Property Name="IntCredito" Type="numeric" Precision="17" Scale="5" Nullable="false" />
-          <Property Name="IntSaldo" Type="numeric" Precision="19" Scale="5" />
-          <Property Name="IntValor" Type="numeric" Precision="18" Scale="5" />
+          <Property Name="IntSaldoAnt" Type="numeric" Precision="20" Scale="5" />
+          <Property Name="IntDebito" Type="numeric" Precision="20" Scale="5" Nullable="false" />
+          <Property Name="IntCredito" Type="numeric" Precision="20" Scale="5" Nullable="false" />
+          <Property Name="IntSaldo" Type="numeric" Precision="22" Scale="5" />
+          <Property Name="IntValor" Type="numeric" Precision="21" Scale="5" />
           <Property Name="IntBase" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntBase2" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
@@ -8438,11 +8437,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="StrSubCCosto" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrActivo" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrDetalle" Type="varchar" MaxLength="500" />
-          <Property Name="IntSaldoAnt" Type="numeric" Precision="17" Scale="5" />
-          <Property Name="IntDebito" Type="numeric" Precision="17" Scale="5" Nullable="false" />
-          <Property Name="IntCredito" Type="numeric" Precision="17" Scale="5" Nullable="false" />
-          <Property Name="IntSaldo" Type="numeric" Precision="19" Scale="5" />
-          <Property Name="IntValor" Type="numeric" Precision="18" Scale="5" />
+          <Property Name="IntSaldoAnt" Type="numeric" Precision="20" Scale="5" />
+          <Property Name="IntDebito" Type="numeric" Precision="20" Scale="5" Nullable="false" />
+          <Property Name="IntCredito" Type="numeric" Precision="20" Scale="5" Nullable="false" />
+          <Property Name="IntSaldo" Type="numeric" Precision="22" Scale="5" />
+          <Property Name="IntValor" Type="numeric" Precision="21" Scale="5" />
           <Property Name="IntBase" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntBase2" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
@@ -18953,7 +18952,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="StrTerceroDocEcommerce" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrVendedorDocEcommerce" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrBodegaDocEcommerce" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrUsuarioHgiEcommerce" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrRutaFisica" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TblFisico" Relationship="Modelo.FK_TblFisico_TblEmpresas" FromRole="TblEmpresas" ToRole="TblFisico" />
           <NavigationProperty Name="TblParametrosCorreo" Relationship="Modelo.FK_TblParametrosCorreo_TblEmpresas" FromRole="TblEmpresas" ToRole="TblParametrosCorreo" />
@@ -21021,13 +21019,13 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="IntTPImgProductos" Type="Int32" Nullable="false" />
           <Property Name="IntTPDocumentos" Type="Int32" Nullable="false" />
           <Property Name="IntListaPreciosDef" Type="Int32" Nullable="false" />
-          <Property Name="IntEmpresaDoc" Type="Int32" Nullable="false" />
           <Property Name="IntNivelesRep" Type="Int32" Nullable="false" />
           <Property Name="IntValAud" Type="Int16" Nullable="false" />
           <Property Name="IntRegistrosMax" Type="Int32" Nullable="false" />
           <Property Name="IntRegistrosBloque" Type="Int32" Nullable="false" />
           <Property Name="StrUrlPlataformaServicios" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="StrUsuarioHgi" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblParametrosComisiones">
           <Key>
@@ -28816,11 +28814,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="StrSubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrActivo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrDetalle" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="IntSaldoAnt" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntDebito" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntCredito" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntSaldo" Type="Decimal" Precision="19" Scale="5" />
-          <Property Name="IntValor" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="IntSaldoAnt" Type="Decimal" Precision="20" Scale="5" />
+          <Property Name="IntDebito" Type="Decimal" Nullable="false" Precision="20" Scale="5" />
+          <Property Name="IntCredito" Type="Decimal" Nullable="false" Precision="20" Scale="5" />
+          <Property Name="IntSaldo" Type="Decimal" Precision="22" Scale="5" />
+          <Property Name="IntValor" Type="Decimal" Precision="21" Scale="5" />
           <Property Name="IntBase" Type="Decimal" Precision="19" Scale="5" />
           <Property Name="IntBase2" Type="Decimal" Precision="19" Scale="5" />
         </EntityType>
@@ -28865,11 +28863,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="StrSubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrActivo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrDetalle" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="IntSaldoAnt" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntDebito" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntCredito" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntSaldo" Type="Decimal" Precision="19" Scale="5" />
-          <Property Name="IntValor" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="IntSaldoAnt" Type="Decimal" Precision="20" Scale="5" />
+          <Property Name="IntDebito" Type="Decimal" Nullable="false" Precision="20" Scale="5" />
+          <Property Name="IntCredito" Type="Decimal" Nullable="false" Precision="20" Scale="5" />
+          <Property Name="IntSaldo" Type="Decimal" Precision="22" Scale="5" />
+          <Property Name="IntValor" Type="Decimal" Precision="21" Scale="5" />
           <Property Name="IntBase" Type="Decimal" Precision="19" Scale="5" />
           <Property Name="IntBase2" Type="Decimal" Precision="19" Scale="5" />
         </EntityType>
@@ -28910,11 +28908,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="StrSubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrActivo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrDetalle" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="IntSaldoAnt" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntDebito" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntCredito" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntSaldo" Type="Decimal" Precision="19" Scale="5" />
-          <Property Name="IntValor" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="IntSaldoAnt" Type="Decimal" Precision="20" Scale="5" />
+          <Property Name="IntDebito" Type="Decimal" Nullable="false" Precision="20" Scale="5" />
+          <Property Name="IntCredito" Type="Decimal" Nullable="false" Precision="20" Scale="5" />
+          <Property Name="IntSaldo" Type="Decimal" Precision="22" Scale="5" />
+          <Property Name="IntValor" Type="Decimal" Precision="21" Scale="5" />
           <Property Name="IntBase" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntBase2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
         </EntityType>
@@ -28955,11 +28953,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="StrSubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrActivo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrDetalle" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="IntSaldoAnt" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntDebito" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntCredito" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntSaldo" Type="Decimal" Precision="19" Scale="5" />
-          <Property Name="IntValor" Type="Decimal" Precision="18" Scale="5" />
+          <Property Name="IntSaldoAnt" Type="Decimal" Precision="20" Scale="5" />
+          <Property Name="IntDebito" Type="Decimal" Nullable="false" Precision="20" Scale="5" />
+          <Property Name="IntCredito" Type="Decimal" Nullable="false" Precision="20" Scale="5" />
+          <Property Name="IntSaldo" Type="Decimal" Precision="22" Scale="5" />
+          <Property Name="IntValor" Type="Decimal" Precision="21" Scale="5" />
           <Property Name="IntBase" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntBase2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
         </EntityType>
@@ -31184,7 +31182,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
                 <ScalarProperty Name="StrRutaFisica" ColumnName="StrRutaFisica" />
-                <ScalarProperty Name="StrUsuarioHgiEcommerce" ColumnName="StrUsuarioHgiEcommerce" />
                 <ScalarProperty Name="StrBodegaDocEcommerce" ColumnName="StrBodegaDocEcommerce" />
                 <ScalarProperty Name="StrVendedorDocEcommerce" ColumnName="StrVendedorDocEcommerce" />
                 <ScalarProperty Name="StrTerceroDocEcommerce" ColumnName="StrTerceroDocEcommerce" />
@@ -33614,13 +33611,13 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <EntitySetMapping Name="TblParametrosCia">
             <EntityTypeMapping TypeName="Modelo.TblParametrosCia">
               <MappingFragment StoreEntitySet="TblParametrosCia">
+                <ScalarProperty Name="StrUsuarioHgi" ColumnName="StrUsuarioHgi" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrUrlPlataformaServicios" ColumnName="StrUrlPlataformaServicios" />
                 <ScalarProperty Name="IntRegistrosBloque" ColumnName="IntRegistrosBloque" />
                 <ScalarProperty Name="IntRegistrosMax" ColumnName="IntRegistrosMax" />
                 <ScalarProperty Name="IntValAud" ColumnName="IntValAud" />
                 <ScalarProperty Name="IntNivelesRep" ColumnName="IntNivelesRep" />
-                <ScalarProperty Name="IntEmpresaDoc" ColumnName="IntEmpresaDoc" />
                 <ScalarProperty Name="IntListaPreciosDef" ColumnName="IntListaPreciosDef" />
                 <ScalarProperty Name="IntTPDocumentos" ColumnName="IntTPDocumentos" />
                 <ScalarProperty Name="IntTPImgProductos" ColumnName="IntTPImgProductos" />

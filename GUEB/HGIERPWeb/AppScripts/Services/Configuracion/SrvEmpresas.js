@@ -14,8 +14,8 @@
 		});
 	}
 
-	this.ObtenerPorCodigoSinPermiso = function (codigo_empresa) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Empresas/ConsultarPorCodigoSinPermiso?codigo_empresa=' + codigo_empresa).then(function (response) {
+	this.ConsultarAutenticadaSinPermiso = function (codigo_empresa) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Empresas/ConsultarAutenticadaSinPermiso').then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

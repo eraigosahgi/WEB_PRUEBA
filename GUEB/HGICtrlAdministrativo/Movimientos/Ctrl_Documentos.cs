@@ -91,7 +91,9 @@ namespace HGICtrlAdministrativo.Movimientos
 				else
 					objeto.IntEmpresa = 1;
 
-				objeto.IntBodega = "0";
+				if (string.IsNullOrWhiteSpace(objeto.IntBodega))
+					objeto.IntBodega = "0";
+
 				objeto.IntVinculado = "0";
 				objeto.StrTerceroAux = "0";
 				objeto.StrProductoP = "0";
@@ -101,7 +103,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.DatFechaGra = Cl_Fecha.GetFecha();
 				objeto.DatFeclDescuentoFin = objeto.DatFecha;
 				objeto.StrOportunidad = "0";
-				objeto.StrDVendedor = "0";
+
+				if (string.IsNullOrWhiteSpace(objeto.StrDVendedor))
+					objeto.StrDVendedor = "0";
+
 				objeto.StrTransportador = "0";
 				objeto.IntBodegaDes = "0";
 				objeto.IntCaja = "0";

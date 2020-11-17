@@ -53,7 +53,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				AutenticacionRespuesta respuesta_token = JwtManager.GenerateTokenEcommerce(respuesta_licenciamiento);
+				AutenticacionRespuesta respuesta_token = JwtManager.GenerateTokenEcommerce(respuesta_licenciamiento, true);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
 			}
@@ -103,7 +103,7 @@ namespace HGIWebApi.ApiControllers
 
 				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
 
-				respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia,ruta_plataforma_servicios, ruta_fisica);
+				respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica);
 
 				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licencia, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
 
@@ -205,7 +205,7 @@ namespace HGIWebApi.ApiControllers
 				ObjtToken.NumeroAccesosApp = Convert.ToInt16(TokenClaims.FindFirst("NumeroAccesosApp").Value);
 				ObjtToken.NumeroEmpresasApp = Convert.ToInt16(TokenClaims.FindFirst("NumeroEmpresasApp").Value);
 				ObjtToken.NumeroCompaniasApp = Convert.ToInt16(TokenClaims.FindFirst("NumeroCompaniasApp").Value);
-				
+
 
 				return ObjtToken;
 			}

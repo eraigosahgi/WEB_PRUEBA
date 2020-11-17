@@ -581,7 +581,6 @@ namespace HGIData.Modelo
         public string StrTerceroDocEcommerce { get; set; }
         public string StrVendedorDocEcommerce { get; set; }
         public string StrBodegaDocEcommerce { get; set; }
-        public string StrUsuarioHgiEcommerce { get; set; }
         public string StrRutaFisica { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
