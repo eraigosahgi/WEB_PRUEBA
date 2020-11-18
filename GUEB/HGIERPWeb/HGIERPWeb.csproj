@@ -216,10 +216,12 @@
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Documentos.js" />
     <Content Include="AppScripts\Pages\General\Informes\InformesDocumentos.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Barrios.js" />
+    <Content Include="AppScripts\Pages\General\Localizacion\CentrosCostos.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Ciudades.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Sectores.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Sucursales.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Zonas.js" />
+    <Content Include="AppScripts\Pages\General\Localizacion\SubCentrosCostos.js" />
     <Content Include="AppScripts\Pages\General\Terceros\ActividadesEconomicas.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Terceros.js" />
     <Content Include="AppScripts\Pages\General\Terceros\TiposTerceros.js" />
@@ -263,8 +265,10 @@
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvUnidades.js" />
     <Content Include="AppScripts\Services\General\Informes\SrvInformes.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvBarrios.js" />
+    <Content Include="AppScripts\Services\General\Localizacion\SrvCentrosCostos.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvCiudades.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvSectores.js" />
+    <Content Include="AppScripts\Services\General\Localizacion\SrvSubCentrosCostos.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvSucursales.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvZonas.js" />
     <Content Include="AppScripts\Services\General\PagosElectronicos\SrvPagoExterno.js" />
@@ -3218,10 +3222,14 @@
     <Content Include="Views\Pages\General\Informes\InformesDocumentos.html" />
     <Content Include="Views\Pages\General\Localizacion\BarriosConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\BarriosGestion.html" />
+    <Content Include="Views\Pages\General\Localizacion\CentrosCostosConsulta.html" />
+    <Content Include="Views\Pages\General\Localizacion\CentrosCostosGestion.html" />
     <Content Include="Views\Pages\General\Localizacion\CiudadesConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\CiudadesGestion.html" />
     <Content Include="Views\Pages\General\Localizacion\SectoresConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\SectoresGestion.html" />
+    <Content Include="Views\Pages\General\Localizacion\SubCentrosCostosConsulta.html" />
+    <Content Include="Views\Pages\General\Localizacion\SubCentrosCostosGestion.html" />
     <Content Include="Views\Pages\General\Localizacion\SucursalesConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\SucursalesGestion.html" />
     <Content Include="Views\Pages\General\Localizacion\ZonasConsulta.html" />
@@ -3358,7 +3366,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55635/</IISUrl>
+          <IISUrl>http://localhost:55618/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

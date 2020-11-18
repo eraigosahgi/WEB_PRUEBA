@@ -74,7 +74,6 @@ namespace HGICtrlGeneral.Localizacion
 					new SqlParameter("@codigo", codigo),
 					new SqlParameter("@StrIdCCosto", objeto.StrIdCCosto),
 					new SqlParameter("@StrDescripcion", Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
-					new SqlParameter("@StrGrupo", objeto.StrGrupo),
 					new SqlParameter("@IntEstado", objeto.IntEstado),
 					new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
 				};

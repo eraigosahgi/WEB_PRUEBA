@@ -15,215 +15,212 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 {
     public class CentrosCostosApiController : ApiController
     {
-		private string CodigoOpcion = CodigosPermisos.CentrosCosto;
+        private string CodigoOpcion = CodigosPermisos.CentrosCosto;
 
-		#region Consultar
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/CentrosCostos/Consultar")]
-		public HttpResponseMessage Consultar(bool valida_permiso = true)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+        #region Consultar
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/CentrosCostos/Consultar")]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-				HGICtrlGeneral.Localizacion.Ctrl_CentrosCostos _ciudad = new HGICtrlGeneral.Localizacion.Ctrl_CentrosCostos(auth);
+                HGICtrlGeneral.Localizacion.Ctrl_CentrosCostos _ciudad = new HGICtrlGeneral.Localizacion.Ctrl_CentrosCostos(auth);
 
-				List<TblCCosto> CentrosCostos = _ciudad.Consultar();
+                List<TblCCosto> CentrosCostos = _ciudad.Consultar();
 
-				object resultado;
-				//Resultado de validación con permisos
-				if (valida_permiso)
-				{
-					resultado = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						Datos = CentrosCostos.Select(d => new
-						{
-							d.StrIdCCosto,
-							d.StrDescripcion,
-							d.StrGrupo,
-							d.IntEstado,							
-						})
-					};
-				}
-				else
-				{
-					//Resultado de validación sin permisos
-					resultado = CentrosCostos.Select(d => new
-					{
-						Codigo = d.StrIdCCosto,
-						Descripcion = d.StrDescripcion,
-					});
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        Datos = CentrosCostos.Select(d => new
+                        {
+                            d.StrIdCCosto,
+                            d.StrDescripcion,
+                            d.IntEstado,
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = CentrosCostos.Select(d => new
+                    {
+                        Codigo = d.StrIdCCosto,
+                        Descripcion = d.StrDescripcion,
+                    });
 
-				}
+                }
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
-		#endregion
-
-		#region Insertar
-
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/CentrosCostos/Insertar")]
-		public HttpResponseMessage Insertar(TblCCosto TblCCosto)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
-
-				Ctrl_CentrosCostos _objeto = new Ctrl_CentrosCostos(auth);
-
-				//Guardamos registro
-				TblCCosto datos = _objeto.Insertar(TblCCosto);
-
-				//Generamos respuesta de la petición
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						datos.IdSeguridad,
-						datos.StrIdCCosto,
-						datos.StrDescripcion,
-						datos.StrGrupo,	
-						datos.IntEstado					
-					}
-				};
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-		#endregion
-
-		#region Actualizar
-
-		[JwtAuthentication]
-		[HttpPut]
-		[Route("api/CentrosCostos/Actualizar")]
-		public HttpResponseMessage Actualizar(TblCCosto TblCCosto,string codigo)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-
-				Ctrl_CentrosCostos _objeto = new Ctrl_CentrosCostos(auth);
-
-				TblCCosto datos = _objeto.Actualizar(TblCCosto, codigo);
-
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						datos.IdSeguridad,
-						datos.StrIdCCosto,
-						datos.StrDescripcion,
-						datos.StrGrupo,
-						datos.IntEstado
-					}
-				};
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
 
-		#endregion
+        }
+        #endregion
 
-		#region Eliminar
+        #region Insertar
 
-		[JwtAuthentication]
-		[HttpDelete]
-		[Route("api/CentrosCostos/Eliminar")]
-		public HttpResponseMessage Eliminar(string codigo)
-		{
-			try
-			{
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/CentrosCostos/Insertar")]
+        public HttpResponseMessage Insertar(TblCCosto TblCCosto)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+                Ctrl_CentrosCostos _objeto = new Ctrl_CentrosCostos(auth);
 
-				Ctrl_CentrosCostos _objeto = new Ctrl_CentrosCostos(auth);
+                //Guardamos registro
+                TblCCosto datos = _objeto.Insertar(TblCCosto);
 
-				TblCCosto datos = _objeto.Consultar(codigo);
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        datos.IdSeguridad,
+                        datos.StrIdCCosto,
+                        datos.StrDescripcion,
+                        datos.IntEstado
 
-				datos = _objeto.Eliminar(datos);
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						datos.IdSeguridad,
-						datos.StrIdCCosto,
-						datos.StrDescripcion,
-						datos.StrGrupo,
-						datos.IntEstado
-					}
-				};
+        }
 
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+        #endregion
 
-		}
+        #region Actualizar
 
-		#endregion
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/CentrosCostos/Actualizar")]
+        public HttpResponseMessage Actualizar(TblCCosto TblCCosto, string codigo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-	}
+                Ctrl_CentrosCostos _objeto = new Ctrl_CentrosCostos(auth);
+
+                TblCCosto datos = _objeto.Actualizar(TblCCosto, codigo);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        datos.IdSeguridad,
+                        datos.StrIdCCosto,
+                        datos.StrDescripcion,
+                        datos.IntEstado
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        #endregion
+
+        #region Eliminar
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/CentrosCostos/Eliminar")]
+        public HttpResponseMessage Eliminar(string codigo)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                Ctrl_CentrosCostos _objeto = new Ctrl_CentrosCostos(auth);
+
+                TblCCosto datos = _objeto.Consultar(codigo);
+
+                datos = _objeto.Eliminar(datos);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        datos.IdSeguridad,
+                        datos.StrIdCCosto,
+                        datos.StrDescripcion,
+                        datos.IntEstado
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        #endregion
+
+    }
 }
