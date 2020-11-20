@@ -221,7 +221,7 @@ namespace HGICtrlGeneral.Usuarios
 						//&& ids_apps.Contains(Opcion.Aplicacion) // opción de aplicación relacionada
 						&& OpcPerfil.Aplicacion == this.autenticacion.App_Codigo
 						 && Opcion.Menu.Equals("Ppal")
-						 && Opcion.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
+						 && Opcion.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 						 && !string.IsNullOrEmpty(Opcion.StrClaseCss)
 						 select new PermisoPerfil
 						 {
@@ -269,7 +269,7 @@ namespace HGICtrlGeneral.Usuarios
 							 && opciones_por_usuario.Opcion.Equals(Opcion)
 							 //&& ids_apps.Contains(opciones.Aplicacion) // opción de aplicación relacionada
 							 && opciones_por_usuario.Aplicacion == this.autenticacion.App_Codigo
-							 && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
+							  && opciones.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 							 select opciones_por_usuario).FirstOrDefault();
 
 				return datos;
@@ -296,7 +296,7 @@ namespace HGICtrlGeneral.Usuarios
 							 join opciones in context.TblOpciones on opciones_por_usuario.Opcion equals opciones.IdOpcion
 							 where opciones_por_usuario.Usuario.Equals(usuario)
 							 && opciones.Aplicacion == this.autenticacion.App_Codigo // opción de aplicación relacionada
-							 && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
+							 && opciones.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 							 && !string.IsNullOrEmpty(opciones.StrClaseCss)
 							 select new
 							 {
@@ -334,7 +334,7 @@ namespace HGICtrlGeneral.Usuarios
 			{
 				var datos = (from opciones in context.TblOpciones
 							 where opciones.Aplicacion == this.autenticacion.App_Codigo // opción de aplicación relacionada
-							 && opciones.Edicion == this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
+							 && opciones.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
 							 select new
 							 {
 								 Aplicacion = opciones.Aplicacion,
