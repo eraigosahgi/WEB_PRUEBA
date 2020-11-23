@@ -220,6 +220,7 @@
     <Compile Include="ApiControllers\General\ImpuestosUnidades\BancosApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\CambioMonedasApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\ConceptosPagoApiController.cs" />
+    <Compile Include="ApiControllers\General\ImpuestosUnidades\EntidadesFinancierasApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\FormasPagoApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\MonedasApiController.cs" />
     <Compile Include="ApiControllers\General\Formatos\FormatosNetApiController.cs" />

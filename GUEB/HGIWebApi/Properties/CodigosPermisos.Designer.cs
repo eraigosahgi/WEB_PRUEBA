@@ -385,6 +385,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310148.
+        /// </summary>
+        internal static string EntidadesFinancieras {
+            get {
+                return ResourceManager.GetString("EntidadesFinancieras", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 231023.
         /// </summary>
         internal static string FacturaciónElectrónica {
@@ -696,6 +705,15 @@ namespace HGIWebApi.Properties {
         internal static string TabladeRetenciónenlaFte {
             get {
                 return ResourceManager.GetString("TabladeRetenciónenlaFte", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 23101493.
+        /// </summary>
+        internal static string TarifasCree {
+            get {
+                return ResourceManager.GetString("TarifasCree", resourceCulture);
             }
         }
         

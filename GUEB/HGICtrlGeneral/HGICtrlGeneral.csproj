@@ -88,6 +88,7 @@
     <Compile Include="Ctrl_Imagenes.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_Bancos.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_ConceptosPago.cs" />
+    <Compile Include="ImpuestosUnidades\Ctrl_EntidadesFinancieras.cs" />
     <Compile Include="Localizacion\Ctrl_Barrios.cs" />
     <Compile Include="Localizacion\Ctrl_Sectores.cs" />
     <Compile Include="Localizacion\Ctrl_Zonas.cs" />

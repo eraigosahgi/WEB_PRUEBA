@@ -366,4 +366,10 @@
   <data name="Sectores" xml:space="preserve">
     <value>2310135</value>
   </data>
+  <data name="EntidadesFinancieras" xml:space="preserve">
+    <value>2310148</value>
+  </data>
+  <data name="TarifasCree" xml:space="preserve">
+    <value>23101493</value>
+  </data>
 </root>

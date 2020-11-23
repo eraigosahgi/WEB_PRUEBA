@@ -1,5 +1,4 @@
-﻿using HGICtrlGeneral.ImpuestosUnidades;
-using HGICtrlUtilidades;
+﻿using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -13,47 +12,217 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 {
-	public class TarifasCreeApiController : ApiController
-	{
+    public class TarifasCreeApiController : ApiController
+    {
+        private string CodigoOpcion = CodigosPermisos.TarifasCree;
 
-		#region Consultar
-		// GET: api/ActividadesEconomicasApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/TarifasCree/Consultar")]
-		public HttpResponseMessage Consultar()
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+        #region Consultar
+        //GET: api/TarifasCreeApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/TarifasCree/Consultar")]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-				Ctrl_TarifasCree _objeto = new Ctrl_TarifasCree(auth);
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasCree _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasCree(auth);
 
-				List<TblTarifasCree> datos = _objeto.Consultar();
+                List<TblTarifasCree> datos = _objeto.Consultar();
 
-				object resultado = datos.Select(d => new
-				{
-					Codigo = d.IntIdTarifaCree.ToString(),
-					Descripcion = d.StrDescripcion,
-				});
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        auth.App_Opcion_Usuario.Imprimir,
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
+                        Datos = datos.Select(data => new
+                        {
+                            data.IntIdTarifaCree,
+                            data.StrDescripcion,
+                            data.IntPorTar,
+                            data.IdSeguridad
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = datos.Select(item => new
+                    {
+                        Codigo = item.IntIdTarifaCree,
+                        Descripcion = item.StrDescripcion,
+                        item.IdSeguridad
+                    });
+                }
 
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
 
-		#endregion
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/TarifasCree/Insertar")]
+        public HttpResponseMessage Insertar(TblTarifasCree TblTarifasCree)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-	}
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasCree _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasCree(auth);
+
+                //Guardamos registro
+                TblTarifasCree datos = _objeto.Insertar(TblTarifasCree);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+
+                    Datos = new
+                    {
+                        datos.IntIdTarifaCree,
+                        datos.StrDescripcion,
+                        datos.IntPorTar,
+                        datos.IdSeguridad
+
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/TarifasCree/Actualizar")]
+        public HttpResponseMessage Actualizar(TblTarifasCree TblTarifasCree, int IntIdTarifaCree)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasCree _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasCree(auth);
+
+                TblTarifasCree datos = _objeto.Actualizar(TblTarifasCree, IntIdTarifaCree);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+
+                    Datos = new
+                    {
+                        datos.IntIdTarifaCree,
+                        datos.StrDescripcion,
+                        datos.IntPorTar,
+                        datos.IdSeguridad
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/TarifasCree/Eliminar")]
+        public HttpResponseMessage Eliminar(int IntIdTarifaCree)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasCree _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasCree(auth);
+
+                TblTarifasCree datos = _objeto.Consultar(IntIdTarifaCree);
+
+                datos = _objeto.Eliminar(datos);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+
+                    Datos = new
+                    {
+                        datos.IntIdTarifaCree,
+                        datos.StrDescripcion,
+                        datos.IntPorTar,
+                        datos.IdSeguridad
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        #endregion
+    }
 }
+
+
+
+
