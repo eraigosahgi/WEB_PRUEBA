@@ -452,7 +452,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					}
 					else if (producto.IntImpConsumo > 0)
 					{
-						resta_valor = producto.IntImpConsumo;
+						resta_valor = producto.IntImpConsumo * objeto.IntCantidad;
 					}
 					objeto.IntValorTotal = ((objeto.IntCantidad * objeto.IntValorUnitario) - resta_valor) / (1 + resta_procentaje);
 					val_unit_siniva = objeto.IntValorTotal / objeto.IntCantidad;
