@@ -145,7 +145,11 @@ app.config(function ($routeProvider) {
 
    .when("/SubCentrosCostos", {
         templateUrl: '/Views/Pages/General/Localizacion/SubCentrosCostosConsulta.html'
-    })
+   })
+
+   .when("/Bodegas", {
+       templateUrl: '/Views/Pages/General/Localizacion/BodegasConsulta.html'
+   })
 
 	/*TERCEROS*/
 	.when("/Terceros", {

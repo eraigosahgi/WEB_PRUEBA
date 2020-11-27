@@ -218,6 +218,7 @@
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Documentos.js" />
     <Content Include="AppScripts\Pages\General\Informes\InformesDocumentos.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Barrios.js" />
+    <Content Include="AppScripts\Pages\General\Localizacion\Bodegas.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\CentrosCostos.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Ciudades.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Sectores.js" />
@@ -258,6 +259,7 @@
     <Content Include="AppScripts\Services\General\ApiFE\SrvFEResolucion.js" />
     <Content Include="AppScripts\Services\General\Contable\SrvPlanContable.js" />
     <Content Include="AppScripts\Services\General\DatosFijos.js" />
+    <Content Include="AppScripts\Services\General\Localizacion\SrvBodegas.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvConceptosPago.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvEntidadesFinancieras.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvFormasPago.js" />
@@ -3209,6 +3211,8 @@
     <Content Include="Views\Pages\General\Contable\PlanContableGestion.html" />
     <Content Include="Views\Pages\General\F4_MaestrosContabilidad.html" />
     <Content Include="Views\Pages\General\F4_Productos.html" />
+    <Content Include="Views\Pages\General\Localizacion\BodegasConsulta.html" />
+    <Content Include="Views\Pages\General\Localizacion\BodegasGestion.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\ConceptosPagoConsulta.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\ConceptosPagoGestion.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\EntidadesFinancierasConsulta.html" />

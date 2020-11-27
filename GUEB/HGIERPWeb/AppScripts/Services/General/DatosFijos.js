@@ -161,5 +161,14 @@
 	    });
 	}
 
+	this.ConsultarTiposBodegas = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTiposBodegas/').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
 
 });

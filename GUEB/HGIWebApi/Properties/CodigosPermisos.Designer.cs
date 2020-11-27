@@ -124,6 +124,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310131.
+        /// </summary>
+        internal static string Bodegas {
+            get {
+                return ResourceManager.GetString("Bodegas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310152.
         /// </summary>
         internal static string Calendario {

@@ -218,6 +218,7 @@
     <Compile Include="ApiControllers\General\AyudaController.cs" />
     <Compile Include="ApiControllers\General\Contable\PlanContableApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\BancosApiController.cs" />
+    <Compile Include="ApiControllers\General\Localizacion\BodegasApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\CambioMonedasApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\ConceptosPagoApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\EntidadesFinancierasApiController.cs" />
