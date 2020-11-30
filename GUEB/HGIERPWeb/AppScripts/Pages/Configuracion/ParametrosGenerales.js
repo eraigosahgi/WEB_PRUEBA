@@ -422,6 +422,12 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				InhabilitarCampos(data);
 
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				try {
+					//Se actualizan los parametros generales configurados en la session del usuario.
+					$rootScope.ActualizarParametrosGeneralesConfig();
+				} catch (e) {
+
+				}
 			}, function (response) {
 				$('#txtIntIdTransaccion').focus();
 			});

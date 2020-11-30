@@ -6,9 +6,6 @@ DevExpress.localization.locale('es');
 
 var dataSourceAyuda = [];
 
-
-var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas", "AppSrvAyuda", "AppSrvFormatosNet", "AppSrvComprobantes", "AppSrvConceptosPago", "AppSrvTiposTerceros", "AppSrvEntidadesFinancieras", "AppSrvTarifasCree"]);
-
 var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas", "AppSrvAyuda", "AppSrvFormatosNet", "AppSrvComprobantes", "AppSrvLicenciamiento", "AppSrvConceptosPago", "AppSrvTiposTerceros", "AppSrvEntidadesFinancieras", "AppSrvTarifasCree"]);
 
 //Configuración de posibles rutas de la aplicación
@@ -38,7 +35,7 @@ app.config(function ($routeProvider) {
     	templateUrl: "/Views/Pages/Administrativo/Productos/GruposConsulta.html"
     })
     .when("/ProductosParametro1", {
-        templateUrl: "/Views/Pages/Administrativo/Productos/ProdParametro1Consulta.html"
+    	templateUrl: "/Views/Pages/Administrativo/Productos/ProdParametro1Consulta.html"
     })
 	.when("/ProductosGestion", {
 		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosGestion.html"
@@ -80,11 +77,11 @@ app.config(function ($routeProvider) {
 	})
 
  	.when("/EntidadesFinancieras", {
- 	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/EntidadesFinancierasConsulta.html"
+ 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/EntidadesFinancierasConsulta.html"
  	})
 
  	.when("/TarifasCree", {
- 	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasCreeConsulta.html"
+ 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasCreeConsulta.html"
  	})
 
 	/*DOCUMENTOS*/
@@ -140,15 +137,15 @@ app.config(function ($routeProvider) {
 	})
 
    .when("/CentrosCostos", {
-       templateUrl: '/Views/Pages/General/Localizacion/CentrosCostosConsulta.html'
+   	templateUrl: '/Views/Pages/General/Localizacion/CentrosCostosConsulta.html'
    })
 
    .when("/SubCentrosCostos", {
-        templateUrl: '/Views/Pages/General/Localizacion/SubCentrosCostosConsulta.html'
+   	templateUrl: '/Views/Pages/General/Localizacion/SubCentrosCostosConsulta.html'
    })
 
    .when("/Bodegas", {
-       templateUrl: '/Views/Pages/General/Localizacion/BodegasConsulta.html'
+   	templateUrl: '/Views/Pages/General/Localizacion/BodegasConsulta.html'
    })
 
 	/*TERCEROS*/
@@ -211,7 +208,7 @@ app.config(function ($routeProvider) {
 });
 
 //Controlador principal del route
-app.controller("indexController", function ($scope, $location, $route, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario) {
+app.controller("indexController", function ($scope, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales) {
 
 
 	$('#lblRutaPagina').text("Inicio");
@@ -387,7 +384,20 @@ app.controller("indexController", function ($scope, $location, $route, $timeout,
 		Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado, datos_usuario[0].IntModoCo);
 	});
 
+	//Actualizar Parametros Generales Config
+	$rootScope.ActualizarParametrosGeneralesConfig = function () {
+		SrvParametrosGenerales.Obtener().then(function (data) {
+			var d = data.Datos;
+			ptro_gen_valor_decimales = d.IntDecimalesAdm;
+			ptro_gen_valor_decimales_d = d.IntDecimalesAdmD;
+			ptro_gen_precio_decimales = d.IntDecimalesPrecio;
+			ptro_gen_cantidad_decimales = d.IntDecimalesCan;
+			ptro_gen_porcentaje_decimales = d.IntDecimalesPorcentaje;
 
+		});
+	}
+	//Actualizar 
+	$rootScope.ActualizarParametrosGeneralesConfig();
 
 });
 
