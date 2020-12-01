@@ -60,9 +60,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				object resultado = new
 				{
-					opcion_usuario.Ingresar,
-					opcion_usuario.Editar,
-					opcion_usuario.Eliminar,
+					Ingresar = (opcion_usuario != null) ? opcion_usuario.Ingresar : false,
+					Editar = (opcion_usuario != null) ? opcion_usuario.Editar : false,
+					Eliminar = (opcion_usuario != null) ? opcion_usuario.Eliminar : false,
 					Datos = Convertir(empresa)
 				};
 
