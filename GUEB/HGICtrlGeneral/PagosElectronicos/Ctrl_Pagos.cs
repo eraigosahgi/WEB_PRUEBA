@@ -74,13 +74,17 @@ namespace HGICtrlGeneral.PagosElectronicos
 				objeto_base.StrPagoCodFranquicia = "";
 				objeto_base.DatFechaVerificacion = Cl_Fecha.GetFecha();
 				objeto_base.StrMensajeVerificacion = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoPago>(objeto_base.IntPagoEstado));
-				objeto_base.IntIdAplicativo = 0;
+
 				objeto_base.StrRutaProcedencia = CodigosAplicativo.Happgi.GetHashCode().ToString();
 
 				if (string.IsNullOrWhiteSpace(objeto_base.StrRutaDestino))
 					objeto_base.StrRutaDestino = "";
 
-				objeto_base.StrAuthToken = "811021438";
+				if (string.IsNullOrWhiteSpace(objeto_base.StrAuthToken))
+					objeto_base.StrAuthToken = "811021438";
+
+				if (string.IsNullOrWhiteSpace(objeto_base.StrIdTercero))
+					objeto_base.StrIdTercero = "811021438";
 
 				objeto_base.IntAuthCompania = 1;
 				objeto_base.IntAuthEmpresa = 1;
@@ -127,6 +131,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 				if (objeto_verificacion != null)
 				{
 					string cifado_validacion = Cl_Seguridad.Encriptar_SHA256(objeto_verificacion.StrIdSeguridadRegistro.ToString() + "-" + objeto_verificacion.StrClienteIdentificacion + "-" + objeto_verificacion.DatFechaRegistro.ToString("dd/MM/yyyy h:m:s.F t", CultureInfo.InvariantCulture) + objeto_verificacion.StrIdSeguridadComercio + "-" + objeto_verificacion.IntValor.ToString("0.##").Replace(",", "."));
+
 
 					if (objeto_verificacion.StrAuthIdEmpresa != null)
 						if (!objeto_verificacion.StrAuthIdEmpresa.Equals(cifado_validacion))

@@ -61,6 +61,8 @@ namespace HGICtrlUtilidades
 		public decimal IntVlrTotalDocumento { get; set; }
 		public short IntPasarela { get; set; }
 		public string StrRespuesta { get; set; }
+		public string StrIdTercero { get; set; }
+		
 	}
 
 	public class RespuestaTblPasarelaPagosPI

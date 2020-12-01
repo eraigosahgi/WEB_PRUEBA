@@ -103,6 +103,7 @@
     <Compile Include="Enumerables\Logs\MensajeAccion.cs" />
     <Compile Include="Enumerables\Logs\MensajeCategoria.cs" />
     <Compile Include="Enumerables\Logs\MensajeTipo.cs" />
+    <Compile Include="Enumerables\PagosElectronicos\AplicativosPlataforma.cs" />
     <Compile Include="Enumerables\PagosElectronicos\EstadoPago.cs" />
     <Compile Include="Enumerables\PagosElectronicos\FormasPago.cs" />
     <Compile Include="Enumerables\Peticiones\TipoContenido.cs" />

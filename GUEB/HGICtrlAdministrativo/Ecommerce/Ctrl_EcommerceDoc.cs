@@ -453,7 +453,15 @@ namespace HGICtrlAdministrativo.Ecommerce
 				datos_pago.StrClienteTelefono = datos_comprador.StrTelefono;
 				datos_pago.StrClienteEmail = datos_comprador.StrMail;
 				datos_pago.StrRutaSync = string.Format("{0}{1}", ruta_servicios_api, "/api/EcommerceDoc/VerificarPago");
+
 				datos_pago.StrDescripcionPago = documento_ecommerce.StrObservaciones;
+
+				string nit_empresa_principal = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaEcommerce");
+				datos_pago.StrIdTercero = nit_empresa_principal;
+				datos_pago.StrAuthToken = nit_empresa_principal;
+
+
+				//datos_pago.IntIdAplicativo = AplicativosPlataforma.TiendaVirtual.GetHashCode();
 
 				string url_publica_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublicaWeb");
 				datos_pago.StrRutaDestino = string.Format("{0}/Views/Pages/Ecommerce/Tienda.html?ref_doc={1}", url_publica_web, id_seguridad);
@@ -476,7 +484,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				var bytes = Encoding.UTF8.GetBytes(documento_ecommerce.StrDataPagoE);
 				string datos_retorno_peticion = Convert.ToBase64String(bytes);
 
-				string ruta_completa = string.Format("{0}/Views/Pago.aspx?IdSeguridad={1}", url_plataforma_servicios, datos_retorno_peticion);
+				string ruta_completa = string.Format("{0}/Views/IniciarPago.aspx?IdSeguridad={1}", url_plataforma_servicios, datos_retorno_peticion);
 
 				return ruta_completa;
 			}
