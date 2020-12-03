@@ -98,7 +98,7 @@ namespace HGICtrlUtilidades
 			try
 			{
 				List<MessagePart> adjuntos = mensaje.Mensaje.FindAllAttachments();
-				
+
 				return adjuntos;
 			}
 			catch (Exception excepcion)
@@ -107,6 +107,59 @@ namespace HGICtrlUtilidades
 				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
 			}
 		}
+
+
+		/// <summary>
+		/// Obtiene el tamaño total de los archivos de un mensaje
+		/// </summary>
+		/// <param name="mensaje">datos de mensaje</param>
+		/// <returns></returns>
+		public long ObtenerTamanoAdjuntos(PopMessage mensaje)
+		{
+			try
+			{
+				long tamano = 0;
+
+				List<MessagePart> adjuntos = mensaje.Mensaje.FindAllAttachments();
+
+				foreach (var adjunto in adjuntos)
+				{
+					tamano += adjunto.Body.Length;
+				}
+
+				return tamano;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error al obtener los adjuntos del mensaje con id:'{0}'", mensaje.Id);
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
+
+		/// <summary>
+		/// Valida las extensiones de los archivos de un mensaje
+		/// </summary>
+		/// <param name="mensaje">datos de mensaje</param>
+		/// <param name="extensiones">extensiones permitidas</param>
+		public void ValidarExtensionesAdjuntos(PopMessage mensaje, List<string> extensiones)
+		{
+
+			List<MessagePart> adjuntos = mensaje.Mensaje.FindAllAttachments();
+
+			foreach (var adjunto in adjuntos)
+			{
+				string extension = Path.GetExtension(adjunto.FileName);
+
+				if (!extensiones.Contains(extension))
+				{
+					string msg = string.Format("La extensión {0} del archivo {1} no es permitida.", extension, Path.GetFileName(adjunto.FileName));
+					throw new ExcepcionHgi(msg);
+				}
+			}
+
+		}
+
 
 		/// <summary>
 		/// Almacena los archivos de un mensaje
@@ -121,7 +174,7 @@ namespace HGICtrlUtilidades
 				List<string> rutas_fisicas = new List<string>();
 
 				List<MessagePart> adjuntos = ObtenerAdjuntos(mensaje);
-				
+
 				Cl_Directorio.CrearDirectorio(carpeta);
 
 				foreach (var adjunto in adjuntos)
