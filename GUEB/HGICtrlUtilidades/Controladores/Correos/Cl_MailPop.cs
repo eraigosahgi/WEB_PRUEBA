@@ -1,0 +1,178 @@
+﻿using OpenPop.Mime;
+using OpenPop.Pop3;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HGICtrlUtilidades
+{
+	public class Cl_MailPop
+	{
+
+		private Pop3Client cliente = null;
+		private PopMessage mensaje = null;
+
+		/// <summary>
+		/// Configurar los datos del servidor de correo electrónico
+		/// </summary>
+		/// <param name="servidor"></param>
+		/// <param name="puerto"></param>
+		/// <param name="usuario"></param>
+		/// <param name="clave"></param>
+		/// <param name="habilitar_ssl"></param>
+		public Cl_MailPop(string servidor, int puerto, string usuario, string clave, bool habilitar_ssl = false)
+		{
+			try
+			{
+				this.cliente = new Pop3Client();
+				this.cliente.Connect(servidor, puerto, habilitar_ssl);
+				this.cliente.Authenticate(usuario, clave);
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error conectando con el servidor POP3");
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
+		/// <summary>
+		/// Obtener los correos electrónicos
+		/// </summary>
+		/// <returns></returns>
+		public List<PopMessage> Obtener()
+		{
+			try
+			{
+				List<PopMessage> mensajes = new List<PopMessage>();
+
+				int messageCount = this.cliente.GetMessageCount();
+
+				for (int i = messageCount; i > 0; i--)
+				{
+					mensajes.Add(new PopMessage(i, this.cliente.GetMessage(i)));
+				}
+
+				return mensajes;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error al obtener los correos electrónicos del servidor POP3");
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
+		/// <summary>
+		/// Obtener los correos electrónicos por dirección desde o para
+		/// </summary>
+		/// <param name="fromAddress">caracter asterisco para omitir filtro</param>
+		/// <param name="toAddress">caracter asterisco para omitir filtro</param>
+		/// <returns></returns>
+		public List<PopMessage> Obtener(string fromAddress = "*", string toAddress = "*")
+		{
+			try
+			{
+				List<PopMessage> mensajes = Obtener();
+
+				var relevantMail = mensajes.Where(m => (m.Mensaje.Headers.From.Address == fromAddress || fromAddress.Equals("*"))
+				&& (m.Mensaje.Headers.To.Any(n => n.Address == toAddress || toAddress.Equals("*")))).ToList();
+
+				return relevantMail;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error filtrando los mensajes - FromAddress:'{0}' ToAddress:'{1}'", fromAddress, toAddress);
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene los archivos de un mensaje
+		/// </summary>
+		/// <param name="mensaje">datos de mensaje</param>
+		/// <returns></returns>
+		public List<MessagePart> ObtenerAdjuntos(PopMessage mensaje)
+		{
+			try
+			{
+				List<MessagePart> adjuntos = mensaje.Mensaje.FindAllAttachments();
+				
+				return adjuntos;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error al obtener los adjuntos del mensaje con id:'{0}'", mensaje.Id);
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
+		/// <summary>
+		/// Almacena los archivos de un mensaje
+		/// </summary>
+		/// <param name="mensaje">datos de mensaje</param>
+		/// <param name="carpeta">carpeta física de almacenamiento</param>
+		/// <returns></returns>
+		public List<string> GuardarAdjuntos(PopMessage mensaje, string carpeta)
+		{
+			try
+			{
+				List<string> rutas_fisicas = new List<string>();
+
+				List<MessagePart> adjuntos = ObtenerAdjuntos(mensaje);
+				
+				Cl_Directorio.CrearDirectorio(carpeta);
+
+				foreach (var adjunto in adjuntos)
+				{
+					string filename = string.Format(@"{0}{1}{2}", carpeta, Path.GetFileNameWithoutExtension(adjunto.FileName), Path.GetExtension(adjunto.FileName));
+					adjunto.Save(new FileInfo(filename));
+
+					rutas_fisicas.Add(filename);
+				}
+
+				return rutas_fisicas;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error almacenando los adjuntos del mensaje con id:'{0}' en la carpeta:'{1}'", mensaje.Id, carpeta);
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
+
+		/// <summary>
+		/// Eliminar mensaje por Id
+		/// </summary>
+		/// <param name="id_mensaje"></param>
+		public void Eliminar(int id_mensaje)
+		{
+			this.cliente.DeleteMessage(id_mensaje);
+		}
+
+
+		/// <summary>
+		/// Elimina todos los correos electrónicos
+		/// </summary>
+		public void EliminarTodo()
+		{
+			this.cliente.DeleteAllMessages();
+		}
+	}
+
+	public class PopMessage
+	{
+		public int Id { get; set; }
+		public Message Mensaje { get; set; }
+		System.Net.Mail.MailMessage MensajeMail { get; set; }
+
+		public PopMessage(int id, Message mensaje)
+		{
+			this.Id = id;
+			this.Mensaje = mensaje;
+		}
+
+	}
+
+}
