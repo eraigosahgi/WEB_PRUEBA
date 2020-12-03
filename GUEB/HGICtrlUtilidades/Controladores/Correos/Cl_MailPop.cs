@@ -149,9 +149,11 @@ namespace HGICtrlUtilidades
 
 			foreach (var adjunto in adjuntos)
 			{
-				string extension = Path.GetExtension(adjunto.FileName);
+				string extension = Path.GetExtension(adjunto.FileName).Replace(".","");
 
-				if (!extensiones.Contains(extension))
+				string extension_punto = Path.GetExtension(adjunto.FileName);
+
+				if (!extensiones.Contains(extension) && !extensiones.Contains(extension_punto))
 				{
 					string msg = string.Format("La extensión {0} del archivo {1} no es permitida.", extension, Path.GetFileName(adjunto.FileName));
 					throw new ExcepcionHgi(msg);
