@@ -338,8 +338,6 @@ namespace HGIWebApi.ApiControllers
 					Codigo = datos.StrIdCodigo,
 					Descripcion = datos.StrDescripcion,
 					datos.StrDepartamento,
-                    Zona = datos.StrZona,
-
                     datos.StrCiudad
 				};
 
