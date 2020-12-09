@@ -4,6 +4,7 @@ using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity.Infrastructure;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -50,6 +51,37 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                          select item).FirstOrDefault();
 
             return datos;
+        }
+
+        public List<Resultado_Saldos> ConsultarSaldos(string id_banco)
+        {
+
+            var datos = context.Sp_SaldosBancos(id_banco);
+
+            List<Resultado_Saldos> lista = new List<Resultado_Saldos>();
+            foreach (var item in datos)
+            {
+
+                Resultado_Saldos saldo = new Resultado_Saldos();
+                saldo.IdSeguridad = Guid.NewGuid();
+                saldo.Ano = item.Ano;
+                saldo.Periodo = item.Periodo;
+                saldo.SaldoF = item.SaldoF.Value;
+                saldo.SaldoI = item.SaldoI.Value;
+                lista.Add(saldo);
+            }
+               
+            return lista;
+        }
+
+        public class Resultado_Saldos
+        {
+            public Guid IdSeguridad { get; set; }
+            public int Ano { get; set; }
+            public int Periodo { get; set; }
+            public decimal SaldoI { get; set; }
+            public decimal SaldoF { get; set; }
+
         }
 
         #endregion
@@ -102,8 +134,17 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
+                objeto.StrSucursal = "0";
+                objeto.StrSubCCosto = "0";
+                objeto.IntConsElectronica = 0;
+                objeto.StrComercioConfigId = "0";
+                objeto.StrComercioConfigDescrip = "0";
+
+
                 if (string.IsNullOrEmpty(codigo))
                     codigo = objeto.StrIdBanco;
+
+
 
                 //Se crea lista de parametros	
                 List<SqlParameter> sql_parametros = new List<SqlParameter>()
@@ -119,12 +160,11 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                     new SqlParameter("@IntConsecutivo", objeto.IntConsecutivo),
                     new SqlParameter("@IntIncrementa", objeto.IntIncrementa),
                     new SqlParameter("@IntFormatoEgreso", objeto.IntFormatoEgreso),
-                    new SqlParameter("@StrNumCuenta", objeto.StrNumCuenta),
+                    new SqlParameter("@IntTipoCuenta", objeto.IntTipoCuenta),
                     new SqlParameter("@IntConsElectronica", objeto.IntConsElectronica),
                     new SqlParameter("@StrEntidad", objeto.StrEntidad),
+                    new SqlParameter("@StrTercero", objeto.StrTercero),
                     new SqlParameter("@IntAch", objeto.IntAch),
-                    new SqlParameter("@StrId1", objeto.StrId1),
-                    new SqlParameter("@StrOficina", objeto.StrOficina),
                     new SqlParameter("@StrComercioConfigId", objeto.StrComercioConfigId),
                     new SqlParameter("@StrComercioConfigDescrip", objeto.StrComercioConfigDescrip),
                     new SqlParameter("@IdSeguridad", objeto.IdSeguridad)
@@ -134,7 +174,6 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 
                 string sql_script = string.Format("UPDATE TblBancos set {0} ", cambio_codigo)
                 + "StrDescripcion = @StrDescripcion, "
-                + "StrConcepto = @StrConcepto, "
                 + "StrCuentaNIIF = @StrCuentaNIIF, "
                 + "StrCuentaPCGA = @StrCuentaPCGA, "
                 + "StrSucursal = @StrSucursal, "
@@ -143,17 +182,14 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                 + "IntIncrementa = @IntIncrementa, "
                 + "IntFormatoEgreso = @IntFormatoEgreso, "
                 + "IntTipoCuenta = @IntTipoCuenta, "
-                + "StrNumCuenta = @StrNumCuenta, "
                 + "IntConsElectronica = @IntConsElectronica, "
                 + "StrEntidad = @StrEntidad, "
                 + "IntAch = @IntAch, "
                 + "StrTercero = @StrTercero, "
-                + "StrId1 = @StrId1, "
-                + "StrOficina = @StrOficina, "
                 + "StrComercioConfigId = @StrComercioConfigId, "
                 + "StrComercioConfigDescrip = @StrComercioConfigDescrip, "
                 + "IdSeguridad = @IdSeguridad "
-                + "WHERE StrIdClase = @codigo";
+                + "WHERE StrIdBanco = @codigo";
 
                 var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 

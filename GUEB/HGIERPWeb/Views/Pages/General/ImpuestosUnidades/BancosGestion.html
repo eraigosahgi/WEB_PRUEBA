@@ -1,0 +1,161 @@
+﻿<div class="demo-container" ng-app="app" ng-controller="GestionBancosController">
+
+    <form id="frmBancos">
+        <div class="card">
+            <div class="dx-fieldset">
+                <div class="dx-field">
+
+                    <div class="dx-field-label">Código</div>
+                    <div class="dx-field-value">
+                        <div id="txtBancos_Codigo"></div>
+                    </div>
+                </div>
+
+                <div class="dx-field">
+                    <div class="dx-field-label">Descripción</div>
+                    <div class="dx-field-value">
+                        <div id="txtBancos_Descripcion"></div>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-12">
+
+                        <div class="menu dropdown-content wmin-xl- show">
+
+                            <ul class="nav nav-tabs ">
+                                <li class="nav-item"><a href="!#tabs_bancos_content_Datos" id="tabs_documento_Datos" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i>Datos</a></li>
+                                <li class="nav-item"><a href="!#tabs_bancos_content_Saldos" id="tabs_documento_Saldos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i>Saldos</a></li>
+                            </ul>
+
+                            <div class="tab-content">
+
+                                <!--Datos-->
+                                <div class="tab-pane p-0 active" id="tabs_bancos_content_Datos">
+
+                                    <div class="row">
+
+                                        <div class="col-md-7">
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Consecutivo</div>
+                                                <div class="dx-field-value">
+                                                    <div id="txtBancos_Consecutivo"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div id="txtBancos_AutoIncremento"></div>
+                                            </div>
+
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Cuenta PCGA</div>
+                                                <div class="dx-field-value">
+                                                    <div data-hgi-combo="txtMaestroBancos_CuentaPCGA"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Cuenta NIIF</div>
+                                                <div class="dx-field-value">
+                                                    <div data-hgi-combo="txtMaestroBancos_CuentaNIIF"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Tipo</div>
+                                                <div class="dx-field-value">
+                                                    <div id="txtBancos_Tipo"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Entidad Fin</div>
+                                                <div class="dx-field-value">
+                                                    <div data-hgi-combo="txtMaestroBancos_EntidadFin"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Tercero</div>
+                                                <div class="dx-field-value">
+                                                    <div data-hgi-combo="txtMaestroBancos_Tercero"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Formato</div>
+                                                <div class="dx-field-value">
+                                                    <div id="txtBancos_Formato"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">C. Costo</div>
+                                                <div class="dx-field-value">
+                                                    <div data-hgi-combo="txtMaestroBancos_CCosto"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" style="margin-top:3%">
+
+                                                <div class="col-md-3">
+                                                    <label class="font-weight-semibold">Red</label>
+                                                    <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                                    <div id="txtRed"></div>
+                                                </div>
+
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!-- Saldos-->
+                                <div class="tab-pane p-0" id="tabs_bancos_content_Saldos">
+
+                                    <div class="row">
+
+                                        <div class="col-md-12">
+
+                                            <div class="card-body">
+
+                                                <div id="gridBancosSaldos"></div>
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div id="summary_Bancos"></div>
+                <div class="dx-field">
+                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                        <div id="BtnCancelarBanco" onclick="cerrarModal('modal_Bancos');"></div>
+                        <div id="BtnActualizarBanco"></div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </form>
+
+</div>

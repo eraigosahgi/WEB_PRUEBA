@@ -206,6 +206,7 @@
     <Content Include="AppScripts\Pages\Ecommerce\DetalleProducto.js" />
     <Content Include="AppScripts\Pages\Ecommerce\Tienda.js" />
     <Content Include="AppScripts\Pages\General\Contable\PlanContable.js" />
+    <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Bancos.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\ConceptosPago.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\EntidadesFinancieras.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\FormasPago.js" />
@@ -259,6 +260,7 @@
     <Content Include="AppScripts\Services\General\ApiFE\SrvFEResolucion.js" />
     <Content Include="AppScripts\Services\General\Contable\SrvPlanContable.js" />
     <Content Include="AppScripts\Services\General\DatosFijos.js" />
+    <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvBancos.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvBodegas.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvConceptosPago.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvEntidadesFinancieras.js" />
@@ -3201,6 +3203,7 @@
     <Content Include="Views\Pages\Ecommerce\DetalleOrden.html" />
     <Content Include="Views\Pages\Ecommerce\DetalleProducto.html" />
     <Content Include="Views\Pages\Ecommerce\Tienda.html" />
+    <Content Include="Views\Pages\General\ImpuestosUnidades\BancosGestion.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioConsulta.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioGestion.html" />
     <Content Include="Views\Pages\General\Configuracion\EmpresasConsulta.html" />
@@ -3211,6 +3214,7 @@
     <Content Include="Views\Pages\General\Contable\PlanContableGestion.html" />
     <Content Include="Views\Pages\General\F4_MaestrosContabilidad.html" />
     <Content Include="Views\Pages\General\F4_Productos.html" />
+    <Content Include="Views\Pages\General\ImpuestosUnidades\BancosConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\BodegasConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\BodegasGestion.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\ConceptosPagoConsulta.html" />
@@ -3378,7 +3382,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55623/</IISUrl>
+          <IISUrl>http://localhost:55618/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -170,5 +170,23 @@
 	    });
 	}
 
+	this.ConsultarTiposBancos = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTiposBancos/').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
+	this.ConsultarTipoBancos = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoBancos/').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
 
 });

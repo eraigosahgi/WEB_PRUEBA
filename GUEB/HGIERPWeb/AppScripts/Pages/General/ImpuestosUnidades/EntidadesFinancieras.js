@@ -274,7 +274,7 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
       , onFocusOut: function (data) {
           console.log(Proceso);
           if (Proceso == "Nuevo") {
-              MaestroExiste(AlmacenLineas, "StrIdEntidad", "StrDescripcion", data.component._changedValue);
+              MaestroExiste(AlmacenEntidadesFinancieras, "StrIdEntidad", "StrDescripcion", data.component._changedValue);
           }
       }
 

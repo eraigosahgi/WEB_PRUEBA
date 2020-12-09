@@ -4,6 +4,7 @@ using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -55,13 +56,10 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                             data.IntIncrementa,
                             data.IntFormatoEgreso,
                             data.IntTipoCuenta,
-                            data.StrNumCuenta,
                             data.IntConsElectronica,
                             data.StrEntidad,
                             data.IntAch,
                             data.StrTercero,
-                            data.StrId1,
-                            data.StrOficina,
                             data.StrComercioConfigId,
                             data.StrComercioConfigDescrip,
                             data.IdSeguridad
@@ -92,7 +90,55 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
+
+        //GET: api/BancosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Bancos/ConsultarSaldos")]
+        public HttpResponseMessage ConsultarSaldos(string id_banco, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
+
+                var datos = _objeto.ConsultarSaldos(id_banco);
+
+                //object resultado;
+                ////Resultado de validación con permisos
+                
+                //resultado = new
+                //{
+                //    Datos = datos.Select(data => new
+                //    {
+                //        IdSeguridad = Guid.NewGuid(),
+                //        Ano = 2020,
+                //        Periodo = 10,
+                //        SaldoI = 20000,
+                //        SaldoF = 10000
+                //    })
+                //};
+
+
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
         #endregion
+
 
         #region Insertar
         [JwtAuthentication]
@@ -128,12 +174,9 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                         datos.IntIncrementa,
                         datos.IntFormatoEgreso,
                         datos.IntTipoCuenta,
-                        datos.StrNumCuenta,
                         datos.IntConsElectronica,
                         datos.StrEntidad,
                         datos.IntAch,
-                        datos.StrTercero,
-                        datos.StrId1,
                         datos.StrOficina,
                         datos.StrComercioConfigId,
                         datos.StrComercioConfigDescrip,
@@ -189,13 +232,10 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                         datos.IntIncrementa,
                         datos.IntFormatoEgreso,
                         datos.IntTipoCuenta,
-                        datos.StrNumCuenta,
                         datos.IntConsElectronica,
                         datos.StrEntidad,
                         datos.IntAch,
                         datos.StrTercero,
-                        datos.StrId1,
-                        datos.StrOficina,
                         datos.StrComercioConfigId,
                         datos.StrComercioConfigDescrip,
                         datos.IdSeguridad
@@ -252,13 +292,10 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                         datos.IntIncrementa,
                         datos.IntFormatoEgreso,
                         datos.IntTipoCuenta,
-                        datos.StrNumCuenta,
                         datos.IntConsElectronica,
                         datos.StrEntidad,
                         datos.IntAch,
                         datos.StrTercero,
-                        datos.StrId1,
-                        datos.StrOficina,
                         datos.StrComercioConfigId,
                         datos.StrComercioConfigDescrip,
                         datos.IdSeguridad
