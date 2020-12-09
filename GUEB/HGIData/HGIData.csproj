@@ -137,6 +137,9 @@
     <Compile Include="Modelo\Sp_Inventario_Result.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\Sp_SaldosBancos_Result.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblAcciones.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>

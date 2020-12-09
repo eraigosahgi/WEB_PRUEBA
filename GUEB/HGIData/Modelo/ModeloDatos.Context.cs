@@ -591,5 +591,14 @@ namespace HGIData.Modelo
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_GetErrorInfo_Result>("sp_GetErrorInfo", textoSQLParameter, tablaSQLParameter);
         }
+    
+        public virtual ObjectResult<Sp_SaldosBancos_Result> Sp_SaldosBancos(string strBanco)
+        {
+            var strBancoParameter = strBanco != null ?
+                new ObjectParameter("StrBanco", strBanco) :
+                new ObjectParameter("StrBanco", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SaldosBancos_Result>("Sp_SaldosBancos", strBancoParameter);
+        }
     }
 }

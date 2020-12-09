@@ -7341,6 +7341,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntManPresupuesto" Type="int" />
           <Property Name="IntEstado" Type="smallint" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntPermitePedidoCero" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -12466,6 +12467,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Parameter Name="sku" Type="varchar" Mode="In" />
           <Parameter Name="ean" Type="varchar" Mode="In" />
         </Function>
+        <Function Name="Sp_SaldosBancos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="StrBanco" Type="varchar" Mode="In" />
+        </Function>
         <EntityContainer Name="ModeloStoreContainer">
           <EntitySet Name="DblParametrosContabilidad" EntityType="Self.DblParametrosContabilidad" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DblTiposLiquidacionNom" EntityType="Self.DblTiposLiquidacionNom" Schema="dbo" store:Type="Tables" />
@@ -15934,6 +15938,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <EntitySet Name="QryConDetalleDocumentosSalNIIF" EntityType="Modelo.QryConDetalleDocumentosSalNIIF" />
           <EntitySet Name="QryConDetalleDocumentosSalPCGA" EntityType="Modelo.QryConDetalleDocumentosSalPCGA" />
           <EntitySet Name="cdr" EntityType="Modelo.cdr" />
+          <FunctionImport Name="Sp_SaldosBancos" ReturnType="Collection(Modelo.Sp_SaldosBancos_Result)">
+          <Parameter Name="StrBanco" Mode="In" Type="String" />
+          </FunctionImport>
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -23832,6 +23839,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <NavigationProperty Name="TblTransaccionesCaja" Relationship="Modelo.FK_TblTransaccionesCaja_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesCaja" />
           <NavigationProperty Name="TblTransaccionesRestriccion" Relationship="Modelo.FK_TblTransaccionesRestriccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesRestriccion" />
           <NavigationProperty Name="TblTransaccionUsuario" Relationship="Modelo.FK_TblTransaccionUsuario_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionUsuario" />
+          <Property Name="IntPermitePedidoCero" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -28987,6 +28995,14 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="userfield" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="uniqueid" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
         </EntityType>
+        <ComplexType Name="Sp_SaldosBancos_Result">
+          <Property Type="String" Name="Banco" Nullable="false" MaxLength="50" />
+          <Property Type="Int16" Name="Empresa" Nullable="false" />
+          <Property Type="Int16" Name="Ano" Nullable="false" />
+          <Property Type="Int16" Name="Periodo" Nullable="false" />
+          <Property Type="Decimal" Name="SaldoI" Nullable="true" Precision="17" Scale="5" />
+          <Property Type="Decimal" Name="SaldoF" Nullable="true" Precision="17" Scale="5" />
+        </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -35896,6 +35912,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <EntitySetMapping Name="TblTransacciones">
             <EntityTypeMapping TypeName="Modelo.TblTransacciones">
               <MappingFragment StoreEntitySet="TblTransacciones">
+                <ScalarProperty Name="IntPermitePedidoCero" ColumnName="IntPermitePedidoCero" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntEstado" ColumnName="IntEstado" />
                 <ScalarProperty Name="IntManPresupuesto" ColumnName="IntManPresupuesto" />
@@ -37221,6 +37238,18 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="Sp_SaldosBancos" FunctionName="Modelo.Store.Sp_SaldosBancos">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Modelo.Sp_SaldosBancos_Result">
+                <ScalarProperty Name="Banco" ColumnName="Banco" />
+                <ScalarProperty Name="Empresa" ColumnName="Empresa" />
+                <ScalarProperty Name="Ano" ColumnName="Ano" />
+                <ScalarProperty Name="Periodo" ColumnName="Periodo" />
+                <ScalarProperty Name="SaldoI" ColumnName="SaldoI" />
+                <ScalarProperty Name="SaldoF" ColumnName="SaldoF" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
