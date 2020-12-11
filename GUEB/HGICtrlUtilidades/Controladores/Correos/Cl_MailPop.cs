@@ -239,9 +239,9 @@ namespace HGICtrlUtilidades
 
 				Cl_Directorio.CrearDirectorio(carpeta);
 
-				string filename = string.Format(@"{0}{1}.mail", carpeta, archivo);
+				ruta_fisica = string.Format(@"{0}{1}.mail", carpeta, archivo);
 
-				mensaje.Mensaje.Save(new FileInfo(filename));
+				mensaje.Mensaje.Save(new FileInfo(ruta_fisica));
 				
 				return ruta_fisica;
 			}
