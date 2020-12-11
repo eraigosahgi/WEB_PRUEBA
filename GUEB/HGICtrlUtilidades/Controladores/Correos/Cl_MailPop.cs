@@ -51,7 +51,7 @@ namespace HGICtrlUtilidades
 				int messageCount = this.cliente.GetMessageCount();
 
 				for (int i = messageCount; i > 0; i--)
-				{
+				{	
 					mensajes.Add(new PopMessage(i, this.cliente.GetMessage(i)));
 				}
 
@@ -196,6 +196,36 @@ namespace HGICtrlUtilidades
 			}
 		}
 
+		/// <summary>
+		/// Almacena el mensaje
+		/// </summary>
+		/// <param name="mensaje">datos de mensaje</param>
+		/// <param name="carpeta">nombre carpeta física de almacenamiento</param>
+		/// <param name="archivo">nombre archivo de almacenamiento</param>
+		/// <returns></returns>
+		public string Guardar(PopMessage mensaje, string carpeta, string archivo = "")
+		{
+			try
+			{
+				string ruta_fisica = "";
+				
+				if (string.IsNullOrEmpty(archivo))
+					archivo = Guid.NewGuid().ToString();
+
+				Cl_Directorio.CrearDirectorio(carpeta);
+
+				string filename = string.Format(@"{0}{1}.mail", carpeta, archivo);
+
+				mensaje.Mensaje.Save(new FileInfo(filename));
+
+				return ruta_fisica;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error almacenando el mensaje con id:'{0}' en la carpeta:'{1}'", mensaje.Id, carpeta);
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
 
 		/// <summary>
 		/// Eliminar mensaje por Id
