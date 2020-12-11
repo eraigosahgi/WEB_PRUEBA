@@ -89,6 +89,31 @@ namespace HGICtrlUtilidades
 		}
 
 		/// <summary>
+		/// Obtiene el mensaje desde un archivo físico
+		/// </summary>
+		/// <param name="archivo">nombre archivo de almacenamiento</param>
+		/// <returns>datos de mensaje</returns>
+		public PopMessage Obtener(string ruta_archivo)
+		{
+			try
+			{
+				if (!Cl_Archivo.ValidarExistencia(ruta_archivo))
+					throw new ApplicationException("No se encontró el archivo.");
+
+				byte[] archivo_mail = File.ReadAllBytes(ruta_archivo);
+
+				PopMessage mensaje = new PopMessage(0, new Message(archivo_mail));
+				
+				return mensaje;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error obteniendo el mensaje desde el archivo:'{0}'", mensaje.Id, ruta_archivo);
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
+		/// <summary>
 		/// Obtiene los archivos de un mensaje
 		/// </summary>
 		/// <param name="mensaje">datos de mensaje</param>
@@ -97,7 +122,7 @@ namespace HGICtrlUtilidades
 		{
 			try
 			{
-				List<MessagePart> adjuntos = mensaje.Mensaje.FindAllAttachments();
+				List<MessagePart> adjuntos = mensaje.Mensaje..FindAllAttachments();
 
 				return adjuntos;
 			}
@@ -217,7 +242,7 @@ namespace HGICtrlUtilidades
 				string filename = string.Format(@"{0}{1}.mail", carpeta, archivo);
 
 				mensaje.Mensaje.Save(new FileInfo(filename));
-
+				
 				return ruta_fisica;
 			}
 			catch (Exception excepcion)
