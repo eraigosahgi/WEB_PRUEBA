@@ -122,7 +122,7 @@ namespace HGICtrlUtilidades
 		{
 			try
 			{
-				List<MessagePart> adjuntos = mensaje.Mensaje..FindAllAttachments();
+				List<MessagePart> adjuntos = mensaje.Mensaje.FindAllAttachments();
 
 				return adjuntos;
 			}
