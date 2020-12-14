@@ -48,6 +48,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Documentación\FUNCIONALIDADES HAPPGI.docx" />
+    <None Include="Documentación\Licencias\1152708377-ecommerce.json" />
+    <None Include="Documentación\Licencias\1152708377-happgi.json" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Liberaciones\v2020.0\20200311-Script_TblOpciones.sql" />

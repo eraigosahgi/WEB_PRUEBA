@@ -1,0 +1,46 @@
+{
+	"IdentificacionEmpresa": "1152708377",
+	"CodigoAplicativo": "23",
+	"PinEstacion": null,
+	"EdicionAplicativo": -1,
+	"InformacionAdicional": "{\"LicenciaValida\":true,\"FechaContrato\":\"2022-12-31T00:00:00\",\"VersionDisponible\":null,\"RutaServiciosWeb\":\"http://localhost:51000/\",\"Mensaje\":null,\"SerialAplicativo\":\"820709983A425964894B0D0FA\",\"DvTercero\":1,\"TipoIdTercero\":\"CE\",\"RazonSocialTercero\":\"Cliente Genérico\",\"DescripcionAplicativo\":\"Happgi\",\"DescripcionEdicion\":\"Edición Factura\",\"NumeroCompaniasApp\":2,\"NumeroEmpresasApp\":4,\"NumeroAccesosApp\":100,\"FechaProximaValidacion\":\"2020-09-17T00:00:00\",\"InfoServidor\":{\"CodigoLicencia\":\"1\",\"IdentificacionEmpresa\":\"1152708377\",\"Servidor\":\"DESAQA-PC\\\\SQL2014\",\"DescripcionServidor\":\"Servidor de Pruebas\",\"ClaveBaseDatos\":\"Hgi\",\"BaseDatos\":\"QA_Hgi\",\"UsuarioBd\":\"Hgi\",\"FechaRegistro\":\"2020-01-01T00:00:00\",\"EstadoRegistro\":1,\"BloqueaProceso\":false,\"NuevoRegistro\":false,\"Notificacion\":null}}",
+	"DatosAdicionales": {
+		"LicenciaValida": true,
+		"FechaContrato": "2022-12-31T00:00:00",
+		"VersionDisponible": null,
+		"RutaServiciosWeb": "http://localhost:52623/",
+		"Mensaje": null,
+		"SerialAplicativo": "820709983A425964894B0D0FA",
+		"DvTercero": 1,
+		"TipoIdTercero": "CE",
+		"RazonSocialTercero": "Cliente Genérico",
+		"DescripcionAplicativo": "Happgi",
+		"DescripcionEdicion": "Edición Factura",
+		"NumeroCompaniasApp": 1,
+		"NumeroEmpresasApp": 1,
+		"NumeroAccesosApp": 100,
+		"CodigoEmpresa": 1,
+		"FechaProximaValidacion": "2020-12-31T00:00:00",
+		"InfoServidor": {
+			"CodigoLicencia": "1",
+			"IdentificacionEmpresa": "1152708377",
+			"Servidor": "DESAQA-PC\\SQL2014",
+			"DescripcionServidor": "Servidor de Pruebas",
+			"ClaveBaseDatos": "Hgi",
+			"BaseDatos": "QA_Hgi",
+			"UsuarioBd": "Hgi",
+			"FechaRegistro": "2020-01-01T00:00:00",
+			"EstadoRegistro": 1,
+			"BloqueaProceso": false,
+			"NuevoRegistro": false,
+			"CodigoEmpresaEcommerce": 1,
+			"Notificacion": null
+		}
+	},
+	"ValidacionBloqueo": 0,
+	"Notificacion": {
+		"Fecha": "2020-09-10T09:55:48.1316684",
+		"Codigo": 0,
+		"Mensaje": "Licencia válidada con éxito"
+	}
+}

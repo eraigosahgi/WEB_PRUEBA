@@ -1,0 +1,64 @@
+{
+	"FechaContrato": "2022-12-31T00:00:00",
+	"FechaVencimiento": "2020-01-09T00:00:00",
+	"FechaProximaValidacion": "2020-12-21T00:00:00",
+	"TerceroTipoId": "CC",
+	"TerceroIdentificacion": "1152708377",
+	"TerceroDv": 4,
+	"TerceroNombre": "Cliente Genérico",
+	"IP": "http://localhost:52623/",
+	"InfoServidor": {
+		"CodigoLicencia": "1",
+		"IdentificacionEmpresa": "1152708377",
+		"Servidor": "DESAQA-PC\\SQL2014",
+		"DescripcionServidor": "Servidor de Pruebas",
+		"ClaveBaseDatos": "Hgi",
+		"BaseDatos": "QA_Hgi",
+		"UsuarioBd": "Hgi",
+		"FechaRegistro": "2020-01-09T00:00:00",
+		"EstadoRegistro": 1,
+		"BloqueaProceso": false,
+		"NuevoRegistro": false,
+		"CodigoEmpresaEcommerce": 0,
+		"Notificacion": null
+	},
+	"LicenciasRegistradas": [
+		{
+			"LicenciaCodigo": 15856,
+			"AplicacionCodigo": "23",
+			"AplicacionDescripcion": "Happgi",
+			"EdicionAplicativo": -1,
+			"EdicionDescripcion": "Edición Factura",
+			"NumeroCompanias": 2,
+			"NumeroEmpresas": 5,
+			"NumeroAccesos": 100,
+			"EstadoLicencia": 1,
+			"Notificacion": {
+				"Fecha": "2020-12-14T09:51:35.386732",
+				"Codigo": 0,
+				"Mensaje": "Licencia validada con éxito."
+			}
+		},
+		{
+			"LicenciaCodigo": 15867,
+			"AplicacionCodigo": "24",
+			"AplicacionDescripcion": "Happgi Contable",
+			"EdicionAplicativo": 1,
+			"EdicionDescripcion": "Edición Básica",
+			"NumeroCompanias": 2,
+			"NumeroEmpresas": 5,
+			"NumeroAccesos": 100,
+			"EstadoLicencia": 1,
+			"Notificacion": {
+				"Fecha": "2020-12-14T09:51:35.386732",
+				"Codigo": 0,
+				"Mensaje": "Licencia validada con éxito."
+			}
+		}
+	],
+	"Notificacion": {
+		"Fecha": "2020-12-14T09:51:35.386732",
+		"Codigo": 0,
+		"Mensaje": "Licencia validada con éxito."
+	}
+}
