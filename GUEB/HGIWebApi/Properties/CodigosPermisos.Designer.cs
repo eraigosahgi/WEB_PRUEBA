@@ -763,7 +763,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 231012.
+        ///   Busca una cadena traducida similar a 2310122.
         /// </summary>
         internal static string Terceros {
             get {
