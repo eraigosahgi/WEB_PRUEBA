@@ -1,0 +1,306 @@
+﻿using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Objects;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers
+{
+    public class VendedoresApiController : ApiController
+    {
+
+        private string CodigoOpcion = CodigosPermisos.Vendedores;
+
+        #region Consultar
+        // GET: api/VendedoresApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Vendedores/Consultar")]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.Terceros.Ctrl_Vendedores _objeto = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
+
+                List<TblVendedores> Vendedores = _objeto.Consultar();
+
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        Datos = Vendedores.Select(d => new
+                        {
+                            d.StrIdVendedor,
+                            d.StrNombre,
+                            d.StrCargo,
+                            d.StrSupervisor,
+                            d.IntListaPrecios,
+                            d.StrReferencia,
+                            d.StrPwd,
+                            d.IntEstado,
+                            d.StrVendDato1,
+                            d.StrSucursal,
+                            d.IdSeguridad
+
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = Vendedores.Select(d => new
+                    {
+                        Codigo = d.StrIdVendedor,
+                        Descripcion = d.StrNombre
+                    });
+
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+        #endregion
+
+        #region ConsultarPorCodigo
+        // GET: api/VendedoresApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Vendedores/ConsultarPorCodigo")]
+        public HttpResponseMessage ConsultarPorCodigo(string codigo_objeto)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                HGICtrlGeneral.Terceros.Ctrl_Vendedores _objeto = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
+
+                TblVendedores d = _objeto.Consultar(codigo_objeto);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        d.StrIdVendedor,
+                        d.StrNombre,
+                        d.StrCargo,
+                        d.StrSupervisor,
+                        d.IntListaPrecios,
+                        d.StrReferencia,
+                        d.StrPwd,
+                        d.IntEstado,
+                        d.StrVendDato1,
+                        d.StrSucursal,
+                        d.IdSeguridad
+                    }
+                };
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+        #endregion
+
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/Vendedores/Insertar")]
+        public HttpResponseMessage Insertar(TblVendedores TblVendedor)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                HGICtrlGeneral.Terceros.Ctrl_Vendedores _objeto = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
+
+                //Guardamos registro
+                TblVendedores d = _objeto.Insertar(TblVendedor);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        d.StrIdVendedor,
+                        d.StrNombre,
+                        d.StrCargo,                      
+                        d.StrSupervisor,
+                        d.IntListaPrecios,
+                        d.StrReferencia,
+                        d.StrPwd,
+                        d.IntEstado,
+                        d.StrVendDato1,
+                        d.StrSucursal,
+                        d.IdSeguridad
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/Vendedores/Actualizar")]
+        public HttpResponseMessage Actualizar(TblVendedores TblVendedor, string codigo)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                HGICtrlGeneral.Terceros.Ctrl_Vendedores _objeto = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
+
+                TblVendedores d = _objeto.Actualizar(TblVendedor, codigo);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        d.StrIdVendedor,
+                        d.StrNombre,
+                        d.StrCargo,
+                        d.StrSupervisor,
+                        d.IntListaPrecios,
+                        d.StrReferencia,
+                        d.StrPwd,
+                        d.IntEstado,
+                        d.StrVendDato1,
+                        d.StrSucursal,
+                        d.IdSeguridad
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/Vendedores/Eliminar")]
+        public HttpResponseMessage Eliminar(string StrIdVendedor)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                HGICtrlGeneral.Terceros.Ctrl_Vendedores _objeto = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
+
+                TblVendedores d = _objeto.Consultar(StrIdVendedor);
+
+                d = _objeto.Eliminar(d);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        d.StrIdVendedor,
+                        d.StrNombre,
+                        d.StrCargo,
+                        d.StrSupervisor,
+                        d.IntListaPrecios,
+                        d.StrReferencia,
+                        d.StrPwd,
+                        d.IntEstado,
+                        d.StrVendDato1,
+                        d.StrSucursal,
+                        d.IdSeguridad
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+    }
+}

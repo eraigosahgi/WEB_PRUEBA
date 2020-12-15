@@ -375,4 +375,13 @@
   <data name="Bodegas" xml:space="preserve">
     <value>2310131</value>
   </data>
+  <data name="Vendedores" xml:space="preserve">
+    <value>2310123</value>
+  </data>
+  <data name="Cargos" xml:space="preserve">
+    <value>30114</value>
+  </data>
+  <data name="Referencias" xml:space="preserve">
+    <value>2310123</value>
+  </data>
 </root>

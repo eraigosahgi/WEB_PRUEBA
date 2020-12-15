@@ -133,7 +133,8 @@ app.controller('ConsultaCentrosCostosController', function ConsultaCentrosCostos
                     width: "auto",
                     cellTemplate: function (container, options) {
 
-                        Agregar = options.data.Ingresar;
+                        //Agregar = options.data.Ingresar;
+                       
 
                         Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                         Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";

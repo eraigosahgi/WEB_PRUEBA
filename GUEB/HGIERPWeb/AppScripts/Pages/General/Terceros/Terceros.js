@@ -187,7 +187,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					//Agregar = options.data.Permiso.Ingresar;
+					
 
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";

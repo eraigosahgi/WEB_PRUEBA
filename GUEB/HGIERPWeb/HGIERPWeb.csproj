@@ -229,6 +229,7 @@
     <Content Include="AppScripts\Pages\General\Terceros\ActividadesEconomicas.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Terceros.js" />
     <Content Include="AppScripts\Pages\General\Terceros\TiposTerceros.js" />
+    <Content Include="AppScripts\Pages\General\Terceros\Vendedores.js" />
     <Content Include="AppScripts\Pages\General\Transacciones\Transacciones.js" />
     <Content Include="AppScripts\Pages\General\Usuarios\Usuarios.js" />
     <Content Include="AppScripts\Pages\General\Usuarios\UsuariosPermisos.js" />
@@ -287,6 +288,7 @@
     <Content Include="AppScripts\Services\General\Terceros\SrvActividadesEconomicas.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTerceros.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTiposTerceros.js" />
+    <Content Include="AppScripts\Services\General\Terceros\SrvVendedores.js" />
     <Content Include="AppScripts\Services\General\Transacciones\SrvRegimenTrib.js" />
     <Content Include="AppScripts\Services\General\Transacciones\SrvTransacciones.js" />
     <Content Include="AppScripts\Services\General\Usuarios\SrvOpcionesPorUsuario.js" />
@@ -3256,6 +3258,8 @@
     <Content Include="Views\Pages\General\Terceros\TercerosGestion.html" />
     <Content Include="Views\Pages\General\Terceros\TiposTercerosConsulta.html" />
     <Content Include="Views\Pages\General\Terceros\TiposTercerosGestion.html" />
+    <Content Include="Views\Pages\General\Terceros\VendedoresConsulta.html" />
+    <Content Include="Views\Pages\General\Terceros\VendedoresGestion.html" />
     <Content Include="Views\Pages\General\Transacciones\TransaccionesConsulta.html" />
     <Content Include="Views\Pages\General\Transacciones\TransaccionesGestion.html" />
     <Content Include="Views\Pages\General\Usuarios\UsuariosConsulta.html" />

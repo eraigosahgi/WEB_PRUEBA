@@ -81,6 +81,7 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                                 {
                                     location: "after",
                                     widget: "dxButton",
+                                    visible: Agregar,
                                     options: {
                                         icon: "add", elementAttr: { title: "Nuevo" },
                                         onClick: function () {
@@ -99,6 +100,7 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
 
                         location: "after",
                         widget: "dxButton",
+                        visible: Agregar,
                         options: {
                             icon: "refresh", elementAttr: { title: "Actualizar" },
                             onClick: function () {
@@ -109,7 +111,7 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                     {
                         location: "after",
                         widget: "dxButton",
-                        visible: Agregar,
+                       
                         options: {
                             icon: "add", elementAttr: { title: "Nuevo" },
                             onClick: function () {
@@ -132,7 +134,7 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                     width: "auto",
                     cellTemplate: function (container, options) {
 
-                        Agregar = options.data.Ingresar;
+                        
 
                         Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                         Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";

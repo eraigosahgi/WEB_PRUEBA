@@ -81,6 +81,7 @@ app.controller('ConsultaTarifasCreeController', function ConsultaTarifasCreeCont
                                 {
                                     location: "after",
                                     widget: "dxButton",
+                                    visible: Agregar,
                                     options: {
                                         icon: "add", elementAttr: { title: "Nuevo" },
                                         onClick: function () {
@@ -132,7 +133,7 @@ app.controller('ConsultaTarifasCreeController', function ConsultaTarifasCreeCont
                     width: "auto",
                     cellTemplate: function (container, options) {
 
-                        Agregar = options.data.Ingresar;
+                        //Agregar = options.data.Ingresar;
 
                         Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                         Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";

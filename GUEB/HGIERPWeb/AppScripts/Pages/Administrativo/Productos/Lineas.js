@@ -133,7 +133,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                     width: "auto",
                     cellTemplate: function (container, options) {
 
-                        Agregar = options.data.Ingresar;
+                       
 
                         Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                         Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";

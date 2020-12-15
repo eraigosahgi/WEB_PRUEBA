@@ -151,6 +151,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 30114.
+        /// </summary>
+        internal static string Cargos {
+            get {
+                return ResourceManager.GetString("Cargos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310138.
         /// </summary>
         internal static string CentrosCosto {
@@ -682,6 +691,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310123.
+        /// </summary>
+        internal static string Referencias {
+            get {
+                return ResourceManager.GetString("Referencias", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310135.
         /// </summary>
         internal static string Sectores {
@@ -822,6 +840,15 @@ namespace HGIWebApi.Properties {
         internal static string Usuarios1 {
             get {
                 return ResourceManager.GetString("Usuarios1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2310123.
+        /// </summary>
+        internal static string Vendedores {
+            get {
+                return ResourceManager.GetString("Vendedores", resourceCulture);
             }
         }
         
