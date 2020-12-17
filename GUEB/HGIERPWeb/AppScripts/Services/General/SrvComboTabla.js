@@ -295,7 +295,7 @@ error: function (resultadoerror) {
 
 //1
 function Set_hgi_datos(Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos, nombre_funcion) {
-	console.log("Set_hgi_datos");
+	//console.log("Set_hgi_datos");
 	datos.Valor = Valor;
 	if (datos.Valor !== "") {
 		if (Obtener_hgi((Valor == "") ? txt_hgi : Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos, nombre_funcion)) {
@@ -360,18 +360,18 @@ function Set_hgi_datos(Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguridad, t
 
 
 function validar_lista_llena(Datos_hgi, url, Actualiza_Maestro, txt_Error_hgi) {
-	console.log("validar_lista_llena");
+	//console.log("validar_lista_llena");
 	if (Datos_hgi.length == 0) {
-		console.log("Se debe llenar el grid: ", Datos_hgi.length);
+		//console.log("Se debe llenar el grid: ", Datos_hgi.length);
 
 		Obtener_datos_grid(url, Datos_hgi, Actualiza_Maestro, txt_Error_hgi);
 	} else {
-		console.log("El grid esta lleno: ", Datos_hgi_ProveedorDatos_hgi.length);
+		//console.log("El grid esta lleno: ", Datos_hgi_ProveedorDatos_hgi.length);
 	}
 }
 
 function Obtener_datos_grid(url, objeto_datos, Actualiza_Maestro, txt_Error_hgi) {
-	console.log("Obtener_datos_grid");
+	//console.log("Obtener_datos_grid");
 	//var dataGrid = $("#grid_Proveedor").dxDataGrid("instance");
 
 	//setTimeout(function () {
@@ -413,7 +413,7 @@ function Obtener_hgi(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegurida
 	//no interfiera con el tabindex de los campos de los formularios
 	$("[aria-label='Filter cell']").attr('tabindex', 200);
 
-	console.log("Obtener_hgi");
+	//console.log("Obtener_hgi");
 
 
 	try {
@@ -462,7 +462,7 @@ function Obtener_hgi(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegurida
 					if (tecla_enter_hgi == false) {
 						tecla_enter_hgi = true;
 						//JF $('#txt_filtro_' + datos.Nombre).focus();
-						console.log("index: ", datos.index);
+						//console.log("index: ", datos.index);
 						envia_foco_al_siguiente_campo(datos.index);
 
 					}
@@ -509,7 +509,7 @@ function Obtener_hgi(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegurida
 
 
 function Campo_Valido(datos, valor, nombre_funcion) {
-	console.log("Campo_Valido");
+	//console.log("Campo_Valido");
 	try {
 		$('#txt_lista_' + datos.Nombre).dxSelectBox({ value: valor.toString() });
 		$('#' + datos.Nombre).removeClass('dx-invalid');
@@ -530,7 +530,7 @@ function Campo_Valido(datos, valor, nombre_funcion) {
 }
 
 function Campo_Invalido(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos) {
-	console.log("Campo_Invalido");
+	//console.log("Campo_Invalido");
 
 	if (!datos.TextoLibre) {
 		$('#' + datos.Nombre).addClass('dx-invalid');
@@ -560,7 +560,7 @@ function Campo_Invalido(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegur
 
 
 function ObtenerUnicoRegistro(datos, Valor, nombre_funcion) {
-	console.log("ObtenerUnicoRegistro");
+	//console.log("ObtenerUnicoRegistro");
 	try {
 		var ruta_url = sessionStorage.getItem("RutaServicios") + datos.urlapi3 + Valor + "&valida_permiso=false";
 
