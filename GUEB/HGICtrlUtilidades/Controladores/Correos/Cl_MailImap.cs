@@ -33,7 +33,24 @@ namespace HGICtrlUtilidades
 			}
 			catch (Exception excepcion)
 			{
-				string msg = string.Format("Error conectando con el servidor POP3");
+				string msg = string.Format("Error conectando con el servidor Imap");
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
+		/// <summary>
+		/// Desconecar el servidor de correo electrónico
+		/// </summary>
+		public void Desconectar()
+		{	try
+			{
+				if (cliente != null && cliente.IsConnected)
+					cliente.Disconnect(true);
+
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error desconectando con el servidor Imap");
 				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
 			}
 		}
@@ -50,14 +67,11 @@ namespace HGICtrlUtilidades
 				inbox.Open(FolderAccess.ReadWrite);
 
 				List<UniqueId> ids_mensajes = cliente.Inbox.Search(MailKit.Search.SearchQuery.All).ToList();
-				
+
 				return ids_mensajes;
 			}
 			catch (Exception excepcion)
 			{
-				if (cliente != null && cliente.IsConnected)
-					cliente.Disconnect(true);
-
 				string msg = string.Format("Error al obtener los correos electrónicos del servidor Imap");
 				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
 			}
@@ -91,9 +105,6 @@ namespace HGICtrlUtilidades
 			}
 			catch (Exception excepcion)
 			{
-				if (cliente != null && cliente.IsConnected)
-					cliente.Disconnect(true);
-
 				string msg = string.Format("Error al obtener los correos electrónicos del servidor Imap");
 				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
 			}
@@ -118,16 +129,11 @@ namespace HGICtrlUtilidades
 				{
 					cliente.Inbox.AddFlags(new UniqueId[] { id_mensaje }, MessageFlags.Seen, false);
 				}
-
-				cliente.Disconnect(true);
-
+				
 				return mensaje;
 			}
 			catch (Exception excepcion)
 			{
-				if (cliente != null && cliente.IsConnected)
-					cliente.Disconnect(true);
-
 				string msg = string.Format("Error al obtener el correo electrónico '{0}' del servidor Imap", id_mensaje);
 				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
 			}
@@ -169,7 +175,7 @@ namespace HGICtrlUtilidades
 
 				foreach (MimeEntity adjunto in adjuntos)
 				{
-					if(adjunto.IsAttachment && adjunto.ContentDisposition.Size.HasValue)
+					if (adjunto.IsAttachment && adjunto.ContentDisposition.Size.HasValue)
 						tamano += adjunto.ContentDisposition.Size.Value;
 				}
 
@@ -265,7 +271,7 @@ namespace HGICtrlUtilidades
 					string archivo = adjunto.ContentDisposition?.FileName ?? adjunto.ContentType.Name;
 
 					archivo = string.Format(@"{0}{1}", carpeta, archivo);
-					
+
 					if (adjunto.IsAttachment)
 					{
 						using (var stream = File.Create(archivo))
@@ -282,7 +288,7 @@ namespace HGICtrlUtilidades
 							}
 						}
 					}
-				}				
+				}
 
 				return rutas_fisicas;
 			}
@@ -311,15 +317,10 @@ namespace HGICtrlUtilidades
 				if (cliente.Capabilities.HasFlag(ImapCapabilities.UidPlus))
 					cliente.Inbox.Expunge(new UniqueId[] { id_mensaje });
 
-				cliente.Disconnect(true);
-
 				return true;
 			}
 			catch (Exception excepcion)
 			{
-				if (cliente != null && cliente.IsConnected)
-					cliente.Disconnect(true);
-
 				string msg = string.Format("Error al eliminar el correo electrónico '{0}' del servidor Imap", id_mensaje);
 				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
 			}
@@ -351,9 +352,6 @@ namespace HGICtrlUtilidades
 			}
 			catch (Exception excepcion)
 			{
-				if (cliente != null && cliente.IsConnected)
-					cliente.Disconnect(true);
-
 				string msg = string.Format("Error al eliminar los correos electrónicos del servidor Imap");
 				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
 			}
