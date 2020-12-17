@@ -131,6 +131,9 @@
     <Compile Include="Modelo\Sp_Cartera_Result.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\Sp_EntradasProductos_Result.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\sp_GetErrorInfo_Result.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
@@ -138,6 +141,12 @@
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\Sp_SaldosBancos_Result.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\Sp_SaldosProductos_Result.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\Sp_SalidasProductos_Result.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblAcciones.cs">
