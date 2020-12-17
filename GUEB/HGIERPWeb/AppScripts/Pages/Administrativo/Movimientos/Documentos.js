@@ -81,7 +81,9 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Tercero",
 		Nombre: 'Filtro_Documento_Tercero',
-		urlapi: '/api/Terceros/Consultar?valida_permiso=false',
+		//urlapi: '/api/Terceros/Consultar?valida_permiso=false',
+		urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
+		urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
 		ValidarVacio: true,
 		index: 4,
 		LargoCodigo: 4,
@@ -715,7 +717,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Tercero",
 		Nombre: 'Documento_Tercero',
-		urlapi: '/api/Terceros/Consultar?valida_permiso=false',
+		urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
+		urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
 		ValidarVacio: true,
 		index: 1,
 		LargoCodigo: 4,
@@ -3292,7 +3295,7 @@ function TeclaEnterDocumentoTransacciones() {
 
 //Tecla Enter Transacciones
 function TeclaEnterDocumentoTerceros() {
-
+	console.log("Prueba Tecla Enter Tercero");
 	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoTercerosCtrl(txt_hgi_Documento_Tercero);
 }
 

@@ -7,6 +7,7 @@ using HGIData.Modelo;
 using HGIData.ControllerSql;
 using HGICtrlUtilidades;
 using System.Data.SqlClient;
+using HGICtrlUtilidades.Objetos.Generales;
 
 namespace HGICtrlGeneral.Terceros
 {
@@ -45,12 +46,38 @@ namespace HGICtrlGeneral.Terceros
 		/// <returns>objetos</returns>
 		public List<TblTerceros> Consultar()
 		{
+			context.Configuration.LazyLoadingEnabled = false;
+
 			var datos = (from item in context.TblTerceros.AsNoTracking()
 						 where item.IntTEstado == 1
 						 select item).ToList();
 
 			return datos;
 		}
+
+
+		#region Consulta Control Generico
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public object ConsultarControlGenerico()
+		{
+			context.Configuration.LazyLoadingEnabled = false;
+
+			var datos = (from item in context.TblTerceros.AsNoTracking()
+						 where item.IntTEstado == 1
+						 select new ObjComboTabla
+						 {
+							 Codigo = item.StrIdTercero,
+							 Descripcion = item.StrNombre,
+							 IdSeguridad = item.IdSeguridad
+						 });
+
+			return datos;
+		}
+		
+		#endregion
 
 		/// <summary>
 		/// Otiene todos los datos paginados

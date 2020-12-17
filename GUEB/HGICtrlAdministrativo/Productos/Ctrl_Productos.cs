@@ -11,6 +11,7 @@ using HGICtrlGeneral;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlUtilidades.Funciones;
 using System.ComponentModel;
+using HGICtrlUtilidades.Objetos.Generales;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -60,6 +61,28 @@ namespace HGICtrlAdministrativo.Productos
 
 			return datos;
 		}
+
+		#region Consulta Control Generico
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public object ConsultarControlGenerico()
+		{
+			context.Configuration.LazyLoadingEnabled = false;
+
+			var datos = (from item in context.TblProductos.AsNoTracking()						 
+						 select new ObjComboTabla
+						 {
+							 Codigo = item.StrIdProducto,
+							 Descripcion = item.StrDescripcion,
+							 IdSeguridad = item.IdSeguridad
+						 });
+
+			return datos;
+		}
+
+		#endregion
 
 		/// <summary>
 		/// Otiene todos los datos paginados
@@ -205,7 +228,7 @@ namespace HGICtrlAdministrativo.Productos
 
 				List<ProductoEcommerce> respuesta = new List<ProductoEcommerce>();
 				foreach (var item in productos)
-				{					
+				{
 					//Obtiene el precio del producto según la lista configurada en los parametros de la compañía
 					string col_precio = string.Format("IntPrecio{0}", lista_precio);
 					PropertyDescriptorCollection cols = TypeDescriptor.GetProperties((item));
@@ -230,9 +253,9 @@ namespace HGICtrlAdministrativo.Productos
 						}
 					}
 					else
-					{	
+					{
 						item_producto.PrecioConIva = decimal.Round(precio_lista, decimales_detalle, MidpointRounding.AwayFromZero);
-						item_producto.ValorIva = item_producto.PrecioConIva - decimal.Round((precio_lista / (1+item_producto.PorcentajeIva)), decimales_detalle, MidpointRounding.AwayFromZero);
+						item_producto.ValorIva = item_producto.PrecioConIva - decimal.Round((precio_lista / (1 + item_producto.PorcentajeIva)), decimales_detalle, MidpointRounding.AwayFromZero);
 					}
 
 					item_producto.PrecioSinIva = item_producto.PrecioConIva - item_producto.ValorIva;
@@ -265,6 +288,46 @@ namespace HGICtrlAdministrativo.Productos
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
 			}
 		}
+
+
+
+		/// <summary>
+		/// Consulta de Saldos de Productos
+		/// </summary>
+		/// <param name="id_producto"></param>
+		/// <returns>Resultado de Cierre Anual</returns>
+		public List<Resultado_Saldos> ConsultarSaldos(string id_producto)
+		{
+
+			var datos = context.Sp_SaldosBancos(id_producto);
+
+			List<Resultado_Saldos> lista = new List<Resultado_Saldos>();
+			foreach (var item in datos)
+			{
+
+				Resultado_Saldos saldo = new Resultado_Saldos();
+				saldo.IdSeguridad = Guid.NewGuid();
+				saldo.Ano = item.Ano;
+				saldo.Periodo = item.Periodo;
+				saldo.SaldoF = item.SaldoF.Value;
+				saldo.SaldoI = item.SaldoI.Value;
+				lista.Add(saldo);
+			}
+
+			return lista;
+		}
+
+		public class Resultado_Saldos
+		{
+			public Guid IdSeguridad { get; set; }
+			public int Ano { get; set; }
+			public int Periodo { get; set; }
+			public decimal SaldoI { get; set; }
+			public decimal SaldoF { get; set; }
+
+		}
+
+
 
 		#endregion
 
@@ -343,6 +406,50 @@ namespace HGICtrlAdministrativo.Productos
 				if (objeto_retorno == null)
 					throw new ApplicationException("Registro No encontrado.");
 
+
+				#region Validar Edición 
+				//Si la edición es mayor a 1 entonces podemos actualizar ese campo, de lo contrario
+				//es mejor dejar el campo con su valor por defecto ya que la vista enviaria un null o undefined
+				if (autenticacion.App_Edicion_Codigo >= 1)
+				{
+					objeto_retorno.StrLinea = objeto.StrLinea;
+
+					objeto_retorno.StrGrupo = objeto.StrGrupo;
+					objeto_retorno.StrClase = objeto.StrClase;
+					objeto_retorno.StrTipo = objeto.StrTipo;
+					objeto_retorno.StrUndCompra = objeto.StrUndCompra;
+					objeto_retorno.StrMoneda = objeto.StrMoneda;
+					objeto_retorno.StrCodAlterno = objeto.StrCodAlterno;
+					objeto_retorno.StrProveedor = objeto.StrProveedor;
+					objeto_retorno.StrOrden = objeto.StrOrden;
+					objeto_retorno.StrProductoPpal = objeto.StrProductoPpal;
+					objeto_retorno.IntPrecio2 = objeto.IntPrecio2;
+					objeto_retorno.IntPrecio3 = objeto.IntPrecio3;
+					objeto_retorno.IntPrecio4 = objeto.IntPrecio4;
+					objeto_retorno.IntPrecio5 = objeto.IntPrecio5;
+					objeto_retorno.IntPrecio6 = objeto.IntPrecio6;
+					objeto_retorno.IntPrecio7 = objeto.IntPrecio7;
+					objeto_retorno.IntPrecio8 = objeto.IntPrecio8;
+					objeto_retorno.IntPrecioCompra = objeto.IntPrecioCompra;
+					objeto_retorno.IntCapturaCantidad = objeto.IntCapturaCantidad;
+					objeto_retorno.IntKardex = objeto.IntKardex;
+					objeto_retorno.IntMovil = objeto.IntMovil;
+					objeto_retorno.IntMarcado = objeto.IntMarcado;
+					objeto_retorno.IntPuntos = objeto.IntPuntos;
+					objeto_retorno.IntIca = objeto.IntIca;
+					objeto_retorno.IntVigente = objeto.IntVigente;
+					objeto_retorno.IntManLote = objeto.IntManLote;
+					objeto_retorno.IntIvaMonofasico = objeto.IntIvaMonofasico;
+					objeto_retorno.IntActualizaPrecio = objeto.IntActualizaPrecio;
+					objeto_retorno.IntListaChequeo = objeto.IntListaChequeo;
+					objeto_retorno.IntDescuento = objeto.IntDescuento;
+
+				}
+
+				#endregion
+
+
+
 				#region Creacion Informacion Adicional
 
 				if (objeto_retorno.StrUnidad != objeto.StrUnidad)
@@ -372,6 +479,7 @@ namespace HGICtrlAdministrativo.Productos
 				}
 
 				#endregion
+
 
 				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
 				objeto_retorno.StrUnidad = objeto.StrUnidad;

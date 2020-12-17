@@ -1,5 +1,8 @@
 ﻿
-<div class="demo-container" ng-app="app" ng-controller="GestionProductosController">
+<div class="demo-container" ng-app="app" ng-controller="GestionProductosController" id="GestionProductosController">
+
+
+
 
 	<form id="frmProducto">
 		<div class="card">
@@ -21,22 +24,60 @@
 				<div class="menu dropdown-content wmin-xl- show">
 
 					<ul class="nav nav-tabs ">
-						<li class="nav-item"><a href="!#General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2" ></i> General</a></li>
-						<!--<li class="nav-item"><a href="!#Presentacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Presentación</a></li>
-						<li class="nav-item"><a href="!#Control" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Control</a></li>-->
+						<li class="nav-item"><a id="Tab_Maestro_Productos_General_link" href="!#Tab_Maestro_Productos_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+						<li class="nav-item" ng-show="Edicion>=1"><a  id="Tab_Maestro_Productos_Movimientos_link"href="!#Tab_Maestro_Productos_Movimientos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Movimientos</a></li>
+						<!--<li class="nav-item"><a href="!#Control" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Control</a></li>-->
 					</ul>
 
 					<div class="tab-content">
 						<!--General-->
-						<div class="tab-pane p-0 active" id="General">
+						<div class="tab-pane p-0 active" id="Tab_Maestro_Productos_General">
 							<div class="row">
-								<div class="col-md-6">
+								<!--Panel 1-->
+								<div ng-class="(Edicion>=1)?'col-md-5':'col-md-6'">
+									<div style="margin-bottom: 10px;" ng-show="Edicion>=1">
+										<div class="dx-field">
+											<div class="dx-field-label">Linea</div>
+											<div class="dx-field-value">
+												<div data-hgi-combo="txtMaestroProductos_Linea"></div>
+											</div>
+										</div>
+										<div class="dx-field">
+											<div class="dx-field-label">Grupo</div>
+											<div class="dx-field-value">
+												<div data-hgi-combo="txtMaestroProductos_Grupo"></div>
+											</div>
+										</div>
+										<div class="dx-field">
+											<div class="dx-field-label">Clase</div>
+											<div class="dx-field-value">
+												<div data-hgi-combo="txtMaestroProductos_Clase"></div>
+											</div>
+										</div>
+										<div class="dx-field">
+											<div class="dx-field-label">Tipo</div>
+											<div class="dx-field-value">
+												<div data-hgi-combo="txtMaestroProductos_Tipo"></div>
+											</div>
+										</div>
+									</div>
+
+
+
 									<div class="dx-field">
-										<div class="dx-field-label">Und Inv</div>
+										<div class="dx-field-label">Undidad Inventario</div>
 										<div class="dx-field-value">
 											<div data-hgi-combo="txtUnidad"></div>
 										</div>
 									</div>
+
+									<div class="dx-field" ng-show="Edicion>=1">
+										<div class="dx-field-label">Unidad Compra</div>
+										<div class="dx-field-value">
+											<div data-hgi-combo="txtMaestroProductos_UnidadCompra"></div>
+										</div>
+									</div>
+
 									<div class="dx-field">
 										<div class="dx-field-label">Tarifa de Iva</div>
 										<div class="dx-field-value">
@@ -47,6 +88,20 @@
 										<div class="dx-field-label">Tarifa Rte Fte</div>
 										<div class="dx-field-value">
 											<div data-hgi-combo="txtTarifasRteFte"></div>
+										</div>
+									</div>
+									<div style="margin-bottom: 10px;" ng-show="Edicion>=1">
+										<div class="dx-field">
+											<div class="dx-field-label">Moneda</div>
+											<div class="dx-field-value">
+												<div data-hgi-combo="txtMaestroProductos_Moneda"></div>
+											</div>
+										</div>
+										<div class="dx-field">
+											<div class="dx-field-label">Proveedor</div>
+											<div class="dx-field-value">
+												<div data-hgi-combo="txtMaestroProductos_Proveedor"></div>
+											</div>
 										</div>
 									</div>
 									<div class="dx-field">
@@ -61,19 +116,109 @@
 											<div id="txtEAN"></div>
 										</div>
 									</div>
-									
+
+									<div style="margin-bottom: 10px;" ng-show="Edicion>=1">
+										<div class="dx-field">
+											<div class="dx-field-label">Codigo Alterno</div>
+											<div class="dx-field-value">
+												<div class="row">
+													<div class="col-md-4">
+														<div id="txtMaestroProductos_CodigoAlterno"></div>
+													</div>
+													<div class="col-md-8">
+														<div class="dx-field">
+
+															<div class="dx-field-label">Orden</div>
+															<div class="dx-field-value">
+																<div id="txtMaestroProductos_Orden"></div>
+															</div>
+														</div>
+													</div>
+
+												</div>
+											</div>
+										</div>
+
+										<div class="dx-field">
+											<div class="dx-field-label">Producto Principal</div>
+											<div class="dx-field-value">
+												<div data-hgi-combo="txtMaestroProductos_ProductoPrincipal"></div>
+											</div>
+										</div>
+									</div>
 								</div>
-								<div class="col-md-6">
+								<!--Panel 2-->
+								<div ng-class="(Edicion>=1)?'col-md-3':'col-md-6'">
 									<div class="dx-field">
 										<div class="dx-field-label">Precio 1</div>
 										<div class="dx-field-value">
 											<div id="txtPrecioVenta"></div>
 										</div>
 									</div>
+
+									<div style="margin-bottom: 10px;" ng-show="Edicion>=1">
+										<div class="dx-field">
+											<div class="dx-field-label">Precio 2</div>
+											<div class="dx-field-value">
+												<div id="txtMaestroProductos_PrecioVenta2"></div>
+											</div>
+										</div>
+										<div class="dx-field">
+											<div class="dx-field-label">Precio 3</div>
+											<div class="dx-field-value">
+												<div id="txtMaestroProductos_PrecioVenta3"></div>
+											</div>
+										</div>
+										<div class="dx-field">
+											<div class="dx-field-label">Precio 4</div>
+											<div class="dx-field-value">
+												<div id="txtMaestroProductos_PrecioVenta4"></div>
+											</div>
+										</div>
+										<div class="dx-field">
+											<div class="dx-field-label">Precio 5</div>
+											<div class="dx-field-value">
+												<div id="txtMaestroProductos_PrecioVenta5"></div>
+											</div>
+										</div>
+										<div class="dx-field">
+											<div class="dx-field-label">Precio 6</div>
+											<div class="dx-field-value">
+												<div id="txtMaestroProductos_PrecioVenta6"></div>
+											</div>
+										</div>
+										<div class="dx-field">
+											<div class="dx-field-label">Precio 7</div>
+											<div class="dx-field-value">
+												<div id="txtMaestroProductos_PrecioVenta7"></div>
+											</div>
+										</div>
+										<div class="dx-field">
+											<div class="dx-field-label">Precio 8</div>
+											<div class="dx-field-value">
+												<div id="txtMaestroProductos_PrecioVenta8"></div>
+											</div>
+										</div>
+
+									</div>
 									<div class="dx-field">
-										<div class="dx-field-label">Imp C.</div>
+										<div class="dx-field-label">Impuesto al Consumo</div>
 										<div class="dx-field-value">
 											<div id="txtImpConsumo"></div>
+										</div>
+									</div>
+									<div style="margin-bottom: 10px;" ng-show="Edicion>=1">
+										<div class="dx-field">
+											<div class="dx-field-label">Precio de Compra</div>
+											<div class="dx-field-value">
+												<div id="txtMaestroProductos_PrecioCompra"></div>
+											</div>
+										</div>
+										<div class="dx-field">
+											<div class="dx-field-label">Captura</div>
+											<div class="dx-field-value">
+												<div id="txtMaestroProductos_Captura"></div>
+											</div>
 										</div>
 									</div>
 									<div class="dx-field">
@@ -84,12 +229,83 @@
 									</div>
 
 								</div>
+								<!--Panel 3-->
+								<div class="col-md-4" ng-show="Edicion>=1">
+
+									<div id="Panel_MaestroProductos_Saldos">
+										<div style="text-align:center"><h5>Saldos</h5></div>
+										<div class="card-body" style="margin-top:-20px;">
+
+											<div id="gridProductosSaldos"></div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-4" style="margin-left:20px;">
+											<div class="dx-field">
+												<div id="txtMaestroProductos_Kardex"></div>
+											</div>
+											<div class="dx-field">
+												<div id="txtMaestroProductos_Movil"></div>
+											</div>
+											<div class="dx-field">
+												<div id="txtMaestroProductos_Marcado"></div>
+											</div>
+											<div class="dx-field">
+												<div id="txtMaestroProductos_AcumulaPuntos"></div>
+											</div>
+											<div class="dx-field">
+												<div id="txtMaestroProductos_ReteIca"></div>
+											</div>
+											<div class="dx-field">
+												<div id="txtMaestroProductos_Vigente"></div>
+											</div>
+											<div class="dx-field">
+												<div id="txtMaestroProductos_ManejaLote"></div>
+											</div>
+
+										</div>
+										<div class="col-md-6" style="margin-left:20px;">
+											<div class="dx-field">
+												<div id="txtMaestroProductos_IvaMonofasico"></div>
+											</div>
+											<div class="dx-field">
+												<div id="txtMaestroProductos_ActualizaPrecio"></div>
+											</div>
+											<div class="dx-field">
+												<div id="txtMaestroProductos_ListaChequeo"></div>
+											</div>
+											<div class="dx-field">
+												<div class="dx-field-label">Descuento</div>
+												<div class="dx-field-value">
+													<div id="txtMaestroProductos_Descuento"></div>
+												</div>
+											</div>
+
+										</div>
+									</div>
+								</div>
 
 							</div>
 						</div>
+
+						<div ng-show="Edicion>=1" class="tab-pane p-0" id="Tab_Maestro_Productos_Movimientos">
+							<div class="demo-container">
+								<div style="text-align:center"><h5>Entradas</h5></div>
+								<div class="card-body" style="margin-top:-20px;">
+
+									<div id="gridProductosEntradas"></div>
+								</div>
+							</div>
+							<hr />
+							<div class="demo-container">
+								<div style="text-align:center"><h5>Salidas</h5></div>
+								<div class="card-body" style="margin-top:-20px;">
+
+									<div id="gridProductosSalidas"></div>
+								</div>
+							</div>
+						</div>
 					</div>
-
-
 				</div>
 
 

@@ -93,19 +93,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						producto.StrIdProducto,
-						producto.StrDescripcion,
-						producto.StrUnidad,
-						producto.IntIva,
-						producto.IntRetencion,
-						producto.IntImpuesto1,
-						producto.Strauxiliar,
-						producto.IntPrecio1,
-						producto.IntImpConsumo,
-						producto.IntAIU,
-					}
+					Datos = Convertir(producto)
 				};
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -144,19 +132,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						producto.StrIdProducto,
-						producto.StrDescripcion,
-						producto.StrUnidad,
-						producto.IntIva,
-						producto.IntRetencion,
-						producto.IntImpuesto1,
-						producto.Strauxiliar,
-						producto.IntPrecio1,
-						producto.IntImpConsumo,
-						producto.IntAIU,
-					}
+					Datos = Convertir(producto)
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -197,19 +173,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						producto.StrIdProducto,
-						producto.StrDescripcion,
-						producto.StrUnidad,
-						producto.IntIva,
-						producto.IntRetencion,
-						producto.IntImpuesto1,
-						producto.Strauxiliar,
-						producto.IntPrecio1,
-						producto.IntImpConsumo,
-						producto.IntAIU,
-					}
+					Datos = Convertir(producto)
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -241,9 +205,21 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
 
-				List<TblProductos> productos = _producto.Consultar();
+
+				List<TblProductos> productos = new List<TblProductos>();
+				object terceros_genericos = null;
 
 				object resultado;
+
+				if (valida_permiso)
+				{
+					productos = _producto.Consultar();
+				}
+				else
+				{
+					terceros_genericos = _producto.ConsultarControlGenerico();
+				}
+				
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
@@ -252,30 +228,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
-						Datos = productos.Select(producto => new
-						{
-							producto.StrIdProducto,
-							producto.StrDescripcion,
-							producto.StrUnidad,
-							producto.IntIva,
-							producto.IntRetencion,
-							producto.IntImpuesto1,
-							producto.Strauxiliar,
-							producto.IntPrecio1,
-							producto.IntImpConsumo,
-							producto.IntAIU,
-						})
+						Edicion = auth.App_Edicion_Codigo,
+						Datos = Convertir(productos)
 					};
 				}
 				else
 				{
 					//Resultado de validación sin permisos
-					resultado = productos.Select(d => new
-					{
-						Codigo = d.StrIdProducto,
-						Descripcion = d.StrDescripcion,
-						Precio = d.IntPrecio1
-					});
+					resultado = terceros_genericos;
 
 				}
 
@@ -301,7 +261,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Productos/ConsultarPorCodigo")]
-		public HttpResponseMessage ConsultarPorCodigo(string codigo_producto)
+		public HttpResponseMessage ConsultarPorCodigo(string codigo_producto, bool valida_permiso = true)
 		{
 			try
 			{
@@ -311,25 +271,29 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 				TblProductos producto = _producto.Consultar(codigo_producto);
 
-				var resultado = new
+				object resultado;
+
+				if (valida_permiso)
 				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
+					resultado = new
 					{
-						producto.StrIdProducto,
-						producto.StrDescripcion,
-						producto.StrUnidad,
-						producto.IntIva,
-						producto.IntRetencion,
-						producto.IntImpuesto1,
-						producto.Strauxiliar,
-						producto.IntPrecio1,
-						producto.IntImpConsumo,
-						producto.IntAIU,
-					}
-				};
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = Convertir(producto)
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = new
+					{
+						Codigo = producto.StrIdProducto,
+						Descripcion = producto.StrDescripcion,
+						IdSeguridad = producto.IdSeguridad
+					};
+
+				}
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -366,19 +330,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Datos = productos.Select(producto => new
-					{
-						producto.StrIdProducto,
-						producto.StrDescripcion,
-						producto.StrUnidad,
-						producto.IntIva,
-						producto.IntRetencion,
-						producto.IntImpuesto1,
-						producto.Strauxiliar,
-						producto.IntPrecio1,
-						producto.IntImpConsumo,
-						producto.IntAIU,
-					})
+					Edicion = auth.App_Edicion_Codigo,
+					Datos = Convertir(productos)
 				};
 
 
@@ -429,6 +382,35 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 			}
 		}
 
+
+		//GET: api/SaldosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarSaldos")]
+		public HttpResponseMessage ConsultarSaldos(string id_producto, bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_Productos _objeto = new Ctrl_Productos(auth);
+
+				var datos = _objeto.ConsultarSaldos(id_producto);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, datos);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 
 
 		#endregion
@@ -509,5 +491,121 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		#endregion
 
 
+
+
+		//Convertir
+		#region Convertir
+		/// <summary>
+		/// Crea el objeto de retorno para la API
+		/// </summary>
+		/// <param name="productos">Lista de TblProductos</param>
+		/// <returns>Objeto de retorno de API</returns>
+		private static object Convertir(List<TblProductos> productos)
+		{
+
+			object resultado = productos.Select(producto => new
+			{
+				producto.StrIdProducto,
+				producto.StrDescripcion,
+				producto.StrUnidad,
+				producto.IntIva,
+				producto.IntRetencion,
+				producto.IntImpuesto1,
+				producto.Strauxiliar,
+				producto.StrLinea,
+				producto.StrGrupo,
+				producto.StrClase,
+				producto.StrTipo,
+				producto.StrUndCompra,
+				producto.StrMoneda,
+				producto.StrProveedor,
+				producto.StrCodAlterno,
+				producto.StrOrden,
+				producto.StrProductoPpal,
+				producto.IntPrecio1,
+				producto.IntPrecio2,
+				producto.IntPrecio3,
+				producto.IntPrecio4,
+				producto.IntPrecio5,
+				producto.IntPrecio6,
+				producto.IntPrecio7,
+				producto.IntPrecio8,
+				producto.IntImpConsumo,
+				producto.IntPrecioCompra,
+				producto.IntCapturaCantidad,
+				producto.IntAIU,
+				producto.IntKardex,
+				producto.IntMovil,
+				producto.IntMarcado,
+				producto.IntPuntos,
+				producto.IntIca,
+				producto.IntVigente,
+				producto.IntManLote,
+				producto.IntIvaMonofasico,
+				producto.IntActualizaPrecio,
+				producto.IntListaChequeo,
+				producto.IntDescuento
+
+			});
+
+			return resultado;
+		}
+
+		/// <summary>
+		/// Crea el objeto de retorno para la API
+		/// </summary>
+		/// <param name="producto">TblProductos</param>
+		/// <returns>Objeto de retorno de API</returns>
+		private static object Convertir(TblProductos producto)
+		{
+
+			object resultado = new
+			{
+				producto.StrIdProducto,
+				producto.StrDescripcion,
+				producto.StrUnidad,
+				producto.IntIva,
+				producto.IntRetencion,
+				producto.IntImpuesto1,
+				producto.Strauxiliar,
+				producto.StrLinea,
+				producto.StrGrupo,
+				producto.StrClase,
+				producto.StrTipo,
+				producto.StrUndCompra,
+				producto.StrMoneda,
+				producto.StrProveedor,
+				producto.StrCodAlterno,
+				producto.StrOrden,
+				producto.StrProductoPpal,
+				producto.IntPrecio1,
+				producto.IntPrecio2,
+				producto.IntPrecio3,
+				producto.IntPrecio4,
+				producto.IntPrecio5,
+				producto.IntPrecio6,
+				producto.IntPrecio7,
+				producto.IntPrecio8,
+				producto.IntImpConsumo,
+				producto.IntPrecioCompra,
+				producto.IntCapturaCantidad,
+				producto.IntAIU,
+				producto.IntKardex,
+				producto.IntMovil,
+				producto.IntMarcado,
+				producto.IntPuntos,
+				producto.IntIca,
+				producto.IntVigente,
+				producto.IntManLote,
+				producto.IntIvaMonofasico,
+				producto.IntActualizaPrecio,
+				producto.IntListaChequeo,
+				producto.IntDescuento
+
+			};
+
+			return resultado;
+		}
+		#endregion
 	}
 }

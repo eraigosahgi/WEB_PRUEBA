@@ -338,7 +338,7 @@ namespace HGIWebApi.ApiControllers.Contable.Procesos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/CierreAnual/Cierre")]
-		public HttpResponseMessage Cierre(string grupo, string comprobante, string documento, DateTime fecha, bool detalle, string tercero, string detalle_descripcion)
+		public HttpResponseMessage Cierre(string grupo, string comprobante, int documento, DateTime fecha, bool detalle, string tercero, string detalle_descripcion)
 		{
 			try
 			{

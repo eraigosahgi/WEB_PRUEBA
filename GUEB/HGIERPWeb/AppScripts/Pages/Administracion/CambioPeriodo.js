@@ -28,7 +28,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
 		SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
 
-			Actualiza_Maestro_Periodo(Datos_hgi_Periodo);
+			//Actualiza_Maestro_Periodo(Datos_hgi_Periodo);
 			try {
 				//$("#txtCalendario_Estado").dxSwitch({ value: data.Datos.IntCerrado, disabled: !data.Activado });				
 				$("#txtCalendario_Estado").dxSwitch({
@@ -73,7 +73,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 	}
 
 	$scope.TeclaEnterAnyoCtrl = function (Codigo) {
-
+		console.log("Si esta llenando ");
 		SrvCalendario.ConsultarSinPermiso(Codigo).then(function (data) {
 
 			try {
@@ -260,6 +260,6 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
 
 function CargarListaPeriodo() {
-	//console.log("Ingresamos");
+	console.log("Ingresamos");
 	angular.element('#CambioPeriodoController').scope().TeclaEnterAnyoCtrl(txt_hgi_Anyo);
 }

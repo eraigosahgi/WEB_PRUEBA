@@ -104,25 +104,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                 HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
 
                 var datos = _objeto.ConsultarSaldos(id_banco);
-
-                //object resultado;
-                ////Resultado de validación con permisos
-                
-                //resultado = new
-                //{
-                //    Datos = datos.Select(data => new
-                //    {
-                //        IdSeguridad = Guid.NewGuid(),
-                //        Ano = 2020,
-                //        Periodo = 10,
-                //        SaldoI = 20000,
-                //        SaldoF = 10000
-                //    })
-                //};
-
-
-
-
+               
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, datos);
             }

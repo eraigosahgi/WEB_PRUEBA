@@ -191,6 +191,10 @@ app.config(function ($routeProvider) {
 	.when("/Registro", {
 		templateUrl: '/Views/Pages/Utilitarios/Hgi/Registro.html'
 	})
+	.when("/CierreAnual", {
+		templateUrl: '/Views/Pages/Contable/Procesos/CierreAnualGestion.html'
+	})
+
 
 	/*UTILIDADES/REGISTRO*/
 	.when("/Ciudades", {
@@ -409,12 +413,14 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 	//Actualizar 
 	$rootScope.ActualizarParametrosGeneralesConfig();
 
+	
 });
 
 app.controller("homeController", function ($scope, $location, $route) {
 	$('#lbltituloPagina').text("");
 	$('#lblRutaPagina').text("Inicio");
 
+	
 });
 
 

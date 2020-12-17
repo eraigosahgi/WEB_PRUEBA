@@ -155,7 +155,7 @@ document.addEventListener('keypress', function (evt) {
 	}
 	let element = evt.target;
 	// Si el evento NO fue lanzado por un elemento con class "focusNext"
-	if (!element.classList.contains('dx-Next')) {
+	//if (!element.classList.contains('dx-Next')) {
 		if (!element.classList.contains('dx-texteditor-input')) {
 			if (!element.classList.contains('dx-Grid-Next')) {
 				if (!element.classList.contains('dx-checkbox')) {
@@ -165,11 +165,11 @@ document.addEventListener('keypress', function (evt) {
 				}
 			}
 		}
-	}
+	//}
 	// AQUI logica para encontrar el siguiente
 	let tabIndex = element.tabIndex + 1;
 	var next = document.querySelector('[tabindex="' + tabIndex + '"]');
-
+	console.log("Tecla Enter Config ");
 	// Si encontramos un elemento
 	if (next) {
 		try {
@@ -399,3 +399,9 @@ function ObtenerParametroGet(nombre_parametro) {
 results = regex.exec(location.search);
 	return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
 }
+
+//Enumerables
+var _captura_productos = [
+		{ ID: 0, Descripcion: "Cantidad" },
+		{ ID: 1, Descripcion: "Peso" },
+];

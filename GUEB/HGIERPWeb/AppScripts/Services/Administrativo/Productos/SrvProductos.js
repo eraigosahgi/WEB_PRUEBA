@@ -14,6 +14,36 @@
 		});
 	}
 
+	//Obtener Saldos
+	this.ObtenerSaldos = function (id_producto) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarSaldos?id_producto=' + id_producto).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Obtener Entradas
+	this.ObtenerEntradas = function (id_producto) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarSaldos?id_producto=' + id_producto).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Obtener Salidas
+	this.ObtenerSalidas = function (id_producto) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarSaldos?id_producto=' + id_producto).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Obtener todos los Productos
 	this.Obtener = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/Consultar').then(function (response) {

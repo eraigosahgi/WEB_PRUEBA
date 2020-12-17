@@ -158,6 +158,7 @@
     <Compile Include="Objetos\Generales\Notificacion.cs" />
     <Compile Include="Objetos\Correos\ArchivoUrl.cs" />
     <Compile Include="Objetos\Correos\DestinatarioEmail.cs" />
+    <Compile Include="Objetos\Generales\ObjComboTabla.cs" />
     <Compile Include="Objetos\Generales\ObjetoVistaPrevia.cs" />
     <Compile Include="Objetos\Logs\LogArchivo.cs" />
     <Compile Include="Objetos\Logs\LogClase.cs" />
