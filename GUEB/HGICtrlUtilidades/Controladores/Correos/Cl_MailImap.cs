@@ -130,6 +130,65 @@ namespace HGICtrlUtilidades
 
 
 		/// <summary>
+		/// Obtiene el tamaño total de los archivos de un mensaje
+		/// </summary>
+		/// <param name="mensaje">datos de mensaje</param>
+		/// <returns></returns>
+		public long ObtenerTamanoAdjuntos(MimeMessage mensaje)
+		{
+			try
+			{
+				long tamano = 0;
+
+				List<MimeEntity> adjuntos = mensaje.BodyParts.ToList();
+
+				foreach (MimeEntity adjunto in adjuntos)
+				{
+					if(adjunto.IsAttachment && adjunto.ContentDisposition.Size.HasValue)
+						tamano += adjunto.ContentDisposition.Size.Value;
+				}
+
+				return tamano;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error al obtener los adjuntos del mensaje con id:'{0}'", mensaje.MessageId);
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
+
+		/// <summary>
+		/// Valida las extensiones de los archivos de un mensaje
+		/// </summary>
+		/// <param name="mensaje">datos de mensaje</param>
+		/// <param name="extensiones">extensiones permitidas</param>
+		public void ValidarExtensionesAdjuntos(MimeMessage mensaje, List<string> extensiones)
+		{
+
+			List<MimeEntity> adjuntos = mensaje.BodyParts.ToList();
+
+			foreach (MimeEntity adjunto in adjuntos)
+			{
+				if (adjunto.IsAttachment)
+				{
+					string archivo = adjunto.ContentDisposition?.FileName ?? adjunto.ContentType.Name;
+
+					string extension = Path.GetExtension(archivo).Replace(".", "");
+
+					string extension_punto = Path.GetExtension(archivo);
+
+					if (!extensiones.Contains(extension) && !extensiones.Contains(extension_punto))
+					{
+						string msg = string.Format("La extensión {0} del archivo {1} no es permitida.", extension, Path.GetFileName(archivo));
+						throw new ExcepcionHgi(msg);
+					}
+				}
+			}
+		}
+
+
+		/// <summary>
 		/// Almacena el mensaje
 		/// </summary>
 		/// <param name="mensaje">datos de mensaje</param>
