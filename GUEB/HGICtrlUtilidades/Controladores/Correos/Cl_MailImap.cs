@@ -3,6 +3,7 @@ using MailKit.Net.Imap;
 using MimeKit;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -36,7 +37,7 @@ namespace HGICtrlUtilidades
 				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
 			}
 		}
-				
+
 
 		/// <summary>
 		/// Obtener los correos electrónicos
@@ -85,10 +86,10 @@ namespace HGICtrlUtilidades
 			{
 				IMailFolder inbox = cliente.Inbox;
 				inbox.Open(FolderAccess.ReadWrite);
-				
+
 				MimeMessage mensaje = cliente.Inbox.GetMessage(id_mensaje);
 
-				if(marcar_leido)
+				if (marcar_leido)
 				{
 					cliente.Inbox.AddFlags(new UniqueId[] { id_mensaje }, MessageFlags.Seen, false);
 				}
@@ -99,7 +100,7 @@ namespace HGICtrlUtilidades
 			}
 			catch (Exception excepcion)
 			{
-				if(cliente != null && cliente.IsConnected)
+				if (cliente != null && cliente.IsConnected)
 					cliente.Disconnect(true);
 
 				string msg = string.Format("Error al obtener el correo electrónico '{0}' del servidor Imap", id_mensaje);
@@ -107,6 +108,106 @@ namespace HGICtrlUtilidades
 			}
 		}
 
+		/// <summary>
+		/// Obtiene los archivos de un mensaje
+		/// </summary>
+		/// <param name="mensaje">datos de mensaje</param>
+		/// <returns></returns>
+		public List<MimeEntity> ObtenerAdjuntos(MimeMessage mensaje)
+		{
+			try
+			{
+				List<MimeEntity> adjuntos = mensaje.BodyParts.ToList();
+
+				return adjuntos;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error al obtener los adjuntos del mensaje con id:'{0}'", mensaje.MessageId);
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
+
+		/// <summary>
+		/// Almacena el mensaje
+		/// </summary>
+		/// <param name="mensaje">datos de mensaje</param>
+		/// <param name="carpeta">nombre carpeta física de almacenamiento</param>
+		/// <param name="archivo">nombre archivo de almacenamiento</param>
+		/// <returns></returns>
+		public string Guardar(MimeMessage mensaje, string carpeta, string archivo = "")
+		{
+			try
+			{
+				string ruta_fisica = "";
+
+				if (string.IsNullOrEmpty(archivo))
+					archivo = Guid.NewGuid().ToString();
+
+				Cl_Directorio.CrearDirectorio(carpeta);
+
+				ruta_fisica = string.Format(@"{0}{1}.mail", carpeta, archivo);
+
+				mensaje.WriteTo(ruta_fisica);
+
+				return ruta_fisica;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error almacenando el mensaje con id:'{0}' en la carpeta:'{1}'", mensaje.MessageId, carpeta);
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
+		/// <summary>
+		/// Almacena los archivos de un mensaje
+		/// </summary>
+		/// <param name="mensaje">datos de mensaje</param>
+		/// <param name="carpeta">carpeta física de almacenamiento</param>
+		/// <returns></returns>
+		public List<string> GuardarAdjuntos(MimeMessage mensaje, string carpeta)
+		{
+			try
+			{
+				List<string> rutas_fisicas = new List<string>();
+
+				List<MimeEntity> adjuntos = ObtenerAdjuntos(mensaje);
+
+				Cl_Directorio.CrearDirectorio(carpeta);
+
+				foreach (MimeEntity adjunto in adjuntos)
+				{
+					string archivo = adjunto.ContentDisposition?.FileName ?? adjunto.ContentType.Name;
+
+					archivo = string.Format(@"{0}{1}", carpeta, archivo);
+					
+					if (adjunto.IsAttachment)
+					{
+						using (var stream = File.Create(archivo))
+						{
+							if (adjunto is MessagePart)
+							{
+								MessagePart rfc822 = (MessagePart)adjunto;
+								rfc822.Message.WriteTo(stream);
+							}
+							else
+							{
+								MimePart part = (MimePart)adjunto;
+								part.Content.DecodeTo(stream);
+							}
+						}
+					}
+				}				
+
+				return rutas_fisicas;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error almacenando los adjuntos del mensaje con id:'{0}' en la carpeta:'{1}'", mensaje.MessageId, carpeta);
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
 
 		/// <summary>
 		/// Eliminar mensaje por Id
@@ -128,7 +229,7 @@ namespace HGICtrlUtilidades
 
 				cliente.Disconnect(true);
 
-				return true;				
+				return true;
 			}
 			catch (Exception excepcion)
 			{
