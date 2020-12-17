@@ -38,6 +38,31 @@ namespace HGICtrlUtilidades
 			}
 		}
 
+		/// <summary>
+		/// Obtener los ids de los correos electrónicos
+		/// </summary>
+		/// <returns></returns>
+		public List<UniqueId> ObtenerIds()
+		{
+			try
+			{
+				IMailFolder inbox = cliente.Inbox;
+				inbox.Open(FolderAccess.ReadWrite);
+
+				List<UniqueId> ids_mensajes = cliente.Inbox.Search(MailKit.Search.SearchQuery.All).ToList();
+				
+				return ids_mensajes;
+			}
+			catch (Exception excepcion)
+			{
+				if (cliente != null && cliente.IsConnected)
+					cliente.Disconnect(true);
+
+				string msg = string.Format("Error al obtener los correos electrónicos del servidor Imap");
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
 
 		/// <summary>
 		/// Obtener los correos electrónicos
