@@ -12484,6 +12484,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Parameter Name="StrProducto" Type="varchar" Mode="In" />
           <Parameter Name="IntEmpresa" Type="int" Mode="In" />
           <Parameter Name="StrVendedor" Type="varchar" Mode="In" />
+          <Parameter Name="StrPermisoCosto" Type="varchar" Mode="In" />
+          <Parameter Name="Usuario" Type="varchar" Mode="In" />
         </Function>
         <EntityContainer Name="ModeloStoreContainer">
           <EntitySet Name="DblParametrosContabilidad" EntityType="Self.DblParametrosContabilidad" Schema="dbo" store:Type="Tables" />
@@ -15970,6 +15972,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
             <Parameter Name="StrProducto" Mode="In" Type="String" />
             <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
             <Parameter Name="StrVendedor" Mode="In" Type="String" />
+            <Parameter Name="StrPermisoCosto" Mode="In" Type="String" />
+            <Parameter Name="Usuario" Mode="In" Type="String" />
           </FunctionImport>
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
