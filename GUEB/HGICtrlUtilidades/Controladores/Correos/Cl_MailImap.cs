@@ -15,6 +15,11 @@ namespace HGICtrlUtilidades
 	{
 
 		public ImapClient cliente = null;
+		public string Servidor { get; set; }
+		public int Puerto { get; set; }
+		public string Usuario { get; set; }
+		public string Clave { get; set; }
+		public bool Habilitar_ssl { get; set; }
 
 		/// <summary>
 		/// Configurar los datos del servidor de correo electrónico
@@ -28,9 +33,14 @@ namespace HGICtrlUtilidades
 		{
 			try
 			{
-				this.cliente = new ImapClient();
-				this.cliente.Connect(servidor, puerto, habilitar_ssl);
-				this.cliente.Authenticate(usuario, clave);
+
+				this.Servidor = servidor;
+				this.Puerto = puerto;
+				this.Usuario = usuario;
+				this.Clave = clave;
+				this.Habilitar_ssl = habilitar_ssl;
+
+				this.Conectar();
 			}
 			catch (Exception excepcion)
 			{
@@ -39,8 +49,35 @@ namespace HGICtrlUtilidades
 			}
 		}
 
+
 		/// <summary>
-		/// Desconecar el servidor de correo electrónico
+		/// Conectar el servidor de correo electrónico
+		/// </summary>
+		public void Conectar()
+		{
+			try
+			{
+				if(this.cliente == null)
+					this.cliente = new ImapClient();
+
+				if (!this.cliente.IsConnected)
+				{
+					this.cliente = new ImapClient();
+					this.cliente.Connect(this.Servidor, this.Puerto, this.Habilitar_ssl);
+					this.cliente.Authenticate(this.Usuario, this.Clave);
+					this.cliente.Timeout = 600000;
+				}
+
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error desconectando con el servidor Imap");
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
+		/// <summary>
+		/// Desconectar el servidor de correo electrónico
 		/// </summary>
 		public void Desconectar()
 		{
@@ -314,7 +351,6 @@ namespace HGICtrlUtilidades
 
 					if (guarda)
 						rutas_fisicas.Add(archivo);
-
 				}
 
 				return rutas_fisicas;
