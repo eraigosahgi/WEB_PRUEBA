@@ -1,6 +1,7 @@
 ﻿using MailKit;
 using MailKit.Net.Imap;
 using MimeKit;
+using MimeKit.IO;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -42,7 +43,8 @@ namespace HGICtrlUtilidades
 		/// Desconecar el servidor de correo electrónico
 		/// </summary>
 		public void Desconectar()
-		{	try
+		{
+			try
 			{
 				if (cliente != null && cliente.IsConnected)
 					cliente.Disconnect(true);
@@ -129,7 +131,7 @@ namespace HGICtrlUtilidades
 				{
 					cliente.Inbox.AddFlags(new UniqueId[] { id_mensaje }, MessageFlags.Seen, false);
 				}
-				
+
 				return mensaje;
 			}
 			catch (Exception excepcion)
@@ -171,12 +173,29 @@ namespace HGICtrlUtilidades
 			{
 				long tamano = 0;
 
-				List<MimeEntity> adjuntos = mensaje.BodyParts.ToList();
+				List<MimeEntity> adjuntos = ObtenerAdjuntos(mensaje);
 
 				foreach (MimeEntity adjunto in adjuntos)
 				{
-					if (adjunto.IsAttachment && adjunto.ContentDisposition.Size.HasValue)
-						tamano += adjunto.ContentDisposition.Size.Value;
+
+					if (adjunto.IsAttachment)
+					{
+						using (var stream = new MeasuringStream())
+						{
+							if (adjunto is MessagePart)
+							{
+								MessagePart rfc822 = (MessagePart)adjunto;
+								rfc822.Message.WriteTo(stream);
+							}
+							else
+							{
+								MimePart part = (MimePart)adjunto;
+								part.Content.DecodeTo(stream);
+							}
+
+							tamano += stream.Length;
+						}
+					}
 				}
 
 				return tamano;
@@ -272,6 +291,8 @@ namespace HGICtrlUtilidades
 
 					archivo = string.Format(@"{0}{1}", carpeta, archivo);
 
+					bool guarda = false;
+
 					if (adjunto.IsAttachment)
 					{
 						using (var stream = File.Create(archivo))
@@ -280,14 +301,20 @@ namespace HGICtrlUtilidades
 							{
 								MessagePart rfc822 = (MessagePart)adjunto;
 								rfc822.Message.WriteTo(stream);
+								guarda = true;
 							}
 							else
 							{
 								MimePart part = (MimePart)adjunto;
 								part.Content.DecodeTo(stream);
+								guarda = true;
 							}
 						}
 					}
+
+					if (guarda)
+						rutas_fisicas.Add(archivo);
+
 				}
 
 				return rutas_fisicas;
