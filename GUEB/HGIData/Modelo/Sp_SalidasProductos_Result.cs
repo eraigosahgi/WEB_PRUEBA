@@ -21,9 +21,10 @@ namespace HGIData.Modelo
         public string Nombre { get; set; }
         public decimal Cantidad { get; set; }
         public decimal Valor { get; set; }
-        public Nullable<decimal> Costo { get; set; }
         public string Serie { get; set; }
+        public Nullable<decimal> Costo { get; set; }
         public string Lote { get; set; }
-        public string Producto { get; set; }
+        public string Talla { get; set; }
+        public string Color { get; set; }
     }
 }

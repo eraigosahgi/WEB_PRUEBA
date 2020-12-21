@@ -15952,9 +15952,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <EntitySet Name="QryConDetalleDocumentosSalNIIF" EntityType="Modelo.QryConDetalleDocumentosSalNIIF" />
           <EntitySet Name="QryConDetalleDocumentosSalPCGA" EntityType="Modelo.QryConDetalleDocumentosSalPCGA" />
           <EntitySet Name="cdr" EntityType="Modelo.cdr" />
-          <FunctionImport Name="Sp_SaldosBancos" ReturnType="Collection(Modelo.Sp_SaldosBancos_Result)">
-          <Parameter Name="StrBanco" Mode="In" Type="String" />
-          </FunctionImport>
           <FunctionImport Name="Sp_EntradasProductos" ReturnType="Collection(Modelo.Sp_EntradasProductos_Result)">
             <Parameter Name="StrProducto" Mode="In" Type="String" />
             <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
@@ -15969,22 +15966,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
             <Parameter Name="StrProducto" Mode="In" Type="String" />
             <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
           </FunctionImport>
-          <FunctionImport Name="Sp_EntradasProductos1" ReturnType="Collection(Modelo.Sp_EntradasProductos1_Result)">
-            <Parameter Name="StrProducto" Mode="In" Type="String" />
-            <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="Sp_SaldosBancos1" ReturnType="Collection(Modelo.Sp_SaldosBancos1_Result)">
+          <FunctionImport Name="Sp_SaldosBancos" ReturnType="Collection(Modelo.Sp_SaldosBancos_Result)">
             <Parameter Name="StrBanco" Mode="In" Type="String" />
-          </FunctionImport>
-          <FunctionImport Name="Sp_SaldosProductos1" ReturnType="Collection(Modelo.Sp_SaldosProductos1_Result)">
-            <Parameter Name="StrProducto" Mode="In" Type="String" />
-            <Parameter Name="IntAno" Mode="In" Type="Int32" />
-            <Parameter Name="IntPeriodo" Mode="In" Type="Int32" />
-            <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="Sp_SalidasProductos1" ReturnType="Collection(Modelo.Sp_SalidasProductos1_Result)">
-            <Parameter Name="StrProducto" Mode="In" Type="String" />
-            <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
           </FunctionImport>
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
@@ -29040,14 +29023,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="userfield" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="uniqueid" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
         </EntityType>
-        <ComplexType Name="Sp_SaldosBancos_Result">
-          <Property Type="String" Name="Banco" Nullable="false" MaxLength="50" />
-          <Property Type="Int16" Name="Empresa" Nullable="false" />
-          <Property Type="Int16" Name="Ano" Nullable="false" />
-          <Property Type="Int16" Name="Periodo" Nullable="false" />
-          <Property Type="Decimal" Name="SaldoI" Nullable="true" Precision="17" Scale="5" />
-          <Property Type="Decimal" Name="SaldoF" Nullable="true" Precision="17" Scale="5" />
-        </ComplexType>
         <ComplexType Name="Sp_EntradasProductos_Result">
           <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
           <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="50" />
@@ -29082,58 +29057,19 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Type="String" Name="Nombre" Nullable="false" MaxLength="150" />
           <Property Type="Decimal" Name="Cantidad" Nullable="false" Precision="17" Scale="8" />
           <Property Type="Decimal" Name="Valor" Nullable="false" Precision="17" Scale="5" />
-          <Property Type="Decimal" Name="Costo" Nullable="true" Precision="38" Scale="15" />
           <Property Type="String" Name="Serie" Nullable="false" MaxLength="100" />
-          <Property Type="String" Name="Lote" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Producto" Nullable="false" MaxLength="50" />
-        </ComplexType>
-        <ComplexType Name="Sp_EntradasProductos1_Result">
-          <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="50" />
-          <Property Type="Int32" Name="Doc" Nullable="false" />
-          <Property Type="DateTime" Name="Fecha" Nullable="false" Precision="23" />
-          <Property Type="String" Name="Tercero" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="150" />
-          <Property Type="Decimal" Name="Cantidad" Nullable="false" Precision="17" Scale="8" />
-          <Property Type="Decimal" Name="Valor" Nullable="false" Precision="17" Scale="5" />
           <Property Type="Decimal" Name="Costo" Nullable="true" Precision="38" Scale="15" />
-          <Property Type="String" Name="Serie" Nullable="false" MaxLength="100" />
           <Property Type="String" Name="Lote" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Producto" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Talla" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Color" Nullable="false" MaxLength="50" />
         </ComplexType>
-        <ComplexType Name="Sp_SaldosBancos1_Result">
+        <ComplexType Name="Sp_SaldosBancos_Result">
           <Property Type="String" Name="Banco" Nullable="false" MaxLength="50" />
           <Property Type="Int16" Name="Empresa" Nullable="false" />
           <Property Type="Int16" Name="Ano" Nullable="false" />
           <Property Type="Int16" Name="Periodo" Nullable="false" />
           <Property Type="Decimal" Name="SaldoI" Nullable="true" Precision="17" Scale="5" />
           <Property Type="Decimal" Name="SaldoF" Nullable="true" Precision="17" Scale="5" />
-        </ComplexType>
-        <ComplexType Name="Sp_SaldosProductos1_Result">
-          <Property Type="Int16" Name="Empresa" Nullable="false" />
-          <Property Type="String" Name="Producto" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Bodega" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Lote" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Talla" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Color" Nullable="false" MaxLength="50" />
-          <Property Type="Decimal" Name="Saldo" Nullable="true" Precision="38" Scale="8" />
-          <Property Type="Decimal" Name="Costo" Nullable="true" Precision="38" Scale="5" />
-          <Property Type="String" Name="Ubicacion" Nullable="true" MaxLength="50" />
-        </ComplexType>
-        <ComplexType Name="Sp_SalidasProductos1_Result">
-          <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="50" />
-          <Property Type="Int32" Name="Doc" Nullable="false" />
-          <Property Type="DateTime" Name="Fecha" Nullable="false" Precision="23" />
-          <Property Type="String" Name="Tercero" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="150" />
-          <Property Type="Decimal" Name="Cantidad" Nullable="false" Precision="17" Scale="8" />
-          <Property Type="Decimal" Name="Valor" Nullable="false" Precision="17" Scale="5" />
-          <Property Type="String" Name="Serie" Nullable="false" MaxLength="100" />
-          <Property Type="Decimal" Name="Costo" Nullable="true" Precision="38" Scale="15" />
-          <Property Type="String" Name="Lote" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Talla" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Color" Nullable="false" MaxLength="50" />
         </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
@@ -37370,9 +37306,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <FunctionImportMapping FunctionImportName="Sp_EntradasProductos1" FunctionName="Modelo.Store.Sp_EntradasProductos">
+          <FunctionImportMapping FunctionImportName="Sp_EntradasProductos" FunctionName="Modelo.Store.Sp_EntradasProductos">
             <ResultMapping>
-              <ComplexTypeMapping TypeName="Modelo.Sp_EntradasProductos1_Result">
+              <ComplexTypeMapping TypeName="Modelo.Sp_EntradasProductos_Result">
                 <ScalarProperty Name="Tr" ColumnName="Tr" />
                 <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
                 <ScalarProperty Name="Doc" ColumnName="Doc" />
@@ -37388,21 +37324,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Sp_SaldosBancos1" FunctionName="Modelo.Store.Sp_SaldosBancos">
+          <FunctionImportMapping FunctionImportName="Sp_SaldosProductos" FunctionName="Modelo.Store.Sp_SaldosProductos">
             <ResultMapping>
-              <ComplexTypeMapping TypeName="Modelo.Sp_SaldosBancos1_Result">
-                <ScalarProperty Name="Banco" ColumnName="Banco" />
-                <ScalarProperty Name="Empresa" ColumnName="Empresa" />
-                <ScalarProperty Name="Ano" ColumnName="Ano" />
-                <ScalarProperty Name="Periodo" ColumnName="Periodo" />
-                <ScalarProperty Name="SaldoI" ColumnName="SaldoI" />
-                <ScalarProperty Name="SaldoF" ColumnName="SaldoF" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Sp_SaldosProductos1" FunctionName="Modelo.Store.Sp_SaldosProductos">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="Modelo.Sp_SaldosProductos1_Result">
+              <ComplexTypeMapping TypeName="Modelo.Sp_SaldosProductos_Result">
                 <ScalarProperty Name="Empresa" ColumnName="Empresa" />
                 <ScalarProperty Name="Producto" ColumnName="Producto" />
                 <ScalarProperty Name="Bodega" ColumnName="Bodega" />
@@ -37415,9 +37339,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Sp_SalidasProductos1" FunctionName="Modelo.Store.Sp_SalidasProductos">
+          <FunctionImportMapping FunctionImportName="Sp_SalidasProductos" FunctionName="Modelo.Store.Sp_SalidasProductos">
             <ResultMapping>
-              <ComplexTypeMapping TypeName="Modelo.Sp_SalidasProductos1_Result">
+              <ComplexTypeMapping TypeName="Modelo.Sp_SalidasProductos_Result">
                 <ScalarProperty Name="Tr" ColumnName="Tr" />
                 <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
                 <ScalarProperty Name="Doc" ColumnName="Doc" />
@@ -37431,6 +37355,18 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
                 <ScalarProperty Name="Lote" ColumnName="Lote" />
                 <ScalarProperty Name="Talla" ColumnName="Talla" />
                 <ScalarProperty Name="Color" ColumnName="Color" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Sp_SaldosBancos" FunctionName="Modelo.Store.Sp_SaldosBancos">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Modelo.Sp_SaldosBancos_Result">
+                <ScalarProperty Name="Banco" ColumnName="Banco" />
+                <ScalarProperty Name="Empresa" ColumnName="Empresa" />
+                <ScalarProperty Name="Ano" ColumnName="Ano" />
+                <ScalarProperty Name="Periodo" ColumnName="Periodo" />
+                <ScalarProperty Name="SaldoI" ColumnName="SaldoI" />
+                <ScalarProperty Name="SaldoF" ColumnName="SaldoF" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
