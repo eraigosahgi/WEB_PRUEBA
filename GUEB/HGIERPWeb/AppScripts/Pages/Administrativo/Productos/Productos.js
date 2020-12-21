@@ -364,7 +364,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 					CargarProveedor(11);
 					CargarMonedas(10);
-					CargarProductoPrincipal(16);					
+					CargarProductoPrincipal(16);
 					Actualiza_TabIndex_TarifaImpto1(12);
 				}, 500);
 				break;
@@ -1285,20 +1285,34 @@ app.controller('GestionProductosController', function GestionProductosController
 	//**********************Saldos, Entradas y Salidas
 	/// Saldos ///
 	function LimpiarSaldos(idProducto) {
-		Saldos_Storage = [];
-
-		AlmacenSaldos = new DevExpress.data.ArrayStore({
-			key: "StridSeguridad",
-			data: []
-		});
-
-
 
 		//Cargar Grid gridProductos
 		$("#gridProductosSaldos").dxDataGrid({
-			dataSource: {
-				store: AlmacenSaldos,
-				reshapeOnPush: true
+			dataSource: "",
+			"export": {
+				enabled: true,
+				fileName: "Saldo Producto",
+				id: "BtnExportar",
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+			},
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			filterRow: {
+				visible: true,
+				applyFilter: "auto"
+			},
+			headerFilter: {
+				visible: true
+			},
+			paging: {
+				pageSize: 5
+			},
+			pager: {
+				showPageSizeSelector: true,
+				allowedPageSizes: [5, 10, 20],
+				showInfo: true
 			},
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
@@ -1319,29 +1333,44 @@ app.controller('GestionProductosController', function GestionProductosController
 
 			columns: [
 
-
-            {
-            	dataField: "StridSeguridad",
-            	caption: "StridSeguridad",
-            	visible: false
-            },
-            {
-            	caption: "Año",
-            	dataField: "Ano",
-            },
-            {
-            	caption: "Periodo",
-            	dataField: "Periodo",
-            },
-            {
-            	caption: "Saldo Inicial",
-            	dataField: "SaldoI",
-            },
-            {
-            	caption: "Saldo Final",
-            	dataField: "SaldoF",
-            }
-
+			{
+				caption: "Empresa",
+				dataField: "Empresa",
+				visible: false
+			},
+			{
+				caption: "Bodega",
+				dataField: "Bodega",
+			},
+			{
+				caption: "Talla",
+				dataField: "Talla",
+				visible: (ptro_gen_IntInvTalla == 1) ? true : false
+			},
+			{
+				caption: "Lote",
+				dataField: "Lote",
+				visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+			},
+			{
+				caption: "Color",
+				dataField: "Color",
+				visible: (ptro_gen_IntInvColor == 1) ? true : false
+			}
+			,
+			{
+				caption: "Saldo",
+				dataField: "Saldo",
+			},
+			{
+				caption: "Costo",
+				dataField: "Costo",
+				visible:false
+			},
+			{
+				caption: "Ubicacion",
+				dataField: "Ubicacion",
+			}
 			]
 		});
 
@@ -1352,29 +1381,24 @@ app.controller('GestionProductosController', function GestionProductosController
 
 		SrvProductos.ObtenerSaldos(idProducto).then(function (response) {
 
-			AlmacenSaldos = new DevExpress.data.ArrayStore({
-				key: "IdSeguridad",
-				data: response
-			});
 
+			var costo = response[0].Mostrar_Costo;
 			//Cargar Grid gridProductos
 			$("#gridProductosSaldos").dxDataGrid({
-				dataSource: {
-					store: AlmacenSaldos,
-					reshapeOnPush: true
-				},
+				dataSource: response,
 				"export": {
 					enabled: true,
 					fileName: "Saldo Producto",
 					id: "BtnExportar",
 					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 				},
+				allowColumnReordering: true,
+				allowColumnResizing: true,
+				columnAutoWidth: true,
 				rowAlternationEnabled: true,
 				showRowLines: true,
 				showColumnLines: true,
 				showBorders: true,
-				focusedRowEnabled: true,
-				keyExpr: "IdSeguridad",
 				filterRow: {
 					visible: true,
 					applyFilter: "auto"
@@ -1396,7 +1420,7 @@ app.controller('GestionProductosController', function GestionProductosController
                     fieldHtml = "";
 					try {
 
-						if (options.column.dataField == "SaldoI" || options.column.dataField == "SaldoF") {
+						if (options.column.dataField == "Valor" || options.column.dataField == "Costo") {
 							if (fieldData != undefined) {
 								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 								options.cellElement.html(resultado);
@@ -1421,36 +1445,45 @@ app.controller('GestionProductosController', function GestionProductosController
 						}
 					})
 				},
-
-
-
-
-
 				columns: [
-
-
-                {
-                	dataField: "StridSeguridad",
-                	caption: "StridSeguridad",
-                	visible: false
-                },
-                {
-                	caption: "Año",
-                	dataField: "Ano",
-                },
-                {
-                	caption: "Periodo",
-                	dataField: "Periodo",
-                },
-                {
-                	caption: "Saldo Inicial",
-                	dataField: "SaldoI",
-                },
-                {
-                	caption: "Saldo Final",
-                	dataField: "SaldoF",
-                }
-
+				{
+					caption: "Empresa",
+					dataField: "Empresa",
+					visible: false
+				},
+				{
+					caption: "Bodega",
+					dataField: "Bodega",
+				},
+				{
+					caption: "Talla",
+					dataField: "Talla",
+					visible: (ptro_gen_IntInvTalla == 1) ? true : false
+				},
+				{
+					caption: "Lote",
+					dataField: "Lote",
+					visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+				},
+				{
+					caption: "Color",
+					dataField: "Color",
+					visible: (ptro_gen_IntInvColor == 1) ? true : false
+				},
+				,
+				{
+					caption: "Saldo",
+					dataField: "Saldo",
+				},
+				{
+					caption: "Costo",
+					dataField: "Costo",
+					visible: costo
+				},
+				{
+					caption: "Ubicacion",
+					dataField: "Ubicacion",
+				}
 				]
 
 			});
@@ -1460,25 +1493,12 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	}
 
-
-
 	/// Entradas ///
 	function LimpiarEntradas(idProducto) {
-		Entradas_Storage = [];
-
-		AlmacenEntradas = new DevExpress.data.ArrayStore({
-			key: "StridSeguridad",
-			data: []
-		});
-
-
 
 		//Cargar Grid gridProductos
 		$("#gridProductosEntradas").dxDataGrid({
-			dataSource: {
-				store: AlmacenEntradas,
-				reshapeOnPush: true
-			},
+			dataSource: "",
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
 
@@ -1495,31 +1515,66 @@ app.controller('GestionProductosController', function GestionProductosController
 				})
 			},
 
-
 			columns: [
 
-
-            {
-            	dataField: "StridSeguridad",
-            	caption: "StridSeguridad",
-            	visible: false
-            },
-            {
-            	caption: "Año",
-            	dataField: "Ano",
-            },
-            {
-            	caption: "Periodo",
-            	dataField: "Periodo",
-            },
-            {
-            	caption: "Saldo Inicial",
-            	dataField: "SaldoI",
-            },
-            {
-            	caption: "Saldo Final",
-            	dataField: "SaldoF",
-            }
+					{
+						dataField: "Empresa",
+						caption: "Empresa",
+						visible: false
+					},
+					{
+						caption: "Tr",
+						dataField: "Tr",
+					},
+					{
+						caption: "Descripcion",
+						dataField: "Descripcion",
+					},
+					{
+						caption: "Documento",
+						dataField: "Doc",
+					},
+					{
+						caption: "Fecha",
+						dataField: "Fecha",
+						dataType: "date",
+						format: "yyyy-MM-dd",
+					},
+					{
+						caption: "Tercero",
+						dataField: "Tercero",
+					},
+					{
+						caption: "Nombre",
+						dataField: "Nombre",
+					},
+					{
+						caption: "Cantidad",
+						dataField: "Cantidad",
+					},
+					{
+						caption: "Valor",
+						dataField: "Valor",
+					},
+					{
+						caption: "Costo",
+						dataField: "Costo",
+						visible: false
+					},
+					{
+						caption: "Serie",
+						dataField: "Serie",
+					},
+					{
+						caption: "Lote",
+						dataField: "Lote",
+						visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+					},
+					{
+						caption: "Producto",
+						dataField: "Producto",
+						visible: false
+					}
 
 			]
 		});
@@ -1527,33 +1582,25 @@ app.controller('GestionProductosController', function GestionProductosController
 	}
 
 	function ObtenerEntradas(idProducto) {
-		Entradas_Storage = [];
 
 		SrvProductos.ObtenerEntradas(idProducto).then(function (response) {
-
-			AlmacenEntradas = new DevExpress.data.ArrayStore({
-				key: "IdSeguridad",
-				data: response
-			});
-
+			var costo = response[0].Mostrar_Costo;
 			//Cargar Grid gridProductos
 			$("#gridProductosEntradas").dxDataGrid({
-				dataSource: {
-					store: AlmacenEntradas,
-					reshapeOnPush: true
-				},
+				dataSource: response,
 				"export": {
 					enabled: true,
 					fileName: "Saldo Producto",
 					id: "BtnExportar",
 					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 				},
+				allowColumnReordering: true,
+				allowColumnResizing: true,
+				columnAutoWidth: true,
 				rowAlternationEnabled: true,
 				showRowLines: true,
 				showColumnLines: true,
 				showBorders: true,
-				focusedRowEnabled: true,
-				keyExpr: "IdSeguridad",
 				filterRow: {
 					visible: true,
 					applyFilter: "auto"
@@ -1575,7 +1622,7 @@ app.controller('GestionProductosController', function GestionProductosController
                     fieldHtml = "";
 					try {
 
-						if (options.column.dataField == "SaldoI" || options.column.dataField == "SaldoF") {
+						if (options.column.dataField == "Valor" || options.column.dataField == "Costo") {
 							if (fieldData != undefined) {
 								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 								options.cellElement.html(resultado);
@@ -1601,37 +1648,68 @@ app.controller('GestionProductosController', function GestionProductosController
 					})
 				},
 
-
-
-
-
 				columns: [
 
-
-                {
-                	dataField: "StridSeguridad",
-                	caption: "StridSeguridad",
-                	visible: false
-                },
-                {
-                	caption: "Año",
-                	dataField: "Ano",
-                },
-                {
-                	caption: "Periodo",
-                	dataField: "Periodo",
-                },
-                {
-                	caption: "Saldo Inicial",
-                	dataField: "SaldoI",
-                },
-                {
-                	caption: "Saldo Final",
-                	dataField: "SaldoF",
-                }
+					{
+						dataField: "Empresa",
+						caption: "Empresa",
+						visible: false
+					},
+					{
+						caption: "Tr",
+						dataField: "Tr",
+					},
+					{
+						caption: "Descripcion",
+						dataField: "Descripcion",
+					},
+					{
+						caption: "Documento",
+						dataField: "Doc",
+					},
+					{
+						caption: "Fecha",
+						dataField: "Fecha",
+						dataType: "date",
+						format: "yyyy-MM-dd",
+					},
+					{
+						caption: "Tercero",
+						dataField: "Tercero",
+					},
+					{
+						caption: "Nombre",
+						dataField: "Nombre",
+					},
+					{
+						caption: "Cantidad",
+						dataField: "Cantidad",
+					},
+					{
+						caption: "Valor",
+						dataField: "Valor",
+					},
+					{
+						caption: "Costo",
+						dataField: "Costo",
+						visible: costo
+					},
+					{
+						caption: "Serie",
+						dataField: "Serie",
+					},					
+					{
+						caption: "Lote",
+						dataField: "Lote",
+						visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+					},					
+					{
+						caption: "Producto",
+						dataField: "Producto",
+						visible: false
+					}
 
 				]
-
 			});
 
 
@@ -1642,21 +1720,12 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	/// Salidas ///
 	function LimpiarSalidas(idProducto) {
-		Salidas_Storage = [];
-
-		AlmacenSalidas = new DevExpress.data.ArrayStore({
-			key: "StridSeguridad",
-			data: []
-		});
 
 
 
 		//Cargar Grid gridProductos
 		$("#gridProductosSalidas").dxDataGrid({
-			dataSource: {
-				store: AlmacenSalidas,
-				reshapeOnPush: true
-			},
+			dataSource: "",
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
 
@@ -1672,32 +1741,66 @@ app.controller('GestionProductosController', function GestionProductosController
 					}
 				})
 			},
-
-
 			columns: [
 
-
-            {
-            	dataField: "StridSeguridad",
-            	caption: "StridSeguridad",
-            	visible: false
-            },
-            {
-            	caption: "Año",
-            	dataField: "Ano",
-            },
-            {
-            	caption: "Periodo",
-            	dataField: "Periodo",
-            },
-            {
-            	caption: "Saldo Inicial",
-            	dataField: "SaldoI",
-            },
-            {
-            	caption: "Saldo Final",
-            	dataField: "SaldoF",
-            }
+					{
+						dataField: "Empresa",
+						caption: "Empresa",
+						visible: false
+					},
+					{
+						caption: "Tr",
+						dataField: "Tr",
+					},
+					{
+						caption: "Descripcion",
+						dataField: "Descripcion",
+					},
+					{
+						caption: "Documento",
+						dataField: "Doc",
+					},
+					{
+						caption: "Fecha",
+						dataField: "Fecha",
+						dataType: "date",
+						format: "yyyy-MM-dd",
+					},
+					{
+						caption: "Tercero",
+						dataField: "Tercero",
+					},
+					{
+						caption: "Nombre",
+						dataField: "Nombre",
+					},
+					{
+						caption: "Cantidad",
+						dataField: "Cantidad",
+					},
+					{
+						caption: "Valor",
+						dataField: "Valor",
+					},
+					{
+						caption: "Costo",
+						dataField: "Costo",
+						visible: false
+					},
+					{
+						caption: "Serie",
+						dataField: "Serie",
+					},
+					{
+						caption: "Lote",
+						dataField: "Lote",
+						visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+					},
+					{
+						caption: "Producto",
+						dataField: "Producto",
+						visible: false
+					}
 
 			]
 		});
@@ -1705,33 +1808,28 @@ app.controller('GestionProductosController', function GestionProductosController
 	}
 
 	function ObtenerSalidas(idProducto) {
-		Salidas_Storage = [];
+
 
 		SrvProductos.ObtenerSalidas(idProducto).then(function (response) {
 
-			AlmacenSalidas = new DevExpress.data.ArrayStore({
-				key: "IdSeguridad",
-				data: response
-			});
+			var costo = response[0].Mostrar_Costo;
 
 			//Cargar Grid gridProductos
 			$("#gridProductosSalidas").dxDataGrid({
-				dataSource: {
-					store: AlmacenSalidas,
-					reshapeOnPush: true
-				},
+				dataSource: response,
 				"export": {
 					enabled: true,
 					fileName: "Saldo Producto",
 					id: "BtnExportar",
 					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 				},
+				allowColumnReordering: true,
+				allowColumnResizing: true,
+				columnAutoWidth: true,
 				rowAlternationEnabled: true,
 				showRowLines: true,
 				showColumnLines: true,
 				showBorders: true,
-				focusedRowEnabled: true,
-				keyExpr: "IdSeguridad",
 				filterRow: {
 					visible: true,
 					applyFilter: "auto"
@@ -1753,7 +1851,7 @@ app.controller('GestionProductosController', function GestionProductosController
                     fieldHtml = "";
 					try {
 
-						if (options.column.dataField == "SaldoI" || options.column.dataField == "SaldoF") {
+						if (options.column.dataField == "Valor") {
 							if (fieldData != undefined) {
 								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 								options.cellElement.html(resultado);
@@ -1778,35 +1876,66 @@ app.controller('GestionProductosController', function GestionProductosController
 						}
 					})
 				},
-
-
-
-
-
 				columns: [
 
-
-                {
-                	dataField: "StridSeguridad",
-                	caption: "StridSeguridad",
-                	visible: false
-                },
-                {
-                	caption: "Año",
-                	dataField: "Ano",
-                },
-                {
-                	caption: "Periodo",
-                	dataField: "Periodo",
-                },
-                {
-                	caption: "Saldo Inicial",
-                	dataField: "SaldoI",
-                },
-                {
-                	caption: "Saldo Final",
-                	dataField: "SaldoF",
-                }
+					{
+						dataField: "Empresa",
+						caption: "Empresa",
+						visible: false
+					},
+					{
+						caption: "Tr",
+						dataField: "Tr",
+					},
+					{
+						caption: "Descripcion",
+						dataField: "Descripcion",
+					},
+					{
+						caption: "Documento",
+						dataField: "Doc",
+					},
+					{
+						caption: "Fecha",
+						dataField: "Fecha",
+						dataType: "date",
+						format: "yyyy-MM-dd",
+					},
+					{
+						caption: "Tercero",
+						dataField: "Tercero",
+					},
+					{
+						caption: "Nombre",
+						dataField: "Nombre",
+					},
+					{
+						caption: "Cantidad",
+						dataField: "Cantidad",
+					},
+					{
+						caption: "Valor",
+						dataField: "Valor",
+					},
+					{
+						caption: "Costo",
+						dataField: "Costo",
+						visible: costo
+					},
+					{
+						caption: "Serie",
+						dataField: "Serie",
+					},
+					{
+						caption: "Lote",
+						dataField: "Lote",
+						visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+					},
+					{
+						caption: "Producto",
+						dataField: "Producto",
+						visible: false
+					}
 
 				]
 
@@ -1816,7 +1945,8 @@ app.controller('GestionProductosController', function GestionProductosController
 		});
 
 	}
-
+	
+		
 
 	//************************************************
 

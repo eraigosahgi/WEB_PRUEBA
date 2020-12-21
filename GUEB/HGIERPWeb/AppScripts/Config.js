@@ -89,6 +89,10 @@ var ptro_gen_valor_decimales_d = 2;
 var ptro_gen_precio_decimales = 2;
 var ptro_gen_cantidad_decimales = 2;
 var ptro_gen_porcentaje_decimales = 2;
+var ptro_gen_IntInvTalla = 0;
+var ptro_gen_IntInventarioLote = 0;
+var ptro_gen_IntInvColor = 0;
+
 
 
 //Elimina la información contenida en la sessión stogare
@@ -156,15 +160,15 @@ document.addEventListener('keypress', function (evt) {
 	let element = evt.target;
 	// Si el evento NO fue lanzado por un elemento con class "focusNext"
 	//if (!element.classList.contains('dx-Next')) {
-		if (!element.classList.contains('dx-texteditor-input')) {
-			if (!element.classList.contains('dx-Grid-Next')) {
-				if (!element.classList.contains('dx-checkbox')) {
-					if (!element.classList.contains('dx-radiobutton')) {
-						return;
-					}
+	if (!element.classList.contains('dx-texteditor-input')) {
+		if (!element.classList.contains('dx-Grid-Next')) {
+			if (!element.classList.contains('dx-checkbox')) {
+				if (!element.classList.contains('dx-radiobutton')) {
+					return;
 				}
 			}
 		}
+	}
 	//}
 	// AQUI logica para encontrar el siguiente
 	let tabIndex = element.tabIndex + 1;

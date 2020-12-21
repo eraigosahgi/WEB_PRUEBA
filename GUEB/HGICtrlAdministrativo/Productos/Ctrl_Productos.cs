@@ -12,6 +12,8 @@ using HGICtrlAdministrativo.Movimientos;
 using HGICtrlUtilidades.Funciones;
 using System.ComponentModel;
 using HGICtrlUtilidades.Objetos.Generales;
+using Newtonsoft.Json;
+using System.Data.Entity.Core.Objects;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -294,38 +296,44 @@ namespace HGICtrlAdministrativo.Productos
 		/// <summary>
 		/// Consulta de Saldos de Productos
 		/// </summary>
-		/// <param name="id_producto"></param>
-		/// <returns>Resultado de Cierre Anual</returns>
-		public List<Resultado_Saldos> ConsultarSaldos(string id_producto)
+		/// <param name="id_producto">id de producto</param>
+		/// <returns>Resultado de sp de consulta de saldos en json</returns>
+		public ObjectResult<Sp_SaldosProductos_Result> ConsultarSaldos(string id_producto)
 		{
 
-			var datos = context.Sp_SaldosBancos(id_producto);
+			var datos = context.Sp_SaldosProductos(id_producto,autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Parametros.UsuarioCodigoEmpresa);						
 
-			List<Resultado_Saldos> lista = new List<Resultado_Saldos>();
-			foreach (var item in datos)
-			{
-
-				Resultado_Saldos saldo = new Resultado_Saldos();
-				saldo.IdSeguridad = Guid.NewGuid();
-				saldo.Ano = item.Ano;
-				saldo.Periodo = item.Periodo;
-				saldo.SaldoF = item.SaldoF.Value;
-				saldo.SaldoI = item.SaldoI.Value;
-				lista.Add(saldo);
-			}
-
-			return lista;
+			return datos;
 		}
+		
 
-		public class Resultado_Saldos
+		/// <summary>
+		/// Consulta las entradas de un Producto
+		/// </summary>
+		/// <param name="id_producto">id de producto</param>
+		/// <returns>Rusultado de sp de consulta de entradas en json</returns>
+		public ObjectResult<Sp_EntradasProductos_Result> ConsultarEntradas(string id_producto)
 		{
-			public Guid IdSeguridad { get; set; }
-			public int Ano { get; set; }
-			public int Periodo { get; set; }
-			public decimal SaldoI { get; set; }
-			public decimal SaldoF { get; set; }
 
+			ObjectResult<Sp_EntradasProductos_Result> datos = context.Sp_EntradasProductos(id_producto,autenticacion.App_Parametros.UsuarioCodigoEmpresa);			
+
+			return datos;
 		}
+
+		/// <summary>
+		/// Consulta las salidas de un Producto
+		/// </summary>
+		/// <param name="id_producto">id de producto</param>
+		/// <returns>Rusultado de sp de consulta de salidas en json</returns>
+		public ObjectResult<Sp_SalidasProductos_Result> ConsultarSalidas(string id_producto)
+		{
+
+			var datos = context.Sp_SalidasProductos(id_producto, autenticacion.App_Parametros.UsuarioCodigoEmpresa);			
+
+			return datos;
+		}
+
+
 
 
 

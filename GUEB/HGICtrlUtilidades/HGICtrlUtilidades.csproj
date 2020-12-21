@@ -87,6 +87,7 @@
     <Compile Include="Enumerables\Aplicacion\CodigosEdicionAplicativo.cs" />
     <Compile Include="Enumerables\DatosFijos\AceptacionAdquiriente.cs" />
     <Compile Include="Enumerables\DatosFijos\AIU.cs" />
+    <Compile Include="Enumerables\DatosFijos\Bancos.cs" />
     <Compile Include="Enumerables\DatosFijos\Bodegas.cs" />
     <Compile Include="Enumerables\DatosFijos\CapturaDescuento.cs" />
     <Compile Include="Enumerables\DatosFijos\Clases.cs" />
@@ -153,6 +154,7 @@
     <Compile Include="Objetos\Generales\Notificacion.cs" />
     <Compile Include="Objetos\Correos\ArchivoUrl.cs" />
     <Compile Include="Objetos\Correos\DestinatarioEmail.cs" />
+    <Compile Include="Objetos\Generales\ObjComboTabla.cs" />
     <Compile Include="Objetos\Generales\ObjetoVistaPrevia.cs" />
     <Compile Include="Objetos\Logs\LogArchivo.cs" />
     <Compile Include="Objetos\Logs\LogClase.cs" />

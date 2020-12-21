@@ -1,8 +1,11 @@
 ﻿using HGICtrlAdministrativo.Productos;
+using HGICtrlGeneral;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -219,7 +222,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				{
 					terceros_genericos = _producto.ConsultarControlGenerico();
 				}
-				
+
 				//Resultado de validación con permisos
 				if (valida_permiso)
 				{
@@ -394,11 +397,136 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Productos _objeto = new Ctrl_Productos(auth);
-
+				//Consultamos el saldo
 				var datos = _objeto.ConsultarSaldos(id_producto);
 
+				Ctrl_Permisos permiso = new Ctrl_Permisos(auth);
+				//Validamos si tiene permiso para ver el costo del producto
+				TblOpcXUsuario opcion = permiso.Consultar(auth.App_Usuario, CodigosPermisos.Costo);
+
+				Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
+				//Validamos si en los parametros generales, estan habilitados algunos campos como talla,lote y color
+				var empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
+				var resultado = datos.Select(d => new
+				{
+					Mostrar_Costo = (opcion.Activado) ? true : false,
+					d.Empresa,
+					d.Bodega,
+					Lote = (empresa.IntInventarioLote == 1) ? d.Lote : "",
+					Talla = (empresa.IntInvTalla == 1) ? d.Talla : "",
+					Color = (empresa.IntInvColor == 1) ? d.Color : "",
+					d.Saldo,
+					Costo = (opcion.Activado) ? d.Costo : 0,
+					d.Ubicacion
+				});
 				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, datos);
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarEntradas")]
+		public HttpResponseMessage ConsultarEntradas(string id_producto, bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_Productos _objeto = new Ctrl_Productos(auth);
+
+				//Consultamos las entradas
+				var datos = _objeto.ConsultarEntradas(id_producto);
+
+				Ctrl_Permisos permiso = new Ctrl_Permisos(auth);
+				//Validamos si tiene permiso para ver el costo del producto
+				TblOpcXUsuario opcion = permiso.Consultar(auth.App_Usuario, CodigosPermisos.Costo);
+
+				Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
+				//Validamos si en los parametros generales, estan habilitados algunos campos como talla,lote y color
+				var empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
+				var result = datos.Select(d => new
+				{
+					Mostrar_Costo = (opcion.Activado) ? true : false,
+					d.Tr,
+					d.Descripcion,
+					d.Doc,
+					d.Fecha,
+					d.Tercero,
+					d.Nombre,
+					d.Cantidad,
+					d.Valor,
+					Costo = (opcion.Activado) ? d.Costo : 0,
+					d.Serie,
+					Lote = (empresa.IntInventarioLote == 1) ? d.Lote : ""
+				});
+				
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, result);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarSalidas")]
+		public HttpResponseMessage ConsultarSalidas(string id_producto, bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_Productos _objeto = new Ctrl_Productos(auth);
+				//Consultaos los datos de salida
+				var datos = _objeto.ConsultarSalidas(id_producto);
+
+				Ctrl_Permisos permiso = new Ctrl_Permisos(auth);
+				//Validamos si tiene permiso para ver el costo del producto
+				TblOpcXUsuario opcion = permiso.Consultar(auth.App_Usuario, CodigosPermisos.Costo);
+
+				Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
+				//Validamos si en los parametros generales, estan habilitados algunos campos como talla,lote y color
+				var empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
+				var result = datos.Select(d => new
+				{
+					Mostrar_Costo = (opcion.Activado) ? true : false,
+					d.Tr,
+					d.Descripcion,
+					d.Doc,
+					d.Fecha,
+					d.Tercero,
+					d.Nombre,
+					d.Cantidad,
+					d.Valor,
+					Costo = (opcion.Activado) ? d.Costo : 0,
+					d.Serie,
+					Lote = (empresa.IntInventarioLote == 1) ? d.Lote : ""
+				});
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
 			catch (ExcepcionHgi e)
 			{

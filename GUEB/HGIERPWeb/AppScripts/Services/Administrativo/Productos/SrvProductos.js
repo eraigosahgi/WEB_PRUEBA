@@ -26,7 +26,7 @@
 
 	//Obtener Entradas
 	this.ObtenerEntradas = function (id_producto) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarSaldos?id_producto=' + id_producto).then(function (response) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarEntradas?id_producto=' + id_producto).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -36,7 +36,7 @@
 
 	//Obtener Salidas
 	this.ObtenerSalidas = function (id_producto) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarSaldos?id_producto=' + id_producto).then(function (response) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarSalidas?id_producto=' + id_producto).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

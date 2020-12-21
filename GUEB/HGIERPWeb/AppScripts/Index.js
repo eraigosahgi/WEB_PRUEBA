@@ -86,7 +86,7 @@ app.config(function ($routeProvider) {
  	})
 
  	.when("/Bancos", {
- 	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/BancosConsulta.html"
+ 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/BancosConsulta.html"
  	})
 
 	/*DOCUMENTOS*/
@@ -165,7 +165,7 @@ app.config(function ($routeProvider) {
 	})
 
     .when("/Vendedores", {
-        templateUrl: '/Views/Pages/General/Terceros/VendedoresConsulta.html'
+    	templateUrl: '/Views/Pages/General/Terceros/VendedoresConsulta.html'
     })
 
 	/*INFORMES*/
@@ -407,20 +407,22 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 			ptro_gen_precio_decimales = d.IntDecimalesPrecio;
 			ptro_gen_cantidad_decimales = d.IntDecimalesCan;
 			ptro_gen_porcentaje_decimales = d.IntDecimalesPorcentaje;
-
+			ptro_gen_IntInventarioLote = d.IntInventarioLote;
+			ptro_gen_IntInvTalla = d.IntInvTalla;
+			ptro_gen_IntInvColor = d.IntInvColor;			
 		});
 	}
 	//Actualizar 
 	$rootScope.ActualizarParametrosGeneralesConfig();
 
-	
+
 });
 
 app.controller("homeController", function ($scope, $location, $route) {
 	$('#lbltituloPagina').text("");
 	$('#lblRutaPagina').text("Inicio");
 
-	
+
 });
 
 
