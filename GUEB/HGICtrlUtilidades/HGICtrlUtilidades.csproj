@@ -72,6 +72,7 @@
     </Compile>
     <Compile Include="Controladores\Aplicacion\Cl_Version.cs" />
     <Compile Include="Controladores\Correos\Cl_MailImap.cs" />
+    <Compile Include="Controladores\Correos\Cl_MailObjetos.cs" />
     <Compile Include="Controladores\Correos\Cl_MailPop.cs" />
     <Compile Include="Controladores\Correos\Cl_MailRest.cs" />
     <Compile Include="Controladores\Correos\Cl_MailSmtp.cs" />

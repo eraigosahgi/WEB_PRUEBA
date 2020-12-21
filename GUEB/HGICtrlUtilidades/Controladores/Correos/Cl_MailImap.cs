@@ -57,7 +57,7 @@ namespace HGICtrlUtilidades
 		{
 			try
 			{
-				if(this.cliente == null)
+				if (this.cliente == null)
 					this.cliente = new ImapClient();
 
 				if (!this.cliente.IsConnected)
@@ -243,6 +243,60 @@ namespace HGICtrlUtilidades
 				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
 			}
 		}
+
+
+		/// <summary>
+		/// Obtiene propiedades de los archivos adjuntos de un mensaje
+		/// </summary>
+		/// <param name="mensaje">datos de mensaje</param>
+		/// <returns></returns>
+		public Cl_MailAdjuntos ObtenerPropiedadesAdjuntos(MimeMessage mensaje)
+		{
+			try
+			{
+				Cl_MailAdjuntos obj_adjunto = new Cl_MailAdjuntos();
+
+				long tamano = 0;
+				int cantidad = 0;
+
+				List<MimeEntity> adjuntos = ObtenerAdjuntos(mensaje);
+
+				foreach (MimeEntity adjunto in adjuntos)
+				{
+					if (adjunto.IsAttachment)
+					{
+						using (var stream = new MeasuringStream())
+						{
+							if (adjunto is MessagePart)
+							{
+								MessagePart rfc822 = (MessagePart)adjunto;
+								rfc822.Message.WriteTo(stream);
+							}
+							else
+							{
+								MimePart part = (MimePart)adjunto;
+								part.Content.DecodeTo(stream);
+							}
+
+							tamano += stream.Length;
+						}
+
+						cantidad++;
+					}
+				}
+
+				obj_adjunto.Cantidad = cantidad;
+				obj_adjunto.TamanoTotal = tamano;
+
+				return obj_adjunto;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error al obtener los adjuntos del mensaje con id:'{0}'", mensaje.MessageId);
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
 
 
 		/// <summary>
