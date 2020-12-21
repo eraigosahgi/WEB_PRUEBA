@@ -647,5 +647,61 @@ namespace HGIData.Modelo
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SalidasProductos_Result>("Sp_SalidasProductos", strProductoParameter, intEmpresaParameter);
         }
+    
+        public virtual ObjectResult<Sp_EntradasProductos1_Result> Sp_EntradasProductos1(string strProducto, Nullable<int> intEmpresa)
+        {
+            var strProductoParameter = strProducto != null ?
+                new ObjectParameter("StrProducto", strProducto) :
+                new ObjectParameter("StrProducto", typeof(string));
+    
+            var intEmpresaParameter = intEmpresa.HasValue ?
+                new ObjectParameter("IntEmpresa", intEmpresa) :
+                new ObjectParameter("IntEmpresa", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_EntradasProductos1_Result>("Sp_EntradasProductos1", strProductoParameter, intEmpresaParameter);
+        }
+    
+        public virtual ObjectResult<Sp_SaldosBancos1_Result> Sp_SaldosBancos1(string strBanco)
+        {
+            var strBancoParameter = strBanco != null ?
+                new ObjectParameter("StrBanco", strBanco) :
+                new ObjectParameter("StrBanco", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SaldosBancos1_Result>("Sp_SaldosBancos1", strBancoParameter);
+        }
+    
+        public virtual ObjectResult<Sp_SaldosProductos1_Result> Sp_SaldosProductos1(string strProducto, Nullable<int> intAno, Nullable<int> intPeriodo, Nullable<int> intEmpresa)
+        {
+            var strProductoParameter = strProducto != null ?
+                new ObjectParameter("StrProducto", strProducto) :
+                new ObjectParameter("StrProducto", typeof(string));
+    
+            var intAnoParameter = intAno.HasValue ?
+                new ObjectParameter("IntAno", intAno) :
+                new ObjectParameter("IntAno", typeof(int));
+    
+            var intPeriodoParameter = intPeriodo.HasValue ?
+                new ObjectParameter("IntPeriodo", intPeriodo) :
+                new ObjectParameter("IntPeriodo", typeof(int));
+    
+            var intEmpresaParameter = intEmpresa.HasValue ?
+                new ObjectParameter("IntEmpresa", intEmpresa) :
+                new ObjectParameter("IntEmpresa", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SaldosProductos1_Result>("Sp_SaldosProductos1", strProductoParameter, intAnoParameter, intPeriodoParameter, intEmpresaParameter);
+        }
+    
+        public virtual ObjectResult<Sp_SalidasProductos1_Result> Sp_SalidasProductos1(string strProducto, Nullable<int> intEmpresa)
+        {
+            var strProductoParameter = strProducto != null ?
+                new ObjectParameter("StrProducto", strProducto) :
+                new ObjectParameter("StrProducto", typeof(string));
+    
+            var intEmpresaParameter = intEmpresa.HasValue ?
+                new ObjectParameter("IntEmpresa", intEmpresa) :
+                new ObjectParameter("IntEmpresa", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SalidasProductos1_Result>("Sp_SalidasProductos1", strProductoParameter, intEmpresaParameter);
+        }
     }
 }
