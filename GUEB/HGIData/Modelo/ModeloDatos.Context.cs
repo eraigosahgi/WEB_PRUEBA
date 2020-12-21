@@ -635,7 +635,7 @@ namespace HGIData.Modelo
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SaldosProductos_Result>("Sp_SaldosProductos", strProductoParameter, intAnoParameter, intPeriodoParameter, intEmpresaParameter);
         }
     
-        public virtual ObjectResult<Sp_SalidasProductos_Result> Sp_SalidasProductos(string strProducto, Nullable<int> intEmpresa, string strVendedor, string strPermisoCosto, string usuario)
+        public virtual ObjectResult<Sp_SalidasProductos_Result> Sp_SalidasProductos(string strProducto, Nullable<int> intEmpresa)
         {
             var strProductoParameter = strProducto != null ?
                 new ObjectParameter("StrProducto", strProducto) :
@@ -645,19 +645,7 @@ namespace HGIData.Modelo
                 new ObjectParameter("IntEmpresa", intEmpresa) :
                 new ObjectParameter("IntEmpresa", typeof(int));
     
-            var strVendedorParameter = strVendedor != null ?
-                new ObjectParameter("StrVendedor", strVendedor) :
-                new ObjectParameter("StrVendedor", typeof(string));
-    
-            var strPermisoCostoParameter = strPermisoCosto != null ?
-                new ObjectParameter("StrPermisoCosto", strPermisoCosto) :
-                new ObjectParameter("StrPermisoCosto", typeof(string));
-    
-            var usuarioParameter = usuario != null ?
-                new ObjectParameter("Usuario", usuario) :
-                new ObjectParameter("Usuario", typeof(string));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SalidasProductos_Result>("Sp_SalidasProductos", strProductoParameter, intEmpresaParameter, strVendedorParameter, strPermisoCostoParameter, usuarioParameter);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SalidasProductos_Result>("Sp_SalidasProductos", strProductoParameter, intEmpresaParameter);
         }
     }
 }
