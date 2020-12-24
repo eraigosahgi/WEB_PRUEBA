@@ -1,5 +1,6 @@
 ﻿using MailKit;
 using MailKit.Net.Imap;
+using MailKit.Net.Smtp;
 using MimeKit;
 using MimeKit.IO;
 using System;
@@ -15,11 +16,8 @@ namespace HGICtrlUtilidades
 	{
 
 		public ImapClient cliente = null;
-		public string Servidor { get; set; }
-		public int Puerto { get; set; }
-		public string Usuario { get; set; }
-		public string Clave { get; set; }
-		public bool Habilitar_ssl { get; set; }
+		public Cl_MailCliente ServidorImap { get; set; }
+		public Cl_MailCliente ServidorSmtp { get; set; }
 
 		/// <summary>
 		/// Configurar los datos del servidor de correo electrónico
@@ -33,12 +31,15 @@ namespace HGICtrlUtilidades
 		{
 			try
 			{
-
-				this.Servidor = servidor;
-				this.Puerto = puerto;
-				this.Usuario = usuario;
-				this.Clave = clave;
-				this.Habilitar_ssl = habilitar_ssl;
+				ServidorImap = new Cl_MailCliente()
+				{
+					Servidor = servidor,
+					Puerto = puerto,
+					Usuario = usuario,
+					Clave = clave,
+					Habilitar_ssl = habilitar_ssl,
+					TimeOut = 600000
+				};
 
 				this.Conectar();
 			}
@@ -63,11 +64,10 @@ namespace HGICtrlUtilidades
 				if (!this.cliente.IsConnected)
 				{
 					this.cliente = new ImapClient();
-					this.cliente.Connect(this.Servidor, this.Puerto, this.Habilitar_ssl);
-					this.cliente.Authenticate(this.Usuario, this.Clave);
+					this.cliente.Connect(ServidorImap.Servidor, ServidorImap.Puerto, ServidorImap.Habilitar_ssl);
+					this.cliente.Authenticate(ServidorImap.Usuario, ServidorImap.Clave);
 					this.cliente.Timeout = 600000;
 				}
-
 			}
 			catch (Exception excepcion)
 			{
@@ -174,6 +174,128 @@ namespace HGICtrlUtilidades
 			catch (Exception excepcion)
 			{
 				string msg = string.Format("Error al obtener el correo electrónico '{0}' del servidor Imap", id_mensaje);
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
+		/// <summary>
+		/// Obtener un correo electrónico por uid
+		/// </summary>
+		/// <param name="id_mensaje">id</param>
+		/// <param name="marcar_leido">indica si lo marca como leído en el servidor</param>
+		/// <returns></returns>
+		public MimeMessage Reenviar(UniqueId id_mensaje, Cl_MailCliente cliente_smtp, MailboxAddress correo_remitente, List<MailboxAddress> correos_destino, BodyBuilder contenido_adicional, bool marcar_leido = false)
+		{
+			try
+			{
+				IMailFolder inbox = cliente.Inbox;
+				inbox.Open(FolderAccess.ReadWrite);
+
+				MimeMessage mensaje_original = cliente.Inbox.GetMessage(id_mensaje);
+
+				if (marcar_leido)
+				{
+					cliente.Inbox.AddFlags(new UniqueId[] { id_mensaje }, MessageFlags.Seen, false);
+				}
+
+				// construct a new message
+				MimeMessage mensaje = new MimeMessage();
+				mensaje.From.Add(correo_remitente);
+				mensaje.To.AddRange(correos_destino);
+				mensaje.Subject = "FWD: " + mensaje_original.Subject;
+				
+
+				BodyBuilder contenido = new BodyBuilder();
+				contenido.HtmlBody = mensaje_original.HtmlBody ?? string.Empty;
+				contenido.TextBody = mensaje_original.TextBody ?? string.Empty;
+				contenido.Attachments.Add(new MessagePart { Message = mensaje });
+
+				var envia = mensaje_original.From.Mailboxes.FirstOrDefault() ?? mensaje_original.Sender;
+
+				var destinatarios = mensaje_original.To.Mailboxes;
+				string enviado_a = string.Empty;
+				foreach (var item in destinatarios)
+				{
+					enviado_a = string.Format("{0} <{1}>, ", item.Name, item.Address);
+				}
+
+				if (!string.IsNullOrEmpty(mensaje_original.HtmlBody))
+				{
+					var contenido_cabecera = new StringWriter();
+					contenido_cabecera.WriteLine("<br /><br /><br />");
+					contenido_cabecera.WriteLine("<b>---------- Mensaje reenviado ---------</b><br />");
+					contenido_cabecera.WriteLine("De: {0} <{1}><br />", envia.Name, envia.Address);
+					contenido_cabecera.WriteLine("Fecha: {0}<br />", mensaje_original.Date);
+					contenido_cabecera.WriteLine("Asunto: {0}<br />", mensaje_original.Subject);
+					contenido_cabecera.WriteLine("Para: {0}<br />", enviado_a);
+					contenido_cabecera.WriteLine("<br /><br />");
+
+					using (var writer = new StringWriter())
+					{
+						if (contenido_adicional != null && !string.IsNullOrEmpty(contenido_adicional.HtmlBody))
+							writer.WriteLine(contenido_adicional.HtmlBody);
+						
+						writer.WriteLine(contenido_cabecera);
+
+						using (var reader = new StringReader(mensaje_original.HtmlBody))
+						{
+							string line;
+
+							while ((line = reader.ReadLine()) != null)
+							{
+								writer.WriteLine(line);
+							}
+						}
+						contenido.HtmlBody = writer.ToString();
+					}
+				}
+
+				if (!string.IsNullOrEmpty(mensaje_original.TextBody))
+				{
+					var contenido_cabecera = new StringWriter();
+					contenido_cabecera.WriteLine("\n\n");
+					contenido_cabecera.WriteLine("---------- Mensaje reenviado ---------\n");
+					contenido_cabecera.WriteLine("De: {0} <{1}>\n", envia.Name, envia.Address);
+					contenido_cabecera.WriteLine("Fecha: {0}\n", mensaje_original.Date);
+					contenido_cabecera.WriteLine("Asunto: {0}\n", mensaje_original.Subject);
+					contenido_cabecera.WriteLine("Para: {0}\n", enviado_a);
+					contenido_cabecera.WriteLine("\n\n");
+
+					using (var writer = new StringWriter())
+					{
+						if (contenido_adicional != null && !string.IsNullOrEmpty(contenido_adicional.TextBody))
+							writer.WriteLine(contenido_adicional.TextBody + "\n\n");
+
+						writer.WriteLine(contenido_cabecera);
+
+						using (var reader = new StringReader(mensaje_original.TextBody))
+						{
+							string line;
+
+							while ((line = reader.ReadLine()) != null)
+							{
+								writer.Write("> ");
+								writer.WriteLine(line);
+							}
+						}
+						contenido.TextBody = writer.ToString();
+					}
+				}
+				mensaje.Body = contenido.ToMessageBody();
+
+				using (var client = new SmtpClient())
+				{
+					client.Connect(cliente_smtp.Servidor, cliente_smtp.Puerto, cliente_smtp.Habilitar_ssl);
+					client.Authenticate(cliente_smtp.Usuario, cliente_smtp.Clave);
+					client.Send(mensaje);
+					client.Disconnect(true);
+				}
+
+				return mensaje;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error al reenviar el correo electrónico '{0}' del servidor Imap", id_mensaje);
 				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
 			}
 		}
