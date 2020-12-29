@@ -179,36 +179,45 @@ namespace HGICtrlUtilidades
 		}
 
 		/// <summary>
-		/// Obtener un correo electrónico por uid
+		/// Reenviar un correo electrónico
 		/// </summary>
-		/// <param name="id_mensaje">id</param>
+		/// <param name="id_mensaje"></param>
+		/// <param name="mensaje_original"></param>
+		/// <param name="cliente_smtp"></param>
+		/// <param name="correo_remitente"></param>
+		/// <param name="correos_destino"></param>
+		/// <param name="contenido_adicional">contenido texto y html</param>
 		/// <param name="marcar_leido">indica si lo marca como leído en el servidor</param>
 		/// <returns></returns>
-		public MimeMessage Reenviar(UniqueId id_mensaje, Cl_MailCliente cliente_smtp, MailboxAddress correo_remitente, List<MailboxAddress> correos_destino, BodyBuilder contenido_adicional, bool marcar_leido = false)
+		public MimeMessage Reenviar(UniqueId id_mensaje, MimeMessage mensaje_original, Cl_MailCliente cliente_smtp, MailboxAddress correo_remitente, List<MailboxAddress> correos_destino, BodyBuilder contenido_adicional, bool marcar_leido = false)
 		{
 			try
 			{
 				IMailFolder inbox = cliente.Inbox;
 				inbox.Open(FolderAccess.ReadWrite);
 
-				MimeMessage mensaje_original = cliente.Inbox.GetMessage(id_mensaje);
-
 				if (marcar_leido)
 				{
 					cliente.Inbox.AddFlags(new UniqueId[] { id_mensaje }, MessageFlags.Seen, false);
 				}
 
-				// construct a new message
 				MimeMessage mensaje = new MimeMessage();
 				mensaje.From.Add(correo_remitente);
 				mensaje.To.AddRange(correos_destino);
 				mensaje.Subject = "FWD: " + mensaje_original.Subject;
-				
 
 				BodyBuilder contenido = new BodyBuilder();
 				contenido.HtmlBody = mensaje_original.HtmlBody ?? string.Empty;
 				contenido.TextBody = mensaje_original.TextBody ?? string.Empty;
-				contenido.Attachments.Add(new MessagePart { Message = mensaje });
+
+				List<MimeEntity> adjuntos = ObtenerAdjuntos(mensaje_original);
+				foreach (MimeEntity adjunto in adjuntos)
+				{
+					if (adjunto.IsAttachment)
+					{
+						contenido.Attachments.Add(adjunto);
+					}
+				}
 
 				var envia = mensaje_original.From.Mailboxes.FirstOrDefault() ?? mensaje_original.Sender;
 
@@ -234,7 +243,7 @@ namespace HGICtrlUtilidades
 					{
 						if (contenido_adicional != null && !string.IsNullOrEmpty(contenido_adicional.HtmlBody))
 							writer.WriteLine(contenido_adicional.HtmlBody);
-						
+
 						writer.WriteLine(contenido_cabecera);
 
 						using (var reader = new StringReader(mensaje_original.HtmlBody))
@@ -282,7 +291,7 @@ namespace HGICtrlUtilidades
 					}
 				}
 				mensaje.Body = contenido.ToMessageBody();
-
+				
 				using (var client = new SmtpClient())
 				{
 					client.Connect(cliente_smtp.Servidor, cliente_smtp.Puerto, cliente_smtp.Habilitar_ssl);
@@ -290,12 +299,12 @@ namespace HGICtrlUtilidades
 					client.Send(mensaje);
 					client.Disconnect(true);
 				}
-
+				
 				return mensaje;
 			}
 			catch (Exception excepcion)
 			{
-				string msg = string.Format("Error al reenviar el correo electrónico '{0}' del servidor Imap", id_mensaje);
+				string msg = string.Format("Error al reenviar el correo electrónico '{0}' del servidor Smtp", id_mensaje);
 				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
 			}
 		}
