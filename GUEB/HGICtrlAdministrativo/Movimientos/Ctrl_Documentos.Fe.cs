@@ -245,7 +245,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					}
 					else
 					{
-						mensaje_adicional = e.Excepcion.Message;
+						mensaje_adicional = string.Format("{0}- Detalle: {1}", e.Excepcion.Message, e.MensajeAdicional);
 					}
 
 					//if (objeto != null)
@@ -461,7 +461,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					TblCambioMonedas cambio_moneda = _cambio.Consultar(documento.StrMoneda, documento.DatFecha);
 					if (cambio_moneda != null)
 					{
-						documento_obj.Trm.Valor = decimal.Round((decimal)cambio_moneda.IntCambio, 2, MidpointRounding.AwayFromZero);
+						documento_obj.Trm.Valor = decimal.Round((decimal)cambio_moneda.IntCambio, 6, MidpointRounding.AwayFromZero);
 						documento_obj.Trm.Moneda = !string.IsNullOrEmpty(cambio_moneda.TblMonedas.StrCodigoMonedaIso) ? cambio_moneda.TblMonedas.StrCodigoMonedaIso : "COP";
 					}
 
@@ -487,15 +487,15 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.Fecha = fecha_doc;
 
 				//Valores
-				documento_obj.Valor = Decimal.Round(documento.IntValor, 2, MidpointRounding.AwayFromZero);
-				documento_obj.ValorSubtotal = Decimal.Round(documento.IntSubtotal, 2, MidpointRounding.AwayFromZero);
-				documento_obj.ValorIva = Decimal.Round(documento.IntIva, 2, MidpointRounding.AwayFromZero);
-				documento_obj.ValorReteIva = Decimal.Round(documento.IntRetIva, 2, MidpointRounding.AwayFromZero);
-				documento_obj.ValorImpuestoConsumo = Decimal.Round(documento.IntVrImpuesto1, 2, MidpointRounding.AwayFromZero);
-				documento_obj.ValorReteFuente = Decimal.Round(documento.IntRetFte, 2, MidpointRounding.AwayFromZero);
-				documento_obj.ValorReteIca = Decimal.Round(documento.IntRetIca, 2);
-				documento_obj.Total = Decimal.Round(documento.IntTotal, 2, MidpointRounding.AwayFromZero);
-				documento_obj.Neto = Decimal.Round(documento.IntNeto, 2, MidpointRounding.AwayFromZero);
+				documento_obj.Valor = Decimal.Round(documento.IntValor, 6, MidpointRounding.AwayFromZero);
+				documento_obj.ValorSubtotal = Decimal.Round(documento.IntSubtotal, 6, MidpointRounding.AwayFromZero);
+				documento_obj.ValorIva = Decimal.Round(documento.IntIva, 6, MidpointRounding.AwayFromZero);
+				documento_obj.ValorReteIva = Decimal.Round(documento.IntRetIva, 6, MidpointRounding.AwayFromZero);
+				documento_obj.ValorImpuestoConsumo = Decimal.Round(documento.IntVrImpuesto1, 6, MidpointRounding.AwayFromZero);
+				documento_obj.ValorReteFuente = Decimal.Round(documento.IntRetFte, 6, MidpointRounding.AwayFromZero);
+				documento_obj.ValorReteIca = Decimal.Round(documento.IntRetIca, 6);
+				documento_obj.Total = Decimal.Round(documento.IntTotal, 6, MidpointRounding.AwayFromZero);
+				documento_obj.Neto = Decimal.Round(documento.IntNeto, 6, MidpointRounding.AwayFromZero);
 
 				//Asignacion del Monto escrito
 				Ctrl_FuncionesBD monto = new Ctrl_FuncionesBD(autenticacion);
@@ -624,11 +624,11 @@ namespace HGICtrlAdministrativo.Movimientos
 					detalle_obj.Cantidad = decimal.Round(item.IntCantidadDoc, empresa.IntDecimalesCan);
 					if (transaccion.IntIvaIncluido == 0)
 					{
-						detalle_obj.ValorUnitario = decimal.Round(item.IntValorUnitario, 2, MidpointRounding.AwayFromZero);
+						detalle_obj.ValorUnitario = decimal.Round(item.IntValorUnitario, 6, MidpointRounding.AwayFromZero);
 					}
 					else
 					{
-						detalle_obj.ValorUnitario = decimal.Round((item.IntValorTotal / item.IntCantidad), 2, MidpointRounding.AwayFromZero) + 0.00M;
+						detalle_obj.ValorUnitario = decimal.Round((item.IntValorTotal / item.IntCantidad), 6, MidpointRounding.AwayFromZero) + 0.000000M;
 					}
 
 
@@ -650,10 +650,10 @@ namespace HGICtrlAdministrativo.Movimientos
 						}
 					}
 
-					detalle_obj.ValorSubtotal = decimal.Round((item.IntValorTotal - item.IntValorDescuento), 2, MidpointRounding.AwayFromZero);
-					detalle_obj.ImpoConsumoPorcentaje = decimal.Round(((decimal)item.TblProductos.TblImpuesto1.intValor * 100), 2, MidpointRounding.AwayFromZero);
-					detalle_obj.ValorImpuestoConsumo = decimal.Round(item.IntVrImpuesto1, 2, MidpointRounding.AwayFromZero);
-					detalle_obj.IvaValor = decimal.Round(item.IntValorIva, 2, MidpointRounding.AwayFromZero);
+					detalle_obj.ValorSubtotal = decimal.Round((item.IntValorTotal - item.IntValorDescuento), 6, MidpointRounding.AwayFromZero);
+					detalle_obj.ImpoConsumoPorcentaje = decimal.Round(((decimal)item.TblProductos.TblImpuesto1.intValor * 100), 6, MidpointRounding.AwayFromZero);
+					detalle_obj.ValorImpuestoConsumo = decimal.Round(item.IntVrImpuesto1, 6, MidpointRounding.AwayFromZero);
+					detalle_obj.IvaValor = decimal.Round(item.IntValorIva, 6, MidpointRounding.AwayFromZero);
 
 					if (detalle_obj.IvaValor > 0)
 					{
@@ -678,7 +678,7 @@ namespace HGICtrlAdministrativo.Movimientos
 							detalle_obj.ReteFuentePorcentaje = decimal.Round((item.IntReteFte / item.IntVlrBaseImpto) * 100, 2, MidpointRounding.AwayFromZero);
 						}
 
-						detalle_obj.ReteFuenteValor = decimal.Round(item.IntReteFte, 2, MidpointRounding.AwayFromZero);
+						detalle_obj.ReteFuenteValor = decimal.Round(item.IntReteFte, 6, MidpointRounding.AwayFromZero);
 					}
 					else
 					{
@@ -687,7 +687,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					}
 
 					detalle_obj.DescuentoPorcentaje = decimal.Round(item.IntPorDescuento * 100, 6);
-					detalle_obj.DescuentoValor = decimal.Round(item.IntValorDescuento, 2, MidpointRounding.AwayFromZero);
+					detalle_obj.DescuentoValor = decimal.Round(item.IntValorDescuento, 6, MidpointRounding.AwayFromZero);
 					detalle_obj.ProductoCodigoEAN = (!string.IsNullOrEmpty(item.TblProductos.Strauxiliar)) ? item.TblProductos.Strauxiliar : string.Empty;
 					detalle_obj.CalculaIVA = CalculoIva;
 
@@ -705,7 +705,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				string mensaje_adicional = string.Empty;
 
 				if (detalle_obj != null)
-					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}' - Producto '{2}'", documento.IntTransaccion, documento.IntDocumento, detalle_obj.ProductoCodigo);
+					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}' - Producto '{2}' - Item '{3}'", documento.IntTransaccion, documento.IntDocumento, detalle_obj.ProductoCodigo, detalle_obj.Codigo);
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 
