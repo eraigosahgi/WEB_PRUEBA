@@ -398,23 +398,27 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 		Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado, datos_usuario[0].IntModoCo);
 	});
 
-	//Actualizar Parametros Generales Config
-	$rootScope.ActualizarParametrosGeneralesConfig = function () {
-		SrvParametrosGenerales.Obtener().then(function (data) {
-			var d = data.Datos;
-			ptro_gen_valor_decimales = d.IntDecimalesAdm;
-			ptro_gen_valor_decimales_d = d.IntDecimalesAdmD;
-			ptro_gen_precio_decimales = d.IntDecimalesPrecio;
-			ptro_gen_cantidad_decimales = d.IntDecimalesCan;
-			ptro_gen_porcentaje_decimales = d.IntDecimalesPorcentaje;
-			ptro_gen_IntInventarioLote = d.IntInventarioLote;
-			ptro_gen_IntInvTalla = d.IntInvTalla;
-			ptro_gen_IntInvColor = d.IntInvColor;			
-		});
-	}
-	//Actualizar 
-	$rootScope.ActualizarParametrosGeneralesConfig();
+	try {
+		//Actualizar Parametros Generales Config
+		$rootScope.ActualizarParametrosGeneralesConfig = function () {
+			SrvParametrosGenerales.Obtener().then(function (data) {
+				var d = data.Datos;
+				ptro_gen_valor_decimales = d.IntDecimalesAdm;
+				ptro_gen_valor_decimales_d = d.IntDecimalesAdmD;
+				ptro_gen_precio_decimales = d.IntDecimalesPrecio;
+				ptro_gen_cantidad_decimales = d.IntDecimalesCan;
+				ptro_gen_porcentaje_decimales = d.IntDecimalesPorcentaje;
+				ptro_gen_IntInventarioLote = d.IntInventarioLote;
+				ptro_gen_IntInvTalla = d.IntInvTalla;
+				ptro_gen_IntInvColor = d.IntInvColor;
+			});
+		}
+		//Actualizar 
+		$rootScope.ActualizarParametrosGeneralesConfig();
 
+	} catch (e) {
+
+	}
 
 });
 

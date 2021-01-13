@@ -166,13 +166,13 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 				dataType: "string"
 			},
 			{
-				caption: "Fecha Fin",
+				caption: "Fecha Inicial",
 				dataField: "DatFechaInicial",
 				dataType: "date",
 				format: "yyyy-MM-dd",
 			},
 			{
-				caption: "Fecha Inicio",
+				caption: "Fecha Fin",
 				dataField: "DatFechaFinal",
 				dataType: "date",
 				format: "yyyy-MM-dd",
