@@ -605,6 +605,39 @@ namespace HGICtrlUtilidades
 			}
 		}
 
+		/// <summary>
+		/// Mueve mensaje por Id a la bandeja No Procesado
+		/// </summary>
+		/// <param name="id_mensaje"></param>
+		public bool MoverNoProcesado(UniqueId id_mensaje)
+		{
+			try
+			{
+				IMailFolder inbox = cliente.Inbox;
+				inbox.Open(FolderAccess.ReadWrite);
+
+				//Se mueve el correo
+				var newFolder = cliente.GetFolder("Correos no procesados");
+				newFolder.Append(cliente.Inbox.GetMessage(id_mensaje));
+
+				MimeMessage mensaje = cliente.Inbox.GetMessage(id_mensaje);
+
+				cliente.Inbox.AddFlags(new UniqueId[] { id_mensaje }, MessageFlags.Deleted, false);
+
+				//Se elimina el mansaje de la bandeja de entrada
+				if (cliente.Capabilities.HasFlag(ImapCapabilities.UidPlus))
+					cliente.Inbox.Expunge(new UniqueId[] { id_mensaje });
+
+
+				return true;
+			}
+			catch (Exception excepcion)
+			{
+				string msg = string.Format("Error al mover el correo electrónico '{0}' del servidor Imap", id_mensaje);
+				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
+		}
+
 
 	}
 }
