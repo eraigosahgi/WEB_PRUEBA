@@ -21,6 +21,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		}
 	}
 
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'ContableIntFormatoDocumentoCon',
+		Titulo: 'Formato Docs',
+		urlapi: '/api/FormatosNet/Consultar?codigo=*&tipo=4&valida_permiso=false',
+		ValidarVacio: true,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.TxtPrm_Contable_IntFormatoDocumentoCon = Datos;
+	});
+
 	SrvParametrosGenerales.Obtener().then(function (data) {
 
 		if (data.Datos != null) {
@@ -279,26 +290,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				}
 			});
 
-			SrvFormatosNet.ConsultarSinPermiso("*", 4).then(function (data) {
-				$('#TxtPrm_Contable_IntFormatoDocumentoCon').dxSelectBox({
-					placeholder: "Seleccione el Formato",
-					dataSource: new DevExpress.data.ArrayStore({
-						data: data,
-						key: "Codigo"
-					}),
-					value: data[SeleccionarItem(data, datos.IntFormatoDocumentoCon)].Codigo,
-					disabled: true,
-					displayExpr: "Descripcion",
-					valueExpr: "Codigo",
-					onValueChanged: function (data) {
-						Datos_IntFormatoDocumentoCon = data.value;
-					}, onSelectionChanged: function () {
-						Datos_IntFormatoDocumentoCon = datos.IntFormatoDocumentoCon;
-					},
-				});
-
-			});
-
+			Bloquear_ContableIntFormatoDocumentoCon();
+			Set_ContableIntFormatoDocumentoCon(datos.IntFormatoDocumentoCon);
+			
 			//Validar Permiso de Edición para Habilitar Campos y Botón
 
 			//BOTONES FORMULARIO
@@ -358,11 +352,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtPrm_Contable_IntDescuadreInterfaz").dxCheckBox({ disabled: false });
 			$("#TxtPrm_Contable_IntDecimalesCon").dxNumberBox({ disabled: false });
 			$("#TxtPrm_Contable_StrFormatoValorContable").dxTextBox({ disabled: false });
-			$('#TxtPrm_Contable_IntFormatoDocumentoCon').dxSelectBox({ disabled: false });
-
 
 			$("#BtnGuardar").dxButton({ visible: true });
 			$("#BtnEditar").dxButton({ visible: false });
+
+			Desbloquear_ContableIntFormatoDocumentoCon();
 		}
 
 		function InhabilitarCampos(datos) {
@@ -389,7 +383,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtPrm_Contable_IntDescuadreInterfaz").dxCheckBox({ disabled: true });
 			$("#TxtPrm_Contable_IntDecimalesCon").dxNumberBox({ disabled: true });
 			$("#TxtPrm_Contable_StrFormatoValorContable").dxTextBox({ disabled: true });
-			$('#TxtPrm_Contable_IntFormatoDocumentoCon').dxSelectBox({ disabled: true });
+
+			Bloquear_ContableIntFormatoDocumentoCon();
 
 			$("#BtnGuardar").dxButton({ visible: false });
 			$("#BtnEditar").dxButton({ visible: datos.Editar });
@@ -414,7 +409,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				IntDescuadreInterfaz: Datos_IntDescuadreInterfaz,
 				IntDecimalesCon: Datos_IntDecimalesCon,
 				StrFormatoValorContable: Datos_StrFormatoValorContable,
-				IntFormatoDocumentoCon: Datos_IntFormatoDocumentoCon,
+				IntFormatoDocumentoCon: txt_hgi_ContableIntFormatoDocumentoCon,
 			});
 			console.log(datos);
 			SrvParametrosGenerales.Editar(datos).then(function (data) {
