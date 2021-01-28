@@ -30,6 +30,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		LargoTexto: 9,
 	}).then(function (Datos) {
 		$scope.TxtPrm_Contable_IntFormatoDocumentoCon = Datos;
+		setTimeout(function () {
+			Bloquear_ContableIntFormatoDocumentoCon();
+		}, 1000);
 	});
 
 	SrvParametrosGenerales.Obtener().then(function (data) {
