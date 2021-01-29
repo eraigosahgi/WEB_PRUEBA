@@ -4,6 +4,7 @@
 	$("#summary_ValidarCorreoComprador").dxValidationSummary({ validationGroup: summary_ValidarCorreoComprador });
 	var correo_comprador = "", codigo_verificacion = "";
 
+	//Carga el formulario para ingresar el código de validación y verificar la cuenta.
 	$rootScope.CargarFormValidarCuenta = function () {
 
 		$rootScope.OcultarPaneles();
@@ -37,6 +38,11 @@
 			placeholder: 'Código de Verificación',
 			onValueChanged: function (data) {
 				codigo_verificacion = data.value;
+			},
+			onInitialized: function (e) {
+				setTimeout(function () {
+					e.component.focus();
+				}, 0);
 			}
 		}).dxValidator({
 			validationGroup: summary_ValidarCorreoComprador,
@@ -45,7 +51,6 @@
 				message: "El campo es obligatorio."
 			}]
 		});
-
 
 		$("#BtnValidarCuenta").dxButton({
 			type: 'default',
@@ -81,7 +86,7 @@
 		});
 	};
 
-
+	//Valida si el comprador ya existe, si se encuentra sin validar o si debe ser registrado.
 	$rootScope.ValidarExitenciaComprador = function () {
 		$rootScope.OcultarPaneles();
 		$("#PnlDetalleOrden").show();
@@ -148,6 +153,7 @@
 
 	}
 
+	//Carga el formulario de comprador y el detalle de la compra, no requiere autenticación.
 	$rootScope.ContinuarSinRegistro = function () {
 		var seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
 		if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
@@ -162,6 +168,7 @@
 		}
 	}
 
+	//Realiza el envío de la notificación de validación de la cuenta.
 	$rootScope.EnviarCodigoVerificacion = function () {
 
 		var correo_comprador = sessionStorage.getItem("CorreoComprador");

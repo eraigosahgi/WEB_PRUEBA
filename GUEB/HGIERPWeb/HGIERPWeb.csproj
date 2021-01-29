@@ -176,7 +176,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="AppScripts\Pages\Ecommerce\MenuComprador\" />
     <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
@@ -206,6 +205,7 @@
     <Content Include="AppScripts\Pages\Ecommerce\DetalleOrden.js" />
     <Content Include="AppScripts\Pages\Ecommerce\ConfirmarCompra.js" />
     <Content Include="AppScripts\Pages\Ecommerce\DetalleProducto.js" />
+    <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\PedidoEnCurso.js" />
     <Content Include="AppScripts\Pages\Ecommerce\RegistroComprador.js" />
     <Content Include="AppScripts\Pages\Ecommerce\RestablecerClaveComprador.js" />
     <Content Include="AppScripts\Pages\Ecommerce\Tienda.js" />

@@ -1,5 +1,6 @@
 ﻿app.controller('ControllerAutenticacionComprador', function ControllerAutenticacionComprador($scope, $rootScope, $http, $location, SrvEcommerceComprador) {
 
+	//Carga el formulario para autenticar los compradores
 	$rootScope.CargarFormAutenticacion = function () {
 
 		var summary_ValidarCamposAutenticacion = "summary_ValidarCamposAutenticacion";
@@ -11,10 +12,16 @@
 		$("#PnlAutenticacionComprador").show();
 
 		$("#TxtCorreoAutenticacion").dxTextBox({
+			value: null,
 			tabIndex: 0,
 			placeholder: 'Correo Electrónico',
 			onValueChanged: function (data) {
 				correo_comprador = data.value;
+			},
+			onInitialized: function (e) {
+				setTimeout(function () {
+					e.component.focus();
+				}, 0);
 			}
 		}).dxValidator({
 			validationGroup: summary_ValidarCamposAutenticacion,
@@ -28,17 +35,13 @@
 		});
 
 		$("#TxtClaveAutenticacion").dxTextBox({
+			value: null,
 			tabIndex: 1,
 			mode: "password",
 			placeholder: "Contraseña",
 			onValueChanged: function (data) {
 				clave_comprador = data.value;
 			},
-			onInitialized: function (e) {
-				setTimeout(function () {
-					e.component.focus();
-				}, 0);
-			}
 		}).dxValidator({
 			validationGroup: summary_ValidarCamposAutenticacion,
 			validationRules: [{
@@ -46,7 +49,6 @@
 				message: "La contraseña es requerida."
 			}]
 		});
-
 
 		$("#BtnAutenticarComprador").dxButton({
 			tabIndex: 2,
@@ -57,7 +59,7 @@
 			onClick: function (e) {
 				var result = e.validationGroup.validate();
 				if (result.isValid) {
-				
+
 					var datos = {
 						correo_comprador: correo_comprador,
 						clave_comprador: clave_comprador
@@ -66,10 +68,8 @@
 					SrvEcommerceComprador.Autenticar(datos).then(function (data) {
 
 						$rootScope.OcultarPaneles();
-						$rootScope.RecargarCarrito(data);
-
-						var seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
-											
+						$rootScope.RecargarCarrito(data, true);
+						window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
 
 					}, function errorCallback(response) {
 						$('#wait').hide();
@@ -83,13 +83,5 @@
 		});
 
 	}
-
-	$scope.CerrarFormulario = function () {
-		$rootScope.OcultarPaneles();
-		$("#ListaProductosEcommerce").show();
-	}
-
-
-
 
 });

@@ -1,5 +1,6 @@
 ﻿app.controller('ControllerCambioClaveComprador', function ControllerCambioClaveComprador($scope, $rootScope, $http, $location, SrvEcommerceComprador) {
 
+	//Carga el formulario para el cambio de contraseña
 	$rootScope.CargarFormRestablecerClave = function () {
 
 		var correo_comprador = sessionStorage.getItem("CorreoComprador"), codigo_verificacion = "", clave_comprador = "";
@@ -14,11 +15,17 @@
 		$("#summary_ValidarCamposCambioClave").dxValidationSummary({ validationGroup: summary_ValidarCamposCambioClave });
 
 		$("#TxtCorreoCambioClave").dxTextBox({
+			value: null,
 			tabIndex: 0,
 			value: correo_comprador,
 			placeholder: 'Correo Electrónico',
 			onValueChanged: function (data) {
 				correo_comprador = data.value;
+			},
+			onInitialized: function (e) {
+				setTimeout(function () {
+					e.component.focus();
+				}, 0);
 			}
 		}).dxValidator({
 			validationGroup: summary_ValidarCamposCambioClave,
@@ -32,6 +39,7 @@
 		});
 
 		$("#TxtClaveCambio").dxTextBox({
+			value: null,
 			tabIndex: 1,
 			mode: "password",
 			placeholder: "Contraseña",
@@ -52,6 +60,7 @@
 		});
 
 		$("#TxtClaveConfirmacionCambio").dxTextBox({
+			value: null,
 			tabIndex: 1,
 			mode: "password",
 			placeholder: "Confirmación Contraseña",
@@ -95,6 +104,7 @@
 		});
 
 		$("#BtnCambioClaveComprador").dxButton({
+			value: null,
 			tabIndex: 2,
 			type: 'default',
 			text: 'Actualizar',
@@ -126,10 +136,9 @@
 			}
 		});
 
-
 	}
 
-
+	//Envía el correo con el código de verificación y carga el formulario para el cambio de clave.
 	$rootScope.SolicitarCambioClave = function () {
 
 		$rootScope.OcultarPaneles();
@@ -142,6 +151,7 @@
 		$("#summary_ValidarCamposSolicitarClave").dxValidationSummary({ validationGroup: summary_ValidarCamposSolicitarClave });
 
 		$("#TxtCorreoSolicitarCambioClave").dxTextBox({
+			value: null,
 			tabIndex: 1,
 			placeholder: 'Correo Electrónico',
 			onValueChanged: function (data) {
@@ -187,6 +197,5 @@
 		});
 
 	}
-
 
 });

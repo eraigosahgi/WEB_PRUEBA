@@ -123,6 +123,22 @@ namespace HGICtrlGeneral.Terceros
 		}
 
 		/// <summary>
+		/// obtiene el tercero por tipo y # de identificación
+		/// </summary>
+		/// <param name="tipo_id"></param>
+		/// <param name="identificacion"></param>
+		/// <returns></returns>
+		public TblTerceros Consultar(string tipo_id, string identificacion)
+		{
+			var datos = (from item in context.TblTerceros
+						 where item.StrTipoId.Equals(tipo_id)
+						 && item.StrIdTercero.Equals(identificacion)
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+		/// <summary>
 		/// Crear
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
@@ -136,7 +152,7 @@ namespace HGICtrlGeneral.Terceros
 			{
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
-				
+
 				if (objeto.StrTipoId.Equals(Cl_Enumeracion.GetAmbiente(TipoIdentificacion.CC)) && objeto.IntTipoPersona == TipoPersona.Juridica.GetHashCode())
 					throw new ApplicationException("Las Personas juridicas no deben tener como tipo de documento una cedula");
 
@@ -298,7 +314,7 @@ namespace HGICtrlGeneral.Terceros
 				objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");
 				objeto.DatFechaUNegocio = (DateTime)Cl_Fecha.GetFecha();
 				objeto.StrCausaRetiro = "0";
-				objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();				
+				objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
 				objeto.IntSms = 0;
 				objeto.IntTelefono = 0;
 				objeto.IntMail = 0;

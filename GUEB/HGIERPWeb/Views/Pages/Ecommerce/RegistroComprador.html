@@ -1,1 +1,140 @@
 ﻿
+<div ng-app="app" ng-controller="ControllerRegistroComprador" id="ControllerRegistroComprador">
+
+	<div class="row">
+		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+			<div data-ng-click="CerrarFormulario()" class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer">X</div>
+		</div>
+		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+			<h5 style="margin-bottom: 10px;" class="text-center">Registro Comprador</h5>
+		</div>
+
+		<div class="col-md-12">
+			<div class="row">
+
+				<div class="col-md-2">
+				</div>
+
+				<div class="col-md-8">
+					
+					<form>
+						<div class="row">
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="billing-first-name">Tipo de Identificación</label>
+									<div data-hgi-combo="txtRegistroCTipoId"></div>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="billing-last-name">Identificación <span class="text-danger">*</span></label>
+									<div id="txtRegistroCIdentificacion"> </div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="billing-first-name">Nombres <span class="text-danger">*</span></label>
+									<div id="txtRegistroCNombres"></div>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="billing-last-name">Apellidos <span class="text-danger">*</span></label>
+									<div id="txtRegistroCApellidos"></div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="billing-email-address">Correo electrónico <span class="text-danger">*</span></label>
+									<div id="txtRegistroCCorreo"></div>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="billing-phone">Teléfono <span class="text-danger">*</span></label>
+									<div id="txtRegistroCTelefono"></div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="billing-email-address">Contraseña <span class="text-danger">*</span></label>
+									<div id="txtRegistroCClave"></div>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="billing-phone">Contraseña Confirmación <span class="text-danger">*</span></label>
+									<div id="txtRegistroCConfirmacion"></div>
+								</div>
+							</div>
+						</div>
+
+						<hr />
+
+						<div class="row">
+							<div class="col-12">
+								<div class="form-group">
+									<label for="billing-address">Dirección </label>
+									<div id="txtRegistroCDireccion"> </div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+
+
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="billing-state">Departamento </label>
+									<div data-hgi-combo="txtRegistroCDepartamento"></div>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="billing-town-city">Ciudad </label>
+									<div data-hgi-combo="txtRegistroCCiudad"></div>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="billing-town-zip-postal">Codigo Postal </label>
+									<div id="txtRegistroCCodPostal"></div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group">
+								<div id="chkRegistroCAceptarTyC"></div>
+							</div>
+
+						</div>
+					</form>
+
+				</div>
+
+				<div class="col-md-2">
+				</div>
+
+			</div>
+
+			<div id="summary_ValidarCamposRegistro"></div>
+
+		</div>
+
+		<div class="col-md-12" style="text-align: center;margin-bottom: 10px;">
+			<br />
+			<div id="BtnRegistrarComprador"></div>
+			<br /><br />
+
+			<a href="#" class="ml-auto" style="vertical-align: inherit; text-decoration-line: underline; margin-right:5%" data-ng-click="ValidarExitenciaComprador();">Validar Mi Cuenta</a>
+			<a href="#" class="ml-auto" style="vertical-align: inherit; text-decoration-line: underline;" data-ng-click="SolicitarCambioClave();">Restablecer Mi Contraseña</a>
+		</div>
+	</div>
+
+
+</div>

@@ -14,6 +14,48 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 {
 	public class EcommerceCompradorController : ApiController
 	{
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/EcommerceComprador/Insertar")]
+		public HttpResponseMessage Insertar(TblEcommerceComprador datos)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
+				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.Insertar(datos);
+
+				var response = new
+				{
+					respuesta.BitValidadoMail,
+					respuesta.BitValidadoTercero,
+					respuesta.DatFecha,
+					respuesta.Guid,
+					respuesta.IntIdentificacion,
+					respuesta.StrApellidos,
+					respuesta.StrCiudad,
+					respuesta.StrClave,
+					respuesta.StrCodClave,
+					respuesta.StrCodPostal,
+					respuesta.StrDireccion,
+					respuesta.StrMail,
+					respuesta.StrNombres,
+					respuesta.StrTelefono,
+					respuesta.StrTipoId,
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 		/// <summary>
 		/// valida la existencia del comprador en base de datos por correo electrónico.
 		/// </summary>

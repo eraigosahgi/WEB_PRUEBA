@@ -136,16 +136,25 @@ namespace HGICtrlAdministrativo.Ecommerce
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				TblEcommerceComprador tbl_comprador = this.Consultar(objeto.StrTipoId, objeto.IntIdentificacion);
+
+				if (tbl_comprador != null)
+					throw new ApplicationException(string.Format("La Identificacion {0}-{1} ya se encuentra registrado en nuestra plataforma.", objeto.StrTipoId, objeto.IntIdentificacion));
+
+				TblEcommerceComprador tbl_comprador_correo = this.ConsultarPorCorreo(objeto.StrMail);
+
+				if (tbl_comprador_correo != null)
+					throw new ApplicationException(string.Format("El Correo Electrónico {0} ya se encuentra registrado en nuestra plataforma.", objeto.StrMail));
+
+
+				objeto.StrClave = Cl_Seguridad.Encripta(objeto.StrClave);
+				objeto.DatFecha = Cl_Fecha.GetFecha();
+				objeto.Guid = Guid.NewGuid();
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto != null)
-					mensaje_adicional = string.Format("Identificacion '{0}'", objeto.IntIdentificacion);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 
 			return objeto_retorno;

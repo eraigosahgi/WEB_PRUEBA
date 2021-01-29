@@ -71,7 +71,9 @@
 	<script src="../../../AppScripts/Pages/Ecommerce/AutenticacionComprador.js?vjs2020614"></script>
 	<script src="../../../AppScripts/Pages/Ecommerce/RestablecerClaveComprador.js?vjs2020614"></script>
 	<script src="../../../AppScripts/Pages/Ecommerce/VerificarCuentaComprador.js?vjs2020614"></script>
-
+	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/PedidoEnCurso.js?vjs2020614"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/RegistroComprador.js?vjs2020614"></script>
+	
 
 	<script src="../../../AppScripts/Services/Interceptor.js?vjs2020614"></script>
 	<script src="../../../AppScripts/Services/General/SrvComboTabla.js?vjs2020614"></script>
@@ -121,7 +123,7 @@
 
 						<li class="nav-item dropdown dropdown-user" style="margin-top:3px; font-size:smaller">
 							<a class="navbar-nav-link" data-toggle="dropdown" style="text-align:center; cursor:default">
-								<span class="icon-mention" style="margin-right:1%; margin-bottom: -10%;"></span><br />
+								<span class="icon-mention" style="margin-bottom: -10%;"></span><br />
 								<span id="LblEmailEmpresa"></span>
 							</a>
 						</li>
@@ -135,7 +137,7 @@
 
 						<li class="nav-item dropdown dropdown-user" style="margin-top:3px; font-size:smaller">
 							<a class="navbar-nav-link" data-toggle="dropdown" style="text-align:center">
-								<span class="icon-cart5" style="margin-right:1%; margin-bottom: -12%"></span><br />
+								<span class="icon-cart5" style="margin-bottom: -12%"></span><br />
 								<span id="items_carrito">Carrito (0)</span>
 							</a>
 							<div class="dropdown-menu dropdown-menu-right">
@@ -174,14 +176,14 @@
 
 						<li class="nav-item dropdown dropdown-user" style="margin-top:3px;font-size:smaller" id="ItemAutenticarComprador">
 							<a class="navbar-nav-link" data-toggle="dropdown" style="text-align:center" data-ng-click="CargarFormAutenticacion();">
-								<span class="icon-user" style="margin-right:1%; margin-bottom: -12%"></span><br />
-								<span>Autenticarme</span>
+								<span class="icon-user" style="margin-bottom: -12%"></span><br />
+								<span>Iniciar</span>
 							</a>
 						</li>
 
 						<li class="nav-item dropdown dropdown-user" style="margin-top:3px;font-size:smaller; display:none;" id="ItemMenuComprador">
 							<a class="navbar-nav-link" data-toggle="dropdown" style="text-align:center">
-								<span class="icon-user" style="margin-right:1%; margin-bottom: -12%"></span><br />
+								<span class="icon-user" style=" margin-bottom -12%"></span><br />
 								<span id="LblNombreComprador"></span>
 							</a>
 
@@ -189,11 +191,10 @@
 								<a href="#" class="dropdown-item"><i class="icon-user-lock"></i>Mi Cuenta</a>
 								<a href="#" class="dropdown-item"><i class="icon-paste2"></i>Mis Pedidos</a>
 								<div class="dropdown-divider"></div>
-								<a href="#" class="dropdown-item" data-ng-click="CerrarSesion();"><i class="icon-switch"></i>Salir</a>
+								<a href="#" class="dropdown-item" data-ng-click="CerrarSesion();"><i class="icon-switch"></i>Cerrar Mi Cuenta</a>
 							</div>
 
 						</li>
-
 
 					</ul>
 				</div>

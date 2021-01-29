@@ -11,6 +11,8 @@ using HGICtrlGeneral;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlUtilidades.Funciones;
 using System.ComponentModel;
+using HGICtrlAdministrativo.Ecommerce;
+using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades.Objetos.Generales;
 using Newtonsoft.Json;
 using System.Data.Entity.Core.Objects;
@@ -120,7 +122,7 @@ namespace HGICtrlAdministrativo.Productos
 			return datos;
 		}
 
-		public object ConsultarEcommerce(string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0)
+		public object ConsultarEcommerce(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false)
 		{
 			try
 			{
@@ -161,8 +163,8 @@ namespace HGICtrlAdministrativo.Productos
 					filtro = "x => x.StrIdProducto";
 				else if (orden_datos == 2)
 					filtro = "x => x.StrDescripcion";
-				else if (orden_datos == 3)
-					filtro = "x => x.IntPrecio1";
+				/*else if (orden_datos == 3)
+					filtro = "x => x.IntPrecio1";*/
 
 
 
@@ -223,7 +225,46 @@ namespace HGICtrlAdministrativo.Productos
 				}
 				#endregion
 
-				int lista_precio = (datos_cia.IntListaPreciosDef == 0) ? 1 : datos_cia.IntListaPreciosDef;
+				int lista_precio = 1;
+				bool lista_defecto = true;
+
+				if (precio_tercero)
+				{
+					if (id_comprador != Guid.Empty)
+					{
+						Ctrl_EcommerceComprador ctrl_comprador = new Ctrl_EcommerceComprador(autenticacion);
+						TblEcommerceComprador datos_comprador = ctrl_comprador.Consultar(id_comprador);
+
+						if (datos_comprador != null)
+						{
+							if (datos_comprador.BitValidadoTercero)
+							{
+								Ctrl_Terceros ctrl_tercero = new Ctrl_Terceros(autenticacion);
+								TblTerceros datos_tercero = ctrl_tercero.Consultar(datos_comprador.StrTipoId, datos_comprador.IntIdentificacion);
+
+								if (datos_tercero != null)
+								{
+									Ctrl_TiposTercero ctrl_tipo_tercero = new Ctrl_TiposTercero(autenticacion);
+									TblTiposTercero datos_tipo_tercero = ctrl_tipo_tercero.Consultar(datos_tercero.IntTipoTercero);
+
+									if (datos_tipo_tercero != null)
+									{
+										lista_precio = (datos_tipo_tercero.IntPrecio.HasValue) ? datos_tipo_tercero.IntPrecio.Value : 1;
+										lista_defecto = false;
+									}
+
+								}
+							}
+						}
+
+					}
+				}
+
+				if (lista_defecto)
+					lista_precio = (datos_cia.IntListaPreciosDef == 0) ? 1 : datos_cia.IntListaPreciosDef;
+
+
+
 
 				//Cantidad de decimales para el detalle del documento
 				int decimales_detalle = transaccion.IntDecimalesDet;

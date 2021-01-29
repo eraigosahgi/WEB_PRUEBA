@@ -96,6 +96,20 @@ namespace HGICtrlAdministrativo.Ecommerce
 				Ctrl_ValidacionesEcommerce ctrl_validaciones = new Ctrl_ValidacionesEcommerce();
 				ctrl_validaciones.ValidarItems(carro_de_compras);
 
+				try
+				{
+					if (objeto.TblEcommerceComprador != null)
+					{
+						Ctrl_EcommerceComprador ctrl_comprador = new Ctrl_EcommerceComprador(autenticacion);
+						TblEcommerceComprador datos_comprador = ctrl_comprador.Consultar(objeto.TblEcommerceComprador.StrTipoId, objeto.TblEcommerceComprador.IntIdentificacion);
+
+						if (datos_comprador != null)
+							objeto.GuidComprador = datos_comprador.Guid;
+					}
+				}
+				catch (Exception) { }
+
+
 				objeto.Guid = Guid.NewGuid();
 				objeto.DatFecha = Cl_Fecha.GetFecha();
 				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
@@ -539,10 +553,23 @@ namespace HGICtrlAdministrativo.Ecommerce
 								ctrl_documentos.Edit(documento);
 							}
 						}
+						
+						try
+						{
+							if (documento_ecommerce.StrDataComprador != null)
+							{
+								Ctrl_EcommerceComprador ctrl_comprador = new Ctrl_EcommerceComprador(autenticacion);
+								TblEcommerceComprador datos_comprador = ctrl_comprador.ConsultarCompradorEnDocumento(StrIdSeguridadDoc);
+
+								if (datos_comprador != null)
+									documento_ecommerce.GuidComprador = datos_comprador.Guid;
+							}
+						}
+						catch (Exception) { }
 
 						//Actualiza informción del pago en TblEcommerceDoc, según información recibida de plataforma intermedia.
 						documento_ecommerce.StrDataPagoE = JsonConvert.SerializeObject(ObjetoPago);
-						documento_ecommerce.IntEstadoPagoE = (short)ObjetoPago.IntPagoEstado;
+						documento_ecommerce.IntEstadoPagoE = (short)ObjetoPago.IntPagoEstado;						
 						documento_ecommerce = _ecommerceDoc.Actualizar(documento_ecommerce);
 					}
 				}
