@@ -1,5 +1,5 @@
 ﻿var app = angular.module('app', ['dx', "ngRoute", "AppSrvComboTabla", 'AppSrvLicenciamiento', 'AppSrvAutenticacion', "AppSrvProductos", "AppSrvCiudades", "AppSrvDatosFijos", "AppSrvEmpresas"]);
-app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope, $rootScope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvProdParametro1, SrvCategoriasProd, SrvProductos, SrvDatosFijos, SrvProcesosEcommerce, SrvEmpresas) {
+app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope, $rootScope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvProdParametro1, SrvCategoriasProd, SrvProductos, SrvDatosFijos, SrvProcesosEcommerce, SrvEmpresas, SrvEcommerceComprador) {
 
 	//REVISAR ORDERBY EN CONSULTA DE PRODUCTOS.
 
@@ -213,8 +213,14 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		}
 
 		function CargarFiltros() {
+			$rootScope.OcultarPaneles();
 			$("#FiltrosEcommerce").show();
 			$("#ListaProductosEcommerce").show();
+
+
+			if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {
+				$rootScope.RecargarCarrito();
+			}
 
 			//Validar información en sessionStorage para la carga de items en mi carrito
 
@@ -533,7 +539,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
 
 			if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
-				$('#items_carrito').text("Mi Carrito (0)");
+				$('#items_carrito').text("Carrito (0)");
 				$scope.SeleccionProductos = [];
 				$('#PanelCarritoVacio').show();
 			} else {
@@ -541,12 +547,12 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				lista_seleccion = JSON.parse(seleccion_session);
 
 				if (lista_seleccion.length == 0) {
-					$('#items_carrito').text("Mi Carrito (0)");
+					$('#items_carrito').text("Carrito (0)");
 					$scope.SeleccionProductos = [];
 					$('#PanelCarritoVacio').show();
 				} else {
 					$('#PanelCarritoVacio').hide();
-					$('#items_carrito').text("Mi Carrito (" + lista_seleccion.length + ")");
+					$('#items_carrito').text("Carrito (" + lista_seleccion.length + ")");
 					$scope.SeleccionProductos = lista_seleccion;
 
 					for (var i = 0; i < lista_seleccion.length; i++) {
@@ -627,6 +633,68 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				});
 
 			}
+		}
+
+		$rootScope.OcultarPaneles = function () {
+
+			$("#ListaProductosEcommerce").hide();
+			$("#PnlDetalleProducto").hide();
+			$("#PnlDetalleOrden").hide();
+			$("#PnlConfirmarCompra").hide();
+			$("#PnlDetalleCompra").hide();
+			$("#PnlAutenticacionComprador").hide();
+			$("#PnlVerificarCuentaComprador").hide();
+			$("#PnlRestablecerClaveComprador").hide();
+			$("#PnlRegistroComprador").hide();
+			$("#PnlMenuMicuenta").hide();
+			$("#PnlMenuMisPedidos").hide();
+			$("#PnlPedidoEnCurso").hide();
+		}
+
+		$rootScope.CerrarSesion = function () {
+
+			LoadSwalBasic('info', 'Notificación', 'Tu sesión ha sido cerrada con éxito.', 'btn btn-info', 'Aceptar');
+
+			$('#ItemAutenticarComprador').show();
+			$('#ItemMenuComprador').hide();
+			$('#LblNombreComprador').text("");
+
+			sessionStorage.removeItem("IdUser");
+			sessionStorage.removeItem("NameUser");
+
+			$rootScope.OcultarPaneles();
+			$("#ListaProductosEcommerce").show();
+		}
+
+		$rootScope.RecargarCarrito = function (data) {
+
+			$('#ItemAutenticarComprador').hide();
+			$('#ItemMenuComprador').show();
+
+			if (data != null) {
+				sessionStorage.setItem("IdUser", data.Guid);
+				sessionStorage.setItem("NameUser", data.StrNombres);
+			}
+
+			$('#LblNombreComprador').text(sessionStorage.getItem("NameUser"));
+
+			$rootScope.OcultarPaneles();
+
+			var seleccion_session = [], lista_seleccion = [], count;
+			seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
+
+			if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
+				console.log("NO tiene carrito");
+				$("#ListaProductosEcommerce").show();
+			} else {
+				console.log("Tiene carrito");
+				$("#PnlPedidoEnCurso").show();
+			}
+		}
+
+		$rootScope.CerrarFormulario = function () {
+			$rootScope.OcultarPaneles();
+			$("#ListaProductosEcommerce").show();
 		}
 
 	}, function errorCallback(response) {

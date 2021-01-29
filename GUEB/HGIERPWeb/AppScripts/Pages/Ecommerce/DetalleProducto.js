@@ -10,6 +10,7 @@
 			}
 			nombre_control = plantilla + control;
 			$scope.Datos = data[0];
+			$rootScope.OcultarPaneles();
 			$("#ListaProductosEcommerce").hide();
 			$("#PnlDetalleProducto").show();
 			ObtenerCantidaddelCarrito(data[0].IdSeguridad);

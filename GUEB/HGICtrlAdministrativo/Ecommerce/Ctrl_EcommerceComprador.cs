@@ -1,9 +1,12 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral;
+using HGICtrlGeneral.Correos;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,6 +22,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 		#endregion
 
 		#region Consultar
+
 		/// <summary>
 		/// Obtiene todos los datos
 		/// <returns>objetos</returns>
@@ -29,7 +33,6 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 			return datos;
 		}
-
 
 		/// <summary>
 		/// Obtiene la cuenta contable por código
@@ -96,7 +99,28 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 			return comprador;
 		}
+
+
+		public TblEcommerceComprador ConsultarPorCorreo(string correo_comprador)
+		{
+
+			try
+			{
+				var datos = (from comprador in context.TblEcommerceComprador
+							 where comprador.StrMail.Equals(correo_comprador)
+							 select comprador).FirstOrDefault();
+
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
 		#endregion
+
+		#region Insertar
 
 		/// <summary>
 		/// Crear
@@ -126,7 +150,6 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 			return objeto_retorno;
 		}
-
 
 		/// <summary>
 		/// inserta un comprador desde la tabla de documentos ecommerce
@@ -169,6 +192,10 @@ namespace HGICtrlAdministrativo.Ecommerce
 		}
 
 
+		#endregion
+
+		#region Eliminar
+
 		/// <summary>
 		/// Eliminar
 		/// </summary>
@@ -198,6 +225,10 @@ namespace HGICtrlAdministrativo.Ecommerce
 			return objeto_retorno;
 		}
 
+		#endregion
+
+		#region Actualizar
+
 		/// <summary>
 		/// Actualizar
 		/// </summary>
@@ -212,7 +243,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Edit(objeto_retorno);
+				objeto_retorno = this.Edit(objeto);
 			}
 			catch (Exception e)
 			{
@@ -226,6 +257,235 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 			return objeto_retorno;
 		}
+
+		#endregion
+
+
+		#region Validaciones
+
+		/// <summary>
+		/// valida la existencia del comprador en base de datos por correo electrónico.
+		/// 1: Existe, permite restablecer contraseña.
+		/// 2: No se encuentra validado el correo, envía mail con código de seguridad.
+		/// 3: no se encuentra registrado.
+		/// </summary>
+		/// <param name="correo_comprador"></param>
+		/// <returns></returns>
+		public int ValidarExistencia(string correo_comprador)
+		{
+			try
+			{
+				TblEcommerceComprador datos = ConsultarPorCorreo(correo_comprador);
+
+				if (datos == null)
+					return 3;
+
+				if (!datos.BitValidadoMail)
+				{
+					NotificacionCodigoVerificacion(datos);
+					return 2;
+				}
+
+				return 1;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Valida el correo electrónico del comprador.
+		/// </summary>
+		/// <param name="correo_comprador"></param>
+		/// <param name="codigo_validacion"></param>
+		/// <returns></returns>
+		public TblEcommerceComprador ValidarCorreo(string correo_comprador, string codigo_verificacion)
+		{
+			try
+			{
+				var datos = (from comprador in context.TblEcommerceComprador
+							 where comprador.StrMail.Equals(correo_comprador)
+							 && comprador.StrCodClave.Equals(codigo_verificacion)
+							 select comprador).FirstOrDefault();
+
+
+				if (datos == null)
+					throw new ApplicationException("El código de verificación no existe o ha caducado.");
+
+				datos.BitValidadoMail = true;
+				datos.StrCodClave = string.Empty;
+
+				this.Actualizar(datos);
+
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene el comprador en base de datos por email y clave.
+		/// </summary>
+		/// <param name="correo_comprador"></param>
+		/// <param name="clave_comprador"></param>
+		/// <returns></returns>
+		public TblEcommerceComprador Autenticar(string correo_comprador, string clave_comprador)
+		{
+			try
+			{
+				clave_comprador = Cl_Seguridad.Encripta(clave_comprador);
+
+				TblEcommerceComprador datos = this.ConsultarPorCorreo(correo_comprador);
+
+				if (datos == null)
+					throw new ApplicationException("El Comprador no se encuentra registrado en nuestra plataforma.");
+
+				if (!datos.BitValidadoMail)
+					throw new ApplicationException("La cuenta no se encuentra validada.");
+
+				if (string.IsNullOrWhiteSpace(datos.StrClave))
+					throw new ApplicationException("La cuenta no tiene una clave asignada, solicite su restablecimiento para continuar.");
+
+				if (!datos.StrClave.Equals(clave_comprador))
+					throw new ApplicationException("La Clave ingresada es incorrecta.");
+
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Realiza el cambio de contraseña
+		/// </summary>
+		/// <param name="correo_comprador"></param>
+		/// <param name="clave_comprador"></param>
+		/// <param name="codigo_verificacion"></param>
+		/// <returns></returns>
+		public TblEcommerceComprador CambiarClave(string correo_comprador, string clave_comprador, string codigo_verificacion)
+		{
+			try
+			{
+				clave_comprador = Cl_Seguridad.Encripta(clave_comprador);
+
+				TblEcommerceComprador datos = this.ConsultarPorCorreo(correo_comprador);
+
+				if (datos == null)
+					throw new ApplicationException("El Comprador no se encuentra registrado en nuestra plataforma.");
+
+				if (!datos.StrCodClave.Equals(codigo_verificacion))
+					throw new ApplicationException("El código de verificación no existe o ha caducado.");
+
+				datos.BitValidadoMail = true;
+				datos.StrCodClave = string.Empty;
+				datos.StrClave = clave_comprador;
+
+				this.Actualizar(datos);
+
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		#endregion
+
+
+		#region Correos
+
+		/// <summary>
+		///Obtiene el comprador y envia el código de seguridad por correo
+		/// </summary>
+		/// <param name="correo_comprador"></param>
+		public bool EnviarCodigoVerificacion(string correo_comprador)
+		{
+			try
+			{
+				TblEcommerceComprador datos = ConsultarPorCorreo(correo_comprador);
+				NotificacionCodigoVerificacion(datos);
+
+				return true;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Envía una notificación con el código de acceso
+		/// </summary>
+		/// <param name="tbl_comprador"></param>
+		public void NotificacionCodigoVerificacion(TblEcommerceComprador tbl_comprador)
+		{
+			try
+			{
+				//Genera Código Aleatorio
+				string codigo_verificacion = Cl_Texto.DatosAleatorios(8, 0);
+
+				//Obtiene Datos empresa
+				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas tbl_empresas = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+				string ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_verificar_correo_ecommerce.html");
+				ruta_plantilla_html = string.Format("{0}", ruta_plantilla_html);
+
+				if (!string.IsNullOrWhiteSpace(ruta_plantilla_html))
+				{
+					FileInfo file = new FileInfo(ruta_plantilla_html);
+
+					string contenido_html = file.OpenText().ReadToEnd();
+
+					if (file != null)
+					{
+						if (tbl_empresas.Logo != null)
+						{
+							string logo_empresa = "<img height='auto' src ='data:image/jpeg;base64," + Convert.ToBase64String(tbl_empresas.Logo) + "' style ='border:none;border-radius:0;display:block;outline:none;text-decoration:none;height:auto;width:15%;font-size:13px;' />";
+							contenido_html = contenido_html.Replace("{LogoEmpresa}", logo_empresa);
+						}
+						else
+							contenido_html = contenido_html.Replace("{LogoEmpresa}", string.Empty);
+
+						contenido_html = contenido_html.Replace("{CompradorNombre}", tbl_comprador.StrNombres);
+						contenido_html = contenido_html.Replace("{CodigoVerificacion}", codigo_verificacion);
+						contenido_html = contenido_html.Replace("{EmpresaRazonSocial}", tbl_empresas.StrEmpresa);
+
+						string asunto_envio = "Verifica tu cuenta";
+
+						List<DestinatarioEmail> lista_destinatario = new List<DestinatarioEmail>();
+						DestinatarioEmail destinatario = new DestinatarioEmail();
+						destinatario.Email = tbl_comprador.StrMail;
+						destinatario.Nombre = string.Format("{0} {1}", tbl_comprador.StrNombres, tbl_comprador.StrApellidos);
+						destinatario.Tipo = TipoDestinatario.Para;
+						lista_destinatario.Add(destinatario);
+
+						string destinatario_defecto = Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp");
+
+						Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
+						ctrl_mail.Enviar(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_empresas.StrNit, asunto_envio, contenido_html, string.Empty, lista_destinatario, null, true, string.Empty, CodigosAplicativo.Happgi);
+					}
+				}
+				else
+					throw new ApplicationException("No se encontró una plantilla para el envio del mail.");
+
+				tbl_comprador.StrCodClave = codigo_verificacion;
+				this.Actualizar(tbl_comprador);
+
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		#endregion
 
 
 	}

@@ -176,6 +176,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="AppScripts\Pages\Ecommerce\MenuComprador\" />
     <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
@@ -200,11 +201,15 @@
     <Content Include="AppScripts\Pages\Contable\Procesos\CierreAnual.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\GruposContables.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
+    <Content Include="AppScripts\Pages\Ecommerce\AutenticacionComprador.js" />
     <Content Include="AppScripts\Pages\Ecommerce\DetalleCompra.js" />
     <Content Include="AppScripts\Pages\Ecommerce\DetalleOrden.js" />
     <Content Include="AppScripts\Pages\Ecommerce\ConfirmarCompra.js" />
     <Content Include="AppScripts\Pages\Ecommerce\DetalleProducto.js" />
+    <Content Include="AppScripts\Pages\Ecommerce\RegistroComprador.js" />
+    <Content Include="AppScripts\Pages\Ecommerce\RestablecerClaveComprador.js" />
     <Content Include="AppScripts\Pages\Ecommerce\Tienda.js" />
+    <Content Include="AppScripts\Pages\Ecommerce\VerificarCuentaComprador.js" />
     <Content Include="AppScripts\Pages\General\Contable\PlanContable.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\Bancos.js" />
     <Content Include="AppScripts\Pages\General\ImpuestosUnidades\ConceptosPago.js" />
@@ -256,6 +261,7 @@
     <Content Include="AppScripts\Services\Contable\Movimientos\SrvConDocumentos.js" />
     <Content Include="AppScripts\Services\Contable\Procesos\SrvCierreAnual.js" />
     <Content Include="AppScripts\Services\Contable\Procesos\SrvGruposContables.js" />
+    <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceComprador.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceDoc.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvProcesosEcommerce.js" />
     <Content Include="AppScripts\Services\General\ApiFE\SrvFEResolucion.js" />
@@ -3200,11 +3206,18 @@
     <Content Include="Views\Pages\Contable\Procesos\CierreAnualGestion.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesConsulta.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesGestion.html" />
+    <Content Include="Views\Pages\Ecommerce\AutenticacionComprador.html" />
     <Content Include="Views\Pages\Ecommerce\ConfirmarCompra.html" />
     <Content Include="Views\Pages\Ecommerce\DetalleCompra.html" />
     <Content Include="Views\Pages\Ecommerce\DetalleOrden.html" />
     <Content Include="Views\Pages\Ecommerce\DetalleProducto.html" />
+    <Content Include="Views\Pages\Ecommerce\MenuComprador\MiCuenta.html" />
+    <Content Include="Views\Pages\Ecommerce\MenuComprador\MisPedidos.html" />
+    <Content Include="Views\Pages\Ecommerce\MenuComprador\PedidoEnCurso.html" />
+    <Content Include="Views\Pages\Ecommerce\RegistroComprador.html" />
+    <Content Include="Views\Pages\Ecommerce\RestablecerClaveComprador.html" />
     <Content Include="Views\Pages\Ecommerce\Tienda.html" />
+    <Content Include="Views\Pages\Ecommerce\VerificarCuentaComprador.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\BancosGestion.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioConsulta.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioGestion.html" />
@@ -3386,7 +3399,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55618/</IISUrl>
+          <IISUrl>http://localhost:55623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

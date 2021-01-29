@@ -1,0 +1,52 @@
+﻿<div ng-app="app" ng-controller="ControllerVerificarCuentaComprador">
+
+	<div class="row">
+
+		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+			<div data-ng-click="CerrarFormulario()" class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer">X</div>
+		</div>
+
+		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+			<h5 style="margin-bottom: 10px;" class="text-center">Valida tu Cuenta</h5>
+		</div>
+
+		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+			<h6 style="margin-bottom: 10px;" class="text-center">
+				Verifica tu identidad para mantener la seguridad de la cuenta.<br />
+				Hemos enviado el código de Verificación a <b>{{CorreoCompradorValidarCuenta}}</b> 
+			</h6>
+		</div>
+
+		<div class="col-md-12 text-center">
+			<div class="row">
+
+				<div class="col-md-4">
+				</div>
+
+				<div class="col-md-4">
+					<div id="TxtCorreoVerificacionCuenta"></div>
+					<br />
+					<div id="TxtCodigoVerificacionCuenta"></div>
+				</div>
+
+				<div class="col-md-4">
+				</div>
+
+			</div>
+
+			<div id="summary_ValidarCorreoComprador"></div>
+
+		</div>
+
+		<div class="col-md-12" style="text-align: center;margin-bottom: 10px; margin-top: 5%">
+
+			<div id="BtnValidarCuenta"></div>
+
+			<br /><br />
+			<a href="#" class="ml-auto" style="vertical-align: inherit; text-decoration-line: underline;" data-ng-click="EnviarCodigoVerificacion();">No he Recibido un Código</a>
+
+		</div>
+
+	</div>
+
+</div>

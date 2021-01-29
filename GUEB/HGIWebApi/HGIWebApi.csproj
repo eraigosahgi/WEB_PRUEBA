@@ -164,6 +164,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="AppEmails\plantilla_restablecer_clave.html" />
+    <Content Include="AppEmails\plantilla_verificar_correo_ecommerce.html" />
     <Content Include="AppScripts\Pages\Administracion\ReportDesignerWeb.js" />
     <Content Include="AppScripts\Services\Administracion\SrvFormatosNet.js" />
     <Content Include="bg.png" />
@@ -212,6 +213,7 @@
     <Compile Include="ApiControllers\Contable\Procesos\CierreAnualApiController.cs" />
     <Compile Include="ApiControllers\Contable\Procesos\GruposContablesApiController.cs" />
     <Compile Include="ApiControllers\DemoController.cs" />
+    <Compile Include="ApiControllers\Ecommerce\EcommerceCompradorController.cs" />
     <Compile Include="ApiControllers\Ecommerce\EcommerceDocApiController.cs" />
     <Compile Include="ApiControllers\General\ApiFE\FEListasApiController.cs" />
     <Compile Include="ApiControllers\General\ApiFE\FEResolucionApiController.cs" />
@@ -379,7 +381,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54618/</IISUrl>
+          <IISUrl>http://localhost:52623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

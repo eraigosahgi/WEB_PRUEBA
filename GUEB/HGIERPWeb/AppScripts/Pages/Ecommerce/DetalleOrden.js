@@ -1,4 +1,4 @@
-﻿app.controller('ControllerDetalleOrden', function ControllerDetalleOrden($scope, $rootScope, $http, $location) {
+﻿app.controller('ControllerDetalleOrden', function ControllerDetalleOrden($scope, $rootScope, $http, $location, SrvEcommerceComprador) {
 
 	var lista_seleccion = [];
 
@@ -9,12 +9,18 @@
 		if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
 
 			LoadSwalBasic('info', 'Notificación', 'Debe seleccionar al menos un producto para continuar.', 'btn btn-info', 'Aceptar');
+			$rootScope.OcultarPaneles();
 			$("#ListaProductosEcommerce").show();
 			$("#PnlDetalleOrden").hide();
 		} else {
+			$rootScope.OcultarPaneles();
 			$("#PnlConfirmarCompra").hide();
 			$("#ListaProductosEcommerce").hide();
 			$("#PnlDetalleOrden").show();
+
+			$("#PanelFinalizarOrden").show();
+			$("#PanelValidarExistenciaComprador").hide();
+
 			lista_seleccion = lista_seleccion = JSON.parse(seleccion_session);
 			$rootScope.CargarDatos();
 		}
@@ -31,16 +37,10 @@
 	});
 
 	$scope.CerrarDetalle = function () {
+		$rootScope.OcultarPaneles();
 		$("#ListaProductosEcommerce").show();
 		$("#PnlDetalleOrden").hide();
 	}
-
-	$scope.FinalizarCompra = function () {
-		$("#PnlConfirmarCompra").show();
-		$("#PnlDetalleOrden").hide();
-		$rootScope.ConfirmarCompraCargarResumenCarrito();
-	}
-
 
 	$rootScope.CargarDatos = function () {
 

@@ -1,6 +1,5 @@
 ﻿app.controller('ControllerConfirmarCompra', function ControllerConfirmarCompra($scope, $rootScope, $http, $location, SrvComboTabla, SrvEcommerceDoc, SrvCiudades, SrvDatosFijos, SrvProcesosEcommerce) {
 
-
 	var ValidarConfirmarCompra = "ValidarConfirmarCompra";
 
 	SrvComboTabla.ObtenerFiltro({
@@ -14,7 +13,6 @@
 	}).then(function (Datos) {
 		$scope.txtConfirmarCompraTipoIdentificacion = Datos;
 	});
-
 
 	$("#txtConfirmarCompraIdentificacion").dxNumberBox({
 		tabIndex: 10001,
@@ -94,7 +92,6 @@
 		]
 	});
 
-
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'Departamento',
 		//urlapi: '/api/Departamentos/Consultar',
@@ -108,8 +105,6 @@
 		$scope.txtConfirmarCompraDepartamento = Datos;
 	});
 
-
-
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'Ciudad',
 
@@ -121,7 +116,6 @@
 	}).then(function (Datos) {
 		$scope.txtConfirmarCompraCiudades = Datos;
 	});
-
 
 	$("#txtConfirmarCompraCodigoPostal").dxTextBox({
 		tabIndex: 10009,
@@ -162,7 +156,6 @@
 			IniciarPagoElectronico();
 		}
 	});
-
 
 	$("#btnConfirmarCompraContinuar").dxButton({
 		tabIndex: 10012,
@@ -218,6 +211,7 @@
 					});
 
 				}, function errorCallback(response) {
+					$rootScope.OcultarPaneles();
 					$('#wait').hide();
 					$("#PnlConfirmarCompra").hide();
 					$("#ListaProductosEcommerce").show();
@@ -231,25 +225,13 @@
 		}
 	});
 
-
-	//$("#btnConfirmarCompraCrearDocumento").dxButton({
-	//	tabIndex: 10012,
-	//	icon: 'todo',
-	//	text: "Crear Documento",
-	//	type: "default",
-	//	onClick: function (e) {
-	//		SrvEcommerceDoc.ConfirmarCompra(sessionStorage.getItem("IdCompra")).then(function (data) {
-	//		});
-	//	}
-	//});
-
-
 	$("#btnConfirmarCompraVerDetalle").dxButton({
 		tabIndex: 10015,
 		icon: 'back',
 		text: "Detalle",
 		type: "default",
 		onClick: function (e) {
+			$rootScope.OcultarPaneles();
 			$("#PnlConfirmarCompra").hide();
 			$rootScope.ConsultarDetalleOrden();
 		}
@@ -260,6 +242,7 @@
 		text: "Seguir Comprando",
 		type: "default",
 		onClick: function (e) {
+			$rootScope.OcultarPaneles();
 			$("#PnlConfirmarCompra").hide();
 			$("#ListaProductosEcommerce").show();
 		}
@@ -296,6 +279,7 @@
 					total_compra = lista_seleccion[i].PrecioTotal + total_compra;
 				}
 			}, function errorCallback(response) {
+				$rootScope.OcultarPaneles();
 				$('#wait').hide();
 				$("#PnlConfirmarCompra").hide();
 				$("#ListaProductosEcommerce").show();
@@ -337,6 +321,10 @@
 		$('#ConfirmarCompra_TotalCompra').text(FormatoHgi.monto(total_compra, 2));
 	}
 
+	$scope.CerrarConfirmacion = function () {
+		$rootScope.OcultarPaneles();
+		$("#ListaProductosEcommerce").show();
+	}
 
 
 	//Tecla enter Departamento

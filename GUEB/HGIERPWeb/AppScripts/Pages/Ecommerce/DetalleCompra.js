@@ -26,6 +26,8 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		sessionStorage.removeItem("SeleccionEcommerce");
 		sessionStorage.removeItem("");
 		sessionStorage.removeItem("");
+
+		$rootScope.OcultarPaneles();
 		$("#ListaProductosEcommerce").hide();
 		$("#PnlDetalleCompra").show();
 

@@ -2,7 +2,10 @@
 <div ng-app="app" ng-controller="ControllerConfirmarCompra" id="ControllerConfirmarCompra">
 
 	<div class="row" style="max-width:99%">
-		<div class="col-lg-12" style="margin-left:4%;margin-right:4%">
+		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;margin-left:1%;margin-right:1%">
+			<div data-ng-click="CerrarConfirmacion()" class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer">X</div>
+		</div>
+		<div class="col-lg-12" style="margin-left:1%;margin-right:1%">
 			<div class="card">
 				<div class="card-body">
 					<div class="row">
@@ -142,12 +145,12 @@
 											<div class="row" id="PnlConfirmarCompraBotonesContinuar">
 
 
-												<div class="col-md-2">
+												<div class="col-md-3">
 													<div class="text-sm-left mt-2 mt-sm-0">
 														<div id="btnConfirmarCompraVerDetalle"></div>
 													</div>
 												</div>
-												<div class="col-md-4">
+												<div class="col-md-3">
 													<div class="text-sm-left mt-2 mt-sm-0">
 														<div id="btnConfirmarCompraVSeguirComprando"></div>
 													</div>
@@ -157,14 +160,6 @@
 														<div id="btnConfirmarCompraContinuar"></div>
 													</div>
 												</div>
-
-												<div class="col-md-6">
-													<div class="text-sm-right mt-2 mt-sm-0">
-														<div id="btnConfirmarCompraCrearDocumento"></div>
-													</div>
-												</div>
-
-
 
 											</div>
 											<div class="col-md-12 text-right">

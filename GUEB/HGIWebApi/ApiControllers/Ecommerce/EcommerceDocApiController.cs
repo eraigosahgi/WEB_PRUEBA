@@ -35,7 +35,7 @@ namespace HGIWebApi.ApiControllers
 			{
 				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Consultar, User);
 
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
 				TblEcommerceDoc doc_ecommerce = ctrl_ecommerce_doc.Consultar(IdSeguridad);

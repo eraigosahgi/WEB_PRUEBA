@@ -99,7 +99,7 @@ namespace HGICtrlGeneral.Correos
 		/// <param name="lista_destinatarios">Lista de destinatarios (Contiene destinatarios, remitente, y copia)</param>
 		/// <param name="lista_adjuntos">lista de archivos adjuntos al correo</param>
 		/// 
-		public void Enviar(int codigo_empresa, string empresa_identificacion, string asunto_envio, string contenido_html, string contenido_texto, List<DestinatarioEmail> lista_destinatarios, List<Adjunto> lista_adjuntos, bool envio_free = false, string correo_defecto = "")
+		public void Enviar(int codigo_empresa, string empresa_identificacion, string asunto_envio, string contenido_html, string contenido_texto, List<DestinatarioEmail> lista_destinatarios, List<Adjunto> lista_adjuntos, bool envio_free = false, string correo_defecto = "", CodigosAplicativo codigo_app = CodigosAplicativo.Happgi)
 		{
 			try
 			{

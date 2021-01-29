@@ -1,0 +1,84 @@
+﻿
+<div ng-app="app" ng-controller="ControllerCambioClaveComprador">
+
+
+	<div class="row" id="PanelSolicitarCambioClave">
+
+		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+			<div data-ng-click="CerrarFormulario()" class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer">X</div>
+		</div>
+
+		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+			<h5 style="margin-bottom: 10px;" class="text-center">Solicitar Cambiar Mi Contraseña</h5>
+		</div>
+
+		<div class="col-md-12 text-center">
+			<div class="row">
+
+				<div class="col-md-4">
+				</div>
+
+				<div class="col-md-4">
+					<div id="TxtCorreoSolicitarCambioClave"></div>
+				</div>
+
+				<div class="col-md-4">
+				</div>
+
+			</div>
+
+			<div id="summary_ValidarCamposSolicitarClave"></div>
+
+		</div>
+
+		<div class="col-md-12" style="text-align: center;margin-bottom: 10px;"><br />
+			<div id="BtnSolicitarCambioClaveComprador"></div>
+		</div>
+	</div>
+
+
+	<div class="row" id="PanelCambiarClave">
+
+		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+			<div data-ng-click="CerrarFormulario()" class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer">X</div>
+		</div>
+
+		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+			<h5 style="margin-bottom: 10px;" class="text-center">Restablecer Mi Contraseña</h5>
+		</div>
+
+		<div class="col-md-12 text-center">
+			<div class="row">
+
+				<div class="col-md-4">
+				</div>
+
+				<div class="col-md-4">
+					<div id="TxtCorreoCambioClave"></div>
+					<br />
+					<div id="TxtClaveCambio"></div>
+					<br />
+					<div id="TxtClaveConfirmacionCambio"></div>
+					<br />
+					<div id="TxtCodigoCambioClave"></div>
+				</div>
+
+				<div class="col-md-4">
+				</div>
+
+			</div>
+
+			<div id="summary_ValidarCamposCambioClave"></div>
+
+		</div>
+
+		<div class="col-md-12" style="text-align: center;margin-bottom: 10px;"><br />
+			<div id="BtnCambioClaveComprador"></div>
+
+			<br /><br />
+			<a href="#" class="ml-auto" style="vertical-align: inherit; text-decoration-line: underline;" data-ng-click="EnviarCodigoVerificacion();">No he Recibido un Código</a>
+		</div>
+	</div>
+
+
+</div>

@@ -1,0 +1,200 @@
+﻿using HGICtrlAdministrativo.Ecommerce;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers.Ecommerce
+{
+	public class EcommerceCompradorController : ApiController
+	{
+		/// <summary>
+		/// valida la existencia del comprador en base de datos por correo electrónico.
+		/// </summary>
+		/// <param name="correo_comprador"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/EcommerceComprador/ValidarExistencia")]
+		public HttpResponseMessage Obtener(string correo_comprador)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
+				int respuesta = ctrl_ecommerce_doc.ValidarExistencia(correo_comprador);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/EcommerceComprador/EnviarCodigoVerificacion")]
+		public HttpResponseMessage EnviarCodigoVerificacion(string correo_comprador)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
+				bool respuesta = ctrl_ecommerce_doc.EnviarCodigoVerificacion(correo_comprador);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/EcommerceComprador/ValidarCorreo")]
+		public HttpResponseMessage ValidarCorreo(ObjetoAuthComprador datos)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
+				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.ValidarCorreo(datos.correo_comprador, datos.codigo_verificacion);
+
+				var response = new
+				{
+					respuesta.BitValidadoMail,
+					respuesta.BitValidadoTercero,
+					respuesta.DatFecha,
+					respuesta.Guid,
+					respuesta.IntIdentificacion,
+					respuesta.StrApellidos,
+					respuesta.StrCiudad,
+					respuesta.StrClave,
+					respuesta.StrCodClave,
+					respuesta.StrCodPostal,
+					respuesta.StrDireccion,
+					respuesta.StrMail,
+					respuesta.StrNombres,
+					respuesta.StrTelefono,
+					respuesta.StrTipoId,
+				};
+
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/EcommerceComprador/Autenticar")]
+		public HttpResponseMessage Autenticar(ObjetoAuthComprador datos)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
+				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.Autenticar(datos.correo_comprador, datos.clave_comprador);
+
+				var response = new
+				{
+					respuesta.BitValidadoMail,
+					respuesta.BitValidadoTercero,
+					respuesta.DatFecha,
+					respuesta.Guid,
+					respuesta.IntIdentificacion,
+					respuesta.StrApellidos,
+					respuesta.StrCiudad,
+					respuesta.StrClave,
+					respuesta.StrCodClave,
+					respuesta.StrCodPostal,
+					respuesta.StrDireccion,
+					respuesta.StrMail,
+					respuesta.StrNombres,
+					respuesta.StrTelefono,
+					respuesta.StrTipoId,
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/EcommerceComprador/CambiarClave")]
+		public HttpResponseMessage CambiarClave(ObjetoAuthComprador datos)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
+				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.CambiarClave(datos.correo_comprador, datos.clave_comprador, datos.codigo_verificacion);
+
+				var response = new
+				{
+					respuesta.BitValidadoMail,
+					respuesta.BitValidadoTercero,
+					respuesta.DatFecha,
+					respuesta.Guid,
+					respuesta.IntIdentificacion,
+					respuesta.StrApellidos,
+					respuesta.StrCiudad,
+					respuesta.StrClave,
+					respuesta.StrCodClave,
+					respuesta.StrCodPostal,
+					respuesta.StrDireccion,
+					respuesta.StrMail,
+					respuesta.StrNombres,
+					respuesta.StrTelefono,
+					respuesta.StrTipoId,
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+	}
+
+	public class ObjetoAuthComprador
+	{
+		public string correo_comprador { get; set; }
+		public string codigo_verificacion { get; set; }
+		public string clave_comprador { get; set; }
+	}
+
+}
