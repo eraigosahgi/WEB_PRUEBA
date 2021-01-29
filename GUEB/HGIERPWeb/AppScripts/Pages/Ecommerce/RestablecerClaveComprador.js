@@ -8,6 +8,9 @@
 		$rootScope.OcultarPaneles();
 		$("#PnlRestablecerClaveComprador").show();
 
+		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined)
+			$rootScope.CrearMenu();
+
 		$("#PanelSolicitarCambioClave").hide();
 		$("#PanelCambiarClave").show();
 
@@ -22,11 +25,6 @@
 			onValueChanged: function (data) {
 				correo_comprador = data.value;
 			},
-			onInitialized: function (e) {
-				setTimeout(function () {
-					e.component.focus();
-				}, 0);
-			}
 		}).dxValidator({
 			validationGroup: summary_ValidarCamposCambioClave,
 			validationRules: [{
@@ -67,11 +65,6 @@
 			onValueChanged: function (data) {
 				clave_comprador = data.value;
 			},
-			onInitialized: function (e) {
-				setTimeout(function () {
-					e.component.focus();
-				}, 0);
-			}
 		}).dxValidator({
 			validationGroup: summary_ValidarCamposCambioClave,
 			validationRules: [{

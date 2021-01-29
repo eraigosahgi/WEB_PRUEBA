@@ -25,7 +25,6 @@ namespace HGIWebApi.ApiControllers
 {
 	public class EcommerceDocApiController : ApiController
 	{
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/EcommerceDoc/Obtener")]
@@ -85,7 +84,6 @@ namespace HGIWebApi.ApiControllers
 			}
 
 		}
-
 
 		[JwtAuthentication]
 		[HttpPost]
@@ -154,7 +152,6 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
-
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/EcommerceDoc/IniciarPago")]
@@ -183,6 +180,33 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/EcommerceDoc/PagoDirecto")]
+		public HttpResponseMessage PagoDirecto(TblEcommerceDoc EcommerceDoc)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
+				string ruta_completa = ctrl_ecommerce_doc.PagoDirecto(EcommerceDoc);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, ruta_completa);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
 
 		[AllowAnonymous]
 		[HttpPost]

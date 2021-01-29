@@ -1,4 +1,5 @@
 ﻿using HGICtrlAdministrativo.Ecommerce;
+using HGICtrlGeneral.Localizacion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -14,7 +15,57 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 {
 	public class EcommerceCompradorController : ApiController
 	{
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/EcommerceComprador/Obtener")]
+		public HttpResponseMessage Obtener(Guid id_comprador)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
 
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
+				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.Consultar(id_comprador);
+
+				Ctrl_Ciudades ctrl_ciudades = new Ctrl_Ciudades(auth);
+
+				TblCiudades datos_divipola = ctrl_ciudades.Consultar(respuesta.StrCiudad);
+
+				var response = new
+				{
+					respuesta.BitValidadoMail,
+					respuesta.BitValidadoTercero,
+					respuesta.DatFecha,
+					respuesta.Guid,
+					respuesta.IntIdentificacion,
+					respuesta.StrApellidos,
+					respuesta.StrCiudad,
+					respuesta.StrClave,
+					respuesta.StrCodClave,
+					respuesta.StrCodPostal,
+					respuesta.StrDireccion,
+					respuesta.StrMail,
+					respuesta.StrNombres,
+					respuesta.StrTelefono,
+					respuesta.StrTipoId,
+					StrDepartamento = (datos_divipola != null) ? datos_divipola.StrDepartamento : string.Empty
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		/// <summary>
+		/// Inserta en base de datos un comprador
+		/// </summary>
+		/// <param name="datos"></param>
+		/// <returns></returns>
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/EcommerceComprador/Insertar")]
@@ -56,6 +107,53 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			}
 		}
 
+
+		/// <summary>
+		/// Actualiza en base de datos un comprador
+		/// </summary>
+		/// <param name="datos"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/EcommerceComprador/Actualizar")]
+		public HttpResponseMessage Actualizar(TblEcommerceComprador datos)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
+				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.ActualizarComprador(datos);
+
+				var response = new
+				{
+					respuesta.BitValidadoMail,
+					respuesta.BitValidadoTercero,
+					respuesta.DatFecha,
+					respuesta.Guid,
+					respuesta.IntIdentificacion,
+					respuesta.StrApellidos,
+					respuesta.StrCiudad,
+					respuesta.StrClave,
+					respuesta.StrCodClave,
+					respuesta.StrCodPostal,
+					respuesta.StrDireccion,
+					respuesta.StrMail,
+					respuesta.StrNombres,
+					respuesta.StrTelefono,
+					respuesta.StrTipoId,
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 		/// <summary>
 		/// valida la existencia del comprador en base de datos por correo electrónico.
 		/// </summary>
@@ -64,7 +162,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/EcommerceComprador/ValidarExistencia")]
-		public HttpResponseMessage Obtener(string correo_comprador)
+		public HttpResponseMessage ValidarExistencia(string correo_comprador)
 		{
 			try
 			{

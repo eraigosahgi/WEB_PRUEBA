@@ -205,6 +205,7 @@
     <Content Include="AppScripts\Pages\Ecommerce\DetalleOrden.js" />
     <Content Include="AppScripts\Pages\Ecommerce\ConfirmarCompra.js" />
     <Content Include="AppScripts\Pages\Ecommerce\DetalleProducto.js" />
+    <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\OpcionesMenu.js" />
     <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\PedidoEnCurso.js" />
     <Content Include="AppScripts\Pages\Ecommerce\RegistroComprador.js" />
     <Content Include="AppScripts\Pages\Ecommerce\RestablecerClaveComprador.js" />
@@ -3211,8 +3212,8 @@
     <Content Include="Views\Pages\Ecommerce\DetalleCompra.html" />
     <Content Include="Views\Pages\Ecommerce\DetalleOrden.html" />
     <Content Include="Views\Pages\Ecommerce\DetalleProducto.html" />
-    <Content Include="Views\Pages\Ecommerce\MenuComprador\MiCuenta.html" />
     <Content Include="Views\Pages\Ecommerce\MenuComprador\MisPedidos.html" />
+    <Content Include="Views\Pages\Ecommerce\MenuComprador\OpcionesMenu.html" />
     <Content Include="Views\Pages\Ecommerce\MenuComprador\PedidoEnCurso.html" />
     <Content Include="Views\Pages\Ecommerce\RegistroComprador.html" />
     <Content Include="Views\Pages\Ecommerce\RestablecerClaveComprador.html" />

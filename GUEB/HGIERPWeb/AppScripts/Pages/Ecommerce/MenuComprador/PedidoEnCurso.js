@@ -1,10 +1,10 @@
-﻿app.controller('ControllerPedidoEnCurso', function ControllerPedidoEnCurso($scope, $rootScope, $http, $location, SrvEcommerceComprador) {
-
+﻿app.controller('ControllerPedidoEnCurso', function ControllerPedidoEnCurso($scope, $rootScope, $http, $location, SrvEcommerceDoc) {
 
 	$rootScope.PedidoEnCurso = function () {
 
 		$rootScope.OcultarPaneles();
 		$("#PnlPedidoEnCurso").show();
+		$rootScope.CrearMenu();
 
 		var lista_seleccion = [];
 
@@ -22,8 +22,11 @@
 				total_compra = total_compra + lista_seleccion[i].PrecioTotal;
 			}
 			$('#PedidoCurso_TotalCompra').text("$ " + FormatoHgi.monto(total_compra, 2));
-
 		}
+
+		$("#txtObservacionesCompraAuth").dxTextArea({
+			value: "",
+		});
 
 		$("#BtnContinuarDetalleAuth").dxButton({
 			tabIndex: 10012,
@@ -40,51 +43,28 @@
 			text: "Pagar",
 			type: "default",
 			onClick: function () {
+				var TblEcommerceDoc =
+					{
+						StrDataCarroCompras: JSON.stringify($scope.SeleccionProductos),
+						GuidComprador: sessionStorage.getItem("IdUser"),
+						StrObservaciones: $("#txtObservacionesCompraAuth").dxTextArea("instance").option().value
+					}
 
+				console.log(TblEcommerceDoc);
+
+				SrvEcommerceDoc.PagoDirecto(TblEcommerceDoc).then(function (data) {
+					window.location.assign(data);
+				}, function errorCallback(response) {
+					$('#wait').hide();
+					swal.fire({
+						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+					});
+
+				});
 			}
 		});
 
-
-		$("#MenuComprador").dxMenu({
-			dataSource: menuData,
-			hideSubmenuOnMouseLeave: false,
-			displayExpr: "name",
-			orientation: 'vertical',
-			onItemClick: function (data) {
-
-				switch (data.itemData.id) {
-					case "0": break;
-					case "1": break;
-					case "2": break;
-					case "3": break;
-					case "4":
-						$rootScope.CerrarSesion();
-						break;
-				}
-
-			}
-		})
-
 	}
-
-
-	var menuData = [
-	{
-		id: "0",
-		name: "Pedido En Curso",
-	},
-	{
-		id: "1",
-		name: "Mi Cuenta",
-	},
-	{
-		id: "2",
-		name: "Mis Pedidos",
-	},
-	{
-		id: "4",
-		name: "Cerrar Mi Cuenta",
-	}];
 
 
 

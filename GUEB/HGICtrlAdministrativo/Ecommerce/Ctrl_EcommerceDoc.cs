@@ -118,12 +118,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.IntDocumento);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
+				new ApplicationException(e.Message, e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -508,6 +503,37 @@ namespace HGICtrlAdministrativo.Ecommerce
 			}
 		}
 
+		/// <summary>
+		/// Realiza el registro de la compra y da inicio al pago electrónico
+		/// </summary>
+		/// <param name="datos"></param>
+		/// <returns></returns>
+		public string PagoDirecto(TblEcommerceDoc datos)
+		{
+			try
+			{
+				string ruta_pago = string.Empty;
+
+				if (datos.GuidComprador != Guid.Empty)
+				{
+					Ctrl_EcommerceComprador ctrl_comprador = new Ctrl_EcommerceComprador(autenticacion);
+					TblEcommerceComprador datos_comprador = ctrl_comprador.Consultar(datos.GuidComprador.Value);
+
+					datos.StrDataComprador = JsonConvert.SerializeObject(datos_comprador);
+				}
+
+				datos = this.Insertar(datos);
+
+				ruta_pago = this.IniciarPago(datos.Guid);
+
+				return ruta_pago;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
 		public TblEcommerceDoc VerificarPago(TblPasarelaPagosPI ObjetoPago, Guid StrIdSeguridadDoc)
 		{
 			try
@@ -553,7 +579,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 								ctrl_documentos.Edit(documento);
 							}
 						}
-						
+
 						try
 						{
 							if (documento_ecommerce.StrDataComprador != null)
@@ -569,7 +595,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 						//Actualiza informción del pago en TblEcommerceDoc, según información recibida de plataforma intermedia.
 						documento_ecommerce.StrDataPagoE = JsonConvert.SerializeObject(ObjetoPago);
-						documento_ecommerce.IntEstadoPagoE = (short)ObjetoPago.IntPagoEstado;						
+						documento_ecommerce.IntEstadoPagoE = (short)ObjetoPago.IntPagoEstado;
 						documento_ecommerce = _ecommerceDoc.Actualizar(documento_ecommerce);
 					}
 				}

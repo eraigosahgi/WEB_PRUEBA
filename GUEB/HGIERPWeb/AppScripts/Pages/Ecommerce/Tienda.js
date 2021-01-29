@@ -213,6 +213,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		}
 
 		function CargarFiltros() {
+
 			$rootScope.OcultarPaneles();
 			$("#FiltrosEcommerce").show();
 			$("#ListaProductosEcommerce").show();
@@ -374,11 +375,9 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			}
 
 			if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {
-				console.log("pasa");
 				precio_tercero = true;
 				id_comprador = sessionStorage.getItem("IdUser");
 			} else {
-				console.log("no pasa");
 				precio_tercero = false;
 				id_comprador = "00000000-0000-0000-0000-000000000000";
 			}
@@ -656,6 +655,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			$("#PnlVerificarCuentaComprador").hide();
 			$("#PnlRestablecerClaveComprador").hide();
 			$("#PnlRegistroComprador").hide();
+			$("#PnlMenuComprador").hide();
 			$("#PnlMenuMicuenta").hide();
 			$("#PnlMenuMisPedidos").hide();
 			$("#PnlPedidoEnCurso").hide();
@@ -670,15 +670,10 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
 		}
 
-		$rootScope.RecargarCarrito = function (data, recargar) {
+		$rootScope.RecargarCarrito = function () {
 
 			$('#ItemAutenticarComprador').hide();
 			$('#ItemMenuComprador').show();
-
-			if (data != null) {
-				sessionStorage.setItem("IdUser", data.Guid);
-				sessionStorage.setItem("NameUser", data.StrNombres);
-			}
 
 			$('#LblNombreComprador').text(sessionStorage.getItem("NameUser"));
 
@@ -692,6 +687,12 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			} else {
 				$rootScope.PedidoEnCurso();
 			}
+		}
+
+		$rootScope.SessionComprador = function (data) {
+			sessionStorage.setItem("IdUser", data.Guid);
+			sessionStorage.setItem("NameUser", data.StrNombres);
+			sessionStorage.setItem("CorreoComprador", data.StrMail);
 		}
 
 		$rootScope.CerrarFormulario = function () {

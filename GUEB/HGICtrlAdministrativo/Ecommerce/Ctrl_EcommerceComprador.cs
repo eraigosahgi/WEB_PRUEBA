@@ -267,8 +267,49 @@ namespace HGICtrlAdministrativo.Ecommerce
 			return objeto_retorno;
 		}
 
-		#endregion
+		/// <summary>
+		/// Actualiza la información del comprador en base de datos
+		/// </summary>
+		/// <param name="objeto"></param>
+		/// <returns></returns>
+		public TblEcommerceComprador ActualizarComprador(TblEcommerceComprador objeto)
+		{
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
+				TblEcommerceComprador tbl_comprador = this.Consultar(objeto.StrTipoId, objeto.IntIdentificacion);
+
+				if (tbl_comprador == null)
+					throw new ApplicationException(string.Format("La Identificacion {0}-{1} no se encuentra registrado en nuestra plataforma.", objeto.StrTipoId, objeto.IntIdentificacion));
+
+
+				if (!tbl_comprador.StrMail.Equals(objeto.StrMail))
+				{
+					TblEcommerceComprador tbl_comprador_correo = this.ConsultarPorCorreo(objeto.StrMail);
+					throw new ApplicationException(string.Format("El Correo Electrónico {0} ya se encuentra registrado en nuestra plataforma.", objeto.StrMail));
+				}
+
+				tbl_comprador.StrNombres = objeto.StrNombres;
+				tbl_comprador.StrApellidos = objeto.StrApellidos;
+				tbl_comprador.StrMail = objeto.StrMail;
+				tbl_comprador.StrTelefono = objeto.StrTelefono;
+				tbl_comprador.StrDireccion = objeto.StrDireccion;
+				tbl_comprador.StrCiudad = objeto.StrCiudad;
+				tbl_comprador.StrCodPostal = objeto.StrCodPostal;
+
+				objeto = this.Actualizar(tbl_comprador);
+			}
+			catch (Exception e)
+			{
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
+
+			return objeto;
+		}
+
+		#endregion
 
 		#region Validaciones
 

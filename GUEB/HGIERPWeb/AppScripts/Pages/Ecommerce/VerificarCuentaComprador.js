@@ -67,12 +67,14 @@
 					};
 
 					SrvEcommerceComprador.ValidarCorreo(datos).then(function (data) {
-						$rootScope.OcultarPaneles();
-						$("#ListaProductosEcommerce").show();
 
 						LoadSwalBasic('info', 'Notificación', 'Tu cuenta ha sido validada con éxito.', 'btn btn-info', 'Aceptar');
 
-						$rootScope.RecargarCarrito(data);
+						$rootScope.SessionComprador(data);
+						
+						setTimeout(function () {
+							window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
+						}, 400);
 
 					}, function errorCallback(response) {
 						$('#wait').hide();
@@ -137,7 +139,7 @@
 							$rootScope.CargarFormValidarCuenta();
 						}
 						else if (data == 3) {
-							//formulario registro
+							$rootScope.CargarFormRegistrarComprador();
 						}
 
 					}, function errorCallback(response) {

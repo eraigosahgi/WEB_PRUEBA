@@ -3,9 +3,26 @@
 })
 app.service('SrvEcommerceComprador', function ($http, $location, $q) {
 
+	this.Obtener = function (id_comprador) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceComprador/Obtener?id_comprador=' + id_comprador, method: 'Get' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 
 	this.Insertar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceComprador/Insertar', data: datos, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.Actualizar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceComprador/Actualizar', data: datos, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -23,7 +40,7 @@ app.service('SrvEcommerceComprador', function ($http, $location, $q) {
 	}
 
 	this.EnviarCodigoVerificacion = function (correo_comprador) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceComprador/ValidarExistencia?correo_comprador=' + correo_comprador, method: 'Put' }).then(function (response) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceComprador/EnviarCodigoVerificacion?correo_comprador=' + correo_comprador, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

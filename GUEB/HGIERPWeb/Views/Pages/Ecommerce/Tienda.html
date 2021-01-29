@@ -61,32 +61,32 @@
 
 
 	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
-	<script src="../../../AppScripts/Config.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Pages/Ecommerce/Tienda.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Pages/Ecommerce/DetalleProducto.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Pages/Ecommerce/DetalleOrden.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Pages/Ecommerce/DetalleCompra.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Pages/Ecommerce/DetalleProducto.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Pages/Ecommerce/ConfirmarCompra.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Pages/Ecommerce/AutenticacionComprador.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Pages/Ecommerce/RestablecerClaveComprador.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Pages/Ecommerce/VerificarCuentaComprador.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/PedidoEnCurso.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Pages/Ecommerce/RegistroComprador.js?vjs2020614"></script>
-	
+	<script src="../../../AppScripts/Config.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/Tienda.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleProducto.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleOrden.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleCompra.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleProducto.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/ConfirmarCompra.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/AutenticacionComprador.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/RestablecerClaveComprador.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/VerificarCuentaComprador.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/PedidoEnCurso.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/RegistroComprador.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/OpcionesMenu.js?vjs2020618"></script>
 
-	<script src="../../../AppScripts/Services/Interceptor.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Services/General/SrvComboTabla.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Services/Login/SrvAutenticacion.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Services/Administrativo/Productos/SrvProdParametro1.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Services/Administrativo/Productos/Generales/SrvCategoriasProd.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Services/Administrativo/Productos/SrvProductos.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Services/Registro/SrvLicenciamiento.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Services/General/Localizacion/SrvCiudades.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Services/Ecommerce/SrvEcommerceDoc.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Services/General/DatosFijos.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Services/Ecommerce/SrvProcesosEcommerce.js?vjs2020614"></script>
-	<script src="../../../AppScripts/Services/Configuracion/SrvEmpresas.js?vjs2020614"></script>
+	<script src="../../../AppScripts/Services/Interceptor.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Services/General/SrvComboTabla.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Services/Login/SrvAutenticacion.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Services/Administrativo/Productos/SrvProdParametro1.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Services/Administrativo/Productos/Generales/SrvCategoriasProd.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Services/Administrativo/Productos/SrvProductos.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Services/Registro/SrvLicenciamiento.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Services/General/Localizacion/SrvCiudades.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Services/Ecommerce/SrvEcommerceDoc.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Services/General/DatosFijos.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Services/Ecommerce/SrvProcesosEcommerce.js?vjs2020618"></script>
+	<script src="../../../AppScripts/Services/Configuracion/SrvEmpresas.js?vjs2020618"></script>
 	<script src="../../../AppScripts/Services/Ecommerce/SrvEcommerceComprador.js"></script>
 
 
@@ -188,7 +188,7 @@
 							</a>
 
 							<div class="dropdown-menu dropdown-menu-right">
-								<a href="#" class="dropdown-item"><i class="icon-user-lock"></i>Mi Cuenta</a>
+								<a href="#" class="dropdown-item" data-ng-click="CargarFormRegistrarComprador();"><i class="icon-vcard"></i>Mis Datos</a>
 								<a href="#" class="dropdown-item"><i class="icon-paste2"></i>Mis Pedidos</a>
 								<div class="dropdown-divider"></div>
 								<a href="#" class="dropdown-item" data-ng-click="CerrarSesion();"><i class="icon-switch"></i>Cerrar Mi Cuenta</a>
@@ -199,6 +199,10 @@
 					</ul>
 				</div>
 
+			</div>
+
+			<div id="PnlMenuComprador" class="card-box" style="margin-left:30%; display:none;">
+				<div data-ng-include="'/Views/Pages/Ecommerce/MenuComprador/OpcionesMenu.html'"></div>
 			</div>
 
 			<ul class="fab-menu fab-menu-fixed fab-menu-bottom-right" data-fab-toggle="click" style="cursor:pointer">
@@ -357,51 +361,46 @@
 
 			</div>
 
-			<div id="PnlDetalleProducto" class="card-box" style="padding:40px; display:none;">
+			<div id="PnlDetalleProducto" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%; display:none;">
 				<div data-ng-include="'/Views/Pages/Ecommerce/DetalleProducto.html'"></div>
 			</div>
 
-			<div id="PnlDetalleOrden" class="card-box" style="padding:40px; display:none;">
+			<div id="PnlDetalleOrden" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%;  display:none;">
 				<div data-ng-include="'/Views/Pages/Ecommerce/DetalleOrden.html'"></div>
 			</div>
 
-			<div id="PnlConfirmarCompra" class="card-box" style="padding:40px; display:none;">
+			<div id="PnlConfirmarCompra" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%; display:none;">
 				<div data-ng-include="'/Views/Pages/Ecommerce/ConfirmarCompra.html'"></div>
 			</div>
 
-			<div id="PnlDetalleCompra" class="card-box" style="padding:40px; display:none;">
+			<div id="PnlDetalleCompra" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%; display:none;">
 				<div data-ng-include="'/Views/Pages/Ecommerce/DetalleCompra.html'"></div>
-			</div>
-
-
-			<div id="PnlAutenticacionComprador" class="card-box" style="padding:40px; display:none;">
-				<div data-ng-include="'/Views/Pages/Ecommerce/AutenticacionComprador.html'"></div>
-			</div>
-
-			<div id="PnlVerificarCuentaComprador" class="card-box" style="padding:40px; display:none;">
-				<div data-ng-include="'/Views/Pages/Ecommerce/VerificarCuentaComprador.html'"></div>
-			</div>
-
-			<div id="PnlRestablecerClaveComprador" class="card-box" style="padding:40px; display:none;">
-				<div data-ng-include="'/Views/Pages/Ecommerce/RestablecerClaveComprador.html'"></div>
-			</div>
-
-			<div id="PnlRegistroComprador" class="card-box" style="padding:40px; display:none;">
-				<div data-ng-include="'/Views/Pages/Ecommerce/RegistroComprador.html'"></div>
 			</div>
 
 
 			<!-- Páginas Menú Comprador -->
 
-			<div id="PnlMenuMicuenta" class="card-box" style="padding:40px; display:none;">
-				<div data-ng-include="'/Views/Pages/Ecommerce/MenuComprador/MiCuenta.html'"></div>
+			<div id="PnlAutenticacionComprador" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%; display:none;">
+				<div data-ng-include="'/Views/Pages/Ecommerce/AutenticacionComprador.html'"></div>
 			</div>
 
-			<div id="PnlMenuMisPedidos" class="card-box" style="padding:40px; display:none;">
+			<div id="PnlVerificarCuentaComprador" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%;  display:none;">
+				<div data-ng-include="'/Views/Pages/Ecommerce/VerificarCuentaComprador.html'"></div>
+			</div>
+
+			<div id="PnlRestablecerClaveComprador" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%;  display:none;">
+				<div data-ng-include="'/Views/Pages/Ecommerce/RestablecerClaveComprador.html'"></div>
+			</div>
+
+			<div id="PnlRegistroComprador" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%; display:none;">
+				<div data-ng-include="'/Views/Pages/Ecommerce/RegistroComprador.html'"></div>
+			</div>
+
+			<div id="PnlMenuMisPedidos" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%; display:none;">
 				<div data-ng-include="'/Views/Pages/Ecommerce/MenuComprador/MisPedidos.html'"></div>
 			</div>
 
-			<div id="PnlPedidoEnCurso" class="card-box" style="padding:40px; display:none;">
+			<div id="PnlPedidoEnCurso" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%; display:none;">
 				<div data-ng-include="'/Views/Pages/Ecommerce/MenuComprador/PedidoEnCurso.html'"></div>
 			</div>
 

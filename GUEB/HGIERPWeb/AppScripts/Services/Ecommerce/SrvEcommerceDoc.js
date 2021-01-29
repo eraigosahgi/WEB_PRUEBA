@@ -22,6 +22,15 @@ app.service('SrvEcommerceDoc', function ($http, $location, $q) {
 		});
 	}
 
+	this.PagoDirecto = function (EcommerceDoc) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/PagoDirecto/', data: EcommerceDoc, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	this.ConfirmarCompra = function (id_seguridad) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/ConfirmarCompra?id_seguridad=' + id_seguridad, method: 'Post' }).then(function (response) {
 			return response.data;

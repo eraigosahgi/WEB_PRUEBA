@@ -67,8 +67,8 @@
 
 					SrvEcommerceComprador.Autenticar(datos).then(function (data) {
 
-						$rootScope.OcultarPaneles();
-						$rootScope.RecargarCarrito(data, true);
+						$rootScope.SessionComprador(data);
+						
 						window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
 
 					}, function errorCallback(response) {

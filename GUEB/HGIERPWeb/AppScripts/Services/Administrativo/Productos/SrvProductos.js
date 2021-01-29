@@ -82,7 +82,7 @@
 	+ '&texto_filtro=' + texto_filtro + '&orden_datos=' + orden_datos + '&precio_tercero=' + precio_tercero).then(function (response) {
 		return response.data;
 	}, function (response) {
-		rrorGeneral(response.data);
+		ErrorGeneral(response.data);
 		return $q.reject(response.data);
 	});
 	}

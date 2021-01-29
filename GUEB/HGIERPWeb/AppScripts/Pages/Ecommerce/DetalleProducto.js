@@ -3,7 +3,7 @@
 	var scroll = 0;
 
 	$rootScope.consultarDetalleProducto = function (codigo, plantilla, control) {
-		SrvProductos.ObtenerEcommerce(codigo, "*", "*", sessionStorage.getItem("RutaServicios"), 1, 0, false, 0, 0, 0, "*", 0, true).then(function (data) {
+		SrvProductos.ObtenerEcommerce("00000000-0000-0000-0000-000000000000", codigo, "*", "*", sessionStorage.getItem("RutaServicios"), 1, 0, false, 0, 0, 0, "*", 0, true, false).then(function (data) {
 			try {
 				scroll = $(window).scrollTop();
 			} catch (e) {
@@ -29,7 +29,7 @@
 				width: "100%",
 				height: "100%",
 				swipeEnabled: true,
-				showIndicator: true,				
+				showIndicator: true,
 				onContentReady: function () {
 					$('.dx-gallery-item-image')
 						.on('dxpinch', function (args) {
@@ -58,17 +58,6 @@
 		onClick: function (e) {
 			$("#Cant" + nombre_control).dxNumberBox({ value: $("#intcantidad").dxNumberBox('instance').option('value') });
 			$("#BtnAgregar" + nombre_control).click();
-		}
-	});
-
-	$("#btnCerrarDetalle").dxButton({
-		type: 'default',
-		icon: 'close',
-		useSubmitBehavior: false,
-		onClick: function (e) {
-			$("#ListaProductosEcommerce").show();
-			$("#PnlDetalleProducto").hide();
-			window.scroll(0, scroll);
 		}
 	});
 
