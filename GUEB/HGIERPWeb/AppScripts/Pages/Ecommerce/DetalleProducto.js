@@ -15,10 +15,8 @@
 			$("#PnlDetalleProducto").show();
 			ObtenerCantidaddelCarrito(data[0].IdSeguridad);
 
-			console.log(data[0].imagenes);
-
 			var lista_imagenes = [];
-			var imagenes = data[0].imagenes;
+			var imagenes = data[0].Imagenes;
 			for (var i = 0; i < imagenes.length; i++) {
 				lista_imagenes.push(imagenes[i].imagen);
 			}

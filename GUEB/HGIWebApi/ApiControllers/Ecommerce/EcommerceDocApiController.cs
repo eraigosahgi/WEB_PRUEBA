@@ -20,6 +20,7 @@ using System.Web.Http;
 using System.Web.Script.Serialization;
 using WebApi.Jwt;
 using WebApi.Jwt.Filters;
+using static HGICtrlAdministrativo.Ecommerce.Ctrl_EcommerceDoc;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -39,8 +40,25 @@ namespace HGIWebApi.ApiControllers
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
 				TblEcommerceDoc doc_ecommerce = ctrl_ecommerce_doc.Consultar(IdSeguridad);
 
+				var response = new
+				{
+					doc_ecommerce.DatFecha,
+					doc_ecommerce.DatFechaDocumento,
+					doc_ecommerce.Guid,
+					doc_ecommerce.GuidComprador,
+					doc_ecommerce.GuidDocumento,
+					doc_ecommerce.IntDocumento,
+					doc_ecommerce.IntEmpresa,
+					doc_ecommerce.IntEstadoPagoE,
+					doc_ecommerce.IntTransaccion,
+					doc_ecommerce.StrDataCarroCompras,
+					doc_ecommerce.StrDataComprador,
+					doc_ecommerce.StrDataPagoE,
+					doc_ecommerce.StrObservaciones
+				};
+
 				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, doc_ecommerce);
+				return Request.CreateResponse(HttpStatusCode.OK, response);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -60,17 +78,33 @@ namespace HGIWebApi.ApiControllers
 		[Route("api/EcommerceDoc/Insertar")]
 		public HttpResponseMessage Insertar(TblEcommerceDoc EcommerceDoc)
 		{
-
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
 
 				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
 
-				var resultado = _ecommerceDoc.Insertar(EcommerceDoc);
+				TblEcommerceDoc doc_ecommerce = _ecommerceDoc.Insertar(EcommerceDoc);
+
+				var response = new
+				{
+					doc_ecommerce.DatFecha,
+					doc_ecommerce.DatFechaDocumento,
+					doc_ecommerce.Guid,
+					doc_ecommerce.GuidComprador,
+					doc_ecommerce.GuidDocumento,
+					doc_ecommerce.IntDocumento,
+					doc_ecommerce.IntEmpresa,
+					doc_ecommerce.IntEstadoPagoE,
+					doc_ecommerce.IntTransaccion,
+					doc_ecommerce.StrDataCarroCompras,
+					doc_ecommerce.StrDataComprador,
+					doc_ecommerce.StrDataPagoE,
+					doc_ecommerce.StrObservaciones
+				};
 
 				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+				return Request.CreateResponse(HttpStatusCode.OK, response);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -98,8 +132,26 @@ namespace HGIWebApi.ApiControllers
 
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
 				TblEcommerceDoc doc_ecommerce = ctrl_ecommerce_doc.VerificarPago(datos_pago, Guid.Empty);
+
+				var response = new
+				{
+					doc_ecommerce.DatFecha,
+					doc_ecommerce.DatFechaDocumento,
+					doc_ecommerce.Guid,
+					doc_ecommerce.GuidComprador,
+					doc_ecommerce.GuidDocumento,
+					doc_ecommerce.IntDocumento,
+					doc_ecommerce.IntEmpresa,
+					doc_ecommerce.IntEstadoPagoE,
+					doc_ecommerce.IntTransaccion,
+					doc_ecommerce.StrDataCarroCompras,
+					doc_ecommerce.StrDataComprador,
+					doc_ecommerce.StrDataPagoE,
+					doc_ecommerce.StrObservaciones
+				};
+
 				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, doc_ecommerce);
+				return Request.CreateResponse(HttpStatusCode.OK, response);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -134,10 +186,30 @@ namespace HGIWebApi.ApiControllers
 				TblPasarelaPagosPI datos_pago = Ctrl_Pagos.VerificarPagoApi(datos_pago_bd.StrIdSeguridadDoc, datos_pago_bd.StrIdSeguridadRegistro, ruta_plataforma);
 
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
-				TblEcommerceDoc doc_ecommerce = ctrl_ecommerce_doc.VerificarPago(datos_pago, GuidEcommerceDoc);
+				TblEcommerceDoc datos = ctrl_ecommerce_doc.VerificarPago(datos_pago, GuidEcommerceDoc);
+
+				var response = new
+				{
+					datos.DatFecha,
+					datos.DatFechaDocumento,
+					datos.Guid,
+					datos.GuidComprador,
+					datos.GuidDocumento,
+					datos.IntDocumento,
+					datos.IntEmpresa,
+					datos.IntEstadoPagoE,
+					datos.IntTransaccion,
+					datos.StrDataCarroCompras,
+					datos.StrDataComprador,
+					StrObservaciones = (!string.IsNullOrWhiteSpace(datos.StrObservaciones)) ? datos.StrObservaciones : "N/A",
+					ValorCompra = ctrl_ecommerce_doc.ObtenerTotalPedido(datos.StrDataCarroCompras),
+					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
+					datos.IntEstadoPedido,
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido)),
+				};
 
 				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, doc_ecommerce);
+				return Request.CreateResponse(HttpStatusCode.OK, response);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -153,7 +225,7 @@ namespace HGIWebApi.ApiControllers
 		}
 
 		[JwtAuthentication]
-		[HttpPost]
+		[HttpPut]
 		[Route("api/EcommerceDoc/IniciarPago")]
 		public HttpResponseMessage IniciarPago(Guid id_seguridad)
 		{
@@ -217,7 +289,24 @@ namespace HGIWebApi.ApiControllers
 			{
 				TblEcommerceDoc doc_ecommerce = ProcesarPago(this.Request.Headers);
 
-				return Request.CreateResponse(HttpStatusCode.OK, doc_ecommerce);
+				var response = new
+				{
+					doc_ecommerce.DatFecha,
+					doc_ecommerce.DatFechaDocumento,
+					doc_ecommerce.Guid,
+					doc_ecommerce.GuidComprador,
+					doc_ecommerce.GuidDocumento,
+					doc_ecommerce.IntDocumento,
+					doc_ecommerce.IntEmpresa,
+					doc_ecommerce.IntEstadoPagoE,
+					doc_ecommerce.IntTransaccion,
+					doc_ecommerce.StrDataCarroCompras,
+					doc_ecommerce.StrDataComprador,
+					doc_ecommerce.StrDataPagoE,
+					doc_ecommerce.StrObservaciones
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -298,5 +387,133 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/EcommerceDoc/RecalcularListaSeleccion")]
+		public HttpResponseMessage RecalcularListaSeleccion(ObjRecalcular objeto)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
+
+				string result = _ecommerceDoc.RecalcularListaSeleccion(objeto);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, result);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/EcommerceDoc/ObtenerDocumentoComprador")]
+		public HttpResponseMessage ObtenerDocumentoComprador(Guid id_comprador, short estado)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
+
+				var resultado = _ecommerceDoc.ObtenerDocumentoComprador(id_comprador, estado);
+
+				var result = resultado.Select(datos => new
+				{
+					datos.DatFecha,
+					datos.DatFechaDocumento,
+					datos.Guid,
+					datos.GuidComprador,
+					datos.GuidDocumento,
+					datos.IntDocumento,
+					datos.IntEmpresa,
+					datos.IntEstadoPagoE,
+					datos.IntTransaccion,
+					datos.StrDataCarroCompras,
+					datos.StrDataComprador,
+					StrObservaciones = (!string.IsNullOrWhiteSpace(datos.StrObservaciones)) ? datos.StrObservaciones : "N/A",
+					ValorCompra = _ecommerceDoc.ObtenerTotalPedido(datos.StrDataCarroCompras),
+					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
+					datos.IntEstadoPedido,
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido))
+				});
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, result);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/EcommerceDoc/CancelarPedido")]
+		public HttpResponseMessage CancelarPedido(Guid id_seguridad)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Consultar, User);
+
+				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
+				TblEcommerceDoc datos = ctrl_ecommerce_doc.CancelarPedido(id_seguridad);
+
+				var response = new
+				{
+					datos.DatFecha,
+					datos.DatFechaDocumento,
+					datos.Guid,
+					datos.GuidComprador,
+					datos.GuidDocumento,
+					datos.IntDocumento,
+					datos.IntEmpresa,
+					datos.IntEstadoPagoE,
+					datos.IntTransaccion,
+					datos.StrDataCarroCompras,
+					datos.StrDataComprador,
+					StrObservaciones = (!string.IsNullOrWhiteSpace(datos.StrObservaciones)) ? datos.StrObservaciones : "N/A",
+					ValorCompra = ctrl_ecommerce_doc.ObtenerTotalPedido(datos.StrDataCarroCompras),
+					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
+					datos.IntEstadoPedido,
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido))
+				};
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
 	}
 }

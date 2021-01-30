@@ -30,19 +30,23 @@ namespace HGICtrlAdministrativo.Productos
 
 		public class ProductoEcommerce
 		{
+			public string CodigoControl { get; set; }
 			public string CodigoProducto { get; set; }
 			public string DescripcionProducto { get; set; }
-			public string CodigoUnidadPrincipal { get; set; }
+			public string ImagenPresentacion { get; set; }
 			public decimal PorcentajeIva { get; set; }
-			public decimal ValorIva { get; set; }
 			public decimal PrecioLista { get; set; }
 			public decimal PrecioConIva { get; set; }
 			public decimal PrecioSinIva { get; set; }
 			public decimal ValorDescuento { get; set; }
-			public string ImagenPresentacion { get; set; }
+			public decimal ValorIva { get; set; }
+			public int CantidadProducto { get; set; }
+			public decimal PrecioTotal { get; set; }
+			public string CodigoUnidadPrincipal { get; set; }
 			public Guid IdSeguridad { get; set; }
+			public string ClaveSeguridad { get; set; }
 			public string DescrcipcionCorta { get; set; }
-			public List<Imagenes> imagenes { get; set; }
+			public List<Imagenes> Imagenes { get; set; }
 		}
 
 		public class Imagenes
@@ -122,7 +126,25 @@ namespace HGICtrlAdministrativo.Productos
 			return datos;
 		}
 
-		public object ConsultarEcommerce(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false)
+		/// <summary>
+		/// Obtiene la lista de productos para ecommerce
+		/// </summary>
+		/// <param name="id_comprador">guid de seguridad del comprador, se emplea para el calculo de precios</param>
+		/// <param name="codigo_producto">código del producto</param>
+		/// <param name="codigo_categoria"></param>
+		/// <param name="codigo_parametro1"></param>
+		/// <param name="ip_imagenes">ip publica de servicios api rest para cargar las imagenes</param>
+		/// <param name="cantidad_registros">número de registros por página</param>
+		/// <param name="cantidad_omision">número de registros omitidos</param>
+		/// <param name="filtra_precios">indica si obtiene los productos por rango de precio</param>
+		/// <param name="menor_precio">rango menor filtro por precio</param>
+		/// <param name="mayor_precio">rango mayor filtro pot precio</param>
+		/// <param name="tipo_filtro">1: filtra por código - 2: filtra por descripción</param>
+		/// <param name="texto_filtro">texto para el filtro de búsqueda según tipo_filtro</param>
+		/// <param name="orden_datos">1: ordena por código - 2: ordena por descripción - 3: ordena por precio (no disponible)</param>
+		/// <param name="precio_tercero">indica si los precios serán cargados por tercero</param>
+		/// <returns></returns>
+		public List<ProductoEcommerce> ConsultarEcommerce(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false)
 		{
 			try
 			{
@@ -263,9 +285,6 @@ namespace HGICtrlAdministrativo.Productos
 				if (lista_defecto)
 					lista_precio = (datos_cia.IntListaPreciosDef == 0) ? 1 : datos_cia.IntListaPreciosDef;
 
-
-
-
 				//Cantidad de decimales para el detalle del documento
 				int decimales_detalle = transaccion.IntDecimalesDet;
 
@@ -309,7 +328,7 @@ namespace HGICtrlAdministrativo.Productos
 					item_producto.DescrcipcionCorta = item.StrDescripcionCorta;
 
 					#region Imagenes
-					item_producto.imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", item.StrIdProducto).Select(d => new Imagenes
+					item_producto.Imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", item.StrIdProducto).Select(d => new Imagenes
 					{
 						IntOrden = d.IntOrden,
 						//imagen = Cl_Archivos.ValidarExistenciaArchivoUrl(string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)) ? string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad) : string.Empty

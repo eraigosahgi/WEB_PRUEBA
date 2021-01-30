@@ -1,12 +1,45 @@
 ﻿app.controller('ControllerAutenticacionComprador', function ControllerAutenticacionComprador($scope, $rootScope, $http, $location, SrvEcommerceComprador) {
 
+	var summary_ValidarCamposAutenticacion = "summary_ValidarCamposAutenticacion";
+	$("#summary_ValidarCamposAutenticacion").dxValidationSummary({ validationGroup: summary_ValidarCamposAutenticacion });
+
+	var correo_comprador = "", clave_comprador = "";
+
+	$("#BtnAutenticarComprador").dxButton({
+		tabIndex: 2,
+		type: 'default',
+		text: 'Autenticarme',
+		icon: 'user',
+		useSubmitBehavior: false,
+		validationGroup: summary_ValidarCamposAutenticacion,
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+
+				var datos = {
+					correo_comprador: correo_comprador,
+					clave_comprador: clave_comprador
+				};
+
+				SrvEcommerceComprador.Autenticar(datos).then(function (data) {
+
+					$rootScope.SessionComprador(data);
+
+					window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
+
+				}, function errorCallback(response) {
+					$('#wait').hide();
+					swal.fire({
+						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+					});
+				});
+
+			}
+		}
+	});
+
 	//Carga el formulario para autenticar los compradores
 	$rootScope.CargarFormAutenticacion = function () {
-
-		var summary_ValidarCamposAutenticacion = "summary_ValidarCamposAutenticacion";
-		$("#summary_ValidarCamposAutenticacion").dxValidationSummary({ validationGroup: summary_ValidarCamposAutenticacion });
-
-		var correo_comprador = "", clave_comprador = "";
 
 		$rootScope.OcultarPaneles();
 		$("#PnlAutenticacionComprador").show();
@@ -50,37 +83,6 @@
 			}]
 		});
 
-		$("#BtnAutenticarComprador").dxButton({
-			tabIndex: 2,
-			type: 'default',
-			text: 'Acceder',
-			useSubmitBehavior: false,
-			validationGroup: summary_ValidarCamposAutenticacion,
-			onClick: function (e) {
-				var result = e.validationGroup.validate();
-				if (result.isValid) {
-
-					var datos = {
-						correo_comprador: correo_comprador,
-						clave_comprador: clave_comprador
-					};
-
-					SrvEcommerceComprador.Autenticar(datos).then(function (data) {
-
-						$rootScope.SessionComprador(data);
-						
-						window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
-
-					}, function errorCallback(response) {
-						$('#wait').hide();
-						swal.fire({
-							title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-						});
-					});
-
-				}
-			}
-		});
 
 	}
 

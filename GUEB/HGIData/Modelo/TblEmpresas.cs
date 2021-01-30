@@ -582,6 +582,9 @@ namespace HGIData.Modelo
         public string StrVendedorDocEcommerce { get; set; }
         public string StrBodegaDocEcommerce { get; set; }
         public string StrRutaFisica { get; set; }
+        public Nullable<short> IntDiasXDependencia { get; set; }
+        public Nullable<short> IntPasaValorCero { get; set; }
+        public short IntF6ProdutosSinSaldo { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }

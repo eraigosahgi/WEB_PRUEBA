@@ -25,6 +25,7 @@ namespace HGIERPWeb.Controllers.Pagos
 				Ctrl_Pagos ctrl_pagos = new Ctrl_Pagos();
 
 				objeto_base.StrIdSeguridadComercio = new Guid(id_comercio);
+				objeto_base.IntIdAplicativo = AplicativosPlataforma.Happgi.GetHashCode();
 				string datos_peticion = ctrl_pagos.IniciarPago(objeto_base, completar);
 
 				string ruta_plataforma = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");

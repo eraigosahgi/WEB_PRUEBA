@@ -6,6 +6,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using static HGICtrlAdministrativo.Ecommerce.Ctrl_EcommerceDoc;
+using static HGICtrlAdministrativo.Productos.Ctrl_Productos;
 
 namespace HGIERPWeb.Controllers.Ecommerce
 {
@@ -15,7 +16,7 @@ namespace HGIERPWeb.Controllers.Ecommerce
 		[AllowAnonymous]
 		[HttpPost]
 		[Route("Api/ProcesosEcommerce/GenerarClave")]
-		public HttpResponseMessage GenerarClave(ObjCarroCompras producto)
+		public HttpResponseMessage GenerarClave(ProductoEcommerce producto)
 		{
 			try
 			{
@@ -34,7 +35,7 @@ namespace HGIERPWeb.Controllers.Ecommerce
 		[AllowAnonymous]
 		[HttpPost]
 		[Route("Api/ProcesosEcommerce/ValidarItems")]
-		public HttpResponseMessage ValidarItems(List<ObjCarroCompras> lista_productos)
+		public HttpResponseMessage ValidarItems(List<ProductoEcommerce> lista_productos)
 		{
 			try
 			{

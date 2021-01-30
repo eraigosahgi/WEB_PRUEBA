@@ -41,7 +41,7 @@ app.service('SrvEcommerceDoc', function ($http, $location, $q) {
 	}
 
 	this.IniciarPago = function (id_seguridad) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/IniciarPago?id_seguridad=' + id_seguridad, method: 'Post' }).then(function (response) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/IniciarPago?id_seguridad=' + id_seguridad, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -59,6 +59,32 @@ app.service('SrvEcommerceDoc', function ($http, $location, $q) {
 	}
 
 
+	this.RecalcularListaSeleccion = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/RecalcularListaSeleccion', data: datos, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ObtenerDocumentoComprador = function (id_comprador, estado) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/ObtenerDocumentoComprador?id_comprador=' + id_comprador + '&estado=' + estado, method: 'Get' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.CancelarPedido = function (id_seguridad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/CancelarPedido?id_seguridad=' + id_seguridad, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 
 	////Duplicar Comprobante
 	//this.DuplicarComprobante = function (comprobante, documento_actual, comprobante_referencia, documento_referencia) {

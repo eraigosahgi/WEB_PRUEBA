@@ -18,7 +18,7 @@ namespace HGIData.Modelo
         public short IntEmpresa { get; set; }
         public string StrIdHgi { get; set; }
         public string StrIdPlataforma { get; set; }
-        public short IntEstadoVerificacion { get; set; }
+        public Nullable<short> IntEstadoVerificacion { get; set; }
         public System.DateTime DatFecha { get; set; }
         public string StrTicketId { get; set; }
         public string StrTransaccionPago { get; set; }
@@ -42,5 +42,6 @@ namespace HGIData.Modelo
         public Nullable<int> IntDocPago { get; set; }
         public byte[] StrPeticionInicio { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public bool IntProcesar { get; set; }
     }
 }

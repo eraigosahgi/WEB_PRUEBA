@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HGICtrlUtilidades
+{
+	public enum EstadosCompra
+	{
+		[Description("Cancelado")]
+		Cancelado = 0,
+
+		[Description("Pedido Confirmado")]
+		PedidoConfirmado = 1,
+
+		[Description("Pago en Proceso")]
+		PagoProceso = 2,
+
+		[Description("Pago Aprobado")]
+		PagoAprobado = 3,
+
+		[Description("Pago Rechazado")]
+		PagoRechazado = 4,
+	}
+}

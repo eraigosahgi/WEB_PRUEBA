@@ -31,9 +31,20 @@
 		type: 'default',
 		icon: 'close',
 		useSubmitBehavior: false,
-		onClick: function (e) {
+	});
 
-		}
+	$("#BtnContinuarDetalleOrden").dxButton({
+		type: 'default',
+		icon: 'cart',
+		text: 'Seguir Comprando',
+		useSubmitBehavior: false,
+	});
+
+	$("#BtnFinalizarDetalleOrden").dxButton({
+		type: 'default',
+		icon: 'arrowright',
+		text: 'Finalizar Compra',
+		useSubmitBehavior: false,
 	});
 
 	$scope.CerrarDetalle = function () {
@@ -85,6 +96,7 @@
 				allowFiltering: false,
 				allowSorting: false,
 				cellTemplate: function (container, options) {
+
 					var imagen_producto = $rootScope.GestionarImgPresentacion(options.data.Imagenes);
 					$("<div>").append($("<img height='80px' width='100%' src='" + imagen_producto + "'>")).appendTo(container);
 				}
@@ -208,7 +220,6 @@
 
 		CargarValores();
 	}
-
 
 	$rootScope.FinalizarOrden = function () {
 		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {

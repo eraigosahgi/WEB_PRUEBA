@@ -55,7 +55,7 @@ namespace HGIWebApi.ApiControllers
 			{
 				AutenticacionRespuesta respuesta_token = JwtManager.GenerateTokenEcommerce(respuesta_licenciamiento, true);
 
-				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
+				 return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
 			}
 			catch (Exception excepcion)
 			{

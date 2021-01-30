@@ -9,6 +9,9 @@ namespace HGICtrlUtilidades
 {
 	public enum EstadoPago
 	{
+		[Description("Pago no Iniciado.")]
+		SinIniciar = -1,
+
 		[Description("Pago Rechazado o Nunca Iniciado en la Entidad Financiera.")]
 		Rechazado = 0,
 

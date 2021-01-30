@@ -160,7 +160,7 @@
 	$("#btnConfirmarCompraContinuar").dxButton({
 		tabIndex: 10012,
 		icon: 'todo',
-		text: "Continuar",
+		text: "Confirmar Pedido",
 		type: "default",
 		validationGroup: ValidarConfirmarCompra,
 		onClick: function (e) {
@@ -241,6 +241,7 @@
 		tabIndex: 10015,
 		text: "Seguir Comprando",
 		type: "default",
+		icon: 'cart',
 		onClick: function (e) {
 			$rootScope.OcultarPaneles();
 			$("#PnlConfirmarCompra").hide();

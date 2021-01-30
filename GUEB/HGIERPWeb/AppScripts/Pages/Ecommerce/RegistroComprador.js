@@ -37,6 +37,23 @@
 		$scope.txtRegistroCCiudad = Datos;
 	});
 
+	$("#BtnRegistrarComprador").dxButton({
+		tabIndex: 1000014,
+		text: "Registrarme",
+		type: "default",
+		icon: 'save',
+		validationGroup: summary_ValidarCamposRegistro,
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+				GestionarComprador();
+			}
+		}
+	});
+
+	var summary_ValidarCamposRegistro = "summary_ValidarCamposRegistro";
+	$("#summary_ValidarCamposRegistro").dxValidationSummary({ validationGroup: summary_ValidarCamposRegistro });
+
 	$rootScope.CargarFormRegistrarComprador = function () {
 
 		$rootScope.OcultarPaneles();
@@ -44,10 +61,7 @@
 
 		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined)
 			$rootScope.CrearMenu();
-
-		var summary_ValidarCamposRegistro = "summary_ValidarCamposRegistro";
-		$("#summary_ValidarCamposRegistro").dxValidationSummary({ validationGroup: summary_ValidarCamposRegistro });
-
+					
 		$("#txtRegistroCIdentificacion").dxNumberBox({
 			tabIndex: 100001,
 			value: "",
@@ -149,22 +163,6 @@
 			]
 		});
 
-		$("#BtnRegistrarComprador").dxButton({
-			tabIndex: 1000014,
-			text: "Guardar",
-			type: "default",
-			validationGroup: summary_ValidarCamposRegistro,
-			onClick: function (e) {
-				var result = e.validationGroup.validate();
-				if (result.isValid) {
-
-					console.log(Proceso);
-					GestionarComprador();
-
-				}
-			}
-		});
-
 		//Actualizar lista de departamentos
 		SrvCiudades.ObtenerDepartamentosEcommerce().then(function (data) {
 			Actualiza_Maestro_Departamento_Registro(data);
@@ -188,6 +186,9 @@
 		}
 
 		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {
+			$("#BtnRegistrarComprador").dxButton({
+				text: "Aplicar Cambios",
+			});
 			setTimeout(function () {
 				Proceso = "Editar";
 				$("#PanelClavesRegistro").hide();
@@ -226,6 +227,10 @@
 					type: "required",
 					message: "La Confirmación es requerida."
 				}]
+			});
+
+			$("#BtnRegistrarComprador").dxButton({
+				text: "Registrarme",
 			});
 		}
 

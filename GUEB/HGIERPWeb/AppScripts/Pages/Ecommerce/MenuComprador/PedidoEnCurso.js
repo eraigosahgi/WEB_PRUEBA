@@ -1,71 +1,121 @@
 ﻿app.controller('ControllerPedidoEnCurso', function ControllerPedidoEnCurso($scope, $rootScope, $http, $location, SrvEcommerceDoc) {
 
+	$("#BtnContinuarDetalleAuth").dxButton({
+		tabIndex: 10012,
+		type: 'default',
+		icon: 'cart',
+		text: 'Seguir Comprando',
+		onClick: function () {
+			$rootScope.CerrarFormulario();
+		}
+	});
+
+	$("#BtnPagarDetalleAuth").dxButton({
+		tabIndex: 10012,
+		icon: 'money',
+		text: "Pagar",
+		type: "default",
+		visible: false,
+		onClick: function () {
+			SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra")).then(function (data) {
+				window.location.assign(data);
+			});
+		}
+	});
+
+	$("#BtnConfirmarDetalleAuth").dxButton({
+		tabIndex: 10012,
+		icon: 'todo',
+		text: "Confirmar Pedido",
+		type: "default",
+		visible: true,
+		onClick: function (e) {
+
+			var TblEcommerceDoc =
+			{
+				StrDataCarroCompras: JSON.stringify($scope.SeleccionProductos),
+				GuidComprador: sessionStorage.getItem("IdUser"),
+				StrObservaciones: $("#txtObservacionesCompraAuth").dxTextArea("instance").option().value
+			}
+
+			SrvEcommerceDoc.Guardar(TblEcommerceDoc).then(function (data) {
+
+				sessionStorage.setItem("IdCompra", data.Guid);
+
+				$("#BtnPagarDetalleAuth").dxButton({
+					visible: true,
+				});
+
+				$("#BtnConfirmarDetalleAuth").dxButton({
+					visible: false,
+				});
+
+			}, function errorCallback(response) {
+				$rootScope.OcultarPaneles();
+				$('#wait').hide();
+				$("#PnlConfirmarCompra").hide();
+				$("#ListaProductosEcommerce").show();
+				sessionStorage.removeItem("SeleccionEcommerce");
+				$rootScope.CargarResumenCarrito();
+				swal.fire({
+					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
+			});
+
+		}
+	});
+
 	$rootScope.PedidoEnCurso = function () {
-
-		$rootScope.OcultarPaneles();
-		$("#PnlPedidoEnCurso").show();
-		$rootScope.CrearMenu();
-
-		var lista_seleccion = [];
 
 		var seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
 
-		if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') { } else {
+		if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
+			LoadSwalBasic('info', 'Notificación', 'Debe seleccionar al menos un producto para continuar.', 'btn btn-info', 'Aceptar');
+			$rootScope.CerrarFormulario();
+		} else {
+			$rootScope.OcultarPaneles();
+			$("#PnlPedidoEnCurso").show();
+			$rootScope.CrearMenu();
 
-			lista_seleccion = lista_seleccion = JSON.parse(seleccion_session);
+			var datos_recalcular = {
+				id_comprador: sessionStorage.getItem("IdUser"),
+				seleccion_carrito: sessionStorage.getItem("SeleccionEcommerce"),
+				precio_tercero: true,
+				ip_imagenes: sessionStorage.getItem("RutaServicios"),
+			};
 
-			$scope.DetallePedidoCurso = lista_seleccion;
+			SrvEcommerceDoc.RecalcularListaSeleccion(datos_recalcular).then(function (response) {
 
-			var total_compra = 0;
+				if (response != null && response != "") {
+					sessionStorage.setItem("SeleccionEcommerce", response);
 
-			for (var i = 0; i < lista_seleccion.length; i++) {
-				total_compra = total_compra + lista_seleccion[i].PrecioTotal;
-			}
-			$('#PedidoCurso_TotalCompra').text("$ " + FormatoHgi.monto(total_compra, 2));
-		}
+					var lista_seleccion = [], total_compra = 0;
 
-		$("#txtObservacionesCompraAuth").dxTextArea({
-			value: "",
-		});
+					lista_seleccion = lista_seleccion = JSON.parse(response);
+					$scope.DetallePedidoCurso = lista_seleccion;
 
-		$("#BtnContinuarDetalleAuth").dxButton({
-			tabIndex: 10012,
-			text: "Seguir Comprando",
-			type: "default",
-			onClick: function () {
-				$rootScope.CerrarFormulario();
-			}
-		});
-
-		$("#BtnPagarDetalleAuth").dxButton({
-			tabIndex: 10012,
-			icon: 'money',
-			text: "Pagar",
-			type: "default",
-			onClick: function () {
-				var TblEcommerceDoc =
-					{
-						StrDataCarroCompras: JSON.stringify($scope.SeleccionProductos),
-						GuidComprador: sessionStorage.getItem("IdUser"),
-						StrObservaciones: $("#txtObservacionesCompraAuth").dxTextArea("instance").option().value
+					for (var i = 0; i < lista_seleccion.length; i++) {
+						total_compra = total_compra + lista_seleccion[i].PrecioTotal;
 					}
 
-				console.log(TblEcommerceDoc);
+					$('#PedidoCurso_TotalCompra').text("$ " + FormatoHgi.monto(total_compra, 2));
 
-				SrvEcommerceDoc.PagoDirecto(TblEcommerceDoc).then(function (data) {
-					window.location.assign(data);
-				}, function errorCallback(response) {
-					$('#wait').hide();
-					swal.fire({
-						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+					$("#txtObservacionesCompraAuth").dxTextArea({
+						value: "",
 					});
 
+				}
+
+			}, function errorCallback(response) {
+				$("#ListaProductosEcommerce").hide();
+				$('#wait').hide();
+				swal.fire({
+					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
 				});
-			}
-		});
+			});
+		}
+
 
 	}
-
-
 
 });

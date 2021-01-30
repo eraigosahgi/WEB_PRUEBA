@@ -142,7 +142,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 			}
 			catch (Exception excepcion)
 			{
-				throw new ApplicationException(string.Format("{Error en la verificación del pago en la plataforma .0}", excepcion.Message), excepcion.InnerException);
+				throw new ApplicationException(string.Format("Error en la verificación del pago en la plataforma - {0}", excepcion.Message), excepcion.InnerException);
 			}
 		}
 

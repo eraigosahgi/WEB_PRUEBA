@@ -6,7 +6,7 @@
 			<div data-ng-click="CerrarFormulario()" class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer">X</div>
 		</div>
 		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
-			<h5 style="margin-bottom: 10px;" class="text-center">Detalle de la compra</h5>
+			<h5 style="margin-bottom: 10px;" class="text-center">Pedido en Curso...</h5>
 		</div>
 
 		<div class="col-md-8">
@@ -49,34 +49,39 @@
 					</tbody>
 				</table>
 
-				<table class="table table-centered table-nowrap mb-0">
-					<tbody>
-						<tr class="text-right">
-							<td colspan="2">
-								<h5 class="m-0">Total:</h5>
-							</td>
-							<td class="text-right font-weight-semibold">
-								<label id="PedidoCurso_TotalCompra"></label>
-							</td>
-						</tr>
-					</tbody>
-				</table>
-
 			</div>
 		</div>
-		
+
 		<div class="col-md-1">
 		</div>
 
 		<div class="col-md-3" style="margin-bottom: 10px;">
+
+			<table class="table table-centered table-nowrap mb-0">
+				<tbody>
+					<tr class="text-right">
+						<td colspan="2">
+							<h5 class="m-0">Total:</h5>
+						</td>
+						<td class="text-right font-weight-semibold">
+							<label id="PedidoCurso_TotalCompra"></label>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
 			<div class="form-group">
 				<label for="billing-email-address">Observaciones</label>
 				<div id="txtObservacionesCompraAuth"></div>
 			</div>
-			
+
 			<br />
-			<div id="BtnContinuarDetalleAuth"></div>
-			<div id="BtnPagarDetalleAuth"></div>
+			<div class="text-center">
+				<div id="BtnContinuarDetalleAuth"></div><br />
+				<div id="BtnConfirmarDetalleAuth"></div><br />
+				<div id="BtnPagarDetalleAuth"></div>
+			</div>
+
 		</div>
 	</div>
 

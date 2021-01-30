@@ -1,4 +1,5 @@
 ﻿using HGICtrlAdministrativo.Movimientos;
+using HGICtrlAdministrativo.Productos;
 using HGICtrlGeneral;
 using HGICtrlGeneral.Localizacion;
 using HGICtrlGeneral.PagosElectronicos;
@@ -13,6 +14,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Web;
+using static HGICtrlAdministrativo.Productos.Ctrl_Productos;
 
 namespace HGICtrlAdministrativo.Ecommerce
 {
@@ -66,11 +68,40 @@ namespace HGICtrlAdministrativo.Ecommerce
 			if (tabla_doc == null)
 				throw new ApplicationException("No se encontro documento con el id indicado");
 
-			List<ObjCarroCompras> carro_de_compras = JsonConvert.DeserializeObject<List<ObjCarroCompras>>(tabla_doc.StrDataCarroCompras);
+			List<ProductoEcommerce> carro_de_compras = JsonConvert.DeserializeObject<List<ProductoEcommerce>>(tabla_doc.StrDataCarroCompras);
 
 			List<TblDetalleDocumentos> lista_detalle = ConvertirDetalleDocumento(carro_de_compras);
 
 			return lista_detalle;
+		}
+
+		/// <summary>
+		/// Obtiene los documentos generados para un comprador
+		/// </summary>
+		/// <param name="id_comprador"></param>
+		/// <returns></returns>
+		public List<TblEcommerceDoc> ObtenerDocumentoComprador(Guid id_comprador, short estado)
+		{
+
+			var datos = (from item in context.TblEcommerceDoc
+						 where item.GuidComprador == id_comprador
+						 && item.IntEstadoPedido == estado
+						 select item).ToList();
+
+			return datos;
+		}
+
+		public decimal ObtenerTotalPedido(string datos_compra)
+		{
+			decimal valor_total = 0;
+			List<ProductoEcommerce> carro_de_compras = JsonConvert.DeserializeObject<List<ProductoEcommerce>>(datos_compra);
+
+			foreach (var item in carro_de_compras)
+			{
+				valor_total += item.PrecioTotal;
+			}
+
+			return valor_total;
 		}
 
 		#endregion
@@ -91,39 +122,45 @@ namespace HGICtrlAdministrativo.Ecommerce
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				List<ObjCarroCompras> carro_de_compras = JsonConvert.DeserializeObject<List<ObjCarroCompras>>(objeto.StrDataCarroCompras);
+				List<ProductoEcommerce> carro_de_compras = JsonConvert.DeserializeObject<List<ProductoEcommerce>>(objeto.StrDataCarroCompras);
 
 				Ctrl_ValidacionesEcommerce ctrl_validaciones = new Ctrl_ValidacionesEcommerce();
 				ctrl_validaciones.ValidarItems(carro_de_compras);
 
 				try
 				{
-					if (objeto.TblEcommerceComprador != null)
+					if (objeto.StrDataComprador == null)
 					{
-						Ctrl_EcommerceComprador ctrl_comprador = new Ctrl_EcommerceComprador(autenticacion);
-						TblEcommerceComprador datos_comprador = ctrl_comprador.Consultar(objeto.TblEcommerceComprador.StrTipoId, objeto.TblEcommerceComprador.IntIdentificacion);
+						if (objeto.GuidComprador != null)
+						{
+							Ctrl_EcommerceComprador ctrl_comprador = new Ctrl_EcommerceComprador(autenticacion);
+							TblEcommerceComprador datos_comprador = ctrl_comprador.Consultar(objeto.GuidComprador.Value);
 
-						if (datos_comprador != null)
-							objeto.GuidComprador = datos_comprador.Guid;
+							if (datos_comprador != null)
+							{
+								objeto.GuidComprador = datos_comprador.Guid;
+								objeto.StrDataComprador = JsonConvert.SerializeObject(datos_comprador);
+							}
+						}
 					}
 				}
 				catch (Exception) { }
 
-
+				objeto.IntEstadoPedido = (short)EstadosCompra.PedidoConfirmado.GetHashCode();
+				objeto.IntEstadoPagoE = (short)EstadoPago.SinIniciar.GetHashCode();
 				objeto.Guid = Guid.NewGuid();
 				objeto.DatFecha = Cl_Fecha.GetFecha();
 				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 				objeto_retorno = this.Add(objeto);
 
+				return objeto_retorno;
+
 			}
 			catch (Exception e)
 			{
-				new ApplicationException(e.Message, e.InnerException);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
-
-			return objeto_retorno;
 		}
-
 
 		public TblDocumentos CrearDocumentoCompra(Guid id_seguridad)
 		{
@@ -274,8 +311,6 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 		}
 
-
-
 		#endregion
 
 
@@ -287,7 +322,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 		/// </summary>
 		/// <param name="carro_de_compras">ObjCarroCompras</param>
 		/// <returns>List<TblDetalleDocumentos></returns>
-		public List<TblDetalleDocumentos> ConvertirDetalleDocumento(List<ObjCarroCompras> carro_de_compras)
+		public List<TblDetalleDocumentos> ConvertirDetalleDocumento(List<ProductoEcommerce> carro_de_compras)
 		{
 			List<TblDetalleDocumentos> lista_detalles = new List<TblDetalleDocumentos>();
 			foreach (var item_carro in carro_de_compras)
@@ -310,37 +345,26 @@ namespace HGICtrlAdministrativo.Ecommerce
 			return lista_detalles;
 		}
 
-
-		/// <summary>
-		/// Objeto carro de compras
-		/// </summary>
-		public class ObjCarroCompras
+		public class ObjRecalcular
 		{
-			public string CodigoControl { get; set; }
-			public string CodigoProducto { get; set; }
-			public string DescripcionProducto { get; set; }
-			public string ImagenPresentacion { get; set; }
-			public decimal PorcentajeIva { get; set; }
-			public decimal PrecioLista { get; set; }
-			public decimal PrecioConIva { get; set; }
-			public decimal ValorDescuento { get; set; }
-			public decimal ValorIva { get; set; }
-			public int CantidadProducto { get; set; }
-			public decimal PrecioTotal { get; set; }
-			public string CodigoUnidadPrincipal { get; set; }
-			public Guid IdSeguridad { get; set; }
-			public string ClaveSeguridad { get; set; }
-
+			public Guid id_comprador { get; set; }
+			public string seleccion_carrito { get; set; }
+			public bool precio_tercero { get; set; }
+			public string ip_imagenes { get; set; }
 		}
 
+		/// <summary>
+		/// Genera la clave de seguridad que cada item agregado al carrito
+		/// </summary>
 		public class Ctrl_ValidacionesEcommerce
 		{
 
-			public string GenerarClave(ObjCarroCompras producto)
+			public string GenerarClave(ProductoEcommerce producto)
 			{
 				try
 				{
-					string texto = string.Format("{0}{1}{2}{3}", producto.CodigoProducto, producto.CantidadProducto, producto.PrecioConIva, producto.IdSeguridad);
+					string valor = Convert.ToDouble(producto.PrecioConIva).ToString();
+					string texto = string.Format("{0}{1}{2}{3}", producto.CodigoProducto, producto.CantidadProducto, valor, producto.IdSeguridad);
 					string clave = Cl_Seguridad.Encriptar_SHA512(texto);
 
 					return clave;
@@ -352,7 +376,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 			}
 
 
-			public List<ObjCarroCompras> ValidarItems(List<ObjCarroCompras> carro_de_compras)
+			public List<ProductoEcommerce> ValidarItems(List<ProductoEcommerce> carro_de_compras)
 			{
 				try
 				{
@@ -374,6 +398,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 		}
 
 
+
 		#region Actualizar
 
 		/// <summary>
@@ -392,18 +417,83 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 				objeto_retorno = this.Edit(objeto);
 
+				return objeto_retorno;
 			}
-			catch (Exception e)
+			catch (Exception exception)
 			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.Guid);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
+		}
 
-			return objeto_retorno;
+
+		/// <summary>
+		/// Recalcula los valores de los productos seleccionados en el carrito de compras.
+		/// </summary>
+		/// <param name="id_comprador"></param>
+		/// <param name="seleccion_carrito"></param>
+		/// <returns></returns>
+		public string RecalcularListaSeleccion(ObjRecalcular objeto)
+		{
+			try
+			{
+				string seleccion_carrito = string.Empty;
+
+				if (!string.IsNullOrWhiteSpace(objeto.seleccion_carrito))
+				{
+					List<ProductoEcommerce> carro_de_compras = JsonConvert.DeserializeObject<List<ProductoEcommerce>>(objeto.seleccion_carrito);
+
+					Ctrl_Productos ctrl_productos = new Ctrl_Productos(autenticacion);
+
+					Ctrl_ValidacionesEcommerce ctrl_validaciones = new Ctrl_ValidacionesEcommerce();
+
+					foreach (ProductoEcommerce ObjCarroCompras in carro_de_compras)
+					{
+						ProductoEcommerce datos_item = ctrl_productos.ConsultarEcommerce(objeto.id_comprador, ObjCarroCompras.CodigoProducto, "*", "*", objeto.ip_imagenes, 1, 0, false, 0, 0, 0, string.Empty, 0, objeto.precio_tercero).FirstOrDefault();
+
+						ObjCarroCompras.PorcentajeIva = datos_item.PorcentajeIva;
+						ObjCarroCompras.PrecioLista = datos_item.PrecioLista;
+						ObjCarroCompras.PrecioConIva = datos_item.PrecioConIva;
+						ObjCarroCompras.ValorDescuento = datos_item.ValorDescuento;
+						ObjCarroCompras.PrecioTotal = (datos_item.PrecioConIva * ObjCarroCompras.CantidadProducto);
+						ObjCarroCompras.ClaveSeguridad = ctrl_validaciones.GenerarClave(ObjCarroCompras);
+					}
+					seleccion_carrito = JsonConvert.SerializeObject(carro_de_compras);
+				}
+
+
+				return seleccion_carrito;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Cancela un pedido.
+		/// </summary>
+		/// <param name="id_seguridad_doc"></param>
+		/// <returns></returns>
+		public TblEcommerceDoc CancelarPedido(Guid id_seguridad_doc)
+		{
+			try
+			{
+				TblEcommerceDoc datos_documento = this.Consultar(id_seguridad_doc);
+
+				if (datos_documento == null)
+					throw new ApplicationException("No se encontró el pedido solicitado.");
+
+				datos_documento.IntEstadoPedido = (short)EstadosCompra.Cancelado.GetHashCode();
+				datos_documento.IntEstadoPagoE = (short)EstadoPago.Rechazado.GetHashCode();
+
+				datos_documento = this.Actualizar(datos_documento);
+
+				return datos_documento;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
 		}
 
 		#endregion
@@ -469,8 +559,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				datos_pago.StrIdTercero = nit_empresa_principal;
 				datos_pago.StrAuthToken = nit_empresa_principal;
 
-
-				//datos_pago.IntIdAplicativo = AplicativosPlataforma.TiendaVirtual.GetHashCode();
+				datos_pago.IntIdAplicativo = AplicativosPlataforma.TiendaVirtual.GetHashCode();
 
 				string url_publica_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublicaWeb");
 				datos_pago.StrRutaDestino = string.Format("{0}/Views/Pages/Ecommerce/Tienda.html?ref_doc={1}", url_publica_web, id_seguridad);
@@ -486,6 +575,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				Ctrl_Pagos ctrl_pagos = new Ctrl_Pagos();
 				datos_pago = ctrl_pagos.Completar(datos_pago);
 
+				documento_ecommerce.IntEstadoPedido = (short)EstadosCompra.PagoProceso.GetHashCode();
 				documento_ecommerce.IntEstadoPagoE = (short)datos_pago.IntPagoEstado;
 				documento_ecommerce.StrDataPagoE = JsonConvert.SerializeObject(datos_pago);
 				_ecommerceDoc.Actualizar(documento_ecommerce);
@@ -522,9 +612,11 @@ namespace HGICtrlAdministrativo.Ecommerce
 					datos.StrDataComprador = JsonConvert.SerializeObject(datos_comprador);
 				}
 
-				datos = this.Insertar(datos);
+				Ctrl_EcommerceDoc ctrl_doc = new Ctrl_EcommerceDoc(autenticacion);
 
-				ruta_pago = this.IniciarPago(datos.Guid);
+				datos = ctrl_doc.Insertar(datos);
+
+				ruta_pago = ctrl_doc.IniciarPago(datos.Guid);
 
 				return ruta_pago;
 			}
@@ -554,6 +646,8 @@ namespace HGICtrlAdministrativo.Ecommerce
 						//Valida si el pago fue éxitoso para proceder a generar el documento.
 						if (ObjetoPago.IntPagoEstado == EstadoPago.Aprobado.GetHashCode())
 						{
+							documento_ecommerce.IntEstadoPedido = (short)EstadosCompra.PagoAprobado.GetHashCode();
+
 							documento = _ecommerceDoc.CrearDocumentoCompra(ObjetoPago.StrIdSeguridadDoc);
 
 							if (documento != null)
@@ -580,6 +674,11 @@ namespace HGICtrlAdministrativo.Ecommerce
 							}
 						}
 
+						if (ObjetoPago.IntPagoEstado == EstadoPago.Rechazado.GetHashCode())
+						{
+							documento_ecommerce.IntEstadoPedido = (short)EstadosCompra.PagoRechazado.GetHashCode();
+						}
+
 						try
 						{
 							if (documento_ecommerce.StrDataComprador != null)
@@ -588,7 +687,10 @@ namespace HGICtrlAdministrativo.Ecommerce
 								TblEcommerceComprador datos_comprador = ctrl_comprador.ConsultarCompradorEnDocumento(StrIdSeguridadDoc);
 
 								if (datos_comprador != null)
+								{
 									documento_ecommerce.GuidComprador = datos_comprador.Guid;
+									documento_ecommerce.StrDataComprador = JsonConvert.SerializeObject(datos_comprador);
+								}
 							}
 						}
 						catch (Exception) { }
@@ -610,6 +712,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 		}
 
 		#endregion
+
 	}
 
 

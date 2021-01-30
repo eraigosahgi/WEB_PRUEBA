@@ -6,17 +6,16 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		icon: 'arrowright',
 		text: 'Nueva Compra',
 		onClick: function (e) {
-			sessionStorage.clear();
 			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
 		}
 	});
 
 	$("#BotonRefescarDatos").dxButton({
 		type: 'default',
-		icon: 'pulldown',
-		text: 'Refescar Datos',
+		icon: 'check',
+		text: 'Validar Pago',
 		onClick: function (e) {
-			VerificarPago();
+			$rootScope.VerificarPago();
 		}
 	});
 
@@ -30,6 +29,9 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		$("#PnlDetalleCompra").show();
 
 		$rootScope.CargarResumenCarrito();
+
+		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined)
+			$rootScope.CrearMenu();
 
 		SrvEcommerceDoc.Obtener(ObtenerParametroGet("ref_doc")).then(function (data) {
 			CargarInformacion(data);
@@ -89,10 +91,6 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 			var lista_productos = JSON.parse(data.StrDataCarroCompras);
 			$scope.SeleccionProductos = lista_productos;
 
-
-			console.log(lista_productos);
-
-
 			var subtotal = 0, total_iva = 0, total_compra = 0, total_dto = 0;
 
 			for (var i = 0; i < lista_productos.length; i++) {
@@ -110,7 +108,7 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		}
 	}
 
-	function VerificarPago() {
+	$rootScope.VerificarPago = function () {
 		SrvEcommerceDoc.VerificarPagoPS(ObtenerParametroGet("ref_doc")).then(function (data) {
 
 			CargarInformacion(data);

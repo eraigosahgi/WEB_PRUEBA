@@ -1,5 +1,80 @@
 ﻿app.controller('ControllerCambioClaveComprador', function ControllerCambioClaveComprador($scope, $rootScope, $http, $location, SrvEcommerceComprador) {
 
+	var correo_comprador = null;
+
+	var summary_ValidarCamposSolicitarClave = "summary_ValidarCamposSolicitarClave", correo_comprador = "";
+	$("#summary_ValidarCamposSolicitarClave").dxValidationSummary({ validationGroup: summary_ValidarCamposSolicitarClave });
+
+	var summary_ValidarCamposCambioClave = "summary_ValidarCamposCambioClave";
+	$("#summary_ValidarCamposCambioClave").dxValidationSummary({ validationGroup: summary_ValidarCamposCambioClave });
+
+	$("#BtnCambioClaveComprador").dxButton({
+		value: null,
+		tabIndex: 2,
+		type: 'default',
+		text: 'Aplicar Cambios',
+		icon: 'save',
+		useSubmitBehavior: false,
+		validationGroup: summary_ValidarCamposCambioClave,
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+
+				var datos = {
+					correo_comprador: correo_comprador,
+					codigo_verificacion: codigo_verificacion,
+					clave_comprador: clave_comprador,
+				};
+
+				SrvEcommerceComprador.CambiarClave(datos).then(function (data) {
+
+					LoadSwalBasic('info', 'Notificación', 'Tu clave ha sido actualizada con éxito.', 'btn btn-info', 'Aceptar');
+
+					if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined)
+						$rootScope.CerrarFormulario();
+					else
+						$rootScope.CargarFormAutenticacion();
+
+				}, function errorCallback(response) {
+					$('#wait').hide();
+					swal.fire({
+						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+					});
+				});
+
+			}
+		}
+	});
+
+	$("#BtnSolicitarCambioClaveComprador").dxButton({
+		tabIndex: 2,
+		type: 'default',
+		text: 'Solicitar Cambio',
+		icon: 'message',
+		useSubmitBehavior: false,
+		validationGroup: summary_ValidarCamposSolicitarClave,
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+
+				SrvEcommerceComprador.EnviarCodigoVerificacion(correo_comprador).then(function (data) {
+
+					sessionStorage.setItem("CorreoComprador", correo_comprador);
+
+					LoadSwalBasic('info', 'Notificación', 'Se ha enviado el código de verificación a ' + correo_comprador + ".", 'btn btn-info', 'Aceptar');
+					$rootScope.CargarFormRestablecerClave();
+
+				}, function errorCallback(response) {
+					$('#wait').hide();
+					swal.fire({
+						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+					});
+				});
+
+			}
+		}
+	});
+
 	//Carga el formulario para el cambio de contraseña
 	$rootScope.CargarFormRestablecerClave = function () {
 
@@ -13,9 +88,6 @@
 
 		$("#PanelSolicitarCambioClave").hide();
 		$("#PanelCambiarClave").show();
-
-		var summary_ValidarCamposCambioClave = "summary_ValidarCamposCambioClave";
-		$("#summary_ValidarCamposCambioClave").dxValidationSummary({ validationGroup: summary_ValidarCamposCambioClave });
 
 		$("#TxtCorreoCambioClave").dxTextBox({
 			value: null,
@@ -96,39 +168,6 @@
 			}]
 		});
 
-		$("#BtnCambioClaveComprador").dxButton({
-			value: null,
-			tabIndex: 2,
-			type: 'default',
-			text: 'Actualizar',
-			useSubmitBehavior: false,
-			validationGroup: summary_ValidarCamposCambioClave,
-			onClick: function (e) {
-				var result = e.validationGroup.validate();
-				if (result.isValid) {
-
-					var datos = {
-						correo_comprador: correo_comprador,
-						codigo_verificacion: codigo_verificacion,
-						clave_comprador: clave_comprador,
-					};
-
-					SrvEcommerceComprador.CambiarClave(datos).then(function (data) {
-
-						LoadSwalBasic('info', 'Notificación', 'Tu clave ha sido actualizada con éxito.', 'btn btn-info', 'Aceptar');
-						$rootScope.CargarFormAutenticacion();
-
-					}, function errorCallback(response) {
-						$('#wait').hide();
-						swal.fire({
-							title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-						});
-					});
-
-				}
-			}
-		});
-
 	}
 
 	//Envía el correo con el código de verificación y carga el formulario para el cambio de clave.
@@ -137,14 +176,17 @@
 		$rootScope.OcultarPaneles();
 		$("#PnlRestablecerClaveComprador").show();
 
+		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined)
+			$rootScope.CrearMenu();
+
 		$("#PanelSolicitarCambioClave").show();
 		$("#PanelCambiarClave").hide();
 
-		var summary_ValidarCamposSolicitarClave = "summary_ValidarCamposSolicitarClave", correo_comprador = "";
-		$("#summary_ValidarCamposSolicitarClave").dxValidationSummary({ validationGroup: summary_ValidarCamposSolicitarClave });
+		if (sessionStorage.getItem("CorreoComprador") != null && sessionStorage.getItem("CorreoComprador") != undefined)
+			correo_comprador = sessionStorage.getItem("CorreoComprador");
 
 		$("#TxtCorreoSolicitarCambioClave").dxTextBox({
-			value: null,
+			value: correo_comprador,
 			tabIndex: 1,
 			placeholder: 'Correo Electrónico',
 			onValueChanged: function (data) {
@@ -159,34 +201,6 @@
 				type: "email",
 				message: "El campo no tiene el formato correcto."
 			}]
-		});
-
-		$("#BtnSolicitarCambioClaveComprador").dxButton({
-			tabIndex: 2,
-			type: 'default',
-			text: 'Solicitar',
-			useSubmitBehavior: false,
-			validationGroup: summary_ValidarCamposSolicitarClave,
-			onClick: function (e) {
-				var result = e.validationGroup.validate();
-				if (result.isValid) {
-
-					SrvEcommerceComprador.EnviarCodigoVerificacion(correo_comprador).then(function (data) {
-
-						sessionStorage.setItem("CorreoComprador", correo_comprador);
-
-						LoadSwalBasic('info', 'Notificación', 'Se ha enviado el código de verificación a ' + correo_comprador + ".", 'btn btn-info', 'Aceptar');
-						$rootScope.CargarFormRestablecerClave();
-
-					}, function errorCallback(response) {
-						$('#wait').hide();
-						swal.fire({
-							title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-						});
-					});
-
-				}
-			}
 		});
 
 	}

@@ -4,32 +4,40 @@
 
 		$("#PnlMenuComprador").show();
 
-		$("#MenuComprador").dxMenu({
-			dataSource: MenuOptions,
-			hideSubmenuOnMouseLeave: false,
-			displayExpr: "name",
-			orientation: 'horizontal',
-			onItemClick: function (data) {
+		$("#MenuComprador").dxTabs({
+			dataSource: tabs,
+			selectedIndex: 0,
+			onItemClick: function (e) {
 
-				switch (data.itemData.id) {
-					case "0":
+				switch (e.itemData.id) {
+					case 0:
+						$rootScope.CerrarFormulario();
+						break;
+
+					case 1:
 						var seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
 						if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '')
 							LoadSwalBasic('info', 'Notificación', 'Debes seleccionar al menos un producto para continuar.', 'btn btn-info', 'Aceptar');
 						else
 							$rootScope.PedidoEnCurso();
 						break;
-					case "1":
+
+					case 2:
 						$rootScope.CargarFormRegistrarComprador();
 						break;
-					case "2":
-						$rootScope.CargarFormRestablecerClave(); break;
-					case "3": break;
-					case "4":
+
+					case 3:
+						$rootScope.SolicitarCambioClave();
+						break;
+
+					case 4:
+						$rootScope.CargarPedidosComprador();
+						break;
+
+					case 5:
 						$rootScope.CerrarSesion();
 						break;
 				}
-
 			}
 		});
 
@@ -37,9 +45,12 @@
 
 });
 
-var MenuOptions = [
-	{ id: "0", name: "Pedido En Curso", },
-	{ id: "1", name: "Mis Datos", },
-	{ id: "2", name: "Seguridad", },
-	{ id: "3", name: "Mis Pedidos", },
-	{ id: "4", name: "Cerrar Mi Cuenta", }];
+
+var tabs = [
+{ id: 0, text: "Tienda", icon: "cart", },
+{ id: 1, text: "Pedido En Curso", icon: "tags", },
+{ id: 2, text: "Mis Datos", icon: "tags", },
+{ id: 3, text: "Seguridad", icon: "tags", },
+{ id: 4, text: "Mis Pedidos", icon: "tags", },
+{ id: 5, text: "Cerrar Sesión", icon: "tags", }
+];
