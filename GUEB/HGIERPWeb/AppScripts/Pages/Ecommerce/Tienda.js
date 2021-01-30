@@ -239,13 +239,15 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			$("#FiltrosEcommerce").show();
 			$("#ListaProductosEcommerce").show();
 
-
-
 			if (sessionStorage.getItem("ref_doc") != null && sessionStorage.getItem("ref_doc") != undefined) {
-				console.log("ref_doc", sessionStorage.getItem("ref_doc"));
+				if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {
+					$('#ItemAutenticarComprador').hide();
+					$('#ItemMenuComprador').show();
+
+					$('#LblNombreComprador').text(sessionStorage.getItem("NameUser"));
+				}
 				$rootScope.CargarDetalleCompra();
 			} else if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {
-				console.log("IdUser", sessionStorage.getItem("IdUser"));
 				$rootScope.RecargarCarrito();
 			}
 
@@ -615,7 +617,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				i = lista_seleccion.length;
 				lista_seleccion = JSON.parse(seleccion_session);
 			}
-
 			for (var i = 0; i < lista_seleccion.length; i++) {
 
 				if (lista_seleccion[i].CodigoProducto == datos_producto.CodigoProducto) {
@@ -669,6 +670,11 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				});
 
 			}
+
+
+			if (lista_seleccion.length == 0)
+				sessionStorage.removeItem("SeleccionEcommerce");
+
 		}
 
 		$rootScope.OcultarPaneles = function () {
@@ -693,6 +699,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			sessionStorage.removeItem("IdUser");
 			sessionStorage.removeItem("NameUser");
 			sessionStorage.removeItem("CorreoComprador");
+			sessionStorage.removeItem("ref_doc");
 
 			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
 		}

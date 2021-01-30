@@ -133,7 +133,15 @@
 
 				//almacenar resultado en sessionStorage
 				if (response != null && response != "") {
-					sessionStorage.setItem("SeleccionEcommerce", response);
+
+					var lista_seleccion_nueva = [], lista_productos = [];
+					lista_productos = JSON.parse(response);
+
+					for (var i = 0; i < lista_productos.length; i++) {
+						lista_seleccion_nueva.push(lista_productos[i]);
+					}
+
+					sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion_nueva));
 
 					LoadSwalBasic('success', 'Notificación', 'Los productos han sido cargados con éxito al carrito de compras.', 'btn btn-info', 'Aceptar');
 

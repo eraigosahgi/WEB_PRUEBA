@@ -38,32 +38,30 @@ namespace HGIWebApi.ApiControllers
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Consultar, User);
 
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
-				TblEcommerceDoc doc_ecommerce = ctrl_ecommerce_doc.Consultar(IdSeguridad);
+				TblEcommerceDoc datos = ctrl_ecommerce_doc.Consultar(IdSeguridad);
 
 				var response = new
 				{
-					doc_ecommerce.DatFecha,
-					doc_ecommerce.DatFechaDocumento,
-					doc_ecommerce.Guid,
-					doc_ecommerce.GuidComprador,
-					doc_ecommerce.GuidDocumento,
-					doc_ecommerce.IntDocumento,
-					doc_ecommerce.IntEmpresa,
-					doc_ecommerce.IntEstadoPagoE,
-					doc_ecommerce.IntTransaccion,
-					doc_ecommerce.StrDataCarroCompras,
-					doc_ecommerce.StrDataComprador,
-					doc_ecommerce.StrDataPagoE,
-					doc_ecommerce.StrObservaciones
+					datos.DatFecha,
+					datos.DatFechaDocumento,
+					datos.Guid,
+					datos.GuidComprador,
+					datos.GuidDocumento,
+					datos.IntDocumento,
+					datos.IntEmpresa,
+					datos.IntEstadoPagoE,
+					datos.IntTransaccion,
+					datos.StrDataCarroCompras,
+					datos.StrDataComprador,
+					StrObservaciones = (!string.IsNullOrWhiteSpace(datos.StrObservaciones)) ? datos.StrObservaciones : "N/A",
+					ValorCompra = ctrl_ecommerce_doc.ObtenerTotalPedido(datos.StrDataCarroCompras),
+					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
+					datos.IntEstadoPedido,
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido))
 				};
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, response);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -84,39 +82,36 @@ namespace HGIWebApi.ApiControllers
 
 				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
 
-				TblEcommerceDoc doc_ecommerce = _ecommerceDoc.Insertar(EcommerceDoc);
+				TblEcommerceDoc datos = _ecommerceDoc.Insertar(EcommerceDoc);
 
 				var response = new
 				{
-					doc_ecommerce.DatFecha,
-					doc_ecommerce.DatFechaDocumento,
-					doc_ecommerce.Guid,
-					doc_ecommerce.GuidComprador,
-					doc_ecommerce.GuidDocumento,
-					doc_ecommerce.IntDocumento,
-					doc_ecommerce.IntEmpresa,
-					doc_ecommerce.IntEstadoPagoE,
-					doc_ecommerce.IntTransaccion,
-					doc_ecommerce.StrDataCarroCompras,
-					doc_ecommerce.StrDataComprador,
-					doc_ecommerce.StrDataPagoE,
-					doc_ecommerce.StrObservaciones
+					datos.DatFecha,
+					datos.DatFechaDocumento,
+					datos.Guid,
+					datos.GuidComprador,
+					datos.GuidDocumento,
+					datos.IntDocumento,
+					datos.IntEmpresa,
+					datos.IntEstadoPagoE,
+					datos.IntTransaccion,
+					datos.StrDataCarroCompras,
+					datos.StrDataComprador,
+					StrObservaciones = (!string.IsNullOrWhiteSpace(datos.StrObservaciones)) ? datos.StrObservaciones : "N/A",
+					ValorCompra = _ecommerceDoc.ObtenerTotalPedido(datos.StrDataCarroCompras),
+					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
+					datos.IntEstadoPedido,
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido))
 				};
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, response);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-
 		}
 
 		[JwtAuthentication]
@@ -131,39 +126,36 @@ namespace HGIWebApi.ApiControllers
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
 
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
-				TblEcommerceDoc doc_ecommerce = ctrl_ecommerce_doc.VerificarPago(datos_pago, Guid.Empty);
+				TblEcommerceDoc datos = ctrl_ecommerce_doc.VerificarPago(datos_pago, Guid.Empty);
 
 				var response = new
 				{
-					doc_ecommerce.DatFecha,
-					doc_ecommerce.DatFechaDocumento,
-					doc_ecommerce.Guid,
-					doc_ecommerce.GuidComprador,
-					doc_ecommerce.GuidDocumento,
-					doc_ecommerce.IntDocumento,
-					doc_ecommerce.IntEmpresa,
-					doc_ecommerce.IntEstadoPagoE,
-					doc_ecommerce.IntTransaccion,
-					doc_ecommerce.StrDataCarroCompras,
-					doc_ecommerce.StrDataComprador,
-					doc_ecommerce.StrDataPagoE,
-					doc_ecommerce.StrObservaciones
+					datos.DatFecha,
+					datos.DatFechaDocumento,
+					datos.Guid,
+					datos.GuidComprador,
+					datos.GuidDocumento,
+					datos.IntDocumento,
+					datos.IntEmpresa,
+					datos.IntEstadoPagoE,
+					datos.IntTransaccion,
+					datos.StrDataCarroCompras,
+					datos.StrDataComprador,
+					StrObservaciones = (!string.IsNullOrWhiteSpace(datos.StrObservaciones)) ? datos.StrObservaciones : "N/A",
+					ValorCompra = ctrl_ecommerce_doc.ObtenerTotalPedido(datos.StrDataCarroCompras),
+					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
+					datos.IntEstadoPedido,
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido))
 				};
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, response);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-
 		}
 
 		[JwtAuthentication]
@@ -216,17 +208,11 @@ namespace HGIWebApi.ApiControllers
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, new TblEcommerceDoc());
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-
 		}
 
 		[JwtAuthentication]
@@ -244,17 +230,11 @@ namespace HGIWebApi.ApiControllers
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, ruta_completa);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-
 		}
 
 		[JwtAuthentication]
@@ -271,11 +251,6 @@ namespace HGIWebApi.ApiControllers
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, ruta_completa);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -312,12 +287,6 @@ namespace HGIWebApi.ApiControllers
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, response);
-			}
-			catch (ExcepcionHgi e)
-			{
-				Cl_RegistroLog.Guardar("pago", "ecommerce", "VerificarPago Exc1", e.Message);
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -409,11 +378,6 @@ namespace HGIWebApi.ApiControllers
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -457,11 +421,6 @@ namespace HGIWebApi.ApiControllers
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -508,17 +467,11 @@ namespace HGIWebApi.ApiControllers
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, response);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-
 		}
 	}
 }

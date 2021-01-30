@@ -312,16 +312,8 @@ namespace HGICtrlAdministrativo.Ecommerce
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-
-				if (documento != null)
-					mensaje_adicional = string.Format("Código '{0}'", documento.IntDocumento);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
-
-			return documento;
-
 		}
 
 		#endregion
@@ -521,17 +513,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 		public string IniciarPago(Guid id_seguridad)
 		{
 			try
-			{
-				string id_comercio = string.Empty;
-				try
-				{
-					id_comercio = Cl_InfoConfiguracionServer.ObtenerAppSettings("IdComercioPagoE");
-				}
-				catch (Exception)
-				{
-					throw new ApplicationException("No se encontró un comercio asociado a la plataforma.");
-				}
-
+			{		
 				string url_plataforma_servicios = string.Empty;
 				try
 				{
@@ -557,7 +539,6 @@ namespace HGICtrlAdministrativo.Ecommerce
 				List<TblDetalleDocumentos> detalles_doc = _ecommerceDoc.ObtenerDocumentoEcommerceDoc(id_seguridad);
 				TblEcommerceComprador datos_comprador = _comprador.ConsultarCompradorEnDocumento(id_seguridad);
 
-				datos_pago.StrIdSeguridadComercio = new Guid(id_comercio);
 				datos_pago.StrIdSeguridadDoc = id_seguridad;
 				datos_pago.StrClienteTipoId = datos_comprador.StrTipoId;
 				datos_pago.StrClienteIdentificacion = datos_comprador.IntIdentificacion;

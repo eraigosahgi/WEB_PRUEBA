@@ -1,4 +1,4 @@
-﻿app.controller('ControllerDetalleOrden', function ControllerDetalleOrden($scope, $rootScope, $http, $location, SrvEcommerceComprador) {
+﻿app.controller('ControllerDetalleOrden', function ControllerDetalleOrden($scope, $rootScope, $http, $location, SrvEcommerceComprador, SrvProcesosEcommerce) {
 
 	var lista_seleccion = [];
 
@@ -139,6 +139,14 @@
 									lista_seleccion[i].CantidadProducto = data.value;
 									lista_seleccion[i].PrecioTotal = data.value * lista_seleccion[i].PrecioConIva;
 
+									var item_producto = {};
+									item_producto = lista_seleccion[i];
+
+									SrvProcesosEcommerce.GenerarClave(item_producto).then(function (data) {
+										item_producto.ClaveSeguridad = data.ClaveSeguridad;
+									});
+
+									lista_seleccion[i].ClaveSeguridad = item_producto.ClaveSeguridad;
 									sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
 									CargarValores();
 									$("#Cant" + nombre_control).dxNumberBox({ value: data.value });
@@ -205,7 +213,8 @@
 											$("#BtnAgregar" + nombre_control).click();
 											$rootScope.ConsultarDetalleOrden();
 											swal.close();
-										}
+											break;
+										}										
 									}
 								}
 							});

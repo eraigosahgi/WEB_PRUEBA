@@ -2,7 +2,7 @@
 app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scope, $rootScope, $http, $location, SrvEcommerceDoc) {
 
 	function CargarInformacion(data) {
-		console.log(data);
+
 		//Carga la información del comprador.
 		if (data.StrDataComprador) {
 			var datos_comprador = JSON.parse(data.StrDataComprador);
@@ -45,8 +45,11 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		$('#DetalleCompra_Observaciones').text(data.StrObservaciones);
 
 		//Si el pago se encuentra aprobado Carga los detalles de la compra
-		if (data.IntEstadoPagoE == 1 || data.IntEstadoPagoE == 0)
+		if (data.IntEstadoPagoE == 1 || data.IntEstadoPagoE == 0) {
+			sessionStorage.removeItem("ref_doc");
 			$("#BotonRefescarDatos").dxButton({ visible: false });
+		}
+
 
 		//Si el pago se encuentra aprobado Carga los detalles de la compra
 		if (data.IntEstadoPagoE == 1) {
@@ -111,10 +114,6 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 
 	$rootScope.VerificarPago = function () {
 		SrvEcommerceDoc.VerificarPagoPS(sessionStorage.getItem("ref_doc")).then(function (data) {
-
-			if (data.IntEstadoPagoE == 1 || data.IntEstadoPagoE == 0)
-				sessionStorage.removeItem("ref_doc");
-
 			CargarInformacion(data);
 		});
 	}

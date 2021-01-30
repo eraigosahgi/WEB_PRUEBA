@@ -91,13 +91,8 @@ namespace HGICtrlAdministrativo.Ecommerce
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-
-				if (comprador != null)
-					mensaje_adicional = string.Format("Identificacion '{0}'", comprador.IntIdentificacion);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
-
-			return comprador;
 		}
 
 
@@ -189,12 +184,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto_retorno != null)
-					mensaje_adicional = string.Format("Identificacion '{0}'", objeto_retorno.IntIdentificacion);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -223,12 +213,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto != null)
-					mensaje_adicional = string.Format("Id Seguridad '{0}'", objeto.Guid);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -256,12 +241,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto != null)
-					mensaje_adicional = string.Format("Id Seguridad '{0}'", objeto.Guid);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -446,7 +426,6 @@ namespace HGICtrlAdministrativo.Ecommerce
 		}
 
 		#endregion
-
 
 		#region Correos
 

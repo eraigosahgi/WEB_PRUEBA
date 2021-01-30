@@ -19,12 +19,8 @@ namespace HGIERPWeb.Controllers.Pagos
 		{
 			try
 			{
-				// obtiene el parámetro de configuración para almacenar los archivos físicos
-				string id_comercio = Cl_InfoConfiguracionServer.ObtenerAppSettings("IdComercioPagoE");
-
 				Ctrl_Pagos ctrl_pagos = new Ctrl_Pagos();
 
-				objeto_base.StrIdSeguridadComercio = new Guid(id_comercio);
 				objeto_base.IntIdAplicativo = AplicativosPlataforma.Happgi.GetHashCode();
 				string datos_peticion = ctrl_pagos.IniciarPago(objeto_base, completar);
 
