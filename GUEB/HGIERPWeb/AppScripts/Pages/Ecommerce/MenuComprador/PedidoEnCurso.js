@@ -1,5 +1,44 @@
 ﻿app.controller('ControllerPedidoEnCurso', function ControllerPedidoEnCurso($scope, $rootScope, $http, $location, SrvEcommerceDoc) {
 
+	function BtnPagarDetalleAuth() {
+		SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra")).then(function (data) {
+			window.location.assign(data);
+		});
+	}
+
+	function BtnConfirmarDetalleAuth() {
+		var TblEcommerceDoc =
+				{
+					StrDataCarroCompras: JSON.stringify($scope.SeleccionProductos),
+					GuidComprador: sessionStorage.getItem("IdUser"),
+					StrObservaciones: $("#txtObservacionesCompraAuth").dxTextArea("instance").option().value
+				}
+
+		SrvEcommerceDoc.Guardar(TblEcommerceDoc).then(function (data) {
+
+			sessionStorage.setItem("IdCompra", data.Guid);
+
+			$("#BtnPagarDetalleAuth").dxButton({
+				visible: true,
+			});
+
+			$("#BtnConfirmarDetalleAuth").dxButton({
+				visible: false,
+			});
+
+		}, function errorCallback(response) {
+			$rootScope.OcultarPaneles();
+			$('#wait').hide();
+			$("#PnlConfirmarCompra").hide();
+			$("#ListaProductosEcommerce").show();
+			sessionStorage.removeItem("SeleccionEcommerce");
+			$rootScope.CargarResumenCarrito();
+			swal.fire({
+				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+			});
+		});
+	}
+
 	$("#BtnContinuarDetalleAuth").dxButton({
 		tabIndex: 10012,
 		type: 'default',
@@ -17,9 +56,7 @@
 		type: "default",
 		visible: false,
 		onClick: function () {
-			SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra")).then(function (data) {
-				window.location.assign(data);
-			});
+			BtnPagarDetalleAuth();
 		}
 	});
 
@@ -30,38 +67,7 @@
 		type: "default",
 		visible: true,
 		onClick: function (e) {
-
-			var TblEcommerceDoc =
-			{
-				StrDataCarroCompras: JSON.stringify($scope.SeleccionProductos),
-				GuidComprador: sessionStorage.getItem("IdUser"),
-				StrObservaciones: $("#txtObservacionesCompraAuth").dxTextArea("instance").option().value
-			}
-
-			SrvEcommerceDoc.Guardar(TblEcommerceDoc).then(function (data) {
-
-				sessionStorage.setItem("IdCompra", data.Guid);
-
-				$("#BtnPagarDetalleAuth").dxButton({
-					visible: true,
-				});
-
-				$("#BtnConfirmarDetalleAuth").dxButton({
-					visible: false,
-				});
-
-			}, function errorCallback(response) {
-				$rootScope.OcultarPaneles();
-				$('#wait').hide();
-				$("#PnlConfirmarCompra").hide();
-				$("#ListaProductosEcommerce").show();
-				sessionStorage.removeItem("SeleccionEcommerce");
-				$rootScope.CargarResumenCarrito();
-				swal.fire({
-					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-				});
-			});
-
+			BtnConfirmarDetalleAuth();		
 		}
 	});
 

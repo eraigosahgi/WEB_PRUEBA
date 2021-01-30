@@ -37,6 +37,90 @@
 		$scope.txtRegistroCCiudad = Datos;
 	});
 
+	function GestionarComprador() {
+
+		if (Proceso == "Nuevo") {
+
+			var ObjEcommerceComprador = ({
+				StrTipoId: txt_hgi_Tipo_Identificacion_Registro,
+				IntIdentificacion: $("#txtRegistroCIdentificacion").dxNumberBox("instance").option().value,
+				StrNombres: $("#txtRegistroCNombres").dxTextBox("instance").option().value,
+				StrApellidos: $("#txtRegistroCApellidos").dxTextBox("instance").option().value,
+				StrTelefono: $("#txtRegistroCTelefono").dxTextBox("instance").option().value,
+				StrMail: $("#txtRegistroCCorreo").dxTextBox("instance").option().value,
+				StrDireccion: $("#txtRegistroCDireccion").dxTextArea("instance").option().value,
+				StrCodPostal: $("#txtRegistroCCodPostal").dxTextBox("instance").option().value,
+				StrCiudad: txt_hgi_Ciudad_Registro,
+				StrClave: $("#txtRegistroCConfirmacion").dxTextBox("instance").option().value,
+			});
+
+			SrvEcommerceComprador.Insertar(ObjEcommerceComprador).then(function (data) {
+
+				sessionStorage.setItem("CorreoComprador", data.StrMail);
+				$rootScope.EnviarCodigoVerificacion();
+				$rootScope.CargarFormValidarCuenta();
+
+			}, function errorCallback(response) {
+				$('#wait').hide();
+				swal.fire({
+					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
+			});
+		}
+
+		if (Proceso == "Editar") {
+
+			var ObjEcommerceComprador = ({
+				Guid: sessionStorage.getItem("IdUser"),
+				StrTipoId: txt_hgi_Tipo_Identificacion_Registro,
+				IntIdentificacion: $("#txtRegistroCIdentificacion").dxNumberBox("instance").option().value,
+				StrNombres: $("#txtRegistroCNombres").dxTextBox("instance").option().value,
+				StrApellidos: $("#txtRegistroCApellidos").dxTextBox("instance").option().value,
+				StrTelefono: $("#txtRegistroCTelefono").dxTextBox("instance").option().value,
+				StrMail: $("#txtRegistroCCorreo").dxTextBox("instance").option().value,
+				StrDireccion: $("#txtRegistroCDireccion").dxTextArea("instance").option().value,
+				StrCodPostal: $("#txtRegistroCCodPostal").dxTextBox("instance").option().value,
+				StrCiudad: txt_hgi_Ciudad_Registro,
+			});
+
+			SrvEcommerceComprador.Actualizar(ObjEcommerceComprador).then(function (data) {
+
+				LoadSwalBasic('success', 'Notificación', 'Tus datos han sido actualizados.', 'btn btn-info', 'Aceptar');
+
+			}, function errorCallback(response) {
+				$('#wait').hide();
+				swal.fire({
+					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
+			});
+
+		}
+	}
+
+	function CargarDatosComprador() {
+
+		SrvEcommerceComprador.Obtener(sessionStorage.getItem("IdUser")).then(function (data) {
+
+			Bloquear_Tipo_Identificacion_Registro();
+			Set_Tipo_Identificacion_Registro(data.StrTipoId);
+			$("#txtRegistroCIdentificacion").dxNumberBox({ value: data.IntIdentificacion, disabled: true });
+			$("#txtRegistroCNombres").dxTextBox({ value: data.StrNombres });
+			$("#txtRegistroCApellidos").dxTextBox({ value: data.StrApellidos });
+			$("#txtRegistroCTelefono").dxTextBox({ value: data.StrTelefono });
+			$("#txtRegistroCCorreo").dxTextBox({ value: data.StrMail });
+			$("#txtRegistroCDireccion").dxTextArea({ value: data.StrDireccion });
+			$("#txtRegistroCCodPostal").dxTextBox({ value: data.StrCodPostal });
+			Set_Departamento_Registro(data.StrDepartamento);
+			Set_Ciudad_Registro(data.StrCiudad);
+
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			swal.fire({
+				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+			});
+		});
+	}
+
 	$("#BtnRegistrarComprador").dxButton({
 		tabIndex: 1000014,
 		text: "Registrarme",
@@ -234,90 +318,6 @@
 			});
 		}
 
-	}
-
-	function GestionarComprador() {
-
-		if (Proceso == "Nuevo") {
-
-			var ObjEcommerceComprador = ({
-				StrTipoId: txt_hgi_Tipo_Identificacion_Registro,
-				IntIdentificacion: $("#txtRegistroCIdentificacion").dxNumberBox("instance").option().value,
-				StrNombres: $("#txtRegistroCNombres").dxTextBox("instance").option().value,
-				StrApellidos: $("#txtRegistroCApellidos").dxTextBox("instance").option().value,
-				StrTelefono: $("#txtRegistroCTelefono").dxTextBox("instance").option().value,
-				StrMail: $("#txtRegistroCCorreo").dxTextBox("instance").option().value,
-				StrDireccion: $("#txtRegistroCDireccion").dxTextArea("instance").option().value,
-				StrCodPostal: $("#txtRegistroCCodPostal").dxTextBox("instance").option().value,
-				StrCiudad: txt_hgi_Ciudad_Registro,
-				StrClave: $("#txtRegistroCConfirmacion").dxTextBox("instance").option().value,
-			});
-
-			SrvEcommerceComprador.Insertar(ObjEcommerceComprador).then(function (data) {
-
-				sessionStorage.setItem("CorreoComprador", data.StrMail);
-				$rootScope.EnviarCodigoVerificacion();
-				$rootScope.CargarFormValidarCuenta();
-
-			}, function errorCallback(response) {
-				$('#wait').hide();
-				swal.fire({
-					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-				});
-			});
-		}
-
-		if (Proceso == "Editar") {
-
-			var ObjEcommerceComprador = ({
-				Guid: sessionStorage.getItem("IdUser"),
-				StrTipoId: txt_hgi_Tipo_Identificacion_Registro,
-				IntIdentificacion: $("#txtRegistroCIdentificacion").dxNumberBox("instance").option().value,
-				StrNombres: $("#txtRegistroCNombres").dxTextBox("instance").option().value,
-				StrApellidos: $("#txtRegistroCApellidos").dxTextBox("instance").option().value,
-				StrTelefono: $("#txtRegistroCTelefono").dxTextBox("instance").option().value,
-				StrMail: $("#txtRegistroCCorreo").dxTextBox("instance").option().value,
-				StrDireccion: $("#txtRegistroCDireccion").dxTextArea("instance").option().value,
-				StrCodPostal: $("#txtRegistroCCodPostal").dxTextBox("instance").option().value,
-				StrCiudad: txt_hgi_Ciudad_Registro,
-			});
-
-			SrvEcommerceComprador.Actualizar(ObjEcommerceComprador).then(function (data) {
-
-				LoadSwalBasic('success', 'Notificación', 'Tus datos han sido actualizados.', 'btn btn-info', 'Aceptar');
-
-			}, function errorCallback(response) {
-				$('#wait').hide();
-				swal.fire({
-					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-				});
-			});
-
-		}
-	}
-
-	function CargarDatosComprador() {
-
-		SrvEcommerceComprador.Obtener(sessionStorage.getItem("IdUser")).then(function (data) {
-
-			Bloquear_Tipo_Identificacion_Registro();
-			Set_Tipo_Identificacion_Registro(data.StrTipoId);
-			$("#txtRegistroCIdentificacion").dxNumberBox({ value: data.IntIdentificacion, disabled: true });
-			$("#txtRegistroCNombres").dxTextBox({ value: data.StrNombres });
-			$("#txtRegistroCApellidos").dxTextBox({ value: data.StrApellidos });
-			$("#txtRegistroCTelefono").dxTextBox({ value: data.StrTelefono });
-			$("#txtRegistroCCorreo").dxTextBox({ value: data.StrMail });
-			$("#txtRegistroCDireccion").dxTextArea({ value: data.StrDireccion });
-			$("#txtRegistroCCodPostal").dxTextBox({ value: data.StrCodPostal });
-			Set_Departamento_Registro(data.StrDepartamento);
-			Set_Ciudad_Registro(data.StrCiudad);
-
-		}, function errorCallback(response) {
-			$('#wait').hide();
-			swal.fire({
-				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-			});
-		});
 	}
 
 

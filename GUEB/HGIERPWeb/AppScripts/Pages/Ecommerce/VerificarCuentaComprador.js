@@ -8,6 +8,57 @@
 
 	var correo_comprador = "", codigo_verificacion = "";
 
+	function BtnValidarCuenta() {
+		var datos = {
+			correo_comprador: correo_comprador,
+			codigo_verificacion: codigo_verificacion
+		};
+
+		SrvEcommerceComprador.ValidarCorreo(datos).then(function (data) {
+
+			LoadSwalBasic('info', 'Notificación', 'Tu cuenta ha sido validada con éxito.', 'btn btn-info', 'Aceptar');
+
+			$rootScope.SessionComprador(data);
+
+			setTimeout(function () {
+				window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
+			}, 800);
+
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			swal.fire({
+				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+			});
+		});
+	}
+
+	function BtnValidarExistenciaComprador() {
+		SrvEcommerceComprador.ValidarExistencia(correo_comprador).then(function (data) {
+
+			sessionStorage.setItem("CorreoComprador", correo_comprador);
+
+			/// 1: Existe, carga formulario de Autenticación.
+			/// 2: No se encuentra validado el correo, envía mail con código de seguridad y carga formulario de verificación de cuenta.
+			/// 3: no se encuentra registrado, carga formulario de registro.
+			if (data == 1) {
+				LoadSwalBasic('info', 'Notificación', 'Ya te encuentrás registrado.', 'btn btn-info', 'Aceptar');
+				$rootScope.CargarFormAutenticacion();
+			}
+			else if (data == 2) {
+				$rootScope.CargarFormValidarCuenta();
+			}
+			else if (data == 3) {
+				$rootScope.CargarFormRegistrarComprador();
+			}
+
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			swal.fire({
+				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+			});
+		});
+	}
+
 	$("#BtnValidarCuenta").dxButton({
 		type: 'default',
 		text: 'Verificar',
@@ -16,29 +67,7 @@
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
-
-				var datos = {
-					correo_comprador: correo_comprador,
-					codigo_verificacion: codigo_verificacion
-				};
-
-				SrvEcommerceComprador.ValidarCorreo(datos).then(function (data) {
-
-					LoadSwalBasic('info', 'Notificación', 'Tu cuenta ha sido validada con éxito.', 'btn btn-info', 'Aceptar');
-
-					$rootScope.SessionComprador(data);
-
-					setTimeout(function () {
-						window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
-					}, 800);
-
-				}, function errorCallback(response) {
-					$('#wait').hide();
-					swal.fire({
-						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-					});
-				});
-
+				BtnValidarCuenta();
 			}
 		}
 	});
@@ -52,32 +81,7 @@
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
-
-				SrvEcommerceComprador.ValidarExistencia(correo_comprador).then(function (data) {
-
-					sessionStorage.setItem("CorreoComprador", correo_comprador);
-
-					/// 1: Existe, carga formulario de Autenticación.
-					/// 2: No se encuentra validado el correo, envía mail con código de seguridad y carga formulario de verificación de cuenta.
-					/// 3: no se encuentra registrado, carga formulario de registro.
-					if (data == 1) {
-						LoadSwalBasic('info', 'Notificación', 'Ya te encuentrás registrado.', 'btn btn-info', 'Aceptar');
-						$rootScope.CargarFormAutenticacion();
-					}
-					else if (data == 2) {
-						$rootScope.CargarFormValidarCuenta();
-					}
-					else if (data == 3) {
-						$rootScope.CargarFormRegistrarComprador();
-					}
-
-				}, function errorCallback(response) {
-					$('#wait').hide();
-					swal.fire({
-						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-					});
-				});
-
+				BtnValidarExistenciaComprador();
 			}
 		}
 	});
@@ -138,7 +142,7 @@
 		$("#PnlDetalleOrden").show();
 		$("#PanelFinalizarOrden").hide();
 		$("#PanelValidarExistenciaComprador").show();
-				
+
 		$("#TxtCorreoCompradorContinuar").dxTextBox({
 			value: null,
 			placeholder: 'Correo Electrónico',
@@ -186,6 +190,5 @@
 			});
 		});
 	}
-
 
 });

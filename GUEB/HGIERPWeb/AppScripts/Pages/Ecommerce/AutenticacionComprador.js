@@ -5,6 +5,26 @@
 
 	var correo_comprador = "", clave_comprador = "";
 
+	function BtnAutenticarComprador() {
+		var datos = {
+			correo_comprador: correo_comprador,
+			clave_comprador: clave_comprador
+		};
+
+		SrvEcommerceComprador.Autenticar(datos).then(function (data) {
+
+			$rootScope.SessionComprador(data);
+
+			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
+
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			swal.fire({
+				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+			});
+		});
+	}
+
 	$("#BtnAutenticarComprador").dxButton({
 		tabIndex: 2,
 		type: 'default',
@@ -15,25 +35,7 @@
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
-
-				var datos = {
-					correo_comprador: correo_comprador,
-					clave_comprador: clave_comprador
-				};
-
-				SrvEcommerceComprador.Autenticar(datos).then(function (data) {
-
-					$rootScope.SessionComprador(data);
-
-					window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
-
-				}, function errorCallback(response) {
-					$('#wait').hide();
-					swal.fire({
-						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-					});
-				});
-
+				BtnAutenticarComprador();
 			}
 		}
 	});
@@ -82,8 +84,6 @@
 				message: "La contraseña es requerida."
 			}]
 		});
-
-
 	}
 
 });

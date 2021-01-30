@@ -687,9 +687,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			sessionStorage.removeItem("NameUser");
 			sessionStorage.removeItem("CorreoComprador");
 
-			$('#ItemAutenticarComprador').show();
-			$('#ItemMenuComprador').hide();
-
 			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
 		}
 

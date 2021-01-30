@@ -2,11 +2,53 @@
 
 	var correo_comprador = null;
 
+	var correo_comprador = sessionStorage.getItem("CorreoComprador"), codigo_verificacion = "", clave_comprador = "";
+
 	var summary_ValidarCamposSolicitarClave = "summary_ValidarCamposSolicitarClave", correo_comprador = "";
 	$("#summary_ValidarCamposSolicitarClave").dxValidationSummary({ validationGroup: summary_ValidarCamposSolicitarClave });
 
 	var summary_ValidarCamposCambioClave = "summary_ValidarCamposCambioClave";
 	$("#summary_ValidarCamposCambioClave").dxValidationSummary({ validationGroup: summary_ValidarCamposCambioClave });
+
+	function BtnCambioClaveComprador() {
+		var datos = {
+			correo_comprador: correo_comprador,
+			codigo_verificacion: codigo_verificacion,
+			clave_comprador: clave_comprador,
+		};
+
+		SrvEcommerceComprador.CambiarClave(datos).then(function (data) {
+
+			LoadSwalBasic('info', 'Notificación', 'Tu clave ha sido actualizada con éxito.', 'btn btn-info', 'Aceptar');
+
+			if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined)
+				$rootScope.CerrarFormulario();
+			else
+				$rootScope.CargarFormAutenticacion();
+
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			swal.fire({
+				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+			});
+		});
+	}
+
+	function BtnSolicitarCambioClaveComprador() {
+		SrvEcommerceComprador.EnviarCodigoVerificacion(correo_comprador).then(function (data) {
+
+			sessionStorage.setItem("CorreoComprador", correo_comprador);
+
+			LoadSwalBasic('info', 'Notificación', 'Se ha enviado el código de verificación a ' + correo_comprador + ".", 'btn btn-info', 'Aceptar');
+			$rootScope.CargarFormRestablecerClave();
+
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			swal.fire({
+				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+			});
+		});
+	}
 
 	$("#BtnCambioClaveComprador").dxButton({
 		value: null,
@@ -19,29 +61,7 @@
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
-
-				var datos = {
-					correo_comprador: correo_comprador,
-					codigo_verificacion: codigo_verificacion,
-					clave_comprador: clave_comprador,
-				};
-
-				SrvEcommerceComprador.CambiarClave(datos).then(function (data) {
-
-					LoadSwalBasic('info', 'Notificación', 'Tu clave ha sido actualizada con éxito.', 'btn btn-info', 'Aceptar');
-
-					if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined)
-						$rootScope.CerrarFormulario();
-					else
-						$rootScope.CargarFormAutenticacion();
-
-				}, function errorCallback(response) {
-					$('#wait').hide();
-					swal.fire({
-						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-					});
-				});
-
+				BtnCambioClaveComprador();
 			}
 		}
 	});
@@ -56,29 +76,13 @@
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
-
-				SrvEcommerceComprador.EnviarCodigoVerificacion(correo_comprador).then(function (data) {
-
-					sessionStorage.setItem("CorreoComprador", correo_comprador);
-
-					LoadSwalBasic('info', 'Notificación', 'Se ha enviado el código de verificación a ' + correo_comprador + ".", 'btn btn-info', 'Aceptar');
-					$rootScope.CargarFormRestablecerClave();
-
-				}, function errorCallback(response) {
-					$('#wait').hide();
-					swal.fire({
-						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-					});
-				});
-
+				BtnSolicitarCambioClaveComprador();
 			}
 		}
 	});
 
 	//Carga el formulario para el cambio de contraseña
 	$rootScope.CargarFormRestablecerClave = function () {
-
-		var correo_comprador = sessionStorage.getItem("CorreoComprador"), codigo_verificacion = "", clave_comprador = "";
 
 		$rootScope.OcultarPaneles();
 		$("#PnlRestablecerClaveComprador").show();
@@ -204,5 +208,6 @@
 		});
 
 	}
+
 
 });

@@ -1,43 +1,6 @@
 ﻿
 app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scope, $rootScope, $http, $location, SrvEcommerceDoc) {
 
-	$("#BotonNuevaCompra").dxButton({
-		type: 'default',
-		icon: 'arrowright',
-		text: 'Nueva Compra',
-		onClick: function (e) {
-			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
-		}
-	});
-
-	$("#BotonRefescarDatos").dxButton({
-		type: 'default',
-		icon: 'check',
-		text: 'Validar Pago',
-		onClick: function (e) {
-			$rootScope.VerificarPago();
-		}
-	});
-
-	$rootScope.CargarDetalleCompra = function () {
-
-		sessionStorage.removeItem("IdCompra");
-		sessionStorage.removeItem("SeleccionEcommerce");
-
-		$rootScope.OcultarPaneles();
-		$("#ListaProductosEcommerce").hide();
-		$("#PnlDetalleCompra").show();
-
-		$rootScope.CargarResumenCarrito();
-
-		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined)
-			$rootScope.CrearMenu();
-
-		SrvEcommerceDoc.Obtener(ObtenerParametroGet("ref_doc")).then(function (data) {
-			CargarInformacion(data);
-		});
-	}
-
 	function CargarInformacion(data) {
 		//Carga la información del comprador.
 		if (data.StrDataComprador) {
@@ -106,6 +69,43 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		} else {
 			$("#PnlDatosCompra").hide();
 		}
+	}
+
+	$("#BotonNuevaCompra").dxButton({
+		type: 'default',
+		icon: 'arrowright',
+		text: 'Nueva Compra',
+		onClick: function (e) {
+			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
+		}
+	});
+
+	$("#BotonRefescarDatos").dxButton({
+		type: 'default',
+		icon: 'check',
+		text: 'Validar Pago',
+		onClick: function (e) {
+			$rootScope.VerificarPago();
+		}
+	});
+
+	$rootScope.CargarDetalleCompra = function () {
+
+		sessionStorage.removeItem("IdCompra");
+		sessionStorage.removeItem("SeleccionEcommerce");
+
+		$rootScope.OcultarPaneles();
+		$("#ListaProductosEcommerce").hide();
+		$("#PnlDetalleCompra").show();
+
+		$rootScope.CargarResumenCarrito();
+
+		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined)
+			$rootScope.CrearMenu();
+
+		SrvEcommerceDoc.Obtener(ObtenerParametroGet("ref_doc")).then(function (data) {
+			CargarInformacion(data);
+		});
 	}
 
 	$rootScope.VerificarPago = function () {

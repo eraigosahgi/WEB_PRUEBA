@@ -139,7 +139,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				TblEcommerceComprador tbl_comprador = this.Consultar(objeto.StrTipoId, objeto.IntIdentificacion);
 
 				if (tbl_comprador != null)
-					throw new ApplicationException(string.Format("La Identificacion {0}-{1} ya se encuentra registrado en nuestra plataforma.", objeto.StrTipoId, objeto.IntIdentificacion));
+					throw new ApplicationException(string.Format("La Identificacion {0}-{1} ya se encuentra registrada en nuestra plataforma.", objeto.StrTipoId, objeto.IntIdentificacion));
 
 				TblEcommerceComprador tbl_comprador_correo = this.ConsultarPorCorreo(objeto.StrMail);
 

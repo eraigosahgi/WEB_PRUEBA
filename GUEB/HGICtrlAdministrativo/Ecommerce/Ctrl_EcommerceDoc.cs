@@ -129,7 +129,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 				try
 				{
-					if (objeto.StrDataComprador == null)
+					if (string.IsNullOrWhiteSpace(objeto.StrDataComprador))
 					{
 						if (objeto.GuidComprador != null)
 						{
@@ -141,6 +141,19 @@ namespace HGICtrlAdministrativo.Ecommerce
 								objeto.GuidComprador = datos_comprador.Guid;
 								objeto.StrDataComprador = JsonConvert.SerializeObject(datos_comprador);
 							}
+						}
+					}
+					else
+					{
+						TblEcommerceComprador datos_comprador = JsonConvert.DeserializeObject<TblEcommerceComprador>(objeto.StrDataComprador);
+
+						Ctrl_EcommerceComprador ctrl_comprador = new Ctrl_EcommerceComprador(autenticacion);
+						TblEcommerceComprador datos_comprador_tbl = ctrl_comprador.Consultar(datos_comprador.StrTipoId, datos_comprador.IntIdentificacion);
+
+						if (datos_comprador_tbl != null)
+						{
+							objeto.GuidComprador = datos_comprador_tbl.Guid;
+							objeto.StrDataComprador = JsonConvert.SerializeObject(datos_comprador_tbl);
 						}
 					}
 				}
@@ -681,10 +694,10 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 						try
 						{
-							if (documento_ecommerce.StrDataComprador != null)
+							if (documento_ecommerce.GuidComprador != null)
 							{
 								Ctrl_EcommerceComprador ctrl_comprador = new Ctrl_EcommerceComprador(autenticacion);
-								TblEcommerceComprador datos_comprador = ctrl_comprador.ConsultarCompradorEnDocumento(StrIdSeguridadDoc);
+								TblEcommerceComprador datos_comprador = ctrl_comprador.Consultar(documento_ecommerce.GuidComprador.Value);
 
 								if (datos_comprador != null)
 								{
@@ -692,8 +705,24 @@ namespace HGICtrlAdministrativo.Ecommerce
 									documento_ecommerce.StrDataComprador = JsonConvert.SerializeObject(datos_comprador);
 								}
 							}
+							else if (documento_ecommerce.StrDataComprador != null)
+							{
+								TblEcommerceComprador datos_comprador = JsonConvert.DeserializeObject<TblEcommerceComprador>(documento_ecommerce.StrDataComprador);
+
+								Ctrl_EcommerceComprador ctrl_comprador = new Ctrl_EcommerceComprador(autenticacion);
+								TblEcommerceComprador datos_comprador_tbl = ctrl_comprador.Consultar(datos_comprador.StrTipoId, datos_comprador.IntIdentificacion);
+
+								if (datos_comprador_tbl != null)
+								{
+									documento_ecommerce.GuidComprador = datos_comprador_tbl.Guid;
+									documento_ecommerce.StrDataComprador = JsonConvert.SerializeObject(datos_comprador_tbl);
+								}
+							}
 						}
-						catch (Exception) { }
+						catch (Exception e)
+						{
+
+						}
 
 						//Actualiza informción del pago en TblEcommerceDoc, según información recibida de plataforma intermedia.
 						documento_ecommerce.StrDataPagoE = JsonConvert.SerializeObject(ObjetoPago);
