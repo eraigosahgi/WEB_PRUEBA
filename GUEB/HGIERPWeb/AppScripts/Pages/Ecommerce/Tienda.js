@@ -7,6 +7,11 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 	var id_comprador = "00000000-0000-0000-0000-000000000000", lista_productos = [], lista_seleccion = [], codigo_categoria = "*", codigo_parametro1 = "*", numero_pagina = 0, cantidad_omision = 0, cantidad_registros = 20,
 	filtra_precios = false, menor_precio = 0, mayor_precio = 0, tipo_filtro = 0, texto_busqueda = "*", orden_datos = 0, codigo_transaccion = "", plantilla_ecommerce, precio_tercero = false;
 
+	if (ObtenerParametroGet("ref_doc") != "") {
+		sessionStorage.setItem("ref_doc", ObtenerParametroGet("ref_doc"));
+		window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
+	}
+
 	SrvLicenciamiento.ValidacionLicenciaEcommerce().then(function (response_lic) {
 
 		try {
@@ -64,7 +69,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 									width: 'toggle'
 								});
 
-								if (ObtenerParametroGet("ref_doc") == "")
+								if (sessionStorage.getItem("ref_doc") == null && sessionStorage.getItem("ref_doc") == undefined)
 									$rootScope.RecalcularSeleccion();
 
 								CargarProductos(false);
@@ -205,10 +210,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 									});
 
 								});
-
-								if (ObtenerParametroGet("ref_doc") != "") {
-									$rootScope.CargarDetalleCompra();
-								}
 							}
 
 						}, function errorCallback(response) {
@@ -238,7 +239,13 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			$("#FiltrosEcommerce").show();
 			$("#ListaProductosEcommerce").show();
 
-			if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {
+
+
+			if (sessionStorage.getItem("ref_doc") != null && sessionStorage.getItem("ref_doc") != undefined) {
+				console.log("ref_doc", sessionStorage.getItem("ref_doc"));
+				$rootScope.CargarDetalleCompra();
+			} else if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {
+				console.log("IdUser", sessionStorage.getItem("IdUser"));
 				$rootScope.RecargarCarrito();
 			}
 
@@ -701,7 +708,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			var seleccion_session = [], lista_seleccion = [], count;
 			seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
 
-			if (ObtenerParametroGet("ref_doc") == "") {
+			if (sessionStorage.getItem("ref_doc") == null && sessionStorage.getItem("ref_doc") == undefined) {
 				if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
 					$("#ListaProductosEcommerce").show();
 				} else {

@@ -109,10 +109,15 @@
 			});
 		}
 		else if (datos.IntEstadoPagoE == 888 || datos.IntEstadoPagoE == 999) {
+			$rootScope.OcultarPaneles();
+			$("#PnlDetalleCompra").show();
 
-			SrvEcommerceDoc.VerificarPagoPS(datos.Guid).then(function (data) {
-				ActualizarLista(data);
-			});
+			if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined)
+				$rootScope.CrearMenu();
+
+			sessionStorage.setItem("ref_doc", datos.Guid)
+
+			$rootScope.VerificarPago();
 		}
 		else if (datos.IntEstadoPagoE == 1 || datos.IntEstadoPagoE == 0) {
 

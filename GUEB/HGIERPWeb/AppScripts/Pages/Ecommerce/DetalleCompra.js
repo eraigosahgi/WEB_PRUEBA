@@ -2,6 +2,7 @@
 app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scope, $rootScope, $http, $location, SrvEcommerceDoc) {
 
 	function CargarInformacion(data) {
+		console.log(data);
 		//Carga la información del comprador.
 		if (data.StrDataComprador) {
 			var datos_comprador = JSON.parse(data.StrDataComprador);
@@ -14,8 +15,8 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 
 
 		//Carga la información de la compra
-		if (data.StrDataPagoE != null) {
-			var datos_pago = JSON.parse(data.StrDataPagoE);
+		if (data.DatosPago != null) {
+			var datos_pago = data.DatosPago;
 
 			if (datos_pago.StrIdSeguridadPago != null)
 				$('#DetalleCompra_IdPago').text(datos_pago.StrIdSeguridadPago);
@@ -76,6 +77,7 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		icon: 'arrowright',
 		text: 'Nueva Compra',
 		onClick: function (e) {
+			sessionStorage.removeItem("ref_doc");
 			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
 		}
 	});
@@ -95,21 +97,23 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		sessionStorage.removeItem("SeleccionEcommerce");
 
 		$rootScope.OcultarPaneles();
-		$("#ListaProductosEcommerce").hide();
 		$("#PnlDetalleCompra").show();
-
-		$rootScope.CargarResumenCarrito();
 
 		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined)
 			$rootScope.CrearMenu();
 
-		SrvEcommerceDoc.Obtener(ObtenerParametroGet("ref_doc")).then(function (data) {
+		$rootScope.CargarResumenCarrito();
+
+		SrvEcommerceDoc.Obtener(sessionStorage.getItem("ref_doc")).then(function (data) {
 			CargarInformacion(data);
 		});
 	}
 
 	$rootScope.VerificarPago = function () {
-		SrvEcommerceDoc.VerificarPagoPS(ObtenerParametroGet("ref_doc")).then(function (data) {
+		SrvEcommerceDoc.VerificarPagoPS(sessionStorage.getItem("ref_doc")).then(function (data) {
+
+			if (data.IntEstadoPagoE == 1 || data.IntEstadoPagoE == 0)
+				sessionStorage.removeItem("ref_doc");
 
 			CargarInformacion(data);
 		});

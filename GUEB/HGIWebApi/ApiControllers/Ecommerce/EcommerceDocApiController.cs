@@ -179,37 +179,42 @@ namespace HGIWebApi.ApiControllers
 				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
 				TblEcommerceDoc documento_ecommerce = _ecommerceDoc.Consultar(GuidEcommerceDoc);
 
-				if (string.IsNullOrWhiteSpace(documento_ecommerce.StrDataPagoE))
-					throw new ApplicationException("No se encontraron datos para el pago asociados a la compra.");
-
-				TblPasarelaPagosPI datos_pago_bd = JsonConvert.DeserializeObject<TblPasarelaPagosPI>(documento_ecommerce.StrDataPagoE);
-				TblPasarelaPagosPI datos_pago = Ctrl_Pagos.VerificarPagoApi(datos_pago_bd.StrIdSeguridadDoc, datos_pago_bd.StrIdSeguridadRegistro, ruta_plataforma);
-
-				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
-				TblEcommerceDoc datos = ctrl_ecommerce_doc.VerificarPago(datos_pago, GuidEcommerceDoc);
-
-				var response = new
+				if (documento_ecommerce != null)
 				{
-					datos.DatFecha,
-					datos.DatFechaDocumento,
-					datos.Guid,
-					datos.GuidComprador,
-					datos.GuidDocumento,
-					datos.IntDocumento,
-					datos.IntEmpresa,
-					datos.IntEstadoPagoE,
-					datos.IntTransaccion,
-					datos.StrDataCarroCompras,
-					datos.StrDataComprador,
-					StrObservaciones = (!string.IsNullOrWhiteSpace(datos.StrObservaciones)) ? datos.StrObservaciones : "N/A",
-					ValorCompra = ctrl_ecommerce_doc.ObtenerTotalPedido(datos.StrDataCarroCompras),
-					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
-					datos.IntEstadoPedido,
-					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido)),
-				};
+					if (string.IsNullOrWhiteSpace(documento_ecommerce.StrDataPagoE))
+						throw new ApplicationException("No se encontraron datos para el pago asociados a la compra.");
+
+					TblPasarelaPagosPI datos_pago_bd = JsonConvert.DeserializeObject<TblPasarelaPagosPI>(documento_ecommerce.StrDataPagoE);
+					TblPasarelaPagosPI datos_pago = Ctrl_Pagos.VerificarPagoApi(datos_pago_bd.StrIdSeguridadDoc, datos_pago_bd.StrIdSeguridadRegistro, ruta_plataforma);
+
+					Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
+					TblEcommerceDoc datos = ctrl_ecommerce_doc.VerificarPago(datos_pago, GuidEcommerceDoc);
+
+					var response = new
+					{
+						datos.DatFecha,
+						datos.DatFechaDocumento,
+						datos.Guid,
+						datos.GuidComprador,
+						datos.GuidDocumento,
+						datos.IntDocumento,
+						datos.IntEmpresa,
+						datos.IntEstadoPagoE,
+						datos.IntTransaccion,
+						datos.StrDataCarroCompras,
+						datos.StrDataComprador,
+						StrObservaciones = (!string.IsNullOrWhiteSpace(datos.StrObservaciones)) ? datos.StrObservaciones : "N/A",
+						ValorCompra = ctrl_ecommerce_doc.ObtenerTotalPedido(datos.StrDataCarroCompras),
+						DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
+						datos.IntEstadoPedido,
+						DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido)),
+					};
+
+					return Request.CreateResponse(HttpStatusCode.OK, response);
+				}
 
 				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, response);
+				return Request.CreateResponse(HttpStatusCode.OK, new TblEcommerceDoc());
 			}
 			catch (ExcepcionHgi e)
 			{
