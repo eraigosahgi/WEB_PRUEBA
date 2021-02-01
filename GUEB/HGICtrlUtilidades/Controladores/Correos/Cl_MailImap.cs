@@ -43,11 +43,17 @@ namespace HGICtrlUtilidades
 
 				this.Conectar();
 			}
+			catch (ExcepcionHgi ex)
+			{
+				string msg = string.Format("Error conectando con el servidor Imap. - Detalle: {0} - {1}", ex.MensajeAdicional, ex.MensajeResultado);
+				throw new ExcepcionHgi(ex, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
+			}
 			catch (Exception excepcion)
 			{
-				string msg = string.Format("Error conectando con el servidor Imap");
+				string msg = string.Format("Error conectando con el servidor Imap. - Detalle: {0}", excepcion.Message);
 				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
 			}
+			
 		}
 
 
@@ -71,7 +77,7 @@ namespace HGICtrlUtilidades
 			}
 			catch (Exception excepcion)
 			{
-				string msg = string.Format("Error desconectando con el servidor Imap");
+				string msg = string.Format("No se pudo conectar con el servidor Imap. - Detalle: {0}", excepcion.Message);
 				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, msg);
 			}
 		}
@@ -381,7 +387,7 @@ namespace HGICtrlUtilidades
 		/// </summary>
 		/// <param name="mensaje">datos de mensaje</param>
 		/// <returns></returns>
-		public Cl_MailAdjuntos ObtenerPropiedadesAdjuntos(MimeMessage mensaje)
+		public Cl_MailAdjuntos ObtenerPropiedadesAdjuntos(MimeMessage mensaje, List<string> extensiones = null)
 		{
 			try
 			{
@@ -389,6 +395,9 @@ namespace HGICtrlUtilidades
 
 				long tamano = 0;
 				int cantidad = 0;
+
+				if(extensiones == null || extensiones.Count == 0)
+					extensiones = new List<string> { "zip" };
 
 				List<MimeEntity> adjuntos = ObtenerAdjuntos(mensaje);
 
@@ -412,7 +421,17 @@ namespace HGICtrlUtilidades
 							tamano += stream.Length;
 						}
 
-						cantidad++;
+						string archivo = adjunto.ContentDisposition?.FileName ?? adjunto.ContentType.Name;
+
+						string extension = Path.GetExtension(archivo).Replace(".", "");
+
+						string extension_punto = Path.GetExtension(archivo);
+
+						//Si encuentra un adjunto con esa extension lo suma
+						if (extensiones.Contains(extension) || extensiones.Contains(extension_punto))
+						{
+							cantidad++;
+						}
 					}
 				}
 
