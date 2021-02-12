@@ -87,6 +87,24 @@
 	});
 	}
 
+	this.ValidarProductoEcommerce = function (objeto) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/ValidarProductoEcommerce/', data: objeto, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			var result = (response.data == null) ? "No fue posible la comunicación con el servidor, por favor intente nuevamente" : response.data;
+			return $q.reject(result);
+		});
+	};
+
+	this.ValidarListaEcommerce = function (objeto) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/ValidarListaEcommerce/', data: objeto, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			var result = (response.data == null) ? "No fue posible la comunicación con el servidor, por favor intente nuevamente" : response.data;
+			return $q.reject(result);
+		});
+	};
+
 	//Guardar Producto
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/Insertar/', data: datos, method: 'Post' }).then(function (response) {

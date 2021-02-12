@@ -333,6 +333,24 @@ function LoadSwalConfirm(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton
 }
 
 
+function LoadNoty(tipo_alerta, mensaje_alerta) {
+	$('#wait').hide();
+
+	Noty.overrideDefaults({
+		theme: 'limitless',
+		layout: 'topLeft',
+		type: 'alert',
+		timeout: 1500
+	});
+
+	new Noty({
+		theme: ' alert' + ' alert-' + tipo_alerta + ' alert-styled-left p-0 bg-white',
+		text: mensaje_alerta,
+		progressBar: true,
+		closeWith: ['button']
+	}).show();
+}
+
 function sesionexpiro(mensaje) {
 	LoadSwalRedirect('warning', 'Alerta', mensaje, '', 'Aceptar', '/Index.html');
 

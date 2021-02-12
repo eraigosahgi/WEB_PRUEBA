@@ -218,9 +218,23 @@
 	left: 0;
 	right: 0;
 	padding: 10px;
-	margin: 50% 0 0 0;
+	margin: 40% 0 0 0;
+	text-align: center;
+	color: #3cbab2;
+	font-weight: 600;
+	background: rgba(255, 255, 255,0.8);
+	font-size: 12px;
+	text-transform: uppercase;
+	transition: all 0.3s ease-out;
+}
+
+.TextProductoAgotado {
+	left: 0;
+	right: 0;
+	padding: 7%;
 	text-align: center;
 	color: red;
+	font-weight: 600;
 	background: rgba(255, 255, 255,0.8);
 	font-size: 12px;
 	text-transform: uppercase;

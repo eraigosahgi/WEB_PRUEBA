@@ -362,6 +362,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 		/// Genera la clave de seguridad que cada item agregado al carrito
 		/// </summary>
 		public class Ctrl_ValidacionesEcommerce
+
 		{
 
 			public string GenerarClave(ProductoEcommerce producto)
@@ -502,6 +503,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 		}
 
 		#endregion
+
 
 		#region Pagos
 

@@ -66,6 +66,7 @@
     </Compile>
     <Compile Include="Ecommerce\Ctrl_EcommerceComprador.cs" />
     <Compile Include="Ecommerce\Ctrl_EcommerceDoc.cs" />
+    <Compile Include="Informes\Ctrl_Inventarios.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosDocAdicionalDIAN.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosNotasDIAN.cs" />
     <Compile Include="Movimientos\Ctrl_DocPagos.cs" />
@@ -114,7 +115,6 @@
     <Folder Include="Configuracion\" />
     <Folder Include="Documentos\" />
     <Folder Include="FacturaE\" />
-    <Folder Include="Inventario\" />
     <Folder Include="Pagos\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -49,7 +49,7 @@ namespace HGIERPWeb.Controllers.Ecommerce
 				return Request.CreateResponse(HttpStatusCode.Conflict, excepcion.Message);
 			}
 		}
-		
+
 
 
 	}

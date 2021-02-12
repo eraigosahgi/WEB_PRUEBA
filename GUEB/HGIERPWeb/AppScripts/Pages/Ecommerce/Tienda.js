@@ -4,7 +4,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 	//REVISAR ORDERBY EN CONSULTA DE PRODUCTOS.
 
 	var contador = 0;
-	var id_comprador = "00000000-0000-0000-0000-000000000000", lista_productos = [], lista_seleccion = [], codigo_categoria = "*", codigo_parametro1 = "*", numero_pagina = 0, cantidad_omision = 0, cantidad_registros = 20,
+	var id_comprador = "00000000-0000-0000-0000-000000000000", lista_productos = [], lista_seleccion = [], codigo_categoria = "*", codigo_parametro1 = "*", numero_pagina = 0, cantidad_omision = 0, cantidad_registros = 18,
 	filtra_precios = false, menor_precio = 0, mayor_precio = 0, tipo_filtro = 0, texto_busqueda = "*", orden_datos = 0, codigo_transaccion = "", plantilla_ecommerce, precio_tercero = false;
 
 	if (ObtenerParametroGet("ref_doc") != "") {
@@ -458,6 +458,9 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							IdSeguridad: response[i].IdSeguridad,
 							Imagenes: response[i].Imagenes,
 							ClaveSeguridad: "",
+							SaldoInventario: response[i].SaldoInventario,
+							ProductoAgotado: response[i].ProductoAgotado,
+							CantidadNoDisponible: response[i].CantidadNoDisponible,
 						};
 
 						lista_productos.push(data);
@@ -483,7 +486,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			});
 		}
 
-		$scope.CargarControlesCantidad = function () {
+		$rootScope.CargarControlesCantidad = function () {
 
 			var id_dxNumber = "CantPlantilla" + plantilla_ecommerce, cantidad_item;
 
@@ -507,7 +510,9 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				for (var count = 0; count < lista_seleccion.length; count++) {
 					if (lista_seleccion[count].CodigoProducto == lista_productos[i].CodigoProducto) {
 						cantidad_item = lista_seleccion[count].CantidadProducto;
-						document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + lista_productos[i].CodigoControl).style.visibility = "visible";
+
+						if (lista_productos[i].ProductoAgotado == false)
+							document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + lista_productos[i].CodigoControl).style.visibility = "visible";
 
 						break;
 					}
@@ -516,6 +521,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 				$("#" + id_dxNumber + lista_productos[i].CodigoControl).dxNumberBox({
 					min: 1,
+					disabled: lista_productos[i].ProductoAgotado,
 					value: (cantidad_item > 0) ? cantidad_item : 1,
 					name: "id_dxNumber" + lista_productos[i].CodigoControl,
 				});
@@ -627,23 +633,71 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 						lista_seleccion.splice(i, 1);
 						sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
-						document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + datos_producto.CodigoControl).style.visibility = "hidden";
 
+
+						document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + datos_producto.CodigoControl).style.visibility = "hidden";
 						$rootScope.CargarResumenCarrito();
-						DevExpress.ui.notify("El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " fue eliminado de su carrito.", 'info', 3000);
+						LoadNoty('warning', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " ha sido eliminado de su carrito.");
+
 					} else {
 						//Valida si la cantidad es diferente de la actual y actualiza.
 						if (datos_producto.CantidadProducto != cantidad_item) {
 
+							var cantidad_anterior = lista_seleccion[i].CantidadProducto;
+
 							lista_seleccion[i].CantidadProducto = cantidad_item;
 							lista_seleccion[i].PrecioTotal = cantidad_item * lista_seleccion[i].PrecioConIva;
 
-							SrvProcesosEcommerce.GenerarClave(lista_seleccion[i]).then(function (data) {
-								lista_seleccion[i].ClaveSeguridad = data.ClaveSeguridad;
+							SrvProductos.ValidarProductoEcommerce(lista_seleccion[i]).then(function (data) {
 
-								sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
-								$rootScope.CargarResumenCarrito();
-								DevExpress.ui.notify("El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " ha sido actualizado.", 'info', 3000);
+								if (data.ProductoAgotado) {
+
+									lista_seleccion.splice(i, 1);
+
+									if (lista_seleccion.length == 0)
+										sessionStorage.removeItem("SeleccionEcommerce");
+									else
+										sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
+
+									document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + datos_producto.CodigoControl).style.visibility = "hidden";
+
+									$("#" + id_dxNumber).dxNumberBox({
+										value: 1
+									});
+
+									$("#intcantidad").dxNumberBox({ value: 1 });
+
+									$rootScope.ActualizarItemTienda(data);
+
+									$rootScope.CargarResumenCarrito();
+
+									LoadNoty('danger', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " se encuentra AGOTADO.");
+
+								} else if (data.CantidadNoDisponible) {
+
+									lista_seleccion[i].CantidadProducto = cantidad_anterior;
+									lista_seleccion[i].PrecioTotal = cantidad_anterior * lista_seleccion[i].PrecioConIva;
+
+									$("#" + id_dxNumber).dxNumberBox({
+										value: cantidad_anterior
+									});
+
+									$("#intcantidad").dxNumberBox({ value: cantidad_anterior });
+
+									sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
+									$rootScope.CargarResumenCarrito();
+									LoadNoty('warning', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " no se encuentra disponible en la cantidad ingresada.");
+
+								} else {
+
+									lista_seleccion[i].ClaveSeguridad = data.ClaveSeguridad;
+
+									sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
+									$rootScope.CargarResumenCarrito();
+
+									LoadNoty('info', "La cantidad del producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " ha sido actualizado.");
+
+								}
 							});
 						}
 					}
@@ -660,17 +714,30 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					value: datos_producto.CantidadProducto
 				});
 
-				SrvProcesosEcommerce.GenerarClave(datos_producto).then(function (data) {
+				SrvProductos.ValidarProductoEcommerce(datos_producto).then(function (data) {
 					datos_producto.ClaveSeguridad = data.ClaveSeguridad;
-					lista_seleccion.push(datos_producto);
-					sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
-					$rootScope.CargarResumenCarrito();
-					document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + datos_producto.CodigoControl).style.visibility = "visible";
-					DevExpress.ui.notify("El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " fue agregado a su carrito.", 'warning', 3000);
+
+					if (data.ProductoAgotado) {
+						$("#" + id_dxNumber).dxNumberBox({
+							value: 1
+						});
+						LoadNoty('danger', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " se encuentra AGOTADO.");
+					} else if (data.CantidadNoDisponible) {
+						$("#" + id_dxNumber).dxNumberBox({
+							value: 1
+						});
+						LoadNoty('warning', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " no se encuentra disponible en la cantidad ingresada.");
+					} else {
+						lista_seleccion.push(datos_producto);
+						sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
+						$rootScope.CargarResumenCarrito();
+						document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + datos_producto.CodigoControl).style.visibility = "visible";
+
+						LoadNoty('info', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " ha sido agregado a su carrito.");
+
+					}
 				});
-
 			}
-
 
 			if (lista_seleccion.length == 0)
 				sessionStorage.removeItem("SeleccionEcommerce");
@@ -733,6 +800,8 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		$rootScope.CerrarFormulario = function () {
 			$rootScope.OcultarPaneles();
 			$("#ListaProductosEcommerce").show();
+
+			$rootScope.CargarControlesCantidad();
 		}
 
 		$rootScope.RecalcularSeleccion = function () {
@@ -770,6 +839,49 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			}
 
 		}
+
+		$scope.ClassProductoAgotado = function (producto_agotado) {
+			if (!producto_agotado)
+				return "ng-hide"
+			else
+				return "ng-show"
+		}
+
+		$scope.ClassProductoDisponible = function (producto_agotado) {
+			if (producto_agotado)
+				return "ng-hide"
+			else
+				return "ng-show"
+		}
+
+		$rootScope.ActualizarItemTienda = function (datos_item) {
+
+			var lista_repeater = [];
+
+			if (plantilla_ecommerce == 1)
+				lista_repeater = $scope.ListaProductosPlantilla1;
+			else if (plantilla_ecommerce == 2)
+				lista_repeater = $scope.ListaProductosPlantilla2;
+
+			for (var i = 0; i < lista_repeater.length; i++) {
+
+				if (lista_repeater[i].IdSeguridad == datos_item.IdSeguridad) {
+
+					lista_repeater[i].ClaveSeguridad = datos_item.ClaveSeguridad;
+					lista_repeater[i].ProductoAgotado = datos_item.ProductoAgotado;
+					lista_repeater[i].SaldoInventario = datos_item.SaldoInventario;
+
+					if (plantilla_ecommerce == 1)
+						$scope.ListaProductosPlantilla1 = lista_repeater;
+					else if (plantilla_ecommerce == 2)
+						$scope.ListaProductosPlantilla2 = lista_repeater;
+
+					break;
+				}
+			}
+
+		}
+
 
 	}, function errorCallback(response) {
 		$("#ListaProductosEcommerce").hide();

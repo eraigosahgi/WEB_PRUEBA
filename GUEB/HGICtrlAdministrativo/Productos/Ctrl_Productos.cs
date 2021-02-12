@@ -16,6 +16,8 @@ using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades.Objetos.Generales;
 using Newtonsoft.Json;
 using System.Data.Entity.Core.Objects;
+using HGICtrlAdministrativo.Informes;
+using static HGICtrlAdministrativo.Ecommerce.Ctrl_EcommerceDoc;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -47,6 +49,10 @@ namespace HGICtrlAdministrativo.Productos
 			public string ClaveSeguridad { get; set; }
 			public string DescrcipcionCorta { get; set; }
 			public List<Imagenes> Imagenes { get; set; }
+			public decimal SaldoInventario { get; set; }
+			public bool ProductoAgotado { get; set; }
+
+			public bool CantidadNoDisponible { get; set; }
 		}
 
 		public class Imagenes
@@ -79,7 +85,7 @@ namespace HGICtrlAdministrativo.Productos
 		{
 			context.Configuration.LazyLoadingEnabled = false;
 
-			var datos = (from item in context.TblProductos.AsNoTracking()						 
+			var datos = (from item in context.TblProductos.AsNoTracking()
 						 select new ObjComboTabla
 						 {
 							 Codigo = item.StrIdProducto,
@@ -153,8 +159,8 @@ namespace HGICtrlAdministrativo.Productos
 				TblTransacciones transaccion = new TblTransacciones();
 				//Obtiene la transacción configurada en los parametros cia para ecommerce, para obtener el valor del producto aplicando descuentos.
 
-				Ctrl_Empresas compania = new Ctrl_Empresas(autenticacion);
-				TblEmpresas parametros_empresa = compania.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas parametros_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
 				Ctrl_Compania ctrl_param_cia = new Ctrl_Compania(autenticacion);
 				TblParametrosCia datos_cia = ctrl_param_cia.Consultar();
@@ -288,6 +294,14 @@ namespace HGICtrlAdministrativo.Productos
 				//Cantidad de decimales para el detalle del documento
 				int decimales_detalle = transaccion.IntDecimalesDet;
 
+
+				string codigo_bodega = "*";
+
+				if (parametros_empresa.IntF8SoloBodega == 1)
+					codigo_bodega = parametros_empresa.StrBodegaDocEcommerce;
+
+				Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(autenticacion);
+
 				List<ProductoEcommerce> respuesta = new List<ProductoEcommerce>();
 				foreach (var item in productos)
 				{
@@ -296,8 +310,25 @@ namespace HGICtrlAdministrativo.Productos
 					PropertyDescriptorCollection cols = TypeDescriptor.GetProperties((item));
 					PropertyDescriptor campo = cols.Find(col_precio, true);
 					decimal precio_lista = Convert.ToDecimal(campo.GetValue(item));
+					bool completa_proceso = true;
 
 					ProductoEcommerce item_producto = new ProductoEcommerce();
+
+					//Proceso de inventario
+					List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(item.StrIdProducto, codigo_bodega, "*", "*", "*");
+					item_producto.SaldoInventario = 0;
+
+					foreach (var item_saldo in saldos_producto)
+					{
+						if (item_saldo.IntCantidadFinal.Value > 0)
+							item_producto.SaldoInventario = item_producto.SaldoInventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
+					}
+
+					item_producto.ProductoAgotado = false;
+
+					if (item_producto.SaldoInventario <= 0)
+						item_producto.ProductoAgotado = true;
+
 
 					item_producto.CodigoProducto = item.StrIdProducto;
 					item_producto.DescripcionProducto = item.StrDescripcion;
@@ -315,6 +346,7 @@ namespace HGICtrlAdministrativo.Productos
 						}
 					}
 					else
+
 					{
 						item_producto.PrecioConIva = decimal.Round(precio_lista, decimales_detalle, MidpointRounding.AwayFromZero);
 						item_producto.ValorIva = item_producto.PrecioConIva - decimal.Round((precio_lista / (1 + item_producto.PorcentajeIva)), decimales_detalle, MidpointRounding.AwayFromZero);
@@ -336,9 +368,11 @@ namespace HGICtrlAdministrativo.Productos
 					}).ToList();
 					#endregion
 
-					respuesta.Add(item_producto);
-				}
 
+					respuesta.Add(item_producto);
+
+
+				}
 
 				if (filtra_precios)
 					respuesta = respuesta.Where(x => x.PrecioConIva >= menor_precio && x.PrecioConIva <= mayor_precio).ToList();
@@ -352,6 +386,70 @@ namespace HGICtrlAdministrativo.Productos
 		}
 
 
+		/// <summary>
+		/// Valida el saldo de inventario y genera la clave de seguridad de un producto.
+		/// </summary>
+		/// <param name="producto"></param>
+		/// <returns></returns>
+		public ProductoEcommerce ValidarProductoEcommerce(ProductoEcommerce producto)
+		{
+			try
+			{
+				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas parametros_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+				string codigo_bodega = "*";
+
+				if (parametros_empresa.IntF8SoloBodega == 1)
+					codigo_bodega = parametros_empresa.StrBodegaDocEcommerce;
+
+				Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(autenticacion);
+				//Proceso de inventario
+				List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(producto.CodigoProducto, codigo_bodega, "*", "*", "*");
+				producto.SaldoInventario = 0;
+
+				foreach (var item_saldo in saldos_producto)
+				{
+					if (item_saldo.IntCantidadFinal.Value > 0)
+						producto.SaldoInventario = producto.SaldoInventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
+				}
+
+				producto.ProductoAgotado = false;
+
+				if (producto.SaldoInventario <= 0)
+					producto.ProductoAgotado = true;
+				else if (producto.CantidadProducto > producto.SaldoInventario)
+					producto.CantidadNoDisponible = true;
+
+				Ctrl_ValidacionesEcommerce ctrl_ecommerce = new Ctrl_ValidacionesEcommerce();
+				producto.ClaveSeguridad = ctrl_ecommerce.GenerarClave(producto);
+
+				return producto;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public List<ProductoEcommerce> ValidarListaEcommerce(List<ProductoEcommerce> lista_ecommerce)
+		{
+			try
+			{
+				List<ProductoEcommerce> lista_retorno = new List<ProductoEcommerce>();
+
+				foreach (var item in lista_ecommerce)
+				{
+					lista_retorno.Add(ValidarProductoEcommerce(item));
+				}
+
+				return lista_retorno;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
 
 		/// <summary>
 		/// Consulta de Saldos de Productos
@@ -361,11 +459,11 @@ namespace HGICtrlAdministrativo.Productos
 		public ObjectResult<Sp_SaldosProductos_Result> ConsultarSaldos(string id_producto)
 		{
 
-			var datos = context.Sp_SaldosProductos(id_producto,autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Parametros.UsuarioCodigoEmpresa);						
+			var datos = context.Sp_SaldosProductos(id_producto, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
 			return datos;
 		}
-		
+
 
 		/// <summary>
 		/// Consulta las entradas de un Producto
@@ -375,7 +473,7 @@ namespace HGICtrlAdministrativo.Productos
 		public ObjectResult<Sp_EntradasProductos_Result> ConsultarEntradas(string id_producto)
 		{
 
-			ObjectResult<Sp_EntradasProductos_Result> datos = context.Sp_EntradasProductos(id_producto,autenticacion.App_Parametros.UsuarioCodigoEmpresa);			
+			ObjectResult<Sp_EntradasProductos_Result> datos = context.Sp_EntradasProductos(id_producto, autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
 			return datos;
 		}
@@ -388,7 +486,7 @@ namespace HGICtrlAdministrativo.Productos
 		public ObjectResult<Sp_SalidasProductos_Result> ConsultarSalidas(string id_producto)
 		{
 
-			var datos = context.Sp_SalidasProductos(id_producto, autenticacion.App_Parametros.UsuarioCodigoEmpresa);			
+			var datos = context.Sp_SalidasProductos(id_producto, autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
 			return datos;
 		}

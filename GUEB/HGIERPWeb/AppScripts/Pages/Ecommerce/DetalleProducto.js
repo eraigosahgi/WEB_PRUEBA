@@ -21,6 +21,8 @@
 				lista_imagenes.push(imagenes[i].imagen);
 			}
 
+			$rootScope.ActualizarItemTienda(data[0]);
+
 			$("#targetGallery").dxGallery({
 				dataSource: new DevExpress.data.DataSource({ store: lista_imagenes }),
 				showNavButtons: true,
