@@ -19,7 +19,6 @@
 									<table class="table table-centered table-nowrap mb-0">
 
 										<tbody>
-
 											<tr data-ng-repeat="item in SeleccionProductos">
 												<td style="width: 90px;">
 													<img src="{{item.ImagenPresentacion}}" alt="product-img" title="product-img" class="rounded" style="width:100%" height="48">
@@ -27,11 +26,13 @@
 												<td>
 													<a href="ecommerce-product-detail.html" class="text-body font-weight-semibold">{{item.DescripcionProducto}}</a>
 													<small class="d-block">{{item.CantidadProducto}} x {{item.PrecioProducto | currency:"$"}}</small>
+													<div class="font-size-sm text-muted" style="margin-bottom: -3%; color: red !important; font-size:smaller">{{item.MensajeDisponibilidad}}</div>
 												</td>
 
 												<td class="text-right">
 													{{item.PrecioTotal | currency:"$"}}
 												</td>
+
 											</tr>
 											<tr class="text-right">
 												<td colspan="2">

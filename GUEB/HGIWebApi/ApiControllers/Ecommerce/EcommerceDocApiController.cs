@@ -40,6 +40,14 @@ namespace HGIWebApi.ApiControllers
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
 				TblEcommerceDoc datos = ctrl_ecommerce_doc.Consultar(IdSeguridad);
 
+
+				Ctrl_Documentos ctrl_documentos = new Ctrl_Documentos(auth);
+
+				TblDocumentos datos_documento = null;
+
+				if (datos != null && datos.GuidDocumento.HasValue)
+					datos_documento = ctrl_documentos.ConsultarPorCodigo(datos.GuidDocumento.Value);
+
 				var response = new
 				{
 					datos.DatFecha,
@@ -57,7 +65,14 @@ namespace HGIWebApi.ApiControllers
 					ValorCompra = ctrl_ecommerce_doc.ObtenerTotalPedido(datos.StrDataCarroCompras),
 					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
 					datos.IntEstadoPedido,
-					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido))
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido)),
+					DatosDocumento = (datos_documento == null) ? null : new
+					{
+						datos_documento.IntSubtotal,
+						datos_documento.IntIva,
+						datos_documento.IntTotal,
+						datos_documento.IntNeto
+					},
 				};
 
 				//Respuesta correcta

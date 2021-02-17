@@ -51,8 +51,8 @@ namespace HGICtrlAdministrativo.Productos
 			public List<Imagenes> Imagenes { get; set; }
 			public decimal SaldoInventario { get; set; }
 			public bool ProductoAgotado { get; set; }
-
 			public bool CantidadNoDisponible { get; set; }
+			public string MensajeDisponibilidad { get; set; }
 		}
 
 		public class Imagenes
@@ -150,7 +150,7 @@ namespace HGICtrlAdministrativo.Productos
 		/// <param name="orden_datos">1: ordena por código - 2: ordena por descripción - 3: ordena por precio (no disponible)</param>
 		/// <param name="precio_tercero">indica si los precios serán cargados por tercero</param>
 		/// <returns></returns>
-		public List<ProductoEcommerce> ConsultarEcommerce(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false)
+		public List<ProductoEcommerce> ConsultarEcommerce(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false, int cantidad_seleccion = 0)
 		{
 			try
 			{
@@ -314,21 +314,38 @@ namespace HGICtrlAdministrativo.Productos
 
 					ProductoEcommerce item_producto = new ProductoEcommerce();
 
-					//Proceso de inventario
-					List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(item.StrIdProducto, codigo_bodega, "*", "*", "*");
+					item_producto.ProductoAgotado = false;
+					item_producto.CantidadNoDisponible = false;
+					item_producto.MensajeDisponibilidad = string.Empty;
 					item_producto.SaldoInventario = 0;
 
-					foreach (var item_saldo in saldos_producto)
+					if (transaccion.IntControlExistencias > 1)
 					{
-						if (item_saldo.IntCantidadFinal.Value > 0)
-							item_producto.SaldoInventario = item_producto.SaldoInventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
+						//Proceso de inventario
+						List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(item.StrIdProducto, codigo_bodega, "*", "*", "*");
+
+						foreach (var item_saldo in saldos_producto)
+						{
+							if (item_saldo.IntCantidadFinal.Value > 0)
+								item_producto.SaldoInventario = item_producto.SaldoInventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
+						}
+
+						if (item_producto.SaldoInventario <= 0)
+						{
+							item_producto.MensajeDisponibilidad = "Agotado";
+							item_producto.ProductoAgotado = true;
+						}
+						
+						if (cantidad_seleccion > 0)
+						{
+							if (cantidad_seleccion > item_producto.SaldoInventario)
+							{
+								item_producto.ProductoAgotado = false;
+								item_producto.MensajeDisponibilidad = "Cantidad no Disponible";
+								item_producto.CantidadNoDisponible = true;
+							}
+						}
 					}
-
-					item_producto.ProductoAgotado = false;
-
-					if (item_producto.SaldoInventario <= 0)
-						item_producto.ProductoAgotado = true;
-
 
 					item_producto.CodigoProducto = item.StrIdProducto;
 					item_producto.DescripcionProducto = item.StrDescripcion;
@@ -368,9 +385,7 @@ namespace HGICtrlAdministrativo.Productos
 					}).ToList();
 					#endregion
 
-
 					respuesta.Add(item_producto);
-
 
 				}
 
@@ -385,41 +400,61 @@ namespace HGICtrlAdministrativo.Productos
 			}
 		}
 
-
 		/// <summary>
 		/// Valida el saldo de inventario y genera la clave de seguridad de un producto.
 		/// </summary>
 		/// <param name="producto"></param>
 		/// <returns></returns>
-		public ProductoEcommerce ValidarProductoEcommerce(ProductoEcommerce producto)
+		public ProductoEcommerce ValidarCantProductoEcommerce(ProductoEcommerce producto)
 		{
 			try
 			{
 				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
 				TblEmpresas parametros_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
-				string codigo_bodega = "*";
+				TblTransacciones transaccion = new TblTransacciones();
+				Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
+				transaccion = ctrl_transaccion.Consultar(parametros_empresa.StrTransaccionDocEcommerce);
 
-				if (parametros_empresa.IntF8SoloBodega == 1)
-					codigo_bodega = parametros_empresa.StrBodegaDocEcommerce;
-
-				Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(autenticacion);
-				//Proceso de inventario
-				List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(producto.CodigoProducto, codigo_bodega, "*", "*", "*");
-				producto.SaldoInventario = 0;
-
-				foreach (var item_saldo in saldos_producto)
+				if (transaccion.IntControlExistencias > 1)
 				{
-					if (item_saldo.IntCantidadFinal.Value > 0)
-						producto.SaldoInventario = producto.SaldoInventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
+					string codigo_bodega = "*";
+
+					if (parametros_empresa.IntF8SoloBodega == 1)
+						codigo_bodega = parametros_empresa.StrBodegaDocEcommerce;
+
+					Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(autenticacion);
+					//Proceso de inventario
+					List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(producto.CodigoProducto, codigo_bodega, "*", "*", "*");
+					producto.SaldoInventario = 0;
+
+					foreach (var item_saldo in saldos_producto)
+					{
+						if (item_saldo.IntCantidadFinal.Value > 0)
+							producto.SaldoInventario = producto.SaldoInventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
+					}
+
+					producto.ProductoAgotado = false;
+					producto.CantidadNoDisponible = false;
+					producto.MensajeDisponibilidad = string.Empty;
+
+					if (producto.SaldoInventario <= 0)
+					{
+						producto.MensajeDisponibilidad = "Agotado";
+						producto.ProductoAgotado = true;
+					}
+					else if (producto.CantidadProducto > producto.SaldoInventario)
+					{
+						producto.MensajeDisponibilidad = "Cantidad no Disponible";
+						producto.CantidadNoDisponible = true;
+					}
+				}
+				else
+				{
+					producto.ProductoAgotado = false;
+					producto.CantidadNoDisponible = false;
 				}
 
-				producto.ProductoAgotado = false;
-
-				if (producto.SaldoInventario <= 0)
-					producto.ProductoAgotado = true;
-				else if (producto.CantidadProducto > producto.SaldoInventario)
-					producto.CantidadNoDisponible = true;
 
 				Ctrl_ValidacionesEcommerce ctrl_ecommerce = new Ctrl_ValidacionesEcommerce();
 				producto.ClaveSeguridad = ctrl_ecommerce.GenerarClave(producto);
@@ -438,9 +473,12 @@ namespace HGICtrlAdministrativo.Productos
 			{
 				List<ProductoEcommerce> lista_retorno = new List<ProductoEcommerce>();
 
+				Ctrl_ValidacionesEcommerce ctrl_validaciones = new Ctrl_ValidacionesEcommerce();
+				ctrl_validaciones.ValidarItems(lista_ecommerce);
+
 				foreach (var item in lista_ecommerce)
 				{
-					lista_retorno.Add(ValidarProductoEcommerce(item));
+					lista_retorno.Add(ValidarCantProductoEcommerce(item));
 				}
 
 				return lista_retorno;

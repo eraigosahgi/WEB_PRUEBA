@@ -87,8 +87,8 @@
 	});
 	}
 
-	this.ValidarProductoEcommerce = function (objeto) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/ValidarProductoEcommerce/', data: objeto, method: 'Post' }).then(function (response) {
+	this.ValidarCantProductoEcommerce = function (objeto) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/ValidarCantProductoEcommerce/', data: objeto, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			var result = (response.data == null) ? "No fue posible la comunicación con el servidor, por favor intente nuevamente" : response.data;

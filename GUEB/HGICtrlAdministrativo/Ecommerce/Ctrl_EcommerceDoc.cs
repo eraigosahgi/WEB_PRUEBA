@@ -1,6 +1,7 @@
 ﻿using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlGeneral;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Localizacion;
 using HGICtrlGeneral.PagosElectronicos;
 using HGICtrlGeneral.Terceros;
@@ -124,8 +125,32 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 				List<ProductoEcommerce> carro_de_compras = JsonConvert.DeserializeObject<List<ProductoEcommerce>>(objeto.StrDataCarroCompras);
 
-				Ctrl_ValidacionesEcommerce ctrl_validaciones = new Ctrl_ValidacionesEcommerce();
-				ctrl_validaciones.ValidarItems(carro_de_compras);
+				Ctrl_Productos ctrl_productos = new Ctrl_Productos(autenticacion);
+				carro_de_compras = ctrl_productos.ValidarListaEcommerce(carro_de_compras);
+
+				List<ProductoEcommerce> lista_compra = new List<ProductoEcommerce>();
+
+				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas parametros_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+				Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
+				TblTransacciones transaccion = ctrl_transaccion.Consultar(parametros_empresa.StrTransaccionDocEcommerce);
+
+
+				if (transaccion.IntControlExistencias > 1)
+				{
+					foreach (var item in carro_de_compras)
+					{
+						if (item.ProductoAgotado == false && item.CantidadNoDisponible == false)
+							lista_compra.Add(item);
+					}
+				}
+				else
+				{
+					lista_compra = carro_de_compras;
+				}
+
+				objeto.StrDataCarroCompras = JsonConvert.SerializeObject(lista_compra);
 
 				try
 				{
@@ -454,7 +479,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 					foreach (ProductoEcommerce ObjCarroCompras in carro_de_compras)
 					{
-						ProductoEcommerce datos_item = ctrl_productos.ConsultarEcommerce(objeto.id_comprador, ObjCarroCompras.CodigoProducto, "*", "*", objeto.ip_imagenes, 1, 0, false, 0, 0, 0, string.Empty, 0, objeto.precio_tercero).FirstOrDefault();
+						ProductoEcommerce datos_item = ctrl_productos.ConsultarEcommerce(objeto.id_comprador, ObjCarroCompras.CodigoProducto, "*", "*", objeto.ip_imagenes, 1, 0, false, 0, 0, 0, string.Empty, 0, objeto.precio_tercero, ObjCarroCompras.CantidadProducto).FirstOrDefault();
 
 						ObjCarroCompras.PorcentajeIva = datos_item.PorcentajeIva;
 						ObjCarroCompras.PrecioLista = datos_item.PrecioLista;
@@ -462,7 +487,12 @@ namespace HGICtrlAdministrativo.Ecommerce
 						ObjCarroCompras.ValorDescuento = datos_item.ValorDescuento;
 						ObjCarroCompras.PrecioTotal = (datos_item.PrecioConIva * ObjCarroCompras.CantidadProducto);
 						ObjCarroCompras.ClaveSeguridad = ctrl_validaciones.GenerarClave(ObjCarroCompras);
+						ObjCarroCompras.SaldoInventario = datos_item.SaldoInventario;
+						ObjCarroCompras.CantidadNoDisponible = datos_item.CantidadNoDisponible;
+						ObjCarroCompras.ProductoAgotado = datos_item.ProductoAgotado;
+						ObjCarroCompras.MensajeDisponibilidad = datos_item.MensajeDisponibilidad;
 					}
+
 					seleccion_carrito = JsonConvert.SerializeObject(carro_de_compras);
 				}
 
@@ -515,7 +545,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 		public string IniciarPago(Guid id_seguridad)
 		{
 			try
-			{		
+			{
 				string url_plataforma_servicios = string.Empty;
 				try
 				{

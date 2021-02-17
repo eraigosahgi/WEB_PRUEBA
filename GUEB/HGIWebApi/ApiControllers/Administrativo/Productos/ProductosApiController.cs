@@ -617,7 +617,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 		[JwtAuthentication]
 		[HttpPost]
-		[Route("api/Productos/ValidarProductoEcommerce")]
+		[Route("api/Productos/ValidarCantProductoEcommerce")]
 		public HttpResponseMessage ProcesarProductoEcommerce(ProductoEcommerce producto)
 		{
 			try
@@ -626,7 +626,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 				Ctrl_Productos _producto = new Ctrl_Productos(auth);
 
-				var resultado = _producto.ValidarProductoEcommerce(producto);
+				var resultado = _producto.ValidarCantProductoEcommerce(producto);
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

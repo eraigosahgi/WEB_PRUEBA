@@ -133,7 +133,6 @@
 		tabIndex: 10010,
 	});
 
-
 	$("#chkAceptoTerminosYCondiciones").dxCheckBox({
 		tabIndex: 10011,
 		text: "Acepto los terminos y condiciones"
@@ -210,6 +209,13 @@
 						visible: true,
 					});
 
+					sessionStorage.setItem("SeleccionEcommerce", data.StrDataCarroCompras);
+					$rootScope.CargarResumenCarrito();
+
+					lista_seleccion = JSON.parse(data.StrDataCarroCompras);
+					$scope.SeleccionProductos = lista_seleccion;
+					CargarValores(lista_seleccion);
+
 				}, function errorCallback(response) {
 					$rootScope.OcultarPaneles();
 					$('#wait').hide();
@@ -263,22 +269,26 @@
 		var lista_seleccion;
 		seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
 
-
-
 		if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
 			$scope.SeleccionProductos = [];
 		} else {
 
-			lista_seleccion = JSON.parse(seleccion_session);
+			var datos_recalcular = {
+				id_comprador: sessionStorage.getItem("IdUser"),
+				seleccion_carrito: sessionStorage.getItem("SeleccionEcommerce"),
+				precio_tercero: true,
+				ip_imagenes: sessionStorage.getItem("RutaServicios"),
+			};
 
-			SrvProcesosEcommerce.ValidarItems(lista_seleccion).then(function (data) {
-				$scope.SeleccionProductos = data;
+			SrvEcommerceDoc.RecalcularListaSeleccion(datos_recalcular).then(function (data) {
 
-				i = lista_seleccion.length;
+				sessionStorage.setItem("SeleccionEcommerce", data);
+				$rootScope.CargarResumenCarrito();
 
-				for (var i = 0; i < lista_seleccion.length; i++) {
-					total_compra = lista_seleccion[i].PrecioTotal + total_compra;
-				}
+				lista_seleccion = JSON.parse(data);
+				$scope.SeleccionProductos = lista_seleccion;
+				CargarValores(lista_seleccion);
+
 			}, function errorCallback(response) {
 				$rootScope.OcultarPaneles();
 				$('#wait').hide();
@@ -290,10 +300,7 @@
 					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
 				});
 			});
-
 		}
-
-		CargarValores(lista_seleccion);
 
 		//Actualizar lista de departamentos
 		SrvCiudades.ObtenerDepartamentosEcommerce().then(function (data) {
@@ -304,11 +311,6 @@
 		SrvDatosFijos.ConsultarTipoId().then(function (data) {
 			Actualiza_Maestro_Tipo_Identificacion(data);
 		});
-
-
-
-
-
 	}
 
 	function CargarValores(lista_seleccion) {
@@ -316,7 +318,8 @@
 		var total_compra = 0;
 
 		for (var i = 0; i < lista_seleccion.length; i++) {
-			total_compra = total_compra + lista_seleccion[i].PrecioTotal;
+			if (lista_seleccion[i].ProductoAgotado == false && lista_seleccion[i].CantidadNoDisponible == false)
+				total_compra = total_compra + lista_seleccion[i].PrecioTotal;
 		}
 
 		$('#ConfirmarCompra_TotalCompra').text(FormatoHgi.monto(total_compra, 2));
@@ -326,7 +329,6 @@
 		$rootScope.OcultarPaneles();
 		$("#ListaProductosEcommerce").show();
 	}
-
 
 	//Tecla enter Departamento
 	$scope.TeclaEnterConfirmarCompra_DeparamentoCtrl = function () {
@@ -339,9 +341,6 @@
 		}
 
 	}
-
-
-
 
 });
 

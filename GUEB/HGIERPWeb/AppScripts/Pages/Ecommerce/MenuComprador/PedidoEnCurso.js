@@ -18,6 +18,20 @@
 
 			sessionStorage.setItem("IdCompra", data.Guid);
 
+			sessionStorage.setItem("SeleccionEcommerce", data.StrDataCarroCompras);
+
+			var lista_seleccion = [], total_compra = 0;
+
+			lista_seleccion = lista_seleccion = JSON.parse(data.StrDataCarroCompras);
+			$scope.DetallePedidoCurso = lista_seleccion;
+
+			for (var i = 0; i < lista_seleccion.length; i++) {
+				if (lista_seleccion[i].ProductoAgotado == false && lista_seleccion[i].CantidadNoDisponible == false)
+					total_compra = total_compra + lista_seleccion[i].PrecioTotal;
+			}
+
+			$('#PedidoCurso_TotalCompra').text("$ " + FormatoHgi.monto(total_compra, 2));
+
 			$("#BtnPagarDetalleAuth").dxButton({
 				visible: true,
 			});
@@ -67,7 +81,7 @@
 		type: "default",
 		visible: true,
 		onClick: function (e) {
-			BtnConfirmarDetalleAuth();		
+			BtnConfirmarDetalleAuth();
 		}
 	});
 
@@ -101,7 +115,8 @@
 					$scope.DetallePedidoCurso = lista_seleccion;
 
 					for (var i = 0; i < lista_seleccion.length; i++) {
-						total_compra = total_compra + lista_seleccion[i].PrecioTotal;
+						if (lista_seleccion[i].ProductoAgotado == false && lista_seleccion[i].CantidadNoDisponible == false)
+							total_compra = total_compra + lista_seleccion[i].PrecioTotal;
 					}
 
 					$('#PedidoCurso_TotalCompra').text("$ " + FormatoHgi.monto(total_compra, 2));

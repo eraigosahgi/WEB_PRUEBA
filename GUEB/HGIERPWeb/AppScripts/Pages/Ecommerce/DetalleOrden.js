@@ -25,7 +25,9 @@
 
 			SrvProductos.ValidarListaEcommerce(lista_seleccion).then(function (data) {
 				lista_seleccion = data;
+				sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
 				$rootScope.CargarDatos();
+				$rootScope.CargarResumenCarrito();
 			});
 
 		}
@@ -120,10 +122,12 @@
 				caption: "Cantidad",
 				cellTemplate: function (container, options) {
 
-					if (options.data.ProductoAgotado == true) {
+					if (options.data.ProductoAgotado == true || options.data.CantidadNoDisponible == true) {
+
+						$rootScope.ActualizarItemTienda(options.data);
 
 						$("<div>").append(
-								$("<label style='text-align: center !important; color: red; font-weight: 600; background: rgba(255, 255, 255,0.8);	font-size: 12px; text-transform: uppercase;	transition: all 0.3s ease-out;'>Agotado</label>")
+								$("<label style='text-align: center !important; color: red; font-weight: 600; background: rgba(255, 255, 255,0.8);	font-size: 10px; text-transform: uppercase;	transition: all 0.3s ease-out;'>" + options.data.MensajeDisponibilidad + "</label>")
 							.removeClass("dx-button dx-button-normal dx-widget"))
 							.append($(""))
 							.appendTo(container);
@@ -134,7 +138,7 @@
 							showSpinButtons: true,
 							min: 1,
 							value: options.data.CantidadProducto,
-							disabled: (options.data.SaldoFinal < 0) ? true : false,
+							disabled: (options.data.SaldoInventario < 0) ? true : false,
 							onValueChanged: function (data) {
 
 								var nombre_control = "Plantilla" + sessionStorage.getItem("PlantillaEcommerce") + options.data.CodigoControl;
@@ -155,12 +159,17 @@
 											lista_seleccion[i].CantidadProducto = cantidad_item;
 											lista_seleccion[i].PrecioTotal = cantidad_item * lista_seleccion[i].PrecioConIva;
 
-											SrvProductos.ValidarProductoEcommerce(lista_seleccion[i]).then(function (data) {
+											SrvProductos.ValidarCantProductoEcommerce(lista_seleccion[i]).then(function (data) {
 
 												if (data.ProductoAgotado) {
 
 													lista_seleccion[i].ClaveSeguridad = data.ClaveSeguridad;
-													lista_seleccion[i].ProductoAgotado = data.ProductoAgotado;
+													lista_seleccion[i].CantidadProducto = cantidad_anterior;
+													lista_seleccion[i].PrecioTotal = cantidad_anterior * lista_seleccion[i].PrecioConIva;
+													lista_repeater[i].ProductoAgotado = data.ProductoAgotado;
+													lista_repeater[i].CantidadNoDisponible = data.CantidadNoDisponible;
+													lista_repeater[i].MensajeDisponibilidad = data.MensajeDisponibilidad;
+													lista_repeater[i].SaldoInventario = data.SaldoInventario;
 
 													sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
 
@@ -283,15 +292,6 @@
 
 	$rootScope.FinalizarOrden = function () {
 
-		var nueva_lista = [];
-
-		for (var i = 0; i < lista_seleccion.length; i++) {
-			if (lista_seleccion[i].ProductoAgotado == false)
-				nueva_lista.push(lista_seleccion[i]);
-		}
-
-		sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(nueva_lista));
-
 		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {
 			$rootScope.PedidoEnCurso();
 		} else {
@@ -304,8 +304,7 @@
 		var total_compra = 0;
 
 		for (var i = 0; i < lista_seleccion.length; i++) {
-			if (lista_seleccion[i].ProductoAgotado == false) {
-				console.log(lista_seleccion[i].PrecioTotal);
+			if (lista_seleccion[i].ProductoAgotado == false && lista_seleccion[i].CantidadNoDisponible == false) {
 				total_compra = total_compra + lista_seleccion[i].PrecioTotal;
 			}
 		}
