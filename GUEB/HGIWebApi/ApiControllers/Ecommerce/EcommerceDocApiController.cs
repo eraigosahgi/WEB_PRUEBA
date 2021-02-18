@@ -40,9 +40,7 @@ namespace HGIWebApi.ApiControllers
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
 				TblEcommerceDoc datos = ctrl_ecommerce_doc.Consultar(IdSeguridad);
 
-
 				Ctrl_Documentos ctrl_documentos = new Ctrl_Documentos(auth);
-
 				TblDocumentos datos_documento = null;
 
 				if (datos != null && datos.GuidDocumento.HasValue)
@@ -129,6 +127,51 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/EcommerceDoc/Actualizar")]
+		public HttpResponseMessage Actualizar(TblEcommerceDoc EcommerceDoc)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
+
+				TblEcommerceDoc datos = _ecommerceDoc.Actualizar(EcommerceDoc);
+
+				var response = new
+				{
+					datos.DatFecha,
+					datos.DatFechaDocumento,
+					datos.Guid,
+					datos.GuidComprador,
+					datos.GuidDocumento,
+					datos.IntDocumento,
+					datos.IntEmpresa,
+					datos.IntEstadoPagoE,
+					datos.IntTransaccion,
+					datos.StrDataCarroCompras,
+					datos.StrDataComprador,
+					StrObservaciones = (!string.IsNullOrWhiteSpace(datos.StrObservaciones)) ? datos.StrObservaciones : "N/A",
+					ValorCompra = _ecommerceDoc.ObtenerTotalPedido(datos.StrDataCarroCompras),
+					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
+					datos.IntEstadoPedido,
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido))
+				};
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/EcommerceDoc/ConfirmarCompra")]
@@ -197,6 +240,12 @@ namespace HGIWebApi.ApiControllers
 					Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
 					TblEcommerceDoc datos = ctrl_ecommerce_doc.VerificarPago(datos_pago, GuidEcommerceDoc);
 
+					Ctrl_Documentos ctrl_documentos = new Ctrl_Documentos(auth);
+					TblDocumentos datos_documento = null;
+
+					if (datos != null && datos.GuidDocumento.HasValue)
+						datos_documento = ctrl_documentos.ConsultarPorCodigo(datos.GuidDocumento.Value);
+
 					var response = new
 					{
 						datos.DatFecha,
@@ -215,6 +264,13 @@ namespace HGIWebApi.ApiControllers
 						DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
 						datos.IntEstadoPedido,
 						DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido)),
+						DatosDocumento = (datos_documento == null) ? null : new
+						{
+							datos_documento.IntSubtotal,
+							datos_documento.IntIva,
+							datos_documento.IntTotal,
+							datos_documento.IntNeto
+						},
 					};
 
 					return Request.CreateResponse(HttpStatusCode.OK, response);
@@ -432,7 +488,7 @@ namespace HGIWebApi.ApiControllers
 					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
 					datos.IntEstadoPedido,
 					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido))
-				});
+				}).OrderByDescending(x => x.DatFecha);
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, result);

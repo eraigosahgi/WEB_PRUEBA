@@ -651,21 +651,14 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 							if (data.ProductoAgotado) {
 
-								lista_seleccion.splice(i, 1);
-
-								if (lista_seleccion.length == 0)
-									sessionStorage.removeItem("SeleccionEcommerce");
-								else
-									sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
-
 								document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + datos_producto.CodigoControl).style.visibility = "hidden";
 
 								lista_seleccion[i].CantidadProducto = cantidad_anterior;
 								lista_seleccion[i].PrecioTotal = cantidad_anterior * lista_seleccion[i].PrecioConIva;
-								lista_repeater[i].ProductoAgotado = datos_item.ProductoAgotado;
-								lista_repeater[i].CantidadNoDisponible = datos_item.CantidadNoDisponible;
-								lista_repeater[i].MensajeDisponibilidad = datos_item.MensajeDisponibilidad;
-								lista_repeater[i].SaldoInventario = datos_item.SaldoInventario;
+								lista_seleccion[i].ProductoAgotado = data.ProductoAgotado;
+								lista_seleccion[i].CantidadNoDisponible = data.CantidadNoDisponible;
+								lista_seleccion[i].MensajeDisponibilidad = data.MensajeDisponibilidad;
+								lista_seleccion[i].SaldoInventario = data.SaldoInventario;
 
 								sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
 

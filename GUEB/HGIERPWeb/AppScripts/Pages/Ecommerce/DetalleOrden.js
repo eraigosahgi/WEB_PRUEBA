@@ -166,10 +166,10 @@
 													lista_seleccion[i].ClaveSeguridad = data.ClaveSeguridad;
 													lista_seleccion[i].CantidadProducto = cantidad_anterior;
 													lista_seleccion[i].PrecioTotal = cantidad_anterior * lista_seleccion[i].PrecioConIva;
-													lista_repeater[i].ProductoAgotado = data.ProductoAgotado;
-													lista_repeater[i].CantidadNoDisponible = data.CantidadNoDisponible;
-													lista_repeater[i].MensajeDisponibilidad = data.MensajeDisponibilidad;
-													lista_repeater[i].SaldoInventario = data.SaldoInventario;
+													lista_seleccion[i].ProductoAgotado = data.ProductoAgotado;
+													lista_seleccion[i].CantidadNoDisponible = data.CantidadNoDisponible;
+													lista_seleccion[i].MensajeDisponibilidad = data.MensajeDisponibilidad;
+													lista_seleccion[i].SaldoInventario = data.SaldoInventario;
 
 													sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
 

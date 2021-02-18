@@ -1,4 +1,4 @@
-﻿app.controller('ControllerMisPedidos', function ControllerMisPedidos($scope, $rootScope, $http, $location, SrvEcommerceDoc, SrvDatosFijos) {
+﻿app.controller('ControllerMisPedidos', function ControllerMisPedidos($scope, $rootScope, $http, $location, SrvEcommerceDoc, SrvDatosFijos, SrvProductos) {
 
 	$rootScope.CargarPedidosComprador = function () {
 
@@ -26,7 +26,6 @@
 			});
 
 			CargarPedidosEstado(data[0].Codigo);
-
 
 		}, function errorCallback(response) {
 			$('#wait').hide();
@@ -65,7 +64,7 @@
 		lista_pedidos = $scope.ListaPedidosComprador;
 
 		for (var i = 0; i < lista_pedidos.length; i++) {
-			console.log("estado", lista_pedidos[i].IntEstadoPagoE);
+
 			var btn_texto = (lista_pedidos[i].IntEstadoPagoE == -1) ? "Pagar"
 			: (lista_pedidos[i].IntEstadoPagoE == 888 || lista_pedidos[i].IntEstadoPagoE == 999) ? "Validar Pago"
 			: "Repetir Pedido";
@@ -104,9 +103,8 @@
 	$scope.ProcesarPedido = function (datos) {
 
 		if (datos.IntEstadoPagoE == -1) {
-			SrvEcommerceDoc.IniciarPago(datos.Guid).then(function (data) {
-				window.location.assign(data);
-			});
+
+			$scope.IniciarPago(datos);
 		}
 		else if (datos.IntEstadoPagoE == 888 || datos.IntEstadoPagoE == 999) {
 			$rootScope.OcultarPaneles();
@@ -157,6 +155,59 @@
 		lista_detalles_pedido = JSON.parse(datos.StrDataCarroCompras);
 		$scope.DetallesPedidoComprador = lista_detalles_pedido;
 		abrirModal('modal_detalles_pedido_ecommerce');
+	}
+
+	$scope.IniciarPago = function (datos) {
+
+		SrvProductos.ValidarListaEcommerce(JSON.parse(datos.StrDataCarroCompras)).then(function (data) {
+			var lista_items = data;
+			$scope.DetallePedidoPagoDirecto = lista_items;
+
+			$("#BtnPagarPedidoConfirmado").dxButton({
+				type: 'default',
+				text: 'Continuar',
+				icon: 'arrowright',
+				useSubmitBehavior: false,
+				onClick: function (data) {
+
+					var datos_item = {
+						Guid: datos.Guid,
+						DatFecha: datos.DatFecha,
+						StrDataComprador: datos.StrDataComprador,
+						StrDataCarroCompras: JSON.stringify(lista_items),
+						StrDataPagoE: datos.StrDataPagoE,
+						IntEstadoPagoE: datos.IntEstadoPagoE,
+						StrObservaciones: datos.StrObservaciones,
+						IntEmpresa: datos.IntEmpresa,
+						IntTransaccion: datos.IntTransaccion,
+						IntDocumento: datos.IntDocumento,
+						GuidComprador: datos.GuidComprador,
+						GuidDocumento: datos.GuidDocumento,
+						DatFechaDocumento: datos.DatFechaDocumento,
+						IntEstadoPedido: datos.IntEstadoPedido,
+					};
+
+					SrvEcommerceDoc.Actualizar(datos_item).then(function (data) {
+						SrvEcommerceDoc.IniciarPago(datos.Guid).then(function (data) {
+							window.location.assign(data);
+						});
+					});
+				}
+			});
+
+			var total_compra = 0;
+
+			for (var i = 0; i < lista_items.length; i++) {
+				if (lista_items[i].ProductoAgotado == false && lista_items[i].CantidadNoDisponible == false) {
+					total_compra = total_compra + lista_items[i].PrecioTotal;
+				}
+			}
+
+			$('#TotalPagoDirecto').text("$ " + FormatoHgi.monto(total_compra, 2));
+
+			abrirModal('modal_detalles_pago_directo_ecommerce');
+
+		});
 	}
 
 	$scope.CancelarPedido = function (datos) {

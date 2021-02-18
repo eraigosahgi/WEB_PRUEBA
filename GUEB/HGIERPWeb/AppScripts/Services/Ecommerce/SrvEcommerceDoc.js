@@ -12,9 +12,19 @@ app.service('SrvEcommerceDoc', function ($http, $location, $q) {
 		});
 	}
 
-	//Guardar ConDocumentos
+	//Guardar
 	this.Guardar = function (EcommerceDoc) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/Insertar/', data: EcommerceDoc, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+	
+	//Actualizar
+	this.Actualizar = function (EcommerceDoc) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/Actualizar/', data: EcommerceDoc, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

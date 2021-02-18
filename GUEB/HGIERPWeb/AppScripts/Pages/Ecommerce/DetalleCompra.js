@@ -55,19 +55,21 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		if (data.IntEstadoPagoE == 1) {
 			$("#PnlDatosCompra").show();
 
+			var lista_productos = JSON.parse(data.StrDataCarroCompras);
+			$scope.SeleccionProductos = lista_productos;
+
 			var subtotal = 0, total_iva = 0, total_compra = 0, total_dto = 0;
 
 			if (data.DatosDocumento != null) {
-				subtotal = datos_documento.IntSubtotal;
-				total_iva = datos_documento.IntIva;
-				total_compra = datos_documento.IntTotal;
-			} else {
-				var lista_productos = JSON.parse(data.StrDataCarroCompras);
-				$scope.SeleccionProductos = lista_productos;
-
+				subtotal = data.DatosDocumento.IntSubtotal;
+				total_iva = data.DatosDocumento.IntIva;
+				total_compra = data.DatosDocumento.IntTotal;
+			} else {				
 				for (var i = 0; i < lista_productos.length; i++) {
-					total_compra = total_compra + lista_productos[i].PrecioTotal;
-					subtotal = lista_productos[i].PrecioSinIva * lista_productos[i].CantidadProducto;
+					if (lista_productos[i].ProductoAgotado == false && lista_productos[i].CantidadNoDisponible == false) {
+						total_compra = total_compra + lista_productos[i].PrecioTotal;
+						subtotal = lista_productos[i].PrecioSinIva * lista_productos[i].CantidadProducto;
+					}
 				}
 
 				total_iva = total_compra - subtotal;

@@ -137,7 +137,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				TblTransacciones transaccion = ctrl_transaccion.Consultar(parametros_empresa.StrTransaccionDocEcommerce);
 
 
-				if (transaccion.IntControlExistencias > 1)
+				/*if (transaccion.IntControlExistencias > 1)
 				{
 					foreach (var item in carro_de_compras)
 					{
@@ -148,9 +148,9 @@ namespace HGICtrlAdministrativo.Ecommerce
 				else
 				{
 					lista_compra = carro_de_compras;
-				}
+				}*/
 
-				objeto.StrDataCarroCompras = JsonConvert.SerializeObject(lista_compra);
+				objeto.StrDataCarroCompras = JsonConvert.SerializeObject(carro_de_compras);
 
 				try
 				{
@@ -368,8 +368,8 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 				//Completar con el administrativo
 
-
-				lista_detalles.Add(detalle);
+				if (item_carro.ProductoAgotado == false && item_carro.CantidadNoDisponible == false)
+					lista_detalles.Add(detalle);
 			}
 
 			return lista_detalles;

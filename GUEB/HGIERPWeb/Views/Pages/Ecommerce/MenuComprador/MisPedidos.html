@@ -15,11 +15,7 @@
 
 			<div class="col-lg-6 col-md-12" data-ng-repeat="item in ListaPedidosComprador">
 				<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
-					<!--<div class="card-header">
-						<div class="text-right">
-							<span class="badge badge-pill" data-ng-class="ClassEstadoPedido(item)">{{item.DesEstadoPedido}}</span>
-						</div>
-					</div>-->
+
 					<div class="card-body">
 						<div class="row">
 
@@ -53,7 +49,7 @@
 				</div>
 				<div data-ng-if="$last" data-ng-init="CargarBotonesMisPedidos()"></div>
 			</div>
-						
+
 		</div>
 
 
@@ -121,6 +117,87 @@
 			</div>
 		</div>
 		<!-- /Modal Detalles Pedido -->
+
+		<!-- Modal Detalles Pedido -->
+		<div id="modal_detalles_pago_directo_ecommerce" class="modal fade" style="display: none;">
+
+			<div class="modal-dialog modal-lg">
+				<div class="modal-content">
+					<div id="EncabezadoModal" class="modal-header">
+						<h5 style="margin-bottom: 10px;" class="card-body align-items-md-left justify-content-md-between flex-md-wrap">Detalles de Compra</h5>
+						<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_detalles_pago_directo_ecommerce');">×</button>
+					</div>
+
+					<div class="modal-body">
+
+						<div class="col-lg-12">
+
+							<div class="border rounded">
+								<table class="table table-centered table-nowrap">
+									<thead>
+										<tr>
+											<th></th>
+											<th>Descripción</th>
+											<th class="text-right">Cantidad</th>
+											<th class="text-right">Precio</th>
+											<th class="text-center">Unidad</th>
+											<th class="text-right">Total</th>
+										</tr>
+									</thead>
+									<tbody>
+
+										<tr data-ng-repeat="item in DetallePedidoPagoDirecto">
+											<td style="width: 90px;">
+												<img src="{{item.ImagenPresentacion}}" alt="product-img" title="product-img" class="rounded" style="width:100%" height="48">
+											</td>
+											<td>
+												<a href="ecommerce-product-detail.html" class="text-body font-weight-light">{{item.DescripcionProducto}}</a>
+												<div class="font-size-sm text-muted" style="margin-bottom: -3%; color: red !important; font-size:smaller">{{item.MensajeDisponibilidad}}</div>
+											</td>
+											<td class="text-right">
+												<a href="ecommerce-product-detail.html" class="text-body font-weight-light">{{item.CantidadProducto}}</a>
+											</td>
+											<td class="text-right">
+												<a href="ecommerce-product-detail.html" class="text-body font-weight-light">{{item.PrecioConIva | currency:"$"}}</a>
+											</td>
+											<td class="text-center">
+												<a href="ecommerce-product-detail.html" class="text-body font-weight-light">{{item.CodigoUnidadPrincipal}}</a>
+											</td>
+
+											<td class="text-right">
+												<a href="ecommerce-product-detail.html" class="text-body font-weight-light">{{item.PrecioTotal | currency:"$"}}</a>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+								
+								<table class="table table-centered table-nowrap mb-0">
+									<tbody>
+										<tr class="text-right">
+											<td colspan="2">
+												<h5 class="m-0">Total:</h5>
+											</td>
+											<td class="text-right font-weight-semibold">
+												<label id="TotalPagoDirecto"></label>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+
+							</div>
+						</div>
+						<br />
+						<div class="col-md-12 text-center">
+							<div id="BtnPagarPedidoConfirmado"></div>
+						</div>
+
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<!-- /Modal Detalles Pedido -->
+
 
 	</div>
 
