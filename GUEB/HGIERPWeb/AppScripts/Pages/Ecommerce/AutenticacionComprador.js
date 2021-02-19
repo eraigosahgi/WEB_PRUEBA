@@ -14,8 +14,7 @@
 		SrvEcommerceComprador.Autenticar(datos).then(function (data) {
 
 			$rootScope.SessionComprador(data);
-
-			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
+			window.location.reload();
 
 		}, function errorCallback(response) {
 			$('#wait').hide();
@@ -30,7 +29,7 @@
 		type: 'default',
 		text: 'Autenticarme',
 		icon: 'user',
-		useSubmitBehavior: false,
+		useSubmitBehavior: true,
 		validationGroup: summary_ValidarCamposAutenticacion,
 		onClick: function (e) {
 			var result = e.validationGroup.validate();

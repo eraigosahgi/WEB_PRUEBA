@@ -64,7 +64,7 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 				subtotal = data.DatosDocumento.IntSubtotal;
 				total_iva = data.DatosDocumento.IntIva;
 				total_compra = data.DatosDocumento.IntTotal;
-			} else {				
+			} else {
 				for (var i = 0; i < lista_productos.length; i++) {
 					if (lista_productos[i].ProductoAgotado == false && lista_productos[i].CantidadNoDisponible == false) {
 						total_compra = total_compra + lista_productos[i].PrecioTotal;
@@ -91,7 +91,7 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		text: 'Nueva Compra',
 		onClick: function (e) {
 			sessionStorage.removeItem("ref_doc");
-			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
+			window.location.replace('/Views/Pages/Ecommerce/Tienda.html');
 		}
 	});
 

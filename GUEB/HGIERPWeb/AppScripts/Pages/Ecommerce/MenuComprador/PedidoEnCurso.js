@@ -2,7 +2,7 @@
 
 	function BtnPagarDetalleAuth() {
 		SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra")).then(function (data) {
-			window.location.assign(data);
+			window.location.replace(data);
 		});
 	}
 

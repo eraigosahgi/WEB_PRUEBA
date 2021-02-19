@@ -189,7 +189,7 @@
 
 					SrvEcommerceDoc.Actualizar(datos_item).then(function (data) {
 						SrvEcommerceDoc.IniciarPago(datos.Guid).then(function (data) {
-							window.location.assign(data);
+							window.location.replace(data);
 						});
 					});
 				}

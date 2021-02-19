@@ -769,7 +769,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			sessionStorage.removeItem("CorreoComprador");
 			sessionStorage.removeItem("ref_doc");
 
-			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
+			window.location.reload();
 		}
 
 		$rootScope.RecargarCarrito = function () {

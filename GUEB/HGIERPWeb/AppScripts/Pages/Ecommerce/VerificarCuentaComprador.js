@@ -22,7 +22,7 @@
 
 			setTimeout(function () {
 				window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
-			}, 800);
+			}, 1000);
 
 		}, function errorCallback(response) {
 			$('#wait').hide();
