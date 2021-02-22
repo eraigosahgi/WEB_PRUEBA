@@ -401,8 +401,22 @@ namespace HGIWebApi.ApiControllers
 
 				string identificacion_empresa = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaEcommerce");
 				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+				string url_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+				string cod_app = CodigosAplicativo.HGIEcommerce.GetHashCode().ToString();
+
+				Peticion objeto_peticion = new Peticion();
+				objeto_peticion.CodigoAplicativo = cod_app;
+				objeto_peticion.IdentificacionEmpresa = identificacion_empresa;
+				objeto_peticion.EdicionAplicativo = 1;
+
+				ValidarLicencia datos_licencia = new ValidarLicencia();
+				datos_licencia.CodigoAplicativo = cod_app;
+				datos_licencia.CodigoCompania = "1";
+				datos_licencia.FechaConsulta = Cl_Fecha.GetFecha();
+				datos_licencia.IdentificacionEmpresa = identificacion_empresa;
+
 				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
-				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ProcesarLicenciaEcommerce(identificacion_empresa, ruta_fisica);
+				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ProcesarLicenciaEcommerce(objeto_peticion, datos_licencia, url_plataforma_servicios, identificacion_empresa, ruta_fisica);
 
 				InformacionServidor data_servidor = respuesta_licencia.DatosAdicionales.InfoServidor;
 				AutenticacionRespuesta respuesta_token = JwtManager.GenerateTokenEcommerce(respuesta_licencia);

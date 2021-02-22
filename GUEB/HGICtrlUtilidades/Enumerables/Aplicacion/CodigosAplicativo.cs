@@ -50,5 +50,15 @@ namespace HGICtrlUtilidades
 
 		[Description("Happgi")]
 		Happgi = 23,
+
+		[Description("Happgi Contable")]
+		HappgiContable = 24,
+
+		[Description("Happgi Nómina")]
+		HappgiNomina = 25,
+		
+		[Description("HGI E-commerce")]
+		HGIEcommerce = 30,
+
 	}
 }

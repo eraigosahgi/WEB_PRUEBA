@@ -107,7 +107,7 @@
 	<div class="content-wrapper">
 		<div class="content">
 
-			<div class="navbar navbar-expand-md navbar-default" style="border-bottom-color:lightgray">
+			<div class="navbar navbar-expand-md navbar-default fixed" style="border-bottom-color:lightgray;">
 
 				<div class="wmin-0 mr-0">
 					<a class="d-inline-block">
@@ -230,7 +230,7 @@
 				</li>
 			</ul>
 
-			<div id="ListaProductosEcommerce" class="row" style="margin:1%">
+			<div id="ListaProductosEcommerce" class="row" style="margin:1%;">
 
 				<div class="card card-flat border-top-orange-400 col-md-2">
 
@@ -274,7 +274,7 @@
 					<div class="row">
 
 						<div class="col-lg-2 col-md-3 col-sm-4 col-xs-12" data-ng-repeat="item in ListaProductosPlantilla1">
-							<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
+							<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" data-ng-click="consultarDetalleProducto(item.CodigoProducto, 'Plantilla1', item.CodigoControl)" style="cursor:pointer;">
 
 								<div class="producto prod-first">
 
@@ -290,7 +290,7 @@
 										<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">{{item.CodigoProducto}}</label>
 									</div>
 
-									<div style="margin-bottom: 4%; height: 50px;">
+									<div style="margin-bottom: 4%; height: 70px;">
 										<label style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">{{item.DescripcionProducto}}</label>
 									</div>
 
@@ -300,11 +300,6 @@
 
 									<div class="ProductoAdd" style="height: 170px;" data-ng-class="ClassProductoAgotado(item.ProductoAgotado)">
 									</div>
-
-									<div class="text-center">
-										<a href="#" id="BtnVerPlantilla1{{item.CodigoControl}}" data-ng-click="consultarDetalleProducto(item.CodigoProducto, 'Plantilla1', item.CodigoControl)">Ver Detalles</a>
-									</div>
-
 
 								</div>
 
@@ -328,7 +323,7 @@
 					<div class="row">
 
 						<div class="col-lg-2 col-md-3 col-sm-4 col-xs-12" data-ng-repeat="item in ListaProductosPlantilla2">
-							<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
+							<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" data-ng-click="consultarDetalleProducto(item.CodigoProducto, 'Plantilla2', item.CodigoControl)" style="cursor:pointer;">
 
 								<div class="producto prod-first">
 
@@ -354,9 +349,6 @@
 									<div class="mask">
 										<div style="height: 80px;" class="text-center">
 											<h6>{{item.DescripcionProducto}}</h6>
-											<div style="margin-top:10%">
-												<a href="#" id="BtnVerPlantilla2{{item.CodigoControl}}" data-ng-click="consultarDetalleProducto(item.CodigoProducto, 'Plantilla2', item.CodigoControl)"><span class="icon-list"></span>&nbsp;Ver Detalles</a>
-											</div>
 										</div>
 									</div>
 								</div>
