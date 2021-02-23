@@ -275,7 +275,7 @@ namespace HGIWebApi.ApiControllers
 				if (licencia_autenticacion == null)
 					throw new ApplicationException("No se encontró la licencia de uso del producto.");
 
-				ModeloAutenticacion authentication = new ModeloAutenticacion(string.Empty, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(licencia_autenticacion.AplicacionCodigo), licencia_autenticacion.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
+				ModeloAutenticacion authentication = new ModeloAutenticacion(string.Empty, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(licencia_autenticacion.AplicacionCodigo), licencia_autenticacion.EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
 
 				authentication.App_Parametros = new AutenticacionParametros();
 				// obtiene el parámetro de configuración para consultar la URL de Plataforma 

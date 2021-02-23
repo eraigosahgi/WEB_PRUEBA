@@ -21,7 +21,7 @@ namespace HGICtrlUtilidades
 				Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
 				url_licencia = clase_configuraciones.ObtenerUrl(url_plataforma, AmbientesUrl.HGInetLicencia, 1);
 
-				string ruta_rest = string.Format("{0}Api/ValidarLicenciamiento", "http://localhost:50721/");
+				string ruta_rest = string.Format("{0}Api/ValidarLicenciamiento", url_licencia);
 				RespuestaLicenciamiento respuesta = new RespuestaLicenciamiento();
 
 				if (objeto_principal == null)

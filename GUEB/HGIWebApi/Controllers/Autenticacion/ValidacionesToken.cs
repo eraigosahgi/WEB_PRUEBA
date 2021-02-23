@@ -34,7 +34,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 				ObjAuth datos_token = new ObjAuth();
 				datos_token = clase.ObtenerClaims(identity);
 
-				ModeloAutenticacion modelo_autenticacion = new ModeloAutenticacion(datos_token.IdentificacionEmpresa, datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, datos_token.CodigoAplicativo, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql);
+				ModeloAutenticacion modelo_autenticacion = new ModeloAutenticacion(datos_token.IdentificacionEmpresa, datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, datos_token.CodigoAplicativo, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql, true, datos_token.IpServicios);
 
 				modelo_autenticacion.App_Parametros = LlenarParametros(datos_token);
 

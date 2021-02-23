@@ -62,6 +62,7 @@ namespace WebApi.Jwt.Filters
 			var Claim_UsuarioBd = identity.FindFirst("UsuarioBd");
 			var Claim_CodigoAplicativo = identity.FindFirst("CodigoAplicativo");
 			var Claim_EdicionAplicativo = identity.FindFirst("EdicionAplicativo");
+			var Claim_IpServicios = identity.FindFirst("IpServicios");
 
 			var Claim_UsuarioCodigoEmpresa = identity.FindFirst("UsuarioCodigoEmpresa");
 			var Claim_UsuarioAnyo = identity.FindFirst("UsuarioAnyo");
@@ -98,6 +99,7 @@ namespace WebApi.Jwt.Filters
 			ObjToken.UsuarioBd = Claim_UsuarioBd?.Value;
 			ObjToken.CodigoAplicativo = Convert.ToInt32(Claim_CodigoAplicativo.Value);
 			ObjToken.EdicionAplicativo = Convert.ToInt32(Claim_EdicionAplicativo.Value);
+			ObjToken.IpServicios = Claim_IpServicios?.Value;
 
 			ObjToken.UsuarioCodigoEmpresa = Convert.ToInt16(Claim_UsuarioCodigoEmpresa.Value);
 			ObjToken.UsuarioAnyo = Convert.ToInt16(Claim_UsuarioAnyo.Value);
@@ -135,6 +137,7 @@ namespace WebApi.Jwt.Filters
 							new Claim("UsuarioBd",TokenUsuario.UsuarioBd),
 							new Claim("CodigoAplicativo",TokenUsuario.CodigoAplicativo.ToString()),
 							new Claim("EdicionAplicativo",TokenUsuario.EdicionAplicativo.ToString()),
+							new Claim("IpServicios",TokenUsuario.IpServicios),
 
 							new Claim("UsuarioCodigoEmpresa",TokenUsuario.UsuarioCodigoEmpresa.ToString()),
 							new Claim("UsuarioAnyo",TokenUsuario.UsuarioAnyo.ToString()),

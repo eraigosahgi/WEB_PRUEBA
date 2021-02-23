@@ -244,6 +244,20 @@ namespace HGIData.Modelo
 			}
 		}
 
+
+		private string ip_servicios;
+
+		/// <summary>
+		/// Clave de la base de datos
+		/// </summary>
+		public string Ip_Servicios
+		{
+			get
+			{
+				return ip_servicios;
+			}
+		}
+
 		#endregion
 
 
@@ -258,7 +272,8 @@ namespace HGIData.Modelo
 		/// <param name="app_edicion_codigo">código de la edición de la aplicación</param>
 		/// <param name="app_usuario">usuario de la aplicación (auditorías)</param>
 		/// <param name="bd_motor">motor de la base de datos</param>
-		public ModeloAutenticacion(string empresa_identificacion, string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario, MotorBd bd_motor = MotorBd.Sql, bool bd_entidad_relacion = true)
+		public ModeloAutenticacion(string empresa_identificacion, string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario, MotorBd bd_motor = MotorBd.Sql, bool bd_entidad_relacion = true, 
+			string ip_servicios = "")
 		{
 			try
 			{
@@ -269,6 +284,7 @@ namespace HGIData.Modelo
 				this.bd_clave = bd_clave;
 				this.bd_entidad_relacion = bd_entidad_relacion;
 				this.empresa_identificacion = empresa_identificacion;
+				this.ip_servicios = ip_servicios;
 
 				this.app_codigo = app_codigo;
 				this.app_nombre = "";

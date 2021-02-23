@@ -100,7 +100,7 @@ namespace WebApi.Jwt
 					if (licencia_autenticacion == null)
 						throw new ApplicationException("No se encontró la licencia de uso del producto.");
 
-					ModeloAutenticacion authentication = new ModeloAutenticacion(empresa_identificacion, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(licencia_autenticacion.AplicacionCodigo), licencia_autenticacion.EdicionAplicativo, usuario_codigo, MotorBd.Sql);
+					ModeloAutenticacion authentication = new ModeloAutenticacion(empresa_identificacion, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(licencia_autenticacion.AplicacionCodigo), licencia_autenticacion.EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
 
 					Ctrl_Usuarios ctrl_usuario = new Ctrl_Usuarios(authentication);
 					TblUsuarios datos_usuarios = ctrl_usuario.Consultar(usuario_codigo, usuario_clave);
@@ -245,6 +245,7 @@ namespace WebApi.Jwt
 							new Claim("UsuarioBd",info_servidor.UsuarioBd),
 							new Claim("CodigoAplicativo",licencia_autenticacion.AplicacionCodigo.ToString()),
 							new Claim("EdicionAplicativo",licencia_autenticacion.EdicionAplicativo.ToString()),
+							new Claim("IpServicios",respuesta_licenciamiento.IP),
 
 							new Claim("UsuarioCodigoEmpresa",datos_usuarios.IntEmpresaAd.ToString()),
 							new Claim("UsuarioAnyo",datos_usuarios.IntAnoAd.ToString()),
@@ -369,7 +370,7 @@ namespace WebApi.Jwt
 					if (string.IsNullOrWhiteSpace(info_servidor.ClaveBaseDatos))
 						throw new ApplicationException("Clave de Base de Datos Requerida.");
 
-					ModeloAutenticacion authentication = new ModeloAutenticacion(respuesta_licenciamiento.IdentificacionEmpresa, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.CodigoAplicativo), respuesta_licenciamiento.EdicionAplicativo, string.Empty, MotorBd.Sql);
+					ModeloAutenticacion authentication = new ModeloAutenticacion(respuesta_licenciamiento.IdentificacionEmpresa, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.CodigoAplicativo), respuesta_licenciamiento.EdicionAplicativo, string.Empty, MotorBd.Sql, true, respuesta_licenciamiento.DatosAdicionales.RutaServiciosWeb);
 
 					Ctrl_Compania ctrl_cia = new Ctrl_Compania(authentication);
 					TblParametrosCia prm_cia = ctrl_cia.Consultar();
@@ -414,6 +415,7 @@ namespace WebApi.Jwt
 							new Claim("UsuarioBd",info_servidor.UsuarioBd),
 							new Claim("CodigoAplicativo",respuesta_licenciamiento.CodigoAplicativo.ToString()),
 							new Claim("EdicionAplicativo",respuesta_licenciamiento.EdicionAplicativo.ToString()),
+							new Claim("IpServicios",respuesta_licenciamiento.DatosAdicionales.RutaServiciosWeb),
 
 							new Claim("UsuarioCodigoEmpresa",respuesta_licenciamiento.DatosAdicionales.InfoServidor.CodigoEmpresaEcommerce.ToString()),
 							new Claim("UsuarioAnyo",now.Year.ToString()),

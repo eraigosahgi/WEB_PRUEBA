@@ -556,7 +556,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 					throw new ApplicationException("No se encontró una configuración para RutaPlataformaServicios.");
 				}
 
-				string identificacion_empresa = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaEcommerce");
+				string identificacion_empresa = autenticacion.Empresa_Identificacion;
 				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
 				string cod_app = CodigosAplicativo.HGIEcommerce.GetHashCode().ToString();
 
@@ -594,9 +594,8 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 				datos_pago.StrDescripcionPago = documento_ecommerce.StrObservaciones;
 
-				string nit_empresa_principal = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaEcommerce");
-				datos_pago.StrIdTercero = nit_empresa_principal;
-				datos_pago.StrAuthToken = nit_empresa_principal;
+				datos_pago.StrIdTercero = identificacion_empresa;
+				datos_pago.StrAuthToken = identificacion_empresa;
 
 				datos_pago.IntIdAplicativo = AplicativosPlataforma.TiendaVirtual.GetHashCode();
 

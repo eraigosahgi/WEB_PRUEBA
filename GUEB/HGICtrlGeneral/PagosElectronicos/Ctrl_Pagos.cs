@@ -86,6 +86,12 @@ namespace HGICtrlGeneral.PagosElectronicos
 				if (string.IsNullOrWhiteSpace(objeto_base.StrIdTercero))
 					objeto_base.StrIdTercero = "811021438";
 
+				if (objeto_base.StrIdTercero.Equals("8890") || objeto_base.StrIdTercero.Equals("8889") || objeto_base.StrIdTercero.Equals("8888"))
+				{
+					objeto_base.StrAuthToken = "811021438";
+					objeto_base.StrIdTercero = "811021438";
+				}
+
 				objeto_base.IntAuthCompania = 1;
 				objeto_base.IntAuthEmpresa = 1;
 				objeto_base.IntSincronizacion = true;
