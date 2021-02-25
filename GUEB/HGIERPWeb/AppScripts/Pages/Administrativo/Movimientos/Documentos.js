@@ -2970,6 +2970,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			case "txt_filtro_Documento_NotasDIAN":
 				TeclaEnterDocumentoUbicacion("txt_filtro_Documento_NotasDIAN");
 				break;
+			case "txtDocumento_Referencia1":
+				TeclaEnterDocumentoUbicacion("txtDocumento_Referencia1");
+				break;
 			case "txt_filtro_Documento_FormasPagoDIAN":
 				TeclaEnterDocumentoUbicacion("txt_filtro_Documento_FormasPagoDIAN");
 				break;
@@ -3029,11 +3032,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				}
 			case "txt_filtro_Documento_NotasDIAN":
 				if (configuracion_transaccion_documento.formas_pago) {
-					setTimeout(function () { $('#txt_hgi_Documento_Referencia1').focus(); }, intervalo_cambio);
+					setTimeout(function () { $('#txtDocumento_Referencia1').focus(); }, intervalo_cambio);
 					break;
 				}
 
-			case "txt_hgi_Documento_Referencia1":
+			case "txtDocumento_Referencia1":
 				if (configuracion_transaccion_documento.formas_pago) {
 					setTimeout(function () { $('#txt_filtro_Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
 					break;
