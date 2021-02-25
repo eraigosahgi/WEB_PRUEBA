@@ -93,6 +93,7 @@
     <Compile Include="Enumerables\DatosFijos\CapturaDescuento.cs" />
     <Compile Include="Enumerables\DatosFijos\Clases.cs" />
     <Compile Include="Enumerables\DatosFijos\Consecutivo.cs" />
+    <Compile Include="Enumerables\DatosFijos\DocRefDian.cs" />
     <Compile Include="Enumerables\DatosFijos\EstadoFacturaE.cs" />
     <Compile Include="Enumerables\DatosFijos\Factura.cs" />
     <Compile Include="Enumerables\DatosFijos\FacturacionElectronica.cs" />

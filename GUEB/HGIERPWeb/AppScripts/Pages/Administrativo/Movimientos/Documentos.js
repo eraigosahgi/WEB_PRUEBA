@@ -33,6 +33,7 @@ var txt_hgi_Documento_fecha4 = new Date().toDateString();
 var txt_hgi_documento_observaciones = "";
 var configuracion_transaccion_documento = { det_mostrar_valordesc: false, det_mostrar_pordesc: false, configuracion_transaccion_documento: 0, det_cantidad_minima: 0, fecha_inicial_periodo: txt_hgi_Documento_fecha };
 var documento_maneja_consecutivo = false;
+var txt_hgi_Documento_Referencia1 = "";
 
 var opciones_btndian = [
 	//{ id: 1, name: "Enviar", icon: "check" },
@@ -921,12 +922,34 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 
 
+
+	//Documento Referencia
+	$("#lblDocumento_Referencia1_texto").text("Referencia 1");
+	$("#txtDocumento_Referencia1").dxTextBox({
+		tabIndex: 9,
+		accessKey: "txtDocumento_Referencia1",
+		inputAttr: {
+			style: "text-align:right;",
+		}
+		, onValueChanged: function (data) {
+			txt_hgi_Documento_Referencia1 = data.value;
+		}
+		, onKeyDown: function (data) {
+			if (data.event.key == "Enter") {
+				TeclaEnterDocumento("txtDocumento_Referencia1");
+			}
+		}
+	});
+
+
+
+
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "F. Pago",
 		Nombre: 'Documento_FormasPagoDIAN',
 		urlapi: '/api/FEListasApi/Consultar?codigo_lista=2',
 		ValidarVacio: true,
-		index: 8,
+		index: 10,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Nombre_Function: "TeclaEnterDocumentoFormasPagoDIAN();",
@@ -939,13 +962,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 
-
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Concepto Documento Adicional",
 		Nombre: 'Documento_Cpto_Doc_Adicional',
 		urlapi: '/api/ConceptosDocAdicionalDIAN/Consultar',
 		ValidarVacio: true,
-		index: 9,
+		index: 11,
 		Nombre_Function: "TeclaEnterDocumento_Cpto_Doc_Adicional();",
 		LargoCodigo: 3,
 		LargoTexto: 9
@@ -958,7 +980,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: txt_hgi_Documento_fecha1,
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 10,
+		tabIndex: 12,
 		accessKey: "txtDocumento_Fecha1",
 		onValueChanged: function (data) {
 			if (data.value == "" || data.value == null) {
@@ -978,7 +1000,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: txt_hgi_Documento_fecha2,
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 11,
+		tabIndex: 13,
 		accessKey: "txtDocumento_Fecha2",
 		onValueChanged: function (data) {
 			if (data.value == "" || data.value == null) {
@@ -998,7 +1020,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: txt_hgi_Documento_fecha3,
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 12,
+		tabIndex: 14,
 		accessKey: "txtDocumento_Fecha3",
 		onValueChanged: function (data) {
 			if (data.value == "" || data.value == null) {
@@ -1018,7 +1040,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: txt_hgi_Documento_fecha4,
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 13,
+		tabIndex: 15,
 		accessKey: "txtDocumento_Fecha4",
 		onValueChanged: function (data) {
 			if (data.value == "" || data.value == null) {
@@ -1033,7 +1055,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 		}
 	});
+
+
 	//Ubicación******************************************************************************************
+
+
 	//Detalle documento			
 	//Consultar Detalle de productos
 	ConsultarDetalleProductos("");
@@ -1990,7 +2016,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 	//LLenar Encabezado
 	function LlenarEncabezado_Documento(data) {
-
+		console.log(data);
 
 		try {
 			if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
@@ -2057,6 +2083,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		if (data.IntConceptoNotasDian > 0) {
 			Set_Documento_NotasDIAN(data.IntConceptoNotasDian);
 		}
+
+		$("#txtDocumento_Referencia1").dxTextBox({
+			value: (data.StrReferencia1 == null || data.StrReferencia1 == "") ? "" : data.StrReferencia1,
+		});
 
 
 		if (data.StrFormaDePagoDian > 0) {
@@ -2513,7 +2543,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			DatFecha2: txt_hgi_Documento_fecha2,
 			DatFecha3: txt_hgi_Documento_fecha3,
 			DatFecha4: txt_hgi_Documento_fecha4,
-			StrObservaciones: txt_hgi_documento_observaciones
+			StrObservaciones: txt_hgi_documento_observaciones,
+			StrReferencia1: txt_hgi_Documento_Referencia1,
 		});
 
 		if (txt_hgi_Documento_idSeguridad == "" || txt_hgi_Documento_idSeguridad == undefined) {
@@ -2759,6 +2790,24 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		{
 			disabled: !datos.fechas_adicional
 		});
+
+
+		//Referencia 1 Encabezado
+		$("#txtDocumento_Referencia1").dxTextBox({ disabled: !datos.encabezado_referencia1_maneja });
+		$("#lblDocumento_Referencia1_texto").text(datos.encabezado_referencia1_texto);
+
+		if (datos.encabezado_referencia1_alfa == false) {
+
+			$("#txtDocumento_Referencia1").dxTextBox({}).dxValidator({
+				validationGroup: ValidarGestionDocumento,
+				validationRules: [{
+					type: "pattern",
+					pattern: "^[0-9]+$",
+					message: "El campo " + datos.encabezado_referencia1_texto + " no debe contener letras ni caracteres especiales."
+				}]
+			});
+		}
+
 	}
 
 	//Función para validar cual es el siguiente campo
@@ -2979,6 +3028,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					break;
 				}
 			case "txt_filtro_Documento_NotasDIAN":
+				if (configuracion_transaccion_documento.formas_pago) {
+					setTimeout(function () { $('#txt_hgi_Documento_Referencia1').focus(); }, intervalo_cambio);
+					break;
+				}
+
+			case "txt_hgi_Documento_Referencia1":
 				if (configuracion_transaccion_documento.formas_pago) {
 					setTimeout(function () { $('#txt_filtro_Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
 					break;

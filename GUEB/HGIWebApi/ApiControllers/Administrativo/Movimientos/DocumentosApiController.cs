@@ -46,6 +46,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					d.DatVencimiento,
 					d.StrPlazo,
 					d.IntPorDescuento,
+					d.StrReferencia1,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -123,6 +124,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						IntDDescuento = d.IntDDescuento * d.TblTransacciones.IntOperacionDoc,
 						IntVrImpuesto1 = d.IntVrImpuesto1 * d.TblTransacciones.IntOperacionDoc,
 						IntNeto = d.IntNeto * d.TblTransacciones.IntOperacionDoc,
+						d.StrReferencia1,
 						facturae = new
 						{
 							IntEstado = (d.TblFacturaE != null) ? d.TblFacturaE.IntEstado : 0,
@@ -217,6 +219,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.DatFecha2,
 					documento.DatFecha3,
 					documento.DatFecha4,
+					documento.StrReferencia1,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,
@@ -340,6 +343,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.DatFecha2,
 					documento.DatFecha3,
 					documento.DatFecha4,
+					documento.StrReferencia1,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,
@@ -447,6 +451,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.DatFecha2,
 					documento.DatFecha3,
 					documento.DatFecha4,
+					documento.StrReferencia1,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,
@@ -575,6 +580,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					documento.DatFecha2,
 					documento.DatFecha3,
 					documento.DatFecha4,
+					documento.StrReferencia1,
 					detalles = documento.TblDetalleDocumentos.Select(det => new
 					{
 						det.IntTransaccion,

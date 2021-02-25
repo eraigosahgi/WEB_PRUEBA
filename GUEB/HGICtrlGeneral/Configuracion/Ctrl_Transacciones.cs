@@ -36,7 +36,7 @@ namespace HGICtrlGeneral.Configuracion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto = Convertir(objeto);
+				objeto = Completar(objeto);
 
 				objeto_retorno = this.Add(objeto);
 			}
@@ -131,6 +131,12 @@ namespace HGICtrlGeneral.Configuracion
 				objeto_retorno.StrIdSetDian = objeto.StrIdSetDian;
 				objeto_retorno.StrResolucion = objeto.StrResolucion;
 				objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
+				objeto_retorno.IntDocRefDian = objeto.IntDocRefDian;
+
+				//Parámetros
+				objeto_retorno.IntManReferencia1 = objeto.IntManReferencia1;
+				objeto_retorno.StrTextoReferencia1 = objeto.StrTextoReferencia1;
+				objeto_retorno.IntAlfaRef1 = objeto.IntAlfaRef1;
 
 				//Impuestos
 				objeto_retorno.IntBaseReteFteXTercero = objeto.IntBaseReteFteXTercero;
@@ -285,7 +291,7 @@ namespace HGICtrlGeneral.Configuracion
 		#region Convertir
 
 
-		public TblTransacciones Convertir(TblTransacciones objeto)
+		public TblTransacciones Completar(TblTransacciones objeto)
 		{
 			try
 			{
@@ -347,7 +353,7 @@ namespace HGICtrlGeneral.Configuracion
 
 				//Dian
 				objeto.IntVersionFe = 1;
-				objeto.IntDocRefDian = 0;
+				//objeto.IntDocRefDian = 0;
 				objeto.InDespatchReference = 0;
 				objeto.IntAdditionalReference = 0;
 				objeto.IntFechaAdditionalReference = 0;

@@ -440,10 +440,10 @@ namespace HGICtrlAdministrativo.Movimientos
 					documento_obj.TipoOperacion = 1;
 
 					//Se cambia a la fecha actual cuando es contingencia por si se hizo antes,solo para el envio a la DIAN
-					
+
 					documento.DatVencimiento = documento.DatFecha;
 
-					GenerarDocumentoRef(ref documento_obj,documento, tipo_doc,transaccion);
+					GenerarDocumentoRef(ref documento_obj, documento, tipo_doc, transaccion);
 
 				}//poner exportacion y TRM
 				else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
@@ -1014,12 +1014,12 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <param name="documento"></param>
 		/// <param name="tipo_doc"></param>
 		/// <param name="transaccion"></param>
-		private void GenerarDocumentoRef( ref dynamic documento_obj ,TblDocumentos documento, TipoDocumentoElectronico tipo_doc, TblTransacciones transaccion)
+		private void GenerarDocumentoRef(ref dynamic documento_obj, TblDocumentos documento, TipoDocumentoElectronico tipo_doc, TblTransacciones transaccion)
 		{
 
 			//Proceso para validar que tipo de documento referencia se va a convertir
-			var DocAdicional = (dynamic) null;
-			
+			var DocAdicional = (dynamic)null;
+
 
 			//Por tipo de documento se debe validar que opcion tiene habilitada en la transaccion por el momento happgi solo seria Additional
 			if (tipo_doc == TipoDocumentoElectronico.Factura)
@@ -1029,6 +1029,18 @@ namespace HGICtrlAdministrativo.Movimientos
 				DocAdicional.Documento = documento.IntDocRef.ToString();
 				DocAdicional.CodigoReferencia = documento.StrConceptoDocAdicional;
 				DocAdicional.FechaReferencia = (DateTime)documento.DatFecha;
+
+				DocRefDian doc_ref_enum = Cl_Enumeracion.GetEnumObjectByValue<DocRefDian>(transaccion.IntDocRefDian.Value);
+
+				switch (doc_ref_enum)
+				{
+					case DocRefDian.Referencia1:
+						documento_obj.DocumentoRef = documento.StrReferencia1;
+						break;
+					default:
+						documento_obj.DocumentoRef = documento.IntDocRef.ToString();
+						break;
+				}
 
 				//Se debe validar que Fecha usa de las 4 que se tiene disponibles
 				if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode())

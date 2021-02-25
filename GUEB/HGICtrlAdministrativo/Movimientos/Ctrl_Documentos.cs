@@ -203,6 +203,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.DatFecha4 = objeto.DatFecha4;
 					objeto_bd.StrObservaciones = objeto.StrObservaciones;
 					objeto_bd.IntVrImpuesto1 = objeto.IntVrImpuesto1;
+					objeto_bd.StrReferencia1 = objeto.StrReferencia1;
 
 					RecalcularValores(objeto_bd);
 
