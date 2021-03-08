@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<title>Tienda Virtual</title>
+
+	<!--Plantilla-->
+
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
+
+	<link href="../../../global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../global_assets/css/icons/fontawesome/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../global_assets/css/icons/material/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/components.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/colors.min.css" rel="stylesheet" type="text/css">
+
+	<script src="../../../global_assets/js/main/jquery.min.js"></script>
+	<script src="../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
+	<script src="../../../global_assets/js/plugins/loaders/blockui.min.js"></script>
+	<script src="../../../global_assets/js/plugins/ui/slinky.min.js"></script>
+	<script src="../../../global_assets/js/plugins/visualization/d3/d3.min.js"></script>
+	<script src="../../../global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
+	<script src="../../../global_assets/js/plugins/forms/styling/switchery.min.js"></script>
+	<script src="../../../global_assets/js/plugins/ui/moment/moment.min.js"></script>
+	<script src="../../../global_assets/js/plugins/pickers/daterangepicker.js"></script>
+	<script src="../../../global_assets/js/plugins/notifications/sweet_alert.min.js"></script>
+	<script src="../../../global_assets/js/plugins/notifications/noty.min.js"></script>
+	<script src="../../../global_assets/js/demo_pages/dashboard.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/streamgraph.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/sparklines.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/lines.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/areas.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/donuts.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/bars.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
+
+	<!--<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />-->
+	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.greenmist.css" />
+	<link href="../../../Content/dx.common.css" rel="stylesheet" />
+	<link href="../../../Content/dx.greenmist.css" rel="stylesheet" />
+	<script src="../../../assets/js/jquery.min.js"></script>
+	<link href="../../../assets/css/style_ecommerce.css" rel="stylesheet" />
+	<link href="../../../assets/css/style_happgi.css" rel="stylesheet" />
+
+	<!--<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>-->
+	<script src="../../../Scripts/angular.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.2/jszip.min.js"></script>
+	<!--<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>-->
+	<script src="../../../Scripts/dx.all.js"></script>
+	<!--<script src="https://cdn3.devexpress.com/jslib/19.1.6/js/localization/dx.messages.es.js"></script>-->
+
+
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+	<script src="../../../AppScripts/Config.js?vjs2020701"></script>
+
+	<script src="../../../AppScripts/Services/Login/SrvAutenticacion.js?vjs2020701"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/Inicio.js?vjs2020701"></script>
+	<script src="../../../AppScripts/Services/Registro/SrvLicenciamiento.js?vjs2020701"></script>
+	<script src="../../../AppScripts/Services/Interceptor.js?vjs2020701"></script>
+
+
+</head>
+<body ng-app="app" ng-controller="ControllerInicioEcommerce" style="background-image: url('../../../assets/img/InicioEcommerce.jpg');  no-repeat; background-size: unset; -moz-background-size: cover; -webkit-background-size: cover; -o-background-size: cover;">
+
+	<div id="wait" style="display: none; z-index: 9999;">
+		<div class="modal" style="opacity: 0.4; display: block;"></div>
+		<div>
+			<img class="divImgLoading" style="position: absolute; left: 25%; top: 10%; z-index: 9999; width: 50%; height: auto;" src="../../../assets/img/LoadingEcommerce.gif" />
+		</div>
+	</div>
+
+	<div style="width:50%; margin-top:14%; text-align:center">
+		<img src="../../../assets/img/BienvenidaInicioEcommerce.png" width="10%" id="ImgBienvenidaInicioEcommerce" style="opacity: 0.6;" />
+		<img src="../../../assets/img/MensajeInicioEcommerce.png" width="10%" id="ImgMensajeInicioEcommerce" style="opacity: 0.6;" />
+		<div style="color:#3cbab2; font-size:70px" id="TxtMensajeTituloEcommerce"></div>
+		<label style="font-size:20px" id="TxtMensajeContenidoEcommerce"></label>
+	</div>
+
+
+</body>
+</html>

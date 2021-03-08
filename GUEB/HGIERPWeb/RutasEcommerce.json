@@ -1,0 +1,24 @@
+﻿{
+	"RutasEcommerce": [
+		{
+			"Version": "8890Dllo",
+			"Descripcion": "2021.1",
+			"Ruta": "https://carritobeta.hgi.com.co/"
+		},
+		{
+			"Version": "8889Demos",
+			"Descripcion": "2021.1",
+			"Ruta": "https://democarrito.hgi.com.co/"
+		},
+		{
+			"Version": "8888QA",
+			"Descripcion": "2021.1",
+			"Ruta": "https://democarrito.hgi.com.co/"
+		},
+		{
+			"Version": "2021111",
+			"Descripcion": "2021.1",
+			"Ruta": "http://localhost:56623/Views/Pages/Ecommerce/Tienda.html"
+		}
+	]
+}

@@ -1,11 +1,16 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.Utilitarios;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Web.Configuration;
 using System.Web.Http;
 
 namespace HGIERPWeb.Controllers.Registro
@@ -54,12 +59,10 @@ namespace HGIERPWeb.Controllers.Registro
 		[AllowAnonymous]
 		[HttpGet]
 		[Route("Api/Licenciamiento/ValidacionLicenciaEcommerce")]
-		public HttpResponseMessage ValidacionLicenciaEcommerce()
+		public HttpResponseMessage ValidacionLicenciaEcommerce(string identificacion_empresa)
 		{
 			try
 			{
-				string identificacion_empresa = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaEcommerce");
-
 				string cod_app = CodigosAplicativo.HGIEcommerce.GetHashCode().ToString();
 
 				Peticion objeto_peticion = new Peticion();
@@ -87,6 +90,67 @@ namespace HGIERPWeb.Controllers.Registro
 			catch (Exception excepcion)
 			{
 				return Request.CreateResponse(HttpStatusCode.Conflict, excepcion.Message);
+			}
+		}
+
+
+
+		public class Versiones
+		{
+			public string Version { get; set; }
+			public string Descripcion { get; set; }
+			public string Ruta { get; set; }
+		}
+
+		[AllowAnonymous]
+		[HttpGet]
+		[Route("api/Registro/RutaVersionEcommerce")]
+		public HttpResponseMessage RutaVersionEcommerce(string version_bd, string identificacion_empresa)
+		{
+			try
+			{
+				string ruta_redireccion = string.Empty;
+
+				string version_base = version_bd.Substring(0, 5);
+
+				string ruta_directorio = AppDomain.CurrentDomain.BaseDirectory + "\\RutasEcommerce.json";
+
+				IList<Versiones> versiones = new List<Versiones>();
+
+				// lee el archivo Json con las versiones disponibles
+				using (StreamReader file = File.OpenText(ruta_directorio))
+				using (JsonTextReader reader = new JsonTextReader(file))
+				{
+					JObject o2 = (JObject)JToken.ReadFrom(reader);
+					JArray a = (JArray)o2["RutasEcommerce"];
+
+					versiones = a.ToObject<IList<Versiones>>();
+
+					Versiones version = null;
+
+					if (identificacion_empresa.Equals("8890") || identificacion_empresa.Equals("8889") || identificacion_empresa.Equals("8888"))
+					{
+						version = versiones.Where(_url => _url.Version.Substring(0, 4).Equals(identificacion_empresa)).FirstOrDefault();
+					}
+					else
+					{
+						version = versiones.Where(_url => _url.Version.Substring(0, 5).Equals(version_base)).FirstOrDefault();
+					}
+
+					if (version != null)
+						ruta_redireccion = version.Ruta;
+					else
+						throw new Exception("La plataforma no se encuentra disponible en su versión actual.");
+				}
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, ruta_redireccion);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
 

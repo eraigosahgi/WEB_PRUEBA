@@ -6,11 +6,13 @@ using HGIWebApi.Objects;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Security.Claims;
 using System.Web;
+using System.Web.Configuration;
 using System.Web.Http;
 using WebApi.Jwt;
 using WebApi.Jwt.Filters;
@@ -49,13 +51,45 @@ namespace HGIWebApi.ApiControllers
 		[AllowAnonymous]
 		[HttpPost]
 		[Route("Api/AuthenticationEcommerce")]
-		public HttpResponseMessage AuthenticationEcommerce(RespuestaLicenciamiento respuesta_licenciamiento)
+		public HttpResponseMessage AuthenticationEcommerce(string identificacion_empresa)
 		{
 			try
 			{
+				RespuestaLicenciamiento respuesta_licenciamiento = JwtManager.ObtenerLicenciaEcommerce(identificacion_empresa);
+
+				if (respuesta_licenciamiento == null)
+					throw new ApplicationException("No se encontró la licencia de uso del producto.");
+
 				AutenticacionRespuesta respuesta_token = JwtManager.GenerateTokenEcommerce(respuesta_licenciamiento, true);
 
-				 return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
+		[AllowAnonymous]
+		[HttpPost]
+		[Route("Api/UpdateWebConfig")]
+		public HttpResponseMessage UpdateWebConfig(string NombreClave, string Valor)
+		{
+			try
+			{
+
+				Configuration config = WebConfigurationManager.OpenWebConfiguration("/");
+
+				if (!string.IsNullOrWhiteSpace(NombreClave))
+				{
+					string oldValue = config.AppSettings.Settings[NombreClave].Value;
+					config.AppSettings.Settings[NombreClave].Value = Valor;
+				}
+
+				config.Save(ConfigurationSaveMode.Modified);
+
+
+				return Request.CreateResponse(HttpStatusCode.OK, true);
 			}
 			catch (Exception excepcion)
 			{

@@ -205,6 +205,7 @@
     <Content Include="AppScripts\Pages\Ecommerce\DetalleOrden.js" />
     <Content Include="AppScripts\Pages\Ecommerce\ConfirmarCompra.js" />
     <Content Include="AppScripts\Pages\Ecommerce\DetalleProducto.js" />
+    <Content Include="AppScripts\Pages\Ecommerce\Inicio.js" />
     <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\MisPedidos.js" />
     <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\OpcionesMenu.js" />
     <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\PedidoEnCurso.js" />
@@ -321,12 +322,15 @@
     <Content Include="assets\css\style_ecommerce.css" />
     <Content Include="assets\css\style_happgi.css" />
     <Content Include="assets\css\zoomy.css" />
+    <Content Include="assets\img\BienvenidaInicioEcommerce.png" />
     <Content Include="assets\img\fondo.jpg" />
     <Content Include="assets\img\FondoLogin.jpg" />
+    <Content Include="assets\img\InicioEcommerce.jpg" />
     <Content Include="assets\img\Loading.gif" />
     <Content Include="assets\img\LoadingEcommerce.gif" />
     <Content Include="assets\img\LogoAplicacion.png" />
     <Content Include="assets\img\LogoAppBlanco.png" />
+    <Content Include="assets\img\MensajeInicioEcommerce.png" />
     <Content Include="assets\img\producto-sin-imagen.png" />
     <Content Include="assets\js\app.js" />
     <Content Include="assets\js\custom.js" />
@@ -1187,6 +1191,7 @@
     <Content Include="global_assets\scss\_bootstrap\_variables.scss" />
     <Content Include="global_assets\scss\_config.scss" />
     <None Include="Properties\PublishProfiles\Happgi.pubxml" />
+    <Content Include="RutasEcommerce.json" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="global_assets\css\extras\animate.min.css" />
     <Content Include="global_assets\css\icons\fontawesome\fonts\fa-brands-400.svg" />
@@ -3213,6 +3218,7 @@
     <Content Include="Views\Pages\Ecommerce\DetalleCompra.html" />
     <Content Include="Views\Pages\Ecommerce\DetalleOrden.html" />
     <Content Include="Views\Pages\Ecommerce\DetalleProducto.html" />
+    <Content Include="Views\Pages\Ecommerce\Inicio.html" />
     <Content Include="Views\Pages\Ecommerce\MenuComprador\MisPedidos.html" />
     <Content Include="Views\Pages\Ecommerce\MenuComprador\OpcionesMenu.html" />
     <Content Include="Views\Pages\Ecommerce\MenuComprador\PedidoEnCurso.html" />

@@ -261,6 +261,7 @@
     <Compile Include="ApiControllers\General\Usuarios\OpcionesPorUsuarioApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\UsuariosApiController.cs" />
     <Compile Include="ApiControllers\TokenApi.cs" />
+    <Compile Include="ApiControllers\Utilidades\RegistroController.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="ApiControllers\General\Informes\InformeDocumentosController.cs" />
     <Compile Include="Properties\CodigosPermisos.Designer.cs">

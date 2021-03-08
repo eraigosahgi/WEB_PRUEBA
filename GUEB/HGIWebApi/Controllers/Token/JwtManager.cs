@@ -14,6 +14,8 @@ using HGIWebApi.ApiControllers;
 using HGIWebApi.Controllers.Autenticacion;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades.Recursos;
+using System.Net;
+using System.IO;
 
 namespace WebApi.Jwt
 {
@@ -343,7 +345,7 @@ namespace WebApi.Jwt
 					try
 					{
 						string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
-						string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
+						string ruta_licencia = string.Format(@"{0}\{1}\{2}\Ecommerce\", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
 						string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, respuesta_licenciamiento.IdentificacionEmpresa);
 						Cl_ValidacionesLicencia.AlmacenarLicencia(ruta_licencia, ruta_licencia_completa, respuesta_licenciamiento);
 					}
@@ -596,6 +598,60 @@ namespace WebApi.Jwt
 				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
 
 				RespuestaLicenciaHappgi respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica);
+
+				return respuesta_licencia;
+			}
+			catch (Exception)
+			{
+				throw;
+			}
+		}
+
+		public static RespuestaLicenciamiento ObtenerLicenciaEcommerce(string identificacion_empresa)
+		{
+			try
+			{				
+				RespuestaLicenciamiento respuesta_licencia = null;
+
+				string url_ecommerce_principal = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPrincipalEcommerce");
+				string url_licencia = string.Format("{0}/dms/Licencias/Ecommerce/{1}.json", url_ecommerce_principal, identificacion_empresa);
+
+				// obtiene el parámetro de configuración para almacenar los archivos físicos
+				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+
+				var webRequest = WebRequest.Create(url_licencia);
+
+				using (var response = webRequest.GetResponse())
+				using (var content = response.GetResponseStream())
+				using (var reader = new StreamReader(content))
+				{
+					var strContent = reader.ReadToEnd();
+					if (strContent != null) {
+						respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciamiento>(strContent);
+					}
+
+				}
+
+				if (respuesta_licencia == null)
+				{
+					string cod_app = CodigosAplicativo.HGIEcommerce.GetHashCode().ToString();
+
+					Peticion objeto_peticion = new Peticion();
+					objeto_peticion.CodigoAplicativo = cod_app;
+					objeto_peticion.IdentificacionEmpresa = identificacion_empresa;
+					objeto_peticion.EdicionAplicativo = 1;
+
+					ValidarLicencia datos_licencia = new ValidarLicencia();
+					datos_licencia.CodigoAplicativo = cod_app;
+					datos_licencia.CodigoCompania = "1";
+					datos_licencia.FechaConsulta = Cl_Fecha.GetFecha();
+					datos_licencia.IdentificacionEmpresa = identificacion_empresa;
+
+					// obtiene el parámetro de configuración para consultar la URL de Plataforma
+					string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+					Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
+					respuesta_licencia = ctl_licencia.ProcesarLicenciaEcommerce(objeto_peticion, datos_licencia, ruta_plataforma_servicios, identificacion_empresa, ruta_fisica);
+				}
 
 				return respuesta_licencia;
 			}

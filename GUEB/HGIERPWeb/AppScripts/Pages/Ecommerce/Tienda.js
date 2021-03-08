@@ -7,230 +7,49 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 	var id_comprador = "00000000-0000-0000-0000-000000000000", lista_productos = [], lista_seleccion = [], codigo_categoria = "*", codigo_parametro1 = "*", numero_pagina = 0, cantidad_omision = 0, cantidad_registros = 18,
 	filtra_precios = false, menor_precio = 0, mayor_precio = 0, tipo_filtro = 0, texto_busqueda = "*", orden_datos = 0, codigo_transaccion = "", plantilla_ecommerce, precio_tercero = false;
 
-	if (ObtenerParametroGet("ref_doc") != "") {
-		sessionStorage.setItem("ref_doc", ObtenerParametroGet("ref_doc"));
-		window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
-	}
+	var id_empresa = sessionStorage.getItem("IdEmpresa"), ip_servicios = sessionStorage.getItem("RutaServicios");
 
-	SrvLicenciamiento.ValidacionLicenciaEcommerce().then(function (response_lic) {
+	$('#PanelTiendaVirtual').hide();
 
-		try {
+	if (id_empresa == null || ip_servicios == null) {
 
-			if (response_lic != null) {
-				if (response_lic.Notificacion != null) {
-					if (response_lic.Notificacion.Codigo != 0) {
-						throw new Error(response_lic.Notificacion.Mensaje);
-					}
-				}
+		id_empresa = ObtenerParametroGet("ID"), ip_servicios = ObtenerParametroGet("IP");
 
-				if (response_lic.DatosAdicionales != null) {
-					if (response_lic.DatosAdicionales.RutaServiciosWeb == null || response_lic.DatosAdicionales.RutaServiciosWeb == "")
-						throw new Error("No se encontró registrada una dirección IP en la licencia.");
-					else {
-						sessionStorage.setItem("RutaServicios", response_lic.DatosAdicionales.RutaServiciosWeb);
+		console.log("id_empresa1", id_empresa);
+		console.log("ip_servicios1", ip_servicios);
 
-						SrvAutenticacion.AuthenticationEcommerce(response_lic).then(function (response) {
+		if (id_empresa == "" || ip_servicios == "") {
+			var ruta_regreso = 'https://tiendavirtual.hgi.com.co/Views/Pages/Ecommerce/Inicio.html';
 
-							if (response.JwtToken == null || response.JwtToken == "") {
-								try {
-									if (response.Notificacion != null)
-										throw new Error(response.Notificacion.Mensaje);
-									else
-										throw new Error("Ha ocurrido un error en la carga de productos.");
-								} catch (e) {
-									$("#ListaProductosEcommerce").hide();
-									$('#wait').hide();
-									swal.fire({
-										title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',//cancelButtonClass: 'btn btn-light'
-									});
-								}
+			if (id_empresa != undefined && id_empresa)
+				ruta_regreso = ruta_regreso + "?ID=" + id_empresa;
 
-							}
-							else {
-								sessionStorage.setItem("Token", response.JwtToken);
-
-								$(document).ready(function () {
-									//Check to see if the window is top if not then display button
-									$(window).scroll(function () {
-										if ($(this).scrollTop() > 100) {
-											$('.scrollToTop').fadeIn();
-										} else {
-											$('.scrollToTop').fadeOut();
-										}
-									});
-									//Click event to scroll to top
-									$('.scrollToTop').click(function () {
-										$('html, body').animate({ scrollTop: 0 }, 800);
-										return false;
-									});
-								});
-
-								$('#DivMenu').animate({
-									width: 'toggle'
-								});
-
-								if (sessionStorage.getItem("ref_doc") == null && sessionStorage.getItem("ref_doc") == undefined)
-									$rootScope.RecalcularSeleccion();
-
-								CargarProductos(false);
-
-								CargarFiltros();
-
-								SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
-
-									if (response.IntPlantillaEcomerce == null || response.IntPlantillaEcomerce == undefined || response.IntPlantillaEcomerce == '' || response.IntPlantillaEcomerce == 0)
-										plantilla_ecommerce = 1;
-
-									plantilla_ecommerce = response.IntPlantillaEcomerce;
-									sessionStorage.setItem("PlantillaEcommerce", plantilla_ecommerce);
-
-									if (response.StrProductoParametro1 != null || response.StrProductoParametro1 != undefined || response.StrProductoParametro1 != '')
-										$scope.TextoPrm1 = response.StrProductoParametro1;
-									else
-										$scope.TextoPrm1 = "Parámetro 1";
-
-									$('#LblEmailEmpresa').text(response.StrMail);
-									$('#LblTelefonoEmpresa').text(response.StrTelefono);
-
-									if (response.Logo != undefined && response.Logo != "") {
-										$('#logo_empresa').attr("src", "data:image/png;base64, " + response.Logo);
-										$('#logo_empresa').show();
-									} else {
-										$('#logo_empresa').hide();
-									}
-								});
-
-								SrvCategoriasProd.ObtenerSinPermiso(true, true).then(function (response) {
-									var lista_categorias = [];
-
-									var data_default = {
-										StrDescripcion: "Todos",
-										Estado: true,
-										StrIdCategoria: "*",
-										StrIdCategoriaPadre: -1,
-										IntMenu: true,
-									};
-
-									lista_categorias.push(data_default);
-
-									for (var i = 0; i < response.length; i++) {
-
-										var id_padre = 0;
-
-										if (response[i].StrIdCategoriaPadre == "0" || (response[i].StrIdCategoria == response[i].StrIdCategoriaPadre))
-											id_padre = -1;
-										else
-											id_padre = response[i].StrIdCategoriaPadre;
-
-										var data = {
-											StrDescripcion: response[i].StrDescripcion,
-											Estado: response[i].IntEstado,
-											StrIdCategoria: response[i].StrIdCategoria,
-											StrIdCategoriaPadre: id_padre,
-											IntMenu: response[i].IntMenu,
-										};
-
-										lista_categorias.push(data);
-									}
-
-									$("#ListCategorias").dxTreeList({
-										dataSource: lista_categorias,
-										keyExpr: "StrIdCategoria",
-										parentIdExpr: "StrIdCategoriaPadre",
-										autoExpandAll: false,
-										rootValue: -1,
-										showBorders: false,
-										showColumnHeaders: false,
-										showColumnLines: false,
-										showRowLines: false,
-										wordWrapEnabled: true,
-										selection: {
-											mode: "single",
-											recursive: false
-										},
-										columns: [{
-											dataField: "StrDescripcion"
-										}
-										],
-										onSelectionChanged: function (e) {
-											codigo_categoria = e.selectedRowsData[0].StrIdCategoria;
-											tipo_filtro = 0;
-											texto_busqueda = "*";
-											CargarProductos(true);
-										}
-									});
-
-								});
-
-								SrvProdParametro1.ObtenerSinPermiso().then(function (response) {
-
-									var lista_parametros = [];
-
-									var data_default = {
-										Codigo: "*",
-										IdCategoriaPadre: -1,
-										Descripcion: "Todos",
-									};
-									lista_parametros.push(data_default);
-
-									for (var i = 0; i < response.length; i++) {
-										var data = {
-											Codigo: response[i].Codigo,
-											IdCategoriaPadre: -1,
-											Descripcion: response[i].Descripcion,
-										}
-										lista_parametros.push(data);
-									}
-
-									$("#ListParametros").dxTreeList({
-										dataSource: lista_parametros,
-										keyExpr: "Codigo",
-										parentIdExpr: "IdCategoriaPadre",
-										autoExpandAll: false,
-										rootValue: -1,
-										showBorders: false,
-										showColumnHeaders: false,
-										showColumnLines: false,
-										showRowLines: false,
-										wordWrapEnabled: true,
-										selection: {
-											mode: "single",
-											recursive: false
-										},
-										columns: [{
-											dataField: "Descripcion"
-										},
-										],
-										onSelectionChanged: function (e) {
-											codigo_parametro1 = e.selectedRowsData[0].Codigo;
-											tipo_filtro = 0;
-											texto_busqueda = "*";
-											CargarProductos(true);
-										}
-									});
-
-								});
-							}
-
-						}, function errorCallback(response) {
-							$("#ListaProductosEcommerce").hide();
-							$('#wait').hide();
-							swal.fire({
-								title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-							});
-						});
-					}
-				}
-			}
-			else
-				throw new Error("No se encontró la licencia de uso del producto.");
-
-		} catch (e) {
-			$("#ListaProductosEcommerce").hide();
-			$('#wait').hide();
 			swal.fire({
-				title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',//cancelButtonClass: 'btn btn-light'
+				title: '¡Lo Sentimos!', text: 'En este momento no es posible establecer comunicación con la plataforma, por favor intente más tarde o comuníquese con el proveedor.', type: 'warning', showCancelButton: false, showConfirmButton: false,
 			});
+
+			setTimeout(function () {
+				window.location.assign(ruta_regreso);
+			}, 500);
+		} else {
+			ip_servicios = ip_servicios.replace("@", "");
+
+			sessionStorage.setItem("IdEmpresa", id_empresa);
+			sessionStorage.setItem("RutaServicios", ip_servicios);
+
+			var ref_doc = ObtenerParametroGet("ref_doc");
+
+			if (ref_doc != "")
+				sessionStorage.setItem("ref_doc", ref_doc);
+
+			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
+		}
+	} else {
+
+		$('#PanelTiendaVirtual').show();
+		if (ObtenerParametroGet("ref_doc") != "") {
+			sessionStorage.setItem("ref_doc", ObtenerParametroGet("ref_doc"));
+			window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
 		}
 
 		function CargarFiltros() {
@@ -838,7 +657,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					});
 				});
 			}
-
 		}
 
 		$scope.ClassProductoAgotado = function (producto_agotado) {
@@ -885,13 +703,406 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 		}
 
-	}, function errorCallback(response) {
-		$("#ListaProductosEcommerce").hide();
-		$('#wait').hide();
-		swal.fire({
-			title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-		});
-	});
+		//PEDIDO EN CURSO
+		$rootScope.PedidoEnCurso = function () {
+
+			var seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
+
+			if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
+				LoadSwalBasic('info', 'Notificación', 'Debe seleccionar al menos un producto para continuar.', 'btn btn-info', 'Aceptar');
+				$rootScope.CerrarFormulario();
+			} else {
+				$rootScope.OcultarPaneles();
+				$("#PnlPedidoEnCurso").show();
+				$rootScope.CrearMenu();
+
+				var datos_recalcular = {
+					id_comprador: sessionStorage.getItem("IdUser"),
+					seleccion_carrito: sessionStorage.getItem("SeleccionEcommerce"),
+					precio_tercero: true,
+					ip_imagenes: sessionStorage.getItem("RutaServicios"),
+				};
+
+				SrvEcommerceDoc.RecalcularListaSeleccion(datos_recalcular).then(function (response) {
+
+					if (response != null && response != "") {
+						sessionStorage.setItem("SeleccionEcommerce", response);
+
+						var lista_seleccion = [], total_compra = 0;
+
+						lista_seleccion = lista_seleccion = JSON.parse(response);
+						$scope.DetallePedidoCurso = lista_seleccion;
+
+						for (var i = 0; i < lista_seleccion.length; i++) {
+							if (lista_seleccion[i].ProductoAgotado == false && lista_seleccion[i].CantidadNoDisponible == false)
+								total_compra = total_compra + lista_seleccion[i].PrecioTotal;
+						}
+
+						$('#PedidoCurso_TotalCompra').text("$ " + FormatoHgi.monto(total_compra, 2));
+
+						$("#txtObservacionesCompraAuth").dxTextArea({
+							value: "",
+						});
+
+					}
+
+				}, function errorCallback(response) {
+					$("#ListaProductosEcommerce").hide();
+					$('#wait').hide();
+					swal.fire({
+						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+					});
+				});
+			}
+
+
+		}
+
+		//MENÚ TIENDA
+		$rootScope.CrearMenu = function () {
+
+			$("#PnlMenuComprador").show();
+
+			$("#MenuComprador").dxTabs({
+				dataSource: tabs,
+				selectedIndex: 0,
+				onItemClick: function (e) {
+
+					switch (e.itemData.id) {
+						case 0:
+							$rootScope.CerrarFormulario();
+							break;
+
+						case 1:
+							var seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
+							if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '')
+								LoadSwalBasic('info', 'Notificación', 'Debes seleccionar al menos un producto para continuar.', 'btn btn-info', 'Aceptar');
+							else
+								$rootScope.PedidoEnCurso();
+							break;
+
+						case 2:
+							$rootScope.CargarFormRegistrarComprador();
+							break;
+
+						case 3:
+							$rootScope.SolicitarCambioClave();
+							break;
+
+						case 4:
+							$rootScope.CargarPedidosComprador();
+							break;
+
+						case 5:
+							$rootScope.CerrarSesion();
+							break;
+					}
+				}
+			});
+
+		}
+
+
+		//DETALLE COMPRA
+		$rootScope.CargarDetalleCompra = function () {
+
+			sessionStorage.removeItem("IdCompra");
+			sessionStorage.removeItem("SeleccionEcommerce");
+
+			$rootScope.OcultarPaneles();
+			$("#PnlDetalleCompra").show();
+
+			if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined)
+				$rootScope.CrearMenu();
+
+			$rootScope.CargarResumenCarrito();
+
+			SrvEcommerceDoc.Obtener(sessionStorage.getItem("ref_doc")).then(function (data) {
+				$rootScope.CargarInformacion(data);
+			});
+		}
+
+
+			$rootScope.CargarInformacion = function(data) {
+
+			//Carga la información del comprador.
+			if (data.StrDataComprador) {
+				var datos_comprador = JSON.parse(data.StrDataComprador);
+				$('#DetalleCompra_IdComprador').text(datos_comprador.StrTipoId + " - " + datos_comprador.IntIdentificacion);
+				$('#DetalleCompra_NombreComprador').text(datos_comprador.StrNombres + " " + datos_comprador.StrApellidos);
+				$('#DetalleCompra_IdMail').text(datos_comprador.StrMail);
+				$('#DetalleCompra_IdTelefono').text(datos_comprador.StrTelefono);
+				$('#DetalleCompra_IdDireccion').text(datos_comprador.StrDireccion);
+			}
+
+
+			//Carga la información de la compra
+			if (data.DatosPago != null) {
+				var datos_pago = data.DatosPago;
+
+				if (datos_pago.StrIdSeguridadPago != null)
+					$('#DetalleCompra_IdPago').text(datos_pago.StrIdSeguridadPago);
+				else
+					$('#DetalleCompra_IdPago').text("N/A");
+
+				if (datos_pago.StrPagoTransaccionCUS != "")
+					$('#DetalleCompra_NTransaccion').text(datos_pago.StrPagoTransaccionCUS);
+				else
+					$('#DetalleCompra_NTransaccion').text("N/A");
+
+				if (datos_pago.StrPagoDesBanco != null)
+					$('#DetalleCompra_DesBanco').text(datos_pago.StrPagoDesBanco);
+				else
+					$('#DetalleCompra_DesBanco').text("N/A");
+
+				$('#DetalleCompra_ValorPago').text(FormatoHgi.monto(datos_pago.IntValor, 2));
+				$('#DetalleCompra_MensajePago').text(datos_pago.StrMensajeVerificacion);
+			}
+
+			if (data.IntTransaccion != null && data.IntDocumento != null)
+				$('#DetalleCompra_DocumentoGenerado').text(data.IntTransaccion + " - " + data.IntDocumento);
+			else
+				$('#DetalleCompra_DocumentoGenerado').text("N/A");
+
+			$('#DetalleCompra_Observaciones').text(data.StrObservaciones);
+
+			//Si el pago se encuentra aprobado Carga los detalles de la compra
+			if (data.IntEstadoPagoE == 1 || data.IntEstadoPagoE == 0) {
+				sessionStorage.removeItem("ref_doc");
+				$("#BotonRefescarDatos").dxButton({ visible: false });
+			}
+
+
+			//Si el pago se encuentra aprobado Carga los detalles de la compra
+			if (data.IntEstadoPagoE == 1) {
+				$("#PnlDatosCompra").show();
+
+				var lista_productos = JSON.parse(data.StrDataCarroCompras);
+				$scope.SeleccionProductos = lista_productos;
+
+				var subtotal = 0, total_iva = 0, total_compra = 0, total_dto = 0;
+
+				if (data.DatosDocumento != null) {
+					subtotal = data.DatosDocumento.IntSubtotal;
+					total_iva = data.DatosDocumento.IntIva;
+					total_compra = data.DatosDocumento.IntTotal;
+				} else {
+					for (var i = 0; i < lista_productos.length; i++) {
+						if (lista_productos[i].ProductoAgotado == false && lista_productos[i].CantidadNoDisponible == false) {
+							total_compra = total_compra + lista_productos[i].PrecioTotal;
+							subtotal = lista_productos[i].PrecioSinIva * lista_productos[i].CantidadProducto;
+						}
+					}
+
+					total_iva = total_compra - subtotal;
+				}
+
+
+				$('#DetalleCompra_SubtotalCompra').text(FormatoHgi.monto(subtotal, 2));
+				$('#DetalleCompra_IvaCompra').text(FormatoHgi.monto(total_iva, 2));
+				$('#DetalleCompra_TotalCompra').text(FormatoHgi.monto(total_compra, 2));
+
+			} else {
+				$("#PnlDatosCompra").hide();
+			}
+		}
+
+		try {
+			$(document).ready(function () {
+				//Check to see if the window is top if not then display button
+				$(window).scroll(function () {
+					if ($(this).scrollTop() > 100) {
+						$('.scrollToTop').fadeIn();
+					} else {
+						$('.scrollToTop').fadeOut();
+					}
+				});
+				//Click event to scroll to top
+				$('.scrollToTop').click(function () {
+					$('html, body').animate({ scrollTop: 0 }, 800);
+					return false;
+				});
+			});
+
+			$('#DivMenu').animate({
+				width: 'toggle'
+			});
+
+			SrvAutenticacion.AuthenticationEcommerce(sessionStorage.getItem("IdEmpresa")).then(function (response) {
+				if (response.JwtToken == null || response.JwtToken == "") {
+					try {
+						if (response.Notificacion != null)
+							throw new Error(response.Notificacion.Mensaje);
+						else
+							throw new Error("Ha ocurrido un error en la carga de productos.");
+					} catch (e) {
+						CargarMensaje(e.message);
+					}
+				}
+				else {
+					sessionStorage.setItem("Token", response.JwtToken);
+
+					if (sessionStorage.getItem("ref_doc") == null && sessionStorage.getItem("ref_doc") == undefined)
+						$rootScope.RecalcularSeleccion();
+
+					CargarProductos(false);
+
+					CargarFiltros();
+
+					SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
+
+						if (response.IntPlantillaEcomerce == null || response.IntPlantillaEcomerce == undefined || response.IntPlantillaEcomerce == '' || response.IntPlantillaEcomerce == 0)
+							plantilla_ecommerce = 1;
+
+						plantilla_ecommerce = response.IntPlantillaEcomerce;
+						sessionStorage.setItem("PlantillaEcommerce", plantilla_ecommerce);
+
+						if (response.StrProductoParametro1 != null || response.StrProductoParametro1 != undefined || response.StrProductoParametro1 != '')
+							$scope.TextoPrm1 = response.StrProductoParametro1;
+						else
+							$scope.TextoPrm1 = "Parámetro 1";
+
+						$('#LblEmailEmpresa').text(response.StrMail);
+						$('#LblTelefonoEmpresa').text(response.StrTelefono);
+
+						if (response.Logo != undefined && response.Logo != "") {
+							$('#logo_empresa').attr("src", "data:image/png;base64, " + response.Logo);
+							$('#logo_empresa').show();
+						} else {
+							$('#logo_empresa').hide();
+						}
+					});
+
+					SrvCategoriasProd.ObtenerSinPermiso(true, true).then(function (response) {
+						var lista_categorias = [];
+
+						var data_default = {
+							StrDescripcion: "Todos",
+							Estado: true,
+							StrIdCategoria: "*",
+							StrIdCategoriaPadre: -1,
+							IntMenu: true,
+						};
+
+						lista_categorias.push(data_default);
+
+						for (var i = 0; i < response.length; i++) {
+
+							var id_padre = 0;
+
+							if (response[i].StrIdCategoriaPadre == "0" || (response[i].StrIdCategoria == response[i].StrIdCategoriaPadre))
+								id_padre = -1;
+							else
+								id_padre = response[i].StrIdCategoriaPadre;
+
+							var data = {
+								StrDescripcion: response[i].StrDescripcion,
+								Estado: response[i].IntEstado,
+								StrIdCategoria: response[i].StrIdCategoria,
+								StrIdCategoriaPadre: id_padre,
+								IntMenu: response[i].IntMenu,
+							};
+
+							lista_categorias.push(data);
+						}
+
+						$("#ListCategorias").dxTreeList({
+							dataSource: lista_categorias,
+							keyExpr: "StrIdCategoria",
+							parentIdExpr: "StrIdCategoriaPadre",
+							autoExpandAll: false,
+							rootValue: -1,
+							showBorders: false,
+							showColumnHeaders: false,
+							showColumnLines: false,
+							showRowLines: false,
+							wordWrapEnabled: true,
+							selection: {
+								mode: "single",
+								recursive: false
+							},
+							columns: [{
+								dataField: "StrDescripcion"
+							}
+							],
+							onSelectionChanged: function (e) {
+								codigo_categoria = e.selectedRowsData[0].StrIdCategoria;
+								tipo_filtro = 0;
+								texto_busqueda = "*";
+								CargarProductos(true);
+							}
+						});
+
+					});
+
+					SrvProdParametro1.ObtenerSinPermiso().then(function (response) {
+
+						var lista_parametros = [];
+
+						var data_default = {
+							Codigo: "*",
+							IdCategoriaPadre: -1,
+							Descripcion: "Todos",
+						};
+						lista_parametros.push(data_default);
+
+						for (var i = 0; i < response.length; i++) {
+							var data = {
+								Codigo: response[i].Codigo,
+								IdCategoriaPadre: -1,
+								Descripcion: response[i].Descripcion,
+							}
+							lista_parametros.push(data);
+						}
+
+						$("#ListParametros").dxTreeList({
+							dataSource: lista_parametros,
+							keyExpr: "Codigo",
+							parentIdExpr: "IdCategoriaPadre",
+							autoExpandAll: false,
+							rootValue: -1,
+							showBorders: false,
+							showColumnHeaders: false,
+							showColumnLines: false,
+							showRowLines: false,
+							wordWrapEnabled: true,
+							selection: {
+								mode: "single",
+								recursive: false
+							},
+							columns: [{
+								dataField: "Descripcion"
+							},
+							],
+							onSelectionChanged: function (e) {
+								codigo_parametro1 = e.selectedRowsData[0].Codigo;
+								tipo_filtro = 0;
+								texto_busqueda = "*";
+								CargarProductos(true);
+							}
+						});
+
+					});
+
+				}
+			}, function errorCallback(response) {
+				$("#ListaProductosEcommerce").hide();
+				$('#wait').hide();
+				swal.fire({
+					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',//cancelButtonClass: 'btn btn-light'
+				});
+			});
+
+
+
+		} catch (e) {
+			$("#ListaProductosEcommerce").hide();
+			$('#wait').hide();
+			swal.fire({
+				title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',//cancelButtonClass: 'btn btn-light'
+			});
+		}
+	}
 
 });
 
