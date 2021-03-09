@@ -610,26 +610,33 @@ namespace WebApi.Jwt
 		public static RespuestaLicenciamiento ObtenerLicenciaEcommerce(string identificacion_empresa)
 		{
 			try
-			{				
+			{
 				RespuestaLicenciamiento respuesta_licencia = null;
-
-				string url_ecommerce_principal = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPrincipalEcommerce");
-				string url_licencia = string.Format("{0}/dms/Licencias/Ecommerce/{1}.json", url_ecommerce_principal, identificacion_empresa);
-
+											
 				// obtiene el parámetro de configuración para almacenar los archivos físicos
 				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
 
-				var webRequest = WebRequest.Create(url_licencia);
-
-				using (var response = webRequest.GetResponse())
-				using (var content = response.GetResponseStream())
-				using (var reader = new StreamReader(content))
+				try
 				{
-					var strContent = reader.ReadToEnd();
-					if (strContent != null) {
-						respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciamiento>(strContent);
-					}
+					string url_ecommerce_principal = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPrincipalEcommerce");
+					string url_licencia = string.Format("{0}/dms/Licencias/Ecommerce/{1}.json", url_ecommerce_principal, identificacion_empresa);
 
+					var webRequest = WebRequest.Create(url_licencia);
+
+					using (var response = webRequest.GetResponse())
+					using (var content = response.GetResponseStream())
+					using (var reader = new StreamReader(content))
+					{
+						var strContent = reader.ReadToEnd();
+						if (strContent != null)
+						{
+							respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciamiento>(strContent);
+						}
+					}
+				}
+				catch (Exception)
+				{
+					respuesta_licencia = null;
 				}
 
 				if (respuesta_licencia == null)

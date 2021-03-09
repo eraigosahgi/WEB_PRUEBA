@@ -73,7 +73,6 @@
 	<script src="../../../AppScripts/Pages/Ecommerce/VerificarCuentaComprador.js?vjs2020701"></script>
 	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/PedidoEnCurso.js?vjs2020701"></script>
 	<script src="../../../AppScripts/Pages/Ecommerce/RegistroComprador.js?vjs2020701"></script>
-	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/OpcionesMenu.js?vjs2020701"></script>
 	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/MisPedidos.js?vjs2020701"></script>
 
 
@@ -212,13 +211,15 @@
 		</div>
 
 		<div id="PnlMenuComprador" class="card-box text-center" style="display:none;">
-			<div data-ng-include="'/Views/Pages/Ecommerce/MenuComprador/OpcionesMenu.html'"></div>
+			<div class="row">
+				<div id="MenuComprador"></div>
+			</div>
 		</div>
 
 		<ul class="fab-menu fab-menu-fixed fab-menu-bottom-right" data-fab-toggle="click" style="cursor:pointer">
 
 			<li>
-				<a class="fab-menu-btn btn bg-orange-400 btn-float btn-rounded btn-icon legitRipple" style="margin-bottom:10%" href="https://wa.link/1y4z73" target="_blank" title="Escríbenos">
+				<a class="fab-menu-btn btn bg-orange-400 btn-float btn-rounded btn-icon legitRipple" style="margin-bottom:10%" href="#" target="_blank" title="Escríbenos">
 					<i class="icon-bubble-notification"></i>
 				</a>
 			</li>

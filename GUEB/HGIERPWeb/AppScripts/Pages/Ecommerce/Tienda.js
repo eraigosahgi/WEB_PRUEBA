@@ -15,9 +15,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 		id_empresa = ObtenerParametroGet("ID"), ip_servicios = ObtenerParametroGet("IP");
 
-		console.log("id_empresa1", id_empresa);
-		console.log("ip_servicios1", ip_servicios);
-
 		if (id_empresa == "" || ip_servicios == "") {
 			var ruta_regreso = 'https://tiendavirtual.hgi.com.co/Views/Pages/Ecommerce/Inicio.html';
 
@@ -275,7 +272,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							PrecioTotal: 0,
 							CodigoUnidadPrincipal: response[i].CodigoUnidadPrincipal,
 							IdSeguridad: response[i].IdSeguridad,
-							Imagenes: response[i].Imagenes,
+							Imagenes: $rootScope.GestionarListaImagenes(response[i].Imagenes),
 							ClaveSeguridad: "",
 							SaldoInventario: response[i].SaldoInventario,
 							ProductoAgotado: response[i].ProductoAgotado,
@@ -387,11 +384,40 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			var url_img = "../../../assets/img/producto-sin-imagen.png";
 
 			if (imagenes != null && imagenes.length > 0) {
-				if (imagenes[0].imagen != "")
-					url_img = imagenes[0].imagen
+				if (imagenes[0].imagen != "") {
+
+					var estado = $rootScope.ValidarRutasWeb(imagenes[0].imagen);
+
+					if (estado != 404)
+						url_img = imagenes[0].imagen
+				}
+
+			}
+			return url_img;
+		}
+
+		$rootScope.GestionarListaImagenes = function (imagenes) {
+
+			var lista_imagenes = [];
+
+			for (var i = 0; i < imagenes.length; i++) {
+
+				var estado = $rootScope.ValidarRutasWeb(imagenes[i].imagen);
+
+				if (estado != 404) {
+					lista_imagenes.push(imagenes[i]);
+				}
 			}
 
-			return url_img;
+			return lista_imagenes;
+		}
+
+		$rootScope.ValidarRutasWeb = function (url) {
+			var http = new XMLHttpRequest();
+			http.open('HEAD', url, false);
+			http.send();
+
+			return http.status;
 		}
 
 		$rootScope.CargarResumenCarrito = function () {
@@ -708,6 +734,18 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 			var seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
 
+			var idCompra = sessionStorage.getItem("IdCompra");
+
+			if (idCompra == null) {
+				$("#BtnPagarDetalleAuth").dxButton({
+					visible: false,
+				});
+
+				$("#BtnConfirmarDetalleAuth").dxButton({
+					visible: true,
+				});
+			}
+
 			if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
 				LoadSwalBasic('info', 'Notificación', 'Debe seleccionar al menos un producto para continuar.', 'btn btn-info', 'Aceptar');
 				$rootScope.CerrarFormulario();
@@ -823,7 +861,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		}
 
 
-			$rootScope.CargarInformacion = function(data) {
+		$rootScope.CargarInformacion = function (data) {
 
 			//Carga la información del comprador.
 			if (data.StrDataComprador) {
@@ -1117,6 +1155,15 @@ var TipoFiltro =
 [
 { Codigo: "1", Texto: 'Código' },
 { Codigo: "2", Texto: 'Descripción' }
+];
+
+var tabs = [
+{ id: 0, text: "Tienda", icon: "cart", },
+{ id: 1, text: "Pedido En Curso", icon: "tags", },
+{ id: 2, text: "Mis Datos", icon: "tags", },
+{ id: 3, text: "Seguridad", icon: "tags", },
+{ id: 4, text: "Mis Pedidos", icon: "tags", },
+{ id: 5, text: "Cerrar Sesión", icon: "tags", }
 ];
 
 function nobackbutton() {

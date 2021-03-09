@@ -3,6 +3,62 @@
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<title></title>
+
+	<!-- ********* SCRIPT INDEX PÁGINA DE INICIO *********
+
+	<script>
+		function ObtenerParametroGet(nombre_parametro) {
+			nombre_parametro = nombre_parametro.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+			var regex = new RegExp("[\\?&]" + nombre_parametro + "=([^&#]*)"),
+			results = regex.exec(location.search);
+			return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+		}
+
+			var ruta_redireccion = "/Views/Pages/Ecommerce/Inicio.html";
+
+			var ID = ObtenerParametroGet("ID");
+			var ref_doc = ObtenerParametroGet("ref_doc");
+
+			if(ID == "")
+			window.location.assign(ruta_redireccion);
+			else {
+				ruta_redireccion = ruta_redireccion + "?ID="+ID;
+				
+				if(ref_doc != "")
+				ruta_redireccion = ruta_redireccion + "&ref_doc="+ruta_redireccion;
+				
+				window.location.assign(ruta_redireccion);
+			}			
+	</script>-->
+	<!-- ********* SCRIPT INDEX PÁGINA DE SITIOS POR VERSIÓN (ECOMMERCE) *********
+
+	<script>
+
+		function ObtenerParametroGet(nombre_parametro) {
+			nombre_parametro = nombre_parametro.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+			var regex = new RegExp("[\\?&]" + nombre_parametro + "=([^&#]*)"),
+			results = regex.exec(location.search);
+			return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+		}
+			var ruta_redireccion = "/Views/Pages/Ecommerce/Tienda.html";
+
+			var ID = ObtenerParametroGet("ID");
+			var IP = ObtenerParametroGet("IP");
+			var ref_doc = ObtenerParametroGet("ref_doc");
+
+			if(ID == "")
+			alert("La información de ingreso es inválida.");
+			else {
+				ruta_redireccion = ruta_redireccion + "?ID="+ID + "&IP=" + IP;
+				
+				if(ref_doc != "")
+					ruta_redireccion = ruta_redireccion + "&ref_doc="+ref_doc;
+				
+				window.location.assign(ruta_redireccion);
+			}
+
+	</script>-->
+
 	<meta http-equiv="refresh" content="0; url=/Views/Pages/Login/Autenticacion.html">
 </head>
 <body>

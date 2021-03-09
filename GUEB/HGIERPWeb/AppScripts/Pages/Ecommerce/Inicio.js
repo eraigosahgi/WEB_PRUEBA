@@ -12,6 +12,7 @@ app.controller('ControllerInicioEcommerce', function ControllerCarroCompras($sco
 
 	try {
 		var id_empresa = ObtenerParametroGet("ID");
+		var ref_doc = ObtenerParametroGet("ref_doc");
 
 		if (id_empresa != "") {
 
@@ -41,8 +42,7 @@ app.controller('ControllerInicioEcommerce', function ControllerCarroCompras($sco
 											if (ruta_redireccion != null) {
 
 												ruta_redireccion = ruta_redireccion + "?ID=" + respuesta_licencia.IdentificacionEmpresa + "&IP=@" + respuesta_licencia.DatosAdicionales.RutaServiciosWeb;
-
-												var ref_doc = ObtenerParametroGet("ref_doc");
+																								
 												if (ref_doc != "")
 													ruta_redireccion = ruta_redireccion + "&ref_doc=" + ref_doc;
 

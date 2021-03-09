@@ -16,10 +16,15 @@
 			ObtenerCantidaddelCarrito(data[0].IdSeguridad);
 
 			var lista_imagenes = [];
-			var imagenes = data[0].Imagenes;
-			for (var i = 0; i < imagenes.length; i++) {
-				lista_imagenes.push(imagenes[i].imagen);
-			}
+			var imagenes = $rootScope.GestionarListaImagenes(data[0].Imagenes);
+
+			if (imagenes.length == 0) {
+				lista_imagenes.push("../../../assets/img/producto-sin-imagen.png");
+			} else {
+				for (var i = 0; i < imagenes.length; i++) {
+					lista_imagenes.push(imagenes[i].imagen);
+				}
+			}			
 
 			$rootScope.ActualizarItemTienda(data[0]);
 

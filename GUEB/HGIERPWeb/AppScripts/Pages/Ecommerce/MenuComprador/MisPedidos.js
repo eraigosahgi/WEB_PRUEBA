@@ -212,7 +212,13 @@
 
 	$scope.CancelarPedido = function (datos) {
 		SrvEcommerceDoc.CancelarPedido(datos.Guid).then(function (data) {
-			sessionStorage.removeItem("IdCompra");
+
+			if (datos.Guid == sessionStorage.getItem("IdCompra")) {
+				sessionStorage.removeItem("SeleccionEcommerce");
+				sessionStorage.removeItem("IdCompra");
+				$rootScope.CargarResumenCarrito();
+			}
+
 			LoadSwalBasic('success', 'Notificación', 'Tu Pedido ha sido cancelado con éxito.', 'btn btn-info', 'Aceptar');
 			ActualizarLista(data, true);
 		});
