@@ -99,6 +99,7 @@
     <Compile Include="Enumerables\DatosFijos\FacturacionElectronica.cs" />
     <Compile Include="Enumerables\DatosFijos\FormaPago.cs" />
     <Compile Include="Enumerables\DatosFijos\FormaPagoPColombia.cs" />
+    <Compile Include="Enumerables\DatosFijos\GrupoLiquidacion.cs" />
     <Compile Include="Enumerables\DatosFijos\InterfazAdmTercero.cs" />
     <Compile Include="Enumerables\DatosFijos\InterfazAdmTrValor.cs" />
     <Compile Include="Enumerables\DatosFijos\InterfazAgrupar.cs" />
@@ -109,12 +110,16 @@
     <Compile Include="Enumerables\DatosFijos\ModoCon.cs" />
     <Compile Include="Enumerables\DatosFijos\Naturaleza.cs" />
     <Compile Include="Enumerables\DatosFijos\Operaciones.cs" />
+    <Compile Include="Enumerables\DatosFijos\Periodicidad.cs" />
     <Compile Include="Enumerables\DatosFijos\Plazo.cs" />
+    <Compile Include="Enumerables\DatosFijos\TipoAusentismo.cs" />
+    <Compile Include="Enumerables\DatosFijos\TipoConcepto.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoConceptoPago.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoDocumentoElectronico.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoFormato.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoIdentificacion.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoIva.cs" />
+    <Compile Include="Enumerables\DatosFijos\TipoLiquidacion.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoPersona.cs" />
     <Compile Include="Enumerables\DatosFijos\TiposTerceros.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoUsuario.cs" />

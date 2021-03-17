@@ -387,4 +387,7 @@
   <data name="Costo" xml:space="preserve">
     <value>231011501</value>
   </data>
+  <data name="ConceptosNomina" xml:space="preserve">
+    <value>2530135</value>
+  </data>
 </root>

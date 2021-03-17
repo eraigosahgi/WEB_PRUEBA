@@ -260,6 +260,7 @@
     <Compile Include="ApiControllers\General\Transacciones\TransaccionesApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\OpcionesPorUsuarioApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\UsuariosApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Configuracion\ConceptosNomController.cs" />
     <Compile Include="ApiControllers\TokenApi.cs" />
     <Compile Include="ApiControllers\Utilidades\RegistroController.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />

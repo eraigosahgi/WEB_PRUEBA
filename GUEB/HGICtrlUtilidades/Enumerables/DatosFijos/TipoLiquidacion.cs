@@ -1,0 +1,85 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HGICtrlUtilidades
+{
+	public enum TipoLiquidacion
+	{
+		[Description("Salario Básico")]
+		SalarioBasico = 1,
+
+		//[Description("Valor fijo para salario mensual inferior a base")]
+		//ValorFijoParaSalarioMensualinferiorBase = 2,
+
+		[Description("Porcentaje a los conceptos matriculados")]
+		PorcentajeConceptosMatriculados = 3,
+		/*
+		[Description("Suma porcentaje a las Horas de novedad")]
+		SumaPorcentajeHorasNovedad = 4,
+		*/
+		[Description("Novedades fijas por empleado")]
+		NovedadesFijasEmpleado = 5,
+		/*
+		[Description("Porcentaje a los conceptos matriculados > Base")]
+		PorcentajeConceptosMatriculadosMayorBase = 6,
+
+		[Description("Porcentaje a las horas de novedad")]
+		PorcentajeHorasNovedad = 7,
+
+		[Description("Genera Valor por unidad")]
+		GeneraValorPorUnidad = 8,
+
+		[Description("Reajusta salario al básico")]
+		ReajustaSalarioBásico = 9,
+		*/
+		[Description("Valor Para Salario mensual inferior a Base x Hora")]
+		ValorParaSalarioMensualInferiorBasexHora = 10,
+		/*
+		[Description("Retención en la fuente Pr 1")]
+		RetenciónFuentePr1 = 11,
+
+		[Description("Porcentaje al acumulado mensual")]
+		PorcentajeAcumuladoMensual = 12,
+
+		[Description("Porcentaje al acumulado mensual > Base")]
+		PorcentajeAcumuladoMensualMayorBase = 13,
+
+		[Description("Valor al acumulado mensual inferior a base")]
+		ValorAcumuladoMensualInferiorBase = 14,
+
+		[Description("Fondo de solidaridad pensional")]
+		FondoSolidaridadPensional = 15,
+
+		[Description("Porcentaje a las horas de novedad >= minimo")]
+		PorcentajeHorasNovedadMayorIgualMinimo = 16,
+
+		[Description("Valor para salario inferior a Base x Hora")]
+		ValorParaSalarioInferiorBasexHora = 17,
+
+		[Description("Retención en la fuente Pr 2")]
+		RetenciónFuentePr2 = 18,
+
+		[Description("Promedio dominical")]
+		PromedioDominical = 19,
+
+		[Description("Genera Valor x Hora empleado")]
+		GeneraValorxHoraEmpleado = 20,
+
+		[Description("Embargos Judiciales")]
+		EmbargosJudiciales = 21,
+
+		[Description("Porcentaje a los conceptos matriculados Valida base")]
+		PorcentajeConceptosMatriculadosValidaBase = 22,
+
+		[Description("Valor fijo para salario mayor a base")]
+		ValorFijoParaSalarioMayorBase = 23,
+
+		[Description("Porcentaje Mensual a los Conceptos Matriculados")]
+		PorcentajeMensualConceptosMatriculados = 24,
+		*/
+	}
+}

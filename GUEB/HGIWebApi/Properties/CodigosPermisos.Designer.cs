@@ -214,6 +214,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2530135.
+        /// </summary>
+        internal static string ConceptosNomina {
+            get {
+                return ResourceManager.GetString("ConceptosNomina", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2420317.
         /// </summary>
         internal static string ConCierreAnual {

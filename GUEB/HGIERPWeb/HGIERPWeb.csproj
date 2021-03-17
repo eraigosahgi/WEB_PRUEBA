@@ -242,6 +242,7 @@
     <Content Include="AppScripts\Pages\General\Usuarios\UsuariosPermisos.js" />
     <Content Include="AppScripts\Pages\Login\Autenticacion.js" />
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
+    <Content Include="AppScripts\Pages\Nomina\Configuracion\ConceptosNom.js" />
     <Content Include="AppScripts\Pages\PagosElectronicos\PagoExterno.js" />
     <Content Include="AppScripts\Pages\Utilitarios\Hgi\Registro.js" />
     <Content Include="AppScripts\Services\Administracion\SrvFormatosNet.js" />
@@ -304,6 +305,7 @@
     <Content Include="AppScripts\Services\Interceptor.js" />
     <Content Include="AppScripts\Services\Login\SrvAutenticacion.js" />
     <Content Include="AppScripts\Services\Login\SrvRestablecerClave.js" />
+    <Content Include="AppScripts\Services\Nomina\Configuracion\SrvConceptosNom.js" />
     <Content Include="AppScripts\Services\Registro\SrvLicenciamiento.js" />
     <Content Include="assets\css\app-material.min.css" />
     <Content Include="assets\css\bootstrap-material.min.css" />
@@ -3286,6 +3288,8 @@
     <Content Include="Views\Pages\General\Usuarios\UsuariosPermisos.html" />
     <Content Include="Views\Pages\Login\Autenticacion.html" />
     <Content Include="Views\Pages\Login\RestablecerClave.html" />
+    <Content Include="Views\Pages\Nomina\Configuracion\ConceptosNomConsulta.html" />
+    <Content Include="Views\Pages\Nomina\Configuracion\ConceptosNomGestion.html" />
     <Content Include="Views\Pages\PagosElectronicos\PagoExterno.html" />
     <Content Include="Views\Pages\Utilitarios\Hgi\Registro.html" />
     <Content Include="Web.config">

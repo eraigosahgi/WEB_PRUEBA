@@ -55,9 +55,14 @@
     <Compile Include="..\Documentacion\GlobalAssemblyInfo.cs">
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="Configuracion\Ctrl_Conceptos.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\HGICtrlUtilidades\HGICtrlUtilidades.csproj">
+      <Project>{4c1f6a31-da22-4274-aafb-d158ed00c22a}</Project>
+      <Name>HGICtrlUtilidades</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGIData\HGIData.csproj">
       <Project>{deceb87a-7f0f-4a15-9df0-f1e4510cdd70}</Project>
       <Name>HGIData</Name>

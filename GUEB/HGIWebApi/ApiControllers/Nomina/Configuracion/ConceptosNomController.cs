@@ -1,0 +1,340 @@
+﻿using HGICtrlNomina.Configuracion;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers.Nomina.Configuracion
+{
+    public class ConceptosNomController : ApiController
+    {
+		private string CodigoOpcion = CodigosPermisos.ConceptosNomina;
+
+		#region Consultar
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/ConceptosNom/ConsultarTodo")]
+		public HttpResponseMessage ConsultarTodo(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
+				List<TblConceptosNom> datos = ctrl_conceptos.Consultar();
+
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datos.Select(item => new
+						{
+							item.IdSeguridad,
+							item.IntBase,
+							item.IntControlSaldo,
+							item.IntCtaCte,
+							item.IntEstado,
+							item.IntFormaLiquida,
+							item.IntGrupo,
+							item.IntHaceBase1,
+							item.IntHaceBase10,
+							item.IntHaceBase11,
+							item.IntHaceBase2,
+							item.IntHaceBase3,
+							item.IntHaceBase4,
+							item.IntHaceBase5,
+							item.IntHaceBase6,
+							item.IntHaceBase7,
+							item.IntHaceBase8,
+							item.IntHaceBase9,
+							item.IntHaceBaseFestivos,
+							item.IntHaceBaseH1,
+							item.IntHaceBaseH10,
+							item.IntHaceBaseH11,
+							item.IntHaceBaseH2,
+							item.IntHaceBaseH3,
+							item.IntHaceBaseH4,
+							item.IntHaceBaseH5,
+							item.IntHaceBaseH6,
+							item.IntHaceBaseH7,
+							item.IntHaceBaseH8,
+							item.IntHaceBaseH9,
+							item.IntHaceBaseOtrosIBC,
+							item.IntLiquidaPorEmpleado,
+							item.IntOperacion,
+							item.IntOperacionHoras,
+							item.IntPeriodicidad,
+							item.IntPorBaseParaFiscales,
+							item.IntPorcentajeBase,
+							item.IntPrioridad,
+							item.IntRecargo,
+							item.IntRecargoFestivo,
+							item.IntRestaHorasBase,
+							item.IntTipoAusentismo,
+							item.IntTipoConcepto,
+							item.IntValor,
+							item.IntValorBase,
+							item.StrBeneficiarioPago,
+							item.StrConceptoDed,
+							item.StrDescripcion,
+							item.StrDescripcionPago,
+							item.StrGrupoUGPP,
+							item.StrIdConcepto,
+							item.StrPeriodicidad,
+							item.StrUnidad
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = datos.Select(item => new
+					{
+						Codigo = item.StrIdConcepto,
+						Descripcion = item.StrDescripcion
+					});
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/ConceptosNom/ConsultarPorCodigo")]
+		public HttpResponseMessage ConsultarPorCodigo(string codigo_objeto)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
+				TblConceptosNom datos = ctrl_conceptos.Consultar(codigo_objeto);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = Convertir(datos)
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		#endregion
+
+		#region Insertar
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/ConceptosNom/Insertar")]
+		public HttpResponseMessage Insertar(TblConceptosNom TblConceptosNom)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+				Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
+				TblConceptosNom datos = ctrl_conceptos.Insertar(TblConceptosNom);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = Convertir(datos)
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		#endregion
+
+		#region Actualizar
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/ConceptosNom/Actualizar")]
+		public HttpResponseMessage Actualizar(TblConceptosNom TblConceptosNom)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+				Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
+				TblConceptosNom datos = ctrl_conceptos.Actualizar(TblConceptosNom);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = Convertir(datos)
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		#endregion
+
+		#region Eliminar
+
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/ConceptosNom/Eliminar")]
+		public HttpResponseMessage Eliminar(Guid IdSeguridad)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+				Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
+				TblConceptosNom datos = ctrl_conceptos.Eliminar(IdSeguridad);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = Convertir(datos)
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		#endregion
+
+
+		private static object Convertir(TblConceptosNom item)
+		{
+
+			object resultado = new
+			{
+				item.IdSeguridad,
+				item.IntBase,
+				item.IntControlSaldo,
+				item.IntCtaCte,
+				item.IntEstado,
+				item.IntFormaLiquida,
+				item.IntGrupo,
+				item.IntHaceBase1,
+				item.IntHaceBase10,
+				item.IntHaceBase11,
+				item.IntHaceBase2,
+				item.IntHaceBase3,
+				item.IntHaceBase4,
+				item.IntHaceBase5,
+				item.IntHaceBase6,
+				item.IntHaceBase7,
+				item.IntHaceBase8,
+				item.IntHaceBase9,
+				item.IntHaceBaseFestivos,
+				item.IntHaceBaseH1,
+				item.IntHaceBaseH10,
+				item.IntHaceBaseH11,
+				item.IntHaceBaseH2,
+				item.IntHaceBaseH3,
+				item.IntHaceBaseH4,
+				item.IntHaceBaseH5,
+				item.IntHaceBaseH6,
+				item.IntHaceBaseH7,
+				item.IntHaceBaseH8,
+				item.IntHaceBaseH9,
+				item.IntHaceBaseOtrosIBC,
+				item.IntLiquidaPorEmpleado,
+				item.IntOperacion,
+				item.IntOperacionHoras,
+				item.IntPeriodicidad,
+				item.IntPorBaseParaFiscales,
+				item.IntPorcentajeBase,
+				item.IntPrioridad,
+				item.IntRecargo,
+				item.IntRecargoFestivo,
+				item.IntRestaHorasBase,
+				item.IntTipoAusentismo,
+				item.IntTipoConcepto,
+				item.IntValor,
+				item.IntValorBase,
+				item.StrBeneficiarioPago,
+				item.StrConceptoDed,
+				item.StrDescripcion,
+				item.StrDescripcionPago,
+				item.StrGrupoUGPP,
+				item.StrIdConcepto,
+				item.StrPeriodicidad,
+				item.StrUnidad
+			};
+
+			return resultado;
+		}
+
+	}
+}

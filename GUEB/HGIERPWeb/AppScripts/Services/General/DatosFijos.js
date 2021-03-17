@@ -197,5 +197,50 @@
 		});
 	}
 
+	this.ConsultarTipoAusentismo = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoAusentismo/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ConsultarGrupoLiquidacion = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarGrupoLiquidacion/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ConsultarPeriodicidad = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarPeriodicidad/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ConsultarTipoConcepto = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoConcepto/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ConsultarTipoLiquidacion = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoLiquidacion/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 
 });
