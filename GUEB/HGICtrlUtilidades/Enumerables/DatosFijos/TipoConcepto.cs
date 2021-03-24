@@ -9,7 +9,7 @@ namespace HGICtrlUtilidades
 {
 	public enum TipoConcepto
 	{
-		[Description("Pago")]
+		[Description("Devengado")]
 		Pago = 1,
 
 		[Description("Deducción")]
