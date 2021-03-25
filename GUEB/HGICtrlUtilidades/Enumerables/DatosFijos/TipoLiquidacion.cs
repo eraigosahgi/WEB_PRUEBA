@@ -21,7 +21,7 @@ namespace HGICtrlUtilidades
 		[AmbientValue("publico")]
 		PorcentajeConceptosMatriculados = 3,
 		
-		[Description("Suma porcentaje a las Horas de novedad")]
+		[Description("Suma porcentaje a las horas de novedad")]
 		[AmbientValue("publico")]
 		SumaPorcentajeHorasNovedad = 4,
 		
@@ -29,7 +29,7 @@ namespace HGICtrlUtilidades
 		[AmbientValue("publico")]
 		NovedadesFijasEmpleado = 5,
 		
-		[Description("Porcentaje a los conceptos matriculados > Base")]
+		[Description("Porcentaje a los conceptos matriculados > base")]
 		[AmbientValue("privado")]
 		PorcentajeConceptosMatriculadosMayorBase = 6,
 
@@ -43,7 +43,7 @@ namespace HGICtrlUtilidades
 
 		[Description("Reajusta salario al básico")]
 		[AmbientValue("privado")]
-		ReajustaSalarioBásico = 9,
+		ReajustaSalarioBasico = 9,
 		
 		[Description("Valor Para Salario mensual inferior a Base x Hora")]
 		[AmbientValue("publico")]
@@ -51,7 +51,7 @@ namespace HGICtrlUtilidades
 		
 		[Description("Retención en la fuente Pr 1")]
 		[AmbientValue("privado")]
-		RetenciónFuentePr1 = 11,
+		RetencionFuentePr1 = 11,
 
 		[Description("Porcentaje al acumulado mensual")]
 		[AmbientValue("privado")]
@@ -79,7 +79,7 @@ namespace HGICtrlUtilidades
 
 		[Description("Retención en la fuente Pr 2")]
 		[AmbientValue("privado")]
-		RetenciónFuentePr2 = 18,
+		RetencionFuentePr2 = 18,
 
 		[Description("Promedio dominical")]
 		[AmbientValue("privado")]
