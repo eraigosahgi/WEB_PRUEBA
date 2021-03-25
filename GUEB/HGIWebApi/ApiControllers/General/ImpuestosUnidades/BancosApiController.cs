@@ -17,6 +17,27 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
     {
         private string CodigoOpcion = CodigosPermisos.Bancos;
 
+        #region ActualizarPermisoAplicacion
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 25:
+                    CodigoOpcion = CodigosPermisos.NomBancos;//Permiso Nomina
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Bancos; //Permiso administrativo
+                    break;
+            }
+        }
+        #endregion
+
         #region Consultar
         //GET: api/BancosApi
         [JwtAuthentication]
@@ -26,6 +47,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
         {
             try
             {
+                ActualizarPermisoAplicacion();
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
@@ -121,7 +143,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
         }
         #endregion
 
-
         #region Insertar
         [JwtAuthentication]
         [HttpPost]
@@ -130,6 +151,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
         {
             try
             {
+                ActualizarPermisoAplicacion();
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
@@ -190,6 +212,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
         {
             try
             {
+                ActualizarPermisoAplicacion();
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
@@ -247,7 +270,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
         {
             try
             {
-
+                ActualizarPermisoAplicacion();
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);

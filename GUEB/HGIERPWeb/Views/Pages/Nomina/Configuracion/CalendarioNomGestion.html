@@ -1,0 +1,115 @@
+﻿
+<div class="demo-container" ng-app="app" ng-controller="GestionCalendarioNomController">
+
+    <form id="frmCalendarioNom">
+        <div class="card">
+            <div class="dx-fieldset">
+
+                <div class="row">
+                    <!--Primera Columna-->
+                    <div class="col-md-5">
+
+                        <div class="dx-field">
+                            <div class="dx-field-label">Periodo</div>
+                            <div class="dx-field-value">
+                                <div id="txtCalendarioNom_Periodo"></div>
+                            </div>
+                        </div>
+
+                        <div class="dx-field">
+                            <div class="dx-field-label">Fecha Inicial</div>
+                            <div class="dx-field-value">
+                                <div id="txtCalendarioNom_FechaInicial"></div>
+                            </div>
+                        </div>
+
+                        <div class="dx-field">
+                            <div class="dx-field-label">Fecha Final</div>
+                            <div class="dx-field-value">
+                                <div id="txtCalendarioNom_FechaFinal"></div>
+                            </div>
+                        </div>
+
+                        <div class="dx-field">
+                            <div class="dx-field-label">Días</div>
+                            <div class="dx-field-value">
+                                <div id="txtCalendarioNom_Dias"></div>
+                            </div>
+                        </div>
+
+                        <div class="dx-field">
+                            <div class="dx-field-label">Horas</div>
+                            <div class="dx-field-value">
+                                <div id="txtCalendarioNom_Horas"></div>
+                            </div>
+                        </div>
+
+                        <div class="dx-field">
+                            <div class="dx-field-label">Mes</div>
+                            <div class="dx-field-value">
+                                <div id="txtCalendarioNom_Mes"></div>
+                            </div>
+                        </div>
+
+                        <div class="dx-field">
+                            <div class="dx-field-label">Número</div>
+                            <div class="dx-field-value">
+                                <div id="txtCalendarioNom_Numero"></div>
+                            </div>
+                        </div>
+
+                        <div class="dx-field">
+                            <div class="dx-field-label">Descripción</div>
+                            <div class="dx-field-value">
+                                <div id="txtCalendarioNom_Descipcion"></div>
+                            </div>
+                        </div>
+
+                        <div class="dx-field">
+                            <div id="txtCalendarioNom_NovedadesPeriodo"></div>
+                        </div>
+
+                    </div>
+
+                    <!--Segunda Columna-->
+                    <div class="col-md-5">
+                        <div class="dx-field">
+                            <div class="dx-field-label">Festivos</div>
+                            <div class="dx-field-value">
+                                <div id="txtCalendarioNom_Festivos"></div>
+                            </div>
+                        </div>
+                        <!--Grid de Festivos-->
+                        <div id="Panel_CalendarioNomFestivos">
+                            <div id="card-body">
+                                <div id="CalendarioNomFestivos"></div>
+                            </div>
+                        </div>
+                        <br />
+                        <br />
+                    </div>
+
+                    <!--Tercera Columna-->
+                    <div class="col-md-2">
+                        <div class="dx-field">
+                            <div class="dx-field-label">Año</div>
+                            <div class="dx-field-value">
+                                <div id="txtCalendarioNom_Años"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="summary_CalendarioNom"></div>
+
+                <div class="dx-field">
+                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                        <div id="BtnCancelarCalendarioNom" onclick="cerrarModal('modal_CalendarioNom');"></div>
+                        <div id="BtnGuardarCalendarioNom"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

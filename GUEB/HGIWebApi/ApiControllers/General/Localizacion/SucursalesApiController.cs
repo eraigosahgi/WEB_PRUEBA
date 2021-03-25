@@ -18,15 +18,39 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
 		private string CodigoOpcion = CodigosPermisos.Sucursales;
 
-		#region Consultar
-		[JwtAuthentication]
+       /* #region ActualizarPermisoAplicacion
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 25:
+                    CodigoOpcion = CodigosPermisos.NomSucursales;//Permiso Nomina
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Sucursales; //Permiso administrativo
+                    break;
+            }
+        }
+        #endregion*/
+
+
+        #region Consultar
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Sucursales/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                //ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Sucursales _ciudad = new Ctrl_Sucursales(auth);
 
@@ -88,7 +112,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+                //ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_Sucursales _objeto = new Ctrl_Sucursales(auth);
 
@@ -136,7 +162,10 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                //ActualizarPermisoAplicacion();
+
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_Sucursales _objeto = new Ctrl_Sucursales(auth);
 
@@ -183,8 +212,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
+                //ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				Ctrl_Sucursales _objeto = new Ctrl_Sucursales(auth);
 

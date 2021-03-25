@@ -19,18 +19,39 @@ namespace HGIWebApi.ApiControllers
 		private string CodigoOpcion = CodigosPermisos.Ciudades;
 
 
+        #region ActualizarPermisoAplicacion
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
+            switch (aplicacion)
+            {
 
-		#region Ecommerce
-		// GET: api/CiudadesApi
-		[JwtAuthentication]
+                case 25:
+                    CodigoOpcion = CodigosPermisos.NomCiudades;//Permiso Nomina
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Ciudades; //Permiso administrativo
+                    break;
+            }
+        }
+        #endregion
+
+        #region Ecommerce
+        // GET: api/CiudadesApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/CiudadesEcommerce/ConsultarCiudades")]
 		public HttpResponseMessage ConsultarCiudades()
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
 				HGICtrlGeneral.Localizacion.Ctrl_Ciudades _ciudad = new HGICtrlGeneral.Localizacion.Ctrl_Ciudades(auth);
 
@@ -145,7 +166,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				HGICtrlGeneral.Localizacion.Ctrl_Ciudades _ciudad = new HGICtrlGeneral.Localizacion.Ctrl_Ciudades(auth);
 
@@ -328,7 +351,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				Ctrl_Divipola _objeto = new Ctrl_Divipola(auth);
 
@@ -368,7 +393,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_Ciudades _objeto = new Ctrl_Ciudades(auth);
 
@@ -421,7 +448,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_Ciudades _objeto = new Ctrl_Ciudades(auth);
 
@@ -473,8 +502,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+                ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				Ctrl_Ciudades _objeto = new Ctrl_Ciudades(auth);
 

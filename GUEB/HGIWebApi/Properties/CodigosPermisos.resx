@@ -387,6 +387,48 @@
   <data name="Costo" xml:space="preserve">
     <value>231011501</value>
   </data>
+  <data name="Turnos" xml:space="preserve">
+    <value>2530117</value>
+  </data>
+  <data name="Empleados" xml:space="preserve">
+    <value>2530118</value>
+  </data>
+  <data name="Contratos" xml:space="preserve">
+    <value>2310711</value>
+  </data>
+  <data name="Netos" xml:space="preserve">
+    <value>23104124</value>
+  </data>
+  <data name="NomCentrosCostos" xml:space="preserve">
+    <value>2530112</value>
+  </data>
+  <data name="NomBancos" xml:space="preserve">
+    <value>2530132</value>
+  </data>
+  <data name="NomCiudades" xml:space="preserve">
+    <value>2530131</value>
+  </data>
+  <data name="NomEntidadesFinancieras" xml:space="preserve">
+    <value>2530137</value>
+  </data>
+  <data name="NomFormasdePago" xml:space="preserve">
+    <value>2530136</value>
+  </data>
+  <data name="NomTabladeRetenciónenlaFte" xml:space="preserve">
+    <value>2530124</value>
+  </data>
+  <data name="NomSubCentrosCosto" xml:space="preserve">
+    <value>2530113</value>
+  </data>
+  <data name="NomSucursales" xml:space="preserve">
+    <value>2530111</value>
+  </data>
+  <data name="NomEmpresas" xml:space="preserve">
+    <value>2530133</value>
+  </data>
+  <data name="CalendarioNom" xml:space="preserve">
+    <value>2530134</value>
+  </data>
   <data name="ConceptosNomina" xml:space="preserve">
     <value>2530135</value>
   </data>

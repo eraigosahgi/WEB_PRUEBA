@@ -18,15 +18,40 @@ namespace HGIWebApi.ApiControllers
 
 		private string CodigoOpcion = CodigosPermisos.TabladeRetenciónenlaFte;
 
-		// GET
-		[JwtAuthentication]
+        /*#region ActualizarPermisoAplicacion
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 25:
+                    CodigoOpcion = CodigosPermisos.NomTabladeRetenciónenlaFte;//Permiso Nomina
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.TabladeRetenciónenlaFte; //Permiso administrativo
+                    break;
+            }
+        }
+        #endregion*/
+
+
+
+        // GET
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/TarifasRetencion/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                //ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
 
@@ -89,7 +114,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
 
@@ -137,7 +164,9 @@ namespace HGIWebApi.ApiControllers
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+                //ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
 
@@ -185,8 +214,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+                //ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
 
@@ -232,8 +262,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+                //ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
 

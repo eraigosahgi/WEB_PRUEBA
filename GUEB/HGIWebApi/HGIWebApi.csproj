@@ -260,7 +260,13 @@
     <Compile Include="ApiControllers\General\Transacciones\TransaccionesApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\OpcionesPorUsuarioApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\UsuariosApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Configuracion\CalendarioNomApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\ConceptosNomController.cs" />
+    <Compile Include="ApiControllers\Nomina\Configuracion\FestivosApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Maestros\EmpleadosApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Maestros\EmpleadosContratosApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Maestros\NetosApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Maestros\TurnosApiController.cs" />
     <Compile Include="ApiControllers\TokenApi.cs" />
     <Compile Include="ApiControllers\Utilidades\RegistroController.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
@@ -383,7 +389,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52623/</IISUrl>
+          <IISUrl>http://localhost:51000/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

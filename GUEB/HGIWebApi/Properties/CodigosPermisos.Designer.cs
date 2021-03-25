@@ -142,6 +142,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2530134.
+        /// </summary>
+        internal static string CalendarioNom {
+            get {
+                return ResourceManager.GetString("CalendarioNom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310513.
         /// </summary>
         internal static string CambioClave {
@@ -349,6 +358,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310711.
+        /// </summary>
+        internal static string Contratos {
+            get {
+                return ResourceManager.GetString("Contratos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2420511.
         /// </summary>
         internal static string ConUsuarios {
@@ -408,6 +426,15 @@ namespace HGIWebApi.Properties {
         internal static string Documentos2 {
             get {
                 return ResourceManager.GetString("Documentos2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530118.
+        /// </summary>
+        internal static string Empleados {
+            get {
+                return ResourceManager.GetString("Empleados", resourceCulture);
             }
         }
         
@@ -606,6 +633,96 @@ namespace HGIWebApi.Properties {
         internal static string Movimiento2 {
             get {
                 return ResourceManager.GetString("Movimiento2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 23104124.
+        /// </summary>
+        internal static string Netos {
+            get {
+                return ResourceManager.GetString("Netos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530132.
+        /// </summary>
+        internal static string NomBancos {
+            get {
+                return ResourceManager.GetString("NomBancos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530112.
+        /// </summary>
+        internal static string NomCentrosCostos {
+            get {
+                return ResourceManager.GetString("NomCentrosCostos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530131.
+        /// </summary>
+        internal static string NomCiudades {
+            get {
+                return ResourceManager.GetString("NomCiudades", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530133.
+        /// </summary>
+        internal static string NomEmpresas {
+            get {
+                return ResourceManager.GetString("NomEmpresas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530137.
+        /// </summary>
+        internal static string NomEntidadesFinancieras {
+            get {
+                return ResourceManager.GetString("NomEntidadesFinancieras", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530136.
+        /// </summary>
+        internal static string NomFormasdePago {
+            get {
+                return ResourceManager.GetString("NomFormasdePago", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530113.
+        /// </summary>
+        internal static string NomSubCentrosCosto {
+            get {
+                return ResourceManager.GetString("NomSubCentrosCosto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530111.
+        /// </summary>
+        internal static string NomSucursales {
+            get {
+                return ResourceManager.GetString("NomSucursales", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530124.
+        /// </summary>
+        internal static string NomTabladeRetenciónenlaFte {
+            get {
+                return ResourceManager.GetString("NomTabladeRetenciónenlaFte", resourceCulture);
             }
         }
         
@@ -831,6 +948,15 @@ namespace HGIWebApi.Properties {
         internal static string Transacciones {
             get {
                 return ResourceManager.GetString("Transacciones", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530117.
+        /// </summary>
+        internal static string Turnos {
+            get {
+                return ResourceManager.GetString("Turnos", resourceCulture);
             }
         }
         

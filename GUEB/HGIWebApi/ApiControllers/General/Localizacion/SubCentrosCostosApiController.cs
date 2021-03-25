@@ -17,15 +17,38 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
     {
 		private string CodigoOpcion = CodigosPermisos.SubCentrosCosto;
 
-		#region Consultar
-		[JwtAuthentication]
+        /*#region ActualizarPermisoAplicacion
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 25:
+                    CodigoOpcion = CodigosPermisos.NomSubCentrosCosto;//Permiso Nomina
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.SubCentrosCosto; //Permiso administrativo
+                    break;
+            }
+        }
+        #endregion*/
+
+        #region Consultar
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/SubCentrosCostos/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                //ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_SubcentrosCostos _ciudad = new Ctrl_SubcentrosCostos(auth);
 
@@ -87,7 +110,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+                //ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_SubcentrosCostos _objeto = new Ctrl_SubcentrosCostos(auth);
 
@@ -135,7 +160,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                //ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_SubcentrosCostos _objeto = new Ctrl_SubcentrosCostos(auth);
 
@@ -182,8 +209,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
+                //ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				Ctrl_SubcentrosCostos _objeto = new Ctrl_SubcentrosCostos(auth);
 

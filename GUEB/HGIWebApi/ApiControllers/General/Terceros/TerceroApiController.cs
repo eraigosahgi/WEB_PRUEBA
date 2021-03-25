@@ -28,9 +28,10 @@ namespace HGIWebApi.ApiControllers
 
 			switch (aplicacion)
 			{
+
 				case 24:
 					CodigoOpcion = CodigosPermisos.ConTerceros;//Permiso Contable
-					break;
+					break;				
 				default:
 					CodigoOpcion = CodigosPermisos.Terceros; //Permiso administrativo
 					break;
@@ -705,12 +706,8 @@ namespace HGIWebApi.ApiControllers
 		public HttpResponseMessage CalcularDv(string codigo_identificacion)
 		{
 			try
-			{
-
-				//Metodo para actualizar el permiso según la aplicación
-				ActualizarPermisoAplicacion();
-
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+			{				
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				var resultado = new
 				{
