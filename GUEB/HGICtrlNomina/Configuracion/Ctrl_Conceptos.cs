@@ -11,6 +11,14 @@ namespace HGICtrlNomina.Configuracion
 {
 	public class Ctrl_Conceptos : BaseObject<TblConceptosNom>
 	{
+		public class LiqConcepto
+		{
+			public string CodigoConceptoPpal { get; set; }
+			public string CodigoConcepto { get; set; }
+			public string DescripcionConcepto { get; set; }
+		}
+
+
 		#region Constructores
 
 		public Ctrl_Conceptos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
@@ -189,6 +197,50 @@ namespace HGICtrlNomina.Configuracion
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
 			}
 		}
+
+		public List<List<LiqConcepto>> ConsultarListas(string StrConceptoPPal)
+		{
+			try
+			{
+				List<List<LiqConcepto>> listas_retorno = new List<List<LiqConcepto>>();
+
+				//Obtener Lista Destino
+				List<LiqConcepto> lista_destino = (from item in context.TblLiqConceptos
+												   join concepto_ppal in context.TblConceptosNom on item.StrConceptoLiq equals concepto_ppal.StrIdConcepto
+												   where item.StrConceptoPPal.Equals(StrConceptoPPal)
+												   select new LiqConcepto
+												   {
+													   CodigoConceptoPpal = item.StrConceptoPPal,
+													   CodigoConcepto = item.StrConceptoLiq,
+													   DescripcionConcepto = concepto_ppal.StrDescripcion,
+												   }).ToList();
+
+				if (lista_destino != null)
+					listas_retorno.Add(lista_destino);
+
+				List<LiqConcepto> lista_conceptos = (from item in context.TblConceptosNom
+													 select new LiqConcepto
+													 {
+														 CodigoConceptoPpal = StrConceptoPPal,
+														 CodigoConcepto = item.StrIdConcepto,
+														 DescripcionConcepto = item.StrDescripcion,
+													 }).ToList();
+
+				List<LiqConcepto> lista_origen = lista_conceptos.Where(p => lista_destino.All(p2 => p2.CodigoConcepto != p.CodigoConcepto)).ToList();
+				
+
+				if (lista_origen != null)
+					listas_retorno.Add(lista_origen);
+
+				return listas_retorno;
+
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
 
 		#endregion
 

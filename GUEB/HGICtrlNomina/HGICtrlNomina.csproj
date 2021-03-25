@@ -62,6 +62,7 @@
     <Compile Include="Maestros\Ctrl_Empleados.cs" />
     <Compile Include="Maestros\Ctrl_Netos.cs" />
     <Compile Include="Maestros\Ctrl_Turnos.cs" />
+    <Compile Include="Configuracion\Ctrl_ConceptosNomDIAN.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
