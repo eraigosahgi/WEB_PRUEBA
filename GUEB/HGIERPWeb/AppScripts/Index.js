@@ -217,6 +217,9 @@ app.config(function ($routeProvider) {
    })
 
      /*  NOMINA  */
+	 .when("/ConceptosNomina", {
+	 	templateUrl: '/Views/Pages/Nomina/Configuracion/ConceptosNomConsulta.html'
+	 })
 
     // MAESTROS //
 

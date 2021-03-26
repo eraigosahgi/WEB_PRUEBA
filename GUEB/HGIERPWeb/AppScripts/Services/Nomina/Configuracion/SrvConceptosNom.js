@@ -33,6 +33,17 @@ app.service('SrvConceptosNom', function ($http, $location, $q) {
 		});
 	}
 
+
+	// Obtener listas
+	this.ObtenerListas = function (codigo_objeto) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ConceptosNom/ConsultarListas?codigo_objeto=' + codigo_objeto).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Guardar ConceptosNom
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ConceptosNom/Insertar/', data: datos, method: 'Post' }).then(function (response) {

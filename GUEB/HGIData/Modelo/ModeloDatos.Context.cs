@@ -85,6 +85,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblConceptoEmpleado> TblConceptoEmpleado { get; set; }
         public virtual DbSet<TblConceptosDocAdicionalDIAN> TblConceptosDocAdicionalDIAN { get; set; }
         public virtual DbSet<TblConceptosNom> TblConceptosNom { get; set; }
+        public virtual DbSet<TblConceptosNomDIAN> TblConceptosNomDIAN { get; set; }
         public virtual DbSet<TblConceptosNotasDIAN> TblConceptosNotasDIAN { get; set; }
         public virtual DbSet<TblConceptosPago> TblConceptosPago { get; set; }
         public virtual DbSet<TblConDetalleDocumentos> TblConDetalleDocumentos { get; set; }
@@ -120,6 +121,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblDetalleMovCaja1> TblDetalleMovCaja1 { get; set; }
         public virtual DbSet<TblDetallePagos> TblDetallePagos { get; set; }
         public virtual DbSet<TblDetallesPagoE> TblDetallesPagoE { get; set; }
+        public virtual DbSet<TblDetDocumentoValidacion> TblDetDocumentoValidacion { get; set; }
         public virtual DbSet<TblDeterioroCartera> TblDeterioroCartera { get; set; }
         public virtual DbSet<TblDiagnosticos> TblDiagnosticos { get; set; }
         public virtual DbSet<TblDiasSinIva> TblDiasSinIva { get; set; }
@@ -238,6 +240,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblNetos> TblNetos { get; set; }
         public virtual DbSet<TblNivelEvento> TblNivelEvento { get; set; }
         public virtual DbSet<TblNoLiquidables> TblNoLiquidables { get; set; }
+        public virtual DbSet<TblNominaDian> TblNominaDian { get; set; }
         public virtual DbSet<TblNoServicio> TblNoServicio { get; set; }
         public virtual DbSet<TblNotasEF> TblNotasEF { get; set; }
         public virtual DbSet<TblNotasUGPP> TblNotasUGPP { get; set; }
@@ -437,6 +440,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TMPLiquidacionEmpleados> TMPLiquidacionEmpleados { get; set; }
         public virtual DbSet<TmpMovCaja> TmpMovCaja { get; set; }
         public virtual DbSet<TmpProductos> TmpProductos { get; set; }
+        public virtual DbSet<cdr> cdr { get; set; }
         public virtual DbSet<dtproperties> dtproperties { get; set; }
         public virtual DbSet<QryFactor> QryFactor { get; set; }
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
@@ -445,7 +449,6 @@ namespace HGIData.Modelo
         public virtual DbSet<QryConDetalleDocumentosPCGA> QryConDetalleDocumentosPCGA { get; set; }
         public virtual DbSet<QryConDetalleDocumentosSalNIIF> QryConDetalleDocumentosSalNIIF { get; set; }
         public virtual DbSet<QryConDetalleDocumentosSalPCGA> QryConDetalleDocumentosSalPCGA { get; set; }
-        public virtual DbSet<cdr> cdr { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {

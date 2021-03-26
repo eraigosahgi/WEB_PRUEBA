@@ -1389,13 +1389,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					resultado.Add(item);
 				}
 
-				var result = resultado.Select(d => new {
-					Codigo = Convert.ToInt32(d.Codigo),
-					Descripcion = d.Descripcion
-
-				});
 				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, result);
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -1428,13 +1423,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					resultado.Add(item);
 				}
 
-				var result = resultado.Select(d => new {
-					Codigo = Convert.ToInt32(d.Codigo),
-					Descripcion = d.Descripcion
-
-				});
 				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, result);
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -1468,13 +1458,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					resultado.Add(item);
 				}
 
-				var result = resultado.Select(d => new {
-					Codigo = Convert.ToInt32(d.Codigo),
-					Descripcion = d.Descripcion
-
-				});
 				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, result);
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -1487,7 +1472,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
 
 		[JwtAuthentication]
 		[HttpGet]
@@ -1508,13 +1492,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					resultado.Add(item);
 				}
 
-				var result = resultado.Select(d => new {
-					Codigo = Convert.ToInt32(d.Codigo),
-					Descripcion = d.Descripcion
-
-				});
 				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, result);
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -1540,20 +1519,56 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				foreach (var value in Enum.GetValues(typeof(TipoLiquidacion)))
 				{
-					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoLiquidacion>((int)value)))).Split(',');
+
+					FieldInfo fi = value.GetType().GetField(value.ToString());
+					AmbientValueAttribute[] ambiente = (AmbientValueAttribute[])fi.GetCustomAttributes(typeof(AmbientValueAttribute), false);
+
+					if (ambiente[0].Value.ToString() == "publico")
+					{
+						string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoLiquidacion>((int)value)))).Split(',');
+						item = new ObjDatosFijos();
+						item.Codigo = datos_enum[0].ToString();
+						item.Descripcion = datos_enum[1].ToString();
+						resultado.Add(item);
+					}					
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarValorBaseConceptoNom")]
+		public HttpResponseMessage ConsultarValorBaseConceptoNom()
+		{
+			try
+			{
+				List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(ValorBaseConceptoNom)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<ValorBaseConceptoNom>((int)value)))).Split(',');
 					item = new ObjDatosFijos();
 					item.Codigo = datos_enum[0].ToString();
 					item.Descripcion = datos_enum[1].ToString();
 					resultado.Add(item);
 				}
 
-				var result = resultado.Select(d => new {
-					Codigo = Convert.ToInt32(d.Codigo),
-					Descripcion = d.Descripcion
-
-				});
 				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, result);
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
 			catch (ExcepcionHgi e)
 			{

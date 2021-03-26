@@ -374,7 +374,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj = new NotaCredito();
 
 				//Consultar documento Auxiliar para obtener CUFE y Fecha de generacion
-				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, documento.IntDocRef);
+				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef));
 				documento_obj.CufeFactura = doc_factura.StrFacturaECufe;
 				documento_obj.DocumentoRef = documento.IntDocRef.ToString();
 				documento_obj.FechaFactura = doc_factura.DatFecha;
@@ -396,7 +396,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj = new NotaDebito();
 
 				//Consultar documento Auxiliar para obtener CUFE y Fecha de generacion
-				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, documento.IntDocRef);
+				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef));
 				documento_obj.CufeFactura = doc_factura.StrFacturaECufe;
 				documento_obj.DocumentoRef = documento.IntDocRef.ToString();
 				documento_obj.FechaFactura = doc_factura.DatFecha;
@@ -430,7 +430,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					tipo_doc = TipoDocumentoElectronico.Factura;
 
 					//Valida que si este llevando informacion
-					if (transaccion.IntDctoRef == 0 || documento.IntDocRef == 0)
+					if (transaccion.IntDctoRef == 0 || documento.IntDocRef == "0")
 						throw new ApplicationException("El documento adicional para el tipo de documento electónico Contingencia debe tener informacion");
 
 					//valida que tenga un concepto asociado

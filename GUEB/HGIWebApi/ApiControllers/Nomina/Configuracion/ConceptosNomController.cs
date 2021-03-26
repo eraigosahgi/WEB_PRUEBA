@@ -10,19 +10,20 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using static HGICtrlNomina.Configuracion.Ctrl_Conceptos;
 
 namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 {
-    public class ConceptosNomController : ApiController
-    {
+	public class ConceptosNomController : ApiController
+	{
 		private string CodigoOpcion = CodigosPermisos.ConceptosNomina;
 
 		#region Consultar
 
 		[JwtAuthentication]
 		[HttpGet]
-		[Route("api/ConceptosNom/ConsultarTodo")]
-		public HttpResponseMessage ConsultarTodo(bool valida_permiso = true)
+		[Route("api/ConceptosNom/Consultar")]
+		public HttpResponseMessage Consultar(bool valida_permiso = true)
 		{
 			try
 			{
@@ -48,6 +49,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 							item.IntCtaCte,
 							item.IntEstado,
 							item.IntFormaLiquida,
+							IntFormaLiquidaDescripcion = (item.IntFormaLiquida > 0) ? Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoLiquidacion>(item.IntFormaLiquida)) : "",
 							item.IntGrupo,
 							item.IntHaceBase1,
 							item.IntHaceBase10,
@@ -83,8 +85,9 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 							item.IntRecargo,
 							item.IntRecargoFestivo,
 							item.IntRestaHorasBase,
-							item.IntTipoAusentismo,
+							IntTipoAusentismo = item.IntTipoAusentismo.ToString(),
 							item.IntTipoConcepto,
+							IntTipoConceptoDescripcion = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoConcepto>(item.IntTipoConcepto)),
 							item.IntValor,
 							item.IntValorBase,
 							item.StrBeneficiarioPago,
@@ -94,7 +97,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 							item.StrGrupoUGPP,
 							item.StrIdConcepto,
 							item.StrPeriodicidad,
-							item.StrUnidad
+							item.StrUnidad,
+							item.StrCodigoDian
 						})
 					};
 				}
@@ -144,6 +148,32 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/ConceptosNom/ConsultarListas")]
+		public HttpResponseMessage ConsultarListas(string codigo_objeto)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
+				List<List<LiqConcepto>> datos = ctrl_conceptos.ConsultarListas(codigo_objeto);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, datos);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -284,6 +314,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 				item.IntCtaCte,
 				item.IntEstado,
 				item.IntFormaLiquida,
+				IntFormaLiquidaDescripcion = (item.IntFormaLiquida > 0) ? Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoLiquidacion>(item.IntFormaLiquida)) : "",
 				item.IntGrupo,
 				item.IntHaceBase1,
 				item.IntHaceBase10,
@@ -312,7 +343,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 				item.IntLiquidaPorEmpleado,
 				item.IntOperacion,
 				item.IntOperacionHoras,
-				item.IntPeriodicidad,
+				IntPeriodicidad = item.IntPeriodicidad.ToString(),
 				item.IntPorBaseParaFiscales,
 				item.IntPorcentajeBase,
 				item.IntPrioridad,
@@ -321,6 +352,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 				item.IntRestaHorasBase,
 				item.IntTipoAusentismo,
 				item.IntTipoConcepto,
+				IntTipoConceptoDescripcion = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoConcepto>(item.IntTipoConcepto)),
 				item.IntValor,
 				item.IntValorBase,
 				item.StrBeneficiarioPago,
@@ -330,7 +362,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 				item.StrGrupoUGPP,
 				item.StrIdConcepto,
 				item.StrPeriodicidad,
-				item.StrUnidad
+				item.StrUnidad,
+				item.StrCodigoDian
 			};
 
 			return resultado;

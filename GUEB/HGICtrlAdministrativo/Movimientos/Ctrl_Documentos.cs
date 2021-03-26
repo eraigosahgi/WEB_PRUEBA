@@ -607,7 +607,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <param name="codigo_transaccion_aux">Codigo transaccion auxiliar</param>
 		/// <param name="documento_ref">Documento referencia</param>
 		/// <returns></returns>
-		public List<TblDocumentos> ConsultarPorTransAux(string codigo_transaccion_aux, int documento_ref)
+		public List<TblDocumentos> ConsultarPorTransAux(string codigo_transaccion_aux, string documento_ref)
 		{
 			var datos = (from item in context.TblDocumentos
 							 //.Include("TblDetalleDocumentos")
@@ -734,7 +734,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						//Valida que si se va eliminar no tenga una nota credito o debito asociada
 						if (seccion == 1 && operacion == 2)
 						{
-							List<TblDocumentos> list_doc_auxiliar = ConsultarPorTransAux(documento.IntTransaccion, documento.IntDocumento);
+							List<TblDocumentos> list_doc_auxiliar = ConsultarPorTransAux(documento.IntTransaccion, documento.IntDocumento.ToString());
 							string lista_doc = string.Empty;
 							if (list_doc_auxiliar != null && list_doc_auxiliar.Count > 0)
 							{
@@ -763,7 +763,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						if (string.IsNullOrEmpty(documento.IntTranAux) || documento.IntTranAux.Equals("0"))
 							throw new ApplicationException(string.Format("Transacción {0} no valida", documento.IntTranAux));
 
-						TblDocumentos doc_auxiliar = ConsultarPorCodigo(documento.IntTranAux, documento.IntDocRef);
+						TblDocumentos doc_auxiliar = ConsultarPorCodigo(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef));
 
 						if (doc_auxiliar == null)
 							throw new ApplicationException(string.Format("El documento {0} no existe", documento.IntDocRef));

@@ -310,6 +310,7 @@
     <Content Include="AppScripts\Services\Login\SrvRestablecerClave.js" />
     <Content Include="AppScripts\Services\Nomina\Configuracion\SrvCalendarioNom.js" />
     <Content Include="AppScripts\Services\Nomina\Configuracion\SrvConceptosNom.js" />
+    <Content Include="AppScripts\Services\Nomina\Configuracion\SrvConceptosNomDIAN.js" />
     <Content Include="AppScripts\Services\Nomina\Configuracion\SrvFestivos.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvEmpleados.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvEmpleadosContratos.js" />
@@ -3424,7 +3425,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55635/</IISUrl>
+          <IISUrl>http://localhost:56623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

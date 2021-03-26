@@ -267,6 +267,7 @@
     <Compile Include="ApiControllers\Nomina\Maestros\EmpleadosContratosApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Maestros\NetosApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Maestros\TurnosApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Configuracion\ConceptosNomDIANController.cs" />
     <Compile Include="ApiControllers\TokenApi.cs" />
     <Compile Include="ApiControllers\Utilidades\RegistroController.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
@@ -389,7 +390,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:51000/</IISUrl>
+          <IISUrl>http://localhost:52623/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

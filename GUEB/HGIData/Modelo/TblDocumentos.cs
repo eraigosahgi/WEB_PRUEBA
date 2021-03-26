@@ -55,7 +55,7 @@ namespace HGIData.Modelo
         public decimal IntBaseP { get; set; }
         public string StrTipoEvento { get; set; }
         public string IntTranAux { get; set; }
-        public int IntDocRef { get; set; }
+        public string IntDocRef { get; set; }
         public string StrLocal { get; set; }
         public string StrReferencia { get; set; }
         public string StrReferencia1 { get; set; }

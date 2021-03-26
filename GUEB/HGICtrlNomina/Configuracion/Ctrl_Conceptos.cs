@@ -76,6 +76,24 @@ namespace HGICtrlNomina.Configuracion
 				if (objeto_retorno == null)
 					throw new ApplicationException("Registro No encontrado.");
 
+				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+				objeto_retorno.StrCodigoDian = objeto.StrCodigoDian;
+				objeto_retorno.IntFormaLiquida = objeto.IntFormaLiquida;
+				objeto_retorno.IntTipoConcepto = objeto.IntTipoConcepto;
+				objeto_retorno.IntEstado = objeto.IntEstado;
+				objeto_retorno.IntPeriodicidad = objeto.IntPeriodicidad;
+				objeto_retorno.IntPrioridad = objeto.IntPrioridad;
+				objeto_retorno.IntOperacionHoras = objeto.IntOperacionHoras;
+				objeto_retorno.StrPeriodicidad = objeto.StrPeriodicidad;
+				objeto_retorno.IntGrupo = objeto.IntGrupo;
+				objeto_retorno.IntTipoAusentismo = objeto.IntTipoAusentismo;
+				objeto_retorno.IntRestaHorasBase = objeto.IntRestaHorasBase;
+				objeto_retorno.IntValor = objeto.IntValor;
+				objeto_retorno.IntBase = objeto.IntBase;
+				objeto_retorno.IntPorcentajeBase = objeto.IntPorcentajeBase;
+				objeto_retorno.IntRecargo = objeto.IntRecargo;
+				objeto_retorno.IntValorBase = objeto.IntValorBase;
+
 				objeto_retorno = this.Edit(objeto_retorno);
 			}
 			catch (Exception e)
@@ -227,7 +245,7 @@ namespace HGICtrlNomina.Configuracion
 													 }).ToList();
 
 				List<LiqConcepto> lista_origen = lista_conceptos.Where(p => lista_destino.All(p2 => p2.CodigoConcepto != p.CodigoConcepto)).ToList();
-				
+
 
 				if (lista_origen != null)
 					listas_retorno.Add(lista_origen);
@@ -248,6 +266,10 @@ namespace HGICtrlNomina.Configuracion
 
 		private TblConceptosNom Completar(TblConceptosNom objeto)
 		{
+			objeto.StrGrupoUGPP = "0";
+			objeto.StrUnidad = "Und";
+			objeto.StrConceptoDed = "0";
+
 			return objeto;
 		}
 

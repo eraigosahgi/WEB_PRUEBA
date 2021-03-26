@@ -68,5 +68,13 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatFecha3 { get; set; }
         public string StrDpto3 { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public Nullable<decimal> IntValor19 { get; set; }
+        public Nullable<decimal> IntValor20 { get; set; }
+        public Nullable<decimal> IntValor21 { get; set; }
+        public Nullable<decimal> IntValor22 { get; set; }
+        public Nullable<decimal> IntValor23 { get; set; }
+        public Nullable<decimal> IntValor24 { get; set; }
+        public Nullable<decimal> IntValor25 { get; set; }
+        public Nullable<decimal> IntValor26 { get; set; }
     }
 }
