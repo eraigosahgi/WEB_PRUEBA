@@ -700,6 +700,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2530512.
+        /// </summary>
+        internal static string NomPermisosXUsuario {
+            get {
+                return ResourceManager.GetString("NomPermisosXUsuario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2530113.
         /// </summary>
         internal static string NomSubCentrosCosto {
@@ -723,6 +732,15 @@ namespace HGIWebApi.Properties {
         internal static string NomTabladeRetenciónenlaFte {
             get {
                 return ResourceManager.GetString("NomTabladeRetenciónenlaFte", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530511.
+        /// </summary>
+        internal static string NomUsuarios {
+            get {
+                return ResourceManager.GetString("NomUsuarios", resourceCulture);
             }
         }
         

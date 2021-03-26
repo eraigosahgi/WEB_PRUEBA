@@ -432,4 +432,10 @@
   <data name="ConceptosNomina" xml:space="preserve">
     <value>2530135</value>
   </data>
+  <data name="NomPermisosXUsuario" xml:space="preserve">
+    <value>2530512</value>
+  </data>
+  <data name="NomUsuarios" xml:space="preserve">
+    <value>2530511</value>
+  </data>
 </root>
