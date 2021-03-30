@@ -80,15 +80,21 @@ namespace HGICtrlGeneral.PagosElectronicos
 				if (string.IsNullOrWhiteSpace(objeto_base.StrRutaDestino))
 					objeto_base.StrRutaDestino = "";
 
-				if (string.IsNullOrWhiteSpace(objeto_base.StrAuthToken))
-					objeto_base.StrAuthToken = "811021438";
-
-				if (string.IsNullOrWhiteSpace(objeto_base.StrIdTercero))
-					objeto_base.StrIdTercero = "811021438";
-
-				if (objeto_base.StrIdTercero.Equals("8890") || objeto_base.StrIdTercero.Equals("8889") || objeto_base.StrIdTercero.Equals("8888"))
+				try
+				{
+					objeto_base.StrAuthToken = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaPagos");
+				}
+				catch (Exception)
 				{
 					objeto_base.StrAuthToken = "811021438";
+				}
+
+				try
+				{
+					objeto_base.StrIdTercero = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaPagos");
+				}
+				catch (Exception)
+				{
 					objeto_base.StrIdTercero = "811021438";
 				}
 
