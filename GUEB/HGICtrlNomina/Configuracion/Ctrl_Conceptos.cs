@@ -132,6 +132,20 @@ namespace HGICtrlNomina.Configuracion
 				if (objeto_retorno == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				Ctrl_LiqConceptos ctrl_liq_conceptos = new Ctrl_LiqConceptos(autenticacion);
+				List<TblLiqConceptos> lista_actual = ctrl_liq_conceptos.ConsultarPorConcepto(objeto_retorno.StrIdConcepto);
+
+				foreach (var item in lista_actual)
+				{
+					try
+					{
+						ctrl_liq_conceptos.Eliminar(item);
+					}
+					catch (Exception)
+					{
+					}
+				}
+
 				this.Delete(objeto_retorno);
 
 			}
