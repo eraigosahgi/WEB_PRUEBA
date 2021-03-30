@@ -241,7 +241,7 @@ namespace HGICtrlContable.Movimientos
 				PlanContable cuenta = _cuenta.Consultar(cuenta_doc, modo_operacion_usuario);
 
 				if (cuenta.Base > 0 && cuenta.Porcentaje > 0)
-					objeto.IntBase = (objeto.IntCredito > 0) ? (objeto.IntCredito * cuenta.Porcentaje) : (objeto.IntDebito * cuenta.Porcentaje);
+					objeto.IntBase = (objeto.IntCredito > 0) ? (objeto.IntCredito / cuenta.Porcentaje) : (objeto.IntDebito / cuenta.Porcentaje);
 
 				//***** se hace validacion primero por empresa y luego por usuario 
 				if (modo_operacion_empresa == 2)

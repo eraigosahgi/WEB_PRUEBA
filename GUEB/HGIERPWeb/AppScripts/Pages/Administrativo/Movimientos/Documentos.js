@@ -705,6 +705,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$("#txtDocumento").keydown(function (data) {
 
 		if (data.key == "Enter") {
+			$("#BtnGuardarDocumento").dxButton({ disabled: false });
+			$("#BtnImprimirDocumento").dxButton({ disabled: false });
+			$("#BtnEliminarDocumento").dxButton({ disabled: false });
+			$("#BtnDian").dxDropDownButton({ disabled: false });
+			
 			//Asignamos el valor del textbox a la variable
 			txt_hgi_Documento = $("#txtDocumento").val();
 			//Activamos el tab de General
@@ -713,6 +718,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			ConsultarDocumento(txt_hgi_Documento);
 		}
 	});
+
+
+
+	$("#txtDocumento").change(function (data) {
+		$("#BtnGuardarDocumento").dxButton({ disabled: true });
+		$("#BtnImprimirDocumento").dxButton({ disabled: true });
+		$("#BtnEliminarDocumento").dxButton({ disabled: true });
+		$("#BtnDian").dxDropDownButton({ disabled: true });
+		$("#gridDocumentos").dxDataGrid({ disabled: true });
+	});
+
+
 
 	//Tercero
 	SrvComboTabla.ObtenerFiltro({
@@ -2016,7 +2033,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 	//LLenar Encabezado
 	function LlenarEncabezado_Documento(data) {
-		console.log(data);
+		
 
 		try {
 			if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
@@ -2942,6 +2959,20 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				if (configuracion_transaccion_documento.maneja_moneda) {
 					ActivarTabUbicacion();
 					setTimeout(function () { $('#txt_filtro_Documento_Moneda').focus(); }, intervalo_cambio);
+					break;
+				}
+
+
+				if (configuracion_transaccion_documento.notas_dian) {
+					ActivarTabUbicacion();
+					setTimeout(function () { $('#txt_filtro_Documento_NotasDIAN').focus(); }, intervalo_cambio);
+					break;
+				}
+
+
+				if (configuracion_transaccion_documento.encabezado_referencia1_maneja) {
+					ActivarTabUbicacion();
+					setTimeout(function () { $('#txtDocumento_Referencia1_consecutivo').focus(); }, intervalo_cambio);
 					break;
 				}
 
