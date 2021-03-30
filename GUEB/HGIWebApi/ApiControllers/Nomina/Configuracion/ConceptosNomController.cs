@@ -238,6 +238,10 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 				Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
+				Ctrl_LiqConceptos ctrl_liq_concepts = new Ctrl_LiqConceptos(auth);
+
+				List<TblLiqConceptos> lista_liq_conceptos = ctrl_liq_concepts.Actualizar(TblConceptosNom.StrIdConcepto, TblConceptosNom.TblLiqConceptos.ToList());
+
 				TblConceptosNom datos = ctrl_conceptos.Actualizar(TblConceptosNom);
 
 				var resultado = new
