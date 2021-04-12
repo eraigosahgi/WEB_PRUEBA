@@ -12,6 +12,7 @@ using System.Web.Http;
 using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Nomina.Configuracion
+
 {
     public class CalendarioNomApiController : ApiController
     {
@@ -28,9 +29,9 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
             {
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                Ctrl_CalendarioNom _Calendario = new Ctrl_CalendarioNom(auth);
+                Ctrl_CalendarioNom _CalendarioNom = new Ctrl_CalendarioNom(auth);
 
-                List<TblCalendarioNom> Calendario = _Calendario.Consultar();
+                List<TblCalendarioNom> CalendarioNom = _CalendarioNom.Consultar();
 
                 object resultado;
                 //Resultado de validación con permisos
@@ -42,30 +43,33 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
                         auth.App_Opcion_Usuario.Editar,
                         auth.App_Opcion_Usuario.Eliminar,
                         auth.App_Opcion_Usuario.Imprimir,
-                        Datos = Calendario.Select(CalendarioNom => new
+                        Datos = CalendarioNom.Select(d => new
                         {
-                            CalendarioNom.IdSeguridad,
-                            CalendarioNom.IntPeriodo,
-                            CalendarioNom.IntEmpresa,
-                            CalendarioNom.IntFestivos,
-                            CalendarioNom.IntAno,
-                            CalendarioNom.DatFechaInicial,
-                            CalendarioNom.DatFechaFinal,
-                            CalendarioNom.IntDias,
-                            CalendarioNom.IntHoras,
-                            CalendarioNom.IntMes,
-                            CalendarioNom.IntEvento,
-                            CalendarioNom.StrTexto1,
-                            CalendarioNom.IntNovedadesP
+
+                            d.IntEmpresa,
+                            d.IntAno,
+                            d.IntPeriodo,
+                            d.DatFechaInicial,
+                            d.DatFechaFinal,
+                            d.IntHoras,
+                            d.IntMes,
+                            d.IntEvento,
+                            d.IntDias,
+                            d.IntFestivos,
+                            StrTexto1 = (!string.IsNullOrEmpty(d.StrTexto1)) ? d.StrTexto1 : "",
+                            d.IntNovedadesP,
+                            d.IdSeguridad
+
                         })
                     };
                 }
                 else
                 {
                     //Resultado de validación sin permisos
-                    resultado = Calendario.Select(d => new
+                    resultado = CalendarioNom.Select(d => new
                     {
                         Codigo = d.IntPeriodo.ToString(),
+                        Descripcion = d.IntPeriodo.ToString(),
 
                     });
 
@@ -88,43 +92,117 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 
         }
 
-        #region ConsultarPorCodigo
-        // GET: api/CalendarioApi
+        #region ConsultarAño
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/CalendarioNom/ConsultarPorCodigo")]
-        public HttpResponseMessage ConsultarPorCodigo(int codigo_Calendario)
+        [Route("api/CalendarioNom/Consultar")]
+        public HttpResponseMessage Consultar(short anyo, bool valida_permiso = true)
         {
             try
             {
+
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_CalendarioNom _CalendarioNom = new Ctrl_CalendarioNom(auth);
+
+                List<TblCalendarioNom> datos = _CalendarioNom.Consultar(anyo);
+
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        Datos = datos.Select(d => new
+                        {
+
+                            d.IntEmpresa,
+                            d.IntAno,
+                            d.IntPeriodo,
+                            d.DatFechaInicial,
+                            d.DatFechaFinal,
+                            d.IntHoras,
+                            d.IntMes,
+                            d.IntEvento,
+                            d.IntDias,
+                            d.IntFestivos,
+                            StrTexto1 = (!string.IsNullOrEmpty(d.StrTexto1)) ? d.StrTexto1 : "",
+                            d.IntNovedadesP,
+                            d.IdSeguridad
+
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = datos.Select(d => new
+                    {
+                        Codigo = d.IntPeriodo.ToString(),
+                        Descripcion = d.IntPeriodo.ToString(),
+                    });
+                }
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+            #endregion
+
+        }
+
+        #region ConsultarAñoYPeriodo
+        // GET: api/CalendarioNomApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/CalendarioNom/ConsultarPorCodigos")]
+        public HttpResponseMessage ConsultarPorCodigos(short anyo, short periodo)
+        {
+            try
+            {
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_CalendarioNom _CalendarioNom = new Ctrl_CalendarioNom(auth);
 
-                TblCalendarioNom CalendarioNom = _CalendarioNom.Consultar(codigo_Calendario);
+                List<TblCalendarioNom> datos = _CalendarioNom.Consultar(anyo);
 
-                var resultado = new
+                object resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
-                    Datos = new
+                    Datos = datos.Select(d => new
                     {
-                        CalendarioNom.IdSeguridad,
-                        CalendarioNom.IntPeriodo,
-                        CalendarioNom.IntEmpresa,
-                        CalendarioNom.IntFestivos,
-                        CalendarioNom.IntAno,
-                        CalendarioNom.DatFechaInicial,
-                        CalendarioNom.DatFechaFinal,
-                        CalendarioNom.IntDias,
-                        CalendarioNom.IntHoras,
-                        CalendarioNom.IntMes,
-                        CalendarioNom.IntEvento,
-                        CalendarioNom.StrTexto1,
-                        CalendarioNom.IntNovedadesP
-                    }
+
+                        d.IntEmpresa,
+                        d.IntAno,
+                        d.IntPeriodo,
+                        d.DatFechaInicial,
+                        d.DatFechaFinal,
+                        d.IntHoras,
+                        d.IntMes,
+                        d.IntEvento,
+                        d.IntDias,
+                        d.IntFestivos,
+                        StrTexto1 = (!string.IsNullOrEmpty(d.StrTexto1)) ? d.StrTexto1 : "",
+                        d.IntNovedadesP,
+                        d.IdSeguridad
+
+                    })
                 };
 
                 //Respuesta exitosa
@@ -143,6 +221,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
             #endregion
 
         }
+
         #endregion
 
         #region Insertar
@@ -151,15 +230,16 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
         [Route("api/CalendarioNom/Insertar")]
         public HttpResponseMessage Insertar(TblCalendarioNom TblCalendarioNom)
         {
-
             try
             {
+
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-                Ctrl_CalendarioNom _CalendarioNom = new Ctrl_CalendarioNom(auth);
+                Ctrl_CalendarioNom _objeto = new Ctrl_CalendarioNom(auth);
 
                 //Guardamos registro
-                TblCalendarioNom TblCalendario = _CalendarioNom.Insertar(TblCalendarioNom);
+                TblCalendarioNom datos = _objeto.Insertar(TblCalendarioNom);
 
                 //Generamos respuesta de la petición
                 var resultado = new
@@ -167,22 +247,23 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
                     Datos = new
                     {
-                        TblCalendarioNom.IdSeguridad,
-                        TblCalendarioNom.IntPeriodo,
+
                         TblCalendarioNom.IntEmpresa,
-                        TblCalendarioNom.IntFestivos,
                         TblCalendarioNom.IntAno,
+                        TblCalendarioNom.IntPeriodo,
                         TblCalendarioNom.DatFechaInicial,
                         TblCalendarioNom.DatFechaFinal,
-                        TblCalendarioNom.IntDias,
                         TblCalendarioNom.IntHoras,
                         TblCalendarioNom.IntMes,
                         TblCalendarioNom.IntEvento,
-                        TblCalendarioNom.StrTexto1,
-                        TblCalendarioNom.IntNovedadesP
+                        TblCalendarioNom.IntDias,
+                        TblCalendarioNom.IntFestivos,
+                        StrTexto1 = (!string.IsNullOrEmpty(TblCalendarioNom.StrTexto1)) ? TblCalendarioNom.StrTexto1 : "",
+                        TblCalendarioNom.IntNovedadesP,
+                        TblCalendarioNom.IdSeguridad
+
                     }
                 };
                 //Respuesta correcta
@@ -206,38 +287,38 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
         [JwtAuthentication]
         [HttpPut]
         [Route("api/CalendarioNom/Actualizar")]
-        public HttpResponseMessage Actualizar(TblCalendarioNom TblCalendarioNom)
+        public HttpResponseMessage Actualizar(TblCalendarioNom TblCalendarioNom, short anyo, short periodo)
         {
             try
             {
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-                Ctrl_CalendarioNom _TblCalendarioNom = new Ctrl_CalendarioNom(auth);
+                Ctrl_CalendarioNom _objeto = new Ctrl_CalendarioNom(auth);
 
-                TblCalendarioNom TblCalendario = _TblCalendarioNom.Actualizar(TblCalendarioNom);
+                TblCalendarioNom datos = _objeto.Actualizar(TblCalendarioNom, anyo, periodo);
 
                 var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
                     Datos = new
                     {
-                        TblCalendarioNom.IdSeguridad,
-                        TblCalendarioNom.IntPeriodo,
-                        TblCalendarioNom.IntEmpresa,
-                        TblCalendarioNom.IntFestivos,
-                        TblCalendarioNom.IntAno,
-                        TblCalendarioNom.DatFechaInicial,
-                        TblCalendarioNom.DatFechaFinal,
-                        TblCalendarioNom.IntDias,
-                        TblCalendarioNom.IntHoras,
-                        TblCalendarioNom.IntMes,
-                        TblCalendarioNom.IntEvento,
-                        TblCalendarioNom.StrTexto1,
-                        TblCalendarioNom.IntNovedadesP
+                        datos.IntEmpresa,
+                        datos.IntAno,
+                        datos.IntPeriodo,
+                        datos.DatFechaInicial,
+                        datos.DatFechaFinal,
+                        datos.IntHoras,
+                        datos.IntMes,
+                        datos.IntEvento,
+                        datos.IntDias,
+                        datos.IntFestivos,
+                        StrTexto1 = (!string.IsNullOrEmpty(datos.StrTexto1)) ? datos.StrTexto1 : "",
+                        datos.IntNovedadesP,
+                        datos.IdSeguridad
+
                     }
                 };
 
@@ -261,40 +342,40 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/CalendarioNom/Eliminar")]
-        public HttpResponseMessage Eliminar(int codigo_Calendario)
+        public HttpResponseMessage Eliminar(short IntAno, short IntPeriodo)
         {
             try
             {
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
-                Ctrl_CalendarioNom _TblCalendarioNom = new Ctrl_CalendarioNom(auth);
+                Ctrl_CalendarioNom _objeto = new Ctrl_CalendarioNom(auth);
 
-                TblCalendarioNom TblCalendarioNom = _TblCalendarioNom.Consultar(codigo_Calendario);
+                TblCalendarioNom datos = _objeto.Consultar(IntAno, IntPeriodo);
 
-                TblCalendarioNom = _TblCalendarioNom.Eliminar(TblCalendarioNom);
+                datos = _objeto.Eliminar(datos);
 
                 var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
                     Datos = new
                     {
-                        TblCalendarioNom.IdSeguridad,
-                        TblCalendarioNom.IntPeriodo,
-                        TblCalendarioNom.IntEmpresa,
-                        TblCalendarioNom.IntFestivos,
-                        TblCalendarioNom.IntAno,
-                        TblCalendarioNom.DatFechaInicial,
-                        TblCalendarioNom.DatFechaFinal,
-                        TblCalendarioNom.IntDias,
-                        TblCalendarioNom.IntHoras,
-                        TblCalendarioNom.IntMes,
-                        TblCalendarioNom.IntEvento,
-                        TblCalendarioNom.StrTexto1,
-                        TblCalendarioNom.IntNovedadesP
+                        datos.IntEmpresa,
+                        datos.IntAno,
+                        datos.IntPeriodo,
+                        datos.DatFechaInicial,
+                        datos.DatFechaFinal,
+                        datos.IntHoras,
+                        datos.IntMes,
+                        datos.IntEvento,
+                        datos.IntDias,
+                        datos.IntFestivos,
+                        StrTexto1 = (!string.IsNullOrEmpty(datos.StrTexto1)) ? datos.StrTexto1 : "",
+                        datos.IntNovedadesP,
+                        datos.IdSeguridad
+
                     }
                 };
 
@@ -312,6 +393,12 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
             }
 
         }
+
         #endregion
+
+
     }
 }
+
+
+

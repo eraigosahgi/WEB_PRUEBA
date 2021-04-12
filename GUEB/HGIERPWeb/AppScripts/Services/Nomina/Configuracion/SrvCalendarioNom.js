@@ -4,9 +4,8 @@
 })
 .service('SrvCalendarioNom', function ($http, $location, $q) {
 
-    //Obtener todo
-    this.Obtener = function (codigo_Calendario) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CalendarioNom/Consultar').then(function (response) {
+    this.Obtener = function (anyo) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CalendarioNom/Consultar?anyo=' + anyo).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -14,9 +13,9 @@
         });
     }
 
-    //Obtener todo
-    this.ObtenerSinPermiso = function () {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CalendarioNom/Consultar?valida_permiso=false').then(function (response) {
+    //Ontener todas las CalendarioNom
+    this.ConsultarSinPermiso = function (anyo) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CalendarioNom/Consultar?anyo=' + anyo + '&valida_permiso=false').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -24,10 +23,18 @@
         });
     }
 
-    //Insertar registro
+    this.ConsultarPorCodigos = function (anyo, periodo) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ConsultarPorCodigos/Consultar?anyo=' + anyo + '&periodo=' + periodo).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    //Insertar
     this.Guardar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CalendarioNom/Insertar/', data: datos, method: 'Post' }).then(function (response) {
-            //DevExpress.ui.notify("CalendarioNom Creada con exito", 'success', 3000);
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -35,10 +42,9 @@
         });
     }
 
-    //Actualizar registro
-    this.Editar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CalendarioNom/Actualizar', data: datos, method: 'Put' }).then(function (response) {
-            //DevExpress.ui.notify("Producto Actualizado con exito", 'success', 3000);
+    //Editar
+    this.Editar = function (datos, anyo, periodo) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CalendarioNom/Actualizar?anyo=' + anyo + '&periodo=' + periodo, data: datos, method: 'Put' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -46,15 +52,17 @@
         });
     }
 
-    //Eliminar registro
-    this.Eliminar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CalendarioNom/Eliminar?codigo_Calendario=' + datos, method: 'DELETE' }).then(function (response) {
-            //DevExpress.ui.notify("Producto Eliminado con exito", 'success', 3000);
+    //Eliminar
+    this.Eliminar = function (IntAno, IntPeriodo) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CalendarioNom/Eliminar?IntAno=' + IntAno + '&IntPeriodo=' + IntPeriodo, method: 'DELETE' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
             return $q.reject(response.data);
         });
     }
+
+    
+
 
 });

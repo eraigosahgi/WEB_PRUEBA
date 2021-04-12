@@ -31,19 +31,49 @@ namespace HGICtrlNomina.Configuracion
             return datos;
         }
 
+        #region ConsultarAño
         /// <summary>
         /// Obtiene datos por código
         /// </summary>
         /// <param name="codigo">código</param>
         /// <returns>objeto</returns>
-        public TblCalendarioNom Consultar(int codigo)
+		public List<TblCalendarioNom> Consultar(short anyo)
         {
+            if (anyo == 0)
+                throw new ApplicationException("No se encontró el año.");
 
             var datos = (from item in context.TblCalendarioNom
-                         where item.IntPeriodo == codigo
+                         where item.IntAno == anyo
+                         && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         select item).ToList();
+
+            return datos;
+        }
+        #endregion
+
+
+        #region ConsultarAñoYPeriodo
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public TblCalendarioNom Consultar(short anyo, short periodo)
+        {
+            if (anyo == 0)
+                throw new ApplicationException("No se encontró el año.");
+            if (periodo == 0)
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblCalendarioNom
+                         where item.IntAno == anyo
+                         && item.IntPeriodo == periodo
+                         && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
                          select item).FirstOrDefault();
 
             return datos;
+            #endregion
+
         }
 
         #endregion
@@ -65,6 +95,12 @@ namespace HGICtrlNomina.Configuracion
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
+                if (objeto.DatFechaInicial.HasValue)
+                    objeto.DatFechaInicial = objeto.DatFechaInicial.Value.Date;
+
+                if (objeto.DatFechaFinal.HasValue)
+                    objeto.DatFechaFinal = objeto.DatFechaFinal.Value.Date;
+
                 objeto_retorno = this.Add(objeto);
 
             }
@@ -73,7 +109,7 @@ namespace HGICtrlNomina.Configuracion
                 string mensaje_adicional = string.Empty;
 
                 if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntEmpresa);
+                    mensaje_adicional = string.Format("Código '{0}-{1}'", objeto.IntAno, objeto.IntPeriodo);
 
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
@@ -89,9 +125,10 @@ namespace HGICtrlNomina.Configuracion
         /// <param name="objeto">datos del objeto</param>
         /// <param name="codigo">código actual</param>
         /// <returns>objeto</returns>
-        public TblCalendarioNom Actualizar(TblCalendarioNom objeto)
+        public TblCalendarioNom Actualizar(TblCalendarioNom objeto, short anyo, short periodo)
         {
-            TblCalendarioNom objeto_retorno = null;
+            TblCalendarioNom objeto_retorno = new TblCalendarioNom();
+
             objeto_retorno = Convertir(objeto);
 
             try
@@ -99,30 +136,39 @@ namespace HGICtrlNomina.Configuracion
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = Consultar(objeto.IntPeriodo);
+                if (anyo == 0)
+                    anyo = objeto.IntAno;
 
-                if (objeto_retorno == null)
-                    throw new ApplicationException("Registro No encontrado.");
+                if (periodo == 0)
+                    periodo = objeto.IntPeriodo;
 
-                objeto_retorno.IntFestivos = objeto.IntFestivos;
-                objeto_retorno.DatFechaInicial = objeto.DatFechaInicial;
-                objeto_retorno.DatFechaFinal = objeto.DatFechaFinal;
-                objeto_retorno.IntDias = objeto.IntDias;
+                if (objeto.DatFechaInicial.HasValue)
+                    objeto.DatFechaInicial = objeto.DatFechaInicial.Value.Date;
+
+                if (objeto.DatFechaFinal.HasValue)
+                    objeto.DatFechaFinal = objeto.DatFechaFinal.Value.Date;
+
+
+                objeto_retorno.IntAno = objeto.IntAno;
+                objeto_retorno.IntPeriodo = objeto.IntPeriodo;
+                objeto_retorno.DatFechaInicial = (objeto.DatFechaInicial.HasValue) ? objeto.DatFechaInicial.Value : new DateTime();
+                objeto_retorno.DatFechaFinal = (objeto.DatFechaFinal.HasValue) ? objeto.DatFechaFinal.Value : new DateTime();
                 objeto_retorno.IntHoras = objeto.IntHoras;
                 objeto_retorno.IntMes = objeto.IntMes;
                 objeto_retorno.IntEvento = objeto.IntEvento;
+                objeto_retorno.IntDias = objeto.IntDias;
+                objeto_retorno.IntFestivos = objeto.IntFestivos;
                 objeto_retorno.StrTexto1 = objeto.StrTexto1;
                 objeto_retorno.IntNovedadesP = objeto.IntNovedadesP;
 
                 objeto_retorno = this.Edit(objeto_retorno);
-
             }
             catch (Exception e)
             {
                 string mensaje_adicional = string.Empty;
 
                 if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntEmpresa);
+                    mensaje_adicional = string.Format("Código '{0}-{1}'", objeto.IntAno, objeto.IntPeriodo);
 
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
@@ -130,9 +176,10 @@ namespace HGICtrlNomina.Configuracion
             return objeto_retorno;
         }
 
-        #endregion 
+        #endregion
 
         #region Eliminar
+
         /// <summary>
         /// Eliminar
         /// </summary>
@@ -155,7 +202,7 @@ namespace HGICtrlNomina.Configuracion
                 string mensaje_adicional = string.Empty;
 
                 if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntEmpresa);
+                    mensaje_adicional = string.Format("Código '{0}-{1}'", objeto.IntAno, objeto.IntPeriodo);
 
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
@@ -180,8 +227,6 @@ namespace HGICtrlNomina.Configuracion
                 objeto_retorno.StrTexto2 = "0";
                 objeto_retorno.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 
-
-
             }
 
             catch (Exception e)
@@ -189,7 +234,7 @@ namespace HGICtrlNomina.Configuracion
                 string mensaje_adicional = string.Empty;
 
                 if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntEmpresa);
+                    mensaje_adicional = string.Format("Código '{0}-{1}'", objeto.IntAno, objeto.IntPeriodo);
 
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }

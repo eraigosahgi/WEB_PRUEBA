@@ -637,7 +637,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 23104124.
+        ///   Busca una cadena traducida similar a 2310711.
         /// </summary>
         internal static string Netos {
             get {

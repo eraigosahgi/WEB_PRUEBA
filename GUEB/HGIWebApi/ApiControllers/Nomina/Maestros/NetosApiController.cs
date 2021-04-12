@@ -16,7 +16,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
     public class NetosApiController : ApiController
     {
 
-        private string CodigoOpcion = CodigosPermisos.Netos;
+        private string CodigoOpcion = CodigosPermisos.Empleados;
 
         #region Consultar
         // GET: api/Neto

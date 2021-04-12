@@ -231,6 +231,7 @@ app.config(function ($routeProvider) {
        templateUrl: '/Views/Pages/Nomina/Maestros/EmpleadosConsulta.html'
    })
 
+    // CONFIGURACIÓN //
     .when("/CalendariodelSistema", {
         templateUrl: '/Views/Pages/Nomina/Configuracion/CalendarioNomConsulta.html'
     })

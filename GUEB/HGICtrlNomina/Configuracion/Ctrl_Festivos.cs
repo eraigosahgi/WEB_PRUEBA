@@ -1,4 +1,5 @@
-﻿using HGIData.ControllerSql;
+﻿using HGICtrlUtilidades;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -30,6 +31,24 @@ namespace HGICtrlNomina.Maestros
         }
 
 
+        #region ConsultarFestivoPorFecha
+        /// <summary>
+        /// Obtener el festivo por la fecha
+        /// </summary>
+        /// <param name="Fecha">Fecha</param>
+        /// <returns>List<TblFestivos></returns>
+        public List<TblFestivos> ConsultarFestivoEntreFechas(DateTime fechainicial, DateTime fechafinal)
+        {
+            var datos = (from item in context.TblFestivos
+                         where item.DatFecha >= fechainicial
+                         && item.DatFecha <= fechafinal
+                         select item).ToList();
+
+            return datos;
+        }
+        #endregion
+
+        #region ConsultarCodigo
         /// <summary>
         /// Obtiene datos por código
         /// </summary>
@@ -44,8 +63,116 @@ namespace HGICtrlNomina.Maestros
 
             return datos;
         }
+        #endregion
 
         #endregion
+
+        #region Insertar
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblFestivos Insertar(TblFestivos objeto)
+        {
+            TblFestivos objeto_retorno = null;
+           
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Add(objeto_retorno);
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.DatFecha);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+
+        #endregion 
+
+        #region Actualizar
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <param name="codigo">código actual</param>
+        /// <returns>objeto</returns>
+        public TblFestivos Actualizar(TblFestivos objeto)
+        {
+            TblFestivos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = Consultar(objeto.DatFecha);
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+
+                objeto_retorno.DatFecha = objeto.DatFecha;
+
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.DatFecha);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+
+        #endregion 
+
+        #region Eliminar
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblFestivos Eliminar(TblFestivos objeto)
+        {
+            TblFestivos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.DatFecha);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+
+        #endregion 
 
     }
 }
