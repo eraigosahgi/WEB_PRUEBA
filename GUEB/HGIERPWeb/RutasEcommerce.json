@@ -19,6 +19,11 @@
 			"Version": "2021111",
 			"Descripcion": "2021.1",
 			"Ruta": "http://localhost:56623/Views/Pages/Ecommerce/Tienda.html"
+		},
+		{
+			"Version": "2021211",
+			"Descripcion": "2021.2",
+			"Ruta": "http://localhost:56623/Views/Pages/Ecommerce/Tienda.html"
 		}
 	]
 }

@@ -233,7 +233,6 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
 	/*** BOTONES ***/
 	$("#BtnGuardarConceptosNom").dxButton({
-		tabIndex: 101211028,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -259,6 +258,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 	$("#txtConceptosNom_StrIdConcepto").dxTextBox({
 		name: "txtConceptosNom_StrIdConcepto",
 		accessKey: "txtConceptosNom_StrIdConcepto",
+		tabIndex: 253013500001,
 		onValueChanged: function (data) {
 			Datos_StrIdConcepto = data.value;
 		}, onFocusOut: function (data) {
@@ -286,6 +286,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 	$("#txtConceptosNom_StrDescripcion").dxTextBox({
 		name: "txtConceptosNom_StrDescripcion",
 		accessKey: "txtConceptosNom_StrDescripcion",
+		tabIndex: 253013500002,
 		onValueChanged: function (data) {
 			Datos_StrDescripcion = data.value;
 		}, onKeyDown: function (data) {
@@ -312,6 +313,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		ValidarVacio: true,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		index: 253013500003,
 		Nombre_Function: "TeclaEnterConceptosNomConceptoNomDIAN();",
 		Grupo_Validacion: "GrupoValidarConceptoNomGestion"
 	}).then(function (Datos) {
@@ -325,6 +327,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		ValidarVacio: false,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		index: 253013500004,
 		Nombre_Function: "TeclaEnterConceptosNomTipoLiquida();",
 	}).then(function (Datos) {
 		$scope.txtConceptosNom_IntFormaLiquida = Datos;
@@ -337,6 +340,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		ValidarVacio: false,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		index: 253013500005,
 		Nombre_Function: "TeclaEnterConceptosNomTipoConcepto();",
 	}).then(function (Datos) {
 		$scope.txtConceptosNom_IntTipoConcepto = Datos;
@@ -345,6 +349,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 	$("#txtConceptosNom_IntRecargo").dxNumberBox({
 		format: "#0%",
 		accessKey: "txtConceptosNom_IntRecargo",
+		tabIndex: 253013500006,
 		onValueChanged: function (data) {
 			Datos_IntRecargo = data.value;
 		}, onKeyDown: function (data) {
@@ -356,6 +361,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
 	$("#txtConceptosNom_IntValor").dxNumberBox({
 		accessKey: "txtConceptosNom_IntValor",
+		tabIndex: 253013500007,
 		onValueChanged: function (data) {
 			Datos_IntValor = data.value;
 		}, onKeyDown: function (data) {
@@ -367,6 +373,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
 	$("#txtConceptosNom_IntBase").dxNumberBox({
 		accessKey: "txtConceptosNom_IntBase",
+		tabIndex: 253013500008,
 		onValueChanged: function (data) {
 			Datos_IntBase = data.value;
 		}, onKeyDown: function (data) {
@@ -378,6 +385,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
 	$("#txtConceptosNom_IntPeriodicidad").dxNumberBox({
 		accessKey: "txtConceptosNom_IntPeriodicidad",
+		tabIndex: 253013500009,
 		onValueChanged: function (data) {
 			Datos_IntPeriodicidad = data.value;
 		}, onKeyDown: function (data) {
@@ -390,22 +398,38 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 	$("#txtConceptosNom_IntEstado").dxCheckBox({
 		text: 'Estado',
 		accessKey: "txtConceptosNom_IntEstado",
+		//tabIndex: 253013500010,
 		onValueChanged: function (data) {
 			if (data.value == true)
 				data.value = 1;
 			else
 				data.value = 0;
 			Datos_IntEstado = data.value;
-		}, onKeyDown: function (data) {
-			if (data.event.key == "Enter") {
-				TeclaEnterConceptoNom("txtConceptosNom_IntEstado");
-			}
+		}, onContentReady: function (e) {
+			$('#txtConceptosNom_IntEstado').keydown(function (data) {
+				if (data.keyCode == 13 || data.keyCode == 113) {
+					TeclaEnterConceptoNom("txtConceptosNom_IntEstado");
+				}
+			});
 		}
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'ConceptosNomValorBase',
+		Titulo: 'Valor Base',
+		ValidarVacio: false,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		index: 253013500011,
+		Nombre_Function: "TeclaEnterConceptosNomValorBase();",
+	}).then(function (Datos) {
+		$scope.txtConceptosNom_IntValorBase = Datos;
 	});
 
 	$("#txtConceptosNom_IntPrioridad").dxNumberBox({
 		accessKey: "txtConceptosNom_IntPrioridad",
 		showSpinButtons: true,
+		tabIndex: 253013500012,
 		onValueChanged: function (data) {
 			Datos_IntPrioridad = data.value;
 		}, onKeyDown: function (data) {
@@ -423,10 +447,12 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		accessKey: "txtConceptosNom_IntOperacionHoras",
 		onValueChanged: function (data) {
 			Datos_IntOperacionHoras = data.value;
-		}, onKeyDown: function (data) {
-			if (data.event.key == "Enter") {
-				TeclaEnterConceptoNom("txtConceptosNom_IntOperacionHoras");
-			}
+		}, onContentReady: function (e) {
+			$('#txtConceptosNom_IntOperacionHoras').keydown(function (data) {
+				if (data.keyCode == 13 || data.keyCode == 113) {
+					TeclaEnterConceptoNom("txtConceptosNom_IntOperacionHoras");
+				}
+			});
 		}
 	});
 
@@ -439,22 +465,13 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 			else
 				data.value = 0;
 			Datos_IntRestaHorasBase = data.value;
-		}, onKeyDown: function (data) {
-			if (data.event.key == "Enter") {
-				TeclaEnterConceptoNom("txtConceptosNom_IntRestaHorasBase");
-			}
+		}, onContentReady: function (e) {
+			$('#txtConceptosNom_IntRestaHorasBase').keydown(function (data) {
+				if (data.keyCode == 13 || data.keyCode == 113) {
+					TeclaEnterConceptoNom("txtConceptosNom_IntRestaHorasBase");
+				}
+			});
 		}
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'ConceptosNomValorBase',
-		Titulo: 'Valor Base',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Nombre_Function: "TeclaEnterConceptosNomValorBase();",
-	}).then(function (Datos) {
-		$scope.txtConceptosNom_IntValorBase = Datos;
 	});
 
 	SrvComboTabla.ObtenerFiltro({
@@ -464,6 +481,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		ValidarVacio: false,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		index: 253013500015,
 		Nombre_Function: "TeclaEnterConceptosNomPeriodicidad();",
 	}).then(function (Datos) {
 		$scope.txtConceptosNom_StrPeriodicidad = Datos;
@@ -476,6 +494,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		ValidarVacio: false,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		index: 253013500016,
 		Nombre_Function: "TeclaEnterConceptosNomGrupoLiquidacion();",
 	}).then(function (Datos) {
 		$scope.txtConceptosNom_IntGrupo = Datos;
@@ -488,6 +507,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		ValidarVacio: false,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		index: 253013500017,
 		Nombre_Function: "TeclaEnterConceptosNomAusentismo();",
 	}).then(function (Datos) {
 		$scope.txtConceptosNom_IntTipoAusentismo = Datos;
@@ -496,6 +516,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 	$("#txtConceptosNom_IntPorcentajeBase").dxNumberBox({
 		format: "#0%",
 		accessKey: "txtConceptosNom_IntPorcentajeBase",
+		tabIndex: 253013500018,
 		onValueChanged: function (data) {
 			Datos_IntPorcentajeBase = data.value;
 		}, onKeyDown: function (data) {
@@ -507,8 +528,8 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
 	//Función para validar cual es el siguiente campo
 	function TeclaEnterConceptoNom(campo) {
-		console.log(campo);
 		var intervalo_cambio = 100;
+
 		switch (campo) {
 
 			case "txtConceptosNom_StrIdConcepto":
@@ -528,6 +549,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 				break;
 
 			case "txt_filtro_ConceptosNomTipoConcepto":
+
 				switch (txt_hgi_ConceptosNomTipoLiquida) {
 					case "3": case "4": case "7":
 						{
@@ -544,7 +566,6 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 							setTimeout(function () { $('input[accesskey="txtConceptosNom_IntPeriodicidad"]').focus(); }, intervalo_cambio);
 							break;
 						}
-
 				}
 				break;
 
@@ -561,19 +582,17 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 				break;
 
 			case "txtConceptosNom_IntPeriodicidad":
-				setTimeout(function () { $('input[accesskey="txtConceptosNom_IntEstado"]').focus(); }, intervalo_cambio);
+				setTimeout(function () { $('#txtConceptosNom_IntEstado').focus(); }, intervalo_cambio);
 				break;
 
 			case "txtConceptosNom_IntEstado":
-				console.log(txt_hgi_ConceptosNomTipoLiquida);
 				switch (txt_hgi_ConceptosNomTipoLiquida) {
 					case "7":
 						{
 							setTimeout(function () { $('#txt_filtro_ConceptosNomValorBase').focus(); }, intervalo_cambio);
 							break;
 						}
-
-					case "1": case "3": case "4": case "5": case "10":
+					default:
 						{
 							setTimeout(function () { $('input[accesskey="txtConceptosNom_IntPrioridad"]').focus(); }, intervalo_cambio);
 							break;
@@ -593,11 +612,11 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 				break;
 
 			case "txtConceptosNom_IntPrioridad":
-				setTimeout(function () { $('input[accesskey="txtConceptosNom_IntOperacionHoras"]').focus(); }, intervalo_cambio);
+				setTimeout(function () { $('#txtConceptosNom_IntOperacionHoras').focus(); }, intervalo_cambio);
 				break;
 
 			case "txtConceptosNom_IntOperacionHoras":
-				setTimeout(function () { $('input[accesskey="txtConceptosNom_IntRestaHorasBase"]').focus(); }, intervalo_cambio);
+				setTimeout(function () { $('#txtConceptosNom_IntRestaHorasBase').focus(); }, intervalo_cambio);
 				break;
 
 			case "txtConceptosNom_IntRestaHorasBase":
@@ -614,14 +633,15 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
 			case "txt_filtro_ConceptosNomAusentismo":
 				switch (txt_hgi_ConceptosNomTipoLiquida) {
-					case "1": case "4": case "5": case "7":
-						{
-							setTimeout(function () { $('#BtnGuardarConceptosNom').focus(); }, intervalo_cambio);
-							break;
-						}
+
 					case "3": case "10":
 						{
 							setTimeout(function () { $('input[accesskey="txtConceptosNom_IntPorcentajeBase"]').focus(); }, intervalo_cambio);
+							break;
+						}
+					default:
+						{
+							setTimeout(function () { $('#BtnGuardarConceptosNom').focus(); }, intervalo_cambio);
 							break;
 						}
 				}
@@ -1171,7 +1191,6 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 			IntValorBase: txt_hgi_ConceptosNomValorBase,
 			TblLiqConceptos: conceptos_liq,
 		});
-		console.log(ObjConceptoNom);
 		return ObjConceptoNom;
 	}
 
@@ -1262,7 +1281,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 	$scope.TeclaEnterConceptosNomTipoLiquidaCtrl = function (tipo_liquidacion) {
 		if (tipo_liquidacion != "") {
 			HabilitarCampos(tipo_liquidacion);
-			TeclaEnterConceptoNom("txt_filtro_ConceptosNomTipoLiquida");
+
 		}
 	}
 
