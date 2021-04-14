@@ -1024,12 +1024,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			//Por tipo de documento se debe validar que opcion tiene habilitada en la transaccion por el momento happgi solo seria Additional
 			if (tipo_doc == TipoDocumentoElectronico.Factura)
 			{
-				documento_obj.DocumentosReferencia = new List<HGInetFeAPI.ServicioFactura.ReferenciaAdicional>();
-				DocAdicional = new HGInetFeAPI.ServicioFactura.ReferenciaAdicional();
-				DocAdicional.Documento = documento.IntDocRef.ToString();
-				DocAdicional.CodigoReferencia = documento.StrConceptoDocAdicional;
-				DocAdicional.FechaReferencia = (DateTime)documento.DatFecha;
-
+				
 				DocRefDian doc_ref_enum = Cl_Enumeracion.GetEnumObjectByValue<DocRefDian>(transaccion.IntDocRefDian.Value);
 
 				switch (doc_ref_enum)
@@ -1042,13 +1037,26 @@ namespace HGICtrlAdministrativo.Movimientos
 						break;
 				}
 
-				//Se debe validar que Fecha usa de las 4 que se tiene disponibles
-				if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode())
+				//Se valida si tiene docref para llenar el adittional y respetar lo que se tiene
+				if (transaccion.IntDctoRef.Equals(1))
 				{
-					DocAdicional.FechaReferencia = (DateTime)documento.DatFecha1;
+					documento_obj.DocumentosReferencia = new List<HGInetFeAPI.ServicioFactura.ReferenciaAdicional>();
+
+					DocAdicional = new HGInetFeAPI.ServicioFactura.ReferenciaAdicional();
+					DocAdicional.Documento = documento.IntDocRef.ToString();
+					DocAdicional.CodigoReferencia = documento.StrConceptoDocAdicional;
+					DocAdicional.FechaReferencia = (DateTime)documento.DatFecha;
+
+					//Se debe validar que Fecha usa de las 4 que se tiene disponibles
+					if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode())
+					{
+						DocAdicional.FechaReferencia = (DateTime)documento.DatFecha1;
+					}
+
+					documento_obj.DocumentosReferencia.Add(DocAdicional);
 				}
 
-				documento_obj.DocumentosReferencia.Add(DocAdicional);
+				
 			}
 			//else if (tipo_doc == TipoDocumentoElectronico.NotaCredito)
 			//{
