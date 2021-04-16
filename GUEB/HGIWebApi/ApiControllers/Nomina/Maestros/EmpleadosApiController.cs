@@ -79,7 +79,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                     resultado = Empleado.Select(d => new
                     {
                         Codigo = d.StrIdEmpleado,
-                        Nombre = d.StrNombre,
+                        Descripcion = d.StrNombre,
                     });
 
                 }
