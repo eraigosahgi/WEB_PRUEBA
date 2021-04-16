@@ -244,8 +244,10 @@
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
     <Content Include="AppScripts\Pages\Nomina\Configuracion\CalendarioNom.js" />
     <Content Include="AppScripts\Pages\Nomina\Configuracion\ConceptosNom.js" />
+    <Content Include="AppScripts\Pages\Nomina\Informes\PlanillaPago.js" />
     <Content Include="AppScripts\Pages\Nomina\Maestros\Empleados.js" />
     <Content Include="AppScripts\Pages\Nomina\Maestros\Turnos.js" />
+    <Content Include="AppScripts\Pages\Nomina\Novedades\Novedades.js" />
     <Content Include="AppScripts\Pages\Nomina\Procesos\LiquidarPeriodo.js" />
     <Content Include="AppScripts\Pages\PagosElectronicos\PagoExterno.js" />
     <Content Include="AppScripts\Pages\Utilitarios\Hgi\Registro.js" />
@@ -317,6 +319,7 @@
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvEmpleadosContratos.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvNetos.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvTurnos.js" />
+    <Content Include="AppScripts\Services\Nomina\Novedades\SrvNovedades.js" />
     <Content Include="AppScripts\Services\Registro\SrvLicenciamiento.js" />
     <Content Include="assets\css\app-material.min.css" />
     <Content Include="assets\css\bootstrap-material.min.css" />
@@ -3303,10 +3306,13 @@
     <Content Include="Views\Pages\Nomina\Configuracion\CalendarioNomGestion.html" />
     <Content Include="Views\Pages\Nomina\Configuracion\ConceptosNomConsulta.html" />
     <Content Include="Views\Pages\Nomina\Configuracion\ConceptosNomGestion.html" />
+    <Content Include="Views\Pages\Nomina\Informes\PlanillaPago.html" />
     <Content Include="Views\Pages\Nomina\Maestros\EmpleadosConsulta.html" />
     <Content Include="Views\Pages\Nomina\Maestros\EmpleadosGestion.html" />
     <Content Include="Views\Pages\Nomina\Maestros\TurnosConsulta.html" />
     <Content Include="Views\Pages\Nomina\Maestros\TurnosGestion.html" />
+    <Content Include="Views\Pages\Nomina\Novedades\NovedadesConsulta.html" />
+    <Content Include="Views\Pages\Nomina\Novedades\NovedadesGestion.html" />
     <Content Include="Views\Pages\Nomina\Procesos\LiquidarPeriodoGestion.html" />
     <Content Include="Views\Pages\PagosElectronicos\PagoExterno.html" />
     <Content Include="Views\Pages\Utilitarios\Hgi\Registro.html" />

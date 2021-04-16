@@ -438,4 +438,10 @@
   <data name="NomUsuarios" xml:space="preserve">
     <value>2530511</value>
   </data>
+  <data name="NomInformePlanillaPago" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NomInformesNomina" xml:space="preserve">
+    <value>253042</value>
+  </data>
 </root>

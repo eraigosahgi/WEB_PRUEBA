@@ -3,7 +3,7 @@
 })
 app.service('SrvInformes', function ($http, $location, $q) {
 
-
+	/*Admin*/
 	this.ObtenerInformes = function (informe) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/InformeDocumentos/ConsultarInformes?informe=' + informe).then(function (response) {
 			return response.data;
@@ -24,7 +24,7 @@ app.service('SrvInformes', function ($http, $location, $q) {
 	}
 
 
-
+	/*Contable*/
 	this.ObtenerInformesContables = function (informe) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/InformeContable/ConsultarInformes?informe=' + informe).then(function (response) {
 			return response.data;
@@ -37,6 +37,26 @@ app.service('SrvInformes', function ($http, $location, $q) {
 
 	this.ObtenerCamposContables = function (informe) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/InformeContable/ConsultarCampos?informe=' + informe).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+
+	/*Nómina*/
+	this.ObtenerInformesNomina = function (informe) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/InformeNomina/ConsultarInformes?informe=' + informe).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ObtenerCamposNomina = function (informe) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/InformeNomina/ConsultarCampos?informe=' + informe).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

@@ -1388,10 +1388,20 @@
     <Compile Include="Objetos\Contable\ConDocumento.cs" />
     <Compile Include="Objetos\Contable\PlanContable.cs" />
     <Compile Include="Objetos\General\Configuracion\Empresa.cs" />
+    <Compile Include="Objetos\General\Configuracion\EntidadFinanciera.cs" />
     <Compile Include="Objetos\General\Localizacion\CentroCosto.cs" />
     <Compile Include="Objetos\General\Localizacion\SubcentroCosto.cs" />
     <Compile Include="Objetos\General\Localizacion\Sucursal.cs" />
     <Compile Include="Objetos\General\Terceros\Tercero.cs" />
+    <Compile Include="Objetos\Nomina\CalendarioNom.cs" />
+    <Compile Include="Objetos\Nomina\Cargo.cs" />
+    <Compile Include="Objetos\Nomina\ConceptoNom.cs" />
+    <Compile Include="Objetos\Nomina\Empleado.cs" />
+    <Compile Include="Objetos\Nomina\Contrato.cs" />
+    <Compile Include="Objetos\Nomina\Fondo.cs" />
+    <Compile Include="Objetos\Nomina\Liquidacion.cs" />
+    <Compile Include="Objetos\Nomina\Neto.cs" />
+    <Compile Include="Objetos\Nomina\Planilla.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

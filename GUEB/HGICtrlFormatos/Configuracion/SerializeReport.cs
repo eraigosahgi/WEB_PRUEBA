@@ -75,6 +75,7 @@ namespace HGICtrlFormatos
 					break;
 
 				case TipoFormato.Planilla:
+					//this.ColumnasPlanillaPago(ref dataSet, ref principal, nombre_tipo);
 					break;
 
 				case TipoFormato.Caso:
@@ -90,27 +91,33 @@ namespace HGICtrlFormatos
 					break;
 
 				case TipoFormato.Cesantias:
+					//this.ColumnasPlanillaPago(ref dataSet, ref principal, nombre_tipo);
 					break;
 
 				case TipoFormato.LiquidacionDef:
+					//this.ColumnasPlanillaPago(ref dataSet, ref principal, nombre_tipo);
 					break;
 
 				case TipoFormato.Recaudos:
 					break;
 
 				case TipoFormato.Prima:
+					//this.ColumnasPlanillaPago(ref dataSet, ref principal, nombre_tipo);
 					break;
 
 				case TipoFormato.CesantiasAnt:
+					//this.ColumnasPlanillaPago(ref dataSet, ref principal, nombre_tipo);
 					break;
 
 				case TipoFormato.ListaChequeo:
 					break;
 
 				case TipoFormato.CertificadoLaboral:
+					//this.ColumnasPlanillaPago(ref dataSet, ref principal, nombre_tipo);
 					break;
 
 				case TipoFormato.SaldoContable:
+					//this.ColumnasPlanillaPago(ref dataSet, ref principal, nombre_tipo);
 					break;
 
 				case TipoFormato.PagosConAnexo:

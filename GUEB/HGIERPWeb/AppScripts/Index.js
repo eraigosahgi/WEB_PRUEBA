@@ -246,6 +246,14 @@ app.config(function ($routeProvider) {
 	    templateUrl: '/Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html'
 	})
 
+
+	/* INFORMES NÓMINA */
+
+	.when("/PlanillaPago", {
+		templateUrl: '/Views/Pages/Nomina/Informes/PlanillaPago.html'
+	})
+
+
 	.otherwise({
 	    templateUrl: '/Views'
 	});

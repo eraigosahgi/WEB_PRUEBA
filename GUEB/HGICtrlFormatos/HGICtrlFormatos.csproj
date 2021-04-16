@@ -111,12 +111,14 @@
     <Compile Include="Configuracion\Ctrl_FormatosNet.cs" />
     <Compile Include="Configuracion\SerializeReport.cs" />
     <Compile Include="Controladores\Ctrl_Contable.cs" />
+    <Compile Include="Controladores\Ctrl_Nomina.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.Documento.cs" />
     <Compile Include="Informes\Cl_Informes.cs" />
     <Compile Include="Informes\Contables\Ctrl_IContable.Auxiliar.cs" />
     <Compile Include="Informes\Contables\Ctrl_IContable.BalancePrueba.cs" />
     <Compile Include="Informes\Contables\Ctrl_IContable.cs" />
+    <Compile Include="Informes\Nomina\Ctrl_INomina.cs" />
     <Compile Include="Informes\Objetos\CamposInf.cs" />
     <Compile Include="Informes\Objetos\CondicionReporte.cs" />
     <Compile Include="Informes\Objetos\GruposReporte.cs" />
