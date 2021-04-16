@@ -64,6 +64,8 @@
     <Compile Include="Maestros\Ctrl_Netos.cs" />
     <Compile Include="Maestros\Ctrl_Turnos.cs" />
     <Compile Include="Configuracion\Ctrl_ConceptosNomDIAN.cs" />
+    <Compile Include="Novedades\Ctrl_NovedadesG.cs" />
+    <Compile Include="Novedades\Ctrl_NovedadesP.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
