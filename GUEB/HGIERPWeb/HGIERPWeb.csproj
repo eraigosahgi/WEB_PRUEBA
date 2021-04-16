@@ -246,6 +246,7 @@
     <Content Include="AppScripts\Pages\Nomina\Configuracion\ConceptosNom.js" />
     <Content Include="AppScripts\Pages\Nomina\Maestros\Empleados.js" />
     <Content Include="AppScripts\Pages\Nomina\Maestros\Turnos.js" />
+    <Content Include="AppScripts\Pages\Nomina\Procesos\LiquidarPeriodo.js" />
     <Content Include="AppScripts\Pages\PagosElectronicos\PagoExterno.js" />
     <Content Include="AppScripts\Pages\Utilitarios\Hgi\Registro.js" />
     <Content Include="AppScripts\Services\Administracion\SrvFormatosNet.js" />
@@ -3306,6 +3307,7 @@
     <Content Include="Views\Pages\Nomina\Maestros\EmpleadosGestion.html" />
     <Content Include="Views\Pages\Nomina\Maestros\TurnosConsulta.html" />
     <Content Include="Views\Pages\Nomina\Maestros\TurnosGestion.html" />
+    <Content Include="Views\Pages\Nomina\Procesos\LiquidarPeriodoGestion.html" />
     <Content Include="Views\Pages\PagosElectronicos\PagoExterno.html" />
     <Content Include="Views\Pages\Utilitarios\Hgi\Registro.html" />
     <Content Include="Web.config">
@@ -3425,7 +3427,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:56623/</IISUrl>
+          <IISUrl>http://localhost:55619/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

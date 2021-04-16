@@ -66,6 +66,7 @@
     <Compile Include="Configuracion\Ctrl_ConceptosNomDIAN.cs" />
     <Compile Include="Novedades\Ctrl_NovedadesG.cs" />
     <Compile Include="Novedades\Ctrl_NovedadesP.cs" />
+    <Compile Include="Procesos\Ctrl_LiquidarPeriodo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -1,4 +1,5 @@
-﻿/// <reference path="E:\Desarrollo\nmarin\Proyectos\Rama Happgi\HGIERPWeb\Views/Pages/General/Terceros/VendedoresConsulta.html" />
+﻿/// <reference path="E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIERPWeb\Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html" />
+/// <reference path="E:\Desarrollo\nmarin\Proyectos\Rama Happgi\HGIERPWeb\Views/Pages/General/Terceros/VendedoresConsulta.html" />
 
 DevExpress.config({ decimalSeparator: '.' });
 DevExpress.config({ thousandsSeparator: ',' });
@@ -232,12 +233,17 @@ app.config(function ($routeProvider) {
    })
 
     // CONFIGURACIÓN //
-    .when("/CalendariodelSistema", {
+    .when("/CalendarioNomina", {
         templateUrl: '/Views/Pages/Nomina/Configuracion/CalendarioNomConsulta.html'
     })
 
 	.when("/ConceptosNomina", {
 		templateUrl: '/Views/Pages/Nomina/Configuracion/ConceptosNomConsulta.html'
+	})
+
+    // PROCESOS //
+	.when("/Liquidación de Periodo", {
+	    templateUrl: '/Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html'
 	})
 
 	.otherwise({
