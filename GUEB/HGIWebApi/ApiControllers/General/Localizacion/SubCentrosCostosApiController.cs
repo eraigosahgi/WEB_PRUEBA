@@ -17,7 +17,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
     {
 		private string CodigoOpcion = CodigosPermisos.SubCentrosCosto;
 
-        /*#region ActualizarPermisoAplicacion
+        #region ActualizarPermisoAplicacion
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
         /// </summary>
@@ -36,7 +36,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                     break;
             }
         }
-        #endregion*/
+        #endregion
 
         #region Consultar
         [JwtAuthentication]
@@ -46,7 +46,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
-                //ActualizarPermisoAplicacion();
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
@@ -110,7 +110,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
-                //ActualizarPermisoAplicacion();
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
@@ -160,7 +160,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
-                //ActualizarPermisoAplicacion();
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -209,7 +209,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
-                //ActualizarPermisoAplicacion();
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
