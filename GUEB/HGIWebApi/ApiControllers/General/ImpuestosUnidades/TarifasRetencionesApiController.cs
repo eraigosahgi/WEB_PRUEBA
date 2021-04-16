@@ -18,7 +18,7 @@ namespace HGIWebApi.ApiControllers
 
 		private string CodigoOpcion = CodigosPermisos.TabladeRetenciónenlaFte;
 
-        /*#region ActualizarPermisoAplicacion
+        #region ActualizarPermisoAplicacion
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
         /// </summary>
@@ -37,7 +37,7 @@ namespace HGIWebApi.ApiControllers
                     break;
             }
         }
-        #endregion*/
+        #endregion
 
 
 
@@ -49,7 +49,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-                //ActualizarPermisoAplicacion();
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
@@ -114,7 +114,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-                //ActualizarPermisoAplicacion();
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -164,7 +164,7 @@ namespace HGIWebApi.ApiControllers
 
 			try
 			{
-                //ActualizarPermisoAplicacion();
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
@@ -214,7 +214,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-                //ActualizarPermisoAplicacion();
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -262,7 +262,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-                //ActualizarPermisoAplicacion();
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
