@@ -12,229 +12,236 @@ var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "A
 
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
-    $routeProvider
+	$routeProvider
 
 
 	.when("/Monedas", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/MonedasConsulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/MonedasConsulta.html"
 	})
 	.when("/Productos", {
-	    templateUrl: "/Views/Pages/Administrativo/Productos/ProductosConsulta.html"
+		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosConsulta.html"
 	})
 	.when("/Tipos", {
-	    templateUrl: "/Views/Pages/Administrativo/Productos/TiposConsulta.html"
+		templateUrl: "/Views/Pages/Administrativo/Productos/TiposConsulta.html"
 	})
 
     .when("/Lineas", {
-        templateUrl: "/Views/Pages/Administrativo/Productos/LineasConsulta.html"
+    	templateUrl: "/Views/Pages/Administrativo/Productos/LineasConsulta.html"
     })
 
      .when("/Clases", {
-         templateUrl: "/Views/Pages/Administrativo/Productos/ClasesConsulta.html"
+     	templateUrl: "/Views/Pages/Administrativo/Productos/ClasesConsulta.html"
      })
 
     .when("/Grupos", {
-        templateUrl: "/Views/Pages/Administrativo/Productos/GruposConsulta.html"
+    	templateUrl: "/Views/Pages/Administrativo/Productos/GruposConsulta.html"
     })
     .when("/ProductosParametro1", {
-        templateUrl: "/Views/Pages/Administrativo/Productos/ProdParametro1Consulta.html"
+    	templateUrl: "/Views/Pages/Administrativo/Productos/ProdParametro1Consulta.html"
     })
 	.when("/ProductosGestion", {
-	    templateUrl: "/Views/Pages/Administrativo/Productos/ProductosGestion.html"
+		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosGestion.html"
 	})
 	.when("/CambioPeriodo", {
-	    templateUrl: "/Views/Pages/Administracion/CambioPeriodo.html"
+		templateUrl: "/Views/Pages/Administracion/CambioPeriodo.html"
 	})
 
 	.when("/Demo", {
-	    templateUrl: "/Views/Pages/Demo/Demo.html"
+		templateUrl: "/Views/Pages/Demo/Demo.html"
 	})
 	.when("/", {
-	    template: '<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%; opacity: 0.1;" />',
-	    controller: 'homeController'
+		template: '<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%; opacity: 0.1;" />',
+		controller: 'homeController'
 	})
 
 	/*IMPUESTOS Y UNIDADES*/
 	.when("/Unidades", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesConsulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesConsulta.html"
 	})
 	.when("/Unidades_Consulta.html", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesGestion.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesGestion.html"
 	})
 	.when("/TarifasIva", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasIvaConsulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasIvaConsulta.html"
 	})
 	.when("/TarifasRtFte", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasRetencionesConsulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasRetencionesConsulta.html"
 	})
 	.when("/TarifasImpuesto1", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasImpto1Consulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasImpto1Consulta.html"
 	})
 	.when("/FormasPago", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/FormasPagoConsulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/FormasPagoConsulta.html"
 	})
 
 	.when("/ConceptosPago", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/ConceptosPagoConsulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/ConceptosPagoConsulta.html"
 	})
 
  	.when("/EntidadesFinancieras", {
- 	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/EntidadesFinancierasConsulta.html"
+ 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/EntidadesFinancierasConsulta.html"
  	})
 
  	.when("/TarifasCree", {
- 	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasCreeConsulta.html"
+ 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasCreeConsulta.html"
  	})
 
  	.when("/Bancos", {
- 	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/BancosConsulta.html"
+ 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/BancosConsulta.html"
  	})
 
 	/*DOCUMENTOS*/
 	.when("/Documentos", {
-	    templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosConsulta.html'
+		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosConsulta.html'
 	})
 	.when("/DocumentosGestion/:IdSeguridad", {
-	    templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
+		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
 	})
 	.when("/DocumentosGestion", {
-	    templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
+		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
 	})
 	.when("/FacturaE", {
-	    templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html'
+		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html'
 	})
 
 	/*TRANSACCIONES*/
 	.when("/Transacciones", {
-	    templateUrl: '/Views/Pages/General/Transacciones/TransaccionesConsulta.html'
+		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesConsulta.html'
 	})
 	.when("/TransaccionesGestion/:IdSeguridad", {
-	    templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
+		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
 	})
 	.when("/TransaccionesGestion", {
-	    templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
+		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
 	})
 
 	/*CONFIGURACIÓN*/
 	.when("/Empresas", {
-	    templateUrl: '/Views/Pages/General/Configuracion/EmpresasConsulta.html'
+		templateUrl: '/Views/Pages/General/Configuracion/EmpresasConsulta.html'
 	})
 	.when("/Calendario", {
-	    templateUrl: '/Views/Pages/General/Configuracion/CalendarioConsulta.html'
+		templateUrl: '/Views/Pages/General/Configuracion/CalendarioConsulta.html'
 	})
 	.when("/Formatos", {
-	    templateUrl: "/Views/Pages/Administracion/FormatosConsulta.html"
+		templateUrl: "/Views/Pages/Administracion/FormatosConsulta.html"
 	}).when("/ParametrosGenerales", {
-	    templateUrl: '/Views/Pages/General/Configuracion/ParametrosGenerales.html'
+		templateUrl: '/Views/Pages/General/Configuracion/ParametrosGenerales.html'
 	})
 
 
 	/*USUARIOS Y PERMISOS*/
 	.when("/Usuarios", {
-	    templateUrl: '/Views/Pages/General/Usuarios/UsuariosConsulta.html'
+		templateUrl: '/Views/Pages/General/Usuarios/UsuariosConsulta.html'
 	})
 	.when("/UsuariosPermisos", {
-	    templateUrl: '/Views/Pages/General/Usuarios/UsuariosPermisos.html'
+		templateUrl: '/Views/Pages/General/Usuarios/UsuariosPermisos.html'
 	})
 
 	/*LOCALIZACIÓN*/
 	.when("/Ciudades", {
-	    templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'
+		templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'
 	})
 
    .when("/CentrosCostos", {
-       templateUrl: '/Views/Pages/General/Localizacion/CentrosCostosConsulta.html'
+   	templateUrl: '/Views/Pages/General/Localizacion/CentrosCostosConsulta.html'
    })
 
    .when("/SubCentrosCostos", {
-       templateUrl: '/Views/Pages/General/Localizacion/SubCentrosCostosConsulta.html'
+   	templateUrl: '/Views/Pages/General/Localizacion/SubCentrosCostosConsulta.html'
    })
 
    .when("/Bodegas", {
-       templateUrl: '/Views/Pages/General/Localizacion/BodegasConsulta.html'
+   	templateUrl: '/Views/Pages/General/Localizacion/BodegasConsulta.html'
    })
 
 	/*TERCEROS*/
 	.when("/Terceros", {
-	    templateUrl: '/Views/Pages/General/Terceros/TercerosConsulta.html'
+		templateUrl: '/Views/Pages/General/Terceros/TercerosConsulta.html'
 	})
 	.when("/ActividadesEconomicas", {
-	    templateUrl: '/Views/Pages/General/Terceros/ActividadesEconomicasConsulta.html'
+		templateUrl: '/Views/Pages/General/Terceros/ActividadesEconomicasConsulta.html'
 	})
 	.when("/TiposTercero", {
-	    templateUrl: '/Views/Pages/General/Terceros/TiposTercerosConsulta.html'
+		templateUrl: '/Views/Pages/General/Terceros/TiposTercerosConsulta.html'
 	})
 
     .when("/Vendedores", {
-        templateUrl: '/Views/Pages/General/Terceros/VendedoresConsulta.html'
+    	templateUrl: '/Views/Pages/General/Terceros/VendedoresConsulta.html'
     })
 
 	/*INFORMES*/
 	.when("/InformesDeDocumentos", {
-	    templateUrl: '/Views/Pages/General/Informes/InformesDocumentos.html'
+		templateUrl: '/Views/Pages/General/Informes/InformesDocumentos.html'
 	})
 	/*CONTABILIDAD*/
 	.when("/ConDocumentos", {
-	    templateUrl: '/Views/Pages/Contable/Movimientos/ConDocumentosConsulta.html'
+		templateUrl: '/Views/Pages/Contable/Movimientos/ConDocumentosConsulta.html'
 	})
 	.when("/Comprobantes", {
-	    templateUrl: '/Views/Pages/Contable/Comprobantes/ComprobantesConsulta.html'
+		templateUrl: '/Views/Pages/Contable/Comprobantes/ComprobantesConsulta.html'
 	})
 	.when("/PlanContable", {
-	    templateUrl: '/Views/Pages/General/Contable/PlanContableConsulta.html'
+		templateUrl: '/Views/Pages/General/Contable/PlanContableConsulta.html'
 	})
 	.when("/GruposContables", {
-	    templateUrl: '/Views/Pages/Contable/Procesos/GruposContablesConsulta.html'
+		templateUrl: '/Views/Pages/Contable/Procesos/GruposContablesConsulta.html'
 	})
 	.when("/InformesContables", {
-	    templateUrl: '/Views/Pages/Contable/Informes/InformesContables.html'
+		templateUrl: '/Views/Pages/Contable/Informes/InformesContables.html'
 	})
 	.when("/Registro", {
-	    templateUrl: '/Views/Pages/Utilitarios/Hgi/Registro.html'
+		templateUrl: '/Views/Pages/Utilitarios/Hgi/Registro.html'
 	})
 	.when("/CierreAnual", {
-	    templateUrl: '/Views/Pages/Contable/Procesos/CierreAnualGestion.html'
+		templateUrl: '/Views/Pages/Contable/Procesos/CierreAnualGestion.html'
 	})
 
 
 	/*UTILIDADES/REGISTRO*/
 	.when("/Ciudades", {
-	    templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'
+		templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'
 	})
 	 .when("/Barrios", {
-	     templateUrl: '/Views/Pages/General/Localizacion/BarriosConsulta.html'
+	 	templateUrl: '/Views/Pages/General/Localizacion/BarriosConsulta.html'
 	 })
 
     .when("/Sucursales", {
-        templateUrl: '/Views/Pages/General/Localizacion/SucursalesConsulta.html'
+    	templateUrl: '/Views/Pages/General/Localizacion/SucursalesConsulta.html'
     })
 
    .when("/Zonas", {
-       templateUrl: '/Views/Pages/General/Localizacion/ZonasConsulta.html'
+   	templateUrl: '/Views/Pages/General/Localizacion/ZonasConsulta.html'
    })
 
    .when("/Sectores", {
-       templateUrl: '/Views/Pages/General/Localizacion/SectoresConsulta.html'
+   	templateUrl: '/Views/Pages/General/Localizacion/SectoresConsulta.html'
    })
 
      /*  NOMINA  */
 	 .when("/ConceptosNomina", {
 	 	templateUrl: '/Views/Pages/Nomina/Configuracion/ConceptosNomConsulta.html'
 	 })
+	 // NOVEDADES //
 
+
+
+   .when("/Novedades/:Tipo", {
+   		templateUrl: '/Views/Pages/Nomina/Novedades/NovedadesConsulta.html',
+   })   
+   
     // MAESTROS //
 
    .when("/Turnos", {
-       templateUrl: '/Views/Pages/Nomina/Maestros/TurnosConsulta.html'
-   })  
+   	templateUrl: '/Views/Pages/Nomina/Maestros/TurnosConsulta.html'
+   })
 
    .when("/Empleados", {
-       templateUrl: '/Views/Pages/Nomina/Maestros/EmpleadosConsulta.html'
+   	templateUrl: '/Views/Pages/Nomina/Maestros/EmpleadosConsulta.html'
    })
 
     // CONFIGURACIÓN //
     .when("/CalendarioNomina", {
-        templateUrl: '/Views/Pages/Nomina/Configuracion/CalendarioNomConsulta.html'
+    	templateUrl: '/Views/Pages/Nomina/Configuracion/CalendarioNomConsulta.html'
     })
 
 	.when("/ConceptosNomina", {
@@ -243,7 +250,7 @@ app.config(function ($routeProvider) {
 
     // PROCESOS //
 	.when("/Liquidación de Periodo", {
-	    templateUrl: '/Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html'
+		templateUrl: '/Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html'
 	})
 
 
@@ -255,7 +262,7 @@ app.config(function ($routeProvider) {
 
 
 	.otherwise({
-	    templateUrl: '/Views'
+		templateUrl: '/Views'
 	});
 
 });
@@ -264,206 +271,206 @@ app.config(function ($routeProvider) {
 app.controller("indexController", function ($scope, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales) {
 
 
-    $('#lblRutaPagina').text("Inicio");
+	$('#lblRutaPagina').text("Inicio");
 
-    $scope.VersionAplicativo = "2020.7";
+	$scope.VersionAplicativo = "2020.7";
 
-    SrvMenu.ObtenerMenu().then(function (Datos) {
-        $scope.Menu = Datos;
-        CargarDatosMaster();
-
-
-        SrvAyuda.ObtenerDiccionarioAyuda().then(function (Datos) {
-            sessionStorage.setItem("DiccionarioAyuda", JSON.stringify(Datos));
-
-            //DIccionario de Ayuda
-            dataSourceAyuda = new DevExpress.data.DataSource({
-                store: {
-                    type: "array",
-                    key: "Etiqueta",
-                    data: JSON.parse(sessionStorage.getItem("DiccionarioAyuda"))
-                    //data: sessionStorage.getItem("DiccionarioAyuda")
-                },
-                pageSize: 10000
-            });
-
-        });
-    });
+	SrvMenu.ObtenerMenu().then(function (Datos) {
+		$scope.Menu = Datos;
+		CargarDatosMaster();
 
 
-    $scope.CambiarEmpresa = function CambiarEmpresa(datos_empresa) {
+		SrvAyuda.ObtenerDiccionarioAyuda().then(function (Datos) {
+			sessionStorage.setItem("DiccionarioAyuda", JSON.stringify(Datos));
 
-        var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+			//DIccionario de Ayuda
+			dataSourceAyuda = new DevExpress.data.DataSource({
+				store: {
+					type: "array",
+					key: "Etiqueta",
+					data: JSON.parse(sessionStorage.getItem("DiccionarioAyuda"))
+					//data: sessionStorage.getItem("DiccionarioAyuda")
+				},
+				pageSize: 10000
+			});
 
-        var
+		});
+	});
+
+
+	$scope.CambiarEmpresa = function CambiarEmpresa(datos_empresa) {
+
+		var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+		var
 		anyo = datos_usuario[0].IntAnoAd,
 		periodo = datos_usuario[0].IntPeriodoAd,
 		empresa_codigo = datos_usuario[0].IntEmpresaAd,
 		modo = datos_usuario[0].IntModoCo,
 		valor_letras = datos_usuario[0].StrMoneda;
-        aplicacion = datos_usuario[0].Aplicacion;
+		aplicacion = datos_usuario[0].Aplicacion;
 
-        //anyo, periodo, empresa_codigo, modo, valor_letras, empresa_identificacion
-        SrvUsuarios.CambioEmpresa(anyo, periodo, datos_empresa.IntIdEmpresa, modo, valor_letras, aplicacion).then(function (response) {
+		//anyo, periodo, empresa_codigo, modo, valor_letras, empresa_identificacion
+		SrvUsuarios.CambioEmpresa(anyo, periodo, datos_empresa.IntIdEmpresa, modo, valor_letras, aplicacion).then(function (response) {
 
-            try {
-                if (response != null) {
+			try {
+				if (response != null) {
 
-                    if (response.Notificacion != null)
-                        throw new Error(response.Notificacion.Mensaje);
-                    else {
-                        if (response.JwtToken != null && response.JwtToken != "") {
-                            SessionStorageToken(response);
-                            //#!/Master.html
-                            window.location.assign('Master.html');
+					if (response.Notificacion != null)
+						throw new Error(response.Notificacion.Mensaje);
+					else {
+						if (response.JwtToken != null && response.JwtToken != "") {
+							SessionStorageToken(response);
+							//#!/Master.html
+							window.location.assign('Master.html');
 
-                        } else {
-                            LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
-                        }
-                    }
+						} else {
+							LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
+						}
+					}
 
-                }
-            } catch (e) {
-                $('#wait').hide();
-                swal.fire({
-                    title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-                });
-            }
+				}
+			} catch (e) {
+				$('#wait').hide();
+				swal.fire({
+					title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
+			}
 
-        }, function errorCallback(response) {
-            $('#wait').hide();
-            swal.fire({
-                title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-            });
-        });
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			swal.fire({
+				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+			});
+		});
 
-    };
+	};
 
-    $scope.CambiarAplicacion = function CambiarAplicacion(datos_app) {
+	$scope.CambiarAplicacion = function CambiarAplicacion(datos_app) {
 
-        if (datos_app.Notificacion)
-
-
-            SrvUsuarios.CambioModulo(datos_app.AplicacionCodigo).then(function (response) {
-
-                try {
-                    if (response != null) {
-
-                        if (response.Notificacion != null)
-                            throw new Error(response.Notificacion.Mensaje);
-                        else {
-                            if (response.JwtToken != null && response.JwtToken != "") {
-                                sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
-                                SessionStorageToken(response);
-                                //#!/Master.html
-                                window.location.assign('Master.html');
-
-                            } else {
-                                LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
-                            }
-                        }
-
-                    }
-                } catch (e) {
-                    $('#wait').hide();
-                    swal.fire({
-                        title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-                    });
-                }
-
-            }, function errorCallback(response) {
-                $('#wait').hide();
-                swal.fire({
-                    title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-                });
-            });
-
-    };
-
-    function CargarDatosMaster() {
-
-        var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
-        var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
-        var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
-
-        if (lista_empresas != undefined || lista_empresas != null) {
-            $scope.ListadoEmpresas = lista_empresas;
-
-            if (datos_usuario != undefined || datos_usuario != null) {
-                $('#LblUsuarioNombre').text(datos_usuario[0].StrNombre);
-                $('#LblUsuarioCodigo').text(datos_usuario[0].StrIdUsuario);
-                $('#LblUsuarioMail').text(datos_usuario[0].StrMail);
-
-                for (var i = 0; i < lista_empresas.length; i++) {
-                    if (datos_usuario[0].IntEmpresaAd == lista_empresas[i].IntIdEmpresa)
-                        $('#LblEmpresaAutenticada').text(lista_empresas[i].StrEmpresa);
-                }
-            }
-        }
-
-        if (datos_usuario != undefined || datos_usuario != null)
-            sessionStorage.setItem("AplicacionCodigo", datos_usuario[0].Aplicacion);
-
-        if (lista_modulos != undefined || lista_modulos != null) {
-            $scope.ListadoAplicaciones = lista_modulos;
-
-            var cod_app = sessionStorage.getItem("AplicacionCodigo");
-            if (cod_app == null) {
-                $('#LblAplicacionActual').text(lista_modulos[0].AplicacionDescripcion);
-            }
-            else {
-                for (var i = 0; i < lista_modulos.length; i++) {
-                    if (lista_modulos[i].AplicacionCodigo == cod_app)
-                        $('#LblAplicacionActual').text(lista_modulos[i].AplicacionDescripcion);
-                }
-            }
-        }
-
-    };
-
-    $scope.CerrarSession = function () {
-        SrvUsuarios.CerrarSession().then(function (Datos) {
-            sessionStorage.clear();
-            window.location.assign("../../Views/Pages/Login/Autenticacion.html");
-        });
-    }
+		if (datos_app.Notificacion)
 
 
-    var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+			SrvUsuarios.CambioModulo(datos_app.AplicacionCodigo).then(function (response) {
+
+				try {
+					if (response != null) {
+
+						if (response.Notificacion != null)
+							throw new Error(response.Notificacion.Mensaje);
+						else {
+							if (response.JwtToken != null && response.JwtToken != "") {
+								sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
+								SessionStorageToken(response);
+								//#!/Master.html
+								window.location.assign('Master.html');
+
+							} else {
+								LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
+							}
+						}
+
+					}
+				} catch (e) {
+					$('#wait').hide();
+					swal.fire({
+						title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+					});
+				}
+
+			}, function errorCallback(response) {
+				$('#wait').hide();
+				swal.fire({
+					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
+			});
+
+	};
+
+	function CargarDatosMaster() {
+
+		var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
+		var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+		var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+
+		if (lista_empresas != undefined || lista_empresas != null) {
+			$scope.ListadoEmpresas = lista_empresas;
+
+			if (datos_usuario != undefined || datos_usuario != null) {
+				$('#LblUsuarioNombre').text(datos_usuario[0].StrNombre);
+				$('#LblUsuarioCodigo').text(datos_usuario[0].StrIdUsuario);
+				$('#LblUsuarioMail').text(datos_usuario[0].StrMail);
+
+				for (var i = 0; i < lista_empresas.length; i++) {
+					if (datos_usuario[0].IntEmpresaAd == lista_empresas[i].IntIdEmpresa)
+						$('#LblEmpresaAutenticada').text(lista_empresas[i].StrEmpresa);
+				}
+			}
+		}
+
+		if (datos_usuario != undefined || datos_usuario != null)
+			sessionStorage.setItem("AplicacionCodigo", datos_usuario[0].Aplicacion);
+
+		if (lista_modulos != undefined || lista_modulos != null) {
+			$scope.ListadoAplicaciones = lista_modulos;
+
+			var cod_app = sessionStorage.getItem("AplicacionCodigo");
+			if (cod_app == null) {
+				$('#LblAplicacionActual').text(lista_modulos[0].AplicacionDescripcion);
+			}
+			else {
+				for (var i = 0; i < lista_modulos.length; i++) {
+					if (lista_modulos[i].AplicacionCodigo == cod_app)
+						$('#LblAplicacionActual').text(lista_modulos[i].AplicacionDescripcion);
+				}
+			}
+		}
+
+	};
+
+	$scope.CerrarSession = function () {
+		SrvUsuarios.CerrarSession().then(function (Datos) {
+			sessionStorage.clear();
+			window.location.assign("../../Views/Pages/Login/Autenticacion.html");
+		});
+	}
+
+
+	var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
 
 
-    SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
-        Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado, datos_usuario[0].IntModoCo);
-    });
+	SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
+		Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado, datos_usuario[0].IntModoCo);
+	});
 
-    try {
-        //Actualizar Parametros Generales Config
-        $rootScope.ActualizarParametrosGeneralesConfig = function () {
-            SrvParametrosGenerales.Obtener().then(function (data) {
-                var d = data.Datos;
-                ptro_gen_valor_decimales = d.IntDecimalesAdm;
-                ptro_gen_valor_decimales_d = d.IntDecimalesAdmD;
-                ptro_gen_precio_decimales = d.IntDecimalesPrecio;
-                ptro_gen_cantidad_decimales = d.IntDecimalesCan;
-                ptro_gen_porcentaje_decimales = d.IntDecimalesPorcentaje;
-                ptro_gen_IntInventarioLote = d.IntInventarioLote;
-                ptro_gen_IntInvTalla = d.IntInvTalla;
-                ptro_gen_IntInvColor = d.IntInvColor;
-            });
-        }
-        //Actualizar 
-        $rootScope.ActualizarParametrosGeneralesConfig();
+	try {
+		//Actualizar Parametros Generales Config
+		$rootScope.ActualizarParametrosGeneralesConfig = function () {
+			SrvParametrosGenerales.Obtener().then(function (data) {
+				var d = data.Datos;
+				ptro_gen_valor_decimales = d.IntDecimalesAdm;
+				ptro_gen_valor_decimales_d = d.IntDecimalesAdmD;
+				ptro_gen_precio_decimales = d.IntDecimalesPrecio;
+				ptro_gen_cantidad_decimales = d.IntDecimalesCan;
+				ptro_gen_porcentaje_decimales = d.IntDecimalesPorcentaje;
+				ptro_gen_IntInventarioLote = d.IntInventarioLote;
+				ptro_gen_IntInvTalla = d.IntInvTalla;
+				ptro_gen_IntInvColor = d.IntInvColor;
+			});
+		}
+		//Actualizar 
+		$rootScope.ActualizarParametrosGeneralesConfig();
 
-    } catch (e) {
+	} catch (e) {
 
-    }
+	}
 
 });
 
 app.controller("homeController", function ($scope, $location, $route) {
-    $('#lbltituloPagina').text("");
-    $('#lblRutaPagina').text("Inicio");
+	$('#lbltituloPagina').text("");
+	$('#lblRutaPagina').text("Inicio");
 
 
 });
