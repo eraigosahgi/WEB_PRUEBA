@@ -220,7 +220,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
         [JwtAuthentication]
         [HttpPut]
         [Route("api/Festivos/Actualizar")]
-        public HttpResponseMessage Actualizar(TblFestivos TblFestivo)
+        public HttpResponseMessage Actualizar(TblFestivos TblFestivos)
         {
             try
             {
@@ -229,7 +229,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 
                 Ctrl_Festivos _TblFestivos = new Ctrl_Festivos(auth);
 
-                TblFestivos TblFestivos = _TblFestivos.Actualizar(TblFestivo);
+                TblFestivos TblFestivo = _TblFestivos.Actualizar(TblFestivos);
 
                 var resultado = new
                 {
@@ -240,7 +240,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
                     Datos = new
                     {
                         TblFestivos.IdSeguridad,
-                        TblFestivos.DatFecha
+                        TblFestivos.DatFecha,
 
                     }
                 };
@@ -265,18 +265,18 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/Festivos/Eliminar")]
-        public HttpResponseMessage Eliminar(DateTime codigo_festivo)
+        public HttpResponseMessage Eliminar(Guid IdSeguridad)
         {
             try
             {
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_Festivos _TblFestivos = new Ctrl_Festivos(auth);
 
-                TblFestivos TblFestivos = _TblFestivos.Consultar(codigo_festivo);
+                TblFestivos TblFestivos = _TblFestivos.Consultar(IdSeguridad);
 
-                TblFestivos = _TblFestivos.Eliminar(TblFestivos);
+                TblFestivos = _TblFestivos.Eliminar(IdSeguridad);
 
                 var resultado = new
                 {

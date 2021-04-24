@@ -30,6 +30,17 @@ namespace HGICtrlNomina.Maestros
             return datos;
         }
 
+        #region IdSeguridad
+        public TblFestivos Consultar(Guid IdSeguridad)
+        {
+
+            var datos = (from item in context.TblFestivos
+                         where item.IdSeguridad == IdSeguridad
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+        #endregion
 
         #region ConsultarFestivoPorFecha
         /// <summary>
@@ -76,14 +87,13 @@ namespace HGICtrlNomina.Maestros
         public TblFestivos Insertar(TblFestivos objeto)
         {
             TblFestivos objeto_retorno = null;
-           
 
             try
             {
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = this.Add(objeto_retorno);
+                objeto_retorno = this.Add(objeto);
             }
             catch (Exception e)
             {
@@ -97,7 +107,6 @@ namespace HGICtrlNomina.Maestros
 
             return objeto_retorno;
         }
-
         #endregion 
 
         #region Actualizar
@@ -117,11 +126,13 @@ namespace HGICtrlNomina.Maestros
                     throw new ApplicationException("No se encontraron datos.");
 
                 objeto_retorno = Consultar(objeto.DatFecha);
+
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
-
                 objeto_retorno.DatFecha = objeto.DatFecha;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+
 
                 objeto_retorno = this.Edit(objeto_retorno);
 
@@ -139,40 +150,46 @@ namespace HGICtrlNomina.Maestros
             return objeto_retorno;
         }
 
-        #endregion 
+        #endregion
 
         #region Eliminar
         /// <summary>
-        /// Eliminar
+        /// Elimina un registro de TblFestivos
         /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblFestivos Eliminar(TblFestivos objeto)
+        /// <param name="objeto"></param>
+        /// <returns></returns>
+        public TblFestivos Eliminar(Guid IdSeguridad)
         {
             TblFestivos objeto_retorno = null;
 
             try
             {
-                if (objeto == null)
+                if (IdSeguridad == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                this.Delete(objeto);
-                objeto_retorno = objeto;
+                objeto_retorno = Consultar(IdSeguridad);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+              
+                this.Delete(objeto_retorno);
+
             }
             catch (Exception e)
             {
                 string mensaje_adicional = string.Empty;
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.DatFecha);
+                if (IdSeguridad != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto_retorno);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
             }
 
             return objeto_retorno;
         }
 
-        #endregion 
+        #endregion
 
     }
 }
