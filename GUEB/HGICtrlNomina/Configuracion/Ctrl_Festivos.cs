@@ -130,9 +130,14 @@ namespace HGICtrlNomina.Maestros
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
+				//Se debe Eliminar ya que se esta intando modificar la clave primaria de la tabla.
+				objeto_retorno = Eliminar(IdSeguridad);
+
+				//Se actualiza el nuevo valor
                 objeto_retorno.DatFecha = objeto.DatFecha;
 
-                objeto_retorno = this.Edit(objeto_retorno);
+				//Se inserta nuevamente el registro modificado, ya que EntityFramework, no permite la modificacion de la clave primaria.
+                objeto_retorno = this.Add(objeto_retorno);
 
             }
             catch (Exception e)
