@@ -239,8 +239,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
                     auth.App_Opcion_Usuario.Imprimir,
                     Datos = new
                     {
-                        TblFestivos.IdSeguridad,
-                        TblFestivos.DatFecha,
+                        TblFestivo.IdSeguridad,
+                        TblFestivo.DatFecha,
 
                     }
                 };

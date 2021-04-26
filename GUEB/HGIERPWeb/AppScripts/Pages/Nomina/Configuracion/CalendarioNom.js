@@ -27,7 +27,7 @@ var Datos_CalendarioNom_IntAno = 0,
     Datos_CalendarioNom_IntNovedadesP = 0,
     Datos_CalendarioNom_IdSeguridad = "",
     txt_hgi_CalendarioNom_DatFechaInicial = new Date().toDateString();
-    txt_hgi_CalendarioNom_DatFechaFinal = new Date().toDateString();
+txt_hgi_CalendarioNom_DatFechaFinal = new Date().toDateString();
 
 //Controlador de Consulta de Grid
 app.controller('ConsultaCalendarioNomController', function ConsultaCalendarioNomController($scope, $rootScope, $location, SrvCalendarioNom, SrvFestivos) {
@@ -811,7 +811,22 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                     mode: "row",
                     allowUpdating: true,
                     allowAdding: true,
-                    allowDeleting: true
+                    allowDeleting: true,
+
+                    "texts": {
+                        addRow: "Agregar una fila",
+                        cancelAllChanges: "Descartar cambios",
+                        cancelRowChanges: "Cancelar",
+                        confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                        deleteRow: "Eliminar",
+                        editRow: "Editar",
+                        saveAllChanges: "Salvar cambios",
+                        saveRowChanges: "Salvar",
+                        undeleteRow: "Recuperar",
+                        validationCancelChanges: "Cancelar cambios"
+
+                    },
+
                 },
                 "export": {
                     enabled: true,
@@ -884,8 +899,8 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                                {
                                    DatFecha: e.newData.DatFecha,
                                }
-                        })
-                    },
+                    })
+                },
 
                 //Eliminar
                 onRowRemoved: function (e) {
@@ -893,11 +908,12 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                         AlmacenFestivos.push([{
                             type: "remove",
                             key: Data.IdSeguridad
+
                         }]);
+
                     })
+
                 },
-
-
 
                 onToolbarPreparing: function (e) {
                     var dataGrid = e.component;
