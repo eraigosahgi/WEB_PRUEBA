@@ -220,7 +220,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
         [JwtAuthentication]
         [HttpPut]
         [Route("api/Festivos/Actualizar")]
-        public HttpResponseMessage Actualizar(TblFestivos TblFestivos)
+        public HttpResponseMessage Actualizar(TblFestivos TblFestivo, Guid IdSeguridad)
         {
             try
             {
@@ -229,7 +229,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 
                 Ctrl_Festivos _TblFestivos = new Ctrl_Festivos(auth);
 
-                TblFestivos TblFestivo = _TblFestivos.Actualizar(TblFestivos);
+                TblFestivos TblFestivos = _TblFestivos.Actualizar(TblFestivo, IdSeguridad);
 
                 var resultado = new
                 {

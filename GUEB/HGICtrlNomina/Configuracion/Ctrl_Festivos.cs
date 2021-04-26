@@ -107,7 +107,7 @@ namespace HGICtrlNomina.Maestros
 
             return objeto_retorno;
         }
-        #endregion 
+        #endregion
 
         #region Actualizar
         /// <summary>
@@ -116,7 +116,7 @@ namespace HGICtrlNomina.Maestros
         /// <param name="objeto">datos del objeto</param>
         /// <param name="codigo">código actual</param>
         /// <returns>objeto</returns>
-        public TblFestivos Actualizar(TblFestivos objeto)
+        public TblFestivos Actualizar(TblFestivos objeto, Guid IdSeguridad)
         {
             TblFestivos objeto_retorno = null;
 
@@ -125,14 +125,12 @@ namespace HGICtrlNomina.Maestros
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = Consultar(objeto.DatFecha);
+                objeto_retorno = Consultar(IdSeguridad);
 
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
                 objeto_retorno.DatFecha = objeto.DatFecha;
-                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
-
 
                 objeto_retorno = this.Edit(objeto_retorno);
 
@@ -150,7 +148,7 @@ namespace HGICtrlNomina.Maestros
             return objeto_retorno;
         }
 
-        #endregion
+        #endregion 
 
         #region Eliminar
         /// <summary>

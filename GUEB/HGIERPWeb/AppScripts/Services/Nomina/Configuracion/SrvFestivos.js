@@ -45,8 +45,8 @@
     }
 
     //Editar
-    this.Editar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Festivos/Actualizar/' , data: datos, method: 'Put' }).then(function (response) {
+    this.Editar = function (IdSeguridad, datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Festivos/Actualizar?IdSeguridad=' + IdSeguridad, data: datos, method: 'Put' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

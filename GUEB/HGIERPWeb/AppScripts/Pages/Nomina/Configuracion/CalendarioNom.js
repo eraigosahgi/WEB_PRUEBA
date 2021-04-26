@@ -869,14 +869,15 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                 onRowUpdating: function (e) {
                     console.log("Actualizando " + e.newData.DatFecha);
 
-                    var ObjFestivos = ({
-                        
-                        
+                    var ObjFestivosActualizar = ({
+
+
                         DatFecha: e.newData.DatFecha,
 
-                    });
+                    })
 
-                    SrvFestivos.Editar(ObjFestivos).then(function (data) {
+
+                    SrvFestivos.Editar(e.key, ObjFestivosActualizar).then(function (data) {
 
                         var FestivosActualizado =
 
@@ -891,7 +892,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                     SrvFestivos.Eliminar(e.data.IdSeguridad).then(function (Data) {
                         AlmacenFestivos.push([{
                             type: "remove",
-                            key: data.IdSeguridad
+                            key: Data.IdSeguridad
                         }]);
                     })
                 },
