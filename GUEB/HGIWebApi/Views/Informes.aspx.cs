@@ -46,6 +46,7 @@ namespace HGIWebApi.Views
 
 					switch (condicion_grupo_reporte.InformePadre)
 					{
+						//Informes Documentos - Administrativo
 						case "2310411":
 							{
 								Ctrl_IDocumentos IDocumentos = new Ctrl_IDocumentos(auth, tblempresa);
@@ -59,10 +60,24 @@ namespace HGIWebApi.Views
 								}
 								break;
 							}
-
+						//Informes Contables
 						case "2420412":
 							{
 								Ctrl_IContable IContable = new Ctrl_IContable(auth, tblempresa);
+								try
+								{
+									Inf = IContable.GenerarInforme(Inf, auth, condicion_grupo_reporte);
+								}
+								catch (Exception ex)
+								{
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes, ", ex));
+								}
+								break;
+							}
+						//Informes liquidación - Nómina
+						case "2530421":
+							{
+								Ctrl_INomina IContable = new Ctrl_INomina(auth, tblempresa);
 								try
 								{
 									Inf = IContable.GenerarInforme(Inf, auth, condicion_grupo_reporte);

@@ -55,8 +55,9 @@ app.service('SrvInformes', function ($http, $location, $q) {
 		});
 	}
 
-	this.ObtenerCamposNomina = function (informe) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/InformeNomina/ConsultarCampos?informe=' + informe).then(function (response) {
+
+	this.ObtenerCamposNominaLiquidacion = function (informe) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/InformeNomina/ConsultarCamposLiquidacion?informe=' + informe).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

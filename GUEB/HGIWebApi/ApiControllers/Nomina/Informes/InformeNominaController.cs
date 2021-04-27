@@ -20,8 +20,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Informes
 
 		[JwtAuthentication]
 		[HttpGet]
-		[Route("api/InformeNomina/ConsultarCampos")]
-		public HttpResponseMessage ConsultarCampos(string Informe, bool valida_permiso = true)
+		[Route("api/InformeNomina/ConsultarCamposLiquidacion")]
+		public HttpResponseMessage ConsultarCamposLiquidacion(string Informe, bool valida_permiso = true)
 		{
 			try
 			{

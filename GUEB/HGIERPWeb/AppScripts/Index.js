@@ -259,7 +259,10 @@ app.config(function ($routeProvider) {
 	.when("/PlanillaPago", {
 		templateUrl: '/Views/Pages/Nomina/Informes/PlanillaPago.html'
 	})
-
+	.when("/InformesNomina", {
+		templateUrl: '/Views/Pages/Nomina/Informes/InformeLiquidacion.html'
+	})
+	
 
 	.otherwise({
 		templateUrl: '/Views'

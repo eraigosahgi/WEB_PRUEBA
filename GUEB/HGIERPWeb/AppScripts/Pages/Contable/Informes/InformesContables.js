@@ -218,6 +218,7 @@ app.controller('InformesContablesController', function InformesContablesControll
 			}
 
 			MostrarFiltros();
+
 			dataGrid = $("#Informes").dxDataGrid({
 				height: 310,
 				dataSource: ProcesarCamposDefecto(Lista_Campos_Defecto),
