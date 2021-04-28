@@ -106,12 +106,12 @@ namespace HGICtrlGeneral.Usuarios
 
 				//Proceso de evaluación para ejecutar script de actualización para el menu
 				try
-				{					
+				{
 					var edicion = (from permiso in context.TblOpciones
 								   where permiso.IdOpcion.Equals("2310145")
 								   && permiso.Edicion != -1
 								   select permiso).FirstOrDefault();
-					
+
 					if (edicion != null)
 					{
 						string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
@@ -482,16 +482,37 @@ namespace HGICtrlGeneral.Usuarios
 		/// <param name="modo">modo 0:PCGA - 1:NIIF</param>
 		/// <param name="valor_letras"></param>
 		/// <returns></returns>
-		public TblUsuarios ActualizarPeriodo(string codigo_usuario, short anyo, short periodo, short empresa_codigo, short modo, string valor_letras)
+		public TblUsuarios ActualizarPeriodo(string codigo_usuario, short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, string codigo_app = "")
 		{
 			TblUsuarios datos_usuario = null;
 			TblUsuarios objeto_retorno = null;
 			try
 			{
 				datos_usuario = Consultar(codigo_usuario);
-				datos_usuario.IntEmpresaAd = empresa_codigo;
-				datos_usuario.IntAnoAd = anyo;
-				datos_usuario.IntPeriodoAd = periodo;
+				switch (codigo_app)
+				{
+					case "24":
+						datos_usuario.IntPeriodoCo = periodo;
+						datos_usuario.IntAnoCo = anyo;
+						datos_usuario.IntEmpresaCo = empresa_codigo;
+						break;
+					case "25":
+						datos_usuario.IntPeriodoNo = periodo;
+						datos_usuario.IntAnoNo = anyo;
+						datos_usuario.IntEmpresaNo = empresa_codigo;
+						break;
+					case "26":
+						datos_usuario.IntPeriodoPo = periodo;
+						datos_usuario.IntAnoPo = anyo;
+						datos_usuario.IntEmpresaPo = empresa_codigo;
+						break;
+					default:
+						datos_usuario.IntPeriodoAd = periodo;
+						datos_usuario.IntAnoAd = anyo;
+						datos_usuario.IntEmpresaAd = empresa_codigo;
+						break;
+				}
+
 				datos_usuario.IntModoCo = modo;
 				datos_usuario.StrMoneda = (string.IsNullOrEmpty(valor_letras) || valor_letras.Equals("undefined") || valor_letras.Equals("null")) ? string.Empty : valor_letras;
 

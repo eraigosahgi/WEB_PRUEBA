@@ -1,6 +1,6 @@
 ﻿
 
-app.controller('CambioPeriodoController', function CambioPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvUsuarios, SrvCalendario) {
+app.controller('CambioPeriodoController', function CambioPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvUsuarios, SrvCalendario, SrvCalendarioNom) {
 
 	//Se definen titulos para la pagina y su ubicación
 	$('#lbltituloPagina').text("Cambio Periodo");
@@ -15,8 +15,6 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 	var GrupoValidarCambioPeriodo = "GrupoValidarCambioPeriodo";
 
 	$("#summaryCambioPeriodo").dxValidationSummary({ validationGroup: GrupoValidarCambioPeriodo });
-
-
 
 	$rootScope.cambiarPeriodo = function () {
 		Set_Anyo(datos_usuario[0].IntAnoAd);
@@ -73,44 +71,61 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 	}
 
 	$scope.TeclaEnterAnyoCtrl = function (Codigo) {
-		console.log("Si esta llenando ");
-		SrvCalendario.ConsultarSinPermiso(Codigo).then(function (data) {
 
-			try {
-				Datos_hgi_Periodo = data;
+		var cod_app = sessionStorage.getItem("AplicacionCodigo");
 
-				$('#txt_lista_Periodo').dxSelectBox({
-					dataSource: data
-				});
-				if (data != '') {
-					//Actualiza el periodo en el MasterPage
-					//Actualizar_Periodo_Master_Page(data);
+		if (cod_app == 25) {
+			SrvCalendarioNom.ConsultarSinPermiso(Codigo).then(function (data) {
 
-					if (datos_usuario[0].IntAnoAd == Codigo) {
-						Set_Periodo(datos_usuario[0].IntPeriodoAd);
-					} else {
-						Set_Periodo(data[0].Codigo);
-					}
+				try {
+					LlenarFiltroPeriodo(data, Codigo);
+				} catch (e) {
+					$('#wait').hide();
+					LoadSwalBasic('warning', 'Notificación', e.message, 'btn btn-warning', 'Aceptar');
 				}
-			} catch (e) {
+
+			}, function errorCallback(response) {
 				$('#wait').hide();
-				LoadSwalBasic('warning', 'Notificación', e.message, 'btn btn-warning', 'Aceptar');
-			}
+				LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
+			});
+		} else {
+			SrvCalendario.ConsultarSinPermiso(Codigo).then(function (data) {
 
-		}, function errorCallback(response) {
-			$('#wait').hide();
-			LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
-		});
+				try {
+					LlenarFiltroPeriodo(data, Codigo);
+				} catch (e) {
+					$('#wait').hide();
+					LoadSwalBasic('warning', 'Notificación', e.message, 'btn btn-warning', 'Aceptar');
+				}
 
+			}, function errorCallback(response) {
+				$('#wait').hide();
+				LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
+			});
+		}
 	};
 
+	function LlenarFiltroPeriodo(data, Codigo) {
+		/*$('#txt_lista_Periodo').dxSelectBox({
+			dataSource: data
+		});*/
+		if (data != '') {
+			Actualiza_Maestro_Periodo(data);
+			//Actualiza el periodo en el MasterPage
+			//Actualizar_Periodo_Master_Page(data);
 
-
+			if (datos_usuario[0].IntAnoAd == Codigo) {
+				Set_Periodo(datos_usuario[0].IntPeriodoAd);
+			} else {
+				Set_Periodo(data[0].Codigo);
+			}
+		}
+	}
 
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'Anyo',
 		//urlapi: '/api/ParametrosAnyo/Consultar?valida_permiso=false',
-		urlapi: '/api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false',
+		urlapi: (sessionStorage.getItem("AplicacionCodigo") == "25") ? '/api/CalendarioNom/ConsultarAnyo?valida_permiso=false' : '/api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false',
 		ValidarVacio: true,
 		index: 1,
 		LargoCodigo: 3,
@@ -179,8 +194,6 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 			message: "El valor en letras no puede ser mayor a 50 caracteres"
 		}]
 	});
-
-
 
 	//Guardar cambio periodo.
 	function GuardarPeriodo() {

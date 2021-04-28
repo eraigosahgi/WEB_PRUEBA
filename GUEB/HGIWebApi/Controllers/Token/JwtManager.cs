@@ -120,16 +120,17 @@ namespace WebApi.Jwt
 					///*********************************
 					//obtenemos los usuarios conectados
 					var numero_usuarios_conectados = ctrl_usuario.NumUsuariosConectados(usuario_codigo);
+					short periodo_actual_modulo = 0, anyo_actual_modulo = 0, empresa_actual_modulo = 0;
 
 					int total_usuarios_conectados = numero_usuarios_conectados.Count();
-					short Modulo = 0;
+					short Modulo = Convert.ToInt16(licencia_autenticacion.AplicacionCodigo);
 					try
 					{
 						//creamos un nuevo guid en el campo idToken, para validar en los permisos si ingreso el mismo usuario en otra sesión.
 						datos_usuarios.IdToken = Guid.NewGuid();
 
 						//Creamos una lista para valida rcual fue el ultimo modulo usado
-						List<UltimoIngreso> Lista_UltimoIngreso = new List<UltimoIngreso>()  {
+						/*List<UltimoIngreso> Lista_UltimoIngreso = new List<UltimoIngreso>()  {
 							new UltimoIngreso { modulo= 1,  fecha=datos_usuarios.DatUaAd},
 							new UltimoIngreso { modulo= 2,  fecha=datos_usuarios.DatUaCo},
 							new UltimoIngreso { modulo= 3,  fecha=datos_usuarios.DatUaNo},
@@ -137,7 +138,7 @@ namespace WebApi.Jwt
 						};
 
 						//Validamos cual fue el ultimo modulo al que ingreso el usuario
-						Modulo = Lista_UltimoIngreso.OrderByDescending(x => x.fecha).FirstOrDefault().modulo;
+						Modulo = Lista_UltimoIngreso.OrderByDescending(x => x.fecha).FirstOrDefault().modulo;*/
 
 						datos_usuarios.IntEstadoAd = 0;
 						datos_usuarios.IntEstadoCo = 0;
@@ -146,17 +147,33 @@ namespace WebApi.Jwt
 						//Colocamos todos los modulos usados en cero(0) para colocar en 1(en uso o conectado) solo al modulo actual
 						switch (Modulo)
 						{
-							case 1:
+							case 23:
+								periodo_actual_modulo = datos_usuarios.IntPeriodoAd;
+								anyo_actual_modulo = datos_usuarios.IntAnoAd;
+								empresa_actual_modulo = datos_usuarios.IntEmpresaAd;
 								datos_usuarios.IntEstadoAd = 1;
+								datos_usuarios.DatUaAd = Cl_Fecha.GetFecha();
 								break;
-							case 2:
+							case 24:
+								periodo_actual_modulo = datos_usuarios.IntPeriodoCo;
+								anyo_actual_modulo = datos_usuarios.IntAnoCo;
+								empresa_actual_modulo = datos_usuarios.IntEmpresaCo;
 								datos_usuarios.IntEstadoCo = 1;
+								datos_usuarios.DatUaCo = Cl_Fecha.GetFecha();
 								break;
-							case 3:
+							case 25:
+								periodo_actual_modulo = datos_usuarios.IntPeriodoNo;
+								anyo_actual_modulo = datos_usuarios.IntAnoNo;
+								empresa_actual_modulo = datos_usuarios.IntEmpresaNo;
 								datos_usuarios.IntEstadoNo = 1;
+								datos_usuarios.DatUaNo = Cl_Fecha.GetFecha();
 								break;
-							case 4:
+							case 26:
+								periodo_actual_modulo = datos_usuarios.IntPeriodoPo;
+								anyo_actual_modulo = datos_usuarios.IntAnoPo;
+								empresa_actual_modulo = datos_usuarios.IntEmpresaPo;
 								datos_usuarios.IntEstadoPo = 1;
+								datos_usuarios.DatUaPo = Cl_Fecha.GetFecha();
 								break;
 							default:
 								break;
@@ -176,9 +193,9 @@ namespace WebApi.Jwt
 						item.StrNombre,
 						item.StrMail,
 						item.IntPerfil,
-						item.IntEmpresaAd,
-						item.IntAnoAd,
-						item.IntPeriodoAd,
+						IntEmpresaAd = empresa_actual_modulo,
+						IntAnoAd = anyo_actual_modulo,
+						IntPeriodoAd = periodo_actual_modulo,
 						item.IntModoCo,
 						item.StrMoneda,
 						Aplicacion = licencia_autenticacion.AplicacionCodigo,
@@ -249,9 +266,9 @@ namespace WebApi.Jwt
 							new Claim("EdicionAplicativo",licencia_autenticacion.EdicionAplicativo.ToString()),
 							new Claim("IpServicios",respuesta_licenciamiento.IP),
 
-							new Claim("UsuarioCodigoEmpresa",datos_usuarios.IntEmpresaAd.ToString()),
-							new Claim("UsuarioAnyo",datos_usuarios.IntAnoAd.ToString()),
-							new Claim("UsuarioPeriodo",datos_usuarios.IntPeriodoAd.ToString()),
+							new Claim("UsuarioCodigoEmpresa",empresa_actual_modulo.ToString()),
+							new Claim("UsuarioAnyo",anyo_actual_modulo.ToString()),
+							new Claim("UsuarioPeriodo",periodo_actual_modulo.ToString()),
 							new Claim("UsuarioEstado",datos_usuarios.IntEstadoAd.ToString()),
 							new Claim("UsuarioEstacion",(datos_usuarios.StrEstacionAd==null)?string.Empty:datos_usuarios.StrEstacionAd.ToString()),
 							new Claim("UsuarioFechaUa",(datos_usuarios.DatUaAd==null)? Cl_Fecha.GetFecha().ToString():datos_usuarios.DatUaAd.ToString()),
@@ -495,7 +512,7 @@ namespace WebApi.Jwt
 				Ctrl_Usuarios ctrl_usuarios = new Ctrl_Usuarios(modelo_autenticacion);
 
 				//Actualizar información cambio de periodo usuario.
-				TblUsuarios usuario_actualizado = ctrl_usuarios.ActualizarPeriodo(datos_token.CodigoUsuario, anyo, periodo, empresa_codigo, modo, valor_letras);
+				TblUsuarios usuario_actualizado = ctrl_usuarios.ActualizarPeriodo(datos_token.CodigoUsuario, anyo, periodo, empresa_codigo, modo, valor_letras, codigo_app);
 
 				if (usuario_actualizado != null)
 				{
@@ -612,7 +629,7 @@ namespace WebApi.Jwt
 			try
 			{
 				RespuestaLicenciamiento respuesta_licencia = null;
-											
+
 				// obtiene el parámetro de configuración para almacenar los archivos físicos
 				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
 
