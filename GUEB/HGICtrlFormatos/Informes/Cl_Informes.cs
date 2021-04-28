@@ -552,7 +552,10 @@ namespace HGICtrlFormatos.Informes
 		}
 
 
-
+		public void Horizontal(bool Aplica)
+		{
+			Inf.Landscape = Aplica;
+		}
 
 		private void CrearCampoEnc(ref DevExpress.XtraReports.UI.PageHeaderBand Banda, byte Pnivel, string PCampo, string PNombre, int izq, int Arr, int Ancho, int Alto, byte PObjeto, byte PTipoDato, byte PAlin, byte PTotal, string PFuente, float PTamano, bool PNegrilla, int Pborde, System.Drawing.Color PColorFondo, System.Drawing.Color PcolorTexto, System.Drawing.Color PcolorBorde, byte PRotacion, string PFormato, bool PCrece, bool PAjusteLinea, string PScript)
 		{

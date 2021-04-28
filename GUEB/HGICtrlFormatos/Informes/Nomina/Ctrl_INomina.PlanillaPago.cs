@@ -1,5 +1,7 @@
 ﻿using DevExpress.XtraReports.UI;
 using HGICtrlGeneral;
+using HGICtrlNomina.Configuracion;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -54,15 +56,22 @@ namespace HGICtrlFormatos.Informes
 			Informe.CrearInforme(ref Inf, StrSql, "INFORME", auth, tblempresa);
 
 			PstrCaracteristicas = "Periodo " + auth.App_Parametros.UsuarioPeriodo + " de " + auth.App_Parametros.UsuarioAnyo;
-			PstrCaracteristicas += " Entre " + Cl_VariablesGlobales.FechaInicial + " y " + Cl_VariablesGlobales.FechaFinal;
 
+			Ctrl_CalendarioNom ctrl_calendario_nom = new Ctrl_CalendarioNom(autenticacion);
+			TblCalendarioNom datos_calendario = ctrl_calendario_nom.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
+
+			if (datos_calendario != null)
+			{
+				PstrCaracteristicas += " Entre " + datos_calendario.DatFechaInicial.Value.ToString(Cl_Fecha.formato_fecha_hginet) + " y " + datos_calendario.DatFechaFinal.Value.ToString(Cl_Fecha.formato_fecha_hginet);
+			}
+			
 			Array.Resize(ref Informe.ACampos, 0);
 
 			if (PGrupoReporte.Observaciones)
 			{
 				Informe.SetAnchoCampo(ref VCampos, 10, 5);
-				Informe.SetAnchoCampo(ref VCampos, 11, 255);
-				//AMTR Informe.Horizontal(true);
+				Informe.SetAnchoCampo(ref VCampos, 11, 245);
+				Informe.Horizontal(true);
 			}
 
 			PintAlto = 15;
@@ -115,21 +124,18 @@ namespace HGICtrlFormatos.Informes
 
 		public string SqlPlanilladePago(CondicionReporte PGrupoReporte)
 		{
-			string sql = "";
 			string StrSql = "";
 			string StrCondicion = "";
-
 
 			QuitaRelaciones();
 			SetRelaciones();
 			EvaluarListas(PGrupoReporte.GruposReporte, PGrupoReporte.ExpresadoEn);
 
-			StrCondicion = " Where QryLiquidacion.IntEmpresa = " + Cl_VariablesGlobales.EmpresaActual + Environment.NewLine;
-			StrCondicion += "And QryLiquidacion.IntAno = " + Cl_VariablesGlobales.AgnoActual + Environment.NewLine;
-			StrCondicion += "And QryLiquidacion.IntPeriodo = " + Cl_VariablesGlobales.PeriodoActual + Environment.NewLine;
+			StrCondicion = " Where QryLiquidacion.IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+			StrCondicion += "And QryLiquidacion.IntAno = " + autenticacion.App_Parametros.UsuarioAnyo + Environment.NewLine;
+			StrCondicion += "And QryLiquidacion.IntPeriodo = " + autenticacion.App_Parametros.UsuarioPeriodo + Environment.NewLine;
 
-			/* AMTR 
-			 * switch (PGrupoReporte.CboCombo1A.Text)
+			/* switch (PGrupoReporte.CboCombo1A.Text)
 			{
 				case "Nomina":
 					{
@@ -143,12 +149,7 @@ namespace HGICtrlFormatos.Informes
 						break;
 					}
 			}*/
-			// Select Case Forma.CboVacaciones.Text
-			// Case "General"
-			// StrCondicion += "And TblEmpleados.IntVacaciones = 0" & vbCrLf
-			// Case "Vacaciones"
-			// StrCondicion += "And TblEmpleados.IntVacaciones = 1" & vbCrLf
-			// End Select
+
 			StrCondicion += "And (TblEmpleados.intEstado = 9" + Environment.NewLine;
 			if (PGrupoReporte.Filtro1)
 			{
@@ -231,7 +232,7 @@ namespace HGICtrlFormatos.Informes
 			PintAlto = 15;
 			PintArr = 0;
 
-			//AMTRForma.GrupoReporte.EvaluaNivelGrupoNew(PintNivel, Pnivel, pBolNegrilla, PintArr, StrCodigo, StrDescripcion, Campo);
+			//AMTR Forma.GrupoReporte.EvaluaNivelGrupoNew(PintNivel, Pnivel, pBolNegrilla, PintArr, StrCodigo, StrDescripcion, Campo);
 			PGruposReporte.EvaluaNivelGrupoNew(PintNivel, ref Pnivel, ref pBolNegrilla, ref PintArr, ref StrCodigo, ref StrDescripcion, ref Campo);
 
 			if ((Pnivel.CboNivel.Text).Length == 0)

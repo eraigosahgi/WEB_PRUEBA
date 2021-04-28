@@ -72,6 +72,7 @@ namespace HGICtrlFormatos.Informes
 							//ImprimirNovedadesTurno(Forma.GrupoReporte, Fuente, Tamano);
 							break;
 						}
+					//Prenomina
 					case "25304213":
 						{
 							ImprimirPlanillaPago(ref Inf, condicion_grupo_reporte, Fuente, Tamano, auth);
@@ -153,6 +154,7 @@ namespace HGICtrlFormatos.Informes
 							GrupoReporte.ALista[6] = "Documento";
 							break;
 						}
+					//Prenomina
 					case "25304213":
 						{
 							GrupoReporte.ALista = new string[7];

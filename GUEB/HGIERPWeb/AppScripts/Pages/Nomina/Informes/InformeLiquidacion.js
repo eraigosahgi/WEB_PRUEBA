@@ -836,29 +836,29 @@
 });
 
 function TeclaEnterInformeContable_1() {
-	angular.element('#InformesContablesController').scope().TeclaEnterInformeContable_1Ctrl(txt_hgi_Lista_Filtro_1);
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_1Ctrl(txt_hgi_Lista_Filtro_1);
 }
 
 function TeclaEnterInformeContable_2() {
-	angular.element('#InformesContablesController').scope().TeclaEnterInformeContable_2Ctrl(txt_hgi_Lista_Filtro_2);
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_2Ctrl(txt_hgi_Lista_Filtro_2);
 }
 
 function TeclaEnterInformeContable_3() {
-	angular.element('#InformesContablesController').scope().TeclaEnterInformeContable_3Ctrl(txt_hgi_Lista_Filtro_3);
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_3Ctrl(txt_hgi_Lista_Filtro_3);
 }
 
 function TeclaEnterInformeContable_4() {
-	angular.element('#InformesContablesController').scope().TeclaEnterInformeContable_4Ctrl(txt_hgi_Lista_Filtro_4);
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_4Ctrl(txt_hgi_Lista_Filtro_4);
 }
 
 function TeclaEnterInformeContable_5() {
-	angular.element('#InformesContablesController').scope().TeclaEnterInformeContable_5Ctrl(txt_hgi_Lista_Filtro_5);
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_5Ctrl(txt_hgi_Lista_Filtro_5);
 }
 
 function TeclaEnterInformeContable_6() {
-	angular.element('#InformesContablesController').scope().TeclaEnterInformeContable_6Ctrl(txt_hgi_Lista_Filtro_6);
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_6Ctrl(txt_hgi_Lista_Filtro_6);
 }
 
 function TeclaEnterInformeContable_7() {
-	angular.element('#InformesContablesController').scope().TeclaEnterInformeContable_7Ctrl(txt_hgi_Lista_Filtro_7);
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_7Ctrl(txt_hgi_Lista_Filtro_7);
 }
