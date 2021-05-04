@@ -583,6 +583,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2530311.
+        /// </summary>
+        internal static string LiquidarPeriodoNom {
+            get {
+                return ResourceManager.GetString("LiquidarPeriodoNom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 231013.
         /// </summary>
         internal static string Localización {

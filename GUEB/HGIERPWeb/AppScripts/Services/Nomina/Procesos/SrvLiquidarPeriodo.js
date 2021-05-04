@@ -1,0 +1,19 @@
+﻿app.config(function ($httpProvider) {
+    $httpProvider.interceptors.push(myInterceptorToken);
+})
+
+app.service('SrvLiquidarPeriodo', function ($http, $location, $q) {
+
+    //LiquidarPeriodo
+    this.LiquidarPeriodo = function (banco, forma_pago, empleado) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/LiquidarPeriodo/Liquidar?banco=' + banco + '&forma_pago=' + forma_pago + '&empleado=' + empleado).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+});
+
+
