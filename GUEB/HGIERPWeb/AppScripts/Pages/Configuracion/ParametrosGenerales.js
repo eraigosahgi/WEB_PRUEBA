@@ -1,4 +1,11 @@
-﻿var GrupoValidarParametrosGenerales = "GrupoValidarParametrosGenerales";
+﻿Correos_Storage = [];
+AlmacenCorreos = new DevExpress.data.ArrayStore({
+    key: "IdSeguridad",
+    data: Correos_Storage
+});
+
+
+var GrupoValidarParametrosGenerales = "GrupoValidarParametrosGenerales";
 var opcion_permiso = 10532;
 app.controller('ParametrosGeneralesController', function ParametrosGeneralesController($scope, $rootScope, $location, SrvComboTabla, SrvParametrosGenerales, SrvFormatosNet) {
 
@@ -449,6 +456,106 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	}, function (response) {
 	});
 
+
+    /* CORREOS*/
+
+	//function LimpiarCorreos() {
+	//    Correos_Storage = [];
+
+	//    AlmacenCorreo = new DevExpress.data.ArrayStore({
+	//        key: "IdSeguridad",
+	//        data: []
+	//    });
+	//}
+
+    // Obtener la grid
+	$("#ParametrosGeneralesCorreos").dxDataGrid({
+	    dataSource: {
+	        store: AlmacenCorreos,
+	        reshapeOnPush: true
+	    },
+	    "export": {
+	        enabled: true,
+	        fileName: "Correos",
+	        id: "BtnExportar",
+	        allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+	    },
+	    rowAlternationEnabled: true,
+	    showRowLines: true,
+	    showColumnLines: true,
+	    showBorders: true,
+	    focusedRowEnabled: true,
+	    keyExpr: "IdSeguridad",
+	    filterRow: {
+	        visible: true,
+	        applyFilter: "auto"
+	    },
+	    headerFilter: {
+	        visible: true
+	    },
+	    paging: {
+	        pageSize: 10
+	    },
+	    pager: {
+	        showPageSizeSelector: true,
+	        allowedPageSizes: [10, 15, 20],
+	        showInfo: true
+	    },
+	    onToolbarPreparing: function (e) {
+	        var dataGrid = e.component;
+
+	        e.toolbarOptions.items.unshift({
+
+	            location: "after",
+	            widget: "dxButton",
+	            options: {
+	                icon: "refresh", elementAttr: { title: "Actualizar" },
+	                onClick: function () {
+	                    ObtenerCorreos();
+	                }
+	            }
+	        })
+	    },
+
+	    columns: [
+
+            {
+                caption: "Tipo",
+                dataField: "tipo",
+                dataType: "int",
+
+            }, {
+
+                caption: "Email Remite",
+                dataField: "tipo",
+                dataType: "int",
+
+            }, {
+
+                caption: "Nombre Remite",
+                dataField: "tipo",
+                dataType: "int",
+
+            }, {
+
+                caption: "Cuenta",
+                dataField: "tipo",
+                dataType: "int",
+
+            }, {
+
+                caption: "Email CCO",
+                dataField: "tipo",
+                dataType: "int",
+
+            }]
+	});
+
+
+    //Obtener la información de la grid
+
+
+	
 
 
 
