@@ -27,6 +27,9 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 
 			switch (aplicacion)
 			{
+				case 25:
+					CodigoOpcion = CodigosPermisos.NomFormatos;//Permiso Contable
+					break;
 				case 24:
 					CodigoOpcion = CodigosPermisos.ConFormatos;//Permiso Contable
 					break;

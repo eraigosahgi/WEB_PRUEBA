@@ -709,6 +709,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2530534.
+        /// </summary>
+        internal static string NomFormatos {
+            get {
+                return ResourceManager.GetString("NomFormatos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a .
         /// </summary>
         internal static string NomInformePlanillaPago {

@@ -349,6 +349,12 @@ namespace HGICtrlUtilidades
 					case 23:
 						aplicativo = "Happgi__"; break;
 
+					case 24:
+						aplicativo = "Happgi__"; break;
+
+					case 25:
+						aplicativo = "Happgi__"; break;
+
 					default:
 						throw new Exception(string.Format("El aplicativo con id {0} no se encuentra registrado.", id_aplicativo));
 				}

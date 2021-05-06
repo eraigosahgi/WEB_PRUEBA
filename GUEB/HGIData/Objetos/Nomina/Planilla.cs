@@ -28,7 +28,7 @@ namespace HGIData.Objetos.Nomina
 		public string CCostoDes { get; set; }
 		public string CCostoDesEmpl { get; set; }
 		public string CCostoEmpl { get; set; }
-		public string Çoncepto { get; set; }
+		public string Concepto { get; set; }
 		public string ConceptoDes { get; set; }
 		public decimal ConceptoValor { get; set; }
 		public decimal Ded { get; set; }

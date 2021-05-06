@@ -75,7 +75,7 @@ namespace HGICtrlFormatos
 					break;
 
 				case TipoFormato.Planilla:
-					//this.ColumnasPlanillaPago(ref dataSet, ref principal, nombre_tipo);
+					this.ColumnasNomPlanillaPago(ref dataSet, ref principal, nombre_tipo);
 					break;
 
 				case TipoFormato.Caso:

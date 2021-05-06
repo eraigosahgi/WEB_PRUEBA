@@ -1,6 +1,9 @@
 ﻿using DevExpress.XtraPrinting;
 using DevExpress.XtraReports.UI;
 using HGICtrlGeneral;
+using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.ManejoDatos;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -11,6 +14,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace HGICtrlFormatos.Informes
 {
@@ -52,7 +56,7 @@ namespace HGICtrlFormatos.Informes
 
 		public CamposInf[] ACampos;
 		public string StrScript;
-
+		public static string RutaExp = string.Empty;
 
 		public void ImprimeSeccion(GruposReporte PGruposReporte, NivelReporte Pnivel, byte PintNivel, Cl_VariablesGlobales.CamposInf[] VCampos, bool Psalto = false)
 		{
@@ -1607,6 +1611,177 @@ namespace HGICtrlFormatos.Informes
 			Inf.DataSource = dtset;
 			Inf.Landscape = false;
 		}
+
+		/// <summary>
+		/// Muestra el informe sin detalle 
+		/// </summary>
+		/// <param name="PFormato"></param>
+		/// <param name="SQL1"></param>
+		/// <param name="Reporte"></param>
+		/// <param name="PMail"></param>
+		/// <param name="PEnvio"></param>
+		/// <param name="PDestino"></param>
+		/// <param name="Empleado"></param>
+		/// <param name="PProceso">Codigo del proceso que llama el envio *=Todos;1=Administrativo;2=Contable;3=Nomina;4CRM</param>
+		/// <param name="auth"></param>
+		public void ImprimeDocumentoSinSubReporte(int PFormato, string SQL1, ref XtraReport Reporte, bool PMail, int PEnvio, int PDestino, string Empleado, string PProceso, ModeloAutenticacion auth)
+		{
+			Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, auth.App_Codigo, auth.App_Usuario);
+
+			try
+			{
+				Cmd.SelectSqlDataSetVariasTablas(SQL1, "Datos");
+				Reporte.DataSource = Cmd.ds.Tables["Datos"];
+				//Reporte.DataMember = "Datos";
+
+				if (Cmd.ds.Tables["Datos"].Rows.Count > 0)
+				{
+					try
+					{
+						Reporte.Watermark.Text = Cmd.ds.Tables[0].Rows[0]["MarcaAgua"].ToString();
+					}
+					catch (Exception ex) { }
+
+					Reporte.CreateDocument();
+
+					/*if (PMail)
+						DesplegarFormatoLote(Reporte, PFormato, PDestino, false, true, PEnvio, Empleado, "", 0, PProceso);
+					else*/
+
+					DesplegarFormato(ref Reporte, PDestino, true, Empleado, false, "0", auth);
+				}
+				else
+					throw new ApplicationException("El Documento no tiene datos");
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
+
+		public void DesplegarFormato(ref XtraReport Reporte, int destino, bool Mostrardialogo, string Ndoc, bool ImpLote, string PTransaccion, ModeloAutenticacion auth)
+		{
+			// Public Sub DesplegarFormato(ByRef Reporte As InformeDocumentosHgi, ByVal destino As Integer, ByVal Mostrardialogo As Boolean, ByVal Ndoc As String, ByVal ImpLote As Boolean)
+			Cursor currentCursor = Cursor.Current;
+
+			try
+			{
+				Cursor.Current = Cursors.WaitCursor;
+
+				// Reporte.Watermark.Text = "DOCUMENTO ANULADO"
+				// Reporte.Watermark.TextDirection = DirectionMode.ForwardDiagonal
+				// Reporte.Watermark.Font = New Font(Reporte.Watermark.Font.FontFamily, 40)
+				// Reporte.Watermark.ForeColor = Color.Red
+				// Reporte.Watermark.ImageTransparency = 150
+				// Reporte.Watermark.TextTransparency = 150
+				// Reporte.Watermark.ShowBehind = True
+				// Reporte.Watermark.PageRange = "1,3-5"
+
+				switch (destino)
+				{
+					case 0:
+						{
+							//		AMTR
+							//		FrmInforme FrmMuestraInformes = new FrmInforme();
+							//		FrmMuestraInformes.PrintControl1.PrintingSystem = Reporte.PrintingSystem;
+							//		// Dim ps As PrintingSystemBase = Reporte.PrintingSystem
+							//		// ps.SetCommandVisibility()
+							//		// FrmMuestraInformes.PrintControl1.PrintingSystem.SetCommandVisibility(New PrintingSystemCommand() {PrintingSystemCommand.ExportCsv, _
+							//		// PrintingSystemCommand.ExportTxt}, CommandVisibility.All)
+							//		// FrmMuestraInformes.PrintControl1.PrintingSystem.SetCommandVisibility(PrintingSystemCommand.ExportPdf, CommandVisibility.None)
+							//		FrmMuestraInformes.PrintControl1.PrintingSystem.SetCommandVisibility({
+							//			PrintingSystemCommand.ExportCsv,
+							//                   PrintingSystemCommand.ExportTxt,                        PrintingSystemCommand.ExportGraphic,
+							//                   PrintingSystemCommand.ExportHtm,                        PrintingSystemCommand.ExportMht,
+							//                   PrintingSystemCommand.SendMht,                        PrintingSystemCommand.SendRtf,
+							//                   PrintingSystemCommand.SendXls,                        PrintingSystemCommand.SendXlsx,
+							//                   PrintingSystemCommand.SendCsv,                        PrintingSystemCommand.SendTxt,
+							//                   PrintingSystemCommand.SendGraphic
+							//				                   }, CommandVisibility.None);
+							//		FrmMuestraInformes.PrintControl1.PrintingSystem.SetCommandVisibility({
+							//			PrintingSystemCommand.ExportPdf,
+							//                   PrintingSystemCommand.SendPdf,
+							//                   PrintingSystemCommand.ExportRtf,
+							//                   PrintingSystemCommand.ExportXlsx
+							//}, CommandVisibility.All);
+
+							//		if (ImpLote)
+							//		{
+							//			FrmMuestraInformes.GExportar.Visible = false;
+							//			FrmMuestraInformes.GImprimir.Visible = false;
+							//			FrmMuestraInformes.GSetup.Visible = false;
+							//			FrmMuestraInformes.GFondoPagina.Visible = false;
+							//		}
+							//		else
+							//		{
+							//			FrmMuestraInformes.GExportar.Visible = true;
+							//			FrmMuestraInformes.GImprimir.Visible = true;
+							//			FrmMuestraInformes.GSetup.Visible = true;
+							//			FrmMuestraInformes.GFondoPagina.Visible = true;
+							//		}
+
+							//		bool Dialogo = false;
+							//		if (Dialogo)
+							//		{
+							//			// FrmMuestraInformes.MinimizeBox = False
+							//			// FrmMuestraInformes.MaximizeBox = False
+							//			FrmMuestraInformes.WindowState = FormWindowState.Maximized;
+							//			FrmMuestraInformes.ShowDialog();
+							//		}
+							//		else
+							//		{
+							//			FrmMuestraInformes.MdiParent = Cl_VariablesGlobales.FormaPpal;
+							//			FrmMuestraInformes.Show();
+							//		}
+
+							break;
+						}
+
+					case 1:
+						{
+							//Reporte.Print();
+							break;
+						}
+					case 2:
+						{
+							RutaExp = Cl_Dms.ObtenerCarpeta(Cl_FuncionesBD.GetEmpresaCampoString("StrRutaDocumentos", auth.App_Parametros.UsuarioCodigoEmpresa), auth.Empresa_Identificacion, "1", auth.App_Parametros.UsuarioCodigoEmpresa, Cl_Dms.DmsTipo.Documento, true) + @"\" + PTransaccion + "-" + Ndoc + ".pdf";
+
+							Reporte.ExportToPdf(RutaExp);
+							/*AMTR if (Mostrardialogo & Cl_VariablesGlobales.IdAplicativo < 5)
+							{
+								Cursor.Current = currentCursor;
+								if (Cl_FuncionesForms.MensajeInterrogacion("El documento se exporto exitosamente,Desea Abrir el documento guardado?", false) == DialogResult.Yes)
+									Cl_FuncionesArchivos.AbrirArchivo(RutaExp);
+							}*/
+							break;
+						}
+					case 3:
+						{
+							// Dim ruta As String = LibreriaGlobalHGInet.General.Directorio.CrearDirectorio(String.Format("{0}\FacturaElectronica", Cl_VariablesGlobales.RutaDocumentos))
+							RutaExp = Cl_Directorio.CrearDirectorio(string.Format(@"{0}\FacturaElectronica", Cl_Dms.ObtenerCarpeta(Cl_FuncionesBD.GetEmpresaCampoString("StrRutaDocumentos", auth.App_Parametros.UsuarioCodigoEmpresa), auth.Empresa_Identificacion, "1", Cl_VariablesGlobales.EmpresaActual, Cl_Dms.DmsTipo.Documento, true))) + PTransaccion + "-" + Ndoc + ".pdf";
+
+							Reporte.ExportToPdf(RutaExp);
+							break;
+						}
+				}
+
+				// Si el documento es vacio es por que es un formato anexo de FacturaE, viene del proceso de imprimir y no lo exporta de nuevo, lo hace en el proceso de grabar
+				if (Cl_VariablesGlobales.ExportarAlImprimir == true & Ndoc != "")
+				{
+					RutaExp = Cl_Dms.ObtenerCarpeta(Cl_FuncionesBD.GetEmpresaCampoString("StrRutaDocumentos", auth.App_Parametros.UsuarioCodigoEmpresa), auth.Empresa_Identificacion, "1", Cl_VariablesGlobales.EmpresaActual, Cl_Dms.DmsTipo.Documento, true) + @"\" + PTransaccion + "-" + Ndoc + ".pdf";
+					Reporte.ExportToPdf(RutaExp);
+				}
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+			//AMTR Cl_Funciones.PararBarraProgreso();
+		}
+
+
+
 	}
 
 }

@@ -145,13 +145,16 @@
     <Compile Include="Funciones\Arbol.cs" />
     <Compile Include="Funciones\Cl_Archivos.cs" />
     <Compile Include="Funciones\Cl_Funciones.cs" />
+    <Compile Include="Funciones\Cl_FuncionesTexto.cs" />
     <Compile Include="Funciones\Cl_Generales.cs" />
     <Compile Include="Funciones\Cl_Enumeracion.cs" />
     <Compile Include="Funciones\Cl_Fecha.cs" />
     <Compile Include="Funciones\Cl_FuncionesBD.cs" />
     <Compile Include="Funciones\Cl_InfoConfiguracionServer.cs" />
     <Compile Include="Funciones\Cl_Listas.cs" />
+    <Compile Include="Funciones\Cl_Mail.cs" />
     <Compile Include="Funciones\Cl_Seguridad.cs" />
+    <Compile Include="Funciones\Cl_Versiones.cs" />
     <Compile Include="ManejoDatos\Cl_EjecutarSQL.cs" />
     <Compile Include="Objetos\Correos\Adjunto.cs" />
     <Compile Include="Objetos\Correos\MensajeContenido.cs" />

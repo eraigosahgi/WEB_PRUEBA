@@ -17,6 +17,9 @@ namespace HGICtrlFormatos.Informes
 		public bool Filtro2 { get; set; }
 		public bool Filtro3 { get; set; }
 		public bool Filtro4 { get; set; }
+		public string Combo1 { get; set; }
+		public string Combo2 { get; set; }
+		public int OperacionBoton { get; set; }
 		public bool Observaciones { get; set; }
 		public DateTime Fecha_Desde { get; set; }
 		public DateTime Fecha_Hasta { get; set; }

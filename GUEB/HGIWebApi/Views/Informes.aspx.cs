@@ -88,6 +88,21 @@ namespace HGIWebApi.Views
 								}
 								break;
 							}
+						//Informe Planilla de Pago - Nómina
+						case "2530422":
+							{
+								Ctrl_IPlanillaPago IContable = new Ctrl_IPlanillaPago(auth, tblempresa);
+								try
+								{
+									Inf = IContable.GenerarInforme(Inf, auth, condicion_grupo_reporte);
+								}
+								catch (Exception ex)
+								{
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes, ", ex));
+								}
+								break;
+							}
+
 					}
 
 					ASPxWebDocumentViewerWeb.OpenReport(Inf);

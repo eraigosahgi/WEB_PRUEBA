@@ -373,6 +373,7 @@
     <EmbeddedResource Include="Properties\CodigosPermisos.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>CodigosPermisos.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
