@@ -323,7 +323,7 @@ namespace HGICtrlFormatos
 			XtraReport report = new XtraReport();
 			try
 			{
-				TipoFormato tipo_doc = TipoFormato.Documentos;
+				TipoFormato tipo_doc = TipoFormato.Comprobante;
 				try
 				{
 					tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoFormato>(Convert.ToInt32(TipoDocumento));
@@ -337,12 +337,12 @@ namespace HGICtrlFormatos
 
 				switch (tipo_doc)
 				{
-					case TipoFormato.Documentos:
+					/*case TipoFormato.Documentos:
 						break;
 					case TipoFormato.Pagos:
 						break;
 					case TipoFormato.Causaciones:
-						break;
+						break;*/
 					case TipoFormato.Comprobante:
 
 						Ctrl_Contable ctrl_contable = new Ctrl_Contable(autenticacion);
@@ -354,7 +354,7 @@ namespace HGICtrlFormatos
 						break;
 					case TipoFormato.Planilla:
 						break;
-					case TipoFormato.Caso:
+					/*case TipoFormato.Caso:
 						break;
 					case TipoFormato.Productos:
 						break;
@@ -381,11 +381,10 @@ namespace HGICtrlFormatos
 					case TipoFormato.PagosConAnexo:
 						break;
 					case TipoFormato.Ven_Contratos:
-						break;
+						break;*/
 					default:
 						break;
 				}
-
 
 				if (data != null)
 					report.DataSource = data;

@@ -78,7 +78,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 				enabled: true,
 				fileName: "Formatos",
 				id: "BtnExportar",
-				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -165,7 +165,8 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 						.append(
-							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
+							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								elementAttr: { title: "Editar" },
 								onClick: function () {
 									$("#PnlGridFormatos").hide();
 									$("#PnlGestionFormatos").show();
@@ -174,7 +175,8 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdFormato + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarFormato, options.data.IdSeguridad);
@@ -233,7 +235,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 });
 
 
-app.controller('GestionFormatosController', function GestionFormatosController($scope, $rootScope, $location, SrvComboTabla, SrvFormatosNet, SrvTransacciones, SrvComprobantes) {
+app.controller('GestionFormatosController', function GestionFormatosController($scope, $rootScope, $location, SrvComboTabla, SrvFormatosNet, SrvTransacciones, SrvComprobantes, SrvEmpleados) {
 
 	var Datos_IntIdFormato,
 	Datos_StrNombre,
@@ -564,7 +566,6 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 		}
 	});
 
-
 	$scope.TeclaEnterTipoFormato = function (Codigo) {
 
 		$("#PnlFormato_TransaccionPrueba").hide();
@@ -582,6 +583,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 
 				$('#txt_lista_DatoPrueba').dxSelectBox({
 					dataSource: data
+
 				});
 
 				Actualiza_Maestro_DatoPrueba(Datos_hgi_DatoPrueba);
@@ -589,7 +591,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 			});
 		}
 
-		else if (Codigo = 4) {
+		else if (Codigo == 4) {
 			$("#PnlFormato_TransaccionPrueba").show();
 			$("#PnlFormato_DocumentoPrueba").show();
 
@@ -605,7 +607,21 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 
 				Actualiza_Maestro_DatoPrueba(Datos_hgi_DatoPrueba);
 			});
+		}
 
+		else if (Codigo == 5 || Codigo == 10 || Codigo == 11 || Codigo == 13 || Codigo == 14 || Codigo == 16 || Codigo == 17) {
+			$("#PnlFormato_TransaccionPrueba").show();
+			$scope.Formato_LblTransaccionPrueba = "Empleado";
+
+			SrvEmpleados.ObtenerSinPermiso().then(function (data) {
+
+				Datos_hgi_DatoPrueba = data;
+				$('#txt_lista_DatoPrueba').dxSelectBox({
+					dataSource: data
+				});
+
+				Actualiza_Maestro_DatoPrueba(Datos_hgi_DatoPrueba);
+			});
 		}
 
 	}

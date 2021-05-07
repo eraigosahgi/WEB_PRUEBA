@@ -30,7 +30,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Comprobantes ctrl_comprobantes = new Ctrl_Comprobantes(auth);
 				List<TblComprobantes> datos = ctrl_comprobantes.Consultar();

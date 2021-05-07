@@ -9,14 +9,14 @@ namespace HGICtrlUtilidades
 {
 	public enum TipoFormato
 	{
-		[Description("Documentos")]
+		/*[Description("Documentos")]
 		Documentos = 1,
 
 		[Description("Pagos")]
 		Pagos = 2,
 
 		[Description("Causaciones")]
-		Causaciones = 3,
+		Causaciones = 3,*/
 
 		[Description("Comprobante")]
 		Comprobante = 4,
@@ -24,7 +24,7 @@ namespace HGICtrlUtilidades
 		[Description("Planilla")]
 		Planilla = 5,
 
-		[Description("Caso")]
+		/*[Description("Caso")]
 		Caso = 6,
 
 		[Description("Productos")]
@@ -64,6 +64,6 @@ namespace HGICtrlUtilidades
 		PagosConAnexo = 18,
 
 		[Description("Ven_Contratos")]
-		Ven_Contratos = 19,
+		Ven_Contratos = 19,*/
 	}
 }

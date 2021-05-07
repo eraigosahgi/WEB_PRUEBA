@@ -61,14 +61,14 @@ namespace HGICtrlFormatos
 
 			switch (this.TipoFormato)
 			{
-				case TipoFormato.Documentos:
+				/*case TipoFormato.Documentos:
 					break;
 
 				case TipoFormato.Pagos:
 					break;
 
 				case TipoFormato.Causaciones:
-					break;
+					break;*/
 
 				case TipoFormato.Comprobante:
 					this.ColumnasConDocumento(ref dataSet, ref principal, nombre_tipo);
@@ -78,7 +78,7 @@ namespace HGICtrlFormatos
 					this.ColumnasNomPlanillaPago(ref dataSet, ref principal, nombre_tipo);
 					break;
 
-				case TipoFormato.Caso:
+				/*case TipoFormato.Caso:
 					break;
 
 				case TipoFormato.Productos:
@@ -125,7 +125,7 @@ namespace HGICtrlFormatos
 
 				case TipoFormato.Ven_Contratos:
 					break;
-
+					*/
 				default:
 					break;
 			}
