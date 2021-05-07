@@ -6,7 +6,7 @@ AlmacenLiquidarPeriodo = new DevExpress.data.ArrayStore({
 
 var CodigoLiquidarPeriodoGlobal;
 
-    Proceso = "Liquidar";
+Proceso = "Liquidar";
 
 //Controlador de gestión del LiquidarPeriodo
 app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvLiquidarPeriodo) {
@@ -53,7 +53,6 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
     });
 
 
-
     SrvComboTabla.ObtenerFiltro({
         Nombre: 'Empleado',
         urlapi: '/api/Empleados/Consultar?valida_permiso=false',
@@ -61,13 +60,13 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
         index: 2,
         LargoCodigo: 3,
         LargoTexto: 9,
-        Grupo_Validacion: GrupoValidarLiquidarPeriodoGestion,
-    }).then(function (Datos) {
-        $scope.txtMaestroLiquidarPeriodo_Empleado = Datos;
-    });
+        EsFiltro: true
+    }
+	).then(function (Datos) {
+	    $scope.txtMaestroLiquidarPeriodo_Empleado = Datos;
+	});
 
 
-    
     //Botón guardar
     $("#BtnLiquidarPeriodo").dxButton({
         tabIndex: 3,
@@ -128,9 +127,9 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
         }
     }
 
-        Proceso = "Liquidar";
-        $('.validation-summary-errors').remove();
-    
+    Proceso = "Liquidar";
+    $('.validation-summary-errors').remove();
+
 
 
 

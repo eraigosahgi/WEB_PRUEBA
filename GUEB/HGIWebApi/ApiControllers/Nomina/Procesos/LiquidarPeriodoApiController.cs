@@ -20,6 +20,11 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
         [Route("api/LiquidarPeriodo/Liquidar")]
         public HttpResponseMessage LiquidarPeriodo(string banco, string forma_pago, string empleado)
         {
+            if (string.IsNullOrEmpty(empleado))
+            {
+                empleado = "*";
+            }
+
             //Proceso de liquidar periodo
             return Request.CreateResponse(HttpStatusCode.OK, "Liquidar Periodo");
 
