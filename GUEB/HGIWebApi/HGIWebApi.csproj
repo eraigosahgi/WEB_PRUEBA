@@ -201,6 +201,7 @@
     <Compile Include="ApiControllers\Administrativo\Productos\LineasApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\TiposApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CalendarioAdminApiController.cs" />
+    <Compile Include="ApiControllers\Configuracion\CorreosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\DatosFijosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\EmpresasApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\ParametrosGeneralesApiController.cs" />
@@ -271,6 +272,7 @@
     <Compile Include="ApiControllers\Nomina\Configuracion\ConceptosNomDIANController.cs" />
     <Compile Include="ApiControllers\Nomina\Novedades\NovedadesGController.cs" />
     <Compile Include="ApiControllers\Nomina\Novedades\NovedadesPController.cs" />
+    <Compile Include="ApiControllers\Nomina\Procesos\LiquidarPeriodoApiController.cs" />
     <Compile Include="ApiControllers\TokenApi.cs" />
     <Compile Include="ApiControllers\Utilidades\RegistroController.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
@@ -394,7 +396,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52623/</IISUrl>
+          <IISUrl>http://localhost:54618/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
