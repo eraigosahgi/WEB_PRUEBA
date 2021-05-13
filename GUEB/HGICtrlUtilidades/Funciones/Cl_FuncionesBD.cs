@@ -90,12 +90,12 @@ namespace HGICtrlUtilidades.Funciones
 			return CrearVista;
 		}
 
-		public static object RetornaSql(string Pstrsql, bool Pmensaje = true)
+		public static object RetornaSql(string Pstrsql, string conexion_sql = "", bool Pmensaje = true)
 		{
 			Cl_EjecutarSQL cmd = new Cl_EjecutarSQL();
 			try
 			{
-				return cmd.SelectSqlString(Pstrsql, Pmensaje);
+				return cmd.SelectSqlString(Pstrsql, Pmensaje, conexion_sql);
 			}
 			catch (Exception ex)
 			{
@@ -104,22 +104,7 @@ namespace HGICtrlUtilidades.Funciones
 			cmd = null/* TODO Change to default(_) if this is not a reference type */;
 		}
 
-		public static int GetFormatoCampoInteger(int PCodigo, string Pcampo)
-		{
-			string Strsql;
-
-			Strsql = "Select isnull(" + Pcampo + ",0)" + Environment.NewLine;
-			Strsql += "From tblFormatosNet" + Environment.NewLine;
-			Strsql += "Where IntIdFormato = " + PCodigo;
-			try
-			{
-				return (int)RetornaSql(Strsql);
-			}
-			catch (Exception ex)
-			{
-				throw new ApplicationException(ex.Message, ex.InnerException);
-			}
-		}
+		#region GET Campos String
 
 		public static string GetTransaccionCampoString(string PTransaccion, string Pcampo, int empresa_actual)
 		{
@@ -134,11 +119,12 @@ namespace HGICtrlUtilidades.Funciones
 			}
 			catch (Exception ex)
 			{
-				throw new ApplicationException(ex.Message, ex.InnerException);
+				//AMTR Cl_Funciones.DesplegarError(ex);
+				return string.Empty;
 			}
 		}
 
-		public static string GetEmpresaCampoString(string Pcampo, int EmpresaActual)
+		public static string GetEmpresaCampoString(string Pcampo, int EmpresaActual, string conexion_sql = "")
 		{
 			string Strsql;
 			Strsql = "SELECT Isnull(" + Pcampo + ",'')" + Environment.NewLine;
@@ -146,7 +132,112 @@ namespace HGICtrlUtilidades.Funciones
 			Strsql += "where IntIdEmpresa = " + EmpresaActual + Environment.NewLine;
 			try
 			{
+				return RetornaSql(Strsql, conexion_sql).ToString();
+			}
+			catch (Exception ex)
+			{
+				//AMTR Cl_Funciones.DesplegarError(ex);
+				return string.Empty;
+			}
+		}
+
+		public static string GetParametroCiaCampoString(string Pcampo)
+		{
+			string Strsql;
+			Strsql = "SELECT isnull(" + Pcampo + ",0)" + Environment.NewLine;
+			Strsql += "FROM TblParametrosCia";
+
+			try
+			{
 				return RetornaSql(Strsql).ToString();
+			}
+			catch (Exception ex)
+			{
+				//AMTR Cl_Funciones.DesplegarError(ex);
+				return string.Empty;
+			}
+		}
+
+		public static string GetUsuarioCampoString(string Pusuario, string PCampo, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "SELECT ISNULL(" + PCampo + ",'')" + Environment.NewLine;
+			Strsql += "FROM TblUsuarios" + Environment.NewLine;
+			Strsql += "where StrIdUsuario = '" + Pusuario + "'" + Environment.NewLine;
+			try
+			{
+				return RetornaSql(Strsql, conexion_sql).ToString();
+			}
+			catch (Exception ex)
+			{
+				//AMTR Cl_Funciones.DesplegarError(ex);
+				return string.Empty;
+			}
+		}
+
+		public static string GetTerceroCampoString(string PTercero, string Pcampo, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "select isnull(" + Pcampo + ",'')" + Environment.NewLine;
+			Strsql += "from tblTerceros" + Environment.NewLine;
+			Strsql += "where stridTercero = '" + PTercero + "'" + Environment.NewLine;
+			try
+			{
+				return RetornaSql(Strsql, conexion_sql).ToString();
+			}
+			catch (Exception ex)
+			{
+				//AMTR Cl_Funciones.DesplegarError(ex);
+				return string.Empty;
+			}
+		}
+
+		public static string GetEmpleadoCampoString(string PCodigo, string PCampo, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "select Isnull(" + PCampo + ",'') from tblempleados ";
+			Strsql = Strsql + " where StrIdEmpleado = '" + PCodigo + "'";
+			try
+			{
+				return RetornaSql(Strsql, conexion_sql).ToString();
+			}
+			catch (Exception ex)
+			{
+				//AMTR Cl_Funciones.DesplegarError(ex);
+				return string.Empty;
+			}
+		}
+
+		public static string GetCampoTablaString(string PTabla, string Pcampo, string Pcondicion, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "select isnull(" + Pcampo + ",'')" + Environment.NewLine;
+			Strsql += "from " + PTabla + Environment.NewLine;
+			Strsql += Pcondicion + Environment.NewLine + Environment.NewLine;
+			try
+			{
+				return RetornaSql(Strsql, conexion_sql).ToString();
+			}
+			catch (Exception ex)
+			{
+				//AMTR Cl_Funciones.DesplegarError(ex);
+				return string.Empty;
+			}
+		}
+
+		#endregion
+
+		#region GET Campos Integer
+
+		public static int GetEmpleadoCampoInteger(string PCodigo, string PCampo, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "select Isnull(" + PCampo + ",0) " + Environment.NewLine;
+			Strsql += "From TblEmpleados" + Environment.NewLine;
+			Strsql += "where StrIdEmpleado = '" + PCodigo + "'" + Environment.NewLine;
+			try
+			{
+				return Convert.ToInt32(RetornaSql(Strsql, conexion_sql));
 			}
 			catch (Exception ex)
 			{
@@ -154,7 +245,29 @@ namespace HGICtrlUtilidades.Funciones
 			}
 		}
 
-		public static DataTable GetParametrosCorreo(string PProceso, int EmpresaActual, string ServidorSQL, string BaseDatosSql, int ModoAut, string UsrSql, string PwdSql)
+		public static int GetFormatoCampoInteger(int PCodigo, string Pcampo, string conexion_sql = "")
+		{
+			string Strsql;
+
+			Strsql = "Select isnull(" + Pcampo + ",0)" + Environment.NewLine;
+			Strsql += "From tblFormatosNet" + Environment.NewLine;
+			Strsql += "Where IntIdFormato = " + PCodigo;
+			try
+			{
+				return (int)RetornaSql(Strsql, conexion_sql);
+			}
+			catch (Exception ex)
+			{
+				//AMTR Cl_Funciones.DesplegarError(ex);
+				return 0;
+			}
+		}
+
+		#endregion
+
+		#region GET DataTable
+
+		public static DataTable GetParametrosCorreo(string PProceso, int EmpresaActual, string ServidorSQL, string BaseDatosSql, int ModoAut, string UsrSql, string PwdSql, int IdAplicativo, string Usuario)
 		{
 			DataTable Dt = new DataTable();
 			string Strsql = "";
@@ -164,7 +277,7 @@ namespace HGICtrlUtilidades.Funciones
 				Strsql += "from TblParametrosCorreo" + Environment.NewLine;
 				Strsql += "Where IntIdEmpresa = " + EmpresaActual + Environment.NewLine;
 				Strsql += "And StrTipoCorreo='" + PProceso + "'";
-				var CMD = new Cl_EjecutarSQL(1, ServidorSQL, BaseDatosSql, ModoAut, UsrSql, PwdSql);
+				var CMD = new Cl_EjecutarSQL(1, ServidorSQL, BaseDatosSql, ModoAut, UsrSql, PwdSql, IdAplicativo, Usuario);
 				Dt = CMD.SelectSqlDataSet(Strsql, "TB1").Tables["TB1"];
 
 				if (Dt.Rows.Count == 0)
@@ -184,82 +297,83 @@ namespace HGICtrlUtilidades.Funciones
 			return Dt;
 		}
 
-		public static string GetParametroCiaCampoString(string Pcampo)
+		#endregion
+
+		public static bool ValidaEmail(string PSql, byte POrigen)
+		{
+			string StrSql;
+			StrSql = PSql;
+
+			StrSql += " Where (Mail  not like '%@%'" + Environment.NewLine;
+			StrSql += "or Mail  is null)" + Environment.NewLine;
+
+			string Strmsg;
+
+			Strmsg = "Las Siguientes Correos Electronicos no son válidos" + Environment.NewLine;
+			Strmsg += "Estos mensajes no se enviarán" + Environment.NewLine;
+			// If Cl_FuncionesForms.MensajedeInconsistencia(StrSql, Strmsg) = False Then
+			// Return False
+			// End If
+			return true;
+			//AMTR return Cl_FuncionesForms.MensajedeInconsistencia(StrSql, Strmsg);
+		}
+
+		public static int GetCorreoEnvio(string conexion_sql = "")
 		{
 			string Strsql;
-			Strsql = "SELECT isnull(" + Pcampo + ",0)" + Environment.NewLine;
-			Strsql += "FROM TblParametrosCia";
+			Strsql = "select Max(IntEnvio)" + Environment.NewLine;
+			Strsql += "from tblCorreosEnviados" + Environment.NewLine;
+			try
+			{
+				return Convert.ToInt32(RetornaSql(Strsql, conexion_sql)) + 1;
+			}
+			catch (InvalidCastException ex)
+			{
+				return 1;
+			}
+			catch (Exception ex)
+			{
+				//AMTR Cl_Funciones.DesplegarError(ex);
+				return 0;
+			}
+		}
 
+		public static bool TblCorreosBloqueadosValida(string PEmail)
+		{
+			string Strsql;
+			int Registros;
+
+			Strsql = "SELECT " + Environment.NewLine;
+			Strsql += "Count(Strmail) From TblCorreosBloqueados" + Environment.NewLine;
+			Strsql += "Where StrMail = '" + PEmail + "'" + Environment.NewLine;
+			try
+			{
+				Registros = Convert.ToInt32(RetornaSql(Strsql));
+				if (Registros > 0)
+					return true;
+				else
+					return false;
+			}
+			catch (Exception ex)
+			{
+				return false;
+			}
+		}
+
+		public static string TblCorreosBloqueadosDescripcion(string PEmail)
+		{
+			string Strsql;
+
+			Strsql = "SELECT " + Environment.NewLine;
+			Strsql += "StrDescripcion From TblCorreosBloqueados" + Environment.NewLine;
+			Strsql += "Where StrMail = '" + PEmail + "'" + Environment.NewLine;
 			try
 			{
 				return RetornaSql(Strsql).ToString();
 			}
 			catch (Exception ex)
 			{
-				throw new ApplicationException(ex.Message, ex.InnerException);
-			}
-		}
-
-		public static string GetUsuarioCampoString(string Pusuario, string PCampo)
-		{
-			string Strsql;
-			Strsql = "SELECT ISNULL(" + PCampo + ",'')" + Environment.NewLine;
-			Strsql += "FROM TblUsuarios" + Environment.NewLine;
-			Strsql += "where StrIdUsuario = '" + Pusuario + "'" + Environment.NewLine;
-			try
-			{
-				return RetornaSql(Strsql).ToString();
-			}
-			catch (Exception ex)
-			{
-				throw new ApplicationException(ex.Message, ex.InnerException);
-			}
-		}
-
-		public static string GetTerceroCampoString(string PTercero, string Pcampo)
-		{
-			string Strsql;
-			Strsql = "select isnull(" + Pcampo + ",'')" + Environment.NewLine;
-			Strsql += "from tblTerceros" + Environment.NewLine;
-			Strsql += "where stridTercero = '" + PTercero + "'" + Environment.NewLine;
-			try
-			{
-				return RetornaSql(Strsql).ToString();
-			}
-			catch (Exception ex)
-			{
-				throw new ApplicationException(ex.Message, ex.InnerException);
-			}
-		}
-
-		public static string GetEmpleadoCampoString(string PCodigo, string PCampo)
-		{
-			string Strsql;
-			Strsql = "select Isnull(" + PCampo + ",'') from tblempleados ";
-			Strsql = Strsql + " where StrIdEmpleado = '" + PCodigo + "'";
-			try
-			{
-				return RetornaSql(Strsql).ToString();
-			}
-			catch (Exception ex)
-			{
-				throw new ApplicationException(ex.Message, ex.InnerException);
-			}
-		}
-
-		public static int GetEmpleadoCampoInteger(string PCodigo, string PCampo)
-		{
-			string Strsql;
-			Strsql = "select Isnull(" + PCampo + ",0) " + Environment.NewLine;
-			Strsql += "From TblEmpleados" + Environment.NewLine;
-			Strsql += "where StrIdEmpleado = '" + PCodigo + "'" + Environment.NewLine;
-			try
-			{
-				return Convert.ToInt32(RetornaSql(Strsql));
-			}
-			catch (Exception ex)
-			{
-				throw new ApplicationException(ex.Message, ex.InnerException);
+				return string.Empty;
 			}
 		}
 

@@ -498,7 +498,7 @@ namespace HGICtrlGeneral
 			public int Tamamo;
 		}
 
-		public partial struct CamposMail
+		/*public partial struct CamposMail
 		{
 			public int Envio;
 			public string Cuenta;
@@ -506,7 +506,7 @@ namespace HGICtrlGeneral
 			public string Cuerpo;
 			public string[] Adjunto;
 			public string Tercero;
-		}
+		}*/
 
 		public static System.Drawing.Color ColorFActivo;
 		public static System.Drawing.Color ColorFInactivo;

@@ -258,6 +258,6 @@ function TeclaEnterInfoPlanillaPago_Empleado() {
 }
 
 var profileSettings = [
-    { ID: 1, Descripcion: "PDF", icon: "exportpdf" },
+    //{ ID: 1, Descripcion: "PDF", icon: "exportpdf" },
     { ID: 2, Descripcion: "E-mail", icon: "message" },
 ];

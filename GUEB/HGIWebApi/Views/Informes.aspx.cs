@@ -56,7 +56,7 @@ namespace HGIWebApi.Views
 								}
 								catch (Exception ex)
 								{
-									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes, ", ex));
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes. {0}", ex.Message));
 								}
 								break;
 							}
@@ -70,7 +70,7 @@ namespace HGIWebApi.Views
 								}
 								catch (Exception ex)
 								{
-									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes, ", ex));
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes. {0}", ex.Message));
 								}
 								break;
 							}
@@ -84,7 +84,7 @@ namespace HGIWebApi.Views
 								}
 								catch (Exception ex)
 								{
-									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes, ", ex));
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes. {0}", ex.Message));
 								}
 								break;
 							}
@@ -98,21 +98,19 @@ namespace HGIWebApi.Views
 								}
 								catch (Exception ex)
 								{
-									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes, ", ex));
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes. {0}", ex.Message));
 								}
 								break;
 							}
-
 					}
 
 					ASPxWebDocumentViewerWeb.OpenReport(Inf);
 
 				}
-
 			}
 			catch (Exception ex)
 			{
-				throw new ApplicationException(string.Format("Se ha producido un error al recibir los parametros del Informe, ", ex.Message));
+				Page.ClientScript.RegisterStartupScript(this.GetType(), "CallMyFunction", "CargarAlerta('" + ex.Message + "')", true);
 			}
 
 		}

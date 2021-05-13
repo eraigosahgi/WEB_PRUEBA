@@ -10,7 +10,8 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
    <title>Happgi</title>
-
+   <script src="../AppScripts/Pages/Administracion/ReportDesignerWeb.js"></script>
+	<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 	
 </head>
 <body>

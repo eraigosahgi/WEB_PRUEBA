@@ -295,6 +295,15 @@ namespace HGICtrlUtilidades.Recursos {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Temporales.
+        /// </summary>
+        public static string CarpetaTemporales {
+            get {
+                return ResourceManager.GetString("CarpetaTemporales", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a terceros.
         /// </summary>
         public static string CarpetaTerceros {

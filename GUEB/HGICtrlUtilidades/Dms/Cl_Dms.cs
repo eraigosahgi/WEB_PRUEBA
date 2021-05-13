@@ -26,7 +26,8 @@ namespace HGICtrlUtilidades
 			XmlFacturaE,
 			FacturaEFirmado,
 			PuntosColombiaRequest,
-			PuntosColombiaResponse
+			PuntosColombiaResponse,
+			Temporales
 		}
 
 		#region Rutas físicas
@@ -113,6 +114,9 @@ namespace HGICtrlUtilidades
 					break;
 				case DmsTipo.PuntosColombiaResponse:
 					carpeta_completa = string.Format(@"{0}{1}\{2}\{3}\PuntosColombia\{4}", ruta_principal, carpeta_cia, carpeta_emp, RecursoDms.CarpetaDocumentos, RecursoDms.CarpetaPuntosColombiaResponse);
+					break;
+				case DmsTipo.Temporales:
+					carpeta_completa = string.Format(@"{0}{1}\{2}\{3}", ruta_principal, carpeta_cia, carpeta_emp, RecursoDms.CarpetaTemporales);
 					break;
 				default:
 					return "";

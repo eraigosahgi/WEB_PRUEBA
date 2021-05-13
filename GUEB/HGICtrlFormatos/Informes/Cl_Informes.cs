@@ -1,6 +1,7 @@
 ﻿using DevExpress.XtraPrinting;
 using DevExpress.XtraReports.UI;
 using HGICtrlGeneral;
+using HGICtrlNomina.Configuracion;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGICtrlUtilidades.ManejoDatos;
@@ -15,6 +16,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static HGICtrlUtilidades.Funciones.Cl_Mail;
 
 namespace HGICtrlFormatos.Informes
 {
@@ -1644,11 +1646,10 @@ namespace HGICtrlFormatos.Informes
 
 					Reporte.CreateDocument();
 
-					/*if (PMail)
-						DesplegarFormatoLote(Reporte, PFormato, PDestino, false, true, PEnvio, Empleado, "", 0, PProceso);
-					else*/
-
-					DesplegarFormato(ref Reporte, PDestino, true, Empleado, false, "0", auth);
+					if (PMail)
+						DesplegarFormatoLote(ref Reporte, PFormato, PDestino, false, true, PEnvio, Empleado, "", 0, PProceso, auth);
+					else
+						DesplegarFormato(ref Reporte, PDestino, true, Empleado, false, "0", auth);
 				}
 				else
 					throw new ApplicationException("El Documento no tiene datos");
@@ -1658,7 +1659,6 @@ namespace HGICtrlFormatos.Informes
 				throw new ApplicationException(ex.Message, ex.InnerException);
 			}
 		}
-
 
 		public void DesplegarFormato(ref XtraReport Reporte, int destino, bool Mostrardialogo, string Ndoc, bool ImpLote, string PTransaccion, ModeloAutenticacion auth)
 		{
@@ -1778,6 +1778,391 @@ namespace HGICtrlFormatos.Informes
 				throw new ApplicationException(ex.Message, ex.InnerException);
 			}
 			//AMTR Cl_Funciones.PararBarraProgreso();
+		}
+
+
+		public void DesplegarFormatoLote(ref XtraReport Reporte, int PFormato, int PDestino, bool Mostrardialogo, bool ImpLote, int PEnvio, string PTercero, string PTransaccion, long Pdocumento, string PProceso, ModeloAutenticacion auth, bool PNomFacE = false, string PstrCorreoDestino = "")
+		{
+			DataTable Dt = new DataTable();
+			string EPCuenta = "";
+			string EPDeDir = "";
+			string EPDeNombre = "";
+			string EPPwd = "";
+			bool EPSSL = false;
+			string EPHostEnvio = "";
+			string EPCC = "";
+			int EPPuerto = 0;
+			string RutaExp = "";
+			Cursor currentCursor = Cursor.Current;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, 1, auth.App_Usuario);
+			try
+			{
+				Cursor.Current = Cursors.WaitCursor;
+
+				switch (PDestino)
+				{
+					case 0:
+						{
+							/*AMTR FrmInforme FrmMuestraInformes = new FrmInforme();
+							FrmMuestraInformes.PrintControl1.PrintingSystem = Reporte.PrintingSystem;
+							if (ImpLote)
+							{
+								FrmMuestraInformes.GExportar.Visible = false;
+								FrmMuestraInformes.GImprimir.Visible = false;
+								FrmMuestraInformes.GSetup.Visible = false;
+								FrmMuestraInformes.GFondoPagina.Visible = false;
+							}
+							else
+							{
+								FrmMuestraInformes.GExportar.Visible = true;
+								FrmMuestraInformes.GImprimir.Visible = true;
+								FrmMuestraInformes.GSetup.Visible = true;
+								FrmMuestraInformes.GFondoPagina.Visible = true;
+							}
+
+							bool Dialogo = false;
+							if (Dialogo)
+							{
+								// FrmMuestraInformes.MinimizeBox = False
+								// FrmMuestraInformes.MaximizeBox = False
+								FrmMuestraInformes.WindowState = FormWindowState.Maximized;
+								FrmMuestraInformes.ShowDialog();
+							}
+							else
+							{
+								FrmMuestraInformes.MdiParent = Cl_VariablesGlobales.FormaPpal;
+								FrmMuestraInformes.Show();
+							}*/
+
+							break;
+						}
+					case 1:
+						{
+							// 'Reporte.PrintDialog()
+							// Valida si la impresora predeterminada  esta  dentro de las permitidas
+							// If Cl_Impresoras.GetPermiteImprimir Then
+							//AMTR Reporte.Print();
+							break;
+						}
+					case 2:
+					case 3:
+					case 4:
+						{
+							//AMTR byte TipoFormato;
+							int TipoFormato;
+							byte AplFormato;
+							string Titulo = "";
+							string CuerpoHtml = "";
+							string Semestre = "Primer";
+							TipoFormato = Cl_FuncionesBD.GetFormatoCampoInteger(PFormato, "IntTipo", conexion_sql);
+
+							switch (TipoFormato)
+							{
+								case 1:
+									{
+										Titulo = "Envío de Documento";
+										CuerpoHtml = "<p> Adjuntamos Documento  " + Pdocumento + "<p>" + Environment.NewLine;
+										// If Cl_FuncionesBD.GetDocumentoCampoString(PTransaccion, Pdocumento, "StrFacturaECufe") <> "0" And Cl_FuncionesBD.GetDocumentoCampoString(PTransaccion, Pdocumento, "StrFacturaECufe") <> "" Then
+										// AdJunto += "http://facturae.hginet.co/pages/facturae/AcuseRecibo.aspx?id=" & Cl_FuncionesBD.GetDocumentoCampoString(PTransaccion, Pdocumento, "StrFacturaEGuid") & vbCrLf
+										// End If
+										AplFormato = 1;
+										break;
+									}
+								case 2:
+								case 3:
+								case 4:
+									{
+										AplFormato = 2;
+										break;
+									}
+								case 5:
+									{
+										Titulo = Cl_FuncionesBD.GetCampoTablaString("TblPlantillaCorreo", "StrTitulo", " Where IntEmpresa = " + auth.App_Parametros.UsuarioCodigoEmpresa + " And IntTipoPlantilla = 1", conexion_sql);
+
+										Ctrl_CalendarioNom ctrl_calendario_nom = new Ctrl_CalendarioNom(auth);
+										TblCalendarioNom datos_calendario = ctrl_calendario_nom.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
+
+										if (datos_calendario != null)
+										{
+											string MensajePlanilla = Cl_FuncionesBD.GetCampoTablaString("TblPlantillaCorreo", "StrMensaje", " Where IntEmpresa = " + auth.App_Parametros.UsuarioCodigoEmpresa + " And IntTipoPlantilla = 1", conexion_sql);
+
+											CuerpoHtml = "<p>" + MensajePlanilla + " " + datos_calendario.DatFechaInicial.Value.ToString(Cl_Fecha.formato_fecha_hginet)
+												+ " y " + datos_calendario.DatFechaFinal.Value.ToString(Cl_Fecha.formato_fecha_hginet) + "</p>" + Environment.NewLine;
+										}
+
+										AplFormato = 3;
+										break;
+									}
+								case 8:
+									{
+										Titulo = "Envío de Registro de Puntos";
+										CuerpoHtml = "<p>A continuación encontrará la información para la acumulación de puntos en nuestro sistema." + "</p>" + Environment.NewLine;
+										AplFormato = 3;
+										break;
+									}
+								case 10:
+									{
+										Titulo = "Planilla de pago de Cesantias";
+										CuerpoHtml = "<p> Adjuntamos Planilla de Pago de Cesantias del Año  " + auth.App_Parametros.UsuarioAnyo + "</p>";
+										AplFormato = 3;
+										break;
+									}
+								case 11:
+									{
+										Titulo = "Liquidación Definitiva";
+										CuerpoHtml = "<p>Adjuntamos Liquidación Definitiva </p>";
+										AplFormato = 3;
+										break;
+									}
+								case 12:
+									{
+										Titulo = "Cierre de Caja";
+										CuerpoHtml = "<p>Adjuntamos el Informe del cierre de Caja </p> ";
+										AplFormato = 0;
+										break;
+									}
+								case 13:
+									{
+										if (auth.App_Parametros.UsuarioPeriodo > 6)
+											Semestre = "<p>Segundo </p>";
+										Titulo = "Planilla de Pago de Prima";
+
+										CuerpoHtml = "<p>Adjuntamos Planilla de Pago de Prima se Servicios del " + Semestre + " Semestre de " + auth.App_Parametros.UsuarioAnyo + "</p>";
+										AplFormato = 3;
+										break;
+									}
+								case 17:
+									{
+										Titulo = "Saldo Contable";
+										CuerpoHtml = "<p>Adjuntamos el Saldo Contable </p>";
+										AplFormato = 3;
+										break;
+									}
+								case 19:
+									{
+										Titulo = "Renovación de contratos ";
+										AplFormato = 4;
+										break;
+									}
+								default:
+									{
+										AplFormato = 0;
+										break;
+									}
+							}
+
+							switch (AplFormato)
+							{
+								case 1:
+								case 2:
+									{
+										string RutaDocumentos = Cl_Dms.ObtenerCarpeta(string.Empty, auth.Empresa_Identificacion, "1", auth.App_Parametros.UsuarioCodigoEmpresa, Cl_Dms.DmsTipo.Documento, true);
+
+										if (ImpLote == false)
+											RutaExp = RutaDocumentos + @"\" + PTransaccion + "-" + Pdocumento + ".pdf";
+										else if (PNomFacE == false)
+											RutaExp = RutaDocumentos + @"\" + PTransaccion + "-" + PFormato + "-" + Pdocumento + ".pdf";
+										else
+										{
+											// Convierte el consecutivo de la factura en hexadecimal
+											string hexdecimal_documento = Pdocumento.ToString("X10");
+											string nitempresa = auth.Empresa_Identificacion;
+											string prefijo = Cl_FuncionesBD.GetTransaccionCampoString(PTransaccion, "StrPrefijo", auth.App_Parametros.UsuarioCodigoEmpresa);
+											// Crea el nombre segun se requiere para FacturaE, solo lo hace para Documentos de Factura
+											var nombre_archivo = string.Format("face_f{0}{1}{2}", nitempresa, prefijo, hexdecimal_documento);
+											RutaExp = RutaDocumentos + @"\" + nombre_archivo + ".pdf";
+											// Creo la Carpeta que FacturaElectronica
+											Cl_Directorio.CrearDirectorio(RutaDocumentos);
+										}
+
+										break;
+									}
+								case 3:
+								case 0:
+									{
+										string RutaTempo = Cl_Dms.ObtenerCarpeta(string.Empty, auth.Empresa_Identificacion, "1", auth.App_Parametros.UsuarioCodigoEmpresa, Cl_Dms.DmsTipo.Temporales, true);
+
+										RutaExp = RutaTempo + @"\Doc" + PTercero + "-" + auth.App_Parametros.UsuarioPeriodo + ".pdf";
+										break;
+									}
+								case 4:
+									{
+										string RutaTempo = Cl_Dms.ObtenerCarpeta(string.Empty, auth.Empresa_Identificacion, "1", auth.App_Parametros.UsuarioCodigoEmpresa, Cl_Dms.DmsTipo.Temporales, true);
+
+										RutaExp = RutaTempo + @"\VenCont" + PTercero + "-" + PEnvio + ".html";
+										AplFormato = 4;
+										break;
+									}
+							}
+
+							PdfExportOptions OpcionesPdf = new PdfExportOptions();
+							OpcionesPdf.DocumentOptions.Title = Titulo;
+							if (AplFormato != 4)
+							{
+								OpcionesPdf.DocumentOptions.Application = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<CodigosAplicativo>(auth.App_Codigo));
+								OpcionesPdf.DocumentOptions.Author = Cl_FuncionesBD.GetEmpresaCampoString("StrEmpresa", auth.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
+								OpcionesPdf.PasswordSecurityOptions.PermissionsOptions.ChangingPermissions = ChangingPermissions.None;
+								// OpcionesPdf.PasswordSecurityOptions.PermissionsPassword = "a12"
+								// OpcionesPdf.PasswordSecurityOptions.OpenPassword = "a12"
+								Reporte.ExportToPdf(RutaExp, OpcionesPdf);
+							}
+							else
+							{
+								DevExpress.XtraPrinting.HtmlExportOptions opcionesHtml = new DevExpress.XtraPrinting.HtmlExportOptions();
+								opcionesHtml.Title = Titulo;
+								opcionesHtml.ExportMode = HtmlExportMode.SingleFilePageByPage;
+								opcionesHtml.TableLayout = true;
+								opcionesHtml.PageBorderWidth = 0;
+								// opcionesHtml.EmbedImagesInHTML = False
+								Reporte.ExportToHtml(RutaExp, opcionesHtml);
+
+								FileInfo file = new FileInfo(RutaExp);
+								string mensaje = "";
+								mensaje = file.OpenText().ReadToEnd();
+								CuerpoHtml = mensaje;
+							}
+
+							if (PDestino == 3 | PDestino == 4)
+							{
+								Dt = Cl_FuncionesBD.GetParametrosCorreo(PProceso, auth.App_Parametros.UsuarioCodigoEmpresa, auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, auth.App_Codigo, auth.App_Usuario);
+								if (Dt.Rows.Count > 0)
+								{
+									try
+									{
+										EPCuenta = string.Format("{0}", Dt.Rows[0]["StrCuentaEnvio"]);
+										EPDeDir = string.Format("{0}", Dt.Rows[0]["StrMailEnvio"]);
+										EPDeNombre = string.Format("{0}", Dt.Rows[0]["StrMailEnvioNombre"]);
+										try
+										{
+											EPPwd = string.Format("{0}", Dt.Rows[0]["StrPwdMailEnvio"]);
+										}
+										catch (Exception ex)
+										{
+										}
+										EPSSL = Convert.ToBoolean(Dt.Rows[0]["BitSSlEnvio"]);
+										try
+										{
+											EPHostEnvio = string.Format("{0}", Dt.Rows[0]["StrHostEnvio"]);
+										}
+										catch (Exception ex)
+										{
+											EPHostEnvio = Cl_FuncionesBD.GetParametroCiaCampoString("StrUrlPlataformaServicios");
+										}
+									}
+									catch (Exception ex)
+									{
+										throw ex;
+										return;
+									}
+
+									try
+									{
+										EPCC = string.Format("{0}", Dt.Rows[0]["StrMailEnvioCCo"]);
+									}
+									catch (Exception ex)
+									{
+										EPCC = "";
+									}
+
+									EPPuerto = Convert.ToInt32(Dt.Rows[0]["IntPuertoEnvio"]);
+								}
+								else
+								{
+								}
+
+								CamposMail PCamposMail = new CamposMail();
+
+								{
+									var withBlock = PCamposMail;
+									withBlock.Envio = PEnvio;
+									withBlock.Asunto = OpcionesPdf.DocumentOptions.Title;
+									withBlock.Cuerpo = "";
+									withBlock.Tercero = PTercero;
+									withBlock.Cuerpo += "<Html>" + Environment.NewLine;
+									withBlock.Cuerpo += " <head>" + Environment.NewLine;
+									withBlock.Cuerpo += "</head>" + Environment.NewLine;
+									withBlock.Cuerpo += "<Body>" + Environment.NewLine;
+									switch (AplFormato)
+									{
+										case 0:
+											{
+												if (PstrCorreoDestino == "")
+													withBlock.Cuenta = Cl_FuncionesBD.GetUsuarioCampoString(PTercero, "StrMail", conexion_sql);
+												else
+													withBlock.Cuenta = PstrCorreoDestino;
+
+												withBlock.Cuerpo += "<p>Señores: <br> " + Environment.NewLine;
+
+												withBlock.Cuerpo += Cl_FuncionesBD.GetUsuarioCampoString(PTercero, "StrNombre", conexion_sql) + Environment.NewLine + Environment.NewLine;
+												break;
+											}
+
+										case 1:
+											{
+												if (PstrCorreoDestino == "")
+													withBlock.Cuenta = Cl_FuncionesBD.GetTerceroCampoString(PTercero, "StrMail", conexion_sql);
+												else
+													withBlock.Cuenta = PstrCorreoDestino;
+
+												withBlock.Cuerpo += "<p>Señores: <br>" + Environment.NewLine;
+
+												withBlock.Cuerpo += Cl_FuncionesBD.GetTerceroCampoString(PTercero, "StrNombre", conexion_sql) + Environment.NewLine + Environment.NewLine;
+												break;
+											}
+
+										case 3:
+											{
+												withBlock.Cuenta = Cl_FuncionesBD.GetEmpleadoCampoString(PTercero, "StrMail", conexion_sql);
+												if (Cl_FuncionesBD.GetEmpleadoCampoInteger(PTercero, "BolSexo",conexion_sql) == 1)
+													withBlock.Cuerpo += " <p>Estimado ";
+												else
+													withBlock.Cuerpo += "<p>Estimada ";
+												withBlock.Cuerpo += Cl_FuncionesBD.GetEmpleadoCampoString(PTercero, "StrPNombre", conexion_sql) + "</p>" + Environment.NewLine;
+												break;
+											}
+
+										case 4:
+											{
+												withBlock.Cuenta = Cl_FuncionesBD.GetTerceroCampoString(PTercero, "StrMail", conexion_sql);
+												break;
+											}
+									}
+
+									if (AplFormato != 4)
+									{
+										withBlock.Cuerpo += Environment.NewLine;
+										withBlock.Cuerpo += Environment.NewLine;
+										withBlock.Cuerpo += CuerpoHtml;
+										withBlock.Cuerpo += Environment.NewLine;
+										withBlock.Cuerpo += Environment.NewLine;
+										withBlock.Cuerpo += "<P>Cordialmente: <br>" + Environment.NewLine;
+										withBlock.Cuerpo += Cl_FuncionesBD.GetEmpresaCampoString("StrEmpresa", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql) + "</p>" + Environment.NewLine;
+										withBlock.Cuerpo += @"</body>
+                                            </html>";
+
+										withBlock.Adjunto = new string[1];
+										withBlock.Adjunto[0] = RutaExp;
+
+										Cl_Mail.enviar(withBlock, true, true, EPCuenta, EPDeDir, EPDeNombre, ref EPPwd, EPSSL, EPHostEnvio, EPPuerto, EPCC, "0", auth.Empresa_Identificacion, auth.App_Usuario, auth.App_Codigo);
+									}
+									else
+									{
+										withBlock.Cuerpo += CuerpoHtml;
+										Cl_Mail.enviar(withBlock, true, true, EPCuenta, EPDeDir, EPDeNombre, ref EPPwd, EPSSL, EPHostEnvio, EPPuerto, EPCC, "0", auth.Empresa_Identificacion, auth.App_Usuario, auth.App_Codigo);
+									}
+								}
+							}
+
+							break;
+						}
+				}
+			}
+
+			catch (Exception ex)
+			{
+				//AMTR Cl_Funciones.DesplegarError(ex);
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
 		}
 
 

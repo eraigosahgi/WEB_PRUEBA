@@ -136,13 +136,20 @@ namespace HGICtrlUtilidades.ManejoDatos
 		}
 
 
-		public bool AbrirConexionSQL(bool PMensaje)
+		public bool AbrirConexionSQL(bool PMensaje, string conexion_sql = "")
 		{
 			try
 			{
 				CerrarConexionSQL();
 
+				if (objconexionSQL == null)
+					objconexionSQL = new SqlConnection();
+
+				if (!string.IsNullOrWhiteSpace(conexion_sql))
+					objconexionSQL.ConnectionString = conexion_sql;
+
 				objconexionSQL.Open();
+
 				commandoSQL = new SqlCommand();
 				commandoSQL.Connection = objconexionSQL;
 				commandoSQL.CommandTimeout = 0;
@@ -153,7 +160,7 @@ namespace HGICtrlUtilidades.ManejoDatos
 			}
 			catch (Exception ex)
 			{
-				throw new ApplicationException(ex.Message, ex);
+				return false;
 			}
 		}
 
@@ -162,10 +169,13 @@ namespace HGICtrlUtilidades.ManejoDatos
 		{
 			try
 			{
-				if (this.objconexionSQL.State.Equals(ConnectionState.Open))
+				if (this.objconexionSQL != null)
 				{
-					objconexionSQL.Close();
-					//Cl_VariablesGlobales.NroConexionesCerradas += 1;
+					if (this.objconexionSQL.State.Equals(ConnectionState.Open))
+					{
+						objconexionSQL.Close();
+						//Cl_VariablesGlobales.NroConexionesCerradas += 1;
+					}
 				}
 
 				return true;
@@ -283,12 +293,12 @@ namespace HGICtrlUtilidades.ManejoDatos
 			}
 		}
 
-		public object SelectSqlString(string sql, bool Pmensaje)
+		public object SelectSqlString(string sql, bool Pmensaje, string conexion_sql = "")
 		{
 			try
 			{
 				object str;
-				AbrirConexionSQL(Pmensaje);
+				AbrirConexionSQL(Pmensaje, conexion_sql);
 				commandoSQL.Connection = objconexionSQL;
 				commandoSQL.CommandTimeout = 0;
 				commandoSQL.CommandText = "SET dateformat ymd " + sql;
@@ -395,12 +405,13 @@ namespace HGICtrlUtilidades.ManejoDatos
 			nroregistros = ds.Tables[ntabla].Columns.Count;
 
 			datos = new Campos[nroregistros];
+			nroregistros = nroregistros - 1;
 
-			for (i = 0; i <= nroregistros - 1; i++)
+			for (i = 0; i <= nroregistros; i++)
 			{
-				datos[i + 1].posicion = i + 1;
-				datos[i + 1].nombre = ds.Tables[ntabla].Columns[i].ColumnName;
-				datos[i + 1].tipodato = ds.Tables[ntabla].Columns[i].DataType.Name;
+				datos[nroregistros].posicion = i + 1;
+				datos[nroregistros].nombre = ds.Tables[ntabla].Columns[i].ColumnName;
+				datos[nroregistros].tipodato = ds.Tables[ntabla].Columns[i].DataType.Name;
 			}
 		}
 

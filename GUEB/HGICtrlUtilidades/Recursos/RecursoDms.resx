@@ -221,6 +221,10 @@
     <value>Response</value>
     <comment>Ruta de la carpeta de Puntos Colombia para guardar Respuesta de los servicios de PC</comment>
   </data>
+  <data name="CarpetaTemporales" xml:space="preserve">
+    <value>Temporales</value>
+    <comment>Nombre de la carpeta donde se almacenan los archivos temporales</comment>
+  </data>
   <data name="CarpetaTerceros" xml:space="preserve">
     <value>terceros</value>
     <comment>Nombre de la carpeta donde se almacenan los archivos de los terceros del cliente</comment>

@@ -76,6 +76,7 @@
     <Compile Include="Controladores\Correos\Cl_MailPop.cs" />
     <Compile Include="Controladores\Correos\Cl_MailRest.cs" />
     <Compile Include="Controladores\Correos\Cl_MailSmtp.cs" />
+    <Compile Include="Controladores\HGInet\Mensajeria\Cl_CloudMensajeria.cs" />
     <Compile Include="Controladores\HGInet\Registro\Cl_ValidacionesLicencia.cs" />
     <Compile Include="Controladores\Logs\Cl_JsonLog.cs" />
     <Compile Include="Controladores\Logs\Cl_RegistroLog.cs" />
