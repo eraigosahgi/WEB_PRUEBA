@@ -211,8 +211,11 @@ namespace HGICtrlFormatos.Informes
 					Strsql = GetSqlImprimePlanilla(Empleado, false, false, auth, tblempresa, PGrupoReporte);
 					Informe.ImprimeDocumentoSinSubReporte(PFormato, Strsql, ref Inf, true, Envio, PDestino, Empleado, "3", auth);
 				}
-				/*AMTR Cl_Funciones.PararBarraProgreso();
-				Informe.FinalizaImpresionLote(PDestino, Envio);*/
+				/*AMTR Cl_Funciones.PararBarraProgreso();*/
+
+				DataTable dt = new DataTable();
+				Informe.FinalizaImpresionLote(PDestino, Envio, auth, ref dt);
+				Inf.DataSource = dt;
 			}
 			catch (Exception ex)
 			{

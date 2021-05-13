@@ -1,7 +1,7 @@
 ﻿
 var Datos_CampoGeneral = true, Datos_CampoVacaciones = false, Datos_CampoRetirados = false, Datos_ComboVacaciones = "General", Datos_ComboNovedades = "Todas";
 
-app.controller('InfoPlanillaPagoController', function InfoPlanillaPagoController($scope, $rootScope, $location, SrvComboTabla, SrvEmpleados) {
+app.controller('InfoPlanillaPagoController', function InfoPlanillaPagoController($scope, $rootScope, $location, SrvComboTabla, SrvInformes) {
 
 	//Se definen titulos para la pagina y su ubicación
 	$('#lblRutaPagina').text("Informes Nómina");
@@ -104,49 +104,101 @@ app.controller('InfoPlanillaPagoController', function InfoPlanillaPagoController
 		//0: Genera informe
 		//1: Exporta PDF
 		//2:Envía E-mail
-		$.ajax({
-			url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
-			headers:
-			{
-				'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-			},
-			success: function (datos) {
-			
-				data_campos[0].Campo = "Sucursal";
-				data_campos[0].Texto = "*";
 
-				data_campos[1].Campo = "CCosto";
-				data_campos[1].Texto = "*";
+		data_campos[0].Campo = "Sucursal";
+		data_campos[0].Texto = "*";
 
-				data_campos[2].Campo = "SubCCosto";
-				data_campos[2].Texto = "*";
+		data_campos[1].Campo = "CCosto";
+		data_campos[1].Texto = "*";
 
-				data_campos[3].Campo = "Empleado";
-				data_campos[3].Texto = (txt_hgi_IPlanillaPagoEmpleado == "") ? "*" : txt_hgi_IPlanillaPagoEmpleado;
+		data_campos[2].Campo = "SubCCosto";
+		data_campos[2].Texto = "*";
 
-				var reporte = {
-					InformePadre: "2530422",
-					Informe: "2530422",
+		data_campos[3].Campo = "Empleado";
+		data_campos[3].Texto = (txt_hgi_IPlanillaPagoEmpleado == "") ? "*" : txt_hgi_IPlanillaPagoEmpleado;
 
-					Filtro1: Datos_CampoGeneral,
-					Filtro2: Datos_CampoVacaciones,
-					Filtro3: Datos_CampoRetirados,
+		var reporte = {
+			InformePadre: "2530422",
+			Informe: "2530422",
 
-					Combo1: Datos_ComboNovedades,
-					Combo2: Datos_ComboVacaciones,
+			Filtro1: Datos_CampoGeneral,
+			Filtro2: Datos_CampoVacaciones,
+			Filtro3: Datos_CampoRetirados,
 
-					OperacionBoton: opcion,
+			Combo1: Datos_ComboNovedades,
+			Combo2: Datos_ComboVacaciones,
 
-					AGrupoRep: data_campos
+			OperacionBoton: opcion,
+
+			AGrupoRep: data_campos
+		}
+
+		if (opcion == 0) {
+			$.ajax({
+				url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+				headers:
+				{
+					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+				},
+				success: function (datos) {
+					OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
+						auth: JSON.stringify(datos),
+						grupo_reporte: JSON.stringify(reporte)
+					});
 				}
+			});
+		}
 
-				OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
-					auth: JSON.stringify(datos),
-					grupo_reporte: JSON.stringify(reporte)
+		else if (opcion == 2) {
+			SrvInformes.EmailPlanillaPagoNomina(reporte).then(function (response) {
+				console.log(response);
+				$("#gridResultadoEnvio").dxDataGrid({
+					dataSource: response,
+					showRowLines: true,
+					showColumnLines: true,
+					showBorders: true,
+					allowColumnResizing: true,
+					headerFilter: {
+						visible: true
+					},
+					paging: {
+						pageSize: 10
+					},
+					pager: {
+						showPageSizeSelector: true,
+						allowedPageSizes: [10, 15, 20],
+						showInfo: true
+					},
+					columns: [
+					{
+						caption: "Fecha",
+						dataField: "Fecha",
+						dataType: "date",
+						format: "yyyy-MM-dd HH:mm",
+					}, {
+						caption: "Asunto",
+						dataField: "Asunto",
+						dataType: "string"
+					}, {
+						caption: "E-Mail",
+						dataField: "Mail",
+						dataType: "string"
+					},
+					{
+						caption: "Resultado",
+						dataField: "Resultado",
+						dataType: "string"
+					}]
 				});
 
-			}
-		});
+
+				abrirModal('modal_info_nom_planilla_pago');
+
+			}, function (response) {
+				$('#wait').hide();
+				LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
+			});
+		}
 
 	}
 

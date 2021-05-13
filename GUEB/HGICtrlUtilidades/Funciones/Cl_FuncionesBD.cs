@@ -270,7 +270,7 @@ namespace HGICtrlUtilidades.Funciones
 		public static DataTable GetParametrosCorreo(string PProceso, int EmpresaActual, string ServidorSQL, string BaseDatosSql, int ModoAut, string UsrSql, string PwdSql, int IdAplicativo, string Usuario)
 		{
 			DataTable Dt = new DataTable();
-			string Strsql = "";
+			string Strsql = string.Empty;
 			try
 			{
 				Strsql = "Select  	* " + Environment.NewLine;
@@ -375,6 +375,42 @@ namespace HGICtrlUtilidades.Funciones
 			{
 				return string.Empty;
 			}
+		}
+
+
+		public static DataTable MuestraResultadoMail(int PEnvio, int EmpresaActual, string ServidorSQL, string BaseDatosSql, int ModoAut, string UsrSql, string PwdSql, int IdAplicativo, string Usuario)
+		{
+			//string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(ServidorSQL, BaseDatosSql, ModoAut, UsrSql, PwdSql, IdAplicativo, Usuario);
+
+			DataTable Dt = new DataTable();
+			string StrSql = string.Empty;
+			try
+			{
+				StrSql = "Select DatFecha as Fecha" + Environment.NewLine;
+				StrSql += ",StrMail as Mail" + Environment.NewLine;
+				StrSql += ",StrAsunto as Asunto" + Environment.NewLine;
+				StrSql += ",StrAdjunto as Adjunto" + Environment.NewLine;
+				StrSql += ",StrResultado as Resultado" + Environment.NewLine;
+
+				StrSql += "from TblCorreosEnviados " + Environment.NewLine;
+				StrSql += "Where IntEnvio = " + PEnvio + Environment.NewLine;
+				// StrSql += "Order By StrResultado " & vbCrLf
+
+				var CMD = new Cl_EjecutarSQL(1, ServidorSQL, BaseDatosSql, ModoAut, UsrSql, PwdSql, IdAplicativo, Usuario);
+				Dt = CMD.SelectSqlDataSet(StrSql, "TB1").Tables["TB1"];
+
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+			return Dt;
+
+			/*string Strmsg;
+			Strmsg = "Resultado de Envio de Mensajes" + Environment.NewLine;
+			
+			 Return Cl_FuncionesForms.MensajedeInconsistencia(StrSql, Strmsg, False)*/
+
 		}
 
 

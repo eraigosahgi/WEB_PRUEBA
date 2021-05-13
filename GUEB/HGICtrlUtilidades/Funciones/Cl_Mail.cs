@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualBasic;
+﻿using HGICtrlUtilidades.ManejoDatos;
+using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -22,7 +23,7 @@ namespace HGICtrlUtilidades.Funciones
 			public string Tercero;
 		}
 
-		public static void enviar(CamposMail PCamposMail, bool PHtml, bool PMensaje, string Pcuenta, string PDeDir, string PDeNombre, ref string PPwd, bool PSSl, string PHostEnvio, int PPuerto, string PCC, string PCampania, string IdNitEmpresa, string Usuario, int IdAplicativo, bool PMuestraMensaje = true)
+		public static void enviar(CamposMail PCamposMail, bool PHtml, bool PMensaje, string Pcuenta, string PDeDir, string PDeNombre, ref string PPwd, bool PSSl, string PHostEnvio, int PPuerto, string PCC, string PCampania, string IdNitEmpresa, string Usuario, int IdAplicativo, string ServidorSQL, string BaseDatosSql, string UsrSql, string PwdSql, bool PMuestraMensaje = true)
 		{
 			System.Net.Mail.SmtpClient Cliente = new System.Net.Mail.SmtpClient();
 			System.Net.Mail.MailMessage Correo = new System.Net.Mail.MailMessage();
@@ -41,7 +42,7 @@ namespace HGICtrlUtilidades.Funciones
 					//AMTR Cl_FuncionesForms.MensajeCritico("Cuenta Para envío de correo Inválida");
 					throw new ApplicationException("Cuenta Para envío de correo Inválida");
 				else
-					GrabaEnvio(PCamposMail, "Cuenta Para envío de correo Inválida", Cl_Fecha.GetFecha().ToString(), "2", PCampania, "", Usuario, IdAplicativo);
+					GrabaEnvio(PCamposMail, "Cuenta Para envío de correo Inválida", Cl_Fecha.GetFecha().ToString(), "2", PCampania, "", Usuario, IdAplicativo, ServidorSQL, BaseDatosSql, UsrSql, PwdSql);
 
 				return;
 			}
@@ -53,7 +54,7 @@ namespace HGICtrlUtilidades.Funciones
 						//AMTR Cl_FuncionesForms.MensajeCritico("No existe cuenta de Destino");
 						throw new ApplicationException("No existe cuenta de Destino");
 					else
-						GrabaEnvio(PCamposMail, "No existe cuenta de Destino", Cl_Fecha.GetFecha().ToString(), "2", PCampania, "", Usuario, IdAplicativo);
+						GrabaEnvio(PCamposMail, "No existe cuenta de Destino", Cl_Fecha.GetFecha().ToString(), "2", PCampania, "", Usuario, IdAplicativo, ServidorSQL, BaseDatosSql, UsrSql, PwdSql);
 				}
 			}
 			catch (Exception ex)
@@ -69,19 +70,19 @@ namespace HGICtrlUtilidades.Funciones
 				}
 				catch (Exception ex)
 				{
-					GrabaEnvio(PCamposMail, ex.Message.ToString(), Cl_Fecha.GetFecha().ToString(), "3", PCampania, "", Usuario, IdAplicativo);
+					GrabaEnvio(PCamposMail, ex.Message.ToString(), Cl_Fecha.GetFecha().ToString(), "3", PCampania, "", Usuario, IdAplicativo, ServidorSQL, BaseDatosSql, UsrSql, PwdSql);
 					return;
 				}
 			}
 			else
 			{
-				GrabaEnvio(PCamposMail, "error en  cuenta de Destino", Cl_Fecha.GetFecha().ToString(), "3", PCampania, "", Usuario, IdAplicativo);
+				GrabaEnvio(PCamposMail, "error en  cuenta de Destino", Cl_Fecha.GetFecha().ToString(), "3", PCampania, "", Usuario, IdAplicativo, ServidorSQL, BaseDatosSql, UsrSql, PwdSql);
 				return;
 			}
 			if (Cl_FuncionesBD.TblCorreosBloqueadosValida(PCamposMail.Cuenta))
 			{
 				Fecha = (DateTime)DateTime.Now + ":" + DateTime.Now.Second;
-				GrabaEnvio(PCamposMail, "Email Bloqueado " + Cl_FuncionesBD.TblCorreosBloqueadosDescripcion(PCamposMail.Cuenta), Fecha, "2", PCampania, "", Usuario, IdAplicativo);
+				GrabaEnvio(PCamposMail, "Email Bloqueado " + Cl_FuncionesBD.TblCorreosBloqueadosDescripcion(PCamposMail.Cuenta), Fecha, "2", PCampania, "", Usuario, IdAplicativo, ServidorSQL, BaseDatosSql, UsrSql, PwdSql);
 				return;
 			}
 
@@ -155,7 +156,7 @@ namespace HGICtrlUtilidades.Funciones
 					foreach (MensajeEnvio item in ListMensajeEnvio)
 					{
 						foreach (MensajeEnvioItem respuesta in item.Data)
-							GrabaEnvio(PCamposMail, "Entregado al servidor de correo", Cl_Fecha.GetFecha().ToString(), "1", PCampania, respuesta.MessageID.ToString(), Usuario, IdAplicativo);
+							GrabaEnvio(PCamposMail, "Entregado al servidor de correo", Cl_Fecha.GetFecha().ToString(), "1", PCampania, respuesta.MessageID.ToString(), Usuario, IdAplicativo, ServidorSQL, BaseDatosSql, UsrSql, PwdSql);
 					}
 				}
 				catch (Exception ex)
@@ -163,11 +164,11 @@ namespace HGICtrlUtilidades.Funciones
 					if (PMuestraMensaje)
 					{
 						//AMTR Cl_Funciones.DesplegarError(ex);
-						GrabaEnvio(PCamposMail, ex.Message.ToString(), Cl_Fecha.GetFecha().ToString(), "3", PCampania, "", Usuario, IdAplicativo);
+						GrabaEnvio(PCamposMail, ex.Message.ToString(), Cl_Fecha.GetFecha().ToString(), "3", PCampania, "", Usuario, IdAplicativo, ServidorSQL, BaseDatosSql, UsrSql, PwdSql);
 						throw new ApplicationException(ex.Message, ex.InnerException);
 					}
 					else
-						GrabaEnvio(PCamposMail, ex.Message.ToString(), Cl_Fecha.GetFecha().ToString(), "3", PCampania, "", Usuario, IdAplicativo);
+						GrabaEnvio(PCamposMail, ex.Message.ToString(), Cl_Fecha.GetFecha().ToString(), "3", PCampania, "", Usuario, IdAplicativo, ServidorSQL, BaseDatosSql, UsrSql, PwdSql);
 				}
 			}
 			else
@@ -213,7 +214,7 @@ namespace HGICtrlUtilidades.Funciones
 							//AMTR Cl_FuncionesForms.MensajeCritico("Host Para envío de correo Inválido");
 							throw new ApplicationException("Host Para envío de correo Inválido");
 						else
-							GrabaEnvio(PCamposMail, "Host Para envío de correo Inválido", Cl_Fecha.GetFecha().ToString(), "2", PCampania, "", Usuario, IdAplicativo);
+							GrabaEnvio(PCamposMail, "Host Para envío de correo Inválido", Cl_Fecha.GetFecha().ToString(), "2", PCampania, "", Usuario, IdAplicativo, ServidorSQL, BaseDatosSql, UsrSql, PwdSql);
 
 						return;
 					}
@@ -245,26 +246,26 @@ namespace HGICtrlUtilidades.Funciones
 
 						Fecha = (DateTime)DateTime.Now + ":" + DateTime.Now.Second;
 						Pme = "Entregado al servidor de correo";
-						GrabaEnvio(PCamposMail, Pme, Fecha, "1", PCampania, "", Usuario, IdAplicativo);
+						GrabaEnvio(PCamposMail, Pme, Fecha, "1", PCampania, "", Usuario, IdAplicativo, ServidorSQL, BaseDatosSql, UsrSql, PwdSql);
 					}
 					catch (SmtpException ex)
 					{
 						Fecha = (DateTime)DateTime.Now + ":" + DateTime.Now.Second;
-						GrabaEnvio(PCamposMail, ex.Message.ToString(), Fecha, "3", PCampania, "", Usuario, IdAplicativo);
+						GrabaEnvio(PCamposMail, ex.Message.ToString(), Fecha, "3", PCampania, "", Usuario, IdAplicativo, ServidorSQL, BaseDatosSql, UsrSql, PwdSql);
 					}
 					// Cl_Funciones.DesplegarError(ex)
 
 					catch (Exception ex)
 					{
 						Fecha = (DateTime)DateTime.Now + ":" + DateTime.Now.Second;
-						GrabaEnvio(PCamposMail, ex.Message.ToString(), Fecha, "3", PCampania, "", Usuario, IdAplicativo);
+						GrabaEnvio(PCamposMail, ex.Message.ToString(), Fecha, "3", PCampania, "", Usuario, IdAplicativo, ServidorSQL, BaseDatosSql, UsrSql, PwdSql);
 					}
 				}
 				// Cl_Funciones.PararBarraProgreso()
 				catch (Exception ex)
 				{
 					Fecha = (DateTime)DateTime.Now + ":" + DateTime.Now.Second;
-					GrabaEnvio(PCamposMail, ex.Message.ToString(), Fecha, "3", PCampania, "", Usuario, IdAplicativo);
+					GrabaEnvio(PCamposMail, ex.Message.ToString(), Fecha, "3", PCampania, "", Usuario, IdAplicativo, ServidorSQL, BaseDatosSql, UsrSql, PwdSql);
 					if (PMensaje)
 						//AMTR Cl_Funciones.DesplegarError(ex);
 						throw new ApplicationException(ex.Message, ex.InnerException);
@@ -280,7 +281,7 @@ namespace HGICtrlUtilidades.Funciones
 		/// <param name="PrIntesultado"></param>
 		/// <param name="PCampania"></param>
 		/// <param name="PIdServidor"></param>
-		private static void GrabaEnvio(CamposMail PCamposMail, string PResultado, string PFecha, string PrIntesultado, string PCampania, string PIdServidor, string Usuario, int IdAplicativo)
+		private static void GrabaEnvio(CamposMail PCamposMail, string PResultado, string PFecha, string PrIntesultado, string PCampania, string PIdServidor, string Usuario, int IdAplicativo, string ServidorSQL, string BaseDatosSql, string UsrSql, string PwdSql)
 		{
 			string StrSql;
 			string Anexo;
@@ -303,28 +304,31 @@ namespace HGICtrlUtilidades.Funciones
 					Anexo += ",";
 			}
 
-			StrSql = "Insert into TblCorreosEnviados(StrUsuario,DatFecha,IntEnvio,StrMail,StrAsunto,StrAdjunto,StrEstacion,IntAplicativo,StrResultado,StrTercero, StrIdServidor)" + Constants.vbCrLf;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(ServidorSQL, BaseDatosSql, 1, UsrSql, PwdSql, 1, Usuario);
+
+			StrSql = "Insert into TblCorreosEnviados(StrUsuario,DatFecha,IntEnvio,StrMail,StrAsunto,StrAdjunto,StrEstacion,IntAplicativo,StrResultado,StrTercero, StrIdServidor)" + Environment.NewLine;
 			StrSql += "Select ";
-			StrSql += "'" + Usuario + "'" + Constants.vbCrLf;
-			StrSql += ",'" + DateTime.Now + "'" + Constants.vbCrLf;
-			StrSql += "," + PCamposMail.Envio + Constants.vbCrLf;
-			StrSql += ",'" + PCamposMail.Cuenta + "'" + Constants.vbCrLf;
-			StrSql += ",'" + PCamposMail.Asunto + "'" + Constants.vbCrLf;
-			StrSql += ",'" + Strings.Left(Anexo, 2000) + "'" + Constants.vbCrLf;
-			StrSql += ",'" + Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<CodigosAplicativo>(IdAplicativo)) + "'" + Constants.vbCrLf;
+			StrSql += "'" + Usuario + "'" + Environment.NewLine;
+			StrSql += ",'" + Cl_Fecha.GetFecha().ToString(Cl_Fecha.formato_fecha_hora_completa_sql) + "'" + Environment.NewLine;
+			StrSql += "," + PCamposMail.Envio + Environment.NewLine;
+			StrSql += ",'" + PCamposMail.Cuenta + "'" + Environment.NewLine;
+			StrSql += ",'" + PCamposMail.Asunto + "'" + Environment.NewLine;
+			StrSql += ",'" + Strings.Left(Anexo, 2000) + "'" + Environment.NewLine;
+			StrSql += ",'" + Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<CodigosAplicativo>(IdAplicativo)) + "'" + Environment.NewLine;
 			StrSql += "," + IdAplicativo;
-			StrSql += ",'" + Strings.Left(PResultado, 200) + "'" + Constants.vbCrLf;
-			StrSql += ",'" + PCamposMail.Tercero + "'" + Constants.vbCrLf;
-			StrSql += ",'" + PIdServidor + "'" + Constants.vbCrLf;
-			Cl_Funciones.EjecutaInstruccion(StrSql, 0);
-			StrSql = "Update TblCorreosEnvio" + Constants.vbCrLf;
-			StrSql += "Set StrResultado = '" + Strings.Left(PResultado, 200) + "'" + Constants.vbCrLf;
-			StrSql += ",IntResultado = '" + PrIntesultado + "'" + Constants.vbCrLf;
-			StrSql += ", DatFecha = '" + PFecha + "'" + Constants.vbCrLf;
-			StrSql += ", StrIdServidor = '" + PIdServidor + "'" + Constants.vbCrLf;
-			StrSql += "Where StridMail = '" + PCamposMail.Cuenta + "'" + Constants.vbCrLf;
-			StrSql += "And StrCampania = '" + PCampania + "'" + Constants.vbCrLf;
-			Cl_Funciones.EjecutaInstruccion(StrSql, 0);
+			StrSql += ",'" + Strings.Left(PResultado, 200) + "'" + Environment.NewLine;
+			StrSql += ",'" + PCamposMail.Tercero + "'" + Environment.NewLine;
+			StrSql += ",'" + PIdServidor + "'" + Environment.NewLine;
+			Cl_Funciones.EjecutaInstruccion(StrSql, 0, conexion_sql);
+
+			StrSql = "Update TblCorreosEnvio" + Environment.NewLine;
+			StrSql += "Set StrResultado = '" + Strings.Left(PResultado, 200) + "'" + Environment.NewLine;
+			StrSql += ",IntResultado = '" + PrIntesultado + "'" + Environment.NewLine;
+			StrSql += ", DatFecha = '" + PFecha + "'" + Environment.NewLine;
+			StrSql += ", StrIdServidor = '" + PIdServidor + "'" + Environment.NewLine;
+			StrSql += "Where StridMail = '" + PCamposMail.Cuenta + "'" + Environment.NewLine;
+			StrSql += "And StrCampania = '" + PCampania + "'" + Environment.NewLine;
+			Cl_Funciones.EjecutaInstruccion(StrSql, 0, conexion_sql);
 		}
 
 

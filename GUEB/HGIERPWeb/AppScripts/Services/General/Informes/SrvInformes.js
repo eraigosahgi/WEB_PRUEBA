@@ -65,5 +65,14 @@ app.service('SrvInformes', function ($http, $location, $q) {
 		});
 	}
 
+	this.EmailPlanillaPagoNomina = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/InformeNomina/EmailPlanillaPago/', data: datos, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 
 });

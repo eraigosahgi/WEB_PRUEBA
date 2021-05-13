@@ -1660,6 +1660,7 @@ namespace HGICtrlFormatos.Informes
 			}
 		}
 
+
 		public void DesplegarFormato(ref XtraReport Reporte, int destino, bool Mostrardialogo, string Ndoc, bool ImpLote, string PTransaccion, ModeloAutenticacion auth)
 		{
 			// Public Sub DesplegarFormato(ByRef Reporte As InformeDocumentosHgi, ByVal destino As Integer, ByVal Mostrardialogo As Boolean, ByVal Ndoc As String, ByVal ImpLote As Boolean)
@@ -2113,7 +2114,7 @@ namespace HGICtrlFormatos.Informes
 										case 3:
 											{
 												withBlock.Cuenta = Cl_FuncionesBD.GetEmpleadoCampoString(PTercero, "StrMail", conexion_sql);
-												if (Cl_FuncionesBD.GetEmpleadoCampoInteger(PTercero, "BolSexo",conexion_sql) == 1)
+												if (Cl_FuncionesBD.GetEmpleadoCampoInteger(PTercero, "BolSexo", conexion_sql) == 1)
 													withBlock.Cuerpo += " <p>Estimado ";
 												else
 													withBlock.Cuerpo += "<p>Estimada ";
@@ -2143,12 +2144,12 @@ namespace HGICtrlFormatos.Informes
 										withBlock.Adjunto = new string[1];
 										withBlock.Adjunto[0] = RutaExp;
 
-										Cl_Mail.enviar(withBlock, true, true, EPCuenta, EPDeDir, EPDeNombre, ref EPPwd, EPSSL, EPHostEnvio, EPPuerto, EPCC, "0", auth.Empresa_Identificacion, auth.App_Usuario, auth.App_Codigo);
+										Cl_Mail.enviar(withBlock, true, true, EPCuenta, EPDeDir, EPDeNombre, ref EPPwd, EPSSL, EPHostEnvio, EPPuerto, EPCC, "0", auth.Empresa_Identificacion, auth.App_Usuario, auth.App_Codigo, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave);
 									}
 									else
 									{
 										withBlock.Cuerpo += CuerpoHtml;
-										Cl_Mail.enviar(withBlock, true, true, EPCuenta, EPDeDir, EPDeNombre, ref EPPwd, EPSSL, EPHostEnvio, EPPuerto, EPCC, "0", auth.Empresa_Identificacion, auth.App_Usuario, auth.App_Codigo);
+										Cl_Mail.enviar(withBlock, true, true, EPCuenta, EPDeDir, EPDeNombre, ref EPPwd, EPSSL, EPHostEnvio, EPPuerto, EPCC, "0", auth.Empresa_Identificacion, auth.App_Usuario, auth.App_Codigo, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave);
 									}
 								}
 							}
@@ -2166,6 +2167,29 @@ namespace HGICtrlFormatos.Informes
 		}
 
 
+		public void FinalizaImpresionLote(int PDestino, int PEnvio, ModeloAutenticacion auth, ref DataTable dt)
+		{
+			switch (PDestino)
+			{
+				case 2:
+					{
+						string Pmensaje;
+						Pmensaje = "Proceso Finalizado" + Environment.NewLine;
+						if (Cl_VariablesGlobales.IdAplicativo == 3)
+							Pmensaje += "Documento(s) Genenerados en " + Cl_VariablesGlobales.RutaTempo;
+						else
+							Pmensaje += "Documento(s) Genenerados en " + Cl_VariablesGlobales.RutaDocumentos;
+						//AMTR Cl_FuncionesForms.MensajeSatisfactorio(Pmensaje);
+						break;
+					}
+				case 3:
+				case 4:
+					{
+						dt = Cl_FuncionesBD.MuestraResultadoMail(PEnvio, auth.App_Parametros.UsuarioCodigoEmpresa, auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, auth.App_Codigo, auth.App_Usuario);
+						break;
+					}
+			}
+		}
 
 	}
 
