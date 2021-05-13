@@ -375,7 +375,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				      && item.IntTransaccion.Equals(codigo_transaccion)
 				      && (item.IntProceso > 0)
 				      && (item.IntEstado > 0)
-					&& (item.TblDocumentos.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo)
+					//&& (item.TblDocumentos.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo)
 				    && (item.TblDocumentos.DatFecha >= fecha_ini && item.TblDocumentos.DatFecha <= fecha_fin)
 				select item).OrderByDescending(x => x.IntDocumento).ToList();
 
