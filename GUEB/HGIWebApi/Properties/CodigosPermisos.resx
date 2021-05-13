@@ -450,4 +450,7 @@
   <data name="NomFormatos" xml:space="preserve">
     <value>2530534</value>
   </data>
+  <data name="ParametrosGeneralesNom" xml:space="preserve">
+    <value>2530532</value>
+  </data>
 </root>

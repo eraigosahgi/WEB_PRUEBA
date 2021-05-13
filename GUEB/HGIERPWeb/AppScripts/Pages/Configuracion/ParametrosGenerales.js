@@ -543,7 +543,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
     });
 
 
-
     //Obtener la información de la grid
 
     function Obtener() {
@@ -629,7 +628,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     {
 
                         IdSeguridad: e.data.IdSeguridad,
-                        StrtipoCorreo: e.data.StrtipoCorreo,
                         StrMailEnvio: e.data.StrMailEnvio,
                         StrMailEnvioNombre: e.data.StrMailEnvioNombre,
                         StrCuentaEnvio: e.data.StrCuentaEnvio,
@@ -642,7 +640,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                 //Actualizar
                 onRowUpdating: function (e) {
-                    console.log("Actualizando " + e.newData.DatFecha);
+                    console.log("Actualizando " + e.newData.StrtipoCorreo);
 
                     var ObjCorreosActualizar = ({
 
@@ -652,7 +650,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         StrMailEnvioNombre: e.newData.StrMailEnvioNombre,
                         StrCuentaEnvio: e.newData.StrCuentaEnvio,
                         StrMailEnvioCCO: e.newData.StrMailEnvioCCO,
-                        DatFecha: e.newData.DatFecha,
+
 
                     })
 
@@ -668,7 +666,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                                    StrMailEnvioNombre: e.newData.StrMailEnvioNombre,
                                    StrCuentaEnvio: e.newData.StrCuentaEnvio,
                                    StrMailEnvioCCO: e.newData.StrMailEnvioCCO,
-                                   DatFecha: e.newData.DatFecha,
                                }
                     })
                 },

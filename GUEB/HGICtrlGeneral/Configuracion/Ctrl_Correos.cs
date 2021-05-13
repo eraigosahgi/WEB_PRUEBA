@@ -102,7 +102,6 @@ namespace HGICtrlGeneral.Configuracion
 
 
                 //Se actualiza el nuevo valor
-                objeto_retorno.StrtipoCorreo = objeto.StrtipoCorreo;
                 objeto_retorno.StrMailEnvio = objeto.StrMailEnvio;
                 objeto_retorno.StrMailEnvioNombre = objeto.StrMailEnvioNombre;
                 objeto_retorno.StrCuentaEnvio = objeto.StrCuentaEnvio;

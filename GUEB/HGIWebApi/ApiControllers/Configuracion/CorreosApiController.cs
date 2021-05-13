@@ -1,8 +1,5 @@
-﻿using HGICtrlGeneral;
-using HGICtrlGeneral.Configuracion;
-using HGICtrlGeneral.Usuarios;
+﻿using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
-using HGICtrlUtilidades.Objetos;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -18,7 +15,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 {
     public class CorreosApiController : ApiController
     {
-        private string CodigoOpcion = CodigosPermisos.Parametros;
+        private string CodigoOpcion = CodigosPermisos.ParametrosGeneralesNom;
 
         #region Consultar
         // GET: api/Correo
@@ -226,6 +223,5 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 
     }
-
 
 }

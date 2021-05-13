@@ -844,6 +844,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2530532.
+        /// </summary>
+        internal static string ParametrosGeneralesNom {
+            get {
+                return ResourceManager.GetString("ParametrosGeneralesNom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310512.
         /// </summary>
         internal static string PermisosxUsuario {
