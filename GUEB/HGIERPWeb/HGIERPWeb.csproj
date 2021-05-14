@@ -196,6 +196,7 @@
     <Content Include="AppScripts\Pages\Configuracion\ParametrosGenerales.js" />
     <Content Include="AppScripts\Pages\Contable\Comprobantes\Comprobantes.js" />
     <Content Include="AppScripts\Pages\Contable\Informes\InformesContables.js" />
+    <Content Include="AppScripts\Pages\Contable\Informes\InformesTributarios.js" />
     <Content Include="AppScripts\Pages\Contable\Movimientos\ConDocumentos.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\CierreAnual.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\GruposContables.js" />
@@ -3226,6 +3227,7 @@
     <Content Include="Views\Pages\Contable\Comprobantes\ComprobantesGestion.html" />
     <Content Include="Views\Pages\Contable\Comprobantes\ComprobantesGestionFormulario.html" />
     <Content Include="Views\Pages\Contable\Informes\InformesContables.html" />
+    <Content Include="Views\Pages\Contable\Informes\InformesTributarios.html" />
     <Content Include="Views\Pages\Contable\Movimientos\ConDocumentosConsulta.html" />
     <Content Include="Views\Pages\Contable\Movimientos\ConDocumentosGestion.html" />
     <Content Include="Views\Pages\Contable\Procesos\CierreAnualGestion.html" />
