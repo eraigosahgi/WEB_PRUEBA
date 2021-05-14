@@ -15,9 +15,7 @@ app.config(function ($routeProvider) {
 	$routeProvider
 
 
-	.when("/Monedas", {
-		templateUrl: "/Views/Pages/General/ImpuestosUnidades/MonedasConsulta.html"
-	})
+	
 	.when("/Productos", {
 		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosConsulta.html"
 	})
@@ -55,6 +53,9 @@ app.config(function ($routeProvider) {
 	})
 
 	/*IMPUESTOS Y UNIDADES*/
+	.when("/Monedas", {
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/MonedasConsulta.html"
+	})
 	.when("/Unidades", {
 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesConsulta.html"
 	})
@@ -169,10 +170,11 @@ app.config(function ($routeProvider) {
     	templateUrl: '/Views/Pages/General/Terceros/VendedoresConsulta.html'
     })
 
-	/*INFORMES*/
+	/*INFORMES ADMINISTRATIVO*/
 	.when("/InformesDeDocumentos", {
 		templateUrl: '/Views/Pages/General/Informes/InformesDocumentos.html'
 	})
+
 	/*CONTABILIDAD*/
 	.when("/ConDocumentos", {
 		templateUrl: '/Views/Pages/Contable/Movimientos/ConDocumentosConsulta.html'
@@ -186,18 +188,19 @@ app.config(function ($routeProvider) {
 	.when("/GruposContables", {
 		templateUrl: '/Views/Pages/Contable/Procesos/GruposContablesConsulta.html'
 	})
-	.when("/InformesContables", {
-		templateUrl: '/Views/Pages/Contable/Informes/InformesContables.html'
-	})
-	.when("/Registro", {
-		templateUrl: '/Views/Pages/Utilitarios/Hgi/Registro.html'
-	})
 	.when("/CierreAnual", {
 		templateUrl: '/Views/Pages/Contable/Procesos/CierreAnualGestion.html'
 	})
 
+	/*INFORMES CONTABLES*/
+	.when("/InformesContables", {
+		templateUrl: '/Views/Pages/Contable/Informes/InformesContables.html'
+	})
+	.when("/InformesTributarios", {
+		templateUrl: '/Views/Pages/Contable/Informes/InformesTributarios.html'
+	})
 
-	/*UTILIDADES/REGISTRO*/
+
 	.when("/Ciudades", {
 		templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'
 	})
@@ -217,52 +220,49 @@ app.config(function ($routeProvider) {
    	templateUrl: '/Views/Pages/General/Localizacion/SectoresConsulta.html'
    })
 
-     /*  NOMINA  */
+     /* NOMINA */
 	 .when("/ConceptosNomina", {
 	 	templateUrl: '/Views/Pages/Nomina/Configuracion/ConceptosNomConsulta.html'
 	 })
-	 // NOVEDADES //
 
-
-
+	 /* NOVEDADES NÓMINA */
    .when("/Novedades/:Tipo", {
-   		templateUrl: '/Views/Pages/Nomina/Novedades/NovedadesConsulta.html',
-   })   
-   
-    // MAESTROS //
+   	templateUrl: '/Views/Pages/Nomina/Novedades/NovedadesConsulta.html',
+   })
 
+    /* MAESTROS NÓMINA*/
    .when("/Turnos", {
    	templateUrl: '/Views/Pages/Nomina/Maestros/TurnosConsulta.html'
    })
-
    .when("/Empleados", {
    	templateUrl: '/Views/Pages/Nomina/Maestros/EmpleadosConsulta.html'
    })
 
-    // CONFIGURACIÓN //
+    /* CONFIGURACIÓN NÓMINA */
     .when("/CalendarioNomina", {
     	templateUrl: '/Views/Pages/Nomina/Configuracion/CalendarioNomConsulta.html'
     })
-
 	.when("/ConceptosNomina", {
 		templateUrl: '/Views/Pages/Nomina/Configuracion/ConceptosNomConsulta.html'
 	})
 
-    // PROCESOS //
+    /* PROCESOS NÓMINA */
 	.when("/Liquidación de Periodo", {
 		templateUrl: '/Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html'
 	})
 
-
 	/* INFORMES NÓMINA */
-
 	.when("/PlanillaPago", {
 		templateUrl: '/Views/Pages/Nomina/Informes/PlanillaPago.html'
 	})
 	.when("/InformesNomina", {
 		templateUrl: '/Views/Pages/Nomina/Informes/InformeLiquidacion.html'
 	})
-	
+
+	/* UTILIDADES/REGISTRO */
+	.when("/Registro", {
+		templateUrl: '/Views/Pages/Utilitarios/Hgi/Registro.html'
+	})
 
 	.otherwise({
 		templateUrl: '/Views'
