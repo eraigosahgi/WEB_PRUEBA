@@ -136,7 +136,7 @@ namespace HGICtrlNomina.Maestros
 				//Se actualiza el nuevo valor
                 objeto_retorno.DatFecha = objeto.DatFecha;
 
-				//Se inserta nuevamente el registro modificado, ya que EntityFramework, no permite la modificacion de la clave primaria.
+				//Se inserta nuevamente el registro modificado, ya que EntityFramework, no permite 
                 objeto_retorno = this.Add(objeto_retorno);
 
             }

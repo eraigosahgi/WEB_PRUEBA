@@ -1,10 +1,68 @@
-﻿<!DOCTYPE html>
-<html>
-<head>
-    <title></title>
-	<meta charset="utf-8" />
-</head>
-<body>
+﻿<div class="row">
+	<div class="col-md-12">
 
-</body>
-</html>
+
+		<div class="card" ng-app="app" ng-controller="ConsultaNovedadesController" id="ConsultaNovedadesController">
+
+			<div class="card-body" id="PnlGridNovedades">
+
+
+				<div id="RBNovedadesTipo"></div>
+				<hr />
+
+				<div class="row">
+					<div class="col-md-12">
+						<!--Panel Encabezado del documento-->
+						<div class="menu dropdown-content wmin-xl- show">
+
+							<ul class="nav nav-tabs ">
+								<li class="nav-item"><a href="!#tabs_novedades_empleados_content_General" id="novedades_empleados_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> Empleados</a></li>
+							</ul>
+
+							<div class="tab-content">
+
+								<!--General-->
+
+								<div class="tab-pane p-0 active" id="tabs_novedades_empleados_content_General">
+									<div>
+										<div class="col-md-12">
+											<div ng-show="Empleados" class="col-md-6">
+
+												<div class="dx-field">
+													<div class="dx-field-label">Empleados</div>
+													<div class="dx-field-value">
+														<div data-hgi-combo="TxtNovedades_Empleados"></div>
+													</div>
+												</div>
+											</div>
+											<div ng-hide="Empleados" class="col-md-6">
+												<div class="dx-field">
+													<div class="dx-field-label">Conceptos</div>
+													<div class="dx-field-value">
+														<div data-hgi-combo="TxtNovedades_Conceptos"></div>
+													</div>
+												</div>
+
+											</div>
+										</div>
+										<hr />
+										<div id="gridNovedades"></div>
+									</div>
+
+
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+			</div>
+			<div id="PnlGestionNovedades" style="display:none">
+				<!---->
+				<div data-ng-include="'/Views/Pages/Nomina/Novedades/NovedadesGestion.html'"></div>
+			</div>
+		</div>
+	</div>
+</div>

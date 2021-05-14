@@ -581,7 +581,7 @@ namespace HGICtrlAdministrativo.Productos
 				if (objeto != null)
 					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdProducto);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
 			}
 
 			return objeto_retorno;
