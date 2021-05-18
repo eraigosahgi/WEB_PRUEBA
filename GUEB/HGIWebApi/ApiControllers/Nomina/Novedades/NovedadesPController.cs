@@ -16,8 +16,9 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 {
 	public class NovedadesPController : ApiController
 	{
-		//Luego se debe elim
+		//
 		private string CodigoOpcion = CodigosPermisos.NovedadesPorEmpleado;
+		private string CodigoOpcion2 = CodigosPermisos.NovedadesPorConcepto;
 
 		#region Consultar
 		[JwtAuthentication]
@@ -33,7 +34,16 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 					throw new ApplicationException("Debe Seleccionar el Empleado");
 				}
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorEmpleado, valida_permiso, Crud.Consultar, User);
+				ModeloAutenticacion auth = null;
+
+				try
+				{
+					ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorEmpleado, valida_permiso, Crud.Consultar, User);
+				}
+				catch (Exception)
+				{
+					ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorConcepto, valida_permiso, Crud.Consultar, User);
+				}
 
 
 				List<TblNovedadesP> novedadesP = new List<TblNovedadesP>();
@@ -101,7 +111,16 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 					throw new ApplicationException("Debe Seleccionar el Concepto");
 				}
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorConcepto, valida_permiso, Crud.Consultar, User);
+				ModeloAutenticacion auth = null;
+
+				try
+				{
+					ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorConcepto, valida_permiso, Crud.Consultar, User);
+				}
+				catch (Exception)
+				{
+					ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorEmpleado, valida_permiso, Crud.Consultar, User);
+				}
 
 
 				List<TblNovedadesP> novedadesP = new List<TblNovedadesP>();
@@ -226,7 +245,18 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+				//ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				ModeloAutenticacion auth = null;
+
+				try
+				{
+					ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorConcepto, true, Crud.Insertar, User);
+				}
+				catch (Exception)
+				{
+					ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorEmpleado, true, Crud.Insertar, User);
+				}
 
 				List<TblNovedadesP> lista_novedadesP = new List<TblNovedadesP>();
 
@@ -288,8 +318,19 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 			try
 			{
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+				//ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
+
+				ModeloAutenticacion auth = null;
+
+				try
+				{
+					ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorConcepto, true, Crud.Actualizar, User);
+				}
+				catch (Exception)
+				{
+					ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorEmpleado, true, Crud.Actualizar, User);
+				}
 				//Convertimos objeto a Json
 				var datos = JsonConvert.SerializeObject(novedad);
 
@@ -355,7 +396,18 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+				//ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+				ModeloAutenticacion auth = null;
+
+				try
+				{
+					ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorConcepto, true, Crud.Eliminar, User);
+				}
+				catch (Exception)
+				{
+					ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorEmpleado, true, Crud.Eliminar, User);
+				}
+
 				List<TblNovedadesP> lista_novedadesP = new List<TblNovedadesP>();
 				List<TblNovedadesG> lista_novedadesG = new List<TblNovedadesG>();
 
