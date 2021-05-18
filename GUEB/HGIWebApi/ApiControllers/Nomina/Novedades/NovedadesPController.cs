@@ -17,7 +17,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 	public class NovedadesPController : ApiController
 	{
 		//Luego se debe elim
-		private string CodigoOpcion = CodigosPermisos.ConceptosNomina;
+		private string CodigoOpcion = CodigosPermisos.NovedadesPorEmpleado;
 
 		#region Consultar
 		[JwtAuthentication]
@@ -33,7 +33,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 					throw new ApplicationException("Debe Seleccionar el Empleado");
 				}
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorEmpleado, valida_permiso, Crud.Consultar, User);
 
 
 				List<TblNovedadesP> novedadesP = new List<TblNovedadesP>();
@@ -101,7 +101,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 					throw new ApplicationException("Debe Seleccionar el Concepto");
 				}
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.NovedadesPorConcepto, valida_permiso, Crud.Consultar, User);
 
 
 				List<TblNovedadesP> novedadesP = new List<TblNovedadesP>();

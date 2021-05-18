@@ -781,6 +781,24 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2530212.
+        /// </summary>
+        internal static string NovedadesPorConcepto {
+            get {
+                return ResourceManager.GetString("NovedadesPorConcepto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530211.
+        /// </summary>
+        internal static string NovedadesPorEmpleado {
+            get {
+                return ResourceManager.GetString("NovedadesPorEmpleado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310125.
         /// </summary>
         internal static string Parametro1Tercero {

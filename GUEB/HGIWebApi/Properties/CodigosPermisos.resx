@@ -453,4 +453,10 @@
   <data name="ParametrosGeneralesNom" xml:space="preserve">
     <value>2530532</value>
   </data>
+  <data name="NovedadesPorConcepto" xml:space="preserve">
+    <value>2530212</value>
+  </data>
+  <data name="NovedadesPorEmpleado" xml:space="preserve">
+    <value>2530211</value>
+  </data>
 </root>

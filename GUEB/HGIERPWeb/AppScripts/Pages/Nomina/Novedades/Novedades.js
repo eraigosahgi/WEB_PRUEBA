@@ -349,15 +349,15 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 
 
 	if ($rootScope.Empleados) {
-	//	setTimeout(function () {
-			$('#txt_filtro_Novedades_Concepto').focus();
-		//}, 500);
+		setTimeout(function () {
+			$('#txt_filtro_Novedades_Empleados').focus();
+		}, 500);
 	}
 
 	if (!$rootScope.Empleados) {
-		//setTimeout(function () {
-			$('#txt_filtro_Novedades_Empleado').focus();
-		//}, 500);
+		setTimeout(function () {
+			$('#txt_filtro_Novedades_Conceptos').focus();
+		}, 500);
 	}
 
 });
