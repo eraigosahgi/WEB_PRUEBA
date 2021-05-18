@@ -14,8 +14,8 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Contable.Informes
 {
-    public class InformeContableApiController : ApiController
-    {
+	public class InformeContableApiController : ApiController
+	{
 		private string CodigoOpcion = CodigosPermisos.ConInformesGenerales;
 
 		[JwtAuthentication]
@@ -26,8 +26,23 @@ namespace HGIWebApi.ApiControllers.Contable.Informes
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-				var resultado = Ctrl_IContable.ListaCampos(Informe);
+				var resultado = new object();
 
+				switch (Informe)
+				{
+					case "24204121":
+					case "24204122":
+						resultado = Ctrl_IContable.ListaCampos(Informe);
+						break;
+
+					case "24204141":
+						resultado = Ctrl_ITributarios.ListaCampos(Informe);
+						break;
+
+					default:
+						break;
+				}
+				
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}

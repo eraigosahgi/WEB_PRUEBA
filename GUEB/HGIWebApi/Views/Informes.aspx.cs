@@ -74,6 +74,20 @@ namespace HGIWebApi.Views
 								}
 								break;
 							}
+						//Informes Tributarios - Contabilidad
+						case "2420414":
+							{
+								Ctrl_ITributarios ITributarios = new Ctrl_ITributarios(auth, tblempresa);
+								try
+								{
+									Inf = ITributarios.GenerarInforme(Inf, auth, condicion_grupo_reporte);
+								}
+								catch (Exception ex)
+								{
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes. {0}", ex.Message));
+								}
+								break;
+							}
 						//Informes liquidación - Nómina
 						case "2530421":
 							{

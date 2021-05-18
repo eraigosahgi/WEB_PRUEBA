@@ -508,8 +508,6 @@ app.controller('InformesContablesController', function InformesContablesControll
 		}
 
 		function MostrarFiltros() {
-
-			$('#TextChkFiltro1').text("");
 			$("#ChkFiltro1").dxCheckBox({ visible: false });
 
 			if (txt_hgi_Informe_contable == "24204121") {
@@ -518,8 +516,7 @@ app.controller('InformesContablesController', function InformesContablesControll
 
 			if (txt_hgi_Informe_contable == "24204122") {
 				$("#RBFechas").dxRadioGroup({ disabled: false });
-				$('#TextChkFiltro1').text("Base");
-				$("#ChkFiltro1").dxCheckBox({ visible: true });
+				$("#ChkFiltro1").dxCheckBox({ visible: true, text: 'Base' });
 			}
 		}
 
