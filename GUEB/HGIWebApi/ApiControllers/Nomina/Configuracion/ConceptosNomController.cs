@@ -27,7 +27,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
 				List<TblConceptosNom> datos = ctrl_conceptos.Consultar();

@@ -1,162 +1,310 @@
 ﻿<div class="demo-container" ng-app="app" ng-controller="ParametrosGeneralesController">
 
 
-    <style>
-        .nav-tabs-bottom .nav-link.active:before {
-            background-color: #FF7043 !important;
-        }
-    </style>
+	<style>
+		.nav-tabs-bottom .nav-link.active:before {
+			background-color: #FF7043 !important;
+		}
+	</style>
 
-    <form id="frmParametrosGenerales">
-        <div class="card" id="PanelParametrosGenerales">
+	<form id="frmParametrosGenerales">
+		<div class="card" id="PanelParametrosGenerales">
 
-            <div class="card-header bg-white text-right">
-                <div id="BtnEditar"></div>
-                <div id="BtnGuardar"></div>
-            </div>
+			<div class="card-header bg-white text-right">
+				<div id="BtnEditar"></div>
+				<div id="BtnGuardar"></div>
+			</div>
 
-            <div class="dx-fieldset">
+			<div class="dx-fieldset">
 
 
-                <div class="menu dropdown-content wmin-xl- show">
-                    <ul class="nav nav-tabs ">
-                        <li class="nav-item"><a href="!#tabs_parametros_content_General" id="tabs_parametros_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-                        <li class="nav-item"><a href="!#tabs_parametros_content_Admin" id="tabs_parametros_Admin" class="nav-link border-right-0" data-toggle="tab"><i class="icon-cogs mr-2"></i> Administrativo</a></li>
-                        <li class="nav-item"><a href="!#tabs_parametros_content_Contable" id="tabs_parametros_Contable" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Contable</a></li>
-                        <li class="nav-item"><a href="!#tabs_parametros_content_Mensajes" id="tabs_parametros_Mensajes" class="nav-link border-right-0" data-toggle="tab"><i class="icon-bubble-dots3"></i> Mensajes</a></li>
-                    </ul>
+				<div class="menu dropdown-content wmin-xl- show">
+					<ul class="nav nav-tabs ">
+						<li class="nav-item"><a href="!#tabs_parametros_content_General" id="tabs_parametros_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+						<li class="nav-item"><a href="!#tabs_parametros_content_Admin" id="tabs_parametros_Admin" class="nav-link border-right-0" data-toggle="tab"><i class="icon-cogs mr-2"></i> Administrativo</a></li>
+						<li class="nav-item"><a href="!#tabs_parametros_content_Contable" id="tabs_parametros_Contable" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Contable</a></li>
+						<li class="nav-item"><a href="!#tabs_parametros_content_Nomina" id="tabs_parametros_Nomina" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Nómina</a></li>
+						<li class="nav-item"><a href="!#tabs_parametros_content_Mensajes" id="tabs_parametros_Mensajes" class="nav-link border-right-0" data-toggle="tab"><i class="icon-bubble-dots3 mr-2"></i> Mensajes</a></li>
+						<li class="nav-item"><a href="!#tabs_parametros_content_Plantilla" id="tabs_parametros_Plantilla" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Plantilla</a></li>
+					</ul>
 
-                    <div class="tab-content">
+					<div class="tab-content">
 
-                        <!--General-->
-                        <div class="tab-pane p-0 active" id="tabs_parametros_content_General">
-                            <div class="row">
-                                <div class="col-md-2">
-                                    <label class="font-weight-semibold">Maestros</label>
-                                    <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
-                                    <div>
-                                        <label style="color:#8899a8; margin-bottom:-1%">Modo</label>
-                                        <div id="TxtPrm_General_IntModoGral"></div>
-                                    </div>
-                                </div>
-                            </div>
+						<!--General-->
+						<div class="tab-pane p-0 active" id="tabs_parametros_content_General">
+							<div class="row">
+								<div class="col-md-2">
+									<label class="font-weight-semibold">Maestros</label>
+									<div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
+									<div>
+										<label style="color:#8899a8; margin-bottom:-1%">Modo</label>
+										<div id="TxtPrm_General_IntModoGral"></div>
+									</div>
+								</div>
+							</div>
+						</div>
 
-                        </div>
+						<!--Administrativo-->
+						<div class="tab-pane p-0" id="tabs_parametros_content_Admin">
+							<div class="row">
+								<div class="col-md-2">
+									<label class="font-weight-semibold">Formatos</label>
+									<div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
+									<div>
+										<label style="color:#8899a8; margin-bottom:-1%">Valor</label>
+										<div id="TxtPrm_AdminGeneral_StrFormatoValor"></div>
+									</div>
+									<div style="margin-top:6%">
+										<label style="color:#8899a8; margin-bottom:-1%">Valor D</label>
+										<div id="TxtPrm_AdminGeneral_StrFormatoValorD"></div>
+									</div>
+									<div style="margin-top:6%">
+										<label style="color:#8899a8; margin-bottom:-1%">Precio</label>
+										<div id="TxtPrm_AdminGeneral_StrFormatoPrecio"></div>
+									</div>
+									<div>
+										<label style="color:#8899a8; margin-bottom:-1%">Cantidad</label>
+										<div id="TxtPrm_AdminGeneral_StrFormatoCantidad"></div>
+									</div>
+									<div style="margin-top:6%">
+										<label style="color:#8899a8; margin-bottom:-1%">Porcentaje</label>
+										<div id="TxtPrm_AdminGeneral_StrFormatoPorcentaje"></div>
+									</div>
+								</div>
 
-                        <!--Administrativo-->
-                        <div class="tab-pane p-0" id="tabs_parametros_content_Admin">
-                            <div class="row">
-                                <div class="col-md-2">
-                                    <label class="font-weight-semibold">Formatos</label>
-                                    <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
-                                    <div>
-                                        <label style="color:#8899a8; margin-bottom:-1%">Valor</label>
-                                        <div id="TxtPrm_AdminGeneral_StrFormatoValor"></div>
-                                    </div>
-                                    <div style="margin-top:6%">
-                                        <label style="color:#8899a8; margin-bottom:-1%">Valor D</label>
-                                        <div id="TxtPrm_AdminGeneral_StrFormatoValorD"></div>
-                                    </div>
-                                    <div style="margin-top:6%">
-                                        <label style="color:#8899a8; margin-bottom:-1%">Precio</label>
-                                        <div id="TxtPrm_AdminGeneral_StrFormatoPrecio"></div>
-                                    </div>
-                                    <div>
-                                        <label style="color:#8899a8; margin-bottom:-1%">Cantidad</label>
-                                        <div id="TxtPrm_AdminGeneral_StrFormatoCantidad"></div>
-                                    </div>
-                                    <div style="margin-top:6%">
-                                        <label style="color:#8899a8; margin-bottom:-1%">Porcentaje</label>
-                                        <div id="TxtPrm_AdminGeneral_StrFormatoPorcentaje"></div>
-                                    </div>
-                                </div>
+								<div class="col-md-2">
+									<label class="font-weight-semibold">Decimales</label>
+									<div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
+									<div>
+										<label style="color:#8899a8; margin-bottom:-1%">Valor</label>
+										<div id="TxtPrm_AdminGeneral_IntDecimalesAdm"></div>
+									</div>
+									<div style="margin-top:6%">
+										<label style="color:#8899a8; margin-bottom:-1%">Valor D</label>
+										<div id="TxtPrm_AdminGeneral_IntDecimalesAdmD"></div>
+									</div>
+									<div style="margin-top:6%">
+										<label style="color:#8899a8; margin-bottom:-1%">Precio</label>
+										<div id="TxtPrm_AdminGeneral_IntDecimalesPrecio"></div>
+									</div>
+									<div>
+										<label style="color:#8899a8; margin-bottom:-1%">Cantidad</label>
+										<div id="TxtPrm_AdminGeneral_IntDecimalesCan"></div>
+									</div>
+									<div style="margin-top:6%">
+										<label style="color:#8899a8; margin-bottom:-1%">Porcentaje</label>
+										<div id="TxtPrm_AdminGeneral_IntDecimalesPorcentaje"></div>
+									</div>
+								</div>
+							</div>
+						</div>
 
-                                <div class="col-md-2">
-                                    <label class="font-weight-semibold">Decimales</label>
-                                    <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
-                                    <div>
-                                        <label style="color:#8899a8; margin-bottom:-1%">Valor</label>
-                                        <div id="TxtPrm_AdminGeneral_IntDecimalesAdm"></div>
-                                    </div>
-                                    <div style="margin-top:6%">
-                                        <label style="color:#8899a8; margin-bottom:-1%">Valor D</label>
-                                        <div id="TxtPrm_AdminGeneral_IntDecimalesAdmD"></div>
-                                    </div>
-                                    <div style="margin-top:6%">
-                                        <label style="color:#8899a8; margin-bottom:-1%">Precio</label>
-                                        <div id="TxtPrm_AdminGeneral_IntDecimalesPrecio"></div>
-                                    </div>
-                                    <div>
-                                        <label style="color:#8899a8; margin-bottom:-1%">Cantidad</label>
-                                        <div id="TxtPrm_AdminGeneral_IntDecimalesCan"></div>
-                                    </div>
-                                    <div style="margin-top:6%">
-                                        <label style="color:#8899a8; margin-bottom:-1%">Porcentaje</label>
-                                        <div id="TxtPrm_AdminGeneral_IntDecimalesPorcentaje"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+						<!--Contable-->
+						<div class="tab-pane p-0" id="tabs_parametros_content_Contable">
+							<div class="row">
+								<div class="col-md-4">
+									<div>
+										<div id="TxtPrm_Contable_IntInterfazLinea"></div>
+									</div>
+									<div style="margin-top:2%">
+										<div id="TxtPrm_Contable_IntConCuadra"></div>
+									</div>
+									<div style="margin-top:2%">
+										<div id="TxtPrm_Contable_IntDescuadreInterfaz"></div>
+									</div>
+								</div>
 
-                        <!--Contable-->
-                        <div class="tab-pane p-0" id="tabs_parametros_content_Contable">
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div>
-                                        <div id="TxtPrm_Contable_IntInterfazLinea"></div>
-                                    </div>
-                                    <div style="margin-top:2%">
-                                        <div id="TxtPrm_Contable_IntConCuadra"></div>
-                                    </div>
-                                    <div style="margin-top:2%">
-                                        <div id="TxtPrm_Contable_IntDescuadreInterfaz"></div>
-                                    </div>
-                                </div>
+								<div class="col-md-4">
+									<label class="font-weight-semibold">Valores</label>
+									<div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
+									<div>
+										<label style="color:#8899a8; margin-bottom:-1%">Decimales</label>
+										<div id="TxtPrm_Contable_IntDecimalesCon"></div>
+									</div>
+									<div>
+										<label style="color:#8899a8; margin-bottom:-1%">Formato</label>
+										<div id="TxtPrm_Contable_StrFormatoValorContable"></div>
+									</div>
+								</div>
 
-                                <div class="col-md-4">
-                                    <label class="font-weight-semibold">Valores</label>
-                                    <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
-                                    <div>
-                                        <label style="color:#8899a8; margin-bottom:-1%">Decimales</label>
-                                        <div id="TxtPrm_Contable_IntDecimalesCon"></div>
-                                    </div>
-                                    <div>
-                                        <label style="color:#8899a8; margin-bottom:-1%">Formato</label>
-                                        <div id="TxtPrm_Contable_StrFormatoValorContable"></div>
-                                    </div>
-                                </div>
+								<div class="col-md-4">
+									<div>
+										<label style="color:#8899a8; margin-bottom:-1%">Formato Docs</label>
+										<div data-hgi-combo="TxtPrm_Contable_IntFormatoDocumentoCon"></div>
+										<!--<div id="TxtPrm_Contable_IntFormatoDocumentoCon"></div>-->
+									</div>
+								</div>
 
-                                <div class="col-md-4">
-                                    <div>
-                                        <label style="color:#8899a8; margin-bottom:-1%">Formato Docs</label>
-                                        <div data-hgi-combo="TxtPrm_Contable_IntFormatoDocumentoCon"></div>
-                                        <!--<div id="TxtPrm_Contable_IntFormatoDocumentoCon"></div>-->
-                                    </div>
-                                </div>
+							</div>
+						</div>
 
-                            </div>
-                        </div>
+						<!--Nómina-->
+						<div class="tab-pane p-0" id="tabs_parametros_content_Nomina">
 
-                        <!--Mensajes-->
-                        <div class="tab-pane p-0" id="tabs_parametros_content_Mensajes">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <!--Grid de Mensajes-->
-                                    <div id="Panel_ParametrosGeneralesCorreos">
-                                        <div id="card-body">
-                                            <div id="ParametrosGeneralesCorreos"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+							<div class="menu dropdown-content wmin-xl- show">
+								<ul class="nav nav-tabs ">
+									<li class="nav-item"><a href="!#tabs_parametrosNom_content_General" id="tabs_parametrosNom_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+									<li class="nav-item"><a href="!#tabs_parametrosNom_content_Conceptos" id="tabs_parametrosNom_Conceptos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-vcard mr-2"></i> Conceptos</a></li>
+								</ul>
 
-                    </div>
-                </div>
+								<div class="tab-content">
+									<!--Nómina General-->
+									<div class="tab-pane p-0 active" id="tabs_parametrosNom_content_General">
+										<div class="row">
+											<div class="col-md-3">
+												<div>
+													<label style="color:#8899a8; margin-bottom:-1%">Intervalo</label>
+													<div id="TxtPrm_Nomina_IntInTerValo"></div>
+												</div>
+												<div style="margin-top:4%">
+													<label class="font-weight-semibold">Formatos</label>
+													<div class="dropdown-divider mb-2" style="margin-top:-1%;"></div>
+													<div>
+														<label style="color:#8899a8; margin-bottom:-1%">Cantidad</label>
+														<div id="TxtPrm_Nomina_StrFormatoCantidadN"></div>
+													</div>
+													<div style="margin-top:4%">
+														<label style="color:#8899a8; margin-bottom:-1%">Valor</label>
+														<div id="TxtPrm_Nomina_StrFormatoValorN"></div>
+													</div>
+												</div>
+											</div>
 
-            </div>
+											<div class="col-md-3">
+												<div>
+													<label style="color:#8899a8; margin-bottom:-1%">Periodos</label>
+													<div id="TxtPrm_Nomina_IntPeriodosNom"></div>
+												</div>
+												<div style="margin-top:4%">
+													<label style="color:#8899a8; margin-bottom:-1%">Decimales</label>
+													<div id="TxtPrm_Nomina_IntDecimalesNom"></div>
+												</div>
+											</div>
 
-        </div>
-    </form>
+											<div class="col-md-3">
+												<label class="font-weight-semibold">Formatos Impresión</label>
+												<div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
+												<div>
+													<label style="color:#8899a8; margin-bottom:-1%">Formato planilla</label>
+													<div data-hgi-combo="TxtPrm_Nomina_IntFormatoDocumentoNom"></div>
+												</div>
+											</div>
+
+											<div class="col-md-3">
+											</div>
+										</div>
+									</div>
+
+									<!--Nómina Conceptos-->
+									<div class="tab-pane p-0" id="tabs_parametrosNom_content_Conceptos">
+										<div class="row">
+											<div class="col-md-6">
+												<div>
+													<label style="color:#8899a8; margin-bottom:-1%">Básico</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrConceptoBasico"></div>
+												</div>
+												<div style="margin-top:2%">
+													<label style="color:#8899a8; margin-bottom:-1%">Básico</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrConceptoBasicoTurno"></div>
+												</div>
+												<div style="margin-top:2%">
+													<label style="color:#8899a8; margin-bottom:-1%">Horas OD</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrCHorasOD"></div>
+												</div>
+												<div style="margin-top:2%">
+													<label style="color:#8899a8; margin-bottom:-1%">Horas ON</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrCHorasON"></div>
+												</div>
+												<div style="margin-top:2%">
+													<label style="color:#8899a8; margin-bottom:-1%">Horas FD</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrCHorasFD"></div>
+												</div>
+												<div style="margin-top:2%">
+													<label style="color:#8899a8; margin-bottom:-1%">Horas FN</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrCHorasFN"></div>
+												</div>
+												<div style="margin-top:2%">
+													<label style="color:#8899a8; margin-bottom:-1%">Horas ED</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrCHorasED"></div>
+												</div>
+												<div style="margin-top:2%">
+													<label style="color:#8899a8; margin-bottom:-1%">Horas EN</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrCHorasEN"></div>
+												</div>
+												<div style="margin-top:2%">
+													<label style="color:#8899a8; margin-bottom:-1%">Horas EFD</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrCHorasEFD"></div>
+												</div>
+												<div style="margin-top:2%">
+													<label style="color:#8899a8; margin-bottom:-1%">Horas EFN</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrCHorasEFN"></div>
+												</div>
+												<div style="margin-top:2%">
+													<label style="color:#8899a8; margin-bottom:-1%">Cesantías</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrConceptoCesantias"></div>
+												</div>
+												<div style="margin-top:2%">
+													<label style="color:#8899a8; margin-bottom:-1%">Int Cesantías</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrConceptoIntCesantias"></div>
+												</div>
+												<div style="margin-top:2%">
+													<label style="color:#8899a8; margin-bottom:-1%">Prima</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrConceptoPrima"></div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div>
+													<label style="color:#8899a8; margin-bottom:-1%">Vacaciones</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrConceptoVacaciones"></div>
+												</div>
+												<div style="margin-top:2%">
+													<label style="color:#8899a8; margin-bottom:-1%">Vacaciones C.</label>
+													<div data-hgi-combo="TxtPrm_Nomina_StrConceptoVacacionesCom"></div>
+												</div>
+											</div>
+										</div>
+									</div>
+
+								</div>
+
+							</div>
+						</div>
+
+						<!--Mensajes-->
+						<div class="tab-pane p-0" id="tabs_parametros_content_Mensajes">
+							<div class="row">
+								<div class="col-md-12">
+									<!--Grid de Mensajes-->
+									<div id="Panel_ParametrosGeneralesCorreos">
+										<div id="card-body">
+											<div id="ParametrosGeneralesCorreos"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!--Plantilla-->
+						<div class="tab-pane p-0" id="tabs_parametros_content_Plantilla">
+							<div class="row">
+								<div class="col-md-12">
+									<!--Grid Planilla-->
+									<div id="Panel_ParametrosGeneralesPlantilla">
+										<div id="card-body">
+											<div id="ParametrosGeneralesPlantilla"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</form>
 
 </div>

@@ -459,25 +459,57 @@ namespace HGICtrlGeneral
 				//Campos pestaña General
 				objeto_retorno.IntModoGral = objeto.IntModoGral;
 
-				//Campos pestaña Admin/General
-				objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
-				objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
-				objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
-				objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
-				objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
-				objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
-				objeto_retorno.IntDecimalesAdmD = objeto.IntDecimalesAdmD;
-				objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
-				objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
-				objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
+				if (this.autenticacion.App_Codigo == 23)
+				{
+					//Campos pestaña Admin/General
+					objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
+					objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
+					objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
+					objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
+					objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
+					objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
+					objeto_retorno.IntDecimalesAdmD = objeto.IntDecimalesAdmD;
+					objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
+					objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
+					objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
+				}
+				else if (this.autenticacion.App_Codigo == 24)
+				{
+					//Campos pestaña Contable
+					objeto_retorno.IntInterfazLinea = objeto.IntInterfazLinea;
+					objeto_retorno.IntConCuadra = objeto.IntConCuadra;
+					objeto_retorno.IntDescuadreInterfaz = objeto.IntDescuadreInterfaz;
+					objeto_retorno.IntDecimalesCon = objeto.IntDecimalesCon;
+					objeto_retorno.StrFormatoValorContable = objeto.StrFormatoValorContable;
+					objeto_retorno.IntFormatoDocumentoCon = objeto.IntFormatoDocumentoCon;
+				}
+				else if (this.autenticacion.App_Codigo == 25)
+				{
+					//Campos Pestaña Nómina/General
+					objeto_retorno.IntInTerValo = objeto.IntInTerValo;
+					objeto_retorno.IntPeriodosNom = objeto.IntPeriodosNom;
+					objeto_retorno.StrFormatoCantidadN = objeto.StrFormatoCantidadN;
+					objeto_retorno.StrFormatoValorN = objeto.StrFormatoValorN;
+					objeto_retorno.IntDecimalesNom = objeto.IntDecimalesNom;
+					objeto_retorno.IntFormatoDocumentoNom = objeto.IntFormatoDocumentoNom;
 
-				//Campos pestaña Contable
-				objeto_retorno.IntInterfazLinea = objeto.IntInterfazLinea;
-				objeto_retorno.IntConCuadra = objeto.IntConCuadra;
-				objeto_retorno.IntDescuadreInterfaz = objeto.IntDescuadreInterfaz;
-				objeto_retorno.IntDecimalesCon = objeto.IntDecimalesCon;
-				objeto_retorno.StrFormatoValorContable = objeto.StrFormatoValorContable;
-				objeto_retorno.IntFormatoDocumentoCon = objeto.IntFormatoDocumentoCon;
+					//Campos Pestaña Nómina/Conceptos
+					objeto_retorno.StrConceptoBasico = objeto.StrConceptoBasico;
+					objeto_retorno.StrConceptoBasicoTurno = objeto.StrConceptoBasicoTurno;
+					objeto_retorno.StrCHorasOd = objeto.StrCHorasOd;
+					objeto_retorno.StrCHorasON = objeto.StrCHorasON;
+					objeto_retorno.StrCHorasFD = objeto.StrCHorasFD;
+					objeto_retorno.StrCHorasFN = objeto.StrCHorasFN;
+					objeto_retorno.StrCHorasED = objeto.StrCHorasED;
+					objeto_retorno.StrCHorasEN = objeto.StrCHorasEN;
+					objeto_retorno.StrCHorasEFD = objeto.StrCHorasEFD;
+					objeto_retorno.StrCHorasEFN = objeto.StrCHorasEFN;
+					objeto_retorno.StrConceptoCesantias = objeto.StrConceptoCesantias;
+					objeto_retorno.StrConceptoIntCesantias = objeto.StrConceptoIntCesantias;
+					objeto_retorno.StrConceptoPrima = objeto.StrConceptoPrima;
+					objeto_retorno.StrConceptoVacaciones = objeto.StrConceptoVacaciones;
+					objeto_retorno.StrConceptoVacacionesCom = objeto.StrConceptoVacacionesCom;
+				}
 
 				objeto_retorno = this.Edit(objeto_retorno);
 			}
