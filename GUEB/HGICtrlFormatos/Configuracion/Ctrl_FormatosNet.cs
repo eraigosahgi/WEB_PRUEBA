@@ -127,22 +127,27 @@ namespace HGICtrlFormatos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				objeto_retorno = Consultar(objeto.IdSeguridad);
+
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
+
+				objeto_retorno.StrNombre = objeto.StrNombre;
+				objeto_retorno.IntTipo = objeto.IntTipo;
 
 				if (!string.IsNullOrWhiteSpace(objeto.StrMarcaAgua))
 				{
 					try
 					{
 						byte[] data = Convert.FromBase64String(objeto.StrMarcaAgua);
-						objeto.ByteFormatoWeb = data;
-						objeto.StrMarcaAgua = string.Empty;
+						objeto_retorno.ByteFormatoWeb = data;
 					}
 					catch (Exception)
 					{
 					}
 				}
 
-
-				objeto_retorno = this.Edit(objeto);
+				objeto_retorno = this.Edit(objeto_retorno);
 
 			}
 			catch (Exception e)
