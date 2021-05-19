@@ -63,6 +63,7 @@
     <Compile Include="Configuracion\Ctrl_Conceptos.cs" />
     <Compile Include="Configuracion\Ctrl_Festivos.cs" />
     <Compile Include="Configuracion\Ctrl_LiqConceptos.cs" />
+    <Compile Include="Herramientas\Administracion\Ctrl_ParametrosAño.cs" />
     <Compile Include="Maestros\Ctrl_EmpleadosContratos.cs" />
     <Compile Include="Maestros\Ctrl_Empleados.cs" />
     <Compile Include="Maestros\Ctrl_Netos.cs" />

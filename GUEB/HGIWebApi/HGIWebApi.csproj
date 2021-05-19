@@ -264,6 +264,7 @@
     <Compile Include="ApiControllers\Nomina\Configuracion\CalendarioNomApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\ConceptosNomController.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\FestivosApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Herramientas\Administracion\ParametrosAñoApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Informes\InformeNominaController.cs" />
     <Compile Include="ApiControllers\Nomina\Maestros\EmpleadosApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Maestros\EmpleadosContratosApiController.cs" />

@@ -264,6 +264,15 @@ app.config(function ($routeProvider) {
 		templateUrl: '/Views/Pages/Utilitarios/Hgi/Registro.html'
 	})
 
+    /* HERRAMIENTAS */
+
+        //ADMINISTRACIÓN
+
+	.when("/ParametrosAño", {
+	    templateUrl: '/Views/Pages/Nomina/Herramientas/Administracion/ParametrosAñoConsulta.html'
+	})
+
+
 	.otherwise({
 		templateUrl: '/Views'
 	});
