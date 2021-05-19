@@ -644,12 +644,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                     var ObjCorreosActualizar = ({
 
-                        IdSeguridad: e.newData.IdSeguridad,
-                        StrtipoCorreo: e.newData.StrtipoCorreo,
-                        StrMailEnvio: e.newData.StrMailEnvio,
-                        StrMailEnvioNombre: e.newData.StrMailEnvioNombre,
-                        StrCuentaEnvio: e.newData.StrCuentaEnvio,
-                        StrMailEnvioCCO: e.newData.StrMailEnvioCCO,
+
+                        StrMailEnvio: (e.newData.StrMailEnvio == undefined) ? e.oldData.StrMailEnvio : e.newData.StrMailEnvio,
+                        StrMailEnvioNombre: (e.newData.StrMailEnvioNombre == undefined) ? e.oldData.StrMailEnvioNombre : e.newData.StrMailEnvioNombre,
+                        StrCuentaEnvio: (e.newData.StrCuentaEnvio == undefined) ? e.oldData.StrCuentaEnvio : e.newData.StrCuentaEnvio,
+                        StrMailEnvioCCO: (e.newData.StrMailEnvioCCO == undefined) ? e.oldData.StrMailEnvioCCO : e.newData.StrMailEnvioCCO,
 
 
                     })
@@ -660,8 +659,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         var CorreosActualizado =
 
                                {
-                                   IdSeguridad: e.newData.IdSeguridad,
-                                   StrtipoCorreo: e.newData.StrtipoCorreo,
+
                                    StrMailEnvio: e.newData.StrMailEnvio,
                                    StrMailEnvioNombre: e.newData.StrMailEnvioNombre,
                                    StrCuentaEnvio: e.newData.StrCuentaEnvio,

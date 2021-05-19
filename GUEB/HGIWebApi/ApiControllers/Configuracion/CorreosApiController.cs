@@ -221,7 +221,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
         }
         #endregion
 
-
     }
 
 }

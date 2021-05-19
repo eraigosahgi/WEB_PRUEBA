@@ -15,7 +15,7 @@ namespace HGICtrlGeneral.Configuracion
     {
 
         #region Constructores
-        public Ctrl_Correos(ModeloAutenticacion autenticacion) : base(autenticacion){}
+        public Ctrl_Correos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
         #endregion
 
         #region Consultar

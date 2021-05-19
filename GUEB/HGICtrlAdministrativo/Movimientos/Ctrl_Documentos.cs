@@ -14,313 +14,313 @@ using HGICtrlContable.Movimientos;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
-	public partial class Ctrl_Documentos : BaseObject<TblDocumentos>
-	{
-
-		#region Constructores 
-
-		public Ctrl_Documentos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
-
-		#endregion
-
-
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblDocumentos Insertar(TblDocumentos objeto)
-		{
-			TblDocumentos objeto_retorno = null;
-
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
-
-				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
-				TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
-
-				objeto = Convertir(objeto);
-
-				if (Validaciones_documento(objeto, objeto.IntTransaccion, 0, 1) == true)
-				{
-					objeto_retorno = this.Add(objeto);
-
-					if (transaccion.IntTipoDocumentoElectronico != 0)
-					{
-						Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-						TblFacturaE doc_facturae = _facturae.Insertar(objeto_retorno);
-					}
-				}
-
-			}
-			catch (ExcepcionHgi e)
-			{
-				string mensaje_adicional = string.Empty;
-
-				if (string.IsNullOrEmpty(e.Excepcion.Message))
-				{
-					if (objeto != null)
-						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-
-					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.MensajeAdicional, e.Excepcion.Message);
-				}
-				else
-				{
-					mensaje_adicional = e.Excepcion.Message;
-				}
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto_retorno;
-		}
-
-
-		public TblDocumentos Convertir(TblDocumentos objeto)
-		{
-
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+    public partial class Ctrl_Documentos : BaseObject<TblDocumentos>
+    {
+
+        #region Constructores 
+
+        public Ctrl_Documentos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+        #endregion
+
+
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblDocumentos Insertar(TblDocumentos objeto)
+        {
+            TblDocumentos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+                TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
+
+                objeto = Convertir(objeto);
+
+                if (Validaciones_documento(objeto, objeto.IntTransaccion, 0, 1) == true)
+                {
+                    objeto_retorno = this.Add(objeto);
+
+                    if (transaccion.IntTipoDocumentoElectronico != 0)
+                    {
+                        Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+                        TblFacturaE doc_facturae = _facturae.Insertar(objeto_retorno);
+                    }
+                }
+
+            }
+            catch (ExcepcionHgi e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (string.IsNullOrEmpty(e.Excepcion.Message))
+                {
+                    if (objeto != null)
+                        mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+                    Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.MensajeAdicional, e.Excepcion.Message);
+                }
+                else
+                {
+                    mensaje_adicional = e.Excepcion.Message;
+                }
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+
+
+        public TblDocumentos Convertir(TblDocumentos objeto)
+        {
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				if (autenticacion.App_Parametros != null)
-					objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-				else
-					objeto.IntEmpresa = 1;
-
-				if (string.IsNullOrWhiteSpace(objeto.IntBodega))
-					objeto.IntBodega = "0";
-
-				objeto.IntVinculado = "0";
-				objeto.StrTerceroAux = "0";
-				objeto.StrProductoP = "0";
-				objeto.StrLoteP = "0";
-				objeto.StrUsuarioGra = this.autenticacion.App_Usuario;
-				objeto.StrTipoCartera = "0";
-				objeto.DatFechaGra = Cl_Fecha.GetFecha();
-				objeto.DatFeclDescuentoFin = objeto.DatFecha;
-				objeto.StrOportunidad = "0";
-
-				if (string.IsNullOrWhiteSpace(objeto.StrDVendedor))
-					objeto.StrDVendedor = "0";
-
-				objeto.StrTransportador = "0";
-				objeto.IntBodegaDes = "0";
-				objeto.IntCaja = "0";
-				objeto.StrCCosto = "0";
-				objeto.StrSubCCosto = "0";
-				objeto.StrSucursal = "0";
-				objeto.StrCampo1 = "0";
-				objeto.StrClase = "0";
-				objeto.StrLocal = "0";
-				objeto.StrFacturaECufe = "0";
-				objeto.IntPasoCupo = 0;
+                if (autenticacion.App_Parametros != null)
+                    objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                else
+                    objeto.IntEmpresa = 1;
+
+                if (string.IsNullOrWhiteSpace(objeto.IntBodega))
+                    objeto.IntBodega = "0";
+
+                objeto.IntVinculado = "0";
+                objeto.StrTerceroAux = "0";
+                objeto.StrProductoP = "0";
+                objeto.StrLoteP = "0";
+                objeto.StrUsuarioGra = this.autenticacion.App_Usuario;
+                objeto.StrTipoCartera = "0";
+                objeto.DatFechaGra = Cl_Fecha.GetFecha();
+                objeto.DatFeclDescuentoFin = objeto.DatFecha;
+                objeto.StrOportunidad = "0";
+
+                if (string.IsNullOrWhiteSpace(objeto.StrDVendedor))
+                    objeto.StrDVendedor = "0";
+
+                objeto.StrTransportador = "0";
+                objeto.IntBodegaDes = "0";
+                objeto.IntCaja = "0";
+                objeto.StrCCosto = "0";
+                objeto.StrSubCCosto = "0";
+                objeto.StrSucursal = "0";
+                objeto.StrCampo1 = "0";
+                objeto.StrClase = "0";
+                objeto.StrLocal = "0";
+                objeto.StrFacturaECufe = "0";
+                objeto.IntPasoCupo = 0;
 
-				objeto.StrFormaDePagoDian = (!string.IsNullOrWhiteSpace(objeto.StrFormaDePagoDian)) ? objeto.StrFormaDePagoDian
-					: (objeto.TblTransacciones != null) ? objeto.TblTransacciones.StrFormaDePagoDef : "0";
-
-				objeto.StrConceptoDocAdicional = (!string.IsNullOrWhiteSpace(objeto.StrConceptoDocAdicional)) ? objeto.StrConceptoDocAdicional
-					: (objeto.TblTransacciones != null) ? objeto.TblTransacciones.StrConceptoDocAdicionalDef : "0";
-
-				objeto.StrParametroDoc = "0";
-				objeto.StrTipoEvento = "0";
-				objeto.IntAno = this.autenticacion.App_Parametros.UsuarioAnyo;
-				objeto.IntPeriodo = this.autenticacion.App_Parametros.UsuarioPeriodo;
-				objeto.IntPeriodoCartera = 1;
-				objeto.IdSeguridad = Guid.NewGuid();
-
-				//objeto.IntTranAux = "0";
-				//objeto.DatVencimiento = objeto.DatFecha;
-				//objeto.IntConceptoNotasDian = 0;
-				objeto.StrReferencia = "0";
-
-
-				Ctrl_Transacciones ctrl_T = new Ctrl_Transacciones(autenticacion);
-				int maneja_consecutivo = ctrl_T.Consultar(objeto.IntTransaccion).IntManConsecutivo;
-
-				if (maneja_consecutivo == 1 || objeto.IntDocumento == 0)
-				{
-					objeto.IntDocumento = ConsultarDocumentoConsecutivo(objeto.IntTransaccion) + 1;
-				}
+                objeto.StrFormaDePagoDian = (!string.IsNullOrWhiteSpace(objeto.StrFormaDePagoDian)) ? objeto.StrFormaDePagoDian
+                    : (objeto.TblTransacciones != null) ? objeto.TblTransacciones.StrFormaDePagoDef : "0";
+
+                objeto.StrConceptoDocAdicional = (!string.IsNullOrWhiteSpace(objeto.StrConceptoDocAdicional)) ? objeto.StrConceptoDocAdicional
+                    : (objeto.TblTransacciones != null) ? objeto.TblTransacciones.StrConceptoDocAdicionalDef : "0";
+
+                objeto.StrParametroDoc = "0";
+                objeto.StrTipoEvento = "0";
+                objeto.IntAno = this.autenticacion.App_Parametros.UsuarioAnyo;
+                objeto.IntPeriodo = this.autenticacion.App_Parametros.UsuarioPeriodo;
+                objeto.IntPeriodoCartera = 1;
+                objeto.IdSeguridad = Guid.NewGuid();
+
+                //objeto.IntTranAux = "0";
+                //objeto.DatVencimiento = objeto.DatFecha;
+                //objeto.IntConceptoNotasDian = 0;
+                objeto.StrReferencia = "0";
+
+
+                Ctrl_Transacciones ctrl_T = new Ctrl_Transacciones(autenticacion);
+                int maneja_consecutivo = ctrl_T.Consultar(objeto.IntTransaccion).IntManConsecutivo;
+
+                if (maneja_consecutivo == 1 || objeto.IntDocumento == 0)
+                {
+                    objeto.IntDocumento = ConsultarDocumentoConsecutivo(objeto.IntTransaccion) + 1;
+                }
 
 
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto != null)
-					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
 
-				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+                Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto;
-		}
-
-		/// <summary>
-		/// Actualizar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblDocumentos Actualizar(TblDocumentos objeto)
-		{
-
-			TblDocumentos objeto_bd = null;
-
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
-
-
-				objeto_bd = ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
-
-				if (objeto_bd == null)
-					throw new ApplicationException("No se encontraron datos.");
-
-				if (Validaciones_documento(objeto, objeto.IntTransaccion, 1, 1) == true)
-				{
-					objeto_bd.StrTercero = objeto.StrTercero;
-					objeto_bd.IntTranAux = objeto.IntTranAux;
-					objeto_bd.IntDocRef = objeto.IntDocRef;
-					objeto_bd.DatFecha = objeto.DatFecha;
-					objeto_bd.DatVencimiento = objeto.DatVencimiento;
-					objeto_bd.StrPlazo = objeto.StrPlazo;
-					objeto_bd.StrFormaDePagoDian = objeto.StrFormaDePagoDian;
-					objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
-					objeto_bd.StrMoneda = objeto.StrMoneda;
-					objeto_bd.IntConceptoNotasDian = objeto.IntConceptoNotasDian;
-					objeto_bd.StrConceptoDocAdicional = (objeto.StrConceptoDocAdicional == "") ? "0" : objeto.StrConceptoDocAdicional;
-					objeto_bd.DatFecha1 = objeto.DatFecha1;
-					objeto_bd.DatFecha2 = objeto.DatFecha2;
-					objeto_bd.DatFecha3 = objeto.DatFecha3;
-					objeto_bd.DatFecha4 = objeto.DatFecha4;
-					objeto_bd.StrObservaciones = objeto.StrObservaciones;
-					objeto_bd.IntVrImpuesto1 = objeto.IntVrImpuesto1;
-					objeto_bd.StrReferencia1 = objeto.StrReferencia1;
-
-					RecalcularValores(objeto_bd);
-
-					//objeto_bd = this.Edit(objeto_bd);
-
-				}
-
-				//Enviar_FE(objeto_bd);
-
-			}
-			catch (ExcepcionHgi e)
-			{
-				string mensaje_adicional = string.Empty;
-
-				if (string.IsNullOrEmpty(e.Excepcion.Message))
-				{
-					if (objeto != null)
-						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-
-					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
-				}
-				else
-				{
-					mensaje_adicional = e.Excepcion.Message;
-				}
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			TblDocumentos objeto_bd2 = ConsultarPorCodigo(objeto_bd.IntTransaccion, objeto_bd.IntDocumento);
-
-			List<TblDetalleDocumentos> detalle = new List<TblDetalleDocumentos>();
-			Ctrl_DocumentosDetalle ctrl_detalle = new Ctrl_DocumentosDetalle(autenticacion);
-			detalle = ctrl_detalle.Consultar(objeto_bd.IntTransaccion, objeto_bd.IntDocumento);
-
-			objeto_bd2.TblDetalleDocumentos = detalle;
-			return objeto_bd2;
-		}
-
-
-
-		/// <summary>
-		/// Actualiza el codigo de gestión a 2 para indicar que el documento esta contabilizado
-		/// </summary>
-		/// <param name="lista_documentos">Lista de Guid de los documentos</param>
-		/// <returns>Lista de documentos</returns>
-		public List<Guid> ActualizarContabilizados(List<Guid> lista_documentos)
-		{
-
-			List<Guid> lista_de_documentos = new List<Guid>();
-			TblDocumentos Doc = new TblDocumentos();
-
-			foreach (Guid documento in lista_documentos)
-			{
-				try
-				{
-					Doc = ConsultarPorCodigo(documento);
-					if (Doc != null)
-					{
-						Doc.IntGestion = 2;
-						this.Edit(Doc);
-						lista_de_documentos.Add(Doc.IdSeguridad);
-					}
-				}
-				catch (Exception e)
-				{
-					string mensaje_adicional = string.Empty;
-
-					if (Doc != null)
-						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", Doc.IntTransaccion, Doc.IntDocumento);
-
-					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", Doc.IntTransaccion, Doc.IntDocumento), "documentos", e.Message, e.InnerException.Message);
-				}
-			}
-
-			return lista_de_documentos;
-		}
-
-
-		//Public Shared Sub GetTotalesDocumento(ByVal PTransaccion As TblTransacciones, ByVal PDocumento As Long, ByVal PStrTercero As String, ByVal PstrTerceroAux As String, ByVal PStrTransportador As String, ByVal PstrSucursal As String, ByVal PDatFechaDoc As Date, ByVal PDatFechaVen As Date, ByVal PCuotas As Integer, ByVal PIntervaloCuotas As Byte, ByVal PEncabezado As Byte, ByRef PValor As Double, ByRef PDescuento As Double, ByRef PSubtotal As Double, ByRef PIva As Double, ByRef PImpuesto1 As Double, ByRef PFletes As Double, ByRef PValInteres As Long, ByRef PTotal As Double, ByRef PPorDesFin As Double, ByRef PValDesFin As Long, ByVal PTotalesManual As Integer, ByRef PRetFte As Double, ByRef PRetCree As Double, ByRef PRetIva As Double, ByRef PRetIca As Double, ByRef PNeto As Double, ByRef PCosto As Double, ByRef PValorPar1 As Double, ByRef PValorPar2 As Double, ByRef PValorPar3 As Double, ByRef PValorPar4 As Double, ByRef PPlazo As String, ByRef PRegistros As Integer, ByVal PTasaDoc As Double, Optional ByVal PGintAjuste As Byte = 0)
-		/*public void TotalesDocumento(TblTransacciones transaccion, int documento, string codigo_tercero, string codigo_terceroAux, string codigo_transportador,string codigo_sucursal, DateTime fecha_doc, DateTime fecha_vence_doc, int cuotas, byte intervalo_cuotas, byte encabezado,ref double valor,ref double valor_descuento,ref double valor_subtotal,ref double valor_iva,ref double valor_impconsumo,ref double fletes,ref long valor_intereses,ref double valor_total,ref double por_desc_financiero,ref double valor_desc_financiero, int totales_manuales,ref double valor_retefuente,ref double valor_retecree,ref double valor_reteiva,ref double valor_reteica,ref double valor_neto,ref double valor_costo_agregado,ref double valor_par1,ref double valor_par2, ref double valor_par3, ref double valor_par4, ref string plazo, ref int registros, double valor_tasa_doc, byte permite_ajuste = 0, bool erp = false)
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto;
+        }
+
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblDocumentos Actualizar(TblDocumentos objeto)
+        {
+
+            TblDocumentos objeto_bd = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+
+                objeto_bd = ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
+
+                if (objeto_bd == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                if (Validaciones_documento(objeto, objeto.IntTransaccion, 1, 1) == true)
+                {
+                    objeto_bd.StrTercero = objeto.StrTercero;
+                    objeto_bd.IntTranAux = objeto.IntTranAux;
+                    objeto_bd.IntDocRef = objeto.IntDocRef;
+                    objeto_bd.DatFecha = objeto.DatFecha;
+                    objeto_bd.DatVencimiento = objeto.DatVencimiento;
+                    objeto_bd.StrPlazo = objeto.StrPlazo;
+                    objeto_bd.StrFormaDePagoDian = objeto.StrFormaDePagoDian;
+                    objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
+                    objeto_bd.StrMoneda = objeto.StrMoneda;
+                    objeto_bd.IntConceptoNotasDian = objeto.IntConceptoNotasDian;
+                    objeto_bd.StrConceptoDocAdicional = (objeto.StrConceptoDocAdicional == "") ? "0" : objeto.StrConceptoDocAdicional;
+                    objeto_bd.DatFecha1 = objeto.DatFecha1;
+                    objeto_bd.DatFecha2 = objeto.DatFecha2;
+                    objeto_bd.DatFecha3 = objeto.DatFecha3;
+                    objeto_bd.DatFecha4 = objeto.DatFecha4;
+                    objeto_bd.StrObservaciones = objeto.StrObservaciones;
+                    objeto_bd.IntVrImpuesto1 = objeto.IntVrImpuesto1;
+                    objeto_bd.StrReferencia1 = objeto.StrReferencia1;
+
+                    RecalcularValores(objeto_bd);
+
+                    //objeto_bd = this.Edit(objeto_bd);
+
+                }
+
+                //Enviar_FE(objeto_bd);
+
+            }
+            catch (ExcepcionHgi e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (string.IsNullOrEmpty(e.Excepcion.Message))
+                {
+                    if (objeto != null)
+                        mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+                    Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+                }
+                else
+                {
+                    mensaje_adicional = e.Excepcion.Message;
+                }
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            TblDocumentos objeto_bd2 = ConsultarPorCodigo(objeto_bd.IntTransaccion, objeto_bd.IntDocumento);
+
+            List<TblDetalleDocumentos> detalle = new List<TblDetalleDocumentos>();
+            Ctrl_DocumentosDetalle ctrl_detalle = new Ctrl_DocumentosDetalle(autenticacion);
+            detalle = ctrl_detalle.Consultar(objeto_bd.IntTransaccion, objeto_bd.IntDocumento);
+
+            objeto_bd2.TblDetalleDocumentos = detalle;
+            return objeto_bd2;
+        }
+
+
+
+        /// <summary>
+        /// Actualiza el codigo de gestión a 2 para indicar que el documento esta contabilizado
+        /// </summary>
+        /// <param name="lista_documentos">Lista de Guid de los documentos</param>
+        /// <returns>Lista de documentos</returns>
+        public List<Guid> ActualizarContabilizados(List<Guid> lista_documentos)
+        {
+
+            List<Guid> lista_de_documentos = new List<Guid>();
+            TblDocumentos Doc = new TblDocumentos();
+
+            foreach (Guid documento in lista_documentos)
+            {
+                try
+                {
+                    Doc = ConsultarPorCodigo(documento);
+                    if (Doc != null)
+                    {
+                        Doc.IntGestion = 2;
+                        this.Edit(Doc);
+                        lista_de_documentos.Add(Doc.IdSeguridad);
+                    }
+                }
+                catch (Exception e)
+                {
+                    string mensaje_adicional = string.Empty;
+
+                    if (Doc != null)
+                        mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", Doc.IntTransaccion, Doc.IntDocumento);
+
+                    Cl_RegistroLog.Guardar(string.Format("{0}-{1}", Doc.IntTransaccion, Doc.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+                }
+            }
+
+            return lista_de_documentos;
+        }
+
+
+        //Public Shared Sub GetTotalesDocumento(ByVal PTransaccion As TblTransacciones, ByVal PDocumento As Long, ByVal PStrTercero As String, ByVal PstrTerceroAux As String, ByVal PStrTransportador As String, ByVal PstrSucursal As String, ByVal PDatFechaDoc As Date, ByVal PDatFechaVen As Date, ByVal PCuotas As Integer, ByVal PIntervaloCuotas As Byte, ByVal PEncabezado As Byte, ByRef PValor As Double, ByRef PDescuento As Double, ByRef PSubtotal As Double, ByRef PIva As Double, ByRef PImpuesto1 As Double, ByRef PFletes As Double, ByRef PValInteres As Long, ByRef PTotal As Double, ByRef PPorDesFin As Double, ByRef PValDesFin As Long, ByVal PTotalesManual As Integer, ByRef PRetFte As Double, ByRef PRetCree As Double, ByRef PRetIva As Double, ByRef PRetIca As Double, ByRef PNeto As Double, ByRef PCosto As Double, ByRef PValorPar1 As Double, ByRef PValorPar2 As Double, ByRef PValorPar3 As Double, ByRef PValorPar4 As Double, ByRef PPlazo As String, ByRef PRegistros As Integer, ByVal PTasaDoc As Double, Optional ByVal PGintAjuste As Byte = 0)
+        /*public void TotalesDocumento(TblTransacciones transaccion, int documento, string codigo_tercero, string codigo_terceroAux, string codigo_transportador,string codigo_sucursal, DateTime fecha_doc, DateTime fecha_vence_doc, int cuotas, byte intervalo_cuotas, byte encabezado,ref double valor,ref double valor_descuento,ref double valor_subtotal,ref double valor_iva,ref double valor_impconsumo,ref double fletes,ref long valor_intereses,ref double valor_total,ref double por_desc_financiero,ref double valor_desc_financiero, int totales_manuales,ref double valor_retefuente,ref double valor_retecree,ref double valor_reteiva,ref double valor_reteica,ref double valor_neto,ref double valor_costo_agregado,ref double valor_par1,ref double valor_par2, ref double valor_par3, ref double valor_par4, ref string plazo, ref int registros, double valor_tasa_doc, byte permite_ajuste = 0, bool erp = false)
 		{
 		}*/
 
-		public void TotalesDocumento(ref TblDocumentos documento)
-		{
-			try
-			{
-				TblDocumentos objeto = documento;
+        public void TotalesDocumento(ref TblDocumentos documento)
+        {
+            try
+            {
+                TblDocumentos objeto = documento;
 
-				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
-				TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+                TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
 
-				int decimales_totales = transaccion.IntDecimalesTotales;
-				int decimales_cartera = transaccion.IntDecimalesCartera;
+                int decimales_totales = transaccion.IntDecimalesTotales;
+                int decimales_cartera = transaccion.IntDecimalesCartera;
 
-				context.Configuration.LazyLoadingEnabled = true;
-				//Obtengo los detalles que se tienen del documento para generar los calculos de los totales
-				List<TblDetalleDocumentos> detalles = (from item in context.TblDetalleDocumentos where item.IntTransaccion.Equals(objeto.IntTransaccion) && item.IntEmpresa.Equals(objeto.IntEmpresa) && item.IntDocumento.Equals(objeto.IntDocumento) select item).ToList();
+                context.Configuration.LazyLoadingEnabled = true;
+                //Obtengo los detalles que se tienen del documento para generar los calculos de los totales
+                List<TblDetalleDocumentos> detalles = (from item in context.TblDetalleDocumentos where item.IntTransaccion.Equals(objeto.IntTransaccion) && item.IntEmpresa.Equals(objeto.IntEmpresa) && item.IntDocumento.Equals(objeto.IntDocumento) select item).ToList();
 
 
-				documento.IntValor = decimal.Round(detalles.Sum(v => v.IntValorTotal), decimales_totales, MidpointRounding.AwayFromZero);
-				documento.IntDDescuento = decimal.Round(detalles.Sum(v => v.IntValorDescuento), decimales_totales, MidpointRounding.AwayFromZero);
-				documento.IntSubtotal = decimal.Round(detalles.Sum(v => v.IntVlrBaseImpto), decimales_totales, MidpointRounding.AwayFromZero);
-				if ((documento.IntValor - documento.IntDDescuento) != documento.IntSubtotal)
-					documento.IntSubtotal = documento.IntValor - documento.IntDDescuento;
+                documento.IntValor = decimal.Round(detalles.Sum(v => v.IntValorTotal), decimales_totales, MidpointRounding.AwayFromZero);
+                documento.IntDDescuento = decimal.Round(detalles.Sum(v => v.IntValorDescuento), decimales_totales, MidpointRounding.AwayFromZero);
+                documento.IntSubtotal = decimal.Round(detalles.Sum(v => v.IntVlrBaseImpto), decimales_totales, MidpointRounding.AwayFromZero);
+                if ((documento.IntValor - documento.IntDDescuento) != documento.IntSubtotal)
+                    documento.IntSubtotal = documento.IntValor - documento.IntDDescuento;
 
-				documento.IntIva = decimal.Round(detalles.Sum(v => v.IntValorIva), decimales_totales, MidpointRounding.AwayFromZero);
-				documento.IntVrImpuesto1 = decimal.Round(detalles.Sum(v => v.IntVrImpuesto1), decimales_totales, MidpointRounding.AwayFromZero);
-				documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
-				documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
+                documento.IntIva = decimal.Round(detalles.Sum(v => v.IntValorIva), decimales_totales, MidpointRounding.AwayFromZero);
+                documento.IntVrImpuesto1 = decimal.Round(detalles.Sum(v => v.IntVrImpuesto1), decimales_totales, MidpointRounding.AwayFromZero);
+                documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
+                documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
 
-				#region Calculo Retención
-				//Falta por agregar las demas validaciones con respecto al calculo de la Rete Fte
-				decimal rete_fte_calculada = CalculaRetFte(transaccion, documento, detalles, documento.TblTerceros);
-				documento.IntRetFte = decimal.Round(rete_fte_calculada, decimales_totales, MidpointRounding.AwayFromZero);
-				/*
+                #region Calculo Retención
+                //Falta por agregar las demas validaciones con respecto al calculo de la Rete Fte
+                decimal rete_fte_calculada = CalculaRetFte(transaccion, documento, detalles, documento.TblTerceros);
+                documento.IntRetFte = decimal.Round(rete_fte_calculada, decimales_totales, MidpointRounding.AwayFromZero);
+                /*
 				var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje > 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase > 0)).FirstOrDefault();
 				if (det != null)
 				{
@@ -337,460 +337,460 @@ namespace HGICtrlAdministrativo.Movimientos
 				}
 				*/
 
-				#endregion
+                #endregion
 
 
-				#region Calculo ReteIVA
+                #region Calculo ReteIVA
 
-				decimal rete_iva_calculada = CalculaReteIva(transaccion, documento, detalles, documento.TblTerceros);
-				documento.IntRetIva = decimal.Round(rete_iva_calculada, decimales_totales, MidpointRounding.AwayFromZero);
+                decimal rete_iva_calculada = CalculaReteIva(transaccion, documento, detalles, documento.TblTerceros);
+                documento.IntRetIva = decimal.Round(rete_iva_calculada, decimales_totales, MidpointRounding.AwayFromZero);
 
-				#endregion
+                #endregion
 
-				#region Calculo Autorete
+                #region Calculo Autorete
 
-				decimal auto_retencion_calculada = CalculaAutoRetencion(transaccion, documento, detalles);
-				documento.IntRetCree = decimal.Round(auto_retencion_calculada, decimales_totales, MidpointRounding.AwayFromZero);
-				#endregion
+                decimal auto_retencion_calculada = CalculaAutoRetencion(transaccion, documento, detalles);
+                documento.IntRetCree = decimal.Round(auto_retencion_calculada, decimales_totales, MidpointRounding.AwayFromZero);
+                #endregion
 
-				#region Calcula el Neto
+                #region Calcula el Neto
 
-				documento.IntNeto = documento.IntTotal;
+                documento.IntNeto = documento.IntTotal;
 
-				Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
-				TblRetRegimen perfil_tributario = _perfil.ObtenerImptosTransacion(transaccion, documento.TblTerceros);
+                Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
+                TblRetRegimen perfil_tributario = _perfil.ObtenerImptosTransacion(transaccion, documento.TblTerceros);
 
-				if (perfil_tributario != null)
-				{
-					//Valida si resta la retefte al total
-					if (perfil_tributario.IntRestaRetFte == true)
-					{
-						documento.IntNeto = documento.IntTotal - documento.IntRetFte;
-					}
+                if (perfil_tributario != null)
+                {
+                    //Valida si resta la retefte al total
+                    if (perfil_tributario.IntRestaRetFte == true)
+                    {
+                        documento.IntNeto = documento.IntTotal - documento.IntRetFte;
+                    }
 
-					//Valida si resta la reteiva al total
-					if (perfil_tributario.IntRestaRetIva == true)
-					{
-						documento.IntNeto = documento.IntNeto - documento.IntRetIva;
-					}
+                    //Valida si resta la reteiva al total
+                    if (perfil_tributario.IntRestaRetIva == true)
+                    {
+                        documento.IntNeto = documento.IntNeto - documento.IntRetIva;
+                    }
 
-				}
-				documento.IntNeto = decimal.Round(documento.IntNeto, decimales_cartera, MidpointRounding.AwayFromZero);
+                }
+                documento.IntNeto = decimal.Round(documento.IntNeto, decimales_cartera, MidpointRounding.AwayFromZero);
 
-				#endregion
+                #endregion
 
-				//Si un detalle tiene marcado producto cubierto el encabezado queda marcado tambien
-				if (detalles.Exists(x => x.IntBienCubierto == 1))
-				{
-					if (documento.IntBienCubierto == 0)
-						documento.IntBienCubierto = 1;
-				}
-				else if (documento.IntBienCubierto == 1)
-				{
-					documento.IntBienCubierto = 0;
-				}
+                //Si un detalle tiene marcado producto cubierto el encabezado queda marcado tambien
+                if (detalles.Exists(x => x.IntBienCubierto == 1))
+                {
+                    if (documento.IntBienCubierto == 0)
+                        documento.IntBienCubierto = 1;
+                }
+                else if (documento.IntBienCubierto == 1)
+                {
+                    documento.IntBienCubierto = 0;
+                }
 
-			}
-			catch (ExcepcionHgi e)
-			{
-				string mensaje_adicional = string.Format("Se presentó inconvenientes totalizando el documento. Detalle: {0}", e.Excepcion.Message);
+            }
+            catch (ExcepcionHgi e)
+            {
+                string mensaje_adicional = string.Format("Se presentó inconvenientes totalizando el documento. Detalle: {0}", e.Excepcion.Message);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Format("Se presentó inconvenientes totalizando el documento. Detalle: {0}", e.Message);
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Format("Se presentó inconvenientes totalizando el documento. Detalle: {0}", e.Message);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
 
 
-			this.Edit(documento);
-
-		}
-
-
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblDocumentos> Consultar(string codigo_transaccion)
-		{
-			var datos = (from item in context.TblDocumentos
-						.Include("TblDetalleDocumentos")
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							&& item.IntTransaccion.Equals(codigo_transaccion)
-						 select item).ToList();
+            this.Edit(documento);
+
+        }
+
+
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblDocumentos> Consultar(string codigo_transaccion)
+        {
+            var datos = (from item in context.TblDocumentos
+                        .Include("TblDetalleDocumentos")
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                            && item.IntTransaccion.Equals(codigo_transaccion)
+                         select item).ToList();
 
-			return datos;
-		}
+            return datos;
+        }
 
-		public List<TblDocumentos> ConsultarGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
-		{
+        public List<TblDocumentos> ConsultarGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
+        {
 
-			long num_doc = -1;
-			long.TryParse(numero_documento, out num_doc);
-
-			if (num_doc > 0)
-			{
-				var datos_Documento = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
-									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							 && Doc.IntDocumento == num_doc
-									   select Doc).ToList();
+            long num_doc = -1;
+            long.TryParse(numero_documento, out num_doc);
+
+            if (num_doc > 0)
+            {
+                var datos_Documento = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
+                                       where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                             && Doc.IntDocumento == num_doc
+                                       select Doc).ToList();
 
-				return datos_Documento;
-			}
-
-			List<string> Lstcodigo_transaccion = null;
-			if (string.IsNullOrEmpty(codigo_transaccion))
-			{
-				codigo_transaccion = "*";
-				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
-			}
-			else
-			{
-				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
-			}
-
-			fecha_inicial = fecha_inicial.Date;
-
-			fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
-
-
-
-
-			if (string.IsNullOrEmpty(tercero))
-			{
-				tercero = "*";
-			}
-
-			var datos = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
-						 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-						 && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
-						 && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
-						 && ((Doc.StrTercero.Equals(tercero)) || tercero.Equals("*"))
-						 select Doc).ToList();
-
-			return datos;
-		}
-
-
-		/// <summary>
-		/// Obtiene los documentos para el proceso de contabilizacion
-		/// </summary>
-		/// <param name="codigo_transaccion">numero de la transaccion</param>
-		/// <param name="fecha_inicial">rango de fecha incial</param>
-		/// <param name="fecha_final">rango de fecha final</param>
-		/// <param name="numero_documento">numero del documento</param>
-		/// <param name="incluye_sincronizado">Indica si incluye los documentos que ya fueron sinconronizados a contabilidad</param>
-		/// <returns></returns>
-		public List<TblDocumentos> ConsultarContabilizar(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, bool incluye_sincronizado)
-		{
-
-			long num_doc = -1;
-			long.TryParse(numero_documento, out num_doc);
-
-			if (num_doc > 0)
-			{
-				var datos_Documento = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
-									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-											 && Doc.IntDocumento == num_doc
-											 && Doc.TblDetalleDocumentos.Count > 0
-									   select Doc).ToList();
-
-				return datos_Documento;
-			}
-
-			List<string> Lstcodigo_transaccion = null;
-			if (string.IsNullOrEmpty(codigo_transaccion))
-			{
-				codigo_transaccion = "*";
-				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
-			}
-			else
-			{
-				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
-			}
-
-			fecha_inicial = fecha_inicial.Date;
-
-			fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
-
-
-			int contabilizado = 0;
-
-			if (incluye_sincronizado == true)
-			{
-				contabilizado = 2;
-			}
-
-			var datos = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
-						 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							   && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
-							   && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
-							   && (Doc.IntGestion <= contabilizado)
-							   && (Doc.TblDetalleDocumentos.Count > 0)
-						 select Doc).ToList();
-
-			return datos;
-		}
-
-
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public TblDocumentos ConsultarPorCodigo(string codigo_transaccion, int documento)
-		{
-			var datos = (from item in context.TblDocumentos.Include("TblTerceros")
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							   && item.IntTransaccion.Equals(codigo_transaccion)
-							   && item.IntDocumento == documento
-						 select item).FirstOrDefault();
-
-			return datos;
-		}
-
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public TblDocumentos ConsultarPorCodigoEcommerce(string codigo_transaccion, int documento)
-		{
-			context.Configuration.LazyLoadingEnabled = true;
-			var datos = (from item in context.TblDocumentos
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							   && item.IntTransaccion.Equals(codigo_transaccion)
-							   && item.IntDocumento == documento
-						 select item).FirstOrDefault();
-
-			return datos;
-		}
-
-		/// <summary>
-		/// Obtiene un documento por guid de seguridad
-		/// </summary>
-		/// <param name="id_seguridad">Guid de seguridad</param>
-		/// <returns>TblDocumentos</returns>
-		public TblDocumentos ConsultarPorCodigo(Guid id_seguridad)
-		{
-			var datos = (from item in context.TblDocumentos.Include("TblTerceros").Include("TblMonedas")
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							   && item.IdSeguridad == id_seguridad
-						 select item).FirstOrDefault();
-
-			return datos;
-		}
-
-		public int ConsultarDocumentoConsecutivo(string codigo_transaccion)
-		{
-
-			var datos = (from item in context.TblDocumentos
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							   && item.IntTransaccion.Equals(codigo_transaccion)
-						 select item).OrderByDescending(x => x.IntDocumento).Take(1).FirstOrDefault();
-
-			if (datos != null)
-			{
-				return datos.IntDocumento;
-			}
-			else
-			{
-				return 0;
-			}
-
-		}
-
-		/// <summary>
-		/// Obtiene Documentos que esten relacionados en transaccion auxiliar y doc ref
-		/// </summary>
-		/// <param name="codigo_transaccion_aux">Codigo transaccion auxiliar</param>
-		/// <param name="documento_ref">Documento referencia</param>
-		/// <returns></returns>
-		public List<TblDocumentos> ConsultarPorTransAux(string codigo_transaccion_aux, string documento_ref)
-		{
-			var datos = (from item in context.TblDocumentos
-							 //.Include("TblDetalleDocumentos")
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							   && item.IntTranAux.Equals(codigo_transaccion_aux)
-							   && item.IntDocRef == documento_ref
-						 select item).ToList();
-
-			return datos;
-		}
-
-
-		public TblFacturaE Enviar_FE(List<Guid> list_id_documento, string idtransaccion)
-		{
-			TblFacturaE objeto_retorno = null;
-
-			try
-			{
-				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
-				TblTransacciones transaccion = _transaccion.Consultar(idtransaccion);
-
-
-				Fe_Enviar(list_id_documento, transaccion);
-
-				Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-				objeto_retorno = _facturae.ConsultarPorCodigo(list_id_documento.FirstOrDefault());
-
-
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto_retorno != null)
-					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto_retorno.IntTransaccion, objeto_retorno.IntDocumento);
-
-				try
-				{
-					Cl_RegistroLog.Guardar(string.Format(list_id_documento.FirstOrDefault().ToString()), "documentos", e.Message, e.InnerException.Message);
-				}
-				catch (Exception)
-				{ }
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto_retorno;
-		}
-
-
-		/// <summary>
-		/// Valida que el documento pueda tener modificaciones.
-		/// </summary>
-		/// <param name="documento"></param>
-		/// <param name="transaccion"></param>
-		/// <param name="operacion">Proceso que se va hacer: 0 - Insertar, 1 - Editar, 2 - Eliminar</param>
-		/// <param name="seccion">1 - Encabezado, 2 - Detalle</param>
-		/// <returns></returns>
-		public bool Validaciones_documento(TblDocumentos documento, string transaccion_doc, int operacion, int seccion)
-		{
-
-			try
-			{
-				if (string.IsNullOrEmpty(transaccion_doc))
-					throw new ApplicationException("Transaccion invalida");
-
-				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
-				TblTransacciones transaccion = _transaccion.Consultar(documento.IntTransaccion);
-
-				if (transaccion == null)
-					throw new ApplicationException(string.Format("Transaccion '{0}' - no encontrada", transaccion_doc));
-
-				if (transaccion.IntCausacion != 1)
-					throw new ApplicationException(string.Format("Transaccion '{0}' - no es tipo documento", transaccion_doc));
-
-
-				if (documento.DatFecha.Month != this.autenticacion.App_Parametros.UsuarioPeriodo)
-				{
-					throw new ApplicationException("Fecha del documento no pertenece al periodo");
-				}
-
-				//valida si el periodo esta guardado
-				Ctrl_CalendarioEstado _calendarioestado = new Ctrl_CalendarioEstado(autenticacion);
-				TblCalendarioEstado calendarioestado = _calendarioestado.Consultar(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Codigo);
-				if (calendarioestado != null)
-				{
-					if (calendarioestado.IntCerrado == 1)
-						throw new ApplicationException("El periodo se encuentra cerrado");
-				}
-
-				if (transaccion.IntManConsecutivo == 1 && seccion == 1)
-				{
-					int consecutivo = ConsultarDocumentoConsecutivo(documento.IntTransaccion);
-					if (consecutivo + 1 != documento.IntDocumento && operacion == 0)
-					{
-						throw new ApplicationException("Consecutivo Invalido");
-					}
-
-					if (consecutivo != documento.IntDocumento && operacion == 2)
-					{
-						throw new ApplicationException("Accion no permitida con el documento por el control del consecutivo");
-					}
-
-				}
-
-				//Si es punto de venta y va eliminar el documento se elimina el pago
-				if (transaccion.IntPuntoVenta == 1 && seccion == 1 && operacion == 2)
-				{
-					Ctrl_DocPagos _pago = new Ctrl_DocPagos(autenticacion);
-					_pago.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
-				}
-
-				//Validacion de sincronizacion y afectacion de notas credito
-				if (transaccion.IntTipoDocumentoElectronico > 0)
-				{
-					Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-					TblFacturaE doc_facturae = _facturae.ConsultarPorCodigo((Guid)documento.IdSeguridad);
-					if (doc_facturae != null && doc_facturae.IntProceso > 6)
-						throw new ApplicationException("El documento ya fue sincronizado a Facturación Electrónica.");
-
-					//Validacion de la Factura
-					if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode())
-					{
-						//Valida que si se va eliminar no tenga una nota credito o debito asociada
-						if (seccion == 1 && operacion == 2)
-						{
-							List<TblDocumentos> list_doc_auxiliar = ConsultarPorTransAux(documento.IntTransaccion, documento.IntDocumento.ToString());
-							string lista_doc = string.Empty;
-							if (list_doc_auxiliar != null && list_doc_auxiliar.Count > 0)
-							{
-								foreach (TblDocumentos item in list_doc_auxiliar)
-								{
-									if (string.IsNullOrEmpty(lista_doc))
-									{
-										lista_doc = string.Format("Tran:{0} - Doc:{1}", item.IntTransaccion, item.IntDocumento);
-									}
-									else
-									{
-										lista_doc = string.Format("{0},Tran:{1} - Doc:{2}", lista_doc, item.IntTransaccion, item.IntDocumento);
-									}
-
-								}
-								throw new ApplicationException(String.Format("Acción no permitida, el documento se encuentra asociado en {0}", lista_doc));
-							}
-
-						}
-
-					}
-
-					if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
-					{
-
-						if (string.IsNullOrEmpty(documento.IntTranAux) || documento.IntTranAux.Equals("0"))
-							throw new ApplicationException(string.Format("Transacción {0} no valida", documento.IntTranAux));
-
-						TblDocumentos doc_auxiliar = ConsultarPorCodigo(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef));
-
-						if (doc_auxiliar == null)
-							throw new ApplicationException(string.Format("El documento {0} no existe", documento.IntDocRef));
-
-						if (!documento.StrTercero.Equals(doc_auxiliar.StrTercero))
-							throw new ApplicationException(string.Format("El documento {0} no corresponde al tercero", documento.IntDocRef));
-
-						//Si va eliminar el documento se elimina el pago cuando sea un nota
-						if (seccion == 1 && operacion == 2)
-						{
-							Ctrl_DocPagos _pago = new Ctrl_DocPagos(autenticacion);
-							_pago.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
-
-						}
-
-					}
-
-				}
-			}
-			catch (Exception e)
-			{
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, e.Message);
-			}
-
-			return true;
-
-			/*
+                return datos_Documento;
+            }
+
+            List<string> Lstcodigo_transaccion = null;
+            if (string.IsNullOrEmpty(codigo_transaccion))
+            {
+                codigo_transaccion = "*";
+                Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+            }
+            else
+            {
+                Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+            }
+
+            fecha_inicial = fecha_inicial.Date;
+
+            fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
+
+
+
+
+            if (string.IsNullOrEmpty(tercero))
+            {
+                tercero = "*";
+            }
+
+            var datos = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
+                         where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
+                         && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
+                         && ((Doc.StrTercero.Equals(tercero)) || tercero.Equals("*"))
+                         select Doc).ToList();
+
+            return datos;
+        }
+
+
+        /// <summary>
+        /// Obtiene los documentos para el proceso de contabilizacion
+        /// </summary>
+        /// <param name="codigo_transaccion">numero de la transaccion</param>
+        /// <param name="fecha_inicial">rango de fecha incial</param>
+        /// <param name="fecha_final">rango de fecha final</param>
+        /// <param name="numero_documento">numero del documento</param>
+        /// <param name="incluye_sincronizado">Indica si incluye los documentos que ya fueron sinconronizados a contabilidad</param>
+        /// <returns></returns>
+        public List<TblDocumentos> ConsultarContabilizar(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, bool incluye_sincronizado)
+        {
+
+            long num_doc = -1;
+            long.TryParse(numero_documento, out num_doc);
+
+            if (num_doc > 0)
+            {
+                var datos_Documento = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
+                                       where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                             && Doc.IntDocumento == num_doc
+                                             && Doc.TblDetalleDocumentos.Count > 0
+                                       select Doc).ToList();
+
+                return datos_Documento;
+            }
+
+            List<string> Lstcodigo_transaccion = null;
+            if (string.IsNullOrEmpty(codigo_transaccion))
+            {
+                codigo_transaccion = "*";
+                Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+            }
+            else
+            {
+                Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+            }
+
+            fecha_inicial = fecha_inicial.Date;
+
+            fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
+
+
+            int contabilizado = 0;
+
+            if (incluye_sincronizado == true)
+            {
+                contabilizado = 2;
+            }
+
+            var datos = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
+                         where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
+                               && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
+                               && (Doc.IntGestion <= contabilizado)
+                               && (Doc.TblDetalleDocumentos.Count > 0)
+                         select Doc).ToList();
+
+            return datos;
+        }
+
+
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public TblDocumentos ConsultarPorCodigo(string codigo_transaccion, int documento)
+        {
+            var datos = (from item in context.TblDocumentos.Include("TblTerceros")
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && item.IntTransaccion.Equals(codigo_transaccion)
+                               && item.IntDocumento == documento
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public TblDocumentos ConsultarPorCodigoEcommerce(string codigo_transaccion, int documento)
+        {
+            context.Configuration.LazyLoadingEnabled = true;
+            var datos = (from item in context.TblDocumentos
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && item.IntTransaccion.Equals(codigo_transaccion)
+                               && item.IntDocumento == documento
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene un documento por guid de seguridad
+        /// </summary>
+        /// <param name="id_seguridad">Guid de seguridad</param>
+        /// <returns>TblDocumentos</returns>
+        public TblDocumentos ConsultarPorCodigo(Guid id_seguridad)
+        {
+            var datos = (from item in context.TblDocumentos.Include("TblTerceros").Include("TblMonedas")
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && item.IdSeguridad == id_seguridad
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        public int ConsultarDocumentoConsecutivo(string codigo_transaccion)
+        {
+
+            var datos = (from item in context.TblDocumentos
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && item.IntTransaccion.Equals(codigo_transaccion)
+                         select item).OrderByDescending(x => x.IntDocumento).Take(1).FirstOrDefault();
+
+            if (datos != null)
+            {
+                return datos.IntDocumento;
+            }
+            else
+            {
+                return 0;
+            }
+
+        }
+
+        /// <summary>
+        /// Obtiene Documentos que esten relacionados en transaccion auxiliar y doc ref
+        /// </summary>
+        /// <param name="codigo_transaccion_aux">Codigo transaccion auxiliar</param>
+        /// <param name="documento_ref">Documento referencia</param>
+        /// <returns></returns>
+        public List<TblDocumentos> ConsultarPorTransAux(string codigo_transaccion_aux, string documento_ref)
+        {
+            var datos = (from item in context.TblDocumentos
+                             //.Include("TblDetalleDocumentos")
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && item.IntTranAux.Equals(codigo_transaccion_aux)
+                               && item.IntDocRef == documento_ref
+                         select item).ToList();
+
+            return datos;
+        }
+
+
+        public TblFacturaE Enviar_FE(List<Guid> list_id_documento, string idtransaccion)
+        {
+            TblFacturaE objeto_retorno = null;
+
+            try
+            {
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+                TblTransacciones transaccion = _transaccion.Consultar(idtransaccion);
+
+
+                Fe_Enviar(list_id_documento, transaccion);
+
+                Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+                objeto_retorno = _facturae.ConsultarPorCodigo(list_id_documento.FirstOrDefault());
+
+
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto_retorno != null)
+                    mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto_retorno.IntTransaccion, objeto_retorno.IntDocumento);
+
+                try
+                {
+                    Cl_RegistroLog.Guardar(string.Format(list_id_documento.FirstOrDefault().ToString()), "documentos", e.Message, e.InnerException.Message);
+                }
+                catch (Exception)
+                { }
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+
+
+        /// <summary>
+        /// Valida que el documento pueda tener modificaciones.
+        /// </summary>
+        /// <param name="documento"></param>
+        /// <param name="transaccion"></param>
+        /// <param name="operacion">Proceso que se va hacer: 0 - Insertar, 1 - Editar, 2 - Eliminar</param>
+        /// <param name="seccion">1 - Encabezado, 2 - Detalle</param>
+        /// <returns></returns>
+        public bool Validaciones_documento(TblDocumentos documento, string transaccion_doc, int operacion, int seccion)
+        {
+
+            try
+            {
+                if (string.IsNullOrEmpty(transaccion_doc))
+                    throw new ApplicationException("Transaccion invalida");
+
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+                TblTransacciones transaccion = _transaccion.Consultar(documento.IntTransaccion);
+
+                if (transaccion == null)
+                    throw new ApplicationException(string.Format("Transaccion '{0}' - no encontrada", transaccion_doc));
+
+                if (transaccion.IntCausacion != 1)
+                    throw new ApplicationException(string.Format("Transaccion '{0}' - no es tipo documento", transaccion_doc));
+
+
+                if (documento.DatFecha.Month != this.autenticacion.App_Parametros.UsuarioPeriodo)
+                {
+                    throw new ApplicationException("Fecha del documento no pertenece al periodo");
+                }
+
+                //valida si el periodo esta guardado
+                Ctrl_CalendarioEstado _calendarioestado = new Ctrl_CalendarioEstado(autenticacion);
+                TblCalendarioEstado calendarioestado = _calendarioestado.Consultar(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Codigo);
+                if (calendarioestado != null)
+                {
+                    if (calendarioestado.IntCerrado == 1)
+                        throw new ApplicationException("El periodo se encuentra cerrado");
+                }
+
+                if (transaccion.IntManConsecutivo == 1 && seccion == 1)
+                {
+                    int consecutivo = ConsultarDocumentoConsecutivo(documento.IntTransaccion);
+                    if (consecutivo + 1 != documento.IntDocumento && operacion == 0)
+                    {
+                        throw new ApplicationException("Consecutivo Invalido");
+                    }
+
+                    if (consecutivo != documento.IntDocumento && operacion == 2)
+                    {
+                        throw new ApplicationException("Accion no permitida con el documento por el control del consecutivo");
+                    }
+
+                }
+
+                //Si es punto de venta y va eliminar el documento se elimina el pago
+                if (transaccion.IntPuntoVenta == 1 && seccion == 1 && operacion == 2)
+                {
+                    Ctrl_DocPagos _pago = new Ctrl_DocPagos(autenticacion);
+                    _pago.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
+                }
+
+                //Validacion de sincronizacion y afectacion de notas credito
+                if (transaccion.IntTipoDocumentoElectronico > 0)
+                {
+                    Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+                    TblFacturaE doc_facturae = _facturae.ConsultarPorCodigo((Guid)documento.IdSeguridad);
+                    if (doc_facturae != null && doc_facturae.IntProceso > 6)
+                        throw new ApplicationException("El documento ya fue sincronizado a Facturación Electrónica.");
+
+                    //Validacion de la Factura
+                    if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode())
+                    {
+                        //Valida que si se va eliminar no tenga una nota credito o debito asociada
+                        if (seccion == 1 && operacion == 2)
+                        {
+                            List<TblDocumentos> list_doc_auxiliar = ConsultarPorTransAux(documento.IntTransaccion, documento.IntDocumento.ToString());
+                            string lista_doc = string.Empty;
+                            if (list_doc_auxiliar != null && list_doc_auxiliar.Count > 0)
+                            {
+                                foreach (TblDocumentos item in list_doc_auxiliar)
+                                {
+                                    if (string.IsNullOrEmpty(lista_doc))
+                                    {
+                                        lista_doc = string.Format("Tran:{0} - Doc:{1}", item.IntTransaccion, item.IntDocumento);
+                                    }
+                                    else
+                                    {
+                                        lista_doc = string.Format("{0},Tran:{1} - Doc:{2}", lista_doc, item.IntTransaccion, item.IntDocumento);
+                                    }
+
+                                }
+                                throw new ApplicationException(String.Format("Acción no permitida, el documento se encuentra asociado en {0}", lista_doc));
+                            }
+
+                        }
+
+                    }
+
+                    if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+                    {
+
+                        if (string.IsNullOrEmpty(documento.IntTranAux) || documento.IntTranAux.Equals("0"))
+                            throw new ApplicationException(string.Format("Transacción {0} no valida", documento.IntTranAux));
+
+                        TblDocumentos doc_auxiliar = ConsultarPorCodigo(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef));
+
+                        if (doc_auxiliar == null)
+                            throw new ApplicationException(string.Format("El documento {0} no existe", documento.IntDocRef));
+
+                        if (!documento.StrTercero.Equals(doc_auxiliar.StrTercero))
+                            throw new ApplicationException(string.Format("El documento {0} no corresponde al tercero", documento.IntDocRef));
+
+                        //Si va eliminar el documento se elimina el pago cuando sea un nota
+                        if (seccion == 1 && operacion == 2)
+                        {
+                            Ctrl_DocPagos _pago = new Ctrl_DocPagos(autenticacion);
+                            _pago.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
+
+                        }
+
+                    }
+
+                }
+            }
+            catch (Exception e)
+            {
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, e.Message);
+            }
+
+            return true;
+
+            /*
 			 Pendientes en estas validaciones para versiones diferentes a happgi
 
 			 'validacion si la transaccion controla fecha y bloquea fecha
@@ -810,280 +810,280 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			 */
 
-		}
+        }
 
 
 
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public void Eliminar(TblDocumentos objeto, out string mensaje)
-		{
-			mensaje = "";
-			//TblDocumentos objeto_retorno = null;
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public void Eliminar(TblDocumentos objeto, out string mensaje)
+        {
+            mensaje = "";
+            //TblDocumentos objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				if (Validaciones_documento(objeto, objeto.IntTransaccion, 2, 1) == true)
-				{
-					this.Delete(objeto);
+                if (Validaciones_documento(objeto, objeto.IntTransaccion, 2, 1) == true)
+                {
+                    this.Delete(objeto);
 
-					//Interfaz Contable
-					try
-					{
-						//Si tiene Interfaz contable, debe eliminar el documento contable.
-						Ctrl_Empresas empresa = new Ctrl_Empresas(autenticacion);
-						var datos = empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
-						//Si maneja interfaz en linea
-						if (datos.IntInterfazLinea == 1)
-						{
-							Ctrl_ConDocumentos ctrlcondocumentos = new Ctrl_ConDocumentos(autenticacion);
-							//Consultamos el documento contable
-							TblConDocumentos condocumentos = ctrlcondocumentos.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
-							//Si el documento existe
-							if (condocumentos != null)
-							{
-								//Se elimina, solo si estan en el mismo periodo
-								if (objeto.IntPeriodo == condocumentos.IntPeriodo)
-								{
-									//Eliminamos el documento
-									ctrlcondocumentos.Eliminar(condocumentos);
-								}
-								else
-								{
-									mensaje = "Documento contable no pertenece al periodo";
-								}
-							}
-						}
-					}
-					catch (Exception e)
-					{
-						Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "Eliminando documento contable", e.Message, e.InnerException.Message);
-					}
-				}
+                    //Interfaz Contable
+                    try
+                    {
+                        //Si tiene Interfaz contable, debe eliminar el documento contable.
+                        Ctrl_Empresas empresa = new Ctrl_Empresas(autenticacion);
+                        var datos = empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+                        //Si maneja interfaz en linea
+                        if (datos.IntInterfazLinea == 1)
+                        {
+                            Ctrl_ConDocumentos ctrlcondocumentos = new Ctrl_ConDocumentos(autenticacion);
+                            //Consultamos el documento contable
+                            TblConDocumentos condocumentos = ctrlcondocumentos.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
+                            //Si el documento existe
+                            if (condocumentos != null)
+                            {
+                                //Se elimina, solo si estan en el mismo periodo
+                                if (objeto.IntPeriodo == condocumentos.IntPeriodo)
+                                {
+                                    //Eliminamos el documento
+                                    ctrlcondocumentos.Eliminar(condocumentos);
+                                }
+                                else
+                                {
+                                    mensaje = "Documento contable no pertenece al periodo";
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "Eliminando documento contable", e.Message, e.InnerException.Message);
+                    }
+                }
 
-			}
-			catch (ExcepcionHgi e)
-			{
-				string mensaje_adicional = string.Empty;
+            }
+            catch (ExcepcionHgi e)
+            {
+                string mensaje_adicional = string.Empty;
 
-				if (string.IsNullOrEmpty(e.Excepcion.Message))
-				{
-					if (objeto != null)
-						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+                if (string.IsNullOrEmpty(e.Excepcion.Message))
+                {
+                    if (objeto != null)
+                        mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
 
-					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
-				}
-				else
-				{
-					mensaje_adicional = e.Excepcion.Message;
-				}
+                    Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+                }
+                else
+                {
+                    mensaje_adicional = e.Excepcion.Message;
+                }
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
 
-			//return objeto_retorno;
-		}
-
-
-
-		/// <summary>
-		/// Proceso para calcular ReteFte de los totales
-		/// </summary>
-		/// <param name="transaccion"></param>
-		/// <param name="producto"></param>
-		/// <param name="detalle"></param>
-		/// <param name="tercero"></param>
-		/// <returns></returns>
-		public decimal CalculaRetFte(TblTransacciones transaccion, TblDocumentos documento, List<TblDetalleDocumentos> detalles, TblTerceros tercero)
-		{
-			decimal retefte = 0;
-
-			try
-			{
-				Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
-				TblRetRegimen perfil_trib_retefte = _perfil.ObtenerImptosTransacion(transaccion, tercero);
-
-				if (perfil_trib_retefte != null)
-				{
-					if (perfil_trib_retefte.BolRetFuente == true)
-					{
-
-						//Obtengo del detalle la retefte con mayor base
-						var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje >= 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase >= 0)).OrderBy(x => x.TblProductos.TblRetencionFte.IntBase).FirstOrDefault();
-
-						//Indica Tipo transaccion: 1 - Documento, 2 - Pagos,  3 - Causaciones
-						if (transaccion.IntCausacion == 1)
-						{
-							if (tercero.IntNoManejaBases == 0)
-							{
-								if (det != null)
-								{
-									if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
-										retefte = detalles.Sum(v => v.IntReteFte);
-
-								}
-							}
-							else if (transaccion.IntBaseReteFteXTercero == 1)
-							{
-								if (det != null)
-								{
-									retefte = detalles.Sum(v => v.IntReteFte);
-								}
-							}
-						}
-
-					}
-				}
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Format("Se presentó inconvenientes calculando la ReteFte. Detalle: {0}", e.Message);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
+            //return objeto_retorno;
+        }
 
 
 
-			return retefte;
-		}
+        /// <summary>
+        /// Proceso para calcular ReteFte de los totales
+        /// </summary>
+        /// <param name="transaccion"></param>
+        /// <param name="producto"></param>
+        /// <param name="detalle"></param>
+        /// <param name="tercero"></param>
+        /// <returns></returns>
+        public decimal CalculaRetFte(TblTransacciones transaccion, TblDocumentos documento, List<TblDetalleDocumentos> detalles, TblTerceros tercero)
+        {
+            decimal retefte = 0;
 
-		/// <summary>
-		/// Proceso para calcular ReteFte de los totales
-		/// </summary>
-		/// <param name="transaccion"></param>
-		/// <param name="producto"></param>
-		/// <param name="detalle"></param>
-		/// <param name="tercero"></param>
-		/// <returns></returns>
-		public decimal CalculaReteIva(TblTransacciones transaccion, TblDocumentos documento, List<TblDetalleDocumentos> detalles, TblTerceros tercero)
-		{
-			decimal reteiva = 0;
-			bool calcular_reteiva = false;
+            try
+            {
+                Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
+                TblRetRegimen perfil_trib_retefte = _perfil.ObtenerImptosTransacion(transaccion, tercero);
 
-			try
-			{
-				Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
-				TblRetRegimen perfil_trib_reteiva = _perfil.ObtenerImptosTransacion(transaccion, tercero);
+                if (perfil_trib_retefte != null)
+                {
+                    if (perfil_trib_retefte.BolRetFuente == true)
+                    {
 
-				//Se valida si esta parametrizado el perfil tributario en la transaccion
-				if (perfil_trib_reteiva != null)
-				{
-					//Obtengo del detalle la retefte con mayor base
-					var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje > 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase > 0)).OrderByDescending(x => x.TblProductos.TblRetencionFte.IntBase).FirstOrDefault();
+                        //Obtengo del detalle la retefte con mayor base
+                        var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje >= 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase >= 0)).OrderBy(x => x.TblProductos.TblRetencionFte.IntBase).FirstOrDefault();
 
-					if (det != null)
-					{
-						if (transaccion.IntBaseReteIvaXTercero == 0)
-						{
-							if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
-							{
-								calcular_reteiva = true;
-							}
-							else if (documento.IntRetFte > 0)
-							{
-								calcular_reteiva = true;
-							}
-						}
-						else
-						{
-							if (tercero.IntNoManejaBasesReteIva == 1)
-							{
-								calcular_reteiva = true;
-							}
-							else if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
-							{
-								calcular_reteiva = true;
-							}
-							else if (documento.IntRetFte > 0)
-							{
-								calcular_reteiva = true;
-							}
-						}
+                        //Indica Tipo transaccion: 1 - Documento, 2 - Pagos,  3 - Causaciones
+                        if (transaccion.IntCausacion == 1)
+                        {
+                            if (tercero.IntNoManejaBases == 0)
+                            {
+                                if (det != null)
+                                {
+                                    if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+                                        retefte = detalles.Sum(v => v.IntReteFte);
 
-					}
-					else
-					{
-						calcular_reteiva = true;
-					}
+                                }
+                            }
+                            else if (transaccion.IntBaseReteFteXTercero == 1)
+                            {
+                                if (det != null)
+                                {
+                                    retefte = detalles.Sum(v => v.IntReteFte);
+                                }
+                            }
+                        }
 
-					if (calcular_reteiva == true)
-					{
-						if (perfil_trib_reteiva.IntRetIva > 0 && documento.IntIva > 0)
-						{
-							reteiva = (decimal)(documento.IntIva * perfil_trib_reteiva.IntRetIva);
-						}
-						else if (perfil_trib_reteiva.IntRetIvaSubTotal > 0)
-						{
-							reteiva = (decimal)(documento.IntSubtotal * perfil_trib_reteiva.IntRetIvaSubTotal);
-						}
-					}
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Format("Se presentó inconvenientes calculando la ReteFte. Detalle: {0}", e.Message);
 
-				}
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Format("Se presentó inconvenientes calculando el ReteIva. Detalle: {0}", e.Message);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
 
 
 
-			return reteiva;
-		}
+            return retefte;
+        }
+
+        /// <summary>
+        /// Proceso para calcular ReteFte de los totales
+        /// </summary>
+        /// <param name="transaccion"></param>
+        /// <param name="producto"></param>
+        /// <param name="detalle"></param>
+        /// <param name="tercero"></param>
+        /// <returns></returns>
+        public decimal CalculaReteIva(TblTransacciones transaccion, TblDocumentos documento, List<TblDetalleDocumentos> detalles, TblTerceros tercero)
+        {
+            decimal reteiva = 0;
+            bool calcular_reteiva = false;
+
+            try
+            {
+                Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
+                TblRetRegimen perfil_trib_reteiva = _perfil.ObtenerImptosTransacion(transaccion, tercero);
+
+                //Se valida si esta parametrizado el perfil tributario en la transaccion
+                if (perfil_trib_reteiva != null)
+                {
+                    //Obtengo del detalle la retefte con mayor base
+                    var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje > 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase > 0)).OrderByDescending(x => x.TblProductos.TblRetencionFte.IntBase).FirstOrDefault();
+
+                    if (det != null)
+                    {
+                        if (transaccion.IntBaseReteIvaXTercero == 0)
+                        {
+                            if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+                            {
+                                calcular_reteiva = true;
+                            }
+                            else if (documento.IntRetFte > 0)
+                            {
+                                calcular_reteiva = true;
+                            }
+                        }
+                        else
+                        {
+                            if (tercero.IntNoManejaBasesReteIva == 1)
+                            {
+                                calcular_reteiva = true;
+                            }
+                            else if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+                            {
+                                calcular_reteiva = true;
+                            }
+                            else if (documento.IntRetFte > 0)
+                            {
+                                calcular_reteiva = true;
+                            }
+                        }
+
+                    }
+                    else
+                    {
+                        calcular_reteiva = true;
+                    }
+
+                    if (calcular_reteiva == true)
+                    {
+                        if (perfil_trib_reteiva.IntRetIva > 0 && documento.IntIva > 0)
+                        {
+                            reteiva = (decimal)(documento.IntIva * perfil_trib_reteiva.IntRetIva);
+                        }
+                        else if (perfil_trib_reteiva.IntRetIvaSubTotal > 0)
+                        {
+                            reteiva = (decimal)(documento.IntSubtotal * perfil_trib_reteiva.IntRetIvaSubTotal);
+                        }
+                    }
+
+                }
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Format("Se presentó inconvenientes calculando el ReteIva. Detalle: {0}", e.Message);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
 
 
-		/// <summary>
-		/// Proceso para calcular Autoretencion(Retecree) de los totales
-		/// </summary>
-		/// <param name="transaccion"></param>
-		/// <param name="producto"></param>
-		/// <param name="detalle"></param>
-		/// <param name="tercero"></param>
-		/// <returns></returns>
-		public decimal CalculaAutoRetencion(TblTransacciones transaccion, TblDocumentos documento, List<TblDetalleDocumentos> detalles)
-		{
-			decimal autoret = 0;
-			decimal baseautoret = 0;
-			int basextercero = 0;
 
-			try
-			{
-				Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
-				TblEmpresas empresa = _empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
-				TblActividadEco actividad = null;
-
-				if (empresa.IntResp35 == 1)
-				{
-					Ctrl_ActividadesEconomicas _actividad = new Ctrl_ActividadesEconomicas(autenticacion);
-					actividad = _actividad.Consultar(empresa.StrActividad);
-
-				}
-
-				if (actividad != null && !actividad.StrIdActividadEco.Equals("0"))
-				{
-
-					if (transaccion.IntBaseReteCreeAIU.Equals(1))
-					{
-						baseautoret = detalles.Where(v => v.TblProductos.IntAIU == 1).Sum(x => (x.IntValorTotal - x.IntValorDescuento));
-					}
-					else
-					{
-						baseautoret = documento.IntSubtotal;
-					}
-
-					//en el momento este proceso es para la empresa con la autoretencion
-					basextercero = empresa.IntNoManejaBasesReteIva;
+            return reteiva;
+        }
 
 
-					#region Proceso para validar si se toma de la empresa o del tercero
-					/*
+        /// <summary>
+        /// Proceso para calcular Autoretencion(Retecree) de los totales
+        /// </summary>
+        /// <param name="transaccion"></param>
+        /// <param name="producto"></param>
+        /// <param name="detalle"></param>
+        /// <param name="tercero"></param>
+        /// <returns></returns>
+        public decimal CalculaAutoRetencion(TblTransacciones transaccion, TblDocumentos documento, List<TblDetalleDocumentos> detalles)
+        {
+            decimal autoret = 0;
+            decimal baseautoret = 0;
+            int basextercero = 0;
+
+            try
+            {
+                Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+                TblEmpresas empresa = _empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+                TblActividadEco actividad = null;
+
+                if (empresa.IntResp35 == 1)
+                {
+                    Ctrl_ActividadesEconomicas _actividad = new Ctrl_ActividadesEconomicas(autenticacion);
+                    actividad = _actividad.Consultar(empresa.StrActividad);
+
+                }
+
+                if (actividad != null && !actividad.StrIdActividadEco.Equals("0"))
+                {
+
+                    if (transaccion.IntBaseReteCreeAIU.Equals(1))
+                    {
+                        baseautoret = detalles.Where(v => v.TblProductos.IntAIU == 1).Sum(x => (x.IntValorTotal - x.IntValorDescuento));
+                    }
+                    else
+                    {
+                        baseautoret = documento.IntSubtotal;
+                    }
+
+                    //en el momento este proceso es para la empresa con la autoretencion
+                    basextercero = empresa.IntNoManejaBasesReteIva;
+
+
+                    #region Proceso para validar si se toma de la empresa o del tercero
+                    /*
 							if (transaccion.IntBaseReteIvaXTercero.Equals(1))
 							{
 								basextercero = (int)tercero.IntNoManejaBasesReteIva;
@@ -1092,55 +1092,55 @@ namespace HGICtrlAdministrativo.Movimientos
 							{
 								basextercero = empresa.IntNoManejaBasesReteIva;
 							}*/
-					#endregion
+                    #endregion
 
-					if (baseautoret > 0 || basextercero == 1 || transaccion.IntCausacion == 1)
-					{
+                    if (baseautoret > 0 || basextercero == 1 || transaccion.IntCausacion == 1)
+                    {
 
-						if ((transaccion.IntFactura == 1 || transaccion.IntFactura == 2) && empresa.IntResp35 == 1)
-						{
-							autoret = baseautoret * (decimal)actividad.TblTarifasCree.IntPorTar;
-						}
-					}
-				}
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Format("Se presentó inconvenientes calculando la Autoretencion. Detalle: {0}", e.Message);
+                        if ((transaccion.IntFactura == 1 || transaccion.IntFactura == 2) && empresa.IntResp35 == 1)
+                        {
+                            autoret = baseautoret * (decimal)actividad.TblTarifasCree.IntPorTar;
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Format("Se presentó inconvenientes calculando la Autoretencion. Detalle: {0}", e.Message);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-
-
-			return autoret;
-		}
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
 
 
-		/// <summary>
-		/// Recalcula los valores del detalle y totales del documento
-		/// </summary>
-		/// <param name="objeto"></param>
-		public void RecalcularValores(TblDocumentos objeto)
-		{
-			if (objeto == null)
-				throw new ApplicationException("No se encontraron datos.");
 
-			if (objeto.TblDetalleDocumentos == null)
-			{
-				Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(autenticacion);
-				objeto.TblDetalleDocumentos = _detalle.Consultar(objeto.IntTransaccion, objeto.IntDocumento);
-			}
+            return autoret;
+        }
 
-			foreach (TblDetalleDocumentos item in objeto.TblDetalleDocumentos)
-			{
-				Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(autenticacion);
-				_detalle.Actualizar(item);
-			}
 
-			//Proceso que hace ERP
-			TotalesDocumento(ref objeto);
-		}
+        /// <summary>
+        /// Recalcula los valores del detalle y totales del documento
+        /// </summary>
+        /// <param name="objeto"></param>
+        public void RecalcularValores(TblDocumentos objeto)
+        {
+            if (objeto == null)
+                throw new ApplicationException("No se encontraron datos.");
 
-	}
+            if (objeto.TblDetalleDocumentos == null)
+            {
+                Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(autenticacion);
+                objeto.TblDetalleDocumentos = _detalle.Consultar(objeto.IntTransaccion, objeto.IntDocumento);
+            }
+
+            foreach (TblDetalleDocumentos item in objeto.TblDetalleDocumentos)
+            {
+                Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(autenticacion);
+                _detalle.Actualizar(item);
+            }
+
+            //Proceso que hace ERP
+            TotalesDocumento(ref objeto);
+        }
+
+    }
 }
