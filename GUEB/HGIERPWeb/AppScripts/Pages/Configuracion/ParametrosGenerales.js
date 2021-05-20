@@ -4,10 +4,16 @@ AlmacenCorreos = new DevExpress.data.ArrayStore({
 	data: Correos_Storage
 });
 
+var PlantillasCorreo_Storage = [], Tipos_Planilla_Correos = [];
+AlmacenPlantillasCorreo = new DevExpress.data.ArrayStore({
+	key: "IdSeguridad",
+	data: PlantillasCorreo_Storage
+});
+
 
 var GrupoValidarParametrosGenerales = "GrupoValidarParametrosGenerales";
 var opcion_permiso = 10532;
-app.controller('ParametrosGeneralesController', function ParametrosGeneralesController($scope, $rootScope, $location, SrvComboTabla, SrvParametrosGenerales, SrvFormatosNet, SrvCorreos, SrvConceptosNom) {
+app.controller('ParametrosGeneralesController', function ParametrosGeneralesController($scope, $rootScope, $location, SrvComboTabla, SrvParametrosGenerales, SrvFormatosNet, SrvCorreos, SrvConceptosNom, SrvPlantillasCorreo, SrvDatosFijos) {
 
 	//Campos Pestaña General
 	var Datos_IntModoGral;
@@ -1033,16 +1039,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					allowDeleting: true,
 
 					"texts": {
-						addRow: "Agregar una fila",
-						cancelAllChanges: "Descartar cambios",
+						addRow: "Agregar",
+						cancelAllChanges: "Descartar",
 						cancelRowChanges: "Cancelar",
-						confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+						confirmDeleteMessage: "¿Desea eliminar el registro?",
 						deleteRow: "Eliminar",
 						editRow: "Editar",
-						saveAllChanges: "Salvar cambios",
-						saveRowChanges: "Salvar",
+						saveAllChanges: "Guardar",
+						saveRowChanges: "Guardar",
 						undeleteRow: "Recuperar",
-						validationCancelChanges: "Cancelar cambios"
+						validationCancelChanges: "Cancelar"
 
 					},
 
@@ -1209,36 +1215,186 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	}
 
 
+	/*PESTAÑA PLANTILLAS*/
+	Maestro_PlantillasCorreo_Obtener();
 
+	function Maestro_PlantillasCorreo_Obtener() {
+		PlantillasCorreo_Storage = [];
+		AlmacenPlantillasCorreo = new DevExpress.data.ArrayStore({
+			key: "IdSeguridad",
+			data: PlantillasCorreo_Storage
+		});
+		SrvPlantillasCorreo.ConsultarTodo().then(function (response) {
+
+			SrvDatosFijos.ConsultarPlantillaCorreo().then(function (data) {
+				Tipos_Planilla_Correos = data;
+				$rootScope.ConsultarPlantillasCorreo(response);
+			});
+
+		});
+	}
+
+	$rootScope.CargarPlantillasCorreo = function (data) {
+		if (data != "") {
+			data.forEach(function (d) {
+				PlantillasCorreo_Storage = d;
+				AlmacenPlantillasCorreo.push([{ type: "insert", data: PlantillasCorreo_Storage }]);
+			});
+		}
+	}
+
+	$rootScope.ConsultarPlantillasCorreo = function (data) {
+		Agregar = data.Ingresar;
+		Editar = data.Editar;
+		Eliminar = data.Eliminar;
+
+		data = data.Datos;
+		PlantillasCorreo = data;
+		$rootScope.CargarPlantillasCorreo(PlantillasCorreo);
+
+		$("#gridParametrosGeneralesPlantillas").dxDataGrid({
+			dataSource: {
+				store: AlmacenPlantillasCorreo,
+				reshapeOnPush: true
+			},
+			editing: {
+				mode: "row",
+				allowUpdating: Editar,
+				allowAdding: Agregar,
+				allowDeleting: Eliminar,
+				"texts": {
+					addRow: "Agregar",
+					cancelAllChanges: "Descartar",
+					cancelRowChanges: "Cancelar",
+					confirmDeleteMessage: "¿Desea eliminar el registro?",
+					deleteRow: "Eliminar",
+					editRow: "Editar",
+					saveAllChanges: "Guardar",
+					saveRowChanges: "Guardar",
+					undeleteRow: "Recuperar",
+					validationCancelChanges: "Cancelar"
+				},
+			},			
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			focusedRowEnabled: true,
+			keyExpr: "IdSeguridad",
+			filterRow: {
+				visible: true,
+				applyFilter: "auto"
+			},
+			headerFilter: {
+				visible: true
+			},
+			paging: {
+				pageSize: 10
+			},
+			pager: {
+				showPageSizeSelector: true,
+				allowedPageSizes: [10, 15, 20],
+				showInfo: true
+			},
+			// Insertar
+			onRowInserting: function (e) {
+				console.log(e.data);
+				var ObjCorreos = ({
+					IdSeguridad: e.data.IdSeguridad,
+					IntTipoPlantilla: e.data.IntTipoPlantilla,
+					StrTitulo: e.data.StrTitulo,
+					StrMensaje: e.data.StrMensaje,
+				});
+				SrvPlantillasCorreo.Guardar(ObjCorreos).then(function (data) {
+					var nuevoCorreos = [{
+						IdSeguridad: e.data.IdSeguridad,
+						IntTipoPlantilla: e.data.IntTipoPlantilla,
+						StrTitulo: e.data.StrTitulo,
+						StrMensaje: e.data.StrMensaje,
+					}];
+				});
+			},
+			//Actualizar
+			onRowUpdating: function (e) {
+				console.log(e);
+				var ObjCorreosActualizar = ({
+					IdSeguridad: (e.newData.IdSeguridad == undefined) ? e.oldData.IdSeguridad : e.newData.IdSeguridad,
+					IntTipoPlantilla: (e.newData.IntTipoPlantilla == undefined) ? e.oldData.IntTipoPlantilla : e.newData.IntTipoPlantilla,
+					StrTitulo: (e.newData.StrTitulo == undefined) ? e.oldData.StrTitulo : e.newData.StrTitulo,
+					StrMensaje: (e.newData.StrMensaje == undefined) ? e.oldData.StrMensaje : e.newData.StrMensaje,
+				});
+				SrvPlantillasCorreo.Editar(ObjCorreosActualizar).then(function (data) {
+					var CorreosActualizado = {
+						IdSeguridad: e.newData.IdSeguridad,
+						IntTipoPlantilla: e.newData.IntTipoPlantilla,
+						StrTitulo: e.newData.StrTitulo,
+						StrMensaje: e.newData.StrMensaje,
+					}
+				});
+			},
+			//Eliminar
+			onRowRemoved: function (e) {
+				SrvPlantillasCorreo.Eliminar(e.data.IdSeguridad).then(function (Data) {
+					AlmacenCorreos.push([{
+						type: "remove",
+						key: Data.IdSeguridad
+					}]);
+				})
+			},
+			onToolbarPreparing: function (e) {
+				var dataGrid = e.component;
+
+				e.toolbarOptions.items.unshift({
+
+					location: "after",
+					widget: "dxButton",
+					options: {
+						icon: "refresh", elementAttr: {
+							title: "Actualizar"
+						},
+						onClick: function () {
+							Maestro_PlantillasCorreo_Obtener();
+						}
+					}
+				})
+			},
+			columns: [
+			{
+				caption: "Plantilla",
+				dataField: "IntTipoPlantilla",
+				lookup: {
+					dataSource: Tipos_Planilla_Correos,
+					displayExpr: "Descripcion",
+					valueExpr: "Codigo"
+				},
+			},
+			{
+				caption: "Título",
+				dataField: "StrTitulo",
+				dataType: "string",
+			},
+			{
+				caption: "Mensaje",
+				dataField: "StrMensaje",
+				dataType: "string",
+			},
+			]
+		});
+
+	}
 
 });
 
 var datos_modo_contable = [
-{
-	Codigo: 0, Descripcion: 'Solo PCGA',
-},
-{
-	Codigo: 1, Descripcion: 'Solo NIIF',
-},
-{
-	Codigo: 2, Descripcion: 'Mixto',
-},
+{ Codigo: 0, Descripcion: 'Solo PCGA', },
+{ Codigo: 1, Descripcion: 'Solo NIIF', },
+{ Codigo: 2, Descripcion: 'Mixto', },
 ];
 
 var datos_intervalo_nomina = [
-{
-	Codigo: 0, Descripcion: 'Semanal',
-},
-{
-	Codigo: 1, Descripcion: 'Decadal',
-},
-{
-	Codigo: 2, Descripcion: 'Catorcenal',
-},
-{
-	Codigo: 3, Descripcion: 'Quincenal',
-},
-{
-	Codigo: 4, Descripcion: 'Mensual',
-},
+{ Codigo: 0, Descripcion: 'Semanal', },
+{ Codigo: 1, Descripcion: 'Decadal', },
+{ Codigo: 2, Descripcion: 'Catorcenal', },
+{ Codigo: 3, Descripcion: 'Quincenal', },
+{ Codigo: 4, Descripcion: 'Mensual', },
 ];

@@ -270,6 +270,7 @@
     <Content Include="AppScripts\Services\Configuracion\SrvParametrosGenerales.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvCalendario.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvEmpresas.js" />
+    <Content Include="AppScripts\Services\Configuracion\SrvPlantillasCorreo.js" />
     <Content Include="AppScripts\Services\Contable\Configuracion\SrvComprobantes.js" />
     <Content Include="AppScripts\Services\Contable\Movimientos\SrvConDocumentos.js" />
     <Content Include="AppScripts\Services\Contable\Procesos\SrvCierreAnual.js" />

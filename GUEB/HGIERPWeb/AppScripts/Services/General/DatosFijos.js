@@ -278,5 +278,13 @@
 		});
 	}
 
+	this.ConsultarPlantillaCorreo = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarPlantillaCorreo/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 
 });
