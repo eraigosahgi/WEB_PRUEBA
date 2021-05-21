@@ -5,8 +5,8 @@ app.service('SrvCorreos', function ($http, $location, $q) {
 
 
     //Obtener todo
-    this.Obtener = function () {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Correos/Consultar?valida_permiso=false').then(function (response) {
+    this.ObtenerTodo = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Correos/Consultar/').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

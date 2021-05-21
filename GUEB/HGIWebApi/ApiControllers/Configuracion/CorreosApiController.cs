@@ -15,37 +15,56 @@ namespace HGIWebApi.ApiControllers.Configuracion
 {
     public class CorreosApiController : ApiController
     {
-        private string CodigoOpcion = CodigosPermisos.ParametrosGeneralesNom;
+		private string CodigoOpcion = CodigosPermisos.Parametros;
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
-        #region Consultar
-        // GET: api/Correo
-        [JwtAuthentication]
+			switch (aplicacion)
+			{
+				case 24:
+					CodigoOpcion = CodigosPermisos.ConParametrosGenerales; //Permiso Contable
+					break;
+
+				case 25:
+					CodigoOpcion = CodigosPermisos.ParametrosGeneralesNom; // Permiso de Nómina
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.Parametros; //Permiso administrativo
+					break;
+			}
+		}
+
+		#region Consultar
+		// GET: api/Correo
+		[JwtAuthentication]
         [HttpGet]
         [Route("api/Correos/Consultar")]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                Ctrl_Correos _Correo = new Ctrl_Correos(auth);
+				Ctrl_Correos _Correo = new Ctrl_Correos(auth);
+                List<TblParametrosCorreo> datos = _Correo.Consultar();
 
-                List<TblParametrosCorreo> Correo = _Correo.Consultar();
-
-                object resultado;
-                //Resultado de validación con permisos
-                resultado = Correo.Select(Correos => new
-                {
-                    Correos.IdSeguridad,
-                    Correos.StrtipoCorreo,
-                    Correos.StrMailEnvio,
-                    Correos.StrMailEnvioNombre,
-                    Correos.StrCuentaEnvio,
-                    Correos.StrMailEnvioCCO
-
-
-                });
-
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = datos.Select(item => new
+					{
+						item.IdSeguridad,
+						item.StrtipoCorreo,
+						item.StrMailEnvio,
+						item.StrMailEnvioNombre,
+						item.StrCuentaEnvio,
+						item.StrMailEnvioCCO
+					})
+				};
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

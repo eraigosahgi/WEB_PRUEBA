@@ -26,6 +26,7 @@ namespace HGICtrlGeneral.Configuracion
         public List<TblParametrosCorreo> Consultar()
         {
             var datos = (from item in context.TblParametrosCorreo
+						 where item.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
                          select item).ToList();
 
             return datos;

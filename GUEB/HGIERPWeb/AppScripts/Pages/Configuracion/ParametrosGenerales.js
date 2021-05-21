@@ -1,4 +1,4 @@
-﻿Correos_Storage = [];
+﻿var Correos_Storage = [];
 AlmacenCorreos = new DevExpress.data.ArrayStore({
 	key: "IdSeguridad",
 	data: Correos_Storage
@@ -778,6 +778,12 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Desbloquear_NominaStrConceptoVacaciones();
 			Desbloquear_NominaStrConceptoVacacionesCom();
 
+			//Grid pestaña Correos
+			$("#ParametrosGeneralesCorreos").dxDataGrid({ disabled: false, });
+
+			//Grid pestaña Plantillas
+			$("#gridParametrosGeneralesPlantillas").dxDataGrid({ disabled: false, });
+
 			$("#BtnGuardar").dxButton({ visible: true });
 			$("#BtnEditar").dxButton({ visible: false });
 		}
@@ -831,6 +837,12 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Bloquear_NominaStrConceptoPrima();
 			Bloquear_NominaStrConceptoVacaciones();
 			Bloquear_NominaStrConceptoVacacionesCom();
+
+			//Grid pestaña Correos
+			$("#ParametrosGeneralesCorreos").dxDataGrid({ disabled: true, });
+
+			//Grid pestaña Plantillas
+			$("#gridParametrosGeneralesPlantillas").dxDataGrid({ disabled: true, });
 
 			$("#BtnGuardar").dxButton({ visible: false });
 			$("#BtnEditar").dxButton({ visible: (datos != null) ? datos.Editar : false });
@@ -888,7 +900,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				StrConceptoVacacionesCom: txt_hgi_NominaStrConceptoVacacionesCom,
 
 			});
-			console.log(datos);
+
 			SrvParametrosGenerales.Editar(datos).then(function (data) {
 				CargarCampos(data);
 				InhabilitarCampos(data);
@@ -927,308 +939,195 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	});
 
 
-	/* CORREOS*/
+	/*PESTAÑA CORREOS*/
+	Maestro_Correos_Obtener(true);
 
-	// Obtener la grid
-	$("#ParametrosGeneralesCorreos").dxDataGrid({
-		dataSource: {
-			store: AlmacenCorreos,
-			reshapeOnPush: true
-		},
-		"export": {
-			enabled: true,
-			fileName: "Correos",
-			id: "BtnExportar",
-			allowExportSelectedData: false, texts: {
-				exportAll: "Exportar a Excel"
-			}
-		},
-		rowAlternationEnabled: true,
-		showRowLines: true,
-		showColumnLines: true,
-		showBorders: true,
-		focusedRowEnabled: true,
-		keyExpr: "IdSeguridad",
-		filterRow: {
-			visible: true,
-			applyFilter: "auto"
-		},
-		headerFilter: {
-			visible: true
-		},
-		paging: {
-			pageSize: 10
-		},
-		pager: {
-			showPageSizeSelector: true,
-			allowedPageSizes: [10, 15, 20],
-			showInfo: true
-		},
-		onToolbarPreparing: function (e) {
-			var dataGrid = e.component;
-
-			e.toolbarOptions.items.unshift({
-
-				location: "after",
-				widget: "dxButton",
-				options: {
-					icon: "refresh", elementAttr: {
-						title: "Actualizar"
-					},
-					onClick: function () {
-						Obtener();
-					}
-				}
-			})
-		},
-
-		columns: [
-
-		{
-			caption: "Tipo",
-			dataField: "StrtipoCorreo",
-			dataType: "string",
-
-		}, {
-
-			caption: "Email Remite",
-			dataField: "StrMailEnvio",
-			dataType: "string",
-
-		}, {
-
-			caption: "Nombre Remite",
-			dataField: "StrMailEnvioNombre",
-			dataType: "string",
-
-		}, {
-
-			caption: "Cuenta",
-			dataField: "StrCuentaEnvio",
-			dataType: "string",
-
-		}, {
-
-			caption: "Email CCO",
-			dataField: "StrMailEnvioCCO",
-			dataType: "string",
-
-		}]
-	});
-
-
-	//Obtener la información de la grid
-
-	function Obtener() {
+	function Maestro_Correos_Obtener(inhabilitar_grid) {
 		Correos_Storage = [];
+		AlmacenCorreos = new DevExpress.data.ArrayStore({
+			key: "IdSeguridad",
+			data: Correos_Storage
+		});
+		SrvCorreos.ObtenerTodo().then(function (response) {
+			$rootScope.ConsultarCorreos(response, inhabilitar_grid);
+		});
+	}
 
-		SrvCorreos.Obtener().then(function (response) {
+	$rootScope.CargarCorreos = function (data) {
+		if (data != "") {
+			data.forEach(function (d) {
+				Correos_Storage = d;
+				AlmacenCorreos.push([{ type: "insert", data: Correos_Storage }]);
+			});
+		}
+	}
 
-			//AlmacenCorreos = new DevExpress.data.ArrayStore({
-			//    key: "IdSeguridad",
-			//    data: response
-			//});
+	$rootScope.ConsultarCorreos = function (data, inhabilitar_grid) {
+		Agregar = data.Ingresar;
+		Editar = data.Editar;
+		Eliminar = data.Eliminar;
 
-			//Cargar Grid Correos
-			$("#ParametrosGeneralesCorreos").dxDataGrid({
-				dataSource: response,
-				editing: {
-					mode: "row",
-					allowUpdating: true,
-					allowAdding: true,
-					allowDeleting: true,
+		data = data.Datos;
+		Correos = data;
+		$rootScope.CargarCorreos(Correos);
 
-					"texts": {
-						addRow: "Agregar",
-						cancelAllChanges: "Descartar",
-						cancelRowChanges: "Cancelar",
-						confirmDeleteMessage: "¿Desea eliminar el registro?",
-						deleteRow: "Eliminar",
-						editRow: "Editar",
-						saveAllChanges: "Guardar",
-						saveRowChanges: "Guardar",
-						undeleteRow: "Recuperar",
-						validationCancelChanges: "Cancelar"
-
-					},
-
+		$("#ParametrosGeneralesCorreos").dxDataGrid({
+			disabled: inhabilitar_grid,
+			dataSource: {
+				store: AlmacenCorreos,
+				reshapeOnPush: true
+			},
+			editing: {
+				mode: "row",
+				allowUpdating: Editar,
+				allowAdding: Agregar,
+				allowDeleting: Eliminar,
+				useIcons: true,
+				"texts": {
+					addRow: "Agregar",
+					cancelAllChanges: "Descartar",
+					cancelRowChanges: "Cancelar",
+					confirmDeleteMessage: "¿Desea eliminar el registro?",
+					deleteRow: "Eliminar",
+					editRow: "Editar",
+					saveAllChanges: "Guardar",
+					saveRowChanges: "Guardar",
+					undeleteRow: "Recuperar",
+					validationCancelChanges: "Cancelar"
 				},
-				"export": {
-					enabled: true,
-					fileName: "Correos",
-					id: "BtnExportar",
-					allowExportSelectedData: false, texts: {
-						exportAll: "Exportar a Excel"
-					}
-				},
-				rowAlternationEnabled: true,
-				showRowLines: true,
-				showColumnLines: true,
-				showBorders: true,
-				focusedRowEnabled: true,
-				keyExpr: "IdSeguridad",
-				filterRow: {
-					visible: true,
-					applyFilter: "auto"
-				},
-				headerFilter: {
-					visible: true
-				},
-				paging: {
-					pageSize: 10
-				},
-				pager: {
-					showPageSizeSelector: true,
-					allowedPageSizes: [10, 15, 20],
-					showInfo: true
-				},
+			},
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			focusedRowEnabled: true,
+			columnMinWidth: 70,
+			columnAutoWidth: true,
+			keyExpr: "IdSeguridad",
+			filterRow: {
+				visible: true,
+				applyFilter: "auto"
+			},
+			headerFilter: {
+				visible: true
+			},
+			paging: {
+				pageSize: 10
+			},
+			pager: {
+				showPageSizeSelector: true,
+				allowedPageSizes: [10, 15, 20],
+				showInfo: true
+			},
+			// Insertar
+			onRowInserting: function (e) {
+				var ObjCorreos = ({
+					IdSeguridad: e.data.IdSeguridad,
+					StrtipoCorreo: e.data.StrtipoCorreo,
+					StrMailEnvio: e.data.StrMailEnvio,
+					StrMailEnvioNombre: e.data.StrMailEnvioNombre,
+					StrCuentaEnvio: e.data.StrCuentaEnvio,
+					StrMailEnvioCCO: e.data.StrMailEnvioCCO,
+				});
 
-				// Insertar
-				onRowInserting: function (e) {
-					console.log("Insertando " + e.data.StrtipoCorreo);
+				SrvCorreos.Guardar(ObjCorreos).then(function (data) {
 
-					var ObjCorreos = ({
-
+					var nuevoCorreos = [{
 						IdSeguridad: e.data.IdSeguridad,
-						StrtipoCorreo: e.data.StrtipoCorreo,
 						StrMailEnvio: e.data.StrMailEnvio,
 						StrMailEnvioNombre: e.data.StrMailEnvioNombre,
 						StrCuentaEnvio: e.data.StrCuentaEnvio,
 						StrMailEnvioCCO: e.data.StrMailEnvioCCO,
+					}];
+				});
+			},
+			//Actualizar
+			onRowUpdating: function (e) {
+				var ObjCorreosActualizar = ({
+					StrMailEnvio: (e.newData.StrMailEnvio == undefined) ? e.oldData.StrMailEnvio : e.newData.StrMailEnvio,
+					StrMailEnvioNombre: (e.newData.StrMailEnvioNombre == undefined) ? e.oldData.StrMailEnvioNombre : e.newData.StrMailEnvioNombre,
+					StrCuentaEnvio: (e.newData.StrCuentaEnvio == undefined) ? e.oldData.StrCuentaEnvio : e.newData.StrCuentaEnvio,
+					StrMailEnvioCCO: (e.newData.StrMailEnvioCCO == undefined) ? e.oldData.StrMailEnvioCCO : e.newData.StrMailEnvioCCO,
+				});
 
-					});
+				SrvCorreos.Editar(e.key, ObjCorreosActualizar).then(function (data) {
 
-					SrvCorreos.Guardar(ObjCorreos).then(function (data) {
+					var CorreosActualizado = {
+						StrMailEnvio: e.newData.StrMailEnvio,
+						StrMailEnvioNombre: e.newData.StrMailEnvioNombre,
+						StrCuentaEnvio: e.newData.StrCuentaEnvio,
+						StrMailEnvioCCO: e.newData.StrMailEnvioCCO,
+					}
+				});
+			},
+			//Eliminar
+			onRowRemoved: function (e) {
+				SrvCorreos.Eliminar(e.data.IdSeguridad).then(function (Data) {
+					AlmacenCorreos.push([{
+						type: "remove",
+						key: Data.IdSeguridad
 
-						var nuevoCorreos = [
-						{
+					}]);
+				});
+			},
+			onToolbarPreparing: function (e) {
+				var dataGrid = e.component;
 
-							IdSeguridad: e.data.IdSeguridad,
-							StrMailEnvio: e.data.StrMailEnvio,
-							StrMailEnvioNombre: e.data.StrMailEnvioNombre,
-							StrCuentaEnvio: e.data.StrCuentaEnvio,
-							StrMailEnvioCCO: e.data.StrMailEnvioCCO,
+				e.toolbarOptions.items.unshift({
 
-						}];
-
-					});
-				},
-
-				//Actualizar
-				onRowUpdating: function (e) {
-					console.log("Actualizando " + e.newData.StrtipoCorreo);
-
-					var ObjCorreosActualizar = ({
-
-
-						StrMailEnvio: (e.newData.StrMailEnvio == undefined) ? e.oldData.StrMailEnvio : e.newData.StrMailEnvio,
-						StrMailEnvioNombre: (e.newData.StrMailEnvioNombre == undefined) ? e.oldData.StrMailEnvioNombre : e.newData.StrMailEnvioNombre,
-						StrCuentaEnvio: (e.newData.StrCuentaEnvio == undefined) ? e.oldData.StrCuentaEnvio : e.newData.StrCuentaEnvio,
-						StrMailEnvioCCO: (e.newData.StrMailEnvioCCO == undefined) ? e.oldData.StrMailEnvioCCO : e.newData.StrMailEnvioCCO,
-
-
-					})
-
-
-					SrvCorreos.Editar(e.key, ObjCorreosActualizar).then(function (data) {
-
-						var CorreosActualizado =
-
-						{
-
-							StrMailEnvio: e.newData.StrMailEnvio,
-							StrMailEnvioNombre: e.newData.StrMailEnvioNombre,
-							StrCuentaEnvio: e.newData.StrCuentaEnvio,
-							StrMailEnvioCCO: e.newData.StrMailEnvioCCO,
+					location: "after",
+					widget: "dxButton",
+					options: {
+						icon: "refresh", elementAttr: {
+							title: "Actualizar"
+						},
+						onClick: function () {
+							Maestro_Correos_Obtener();
 						}
-					})
-				},
-
-				//Eliminar
-				onRowRemoved: function (e) {
-					SrvCorreos.Eliminar(e.data.IdSeguridad).then(function (Data) {
-						AlmacenCorreos.push([{
-							type: "remove",
-							key: Data.IdSeguridad
-
-						}]);
-
-					})
-
-				},
-
-				onToolbarPreparing: function (e) {
-					var dataGrid = e.component;
-
-					e.toolbarOptions.items.unshift({
-
-						location: "after",
-						widget: "dxButton",
-						options: {
-							icon: "refresh", elementAttr: {
-								title: "Actualizar"
-							},
-							onClick: function () {
-								Obtener();
-							}
-						}
-					})
-				},
-
-				columns: [
-
-				{
-					caption: "Tipo",
-					dataField: "StrtipoCorreo",
-					dataType: "string",
-
-				}, {
-
-					caption: "Email Remite",
-					dataField: "StrMailEnvio",
-					dataType: "string",
-
-				}, {
-
-					caption: "Nombre Remite",
-					dataField: "StrMailEnvioNombre",
-					dataType: "string",
-
-				}, {
-
-					caption: "Cuenta",
-					dataField: "StrCuentaEnvio",
-					dataType: "string",
-
-				}, {
-
-					caption: "Email CCO",
-					dataField: "StrMailEnvioCCO",
-					dataType: "string",
-
-				}]
-			});
-
-
+					}
+				})
+			},
+			columns: [{
+				caption: "Tipo",
+				dataField: "StrtipoCorreo",
+				dataType: "string",
+			}, {
+				caption: "Email Remite",
+				dataField: "StrMailEnvio",
+				dataType: "string",
+			}, {
+				caption: "Nombre Remite",
+				dataField: "StrMailEnvioNombre",
+				dataType: "string",
+			}, {
+				caption: "Cuenta",
+				dataField: "StrCuentaEnvio",
+				dataType: "string",
+			}, {
+				caption: "Email CCO",
+				dataField: "StrMailEnvioCCO",
+				dataType: "string",
+			},
+			]
 		});
-
+		$("#ParametrosGeneralesCorreos").dxDataGrid("instance").refresh();
 	}
 
 
 	/*PESTAÑA PLANTILLAS*/
-	Maestro_PlantillasCorreo_Obtener();
+	Maestro_PlantillasCorreo_Obtener(true);
 
-	function Maestro_PlantillasCorreo_Obtener() {
+	function Maestro_PlantillasCorreo_Obtener(inhabilitar_grid) {
 		PlantillasCorreo_Storage = [];
 		AlmacenPlantillasCorreo = new DevExpress.data.ArrayStore({
 			key: "IdSeguridad",
 			data: PlantillasCorreo_Storage
 		});
-		SrvPlantillasCorreo.ConsultarTodo().then(function (response) {
+		SrvPlantillasCorreo.ObtenerTodo().then(function (response) {
 
 			SrvDatosFijos.ConsultarPlantillaCorreo().then(function (data) {
 				Tipos_Planilla_Correos = data;
-				$rootScope.ConsultarPlantillasCorreo(response);
+				$rootScope.ConsultarPlantillasCorreo(response, inhabilitar_grid);
 			});
 
 		});
@@ -1243,7 +1142,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		}
 	}
 
-	$rootScope.ConsultarPlantillasCorreo = function (data) {
+	$rootScope.ConsultarPlantillasCorreo = function (data, inhabilitar_grid) {
 		Agregar = data.Ingresar;
 		Editar = data.Editar;
 		Eliminar = data.Eliminar;
@@ -1253,6 +1152,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		$rootScope.CargarPlantillasCorreo(PlantillasCorreo);
 
 		$("#gridParametrosGeneralesPlantillas").dxDataGrid({
+			disabled: inhabilitar_grid,
 			dataSource: {
 				store: AlmacenPlantillasCorreo,
 				reshapeOnPush: true
@@ -1262,6 +1162,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				allowUpdating: Editar,
 				allowAdding: Agregar,
 				allowDeleting: Eliminar,
+				useIcons: true,
 				"texts": {
 					addRow: "Agregar",
 					cancelAllChanges: "Descartar",
@@ -1274,7 +1175,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					undeleteRow: "Recuperar",
 					validationCancelChanges: "Cancelar"
 				},
-			},			
+			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
 			showColumnLines: true,
@@ -1298,7 +1199,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			},
 			// Insertar
 			onRowInserting: function (e) {
-				console.log(e.data);
+
 				var ObjCorreos = ({
 					IdSeguridad: e.data.IdSeguridad,
 					IntTipoPlantilla: e.data.IntTipoPlantilla,
@@ -1316,7 +1217,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			},
 			//Actualizar
 			onRowUpdating: function (e) {
-				console.log(e);
+
 				var ObjCorreosActualizar = ({
 					IdSeguridad: (e.newData.IdSeguridad == undefined) ? e.oldData.IdSeguridad : e.newData.IdSeguridad,
 					IntTipoPlantilla: (e.newData.IntTipoPlantilla == undefined) ? e.oldData.IntTipoPlantilla : e.newData.IntTipoPlantilla,
@@ -1334,12 +1235,12 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			},
 			//Eliminar
 			onRowRemoved: function (e) {
-				SrvPlantillasCorreo.Eliminar(e.data.IdSeguridad).then(function (Data) {
+				SrvPlantillasCorreo.Eliminar(IdSeguridad).then(function (Data) {
 					AlmacenCorreos.push([{
 						type: "remove",
 						key: Data.IdSeguridad
 					}]);
-				})
+				});
 			},
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
@@ -1353,7 +1254,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 							title: "Actualizar"
 						},
 						onClick: function () {
-							Maestro_PlantillasCorreo_Obtener();
+							Maestro_PlantillasCorreo_Obtener(false);
 						}
 					}
 				})
@@ -1362,6 +1263,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			{
 				caption: "Plantilla",
 				dataField: "IntTipoPlantilla",
+				width: "10%",
+				validationRules: [{ type: "required", message: 'Dese seleccionar el tipo de plantilla', }],
 				lookup: {
 					dataSource: Tipos_Planilla_Correos,
 					displayExpr: "Descripcion",
@@ -1372,15 +1275,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				caption: "Título",
 				dataField: "StrTitulo",
 				dataType: "string",
+				width: "20%",
 			},
 			{
 				caption: "Mensaje",
 				dataField: "StrMensaje",
 				dataType: "string",
+				width: "30%",
 			},
 			]
 		});
-
+		$("#gridParametrosGeneralesPlantillas").dxDataGrid("instance").refresh();
 	}
 
 });

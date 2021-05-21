@@ -4,7 +4,7 @@
 app.service('SrvPlantillasCorreo', function ($http, $location, $q) {
 
 	//Consultar todo, valida permiso
-	this.ConsultarTodo = function () {
+	this.ObtenerTodo = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlantillasCorreo/ConsultarTodo').then(function (response) {
 			return response.data;
 		}, function (response) {
