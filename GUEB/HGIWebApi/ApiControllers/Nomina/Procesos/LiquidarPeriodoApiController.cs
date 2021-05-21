@@ -70,9 +70,32 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
             {
                 empleado = "*";
             }
+			string respuesta = string.Empty;
 
-            return Request.CreateResponse(HttpStatusCode.OK, "");
-        }
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlNomina.Procesos.Ctrl_LiquidarPeriodo liquida = new HGICtrlNomina.Procesos.Ctrl_LiquidarPeriodo(auth);
+
+				liquida.EliminarLiquidacion(banco, forma_pago, empleado);
+				respuesta = "Liquidación Eliminada";
+
+				//Proceso de liquidar periodo
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
         #endregion
 
     }

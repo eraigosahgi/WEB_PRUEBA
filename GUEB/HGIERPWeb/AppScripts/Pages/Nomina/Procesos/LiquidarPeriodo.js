@@ -91,7 +91,7 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
         onClick: function (e) {
             var result = e.validationGroup.validate();
             if (result.isValid) {
-                LoadSwalConfirm('error', 'Eliminar', '¿Está seguro de eliminar la liquidación del periodo?' + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarPeriodo);
+                LoadSwalConfirm('error', 'Eliminar', '¿Está seguro de eliminar la liquidación del periodo?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarPeriodo);
             }
         }
 
@@ -104,6 +104,7 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
                 type: "remove",
                 key: Periodo
             }]);
+            LoadSwalBasic('success', 'Notificación', 'Liquidación Eliminada', 'btn btn-success', 'Aceptar');
         });
     }
 
@@ -111,36 +112,10 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
         //Nuevo
         if (Proceso == "Liquidar") {
     
-            var ObjLiquidarPeriodo = ({
-
-                banco: txt_hgi_Banco,
-                forma_pago: txt_hgi_FormaPago,
-                empleado: txt_hgi_Empleado,
-                //IdSeguridad: CodigoLiquidarPeriodoGlobal
-
-
-            });
-
             SrvLiquidarPeriodo.LiquidarPeriodo(txt_hgi_Banco, txt_hgi_FormaPago, txt_hgi_Empleado).then(function (data) {
-
-                //var LiquidarPeriodo = [{
-
-                //    banco: data.banco,
-                //    forma_pago: data.forma_pago,
-                //    empleado: data.empleado,
-                //    //IdSeguridad: data.IdSeguridad
-
-                //}];
-
-
-                //CodigoLiquidarPeriodoGlobal = data.IdSeguridad;
-                //$rootScope.CargarLiquidarPeriodo(LiquidarPeriodo);
-
-
-                LoadSwalBasic('success', 'Notificación', 'Se liquidó correctamente.', 'btn btn-success', 'Aceptar');
+            LoadSwalBasic('success', 'Notificación', 'Proceso Finalizado', 'btn btn-success', 'Aceptar');
 
             }, function (response) {
-                //$('#txtLiquidarPeriodo_Id').focus();
             });
         }
 
