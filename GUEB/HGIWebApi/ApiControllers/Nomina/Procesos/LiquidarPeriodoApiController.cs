@@ -28,37 +28,52 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
                 empleado = "*";
             }
 
-			string respuesta = string.Empty;
+            string respuesta = string.Empty;
 
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				HGICtrlNomina.Procesos.Ctrl_LiquidarPeriodo liquida = new HGICtrlNomina.Procesos.Ctrl_LiquidarPeriodo(auth);
+                HGICtrlNomina.Procesos.Ctrl_LiquidarPeriodo liquida = new HGICtrlNomina.Procesos.Ctrl_LiquidarPeriodo(auth);
 
-				liquida.LiquidarPeriodo(banco,forma_pago, empleado);
-				respuesta = "Proceso Finalizado";
+                liquida.LiquidarPeriodo(banco, forma_pago, empleado);
+                respuesta = "Proceso Finalizado";
 
-				//Proceso de liquidar periodo
-				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+                //Proceso de liquidar periodo
+                return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-           
+
 
         }
 
         #endregion
-    }
 
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/LiquidarPeriodo/Eliminar")]
+        public HttpResponseMessage Eliminar(string banco, string forma_pago, string empleado)
+        {
+            if (string.IsNullOrEmpty(empleado))
+            {
+                empleado = "*";
+            }
+
+            return Request.CreateResponse(HttpStatusCode.OK, "");
+        }
+        #endregion
+
+    }
 }

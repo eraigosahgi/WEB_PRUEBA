@@ -8,6 +8,7 @@ var CodigoLiquidarPeriodoGlobal;
 
 Proceso = "Liquidar";
 
+
 //Controlador de gestión del LiquidarPeriodo
 app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvLiquidarPeriodo) {
 
@@ -83,16 +84,33 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
     });
 
     $("#BtnEliminaLiquidacion").dxButton({
+        tabIndex: 4,
+        text: "Elimina Liquidación",
         icon: "close",
-        text: "Cerrar",
-        type: "normal",
+        validationGroup: GrupoValidarLiquidarPeriodoGestion,
+        onClick: function (e) {
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                LoadSwalConfirm('error', 'Eliminar', '¿Está seguro de eliminar la liquidación del periodo?' + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarPeriodo);
+            }
+        }
+
     });
 
+
+    $rootScope.EliminarPeriodo = function (Periodo) {
+        SrvLiquidarPeriodo.Eliminar(txt_hgi_Banco, txt_hgi_FormaPago, txt_hgi_Empleado).then(function (dato) {
+            AlmacenLiquidarPeriodo.push([{
+                type: "remove",
+                key: Periodo
+            }]);
+        });
+    }
 
     function LiquidarPeriodo() {
         //Nuevo
         if (Proceso == "Liquidar") {
-
+    
             var ObjLiquidarPeriodo = ({
 
                 banco: txt_hgi_Banco,
@@ -116,7 +134,7 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
 
 
                 //CodigoLiquidarPeriodoGlobal = data.IdSeguridad;
-                $rootScope.CargarLiquidarPeriodo(LiquidarPeriodo);
+                //$rootScope.CargarLiquidarPeriodo(LiquidarPeriodo);
 
 
                 LoadSwalBasic('success', 'Notificación', 'Se liquidó correctamente.', 'btn btn-success', 'Aceptar');
@@ -125,7 +143,10 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
                 //$('#txtLiquidarPeriodo_Id').focus();
             });
         }
+
+
     }
+
 
     Proceso = "Liquidar";
     $('.validation-summary-errors').remove();

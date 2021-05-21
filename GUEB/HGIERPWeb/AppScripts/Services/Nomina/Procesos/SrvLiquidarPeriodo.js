@@ -14,6 +14,16 @@ app.service('SrvLiquidarPeriodo', function ($http, $location, $q) {
         });
     }
 
+    //Eliminar Periodo
+    this.Eliminar = function (banco, forma_pago, empleado) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/LiquidarPeriodo/Eliminar?banco=' + banco + '&forma_pago=' + forma_pago + '&empleado=' + empleado, method: 'DELETE' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
 });
 
 
