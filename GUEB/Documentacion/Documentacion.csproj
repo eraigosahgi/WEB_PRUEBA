@@ -56,7 +56,11 @@
     <Content Include="Liberaciones\v2020.0\20200320-Script_TblGuidsSeguridad.sql" />
     <Content Include="Librerias\FworkHgi.dll" />
     <Content Include="Librerias\HGIErp.dll" />
+    <Content Include="Librerias\HGIFe.dll" />
+    <Content Include="Librerias\HGInetControladores.dll" />
     <Content Include="Librerias\HGInetFeAPI.dll" />
+    <Content Include="Librerias\HGInetFormularios.dll" />
+    <Content Include="Librerias\HgiNetNomina.exe" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
