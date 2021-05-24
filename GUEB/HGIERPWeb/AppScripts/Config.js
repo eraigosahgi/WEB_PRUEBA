@@ -2,7 +2,20 @@
 
 Actualizar_Periodo_Master_Page = function (periodo, anyo, cerrado, modo) {
 	var Estado = (cerrado == 0) ? "Abierto" : "Cerrado";
-	$("#lbl_titulo_periodo").text("Periodo: " + periodo + " de    " + anyo + "    (" + Estado + ")");
+	$("#lbl_titulo_periodo").text("Periodo: " + periodo + " de " + anyo + "  (" + Estado + ")");
+
+	if (sessionStorage.getItem("AplicacionCodigo") == 25) {
+		$("#tooltip_titulo_periodo").dxTooltip({
+			target: "#lbl_titulo_periodo",
+			showEvent: "mouseenter",
+			hideEvent: "mouseleave",
+			closeOnOutsideClick: false,
+			contentTemplate: function (data) {
+				var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+				data.html("<label class='font-weight-semibold' style='font-size:13px;'>" + datos_usuario[0].DescripcionPeriodoNomia + "</label>");
+			}
+		});
+	}
 
 	var ModoCo = (modo == 0) ? "PCGA" : "NIIF";
 	$("#lbl_titulo_modoc").text("Modo: " + ModoCo);

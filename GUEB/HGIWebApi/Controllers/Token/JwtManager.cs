@@ -16,6 +16,7 @@ using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades.Recursos;
 using System.Net;
 using System.IO;
+using HGICtrlUtilidades.Funciones;
 
 namespace WebApi.Jwt
 {
@@ -199,6 +200,7 @@ namespace WebApi.Jwt
 						item.IntModoCo,
 						item.StrMoneda,
 						Aplicacion = licencia_autenticacion.AplicacionCodigo,
+						DescripcionPeriodoNomia = (licencia_autenticacion.AplicacionCodigo == "25") ? Cl_Versiones.DetallesPeriodoNomina(empresa_actual_modulo, authentication.BD_Servidor, authentication.BD_Nombre, authentication.BD_Usuario, authentication.BD_Clave, authentication.App_Usuario, anyo_actual_modulo, periodo_actual_modulo) : string.Empty
 					}));
 
 					respuesta_token.DatosUsuario = json_usuario;

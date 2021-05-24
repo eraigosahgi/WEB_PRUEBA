@@ -163,11 +163,11 @@ namespace HGICtrlUtilidades
 		/// </summary>
 		/// <param name="fecha" type="DateTime">fecha</param>
 		/// <returns type="string">mes en letras</returns>
-		public static string MesLetras(DateTime fecha)
+		public static string MesLetras(int mes)
 		{
 			TextInfo myTI = new CultureInfo("es-CO", false).TextInfo;
 
-			return myTI.ToTitleCase(CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(fecha.Month));
+			return myTI.ToTitleCase(CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(mes));
 		}
 
 		/// <summary>

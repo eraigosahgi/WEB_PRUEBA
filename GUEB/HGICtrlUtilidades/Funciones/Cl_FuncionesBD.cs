@@ -263,6 +263,43 @@ namespace HGICtrlUtilidades.Funciones
 			}
 		}
 
+		public static int GetEmpresaCampoInteger(string Pcampo, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "SELECT isnull(" + Pcampo + ",0)" + Constants.vbCrLf;
+			Strsql += "FROM TblEmpresas" + Constants.vbCrLf;
+			Strsql += "Where IntIdEmpresa = " + EmpresaActual + Constants.vbCrLf;
+			try
+			{
+				return (int)RetornaSql(Strsql, conexion_sql);
+			}
+			catch (Exception ex)
+			{
+				//AMTRCl_Funciones.DesplegarError(ex);
+				return 0;
+			}
+		}
+
+		public static int GetCalendarioNomCampoInteger(int PintAno, int PintPeriodo, string Pcampo, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql;
+
+			Strsql = "SELECT " + Pcampo + Constants.vbCrLf;
+			Strsql += "FROM TBLCalendarioNom" + Constants.vbCrLf;
+			Strsql += "WHERE IntEmpresa = " + EmpresaActual + Constants.vbCrLf;
+			Strsql += "And intano = " + PintAno + Constants.vbCrLf;
+			Strsql += "And intPeriodo = " + PintPeriodo + Constants.vbCrLf;
+			try
+			{
+				return Convert.ToInt32(RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception ex)
+			{
+				return 0;
+			}
+		}
+
+
 		#endregion
 
 		#region GET DataTable

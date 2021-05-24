@@ -15,6 +15,9 @@ var GrupoValidarParametrosGenerales = "GrupoValidarParametrosGenerales";
 var opcion_permiso = 2310532, funcion_formulario = "Consultar";
 app.controller('ParametrosGeneralesController', function ParametrosGeneralesController($scope, $rootScope, $location, SrvComboTabla, SrvParametrosGenerales, SrvFormatosNet, SrvCorreos, SrvConceptosNom, SrvPlantillasCorreo, SrvDatosFijos) {
 
+	$('#lbltituloPagina').text("Parámetros Generales");
+	$('#lblRutaPagina').text("Administración");
+
 	//Campos Pestaña General
 	var Datos_IntModoGral;
 
@@ -1196,7 +1199,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 
 		$scope.TeclaEnterComboConCtrl = function (campo) {
-			console.log(funcion_formulario);
 			if (funcion_formulario == "Editar")
 				TeclaEnterParametrosGenerales("txt_filtro_" + campo);
 		}
@@ -1565,7 +1567,6 @@ function TeclaEnterNominaIntFormatoDocumentoNom() {
 }
 
 function TeclaEnterNominaStrConceptoVacacionesCom() {
-	console.log("hola");
 	angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("NominaStrConceptoVacacionesCom");
 }
 

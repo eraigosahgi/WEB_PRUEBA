@@ -1,4 +1,5 @@
 ﻿using HGICtrlUtilidades.ManejoDatos;
+using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -95,6 +96,70 @@ namespace HGICtrlUtilidades.Funciones
 				Valores = "NO";
 
 			return Valores;
+		}
+
+		/// <summary>
+		/// Asigna el nombre de un intervalo
+		/// </summary>
+		/// <param name="PintNumero"Número: 0 Semana, 1 Década, 2 Catorcena, 3 Quincena, 4 Mes></param>
+		/// <returns></returns>
+		public static string NombreIntervalo(int PintNumero)
+		{
+			string NombreIntervalo = "Quincena";
+			switch (PintNumero)
+			{
+				case 0: { NombreIntervalo = "Semana"; break; }
+				case 1: { NombreIntervalo = "Decada"; break; }
+				case 2: { NombreIntervalo = "Catorcena"; break; }
+				case 3: { NombreIntervalo = "Quincena"; break; }
+				case 4: { NombreIntervalo = "Mes"; break; }
+			}
+
+			return NombreIntervalo;
+		}
+
+		/// <summary>
+		/// Asigna nombre ordenativo
+		/// </summary>
+		/// <param name="PintNumero">Número: 1 Primera, 2 Segunda, 3 Tercera, 4 Cuarta, 5 Quinta</param>
+		/// <param name="PintIntervalo">Intervalo</param>
+		/// <returns></returns>
+		public static string Ordenativo(int PintNumero, int PintIntervalo)
+		{
+			string Ordenativo = "Primera";
+			switch (PintNumero)
+			{
+				case 1: { Ordenativo = "Primera"; break; }
+				case 2: { Ordenativo = "Segunda"; break; }
+				case 3: { Ordenativo = "Tercera"; break; }
+				case 4: { Ordenativo = "Cuarta"; break; }
+				case 5: { Ordenativo = "Quinta"; break; }
+			}
+			if (PintIntervalo == 4)
+				Ordenativo = "";
+
+			return Ordenativo;
+		}
+
+
+		public static string DetallesPeriodoNomina(int empresa_actual, string BD_Servidor, string BD_Nombre, string BD_Usuario, string BD_Clave, string App_Usuario, int AgnoActual, int PeriodoActual)
+		{
+			try
+			{
+				string descripcion_periodo = string.Empty;
+
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(BD_Servidor, BD_Nombre, 1, BD_Usuario, BD_Clave, 1, App_Usuario);
+
+				descripcion_periodo += "  " + Ordenativo(Cl_FuncionesBD.GetCalendarioNomCampoInteger(AgnoActual, PeriodoActual, "IntEvento", empresa_actual, conexion_sql), Cl_FuncionesBD.GetEmpresaCampoInteger("IntIntervalo", empresa_actual, conexion_sql));
+				descripcion_periodo += "  " + NombreIntervalo(Cl_FuncionesBD.GetEmpresaCampoInteger("IntIntervalo", empresa_actual, conexion_sql));
+				descripcion_periodo += " de " + Cl_Fecha.MesLetras(Cl_FuncionesBD.GetCalendarioNomCampoInteger(AgnoActual, PeriodoActual, "IntMes", empresa_actual, conexion_sql));
+
+				return descripcion_periodo;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
 		}
 
 	}
