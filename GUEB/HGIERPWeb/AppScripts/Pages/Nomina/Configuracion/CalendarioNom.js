@@ -812,7 +812,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                     allowUpdating: true,
                     allowAdding: true,
                     allowDeleting: true,
-
+                    useIcons: true,
                     "texts": {
                         addRow: "Agregar una fila",
                         cancelAllChanges: "Descartar cambios",
