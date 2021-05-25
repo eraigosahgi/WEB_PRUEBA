@@ -421,7 +421,7 @@ namespace HGICtrlFormatos.Informes
 					Nit = "Invalido";
 				}
 
-				//JAFM Nit += "-" + Cl_FuncionesBD.GetEmpresaCampoString("StrDv");                
+				Nit += "-" + tblempresa.StrDV;
 				//JAFM CrearCampoEnc(Encabezado, 0, Cl_FuncionesBD.GetEmpresaCampoString("StrEmpresa"), "Empresa", Izq, 0, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
 				CrearCampoEnc(ref Encabezado, 0, tblempresa.StrEmpresa, "Empresa", Izq, 0, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");
 				CrearCampoEnc(ref Encabezado, 0, "Nit  " + Nit, "Nit", Izq, 20, 400, 20, 0, 0, 0, 0, PFuente, PTamano, true, 0, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, false, "");

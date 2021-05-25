@@ -85,10 +85,10 @@ namespace HGICtrlFormatos.Informes
 			Informe.LlenarArr(VCampos[6], "PORCENTAJE", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 
 			Informe.CrearEnc("Encabezado", 100, nombre_informe, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
-			Informe.StrScript += "Private Valor As Double = 0" + Environment.NewLine;
+			/*Informe.StrScript += "Private Valor As Double = 0" + Environment.NewLine;
 			Informe.StrScript += "Private VGDebito As Double = 0" + Environment.NewLine;
 			Informe.StrScript += "Private VGCredito As Double = 0" + Environment.NewLine;
-			Informe.StrScript += "Private VGBase As Double = 0" + Environment.NewLine;
+			Informe.StrScript += "Private VGBase As Double = 0" + Environment.NewLine;*/
 
 			byte i;
 			int j;
@@ -129,20 +129,20 @@ namespace HGICtrlFormatos.Informes
 			{
 				case "Periodo":
 					{
-						StrCondicion += "And TblConDocumentos.IntAno = " + autenticacion.App_Parametros.UsuarioAnyo;
-						StrCondicion += "And TblConDocumentos.IntPeriodo = " + autenticacion.App_Parametros.UsuarioPeriodo;
+						StrCondicion += " AND TblConDocumentos.IntAno = " + autenticacion.App_Parametros.UsuarioAnyo;
+						StrCondicion += " AND TblConDocumentos.IntPeriodo = " + autenticacion.App_Parametros.UsuarioPeriodo;
 						break;
 					}
 				default:
-					StrCondicion += "And cast(left(TblConDocumentos.datfecha,11) as datetime) BETWEEN '" + PGrupoReporte.Fecha_Desde.ToString(Cl_Fecha.formato_fecha_hginet) + "' AND '" + PGrupoReporte.Fecha_Hasta.ToString(Cl_Fecha.formato_fecha_hginet) + "'" + Environment.NewLine;
-					StrCondicion += "And TblConDocumentos.IntPeriodo <= 12";
+					StrCondicion += " AND cast(left(TblConDocumentos.datfecha,11) as datetime) BETWEEN '" + PGrupoReporte.Fecha_Desde.ToString(Cl_Fecha.formato_fecha_hginet) + "' AND '" + PGrupoReporte.Fecha_Hasta.ToString(Cl_Fecha.formato_fecha_hginet) + "'" + Environment.NewLine;
+					StrCondicion += " AND TblConDocumentos.IntPeriodo <= 12";
 					break;
 			}
 
-			StrCondicion += "AND TblConDocumentos.StrComprobante <> '0' ";
-			StrCondicion += "AND TblConDetalleDocumentos.StrTercero <> '" + Cl_FuncionesBD.GetEmpresaCampoString("StrTerceroDian", autenticacion.App_Parametros.UsuarioCodigoEmpresa) + "'";
+			StrCondicion += " AND TblConDocumentos.StrComprobante <> '0' ";
+			StrCondicion += " AND TblConDetalleDocumentos.StrTercero <> '" + Cl_FuncionesBD.GetEmpresaCampoString("StrTerceroDian", autenticacion.App_Parametros.UsuarioCodigoEmpresa) + "'";
 
-			StrCondicion += "AND TblPlanContable.IntBase = 1 ";
+			StrCondicion += " AND TblPlanContable.IntBase = 1 ";
 			StrCondicion = StrCondicion + PGrupoReporte.GruposReporte.GetCondicion();
 
 			// Cl_FuncionesBD.ActualizaBases(StrCondicion)
@@ -154,9 +154,15 @@ namespace HGICtrlFormatos.Informes
 			// Strsql += ",(TblConDetalleDocumentos.IntBase) as Base" & vbCrLf
 			Strsql += ",Sum(CASE IntDebito When  0 THEN (TblConDetalleDocumentos.IntBase)  ELSE TblConDetalleDocumentos.IntBase * -1  END) AS 'Base'" + Environment.NewLine;
 			// Strsql += ",Sum(CASE IntDebito When  0 THEN (TblConDetalleDocumentos.IntBase)  ELSE TblConDetalleDocumentos.IntBase   END) AS 'Base'" & vbCrLf
-			// Strsql += ",'Valor/Base' as Porcentaje" & vbCrLf
-			Strsql += ",0 as Porcentaje" + Environment.NewLine;
-			// Strsql += ",Sum(TblConDetalleDocumentos.IntDebito + TblConDetalleDocumentos.IntCredito) / Sum(TblConDetalleDocumentos.IntBase) as Porcentaje" & vbCrLf
+			//Strsql += ",'Valor/Base' as Porcentaje" + Environment.NewLine;
+			//Strsql += ",0 as Porcentaje" + Environment.NewLine;
+
+			int cantidad_numeros = 4;
+
+			if (PGrupoReporte.Filtro1)
+				cantidad_numeros = 5;
+
+			Strsql += ",CONVERT(decimal(38," + cantidad_numeros + "), Sum(TblConDetalleDocumentos.IntDebito + TblConDetalleDocumentos.IntCredito) / Sum(TblConDetalleDocumentos.IntBase)) as Porcentaje" + Environment.NewLine;
 
 			Strsql += Cl_Informes.SelectGNiveles(PGrupoReporte.GruposReporte, 1) + Environment.NewLine;
 
@@ -210,6 +216,11 @@ namespace HGICtrlFormatos.Informes
 				Informe.LlenarArr(VCampos[2], StrDescripcion, PintArr, PintAlto, 1, 0, 0, 0, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			}
 
+			string formato_porcentaje = "p2";
+
+			if (PGrupoReporte.Filtro1)
+				formato_porcentaje = "p3";
+
 			// Informe.LlenarArr(VCampos(6), "Porcentaje", "Porcentaje" & PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "p2", False, "PorcentajeImp" & PintNivel)
 			Informe.LlenarArr(VCampos[6], "Porcentaje", "Porcentaje" + PintNivel, PintArr, PintAlto, 1, 1, 1, 0, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "p2", false, "PorcentajeImp" + PintNivel);
 			Informe.StrScript += "Private Sub PorcentajeImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
@@ -232,25 +243,25 @@ namespace HGICtrlFormatos.Informes
 
 
 			Informe.LlenarArr(VCampos[3], "Debitos", "Debitos" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false, "DebitosImp" + PintNivel);
-			Informe.StrScript += "Private Sub DebitosImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
+			/*Informe.StrScript += "Private Sub DebitosImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
 			Informe.StrScript += "  VGDebito = 0" + Environment.NewLine;
 			Informe.StrScript += "  Try" + Environment.NewLine;
 			Informe.StrScript += "    VGDebito = Convert.ToDouble(Sender.text)" + Environment.NewLine;
 			Informe.StrScript += "  Catch ex As Exception" + Environment.NewLine;
 			Informe.StrScript += "  End Try" + Environment.NewLine;
-			Informe.StrScript += "End Sub" + Environment.NewLine;
+			Informe.StrScript += "End Sub" + Environment.NewLine;*/
 
 			Informe.LlenarArr(VCampos[4], "Creditos", "Creditos" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false, "CreditosImp" + PintNivel);
-			Informe.StrScript += "Private Sub CreditosImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
+			/*Informe.StrScript += "Private Sub CreditosImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
 			Informe.StrScript += "  VGCredito = 0" + Environment.NewLine;
 			Informe.StrScript += "  Try" + Environment.NewLine;
 			Informe.StrScript += "    VGCredito = Convert.ToDouble(Sender.text)" + Environment.NewLine;
 			Informe.StrScript += "  Catch ex As Exception" + Environment.NewLine;
 			Informe.StrScript += "  End Try" + Environment.NewLine;
-			Informe.StrScript += "End Sub" + Environment.NewLine;
+			Informe.StrScript += "End Sub" + Environment.NewLine;*/
 
 			Informe.LlenarArr(VCampos[5], "Base", "Base" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false, "BaseImp" + PintNivel);
-			Informe.StrScript += "Private Sub BaseImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
+			/*Informe.StrScript += "Private Sub BaseImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
 			Informe.StrScript += "    VGBase = 0" + Environment.NewLine;
 			Informe.StrScript += "  Try" + Environment.NewLine;
 			Informe.StrScript += "    VGBase = Convert.ToDouble(Sender.text)" + Environment.NewLine;
@@ -260,7 +271,7 @@ namespace HGICtrlFormatos.Informes
 
 			Informe.StrScript += "  Catch ex As Exception" + Environment.NewLine;
 			Informe.StrScript += "  End Try" + Environment.NewLine;
-			Informe.StrScript += "End Sub" + Environment.NewLine;
+			Informe.StrScript += "End Sub" + Environment.NewLine;*/
 
 
 
