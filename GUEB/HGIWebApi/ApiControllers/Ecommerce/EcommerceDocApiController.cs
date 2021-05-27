@@ -399,7 +399,7 @@ namespace HGIWebApi.ApiControllers
 						throw new ApplicationException("Error validación cifrado.");
 				}
 
-				string identificacion_empresa = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaEcommerce");
+				string identificacion_empresa = ConfigPago.StrIdTercero;
 				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
 				string url_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
 				string cod_app = CodigosAplicativo.HGIEcommerce.GetHashCode().ToString();

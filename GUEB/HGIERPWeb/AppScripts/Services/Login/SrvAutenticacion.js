@@ -16,8 +16,8 @@ var AppSrvAutenticacion = angular.module('AppSrvAutenticacion', ['dx'])
 		});
 	};
 
-	this.AuthenticationEcommerce = function (identificacion_empresa) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/Api/AuthenticationEcommerce?identificacion_empresa=' + identificacion_empresa, method: 'Post' }).then(function (response) {
+	this.AuthenticationEcommerce = function (respuesta_licencia) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/Api/AuthenticationEcommerce', data: respuesta_licencia, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			var result = (response.data == null) ? "No fue posible la comunicación con el servidor, por favor intente nuevamente" : response.data;

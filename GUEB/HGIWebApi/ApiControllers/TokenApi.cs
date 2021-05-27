@@ -51,12 +51,10 @@ namespace HGIWebApi.ApiControllers
 		[AllowAnonymous]
 		[HttpPost]
 		[Route("Api/AuthenticationEcommerce")]
-		public HttpResponseMessage AuthenticationEcommerce(string identificacion_empresa)
+		public HttpResponseMessage AuthenticationEcommerce(RespuestaLicenciamiento respuesta_licenciamiento)
 		{
 			try
 			{
-				RespuestaLicenciamiento respuesta_licenciamiento = JwtManager.ObtenerLicenciaEcommerce(identificacion_empresa);
-
 				if (respuesta_licenciamiento == null)
 					throw new ApplicationException("No se encontró la licencia de uso del producto.");
 

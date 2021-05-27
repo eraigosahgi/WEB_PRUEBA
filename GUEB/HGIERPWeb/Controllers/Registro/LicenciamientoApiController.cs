@@ -59,31 +59,24 @@ namespace HGIERPWeb.Controllers.Registro
 		[AllowAnonymous]
 		[HttpGet]
 		[Route("Api/Licenciamiento/ValidacionLicenciaEcommerce")]
-		public HttpResponseMessage ValidacionLicenciaEcommerce(string identificacion_empresa)
+		public HttpResponseMessage ValidacionLicenciaEcommerce()
 		{
 			try
 			{
-				string cod_app = CodigosAplicativo.HGIEcommerce.GetHashCode().ToString();
+				RespuestaLicenciamiento respuesta_licencia = new RespuestaLicenciamiento();
+				respuesta_licencia.IdentificacionEmpresa = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_NitEmpresa");
+				respuesta_licencia.CodigoAplicativo = CodigosAplicativo.HGIEcommerce.GetHashCode().ToString();
 
-				Peticion objeto_peticion = new Peticion();
-				objeto_peticion.CodigoAplicativo = cod_app;
-				objeto_peticion.IdentificacionEmpresa = identificacion_empresa;
-				objeto_peticion.EdicionAplicativo = 1;
-
-				ValidarLicencia datos_licencia = new ValidarLicencia();
-				datos_licencia.CodigoAplicativo = cod_app;
-				datos_licencia.CodigoCompania = "1";
-				datos_licencia.FechaConsulta = Cl_Fecha.GetFecha();
-				datos_licencia.IdentificacionEmpresa = identificacion_empresa;
-
-				// obtiene el parámetro de configuración para consultar la URL de Plataforma
-				string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
-
-				// obtiene el parámetro de configuración para almacenar los archivos físicos
-				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
-
-				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
-				RespuestaLicenciamiento respuesta_licencia = ctl_licencia.ProcesarLicenciaEcommerce(objeto_peticion, datos_licencia, ruta_plataforma_servicios, identificacion_empresa, ruta_fisica);
+				respuesta_licencia.DatosAdicionales = new InformacionAdicional();
+				respuesta_licencia.DatosAdicionales.RutaServiciosWeb = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_IpServicios");
+				respuesta_licencia.DatosAdicionales.CodigoEmpresa = Convert.ToInt16(Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_CodigoEmpresa"));
+				respuesta_licencia.DatosAdicionales.InfoServidor = new InformacionServidor();
+				respuesta_licencia.DatosAdicionales.InfoServidor.IdentificacionEmpresa = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_NitEmpresa");
+				respuesta_licencia.DatosAdicionales.InfoServidor.Servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_ServidorBD");
+				respuesta_licencia.DatosAdicionales.InfoServidor.BaseDatos = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_NombreBD");
+				respuesta_licencia.DatosAdicionales.InfoServidor.UsuarioBd = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_UserBD");
+				respuesta_licencia.DatosAdicionales.InfoServidor.ClaveBaseDatos = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_PassBD");
+				respuesta_licencia.DatosAdicionales.InfoServidor.CodigoEmpresaEcommerce = Convert.ToInt16(Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_CodigoEmpresa"));
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_licencia);
 			}

@@ -600,7 +600,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				datos_pago.IntIdAplicativo = AplicativosPlataforma.TiendaVirtual.GetHashCode();
 
 				string url_publica_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPrincipalEcommerce");
-				datos_pago.StrRutaDestino = string.Format("{0}/Views/Pages/Ecommerce/Inicio.html?ref_doc={1}&ID={2}", url_publica_web, id_seguridad, identificacion_empresa);
+				datos_pago.StrRutaDestino = string.Format("{0}/Views/Pages/Ecommerce/Tienda.html?ref_doc={1}", url_publica_web, id_seguridad);
 
 				decimal valor_pago = 0;
 				foreach (var item in detalles_doc)
