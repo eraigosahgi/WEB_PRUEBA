@@ -366,79 +366,30 @@ namespace HGICtrlUtilidades
 		}
 
 
-		public RespuestaLicenciamiento ProcesarLicenciaEcommerce(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_plataforma, string identificacion_empresa, string ruta_fisica, bool eliminar_archivo = false)
+		public RespuestaLicenciamiento ProcesarLicenciaEcommerce(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_plataforma, string identificacion_empresa, string ruta_fisica)
 		{
 			try
 			{
 				RespuestaLicenciamiento respuesta_licencia = null;
 
 				string ruta_licencia = string.Format(@"{0}\dms\Licencias\Ecommerce\", ruta_fisica);
-
 				string ruta_licencia_completa = string.Format(@"{0}{1}.json", ruta_licencia, identificacion_empresa);
 
-				bool valida_licencia = true;
 
-				if (eliminar_archivo)
+				//validar existencia de archivo.
+				if (File.Exists(ruta_licencia_completa))
 				{
-					try
-					{
-						Cl_Archivo.Borrar(ruta_licencia_completa);
-					}
-					catch (Exception) { }
-				}
-				else
-				{
-					//validar existencia de archivo.
-					if (File.Exists(ruta_licencia_completa))
-					{
-						var webRequest = WebRequest.Create(ruta_licencia_completa);
+					var webRequest = WebRequest.Create(ruta_licencia_completa);
 
-						using (var response = webRequest.GetResponse())
-						using (var content = response.GetResponseStream())
-						using (var reader = new StreamReader(content))
+					using (var response = webRequest.GetResponse())
+					using (var content = response.GetResponseStream())
+					using (var reader = new StreamReader(content))
+					{
+						string json = reader.ReadToEnd();
+
+						if (!string.IsNullOrWhiteSpace(json))
 						{
-							string json = reader.ReadToEnd();
-
-							if (!string.IsNullOrWhiteSpace(json))
-							{
-								try
-								{
-									respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciamiento>(json);
-
-									if (respuesta_licencia != null)
-									{
-										if (respuesta_licencia.DatosAdicionales != null)
-										{
-											//Valida si se debe validar o no la licencia.
-											if (respuesta_licencia.DatosAdicionales.FechaProximaValidacion != null)
-												if (respuesta_licencia.DatosAdicionales.FechaProximaValidacion.Date >= Cl_Fecha.GetFecha().Date)
-													valida_licencia = false;
-										}
-										else
-											valida_licencia = true;
-									}
-								}
-								catch (Exception)
-								{
-									valida_licencia = true;
-								}
-							}
-						}
-					}
-				}
-
-				//sino existe, consultar ruta de licenciamiento y almacenar información si la licencia es éxitosa.
-				if (valida_licencia)
-				{
-					respuesta_licencia = ValidarLicencia(objeto_principal, datos_licencia, url_plataforma);
-
-					if (respuesta_licencia != null)
-					{
-						// si la respuesta es Ok, se almacena la información de la licencia.
-						if (respuesta_licencia.Notificacion == null)
-						{
-							AlmacenarLicencia(ruta_licencia, ruta_licencia_completa, respuesta_licencia);
-
+							respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciamiento>(json);
 						}
 					}
 				}
