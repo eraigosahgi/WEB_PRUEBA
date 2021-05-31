@@ -287,4 +287,13 @@
 		});
 	}
 
+	this.ConsultarTiposContrato = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTiposContrato/').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
 });

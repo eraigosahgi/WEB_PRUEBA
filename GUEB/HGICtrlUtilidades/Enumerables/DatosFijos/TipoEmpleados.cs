@@ -69,32 +69,43 @@ namespace HGICtrlUtilidades.Enumerables.DatosFijos
     public enum TipoCuenta
     {
 
-        [Description("Ninguno")]
-        Ninguno = 0,
+        [Description("Corriente")]
+        Corriente = 0,
 
-        [Description("Precio 1")]
-        Precio1 = 1,
+        [Description("Ahorros")]
+        Ahorros = 1,
 
-        [Description("Precio 2")]
-        Precio2 = 2,
+        [Description("Virtual")]
+        Virtual = 2,
 
-        [Description("Precio 3")]
-        Precio3 = 3,
-
-        [Description("Precio 4")]
-        Precio4 = 4,
-
-        [Description("Precio 5")]
-        Precio5 = 5,
-
-        [Description("Precio 6")]
-        Precio6 = 6,
-
-        [Description("Precio 7")]
-        Precio7 = 7,
-
-        [Description("Precio 8")]
-        Precio8 = 8,
     }
     #endregion
+
+    #region TipoContrato
+    public enum TipoContrato
+    {
+        [Description("Indefinido.")]
+        Indefinido = 0,
+
+        [Description("Fijo.")]
+        Fijo = 1,
+
+        [Description("Terminación/Obra.")]
+        TerminaciónObra = 2,
+
+        [Description("Convenio Ejecución Sindical.")]
+        ConvenioEjecucionSindical = 3,
+
+        [Description("Aprendizaje.")]
+        Aprendizaje = 4,
+
+    }
+    #endregion
+
+
 }
+
+
+
+
+

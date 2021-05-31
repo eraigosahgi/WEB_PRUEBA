@@ -25,17 +25,18 @@ var Datos_Empleado_Codigo = "",
     Datos_Empleado_PNombre = "",
     Datos_Empleado_SNombre = "",
     Datos_Empleado_Direccion = "",
+    Datos_Empleado_Mail = "",
     Datos_Empleado_Estado = 0,
     Datos_Empleado_IntHorasDia = 0,
     Datos_Empleado_StrTipoSalario = "",
     Datos_Empleado_IntContratoActual = 0;
-    Datos_Empleado_IntSubTipoCotizante = 0;
-    Datos_Empleado_IntSalarioIntegral = 0;
-    Datos_Empleado_IntPagaTransporte = 0;
-    Datos_Empleado_IntRiesgoAFP = 0;
-    Datos_Empleado_Cuenta = "";
-    Datos_Empleado_TipoCuenta = 0;
-    Datos_IdSeguridad = "";
+Datos_Empleado_IntSubTipoCotizante = 0;
+Datos_Empleado_IntSalarioIntegral = 0;
+Datos_Empleado_IntPagaTransporte = 0;
+Datos_Empleado_IntRiesgoAFP = 0;
+Datos_Empleado_Cuenta = "";
+Datos_Empleado_TipoCuenta = 0;
+Datos_IdSeguridad = "";
 
 Proceso = "Nuevo";
 
@@ -393,6 +394,23 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         }]
     });
 
+    $("#txtEmpleados_Mail").dxTextBox({
+        tabIndex: 7,
+        name: "controltxtEmpleado_Mail",
+        onValueChanged: function (data) {
+            Datos_Empleado_Mail = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarEmpleadoGestion,
+        validationRules: [{
+            type: "stringLength",
+            max: 200,
+            min: 0,
+            message: "El correo electrónico no puede ser menor a 200 caracteres."
+        }]
+    });
+
+
 
     $("#txtEmpleado_Estado").dxRadioGroup({
         tabIndex: 7,
@@ -658,6 +676,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 StrPNombre: Datos_Empleado_PNombre,
                 StrSNombre: Datos_Empleado_SNombre,
                 StrDireccion: Datos_Empleado_Direccion,
+                StrMail: Datos_Empleado_Mail,
                 IntEstado: Datos_Empleado_Estado,
                 IntTurno: txt_hgi_Turno,
                 StrCiudadLab: txt_hgi_Ciudad,
@@ -672,7 +691,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 StrCuentaBancaria: Datos_Empleado_Cuenta,
                 IntTipoCuenta: Datos_Empleado_TipoCuenta,
                 StrEntidadF: txt_hgi_EntidadFinanciera,
-                IdSeguridad: CodigoEmpleadoGlobal
+                IdSeguridad: Datos_IdSeguridad
 
 
             });
@@ -683,29 +702,30 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
                 var NuevoEmpleado = [{
 
-                    IdSeguridad: data.IdSeguridad,
-                    StrIdEmpleado: data.StrIdEmpleado,
-                    StrNombre: data.StrNombre,
-                    StrTipoId: data.StrTipoId,
-                    StrPApellido: data.StrPApellido,
-                    StrPApellido: data.StrPApellido,
-                    StrPNombre: data.StrPNombre,
-                    StrSNombre: data.StrSNombre,
-                    StrDireccion: data.StrDireccion,
-                    IntEstado: data.IntEstado,
-                    IntTurno: data.IntTurno,
-                    StrCiudadLab: data.StrCiudadLab,
-                    IntHorasDia: data.IntHorasDia,
-                    StrTipoSalario: data.StrTipoSalario,
-                    IntContratoActual: data.IntContratoActual,
-                    IntSubTipoCotizante: data.IntSubTipoCotizante,
-                    IntSalarioIntegral: data.IntSalarioIntegral,
-                    IntPagaTransporte: data.IntPagaTransporte,
-                    IntRiesgoAFP: data.IntRiesgoAFP,
-                    InTFormaPago: data.InTFormaPago,
-                    StrCuentaBancaria: data.StrCuentaBancaria,
-                    IntTipoCuenta: data.IntTipoCuenta,
-                    StrEntidadF: data.StrEntidadF
+                    StrIdEmpleado: Datos_Empleado_Codigo,
+                    StrNombre: Datos_Empleado_Nombre,
+                    StrTipoId: txt_hgi_TipoId,
+                    StrPApellido: Datos_Empleado_PApellido,
+                    StrSApellido: Datos_Empleado_SApellido,
+                    StrPNombre: Datos_Empleado_PNombre,
+                    StrSNombre: Datos_Empleado_SNombre,
+                    StrDireccion: Datos_Empleado_Direccion,
+                    StrMail: Datos_Empleado_Mail,
+                    IntEstado: Datos_Empleado_Estado,
+                    IntTurno: txt_hgi_Turno,
+                    StrCiudadLab: txt_hgi_Ciudad,
+                    IntHorasDia: Datos_Empleado_IntHorasDia,
+                    StrTipoSalario: Datos_Empleado_StrTipoSalario,
+                    IntContratoActual: Datos_Empleado_IntContratoActual,
+                    IntSubTipoCotizante: Datos_Empleado_IntSubTipoCotizante,
+                    IntSalarioIntegral: Datos_Empleado_IntSalarioIntegral,
+                    IntPagaTransporte: Datos_Empleado_IntPagaTransporte,
+                    IntRiesgoAFP: Datos_Empleado_IntRiesgoAFP,
+                    InTFormaPago: txt_hgi_FormaPago,
+                    StrCuentaBancaria: Datos_Empleado_Cuenta,
+                    IntTipoCuenta: Datos_Empleado_TipoCuenta,
+                    StrEntidadF: txt_hgi_EntidadFinanciera,
+                    IdSeguridad: Datos_IdSeguridad
 
 
                 }];
@@ -740,6 +760,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 StrPNombre: Datos_Empleado_PNombre,
                 StrSNombre: Datos_Empleado_SNombre,
                 StrDireccion: Datos_Empleado_Direccion,
+                StrMail: Datos_Empleado_Mail,
                 IntEstado: Datos_Empleado_Estado,
                 IntTurno: txt_hgi_Turno,
                 StrCiudadLab: txt_hgi_Ciudad,
@@ -754,7 +775,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 StrCuentaBancaria: Datos_Empleado_Cuenta,
                 IntTipoCuenta: Datos_Empleado_TipoCuenta,
                 StrEntidadF: txt_hgi_EntidadFinanciera,
-                IdSeguridad: CodigoEmpleadoGlobal
+                IdSeguridad: Datos_IdSeguridad
 
             });
 
@@ -765,29 +786,30 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 var EmpleadoActualizada = {
 
 
-                    IdSeguridad: data.IdSeguridad,
-                    StrIdEmpleado: data.StrIdEmpleado,
-                    StrNombre: data.StrNombre,
-                    StrTipoId: data.StrTipoId,
-                    StrPApellido: data.StrPApellido,
-                    StrPApellido: data.StrPApellido,
-                    StrPNombre: data.StrPNombre,
-                    StrSNombre: data.StrSNombre,
-                    StrDireccion: data.StrDireccion,
-                    IntEstado: data.IntEstado,
-                    IntTurno: data.IntTurno,
-                    StrCiudadLab: data.StrCiudadLab,
-                    IntHorasDia: data.IntHorasDia,
-                    StrTipoSalario: data.StrTipoSalario,
-                    IntContratoActual: data.IntContratoActual,
-                    IntSubTipoCotizante: data.IntSubTipoCotizante,
-                    IntSalarioIntegral: data.IntSalarioIntegral,
-                    IntPagaTransporte: data.IntPagaTransporte,
-                    IntRiesgoAFP: data.IntRiesgoAFP,
-                    InTFormaPago: data.InTFormaPago,
-                    StrCuentaBancaria: data.StrCuentaBancaria,
-                    IntTipoCuenta: data.IntTipoCuenta,
-                    StrEntidadF: data.StrEntidadF
+                    StrIdEmpleado: Datos_Empleado_Codigo,
+                    StrNombre: Datos_Empleado_Nombre,
+                    StrTipoId: txt_hgi_TipoId,
+                    StrPApellido: Datos_Empleado_PApellido,
+                    StrSApellido: Datos_Empleado_SApellido,
+                    StrPNombre: Datos_Empleado_PNombre,
+                    StrSNombre: Datos_Empleado_SNombre,
+                    StrDireccion: Datos_Empleado_Direccion,
+                    StrMail: Datos_Empleado_Mail,
+                    IntEstado: Datos_Empleado_Estado,
+                    IntTurno: txt_hgi_Turno,
+                    StrCiudadLab: txt_hgi_Ciudad,
+                    IntHorasDia: Datos_Empleado_IntHorasDia,
+                    StrTipoSalario: Datos_Empleado_StrTipoSalario,
+                    IntContratoActual: Datos_Empleado_IntContratoActual,
+                    IntSubTipoCotizante: Datos_Empleado_IntSubTipoCotizante,
+                    IntSalarioIntegral: Datos_Empleado_IntSalarioIntegral,
+                    IntPagaTransporte: Datos_Empleado_IntPagaTransporte,
+                    IntRiesgoAFP: Datos_Empleado_IntRiesgoAFP,
+                    InTFormaPago: txt_hgi_FormaPago,
+                    StrCuentaBancaria: Datos_Empleado_Cuenta,
+                    IntTipoCuenta: Datos_Empleado_TipoCuenta,
+                    StrEntidadF: txt_hgi_EntidadFinanciera,
+                    IdSeguridad: Datos_IdSeguridad
 
                 };
 
@@ -885,6 +907,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleado_PNombre").dxTextBox({ value: data.StrPNombre });
         $("#txtEmpleado_SNombre").dxTextBox({ value: data.StrSNombre });
         $("#txtEmpleado_Direccion").dxTextBox({ value: data.StrDireccion });
+        $("#txtEmpleados_Mail").dxTextBox({ value: data.StrMail });
         $("#txtEmpleado_Estado").dxRadioGroup({ value: data.IntEstado });
         Set_TipoId(data.StrTipoId);
         Set_Turno((data.IntTurno == 0) ? "0" : data.IntTurno);
@@ -917,6 +940,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleado_PNombre").dxTextBox({ value: "" });
         $("#txtEmpleado_SNombre").dxTextBox({ value: "" });
         $("#txtEmpleado_Direccion").dxTextBox({ value: "" });
+        $("#txtEmpleados_Mail").dxTextBox({ value: "" });
         $("#txtEmpleado_Estado").dxRadioGroup({ value: "" });
         Set_TipoId("");
         Set_Turno("");
@@ -1413,7 +1437,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                         dataType: "decimal"
 
                     }]
-             });
+            });
 
 
         });

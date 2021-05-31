@@ -110,6 +110,7 @@ namespace HGICtrlNomina.Maestros
                 objeto_retorno.StrNombre = objeto.StrNombre;
 
                 #region CamposDividosPorTabs
+
                 /* GENERAL */
 
                 objeto_retorno.StrTipoId = objeto.StrTipoId;
@@ -119,6 +120,7 @@ namespace HGICtrlNomina.Maestros
                 objeto_retorno.StrSNombre = objeto.StrSNombre;
                 objeto_retorno.StrDireccion = objeto.StrDireccion;
                 objeto_retorno.IntEstado = objeto.IntEstado;
+                objeto_retorno.StrMail = objeto.StrMail;
 
                 /* LABORAL */
 
@@ -209,7 +211,6 @@ namespace HGICtrlNomina.Maestros
                 objeto_retorno.StrTelefono2 = "0";
                 objeto_retorno.StrTelefono3 = "0";
                 objeto_retorno.StrFax = "0";
-                objeto_retorno.StrMail = "0";
                 objeto_retorno.StrBeeper = "0";
                 objeto_retorno.StrCelular = "0";
                 objeto_retorno.DatFecNac = (DateTime)Cl_Fecha.GetFecha();
