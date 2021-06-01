@@ -49,5 +49,11 @@ namespace HGICtrlUtilidades
 		[Description("NUIP - documento no pertenece a la base de datos del RUT(utilizar solamente para el adquirente)")]
 		[AmbientValue("NUIP")]
 		NUIP = 91,
+
+        /*Permiso de extranjeros*/
+		[Description("PE - Permiso Especial de permanencia")]
+		[AmbientValue("PE")]
+        PE = 92,
+
 	}
 }
