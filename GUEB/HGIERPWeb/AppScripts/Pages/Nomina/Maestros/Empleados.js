@@ -30,14 +30,14 @@ var Datos_Empleado_Codigo = "",
     Datos_Empleado_IntHorasDia = 0,
     Datos_Empleado_StrTipoSalario = "",
     Datos_Empleado_IntContratoActual = 0;
-    Datos_Empleado_IntSubTipoCotizante = 0;
-    Datos_Empleado_IntSalarioIntegral = 0;
-    Datos_Empleado_IntPagaTransporte = 0;
-    Datos_Empleado_IntRiesgoAFP = 0;
-    Datos_Empleado_Cuenta = "";
-    Datos_Empleado_TipoCuenta = 0;
-    Datos_IdSeguridad = "";
-    Proceso = "Nuevo";
+Datos_Empleado_IntSubTipoCotizante = 0;
+Datos_Empleado_IntSalarioIntegral = 0;
+Datos_Empleado_IntPagaTransporte = 0;
+Datos_Empleado_IntRiesgoAFP = 0;
+Datos_Empleado_Cuenta = "";
+Datos_Empleado_TipoCuenta = 0;
+Datos_IdSeguridad = "";
+Proceso = "Nuevo";
 
 var Datos_Empleado_Estado = [
     { Codigo: 1, Descripcion: 'Activo', },
@@ -202,7 +202,7 @@ app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosControll
 
     }
 
-    function CargarEmpleados(data) {
+    function cargarEmpleados(data) {
         if (data != "") {
             data.forEach(function (d) {
                 Documentos = d;
