@@ -287,8 +287,8 @@
 		});
 	}
 
-	this.ConsultarTiposContrato = function () {
-	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTiposContrato/').then(function (response) {
+	this.ConsultarTipoCotizanteEmpleado = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoCotizanteEmpleado/').then(function (response) {
 	        return response.data;
 	    }, function (response) {
 	        ErrorGeneral(response.data);

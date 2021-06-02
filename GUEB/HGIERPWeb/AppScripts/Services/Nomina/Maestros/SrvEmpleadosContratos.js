@@ -35,36 +35,44 @@
     //    });
     //}
 
-    ////Insertar registro
-    //this.Guardar = function (datos) {
-    //    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EmpleadosContratos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
-    //        //DevExpress.ui.notify("EmpleadosContratos Creada con exito", 'success', 3000);
-    //        return response.data;
-    //    }, function (response) {
-    //        ErrorGeneral(response.data);
-    //        return $q.reject(response.data);
-    //    });
-    //}
 
-    ////Actualizar registro
-    //this.Editar = function (data, Banco) {
-    //    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EmpleadosContratos/Actualizar?StrIdBanco=' + Banco, data: data, method: 'Put' }).then(function (response) {
-    //        return response.data;
-    //    }, function (response) {
-    //        ErrorGeneral(response.data);
-    //        return $q.reject(response.data);
-    //    });
-    //}
 
-    ////Eliminar registro
-    //this.Eliminar = function (data) {
-    //    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EmpleadosContratos/Eliminar?StrIdBanco=' + data, method: 'DELETE' }).then(function (response) {
-    //        //DevExpress.ui.notify("EmpleadosContratos Eliminada con exito", 'success', 3000);
-    //        return response.data;
-    //    }, function (response) {
-    //        ErrorGeneral(response.data);
-    //        return $q.reject(response.data);
-    //    });
-    //}
+    //Insertar un nuevo contrato
+    this.Guardar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EmpleadosContratos/Insertar', data: datos, method: 'Post' }).then(function (response) {
+            //DevExpress.ui.notify("Producto Creado con exito", 'success', 3000);
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+
+    //Editar  EmpleadosContratos
+    this.Editar = function (codigo_contrato, datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EmpleadosContratos/Actualizar?codigo_contrato='+ codigo_contrato, data: datos, method: 'Put' }).then(function (response) {
+            //DevExpress.ui.notify("Producto Actualizado con exito", 'success', 3000);
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    //Eliminar EmpleadosContratos
+    this.Eliminar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EmpleadosContratos/Eliminar?codigo_contrato=' + datos, method: 'DELETE' }).then(function (response) {
+            //DevExpress.ui.notify("Producto Eliminado con exito", 'success', 3000);
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+
+
+
 
 });

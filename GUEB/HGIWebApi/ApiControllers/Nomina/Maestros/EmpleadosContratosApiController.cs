@@ -16,7 +16,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
     public class EmpleadosContratosApiController : ApiController
     {
 
-        private string CodigoOpcion = CodigosPermisos.Contratos;
+        private string CodigoOpcion = CodigosPermisos.Empleados;
 
         #region Consultar
         // GET: api/Contrato
@@ -46,13 +46,11 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                         Datos = Contrato.Select(Contratos => new
                         {
                             Contratos.IdSeguridad,
-                            Contratos.IntContrato,
                             Contratos.IntTipoContrato,
                             Contratos.StrTipoCotizante,
-                            Contratos.StrTipoVinculacion,
-                            Contratos.StrCargo,
                             Contratos.IntSalarioActual,
                             Contratos.datFecIngreso,
+                            Contratos.DatVenceContrato,
                             Contratos.DatFecRetiro,
                             Contratos.IntEstado,
                             Contratos.StrMotivoRetiro
@@ -64,7 +62,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                     //Resultado de validación sin permisos
                     resultado = Contrato.Select(d => new
                     {
-                        Codigo = d.IntContrato.ToString()
+                        Codigo = d.IntTipoContrato.ToString()
 
                     });
 
@@ -113,11 +111,9 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                 resultado = Contrato.Select(Contratos => new
                 {
                     Contratos.IdSeguridad,
-                    Contratos.IntContrato,
-                    IntTipoContrato = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoContratoEmpleado>(Contratos.IntTipoContrato)),
+                    //IntTipoContrato = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoContratoEmpleado>(Contratos.IntTipoContrato)),
+                    Contratos.IntTipoContrato,
                     StrTipoCotizante = _Contrato.ObtenerCotizante(Contratos.StrTipoCotizante),
-                    Contratos.StrTipoVinculacion,
-                    Contratos.StrCargo,
                     Contratos.IntSalarioActual,
                     Contratos.datFecIngreso,
                     Contratos.DatVenceContrato,
@@ -171,13 +167,11 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                     Datos = new
                     {
                         Contratos.IdSeguridad,
-                        Contratos.IntContrato,
                         Contratos.IntTipoContrato,
                         Contratos.StrTipoCotizante,
-                        Contratos.StrTipoVinculacion,
-                        Contratos.StrCargo,
                         Contratos.IntSalarioActual,
                         Contratos.datFecIngreso,
+                        Contratos.DatVenceContrato,
                         Contratos.DatFecRetiro,
                         Contratos.IntEstado,
                         Contratos.StrMotivoRetiro
@@ -201,6 +195,166 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 
         }
         #endregion
+
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/EmpleadosContratos/Insertar")]
+        public HttpResponseMessage Insertar(TblEmpleadosContratos TblEmpleadosContratos)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Insertar, User);
+
+                Ctrl_EmpleadosContratos _EmpleadosContratos = new Ctrl_EmpleadosContratos(auth);
+
+                //Guardamos registro
+                TblEmpleadosContratos TblEmpleadoContrato = _EmpleadosContratos.Insertar(TblEmpleadosContratos);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+
+                    Datos = new
+                    {
+
+                        TblEmpleadosContratos.IntTipoContrato,
+                        TblEmpleadosContratos.StrTipoCotizante,
+                        TblEmpleadosContratos.IntSalarioActual,
+                        TblEmpleadosContratos.datFecIngreso,
+                        TblEmpleadosContratos.DatVenceContrato,
+                        TblEmpleadosContratos.DatFecRetiro,
+                        TblEmpleadosContratos.IntEstado,
+                        TblEmpleadosContratos.StrMotivoRetiro,
+                        TblEmpleadosContratos.IdSeguridad,
+
+
+
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/EmpleadosContratos/Actualizar")]
+        public HttpResponseMessage Actualizar(TblEmpleadosContratos TblEmpleadosContratos, int codigo_contrato)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_EmpleadosContratos _TblEmpleadosContratos = new Ctrl_EmpleadosContratos(auth);
+
+                TblEmpleadosContratos TblEmpleadoContrato = _TblEmpleadosContratos.Actualizar(TblEmpleadosContratos, codigo_contrato);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = new
+                    {
+                        TblEmpleadosContratos.IntTipoContrato,
+                        TblEmpleadosContratos.StrTipoCotizante,
+                        TblEmpleadosContratos.IntSalarioActual,
+                        TblEmpleadosContratos.datFecIngreso,
+                        TblEmpleadosContratos.DatVenceContrato,
+                        TblEmpleadosContratos.DatFecRetiro,
+                        TblEmpleadosContratos.IntEstado,
+                        TblEmpleadosContratos.StrMotivoRetiro,
+                        TblEmpleadosContratos.IdSeguridad,
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/EmpleadosContratos/Eliminar")]
+        public HttpResponseMessage Eliminar(int codigo_contrato)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                Ctrl_EmpleadosContratos _TblEmpleadosContratos = new Ctrl_EmpleadosContratos(auth);
+
+                TblEmpleadosContratos TblEmpleadosContratos = _TblEmpleadosContratos.Consultar(codigo_contrato);
+
+                TblEmpleadosContratos = _TblEmpleadosContratos.Eliminar(TblEmpleadosContratos);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = new
+                    {
+                        TblEmpleadosContratos.IntTipoContrato,
+                        TblEmpleadosContratos.StrTipoCotizante,
+                        TblEmpleadosContratos.IntSalarioActual,
+                        TblEmpleadosContratos.datFecIngreso,
+                        TblEmpleadosContratos.DatVenceContrato,
+                        TblEmpleadosContratos.DatFecRetiro,
+                        TblEmpleadosContratos.IntEstado,
+                        TblEmpleadosContratos.StrMotivoRetiro,
+                        TblEmpleadosContratos.IdSeguridad,
+
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
 
     }
 }

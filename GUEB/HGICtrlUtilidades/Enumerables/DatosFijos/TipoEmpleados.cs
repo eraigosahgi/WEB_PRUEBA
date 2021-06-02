@@ -81,26 +81,7 @@ namespace HGICtrlUtilidades.Enumerables.DatosFijos
     }
     #endregion
 
-    #region TipoContrato
-    public enum TipoContrato
-    {
-        [Description("Indefinido.")]
-        Indefinido = 0,
-
-        [Description("Fijo.")]
-        Fijo = 1,
-
-        [Description("Terminación/Obra.")]
-        TerminaciónObra = 2,
-
-        [Description("Convenio Ejecución Sindical.")]
-        ConvenioEjecucionSindical = 3,
-
-        [Description("Aprendizaje.")]
-        Aprendizaje = 4,
-
-    }
-    #endregion
+    
 
 
 }
