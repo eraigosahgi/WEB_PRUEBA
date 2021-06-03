@@ -32,8 +32,9 @@
 				dataSource: new DevExpress.data.DataSource({ store: lista_imagenes }),
 				showNavButtons: true,
 				width: "100%",
-				height: "100%",
+				height: "500",
 				swipeEnabled: true,
+				showNavButtons: true,
 				showIndicator: true,
 				onContentReady: function () {
 					$('.dx-gallery-item-image')

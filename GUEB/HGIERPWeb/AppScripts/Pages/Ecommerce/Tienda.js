@@ -15,7 +15,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 	SrvLicenciamiento.ValidacionLicenciaEcommerce().then(function (response_lic) {
 
 		try {
-			console.log(response_lic);
+
 			sessionStorage.setItem("RutaServicios", response_lic.DatosAdicionales.RutaServiciosWeb);
 
 			SrvAutenticacion.AuthenticationEcommerce(response_lic).then(function (response) {
@@ -52,6 +52,19 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							$('html, body').animate({ scrollTop: 0 }, 800);
 							return false;
 						});
+
+						$('.scrollToTopMenu').click(function () {
+							$('html, body').animate({ scrollTop: 0 }, 800);
+
+							var x = document.getElementById("PanelFiltrosAdicionales");
+							if (x.style.display === "none") {
+								x.style.display = "block";
+							} else {
+								x.style.display = "none";
+							}
+
+							return false;
+						});
 					});
 
 					$('#DivMenu').animate({
@@ -84,8 +97,11 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 						if (response.Logo != undefined && response.Logo != "") {
 							$('#logo_empresa').attr("src", "data:image/png;base64, " + response.Logo);
 							$('#logo_empresa').show();
+							$('#logo_empresa_footer').attr("src", "data:image/png;base64, " + response.Logo);
+							$('#logo_empresa_footer').show();
 						} else {
 							$('#logo_empresa').hide();
+							$('#logo_empresa_footer').hide();
 						}
 					});
 
@@ -138,7 +154,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 								recursive: false
 							},
 							columns: [{
-								dataField: "StrDescripcion"
+								dataField: "StrDescripcion", sortOrder: "asc"
 							}
 							],
 							onSelectionChanged: function (e) {
@@ -187,7 +203,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 								recursive: false
 							},
 							columns: [{
-								dataField: "Descripcion"
+								dataField: "Descripcion", sortOrder: "asc"
 							},
 							],
 							onSelectionChanged: function (e) {
@@ -229,7 +245,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					$('#ItemAutenticarComprador').hide();
 					$('#ItemMenuComprador').show();
 
-					$('#LblNombreComprador').text(sessionStorage.getItem("NameUser"));
+					$('#LblNombreComprador').text("¡Hola " + sessionStorage.getItem("NameUser") + "!");
 				}
 				$rootScope.CargarDetalleCompra();
 			} else if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {
@@ -256,7 +272,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			});
 
 			//Filtros de búsqueda.
-			$("#SelectTipoFiltro").dxSelectBox({
+			/*$("#SelectTipoFiltro").dxSelectBox({
 				placeholder: "Seleccione un Item",
 				displayExpr: "Texto",
 				dataSource: TipoFiltro,
@@ -272,6 +288,24 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				onValueChanged: function (data) {
 					texto_busqueda = data.value;
 					ValidarCampo('TextoBusqueda', false);
+				}
+			});
+
+			$("#BotonFiltrar").dxButton({
+				type: 'default',
+				icon: 'filter',
+				text: 'Filtrar',
+				onClick: function (e) {
+
+					if (ValidarCamposbusqueda()) {
+
+						numero_pagina = 0;
+						cantidad_omision = 0;
+						codigo_categoria = "*";
+						codigo_parametro1 = "*";
+						orden_datos = 0;
+						CargarProductos(true);
+					}
 				}
 			});
 
@@ -307,6 +341,57 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					$rootScope.CargarResumenCarrito();
 					CargarProductos(true);
 				}
+			});*/
+			
+			$("#txtBuscarProductos").dxTextBox({
+				placeholder: "Buscar en Tienda",
+				stylingMode: "filled",
+				width: '150%',
+				buttons: [{
+					name: "buscar",
+					location: "after",
+					options: {
+						icon: "search",
+						type: "default",
+						onClick: function () {
+							numero_pagina = 0;
+							cantidad_omision = 0;
+							codigo_categoria = "*";
+							codigo_parametro1 = "*";
+							orden_datos = 0;
+							CargarProductos(true);
+						}
+					}
+				}],
+				onValueChanged: function (data) {
+					texto_busqueda = data.value;
+				}
+			});
+
+			$("#txtBuscarProductosMovil").dxTextBox({
+				placeholder: "Buscar en Tienda",
+				stylingMode: "filled",
+				width: '100%',
+				buttons: [{
+					name: "buscar",
+					location: "after",
+					options: {
+						icon: "search",
+						type: "default",
+						onClick: function () {
+							numero_pagina = 0;
+							cantidad_omision = 0;
+							codigo_categoria = "*";
+							codigo_parametro1 = "*";
+							orden_datos = 0;
+							$('html, body').animate({ scrollTop: 0 }, 800);
+							CargarProductos(true);
+						}
+					}
+				}],
+				onValueChanged: function (data) {
+					texto_busqueda = data.value;
+				}
 			});
 
 			//Botones panel de filtros.
@@ -341,23 +426,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				}
 			});
 
-			$("#BotonFiltrar").dxButton({
-				type: 'default',
-				icon: 'filter',
-				text: 'Filtrar',
-				onClick: function (e) {
 
-					if (ValidarCamposbusqueda()) {
-
-						numero_pagina = 0;
-						cantidad_omision = 0;
-						codigo_categoria = "*";
-						codigo_parametro1 = "*";
-						orden_datos = 0;
-						CargarProductos(true);
-					}
-				}
-			});
 
 			$("#BotonVerDetalle").dxButton({
 				type: 'default',
@@ -380,13 +449,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			if (numero_pagina > 0)
 				cantidad_omision = numero_pagina * cantidad_registros;
 
-			if ((texto_busqueda == null || texto_busqueda == undefined || texto_busqueda == "*") && tipo_filtro > 0) {
-				$("#SelectTipoFiltro").dxSelectBox({
-					value: ''
-				});
-				tipo_filtro = 0;
-				texto_busqueda = "*";
-			}
 
 			if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {
 				precio_tercero = true;
@@ -414,8 +476,11 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					}
 				});
 
+				$("#txtBuscarProductos").dxTextBox({ value: "" });
+				texto_busqueda = "*";
+
 				if (numero_pagina == 0 && response.length == 0)
-					LoadSwalBasic('info', 'Notificación', 'No se encontraron productos configurados para el carrito de compras.', 'btn btn-info', 'Aceptar');
+					LoadSwalBasic('info', 'Notificación', 'No se encontraron productos configurados para la tienda de compras.', 'btn btn-info', 'Aceptar');
 				if (limpiar_lista == true && response.length == 0) {
 					LoadSwalBasic('info', 'Notificación', 'No se encontraron datos para los filtros especificados.', 'btn btn-info', 'Aceptar');
 					$scope.ListaProductos = null;
@@ -597,7 +662,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
 
 			if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
-				$('#items_carrito').text("Carrito (0)");
+				$('#items_carrito').text(lista_seleccion.length);
 				$scope.SeleccionProductos = [];
 				$('#PanelCarritoVacio').show();
 			} else {
@@ -605,13 +670,13 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				lista_seleccion = JSON.parse(seleccion_session);
 
 				if (lista_seleccion.length == 0) {
-					$('#items_carrito').text("Carrito (0)");
+					$('#items_carrito').text(0);
 					$scope.SeleccionProductos = [];
 					$('#PanelCarritoVacio').show();
 				} else {
 
 					$('#PanelCarritoVacio').hide();
-					$('#items_carrito').text("Carrito (" + lista_seleccion.length + ")");
+					$('#items_carrito').text(lista_seleccion.length);
 					$scope.SeleccionProductos = lista_seleccion;
 
 					for (var i = 0; i < lista_seleccion.length; i++) {
@@ -620,7 +685,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					}
 				}
 			}
-			$('#TotalCompra').text(FormatoHgi.monto(total_compra, 2));
+			$('#TotalCompra').text("Total: $" + FormatoHgi.monto(total_compra, 2));
 		}
 
 		$rootScope.AgregarProducto = function (datos_producto) {
@@ -652,7 +717,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 						document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + datos_producto.CodigoControl).style.visibility = "hidden";
 						$rootScope.CargarResumenCarrito();
-						LoadNoty('warning', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " ha sido eliminado de su carrito.");
+						LoadNoty('warning', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " ha sido eliminado de su bolsa.");
 
 					} else {
 						//Valida si la cantidad es diferente de la actual y actualiza.
@@ -748,7 +813,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 						$rootScope.CargarResumenCarrito();
 						document.getElementById("PanelAgregadoPlantilla" + plantilla_ecommerce + datos_producto.CodigoControl).style.visibility = "visible";
 
-						LoadNoty('info', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " ha sido agregado a su carrito.");
+						LoadNoty('info', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " ha sido agregado a su bolsa.");
 
 					}
 				});
@@ -790,7 +855,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			$('#ItemAutenticarComprador').hide();
 			$('#ItemMenuComprador').show();
 
-			$('#LblNombreComprador').text(sessionStorage.getItem("NameUser"));
+			$('#LblNombreComprador').text("¡Hola " + sessionStorage.getItem("NameUser") + "!");
 
 			$rootScope.OcultarPaneles();
 

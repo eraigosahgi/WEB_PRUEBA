@@ -214,13 +214,16 @@ namespace HGICtrlAdministrativo.Productos
 
 				IEnumerable<TblProductos> productos = (from producto in context.TblProductos
 													   join categoria in context.TblProductosXCategoria on producto.StrIdProducto equals categoria.StrProducto
+													   join categoria_prod in context.TblCategoriasProd on categoria.StrCategoria equals categoria_prod.StrIdCategoria
+													   join categoria_padre in context.TblCategoriasProd on categoria_prod.StrIdCategoriaPadre equals categoria_padre.StrIdCategoria
 													   join parametro1 in context.TblProdParametro1 on producto.StrPParametro1 equals parametro1.StrIdPParametro1
 													   where producto.IntHabilitarProd == 1 && producto.IntVigente == 1 && categoria.IntValor.Value == true
 													   && (codigos_productos.Contains(producto.StrIdProducto) || codigo_producto.Equals("*"))
 													   && (codigos_categorias.Contains(categoria.StrCategoria) || codigo_categoria.Equals("*"))
 													   && (codigos_parametros1.Contains(parametro1.StrIdPParametro1) || codigo_parametro1.Equals("*"))
-													   && ((tipo_filtro == 1) ? producto.StrIdProducto.Contains(texto_filtro) : (tipo_filtro == 2) ? producto.StrDescripcion.Contains(texto_filtro) : producto.StrIdProducto != null)
-													   select producto).Distinct().OrderBy(x => x.StrIdProducto).Skip(cantidad_omision).Take(cantidad_registros).ToList();
+													   && ((texto_filtro != "*") ? producto.StrIdProducto.Contains(texto_filtro) || producto.StrDescripcion.Contains(texto_filtro) || categoria_prod.StrDescripcion.Contains(texto_filtro) || categoria_padre.StrDescripcion.Contains(texto_filtro) : producto.StrIdProducto != null)
+													   select producto).Distinct().OrderBy(x => x.StrDescripcion
+													   ).Skip(cantidad_omision).Take(cantidad_registros).ToList();
 
 				List<TblProductos> productos_filtro = new List<TblProductos>();
 
@@ -335,7 +338,7 @@ namespace HGICtrlAdministrativo.Productos
 							item_producto.MensajeDisponibilidad = "Agotado";
 							item_producto.ProductoAgotado = true;
 						}
-						
+
 						if (cantidad_seleccion > 0)
 						{
 							if (cantidad_seleccion > item_producto.SaldoInventario)
