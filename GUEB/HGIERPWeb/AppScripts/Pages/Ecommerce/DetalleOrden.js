@@ -54,6 +54,22 @@
 		useSubmitBehavior: false,
 	});
 
+	$("#BotonLimpiarSeleccion").dxButton({
+		type: 'default',
+		icon: 'trash',
+		text: 'Limpiar Bolsa',
+		useSubmitBehavior: false,
+		onClick: function (e) {
+
+			sessionStorage.removeItem("SeleccionEcommerce");
+			lista_productos = [];
+			lista_seleccion = [];
+			$rootScope.CargarResumenCarrito();
+			$rootScope.CargarProductos(true);
+			$rootScope.CerrarFormulario();
+		}
+	});
+
 	$rootScope.CargarDatos = function () {
 
 		$("#GridProductosSeleccionados").dxDataGrid({
@@ -238,47 +254,7 @@
 					$("<label id=Eliminar" + options.data.CodigoControl + "' style='margin-left:5%; display: inline-block; font-size: 20px' class='dx-link dx-link-delete dx-icon-trash'></label>").dxButton({
 						value: options.data.CantidadProducto,
 						onClick: function (data) {
-							swal.fire({
-								title: 'Edición de Compra',
-								text: '¿Desea eliminar el producto del carrito de compras?',
-								type: 'warning',
-								buttonsStyling: false,
-								showCancelButton: true,
-								confirmButtonText: 'Aceptar',
-								cancelButtonText: 'Cancelar',
-								confirmButtonClass: 'btn btn-warning',
-								cancelButtonClass: 'btn btn-light',
-							}).then(function (result) {
-								if (result.value) {
-
-									var i;
-									var seleccion_session = [];
-									seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
-
-									if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
-										i = 0;
-									} else {
-										i = lista_seleccion.length;
-										lista_seleccion = JSON.parse(seleccion_session);
-									}
-
-									for (var i = 0; i < lista_seleccion.length; i++) {
-										if (lista_seleccion[i].CodigoProducto == options.data.CodigoProducto) {
-											lista_seleccion[i].CantidadProducto = 0;
-											lista_seleccion[i].PrecioTotal = 0 * lista_seleccion[i].PrecioConIva;
-
-											sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
-
-											var nombre_control = "Plantilla" + sessionStorage.getItem("PlantillaEcommerce") + options.data.CodigoControl;
-											$("#BtnAgregar" + nombre_control).click();
-											$rootScope.ConsultarDetalleOrden();
-											swal.close();
-											break;
-										}
-									}
-								}
-							});
-
+							$rootScope.EliminarItemCarrito(options.data, true);							
 						}
 					}).removeClass("dx-button dx-button-normal dx-widget")
 					).appendTo(container);

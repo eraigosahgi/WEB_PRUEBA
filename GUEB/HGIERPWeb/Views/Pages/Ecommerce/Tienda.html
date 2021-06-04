@@ -208,7 +208,7 @@
 											<span class="font-size-sm line-height-sm text-uppercase font-weight-semibold">Bolsa de Productos</span>
 										</div>
 
-										<div class="dropdown-content-body dropdown-scrollable p-2">
+										<div class="dropdown-content-body dropdown-scrollable p-2" style="margin-top:-3%">
 											<div id="PanelCarritoVacio" class="text-center">
 												<div class="font-size-lg text-muted">
 													<a class="btn bg-transparent border-warning-400 text-warning-400 rounded-round border-2 btn-icon legitRipple">
@@ -218,21 +218,28 @@
 												</div>
 											</div>
 
-											<table class="table table-centered" style="margin-top:-3%">
-												<tbody>
-													<tr data-ng-repeat="item in SeleccionProductos" style="margin-bottom:-40% !important">
-														<td style="width:40%;">
-															<img src="{{item.ImagenPresentacion}}" alt="product-img" title="product-img" class="rounded img-responsive" style="width:60px">
-														</td>
-														<td>
-															{{item.DescripcionProducto}}
-															<div class="font-size-sm text-muted mt-1" style="margin-bottom: -3%">{{item.CantidadProducto}} - {{item.CodigoUnidadPrincipal}}</div>
-															<div class="font-size-sm text-muted mt-1" style="margin-bottom: -3%">{{item.PrecioTotal | currency:"$"}}</div>
-															<div class="font-size-sm text-muted mt-1" style="color: red !important; font-size:smaller">{{item.MensajeDisponibilidad}}</div>
-														</td>
-													</tr>
-												</tbody>
-											</table>
+
+											<ul class="media-list media-list-linked media-list-bordered" data-ng-repeat="item in SeleccionProductos">
+												<li>
+													<div class="media">
+														<div class="mr-3">
+															<img src="{{item.ImagenPresentacion}}" class="rounded-circle" width="50" height="50" alt="">
+														</div>
+
+														<div class="media-body">
+
+															<div class="media-title d-flex justify-content-between">
+																<h6 class="m-0">{{item.DescripcionProducto}}</h6>
+																<a class="text-muted icon-trash" style="cursor:pointer" data-ng-click="EliminarItemCarrito(item, false)"></a>
+															</div>
+
+															<div class="font-size-sm text-muted">{{item.CantidadProducto}} - {{item.CodigoUnidadPrincipal}}</div>
+															<div class="font-size-sm text-muted">{{item.PrecioTotal | currency:"$"}}</div>
+															<div class="font-size-sm text-muted">{{item.MensajeDisponibilidad}}</div>
+														</div>
+													</div>
+												</li>
+											</ul>
 
 										</div>
 
@@ -458,7 +465,7 @@
 
 
 
-	<footer style="background-color:dimgrey;" class="text-white">
+	<footer style="background-color:dimgrey; margin-top:4%" class="text-white">
 
 		<div class="text-center">
 			<img src="../../../assets/img/banner-ecommerce-1.jpg" style="margin-top: 0.5%; margin-bottom:0.5%; width: 90%" class="img-responsive" />
