@@ -15,7 +15,7 @@ app.config(function ($routeProvider) {
 	$routeProvider
 
 
-	
+
 	.when("/Productos", {
 		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosConsulta.html"
 	})
@@ -269,7 +269,7 @@ app.config(function ($routeProvider) {
         //ADMINISTRACIÓN
 
 	.when("/ParametrosAño", {
-	    templateUrl: '/Views/Pages/Nomina/Herramientas/Administracion/ParametrosAñoConsulta.html'
+		templateUrl: '/Views/Pages/Nomina/Herramientas/Administracion/ParametrosAñoConsulta.html'
 	})
 
 
@@ -469,6 +469,7 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 				ptro_gen_IntInventarioLote = d.IntInventarioLote;
 				ptro_gen_IntInvTalla = d.IntInvTalla;
 				ptro_gen_IntInvColor = d.IntInvColor;
+				ptro_gen_IntDecimalesNom = d.IntDecimalesNom;
 			});
 		}
 		//Actualizar 

@@ -105,6 +105,7 @@ var ptro_gen_porcentaje_decimales = 2;
 var ptro_gen_IntInvTalla = 0;
 var ptro_gen_IntInventarioLote = 0;
 var ptro_gen_IntInvColor = 0;
+var ptro_gen_IntDecimalesNom = 2;
 
 
 

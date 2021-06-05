@@ -211,7 +211,7 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 
 					if (options.column.dataField == "IntValor") {
 						if (fieldData != undefined) {
-							var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+							var resultado = FormatoHgi.monto(fieldData, ptro_gen_IntDecimalesNom);
 							options.cellElement.html(resultado);
 						}
 					}
@@ -313,7 +313,7 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 				caption: "Valor",
 				format: {
 					type: "fixedPoint",
-					precision: ptro_gen_valor_decimales
+					precision: ptro_gen_IntDecimalesNom
 				},
 				inputAttr: {
 					style: "width: 100%; text-align:right;",
@@ -451,7 +451,7 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 		tabIndex: 103,
 		format: {
 			type: "fixedPoint",
-			precision: ptro_gen_valor_decimales
+			precision: ptro_gen_IntDecimalesNom
 		},
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -466,9 +466,10 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 
 	$("#txtNovedades_Valor").dxNumberBox({
 		tabIndex: 104,
+		value:0,
 		format: {
 			type: "fixedPoint",
-			precision: ptro_gen_valor_decimales
+			precision: ptro_gen_IntDecimalesNom
 		},
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -614,8 +615,8 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 
 		$("#txtNovedades_Contrato").dxNumberBox({ value: "" });
 		$("#txtNovedades_Documento").dxNumberBox({ value: "" });
-		$("#txtNovedades_Cantidad").dxNumberBox({ value: "" });
-		$("#txtNovedades_Valor").dxNumberBox({ value: "" });
+		$("#txtNovedades_Cantidad").dxNumberBox({ value: 0 });
+		$("#txtNovedades_Valor").dxNumberBox({ value: 0 });
 		$("#txtNovedades_FechaInicial").dxDateBox({ value: new Date().toDateString() });
 		$("#txtNovedades_FechaFinal").dxDateBox({ value: new Date().toDateString() });
 		$("#txtNovedades_Observaciones").dxTextArea({ value: "" });
@@ -725,8 +726,12 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 		}
 	}
 
-	$scope.TeclaEnterNovedadesConceptoCtrl = function () {
-		$("#txtNovedades_Contrato").dxNumberBox({ value: 2000 });
+	$scope.TeclaEnterNovedadesConceptoCtrl = function () {		
+		if (txt_hgi_Novedades_Empleados != undefined && txt_hgi_Novedades_Empleados != "") {
+			SrvEmpleados.ObtenerPorEmpleado(txt_hgi_Novedades_Empleados).then(function (response) {
+				$("#txtNovedades_Contrato").dxNumberBox({ value: response.Contrato });
+			});
+		}
 	}
 
 });
