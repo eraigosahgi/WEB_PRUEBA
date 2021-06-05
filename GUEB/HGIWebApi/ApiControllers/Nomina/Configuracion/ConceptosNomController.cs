@@ -105,7 +105,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 				else
 				{
 					//Resultado de validación sin permisos
-					resultado = datos.Select(item => new
+					resultado = datos.Where(x => x.IntEstado == 1).Select(item => new
 					{
 						Codigo = item.StrIdConcepto,
 						Descripcion = item.StrDescripcion
