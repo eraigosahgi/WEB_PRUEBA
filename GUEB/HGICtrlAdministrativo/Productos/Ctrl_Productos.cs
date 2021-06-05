@@ -221,7 +221,13 @@ namespace HGICtrlAdministrativo.Productos
 													   && (codigos_productos.Contains(producto.StrIdProducto) || codigo_producto.Equals("*"))
 													   && (codigos_categorias.Contains(categoria.StrCategoria) || codigo_categoria.Equals("*"))
 													   && (codigos_parametros1.Contains(parametro1.StrIdPParametro1) || codigo_parametro1.Equals("*"))
-													   && ((texto_filtro != "*") ? producto.StrIdProducto.Contains(texto_filtro) || producto.StrDescripcion.Contains(texto_filtro) || categoria_prod.StrDescripcion.Contains(texto_filtro) || categoria_padre.StrDescripcion.Contains(texto_filtro) : producto.StrIdProducto != null)
+													   && ((texto_filtro != "*") ?
+													   producto.StrIdProducto.Contains(texto_filtro) ||
+													   producto.StrDescripcion.Contains(texto_filtro) ||
+													   categoria_prod.StrDescripcion.Contains(texto_filtro) ||
+													   categoria_padre.StrDescripcion.Contains(texto_filtro) ||
+													   parametro1.StrDescripcion.Contains(texto_filtro) :
+													   producto.StrIdProducto != null)
 													   select producto).Distinct().OrderBy(x => x.StrDescripcion
 													   ).Skip(cantidad_omision).Take(cantidad_registros).ToList();
 
