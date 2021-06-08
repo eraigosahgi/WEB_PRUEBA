@@ -279,11 +279,25 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		index: 231053200015,
-		Nombre_Function: "TeclaEnterNominaStrConceptoVacacionesCom();",
 	}).then(function (Datos) {
 		$scope.TxtPrm_Nomina_StrConceptoVacacionesCom = Datos;
 		setTimeout(function () {
 			Bloquear_NominaStrConceptoVacacionesCom();
+		}, 1400);
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'NominaStrConceptoApoyoSostenimiento',
+		Titulo: 'Apoyo Sostenimiento',
+		ValidarVacio: false,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		index: 231053200016,
+		Nombre_Function: "TeclaEnterNominaStrConceptoApoyoSostenimiento();",
+	}).then(function (Datos) {
+		$scope.TxtPrm_Nomina_StrConceptoApoyoSostenimiento = Datos;
+		setTimeout(function () {
+			Bloquear_NominaStrConceptoApoyoSostenimiento();
 		}, 1400);
 	});
 
@@ -740,6 +754,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				//Campos Pestaña Nómina/Conceptos
 				SrvConceptosNom.ObtenerSinPermiso().then(function (data) {
 
+					console.log("StrConceptoBasico " + datos.StrConceptoBasico);
+
 					Actualiza_Maestro_NominaStrConceptoBasico(data);
 					Bloquear_NominaStrConceptoBasico();
 					Set_NominaStrConceptoBasico(datos.StrConceptoBasico);
@@ -799,6 +815,12 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					Actualiza_Maestro_NominaStrConceptoVacacionesCom(data);
 					Bloquear_NominaStrConceptoVacacionesCom();
 					Set_NominaStrConceptoVacacionesCom(datos.StrConceptoVacacionesCom);
+
+					Actualiza_Maestro_NominaStrConceptoApoyoSostenimiento(data);
+					Bloquear_NominaStrConceptoApoyoSostenimiento();
+					Set_NominaStrConceptoApoyoSostenimiento(datos.StrConceptoApoyoSostenimiento);
+
+
 				});
 			}
 
@@ -884,6 +906,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Desbloquear_NominaStrConceptoPrima();
 			Desbloquear_NominaStrConceptoVacaciones();
 			Desbloquear_NominaStrConceptoVacacionesCom();
+			Desbloquear_NominaStrConceptoApoyoSostenimiento();
 
 			//Grid pestaña Correos
 			$("#ParametrosGeneralesCorreos").dxDataGrid({ disabled: false, });
@@ -944,6 +967,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Bloquear_NominaStrConceptoPrima();
 			Bloquear_NominaStrConceptoVacaciones();
 			Bloquear_NominaStrConceptoVacacionesCom();
+			Bloquear_NominaStrConceptoApoyoSostenimiento();
 
 			//Grid pestaña Correos
 			$("#ParametrosGeneralesCorreos").dxDataGrid({ disabled: true, });
@@ -1005,7 +1029,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				StrConceptoPrima: txt_hgi_NominaStrConceptoPrima,
 				StrConceptoVacaciones: txt_hgi_NominaStrConceptoVacaciones,
 				StrConceptoVacacionesCom: txt_hgi_NominaStrConceptoVacacionesCom,
-
+				StrConceptoApoyoSostenimiento: txt_hgi_NominaStrConceptoApoyoSostenimiento,
 			});
 
 			SrvParametrosGenerales.Editar(datos).then(function (data) {
@@ -1186,7 +1210,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					setTimeout(function () { $('#txt_filtro_NominaStrConceptoBasicoTurno').focus(); }, intervalo_cambio);
 					break;
 
-				case "txt_filtro_NominaStrConceptoVacacionesCom":
+				case "txt_filtro_NominaStrConceptoApoyoSostenimiento":
 					CambiarTab("Mensajes");
 					break;
 
@@ -1566,8 +1590,8 @@ function TeclaEnterNominaIntFormatoDocumentoNom() {
 	angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("NominaIntFormatoDocumentoNom");
 }
 
-function TeclaEnterNominaStrConceptoVacacionesCom() {
-	angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("NominaStrConceptoVacacionesCom");
+function TeclaEnterNominaStrConceptoApoyoSostenimiento() {
+	angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("NominaStrConceptoApoyoSostenimiento");
 }
 
 

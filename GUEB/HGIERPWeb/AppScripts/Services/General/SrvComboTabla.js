@@ -19,7 +19,7 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 .service('SrvComboTabla', function ($location, $q) {
 	this.ObtenerFiltro = function (data) {
 		var Titulo, Nombre, Icono, Tecla, urlapi, urlapi2, urlapi3, Campo_Codigo, Campo_Descripcion, Campo_Seguridad, ValidarVacio, index, LargoCodigo, LargoTexto, Nombre_Function, Ocultar_Lista, Grupo_Validacion, TextoLibre;
-		console.log(data);
+
 
 		Titulo = (data.Titulo == undefined || data.Titulo == "") ? data.Nombre : data.Titulo;
 		Nombre = data.Nombre;

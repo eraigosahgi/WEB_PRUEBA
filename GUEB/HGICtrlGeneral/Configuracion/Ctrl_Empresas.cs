@@ -509,6 +509,7 @@ namespace HGICtrlGeneral
 					objeto_retorno.StrConceptoPrima = objeto.StrConceptoPrima;
 					objeto_retorno.StrConceptoVacaciones = objeto.StrConceptoVacaciones;
 					objeto_retorno.StrConceptoVacacionesCom = objeto.StrConceptoVacacionesCom;
+					objeto_retorno.StrConceptoApoyoSostenimiento = objeto.StrConceptoApoyoSostenimiento;
 				}
 
 				objeto_retorno = this.Edit(objeto_retorno);

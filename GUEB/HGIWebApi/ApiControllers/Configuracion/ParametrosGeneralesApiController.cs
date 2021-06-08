@@ -508,6 +508,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.StrConceptoVacacionesAnt,
 				d.StrConceptoVacacionesCom,
 				d.StrConceptoVacacionesDef,
+				d.StrConceptoApoyoSostenimiento,
 				d.StrContador,
 				d.StrCrmParametro1,
 				d.StrCrmParametro2,
