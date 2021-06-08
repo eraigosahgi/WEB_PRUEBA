@@ -245,7 +245,7 @@
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
     <Content Include="AppScripts\Pages\Nomina\Configuracion\CalendarioNom.js" />
     <Content Include="AppScripts\Pages\Nomina\Configuracion\ConceptosNom.js" />
-    <Content Include="AppScripts\Pages\Nomina\Herramientas\Administracion\ParametrosAño.js" />
+    <Content Include="AppScripts\Pages\Nomina\Herramientas\Administracion\ParametrosAno.js" />
     <Content Include="AppScripts\Pages\Nomina\Informes\InformeLiquidacion.js" />
     <Content Include="AppScripts\Pages\Nomina\Informes\PlanillaPago.js" />
     <Content Include="AppScripts\Pages\Nomina\Maestros\Empleados.js" />
@@ -320,10 +320,11 @@
     <Content Include="AppScripts\Services\Nomina\Configuracion\SrvConceptosNom.js" />
     <Content Include="AppScripts\Services\Nomina\Configuracion\SrvConceptosNomDIAN.js" />
     <Content Include="AppScripts\Services\Nomina\Configuracion\SrvFestivos.js" />
-    <Content Include="AppScripts\Services\Nomina\Herramientas\Administracion\SrvParametrosAño.js" />
+    <Content Include="AppScripts\Services\Nomina\Herramientas\Administracion\SrvParametrosAno.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvEmpleados.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvEmpleadosContratos.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvNetos.js" />
+    <Content Include="AppScripts\Services\Nomina\Maestros\SrvTiposCotizantes.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvTurnos.js" />
     <Content Include="AppScripts\Services\Nomina\Novedades\SrvNovedades.js" />
     <Content Include="AppScripts\Services\Nomina\Procesos\SrvLiquidarPeriodo.js" />
@@ -3314,8 +3315,8 @@
     <Content Include="Views\Pages\Nomina\Configuracion\CalendarioNomGestion.html" />
     <Content Include="Views\Pages\Nomina\Configuracion\ConceptosNomConsulta.html" />
     <Content Include="Views\Pages\Nomina\Configuracion\ConceptosNomGestion.html" />
-    <Content Include="Views\Pages\Nomina\Herramientas\Administracion\ParametrosAñoConsulta.html" />
-    <Content Include="Views\Pages\Nomina\Herramientas\Administracion\ParametrosAñoGestion.html" />
+    <Content Include="Views\Pages\Nomina\Herramientas\Administracion\ParametrosAnoConsulta.html" />
+    <Content Include="Views\Pages\Nomina\Herramientas\Administracion\ParametrosAnoGestion.html" />
     <Content Include="Views\Pages\Nomina\Informes\InformeLiquidacion.html" />
     <Content Include="Views\Pages\Nomina\Informes\PlanillaPago.html" />
     <Content Include="Views\Pages\Nomina\Maestros\EmpleadosConsulta.html" />
@@ -3444,7 +3445,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:56623/</IISUrl>
+          <IISUrl>http://localhost:55620/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

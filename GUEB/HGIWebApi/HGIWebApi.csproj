@@ -265,11 +265,12 @@
     <Compile Include="ApiControllers\Nomina\Configuracion\CalendarioNomApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\ConceptosNomController.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\FestivosApiController.cs" />
-    <Compile Include="ApiControllers\Nomina\Herramientas\Administracion\ParametrosAñoApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Herramientas\Administracion\ParametrosAnoApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Informes\InformeNominaController.cs" />
     <Compile Include="ApiControllers\Nomina\Maestros\EmpleadosApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Maestros\EmpleadosContratosApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Maestros\NetosApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Maestros\TiposCotizantesApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Maestros\TurnosApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\ConceptosNomDIANController.cs" />
     <Compile Include="ApiControllers\Nomina\Novedades\NovedadesGController.cs" />
@@ -279,11 +280,6 @@
     <Compile Include="ApiControllers\Utilidades\RegistroController.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="ApiControllers\General\Informes\InformeDocumentosController.cs" />
-    <Compile Include="Properties\CodigosPermisos.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>CodigosPermisos.resx</DependentUpon>
-    </Compile>
     <Compile Include="Controllers\Autenticacion\ValidacionesToken.cs" />
     <Compile Include="Controllers\Filters\AddChallengeOnUnauthorizedResult.cs" />
     <Compile Include="Controllers\Filters\AuthenticationFailureResult.cs" />
@@ -296,6 +292,11 @@
     <Compile Include="Objects\Token\AutenticacionRespuesta.cs" />
     <Compile Include="Objects\Token\ObjAuth.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\CodigosPermisos.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CodigosPermisos.resx</DependentUpon>
+    </Compile>
     <Compile Include="Views\Informes.aspx.cs">
       <DependentUpon>Informes.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -376,8 +377,8 @@
   <ItemGroup>
     <EmbeddedResource Include="Properties\CodigosPermisos.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>CodigosPermisos.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>CodigosPermisos.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
@@ -398,7 +399,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52623/</IISUrl>
+          <IISUrl>http://localhost:54618/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -62,7 +62,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                     //Resultado de validación sin permisos
                     resultado = Contrato.Select(d => new
                     {
-                        Codigo = d.IntTipoContrato.ToString()
+                        Codigo = d.IntTipoContrato.ToString(),
+                        Descripcion = d.IntTipoContrato.ToString()
 
                     });
 
@@ -113,7 +114,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                     Contratos.IdSeguridad,
                     //IntTipoContrato = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoContratoEmpleado>(Contratos.IntTipoContrato)),
                     Contratos.IntTipoContrato,
-                    StrTipoCotizante = _Contrato.ObtenerCotizante(Contratos.StrTipoCotizante),
+                    Contratos.StrTipoCotizante,
                     Contratos.IntSalarioActual,
                     Contratos.datFecIngreso,
                     Contratos.DatVenceContrato,

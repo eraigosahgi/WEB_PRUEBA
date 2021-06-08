@@ -63,25 +63,6 @@ namespace HGICtrlNomina.Maestros
 
         #endregion
 
-        #region ObtenerCotizante
-        /// <summary>
-        /// Obtiene datos por código
-        /// </summary>
-        /// <param name="codigo_cotizante">código</param>
-        /// <returns>objeto</returns>
-
-        public string ObtenerCotizante(string codigo_cotizante)
-        {
-            var datos = (from item in context.TblTiposCotizantes
-                         where item.StrIdTipo.Equals(codigo_cotizante)
-                         select item).FirstOrDefault();
-
-
-            return  datos.StrDescripcion;
-        }
-
-        #endregion
-
         #region Insertar
         /// <summary>
         /// Crear

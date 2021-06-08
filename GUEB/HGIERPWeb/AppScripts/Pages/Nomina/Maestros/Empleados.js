@@ -8,7 +8,7 @@ AlmacenEmpleados = new DevExpress.data.ArrayStore({
     data: Empleados_Storage
 });
 
-EmpleadosContratos_Storage = [], Tipos_Contratos = [], Tipos_Cotizantes = [];
+EmpleadosContratos_Storage = [], Tipos_Contratos = [];
 AlmacenEmpleadosContratos = new DevExpress.data.ArrayStore({
     key: "IdSeguridad",
     data: EmpleadosContratos_Storage
@@ -258,7 +258,7 @@ app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosControll
 });
 
 //Controlador de gestión del Empleado
-app.controller('GestionEmpleadosController', function GestionEmpleadosController($scope, $rootScope, $location, SrvEmpleados, SrvComboTabla, SrvDatosFijos, SrvEmpleadosContratos, SrvNetos) {
+app.controller('GestionEmpleadosController', function GestionEmpleadosController($scope, $rootScope, $location, SrvEmpleados, SrvComboTabla, SrvDatosFijos, SrvEmpleadosContratos, SrvNetos, SrvTiposCotizantes) {
 
 
     var GrupoValidarEmpleadoGestion = "ValidarGestionEmpleados";
@@ -1132,11 +1132,10 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
             });
 
-            SrvDatosFijos.ConsultarTipoCotizanteEmpleado().then(function (data) {
-                Tipos_Cotizantes = data;
+            SrvTiposCotizantes.ObtenerSinPermiso().then(function (data) {
+                //Tipos_Cotizantes = data;
 
             });
-
 
             //AlmacenEmpleadosContratos = new DevExpress.data.ArrayStore({
             //    key: "IdSeguridad",
@@ -1230,6 +1229,8 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
                     }];
 
+                        LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+
                     });
                 },
 
@@ -1267,6 +1268,8 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                                    StrMotivoRetiro: e.newData.StrMotivoRetiro,
 
                                }
+
+                        LoadSwalBasic('success', 'Notificación', 'Registro modificado correctamente.', 'btn btn-success', 'Aceptar');
                     })
                 },
 
@@ -1279,6 +1282,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
                         }]);
 
+                        LoadSwalBasic('success', 'Notificación', 'Registro eliminado correctamente.', 'btn btn-success', 'Aceptar');
                     })
 
                 },
@@ -1603,37 +1607,37 @@ var Tipos_Contratos = [
 
 //Desplegable de Tipo cotizante.
 var Tipos_Cotizantes = [
-    { Codigo: 01, Descripcion: 'Dependiente', },
-    { Codigo: 02, Descripcion: 'Empleada Doméstica', },
-    { Codigo: 03, Descripcion: 'Independiente', },
-    { Codigo: 04, Descripcion: 'Madre Comunitaria', },
-    { Codigo: 12, Descripcion: 'Aprendices del Sena en étapa lectiva', },
-    { Codigo: 15, Descripcion: 'Desempleado con subsidio de caja de compensación', },
-    { Codigo: 16, Descripcion: 'Independiente agremiado o asociado', },
-    { Codigo: 17, Descripcion: 'Afiliado con requisitos cumplidos para pensión', },
-    { Codigo: 18, Descripcion: 'Funcionarios públicos sin tome máximo en el IBC', },
-    { Codigo: 19, Descripcion: 'Aprendices del Sena en étapa productiva', },
-    { Codigo: 20, Descripcion: 'Estudiantes (Régimen especial-Ley 789/2002)', },
-    { Codigo: 21, Descripcion: 'Estudiantes de prosgrado en salud', },
-    { Codigo: 22, Descripcion: 'Profesor', },
-    { Codigo: 23, Descripcion: 'Estudiante decreto 055/2015', },
-    { Codigo: 30, Descripcion: 'Dependiente entidades o universidades públicas con régimen  ', },
-    { Codigo: 31, Descripcion: 'Cooperados o precooperativas de trabajo asociado', },
-    { Codigo: 32, Descripcion: 'Cotizante miembro de la carrera diplomática ', },
-    { Codigo: 33, Descripcion: 'Beneficiario del fondo de solidaridad pensional', },
-    { Codigo: 34, Descripcion: 'Concejal amparado por póliza de salud', },
-    { Codigo: 40, Descripcion: 'Beneficiario UPC adicional', },
-    { Codigo: 41, Descripcion: 'Cotizante independiente sin ingresos con pago por un terceroa', },
-    { Codigo: 42, Descripcion: 'Cotizante pago solo salud', },
-    { Codigo: 43, Descripcion: 'Cotizante independiente no obligado a cotizar a pensiones con pago por tercero', },
-    { Codigo: 44, Descripcion: 'Cotizante dependiente del empleado de emergencia mayor a un mes', },
-    { Codigo: 45, Descripcion: 'Cotizante dependiente del empleado de emergencia menor a un mes', },
-    { Codigo: 47, Descripcion: 'Trabajador dependiente de entidad beneficiaria del SGP', },
-    { Codigo: 51, Descripcion: 'Trabajador de tiempo Decreto 2616 de 2013 afiliado al régimen subsidiado en salud', },
-    { Codigo: 52, Descripcion: 'Beneficiario del mecanismo de protección al cesante', },
-    { Codigo: 53, Descripcion: 'Afiliado participe', },
-    { Codigo: 54, Descripcion: 'Prepensionado de entidad en liquidación', },
-    { Codigo: 55, Descripcion: 'Afiliado participe dependiente', },
+    { Codigo: "01", Descripcion: 'Dependiente', },
+    { Codigo: "02", Descripcion: 'Empleada Doméstica', },
+    { Codigo: "03", Descripcion: 'Independiente', },
+    { Codigo: "04", Descripcion: 'Madre Comunitaria', },
+    { Codigo: "12", Descripcion: 'Aprendices del Sena en étapa lectiva', },
+    { Codigo: "15", Descripcion: 'Desempleado con subsidio de caja de compensación', },
+    { Codigo: "16", Descripcion: 'Independiente agremiado o asociado', },
+    { Codigo: "17", Descripcion: 'Afiliado con requisitos cumplidos para pensión', },
+    { Codigo: "18", Descripcion: 'Funcionarios públicos sin tome máximo en el IBC', },
+    { Codigo: "19", Descripcion: 'Aprendices del Sena en étapa productiva', },
+    { Codigo: "20", Descripcion: 'Estudiantes (Régimen especial-Ley 789/2002)', },
+    { Codigo: "21", Descripcion: 'Estudiantes de prosgrado en salud', },
+    { Codigo: "22", Descripcion: 'Profesor', },
+    { Codigo: "23", Descripcion: 'Estudiante decreto 055/2015', },
+    { Codigo: "30", Descripcion: 'Dependiente entidades o universidades públicas con régimen  ', },
+    { Codigo: "31", Descripcion: 'Cooperados o precooperativas de trabajo asociado', },
+    { Codigo: "32", Descripcion: 'Cotizante miembro de la carrera diplomática ', },
+    { Codigo: "33", Descripcion: 'Beneficiario del fondo de solidaridad pensional', },
+    { Codigo: "34", Descripcion: 'Concejal amparado por póliza de salud', },
+    { Codigo: "40", Descripcion: 'Beneficiario UPC adicional', },
+    { Codigo: "41", Descripcion: 'Cotizante independiente sin ingresos con pago por un terceroa', },
+    { Codigo: "42", Descripcion: 'Cotizante pago solo salud', },
+    { Codigo: "43", Descripcion: 'Cotizante independiente no obligado a cotizar a pensiones con pago por tercero', },
+    { Codigo: "44", Descripcion: 'Cotizante dependiente del empleado de emergencia mayor a un mes', },
+    { Codigo: "45", Descripcion: 'Cotizante dependiente del empleado de emergencia menor a un mes', },
+    { Codigo: "47", Descripcion: 'Trabajador dependiente de entidad beneficiaria del SGP', },
+    { Codigo: "51", Descripcion: 'Trabajador de tiempo Decreto 2616 de 2013 afiliado al régimen subsidiado en salud', },
+    { Codigo: "52", Descripcion: 'Beneficiario del mecanismo de protección al cesante', },
+    { Codigo: "53", Descripcion: 'Afiliado participe', },
+    { Codigo: "54", Descripcion: 'Prepensionado de entidad en liquidación', },
+    { Codigo: "55", Descripcion: 'Afiliado participe dependiente', },
 ];
 
 
