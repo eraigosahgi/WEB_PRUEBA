@@ -64,7 +64,7 @@ namespace HGICtrlFormatos.Informes
 			{
 				PstrCaracteristicas += " Entre " + datos_calendario.DatFechaInicial.Value.ToString(Cl_Fecha.formato_fecha_hginet) + " y " + datos_calendario.DatFechaFinal.Value.ToString(Cl_Fecha.formato_fecha_hginet);
 			}
-			
+
 			Array.Resize(ref Informe.ACampos, 0);
 
 			if (PGrupoReporte.Observaciones)
@@ -103,7 +103,7 @@ namespace HGICtrlFormatos.Informes
 			for (j = 1; j <= loopTo; j++)
 			{
 				i = Convert.ToByte(PGrupoReporte.GruposReporte.VUltimo - j + 1);
-				LlenarCamposGrupoPlanilladePago(ref Inf, Informe, PGrupoReporte.GruposReporte, i, PintArr, PintAlto, PFuente, PTamano, VCampos);
+				LlenarCamposGrupoPlanilladePago(ref Inf, Informe, PGrupoReporte.GruposReporte, i, PintArr, PintAlto, PFuente, PTamano, VCampos, PGrupoReporte);
 			}
 
 			Array.Resize(ref Informe.ACampos, 0);
@@ -217,7 +217,7 @@ namespace HGICtrlFormatos.Informes
 			return StrSql;
 		}
 
-		private void LlenarCamposGrupoPlanilladePago(ref XtraReport Inf, Cl_Informes Informe, GruposReporte PGruposReporte, byte PintNivel, int PintArr, int PintAlto, string Pfuente, float Ptamano, Cl_VariablesGlobales.CamposInf[] VCampos)
+		private void LlenarCamposGrupoPlanilladePago(ref XtraReport Inf, Cl_Informes Informe, GruposReporte PGruposReporte, byte PintNivel, int PintArr, int PintAlto, string Pfuente, float Ptamano, Cl_VariablesGlobales.CamposInf[] VCampos, CondicionReporte PGrupoReporte)
 		{
 			NivelReporte Pnivel = null/* TODO Change to default(_) if this is not a reference type */;
 			string StrCampo = "";
@@ -269,8 +269,9 @@ namespace HGICtrlFormatos.Informes
 						Informe.LlenarArr(VCampos[8], "Base", "Base" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false);
 						Informe.LlenarArr(VCampos[9], "Saldo", "Saldo" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false);
 						// Informe.LlenarArr(VCampos(8), "Neto", "Neto" & PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", False)
-						/*if (Forma.ChkObservacion.Checked)
-							Informe.LlenarArr(VCampos[11], "Observacion", "Observacion" + PintNivel, PintArr, PintAlto, 1, 0, 3, 0, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", true, "", true);*/
+
+						if (PGrupoReporte.Observaciones)
+							Informe.LlenarArr(VCampos[11], "Observacion", "Observacion" + PintNivel, PintArr, PintAlto, 1, 0, 3, 0, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", true, "", true);
 						break;
 					}
 
