@@ -25,6 +25,9 @@ namespace HGIWebApi.ApiControllers.Administracion
 
 			switch (aplicacion)
 			{
+				case 25:
+					CodigoOpcion = CodigosPermisos.NomAbrirPeriodo;//Permiso Nómina
+					break;
 				case 24:
 					CodigoOpcion = CodigosPermisos.ConAbrirPeriodo;//Permiso Contable
 					break;

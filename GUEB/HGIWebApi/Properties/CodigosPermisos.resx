@@ -462,4 +462,7 @@
   <data name="ParametrosAñoNom" xml:space="preserve">
     <value>2530533</value>
   </data>
+  <data name="NomAbrirPeriodo" xml:space="preserve">
+    <value>2530531</value>
+  </data>
 </root>
