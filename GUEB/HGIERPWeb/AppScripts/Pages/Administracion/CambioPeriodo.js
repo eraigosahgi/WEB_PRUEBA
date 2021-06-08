@@ -124,6 +124,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'Anyo',
+		Titulo: 'Año',
 		//urlapi: '/api/ParametrosAnyo/Consultar?valida_permiso=false',
 		urlapi: (sessionStorage.getItem("AplicacionCodigo") == "25") ? '/api/CalendarioNom/ConsultarAnyo?valida_permiso=false' : '/api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false',
 		ValidarVacio: true,

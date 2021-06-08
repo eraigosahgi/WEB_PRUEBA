@@ -19,7 +19,7 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 .service('SrvComboTabla', function ($location, $q) {
 	this.ObtenerFiltro = function (data) {
 		var Titulo, Nombre, Icono, Tecla, urlapi, urlapi2, urlapi3, Campo_Codigo, Campo_Descripcion, Campo_Seguridad, ValidarVacio, index, LargoCodigo, LargoTexto, Nombre_Function, Ocultar_Lista, Grupo_Validacion, TextoLibre;
-
+		console.log(data);
 
 		Titulo = (data.Titulo == undefined || data.Titulo == "") ? data.Nombre : data.Titulo;
 		Nombre = data.Nombre;
@@ -139,7 +139,7 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 		var BuscarFiltro = '<script>  ' + ActualizarMaestro + '  ' + TeclaEnter + '  ' + validar_pierde_foco + '          $("#txt_filtro_' + Nombre + '").change(function () {  txt_hgi_' + Nombre + ' = txt_hgi_' + Nombre + ';  if (txt_hgi_' + Nombre + '!=""){   Obtener_hgi_' + Nombre + '(txt_hgi_' + Nombre + ');       }});   </script>';
 
 		//Campo Requerido		
-		var CampoRequerido = "<script> function Campo_Requerido_" + Nombre + " (grupo_validacion) {	 $('#txt_lista_" + Nombre + "').dxValidator({validationGroup: grupo_validacion,validationRules: [{type: 'required',message: 'Debe Indicar el " + Nombre + "'}]});	};  </script>";
+		var CampoRequerido = "<script> function Campo_Requerido_" + Nombre + " (grupo_validacion) {	 $('#txt_lista_" + Nombre + "').dxValidator({validationGroup: grupo_validacion,validationRules: [{type: 'required',message: 'Debe Indicar el " + Titulo + "'}]});	};  </script>";
 
 		//Actualizar tabindex
 		var ActualizaTabIndex = "<script> function Actualiza_TabIndex_" + Nombre + " (index) { Datos_hgi_full_" + Nombre + ".index = index;  $('#txt_filtro_" + Nombre + "').attr('tabindex', index);	 $('#txt_Descripcion_" + Nombre + "').attr('tabindex', index);	};  </script>";
@@ -534,8 +534,8 @@ function Campo_Invalido(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegur
 
 	if (!datos.TextoLibre) {
 		$('#' + datos.Nombre).addClass('dx-invalid');
-		$('#txt_filtro_' + datos.Nombre).attr('placeholder', 'Debe indicar ' + datos.Nombre);
-		$('#txt_lista_' + datos.Nombre).dxSelectBox({ placeholder: 'Debe indicar ' + datos.Nombre });
+		$('#txt_filtro_' + datos.Nombre).attr('placeholder', 'Debe indicar ' + datos.Titulo);
+		$('#txt_lista_' + datos.Nombre).dxSelectBox({ placeholder: 'Debe indicar ' + datos.Titulo });
 		$('#txt_lista_' + datos.Nombre).dxSelectBox({ value: '' });
 		$('#txt_filtro_' + datos.Nombre).val("");
 		setTimeout(function () {
