@@ -269,7 +269,7 @@ app.config(function ($routeProvider) {
         //ADMINISTRACIÓN
 
 	.when("/ParametrosAño", {
-		templateUrl: '/Views/Pages/Nomina/Herramientas/Administracion/ParametrosAñoConsulta.html'
+	    templateUrl: '/Views/Pages/Nomina/Herramientas/Administracion/ParametrosAnoConsulta.html'
 	})
 
 
