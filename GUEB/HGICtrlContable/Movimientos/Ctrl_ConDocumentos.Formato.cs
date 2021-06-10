@@ -52,6 +52,7 @@ namespace HGICtrlContable.Movimientos
 					objeto_retorno.Empresa.Telefono = datos_empresa.StrTelefono;
 					objeto_retorno.Empresa.Direccion = datos_empresa.StrDireccion;
 					objeto_retorno.Empresa.Email = datos_empresa.StrMail;
+					objeto_retorno.Empresa.Logo = datos_empresa.Logo;
 				}
 
 

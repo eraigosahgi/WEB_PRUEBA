@@ -95,7 +95,7 @@ namespace HGICtrlFormatos.Controladores
 				Strsql += ",TblEmpresas.StrDireccion as EmpresaDireccion" + Environment.NewLine;
 				Strsql += ",TblEmpresas.StrEAN as EAN" + Environment.NewLine;
 				Strsql += ",TblEmpresas.StrTelefono as EmpresaTelefono" + Environment.NewLine;
-				// Strsql += ",TblEmpresas.Logo as Logo" & vbCrLf
+				Strsql += ",TblEmpresas.Logo as EmpresaLogo" + Environment.NewLine;
 				Strsql += ",TblConceptosNom.StrIdConcepto as Concepto" + Environment.NewLine;
 				Strsql += ",TblConceptosNom.StrDescripcion as ConceptoDes" + Environment.NewLine;
 				Strsql += ",TblConceptosNom.IntTipoConcepto as TipoConcepto" + Environment.NewLine;

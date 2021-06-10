@@ -16,5 +16,6 @@ namespace HGIData.Objetos
 		public string Telefono { get; set; }
 		public string Email { get; set; }
 		public string EAN { get; set; }
+		public byte[] Logo { get; set; }
 	}
 }

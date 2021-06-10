@@ -47,6 +47,7 @@ namespace HGIData.Objetos.Nomina
 		public string EmpresaNit { get; set; }
 		public string EmpresaNombre { get; set; }
 		public string EmpresaTelefono { get; set; }
+		public byte[] EmpresaLogo { get; set; }
 		public string Entidad { get; set; }
 		public string EntidadDes { get; set; }
 		public DateTime Fecha { get; set; }
