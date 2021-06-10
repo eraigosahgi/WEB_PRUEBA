@@ -417,6 +417,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'ConceptosNomValorBase',
 		Titulo: 'Valor Base',
+		urlapi: 'api/DatosFijos/ConsultarValorBaseConceptoNom',
 		ValidarVacio: false,
 		LargoCodigo: 3,
 		LargoTexto: 9,
@@ -959,10 +960,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 			case "7": case "16":
 				{
 					//Valor Base
-					SrvDatosFijos.ConsultarValorBaseConceptoNom().then(function (data) {
-						$("#PnltxtConceptosNom_IntValorBase").show();
-						Actualiza_Maestro_ConceptosNomValorBase(data);
-					});
+					$("#PnltxtConceptosNom_IntValorBase").show();
 				}
 				break;
 
