@@ -44,7 +44,19 @@ namespace HGICtrlAdministrativo.Movimientos
 				pago.IntDocumento = documento.IntDocumento;
 				try
 				{
-					pago.IntForPago = Convert.ToInt16(paramtros.TblFormasDePAgoDef);
+					switch (obj_pago.IntPagoFormaPago)
+					{
+						case 29:
+							pago.IntForPago = (string.IsNullOrEmpty(paramtros.TblFormaDefPagoPSE))? Convert.ToInt16(paramtros.TblFormasDePAgoDef): Convert.ToInt16(paramtros.TblFormaDefPagoPSE);
+							break;
+						case 31:
+						case 32:
+							pago.IntForPago = (string.IsNullOrEmpty(paramtros.TblFormaDefPagoTaCredito)) ? Convert.ToInt16(paramtros.TblFormasDePAgoDef) : Convert.ToInt16(paramtros.TblFormaDefPagoTaCredito);
+							break;
+						default:
+							pago.IntForPago = Convert.ToInt16(paramtros.TblFormasDePAgoDef);
+							break;
+					}
 				}
 				catch (Exception)
 				{
