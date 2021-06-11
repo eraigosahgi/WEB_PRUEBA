@@ -6,6 +6,9 @@
 		SrvProductos.ObtenerEcommerce("00000000-0000-0000-0000-000000000000", codigo, "*", "*", sessionStorage.getItem("RutaServicios"), 1, 0, false, 0, 0, 0, "*", 0, true, false).then(function (data) {
 			try {
 				scroll = $(window).scrollTop();
+				console.log(data);
+				$('#txtDesCortaProductoDet').html(data[0].DescrcipcionCorta);
+
 			} catch (e) {
 			}
 			nombre_control = plantilla + control;
