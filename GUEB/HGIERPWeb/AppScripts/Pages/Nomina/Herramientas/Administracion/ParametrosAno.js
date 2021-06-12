@@ -283,16 +283,14 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
     $("#txtParametrosAno_Año").dxNumberBox({
         tabIndex: 0,
-        accessKey: "IntIdAno",
+       accessKey: "IntIdAno",
         LargoCodigo: 3,
         LargoTexto: 3,
         onValueChanged: function (data) {
             Datos_ParametrosAno_IntIdAno = data.value;
-        },
-        onFocusOut: function (data) {
-
+        }, onFocusOut: function (data) {
             if (Proceso == "Nuevo") {
-                MaestroExiste(AlmacenParametrosAno, "IntIdAno", data.component._changedValue);
+                MaestroExiste(AlmacenParametrosAno, "IntIdAno", "IntIdAno", data.component._changedValue);
             }
         }
     }).dxValidator({
@@ -319,7 +317,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
     //Periodos Año
     $("#txtParametrosAno_Adm").dxNumberBox({
-        name: "Admfoco",
+        accessKey: "controltxtParametrosAno_Adm",
         tabIndex: 1,
         format: {
             type: "fixedPoint",
@@ -428,7 +426,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
             type: "stringLength",
             max: 17,
             min: 0,
-            message: "El periodo no permite más de 17 ",
+            message: "El periodo no permite más de 17 dígitos ",
 
         }]
     });
@@ -457,7 +455,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
             type: "stringLength",
             max: 17,
             min: 0,
-            message: "La pensión no permite más de 17 ",
+            message: "La pensión no permite más de 17 dígitos ",
 
         }]
     });
@@ -484,7 +482,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
             type: "stringLength",
             max: 17,
             min: 0,
-            message: "La salud no permite más de 17 ",
+            message: "La salud no permite más de 17 dígitos ",
 
         }]
     });
@@ -512,7 +510,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
             type: "stringLength",
             max: 17,
             min: 0,
-            message: "El ccf no permite más de 17 ",
+            message: "El ccf no permite más de 17 dígitos ",
 
         }]
     });
@@ -540,7 +538,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
             type: "stringLength",
             max: 17,
             min: 0,
-            message: "El icbf no permite más de 17 ",
+            message: "El icbf no permite más de 17 dígitos ",
 
         }]
     });
@@ -567,7 +565,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
             type: "stringLength",
             max: 17,
             min: 0,
-            message: "El sena no permite más de 17 ",
+            message: "El sena no permite más de 17 dígitos ",
 
         }]
     });
@@ -594,7 +592,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
             type: "stringLength",
             max: 17,
             min: 0,
-            message: "El Esap no permite más de 17 ",
+            message: "El Esap no permite más de 17 dígitos ",
 
         }]
     });
@@ -621,7 +619,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
             type: "stringLength",
             max: 17,
             min: 0,
-            message: "El Min. Edu no permite más de 17 ",
+            message: "El Min. Edu no permite más de 17 dígitos ",
 
         }]
     });
@@ -649,7 +647,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
             type: "stringLength",
             max: 17,
             min: 0,
-            message: "La pensión del empleado no permite más de 17 ",
+            message: "La pensión del empleado no permite más de 17 dígitos ",
 
         }]
     });
@@ -677,7 +675,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
             type: "stringLength",
             max: 17,
             min: 0,
-            message: "La salud del empleado no permite más de 17 ",
+            message: "La salud del empleado no permite más de 17 dígitos ",
 
         }]
     });
@@ -897,7 +895,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         $("#txtParametrosAno_Año").dxNumberBox({ disabled: true });
         setTimeout(function () {
             //Enviamos el foco a la descripción del registro
-            $('input[name="#Admfoco"]').focus();
+            $("#txtParametrosAno_Adm").dxNumberBox("instance").focus();
         }, 500);
     }
 
@@ -922,7 +920,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         $("#txtParametrosAno_SaludE").dxNumberBox({ value: "" });
 
 
-        Proceso = "Nuevo";
+        Proceso == "Nuevo";
         $('.validation-summary-errors').remove();
     }
 
