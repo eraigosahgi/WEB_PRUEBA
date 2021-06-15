@@ -173,7 +173,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
         [JwtAuthentication]
         [HttpPost]
         [Route("api/Festivos/Insertar")]
-        public HttpResponseMessage Insertar(TblFestivos TblFestivo)
+        public HttpResponseMessage Insertar(TblFestivos TblFestivo, DateTime DatFecha)
         {
 
             try
@@ -183,7 +183,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
                 Ctrl_Festivos _Festivos = new Ctrl_Festivos(auth);
 
                 //Guardamos registro
-                TblFestivos TblFestivos = _Festivos.Insertar(TblFestivo);
+                TblFestivos TblFestivos = _Festivos.Insertar(TblFestivo, DatFecha);
 
                 //Generamos respuesta de la petición
                 var resultado = new

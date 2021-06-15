@@ -544,7 +544,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                 //cerrarModal('modal_CalendarioNom');
                 $("#PnlGridCalendarioNom").show();
                 $("#PnlGestionCalendarioNom").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctente.', 'btn btn-success', 'Aceptar');
+                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }, function (response) {
                 $('#txtIdSeguridad').focus();
             });
@@ -608,7 +608,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                 //cerrarModal('modal_CalendarioNom');
                 $("#PnlGridCalendarioNom").show();
                 $("#PnlGestionCalendarioNom").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctente.', 'btn btn-success', 'Aceptar');
+                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }, function (response) {
                 $('#txtIdSeguridad').focus();
             });
@@ -671,7 +671,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         //Mostrar la grid
 
         $("#CalendarioNomFestivos").show();
-        LimpiarFestivos(data.DatFecha);
+        ObtenerFestivoEntreFechas(data.DatFecha);
     }
 
 
@@ -723,76 +723,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
 
 
     /* FESTIVOS */
-
-    function LimpiarFestivos(fechainicial, fechafinal) {
-        Festivos_Storage = [];
-
-        AlmacenFestivos = new DevExpress.data.ArrayStore({
-            key: "IdSeguridad",
-            data: []
-        });
-
-        // Obtener la grid
-        $("#CalendarioNomFestivos").dxDataGrid({
-            dataSource: {
-                store: AlmacenFestivos,
-                reshapeOnPush: true
-            },
-            "export": {
-                enabled: true,
-                fileName: "Festivos",
-                id: "BtnExportar",
-                allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-            },
-            rowAlternationEnabled: true,
-            showRowLines: true,
-            showColumnLines: true,
-            showBorders: true,
-            focusedRowEnabled: true,
-            keyExpr: "IdSeguridad",
-            filterRow: {
-                visible: true,
-                applyFilter: "auto"
-            },
-            headerFilter: {
-                visible: true
-            },
-            paging: {
-                pageSize: 10
-            },
-            pager: {
-                showPageSizeSelector: true,
-                allowedPageSizes: [10, 15, 20],
-                showInfo: true
-            },
-            onToolbarPreparing: function (e) {
-                var dataGrid = e.component;
-
-                e.toolbarOptions.items.unshift({
-
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        icon: "refresh", elementAttr: { title: "Actualizar" },
-                        onClick: function () {
-                            ObtenerFestivoEntreFechas(fechainicial, fechafinal);
-                        }
-                    }
-                })
-            },
-
-            columns: [
-
-                {
-                    caption: "Día Festivo",
-                    dataField: "DatFecha",
-                    format: "yyyy-MM-dd",
-                    dataType: "date",
-                }]
-        });
-
-    }
-
+    ObtenerFestivoEntreFechas(true)
     // Obtener información
     function ObtenerFestivoEntreFechas(fechainicial, fechafinal) {
         Festivos_Storage = [];
@@ -867,7 +798,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
 
                     });
 
-                    SrvFestivos.Guardar(ObjFestivos).then(function (data) {
+                    SrvFestivos.Guardar(ObjFestivos, e.data.DatFecha).then(function (data) {
 
                         var nuevoFestivos = [
                     {
@@ -876,6 +807,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                         DatFecha: e.data.DatFecha,
 
                     }];
+                        LoadSwalBasic('success', 'Notificación', 'Fecha almacenada correctamente.', 'btn btn-success', 'Aceptar');
 
                     });
                 },
@@ -900,6 +832,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                                    DatFecha: e.newData.DatFecha,
                                }
                     })
+                    LoadSwalBasic('success', 'Notificación', 'Fecha actualizada correctamente.', 'btn btn-success', 'Aceptar');
                 },
 
                 //Eliminar
@@ -910,7 +843,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                             key: Data.IdSeguridad
 
                         }]);
-
+                        LoadSwalBasic('success', 'Notificación', 'Fecha eliminada correctamente.', 'btn btn-success', 'Aceptar');
                     })
 
                 },
@@ -938,6 +871,8 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                         dataField: "DatFecha",
                         format: "yyyy-MM-dd",
                         dataType: "date",
+                        validationRules: [{ type: "required", message: 'Es requerida la fecha.', }],
+
                     }]
             });
 
