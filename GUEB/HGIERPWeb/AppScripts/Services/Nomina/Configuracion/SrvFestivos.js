@@ -35,8 +35,8 @@
     }
 
     //Guardar 
-    this.Guardar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Festivos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+    this.Guardar = function (datos, DatFecha) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Festivos/Insertar?DatFecha=' + DatFecha, data: datos, method: 'Post' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
