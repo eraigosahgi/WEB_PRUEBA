@@ -90,8 +90,11 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 						else
 							$scope.TextoPrm1 = "Parámetro 1";
 
+						$('#LblDireccionEmpresa').text(response.StrDireccion);
 						$('#LblEmailEmpresa').text(response.StrMail);
-						$('#LblTelefonoEmpresa').text(response.StrTelefono);
+						$('#LblTelefonoEmpresa').text(response.StrTelefono);						
+						$('#LblWebEmpresa').text(response.StrWeb);
+						document.getElementById('LinkWebEmpresa').setAttribute('href', response.StrWeb);
 
 						if (response.Logo != undefined && response.Logo != "") {
 							$('#logo_empresa').attr("src", "data:image/png;base64, " + response.Logo);
