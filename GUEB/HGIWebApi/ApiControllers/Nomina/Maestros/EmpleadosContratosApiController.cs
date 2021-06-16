@@ -46,6 +46,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                         Datos = Contrato.Select(Contratos => new
                         {
                             Contratos.IdSeguridad,
+                            Contratos.IntContrato,
                             Contratos.IntTipoContrato,
                             Contratos.StrTipoCotizante,
                             Contratos.IntSalarioActual,
@@ -112,6 +113,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                 resultado = Contrato.Select(Contratos => new
                 {
                     Contratos.IdSeguridad,
+                    Contratos.IntContrato,
                     //IntTipoContrato = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoContratoEmpleado>(Contratos.IntTipoContrato)),
                     Contratos.IntTipoContrato,
                     Contratos.StrTipoCotizante,
@@ -149,7 +151,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Contratos/ConsultarPorCodigo")]
-        public HttpResponseMessage ConsultarPorCodigo(int codigo_Contrato)
+        public HttpResponseMessage ConsultarPorCodigo(int codigo_Contrato, string empleado)
         {
             try
             {
@@ -157,7 +159,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 
                 Ctrl_EmpleadosContratos _Contratos = new Ctrl_EmpleadosContratos(auth);
 
-                TblEmpleadosContratos Contratos = _Contratos.Consultar(codigo_Contrato);
+                TblEmpleadosContratos Contratos = _Contratos.ConsultarCodigoEmpleado(codigo_Contrato, empleado);
 
                 var resultado = new
                 {
@@ -168,6 +170,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                     Datos = new
                     {
                         Contratos.IdSeguridad,
+                        Contratos.IntContrato,
                         Contratos.IntTipoContrato,
                         Contratos.StrTipoCotizante,
                         Contratos.IntSalarioActual,
@@ -219,7 +222,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 
                     Datos = new
                     {
-
+                        TblEmpleadosContratos.IntContrato,
                         TblEmpleadosContratos.IntTipoContrato,
                         TblEmpleadosContratos.StrTipoCotizante,
                         TblEmpleadosContratos.IntSalarioActual,
@@ -274,6 +277,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                     auth.App_Opcion_Usuario.Imprimir,
                     Datos = new
                     {
+                        TblEmpleadosContratos.IntContrato,
                         TblEmpleadosContratos.IntTipoContrato,
                         TblEmpleadosContratos.StrTipoCotizante,
                         TblEmpleadosContratos.IntSalarioActual,
@@ -306,7 +310,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/EmpleadosContratos/Eliminar")]
-        public HttpResponseMessage Eliminar(int codigo_contrato)
+        public HttpResponseMessage Eliminar(int codigo_contrato, string empleado)
         {
             try
             {
@@ -315,7 +319,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 
                 Ctrl_EmpleadosContratos _TblEmpleadosContratos = new Ctrl_EmpleadosContratos(auth);
 
-                TblEmpleadosContratos TblEmpleadosContratos = _TblEmpleadosContratos.Consultar(codigo_contrato);
+                TblEmpleadosContratos TblEmpleadosContratos = _TblEmpleadosContratos.ConsultarCodigoEmpleado(codigo_contrato, empleado);
 
                 TblEmpleadosContratos = _TblEmpleadosContratos.Eliminar(TblEmpleadosContratos);
 
@@ -327,6 +331,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                     auth.App_Opcion_Usuario.Imprimir,
                     Datos = new
                     {
+                        TblEmpleadosContratos.IntContrato,
                         TblEmpleadosContratos.IntTipoContrato,
                         TblEmpleadosContratos.StrTipoCotizante,
                         TblEmpleadosContratos.IntSalarioActual,

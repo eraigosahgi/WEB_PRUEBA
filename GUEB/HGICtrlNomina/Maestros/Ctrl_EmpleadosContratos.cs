@@ -51,11 +51,12 @@ namespace HGICtrlNomina.Maestros
         /// </summary>
         /// <param name="codigo">código</param>
         /// <returns>objeto</returns>
-        public TblEmpleadosContratos Consultar(int codigo)
+        public TblEmpleadosContratos ConsultarCodigoEmpleado(int codigo, string empleado)
         {
 
             var datos = (from item in context.TblEmpleadosContratos
-                         where item.IntTipoContrato == codigo
+                         where item.IntContrato == codigo
+                         && item.StrEmpleado.Equals(empleado)
                          select item).FirstOrDefault();
 
             return datos;
@@ -87,12 +88,12 @@ namespace HGICtrlNomina.Maestros
                 string mensaje_adicional = string.Empty;
 
                 if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoContrato);
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntContrato);
 
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
 
-            return objeto_retorno;
+            return objeto;
         }
 
         #endregion
@@ -104,7 +105,7 @@ namespace HGICtrlNomina.Maestros
         /// <param name="objeto">datos del objeto</param>
         /// <param name="codigo">código actual</param>
         /// <returns>objeto</returns>
-        public TblEmpleadosContratos Actualizar(TblEmpleadosContratos objeto, int IntTipoContrato)
+        public TblEmpleadosContratos Actualizar(TblEmpleadosContratos objeto, int IntContrato)
         {
             TblEmpleadosContratos objeto_retorno = null;
 
@@ -115,11 +116,12 @@ namespace HGICtrlNomina.Maestros
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = Consultar(objeto.IntTipoContrato);
+                objeto_retorno = ConsultarCodigoEmpleado(objeto.IntContrato, objeto.StrEmpleado);
 
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
+                objeto_retorno.IntTipoContrato = objeto.IntTipoContrato;
                 objeto_retorno.StrTipoCotizante = objeto.StrTipoCotizante;
                 objeto_retorno.IntSalarioActual = objeto.IntSalarioActual;
                 objeto_retorno.datFecIngreso = objeto.datFecIngreso;
@@ -136,7 +138,7 @@ namespace HGICtrlNomina.Maestros
                 string mensaje_adicional = string.Empty;
 
                 if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoContrato);
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntContrato);
 
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
@@ -158,6 +160,8 @@ namespace HGICtrlNomina.Maestros
 
             try
             {
+                objeto_retorno = ConsultarCodigoEmpleado(objeto.IntContrato, objeto.StrEmpleado);
+
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
@@ -169,55 +173,49 @@ namespace HGICtrlNomina.Maestros
                 string mensaje_adicional = string.Empty;
 
                 if (objeto != null)
-                    mensaje_adicional = string.Format("Codigo '{0}'", objeto.IntTipoContrato);
+                    mensaje_adicional = string.Format("Codigo '{0}'", objeto.IntContrato);
 
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
 
-            return objeto_retorno;
+            return objeto;
         }
 
-        #endregion Eliminar
+        #endregion 
 
         #region Convertir
         public TblEmpleadosContratos Convertir(TblEmpleadosContratos objeto)
         {
-            TblEmpleadosContratos objeto_retorno = new TblEmpleadosContratos();
-
-            objeto_retorno = objeto;
-
             try
             {
-
-                objeto_retorno.StrEmpleado = "0";
-                objeto_retorno.StrTipoVinculacion = "0";
-                objeto_retorno.StrCargo = "0";
-                objeto_retorno.DatInicioAno = (DateTime)Cl_Fecha.GetFecha();
-                objeto_retorno.IntSalarioHora = 0;
-                objeto_retorno.DatLiqUltimaNomina = (DateTime)Cl_Fecha.GetFecha();
-                objeto_retorno.IntLiqAuxTransporte = 0;
-                objeto_retorno.IntLiqCesantias = 0;
-                objeto_retorno.IntLiqIntCesantias = 0;
-                objeto_retorno.IntLiqVacaciones = 0;
-                objeto_retorno.IntLiqPrima = 0;
-                objeto_retorno.IntLiqSalariosXPagar = 0;
-                objeto_retorno.IntLiqIndemnizacion = 0;
-                objeto_retorno.IntLiqOtrosPagos = 0;
-                objeto_retorno.IntLiqDeducciones = 0;
-                objeto_retorno.IntLiqPago = 0;
-                objeto_retorno.IntdiasLaborados = 0;
-                objeto_retorno.IntBaseLiquidacion = 0;
-                objeto_retorno.StrLiqCesantias = "0";
-                objeto_retorno.StrLiqIntCesantias = "0";
-                objeto_retorno.StrLiqVacaciones = "0";
-                objeto_retorno.StrLiqPrima = "0";
-                objeto_retorno.StrLiqIndemnizacion = "0";
-                objeto_retorno.IntLiqCesantiasAnt = 0;
-                objeto_retorno.IntLiqIntCesantiasAnt = 0;
-                objeto_retorno.StrLiqCesantiasAnt = "0";
-                objeto_retorno.StrLiqIntCesantiasAnt = "0";
-                objeto_retorno.StrOtrosPagos = "0";
-                objeto_retorno.StrDeducciones = "0";
+                objeto.StrTipoVinculacion = "0";
+                objeto.StrCargo = "0";
+                objeto.DatInicioAno = (DateTime)Cl_Fecha.GetFecha();
+                objeto.IntSalarioHora = 0;
+                objeto.DatLiqUltimaNomina = (DateTime)Cl_Fecha.GetFecha();
+                objeto.IntLiqAuxTransporte = 0;
+                objeto.IntLiqCesantias = 0;
+                objeto.IntLiqIntCesantias = 0;
+                objeto.IntLiqVacaciones = 0;
+                objeto.IntLiqPrima = 0;
+                objeto.IntLiqSalariosXPagar = 0;
+                objeto.IntLiqIndemnizacion = 0;
+                objeto.IntLiqOtrosPagos = 0;
+                objeto.IntLiqDeducciones = 0;
+                objeto.IntLiqPago = 0;
+                objeto.IntdiasLaborados = 0;
+                objeto.IntBaseLiquidacion = 0;
+                objeto.StrLiqCesantias = "0";
+                objeto.StrLiqIntCesantias = "0";
+                objeto.StrLiqVacaciones = "0";
+                objeto.StrLiqPrima = "0";
+                objeto.StrLiqIndemnizacion = "0";
+                objeto.IntLiqCesantiasAnt = 0;
+                objeto.IntLiqIntCesantiasAnt = 0;
+                objeto.StrLiqCesantiasAnt = "0";
+                objeto.StrLiqIntCesantiasAnt = "0";
+                objeto.StrOtrosPagos = "0";
+                objeto.StrDeducciones = "0";
 
             }
 
@@ -226,12 +224,12 @@ namespace HGICtrlNomina.Maestros
                 string mensaje_adicional = string.Empty;
 
                 if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoContrato);
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntContrato);
 
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
 
-            return objeto_retorno;
+            return objeto;
 
         }
 
