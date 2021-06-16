@@ -589,7 +589,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (documento.TblDetalleDocumentos != null && documento.TblDetalleDocumentos.Count == 0)
 					throw new ApplicationException("No se encontraron datos en el detalle.");
 
-				foreach (TblDetalleDocumentos item in documento.TblDetalleDocumentos)
+				foreach (TblDetalleDocumentos item in documento.TblDetalleDocumentos.OrderBy(x=>x.IntId))
 				{
 					if (tipo_doc == TipoDocumentoElectronico.Factura)
 					{
