@@ -34,14 +34,14 @@ var Datos_Empleado_Codigo = "",
     Datos_Empleado_IntHorasDia = 0,
     Datos_Empleado_StrTipoSalario = "",
     Datos_Empleado_IntContratoActual = 0;
-    Datos_Empleado_IntSubTipoCotizante = 0;
-    Datos_Empleado_IntSalarioIntegral = 0;
-    Datos_Empleado_IntPagaTransporte = 0;
-    Datos_Empleado_IntRiesgoAFP = 0;
-    Datos_Empleado_Cuenta = "";
-    Datos_Empleado_TipoCuenta = 0;
-    Datos_IdSeguridad = "";
-    Proceso = "Nuevo";
+Datos_Empleado_IntSubTipoCotizante = 0;
+Datos_Empleado_IntSalarioIntegral = 0;
+Datos_Empleado_IntPagaTransporte = 0;
+Datos_Empleado_IntRiesgoAFP = 0;
+Datos_Empleado_Cuenta = "";
+Datos_Empleado_TipoCuenta = 0;
+Datos_IdSeguridad = "";
+Proceso = "Nuevo";
 
 
 //Cotrolador de Consulta de Grid
@@ -1169,7 +1169,8 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
                 //Eliminar
                 onRowRemoved: function (e) {
-                    SrvEmpleadosContratos.Eliminar(e.data.IntContrato, e.empleado).then(function (Data) {
+
+                    SrvEmpleadosContratos.Eliminar(e.data.IntContrato, empleado).then(function (Data) {
                         AlmacenEmpleadosContratos.push([{
                             type: "remove",
                             key: Data.IdSeguridad

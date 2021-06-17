@@ -62,9 +62,7 @@
 
     //Eliminar EmpleadosContratos
     this.Eliminar = function (codigo_contrato, empleado) {
-        return $http({
-            url: sessionStorage.getItem("RutaServicios") + '/api/EmpleadosContratos/Eliminar?codigo_contrato=' + codigo_contrato + '&empleado=' + empleado, method: 'DELETE'
-        }).then(function (response) {
+        return $http({url: sessionStorage.getItem("RutaServicios") + '/api/EmpleadosContratos/Eliminar?codigo_contrato=' + codigo_contrato + '&empleado=' + empleado, method: 'DELETE'}).then(function (response) {
             //DevExpress.ui.notify("Producto Eliminado con exito", 'success', 3000);
             return response.data;
         }, function (response) {

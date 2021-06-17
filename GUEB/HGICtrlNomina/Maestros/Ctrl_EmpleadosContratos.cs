@@ -173,12 +173,12 @@ namespace HGICtrlNomina.Maestros
                 string mensaje_adicional = string.Empty;
 
                 if (objeto != null)
-                    mensaje_adicional = string.Format("Codigo '{0}'", objeto.IntContrato);
+                    mensaje_adicional = string.Format("Codigo '{0}''{1}'", objeto.IntContrato, objeto.StrEmpleado);
 
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
 
-            return objeto;
+            return objeto_retorno;
         }
 
         #endregion 
