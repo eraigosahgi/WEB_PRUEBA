@@ -397,13 +397,16 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 				confirmButtonClass: 'btn btn-info',
 				confirmButtonText: 'Guardar',
 				cancelButtonClass: 'btn btn-light',
-				cancelButtonText: 'Cancelar',
+				cancelButtonText: 'Continuar sin Guardar',
+				showCancelButton: true,
 			}).then(function (result) {
 				if (result.value) {
 					var result = e.validationGroup.validate();
 					if (result.isValid) {
-						GuardarFormato();
+						GuardarFormato(true);
 					}
+				} else {
+					$rootScope.OpenReportDesigner(CodigoFormatoGlobal);
 				}
 			});
 
@@ -412,7 +415,8 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 	});
 
 	//Guardar Formato
-	function GuardarFormato() {
+	function GuardarFormato(cargar_report_designer) {
+
 		//Nuevo
 		if (Proceso == "Nuevo") {
 
@@ -484,19 +488,24 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 				}]);
 
 				CodigoFormatoGlobal = data.IdSeguridad;
-				limpiarFormato();
-				FocoRegistro(data.IntIdFormato);
 
-				$("#PnlGridFormatos").show();
-				$("#PnlGestionFormatos").hide();
+				if (cargar_report_designer == true) {
+					$rootScope.OpenReportDesigner(CodigoFormatoGlobal);
+				} else {
+					limpiarFormato();
+					FocoRegistro(data.IntIdFormato);
 
-				LoadSwalConfirm('success', 'Proceso',
-				'Registro almacenado correctamente. ¿Desea editar el diseño del formato?',
-				'btn btn-success',
-				'Aceptar',
-				'btn btn-light',
-				'Cancelar',
-				$rootScope.OpenReportDesigner, CodigoFormatoGlobal);
+					$("#PnlGridFormatos").show();
+					$("#PnlGestionFormatos").hide();
+
+					LoadSwalConfirm('success', 'Proceso',
+					'Registro almacenado correctamente. ¿Desea editar el diseño del formato?',
+					'btn btn-success',
+					'Aceptar',
+					'btn btn-light',
+					'Cancelar',
+					$rootScope.OpenReportDesigner, CodigoFormatoGlobal);
+				}
 
 			}, function (response) {
 				$('#txtStrIdFormato').focus();
@@ -525,7 +534,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 	$rootScope.editarFormato = function (data) {
 
 		CodigoFormatoGlobal = data.IdSeguridad;
-		Datos_ByteFormatoWeb = data.ByteFormatoWeb;
+		//Datos_ByteFormatoWeb = data.ByteFormatoWeb;
 
 		$("#txtFormato_Id").dxTextBox({ value: data.IntIdFormato, disabled: true });
 		$("#txtFormato_Descripcion").dxTextBox({ value: data.StrNombre });
