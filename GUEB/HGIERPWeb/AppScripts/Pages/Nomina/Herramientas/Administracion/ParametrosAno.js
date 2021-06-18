@@ -21,7 +21,7 @@ var Datos_ParametrosAno_IntIdAno = 0,
     Datos_ParametrosAno_IntValPension = 0,
     Datos_ParametrosAno_IntValSalud = 0,
     Datos_ParametrosAno_IntValCC = 0,
-    Datos_ParametrosAno_IntIcbf = 0,
+    Datos_ParametrosAno_IntValICBF = 0,
     Datos_ParametrosAno_IntValSena = 0,
     Datos_ParametrosAno_IntValEsap = 0,
     Datos_ParametrosAno_IntValMinE = 0,
@@ -297,12 +297,12 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
             type: "required",
-            message: "Debe indicar el año"
+            message: "Debe indicar el año."
         }, {
             type: "stringLength",
             max: 4,
             min: 1,
-            message: "El año no puede ser mayor a 4 digitos"
+            message: "El año no puede ser mayor a 4 digitos."
         }]
     });
 
@@ -318,11 +318,8 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     //Periodos Año
     $("#txtParametrosAno_Adm").dxNumberBox({
         accessKey: "controltxtParametrosAno_Adm",
+        //format: "#,##0.00",
         tabIndex: 1,
-        format: {
-            type: "fixedPoint",
-            precision: ptro_gen_valor_decimales
-        },
         inputAttr: {
             style: "text-align:right;",
         },
@@ -333,18 +330,15 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
             type: "required",
-            message: "Debe indicar el periodo Adm"
+            message: "Debe indicar el periodo administrativo."
         }]
     });
 
 
     $("#txtParametrosAno_Con").dxNumberBox({
         accessKey: "txtParametrosAno_Con",
+        //format: "#,##0.00",
         tabIndex: 2,
-        format: {
-            type: "fixedPoint",
-            precision: ptro_gen_valor_decimales
-        },
         inputAttr: {
             style: "text-align:right;",
         },
@@ -355,7 +349,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
             type: "required",
-            message: "Debe indicar el Con"
+            message: "Debe indicar el periodo contable."
         }]
     });
 
@@ -363,7 +357,6 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
     $("#txtParametrosAno_SalaMini").dxNumberBox({
-
         tabIndex: 3,
         format: {
             type: "fixedPoint",
@@ -379,7 +372,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
             type: "required",
-            message: "Debe indicar el salario mínimo"
+            message: "Debe indicar el salario mínimo."
         }]
     });
 
@@ -400,7 +393,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
             type: "required",
-            message: "Debe indicar el auxiliar de transporte"
+            message: "Debe indicar el auxiliar de transporte."
         }]
     });
 
@@ -421,12 +414,12 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
             type: "required",
-            message: "Debe Indicar el valor UVT"
+            message: "Debe indicar el valor UVT."
         }, {
             type: "stringLength",
             max: 17,
-            min: 0,
-            message: "El periodo no permite más de 17 dígitos ",
+            min: 1,
+            message: "El periodo no permite más de 17.",
 
         }]
     });
@@ -436,10 +429,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
     $("#txtParametrosAno_Pension").dxNumberBox({
         tabIndex: 6,
-        format: {
-            type: "fixedPoint",
-            precision: ptro_gen_valor_decimales
-        },
+        format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
         },
@@ -450,12 +440,12 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
             type: "required",
-            message: "Debe indicar la pensión"
+            message: "Debe indicar la pensión."
         }, {
             type: "stringLength",
             max: 17,
-            min: 0,
-            message: "La pensión no permite más de 17 dígitos ",
+            min: 1,
+            message: "La pensión no permite más de 17.",
 
         }]
     });
@@ -463,10 +453,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
     $("#txtParametrosAno_Salud").dxNumberBox({
         tabIndex: 7,
-        format: {
-            type: "fixedPoint",
-            precision: ptro_gen_valor_decimales
-        },
+        format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
         },
@@ -477,12 +464,12 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
             type: "required",
-            message: "Debe indicar la salud"
+            message: "Debe indicar la salud."
         }, {
             type: "stringLength",
             max: 17,
-            min: 0,
-            message: "La salud no permite más de 17 dígitos ",
+            min: 1,
+            message: "La salud no permite más de 17.",
 
         }]
     });
@@ -491,10 +478,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
     $("#txtParametrosAno_Ccf").dxNumberBox({
         tabIndex: 8,
-        format: {
-            type: "fixedPoint",
-            precision: ptro_gen_valor_decimales
-        },
+        format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
         },
@@ -505,12 +489,12 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
             type: "required",
-            message: "Debe indicar el Ccf"
+            message: "Debe indicar el Ccf."
         }, {
             type: "stringLength",
             max: 17,
-            min: 0,
-            message: "El ccf no permite más de 17 dígitos ",
+            min: 1,
+            message: "El ccf no permite más de 17.",
 
         }]
     });
@@ -519,26 +503,23 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
     $("#txtParametrosAno_Ibcf").dxNumberBox({
         tabIndex: 9,
-        format: {
-            type: "fixedPoint",
-            precision: ptro_gen_valor_decimales
-        },
+        format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
         },
         onValueChanged: function (data) {
-            Datos_ParametrosAno_IntIcbf = data.value;
+            Datos_ParametrosAno_IntValICBF = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
             type: "required",
-            message: "Debe Indicar el Icbf"
+            message: "Debe Indicar el Icbf.",
         }, {
             type: "stringLength",
             max: 17,
-            min: 0,
-            message: "El icbf no permite más de 17 dígitos ",
+            min: 1,
+            message: "El icbf no permite más de 17. ",
 
         }]
     });
@@ -546,10 +527,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
     $("#txtParametrosAno_Sena").dxNumberBox({
         tabIndex: 10,
-        format: {
-            type: "fixedPoint",
-            precision: ptro_gen_valor_decimales
-        },
+        format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
         },
@@ -564,8 +542,8 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         }, {
             type: "stringLength",
             max: 17,
-            min: 0,
-            message: "El sena no permite más de 17 dígitos ",
+            min: 1,
+            message: "El sena no permite más de 17. ",
 
         }]
     });
@@ -573,10 +551,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
     $("#txtParametrosAno_Esap").dxNumberBox({
         tabIndex: 11,
-        format: {
-            type: "fixedPoint",
-            precision: ptro_gen_valor_decimales
-        },
+        format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
         },
@@ -591,8 +566,8 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         }, {
             type: "stringLength",
             max: 17,
-            min: 0,
-            message: "El Esap no permite más de 17 dígitos ",
+            min: 1,
+            message: "El Esap no permite más de 17. ",
 
         }]
     });
@@ -600,10 +575,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
     $("#txtParametrosAno_MinEdu").dxNumberBox({
         tabIndex: 12,
-        format: {
-            type: "fixedPoint",
-            precision: ptro_gen_valor_decimales
-        },
+        format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
         },
@@ -618,8 +590,8 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         }, {
             type: "stringLength",
             max: 17,
-            min: 0,
-            message: "El Min. Edu no permite más de 17 dígitos ",
+            min: 1,
+            message: "El Min. Edu no permite más de 17. ",
 
         }]
     });
@@ -628,10 +600,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
     $("#txtParametrosAno_PensionE").dxNumberBox({
         tabIndex: 13,
-        format: {
-            type: "fixedPoint",
-            precision: ptro_gen_valor_decimales
-        },
+        format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
         },
@@ -646,8 +615,8 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         }, {
             type: "stringLength",
             max: 17,
-            min: 0,
-            message: "La pensión del empleado no permite más de 17 dígitos ",
+            min: 1,
+            message: "La pensión del empleado no permite más de 17. ",
 
         }]
     });
@@ -656,10 +625,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
     $("#txtParametrosAno_SaludE").dxNumberBox({
         tabIndex: 14,
-        format: {
-            type: "fixedPoint",
-            precision: ptro_gen_valor_decimales
-        },
+        format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
         },
@@ -674,8 +640,8 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         }, {
             type: "stringLength",
             max: 17,
-            min: 0,
-            message: "La salud del empleado no permite más de 17 dígitos ",
+            min: 1,
+            message: "La salud del empleado no permite más de 17. ",
 
         }]
     });
@@ -725,7 +691,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
                 IntValPension: Datos_ParametrosAno_IntValPension,
                 IntValSalud: Datos_ParametrosAno_IntValSalud,
                 IntValCC: Datos_ParametrosAno_IntValCC,
-                IntValICBF: Datos_ParametrosAno_IntIcbf,
+                IntValICBF: Datos_ParametrosAno_IntValICBF,
                 IntValSena: Datos_ParametrosAno_IntValSena,
                 IntValEsap: Datos_ParametrosAno_IntValEsap,
                 IntValMinE: Datos_ParametrosAno_IntValMinE,
@@ -750,7 +716,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 								    IntValPension: data.Datos.IntValPension,
 								    IntValSalud: data.Datos.IntValSalud,
 								    IntValCC: data.Datos.IntValCC,
-								    IntValICBF: data.Datos.IntIcbf,
+								    IntValICBF: data.Datos.IntValICBF,
 								    IntValSena: data.Datos.IntValSena,
 								    IntValEsap: data.Datos.IntValEsap,
 								    IntValMinE: data.Datos.IntValMinE,
@@ -790,7 +756,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
                 IntValPension: Datos_ParametrosAno_IntValPension,
                 IntValSalud: Datos_ParametrosAno_IntValSalud,
                 IntValCC: Datos_ParametrosAno_IntValCC,
-                IntValICBF: Datos_ParametrosAno_IntIcbf,
+                IntValICBF: Datos_ParametrosAno_IntValICBF,
                 IntValSena: Datos_ParametrosAno_IntValSena,
                 IntValEsap: Datos_ParametrosAno_IntValEsap,
                 IntValMinE: Datos_ParametrosAno_IntValMinE,
@@ -815,7 +781,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 								    IntValPension: data.Datos.IntValPension,
 								    IntValSalud: data.Datos.IntValSalud,
 								    IntValCC: data.Datos.IntValCC,
-								    IntValICBF: data.Datos.IntIcbf,
+								    IntValICBF: data.Datos.IntValICBF,
 								    IntValSena: data.Datos.IntValSena,
 								    IntValEsap: data.Datos.IntValEsap,
 								    IntValMinE: data.Datos.IntValMinE,
@@ -844,7 +810,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
                 $("#PnlGestionParametrosAno").hide();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }, function (response) {
-                $('#txtParametrosAno_Año').focus();
+                $('#txtParametrosAno_Adm').focus();
             });
         }
 
@@ -948,9 +914,6 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
 });
-
-
-
 
 
 //Gestionar consulta y edición
