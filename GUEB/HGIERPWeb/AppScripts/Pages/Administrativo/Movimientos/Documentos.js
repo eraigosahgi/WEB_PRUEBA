@@ -2630,7 +2630,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					$('input[accesskey="codigo_producto"]:last').focus();
 					guardando_detalle_en_proceso = false;
 				}
-					, 500);
+					, 1000);
 			}, function (response) {
 				guardando_detalle_en_proceso = false;
 			});
@@ -3173,7 +3173,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							//Creamos recursividad para que carge nuevamente los datos del documento.
 							$scope.TeclaEnterDocumentoTransaccionesCtrl(codigo_transaccion, documento);
 						}
-					}, 200);
+					}, 500);
 
 
 				}
