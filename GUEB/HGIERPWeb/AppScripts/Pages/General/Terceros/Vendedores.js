@@ -371,9 +371,6 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
     }).dxValidator({
         validationGroup: ValidarGestionVendedores,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar la Lista de Precios"
-        }, {
             type: "stringLength",
             max: 50,
             min: 0,
@@ -404,9 +401,6 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
     }).dxValidator({
         validationGroup: ValidarGestionVendedores,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar el Dato"
-        }, {
             type: "stringLength",
             max: 50,
             min: 0,
@@ -438,9 +432,6 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
     }).dxValidator({
         validationGroup: ValidarGestionVendedores,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar la Clave del Vendedor"
-        }, {
             type: "stringLength",
             max: 50,
             min: 0,
