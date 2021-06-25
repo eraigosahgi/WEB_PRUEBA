@@ -103,7 +103,9 @@ namespace HGICtrlNomina.Novedades
 				objeto.IntAno = autenticacion.App_Parametros.UsuarioAnyo;
 				objeto.IntPeriodo = autenticacion.App_Parametros.UsuarioPeriodo;
 				objeto.IntNomina = 1;
-
+				objeto.StrCCosto = "0";
+				objeto.StrSubCCosto = "0";
+				objeto.StrSucursal = "0";
 
 				objeto_retorno = this.Add(objeto);
 			}

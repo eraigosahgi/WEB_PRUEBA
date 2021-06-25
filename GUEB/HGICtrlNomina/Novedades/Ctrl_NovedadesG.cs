@@ -87,6 +87,9 @@ namespace HGICtrlNomina.Novedades
 				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 				objeto.IntAno = autenticacion.App_Parametros.UsuarioAnyo;
 				objeto.IntPeriodo = autenticacion.App_Parametros.UsuarioPeriodo;
+				objeto.StrCCosto = "0";
+				objeto.StrSubCCosto = "0";
+				objeto.StrSucursal = "0";
 
 				objeto_retorno = this.Add(objeto);
 			}
@@ -133,6 +136,10 @@ namespace HGICtrlNomina.Novedades
 				objeto_retorno.DatFechaInicial = objeto.DatFechaInicial;
 				objeto_retorno.DatFechaFinal = objeto.DatFechaFinal;
 				objeto_retorno.StrObservaciones = objeto.StrObservaciones;
+				objeto_retorno.StrCCosto = "0";
+				objeto_retorno.StrSubCCosto = "0";
+				objeto_retorno.StrSucursal = "0";
+
 
 				objeto_retorno = this.Add(objeto_retorno);
 
