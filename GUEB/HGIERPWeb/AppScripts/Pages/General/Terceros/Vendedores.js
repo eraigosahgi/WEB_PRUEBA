@@ -371,6 +371,10 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
     }).dxValidator({
         validationGroup: ValidarGestionVendedores,
         validationRules: [{
+            type: "required",
+            message: "La lista de precios es obligatoria."
+
+        },{
             type: "stringLength",
             max: 50,
             min: 0,
