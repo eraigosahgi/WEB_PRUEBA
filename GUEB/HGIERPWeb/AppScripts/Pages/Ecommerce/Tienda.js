@@ -5,7 +5,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 	var contador = 0;
 	var id_comprador = "00000000-0000-0000-0000-000000000000", lista_productos = [], lista_seleccion = [], codigo_categoria = "*", codigo_parametro1 = "*", numero_pagina = 0, cantidad_omision = 0, cantidad_registros = 18,
-	filtra_precios = false, menor_precio = 0, mayor_precio = 0, tipo_filtro = 0, texto_busqueda = "*", orden_datos = 0, codigo_transaccion = "", plantilla_ecommerce, precio_tercero = false;
+	filtra_precios = false, menor_precio = 0, mayor_precio = 0, tipo_filtro = 0, texto_busqueda = "*", orden_datos = 0, codigo_transaccion = "", plantilla_ecommerce, precio_tercero = false, actualiza_prm1 = true;
 
 	if (ObtenerParametroGet("ref_doc") != "") {
 		sessionStorage.setItem("ref_doc", ObtenerParametroGet("ref_doc"));
@@ -92,7 +92,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 						$('#LblDireccionEmpresa').text(response.StrDireccion);
 						$('#LblEmailEmpresa').text(response.StrMail);
-						$('#LblTelefonoEmpresa').text(response.StrTelefono);						
+						$('#LblTelefonoEmpresa').text(response.StrTelefono);
 						$('#LblWebEmpresa').text(response.StrWeb);
 						document.getElementById('LinkWebEmpresa').setAttribute('href', response.StrWeb);
 
@@ -160,6 +160,8 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							}
 							],
 							onSelectionChanged: function (e) {
+								actualiza_prm1 = true;
+								codigo_parametro1 = "*";
 								codigo_categoria = e.selectedRowsData[0].StrIdCategoria;
 								tipo_filtro = 0;
 								texto_busqueda = "*";
@@ -365,7 +367,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					$scope.ListaProductos = null;
 				} else {
 
-					var codgigos_productos = "";
+					var codigos_productos = "";
 
 					for (var i = 0; i < response.length; i++) {
 
@@ -373,7 +375,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 						var re = new RegExp(find, 'g');
 						contador++;
 
-						codgigos_productos += response[i].CodigoProducto + ",";
+						codigos_productos += response[i].CodigoProducto + ",";
 
 						var data = {
 							CodigoControl: "CodigoControl" + contador,
@@ -406,11 +408,13 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					else if (plantilla_ecommerce == 2)
 						$scope.ListaProductosPlantilla2 = lista_productos;
 
-					if (limpiar_lista == true) {
-						console.log(codgigos_productos);
-						CargarPrm1(codgigos_productos);
-					}else
-						CargarPrm1("*");
+					if (actualiza_prm1 == true) {
+						if (limpiar_lista == true) {
+							CargarPrm1(codigos_productos);
+						} else
+							CargarPrm1("*");
+					}
+					
 
 				}
 
@@ -901,9 +905,8 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 		function CargarPrm1(lista_productos) {
 			SrvProdParametro1.ObtenerPorProductos(lista_productos).then(function (response) {
-
 				var lista_parametros = [];
-
+				actualiza_prm1 = false;
 				var data_default = {
 					Codigo: "*",
 					IdCategoriaPadre: -1,
@@ -932,7 +935,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					showRowLines: false,
 					wordWrapEnabled: true,
 					selection: {
-						mode: "single",
+						mode: "multiple",
 						recursive: false
 					},
 					columns: [{
@@ -940,7 +943,22 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					},
 					],
 					onSelectionChanged: function (e) {
-						codigo_parametro1 = e.selectedRowsData[0].Codigo;
+						codigo_parametro1 = "";
+						for (var i = 0; i < e.selectedRowsData.length; i++) {
+
+							if (e.selectedRowsData[i].Codigo == "*") {
+								codigo_parametro1 = "*";
+								break;
+							} else {
+								codigo_parametro1 += e.selectedRowsData[i].Codigo;
+								if (e.selectedRowsData.length != (i + 1))
+									codigo_parametro1 += ",";
+							}
+						}
+
+						if (e.selectedRowsData.length == 0)
+							codigo_parametro1 = "*";
+
 						tipo_filtro = 0;
 						texto_busqueda = "*";
 						$rootScope.CargarProductos(true);
