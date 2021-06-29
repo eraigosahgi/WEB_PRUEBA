@@ -174,7 +174,7 @@ app.controller('ConsultaEntidadesFinancierasController', function ConsultaEntida
                     dataField: "StrIdEntidad",
                     caption: "Codigo",
                     dataType: "string",
-                    width: "20%",
+                    width: "50%",
                 },
                 {
                     caption: "Descripción",
@@ -321,9 +321,6 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
     }).dxValidator({
         validationGroup: ValidarGestionEntidadesFinancieras,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar el Ach Cenit de la Entidades Financieras"
-        }, {
             type: "stringLength",
             max: 50,
             min: 0,
@@ -340,9 +337,6 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
     }).dxValidator({
         validationGroup: ValidarGestionEntidadesFinancieras,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar el Ach Colombia de la Entidades Financieras"
-        }, {
             type: "stringLength",
             max: 50,
             min: 0,
