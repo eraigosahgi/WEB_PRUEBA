@@ -1,10 +1,30 @@
-﻿Bancos_Storage = [];
+﻿var Agregar = false;
+var Editar = false;
+var Eliminar = false;
+
+Bancos_Storage = [];
 AlmacenBancos = new DevExpress.data.ArrayStore({
     key: "StrIdUnidad",
 
     data: Bancos_Storage
 });
 
+
+var CodigoBancosGlobal;
+Datos_Bancos_StrIdBanco = "",
+Datos_Bancos_StrDescripcion = "",
+Datos_Bancos_StrCuentaNIIF = "",
+Datos_Bancos_StrCuentaPCGA = "",
+Datos_Bancos_StrNumCuenta = "",
+Datos_Bancos_IntTipoCuenta = 0,
+Datos_Bancos_StrCCosto = "",
+Datos_Bancos_IntConsecutivo = 0;
+Datos_Bancos_IntIncrementa = 0,
+Datos_Bancos_IntFormatoEgreso = 0,
+Datos_Bancos_StrEntidad = "",
+Datos_Bancos_IntAch = "",
+Datos_Bancos_StrTercero = "",
+Datos_Bancos_IdSeguridad = "";
 
 //Controlador de Consulta de Grid
 app.controller('ConsultaBancosController', function ConsultaBancosController($scope, $rootScope, $location, SrvBancos, SrvComboTabla, SrvDatosFijos, SrvEntidadesFinancieras) {
@@ -158,21 +178,17 @@ app.controller('ConsultaBancosController', function ConsultaBancosController($sc
                                         {
                                             StrIdBanco: options.data.StrIdBanco,
                                             StrDescripcion: options.data.StrDescripcion,
-                                            StrCuentaPCGA: options.data.StrCuentaPCGA,
-                                            StrCuentaNIIF: options.data.StrCuentaNIIF,
-                                            IntTipoCuenta: options.data.IntTipoCuenta,
-                                            StrSucursal: options.data.StrSucursal,
-                                            StrCCosto: options.data.StrCCosto,
-                                            StrSubCCosto: options.data.StrSubCCosto,
                                             IntConsecutivo: options.data.IntConsecutivo,
                                             IntIncrementa: options.data.IntIncrementa,
-                                            IntFormatoEgreso: options.data.IntFormatoEgreso,
-                                            IntConsElectronica: options.data.IntConsElectronica,
+                                            StrCuentaPCGA: options.data.StrCuentaPCGA,
+                                            StrCuentaNIIF: options.data.StrCuentaNIIF,
+                                            StrNumCuenta: options.data.StrNumCuenta,
+                                            IntTipoCuenta: options.data.IntTipoCuenta,
                                             StrEntidad: options.data.StrEntidad,
-                                            IntAch: options.data.IntAch,
                                             StrTercero: options.data.StrTercero,
-                                            StrComercioConfigId: options.data.StrComercioConfigId,
-                                            StrComercioConfigDescrip: options.data.StrComercioConfigDescrip,
+                                            IntFormatoEgreso: options.data.IntFormatoEgreso,
+                                            StrCCosto: options.data.StrCCosto,
+                                            IntAch: options.data.IntAch,
                                             IdSeguridad: options.data.IdSeguridad
 
 
@@ -307,29 +323,8 @@ app.controller('ConsultaBancosController', function ConsultaBancosController($sc
 
 });
 
-//Controlador de gestión del Bancos
-app.controller('GestionBancosController', function GestionBancosController($scope, $rootScope, $location, SrvBancos, SrvComboTabla, SrvDatosFijos) {
-    var
-
-    Datos_StrIdBanco = "",
-    Datos_StrDescripcion = "",
-    Datos_IntConsecutivo = 0;
-    Datos_StrCuentaNIIF = "",
-    Datos_StrCuentaPCGA = "",
-    Datos_IntTipoCuenta = 0,
-    Datos_StrSucursal = "",
-    Datos_StrCCosto = "",
-    Datos_StrSubCCosto = "",
-    Datos_IntIncrementa = 0,
-    Datos_IntFormatoEgreso = 0,
-    Datos_IntConsElectronica = 0,
-    Datos_StrEntidad = "",
-    Datos_IntAch = 0,
-    Datos_StrTercero = "",
-    Datos_StrComercioConfigId = "",
-    Datos_StrComercioConfigDescrip = "",
-    Datos_IdSeguridad = "";
-
+//Controlador de gestión del banco
+app.controller('GestionBancosController', function GestionBancosController($scope, $rootScope, $location, SrvBancos, SrvComboTabla, SrvDatosFijos, SrvEntidadesFinancieras) {
 
     var ValidarGestionBancos = "ValidarGestionBancos";
     $("#summary_Bancos").dxValidationSummary(
@@ -340,10 +335,10 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     /*Campos del maestro con sus validaciones*/
     $("#txtBancos_Codigo").dxTextBox({
-        tabIndex: 23101490,
+        tabIndex: 0,
         accessKey: "StrIdBanco",
         onValueChanged: function (data) {
-            Datos_StrIdBanco = data.value;
+            Datos_Bancos_StrIdBanco = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -355,121 +350,134 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         validationGroup: ValidarGestionBancos,
         validationRules: [{
             type: "required",
-            message: "Debe Indicar el código del Bancos"
+            message: "Debe Indicar el código del banco"
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "El código del Bancos no puede ser mayor a 50 caracteres"
+            message: "El código del banco no puede ser mayor a 50 caracteres"
         }]
     });
 
 
     $("#txtBancos_Descripcion").dxTextBox({
-        tabIndex: 23101491,
+        tabIndex: 1,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_Bancos_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionBancos,
         validationRules: [{
             type: "required",
-            message: "Debe indicar la descripción del Bancos"
+            message: "Debe indicar la descripción del banco"
         }, {
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "La descripción del Bancos no puede ser mayor a 50 caracteres"
+            message: "La descripción del banco no puede ser mayor a 50 caracteres"
         }]
     });
 
     /////////////// Bancos //////////////////
 
     $("#txtBancos_Consecutivo").dxNumberBox({
-        tabIndex: 23101492,
+        tabIndex: 2,
         name: "Consecutivo",
         onValueChanged: function (data) {
-            Datos_IntConsecutivo = data.value;
+            Datos_Bancos_IntConsecutivo = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionBancos,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar el consecutivo del Bancos"
-        }, {
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "El consecutivo del Bancos no puede ser mayor a 50 caracteres"
+            message: "El consecutivo del banco no puede ser mayor a 50 caracteres"
         }]
     });
 
 
     $("#txtBancos_AutoIncremento").dxCheckBox({
-        tabIndex: 23101493,
+        tabIndex: 3,
         text: 'AutoIncremento',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
             else
                 data.value = 0;
-            Datos_IntIncrementa = data.value;
+            Datos_Bancos_IntIncrementa = data.value;
         }
     });
 
 
-
     SrvComboTabla.ObtenerFiltro({
-        Titulo: "Cuenta PCGA",
-        Nombre: 'txtMaestroBancos_CuentaPCGA',
+        Nombre: 'CuentaPCGA',
         urlapi: '/api/PlanContable/ConsultarPCGA?cuenta_movimiento=true&valida_permiso=false',
         ValidarVacio: true,
-        index: 23101494,
+        index: 4,
         LargoCodigo: 4,
         LargoTexto: 8,
-        Grupo_Validacion: "ValidarGestionBancos"
+        Grupo_Validacion: ValidarGestionBancos,
     }).then(function (Datos) {
         $scope.txtMaestroBancos_CuentaPCGA = Datos;
     });
 
-
     SrvComboTabla.ObtenerFiltro({
-        Titulo: "Cuenta NIIF",
-        Nombre: 'txtMaestroBancos_CuentaNIIF',
+        Nombre: 'CuentaNIIF',
         urlapi: '/api/PlanContable/ConsultarNIIF?cuenta_movimiento=true&valida_permiso=false',
         ValidarVacio: true,
-        index: 23101495,
+        index: 5,
         LargoCodigo: 4,
         LargoTexto: 8,
-        Grupo_Validacion: "ValidarGestionBancos"
+        Grupo_Validacion: ValidarGestionBancos,
     }).then(function (Datos) {
         $scope.txtMaestroBancos_CuentaNIIF = Datos;
     });
 
-    SrvDatosFijos.ConsultarTipoBancos().then(function (Datos) {
-        Datos_IntTipoCuenta = Datos;
+
+
+
+    SrvDatosFijos.ConsultarTiposBancos().then(function (Datos) {
         $("#txtBancos_Tipo").dxSelectBox({
-            tabIndex: 23101496,
+            tabIndex: 6,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
             value: 0,
             searchEnabled: true,
             onValueChanged: function (data) {
-                Datos_IntTipoCuenta = data.value;
+                Datos_Bancos_IntTipoCuenta = data.value;
 
             }
         });
 
     });
 
+
+    $("#txtBancos_NroCuenta").dxNumberBox({
+        tabIndex: 7,
+        name: "Número Cuenta",
+        onValueChanged: function (data) {
+            Datos_Bancos_StrNumCuenta = data.value;
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionBancos,
+        validationRules: [{
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "El número de cuenta no puede ser mayor a 50 caracteres"
+        }]
+    });
+
+
     SrvComboTabla.ObtenerFiltro({
         Titulo: "Entidad Financiera",
         Nombre: 'txtMaestroBancos_EntidadFin',
         urlapi: 'api/EntidadesFinancieras/Consultar?cuenta_movimiento=true&valida_permiso=false',
         ValidarVacio: true,
-        index: 23101497,
+        index: 8,
         LargoCodigo: 4,
         LargoTexto: 8,
         Grupo_Validacion: "ValidarGestionBancos"
@@ -483,7 +491,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         Nombre: 'txtMaestroBancos_Tercero',
         urlapi: 'api/Terceros/Consultar?cuenta_movimiento=true&valida_permiso=false',
         ValidarVacio: true,
-        index: 23101498,
+        index: 9,
         LargoCodigo: 4,
         LargoTexto: 8,
         Grupo_Validacion: "ValidarGestionBancos"
@@ -494,16 +502,15 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
 
     SrvDatosFijos.ConsultarTiposBancos().then(function (Datos) {
-        Datos_IntFormatoEgreso = Datos;
         $("#txtBancos_Formato").dxSelectBox({
-            tabIndex: 23101499,
+            tabIndex: 10,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
             value: 0,
             searchEnabled: true,
             onValueChanged: function (data) {
-                Datos_IntFormatoEgreso = data.value;
+                Datos_Bancos_IntFormatoEgreso = data.value;
 
             }
         });
@@ -516,7 +523,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         Nombre: 'txtMaestroBancos_CCosto',
         urlapi: 'api/CentrosCostos/Consultar?cuenta_movimiento=true&valida_permiso=false',
         ValidarVacio: true,
-        index: 23101500,
+        index: 11,
         LargoCodigo: 4,
         LargoTexto: 8,
         Grupo_Validacion: "ValidarGestionBancos"
@@ -528,13 +535,13 @@ app.controller('GestionBancosController', function GestionBancosController($scop
     //// RED
 
     $("#txtRed").dxRadioGroup({
-        tabIndex: 23101501,
-        items: datos_IntAch,
+        tabIndex: 12,
+        items: Datos_Bancos_IntAch,
         layout: "vertical",
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
         onValueChanged: function (data) {
-            Datos_IntAch = data.value;
+            Datos_Bancos_IntAch = data.value;
         },
         onContentReady: function (e) {
             $('#txtRed').keydown(function (data) {
@@ -549,7 +556,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     //Botón guardar
     $("#BtnActualizarBanco").dxButton({
-        tabIndex: 23101502,
+        tabIndex: 13,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -563,7 +570,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
     });
 
     $("#BtnCancelarBanco").dxButton({
-        tabIndex: 23101503,
+        tabIndex: 14,
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -581,19 +588,20 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         if (Proceso == "Nuevo") {
             var ObjBancos = ({
 
-                StrIdBanco: Datos_StrIdBanco,
-                StrDescripcion: Datos_StrDescripcion,
-                IntConsecutivo: Datos_IntConsecutivo,
-                IntIncrementa: Datos_IntIncrementa,
-                StrCuentaNIIF: txt_hgi_txtMaestroBancos_CuentaNIIF,
-                StrCuentaPCGA: txt_hgi_txtMaestroBancos_CuentaPCGA,
-                IntTipoCuenta: Datos_IntTipoCuenta,
-                StrEntidad: txt_hgi_txtMaestroBancos_EntidadFin,
-                StrTercero: txt_hgi_txtMaestroBancos_Tercero,
-                IntFormatoEgreso: Datos_IntFormatoEgreso,
+                StrIdBanco: Datos_Bancos_StrIdBanco,
+                StrDescripcion: Datos_Bancos_StrDescripcion,
+                StrCuentaNIIF: txt_hgi_CuentaNIIF,
+                StrCuentaPCGA: txt_hgi_CuentaPCGA,
+                StrNumCuenta: Datos_Bancos_StrNumCuenta,
                 StrCCosto: txt_hgi_txtMaestroBancos_CCosto,
-                IntAch: Datos_IntAch,
-                IdSeguridad: Datos_IdSeguridad
+                IntConsecutivo: Datos_Bancos_IntConsecutivo,
+                IntIncrementa: Datos_Bancos_IntIncrementa,
+                IntFormatoEgreso: Datos_Bancos_IntFormatoEgreso,
+                StrEntidad: txt_hgi_txtMaestroBancos_EntidadFin,
+                IntAch: Datos_Bancos_IntAch,
+                IntTipoCuenta: Datos_Bancos_IntTipoCuenta,
+                StrTercero: txt_hgi_txtMaestroBancos_Tercero,
+                IdSeguridad: Datos_Bancos_IdSeguridad
 
 
             });
@@ -603,19 +611,22 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
                 var nuevoBancos = [
                                 {
-                                    StrIdBanco: Datos_StrIdBanco,
-                                    StrDescripcion: Datos_StrDescripcion,
-                                    IntConsecutivo: Datos_IntConsecutivo,
-                                    IntIncrementa: Datos_IntIncrementa,
-                                    StrCuentaNIIF: txt_hgi_txtMaestroBancos_CuentaNIIF,
-                                    StrCuentaPCGA: txt_hgi_txtMaestroBancos_CuentaPCGA,
-                                    IntTipoCuenta: Datos_IntTipoCuenta,
-                                    StrEntidad: txt_hgi_txtMaestroBancos_EntidadFin,
-                                    StrTercero: txt_hgi_txtMaestroBancos_Tercero,
-                                    IntFormatoEgreso: Datos_IntFormatoEgreso,
+
+
+                                    StrIdBanco: Datos_Bancos_StrIdBanco,
+                                    StrDescripcion: Datos_Bancos_StrDescripcion,
+                                    StrCuentaNIIF: txt_hgi_CuentaNIIF,
+                                    StrCuentaPCGA: txt_hgi_CuentaPCGA,
+                                    StrNumCuenta: Datos_Bancos_StrNumCuenta,
                                     StrCCosto: txt_hgi_txtMaestroBancos_CCosto,
-                                    IntAch: Datos_IntAch,
-                                    IdSeguridad: Datos_IdSeguridad
+                                    IntConsecutivo: Datos_Bancos_IntConsecutivo,
+                                    IntIncrementa: Datos_Bancos_IntIncrementa,
+                                    IntFormatoEgreso: Datos_Bancos_IntFormatoEgreso,
+                                    StrEntidad: txt_hgi_txtMaestroBancos_EntidadFin,
+                                    IntAch: Datos_Bancos_IntAch,
+                                    IntTipoCuenta: Datos_Bancos_IntTipoCuenta,
+                                    StrTercero: txt_hgi_txtMaestroBancos_Tercero,
+                                    IdSeguridad: Datos_Bancos_IdSeguridad
 
 
                                 }];
@@ -639,19 +650,21 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
             var ObjBancos = ({
 
-                StrIdBanco: Datos_StrIdBanco,
-                StrDescripcion: Datos_StrDescripcion,
-                IntConsecutivo: Datos_IntConsecutivo,
-                IntIncrementa: Datos_IntIncrementa,
-                StrCuentaNIIF: txt_hgi_txtMaestroBancos_CuentaNIIF,
-                StrCuentaPCGA: txt_hgi_txtMaestroBancos_CuentaPCGA,
-                IntTipoCuenta: Datos_IntTipoCuenta,
-                StrEntidad: txt_hgi_txtMaestroBancos_EntidadFin,
-                StrTercero: txt_hgi_txtMaestroBancos_Tercero,
-                IntFormatoEgreso: Datos_IntFormatoEgreso,
+
+                StrIdBanco: Datos_Bancos_StrIdBanco,
+                StrDescripcion: Datos_Bancos_StrDescripcion,
+                StrCuentaNIIF: txt_hgi_CuentaNIIF,
+                StrCuentaPCGA: txt_hgi_CuentaPCGA,
+                StrNumCuenta: Datos_Bancos_StrNumCuenta,
                 StrCCosto: txt_hgi_txtMaestroBancos_CCosto,
-                IntAch: Datos_IntAch,
-                IdSeguridad: Datos_IdSeguridad
+                IntConsecutivo: Datos_Bancos_IntConsecutivo,
+                IntIncrementa: Datos_Bancos_IntIncrementa,
+                IntFormatoEgreso: Datos_Bancos_IntFormatoEgreso,
+                StrEntidad: txt_hgi_txtMaestroBancos_EntidadFin,
+                IntAch: Datos_Bancos_IntAch,
+                IntTipoCuenta: Datos_Bancos_IntTipoCuenta,
+                StrTercero: txt_hgi_txtMaestroBancos_Tercero,
+                IdSeguridad: Datos_Bancos_IdSeguridad
 
             });
 
@@ -661,24 +674,26 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
 
                                 {
-                                    StrIdBanco: Datos_StrIdBanco,
-                                    StrDescripcion: Datos_StrDescripcion,
-                                    IntConsecutivo: Datos_IntConsecutivo,
-                                    IntIncrementa: Datos_IntIncrementa,
-                                    StrCuentaNIIF: txt_hgi_txtMaestroBancos_CuentaNIIF,
-                                    StrCuentaPCGA: txt_hgi_txtMaestroBancos_CuentaPCGA,
-                                    IntTipoCuenta: Datos_IntTipoCuenta,
-                                    StrEntidad: txt_hgi_txtMaestroBancos_EntidadFin,
-                                    StrTercero: txt_hgi_txtMaestroBancos_Tercero,
-                                    IntFormatoEgreso: Datos_IntFormatoEgreso,
+
+                                    StrIdBanco: Datos_Bancos_StrIdBanco,
+                                    StrDescripcion: Datos_Bancos_StrDescripcion,
+                                    StrCuentaNIIF: txt_hgi_CuentaNIIF,
+                                    StrCuentaPCGA: txt_hgi_CuentaPCGA,
+                                    StrNumCuenta: Datos_Bancos_StrNumCuenta,
                                     StrCCosto: txt_hgi_txtMaestroBancos_CCosto,
-                                    IntAch: Datos_IntAch,
-                                    IdSeguridad: Datos_IdSeguridad
+                                    IntConsecutivo: Datos_Bancos_IntConsecutivo,
+                                    IntIncrementa: Datos_Bancos_IntIncrementa,
+                                    IntFormatoEgreso: Datos_Bancos_IntFormatoEgreso,
+                                    StrEntidad: txt_hgi_txtMaestroBancos_EntidadFin,
+                                    IntAch: Datos_Bancos_IntAch,
+                                    IntTipoCuenta: Datos_Bancos_IntTipoCuenta,
+                                    StrTercero: txt_hgi_txtMaestroBancos_Tercero,
+                                    IdSeguridad: Datos_Bancos_IdSeguridad
                                 }
 
 
 
-                //Si solo cambio datos del Bancos, entonces solo hacemos update
+                //Si solo cambio datos del banco, entonces solo hacemos update
                 AlmacenBancos.push([{
                     type: "update",
                     key: data.Datos.StrIdBanco,
@@ -726,23 +741,26 @@ app.controller('GestionBancosController', function GestionBancosController($scop
     }
 
 
-    
+
 
     //Editar
     $rootScope.editarBancos = function (data) {
         CodigoBancosGlobal = data.StrIdBanco;
+
         $("#txtBancos_Codigo").dxTextBox({ value: data.StrIdBanco });
         $("#txtBancos_Descripcion").dxTextBox({ value: data.StrDescripcion });
+        $("#txtBancos_NroCuenta").dxNumberBox({ value: data.StrNumCuenta });
         $("#txtBancos_Consecutivo").dxNumberBox({ value: data.IntConsecutivo });
         $("#txtBancos_AutoIncremento").dxCheckBox({ value: data.IntIncrementa });
-        Set_txtMaestroBancos_CuentaPCGA(data.StrCuentaPCGA);
-        Set_txtMaestroBancos_CuentaNIIF(data.StrCuentaNIIF);
+        Set_CuentaPCGA((data.StrCuentaPCGA == 0) ? "0" : data.StrCuentaPCGA);
+        Set_CuentaNIIF((data.StrCuentaNIIF == 0) ? "0" : data.StrCuentaNIIF);
         $("#txtBancos_Tipo").dxSelectBox({ value: data.IntTipoCuenta });
         Set_txtMaestroBancos_EntidadFin(data.StrEntidad);
         Set_txtMaestroBancos_Tercero(data.StrTercero);
         $("#txtBancos_Formato").dxSelectBox({ value: data.IntFormatoEgreso });
         Set_txtMaestroBancos_CCosto(data.StrCCosto);
-        $("#txtRed").dxRadioGroup({ value: datos_IntAch[SeleccionarItem(datos_IntAch, data.IntAch)].Codigo });
+        $("#txtRed").dxRadioGroup({ value: data.IntAch });
+        //$("#txtRed").dxRadioGroup({ value: Datos_Bancos_IntAch[SeleccionarItem(Datos_Bancos_IntAch, data.IntAch)].Codigo });
 
 
 
@@ -757,10 +775,10 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         // Proceso para limpiar el saldo
         LimpiarSaldos(data.StrIdBanco);
         //Aqui debe mostrar el tab de saldos
-        $("#tabs_documento_Saldos").show();        
+        $("#tabs_documento_Saldos").show();
         $("#tabs_documento_Datos").click();
         $("#tabs_documento_Saldos").removeClass("active");
-        $("#tabs_documento_Datos").addClass("active");        
+        $("#tabs_documento_Datos").addClass("active");
 
 
     }
@@ -770,17 +788,18 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
         $("#txtBancos_Codigo").dxTextBox({ value: "" });
         $("#txtBancos_Codigo").dxTextBox({ disabled: false });
+        $("#txtBancos_NroCuenta").dxNumberBox({ value: "" });
         $("#txtBancos_Descripcion").dxTextBox({ value: "" });
         $("#txtBancos_Consecutivo").dxNumberBox({ value: "" });
-        $("#txtBancos_AutoIncremento").dxCheckBox({ value: false });
-        Set_txtMaestroBancos_CuentaPCGA("");
-        Set_txtMaestroBancos_CuentaNIIF("");
+        $("#txtBancos_AutoIncremento").dxCheckBox({ value: "" });
+        Set_CuentaPCGA("");
+        Set_CuentaNIIF("");
         $("#txtBancos_Tipo").dxSelectBox({ value: "" });
         Set_txtMaestroBancos_EntidadFin("");
         Set_txtMaestroBancos_Tercero("");
-        $("#txtBancos_Formato").dxSelectBox({ value: false });
+        $("#txtBancos_Formato").dxSelectBox({ value: "" });
         Set_txtMaestroBancos_CCosto("");
-        $("#txtRed").dxRadioGroup({ value: false });
+        $("#txtRed").dxRadioGroup({ value: "" });
 
 
         Proceso = "Nuevo";
@@ -950,9 +969,9 @@ app.controller('GestionBancosController', function GestionBancosController($scop
                     })
                 },
 
-                
 
-                
+
+
 
                 columns: [
 
@@ -994,7 +1013,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
 
 
-var datos_IntAch = [
+var Datos_Bancos_IntAch = [
 { Codigo: 0, Descripcion: 'AchCenit', },
 { Codigo: 1, Descripcion: 'AchColombia', },
 ];

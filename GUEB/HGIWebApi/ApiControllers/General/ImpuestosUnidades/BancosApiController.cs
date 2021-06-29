@@ -71,19 +71,15 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                             data.StrDescripcion,
                             data.StrCuentaNIIF,
                             data.StrCuentaPCGA,
-                            data.StrSucursal,
                             data.StrCCosto,
-                            data.StrSubCCosto,
                             data.IntConsecutivo,
                             data.IntIncrementa,
                             data.IntFormatoEgreso,
                             data.IntTipoCuenta,
-                            data.IntConsElectronica,
                             data.StrEntidad,
                             data.IntAch,
                             data.StrTercero,
-                            data.StrComercioConfigId,
-                            data.StrComercioConfigDescrip,
+                            data.StrNumCuenta,
                             data.IdSeguridad
                         })
                     };
@@ -171,19 +167,17 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                     {
                         datos.StrIdBanco,
                         datos.StrDescripcion,
-                        datos.StrSucursal,
+                        datos.StrCuentaNIIF,
+                        datos.StrCuentaPCGA,
                         datos.StrCCosto,
-                        datos.StrSubCCosto,
                         datos.IntConsecutivo,
                         datos.IntIncrementa,
                         datos.IntFormatoEgreso,
                         datos.IntTipoCuenta,
-                        datos.IntConsElectronica,
                         datos.StrEntidad,
                         datos.IntAch,
-                        datos.StrOficina,
-                        datos.StrComercioConfigId,
-                        datos.StrComercioConfigDescrip,
+                        datos.StrTercero,
+                        datos.StrNumCuenta,
                         datos.IdSeguridad
 
                     }
@@ -230,19 +224,17 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                     {
                         datos.StrIdBanco,
                         datos.StrDescripcion,
-                        datos.StrSucursal,
+                        datos.StrCuentaNIIF,
+                        datos.StrCuentaPCGA,
                         datos.StrCCosto,
-                        datos.StrSubCCosto,
                         datos.IntConsecutivo,
                         datos.IntIncrementa,
                         datos.IntFormatoEgreso,
                         datos.IntTipoCuenta,
-                        datos.IntConsElectronica,
                         datos.StrEntidad,
                         datos.IntAch,
                         datos.StrTercero,
-                        datos.StrComercioConfigId,
-                        datos.StrComercioConfigDescrip,
+                        datos.StrNumCuenta,
                         datos.IdSeguridad
                     }
                 };
@@ -290,19 +282,17 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                     {
                         datos.StrIdBanco,
                         datos.StrDescripcion,
-                        datos.StrSucursal,
+                        datos.StrCuentaNIIF,
+                        datos.StrCuentaPCGA,
                         datos.StrCCosto,
-                        datos.StrSubCCosto,
                         datos.IntConsecutivo,
                         datos.IntIncrementa,
                         datos.IntFormatoEgreso,
                         datos.IntTipoCuenta,
-                        datos.IntConsElectronica,
                         datos.StrEntidad,
                         datos.IntAch,
                         datos.StrTercero,
-                        datos.StrComercioConfigId,
-                        datos.StrComercioConfigDescrip,
+                        datos.StrNumCuenta,
                         datos.IdSeguridad
                     }
                 };

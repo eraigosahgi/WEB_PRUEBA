@@ -124,26 +124,30 @@ namespace HGICtrlGeneral.ImpuestosUnidades
         /// Actualizar
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
+        /// <param name="codigo">código actual</param>
         /// <returns>objeto</returns>
         public TblBancos Actualizar(TblBancos objeto, string codigo)
         {
             TblBancos objeto_retorno = null;
+
+            objeto.StrSucursal = "0";
+            objeto.StrSubCCosto = "0";
+            objeto.IntConsElectronica = 0;
+            objeto.StrComercioConfigId = "0";
+            objeto.StrComercioConfigDescrip = "0";
 
             try
             {
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                objeto.StrSucursal = "0";
-                objeto.StrSubCCosto = "0";
-                objeto.IntConsElectronica = 0;
-                objeto.StrComercioConfigId = "0";
-                objeto.StrComercioConfigDescrip = "0";
-
-
                 if (string.IsNullOrEmpty(codigo))
                     codigo = objeto.StrIdBanco;
 
+                objeto_retorno = Consultar(objeto.StrIdBanco);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
 
 
                 //Se crea lista de parametros	
@@ -154,46 +158,39 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                     new SqlParameter("@StrDescripcion", objeto.StrDescripcion),
                     new SqlParameter("@StrCuentaNIIF", objeto.StrCuentaNIIF),
                     new SqlParameter("@StrCuentaPCGA", objeto.StrCuentaPCGA),
-                    new SqlParameter("@StrSucursal", objeto.StrSucursal),
+                    new SqlParameter("@StrNumCuenta", objeto.StrNumCuenta),
+                    new SqlParameter("@IntTipoCuenta", objeto.IntTipoCuenta),
                     new SqlParameter("@StrCCosto", objeto.StrCCosto),
-                    new SqlParameter("@StrSubCCosto", objeto.StrSubCCosto),
                     new SqlParameter("@IntConsecutivo", objeto.IntConsecutivo),
                     new SqlParameter("@IntIncrementa", objeto.IntIncrementa),
                     new SqlParameter("@IntFormatoEgreso", objeto.IntFormatoEgreso),
-                    new SqlParameter("@IntTipoCuenta", objeto.IntTipoCuenta),
-                    new SqlParameter("@IntConsElectronica", objeto.IntConsElectronica),
                     new SqlParameter("@StrEntidad", objeto.StrEntidad),
                     new SqlParameter("@StrTercero", objeto.StrTercero),
                     new SqlParameter("@IntAch", objeto.IntAch),
-                    new SqlParameter("@StrComercioConfigId", objeto.StrComercioConfigId),
-                    new SqlParameter("@StrComercioConfigDescrip", objeto.StrComercioConfigDescrip),
                     new SqlParameter("@IdSeguridad", objeto.IdSeguridad)
                 };
 
-                string cambio_codigo = (codigo != objeto.StrIdBanco) ? "StrIdBanco = @StrIdBanco," : string.Empty;
+                string cambio_codigo = (codigo != objeto.StrIdBanco) ? "StrIdBanco = @codigo," : string.Empty;
 
                 string sql_script = string.Format("UPDATE TblBancos set {0} ", cambio_codigo)
                 + "StrDescripcion = @StrDescripcion, "
                 + "StrCuentaNIIF = @StrCuentaNIIF, "
                 + "StrCuentaPCGA = @StrCuentaPCGA, "
-                + "StrSucursal = @StrSucursal, "
+                + "StrNumCuenta = @StrNumCuenta, "
                 + "StrCCosto = @StrCCosto, "
                 + "IntConsecutivo = @IntConsecutivo, "
                 + "IntIncrementa = @IntIncrementa, "
                 + "IntFormatoEgreso = @IntFormatoEgreso, "
                 + "IntTipoCuenta = @IntTipoCuenta, "
-                + "IntConsElectronica = @IntConsElectronica, "
                 + "StrEntidad = @StrEntidad, "
                 + "IntAch = @IntAch, "
                 + "StrTercero = @StrTercero, "
-                + "StrComercioConfigId = @StrComercioConfigId, "
-                + "StrComercioConfigDescrip = @StrComercioConfigDescrip, "
                 + "IdSeguridad = @IdSeguridad "
                 + "WHERE StrIdBanco = @codigo";
 
                 var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
-                objeto_retorno = Consultar(objeto.StrIdBanco);
+                objeto_retorno = this.Edit(objeto);
 
             }
             catch (Exception e)
@@ -206,9 +203,10 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
 
-            return objeto_retorno;
+            return objeto;
         }
-        #endregion
+
+        #endregion 
 
         #region Eliminar
         /// <summary>
@@ -242,5 +240,6 @@ namespace HGICtrlGeneral.ImpuestosUnidades
         }
 
         #endregion
+
     }
 }
