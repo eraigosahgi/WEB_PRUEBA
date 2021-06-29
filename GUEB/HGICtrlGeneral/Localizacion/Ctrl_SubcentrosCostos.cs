@@ -35,7 +35,9 @@ namespace HGICtrlGeneral.Localizacion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Add(objeto);
+                objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+                objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
 			{
