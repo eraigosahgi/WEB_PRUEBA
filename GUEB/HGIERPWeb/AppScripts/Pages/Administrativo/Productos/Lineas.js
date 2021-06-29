@@ -133,7 +133,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                     width: "auto",
                     cellTemplate: function (container, options) {
 
-                       
+
 
                         Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                         Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
@@ -171,18 +171,13 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                     dataField: "StrIdLinea",
                     caption: "Codigo",
                     dataType: "string",
-                    width: "20%",
+                    width: "50%",
                 },
                 {
                     caption: "Descripción",
                     dataField: "StrDescripcion",
                     dataType: "string"
-                },
-                 {
-                    caption: "UVT",
-                    dataField: "IntUVT",
-                    dataType: "Int"
-                 }
+                }
                 ]
 
 
@@ -315,17 +310,12 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         onValueChanged: function (data) {
             Datos_UVT = data.value;
         }
-
     }).dxValidator({
         validationGroup: ValidarGestionLineas,
         validationRules: [{
-            type: "required",
-            message: "Debe Indicar el UVT"
-        }, {
             type: "pattern",
             pattern: /^[^.,]+$/,
             message: "No se permite números decimales"
-
         }]
     });
 
@@ -461,7 +451,7 @@ app.controller('GestionLineasController', function GestionLineasController($scop
     limpiarLinea = function () {
         $("#txtIdLinea").dxTextBox({ disabled: false });
         $("#txtIdLinea").dxTextBox({ value: "" });
-        $("#txtDescripcion").dxTextBox({ value: "" }); 
+        $("#txtDescripcion").dxTextBox({ value: "" });
         $("#txtUVT").dxNumberBox({ value: "" });
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
