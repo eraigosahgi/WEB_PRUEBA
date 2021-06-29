@@ -373,6 +373,12 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         onValueChanged: function (data) {
             Datos_Turnos_IntHorasBase = data.value;
         }
+    }).dxValidator({
+        validationGroup: ValidarGestionTurnos,
+        validationRules: [{
+            type: "required",
+            message: "Debe indicar la hora base"
+        }]
     });
 
 
