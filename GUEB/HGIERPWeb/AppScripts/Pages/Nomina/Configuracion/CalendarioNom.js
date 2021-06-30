@@ -416,12 +416,6 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         onValueChanged: function (data) {
             Datos_CalendarioNom_IntFestivos = data.value;
         }
-    }).dxValidator({
-        validationGroup: ValidarGestionCalendarioNom,
-        validationRules: [{
-            type: "required",
-            message: "El festivo es requerido"
-        }]
     });
 
 
@@ -690,7 +684,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         $("#txtCalendarioNom_Mes").dxNumberBox({ value: "" });
         $("#txtCalendarioNom_Numero").dxNumberBox({ value: "" });
         $("#txtCalendarioNom_Descipcion").dxTextBox({ value: "" });
-        $("#txtCalendarioNom_Festivos").dxNumberBox({ value: "" });
+        $("#txtCalendarioNom_Festivos").dxNumberBox({ value: 0 });
         $("#txtCalendarioNom_Años").dxNumberBox({ value: datos_usuario[0].IntAnoAd });
         $("#txtCalendarioNom_Años").dxNumberBox({ disabled: true });
         $("#txtCalendarioNom_NovedadesPeriodo").dxCheckBox({ value: "" });
