@@ -22,18 +22,19 @@ AlmacenNetos = new DevExpress.data.ArrayStore({
 });
 
 var CodigoEmpleadoGlobal;
-var Datos_Empleado_Codigo = "",
-    Datos_Empleado_Nombre = "",
-    Datos_Empleado_PApellido = "",
-    Datos_Empleado_SApellido = "",
-    Datos_Empleado_PNombre = "",
-    Datos_Empleado_SNombre = "",
-    Datos_Empleado_Direccion = "",
-    Datos_Empleado_Mail = "",
-    Datos_Empleado_Estado = 0,
-    Datos_Empleado_IntHorasDia = 0,
-    Datos_Empleado_StrTipoSalario = "",
-    Datos_Empleado_IntContratoActual = 0;
+var
+Datos_Empleado_Codigo = "",
+Datos_Empleado_Nombre = "",
+Datos_Empleado_PApellido = "",
+Datos_Empleado_SApellido = "",
+Datos_Empleado_PNombre = "",
+Datos_Empleado_SNombre = "",
+Datos_Empleado_Direccion = "",
+Datos_Empleado_Mail = "",
+Datos_Empleado_IntEstado = 0,
+Datos_Empleado_IntHorasDia = 0,
+Datos_Empleado_StrTipoSalario = "",
+Datos_Empleado_IntContratoActual = 0;
 Datos_Empleado_IntSubTipoCotizante = 0;
 Datos_Empleado_IntSalarioIntegral = 0;
 Datos_Empleado_IntPagaTransporte = 0;
@@ -284,12 +285,14 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         validationRules: [{
             type: "required",
             message: "La identificación es requerida."
-        }, {
-            type: "stringLength",
-            max: 50,
-            min: 6,
-            message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6."
-        }]
+        },
+		{
+		    type: "stringLength",
+		    max: 50,
+		    min: 6,
+		    message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6."
+		}]
+
     });
 
     $("#txtEmpleado_Nombre").dxTextBox({
@@ -412,14 +415,15 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     });
 
 
+
     $("#txtEmpleado_Estado").dxRadioGroup({
         tabIndex: 8,
-        items: datos_Empleado_Estado,
+        items: datos_estado,
         layout: "horizontal",
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
         onValueChanged: function (data) {
-            Datos_Empleado_Estado = data.value;
+            Datos_Empleado_IntEstado = data.value;
         },
         onContentReady: function (e) {
             $('#txtEmpleado_Estado').keydown(function (data) {
@@ -433,8 +437,6 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             });
         }
     });
-
-
 
     /*  LABORAL  */
 
@@ -679,7 +681,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 StrSNombre: Datos_Empleado_SNombre,
                 StrDireccion: Datos_Empleado_Direccion,
                 StrMail: Datos_Empleado_Mail,
-                IntEstado: Datos_Empleado_Estado,
+                IntEstado: Datos_Empleado_IntEstado,
                 IntTurno: txt_hgi_Turno,
                 StrCiudadLab: txt_hgi_Ciudad,
                 IntHorasDia: Datos_Empleado_IntHorasDia,
@@ -743,7 +745,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
             }, function (response) {
-                $('#txtEmpleado_Id').focus();
+                $('#txt_filtro_TipoId').focus();
             });
         }
         //Editar
@@ -760,7 +762,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 StrSNombre: Datos_Empleado_SNombre,
                 StrDireccion: Datos_Empleado_Direccion,
                 StrMail: Datos_Empleado_Mail,
-                IntEstado: Datos_Empleado_Estado,
+                IntEstado: Datos_Empleado_IntEstado,
                 IntTurno: txt_hgi_Turno,
                 StrCiudadLab: txt_hgi_Ciudad,
                 IntHorasDia: Datos_Empleado_IntHorasDia,
@@ -831,7 +833,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 $("#PnlGestionEmpleados").hide();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }, function (response) {
-                $('#txtEmpleado_Id').focus();
+                $('#txt_filtro_TipoId').focus();
             });
         }
     }
@@ -910,7 +912,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleado_SNombre").dxTextBox({ value: data.StrSNombre });
         $("#txtEmpleado_Direccion").dxTextBox({ value: data.StrDireccion });
         $("#txtEmpleados_Mail").dxTextBox({ value: data.StrMail });
-        $("#txtEmpleado_Estado").dxRadioGroup({ value: data.IntEstado });
+        $("#txtEmpleado_Estado").dxRadioGroup({value: datos_estado[SeleccionarItem(datos_estado, data.IntEstado)].Codigo });
         Set_TipoId(data.StrTipoId);
         Set_Turno((data.IntTurno == 0) ? "0" : data.IntTurno);
         Set_Ciudad(data.StrCiudadLab);
@@ -942,20 +944,20 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleado_SNombre").dxTextBox({ value: "" });
         $("#txtEmpleado_Direccion").dxTextBox({ value: "" });
         $("#txtEmpleados_Mail").dxTextBox({ value: "" });
-        $("#txtEmpleado_Estado").dxRadioGroup({ value: false });
+        $("#txtEmpleado_Estado").dxRadioGroup({ value: "" });
         Set_TipoId("");
         Set_Turno("");
         Set_Ciudad("");
         $("#txtEmpleado_Horas_Diaras").dxNumberBox({ value: "" });
-        $("#txtEmpleado_TipoSalario").dxSelectBox({ value: false });
+        $("#txtEmpleado_TipoSalario").dxSelectBox({ value: "" });
         $("#txtEmpleado_ContratoActual").dxNumberBox({ value: "" });
-        $("#txtEmpleado_SubTipoCotizante").dxSelectBox({ value: false });
+        $("#txtEmpleado_SubTipoCotizante").dxSelectBox({ value: "" });
         $("#txtEmpleado_SalarioIntegral").dxCheckBox({ value: "" });
         $("#txtEmpleado_SubsidioTransporte").dxCheckBox({ value: "" });
         $("#txtEmpleado_RiesgoAFP").dxCheckBox({ value: "" });
         Set_FormaPago("");
         $("#txtEmpleado_Cuenta").dxTextBox({ value: "" });
-        $("#txtEmpleado_TipoCuenta").dxSelectBox({ value: false });
+        $("#txtEmpleado_TipoCuenta").dxSelectBox({ value: "" });
         Set_EntidadFinanciera("");
 
 
@@ -1392,7 +1394,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 });
 
 //Campo IntEstado.
-var datos_Empleado_Estado = [
+var datos_estado = [
     { Codigo: 1, Descripcion: 'Activo', },
     { Codigo: 0, Descripcion: 'Inactivo', }
 ];

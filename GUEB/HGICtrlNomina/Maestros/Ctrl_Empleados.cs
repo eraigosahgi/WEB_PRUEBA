@@ -85,7 +85,7 @@ namespace HGICtrlNomina.Maestros
         }
 
         #endregion 
-
+ 
         #region Actualizar
         /// <summary>
         /// Actualizar
@@ -96,6 +96,7 @@ namespace HGICtrlNomina.Maestros
         public TblEmpleados Actualizar(TblEmpleados objeto)
         {
             TblEmpleados objeto_retorno = null;
+
             objeto_retorno = Convertir(objeto);
 
             try
@@ -104,6 +105,7 @@ namespace HGICtrlNomina.Maestros
                     throw new ApplicationException("No se encontraron datos.");
 
                 objeto_retorno = Consultar(objeto.StrIdEmpleado);
+
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
@@ -142,6 +144,7 @@ namespace HGICtrlNomina.Maestros
                 objeto_retorno.StrEntidadF = objeto.StrEntidadF;
                 #endregion
 
+
                 objeto_retorno = this.Edit(objeto_retorno);
 
             }
@@ -158,7 +161,7 @@ namespace HGICtrlNomina.Maestros
             return objeto_retorno;
         }
 
-        #endregion Actualizar
+        #endregion 
 
         #region Eliminar
         /// <summary>
@@ -196,74 +199,70 @@ namespace HGICtrlNomina.Maestros
         #region Convertir
         public TblEmpleados Convertir(TblEmpleados objeto)
         {
-            TblEmpleados objeto_retorno = new TblEmpleados();
-
-            objeto_retorno = objeto;
 
             try
             {
-
-                objeto_retorno.StrIdentificacion = "0";
-                objeto_retorno.StrCiudadDoc = "0";
-                objeto_retorno.IntDv = "0";
-                objeto_retorno.StrCiudadDir = "0";
-                objeto_retorno.StrTelefono1 = "0";
-                objeto_retorno.StrTelefono2 = "0";
-                objeto_retorno.StrTelefono3 = "0";
-                objeto_retorno.StrFax = "0";
-                objeto_retorno.StrBeeper = "0";
-                objeto_retorno.StrCelular = "0";
-                objeto_retorno.DatFecNac = (DateTime)Cl_Fecha.GetFecha();
-                objeto_retorno.StrCiudadNac = "0";
-                objeto_retorno.StrEstadoCivil = 0;
-                objeto_retorno.StrCategoria = "0";
-                objeto_retorno.IntRegimen = "0";
-                objeto_retorno.StrTipoSangre = "0";
-                objeto_retorno.BolSexo = 0;
-                objeto_retorno.StrConyugue = "0";
-                objeto_retorno.StrEscolaridad = "0";
-                objeto_retorno.IntHijos = 0;
-                objeto_retorno.IntVivienda = 0;
-                objeto_retorno.IntVehiculo = 0;
-                objeto_retorno.StrCargo = "0";
-                objeto_retorno.IntEmpresaE = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-                objeto_retorno.StrSucursal = "01";
-                objeto_retorno.StrCCosto = "0";
-                objeto_retorno.StrSubCCosto = "0";
-                objeto_retorno.StrFondoPensiones = "0";
-                objeto_retorno.StrFondoCesantias = "0";
-                objeto_retorno.StrFondoSalud = "0";
-                objeto_retorno.StrPuesto = "0";
-                objeto_retorno.StrASF = "0";
-                objeto_retorno.StrTarifaArp = "01";
-                objeto_retorno.StrCodTarEspAFP = "0";
-                objeto_retorno.InTUpcAdicional = 0;
-                objeto_retorno.StrBeneficiarioPacto = "0";
-                objeto_retorno.StrCiudadBanco = "0";
-                objeto_retorno.StrCodigoBanco = "0";
-                objeto_retorno.StrCodigoBanco = "0";
-                objeto_retorno.IntPignoracion = 0;
-                objeto_retorno.IntValorHora = 0;
-                objeto_retorno.IntVacaciones = 0;
-                objeto_retorno.IntMarcado = 0;
-                objeto_retorno.IntProcRf = 0;
-                objeto_retorno.IntPorcentajeRfP2 = 0;
-                objeto_retorno.IntAportePension = 0;
-                objeto_retorno.IntApoVolPension = 0;
-                objeto_retorno.IntMedPrepEdu = 0;
-                objeto_retorno.IntAporteAFC = 0;
-                objeto_retorno.IntEduViv = 0;
-                objeto_retorno.IntPersonasCargo = 0;
-                objeto_retorno.IntAporteSalud = 0;
-                objeto_retorno.IntPromedioRf = 0;
-                objeto_retorno.IntAuditaRf = 0;
-                objeto_retorno.IntDeclaraRenta = 0;
-                objeto_retorno.StrAnotaciones = "0";
-                objeto_retorno.StrTipoIdAnt = "0";
-                objeto_retorno.StrIdentificacionAnt = "0";
-                objeto_retorno.IntExtranjeroNoCotizaPension = 0;
-                objeto_retorno.IntColombianoExterior = 0;
-                objeto_retorno.StrCondicionEspecial = "0";
+                objeto.StrIdentificacion = "0";
+                objeto.StrCiudadDoc = "0";
+                objeto.IntDv = "0";
+                objeto.StrCiudadDir = "0";
+                objeto.StrTelefono1 = "0";
+                objeto.StrTelefono2 = "0";
+                objeto.StrTelefono3 = "0";
+                objeto.StrFax = "0";
+                objeto.StrBeeper = "0";
+                objeto.StrCelular = "0";
+                objeto.DatFecNac = (DateTime)Cl_Fecha.GetFecha();
+                objeto.StrCiudadNac = "0";
+                objeto.StrEstadoCivil = 0;
+                objeto.StrCategoria = "0";
+                objeto.IntRegimen = "0";
+                objeto.StrTipoSangre = "0";
+                objeto.BolSexo = 0;
+                objeto.StrConyugue = "0";
+                objeto.StrEscolaridad = "0";
+                objeto.IntHijos = 0;
+                objeto.IntVivienda = 0;
+                objeto.IntVehiculo = 0;
+                objeto.StrCargo = "0";
+                objeto.IntEmpresaE = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                objeto.StrSucursal = "01";
+                objeto.StrCCosto = "0";
+                objeto.StrSubCCosto = "0";
+                objeto.StrFondoPensiones = "0";
+                objeto.StrFondoCesantias = "0";
+                objeto.StrFondoSalud = "0";
+                objeto.StrPuesto = "0";
+                objeto.StrASF = "0";
+                objeto.StrTarifaArp = "01";
+                objeto.StrCodTarEspAFP = "0";
+                objeto.InTUpcAdicional = 0;
+                objeto.StrBeneficiarioPacto = "0";
+                objeto.StrCiudadBanco = "0";
+                objeto.StrCodigoBanco = "0";
+                objeto.StrCodigoBanco = "0";
+                objeto.IntPignoracion = 0;
+                objeto.IntValorHora = 0;
+                objeto.IntVacaciones = 0;
+                objeto.IntMarcado = 0;
+                objeto.IntProcRf = 0;
+                objeto.IntPorcentajeRfP2 = 0;
+                objeto.IntAportePension = 0;
+                objeto.IntApoVolPension = 0;
+                objeto.IntMedPrepEdu = 0;
+                objeto.IntAporteAFC = 0;
+                objeto.IntEduViv = 0;
+                objeto.IntPersonasCargo = 0;
+                objeto.IntAporteSalud = 0;
+                objeto.IntPromedioRf = 0;
+                objeto.IntAuditaRf = 0;
+                objeto.IntDeclaraRenta = 0;
+                objeto.StrAnotaciones = "0";
+                objeto.StrTipoIdAnt = "0";
+                objeto.StrIdentificacionAnt = "0";
+                objeto.IntExtranjeroNoCotizaPension = 0;
+                objeto.IntColombianoExterior = 0;
+                objeto.StrCondicionEspecial = "0";
                 
 
             }
@@ -278,7 +277,7 @@ namespace HGICtrlNomina.Maestros
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
 
-            return objeto_retorno;
+            return objeto;
 
         }
         #endregion
