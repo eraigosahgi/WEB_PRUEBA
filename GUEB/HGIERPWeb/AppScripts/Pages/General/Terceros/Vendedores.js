@@ -85,7 +85,7 @@ app.controller('ConsultaVendedoresController', function ConsultaVendedoresContro
                                 {
                                     location: "after",
                                     widget: "dxButton",
-                                    visible: Agregar,                                    options: {
+                                    visible: Agregar, options: {
                                         icon: "add", elementAttr: { title: "Nuevo" },
                                         onClick: function () {
                                             VendedoresIrAGestion();
@@ -110,7 +110,7 @@ app.controller('ConsultaVendedoresController', function ConsultaVendedoresContro
                     width: "auto",
                     cellTemplate: function (container, options) {
 
-                        
+
 
                         Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                         Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
@@ -180,7 +180,7 @@ app.controller('ConsultaVendedoresController', function ConsultaVendedoresContro
                         valueExpr: "codigo"
                     }
 
-        
+
 
                 }, {
 
@@ -188,7 +188,7 @@ app.controller('ConsultaVendedoresController', function ConsultaVendedoresContro
                     dataField: "StrSucursal",
                     dataType: "string",
 
-   
+
                 }
 
                 ]
@@ -256,7 +256,7 @@ app.controller('ConsultaVendedoresController', function ConsultaVendedoresContro
         }
     }
 
-        var lista_estados = [{ codigo: "0", descripcion: "Inactivo" }, { codigo: "1", descripcion: "Activo" }];
+    var lista_estados = [{ codigo: "0", descripcion: "Inactivo" }, { codigo: "1", descripcion: "Activo" }];
 
 });
 
@@ -371,10 +371,6 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
     }).dxValidator({
         validationGroup: ValidarGestionVendedores,
         validationRules: [{
-            type: "required",
-            message: "La lista de precios es obligatoria."
-
-        },{
             type: "stringLength",
             max: 50,
             min: 0,
@@ -656,12 +652,12 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         $("#txtVendedores_Nombre").dxTextBox({ value: "" });
         Set_txtMaestroVendedores_Cargo("");
         Set_txtMaestroVendedores_ReporteA("");
-        $("#txtVendedores_ListaPr").dxNumberBox({ value: "" });
+        $("#txtVendedores_ListaPr").dxNumberBox({ value: ""});
         Set_txtMaestroVendedores_Referencia(""),
         $("#txtVendedores_Dato").dxTextBox({ value: "" }),
         Set_txtMaestroVendedores_Sucursal(""),
         $("#txtVendedores_Clave").dxTextBox({ value: "" });
-        $("#txtVendedores_Activo").dxCheckBox({ value: false });
+        $("#txtVendedores_Activo").dxCheckBox({ value: "" });
 
 
         Proceso = "Nuevo";

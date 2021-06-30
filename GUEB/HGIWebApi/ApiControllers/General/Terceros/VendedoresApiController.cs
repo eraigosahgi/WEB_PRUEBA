@@ -169,7 +169,7 @@ namespace HGIWebApi.ApiControllers
                     {
                         d.StrIdVendedor,
                         d.StrNombre,
-                        d.StrCargo,                      
+                        d.StrCargo,
                         d.StrSupervisor,
                         d.IntListaPrecios,
                         d.StrReferencia,

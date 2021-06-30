@@ -13,6 +13,7 @@ namespace HGICtrlGeneral.Terceros
 {
     public class Ctrl_Vendedores : BaseObject<TblVendedores>
     {
+        public object IntListaPrecios { get; private set; }
 
         #region Constructores 
 
@@ -70,6 +71,7 @@ namespace HGICtrlGeneral.Terceros
 
                 if (string.IsNullOrEmpty(codigo))
                     codigo = objeto.StrIdVendedor;
+
 
                 //Se crea lista de parametros	
                 List<SqlParameter> sql_parametros = new List<SqlParameter>()
