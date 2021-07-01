@@ -438,7 +438,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
 
 
-    SrvDatosFijos.ConsultarTiposBancos().then(function (Datos) {
+    SrvDatosFijos.ConsultarTipoBancos().then(function (Datos) {
         $("#txtBancos_Tipo").dxSelectBox({
             tabIndex: 6,
             dataSource: Datos,
