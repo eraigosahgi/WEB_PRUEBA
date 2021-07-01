@@ -97,6 +97,15 @@ namespace HGICtrlGeneral.ImpuestosUnidades
         {
             TblBancos objeto_retorno = null;
 
+            objeto.StrOficina = "0";
+            objeto.StrId1 = "0";
+            objeto.StrSubCCosto = "0";
+            objeto.StrSucursal = "0";
+            objeto.StrComercioConfigId = "0";
+            objeto.IntConsElectronica = 0;
+            objeto.StrComercioConfigDescrip = "0";
+
+
             try
             {
                 if (objeto == null)
@@ -130,11 +139,14 @@ namespace HGICtrlGeneral.ImpuestosUnidades
         {
             TblBancos objeto_retorno = null;
 
-            objeto.StrSucursal = "0";
+            objeto.StrOficina = "0";
+            objeto.StrId1 = "0";
             objeto.StrSubCCosto = "0";
-            objeto.IntConsElectronica = 0;
+            objeto.StrSucursal = "0";
             objeto.StrComercioConfigId = "0";
+            objeto.IntConsElectronica = 0;
             objeto.StrComercioConfigDescrip = "0";
+
 
             try
             {
