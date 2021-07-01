@@ -49,6 +49,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                             d.StrDireccion,
                             d.StrTelefono,
                             d.StrResponsable,
+                            d.StrTercero,
                             d.IntEstado,
                             d.IntListaPrecio,
 
@@ -110,6 +111,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                         bodega.StrDireccion,
                         bodega.StrTelefono,
                         bodega.StrResponsable,
+                        bodega.StrTercero,
                         bodega.IntEstado,
                         bodega.IntListaPrecio,
                         
@@ -163,6 +165,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                         datos.StrDireccion,
                         datos.StrTelefono,
                         datos.StrResponsable,
+                        datos.StrTercero,
                         datos.IntEstado,
                         datos.IntListaPrecio,
                     }
@@ -212,6 +215,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                         datos.StrDireccion,
                         datos.StrTelefono,
                         datos.StrResponsable,
+                        datos.StrTercero,
                         datos.IntEstado,
                         datos.IntListaPrecio,
                     }
@@ -265,6 +269,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                         datos.StrDireccion,
                         datos.StrTelefono,
                         datos.StrResponsable,
+                        datos.StrTercero,
                         datos.IntEstado,
                         datos.IntListaPrecio,
 

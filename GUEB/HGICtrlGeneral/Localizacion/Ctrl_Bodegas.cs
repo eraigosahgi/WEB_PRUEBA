@@ -119,6 +119,7 @@ namespace HGICtrlGeneral.Localizacion
                 objeto_retorno.StrDireccion = objeto.StrDireccion;
                 objeto_retorno.StrTelefono = objeto.StrTelefono;
                 objeto_retorno.StrResponsable = objeto.StrResponsable;
+                objeto_retorno.StrTercero = objeto.StrTercero;
                 objeto_retorno.IntEstado = objeto.IntEstado;
                 objeto_retorno.IntListaPrecio = objeto.IntListaPrecio;
 

@@ -5,7 +5,7 @@ AlmacenBodegas = new DevExpress.data.ArrayStore({
     data: Bodegas_Storage
 });
 //Cotrolador de Consulta de Grid
-app.controller('ConsultaBodegasController', function ConsultaBodegasController($scope, $rootScope, $location, SrvBodegas, SrvDatosFijos) {
+app.controller('ConsultaBodegasController', function ConsultaBodegasController($scope, $rootScope, $location, SrvBodegas, SrvDatosFijos, SrvComboTabla) {
 
     //Se definen titulos para la pagina y su ubicación
     $('#lbltituloPagina').text("Maestro de Bodegas");
@@ -195,7 +195,7 @@ app.controller('ConsultaBodegasController', function ConsultaBodegasController($
 
 
 //Controlador de gestión de la Bodega
-app.controller('GestionBodegasController', function GestionBodegasController($scope, $rootScope, $location, SrvBodegas, SrvDatosFijos) {
+app.controller('GestionBodegasController', function GestionBodegasController($scope, $rootScope, $location, SrvBodegas, SrvDatosFijos, SrvComboTabla) {
 
     var Datos_IntIdBodega = 0,
 		Datos_StrBodega = "",
@@ -204,6 +204,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 		Datos_StrResponsable = "",
 		Datos_IntEstado = 0,
 		Datos_IntListaPrecio = 0;
+        Datos_StrTercero = "";
 
 
     var ValidarGestionBodegas = "ValidarGestionBodegas";
@@ -262,9 +263,6 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
     }).dxValidator({
         validationGroup: ValidarGestionBodegas,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar la dirección."
-        }, {
             type: "stringLength",
             max: 50,
             min: 0,
@@ -281,9 +279,6 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
     }).dxValidator({
         validationGroup: ValidarGestionBodegas,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar el teléfono."
-        }, {
             type: "stringLength",
             max: 50,
             min: 0,
@@ -300,9 +295,6 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
     }).dxValidator({
         validationGroup: ValidarGestionBodegas,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar el responsable."
-        }, {
             type: "stringLength",
             max: 50,
             min: 0,
@@ -310,10 +302,25 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
         }]
     });
 
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: "Tercero",
+        Nombre: 'txtTerceros',
+        urlapi: '/api/Terceros/Consultar?cuenta_movimiento=true&valida_permiso=false',
+        ValidarVacio: true,
+        index: 23101315,
+        LargoCodigo: 4,
+        LargoTexto: 8,
+        Grupo_Validacion: ValidarGestionBodegas
+    }).then(function (Datos) {
+        $scope.txtTerceros = Datos;
+    });
+
+
+
     SrvDatosFijos.ConsultarTiposBodegas().then(function (Datos) {
-        //Datos_IntListaPrecio = Datos;
         $("#txtListaPrecios").dxSelectBox({
-            tabIndex: 23101315,
+            tabIndex: 23101316,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
@@ -329,7 +336,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 
 
     $("#txtEstado").dxRadioGroup({
-        tabIndex: 23101316,
+        tabIndex: 23101317,
         items: datos_IntEstado,
         layout: "vertical",
         displayExpr: "Descripcion",
@@ -348,7 +355,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 
     //Botón guardar
     $("#BtnActualizarBodega").dxButton({
-        tabIndex: 23101317,
+        tabIndex: 23101318,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -363,7 +370,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
     });
 
     $("#BtnCancelarBodega").dxButton({
-        tabIndex: 23101318,
+        tabIndex: 23101319,
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -381,8 +388,9 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
                 IntIdBodega: Datos_IntIdBodega,
                 StrBodega: Datos_StrBodega,
                 StrResponsable: Datos_StrResponsable,
+                StrTercero: txt_hgi_txtTerceros,
                 StrDireccion: Datos_StrDireccion,
-                StrTelefono: Datos_StrTelefono,     
+                StrTelefono: Datos_StrTelefono,
                 IntEstado: Datos_IntEstado,
                 IntListaPrecio: Datos_IntListaPrecio,
             });
@@ -393,6 +401,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
                     IntIdBodega: Datos_IntIdBodega,
                     StrBodega: Datos_StrBodega,
                     StrResponsable: Datos_StrResponsable,
+                    StrTercero: txt_hgi_txtTerceros,
                     StrDireccion: Datos_StrDireccion,
                     StrTelefono: Datos_StrTelefono,
                     IntEstado: Datos_IntEstado,
@@ -417,6 +426,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
                 IntIdBodega: Datos_IntIdBodega,
                 StrBodega: Datos_StrBodega,
                 StrResponsable: Datos_StrResponsable,
+                StrTercero: txt_hgi_txtTerceros,
                 StrDireccion: Datos_StrDireccion,
                 StrTelefono: Datos_StrTelefono,
                 IntEstado: Datos_IntEstado,
@@ -429,6 +439,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
                     IntIdBodega: Datos_IntIdBodega,
                     StrBodega: Datos_StrBodega,
                     StrResponsable: Datos_StrResponsable,
+                    StrTercero: txt_hgi_txtTerceros,
                     StrDireccion: Datos_StrDireccion,
                     StrTelefono: Datos_StrTelefono,
                     IntEstado: Datos_IntEstado,
@@ -486,10 +497,12 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
         $("#txtResponsable").dxTextBox({ value: data.StrResponsable });
         $("#txtListaPrecios").dxSelectBox({ value: data.IntListaPrecio });
         $("#txtEstado").dxRadioGroup({ value: datos_IntEstado[SeleccionarItem(datos_IntEstado, data.IntEstado)].Codigo });
+        Set_txtTerceros(data.StrTercero);
+
 
         Proceso = "Editar";
         setTimeout(function () {
-            $('input[name="controlDescripcion"]').focus();
+            $('input[name="controlDescripcionfocus"]').focus();
         }, 100);
 
     }
@@ -501,14 +514,15 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
         $("#txtDireccion").dxTextBox({ value: "" });
         $("#txtTelefono").dxTextBox({ value: "" });
         $("#txtResponsable").dxTextBox({ value: "" });
-        $("#txtListaPrecios").dxSelectBox({ value: false });
-        $("#txtEstado").dxRadioGroup({ value: false });
+        $("#txtListaPrecios").dxSelectBox({ value: "" });
+        $("#txtEstado").dxRadioGroup({ value: "" });
+        Set_txtTerceros("");
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
     }
 
-    
+
 
     document.addEventListener('keyup', function (evt) {
         //Validamos tecla F2 para actualizar
