@@ -501,9 +501,12 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 
 
         Proceso = "Editar";
+        //Deshabilitamos el control de cógido
+        $("#txtIdBodega").dxTextBox({ disabled: true });
         setTimeout(function () {
-            $('input[name="controlDescripcionfocus"]').focus();
-        }, 100);
+            //Enviamos el foco a la descripción del registro
+            $('input[name="controlDescripcion"]').focus();
+        }, 500);
 
     }
 
