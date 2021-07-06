@@ -800,7 +800,8 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		Set_ConceptosNomPeriodicidad(data.StrPeriodicidad);
 		Set_ConceptosNomGrupoLiquidacion(data.IntGrupo);
 		Set_ConceptosNomAusentismo(data.IntTipoAusentismo);
-		$("#txtConceptosNom_IntPorcentajeBase").dxNumberBox({ value: data.IntPorcentajeBase });
+		$("#txtConceptosNom_IntPorcentajeBase").dxNumberBox({ value: data.IntPorcentajeBase });		
+		$("#txtConceptosNom_IntRestaHorasBase").dxCheckBox({ value: data.IntRestaHorasBase });
 
 		//CAMPOS PESTAÑA BASE ACUMULADOS
 		$("#txtConceptosNom_IntOperacion").dxRadioGroup({ value: data.IntOperacion });
@@ -1180,6 +1181,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		Set_ConceptosNomGrupoLiquidacion("");
 		Set_ConceptosNomAusentismo("");
 		$("#txtConceptosNom_IntPorcentajeBase").dxNumberBox({ value: 0 });
+		$("#txtConceptosNom_IntRestaHorasBase").dxCheckBox({ value: false });
 
 		//CAMPOS PESTAÑA BASE ACUMULADOS
 		$("#txtConceptosNom_IntOperacion").dxRadioGroup({ value: 0 });
