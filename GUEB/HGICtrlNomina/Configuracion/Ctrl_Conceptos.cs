@@ -76,6 +76,7 @@ namespace HGICtrlNomina.Configuracion
 				if (objeto_retorno == null)
 					throw new ApplicationException("Registro No encontrado.");
 
+				//Pestaña General
 				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
 				objeto_retorno.StrCodigoDian = objeto.StrCodigoDian;
 				objeto_retorno.IntFormaLiquida = objeto.IntFormaLiquida;
@@ -93,6 +94,9 @@ namespace HGICtrlNomina.Configuracion
 				objeto_retorno.IntPorcentajeBase = objeto.IntPorcentajeBase;
 				objeto_retorno.IntRecargo = objeto.IntRecargo;
 				objeto_retorno.IntValorBase = objeto.IntValorBase;
+
+				//Pestaña Base Acumulados
+				objeto_retorno.IntOperacion = objeto_retorno.IntOperacion;
 
 				objeto_retorno = this.Edit(objeto_retorno);
 			}
@@ -280,9 +284,13 @@ namespace HGICtrlNomina.Configuracion
 
 		private TblConceptosNom Completar(TblConceptosNom objeto)
 		{
+			//Pestaña General
 			objeto.StrGrupoUGPP = "0";
 			objeto.StrUnidad = "Und";
 			objeto.StrConceptoDed = "0";
+
+			//Pestaña Base Acumulados
+			objeto.IntPorBaseParaFiscales = 100;
 
 			return objeto;
 		}

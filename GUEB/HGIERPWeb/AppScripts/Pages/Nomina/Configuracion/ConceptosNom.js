@@ -13,6 +13,7 @@ AlmacenConceptosNom = new DevExpress.data.ArrayStore({
 	data: ConceptosNom_Storage
 });
 
+//CAMPOS PESTAÑA GENERAL
 var
 Datos_StrIdConcepto = "",
 Datos_StrDescripcion = "",
@@ -32,6 +33,9 @@ Datos_IntValor = 0,
 Datos_IntBase = 0,
 Datos_IntPorcentajeBase = 1,
 Datos_IntRecargo = 0;
+
+//CAMPOS PESTAÑA BASE ACUMULADOS
+var Datos_IntOperacion = 0;
 
 var lista_conceptos_destino = [], lista_conceptos_origen = [], lista_seleccion_destino = [], lista_seleccion_origen = [];
 
@@ -255,6 +259,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 	});
 	/*** BOTONES ***/
 
+	/*** PESTAÑA GENERAL ***/
 	$("#txtConceptosNom_StrIdConcepto").dxTextBox({
 		name: "txtConceptosNom_StrIdConcepto",
 		accessKey: "txtConceptosNom_StrIdConcepto",
@@ -526,6 +531,26 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 			}
 		}
 	});
+	/*** PESTAÑA GENERAL ***/
+
+	/*** PESTAÑA BASE ACUMULADOS ***/
+	$("#txtConceptosNom_IntOperacion").dxRadioGroup({
+		items: datos_operaciones,
+		layout: "horizontal",
+		displayExpr: "Descripcion",
+		valueExpr: "Codigo",
+		accessKey: "txtConceptosNom_IntOperacion",
+		onValueChanged: function (data) {
+			Datos_IntOperacion = data.value;
+		}, onContentReady: function (e) {
+			$('#txtConceptosNom_IntOperacion').keydown(function (data) {
+				if (data.keyCode == 13 || data.keyCode == 113) {
+					TeclaEnterConceptoNom("txtConceptosNom_IntOperacion");
+				}
+			});
+		}
+	});
+	/*** PESTAÑA BASE ACUMULADOS ***/
 
 	//Función para validar cual es el siguiente campo
 	function TeclaEnterConceptoNom(campo) {
@@ -642,7 +667,8 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 						}
 					default:
 						{
-							setTimeout(function () { $('#BtnGuardarConceptosNom').focus(); }, intervalo_cambio);
+							CambiarTabConceptos("BaseAcumulados");
+							setTimeout(function () { $('#txtConceptosNom_IntOperacion').focus(); }, intervalo_cambio);
 							break;
 						}
 				}
@@ -658,7 +684,24 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 				}
 				break;
 
+			case "txtConceptosNom_IntOperacion":
+
+				break;
+
 		}
+	}
+
+	function CambiarTabConceptos(Tab) {
+
+		$("#Tab_ConceptosNom_General").removeClass("active");
+		$("#Tab_ConceptosNom_Content_General").removeClass("active");
+
+		$("#Tab_ConceptosNom_BaseAcumulados").removeClass("active");
+		$("#Tab_ConceptosNom_Content_BaseAcumulados").removeClass("active");
+
+		$("#Tab_ConceptosNom_" + Tab).addClass("active");
+		$("#Tab_ConceptosNom_Content_" + Tab).addClass("active");
+		$("#Tab_ConceptosNom_" + Tab).click();
 	}
 
 	function GuardarConceptoNom() {
@@ -729,6 +772,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		limpiarConceptoNom();
 		HabilitarCampos();
 		Proceso = "Nuevo";
+		CambiarTabConceptos("General");
 		$('input[accesskey="txtConceptosNom_StrIdConcepto"]').attr('id', 'txtConceptosNom_StrIdConcepto');
 		setTimeout(function () {
 			$('input[name="txtConceptosNom_StrIdConcepto"]').focus();
@@ -738,7 +782,8 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 	$rootScope.editarConceptoNom = function (data) {
 		CodigoConceptoNomGlobal = data.StrIdConcepto;
 		Proceso = "Editar";
-
+		
+		//CAMPOS PESTAÑA GENERAL
 		$("#txtConceptosNom_StrIdConcepto").dxTextBox({ value: data.StrIdConcepto, disabled: true });
 		$("#txtConceptosNom_StrDescripcion").dxTextBox({ value: data.StrDescripcion });
 		CodigoConceptoNomDIAN = data.StrCodigoDian;
@@ -757,9 +802,13 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		Set_ConceptosNomAusentismo(data.IntTipoAusentismo);
 		$("#txtConceptosNom_IntPorcentajeBase").dxNumberBox({ value: data.IntPorcentajeBase });
 
+		//CAMPOS PESTAÑA BASE ACUMULADOS
+		$("#txtConceptosNom_IntOperacion").dxRadioGroup({ value: data.IntOperacion });
+
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
 			$('input[name="txtConceptosNom_StrDescripcion"]').focus();
+			CambiarTabConceptos("General");
 		}, 500);
 	}
 
@@ -1113,6 +1162,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 	}
 
 	limpiarConceptoNom = function () {
+		//CAMPOS PESTAÑA GENERAL
 		$("#txtConceptosNom_StrIdConcepto").dxTextBox({ value: "", disabled: false });
 		$("#txtConceptosNom_StrDescripcion").dxTextBox({ value: "" });
 		Set_ConceptoNomDIAN("");
@@ -1130,6 +1180,9 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		Set_ConceptosNomGrupoLiquidacion("");
 		Set_ConceptosNomAusentismo("");
 		$("#txtConceptosNom_IntPorcentajeBase").dxNumberBox({ value: 0 });
+
+		//CAMPOS PESTAÑA BASE ACUMULADOS
+		$("#txtConceptosNom_IntOperacion").dxRadioGroup({ value: 0 });
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
@@ -1169,6 +1222,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		}
 
 		var ObjConceptoNom = ({
+			//CAMPOS PESTAÑA GENERAL
 			StrIdConcepto: Datos_StrIdConcepto,
 			StrDescripcion: Datos_StrDescripcion,
 			StrCodigoDian: txt_hgi_ConceptoNomDIAN,
@@ -1188,6 +1242,9 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 			IntRecargo: Datos_IntRecargo,
 			IntValorBase: txt_hgi_ConceptosNomValorBase,
 			TblLiqConceptos: conceptos_liq,
+
+			//CAMPOS PESTAÑA BASE ACUMULADOS
+			IntOperacion: Datos_IntOperacion,
 		});
 		return ObjConceptoNom;
 	}
@@ -1251,7 +1308,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 			StrIdConcepto: data.StrIdConcepto,
 			StrPeriodicidad: data.StrPeriodicidad,
 			StrUnidad: data.StrUnidad,
-			StrCodigoDian: data.StrCodigoDian
+			StrCodigoDian: data.StrCodigoDian,
 		};
 
 		return ObjConceptoNom;
@@ -1353,3 +1410,4 @@ var datos_operaciones = [
 { Codigo: -1, Descripcion: 'Resta', },
 { Codigo: 0, Descripcion: 'Ninguna', },
 ];
+
