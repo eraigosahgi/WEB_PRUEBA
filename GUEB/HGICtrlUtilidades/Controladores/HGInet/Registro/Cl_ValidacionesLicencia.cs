@@ -39,6 +39,7 @@ namespace HGICtrlUtilidades
 						CodigosAplicativo.HGInetSmart.GetHashCode().ToString(),
 						CodigosAplicativo.Happgi.GetHashCode().ToString(),
 						CodigosAplicativo.HGIEcommerce.GetHashCode().ToString(),
+						CodigosAplicativo.HGInetServiciosWeb.GetHashCode().ToString(),
 					};
 
 
@@ -232,14 +233,11 @@ namespace HGICtrlUtilidades
 
 					if (respuesta_licencia != null)
 					{
-						// si la respuesta es Ok, se almacena la información de la licencia.
+						//Si la Notifiacion contiene datos, retorna exc
 						if (respuesta_licencia.Notificacion != null)
-						{
-							if (respuesta_licencia.Notificacion.Codigo == NotificacionCodigo.OK)
-							{
-								AlmacenarLicencia(ruta_licencia, ruta_licencia_completa, respuesta_licencia);
-							}
-						}
+							throw new ApplicationException(respuesta_licencia.Notificacion.Mensaje);
+						else
+							AlmacenarLicencia(ruta_licencia, ruta_licencia_completa, respuesta_licencia);
 					}
 				}
 

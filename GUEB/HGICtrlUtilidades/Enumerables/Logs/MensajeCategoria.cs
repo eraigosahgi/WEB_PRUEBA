@@ -10,6 +10,7 @@ namespace HGICtrlUtilidades
 	{
 		Servicio,
 		BaseDatos,
+		Dat,
 		Conexion,
 		ServicioDian,
 		Certificado,

@@ -1,0 +1,15 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="HGIData.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="HGI_DatClave" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">DS920321</Value>
+    </Setting>
+    <Setting Name="HGI_LlaveEncripcion" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">HgiNet#811021438</Value>
+    </Setting>
+    <Setting Name="HGI_DatNombreArchivo" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">HgiNet.dat</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

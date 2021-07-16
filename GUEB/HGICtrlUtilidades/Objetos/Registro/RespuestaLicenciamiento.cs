@@ -8,6 +8,9 @@ namespace HGICtrlUtilidades
 {
 	public class RespuestaLicenciamiento
 	{
+		public string CompaniaCodigo { get; set; }
+		public string CompaniaDescripcion { get; set; }
+		public string VersionERP { get; set; }
 		/// <summary>
 		/// Número de identificación de la empresa
 		/// </summary>

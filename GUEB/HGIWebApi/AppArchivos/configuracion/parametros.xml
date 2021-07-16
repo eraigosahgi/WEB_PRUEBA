@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Configuracion xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<Registros>
+
+		<ParametroRegistro>
+			<Nombre>ruta_dat</Nombre>
+			<Valor>\\Atila\aplicaciones\SoporteNet\atamayo\</Valor>
+			<Descripcion>ruta donde se encuentra el archivo .dat de HGI ERP</Descripcion>
+		</ParametroRegistro>
+
+		<ParametroRegistro>
+			<Nombre>codigo_cia</Nombre>
+			<Valor></Valor>
+			<Descripcion>Código de la compañía de los clientes Cloud</Descripcion>
+		</ParametroRegistro>
+
+	</Registros>
+</Configuracion>

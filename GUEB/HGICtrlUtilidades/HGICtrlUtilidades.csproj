@@ -155,8 +155,10 @@
     <Compile Include="Funciones\Cl_InfoConfiguracionServer.cs" />
     <Compile Include="Funciones\Cl_Listas.cs" />
     <Compile Include="Funciones\Cl_Mail.cs" />
+    <Compile Include="Funciones\Cl_ParametrosXml.cs" />
     <Compile Include="Funciones\Cl_Seguridad.cs" />
     <Compile Include="Funciones\Cl_Versiones.cs" />
+    <Compile Include="Funciones\Cl_Xml.cs" />
     <Compile Include="ManejoDatos\Cl_EjecutarSQL.cs" />
     <Compile Include="Objetos\Correos\Adjunto.cs" />
     <Compile Include="Objetos\Correos\MensajeContenido.cs" />
@@ -198,6 +200,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>RecursoDms.resx</DependentUpon>
     </Compile>
+    <Compile Include="Recursos\RecursoHGIServiciosWeb.Designer.cs" />
     <Compile Include="Recursos\RecursoMensajes.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -213,6 +216,7 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>RecursoDms.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Recursos\RecursoHGIServiciosWeb.resx" />
     <EmbeddedResource Include="Recursos\RecursoMensajes.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>RecursoMensajes.Designer.cs</LastGenOutput>

@@ -163,8 +163,13 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="AppArchivos\Configuracion\parametros.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="AppEmails\plantilla_restablecer_clave.html" />
     <Content Include="AppEmails\plantilla_verificar_correo_ecommerce.html" />
+    <Content Include="AppScripts\HGIServiciosWeb\img\Logo-HGI.png" />
+    <Content Include="AppScripts\HGIServiciosWeb\img\LogoHGIServiciosWeb-Blanco.png" />
     <Content Include="AppScripts\Pages\Administracion\ReportDesignerWeb.js" />
     <Content Include="AppScripts\Services\Administracion\SrvFormatosNet.js" />
     <Content Include="bg.png" />
@@ -174,6 +179,7 @@
     <Content Include="index.html" />
     <Content Include="scripts\ai.0.22.9-build00167.js" />
     <Content Include="scripts\ai.0.22.9-build00167.min.js" />
+    <Content Include="Views\HGIServiciosWeb\Default.aspx" />
     <Content Include="Views\Informes.aspx" />
     <Content Include="Views\ReportDesignerWeb.aspx" />
     <Content Include="Views\ReportViewer.aspx" />
@@ -262,6 +268,7 @@
     <Compile Include="ApiControllers\General\Transacciones\TransaccionesApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\OpcionesPorUsuarioApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\UsuariosApiController.cs" />
+    <Compile Include="Controllers\HGIServiciosWeb\Ctrl_ValidacionesAplicativo.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\CalendarioNomApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\ConceptosNomController.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\FestivosApiController.cs" />
@@ -289,6 +296,11 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Properties\RecursosHGIServiciosWeb.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RecursosHGIServiciosWeb.resx</DependentUpon>
+    </Compile>
     <Compile Include="Objects\Token\AutenticacionRespuesta.cs" />
     <Compile Include="Objects\Token\ObjAuth.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -296,6 +308,13 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>CodigosPermisos.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\HGIServiciosWeb\Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Views\HGIServiciosWeb\Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
     </Compile>
     <Compile Include="Views\Informes.aspx.cs">
       <DependentUpon>Informes.aspx</DependentUpon>
@@ -333,6 +352,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="ApiControllers\HGIServiciosWeb\" />
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
   </ItemGroup>
@@ -375,6 +395,10 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Properties\RecursosHGIServiciosWeb.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>RecursosHGIServiciosWeb.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\CodigosPermisos.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <SubType>Designer</SubType>
@@ -399,7 +423,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54618/</IISUrl>
+          <IISUrl>http://localhost:52624/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
