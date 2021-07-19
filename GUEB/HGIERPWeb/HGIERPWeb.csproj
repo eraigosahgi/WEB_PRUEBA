@@ -185,6 +185,7 @@
     <Content Include="AppScripts\Pages\Administracion\CambioPeriodo.js" />
     <Content Include="AppScripts\Pages\Administracion\FormatosNet.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosElectronicos.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Movimientos\Herramientas\TomaFisica.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Clases.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Grupos.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Lineas.js" />
@@ -255,6 +256,7 @@
     <Content Include="AppScripts\Pages\PagosElectronicos\PagoExterno.js" />
     <Content Include="AppScripts\Pages\Utilitarios\Hgi\Registro.js" />
     <Content Include="AppScripts\Services\Administracion\SrvFormatosNet.js" />
+    <Content Include="AppScripts\Services\Administrativo\Movimientos\Herramientas\SrvTomaFisica.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosDocAdicionalDIAN.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosNotasDIAN.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentos.js" />
@@ -3214,6 +3216,7 @@
     <Content Include="Views\Pages\Administracion\FormatosGestion.html" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosGestion.html" />
+    <Content Include="Views\Pages\Administrativo\Movimientos\Herramientas\TomaFisicaConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosElectronicosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ClasesConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ClasesGestion.html" />
@@ -3445,7 +3448,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:56624/</IISUrl>
+          <IISUrl>http://localhost:55619/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

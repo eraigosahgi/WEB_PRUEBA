@@ -75,6 +75,7 @@
     <Compile Include="Movimientos\Ctrl_DocumentosDetalle.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosElectronicos.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosPagos.cs" />
+    <Compile Include="Movimientos\Herramientas\Ctrl_TomaFisica.cs" />
     <Compile Include="Productos\Ctrl_ProdParametro1.cs" />
     <Compile Include="Productos\Ctrl_Productos.cs" />
     <Compile Include="Productos\Ctrl_ProductosCategoria.cs" />
