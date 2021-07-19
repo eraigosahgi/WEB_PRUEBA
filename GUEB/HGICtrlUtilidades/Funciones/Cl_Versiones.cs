@@ -152,7 +152,11 @@ namespace HGICtrlUtilidades.Funciones
 
 				descripcion_periodo += "  " + Ordenativo(Cl_FuncionesBD.GetCalendarioNomCampoInteger(AgnoActual, PeriodoActual, "IntEvento", empresa_actual, conexion_sql), Cl_FuncionesBD.GetEmpresaCampoInteger("IntIntervalo", empresa_actual, conexion_sql));
 				descripcion_periodo += "  " + NombreIntervalo(Cl_FuncionesBD.GetEmpresaCampoInteger("IntIntervalo", empresa_actual, conexion_sql));
-				descripcion_periodo += " de " + Cl_Fecha.MesLetras(Cl_FuncionesBD.GetCalendarioNomCampoInteger(AgnoActual, PeriodoActual, "IntMes", empresa_actual, conexion_sql));
+
+				int mes_actual = Cl_FuncionesBD.GetCalendarioNomCampoInteger(AgnoActual, PeriodoActual, "IntMes", empresa_actual, conexion_sql);
+
+				if (mes_actual != 0)
+					descripcion_periodo += " de " + Cl_Fecha.MesLetras(mes_actual);
 
 				return descripcion_periodo;
 			}
