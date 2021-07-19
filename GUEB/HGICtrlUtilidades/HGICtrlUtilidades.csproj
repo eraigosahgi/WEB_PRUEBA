@@ -127,6 +127,7 @@
     <Compile Include="Enumerables\DatosFijos\TipoPersona.cs" />
     <Compile Include="Enumerables\DatosFijos\TiposTerceros.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoUsuario.cs" />
+    <Compile Include="Enumerables\DatosFijos\Transacciones.cs" />
     <Compile Include="Enumerables\DatosFijos\ValorBaseConceptoNom.cs" />
     <Compile Include="Enumerables\Ecommerce\EstadosCompra.cs" />
     <Compile Include="Enumerables\Generales\Accion.cs" />

@@ -199,6 +199,7 @@
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosDetalleApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosElectronicosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosInterfazApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Movimientos\Herramientas\TomaFisicaApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ClasesApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\Generales\CategoriasProdApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\GruposApiController.cs" />
@@ -423,7 +424,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52624/</IISUrl>
+          <IISUrl>http://localhost:54618/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

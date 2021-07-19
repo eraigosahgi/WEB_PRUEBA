@@ -188,8 +188,8 @@
         });
     }
 
-    this.ConsultarTiposEmpleados = function () {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTiposEmpleados/').then(function (response) {
+    this.ConsultarEstadosCompra = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarEstadosCompra/').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -197,8 +197,8 @@
         });
     }
 
-    this.ConsultarTipoEmpleado = function () {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoEmpleado/').then(function (response) {
+    this.TipoTercero = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/TipoTercero/').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -206,8 +206,8 @@
         });
     }
 
-    this.ConsultarTipoEmpleados = function () {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoEmpleados/').then(function (response) {
+    this.RegimenFiscal = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/RegimenFiscal/').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -215,8 +215,8 @@
         });
     }
 
-    this.ConsultarTipoContrato = function () {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoContrato/').then(function (response) {
+    this.ConsultarTipoCausacion = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoCausacion/').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -224,75 +224,67 @@
         });
     }
 
-	this.ConsultarTipoAusentismo = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoAusentismo/').then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    this.ConsultarValidacionF3 = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarValidacionF3/').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-	this.ConsultarGrupoLiquidacion = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarGrupoLiquidacion/').then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    this.ConsultarMvto = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarMvto/').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-	this.ConsultarPeriodicidad = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarPeriodicidad/').then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    this.ConsultarCosteo = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarCosteo/').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-	this.ConsultarTipoConcepto = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoConcepto/').then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    this.ConsultarOrConcepto = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarOrConcepto/').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-	this.ConsultarTipoLiquidacion = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoLiquidacion/').then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    this.ConsultarDocRefF9 = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarDocRefF9/').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-	this.ConsultarValorBaseConceptoNom = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarValorBaseConceptoNom/').then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    this.ConsultarPedido = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarPedido/').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-	this.ConsultarPlantillaCorreo = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarPlantillaCorreo/').then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    this.AsumeCantidad = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/AsumeCantidad/').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-	this.ConsultarEstadosCompra = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarEstadosCompra/').then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
 });
