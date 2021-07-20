@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExpress.DataProcessing;
+using HGICtrlUtilidades;
 using HGICtrlUtilidades.Enumerables.DatosFijos;
 using HGIWebApi.Objects;
 using System;
@@ -875,7 +876,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
                     resultado.Add(item);
                 }
 
-                var result = resultado.Select(d => new {
+                var result = resultado.Select(d => new
+                {
                     Codigo = Convert.ToInt32(d.Codigo),
                     Descripcion = d.Descripcion
 
@@ -931,6 +933,42 @@ namespace HGIWebApi.ApiControllers.Configuracion
             }
         }
 
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/DocRefDian")]
+        public HttpResponseMessage DocRefDian()
+        {
+            try
+            {
+                List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(DocRefDian)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<DocRefDian>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    resultado.Add(item);
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
         [JwtAuthentication]
         [HttpGet]
         [Route("api/DatosFijos/ConsultarTipoClase")]
@@ -950,7 +988,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
                     resultado.Add(item);
                 }
 
-                var result = resultado.Select(d => new {
+                var result = resultado.Select(d => new
+                {
                     Codigo = Convert.ToInt32(d.Codigo),
                     Descripcion = d.Descripcion
 
@@ -989,7 +1028,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
                     resultado.Add(item);
                 }
 
-                var result = resultado.Select(d => new {
+                var result = resultado.Select(d => new
+                {
                     Codigo = Convert.ToInt32(d.Codigo),
                     Descripcion = d.Descripcion
 
@@ -1028,7 +1068,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
                     resultado.Add(item);
                 }
 
-                var result = resultado.Select(d => new {
+                var result = resultado.Select(d => new
+                {
                     Codigo = Convert.ToInt32(d.Codigo),
                     Descripcion = d.Descripcion
 
@@ -1069,7 +1110,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
                     resultado.Add(item);
                 }
 
-                var result = resultado.Select(d => new {
+                var result = resultado.Select(d => new
+                {
                     Codigo = Convert.ToInt32(d.Codigo),
                     Descripcion = d.Descripcion
 
@@ -1109,7 +1151,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
                     resultado.Add(item);
                 }
 
-                var result = resultado.Select(d => new {
+                var result = resultado.Select(d => new
+                {
                     Codigo = Convert.ToInt32(d.Codigo),
                     Descripcion = d.Descripcion
 
@@ -1149,7 +1192,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
                     resultado.Add(item);
                 }
 
-                var result = resultado.Select(d => new {
+                var result = resultado.Select(d => new
+                {
                     Codigo = Convert.ToInt32(d.Codigo),
                     Descripcion = d.Descripcion
                 });
@@ -1170,6 +1214,424 @@ namespace HGIWebApi.ApiControllers.Configuracion
         }
 
 
+        /* NOMINA */
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTiposEmpleados")]
+        public HttpResponseMessage ConsultarTiposEmpleados()
+        {
+            try
+            {
+                List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoSalario)))
+                {
+                    //string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoSalario>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = value.ToString();
+                    item.Descripcion = value.ToString();
+                    resultado.Add(item);
+                }
+
+                var result = resultado.Select(d => new
+                {
+                    Codigo = d.Codigo.ToString(),
+                    Descripcion = d.Descripcion.ToString()
+
+                });
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoEmpleado")]
+        public HttpResponseMessage ConsultarTipoEmpleado()
+        {
+            try
+            {
+                List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(SubTipoCotizante)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<SubTipoCotizante>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    resultado.Add(item);
+                }
+
+                var result = resultado.Select(d => new
+                {
+                    Codigo = Convert.ToInt32(d.Codigo),
+                    Descripcion = d.Descripcion
+
+                });
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoContrato")]
+        public HttpResponseMessage ConsultarTipoContrato()
+        {
+            try
+            {
+                List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoContratoEmpleado)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoContratoEmpleado>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    resultado.Add(item);
+                }
+
+                var result = resultado.Select(d => new
+                {
+                    Codigo = Convert.ToInt32(d.Codigo),
+                    Descripcion = d.Descripcion
+
+                });
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoEmpleados")]
+        public HttpResponseMessage ConsultarTipoEmpleados()
+        {
+            try
+            {
+                List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoCuenta)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoCuenta>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    resultado.Add(item);
+                }
+
+                var result = resultado.Select(d => new
+                {
+                    Codigo = Convert.ToInt32(d.Codigo),
+                    Descripcion = d.Descripcion
+
+                });
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+
+
+
+
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoAusentismo")]
+        public HttpResponseMessage ConsultarTipoAusentismo()
+        {
+            try
+            {
+                List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoAusentismo)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoAusentismo>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    resultado.Add(item);
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarGrupoLiquidacion")]
+        public HttpResponseMessage ConsultarGrupoLiquidacion()
+        {
+            try
+            {
+                List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(GrupoLiquidacion)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<GrupoLiquidacion>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    resultado.Add(item);
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarPeriodicidad")]
+        public HttpResponseMessage ConsultarPeriodicidad()
+        {
+            try
+            {
+                List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(Periodicidad)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Periodicidad>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    resultado.Add(item);
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoConcepto")]
+        public HttpResponseMessage ConsultarTipoConcepto()
+        {
+            try
+            {
+                List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoConcepto)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoConcepto>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    resultado.Add(item);
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoLiquidacion")]
+        public HttpResponseMessage ConsultarTipoLiquidacion()
+        {
+            try
+            {
+                List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoLiquidacion)))
+                {
+
+                    FieldInfo fi = value.GetType().GetField(value.ToString());
+                    AmbientValueAttribute[] ambiente = (AmbientValueAttribute[])fi.GetCustomAttributes(typeof(AmbientValueAttribute), false);
+
+                    if (ambiente[0].Value.ToString() == "publico")
+                    {
+                        string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoLiquidacion>((int)value)))).Split(',');
+                        item = new ObjDatosFijos();
+                        item.Codigo = datos_enum[0].ToString();
+                        item.Descripcion = datos_enum[1].ToString();
+                        resultado.Add(item);
+                    }
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarValorBaseConceptoNom")]
+        public HttpResponseMessage ConsultarValorBaseConceptoNom()
+        {
+            try
+            {
+                List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(ValorBaseConceptoNom)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<ValorBaseConceptoNom>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    resultado.Add(item);
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarPlantillaCorreo")]
+        public HttpResponseMessage ConsultarPlantillaCorreo()
+        {
+            try
+            {
+                List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(PlantillaCorreo)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<PlantillaCorreo>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    resultado.Add(item);
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
 
         [JwtAuthentication]
         [HttpGet]
