@@ -42,6 +42,10 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
+    </Reference>
     <Reference Include="HGInetFeAPI">
       <HintPath>..\Documentacion\Librerias\HGInetFeAPI.dll</HintPath>
     </Reference>
@@ -76,6 +80,7 @@
     <Compile Include="Movimientos\Ctrl_DocumentosElectronicos.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosPagos.cs" />
     <Compile Include="Movimientos\Herramientas\Ctrl_TomaFisica.cs" />
+    <Compile Include="Movimientos\Ctrl_ProcesosAdmin.cs" />
     <Compile Include="Productos\Ctrl_ProdParametro1.cs" />
     <Compile Include="Productos\Ctrl_Productos.cs" />
     <Compile Include="Productos\Ctrl_ProductosCategoria.cs" />

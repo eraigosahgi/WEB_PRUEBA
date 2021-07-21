@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
@@ -293,6 +294,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 					//Proceso que hace ERP
 					_documento.TotalesDocumento(ref documento);
+
+					//Proceso Inventario
+					HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin proceso_admin = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
+					Task envio = proceso_admin.ProcesosInventario(detalle.StrProducto, documento);
 				}
 
 				//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.

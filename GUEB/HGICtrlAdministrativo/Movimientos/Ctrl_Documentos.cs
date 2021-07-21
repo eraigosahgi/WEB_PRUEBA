@@ -1138,6 +1138,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				_detalle.Actualizar(item);
 			}
 
+			//Proceso Inventario
+			Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+			Task envio = proceso_admin.ProcesosInventario("1", objeto);
+
 			//Proceso que hace ERP
 			TotalesDocumento(ref objeto);
 		}

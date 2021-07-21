@@ -46,6 +46,11 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto.IdSeguridad = Guid.NewGuid();
 
 					objeto_retorno = this.Add(objeto);
+
+					//Proceso Inventario
+					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+					Task envio = proceso_admin.ProcesosInventario(objeto.StrProducto, documento);
+
 				}
 
 			}
@@ -266,6 +271,11 @@ namespace HGICtrlAdministrativo.Movimientos
 
 					//Proceso que hace ERP
 					_documento.TotalesDocumento(ref documento);
+
+					//Proceso Inventario
+					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+					Task envio = proceso_admin.ProcesosInventario(objeto.StrProducto, documento);
+
 				}
 
 			}
@@ -601,6 +611,22 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 			return iva;
+		}
+
+		public int ValidarCantidad(TblTransacciones transaccion, TblProductos producto, string cantidad_doc, string lote, string talla, string color, string bodega, string ubicacion ,ref string Mensaje)
+		{
+
+			//Si se quiere hacer con logica directa en happgi
+			//Sp_SaldosProductos_Result respuesta = new Sp_SaldosProductos_Result();
+
+			int cantidad = 0;
+
+			//Proceso Inventario
+			Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+			cantidad = proceso_admin.ValidaCantidad(transaccion.IntIdTransaccion, (byte)transaccion.IntMensajeMAx, (byte)transaccion.IntMensajeMin, (byte)transaccion.IntTipoTransaccion, (byte)transaccion.IntControlExistencias, (byte)transaccion.IntManEnsamble, producto.StrIdProducto, producto.StrUnidad, lote, talla, color, bodega, cantidad_doc, transaccion.IntCantidadMinima, ubicacion,ref Mensaje);
+
+			return cantidad;
+
 		}
 
 

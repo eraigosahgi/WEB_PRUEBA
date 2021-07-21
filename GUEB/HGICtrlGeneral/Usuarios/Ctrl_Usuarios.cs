@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Correos;
+﻿using HGICtrlGeneral.Administrativo;
+using HGICtrlGeneral.Correos;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
@@ -507,6 +508,23 @@ namespace HGICtrlGeneral.Usuarios
 						datos_usuario.IntEmpresaPo = empresa_codigo;
 						break;
 					default:
+						if (datos_usuario.IntPeriodoAd < periodo && datos_usuario.IntProcesos == 1)
+						{
+							string mensaje_inventario = string.Empty;
+							//Proceso Inventario
+							try
+							{
+								Ctrl_Inventario proceso_admin = new Ctrl_Inventario(autenticacion);
+								proceso_admin.ProcesarInvetario(1);
+							}
+							catch (Exception ex)
+							{
+								if (string.IsNullOrEmpty(ex.Message))
+									mensaje_inventario = ex.Message;
+								 //hacer tratamiento de los mensajes del inventario
+								//throw;
+							}
+						}
 						datos_usuario.IntPeriodoAd = periodo;
 						datos_usuario.IntAnoAd = anyo;
 						datos_usuario.IntEmpresaAd = empresa_codigo;
