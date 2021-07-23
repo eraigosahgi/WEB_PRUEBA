@@ -117,6 +117,7 @@
     <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.Detalle.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.Documento.cs" />
+    <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.DocumentosPago.cs" />
     <Compile Include="Informes\Cl_Informes.cs" />
     <Compile Include="Informes\Contables\Ctrl_IContable.Auxiliar.cs" />
     <Compile Include="Informes\Contables\Ctrl_IContable.BalancePrueba.cs" />

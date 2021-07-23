@@ -175,7 +175,7 @@ namespace HGICtrlFormatos.Informes
 
 					case "231041191":
 						{
-							//ImprimirDocumentosPago[GrupoReporte, Fuente, Tamano];
+							ImprimirDocumentosPago(ref Inf, condicion_grupo_reporte, Fuente, Tamano, auth);
 							break;
 						}
 
@@ -2772,6 +2772,43 @@ namespace HGICtrlFormatos.Informes
 
 										break;
 									}
+								case "Documentos-Pago":
+									{
+										var switchExpr9 = PGrupoReporte.AGrupoRep[j].Campo;
+										switch (switchExpr9)
+										{
+											case "Transaccion":
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = " TblTransacciones.IntIdTransaccion ";
+													PGrupoReporte.ACampos[j].StrCampoD = " TblTransacciones.StrDescripcion ";
+													RelTransaccion.BolRelacion = true;
+													break;
+												}
+											case "Documento":
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = " QryDocumentosPago.IntTransaccion ";
+													PGrupoReporte.ACampos[j].StrCampoD = " QryDocumentosPago.IntDocumento ";
+													PGrupoReporte.ACampos[j].StrCampo1 = " QryDocumentosPago.DatFecha ";
+													break;
+												}
+											case "FormaPago":
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = " TblFormasDePago.IntIdFormaPago ";
+													PGrupoReporte.ACampos[j].StrCampoD = " TblFormasDePago.StrDescripcion ";
+													PFormaPago.BolRelacion = true;
+													break;
+												}
+											case "": { break; }
+											default:
+												{
+													//AMTR Cl_FuncionesForms.NoCampo(PGrupoReporte.AGrupoRep[j].Campo);
+													break;
+												}
+										}
+										break;
+									}
+
+
 								/* JAFM
 														case "Consecutivos":
 															{
@@ -2992,51 +3029,6 @@ namespace HGICtrlFormatos.Informes
 
 																break;
 															}
-
-														case "Documentos-Pago":
-															{
-																var switchExpr9 = PGrupoReporte.AGrupoRep[j].Campo;
-																switch (switchExpr9)
-																{
-																	case "Transaccion":
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = " TblTransacciones.IntIdTransaccion ";
-																			PGrupoReporte.ACampos[j].StrCampoD = " TblTransacciones.StrDescripcion ";
-																			RelTransaccion.BolRelacion = true;
-																			break;
-																		}
-
-																	case "Documento":
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = " QryDocumentosPago.IntTransaccion ";
-																			PGrupoReporte.ACampos[j].StrCampoD = " QryDocumentosPago.IntDocumento ";
-																			PGrupoReporte.ACampos[j].StrCampo1 = " QryDocumentosPago.DatFecha ";
-																			break;
-																		}
-
-																	case "FormaPago":
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = " TblFormasDePago.IntIdFormaPago ";
-																			PGrupoReporte.ACampos[j].StrCampoD = " TblFormasDePago.StrDescripcion ";
-																			PFormaPago.BolRelacion = true;
-																			break;
-																		}
-
-																	case "":
-																		{
-																			break;
-																		}
-
-																	default:
-																		{
-																			Cl_FuncionesForms.NoCampo(PGrupoReporte.AGrupoRep[j].Campo);
-																			break;
-																		}
-																}
-
-																break;
-															}
-
 														case "Documentos-Detalle":
 															{
 																var switchExpr10 = PGrupoReporte.AGrupoRep[j].Campo;
@@ -3925,7 +3917,7 @@ namespace HGICtrlFormatos.Informes
 					break;
 				//Documentos Pago
 				case "231041191":
-					result = new { ListaFiltros = ListaCamposDocumento(), ListaCamposDefecto = ListaCamposDefectoDocumento() };
+					result = new { ListaFiltros = ListaCamposDocumentosPago(), ListaCamposDefecto = ListaCamposDefectoDocumentosPago() };
 					break;
 			}
 			return result;
