@@ -96,7 +96,7 @@ namespace HGICtrlNomina.Configuracion
 				objeto_retorno.IntValorBase = objeto.IntValorBase;
 
 				//Pestaña Base Acumulados
-				objeto_retorno.IntOperacion = objeto_retorno.IntOperacion;
+				objeto_retorno.IntOperacion = objeto.IntOperacion;
 
 				objeto_retorno = this.Edit(objeto_retorno);
 			}
