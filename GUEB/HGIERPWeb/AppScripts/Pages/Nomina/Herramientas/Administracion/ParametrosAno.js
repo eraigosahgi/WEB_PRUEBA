@@ -283,7 +283,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
     $("#txtParametrosAno_Año").dxNumberBox({
         tabIndex: 0,
-       accessKey: "IntIdAno",
+        accessKey: "IntIdAno",
         LargoCodigo: 3,
         LargoTexto: 3,
         onValueChanged: function (data) {
@@ -312,6 +312,10 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         //tabIndex: 1,
         text: "Cargar",
         type: "normal",
+        onClick: function ( anyo) {
+            
+        }
+
     });
 
 
@@ -413,9 +417,6 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     }).dxValidator({
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar el valor UVT."
-        }, {
             type: "stringLength",
             max: 17,
             min: 1,
@@ -439,9 +440,6 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     }).dxValidator({
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar la pensión."
-        }, {
             type: "stringLength",
             max: 17,
             min: 1,
@@ -461,11 +459,8 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
             Datos_ParametrosAno_IntValSalud = data.value;
         }
     }).dxValidator({
-        validationGroup: ValidarGestionParametrosAno,
+        validationGroup: "ValidarGestionParametrosAno",
         validationRules: [{
-            type: "required",
-            message: "Debe indicar la salud."
-        }, {
             type: "stringLength",
             max: 17,
             min: 1,
@@ -488,9 +483,6 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     }).dxValidator({
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar el Ccf."
-        }, {
             type: "stringLength",
             max: 17,
             min: 1,
@@ -513,9 +505,6 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     }).dxValidator({
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
-            type: "required",
-            message: "Debe Indicar el Icbf.",
-        }, {
             type: "stringLength",
             max: 17,
             min: 1,
@@ -537,9 +526,6 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     }).dxValidator({
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
-            type: "required",
-            message: "Debe Indicar el sena"
-        }, {
             type: "stringLength",
             max: 17,
             min: 1,
@@ -561,9 +547,6 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     }).dxValidator({
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
-            type: "required",
-            message: "Debe Indicar el Esap"
-        }, {
             type: "stringLength",
             max: 17,
             min: 1,
@@ -585,9 +568,6 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     }).dxValidator({
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar el Min. Edu"
-        }, {
             type: "stringLength",
             max: 17,
             min: 1,
@@ -610,9 +590,6 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     }).dxValidator({
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar la pensión del empleado"
-        }, {
             type: "stringLength",
             max: 17,
             min: 1,
@@ -635,9 +612,6 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     }).dxValidator({
         validationGroup: ValidarGestionParametrosAno,
         validationRules: [{
-            type: "required",
-            message: "Debe Indicar la salud del empleado"
-        }, {
             type: "stringLength",
             max: 17,
             min: 1,
@@ -874,16 +848,16 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
         $("#txtParametrosAno_Con").dxNumberBox({ value: "0" });
         $("#txtParametrosAno_SalaMini").dxNumberBox({ value: 0 });
         $("#txtParametrosAno_AuxTransporte").dxNumberBox({ value: 0 });
-        $("#txtParametrosAno_ValorUVT").dxNumberBox({ value: "" });
-        $("#txtParametrosAno_Pension").dxNumberBox({ value: "" });
-        $("#txtParametrosAno_Salud").dxNumberBox({ value: "" });
-        $("#txtParametrosAno_Ccf").dxNumberBox({ value: "" });
-        $("#txtParametrosAno_Ibcf").dxNumberBox({ value: "" });
-        $("#txtParametrosAno_Sena").dxNumberBox({ value: "" });
-        $("#txtParametrosAno_Esap").dxNumberBox({ value: "" });
-        $("#txtParametrosAno_MinEdu").dxNumberBox({ value: "" });
-        $("#txtParametrosAno_PensionE").dxNumberBox({ value: "" });
-        $("#txtParametrosAno_SaludE").dxNumberBox({ value: "" });
+        $("#txtParametrosAno_ValorUVT").dxNumberBox({ value: "0" });
+        $("#txtParametrosAno_Pension").dxNumberBox({ value: "0" });
+        $("#txtParametrosAno_Salud").dxNumberBox({ value: "0" });
+        $("#txtParametrosAno_Ccf").dxNumberBox({ value: "0" });
+        $("#txtParametrosAno_Ibcf").dxNumberBox({ value: "0" });
+        $("#txtParametrosAno_Sena").dxNumberBox({ value: "0" });
+        $("#txtParametrosAno_Esap").dxNumberBox({ value: "0" });
+        $("#txtParametrosAno_MinEdu").dxNumberBox({ value: "0" });
+        $("#txtParametrosAno_PensionE").dxNumberBox({ value: "0" });
+        $("#txtParametrosAno_SaludE").dxNumberBox({ value: "0" });
 
 
         Proceso == "Nuevo";

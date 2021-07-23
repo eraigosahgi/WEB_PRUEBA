@@ -686,7 +686,6 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         $("#txtCalendarioNom_Descipcion").dxTextBox({ value: "" });
         $("#txtCalendarioNom_Festivos").dxNumberBox({ value: 0 });
         $("#txtCalendarioNom_Años").dxNumberBox({ value: datos_usuario[0].IntAnoAd });
-        $("#txtCalendarioNom_Años").dxNumberBox({ disabled: true });
         $("#txtCalendarioNom_NovedadesPeriodo").dxCheckBox({ value: "" });
 
 
