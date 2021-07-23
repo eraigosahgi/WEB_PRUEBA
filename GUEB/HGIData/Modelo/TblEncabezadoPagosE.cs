@@ -43,5 +43,6 @@ namespace HGIData.Modelo
         public byte[] StrPeticionInicio { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public bool IntProcesar { get; set; }
+        public Nullable<int> IntEstado { get; set; }
     }
 }

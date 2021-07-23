@@ -423,6 +423,9 @@
     <Compile Include="Modelo\TblDeterioroCartera.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblDetPedidosDocumento.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblDiagnosticos.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
@@ -573,6 +576,9 @@
     <Compile Include="Modelo\TblExportacion.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblExtencionesDian.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblExtracto.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
@@ -595,6 +601,9 @@
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFisicoInf.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\TblFisicoTmp.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFletes.cs">

@@ -337,6 +337,11 @@ namespace HGIData.Modelo
         public short IntEstado { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public short IntPermitePedidoCero { get; set; }
+        public short IntBtnTerminar { get; set; }
+        public short IntManUbicacion { get; set; }
+        public short IntValorPagoPasarela { get; set; }
+        public short IntAccionGestionPedido { get; set; }
+        public short IntExtensionDIAN { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

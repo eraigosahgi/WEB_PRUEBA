@@ -18,8 +18,10 @@ namespace HGIData.Modelo
         public string IntTransaccion { get; set; }
         public int IntDocumento { get; set; }
         public System.DateTime DatFeclDescuentoFin { get; set; }
+        public string StrConceptoPago { get; set; }
         public decimal IntPorDescuentoFin { get; set; }
         public decimal IntValDescuentoFin { get; set; }
+        public decimal IntBase { get; set; }
         public System.Guid IdSeguridad { get; set; }
     
         public virtual TblDocumentos TblDocumentos { get; set; }

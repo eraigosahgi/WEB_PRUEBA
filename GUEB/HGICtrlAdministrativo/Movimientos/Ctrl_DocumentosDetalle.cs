@@ -90,6 +90,9 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				objeto = detalle;
 
+				if (string.IsNullOrWhiteSpace(objeto.StrUbicacion))
+					objeto.StrUbicacion = "0";
+
 
 				objeto.StrLote = "0";
 				objeto.StrTalla = "0";

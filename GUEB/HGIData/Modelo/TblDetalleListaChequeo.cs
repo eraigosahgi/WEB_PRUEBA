@@ -42,6 +42,7 @@ namespace HGIData.Modelo
         public string StrNGuia { get; set; }
         public Nullable<System.DateTime> DatFecha { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrUbicacion { get; set; }
     
         public virtual TblDetalleDocumentos TblDetalleDocumentos { get; set; }
     }

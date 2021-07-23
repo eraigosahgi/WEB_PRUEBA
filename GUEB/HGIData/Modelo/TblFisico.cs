@@ -30,6 +30,7 @@ namespace HGIData.Modelo
         public bool IntImprimir { get; set; }
         public string StrObservaciones { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrUbicacion { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }
         public virtual TblCalendarioAdm TblCalendarioAdm { get; set; }

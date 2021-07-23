@@ -32,5 +32,6 @@ namespace HGIData.Modelo
         public bool IntEnviar { get; set; }
         public string StrNominaECude { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string Strmensaje { get; set; }
     }
 }

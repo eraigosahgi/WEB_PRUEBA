@@ -29,6 +29,7 @@ namespace HGIData.Modelo
         public Nullable<int> IntEstado { get; set; }
         public bool IntGestion { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrRutaXML { get; set; }
     
         public virtual TblDocumentos TblDocumentos { get; set; }
     }

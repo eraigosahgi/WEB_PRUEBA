@@ -586,6 +586,9 @@ namespace HGIData.Modelo
         public Nullable<short> IntPasaValorCero { get; set; }
         public short IntF6ProdutosSinSaldo { get; set; }
         public string StrConceptoApoyoSostenimiento { get; set; }
+        public int IntTiempoSincronizacion { get; set; }
+        public string StrTransaccionDocCRM { get; set; }
+        public short IntInvUbicacion { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }

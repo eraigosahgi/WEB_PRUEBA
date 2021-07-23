@@ -18,7 +18,7 @@ namespace HGIData.Modelo
         public short IntEmpresa { get; set; }
         public string IntTransaccion { get; set; }
         public int IntDocumento { get; set; }
-        public int IntDocRef { get; set; }
+        public string IntDocRef { get; set; }
         public string StrParametroDoc { get; set; }
         public decimal IntSaldo { get; set; }
         public decimal IntPago { get; set; }

@@ -27,9 +27,6 @@ namespace HGIData.Modelo
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<DblParametrosContabilidad> DblParametrosContabilidad { get; set; }
-        public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
-        public virtual DbSet<DblTransaccionTipoTercero> DblTransaccionTipoTercero { get; set; }
         public virtual DbSet<DSysAudit> DSysAudit { get; set; }
         public virtual DbSet<DTblIntereses> DTblIntereses { get; set; }
         public virtual DbSet<TblAcciones> TblAcciones { get; set; }
@@ -123,6 +120,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblDetallesPagoE> TblDetallesPagoE { get; set; }
         public virtual DbSet<TblDetDocumentoValidacion> TblDetDocumentoValidacion { get; set; }
         public virtual DbSet<TblDeterioroCartera> TblDeterioroCartera { get; set; }
+        public virtual DbSet<TblDetPedidosDocumento> TblDetPedidosDocumento { get; set; }
         public virtual DbSet<TblDiagnosticos> TblDiagnosticos { get; set; }
         public virtual DbSet<TblDiasSinIva> TblDiasSinIva { get; set; }
         public virtual DbSet<TblDispositivos> TblDispositivos { get; set; }
@@ -181,6 +179,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblFestivos> TblFestivos { get; set; }
         public virtual DbSet<TblFisico> TblFisico { get; set; }
         public virtual DbSet<TblFisicoInf> TblFisicoInf { get; set; }
+        public virtual DbSet<TblFisicoTmp> TblFisicoTmp { get; set; }
         public virtual DbSet<TblFletes> TblFletes { get; set; }
         public virtual DbSet<TblFondos> TblFondos { get; set; }
         public virtual DbSet<TblFormasdePago> TblFormasdePago { get; set; }
@@ -443,8 +442,12 @@ namespace HGIData.Modelo
         public virtual DbSet<cdr> cdr { get; set; }
         public virtual DbSet<dtproperties> dtproperties { get; set; }
         public virtual DbSet<QryFactor> QryFactor { get; set; }
+        public virtual DbSet<TblExtencionesDian> TblExtencionesDian { get; set; }
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
+        public virtual DbSet<DblParametrosContabilidad> DblParametrosContabilidad { get; set; }
+        public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
+        public virtual DbSet<DblTransaccionTipoTercero> DblTransaccionTipoTercero { get; set; }
         public virtual DbSet<QryConDetalleDocumentosNIIF> QryConDetalleDocumentosNIIF { get; set; }
         public virtual DbSet<QryConDetalleDocumentosPCGA> QryConDetalleDocumentosPCGA { get; set; }
         public virtual DbSet<QryConDetalleDocumentosSalNIIF> QryConDetalleDocumentosSalNIIF { get; set; }

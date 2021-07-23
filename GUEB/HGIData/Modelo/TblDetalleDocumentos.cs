@@ -67,6 +67,7 @@ namespace HGIData.Modelo
         public bool IntGratis { get; set; }
         public decimal IntVlrBaseImpto { get; set; }
         public short IntBienCubierto { get; set; }
+        public string StrUbicacion { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }
         public virtual TblCCosto TblCCosto { get; set; }

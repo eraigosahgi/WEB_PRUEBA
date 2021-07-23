@@ -11,12 +11,11 @@ namespace HGIData.Modelo
 {
     using System;
     using System.Collections.Generic;
-
+    
     public partial class TblFestivos
     {
         public System.DateTime DatFecha { get; set; }
         public string StrDescripcion { get; set; }
         public System.Guid IdSeguridad { get; set; }
-    
     }
 }

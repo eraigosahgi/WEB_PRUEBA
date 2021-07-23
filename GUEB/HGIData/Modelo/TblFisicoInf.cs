@@ -27,5 +27,6 @@ namespace HGIData.Modelo
         public short IntImprimir { get; set; }
         public string StrObservaciones { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrUbicacion { get; set; }
     }
 }
