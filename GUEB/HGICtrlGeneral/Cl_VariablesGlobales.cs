@@ -363,6 +363,8 @@ namespace HGICtrlGeneral
 		public static string TerDatoN1;
 		public static string TerDatoN2;
 		public static string ProdDato1;
+		public static string ProdDato2;
+		public static string ProdDato3;
 		public static string ProdParametro1;
 		public static string ProdParametro2;
 		public static string ProdParametro3;

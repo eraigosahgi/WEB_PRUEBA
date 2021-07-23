@@ -115,6 +115,7 @@
     <Compile Include="Controladores\Ctrl_Contable.cs" />
     <Compile Include="Controladores\Ctrl_Nomina.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.cs" />
+    <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.Detalle.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.Documento.cs" />
     <Compile Include="Informes\Cl_Informes.cs" />
     <Compile Include="Informes\Contables\Ctrl_IContable.Auxiliar.cs" />

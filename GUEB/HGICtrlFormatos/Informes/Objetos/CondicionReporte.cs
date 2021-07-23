@@ -17,8 +17,29 @@ namespace HGICtrlFormatos.Informes
 		public bool Filtro2 { get; set; }
 		public bool Filtro3 { get; set; }
 		public bool Filtro4 { get; set; }
+
+		//*************** Propiedadades CboColumnas ***************
 		public string Combo1 { get; set; }
 		public string Combo2 { get; set; }
+		public string Combo3 { get; set; }
+		public string Combo4 { get; set; }
+		public string Combo5 { get; set; }
+		public string Combo6 { get; set; }
+		public string Combo7 { get; set; }
+		public string Combo8 { get; set; }
+		public string Combo9 { get; set; }
+
+		public int AnchoCombo1 { get; set; }
+		public int AnchoCombo2 { get; set; }
+		public int AnchoCombo3 { get; set; }
+		public int AnchoCombo4 { get; set; }
+		public int AnchoCombo5 { get; set; }
+		public int AnchoCombo6 { get; set; }
+		public int AnchoCombo7 { get; set; }
+		public int AnchoCombo8 { get; set; }
+		public int AnchoCombo9 { get; set; }
+		//*************** Propiedadades CboColumnas ***************
+
 		public int OperacionBoton { get; set; }
 		public bool Observaciones { get; set; }
 		public DateTime Fecha_Desde { get; set; }

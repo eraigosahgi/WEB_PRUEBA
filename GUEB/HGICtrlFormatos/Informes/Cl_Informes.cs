@@ -145,6 +145,75 @@ namespace HGICtrlFormatos.Informes
 			}
 		}
 
+		public void ImprimeDetNewSoloGrupo(GruposReporte PGrupoNivel, NivelReporte Pnivel, byte PintNivel, Cl_VariablesGlobales.CamposInf[] VCampos)
+		{
+			string[] Campos = new string[3];
+			string POrden = "";
+			bool PAsc = true;
+			switch (PintNivel)
+			{
+				case 1:
+					{
+						POrden = PGrupoNivel.Nivel1.CboOrdenC.Text;
+						PAsc = PGrupoNivel.Nivel1.ChkAsc.Checked;
+						break;
+					}
+
+				case 2:
+					{
+						POrden = PGrupoNivel.Nivel2.CboOrdenC.Text;
+						PAsc = PGrupoNivel.Nivel2.ChkAsc.Checked;
+						break;
+					}
+
+				case 3:
+					{
+						POrden = PGrupoNivel.Nivel3.CboOrdenC.Text;
+						PAsc = PGrupoNivel.Nivel3.ChkAsc.Checked;
+						break;
+					}
+
+				case 4:
+					{
+						POrden = PGrupoNivel.Nivel4.CboOrdenC.Text;
+						PAsc = PGrupoNivel.Nivel4.ChkAsc.Checked;
+						break;
+					}
+
+				case 5:
+					{
+						POrden = PGrupoNivel.Nivel5.CboOrdenC.Text;
+						PAsc = PGrupoNivel.Nivel5.ChkAsc.Checked;
+						break;
+					}
+
+				case 6:
+					{
+						POrden = PGrupoNivel.Nivel6.CboOrdenC.Text;
+						PAsc = PGrupoNivel.Nivel6.ChkAsc.Checked;
+						break;
+					}
+
+				case 7:
+					{
+						POrden = PGrupoNivel.Nivel7.CboOrdenC.Text;
+						PAsc = PGrupoNivel.Nivel7.ChkAsc.Checked;
+						break;
+					}
+			}
+			PAsc = !(PAsc);
+			try
+			{
+				// Campos(1) = StrCampo1
+				// Campos(2) = StrCampo2
+				Campos[1] = "StrCodigo" + PintNivel;
+				Campos[2] = "StrDescripcion" + PintNivel;
+			}
+			// Campos(3) = "StrOrden" & PintNivel
+			catch (Exception ex)
+			{
+			}
+		}
 
 		public void CrearGrupo(string PstrGrupo, bool PUltNivel, bool PVisible, string[] PCampo, string Porden, bool PAsc, byte PNivel, int PintAlto, bool PbolSaltaPagina, bool PbolRepiteEnPagina)
 		{
