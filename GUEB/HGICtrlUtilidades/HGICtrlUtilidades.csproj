@@ -180,6 +180,7 @@
     <Compile Include="Objetos\Logs\LogDetalle.cs" />
     <Compile Include="Objetos\Logs\LogMensaje.cs" />
     <Compile Include="Objetos\PagosEnLinea\TblPasarelaPagosPI.cs" />
+    <Compile Include="Objetos\PlataformaServicios\ObjParametrosAnyo.cs" />
     <Compile Include="Objetos\Registro\InformacionServidor.cs" />
     <Compile Include="Objetos\Registro\RespuestaLicenciamiento.cs" />
     <Compile Include="Objetos\Registro\ValidarLicencia.cs" />
