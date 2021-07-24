@@ -257,7 +257,7 @@ app.config(function ($routeProvider) {
 	})
 
     /* PROCESOS NÓMINA */
-	.when("/Liquidación de Periodo", {
+	.when("/LiquidacionPeriodo", {
 	    templateUrl: '/Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html'
 	})
 
