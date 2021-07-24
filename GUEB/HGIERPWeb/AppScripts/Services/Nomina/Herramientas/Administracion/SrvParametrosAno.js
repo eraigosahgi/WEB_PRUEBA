@@ -23,6 +23,18 @@
         });
     }
 
+
+    ////Obtener Información del año
+    this.ObtenerPrmAnyoApi = function (url_plataforma, anyo) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ParametrosAno/ObtenerPrmAnyoApi?url_plataforma=' + url_plataforma + '&anyo=' + anyo).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+
     //Insertar registro
     this.Guardar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ParametrosAno/Insertar/', data: datos, method: 'Post' }).then(function (response) {

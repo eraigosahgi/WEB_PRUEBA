@@ -160,7 +160,74 @@ namespace HGIWebApi.ApiControllers.Nomina.Herramientas
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
+        }
+        #endregion
+
+
+        #region Consultar
+
+        // GET: api/ParametrosAnoApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ParametrosAno/ObtenerPrmAnyoApi")]
+        public HttpResponseMessage ObtenerPrmAnyoApi(string url_plataforma, int anyo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Cl_Configuraciones _Anos = new Cl_Configuraciones();
+
+                ObjParametrosAnyo Anos = _Anos.ObtenerPrmAnyoApi(url_plataforma, anyo);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = new
+                    {
+                        Anos.Anyo,
+                        Anos.PeriodosAdmin,
+                        Anos.PeriodosCont,
+                        Anos.SalarioMinimo,
+                        Anos.SubsidioTransporte,
+                        Anos.Uvt,
+                        Anos.ValPensionE,
+                        Anos.ValSaludE,
+                        Anos.ValSalud,
+                        Anos.ValPension,
+                        Anos.ValCC,
+                        Anos.ValICBF,
+                        Anos.ValSena,
+                        Anos.ValEsap,
+                        Anos.ValMinE,
+ 
+                    }
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+
+
+
             #endregion
+
+
 
         }
         #endregion

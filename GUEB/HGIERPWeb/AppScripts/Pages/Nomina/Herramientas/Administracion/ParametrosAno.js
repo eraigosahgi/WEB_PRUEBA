@@ -29,6 +29,8 @@ var Datos_ParametrosAno_IntIdAno = 0,
     Datos_ParametrosAno_IntValSaludE = 0,
     Datos_ParametrosAno_IdSeguridad = ""
 
+
+
 //Controlador de Consulta de Grid
 app.controller('ConsultaParametrosAnoController', function ConsultaParametrosAnoController($scope, $rootScope, $location, SrvParametrosAno) {
 
@@ -307,13 +309,15 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     });
 
 
-
     $("#BtnCargarParametrosAno").dxButton({
         //tabIndex: 1,
         text: "Cargar",
         type: "normal",
-        onClick: function ( anyo) {
-            
+        onClick: function (e) {
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                ObtenerParametrosAnyo();
+            }
         }
 
     });
@@ -647,6 +651,67 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
             $("#PnlGestionParametrosAno").hide();
         }
     });
+
+
+    function ObtenerParametrosAnyo() {
+
+        var url_plataforma = "https://cloudservices.hginet.co/"
+
+
+        SrvParametrosAno.ObtenerPrmAnyoApi(url_plataforma, Datos_ParametrosAno_IntIdAno).then(function (data) {
+
+            var ConsultarPrmAnyoApi = [
+            {
+
+                Anyo: data.Datos.Anyo,
+                PeriodosAdmin: data.Datos.PeriodosAdmin ,
+                PeriodosCont: data.Datos.PeriodosCont,
+                SalarioMinimo: data.Datos.SalarioMinimo,
+                SubsidioTransporte: data.Datos.SubsidioTransporte,
+                Uvt: data.Datos.Uvt,
+                ValPensionE: data.Datos.ValPensionE,
+                ValSaludE: data.Datos.ValSaludE,
+                ValSalud: data.Datos.ValSalud,
+                ValPension: data.Datos.ValPension,
+                ValCC: data.Datos.ValCC,
+                ValICBF: data.Datos.ValICBF,
+                ValSena: data.Datos.ValSena,
+                ValEsap: data.Datos.ValEsap,
+                ValMinE: data.Datos.ValMinE,
+
+
+
+
+            }];
+
+            if (BtnCargarParametrosAno.addEventListener) {
+
+                $("#txtParametrosAno_Año").dxNumberBox({ value: data.Datos.Anyo });
+                $("#txtParametrosAno_Adm").dxNumberBox({ value: data.Datos.PeriodosAdmin });
+                $("#txtParametrosAno_Con").dxNumberBox({ value: data.Datos.PeriodosCont });
+                $("#txtParametrosAno_SalaMini").dxNumberBox({ value: data.Datos.SalarioMinimo });
+                $("#txtParametrosAno_AuxTransporte").dxNumberBox({ value: data.Datos.SubsidioTransporte });
+                $("#txtParametrosAno_ValorUVT").dxNumberBox({ value: data.Datos.Uvt });
+                $("#txtParametrosAno_Pension").dxNumberBox({ value: data.Datos.ValPension });
+                $("#txtParametrosAno_Salud").dxNumberBox({ value: data.Datos.ValSalud });
+                $("#txtParametrosAno_Ccf").dxNumberBox({ value: data.Datos.ValCC });
+                $("#txtParametrosAno_Ibcf").dxNumberBox({ value: data.Datos.ValICBF });
+                $("#txtParametrosAno_Sena").dxNumberBox({ value: data.Datos.ValSena });
+                $("#txtParametrosAno_Esap").dxNumberBox({ value: data.Datos.ValEsap });
+                $("#txtParametrosAno_MinEdu").dxNumberBox({ value: data.Datos.ValMinE });
+                $("#txtParametrosAno_PensionE").dxNumberBox({ value: data.Datos.ValPensionE });
+                $("#txtParametrosAno_SaludE").dxNumberBox({ value: data.Datos.ValSaludE });
+
+
+            }
+
+
+
+
+        });
+
+    }
+
 
 
     //Guardar ParametroAno
