@@ -226,7 +226,7 @@ namespace HGICtrlNomina.Maestros
                 objeto.IntVehiculo = 0;
                 objeto.StrCargo = "0";
                 objeto.IntEmpresaE = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-                objeto.StrSucursal = "01";
+                objeto.StrSucursal = "0";
                 objeto.StrCCosto = "0";
                 objeto.StrSubCCosto = "0";
                 objeto.StrFondoPensiones = "0";
