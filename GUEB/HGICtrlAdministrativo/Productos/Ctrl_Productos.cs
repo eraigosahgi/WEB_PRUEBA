@@ -90,7 +90,8 @@ namespace HGICtrlAdministrativo.Productos
 						 {
 							 Codigo = item.StrIdProducto,
 							 Descripcion = item.StrDescripcion,
-							 IdSeguridad = item.IdSeguridad
+							 IdSeguridad = item.IdSeguridad,
+							 Precio = item.IntPrecio1
 						 });
 
 			return datos;
