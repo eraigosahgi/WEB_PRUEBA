@@ -579,7 +579,8 @@ namespace HGICtrlAdministrativo.Productos
 				objeto.IntPuntos = 0;
 				objeto.DatFechaAct = DateTime.Now;
 
-
+				if (string.IsNullOrWhiteSpace(objeto.StrConceptoPago))
+					objeto.StrConceptoPago = "0";
 
 				objeto_retorno = this.Add(objeto);
 			}
