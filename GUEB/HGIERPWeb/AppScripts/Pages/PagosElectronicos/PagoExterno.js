@@ -90,6 +90,12 @@ AppPagoElectronicoExterno.controller('ControllerPagoElectronicoExterno', functio
 		onValueChanged: function (data) {
 			Dato_Observaciones = data.value;
 		}
+	}).dxValidator({
+		validationRules: [{
+			type: "stringLength",
+			max: 60,
+			message: "Maximo 60 caracteres en la descripción"
+		}]
 	});
 
 	$("#TxtValorPago").dxNumberBox({
