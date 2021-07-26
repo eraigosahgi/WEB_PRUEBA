@@ -23,6 +23,7 @@ namespace HGIERPWeb.Controllers.Pagos
 
 				objeto_base.IntIdAplicativo = AplicativosPlataforma.Happgi.GetHashCode();
 				objeto_base.StrIdSeguridadComercio = Guid.Parse(Cl_InfoConfiguracionServer.ObtenerAppSettings("IdComercioPagoE"));
+				objeto_base.StrAuthToken = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaPagos");
 
 				string datos_peticion = ctrl_pagos.IniciarPago(objeto_base, completar);
 
