@@ -352,7 +352,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 	});
 
 	$("#txtConceptosNom_IntRecargo").dxNumberBox({
-		format: "#0%",
+		format: "#0.## %",
 		accessKey: "txtConceptosNom_IntRecargo",
 		tabIndex: 253013500006,
 		onValueChanged: function (data) {
@@ -520,7 +520,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 	});
 
 	$("#txtConceptosNom_IntPorcentajeBase").dxNumberBox({
-		format: "#0%",
+		format: "#0.## %",
 		accessKey: "txtConceptosNom_IntPorcentajeBase",
 		tabIndex: 253013500018,
 		onValueChanged: function (data) {
