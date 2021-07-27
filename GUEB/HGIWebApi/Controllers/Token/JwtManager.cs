@@ -311,22 +311,45 @@ namespace WebApi.Jwt
 					if (total_usuarios_conectados >= licencia_autenticacion.NumeroAccesos)
 					{
 						//Si el usuario tiene el permiso de asignar permisos, entonces le permitimos desconectar usuarios.(Se debe definir el permiso)
-						var permiso = datos_usuarios.TblOpcXUsuario.Where(x => x.Opcion == "10512" && x.Activado == true).FirstOrDefault();
+						string opc_permisos_usuario = string.Empty;
+
+						switch (Modulo)
+						{
+							case 23:
+								opc_permisos_usuario = "2310512";
+								break;
+							case 24:
+								opc_permisos_usuario = "2420512";
+								break;
+							case 25:
+								opc_permisos_usuario = "2530512";
+								break;
+							case 26:
+								break;
+							default:
+								break;
+						}
+
+						Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(authentication);
+						TblOpcXUsuario permiso = ctrl_permisos.Consultar(datos_usuarios.StrIdUsuario, opc_permisos_usuario);
+						//var permiso = datos_usuarios.TblOpcXUsuario.Where(x => x.Opcion == opc_permisos_usuario && x.Activado == true).FirstOrDefault();
 						if (permiso != null)
 						{
-							var result = new
+							if (permiso.Activado)
 							{
-								Mensaje = "No hay accesos disponibles",
-								respuesta_token,
-								Usuarios = numero_usuarios_conectados.Select(d => new
+								var result = new
 								{
-									Codigo = d.StrIdUsuario,
-									Usuario = d.StrNombre
+									Mensaje = "No hay accesos disponibles",
+									respuesta_token,
+									Usuarios = numero_usuarios_conectados.Select(d => new
+									{
+										Codigo = d.StrIdUsuario,
+										Usuario = d.StrNombre
 
-								})
-							};
-
-							throw new ApplicationException(JsonConvert.SerializeObject(result));
+									})
+								};
+								throw new ApplicationException(JsonConvert.SerializeObject(result));
+							}
 						}
 						else
 						{

@@ -31,9 +31,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					CodigoOpcion = CodigosPermisos.ConParametrosGenerales; //Permiso Contable
 					break;
 
-                case 25:
-                    CodigoOpcion = CodigosPermisos.ParametrosGeneralesNom; // Permiso de Nómina
-                        break;
+				case 25:
+					CodigoOpcion = CodigosPermisos.ParametrosGeneralesNom; // Permiso de Nómina
+					break;
 				default:
 					CodigoOpcion = CodigosPermisos.Parametros; //Permiso administrativo
 					break;
@@ -58,6 +58,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
 
+				if(empresa == null)
+					empresa = _empresa.Consultar().OrderBy(x => x.IntIdEmpresa).FirstOrDefault();
+
 				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(auth);
 				PermisoUsuario opcion_usuario = new PermisoUsuario();
 				opcion_usuario = clase_permisos.ConsultarPorUsuario(auth.App_Usuario, CodigoOpcion).FirstOrDefault();
@@ -67,7 +70,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					Ingresar = (opcion_usuario != null) ? opcion_usuario.Ingresar : false,
 					Editar = (opcion_usuario != null) ? opcion_usuario.Editar : false,
 					Eliminar = (opcion_usuario != null) ? opcion_usuario.Eliminar : false,
-					Datos = Convertir(empresa)
+					Datos = (empresa != null) ? Convertir(empresa) : null
 				};
 
 				//Respuesta exitosa
