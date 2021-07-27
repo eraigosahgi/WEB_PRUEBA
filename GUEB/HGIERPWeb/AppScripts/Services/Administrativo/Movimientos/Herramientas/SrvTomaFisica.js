@@ -3,9 +3,9 @@
 })
 .service('SrvTomaFisica', function ($http, $location, $q) {
 
-    //Obtener todos los TomaFisica
-    this.Obtener = function () {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Consultar').then(function (response) {
+    //Obtener todos la información de Toma fisica sin permiso
+    this.ObtenerSinPermiso = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Consultar?valida_permiso=false').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -13,5 +13,46 @@
         });
     }
 
+    //Obtener la bodega
+    this.ObtenerBodega = function (codigo_bodega) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/ConsultarBodega?codigo_bodega=' + codigo_bodega /*+ '&periodo=' + periodo + '&codigo_bodega=' + codigo_bodega*/).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    //Insertar registro
+    this.Guardar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+            //DevExpress.ui.notify("Bancos Creada con exito", 'success', 3000);
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    //Actualizar registro
+    this.Editar = function (data) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Actualizar/', data: data, method: 'Put' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    //Eliminar registro
+    this.Eliminar = function (data) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Eliminar' + data, method: 'DELETE' }).then(function (response) {
+            //DevExpress.ui.notify("Bancos Eliminada con exito", 'success', 3000);
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
 });

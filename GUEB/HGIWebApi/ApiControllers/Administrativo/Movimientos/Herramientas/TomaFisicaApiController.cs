@@ -1,13 +1,314 @@
-﻿using System;
+﻿using HGICtrlAdministrativo.Movimientos.Herramientas;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
+using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 {
     public class TomaFisicaApiController : ApiController
     {
+
+        private string CodigoOpcion = CodigosPermisos.TomaFisica;
+
+        #region Consultar
+        // GET: api/TomaFisica
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/TomaFisica/Consultar")]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_TomaFisica _TomaFisica = new Ctrl_TomaFisica(auth);
+
+                List<TblFisico> TomaFisica = _TomaFisica.Consultar();
+
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        auth.App_Opcion_Usuario.Imprimir,
+                        Datos = TomaFisica.Select(d => new
+                        {
+
+                            d.IntEmpresa,
+                            d.IntAno,
+                            d.IntPeriodo,
+                            d.IntBodega,
+                            d.IntCantidad,
+                            d.StrProducto,
+                            d.IntFisico,
+                            d.StrObservaciones,
+                            d.IntImprimir,
+                            d.IdSeguridad
+
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = TomaFisica.Select(d => new
+                    {
+                        Bodega = d.IntBodega.ToString(),
+                        Cantidad = d.IntCantidad.ToString(),
+
+                    });
+
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        #region ConsultarBodega
+        // GET: api/TomaFisicaApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/TomaFisica/ConsultarBodega")]
+        public HttpResponseMessage ConsultarBodega(/*short anyo, short periodo,*/ string codigo_bodega)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_TomaFisica _TomaFisica = new Ctrl_TomaFisica(auth);
+
+                List<TblFisico> datos = _TomaFisica.ConsultarBodega(/*anyo, periodo,*/ codigo_bodega);
+
+                object resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = datos.Select(d => new
+                    {
+
+                        d.IntEmpresa,
+                        d.IntAno,
+                        d.IntPeriodo,
+                        d.IntBodega,
+                        d.IntCantidad,
+                        d.StrProducto,
+                        d.IntFisico,
+                        d.StrObservaciones,
+                        d.IntImprimir,
+                        d.IdSeguridad
+
+                    })
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+
+
+        #endregion
+
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/TomaFisica/Insertar")]
+        public HttpResponseMessage Insertar(TblFisico TblFisico)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                Ctrl_TomaFisica _TomaFisica = new Ctrl_TomaFisica(auth);
+
+                //Guardamos registro
+                TblFisico TblFisicos = _TomaFisica.Insertar(TblFisico);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = new
+                    {
+                        TblFisico.IntEmpresa,
+                        TblFisico.IntAno,
+                        TblFisico.IntPeriodo,
+                        TblFisico.IntBodega,
+                        TblFisico.IntCantidad,
+                        TblFisico.StrProducto,
+                        TblFisico.IntFisico,
+                        TblFisico.StrObservaciones,
+                        TblFisico.IntImprimir,
+                        TblFisico.IdSeguridad
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/TomaFisica/Actualizar")]
+        public HttpResponseMessage Actualizar(TblFisico TblFisico)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_TomaFisica _TomaFisica = new Ctrl_TomaFisica(auth);
+
+                //Guardamos registro
+                TblFisico TblFisicos = _TomaFisica.Actualizar(TblFisico);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = new
+                    {
+                        TblFisico.IntEmpresa,
+                        TblFisico.IntAno,
+                        TblFisico.IntPeriodo,
+                        TblFisico.IntBodega,
+                        TblFisico.IntCantidad,
+                        TblFisico.StrProducto,
+                        TblFisico.IntFisico,
+                        TblFisico.StrObservaciones,
+                        TblFisico.IntImprimir,
+                        TblFisico.IdSeguridad
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/TomaFisica/Eliminar")]
+        public HttpResponseMessage Eliminar(TblFisico TblFisico)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                Ctrl_TomaFisica _TblFisico = new Ctrl_TomaFisica(auth);
+
+                TblFisico = _TblFisico.Eliminar(TblFisico);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = new
+                    {
+                        TblFisico.IntEmpresa,
+                        TblFisico.IntAno,
+                        TblFisico.IntPeriodo,
+                        TblFisico.IntBodega,
+                        TblFisico.IntCantidad,
+                        TblFisico.StrProducto,
+                        TblFisico.IntFisico,
+                        TblFisico.StrObservaciones,
+                        TblFisico.IntImprimir,
+                        TblFisico.IdSeguridad
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+
     }
+
 }
+

@@ -1042,6 +1042,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310221.
+        /// </summary>
+        internal static string TomaFisica {
+            get {
+                return ResourceManager.GetString("TomaFisica", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310153.
         /// </summary>
         internal static string Transacciones {

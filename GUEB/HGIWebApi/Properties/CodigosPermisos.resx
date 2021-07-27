@@ -465,4 +465,7 @@
   <data name="NomAbrirPeriodo" xml:space="preserve">
     <value>2530531</value>
   </data>
+  <data name="TomaFisica" xml:space="preserve">
+    <value>2310221</value>
+  </data>
 </root>

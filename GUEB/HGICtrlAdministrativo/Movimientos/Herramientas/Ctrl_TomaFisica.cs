@@ -1,4 +1,7 @@
-﻿using System;
+﻿using HGICtrlUtilidades;
+using HGIData.ControllerSql;
+using HGIData.Modelo;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +9,198 @@ using System.Threading.Tasks;
 
 namespace HGICtrlAdministrativo.Movimientos.Herramientas
 {
-    class Ctrl_TomaFisica
+    public class Ctrl_TomaFisica : BaseObject<TblFisico>
     {
+
+        #region Constructores
+        public Ctrl_TomaFisica(ModeloAutenticacion autenticacion) : base(autenticacion)
+        {
+        }
+        #endregion
+
+        #region Consultar
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblFisico> Consultar()
+        {
+            var datos = (from item in context.TblFisico
+                         select item).ToList();
+
+            return datos;
+        }
+
+
+        #region ConsultarBodega
+
+        public List<TblFisico> ConsultarBodega(/*short anyo, short periodo ,*/string codigo_bodega)
+        {
+
+            //if (anyo == 0)
+            //    throw new ApplicationException("No se encontró el año.");
+            //if (periodo == 0)
+            //    throw new ApplicationException("No se encontró el periodo.");
+
+
+            var datos = (from item in context.TblFisico.Include("TblBodegas")
+                         //where item.IntAno == anyo
+                         //&& item.IntPeriodo == periodo
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.IntBodega.Equals(codigo_bodega)
+                         select item).ToList();
+
+            return datos;
+        }
+
+
+
+        #endregion
+
+        #endregion
+
+        #region Insertar
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblFisico Insertar(TblFisico objeto)
+        {
+            TblFisico objeto_retorno = null;
+
+            objeto_retorno = Convertir(objeto);
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Add(objeto);
+
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}-{1}'", objeto.IntAno, objeto.IntPeriodo);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <param name="codigo">código actual</param>
+        /// <returns>objeto</returns>
+        public TblFisico Actualizar(TblFisico objeto)
+        {
+            TblFisico objeto_retorno = new TblFisico();
+
+            objeto_retorno = Convertir(objeto);
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno.IntBodega = objeto.IntBodega;
+                objeto_retorno.IntCantidad = objeto.IntCantidad;
+                objeto_retorno.StrProducto = objeto.StrProducto;
+                objeto_retorno.IntPeriodo = objeto.IntPeriodo;
+                objeto_retorno.IntFisico = objeto.IntFisico;
+                objeto_retorno.StrObservaciones = objeto.StrObservaciones;
+                objeto_retorno.IntImprimir = objeto.IntImprimir;
+
+                objeto_retorno = this.Edit(objeto_retorno);
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}-{1}'", objeto.IntAno, objeto.IntPeriodo);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+
+        #endregion
+
+        #region Eliminar
+
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblFisico Eliminar(TblFisico objeto)
+        {
+            TblFisico objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntBodega);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+
+        #endregion
+
+        #region Convertir
+        public TblFisico Convertir(TblFisico objeto)
+        {
+            TblFisico objeto_retorno = new TblFisico();
+
+            objeto_retorno = objeto;
+
+            try
+            {
+
+                objeto_retorno.StrLote = "0";
+                objeto_retorno.StrTalla = "0";
+                objeto_retorno.StrColor = "0";
+
+            }
+
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntBodega);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+
+        }
+        #endregion
+
+
     }
 }
