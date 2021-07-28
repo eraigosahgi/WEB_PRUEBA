@@ -157,7 +157,7 @@ namespace HGICtrlFormatos.Informes
 
 					case "23104117":
 						{
-							//ImprimirComprobanteDiario[GrupoReporte, Fuente, Tamano];
+							ImprimirComprobanteDiario(ref Inf, condicion_grupo_reporte, Fuente, Tamano, auth);
 							break;
 						}
 
@@ -396,7 +396,7 @@ namespace HGICtrlFormatos.Informes
 					case "Comprobante Informe Diario":
 					case "Comprobante Informe Diario-T":
 						{
-
+							GrupoReporte.ALista = new string[10];
 							GrupoReporte.ALista[0] = "Caja";
 							GrupoReporte.ALista[1] = "Documento";
 							GrupoReporte.ALista[2] = "Establecimiento";
@@ -412,10 +412,10 @@ namespace HGICtrlFormatos.Informes
 					/* case "Cuadre":
 											{
 
-												GrupoReporte.ALista[0) = "Transaccion";
-												GrupoReporte.ALista[1) = "Documento";
-												GrupoReporte.ALista[2) = "Caja";
-												GrupoReporte.ALista[3) = "Usuario";
+												GrupoReporte.ALista[0] = "Transaccion";
+												GrupoReporte.ALista[1] = "Documento";
+												GrupoReporte.ALista[2] = "Caja";
+												GrupoReporte.ALista[3] = "Usuario";
 												break;
 											}*/
 
@@ -426,99 +426,98 @@ namespace HGICtrlFormatos.Informes
 							GrupoReporte.ALista[2] = "FormaPago";
 							break;
 						}
-					/*
-									case "Documentos-Detalle":
+					/*case "Documentos-Detalle":
 										{
 
-											GrupoReporte.ALista[0) = "Transaccion";
-											GrupoReporte.ALista[1) = "Documento";
+											GrupoReporte.ALista[0] = "Transaccion";
+											GrupoReporte.ALista[1] = "Documento";
 											break;
 										}
 
 									case "Horas":
 										{
 
-											GrupoReporte.ALista[0) = "Fecha";
-											GrupoReporte.ALista[1) = "Transaccion";
-											GrupoReporte.ALista[2) = "Año";
-											GrupoReporte.ALista[3) = "Mes";
+											GrupoReporte.ALista[0] = "Fecha";
+											GrupoReporte.ALista[1] = "Transaccion";
+											GrupoReporte.ALista[2] = "Año";
+											GrupoReporte.ALista[3] = "Mes";
 											break;
 										}
 
 									case "Cierre Diario":
 										{
 
-											GrupoReporte.ALista[0) = "Documento";
-											GrupoReporte.ALista[1) = "Transaccion";
-											GrupoReporte.ALista[2) = "Caja";
-											GrupoReporte.ALista[3) = "FormaPago";
+											GrupoReporte.ALista[0] = "Documento";
+											GrupoReporte.ALista[1] = "Transaccion";
+											GrupoReporte.ALista[2] = "Caja";
+											GrupoReporte.ALista[3] = "FormaPago";
 											break;
 										}
 
 									case "Documentos Activos":
 										{
 
-											GrupoReporte.ALista[0) = "Documento";
-											GrupoReporte.ALista[1) = "Transaccion";
+											GrupoReporte.ALista[0] = "Documento";
+											GrupoReporte.ALista[1] = "Transaccion";
 											break;
 										}
 
 									case "Admon Turno":
 										{
 
-											GrupoReporte.ALista[0) = "Caja";
-											GrupoReporte.ALista[1) = "Turno";
-											GrupoReporte.ALista[2) = "Producto";
-											GrupoReporte.ALista[3) = "Vendedor";
+											GrupoReporte.ALista[0] = "Caja";
+											GrupoReporte.ALista[1] = "Turno";
+											GrupoReporte.ALista[2] = "Producto";
+											GrupoReporte.ALista[3] = "Vendedor";
 											break;
 										}
 
 									case "Puntos Colombia":
 										{
 
-											GrupoReporte.ALista[0) = "Transaccion";
-											GrupoReporte.ALista[1) = "Documento";
-											GrupoReporte.ALista[2) = "Ciudad";
-											GrupoReporte.ALista[3) = "CCosto";
-											GrupoReporte.ALista[4) = "Tercero";
-											GrupoReporte.ALista[5) = "Tipo de Proceso";
-											// GrupoReporte.ALista[7) = "Clase"
-											// GrupoReporte.ALista[8) = "Dependencia"
-											// GrupoReporte.ALista[9) = "Dia"
-											// GrupoReporte.ALista[10) = "DiaSem"
-											// GrupoReporte.ALista[11) = "Documento"
-											// GrupoReporte.ALista[12) = "DocRef"
-											// GrupoReporte.ALista[13) = "Fecha"
-											// GrupoReporte.ALista[14) = "Gestionado"
-											// GrupoReporte.ALista[15) = "Imprimir"
-											// GrupoReporte.ALista[16) = "Inmueble"
-											// GrupoReporte.ALista[17) = "Mes"
-											// GrupoReporte.ALista[18) = "Pedido"
-											// GrupoReporte.ALista[19) = "Regimen"
-											// GrupoReporte.ALista[20) = "Referencia"
-											// GrupoReporte.ALista[21) = "Referencia1"
-											// GrupoReporte.ALista[22) = "Referencia2"
-											// GrupoReporte.ALista[23) = "Referencia3"
-											// GrupoReporte.ALista[24) = "Sector"
-											// GrupoReporte.ALista[25) = "SectorDep"
-											// GrupoReporte.ALista[26) = "Sucursal"
-											// GrupoReporte.ALista[27) = "SubCCosto"
-											// GrupoReporte.ALista[28) = "Supervisor"
-											// GrupoReporte.ALista[29) = "Tercero"
-											// GrupoReporte.ALista[30) = "TerceroAux"
-											// GrupoReporte.ALista[31) = "TipoEvento"
-											// GrupoReporte.ALista[32) = "TipoTercero"
-											// GrupoReporte.ALista[33) = "Transaccion"
-											// GrupoReporte.ALista[34) = "Usuario"
-											// GrupoReporte.ALista[35) = "Vendedor"
-											// GrupoReporte.ALista[36) = "Zona"
-											// GrupoReporte.ALista[37) = Cl_VariablesGlobales.DocParametro1
-											// GrupoReporte.ALista[38) = Cl_VariablesGlobales.TerParametro1
-											// GrupoReporte.ALista[39) = Cl_VariablesGlobales.TerParametro2
-											// GrupoReporte.ALista[40) = Cl_VariablesGlobales.TerParametro3
-											// GrupoReporte.ALista[41) = Cl_VariablesGlobales.TerParametro4
-											// GrupoReporte.ALista[42) = Cl_VariablesGlobales.TerParametro5
-											GrupoReporte.ALista[6) = "Estatus";
+											GrupoReporte.ALista[0] = "Transaccion";
+											GrupoReporte.ALista[1] = "Documento";
+											GrupoReporte.ALista[2] = "Ciudad";
+											GrupoReporte.ALista[3] = "CCosto";
+											GrupoReporte.ALista[4] = "Tercero";
+											GrupoReporte.ALista[5] = "Tipo de Proceso";
+											// GrupoReporte.ALista[7] = "Clase"
+											// GrupoReporte.ALista[8] = "Dependencia"
+											// GrupoReporte.ALista[9] = "Dia"
+											// GrupoReporte.ALista[10] = "DiaSem"
+											// GrupoReporte.ALista[11] = "Documento"
+											// GrupoReporte.ALista[12] = "DocRef"
+											// GrupoReporte.ALista[13] = "Fecha"
+											// GrupoReporte.ALista[14] = "Gestionado"
+											// GrupoReporte.ALista[15] = "Imprimir"
+											// GrupoReporte.ALista[16] = "Inmueble"
+											// GrupoReporte.ALista[17] = "Mes"
+											// GrupoReporte.ALista[18] = "Pedido"
+											// GrupoReporte.ALista[19] = "Regimen"
+											// GrupoReporte.ALista[20] = "Referencia"
+											// GrupoReporte.ALista[21] = "Referencia1"
+											// GrupoReporte.ALista[22] = "Referencia2"
+											// GrupoReporte.ALista[23] = "Referencia3"
+											// GrupoReporte.ALista[24] = "Sector"
+											// GrupoReporte.ALista[25] = "SectorDep"
+											// GrupoReporte.ALista[26] = "Sucursal"
+											// GrupoReporte.ALista[27] = "SubCCosto"
+											// GrupoReporte.ALista[28] = "Supervisor"
+											// GrupoReporte.ALista[29] = "Tercero"
+											// GrupoReporte.ALista[30] = "TerceroAux"
+											// GrupoReporte.ALista[31] = "TipoEvento"
+											// GrupoReporte.ALista[32] = "TipoTercero"
+											// GrupoReporte.ALista[33] = "Transaccion"
+											// GrupoReporte.ALista[34] = "Usuario"
+											// GrupoReporte.ALista[35] = "Vendedor"
+											// GrupoReporte.ALista[36] = "Zona"
+											// GrupoReporte.ALista[37] = Cl_VariablesGlobales.DocParametro1
+											// GrupoReporte.ALista[38] = Cl_VariablesGlobales.TerParametro1
+											// GrupoReporte.ALista[39] = Cl_VariablesGlobales.TerParametro2
+											// GrupoReporte.ALista[40] = Cl_VariablesGlobales.TerParametro3
+											// GrupoReporte.ALista[41] = Cl_VariablesGlobales.TerParametro4
+											// GrupoReporte.ALista[42] = Cl_VariablesGlobales.TerParametro5
+											GrupoReporte.ALista[6] = "Estatus";
 											break;
 										}
 										*/
@@ -2808,6 +2807,103 @@ namespace HGICtrlFormatos.Informes
 										break;
 									}
 
+								case "Comprobante Informe Diario":
+								case "Comprobante Informe Diario-T":
+									{
+										var switchExpr7 = PGrupoReporte.AGrupoRep[j].Campo;
+										switch (switchExpr7)
+										{
+											case "Caja":
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = " TblDocumentos.IntCaja ";
+													PGrupoReporte.ACampos[j].StrCampoD = " TblDocumentos.IntCaja ";
+													break;
+												}
+											case "Documento":
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = " TblDocumentos.IntTransaccion ";
+													PGrupoReporte.ACampos[j].StrCampoD = " TblDocumentos.IntDocumento ";
+													PGrupoReporte.ACampos[j].StrCampo1 = " TblDocumentos.DatFecha ";
+													PGrupoReporte.ACampos[j].StrCampo2 = " TblDocumentos.DatVencimiento";
+													PGrupoReporte.ACampos[j].StrCampo3 = " TblTerceros.StrNombre";
+													RelTercero.BolRelacion = true;
+													break;
+												}
+											case "Establecimiento":
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = "";
+													PGrupoReporte.ACampos[j].StrCampoD = "";
+													break;
+												}
+											case "Grupo":
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = " TblGrupos.StrIdGrupo ";
+													PGrupoReporte.ACampos[j].StrCampoD = " TblGrupos.StrDescripcion ";
+													RelGrupo.BolRelacion = true;
+													RelProducto.BolRelacion = true;
+
+													RelDetalledocumentos.BolRelacion = true;
+													break;
+												}
+											case "Linea":
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = " TblLineas.StrIdLinea ";
+													PGrupoReporte.ACampos[j].StrCampoD = " TblLineas.StrDescripcion ";
+													RelLinea.BolRelacion = true;
+													RelProducto.BolRelacion = true;
+													RelDetalledocumentos.BolRelacion = true;
+													break;
+												}
+											case "Producto":
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = " TblProductos.StrIdProducto ";
+													PGrupoReporte.ACampos[j].StrCampoD = " TblProductos.StrDescripcion ";
+													RelProducto.BolRelacion = true;
+													break;
+												}
+											case "Tarifa Iva":
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = " TblIvas.IntIdIva ";
+													PGrupoReporte.ACampos[j].StrCampoD = " TblIvas.StrDescripcion ";
+													RelIva.BolRelacion = true;
+													break;
+												}
+											case "Transaccion":
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = " TblTransacciones.IntIdTransaccion ";
+													PGrupoReporte.ACampos[j].StrCampoD = " TblTransacciones.StrDescripcion ";
+													PGrupoReporte.ACampos[j].StrCampo1 = " TblTransacciones.StrResolucion ";
+													RelTransaccion.BolRelacion = true;
+													break;
+												}
+											case "Tipo":
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = " TblTipos.StrIdTipo ";
+													PGrupoReporte.ACampos[j].StrCampoD = " TblTipos.StrDescripcion ";
+													PTipoPr.BolRelacion = true;
+													RelProducto.BolRelacion = true;
+													RelDetalledocumentos.BolRelacion = true;
+													break;
+												}
+											case "Usuario":
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = "TblUsuarios.StrIdUsuario";
+													PGrupoReporte.ACampos[j].StrCampoD = "TblUsuarios.StrNombre";
+													RelUsuario.BolRelacion = true;
+													break;
+												}
+											case "": { break; }
+
+											default:
+												{
+													PGrupoReporte.ACampos[j].StrCampoC = " TblDocumentos.IntDocumento ";
+													//AMTR Cl_FuncionesForms.NoCampo(PGrupoReporte.AGrupoRep[j].Campo);
+													break;
+												}
+										}
+										break;
+									}
+
 
 								/* JAFM
 														case "Consecutivos":
@@ -2865,117 +2961,7 @@ namespace HGICtrlFormatos.Informes
 															{
 																break;
 															}
-
-														case "Comprobante Informe Diario":
-														case "Comprobante Informe Diario-T":
-															{
-																var switchExpr7 = PGrupoReporte.AGrupoRep[j].Campo;
-																switch (switchExpr7)
-																{
-																	case "Caja":
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = " TblDocumentos.IntCaja ";
-																			PGrupoReporte.ACampos[j].StrCampoD = " TblDocumentos.IntCaja ";
-																			break;
-																		}
-
-																	case "Documento":
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = " TblDocumentos.IntTransaccion ";
-																			PGrupoReporte.ACampos[j].StrCampoD = " TblDocumentos.IntDocumento ";
-																			PGrupoReporte.ACampos[j].StrCampo1 = " TblDocumentos.DatFecha ";
-																			PGrupoReporte.ACampos[j].StrCampo2 = " TblDocumentos.DatVencimiento";
-																			PGrupoReporte.ACampos[j].StrCampo3 = " TblTerceros.StrNombre";
-																			RelTercero.BolRelacion = true;
-																			break;
-																		}
-
-																	case "Establecimiento":
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = "";
-																			PGrupoReporte.ACampos[j].StrCampoD = "";
-																			break;
-																		}
-
-																	case "Grupo":
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = " TblGrupos.StrIdGrupo ";
-																			PGrupoReporte.ACampos[j].StrCampoD = " TblGrupos.StrDescripcion ";
-																			RelGrupo.BolRelacion = true;
-																			RelProducto.BolRelacion = true;
-																			RelDetalledocumentos.BolRelacion = true;
-																			break;
-																		}
-
-																	case "Linea":
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = " TblLineas.StrIdLinea ";
-																			PGrupoReporte.ACampos[j].StrCampoD = " TblLineas.StrDescripcion ";
-																			RelLinea.BolRelacion = true;
-																			RelProducto.BolRelacion = true;
-																			RelDetalledocumentos.BolRelacion = true;
-																			break;
-																		}
-
-																	case "Producto":
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = " TblProductos.StrIdProducto ";
-																			PGrupoReporte.ACampos[j].StrCampoD = " TblProductos.StrDescripcion ";
-																			RelProducto.BolRelacion = true;
-																			break;
-																		}
-
-																	case "Tarifa Iva":
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = " TblIvas.IntIdIva ";
-																			PGrupoReporte.ACampos[j].StrCampoD = " TblIvas.StrDescripcion ";
-																			RelIva.BolRelacion = true;
-																			break;
-																		}
-
-																	case "Transaccion":
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = " TblTransacciones.IntIdTransaccion ";
-																			PGrupoReporte.ACampos[j].StrCampoD = " TblTransacciones.StrDescripcion ";
-																			PGrupoReporte.ACampos[j].StrCampo1 = " TblTransacciones.StrResolucion ";
-																			RelTransaccion.BolRelacion = true;
-																			break;
-																		}
-
-																	case "Tipo":
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = " TblTipos.StrIdTipo ";
-																			PGrupoReporte.ACampos[j].StrCampoD = " TblTipos.StrDescripcion ";
-																			PTipoPr.BolRelacion = true;
-																			RelProducto.BolRelacion = true;
-																			RelDetalledocumentos.BolRelacion = true;
-																			break;
-																		}
-
-																	case "Usuario":
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = "TblUsuarios.StrIdUsuario";
-																			PGrupoReporte.ACampos[j].StrCampoD = "TblUsuarios.StrNombre";
-																			RelUsuario.BolRelacion = true;
-																			break;
-																		}
-
-																	case "":
-																		{
-																			break;
-																		}
-
-																	default:
-																		{
-																			PGrupoReporte.ACampos[j].StrCampoC = " TblDocumentos.IntDocumento ";
-																			Cl_FuncionesForms.NoCampo(PGrupoReporte.AGrupoRep[j].Campo);
-																			break;
-																		}
-																}
-
-																break;
-															}
-
+															
 														case "Cuadre":
 															{
 																var switchExpr8 = PGrupoReporte.AGrupoRep[j].Campo;
@@ -3896,6 +3882,15 @@ namespace HGICtrlFormatos.Informes
 
 		#endregion
 
+		#region Generales
+
+		private void IncLinea(int PLineas)
+		{
+			PintArr = PintArr + (15 * PLineas);
+		}
+
+		#endregion
+
 		#region ListaCamposPorPermiso
 
 		public static object ListaCampos(string Informe)
@@ -3913,7 +3908,7 @@ namespace HGICtrlFormatos.Informes
 					break;
 				//Comprobante Informe  Diario
 				case "23104117":
-					result = new { ListaFiltros = ListaCamposDocumento(), ListaCamposDefecto = ListaCamposDefectoDocumento() };
+					result = new { ListaFiltros = ListaCamposComprobanteInformeDiario(), ListaCamposDefecto = ListaCamposDefectoComprobanteInformeDiario() };
 					break;
 				//Documentos Pago
 				case "231041191":

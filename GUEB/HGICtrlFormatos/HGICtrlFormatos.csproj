@@ -114,6 +114,7 @@
     <Compile Include="Controladores\Cl_FuncionesFormatos.cs" />
     <Compile Include="Controladores\Ctrl_Contable.cs" />
     <Compile Include="Controladores\Ctrl_Nomina.cs" />
+    <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.ComprobanteInformeDiario.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.Detalle.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.Documento.cs" />

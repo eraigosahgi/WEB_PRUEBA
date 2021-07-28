@@ -311,6 +311,8 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				Lista_Campos_Defecto = Lista_Datos.ListaCamposDefecto;
 			}
 
+			MostrarFiltros();
+
 			dataGrid = $("#Informes").dxDataGrid({
 				height: 310,
 				dataSource: ProcesarCamposDefecto(Lista_Campos_Defecto),
@@ -608,6 +610,15 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			return "";
 		}
 
+		function MostrarFiltros() {
+
+			if (txt_hgi_Informe_Documentos == "23104117") {
+				$("#RBFechas").dxRadioGroup({
+					value: data_fechas[1],
+				});
+			}
+
+		}
 
 		function LimpiarFiltro(id) {
 

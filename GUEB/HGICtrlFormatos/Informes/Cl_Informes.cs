@@ -359,7 +359,16 @@ namespace HGICtrlFormatos.Informes
 			Inf.Bands.Add(Total);
 			var loopTo = ACampos.Length - 1;
 			for (j = 0; j <= loopTo; j++)
-				CrearCampoTotal(ref Total, 0, ACampos[j].Campo, ACampos[j].Nombre, ACampos[j].Izq, ACampos[j].Arr, ACampos[j].Ancho, ACampos[j].Alto, ACampos[j].Objeto, ACampos[j].TipoDato, ACampos[j].Alin, ACampos[j].Total, ACampos[j].Fuente, ACampos[j].Tamano, ACampos[j].Negrilla, ACampos[j].Borde, ACampos[j].ColorFondo, ACampos[j].ColorBorde, ACampos[j].ColorTexto, ACampos[j].Rotacion, ACampos[j].Formato, ACampos[j].Crece, ACampos[j].AjusteLinea, ACampos[j].Script);
+				try
+				{
+					CrearCampoTotal(ref Total, 0, ACampos[j].Campo, ACampos[j].Nombre, ACampos[j].Izq, ACampos[j].Arr, ACampos[j].Ancho, ACampos[j].Alto, ACampos[j].Objeto, ACampos[j].TipoDato, ACampos[j].Alin, ACampos[j].Total, ACampos[j].Fuente, ACampos[j].Tamano, ACampos[j].Negrilla, ACampos[j].Borde, ACampos[j].ColorFondo, ACampos[j].ColorBorde, ACampos[j].ColorTexto, ACampos[j].Rotacion, ACampos[j].Formato, ACampos[j].Crece, ACampos[j].AjusteLinea, ACampos[j].Script);
+				}
+				catch (Exception exception)
+				{
+					throw;
+				}
+
+
 		}
 
 		private void CrearCampoTotal(ref DevExpress.XtraReports.UI.ReportFooterBand Banda, byte Pnivel, string PCampo, string PNombre, int izq, int Arr, int Ancho, int Alto, byte PObjeto, byte PTipoDato, byte PAlin, byte PTotal, string PFuente, float PTamano, bool PNegrilla, int Pborde, System.Drawing.Color PColorFondo, System.Drawing.Color PcolorTexto, System.Drawing.Color PcolorBorde, byte PRotacion, string PFormato, bool PCrece, bool PAjusteLinea, string PScript)
@@ -1665,10 +1674,10 @@ namespace HGICtrlFormatos.Informes
 			VMSup = tblempresa.IntMargenSup;
 			VMInf = tblempresa.IntMargenInf;
 			Inf.ExportOptions.Xls.TextExportMode = TextExportMode.Text;
-			Inf.ExportOptions.Xls.SheetName = "HgiNet";
+			Inf.ExportOptions.Xls.SheetName = "HGI";
 
 			Inf.ExportOptions.Xlsx.TextExportMode = TextExportMode.Text;
-			Inf.ExportOptions.Xlsx.SheetName = "HgiNet";
+			Inf.ExportOptions.Xlsx.SheetName = "HGI";
 
 			Inf.ScriptLanguage = DevExpress.XtraReports.ScriptLanguage.VisualBasic;
 

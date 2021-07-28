@@ -299,6 +299,28 @@ namespace HGICtrlFormatos.Informes
 		}
 
 
+		public string GetCondicion(string[] lista)
+		{
+			string StrCondicion = "";
+
+			// Valida que la columna no esta vacia y que no se encuentre en la lista valor por defecto -1
+			// Si se encuentra en la lista devenve la posición de la columna de la lista
+			if (Nivel1.CboNivel.Text != "" & Array.IndexOf(lista, Nivel1.CboNivel.Text) < 0)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel1.Combo, Nivel1.Combo.LblNombre.Text);
+			if (Nivel2.CboNivel.Text != "" & Array.IndexOf(lista, Nivel2.CboNivel.Text) < 0)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel2.Combo, Nivel2.Combo.LblNombre.Text);
+			if (Nivel3.CboNivel.Text != "" & Array.IndexOf(lista, Nivel3.CboNivel.Text) < 0)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel3.Combo, Nivel3.Combo.LblNombre.Text);
+			if (Nivel4.CboNivel.Text != "" & Array.IndexOf(lista, Nivel4.CboNivel.Text) < 0)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel4.Combo, Nivel4.Combo.LblNombre.Text);
+			if (Nivel5.CboNivel.Text != "" & Array.IndexOf(lista, Nivel5.CboNivel.Text) < 0)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel5.Combo, Nivel5.Combo.LblNombre.Text);
+			if (Nivel6.CboNivel.Text != "" & Array.IndexOf(lista, Nivel6.CboNivel.Text) < 0)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel6.Combo, Nivel6.Combo.LblNombre.Text);
+			if (Nivel7.CboNivel.Text != "" & Array.IndexOf(lista, Nivel7.CboNivel.Text) < 0)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel7.Combo, Nivel7.Combo.LblNombre.Text);
+			return StrCondicion;
+		}
 
 
 		/*
@@ -1853,6 +1875,26 @@ namespace HGICtrlFormatos.Informes
 			}
 
 			return XValidaCamposRet;
+		}
+
+		public string GetIncluirCondicion(string PFiltro)
+		{
+			string StrCondicion = "";
+			if (Nivel1.CboNivel.Text == PFiltro)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel1.Combo, Nivel1.Combo.LblNombre.Text);
+			if (Nivel2.CboNivel.Text == PFiltro)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel2.Combo, Nivel2.Combo.LblNombre.Text);
+			if (Nivel3.CboNivel.Text == PFiltro)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel3.Combo, Nivel3.Combo.LblNombre.Text);
+			if (Nivel4.CboNivel.Text == PFiltro)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel4.Combo, Nivel4.Combo.LblNombre.Text);
+			if (Nivel5.CboNivel.Text == PFiltro)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel5.Combo, Nivel5.Combo.LblNombre.Text);
+			if (Nivel6.CboNivel.Text == PFiltro)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel6.Combo, Nivel6.Combo.LblNombre.Text);
+			if (Nivel7.CboNivel.Text == PFiltro)
+				StrCondicion += Cl_Informes.GetCondCombo(Nivel7.Combo, Nivel7.Combo.LblNombre.Text);
+			return StrCondicion;
 		}
 
 	}
