@@ -14,6 +14,18 @@
 		});
 	}
 
+	
+
+	//Obtener 
+	this.ConsultarExistencia = function (codigo_producto) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistencia?codigo_producto=' + codigo_producto).then(function (response) {
+			return response.data;
+		}, function (response) {
+			rrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Obtener Saldos
 	this.ObtenerSaldos = function (id_producto) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarSaldos?id_producto=' + id_producto).then(function (response) {

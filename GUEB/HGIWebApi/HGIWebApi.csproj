@@ -163,9 +163,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="AppArchivos\Configuracion\parametros.xml">
-      <SubType>Designer</SubType>
-    </Content>
     <Content Include="AppEmails\plantilla_restablecer_clave.html" />
     <Content Include="AppEmails\plantilla_verificar_correo_ecommerce.html" />
     <Content Include="AppScripts\HGIServiciosWeb\img\Logo-HGI.png" />
@@ -354,6 +351,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="ApiControllers\HGIServiciosWeb\" />
+    <Folder Include="AppArchivos\Configuracion\" />
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
   </ItemGroup>
@@ -424,7 +422,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54618/</IISUrl>
+          <IISUrl>http://localhost:52000/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
