@@ -536,7 +536,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     $("#txtRed").dxRadioGroup({
         tabIndex: 12,
-        items: Datos_Bancos_IntAch,
+        items: datos_bancos_IntAch,
         layout: "vertical",
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
@@ -1013,7 +1013,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
 
 
-var Datos_Bancos_IntAch = [
+var datos_bancos_IntAch = [
 { Codigo: 0, Descripcion: 'AchCenit', },
 { Codigo: 1, Descripcion: 'AchColombia', },
 ];
