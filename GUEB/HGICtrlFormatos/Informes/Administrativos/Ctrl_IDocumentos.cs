@@ -321,6 +321,7 @@ namespace HGICtrlFormatos.Informes
 					case "Detalle":
 					case "DetalleT":
 						{
+							GrupoReporte.ALista = new string[61];
 							GrupoReporte.ALista[0] = "Año";
 							GrupoReporte.ALista[1] = "Barrio";
 							GrupoReporte.ALista[2] = "Bodega";
@@ -371,17 +372,17 @@ namespace HGICtrlFormatos.Informes
 							GrupoReporte.ALista[47] = "Vendedor";
 							GrupoReporte.ALista[48] = "VendedorDet";
 							GrupoReporte.ALista[49] = "Zona";
-							GrupoReporte.ALista[50] = Cl_VariablesGlobales.TerParametro1;
-							GrupoReporte.ALista[51] = Cl_VariablesGlobales.DesLote;
-							GrupoReporte.ALista[52] = Cl_VariablesGlobales.Serie;
-							GrupoReporte.ALista[53] = Cl_VariablesGlobales.Serie1;
-							GrupoReporte.ALista[54] = Cl_VariablesGlobales.Serie2;
-							GrupoReporte.ALista[55] = Cl_VariablesGlobales.ProdParametro1;
-							GrupoReporte.ALista[56] = Cl_VariablesGlobales.ProdParametro2;
-							GrupoReporte.ALista[57] = Cl_VariablesGlobales.ProdParametro3;
-							GrupoReporte.ALista[58] = Cl_VariablesGlobales.ProdParametro4;
-							GrupoReporte.ALista[59] = Cl_VariablesGlobales.ProdParametro5;
-							GrupoReporte.ALista[60] = Cl_VariablesGlobales.ProdParametro6;
+							GrupoReporte.ALista[50] = tblempresa.StrTerceroParametro1;
+							GrupoReporte.ALista[51] = tblempresa.StrNombreLote;
+							GrupoReporte.ALista[52] = tblempresa.StrDescSerie;
+							GrupoReporte.ALista[53] = tblempresa.StrDescSerie1;
+							GrupoReporte.ALista[54] = tblempresa.StrDescSerie2;
+							GrupoReporte.ALista[55] = tblempresa.StrProductoParametro1;
+							GrupoReporte.ALista[56] = tblempresa.StrProductoParametro2;
+							GrupoReporte.ALista[57] = tblempresa.StrProductoParametro3;
+							GrupoReporte.ALista[58] = tblempresa.StrProductoParametro4;
+							GrupoReporte.ALista[59] = tblempresa.StrProductoParametro5;
+							GrupoReporte.ALista[60] = tblempresa.StrProductoParametro6;
 							break;
 						}
 
@@ -1857,7 +1858,7 @@ namespace HGICtrlFormatos.Informes
 			}
 		}
 
-		public void EvaluarListas(GruposReporte PGrupoNivel, string StrExpresadoEn)
+		public void EvaluarListas(GruposReporte PGrupoNivel, string StrExpresadoEn, CondicionReporte condicionReporte = null)
 		{
 			IntExpresado = 1;
 			//JAFM Forma.ExpresadoEn.Text;
@@ -1876,7 +1877,7 @@ namespace HGICtrlFormatos.Informes
 					}
 			}
 
-			EvaluarCampos(ref PGrupoNivel, false);
+			EvaluarCampos(ref PGrupoNivel, false, condicionReporte);
 		}
 
 		private void EvaluarCampos(ref GruposReporte PGrupoReporte, bool Ptipo, CondicionReporte condicionReporte = null)

@@ -19,7 +19,7 @@ namespace HGICtrlFormatos.Informes
 			PGrupoReporte.Combo1 = string.Empty;
 			PGrupoReporte.Combo2 = "Cantidad";
 			PGrupoReporte.Combo3 = "VrUnitario";
-			PGrupoReporte.Combo4 = "Subtotal";
+			PGrupoReporte.Combo4 = "SubTotal";
 			PGrupoReporte.Combo5 = "Iva";
 			PGrupoReporte.Combo6 = "Total";
 			PGrupoReporte.Combo7 = string.Empty;
@@ -75,11 +75,11 @@ namespace HGICtrlFormatos.Informes
 			Informe.SetAnchoCampo(ref VCampos, 9, PGrupoReporte.AnchoCombo8);
 			Informe.SetAnchoCampo(ref VCampos, 10, PGrupoReporte.AnchoCombo9);
 
-			Informe.SetAnchoCampo(ref VCampos, 11, 20);
+			Informe.SetAnchoCampo(ref VCampos, 11, 24);
 			VCampos[11].Izquierda = 0;
 			VCampos[11].Ancho = 20;
 
-			Informe.SetAnchoCampo(ref VCampos, 12, 50);
+			Informe.SetAnchoCampo(ref VCampos, 12, 74);
 			Informe.SetAnchoCampo(ref VCampos, 13, 50);
 			Informe.SetAnchoCampo(ref VCampos, 14, 60);
 			Informe.SetAnchoCampo(ref VCampos, 15, 220);
@@ -202,9 +202,9 @@ namespace HGICtrlFormatos.Informes
 					Informe.LlenarArr(VCampos[10], PGrupoReporte.Combo9, "ECol9", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 
 			Informe.CrearEnc("Encabezado", 100, PstrInforme, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
-			Informe.StrScript += "Private Valor As Double = 0" + Environment.NewLine;
-			Informe.StrScript += "Private VGCantidad As Double = 0" + Environment.NewLine;
-			Informe.StrScript += "Private VGSubTotal As Double = 0" + Environment.NewLine;
+			//AMTR Informe.StrScript += "Private Valor As Double = 0" + Environment.NewLine;
+			//AMTR Informe.StrScript += "Private VGCantidad As Double = 0" + Environment.NewLine;
+			//AMTR Informe.StrScript += "Private VGSubTotal As Double = 0" + Environment.NewLine;
 
 			byte i;
 			int j;
@@ -241,7 +241,7 @@ namespace HGICtrlFormatos.Informes
 
 			QuitaRelaciones();
 			SetRelaciones();
-			EvaluarListas(PGruponivel.GruposReporte, PGruponivel.ExpresadoEn);
+			EvaluarListas(PGruponivel.GruposReporte, PGruponivel.ExpresadoEn, PGruponivel);
 
 			StrCondicion = " Where TblDocumentos.IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
 
@@ -276,8 +276,11 @@ namespace HGICtrlFormatos.Informes
 			RelTercero.BolRelacion = true;
 			Strsql = "SELECT TblDocumentos.IntEmpresa";
 			Strsql += ",Sum(TblDetalleDocumentos.IntCantidadDoc*TblTransacciones.IntOperacionDoc) AS Cantidad" + Environment.NewLine;
-			// Strsql += ",Sum(TblDetalleDocumentos.IntValorUnitario) / " & IntExpresado & "  AS VrUnitario" & vbCrLf
-			Strsql += ",Sum(((TblDetalleDocumentos.IntValorTotal-TblDetalleDocumentos.IntValorDescuento) / TblDetalleDocumentos.IntCantidadDoc) *TblTransacciones.IntOperacionDoc) / " + IntExpresado + " AS VrUnitario" + Environment.NewLine;
+			//Strsql += ",Sum(TblDetalleDocumentos.IntValorUnitario) / " + IntExpresado + "  AS VrUnitario" + Environment.NewLine;
+			//Strsql += ",Sum(((TblDetalleDocumentos.IntValorTotal-TblDetalleDocumentos.IntValorDescuento) / TblDetalleDocumentos.IntCantidadDoc) *TblTransacciones.IntOperacionDoc) / " + IntExpresado + " AS VrUnitario" + Environment.NewLine;
+
+			Strsql += ",Sum((TblDetalleDocumentos.IntValorTotal-TblDetalleDocumentos.IntValorDescuento)*TblTransacciones.IntOperacionDoc) / 1 / Sum (TblDetalleDocumentos.IntCantidadDoc*TblTransacciones.IntOperacionDoc) AS VrUnitario" + Environment.NewLine;
+
 			Strsql += ",Sum((TblDetalleDocumentos.IntValorTotal)*TblTransacciones.IntOperacionDoc) / " + IntExpresado + " AS Valor" + Environment.NewLine;
 
 			Strsql += ",Sum((TblDetalleDocumentos.IntValorTotal-TblDetalleDocumentos.IntValorDescuento)*TblTransacciones.IntOperacionDoc) / " + IntExpresado + " AS SubTotal" + Environment.NewLine;
@@ -343,110 +346,44 @@ namespace HGICtrlFormatos.Informes
 			byte TipoCol9;
 			byte TipoDato;
 
-			switch (PGruposReporte.Combo7)
-			{
-				case "Ref1":
-				case "Ref2":
-				case "Ref3":
-					{
-						TipoCol7 = 1;
-						break;
-					}
-				//case Cl_VariablesGlobales.Serie:
-				//case Cl_VariablesGlobales.Serie1:
-				//case Cl_VariablesGlobales.Serie2:
-				case "Fecha1":
-				case "Fecha2":
-				case "Peso":
-					{
-						TipoCol7 = 2;
-						break;
-					}
-				case "Celular":
-				case "Email":
-					//case Cl_VariablesGlobales.ProdDato1:
-					//case Cl_VariablesGlobales.ProdDato2:
-					//case Cl_VariablesGlobales.ProdDato3:
-					{
-						TipoCol7 = 3;
-						break;
-					}
-				default:
-					{
-						TipoCol7 = 0;
-						break;
-					}
-			}
+			string combo7 = PGruposReporte.Combo7;
+			if (combo7.Equals("Ref1") || combo7.Equals("Ref2") || combo7.Equals("Ref3"))
+				TipoCol7 = 1;
 
-			switch (PGruposReporte.Combo8)
-			{
-				case "Ref1":
-				case "Ref2":
-				case "Ref3":
-					{
-						TipoCol8 = 1;
-						break;
-					}
-				//case Cl_VariablesGlobales.Serie:
-				//case Cl_VariablesGlobales.Serie1:
-				//case Cl_VariablesGlobales.Serie2:
-				case "Fecha1":
-				case "Fecha2":
-				case "Peso":
-					{
-						TipoCol8 = 2;
-						break;
-					}
-				case "Celular":
-				case "Email":
-					//case Cl_VariablesGlobales.ProdDato1:
-					//case Cl_VariablesGlobales.ProdDato2:
-					//case Cl_VariablesGlobales.ProdDato3:
-					{
-						TipoCol8 = 3;
-						break;
-					}
-				default:
-					{
-						TipoCol8 = 0;
-						break;
-					}
-			}
+			else if (combo7.Equals(tblempresa.StrDescSerie) || combo7.Equals(tblempresa.StrDescSerie1) || combo7.Equals(tblempresa.StrDescSerie2)
+				 || combo7.Equals("Fecha1") || combo7.Equals("Fecha2") || combo7.Equals("Peso"))
+				TipoCol7 = 2;
 
-			switch (PGruposReporte.Combo9)
-			{
-				case "Ref1":
-				case "Ref2":
-				case "Ref3":
-					{
-						TipoCol9 = 1;
-						break;
-					}
-				//case Cl_VariablesGlobales.Serie:
-				//case Cl_VariablesGlobales.Serie1:
-				//case Cl_VariablesGlobales.Serie2:
-				case "Fecha1":
-				case "Fecha2":
-				case "Peso":
-					{
-						TipoCol9 = 2;
-						break;
-					}
-				case "Celular":
-				case "Email":
-					//case Cl_VariablesGlobales.ProdDato1:
-					//case Cl_VariablesGlobales.ProdDato2:
-					//case Cl_VariablesGlobales.ProdDato3:
-					{
-						TipoCol9 = 3;
-						break;
-					}
-				default:
-					{
-						TipoCol9 = 0;
-						break;
-					}
-			}
+			else if (combo7.Equals("Celular") || combo7.Equals("Email") || combo7.Equals(tblempresa.StrParam1Producto) || combo7.Equals(tblempresa.StrParam2Producto) || combo7.Equals(tblempresa.StrParam3Producto))
+				TipoCol7 = 3;
+			else
+				TipoCol7 = 0;
+
+			string combo8 = PGruposReporte.Combo8;
+			if (combo8.Equals("Ref1") || combo8.Equals("Ref2") || combo8.Equals("Ref3"))
+				TipoCol8 = 1;
+
+			else if (combo8.Equals(tblempresa.StrDescSerie) || combo8.Equals(tblempresa.StrDescSerie1) || combo8.Equals(tblempresa.StrDescSerie2)
+				 || combo8.Equals("Fecha1") || combo8.Equals("Fecha2") || combo8.Equals("Peso"))
+				TipoCol8 = 2;
+
+			else if (combo8.Equals("Celular") || combo8.Equals("Email") || combo8.Equals(tblempresa.StrParam1Producto) || combo8.Equals(tblempresa.StrParam2Producto) || combo8.Equals(tblempresa.StrParam3Producto))
+				TipoCol8 = 3;
+			else
+				TipoCol8 = 0;
+
+			string combo9 = PGruposReporte.Combo9;
+			if (combo9.Equals("Ref1") || combo9.Equals("Ref2") || combo9.Equals("Ref3"))
+				TipoCol9 = 1;
+
+			else if (combo9.Equals(tblempresa.StrDescSerie) || combo9.Equals(tblempresa.StrDescSerie1) || combo9.Equals(tblempresa.StrDescSerie2)
+				 || combo9.Equals("Fecha1") || combo9.Equals("Fecha2") || combo9.Equals("Peso"))
+				TipoCol9 = 2;
+
+			else if (combo9.Equals("Celular") || combo9.Equals("Email") || combo9.Equals(tblempresa.StrParam1Producto) || combo9.Equals(tblempresa.StrParam2Producto) || combo9.Equals(tblempresa.StrParam3Producto))
+				TipoCol9 = 3;
+			else
+				TipoCol9 = 0;
 
 			Array.Resize(ref Informe.ACampos, 0);
 			PintAlto = 15;
@@ -629,8 +566,8 @@ namespace HGICtrlFormatos.Informes
 				{
 					case "VrUnitario":
 						{
-							// Informe.LlenarArr(VCampos(4), "VrUnitario", "VrUnitario" & PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, False, "")
-							Informe.LlenarArr(VCampos[4], "VrUnitario", "VrUnitario" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false, "VrUnitarioImp" + PintNivel);
+							Informe.LlenarArr(VCampos[4], "VrUnitario", "VrUnitario" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false, "");
+							//Informe.LlenarArr(VCampos[4], "VrUnitario", "VrUnitario" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false, "VrUnitarioImp" + PintNivel);
 							/*Informe.StrScript += "Private Sub VrUnitarioImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
 							Informe.StrScript += "  Try" + Environment.NewLine;
 							Informe.StrScript += "    Valor = 0" + Environment.NewLine;
@@ -677,13 +614,13 @@ namespace HGICtrlFormatos.Informes
 				case "Cantidad":
 					{
 						Informe.LlenarArr(VCampos[3], "Cantidad", "Cantidad" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoICantidad, false, "CantidadImp" + PintNivel);
-						Informe.StrScript += "Private Sub CantidadImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
+						/*AMTR Informe.StrScript += "Private Sub CantidadImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
 						Informe.StrScript += "  Try" + Environment.NewLine;
 						Informe.StrScript += "    VGCantidad = 0 " + Environment.NewLine;
 						Informe.StrScript += "    VGCantidad = Convert.ToDouble(Sender.text)" + Environment.NewLine;
 						Informe.StrScript += "  Catch ex As Exception" + Environment.NewLine;
 						Informe.StrScript += "  End Try" + Environment.NewLine;
-						Informe.StrScript += "End Sub" + Environment.NewLine;
+						Informe.StrScript += "End Sub" + Environment.NewLine;*/
 						break;
 					}
 				default:
@@ -698,13 +635,13 @@ namespace HGICtrlFormatos.Informes
 				case "SubTotal":
 					{
 						Informe.LlenarArr(VCampos[6], "SubTotal", "SubTotal" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false, "SubTotalImp" + PintNivel);
-						Informe.StrScript += "Private Sub SubTotalImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
+						/*AMTR Informe.StrScript += "Private Sub SubTotalImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
 						Informe.StrScript += "  Try" + Environment.NewLine;
 						Informe.StrScript += "    VGSubTotal = 0 " + Environment.NewLine;
 						Informe.StrScript += "    VGSubTotal = Convert.ToDouble(Sender.text)" + Environment.NewLine;
 						Informe.StrScript += "  Catch ex As Exception" + Environment.NewLine;
 						Informe.StrScript += "  End Try" + Environment.NewLine;
-						Informe.StrScript += "End Sub" + Environment.NewLine;
+						Informe.StrScript += "End Sub" + Environment.NewLine;*/
 						break;
 					}
 				case "Telefono":
@@ -768,47 +705,47 @@ namespace HGICtrlFormatos.Informes
 				Lista.Add(new ObjListaCampos() { Campo = "Dia", ruta_servicio = "" });
 				Lista.Add(new ObjListaCampos() { Campo = "DiaSem", ruta_servicio = "" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Barrio", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { Campo = "Caja", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { Campo = "Bodega", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { Campo = "BodegaDet", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { Campo = "CCosto", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { Campo = "CcostoDet", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "Caja", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "Bodega", ruta_servicio = "api/Bodegas/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "BodegaDet", ruta_servicio = "api/Bodegas/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "CCosto", ruta_servicio = "api/CentrosCostos/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "CcostoDet", ruta_servicio = "api/CentrosCostos/Consultar" });
 				Lista.Add(new ObjListaCampos() { Campo = "Ciudad", ruta_servicio = "api/Ciudades/Consultar" });
 				//Lista.Add(new ObjListaCampos() { Campo = "CiudadDepDet", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { Campo = "Clase", ruta_servicio = "xxxxxxxxxxxxx" });
+				Lista.Add(new ObjListaCampos() { Campo = "Clase", ruta_servicio = "api/Clases/Consultar" });
 				Lista.Add(new ObjListaCampos() { Campo = "DocRef", ruta_servicio = "" });
 				Lista.Add(new ObjListaCampos() { Campo = "Documento", ruta_servicio = "" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Dependencia", ruta_servicio = "xxxxxxxxxxxxx" });
 				//Lista.Add(new ObjListaCampos() { Campo = "DependenciaDet", ruta_servicio = "xxxxxxxxxxxxx" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Detalle", ruta_servicio = "xxxxxxxxxxxxx" });
 				Lista.Add(new ObjListaCampos() { Campo = "Fecha1", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { Campo = "Gratis", ruta_servicio = "xxxxxxxxxxxxx" });
-				//Lista.Add(new ObjListaCampos() { Campo = "Grupo", ruta_servicio = "xxxxxxxxxxxxx" });
+				Lista.Add(new ObjListaCampos() { Campo = "Gratis", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "Grupo", ruta_servicio = "api/Grupos/Consultar" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Inmueble", ruta_servicio = "xxxxxxxxxxxxx" });
-				//Lista.Add(new ObjListaCampos() { Campo = "Linea", ruta_servicio = "xxxxxxxxxxxxx" });
+				Lista.Add(new ObjListaCampos() { Campo = "Linea", ruta_servicio = "api/Lineas/Consultar" });
 				//Lista.Add(new ObjListaCampos() { Campo = Cl_VariablesGlobales.DesLote, ruta_servicio = "xxxxxxxxxxxxx" });
 				Lista.Add(new ObjListaCampos() { Campo = "Producto", ruta_servicio = "api/Productos/Consultar" });
-				//Lista.Add(new ObjListaCampos() { Campo = "ProductoP", ruta_servicio = "xxxxxxxxxxxxx" });
+				Lista.Add(new ObjListaCampos() { Campo = "ProductoP", ruta_servicio = "api/Productos/Consultar" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Pedido", ruta_servicio = "xxxxxxxxxxxxx" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Proveedor", ruta_servicio = "xxxxxxxxxxxxx" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Referencia", ruta_servicio = "xxxxxxxxxxxxx" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Sector", ruta_servicio = "xxxxxxxxxxxxx" });
 				//Lista.Add(new ObjListaCampos() { Campo = "SectorDep", ruta_servicio = "xxxxxxxxxxxxx" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Serie", ruta_servicio = "xxxxxxxxxxxxx" });
-				//Lista.Add(new ObjListaCampos() { Campo = "Sucursal", ruta_servicio = "xxxxxxxxxxxxx" });
-				//Lista.Add(new ObjListaCampos() { Campo = "SucursalDet", ruta_servicio = "xxxxxxxxxxxxx" });
-				//Lista.Add(new ObjListaCampos() { Campo = "SubCCosto", ruta_servicio = "xxxxxxxxxxxxx" });
-				//Lista.Add(new ObjListaCampos() { Campo = "SubCCostoDet", ruta_servicio = "api/Terceros/Consultar" });
-				//Lista.Add(new ObjListaCampos() { Campo = "Tarifa Iva", ruta_servicio = "api/Terceros/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Sucursal", ruta_servicio = "api/Sucursales/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "SucursalDet", ruta_servicio = "api/Sucursales/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "SubCCosto", ruta_servicio = "api/SubCentrosCostos/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "SubCCostoDet", ruta_servicio = "api/SubCentrosCostos/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Tarifa Iva", ruta_servicio = "api/TarifasIva/Consultar" });
 				Lista.Add(new ObjListaCampos() { Campo = "Tercero", ruta_servicio = "api/Terceros/Consultar" });
-				//Lista.Add(new ObjListaCampos() { Campo = "TerceroAux", ruta_servicio = "api/Terceros/Consultar" });
-				//Lista.Add(new ObjListaCampos() { Campo = "TerceroDet", ruta_servicio = "xxxxxxxxxxxxx" });
-				//Lista.Add(new ObjListaCampos() { Campo = "TipoTercero", ruta_servicio = "xxxxxxxxxxxxx" });
+				Lista.Add(new ObjListaCampos() { Campo = "TerceroAux", ruta_servicio = "api/Terceros/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "TerceroDet", ruta_servicio = "api/Terceros/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "TipoTercero", ruta_servicio = "xxxxxxxxxxxxx" });
 				Lista.Add(new ObjListaCampos() { Campo = "Transaccion", ruta_servicio = "api/Transacciones/Consultar" });
-				//Lista.Add(new ObjListaCampos() { Campo = "Unidad", ruta_servicio = "xxxxxxxxxxxxx" });
-				Lista.Add(new ObjListaCampos() { Campo = "Usuario", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { Campo = "Vendedor", ruta_servicio = "xxxxxxxxxxxxx" });
-				//Lista.Add(new ObjListaCampos() { Campo = "VendedorDet", ruta_servicio = "xxxxxxxxxxxxx" });
+				Lista.Add(new ObjListaCampos() { Campo = "Unidad", ruta_servicio = "api/Unidades/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Usuario", ruta_servicio = "api/Usuarios/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Vendedor", ruta_servicio = "api/Vendedores/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "VendedorDet", ruta_servicio = "api/Vendedores/Consultar" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Zona", ruta_servicio = "api/Transacciones/Consultar" });
 				//Lista.Add(new ObjListaCampos() { Campo = Cl_VariablesGlobales.TerParametro1, ruta_servicio = "xxxxxxxxxxxxx" });
 				//Lista.Add(new ObjListaCampos() { Campo = Cl_VariablesGlobales.ProdParametro2, ruta_servicio = "xxxxxxxxxxxxx" });
@@ -819,7 +756,7 @@ namespace HGICtrlFormatos.Informes
 				//Lista.Add(new ObjListaCampos() { Campo = Cl_VariablesGlobales.Serie1, ruta_servicio = "xxxxxxxxxxxxx" });
 				Lista.Add(new ObjListaCampos() { Campo = "Imprimir", ruta_servicio = "" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Gestionado", ruta_servicio = "xxxxxxxxxxxxx" });
-				//Lista.Add(new ObjListaCampos() { Campo = "TerceroD", ruta_servicio = "xxxxxxxxxxxxx" });
+				Lista.Add(new ObjListaCampos() { Campo = "TerceroD", ruta_servicio = "api/Terceros/Consultar" });
 				//Lista.Add(new ObjListaCampos() { Campo = Cl_VariablesGlobales.Serie2, ruta_servicio = "xxxxxxxxxxxxx" });
 				//Lista.Add(new ObjListaCampos() { Campo = Cl_VariablesGlobales.ProdParametro1, ruta_servicio = "xxxxxxxxxxxxx" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Talla", ruta_servicio = "xxxxxxxxxxxxx" });
@@ -841,7 +778,7 @@ namespace HGICtrlFormatos.Informes
 				List<ObjListaCampos> Lista = new List<ObjListaCampos>();
 				Lista.Add(new ObjListaCampos() { Campo = "Transaccion", ruta_servicio = "api/Transacciones/Consultar", Muestra = true, Alto = "30" });
 				Lista.Add(new ObjListaCampos() { Campo = "Documento", ruta_servicio = "", Muestra = true, Alto = "30" });
-				Lista.Add(new ObjListaCampos() { Campo = "Producto", ruta_servicio = "api/Transacciones/Consultar", Muestra = true, Alto = "15" });
+				Lista.Add(new ObjListaCampos() { Campo = "Producto", ruta_servicio = "api/Productos/Consultar", Muestra = true, Alto = "15" });
 
 				return Lista;
 			}
