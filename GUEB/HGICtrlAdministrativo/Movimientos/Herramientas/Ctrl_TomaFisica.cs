@@ -34,28 +34,39 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
 
         #region ConsultarBodega
 
-        public List<TblFisico> ConsultarBodega(/*short anyo, short periodo ,*/string codigo_bodega)
+        public List<TblFisico> ConsultarBodega(string codigo_bodega)
         {
 
-            //if (anyo == 0)
-            //    throw new ApplicationException("No se encontró el año.");
-            //if (periodo == 0)
-            //    throw new ApplicationException("No se encontró el periodo.");
-
-
             var datos = (from item in context.TblFisico.Include("TblBodegas")
-                         //where item.IntAno == anyo
-                         //&& item.IntPeriodo == periodo
-                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                         && item.IntBodega.Equals(codigo_bodega)
+                         where  item.IntBodega.Equals(codigo_bodega)
                          select item).ToList();
 
             return datos;
         }
 
-
-
         #endregion
+
+
+        #region Consultar_Anyo_Periodo_Empresa
+
+        public TblFisico ConsultarAnyoPeriodo(short anyo, short periodo)
+        {
+            if (anyo == 0)
+                throw new ApplicationException("No se encontró el año.");
+            if (periodo == 0)
+                throw new ApplicationException("No se encontró el periodo.");
+
+            var datos = (from item in context.TblFisico
+                         where item.IntAno == anyo
+                         && item.IntPeriodo == periodo
+                         && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         select item).FirstOrDefault();
+
+            return datos;
+            #endregion
+
+        }
+
 
         #endregion
 
@@ -75,6 +86,11 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
             {
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno.IntBodega = objeto.IntBodega;
+                objeto_retorno.StrProducto = objeto.StrProducto;
+                objeto_retorno.StrObservaciones = objeto.StrObservaciones;
+                objeto_retorno.IntImprimir = objeto.IntImprimir;
 
                 objeto_retorno = this.Add(objeto);
 
@@ -137,7 +153,6 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
         #endregion
 
         #region Eliminar
-
         /// <summary>
         /// Eliminar
         /// </summary>
@@ -149,6 +164,7 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
 
             try
             {
+               
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
@@ -160,7 +176,7 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
                 string mensaje_adicional = string.Empty;
 
                 if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntBodega);
+                    mensaje_adicional = string.Format("Codigo '{0}'", objeto.IntBodega);
 
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
@@ -168,7 +184,7 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
             return objeto_retorno;
         }
 
-        #endregion
+        #endregion 
 
         #region Convertir
         public TblFisico Convertir(TblFisico objeto)
@@ -183,6 +199,10 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
                 objeto_retorno.StrLote = "0";
                 objeto_retorno.StrTalla = "0";
                 objeto_retorno.StrColor = "0";
+                objeto_retorno.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                objeto_retorno.StrUbicacion = "0";
+                objeto.IntAno = this.autenticacion.App_Parametros.UsuarioAnyo;
+                objeto.IntPeriodo = this.autenticacion.App_Parametros.UsuarioPeriodo;
 
             }
 

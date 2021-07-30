@@ -65,8 +65,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
                     //Resultado de validación sin permisos
                     resultado = TomaFisica.Select(d => new
                     {
-                        Bodega = d.IntBodega.ToString(),
-                        Cantidad = d.IntCantidad.ToString(),
+                        Producto = d.StrProducto.ToString(),
+                        Fisico = d.IntFisico.ToString(),
+                        Observaciones = d.StrObservaciones.ToString(),
+                        Imprimir = d.IntImprimir.ToString(),
 
                     });
 
@@ -94,7 +96,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         [JwtAuthentication]
         [HttpGet]
         [Route("api/TomaFisica/ConsultarBodega")]
-        public HttpResponseMessage ConsultarBodega(/*short anyo, short periodo,*/ string codigo_bodega)
+        public HttpResponseMessage ConsultarBodega(string codigo_bodega)
         {
             try
             {
@@ -103,7 +105,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
                 Ctrl_TomaFisica _TomaFisica = new Ctrl_TomaFisica(auth);
 
-                List<TblFisico> datos = _TomaFisica.ConsultarBodega(/*anyo, periodo,*/ codigo_bodega);
+                List<TblFisico> datos = _TomaFisica.ConsultarBodega(codigo_bodega);
 
                 object resultado = new
                 {

@@ -15,7 +15,7 @@
 
     //Obtener la bodega
     this.ObtenerBodega = function (codigo_bodega) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/ConsultarBodega?codigo_bodega=' + codigo_bodega /*+ '&periodo=' + periodo + '&codigo_bodega=' + codigo_bodega*/).then(function (response) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/ConsultarBodega?codigo_bodega=' + codigo_bodega).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -45,8 +45,8 @@
     }
 
     //Eliminar registro
-    this.Eliminar = function (data) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Eliminar' + data, method: 'DELETE' }).then(function (response) {
+    this.Eliminar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Eliminar/', datos : datos, method: 'DELETE' }).then(function (response) {
             //DevExpress.ui.notify("Bancos Eliminada con exito", 'success', 3000);
             return response.data;
         }, function (response) {
