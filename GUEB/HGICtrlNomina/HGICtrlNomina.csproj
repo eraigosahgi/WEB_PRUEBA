@@ -73,6 +73,7 @@
     <Compile Include="Novedades\Ctrl_NovedadesG.cs" />
     <Compile Include="Novedades\Ctrl_NovedadesP.cs" />
     <Compile Include="Procesos\Ctrl_LiquidarPeriodo.cs" />
+    <Compile Include="Procesos\Ctrl_NominaE.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

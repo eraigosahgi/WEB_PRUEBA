@@ -1,0 +1,173 @@
+﻿using HGICtrlUtilidades;
+using HGIData.ControllerSql;
+using HGIData.Modelo;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HGICtrlNomina.Procesos
+{
+	public class Ctrl_NominaE : BaseObject<TblLiquidacion>
+	{
+
+		#region Constructores 
+
+		public Ctrl_NominaE(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+		#endregion
+
+		public void ValidarConceptosNull()
+		{
+
+
+			try
+			{
+				HGIErp.CtrlNominaE nominaE = new HGIErp.CtrlNominaE();
+
+				try
+				{
+					//Se llena variables globales necesarias para los procesos del ERP
+					nominaE.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+				}
+				catch (ExcepcionHgi e)
+				{
+					string mensaje_adicional = string.Format("No fue posible generar las variables globales. Detalle: {0}", e.Excepcion.Message);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioNombre), "Config-Nomina", e.MensajeAdicional, e.Excepcion.Message);
+
+					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				}
+
+				nominaE.ValidaConceptosNull();
+			}
+			catch (ExcepcionHgi e)
+			{
+				string mensaje_adicional = string.Format("No es posible la generación de la nómina electrónica del periodo. Detalle: {0}", e.Excepcion.Message);
+
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.MensajeAdicional, e.Excepcion.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+		}
+
+		public string ConsultarPendientes()
+		{
+			string Query_Sql = string.Empty;
+
+			try
+			{
+				HGIErp.CtrlNominaE nominaE = new HGIErp.CtrlNominaE();
+
+				try
+				{
+					//Se llena variables globales necesarias para los procesos del ERP
+					nominaE.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+				}
+				catch (ExcepcionHgi e)
+				{
+					string mensaje_adicional = string.Format("No fue posible generar las variables globales. Detalle: {0}", e.Excepcion.Message);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioNombre), "Config-Nomina", e.MensajeAdicional, e.Excepcion.Message);
+
+					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				}
+
+				Query_Sql = nominaE.ConsultaPendientes();
+			}
+			catch (ExcepcionHgi e)
+			{
+				string mensaje_adicional = string.Format("No es posible la consulta de los documentos pendientes para nómina electrónica del periodo. Detalle: {0}", e.Excepcion.Message);
+
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.MensajeAdicional, e.Excepcion.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return Query_Sql;
+
+		}
+
+		public string ConsultarEnviados()
+		{
+			string Query_Sql = string.Empty;
+
+			try
+			{
+				HGIErp.CtrlNominaE nominaE = new HGIErp.CtrlNominaE();
+
+				try
+				{
+					//Se llena variables globales necesarias para los procesos del ERP
+					nominaE.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+				}
+				catch (ExcepcionHgi e)
+				{
+					string mensaje_adicional = string.Format("No fue posible generar las variables globales. Detalle: {0}", e.Excepcion.Message);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioNombre), "Config-Nomina", e.MensajeAdicional, e.Excepcion.Message);
+
+					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				}
+
+				Query_Sql = nominaE.ConsultaEnviados();
+			}
+			catch (ExcepcionHgi e)
+			{
+				string mensaje_adicional = string.Format("No es posible la consulta de los documentos enviados de la nómina electrónica del periodo. Detalle: {0}", e.Excepcion.Message);
+
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.MensajeAdicional, e.Excepcion.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return Query_Sql;
+
+		}
+
+		/// <summary>
+		/// Proceso que se encarga del enviar la nomina Electronica a la plataforma
+		/// </summary>
+		/// <param name="datos_deleccionados">Datos de los empleados seleccionados</param>
+		/// <param name="tipo_doc">0 - Nomina, 1 - Reemplazar, 2 - Eliminar</param>
+		public void EnviarNominaE (DataTable datos_deleccionados, int tipo_doc = 0)
+		{
+			try
+			{
+				HGIErp.CtrlNominaE nominaE = new HGIErp.CtrlNominaE();
+
+				try
+				{
+					//Se llena variables globales necesarias para los procesos del ERP
+					nominaE.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+				}
+				catch (ExcepcionHgi e)
+				{
+					string mensaje_adicional = string.Format("No fue posible generar las variables globales. Detalle: {0}", e.Excepcion.Message);
+
+					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioNombre), "Config-Nomina", e.MensajeAdicional, e.Excepcion.Message);
+
+					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				}
+
+				nominaE.Enviar(datos_deleccionados, tipo_doc);
+			}
+			catch (ExcepcionHgi e)
+			{
+				string mensaje_adicional = string.Format("No es posible el envio de la nómina electrónica del periodo. Detalle: {0}", e.Excepcion.Message);
+
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.MensajeAdicional, e.Excepcion.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+		}
+
+	}
+}

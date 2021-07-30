@@ -33,7 +33,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
             try
             {
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
+			   
                 HGICtrlNomina.Procesos.Ctrl_LiquidarPeriodo liquida = new HGICtrlNomina.Procesos.Ctrl_LiquidarPeriodo(auth);
 
                 liquida.LiquidarPeriodo(banco, forma_pago, empleado);
@@ -51,7 +51,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
             catch (Exception e)
             {
 
-				string datos = e.Message.Replace("\n\r", "<br>");
+				string datos = e.Message.Replace("\r\n", "<br>");
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, datos);
             }
