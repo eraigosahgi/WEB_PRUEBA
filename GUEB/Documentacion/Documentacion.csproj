@@ -54,6 +54,8 @@
   <ItemGroup>
     <Content Include="Liberaciones\v2020.0\20200311-Script_TblOpciones.sql" />
     <Content Include="Liberaciones\v2020.0\20200320-Script_TblGuidsSeguridad.sql" />
+    <Content Include="Librerias\ConexionDatosHGInet.dll" />
+    <Content Include="Librerias\Dna2.Forms.dll" />
     <Content Include="Librerias\FworkHgi.dll" />
     <Content Include="Librerias\HGIErp.dll" />
     <Content Include="Librerias\HGIFe.dll" />
