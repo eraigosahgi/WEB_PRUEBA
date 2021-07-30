@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace HGICtrlNomina.Procesos
 {
-	public class Ctrl_NominaE : BaseObject<TblLiquidacion>
+	public class Ctrl_NominaE : BaseObject<TblNominaDian>
 	{
 
 		#region Constructores 
