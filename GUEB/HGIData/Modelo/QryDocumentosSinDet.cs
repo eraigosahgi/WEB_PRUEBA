@@ -42,7 +42,7 @@ namespace HGIData.Modelo
         public decimal IntBaseP { get; set; }
         public string StrTipoEvento { get; set; }
         public string IntTranAux { get; set; }
-        public int IntDocRef { get; set; }
+        public string IntDocRef { get; set; }
         public string StrLocal { get; set; }
         public string StrReferencia { get; set; }
         public string StrReferencia1 { get; set; }
@@ -116,13 +116,8 @@ namespace HGIData.Modelo
         public string StrParametroDoc { get; set; }
         public string StrFacturaECufe { get; set; }
         public string StrTipoCartera { get; set; }
-        public Nullable<System.Guid> IdSeguridad { get; set; }
-        public string Borrar { get; set; }
-        public Nullable<short> IntHAceRet1 { get; set; }
-        public Nullable<decimal> IntMargen1 { get; set; }
         public Nullable<decimal> IntCosto1 { get; set; }
-        public short IntFormaPago1 { get; set; }
-        public string IntDocumentoPago1 { get; set; }
-        public int IntDescuentoPieX { get; set; }
+        public System.Guid IdSeguridad { get; set; }
+        public short IntBienCubierto { get; set; }
     }
 }

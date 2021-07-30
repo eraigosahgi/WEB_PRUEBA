@@ -26,7 +26,7 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatVencimiento { get; set; }
         public Nullable<int> IntEdadDoc { get; set; }
         public Nullable<decimal> IntSaldoF { get; set; }
-        public int IntDocRef { get; set; }
+        public string IntDocRef { get; set; }
         public string StrLocal { get; set; }
         public string StrTercero { get; set; }
         public string StrDVendedor { get; set; }

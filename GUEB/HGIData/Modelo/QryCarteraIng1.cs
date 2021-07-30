@@ -28,6 +28,6 @@ namespace HGIData.Modelo
         public System.DateTime DatVencimientoDoc { get; set; }
         public Nullable<decimal> IntVrDocumento { get; set; }
         public Nullable<decimal> IntValor { get; set; }
-        public decimal IntIntereses { get; set; }
+        public Nullable<decimal> IntIntereses { get; set; }
     }
 }

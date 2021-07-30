@@ -29,7 +29,7 @@ namespace HGIData.Modelo
         public string StrTalla { get; set; }
         public string StrColor { get; set; }
         public string StrSerie { get; set; }
-        public int IntDocRef { get; set; }
+        public string IntDocRef { get; set; }
         public decimal IntDespachado { get; set; }
         public decimal IntCancelado { get; set; }
     }

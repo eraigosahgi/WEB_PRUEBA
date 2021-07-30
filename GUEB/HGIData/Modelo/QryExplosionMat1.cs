@@ -25,7 +25,7 @@ namespace HGIData.Modelo
         public string StrProducto { get; set; }
         public string IntBodega { get; set; }
         public int StrLote { get; set; }
-        public int StrSerie { get; set; }
+        public string StrSerie { get; set; }
         public int IntDocumentoRef { get; set; }
         public string StrVendedor { get; set; }
         public string StrProductoSecundario { get; set; }

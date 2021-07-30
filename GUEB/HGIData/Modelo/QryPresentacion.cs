@@ -25,5 +25,6 @@ namespace HGIData.Modelo
         public decimal IntPrecio6 { get; set; }
         public decimal IntPrecio7 { get; set; }
         public decimal IntPrecio8 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

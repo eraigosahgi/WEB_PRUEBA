@@ -22,6 +22,7 @@ namespace HGIData.Modelo
         public string StrLote { get; set; }
         public string StrTalla { get; set; }
         public string StrColor { get; set; }
+        public string StrUbicacion { get; set; }
         public Nullable<decimal> IntSaldoI { get; set; }
         public Nullable<decimal> IntEntradas { get; set; }
         public Nullable<decimal> IntSalidas { get; set; }

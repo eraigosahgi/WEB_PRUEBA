@@ -27,6 +27,9 @@ namespace HGIData.Modelo
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<DblParametrosContabilidad> DblParametrosContabilidad { get; set; }
+        public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
+        public virtual DbSet<DblTransaccionTipoTercero> DblTransaccionTipoTercero { get; set; }
         public virtual DbSet<DSysAudit> DSysAudit { get; set; }
         public virtual DbSet<DTblIntereses> DTblIntereses { get; set; }
         public virtual DbSet<TblAcciones> TblAcciones { get; set; }
@@ -171,6 +174,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblEventosLlamada> TblEventosLlamada { get; set; }
         public virtual DbSet<TblEventosRelacionados> TblEventosRelacionados { get; set; }
         public virtual DbSet<TblExportacion> TblExportacion { get; set; }
+        public virtual DbSet<TblExtensionesDian> TblExtensionesDian { get; set; }
         public virtual DbSet<TblExtracto> TblExtracto { get; set; }
         public virtual DbSet<TblExtractoMov> TblExtractoMov { get; set; }
         public virtual DbSet<TblFacturaE> TblFacturaE { get; set; }
@@ -442,17 +446,12 @@ namespace HGIData.Modelo
         public virtual DbSet<cdr> cdr { get; set; }
         public virtual DbSet<dtproperties> dtproperties { get; set; }
         public virtual DbSet<QryFactor> QryFactor { get; set; }
-        public virtual DbSet<TblExtencionesDian> TblExtencionesDian { get; set; }
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
-        public virtual DbSet<DblParametrosContabilidad> DblParametrosContabilidad { get; set; }
-        public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
-        public virtual DbSet<DblTransaccionTipoTercero> DblTransaccionTipoTercero { get; set; }
         public virtual DbSet<QryConDetalleDocumentosNIIF> QryConDetalleDocumentosNIIF { get; set; }
         public virtual DbSet<QryConDetalleDocumentosPCGA> QryConDetalleDocumentosPCGA { get; set; }
         public virtual DbSet<QryConDetalleDocumentosSalNIIF> QryConDetalleDocumentosSalNIIF { get; set; }
         public virtual DbSet<QryConDetalleDocumentosSalPCGA> QryConDetalleDocumentosSalPCGA { get; set; }
-        public virtual DbSet<TblExtensionesDian> TblExtensionesDian { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {

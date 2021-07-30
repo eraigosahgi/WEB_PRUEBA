@@ -15,7 +15,6 @@ namespace HGIData.Modelo
     public partial class QryProductosPedadmin
     {
         public string StrProducto { get; set; }
-        public string IntBodega { get; set; }
         public Nullable<decimal> IntSaldoFinal { get; set; }
     }
 }

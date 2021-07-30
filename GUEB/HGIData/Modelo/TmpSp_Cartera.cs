@@ -29,7 +29,7 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntSaldoI { get; set; }
         public Nullable<decimal> IntSaldoF { get; set; }
         public string StrTipoCartera { get; set; }
-        public int IntDocRef { get; set; }
+        public string IntDocRef { get; set; }
         public string StrClase { get; set; }
         public Nullable<decimal> IntVrDocumento { get; set; }
         public Nullable<decimal> IntIngresos { get; set; }

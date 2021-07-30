@@ -31,6 +31,6 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntSaldoI { get; set; }
         public Nullable<decimal> IntIngresos { get; set; }
         public Nullable<decimal> IntPagos { get; set; }
-        public decimal IntIntereses { get; set; }
+        public Nullable<decimal> IntIntereses { get; set; }
     }
 }

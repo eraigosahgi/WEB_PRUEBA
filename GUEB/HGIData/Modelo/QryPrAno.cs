@@ -16,8 +16,8 @@ namespace HGIData.Modelo
     {
         public string StrEmpleado { get; set; }
         public short intano { get; set; }
-        public Nullable<decimal> C4 { get; set; }
-        public Nullable<decimal> C5 { get; set; }
-        public Nullable<decimal> C6 { get; set; }
+        public Nullable<decimal> C10 { get; set; }
+        public Nullable<decimal> C11 { get; set; }
+        public Nullable<decimal> C12 { get; set; }
     }
 }
