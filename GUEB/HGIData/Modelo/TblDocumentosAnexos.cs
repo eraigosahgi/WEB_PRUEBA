@@ -20,5 +20,7 @@ namespace HGIData.Modelo
         public string StrArchivo { get; set; }
         public string StrDescripcion { get; set; }
         public System.Guid IdSeguridad { get; set; }
+    
+        public virtual TblDocumentos TblDocumentos { get; set; }
     }
 }

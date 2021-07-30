@@ -33,5 +33,8 @@ namespace HGIData.Modelo
         public string StrNominaECude { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public string Strmensaje { get; set; }
+        public Nullable<System.DateTime> DatFechaEnvio { get; set; }
+        public Nullable<System.DateTime> DatFechaProceso { get; set; }
+        public string StrNominaDianGuid { get; set; }
     }
 }

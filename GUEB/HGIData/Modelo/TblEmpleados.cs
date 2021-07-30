@@ -122,6 +122,7 @@ namespace HGIData.Modelo
         public short IntColombianoExterior { get; set; }
         public string StrCondicionEspecial { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public int IntId { get; set; }
     
         public virtual TblCargos TblCargos { get; set; }
         public virtual TblCCosto TblCCosto { get; set; }

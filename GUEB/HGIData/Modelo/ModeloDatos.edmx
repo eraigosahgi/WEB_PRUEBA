@@ -2231,6 +2231,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntColombianoExterior" Type="smallint" Nullable="false" />
           <Property Name="StrCondicionEspecial" Type="varchar" MaxLength="50" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpleadosContratos">
           <Key>
@@ -3188,16 +3189,14 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntCodigo" Type="smallint" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
-        <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'QA_Hgi.dbo.TblExtencionesDian' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
-        <EntityType Name="TblExtencionesDian">
+        <EntityType Name="TblExtensionesDian">
           <Key>
             <PropertyRef Name="IntId" />
             <PropertyRef Name="IntEmpresa" />
             <PropertyRef Name="IntTransaccion" />
             <PropertyRef Name="IntDocumento" />
           </Key>
-          <Property Name="IntId" Type="int" Nullable="false" />
+          <Property Name="IntId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
           <Property Name="IntTransaccion" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntDocumento" Type="int" Nullable="false" />
@@ -3222,6 +3221,16 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.TblExtencionesDian' no tiene defi
           <Property Name="StrCampo19" Type="varchar" MaxLength="50" />
           <Property Name="StrCampo20" Type="varchar" MaxLength="50" />
           <Property Name="StrCampo21" Type="varchar" MaxLength="50" />
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrCampo22" Type="varchar" MaxLength="50" />
+          <Property Name="StrCampo23" Type="varchar" MaxLength="50" />
+          <Property Name="StrCampo24" Type="varchar" MaxLength="50" />
+          <Property Name="StrCampo25" Type="varchar" MaxLength="50" />
+          <Property Name="StrCampo26" Type="varchar" MaxLength="50" />
+          <Property Name="StrCampo27" Type="varchar" MaxLength="50" />
+          <Property Name="StrCampo28" Type="varchar" MaxLength="50" />
+          <Property Name="StrCampo29" Type="varchar" MaxLength="50" />
+          <Property Name="StrCampo30" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="TblExtracto">
           <Key>
@@ -4395,6 +4404,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.TblExtencionesDian' no tiene defi
           <Property Name="StrNominaECude" Type="varchar" MaxLength="200" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="Strmensaje" Type="varchar" MaxLength="500" />
+          <Property Name="DatFechaEnvio" Type="datetime" />
+          <Property Name="DatFechaProceso" Type="datetime" />
+          <Property Name="StrNominaDianGuid" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="TblNoServicio">
           <Key>
@@ -8395,7 +8407,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.TmpSp_Cartera' no tiene definida 
           <Property Name="IntSaldoI" Type="numeric" Precision="38" Scale="5" />
           <Property Name="IntSaldoF" Type="numeric" Precision="38" Scale="5" />
           <Property Name="StrTipoCartera" Type="varchar" MaxLength="50" />
-          <Property Name="IntDocRef" Type="int" Nullable="false" />
+          <Property Name="IntDocRef" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrClase" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntVrDocumento" Type="numeric" Precision="38" Scale="5" />
           <Property Name="IntIngresos" Type="numeric" Precision="38" Scale="5" />
@@ -10052,6 +10064,24 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TblDocumentosAnexos_TblDocumentos">
+          <End Role="TblDocumentos" Type="Self.TblDocumentos" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TblDocumentosAnexos" Type="Self.TblDocumentosAnexos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblDocumentos">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
+              <PropertyRef Name="IntDocumento" />
+            </Principal>
+            <Dependent Role="TblDocumentosAnexos">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
+              <PropertyRef Name="IntDocumento" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TblDocumentosCuotas_TblDocumentos">
           <End Role="TblDocumentos" Type="Self.TblDocumentos" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -10623,6 +10653,24 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
             </Principal>
             <Dependent Role="TblEventos">
               <PropertyRef Name="StrVersion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblExtensionesDian_TblDocumentos">
+          <End Role="TblDocumentos" Type="Self.TblDocumentos" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TblExtensionesDian" Type="Self.TblExtensionesDian" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblDocumentos">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
+              <PropertyRef Name="IntDocumento" />
+            </Principal>
+            <Dependent Role="TblExtensionesDian">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
+              <PropertyRef Name="IntDocumento" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -12810,6 +12858,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <EntitySet Name="TblEventosLlamada" EntityType="Self.TblEventosLlamada" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblEventosRelacionados" EntityType="Self.TblEventosRelacionados" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblExportacion" EntityType="Self.TblExportacion" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TblExtensionesDian" EntityType="Self.TblExtensionesDian" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblExtracto" EntityType="Self.TblExtracto" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblExtractoMov" EntityType="Self.TblExtractoMov" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblFacturaE" EntityType="Self.TblFacturaE" Schema="dbo" store:Type="Tables" />
@@ -13114,35 +13163,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
     [QryFactor].[StrProducto] AS [StrProducto], 
     [QryFactor].[IntFactor] AS [IntFactor]
     FROM [dbo].[QryFactor] AS [QryFactor]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="TblExtencionesDian" EntityType="Self.TblExtencionesDian" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [TblExtencionesDian].[IntId] AS [IntId], 
-    [TblExtencionesDian].[IntEmpresa] AS [IntEmpresa], 
-    [TblExtencionesDian].[IntTransaccion] AS [IntTransaccion], 
-    [TblExtencionesDian].[IntDocumento] AS [IntDocumento], 
-    [TblExtencionesDian].[StrCampo1] AS [StrCampo1], 
-    [TblExtencionesDian].[StrCampo2] AS [StrCampo2], 
-    [TblExtencionesDian].[StrCampo3] AS [StrCampo3], 
-    [TblExtencionesDian].[StrCampo4] AS [StrCampo4], 
-    [TblExtencionesDian].[StrCampo5] AS [StrCampo5], 
-    [TblExtencionesDian].[StrCampo6] AS [StrCampo6], 
-    [TblExtencionesDian].[StrCampo7] AS [StrCampo7], 
-    [TblExtencionesDian].[StrCampo8] AS [StrCampo8], 
-    [TblExtencionesDian].[StrCampo9] AS [StrCampo9], 
-    [TblExtencionesDian].[StrCampo10] AS [StrCampo10], 
-    [TblExtencionesDian].[StrCampo11] AS [StrCampo11], 
-    [TblExtencionesDian].[StrCampo12] AS [StrCampo12], 
-    [TblExtencionesDian].[StrCampo13] AS [StrCampo13], 
-    [TblExtencionesDian].[StrCampo14] AS [StrCampo14], 
-    [TblExtencionesDian].[StrCampo15] AS [StrCampo15], 
-    [TblExtencionesDian].[StrCampo16] AS [StrCampo16], 
-    [TblExtencionesDian].[StrCampo17] AS [StrCampo17], 
-    [TblExtencionesDian].[StrCampo18] AS [StrCampo18], 
-    [TblExtencionesDian].[StrCampo19] AS [StrCampo19], 
-    [TblExtencionesDian].[StrCampo20] AS [StrCampo20], 
-    [TblExtencionesDian].[StrCampo21] AS [StrCampo21]
-    FROM [dbo].[TblExtencionesDian] AS [TblExtencionesDian]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="TmpSp_Cartera" EntityType="Self.TmpSp_Cartera" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -13720,6 +13740,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
             <End Role="TblDocumentos" EntitySet="TblDocumentos" />
             <End Role="TblDocumentosAdquiriente" EntitySet="TblDocumentosAdquiriente" />
           </AssociationSet>
+          <AssociationSet Name="FK_TblDocumentosAnexos_TblDocumentos" Association="Self.FK_TblDocumentosAnexos_TblDocumentos">
+            <End Role="TblDocumentos" EntitySet="TblDocumentos" />
+            <End Role="TblDocumentosAnexos" EntitySet="TblDocumentosAnexos" />
+          </AssociationSet>
           <AssociationSet Name="FK_TblDocumentosCuotas_TblDocumentos" Association="Self.FK_TblDocumentosCuotas_TblDocumentos">
             <End Role="TblDocumentos" EntitySet="TblDocumentos" />
             <End Role="TblDocumentosCuotas" EntitySet="TblDocumentosCuotas" />
@@ -13899,6 +13923,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <AssociationSet Name="FK_TblEventos_TblVersiones" Association="Self.FK_TblEventos_TblVersiones">
             <End Role="TblVersiones" EntitySet="TblVersiones" />
             <End Role="TblEventos" EntitySet="TblEventos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblExtensionesDian_TblDocumentos" Association="Self.FK_TblExtensionesDian_TblDocumentos">
+            <End Role="TblDocumentos" EntitySet="TblDocumentos" />
+            <End Role="TblExtensionesDian" EntitySet="TblExtensionesDian" />
           </AssociationSet>
           <AssociationSet Name="FK_TblFacturaE_TblDocumentos" Association="Self.FK_TblFacturaE_TblDocumentos">
             <End Role="TblDocumentos" EntitySet="TblDocumentos" />
@@ -16187,6 +16215,15 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <EntitySet Name="QryConDetalleDocumentosPCGA" EntityType="Modelo.QryConDetalleDocumentosPCGA" />
           <EntitySet Name="QryConDetalleDocumentosSalNIIF" EntityType="Modelo.QryConDetalleDocumentosSalNIIF" />
           <EntitySet Name="QryConDetalleDocumentosSalPCGA" EntityType="Modelo.QryConDetalleDocumentosSalPCGA" />
+          <EntitySet Name="TblExtensionesDian" EntityType="Modelo.TblExtensionesDian" />
+          <AssociationSet Name="FK_TblDocumentosAnexos_TblDocumentos" Association="Modelo.FK_TblDocumentosAnexos_TblDocumentos">
+            <End Role="TblDocumentos" EntitySet="TblDocumentos" />
+            <End Role="TblDocumentosAnexos" EntitySet="TblDocumentosAnexos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblExtensionesDian_TblDocumentos" Association="Modelo.FK_TblExtensionesDian_TblDocumentos">
+            <End Role="TblDocumentos" EntitySet="TblDocumentos" />
+            <End Role="TblExtensionesDian" EntitySet="TblExtensionesDian" />
+          </AssociationSet>
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -18279,6 +18316,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <NavigationProperty Name="TblDocumentosCuotas" Relationship="Modelo.FK_TblDocumentosCuotas_TblDocumentos" FromRole="TblDocumentos" ToRole="TblDocumentosCuotas" />
           <NavigationProperty Name="TblDocumentosPago" Relationship="Modelo.FK_TblDocumentosPago_TblDocumentos" FromRole="TblDocumentos" ToRole="TblDocumentosPago" />
           <NavigationProperty Name="TblFacturaE" Relationship="Modelo.FK_TblFacturaE_TblDocumentos" FromRole="TblDocumentos" ToRole="TblFacturaE" />
+          <NavigationProperty Name="TblDocumentosAnexos" Relationship="Modelo.FK_TblDocumentosAnexos_TblDocumentos" FromRole="TblDocumentos" ToRole="TblDocumentosAnexos" />
+          <NavigationProperty Name="TblExtensionesDian" Relationship="Modelo.FK_TblExtensionesDian_TblDocumentos" FromRole="TblDocumentos" ToRole="TblExtensionesDian" />
         </EntityType>
         <EntityType Name="TblDocumentosAdquiriente">
           <Key>
@@ -18315,6 +18354,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="StrArchivo" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="StrDescripcion" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDocumentosAnexos_TblDocumentos" FromRole="TblDocumentosAnexos" ToRole="TblDocumentos" />
         </EntityType>
         <EntityType Name="TblDocumentosCuotas">
           <Key>
@@ -18645,6 +18685,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <NavigationProperty Name="TblTiempoLaborado" Relationship="Modelo.FK_TblTiempoLaborado_TblEmpleados" FromRole="TblEmpleados" ToRole="TblTiempoLaborado" />
           <NavigationProperty Name="TblTurnoLaborado" Relationship="Modelo.FK_TblTurnoLaborado_TblEmpleados" FromRole="TblEmpleados" ToRole="TblTurnoLaborado" />
           <NavigationProperty Name="TblVacaciones" Relationship="Modelo.FK_TblVacaciones_TblEmpleados" FromRole="TblEmpleados" ToRole="TblVacaciones" />
+          <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
         </EntityType>
         <EntityType Name="TblEmpleadosContratos">
           <Key>
@@ -20882,6 +20923,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="StrNominaECude" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="Strmensaje" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="DatFechaEnvio" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaProceso" Type="DateTime" Precision="3" />
+          <Property Name="StrNominaDianGuid" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblNoServicio">
           <Key>
@@ -29465,6 +29509,86 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="IntBase" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntBase2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
         </EntityType>
+        <EntityType Name="TblExtensionesDian">
+          <Key>
+            <PropertyRef Name="IntId" />
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntTransaccion" />
+            <PropertyRef Name="IntDocumento" />
+          </Key>
+          <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntTransaccion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntDocumento" Type="Int32" Nullable="false" />
+          <Property Name="StrCampo1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo5" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo6" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo7" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo8" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo9" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo10" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo11" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo12" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo13" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo14" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo15" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo16" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo17" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo18" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo19" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo20" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo21" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="StrCampo22" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo23" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo24" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo25" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo26" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo27" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo28" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo29" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo30" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblExtensionesDian_TblDocumentos" FromRole="TblExtensionesDian" ToRole="TblDocumentos" />
+        </EntityType>
+        <Association Name="FK_TblDocumentosAnexos_TblDocumentos">
+          <End Type="Modelo.TblDocumentos" Role="TblDocumentos" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblDocumentosAnexos" Role="TblDocumentosAnexos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblDocumentos">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
+              <PropertyRef Name="IntDocumento" />
+            </Principal>
+            <Dependent Role="TblDocumentosAnexos">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
+              <PropertyRef Name="IntDocumento" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblExtensionesDian_TblDocumentos">
+          <End Type="Modelo.TblDocumentos" Role="TblDocumentos" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblExtensionesDian" Role="TblExtensionesDian" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblDocumentos">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
+              <PropertyRef Name="IntDocumento" />
+            </Principal>
+            <Dependent Role="TblExtensionesDian">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
+              <PropertyRef Name="IntDocumento" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -31580,6 +31704,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <EntitySetMapping Name="TblEmpleados">
             <EntityTypeMapping TypeName="Modelo.TblEmpleados">
               <MappingFragment StoreEntitySet="TblEmpleados">
+                <ScalarProperty Name="IntId" ColumnName="IntId" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrCondicionEspecial" ColumnName="StrCondicionEspecial" />
                 <ScalarProperty Name="IntColombianoExterior" ColumnName="IntColombianoExterior" />
@@ -33761,6 +33886,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <EntitySetMapping Name="TblNominaDian">
             <EntityTypeMapping TypeName="Modelo.TblNominaDian">
               <MappingFragment StoreEntitySet="TblNominaDian">
+                <ScalarProperty Name="StrNominaDianGuid" ColumnName="StrNominaDianGuid" />
+                <ScalarProperty Name="DatFechaProceso" ColumnName="DatFechaProceso" />
+                <ScalarProperty Name="DatFechaEnvio" ColumnName="DatFechaEnvio" />
                 <ScalarProperty Name="Strmensaje" ColumnName="Strmensaje" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrNominaECude" ColumnName="StrNominaECude" />
@@ -37673,37 +37801,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="TblExtencionesDian">
-            <EntityTypeMapping TypeName="Modelo.TblExtencionesDian">
-              <MappingFragment StoreEntitySet="TblExtencionesDian">
-                <ScalarProperty Name="StrCampo21" ColumnName="StrCampo21" />
-                <ScalarProperty Name="StrCampo20" ColumnName="StrCampo20" />
-                <ScalarProperty Name="StrCampo19" ColumnName="StrCampo19" />
-                <ScalarProperty Name="StrCampo18" ColumnName="StrCampo18" />
-                <ScalarProperty Name="StrCampo17" ColumnName="StrCampo17" />
-                <ScalarProperty Name="StrCampo16" ColumnName="StrCampo16" />
-                <ScalarProperty Name="StrCampo15" ColumnName="StrCampo15" />
-                <ScalarProperty Name="StrCampo14" ColumnName="StrCampo14" />
-                <ScalarProperty Name="StrCampo13" ColumnName="StrCampo13" />
-                <ScalarProperty Name="StrCampo12" ColumnName="StrCampo12" />
-                <ScalarProperty Name="StrCampo11" ColumnName="StrCampo11" />
-                <ScalarProperty Name="StrCampo10" ColumnName="StrCampo10" />
-                <ScalarProperty Name="StrCampo9" ColumnName="StrCampo9" />
-                <ScalarProperty Name="StrCampo8" ColumnName="StrCampo8" />
-                <ScalarProperty Name="StrCampo7" ColumnName="StrCampo7" />
-                <ScalarProperty Name="StrCampo6" ColumnName="StrCampo6" />
-                <ScalarProperty Name="StrCampo5" ColumnName="StrCampo5" />
-                <ScalarProperty Name="StrCampo4" ColumnName="StrCampo4" />
-                <ScalarProperty Name="StrCampo3" ColumnName="StrCampo3" />
-                <ScalarProperty Name="StrCampo2" ColumnName="StrCampo2" />
-                <ScalarProperty Name="StrCampo1" ColumnName="StrCampo1" />
-                <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
-                <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
-                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
-                <ScalarProperty Name="IntId" ColumnName="IntId" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="TmpSp_Cartera">
             <EntityTypeMapping TypeName="Modelo.TmpSp_Cartera">
               <MappingFragment StoreEntitySet="TmpSp_Cartera">
@@ -37921,6 +38018,47 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblExtensionesDian">
+            <EntityTypeMapping TypeName="Modelo.TblExtensionesDian">
+              <MappingFragment StoreEntitySet="TblExtensionesDian">
+                <ScalarProperty Name="StrCampo30" ColumnName="StrCampo30" />
+                <ScalarProperty Name="StrCampo29" ColumnName="StrCampo29" />
+                <ScalarProperty Name="StrCampo28" ColumnName="StrCampo28" />
+                <ScalarProperty Name="StrCampo27" ColumnName="StrCampo27" />
+                <ScalarProperty Name="StrCampo26" ColumnName="StrCampo26" />
+                <ScalarProperty Name="StrCampo25" ColumnName="StrCampo25" />
+                <ScalarProperty Name="StrCampo24" ColumnName="StrCampo24" />
+                <ScalarProperty Name="StrCampo23" ColumnName="StrCampo23" />
+                <ScalarProperty Name="StrCampo22" ColumnName="StrCampo22" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="StrCampo21" ColumnName="StrCampo21" />
+                <ScalarProperty Name="StrCampo20" ColumnName="StrCampo20" />
+                <ScalarProperty Name="StrCampo19" ColumnName="StrCampo19" />
+                <ScalarProperty Name="StrCampo18" ColumnName="StrCampo18" />
+                <ScalarProperty Name="StrCampo17" ColumnName="StrCampo17" />
+                <ScalarProperty Name="StrCampo16" ColumnName="StrCampo16" />
+                <ScalarProperty Name="StrCampo15" ColumnName="StrCampo15" />
+                <ScalarProperty Name="StrCampo14" ColumnName="StrCampo14" />
+                <ScalarProperty Name="StrCampo13" ColumnName="StrCampo13" />
+                <ScalarProperty Name="StrCampo12" ColumnName="StrCampo12" />
+                <ScalarProperty Name="StrCampo11" ColumnName="StrCampo11" />
+                <ScalarProperty Name="StrCampo10" ColumnName="StrCampo10" />
+                <ScalarProperty Name="StrCampo9" ColumnName="StrCampo9" />
+                <ScalarProperty Name="StrCampo8" ColumnName="StrCampo8" />
+                <ScalarProperty Name="StrCampo7" ColumnName="StrCampo7" />
+                <ScalarProperty Name="StrCampo6" ColumnName="StrCampo6" />
+                <ScalarProperty Name="StrCampo5" ColumnName="StrCampo5" />
+                <ScalarProperty Name="StrCampo4" ColumnName="StrCampo4" />
+                <ScalarProperty Name="StrCampo3" ColumnName="StrCampo3" />
+                <ScalarProperty Name="StrCampo2" ColumnName="StrCampo2" />
+                <ScalarProperty Name="StrCampo1" ColumnName="StrCampo1" />
+                <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
+                <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+                <ScalarProperty Name="IntId" ColumnName="IntId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

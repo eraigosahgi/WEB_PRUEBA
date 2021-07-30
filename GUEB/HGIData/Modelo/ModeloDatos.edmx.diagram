@@ -730,6 +730,9 @@
         <EntityTypeShape EntityType="Modelo.QryConDetalleDocumentosPCGA" Width="1.5" PointX="7.375" PointY="0.75" />
         <EntityTypeShape EntityType="Modelo.QryConDetalleDocumentosSalNIIF" Width="1.5" PointX="3.375" PointY="7.75" />
         <EntityTypeShape EntityType="Modelo.QryConDetalleDocumentosSalPCGA" Width="1.5" PointX="5.375" PointY="7.75" />
+        <EntityTypeShape EntityType="Modelo.TblExtensionesDian" Width="1.5" PointX="21" PointY="284.25" />
+        <AssociationConnector Association="Modelo.FK_TblDocumentosAnexos_TblDocumentos" />
+        <AssociationConnector Association="Modelo.FK_TblExtensionesDian_TblDocumentos" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

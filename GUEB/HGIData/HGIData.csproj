@@ -579,6 +579,9 @@
     <Compile Include="Modelo\TblExtencionesDian.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblExtensionesDian.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblExtracto.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>

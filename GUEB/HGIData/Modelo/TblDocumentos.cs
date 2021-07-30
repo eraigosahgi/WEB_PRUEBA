@@ -25,6 +25,8 @@ namespace HGIData.Modelo
             this.TblDocumentosAdquiriente = new HashSet<TblDocumentosAdquiriente>();
             this.TblDocumentosCuotas = new HashSet<TblDocumentosCuotas>();
             this.TblDocumentosPago = new HashSet<TblDocumentosPago>();
+            this.TblDocumentosAnexos = new HashSet<TblDocumentosAnexos>();
+            this.TblExtensionesDian = new HashSet<TblExtensionesDian>();
         }
     
         public short IntEmpresa { get; set; }
@@ -168,5 +170,9 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocumentosPago> TblDocumentosPago { get; set; }
         public virtual TblFacturaE TblFacturaE { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblDocumentosAnexos> TblDocumentosAnexos { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblExtensionesDian> TblExtensionesDian { get; set; }
     }
 }
