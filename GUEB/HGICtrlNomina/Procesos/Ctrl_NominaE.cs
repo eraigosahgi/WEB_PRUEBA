@@ -136,7 +136,9 @@ namespace HGICtrlNomina.Procesos
 		/// </summary>
 		/// <param name="datos_deleccionados">Datos de los empleados seleccionados</param>
 		/// <param name="tipo_doc">0 - Nomina, 1 - Reemplazar, 2 - Eliminar</param>
-		public void EnviarNominaE (DataTable datos_deleccionados, int tipo_doc = 0)
+		/// <param name="IdsetDian">(Opcional)ID del Set de pruebas cuando se esta haciendo habilitacion</param>
+		/// <param name="ambiente">Ambiente que va ser enviado el/los documentos ( 1 - produccion, 2 - Habilitacion)</param>
+		public void EnviarNominaE (DataTable datos_deleccionados, int tipo_doc = 0, int ambiente = 1, string IdsetDian = "")
 		{
 			try
 			{
@@ -157,7 +159,7 @@ namespace HGICtrlNomina.Procesos
 					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 				}
 
-				nominaE.Enviar(datos_deleccionados, tipo_doc);
+				nominaE.Enviar(datos_deleccionados, tipo_doc, IdsetDian, ambiente);
 			}
 			catch (ExcepcionHgi e)
 			{
