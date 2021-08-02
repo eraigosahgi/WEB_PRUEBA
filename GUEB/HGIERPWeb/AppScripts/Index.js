@@ -278,8 +278,12 @@ app.config(function ($routeProvider) {
 
         //ADMINISTRACIÓN
 
+	.when("/NominaE", {
+		templateUrl: '/Views/Pages/Nomina/NominaE/DocumentosNominaElectronicaConsulta.html'
+	})
+
 	.when("/ParametrosAño", {
-	    templateUrl: '/Views/Pages/Nomina/Herramientas/Administracion/ParametrosAnoConsulta.html'
+		templateUrl: '/Views/Pages/Nomina/Herramientas/Administracion/ParametrosAnoConsulta.html'
 	})
 
 

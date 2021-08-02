@@ -31,7 +31,7 @@ var txt_hgi_Documento_fecha2 = new Date().toDateString();
 var txt_hgi_Documento_fecha3 = new Date().toDateString();
 var txt_hgi_Documento_fecha4 = new Date().toDateString();
 var txt_hgi_documento_observaciones = "";
-var configuracion_transaccion_documento = { det_mostrar_valordesc: false, det_mostrar_pordesc: false, configuracion_transaccion_documento: 0, det_cantidad_minima: 0, fecha_inicial_periodo: txt_hgi_Documento_fecha };
+var configuracion_transaccion_documento = { det_mostrar_valordesc: false, det_mostrar_pordesc: false, configuracion_transaccion_documento: 0, det_cantidad_minima: 0, fecha_inicial_periodo: txt_hgi_Documento_fecha, existencia: false };
 var documento_maneja_consecutivo = false;
 var txt_hgi_Documento_Referencia1 = "";
 
@@ -60,7 +60,8 @@ var detalle_en_blanco = {
 		"IdSeguridad": "",
 		"IntValorDescuento": 0,
 		"IntVrImpuesto1": 0,
-		"IntPorDescuento": 0
+		"IntPorDescuento": 0,
+		"CantidadMaxima": 0
 	}]
 };
 
@@ -657,8 +658,10 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 });
 
+var ValidarGestionDocumentoDetalle = "ValidarGestionDocumentoDetalle";
+
 //Controlador de gestión del documento(Crear, Editar)
-app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos) {
+app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos) {
 
 	var url_pdf = '';
 	var url_xml = '';
@@ -671,7 +674,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		validationGroup: ValidarGestionDocumento
 	});
 
-	var ValidarGestionDocumentoDetalle = "ValidarGestionDocumentoDetalle";
+
 
 	$("#summary_documento_detalle").dxValidationSummary({
 		validationGroup: ValidarGestionDocumentoDetalle,
@@ -709,7 +712,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			$("#BtnImprimirDocumento").dxButton({ disabled: false });
 			$("#BtnEliminarDocumento").dxButton({ disabled: false });
 			$("#BtnDian").dxDropDownButton({ disabled: false });
-			
+
 			//Asignamos el valor del textbox a la variable
 			txt_hgi_Documento = $("#txtDocumento").val();
 			//Activamos el tab de General
@@ -1116,12 +1119,35 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						try {
 							var datos = $("#txtDocumento_Detalle_Boton_" + registro_anterior);
 							if (datos[0].accessKey == "si") {
-								ActualizarDocumentoDetalle(e.rows[e.prevRowIndex].data, registro_anterior);
+								//ActualizarDocumentoDetalle(e.rows[e.prevRowIndex].data, registro_anterior);
 							}
 						} catch (e) {
 						}
 					}
 				}
+
+
+
+				if (configuracion_transaccion_documento.existencia) {
+
+					if (e.rows[e.newRowIndex].data.StrProducto != "") {
+						SrvProductos.ConsultarExistencia(e.rows[e.newRowIndex].data.StrProducto).then(function (data) {
+
+
+
+							$("#lbldocumento_existencia").text("Existencia: " + data);
+
+							$rootScope.ActualizarCantidadMaxima(e.newRowIndex, data);
+						});
+					} else {
+						$("#lbldocumento_existencia").text("Existencia");
+					}
+
+				} else {
+					$("#lbldocumento_existencia").text("");
+				}
+
+
 			},
 			onContentReady: function (e) {
 
@@ -1188,6 +1214,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						.appendTo(container);
 				}
 			},
+			//IdSeguridad
 			{
 				caption: "",
 				dataField: "IdSeguridad",
@@ -1199,6 +1226,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						.appendTo(container);
 				},
 			},
+			//Producto
 			{
 				caption: "Producto",
 				dataField: "StrProducto",
@@ -1225,6 +1253,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							indice = options.row.rowIndex + 1;
 							detalle = options.data;
 							detalle.StrProducto = data.value;
+
+
+
+
 							ValidarCodigo(indice);
 							if ($('#txtDocumento_Detalle_Descripcion_' + indice).text() != "") {
 								//ActualizarDocumentoDetalle(detalle);
@@ -1271,6 +1303,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					}).appendTo(container);
 				}
 			},
+			//Descripción
 			{
 				caption: "Descripción",
 				dataField: "StrDescripcion",
@@ -1363,6 +1396,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					}).appendTo(container);
 				}
 			},
+			//Cantidad
 			{
 				caption: "Cantidad",
 				dataField: "IntCantidad",
@@ -1401,21 +1435,24 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						}
 
 
-					}).dxValidator({
-						validationGroup: ValidarGestionDocumentoDetalle,
-						validationRules: [{
-							type: "numeric",
-							message: "El campo debe ser numerico"
-						}, {
-							type: "range",
-							min: configuracion_transaccion_documento.det_cantidad_minima,
-							message: "La cantidad minima es " + configuracion_transaccion_documento.det_cantidad_minima
-						}]
-					}).appendTo(container);
+					})
+					//.dxValidator({
+					//	validationGroup: ValidarGestionDocumentoDetalle,
+					//	validationRules: [{
+					//		type: "numeric",
+					//		message: "El campo debe ser numerico"
+					//	}, {
+					//		type: "range",
+					//		min: configuracion_transaccion_documento.det_cantidad_minima,
+					//		message: "La cantidad minima es " + configuracion_transaccion_documento.det_cantidad_minima
+					//	}]
+					//})
+					.appendTo(container);
 				},
 
 
 			},
+			//Vr Unitario
 			{
 				caption: "Vr Unitario",
 				dataField: "IntValorUnitario",
@@ -1486,6 +1523,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 			},
+			//Vr Total
 			{
 				caption: "Vr Total",
 				dataField: "IntValorTotal",
@@ -1502,6 +1540,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 			},
+			//PDes
 			{
 				caption: "PDes",
 				dataField: "IntPorDescuento",
@@ -1575,6 +1614,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 			},
+			//Vr Des
 			{
 				caption: "Vr Des",
 				dataField: "IntValorDescuento",
@@ -1642,6 +1682,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					}).appendTo(container);
 				}
 			},
+			//Vr Iva
 			{
 				caption: "Vr Iva",
 				dataField: "IntValorIva",
@@ -1658,6 +1699,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 			},
+			//Vr Impuesto1
 			{
 				caption: "Vr Impuesto1",
 				dataField: "IntVrImpuesto1",
@@ -1675,6 +1717,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 			},
+			//Boton
 			{
 				width: "7%",
 				disabled: !data.habilitar_documento,
@@ -2033,7 +2076,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 	//LLenar Encabezado
 	function LlenarEncabezado_Documento(data) {
-		
+
 
 		try {
 			if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
@@ -2598,11 +2641,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//Guardar Detalle del documento
 	$scope.GuardarDetalleDocumentoCtrl = function (detalle, index) {
-
+		//Validar Maximos y Minimos
 		if (detalle.IntCantidad < configuracion_transaccion_documento.det_cantidad_minima) {
 			DevExpress.ui.notify("La cantidad minima es de " + configuracion_transaccion_documento.det_cantidad_minima, 'error', 3000);
 			return false;
 		}
+
+		if (detalle.IntCantidad > detalle.CantidadMaxima) {
+			DevExpress.ui.notify("Saldo Inexistente ", 'error', 3000);
+			return false;
+		}
+
 
 		if (detalle.IntPorDescuento < 0 || detalle.IntPorDescuento > 1) {
 			DevExpress.ui.notify("Porcentaje de descuento errado", 'error', 3000);
@@ -2702,6 +2751,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		Set_Documento_FormasPagoDIAN(1);
 
+		$("#lbldocumento_existencia").text("");
+		if (datos.existencia) {
+
+			$("#lbldocumento_existencia").attr('style', 'display:block');
+			$("#lbldocumento_existencia").text("Existencia");
+		} else {
+			$("#lbldocumento_existencia").attr('style', 'display:none');
+			$("#lbldocumento_existencia").text("");
+		}
 		//General
 		if (datos.codigo_tercero) {
 			Desbloquear_Documento_Tercero();
@@ -3245,6 +3303,27 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 	}
 
+
+	$rootScope.ActualizarCantidadMaxima = function (index, cantidad) {
+		$('#txtDocumento_Detalle_Cantidad_' + index).dxNumberBox().dxValidator({
+			validationGroup: "ValidarGestionDocumentoDetalle _" + index,
+			validationRules: [{
+				type: "numeric",
+				message: "El campo debe ser numerico"
+			}, {
+				type: "range",
+				min: configuracion_transaccion_documento.det_cantidad_minima,
+				message: "La cantidad minima es " + configuracion_transaccion_documento.det_cantidad_minima
+			},
+			{
+				type: "range",
+				max: cantidad,
+				message: "La cantidad maxima es " + cantidad
+			}
+			]
+		});
+	}
+
 });
 
 //Controlador de Productos
@@ -3440,7 +3519,9 @@ function GuardarDocumentoDetalle(detalle) {
 		"IdSeguridad": detalle.IdSeguridad,
 		"IntPorDescuento": detalle.IntPorDescuento,
 		"IntValorDescuento": detalle.IntValorDescuento,
+		"CantidadMaxima": detalle.CantidadMaxima
 	}
+
 	angular.element('#DocumentosGestionController').scope().GuardarDetalleDocumentoCtrl(detalle);
 
 }

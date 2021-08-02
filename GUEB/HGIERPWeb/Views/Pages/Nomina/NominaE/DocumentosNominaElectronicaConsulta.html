@@ -1,0 +1,180 @@
+﻿<div class="row">
+	<div class="col-md-12">
+
+
+		<div class="card" ng-app="app" ng-controller="DocumentosNominaElectronicaConsultaController" id="DocumentosNominaElectronicaConsultaController">
+
+
+
+			<div class="card-header">
+				<!--Panel de selección de transacción-->
+				<div class="row">
+					<div class="col-md-6">
+						<div class="dx-field">
+							<div class="dx-field-label">Ambiente</div>
+							<div class="dx-field-value">
+								<div data-hgi-combo="Documentos_Electronicos_Ambiente"></div>
+							</div>
+						</div>
+
+					</div>
+
+					<div class="col-md-3">
+						<div class="dx-field">
+							<div class="dx-field-label" id="lblIdSetDian" style="display:none;">IdSetDian</div>
+							<div class="dx-field-value">
+								<div id="Documentos_NominaElectronica_IdSetDian"></div>
+							</div>
+						</div>
+
+					</div>
+
+					<div class="col-md-2 ">
+						<div class="dx-field">
+							<div class="dx-field-value">
+								<div data-dx-button="ButtonOptionsConsultar" style="margin-right: 40px"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+				<!--Panel Encabezado del documento-->
+				<div class="menu dropdown-content wmin-xl- show">
+					<br />
+					<ul class="nav nav-tabs">
+						<li class="nav-item"><a href="!#tabs_documento_electronico_content_Envio" id="tabs_documento_Envio" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> Envio Documentos</a></li>
+						<li class="nav-item"><a href="!#tabs_documento_electronico_content_Consulta" id="tabs_documento_Consulta" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Consulta</a></li>
+					</ul>
+
+					<div class="tab-content">
+						<!--Envio de Documentos-->
+						<div class="tab-pane p-0 active" id="tabs_documento_electronico_content_Envio">
+							<div class="row">
+								<div class="col-md-5">
+									<div class="dx-field">
+										<div class="dx-field-label">Ruta Plataforma FE</div>
+										<div class="dx-field-value">
+											<label style="margin-top: 8px;" id="lbl_documento_electronico_RutaFE"></label>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-3">
+									<div class="dx-field-value">
+										<div data-dx-button="BtnEnvioDian" style="margin-right: 60px"></div>
+									</div>
+								</div>
+							</div>
+
+							<hr />
+							<div class="card-body">
+
+								<div id="ListagridDocumentosNominaElectronica"></div>
+							</div>
+
+							<hr />
+							<div class="card-body">
+								<div class="panel-heading">
+									<h6 class="panel-title">Resultado de documentos procesados : </h6>
+								</div>
+								<div id="ListagridDocumentosNominaElectronicaRespuesta"></div>
+							</div>
+
+						</div>
+
+						<!--Consulta-->
+						<div class="tab-pane p-0" id="tabs_documento_electronico_content_Consulta">
+							<div class="row">
+								<div class="col-md-6" style="margin-top: 1%">
+									<div class="dx-field">
+										<div class="dx-field-label">Tipo Ajuste</div>
+										<div class="dx-field-value">
+											<div data-hgi-combo="Documentos_Electronicos_TipoAjuste"></div>
+										</div>
+									</div>
+								</div>
+
+								
+
+								<div class="col-md-2 text-right" style="margin-top: 40px">
+									<div data-dx-button="ButtonOptionsActualizar" style="margin-right: 20px"></div>
+								</div>
+							</div>
+							<hr />
+							<div class="card-body">
+
+								<div id="ListagridDocumentosNominaElectronicaEnviados"></div>
+							</div>
+						</div>
+					</div>
+
+
+				</div>
+
+
+
+			</div>
+
+			<div id="modal_Documentos_Electronico_Mensaje" class="modal fade" style="display: none;">
+
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div id="EncabezadoModal" class="modal-header">
+							<h5 style="margin-bottom: 10px;" class="card-body ">Detalle del Mensaje</h5>
+							<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documentos_Electronico_Mensaje');">×</button>
+
+						</div>
+
+						<div>
+							<div class="col-md-12">
+								<div class="panel panel-white">
+									<div class="panel-body">
+
+										<div class="row">
+											<div class="col-md-12">
+												<div class="dx-field">
+													<div class="dx-field-label">IdSeguridad:</div>
+													<div class="dx-field-value">
+														<label style="margin-top: 8px;" id="lbl_documento_electronico_IdSeguridad"></label>
+													</div>
+												</div>
+												<div class="dx-field">
+													<div class="dx-field-label">Número Documento:</div>
+													<div class="dx-field-value">
+														<label style="margin-top: 8px;" id="lbl_documento_electronico_NumeroDocumento"></label>
+													</div>
+												</div>
+												<div class="dx-field">
+													<div class="dx-field-label">Identificación Adquiriente:</div>
+													<div class="dx-field-value">
+														<label style="margin-top: 8px;" id="lbl_documento_electronico_Adquiriente"></label>
+													</div>
+												</div>
+											</div>
+										</div>
+										<hr />
+										<div class="demo-container">
+											<div class="col-md-12">
+												<div>
+													<div style="color: #8899a8;">Mensaje:</div>
+													<div>
+														<p style="margin-top: 10px;margin-bottom: 20px;" id="lbl_documento_electronico_mensajeFE"></p>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+	</div>
+</div>
+

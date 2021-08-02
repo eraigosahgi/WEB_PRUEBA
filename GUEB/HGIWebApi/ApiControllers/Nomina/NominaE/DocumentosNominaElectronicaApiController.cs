@@ -1,0 +1,276 @@
+﻿using HGICtrlAdministrativo.Movimientos;
+using HGICtrlGeneral.Configuracion;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web;
+using System.Web.Http;
+using HGICtrlUtilidades.Enumerables.DatosFijos;
+using WebApi.Jwt.Filters;
+using System.Drawing;
+using HGICtrlUtilidades.Objetos.Generales;
+using HGICtrlGeneral.Terceros;
+using HGICtrlGeneral;
+using System.Data.SqlClient;
+using System.Data;
+using HGICtrlNomina.Procesos;
+
+namespace HGIWebApi.ApiControllers.Nomina.NominaE
+{
+	public class DocumentosNominaElectronicaApiController : ApiController
+	{
+
+		private string CodigoOpcion = CodigosPermisos.NomEnvio;
+
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocumentosNominaElectronica/ConsultarPendientes")]
+		public HttpResponseMessage ConsultarPendientes(string codigo_transaccion)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
+
+				List<TblFacturaE> documentos = _documento.ConsultarPendientes(codigo_transaccion);
+
+				//*****************************************************************************************************************
+
+
+				Ctrl_NominaE ctrl_nom = new Ctrl_NominaE(auth);
+
+				string sql = ctrl_nom.ConsultarPendientes();
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, ObtenerRespuesta(sql, auth));
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocumentosNominaElectronica/MensajedeInconsistencia")]
+		public HttpResponseMessage MensajedeInconsistencia()
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_NominaE controlador_nomina = new Ctrl_NominaE(auth);
+
+				controlador_nomina.ValidarConceptosNull();
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, "");
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+
+				if (e.Message.Contains("Los Siguientes Conceptos liquidados no tienen asignado un codigo de la DIAN"))
+				{
+					string[] resultado = e.Message.Split('-');
+					string datos = @"<div>Favor revisar, realizar las correcciones del caso y después de esto retomar el proceso nuevamente</div>
+								<di> Los Siguientes Conceptos liquidados no tienen asignado un codigo de la DIAN</div>
+								<hr>
+								<table style='width:100%'>
+								  <tr>
+									<th>StrConcepto</th>
+									<th>Descripcion</th>
+									<th>CodDIAN</th>
+								  </tr>
+								  <tr>
+									";
+
+					string[] registros;
+					foreach (var item in resultado)
+					{
+						if (item.Contains("StrConcepto: "))
+						{
+							registros = item.Split(',');
+							datos += "<tr>";
+							foreach (var registro in registros)
+							{
+								string d = registro;
+								string[] reg = d.Split(':');
+								try
+								{
+									datos += string.Format("<td>{0}</td>", reg[1]);
+								}
+								catch (Exception)
+								{ }
+							}
+							datos += "</tr>";
+						}
+					}
+					datos += "</table>";
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, datos);
+				}
+
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/DocumentosNominaElectronica/Enviar_List_FE")]
+		public HttpResponseMessage Enviar_List_FE(List<RespuestaDocumentoNominaElectronica> objeto, int tipo_doc = 0, int ambiente = 1, string IdsetDian = "")
+		{
+
+			try
+			{
+
+				if (objeto == null)
+				{
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron registros en la petición");
+				}
+
+				if (objeto.Count == 0)
+				{
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron registros en la petición");
+				}
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
+
+
+
+				string json = Newtonsoft.Json.JsonConvert.SerializeObject(objeto);
+				DataTable datos = JsonConvert.DeserializeObject<DataTable>(json);
+
+				Ctrl_NominaE controlador_nomina = new Ctrl_NominaE(auth);
+
+				//Enviar Ambiente y el set DIAN
+				controlador_nomina.EnviarNominaE(datos, tipo_doc, ambiente, IdsetDian);
+
+
+				string sql = controlador_nomina.QueryPendientes();
+				var resultado = ObtenerRespuesta(sql, auth);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+
+		public List<RespuestaDocumentoNominaElectronica> ObtenerRespuesta(string sql, ModeloAutenticacion auth)
+		{
+			SqlConnection cn_db = new SqlConnection();
+			SqlCommand cmd_db = new SqlCommand();
+
+			SqlDataReader registro;
+
+			cn_db.ConnectionString = string.Format("Data Source={0}; User ID='{1}';      Password = {2}; Initial Catalog = {3}; Trusted_Connection = True; MultipleActiveResultSets = True", auth.BD_Servidor, auth.BD_Usuario, auth.BD_Clave, auth.BD_Nombre);
+			cn_db.Open();
+
+			//Retrieve records from the Employees table into a DataReader.
+			cmd_db.Connection = cn_db;
+			cmd_db.CommandText = sql;
+
+			registro = cmd_db.ExecuteReader();
+
+			List<RespuestaDocumentoNominaElectronica> Lista_RespuestaDocumentoNominaElectronica = new List<RespuestaDocumentoNominaElectronica>();
+
+			RespuestaDocumentoNominaElectronica r = new RespuestaDocumentoNominaElectronica();
+
+
+			while (registro.Read())
+			{
+
+				//Nombre = myField["ColumnName"].ToString();
+				try
+				{
+
+					r = new RespuestaDocumentoNominaElectronica();
+
+					r.IdSeguridad = Guid.NewGuid();
+					r.Enviar = Convert.ToBoolean(registro["Enviar"].ToString());
+					r.Empresa = Convert.ToInt32(registro["Empresa"].ToString());
+					r.Ano = Convert.ToInt32(registro["Ano"].ToString());
+					r.Mes = Convert.ToInt32(registro["Mes"].ToString());
+					r.Empleado = registro["Empleado"].ToString();
+					r.Nombre = registro["Nombre"].ToString();
+					r.Contrato = Convert.ToInt32(registro["Contrato"].ToString());
+					r.Documento = registro["Documento"].ToString();
+					r.FechaEnv = registro["FechaEnv"].ToString();
+					r.Pagos = Convert.ToDecimal(registro["Pagos"].ToString());
+					r.Deducciones = Convert.ToDecimal(registro["Deducciones"].ToString());
+					r.NetoPagado = Convert.ToDecimal(registro["NetoPagado"].ToString());
+					r.Mensaje = registro["Mensaje"].ToString();
+
+					Lista_RespuestaDocumentoNominaElectronica.Add(r);
+
+				}
+				catch (Exception EX)
+				{
+
+
+				}
+			}
+			//}
+			registro.Close();
+			cn_db.Close();
+			return Lista_RespuestaDocumentoNominaElectronica;
+		}
+
+
+
+		public class RespuestaDocumentoNominaElectronica
+		{
+			public Guid IdSeguridad { get; set; }
+			public bool Enviar { get; set; }
+			public int Empresa { get; set; }
+			public int Ano { get; set; }
+			public int Mes { get; set; }
+			public string Empleado { get; set; }
+			public string Nombre { get; set; }
+
+			public int Contrato { get; set; }
+			public string Documento { get; set; }
+			public string FechaEnv { get; set; }
+			public decimal Pagos { get; set; }
+			public decimal Deducciones { get; set; }
+			public decimal NetoPagado { get; set; }
+			public string Mensaje { get; set; }
+		}
+
+	}
+}

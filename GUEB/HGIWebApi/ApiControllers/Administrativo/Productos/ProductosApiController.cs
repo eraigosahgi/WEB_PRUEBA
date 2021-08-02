@@ -1,4 +1,5 @@
-﻿using HGICtrlAdministrativo.Productos;
+﻿using HGICtrlAdministrativo.Informes;
+using HGICtrlAdministrativo.Productos;
 using HGICtrlGeneral;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
@@ -315,6 +316,47 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 			//select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
 		}
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarExistencia")]
+		public HttpResponseMessage ConsultarExistencia(string codigo_producto)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
+				List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(codigo_producto, "0", "*", "*", "*");
+
+				decimal inventario = 0;
+
+				foreach (var item_saldo in saldos_producto)
+				{
+					if (item_saldo.IntCantidadFinal.Value > 0)
+						inventario = inventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
+				}
+
+				
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, inventario);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
 
 		// GET: api/ProductosApi
 		[JwtAuthentication]

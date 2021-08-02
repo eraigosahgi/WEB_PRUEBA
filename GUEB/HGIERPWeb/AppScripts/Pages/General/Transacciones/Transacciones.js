@@ -4645,7 +4645,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //Inventarios
             $("#txtTransaccion_TipoMvto").dxSelectBox({ value: data.IntTipoTransaccion });
             $("#txtTransaccion_Costeo").dxSelectBox({ value: data.IntTipoCosteo });
-            $("#TxtTransaccion_Control_Existencias").dxRadioGroup({ value: datos_control_existencias[SeleccionarItem(datos_control_existencias, data.IntControlExistencias)].Codigo });
+        	try {
+        		$("#TxtTransaccion_Control_Existencias").dxRadioGroup({ value: datos_control_existencias[SeleccionarItem(datos_control_existencias, data.IntControlExistencias)].Codigo });
+        	} catch (e) {
+
+        	}
             $("#TxtTransaccion_PermiteAjuste").dxCheckBox({ value: data.IntPermiteAjuste });
             $("#TxtTransaccion_Validad_Cantidad").dxCheckBox({ value: data.IntValidaCantidad });
             $("#TxtTransaccion_Unidad_Media").dxCheckBox({ value: data.IntUndMedida });

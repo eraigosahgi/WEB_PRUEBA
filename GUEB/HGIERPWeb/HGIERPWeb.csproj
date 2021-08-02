@@ -251,6 +251,7 @@
     <Content Include="AppScripts\Pages\Nomina\Informes\PlanillaPago.js" />
     <Content Include="AppScripts\Pages\Nomina\Maestros\Empleados.js" />
     <Content Include="AppScripts\Pages\Nomina\Maestros\Turnos.js" />
+    <Content Include="AppScripts\Pages\Nomina\NominaE\DocumentosNominaElectronica.js" />
     <Content Include="AppScripts\Pages\Nomina\Novedades\Novedades.js" />
     <Content Include="AppScripts\Pages\Nomina\Procesos\LiquidarPeriodo.js" />
     <Content Include="AppScripts\Pages\PagosElectronicos\PagoExterno.js" />
@@ -328,6 +329,7 @@
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvNetos.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvTiposCotizantes.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvTurnos.js" />
+    <Content Include="AppScripts\Services\Nomina\NominaE\SrvDocumentosNominaElectronica.js" />
     <Content Include="AppScripts\Services\Nomina\Novedades\SrvNovedades.js" />
     <Content Include="AppScripts\Services\Nomina\Procesos\SrvLiquidarPeriodo.js" />
     <Content Include="AppScripts\Services\Registro\SrvLicenciamiento.js" />
@@ -3327,6 +3329,7 @@
     <Content Include="Views\Pages\Nomina\Maestros\EmpleadosGestion.html" />
     <Content Include="Views\Pages\Nomina\Maestros\TurnosConsulta.html" />
     <Content Include="Views\Pages\Nomina\Maestros\TurnosGestion.html" />
+    <Content Include="Views\Pages\Nomina\NominaE\DocumentosNominaElectronicaConsulta.html" />
     <Content Include="Views\Pages\Nomina\Novedades\NovedadesConsulta.html" />
     <Content Include="Views\Pages\Nomina\Novedades\NovedadesGestion.html" />
     <Content Include="Views\Pages\Nomina\Procesos\LiquidarPeriodoGestion.html" />
