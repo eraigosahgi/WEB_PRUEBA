@@ -45,8 +45,8 @@
     }
 
     //Eliminar registro
-    this.Eliminar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Eliminar/', datos : datos, method: 'DELETE' }).then(function (response) {
+    this.Eliminar = function (codigo) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Eliminar?codigo=' + codigo, method: 'DELETE' }).then(function (response) {
             //DevExpress.ui.notify("Bancos Eliminada con exito", 'success', 3000);
             return response.data;
         }, function (response) {

@@ -498,17 +498,6 @@ namespace HGICtrlGeneral.Configuracion
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-
-                #region Edicion_Happgi_plus
-                if (autenticacion.App_Edicion_Codigo == 1)
-                {
-
-
-
-                }
-                #endregion
-
-
                 //General
                 objeto.IntPrecioUnitario = 1;
 

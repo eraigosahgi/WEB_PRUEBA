@@ -37,15 +37,15 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
         public List<TblFisico> ConsultarBodega(string codigo_bodega)
         {
 
+
             var datos = (from item in context.TblFisico.Include("TblBodegas")
-                         where  item.IntBodega.Equals(codigo_bodega)
+                         where item.IntBodega.Equals(codigo_bodega)
                          select item).ToList();
 
             return datos;
         }
 
         #endregion
-
 
         #region Consultar_Anyo_Periodo_Empresa
 
@@ -63,9 +63,35 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
                          select item).FirstOrDefault();
 
             return datos;
-            #endregion
 
         }
+            #endregion
+
+
+        #region Consultar_Codigo
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public TblFisico Consultar(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblFisico
+                         where item.IntBodega.Equals(codigo)
+                         select item).FirstOrDefault();
+
+
+            return datos;
+
+
+        }
+
+
+
+        #endregion
 
 
         #endregion
@@ -109,49 +135,6 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
         }
         #endregion
 
-        #region Actualizar
-        /// <summary>
-        /// Actualizar
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <param name="codigo">código actual</param>
-        /// <returns>objeto</returns>
-        public TblFisico Actualizar(TblFisico objeto)
-        {
-            TblFisico objeto_retorno = new TblFisico();
-
-            objeto_retorno = Convertir(objeto);
-
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-                objeto_retorno.IntBodega = objeto.IntBodega;
-                objeto_retorno.IntCantidad = objeto.IntCantidad;
-                objeto_retorno.StrProducto = objeto.StrProducto;
-                objeto_retorno.IntPeriodo = objeto.IntPeriodo;
-                objeto_retorno.IntFisico = objeto.IntFisico;
-                objeto_retorno.StrObservaciones = objeto.StrObservaciones;
-                objeto_retorno.IntImprimir = objeto.IntImprimir;
-
-                objeto_retorno = this.Edit(objeto_retorno);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}-{1}'", objeto.IntAno, objeto.IntPeriodo);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
-
-            return objeto_retorno;
-        }
-
-        #endregion
-
         #region Eliminar
         /// <summary>
         /// Eliminar
@@ -164,7 +147,6 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
 
             try
             {
-               
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
@@ -176,7 +158,7 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
                 string mensaje_adicional = string.Empty;
 
                 if (objeto != null)
-                    mensaje_adicional = string.Format("Codigo '{0}'", objeto.IntBodega);
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntBodega);
 
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
@@ -184,7 +166,7 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
             return objeto_retorno;
         }
 
-        #endregion 
+        #endregion
 
         #region Convertir
         public TblFisico Convertir(TblFisico objeto)

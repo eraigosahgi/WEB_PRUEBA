@@ -203,65 +203,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         }
         #endregion
 
-        #region Actualizar
-        [JwtAuthentication]
-        [HttpPut]
-        [Route("api/TomaFisica/Actualizar")]
-        public HttpResponseMessage Actualizar(TblFisico TblFisico)
-        {
-
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-
-                Ctrl_TomaFisica _TomaFisica = new Ctrl_TomaFisica(auth);
-
-                //Guardamos registro
-                TblFisico TblFisicos = _TomaFisica.Actualizar(TblFisico);
-
-                //Generamos respuesta de la petición
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
-                    Datos = new
-                    {
-                        TblFisico.IntEmpresa,
-                        TblFisico.IntAno,
-                        TblFisico.IntPeriodo,
-                        TblFisico.IntBodega,
-                        TblFisico.IntCantidad,
-                        TblFisico.StrProducto,
-                        TblFisico.IntFisico,
-                        TblFisico.StrObservaciones,
-                        TblFisico.IntImprimir,
-                        TblFisico.IdSeguridad
-                    }
-                };
-                //Respuesta correcta
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-
-        }
-        #endregion
-
         #region Eliminar
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/TomaFisica/Eliminar")]
-        public HttpResponseMessage Eliminar(TblFisico TblFisico)
+        public HttpResponseMessage Eliminar(string codigo)
         {
             try
             {
@@ -270,7 +216,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
                 Ctrl_TomaFisica _TblFisico = new Ctrl_TomaFisica(auth);
 
-                TblFisico = _TblFisico.Eliminar(TblFisico);
+
+                TblFisico datos = _TblFisico.Consultar(codigo);
+
+                datos = _TblFisico.Eliminar(datos);
 
                 var resultado = new
                 {
@@ -280,16 +229,16 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
                     auth.App_Opcion_Usuario.Imprimir,
                     Datos = new
                     {
-                        TblFisico.IntEmpresa,
-                        TblFisico.IntAno,
-                        TblFisico.IntPeriodo,
-                        TblFisico.IntBodega,
-                        TblFisico.IntCantidad,
-                        TblFisico.StrProducto,
-                        TblFisico.IntFisico,
-                        TblFisico.StrObservaciones,
-                        TblFisico.IntImprimir,
-                        TblFisico.IdSeguridad
+                        datos.IntEmpresa,
+                        datos.IntAno,
+                        datos.IntPeriodo,
+                        datos.IntBodega,
+                        datos.IntCantidad,
+                        datos.StrProducto,
+                        datos.IntFisico,
+                        datos.StrObservaciones,
+                        datos.IntImprimir,
+                        datos.IdSeguridad
                     }
                 };
 
