@@ -15,6 +15,18 @@ app.service('SrvDocumentosNominaElectronica', function ($http, $location, $q) {
 				});
 	}
 
+	this.ObtenerEnviados = function () {
+		return $http
+			.get(sessionStorage.getItem("RutaServicios") + 'api/DocumentosNominaElectronica/ConsultarEnviados').then(function (response) {
+				return response.data;
+			},
+				function (response) {
+					ErrorGeneral(response.data);
+					return $q.reject(response.data);
+				});
+	}
+
+
 
 	this.MensajedeInconsistencia = function () {
 		return $http

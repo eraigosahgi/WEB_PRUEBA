@@ -39,16 +39,39 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
-
-				List<TblFacturaE> documentos = _documento.ConsultarPendientes(codigo_transaccion);
-
-				//*****************************************************************************************************************
-
-
 				Ctrl_NominaE ctrl_nom = new Ctrl_NominaE(auth);
 
 				string sql = ctrl_nom.ConsultarPendientes();
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, ObtenerRespuesta(sql, auth));
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocumentosNominaElectronica/ConsultarEnviados")]
+		public HttpResponseMessage ConsultarEnviados()
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_NominaE ctrl_nom = new Ctrl_NominaE(auth);
+
+				string sql = ctrl_nom.ConsultarEnviados();
 
 
 				//Respuesta exitosa
@@ -230,7 +253,14 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 					r.Nombre = registro["Nombre"].ToString();
 					r.Contrato = Convert.ToInt32(registro["Contrato"].ToString());
 					r.Documento = registro["Documento"].ToString();
-					r.FechaEnv = registro["FechaEnv"].ToString();
+					try
+					{
+						r.FechaEnv = (string.IsNullOrEmpty(registro["FechaEnv"].ToString())) ? string.Empty : Convert.ToDateTime(registro["FechaEnv"].ToString()).ToString(Cl_Fecha.formato_fecha_hginet);
+					}
+					catch (Exception)
+					{
+						r.FechaEnv = string.Empty;
+					}
 					r.Pagos = Convert.ToDecimal(registro["Pagos"].ToString());
 					r.Deducciones = Convert.ToDecimal(registro["Deducciones"].ToString());
 					r.NetoPagado = Convert.ToDecimal(registro["NetoPagado"].ToString());
