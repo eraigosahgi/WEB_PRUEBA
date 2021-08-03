@@ -1,1597 +1,1936 @@
-﻿var Correos_Storage = [];
+﻿var Agregar = false;
+var Editar = false;
+var Eliminar = false;
+
+var Correos_Storage = [];
 AlmacenCorreos = new DevExpress.data.ArrayStore({
-	key: "IdSeguridad",
-	data: Correos_Storage
+    key: "IdSeguridad",
+    data: Correos_Storage
 });
 
 var PlantillasCorreo_Storage = [], Tipos_Planilla_Correos = [];
 AlmacenPlantillasCorreo = new DevExpress.data.ArrayStore({
-	key: "IdSeguridad",
-	data: PlantillasCorreo_Storage
+    key: "IdSeguridad",
+    data: PlantillasCorreo_Storage
 });
 
 
 var GrupoValidarParametrosGenerales = "GrupoValidarParametrosGenerales";
 var opcion_permiso = 2310532, funcion_formulario = "Consultar";
+
+
 app.controller('ParametrosGeneralesController', function ParametrosGeneralesController($scope, $rootScope, $location, SrvComboTabla, SrvParametrosGenerales, SrvFormatosNet, SrvCorreos, SrvConceptosNom, SrvPlantillasCorreo, SrvDatosFijos) {
 
-	$('#lbltituloPagina').text("Parámetros Generales");
-	$('#lblRutaPagina').text("Administración");
+    //Campos Pestaña General
+    var Datos_IntModoGral;
 
-	//Campos Pestaña General
-	var Datos_IntModoGral;
-
-	//Campos Pestaña Administrativo
-	var Datos_StrFormatoValor, Datos_StrFormatoValorD, Datos_StrFormatoPrecio, Datos_StrFormatoCantidad, Datos_StrFormatoPorcentaje, Datos_IntDecimalesAdm, Datos_IntDecimalesAdmD,
+    //Campos Pestaña Administrativo
+    var Datos_StrFormatoValor, Datos_StrFormatoValorD, Datos_StrFormatoPrecio, Datos_StrFormatoCantidad, Datos_StrFormatoPorcentaje, Datos_IntDecimalesAdm, Datos_IntDecimalesAdmD,
 	Datos_IntDecimalesPrecio, Datos_IntDecimalesCan, Datos_IntDecimalesPorcentaje;
 
-	//Campos Pestaña Contable
-	var Datos_IntInterfazLinea, Datos_IntConCuadra, Datos_IntDescuadreInterfaz, Datos_IntDecimalesCon, Datos_StrFormatoValorContable;
-
-	//Campos Pestaña Nómina/General
-	var Datos_IntInTerValo, Datos_IntPeriodosNom, Datos_StrFormatoCantidadN, Datos_StrFormatoValorN, Datos_IntDecimalesNom, Datos_IntFormatoDocumentoNom;
-
-	function SeleccionarItem(miArray, ID) {
-		for (var i = 0; i < miArray.length; i += 1) {
-			if (ID == miArray[i].Codigo) {
-				return i;
-			}
-		}
-	}
-
-	//Oculta los Tabs de Admin, Contable, Nómina, Pos
-	$("#tabs_parametros_Admin").hide();
-	$("#tabs_parametros_Contable").hide();
-	$("#tabs_parametros_Nomina").hide();
-
-	//Campos Pestaña Contable
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'ContableIntFormatoDocumentoCon',
-		Titulo: 'Formato Docs',
-		//urlapi: '/api/FormatosNet/Consultar?codigo=*&tipo=4&valida_permiso=false',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Nombre_Function: "TeclaEnterContableIntFormatoDocumentoCon();",
-	}).then(function (Datos) {
-		$scope.TxtPrm_Contable_IntFormatoDocumentoCon = Datos;
-		setTimeout(function () {
-			Bloquear_ContableIntFormatoDocumentoCon();
-		}, 1400);
-	});
-
-	//Campos Pestaña Nómina
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaIntFormatoDocumentoNom',
-		Titulo: 'Formato Planilla Pago',
-		//urlapi: '/api/FormatosNet/Consultar?codigo=*&tipo=5&valida_permiso=false',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Nombre_Function: "TeclaEnterNominaIntFormatoDocumentoNom();",
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_IntFormatoDocumentoNom = Datos;
-		setTimeout(function () {
-			Bloquear_NominaIntFormatoDocumentoNom();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrConceptoBasico',
-		Titulo: 'Básico',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200001,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrConceptoBasico = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrConceptoBasico();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrConceptoBasicoTurno',
-		Titulo: 'Básico',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200002,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrConceptoBasicoTurno = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrConceptoBasicoTurno();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrCHorasOD',
-		Titulo: 'Horas OD',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200003,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrCHorasOD = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrCHorasOD();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrCHorasON',
-		Titulo: 'Horas ON',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200004,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrCHorasON = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrCHorasON();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrCHorasFD',
-		Titulo: 'Horas FD',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200005,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrCHorasFD = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrCHorasFD();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrCHorasFN',
-		Titulo: 'Horas FN',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200006,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrCHorasFN = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrCHorasFN();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrCHorasED',
-		Titulo: 'Horas ED',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200007,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrCHorasED = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrCHorasED();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrCHorasEN',
-		Titulo: 'Horas EN',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200008,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrCHorasEN = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrCHorasEN();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrCHorasEFD',
-		Titulo: 'Horas EFD',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200009,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrCHorasEFD = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrCHorasEFD();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrCHorasEFN',
-		Titulo: 'Horas EFN',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200010,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrCHorasEFN = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrCHorasEFN();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrConceptoCesantias',
-		Titulo: 'Cesantías',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200011,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrConceptoCesantias = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrConceptoCesantias();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrConceptoIntCesantias',
-		Titulo: 'Cesantías',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200012,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrConceptoIntCesantias = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrConceptoIntCesantias();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrConceptoPrima',
-		Titulo: 'Prima',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200013,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrConceptoPrima = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrConceptoPrima();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrConceptoVacaciones',
-		Titulo: 'Vacaciones',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200014,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrConceptoVacaciones = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrConceptoVacaciones();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrConceptoVacacionesCom',
-		Titulo: 'Vacaciones C.',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200015,
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrConceptoVacacionesCom = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrConceptoVacacionesCom();
-		}, 1400);
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'NominaStrConceptoApoyoSostenimiento',
-		Titulo: 'Apoyo Sostenimiento',
-		ValidarVacio: false,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		index: 231053200016,
-		Nombre_Function: "TeclaEnterNominaStrConceptoApoyoSostenimiento();",
-	}).then(function (Datos) {
-		$scope.TxtPrm_Nomina_StrConceptoApoyoSostenimiento = Datos;
-		setTimeout(function () {
-			Bloquear_NominaStrConceptoApoyoSostenimiento();
-		}, 1400);
-	});
-
-	SrvParametrosGenerales.Obtener().then(function (data) {
-
-		if (data.Datos != null) {
-			CargarCampos(data);
-		}
-
-		function CargarCampos(data) {
-
-			var datos = data.Datos;
-
-			//Campos Pestaña General
-			$("#TxtPrm_General_IntModoGral").dxRadioGroup({
-				items: datos_modo_contable,
-				layout: "vertical",
-				displayExpr: "Descripcion",
-				valueExpr: "Codigo",
-				disabled: true,
-				value: datos_modo_contable[SeleccionarItem(datos_modo_contable, datos.IntModoGral)].Codigo,
-				onValueChanged: function (data) {
-					Datos_IntModoGral = data.value;
-				},
-				onContentReady: function (data) {
-					Datos_IntModoGral = datos_modo_contable[SeleccionarItem(datos_modo_contable, datos.IntModoGral)].Codigo;
-
-					$('#TxtPrm_General_IntModoGral').keydown(function (data) {
-						if (data.keyCode == 13 || data.keyCode == 113) {
-							TeclaEnterParametrosGenerales("TxtPrm_General_IntModoGral");
-						}
-					});
-				},
-			});
-
-			//Campos Pestaña Administrativo
-			if (sessionStorage.getItem("AplicacionCodigo") == 23) {
-
-				$("#tabs_parametros_Admin").show();
-
-				$("#TxtPrm_AdminGeneral_StrFormatoValor").dxTextBox({
-					name: "TxtPrm_AdminGeneral_StrFormatoValor",
-					accessKey: "TxtPrm_AdminGeneral_StrFormatoValor",
-					mode: "text",
-					width: "70%",
-					disabled: true,
-					value: datos.StrFormatoValor,
-					onValueChanged: function (data) {
-						Datos_StrFormatoValor = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_StrFormatoValor = datos.StrFormatoValor;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_StrFormatoValor");
-						}
-					}
-				});
-
-				$("#TxtPrm_AdminGeneral_StrFormatoValorD").dxTextBox({
-					name: "TxtPrm_AdminGeneral_StrFormatoValorD",
-					accessKey: "TxtPrm_AdminGeneral_StrFormatoValorD",
-					mode: "text",
-					width: "70%",
-					disabled: true,
-					value: datos.StrFormatoValorD,
-					onValueChanged: function (data) {
-						Datos_StrFormatoValorD = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_StrFormatoValorD = datos.StrFormatoValorD;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_StrFormatoValorD");
-						}
-					}
-				});
-
-				$("#TxtPrm_AdminGeneral_StrFormatoPrecio").dxTextBox({
-					name: "TxtPrm_AdminGeneral_StrFormatoPrecio",
-					accessKey: "TxtPrm_AdminGeneral_StrFormatoPrecio",
-					mode: "text",
-					width: "70%",
-					disabled: true,
-					value: datos.StrFormatoPrecio,
-					onValueChanged: function (data) {
-						Datos_StrFormatoPrecio = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_StrFormatoPrecio = datos.StrFormatoPrecio;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_StrFormatoPrecio");
-						}
-					}
-				});
-
-				$("#TxtPrm_AdminGeneral_StrFormatoCantidad").dxTextBox({
-					name: "TxtPrm_AdminGeneral_StrFormatoCantidad",
-					accessKey: "TxtPrm_AdminGeneral_StrFormatoCantidad",
-					mode: "text",
-					width: "70%",
-					disabled: true,
-					value: datos.StrFormatoCantidad,
-					onValueChanged: function (data) {
-						Datos_StrFormatoCantidad = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_StrFormatoCantidad = datos.StrFormatoCantidad;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_StrFormatoCantidad");
-						}
-					}
-				});
-
-				$("#TxtPrm_AdminGeneral_StrFormatoPorcentaje").dxTextBox({
-					name: "TxtPrm_AdminGeneral_StrFormatoPorcentaje",
-					accessKey: "TxtPrm_AdminGeneral_StrFormatoPorcentaje",
-					mode: "text",
-					width: "70%",
-					disabled: true,
-					value: datos.StrFormatoPorcentaje,
-					onValueChanged: function (data) {
-						Datos_StrFormatoPorcentaje = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_StrFormatoPorcentaje = datos.StrFormatoPorcentaje;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_StrFormatoPorcentaje");
-						}
-					}
-				});
-
-				$("#TxtPrm_AdminGeneral_IntDecimalesAdm").dxNumberBox({
-					name: "TxtPrm_AdminGeneral_IntDecimalesAdm",
-					accessKey: "TxtPrm_AdminGeneral_IntDecimalesAdm",
-					showSpinButtons: true,
-					width: "70%",
-					disabled: true,
-					value: datos.IntDecimalesAdm,
-					onValueChanged: function (data) {
-						Datos_IntDecimalesAdm = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_IntDecimalesAdm = datos.IntDecimalesAdm;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_IntDecimalesAdm");
-						}
-					}
-				});
-
-				$("#TxtPrm_AdminGeneral_IntDecimalesAdmD").dxNumberBox({
-					name: "TxtPrm_AdminGeneral_IntDecimalesAdmD",
-					accessKey: "TxtPrm_AdminGeneral_IntDecimalesAdmD",
-					showSpinButtons: true,
-					width: "70%",
-					disabled: true,
-					value: datos.IntDecimalesAdmD,
-					onValueChanged: function (data) {
-						Datos_IntDecimalesAdmD = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_IntDecimalesAdmD = datos.IntDecimalesAdmD;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_IntDecimalesAdmD");
-						}
-					}
-				});
-
-				$("#TxtPrm_AdminGeneral_IntDecimalesPrecio").dxNumberBox({
-					name: "TxtPrm_AdminGeneral_IntDecimalesPrecio",
-					accessKey: "TxtPrm_AdminGeneral_IntDecimalesPrecio",
-					showSpinButtons: true,
-					width: "70%",
-					disabled: true,
-					value: datos.IntDecimalesPrecio,
-					onValueChanged: function (data) {
-						Datos_IntDecimalesPrecio = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_IntDecimalesPrecio = datos.IntDecimalesPrecio;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_IntDecimalesPrecio");
-						}
-					}
-				});
-
-				$("#TxtPrm_AdminGeneral_IntDecimalesCan").dxNumberBox({
-					name: "TxtPrm_AdminGeneral_IntDecimalesCan",
-					accessKey: "TxtPrm_AdminGeneral_IntDecimalesCan",
-					showSpinButtons: true,
-					width: "70%",
-					disabled: true,
-					value: datos.IntDecimalesCan,
-					onValueChanged: function (data) {
-						Datos_IntDecimalesCan = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_IntDecimalesCan = datos.IntDecimalesCan;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_IntDecimalesCan");
-						}
-					}
-				});
-
-				$("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({
-					name: "TxtPrm_AdminGeneral_IntDecimalesPorcentaje",
-					accessKey: "TxtPrm_AdminGeneral_IntDecimalesPorcentaje",
-					showSpinButtons: true,
-					width: "70%",
-					disabled: true,
-					value: datos.IntDecimalesPorcentaje,
-					onValueChanged: function (data) {
-						Datos_IntDecimalesPorcentaje = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_IntDecimalesPorcentaje = datos.IntDecimalesPorcentaje;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_IntDecimalesPorcentaje");
-						}
-					}
-				});
-			}
-
-			//Campos Pestaña Contable
-			if (sessionStorage.getItem("AplicacionCodigo") == 24) {
-
-				$("#tabs_parametros_Contable").show();
-
-				$("#TxtPrm_Contable_IntInterfazLinea").dxCheckBox({
-					text: 'Contabilización en Línea',
-					value: datos.IntInterfazLinea,
-					disabled: true,
-					onValueChanged: function (data) {
-						if (data.value == true)
-							data.value = 1;
-						else
-							data.value = 0;
-						Datos_IntInterfazLinea = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_IntInterfazLinea = datos.IntInterfazLinea;
-						$('#TxtPrm_Contable_IntInterfazLinea').keydown(function (data) {
-							if (data.keyCode == 13 || data.keyCode == 113) {
-								TeclaEnterParametrosGenerales("TxtPrm_Contable_IntInterfazLinea");
-							}
-						});
-					}
-				});
-
-				$("#TxtPrm_Contable_IntConCuadra").dxCheckBox({
-					text: 'Cuadra Documentos',
-					value: datos.IntConCuadra,
-					disabled: true,
-					onValueChanged: function (data) {
-						if (data.value == true)
-							data.value = 1;
-						else
-							data.value = 0;
-						Datos_IntConCuadra = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_IntConCuadra = datos.IntConCuadra;
-						$('#TxtPrm_Contable_IntConCuadra').keydown(function (data) {
-							if (data.keyCode == 13 || data.keyCode == 113) {
-								TeclaEnterParametrosGenerales("TxtPrm_Contable_IntConCuadra");
-							}
-						});
-					}
-				});
-
-				$("#TxtPrm_Contable_IntDescuadreInterfaz").dxCheckBox({
-					text: 'Descuadre Interfaz',
-					value: datos.IntDescuadreInterfaz,
-					disabled: true,
-					onValueChanged: function (data) {
-						if (data.value == true)
-							data.value = 1;
-						else
-							data.value = 0;
-						Datos_IntDescuadreInterfaz = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_IntDescuadreInterfaz = datos.IntDescuadreInterfaz;
-						$('#TxtPrm_Contable_IntDescuadreInterfaz').keydown(function (data) {
-							if (data.keyCode == 13 || data.keyCode == 113) {
-								TeclaEnterParametrosGenerales("TxtPrm_Contable_IntDescuadreInterfaz");
-							}
-						});
-					}
-				});
-
-				$("#TxtPrm_Contable_IntDecimalesCon").dxNumberBox({
-					name: "TxtPrm_Contable_IntDecimalesCon",
-					accessKey: "TxtPrm_Contable_IntDecimalesCon",
-					showSpinButtons: true,
-					width: "70%",
-					disabled: true,
-					value: datos.IntDecimalesCon,
-					onValueChanged: function (data) {
-						Datos_IntDecimalesCon = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_IntDecimalesCon = datos.IntDecimalesCon;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_Contable_IntDecimalesCon");
-						}
-					}
-				});
-
-				$("#TxtPrm_Contable_StrFormatoValorContable").dxTextBox({
-					name: "TxtPrm_Contable_StrFormatoValorContable",
-					accessKey: "TxtPrm_Contable_StrFormatoValorContable",
-					mode: "text",
-					width: "70%",
-					disabled: true,
-					value: datos.StrFormatoValorContable,
-					onValueChanged: function (data) {
-						Datos_StrFormatoValorContable = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_StrFormatoValorContable = datos.StrFormatoValorContable;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_Contable_StrFormatoValorContable");
-						}
-					}
-				});
-
-				SrvFormatosNet.ConsultarSinPermiso("*", "4").then(function (data) {
-					Actualiza_Maestro_ContableIntFormatoDocumentoCon(data);
-					Bloquear_ContableIntFormatoDocumentoCon();
-					Set_ContableIntFormatoDocumentoCon(datos.IntFormatoDocumentoCon);
-				});
-			}
-
-			//Campos Pestaña Nómina
-			if (sessionStorage.getItem("AplicacionCodigo") == 25) {
-
-				$("#tabs_parametros_Nomina").show();
-
-				//Campos Pestaña Nómina/General
-				$("#TxtPrm_Nomina_IntInTerValo").dxRadioGroup({
-					items: datos_intervalo_nomina,
-					layout: "vertical",
-					displayExpr: "Descripcion",
-					valueExpr: "Codigo",
-					disabled: true,
-					value: datos_intervalo_nomina[SeleccionarItem(datos_intervalo_nomina, datos.IntInTerValo)].Codigo,
-					onValueChanged: function (data) {
-						Datos_IntInTerValo = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_IntInTerValo = datos_intervalo_nomina[SeleccionarItem(datos_intervalo_nomina, datos.IntInTerValo)].Codigo;
-
-						$('#TxtPrm_Nomina_IntInTerValo').keydown(function (data) {
-							if (data.keyCode == 13 || data.keyCode == 113) {
-								TeclaEnterParametrosGenerales("TxtPrm_Nomina_IntInTerValo");
-							}
-						});
-					},
-				});
-
-				$("#TxtPrm_Nomina_IntPeriodosNom").dxNumberBox({
-					name: "TxtPrm_Nomina_IntPeriodosNom",
-					accessKey: "TxtPrm_Nomina_IntPeriodosNom",
-					showSpinButtons: true,
-					width: "40%",
-					disabled: true,
-					value: datos.IntPeriodosNom,
-					onValueChanged: function (data) {
-						Datos_IntPeriodosNom = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_IntPeriodosNom = datos.IntPeriodosNom;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_Nomina_IntPeriodosNom");
-						}
-					}
-				});
-
-				$("#TxtPrm_Nomina_StrFormatoCantidadN").dxTextBox({
-					name: "TxtPrm_Nomina_StrFormatoCantidadN",
-					accessKey: "TxtPrm_Nomina_StrFormatoCantidadN",
-					mode: "text",
-					width: "40%",
-					disabled: true,
-					value: datos.StrFormatoCantidadN,
-					onValueChanged: function (data) {
-						Datos_StrFormatoCantidadN = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_StrFormatoCantidadN = datos.StrFormatoCantidadN;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_Nomina_StrFormatoCantidadN");
-						}
-					}
-				});
-
-				$("#TxtPrm_Nomina_StrFormatoValorN").dxTextBox({
-					name: "TxtPrm_Nomina_StrFormatoValorN",
-					accessKey: "TxtPrm_Nomina_StrFormatoValorN",
-					mode: "text",
-					width: "40%",
-					disabled: true,
-					value: datos.StrFormatoValorN,
-					onValueChanged: function (data) {
-						Datos_StrFormatoValorN = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_StrFormatoValorN = datos.StrFormatoValorN;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_Nomina_StrFormatoValorN");
-						}
-					}
-				});
-
-				$("#TxtPrm_Nomina_IntDecimalesNom").dxNumberBox({
-					name: "TxtPrm_Nomina_IntDecimalesNom",
-					accessKey: "TxtPrm_Nomina_IntDecimalesNom",
-					showSpinButtons: true,
-					width: "40%",
-					disabled: true,
-					value: datos.IntDecimalesNom,
-					onValueChanged: function (data) {
-						Datos_IntDecimalesNom = data.value;
-					},
-					onContentReady: function (data) {
-						Datos_IntDecimalesNom = datos.IntDecimalesNom;
-					}, onKeyDown: function (data) {
-						if (data.event.key == "Enter") {
-							TeclaEnterParametrosGenerales("TxtPrm_Nomina_IntDecimalesNom");
-						}
-					}
-				});
-
-				SrvFormatosNet.ConsultarSinPermiso("*", "5").then(function (data) {
-					Actualiza_Maestro_NominaIntFormatoDocumentoNom(data);
-					Bloquear_NominaIntFormatoDocumentoNom();
-					Set_NominaIntFormatoDocumentoNom(datos.IntFormatoDocumentoNom);
-				});
-
-				//Campos Pestaña Nómina/Conceptos
-				SrvConceptosNom.ObtenerSinPermiso().then(function (data) {
-
-					console.log("StrConceptoBasico " + datos.StrConceptoBasico);
-
-					Actualiza_Maestro_NominaStrConceptoBasico(data);
-					Bloquear_NominaStrConceptoBasico();
-					Set_NominaStrConceptoBasico(datos.StrConceptoBasico);
-
-					Actualiza_Maestro_NominaStrConceptoBasicoTurno(data);
-					Bloquear_NominaStrConceptoBasicoTurno();
-					Set_NominaStrConceptoBasicoTurno(datos.StrConceptoBasicoTurno);
-
-					Actualiza_Maestro_NominaStrCHorasOD(data);
-					Bloquear_NominaStrCHorasOD();
-					Set_NominaStrCHorasOD(datos.StrCHorasOd);
-
-					Actualiza_Maestro_NominaStrCHorasON(data);
-					Bloquear_NominaStrCHorasON();
-					Set_NominaStrCHorasON(datos.StrCHorasON);
-
-					Actualiza_Maestro_NominaStrCHorasFD(data);
-					Bloquear_NominaStrCHorasFD();
-					Set_NominaStrCHorasFD(datos.StrCHorasFD);
-
-					Actualiza_Maestro_NominaStrCHorasFN(data);
-					Bloquear_NominaStrCHorasFN();
-					Set_NominaStrCHorasFN(datos.StrCHorasFN);
-
-					Actualiza_Maestro_NominaStrCHorasED(data);
-					Bloquear_NominaStrCHorasED();
-					Set_NominaStrCHorasED(datos.StrCHorasED);
-
-					Actualiza_Maestro_NominaStrCHorasEN(data);
-					Bloquear_NominaStrCHorasEN();
-					Set_NominaStrCHorasEN(datos.StrCHorasEN);
-
-					Actualiza_Maestro_NominaStrCHorasEFD(data);
-					Bloquear_NominaStrCHorasEFD();
-					Set_NominaStrCHorasEFD(datos.StrCHorasEFD);
-
-					Actualiza_Maestro_NominaStrCHorasEFN(data);
-					Bloquear_NominaStrCHorasEFN();
-					Set_NominaStrCHorasEFN(datos.StrCHorasEFN);
-
-					Actualiza_Maestro_NominaStrConceptoCesantias(data);
-					Bloquear_NominaStrConceptoCesantias();
-					Set_NominaStrConceptoCesantias(datos.StrConceptoCesantias);
-
-					Actualiza_Maestro_NominaStrConceptoIntCesantias(data);
-					Bloquear_NominaStrConceptoIntCesantias();
-					Set_NominaStrConceptoIntCesantias(datos.StrConceptoIntCesantias);
-
-					Actualiza_Maestro_NominaStrConceptoPrima(data);
-					Bloquear_NominaStrConceptoPrima();
-					Set_NominaStrConceptoPrima(datos.StrConceptoPrima);
-
-					Actualiza_Maestro_NominaStrConceptoVacaciones(data);
-					Bloquear_NominaStrConceptoVacaciones();
-					Set_NominaStrConceptoVacaciones(datos.StrConceptoVacaciones);
-
-					Actualiza_Maestro_NominaStrConceptoVacacionesCom(data);
-					Bloquear_NominaStrConceptoVacacionesCom();
-					Set_NominaStrConceptoVacacionesCom(datos.StrConceptoVacacionesCom);
-
-					Actualiza_Maestro_NominaStrConceptoApoyoSostenimiento(data);
-					Bloquear_NominaStrConceptoApoyoSostenimiento();
-					Set_NominaStrConceptoApoyoSostenimiento(datos.StrConceptoApoyoSostenimiento);
-
-
-				});
-			}
-
-			//Validar Permiso de Edición para Habilitar Campos y Botón
-
-			//BOTONES FORMULARIO
-			$("#BtnGuardar").dxButton({
-				icon: 'save',
-				text: "Guardar",
-				type: "default",
-				visible: false,
-				//validationGroup: GrupoValidarParametrosGenerales,
-				onClick: function (e) {
-					GuardarParametros();
-					/*var result = e.validationGroup.validate();
+
+    //Campos Pestaña Administrativo Happgi Plus
+    var
+    Datos_ParametrosGenerales_KardexPorDefecto,
+	Datos_ParametrosGenerales_PrimeroEntradas,
+	Datos_ParametrosGenerales_ManejaFactor,
+	Datos_ParametrosGenerales_Saldos,
+	Datos_ParametrosGenerales_ValidaCosteoSalidas,
+	Datos_ParametrosGenerales_Valuacion,
+	Datos_ParametrosGenerales_Costeo,
+	Datos_ParametrosGenerales_IncluyeDescuento,
+	Datos_ParametrosGenerales_PorDivision,
+	Datos_ParametrosGenerales_UtilidadVenta,
+	Datos_ParametrosGenerales_PrecioCosto,
+	Datos_ParametrosGenerales_ActualizacionAutomatica,
+    Datos_ParametrosGenerales_Redondear
+
+
+
+    //Campos Pestaña Contable
+    var Datos_IntInterfazLinea, Datos_IntConCuadra, Datos_IntDescuadreInterfaz, Datos_IntDecimalesCon, Datos_StrFormatoValorContable;
+
+    //Campos Pestaña Nómina/General
+    var Datos_IntInTerValo, Datos_IntPeriodosNom, Datos_StrFormatoCantidadN, Datos_StrFormatoValorN, Datos_IntDecimalesNom, Datos_IntFormatoDocumentoNom;
+
+    function SeleccionarItem(miArray, ID) {
+        for (var i = 0; i < miArray.length; i += 1) {
+            if (ID == miArray[i].Codigo) {
+                return i;
+            }
+        }
+    }
+
+
+    $scope.Edicion;
+
+    $('#lbltituloPagina').text("Parámetros Generales");
+    $('#lblRutaPagina').text("Administración");
+
+
+    //Validar Edición
+    $rootScope.ValidaEdicionAplicativoParametrosGenerales = function (edicion) {
+
+        $scope.Edicion = edicion;
+        //Controlar Tab según la edición del aplicativo		
+        switch (edicion) {
+            case -1: //Happgi Factura
+                break;
+
+            case 1://Happgi Plus
+                setTimeout(function () {
+
+
+                }, 500);
+                break;
+            case 3:
+
+            default:
+        }
+
+
+        //Funciones de Carga de maestros 
+        //Cuadre
+        //function CargarCuadre(index) {
+        //    SrvDatosFijos.ConsultarOperaciones().then(function (data) {
+        //        //Campo_Requerido_Cuadre("GrupoValidarTransaccionGestion");
+        //        Actualiza_TabIndex_Cuadre(index);
+        //    });
+        //}
+
+
+    }
+
+
+    //Oculta los Tabs de Admin, Contable, Nómina, Pos
+    $("#tabs_parametros_Admin").hide();
+    $("#tabs_parametros_Contable").hide();
+    $("#tabs_parametros_Nomina").hide();
+
+    //Campos Pestaña Contable
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'ContableIntFormatoDocumentoCon',
+        Titulo: 'Formato Docs',
+        //urlapi: '/api/FormatosNet/Consultar?codigo=*&tipo=4&valida_permiso=false',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Nombre_Function: "TeclaEnterContableIntFormatoDocumentoCon();",
+    }).then(function (Datos) {
+        $scope.TxtPrm_Contable_IntFormatoDocumentoCon = Datos;
+        setTimeout(function () {
+            Bloquear_ContableIntFormatoDocumentoCon();
+        }, 1400);
+    });
+
+    //Campos Pestaña Nómina
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaIntFormatoDocumentoNom',
+        Titulo: 'Formato Planilla Pago',
+        //urlapi: '/api/FormatosNet/Consultar?codigo=*&tipo=5&valida_permiso=false',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Nombre_Function: "TeclaEnterNominaIntFormatoDocumentoNom();",
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_IntFormatoDocumentoNom = Datos;
+        setTimeout(function () {
+            Bloquear_NominaIntFormatoDocumentoNom();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrConceptoBasico',
+        Titulo: 'Básico',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200001,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrConceptoBasico = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrConceptoBasico();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrConceptoBasicoTurno',
+        Titulo: 'Básico',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200002,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrConceptoBasicoTurno = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrConceptoBasicoTurno();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrCHorasOD',
+        Titulo: 'Horas OD',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200003,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrCHorasOD = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrCHorasOD();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrCHorasON',
+        Titulo: 'Horas ON',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200004,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrCHorasON = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrCHorasON();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrCHorasFD',
+        Titulo: 'Horas FD',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200005,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrCHorasFD = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrCHorasFD();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrCHorasFN',
+        Titulo: 'Horas FN',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200006,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrCHorasFN = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrCHorasFN();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrCHorasED',
+        Titulo: 'Horas ED',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200007,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrCHorasED = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrCHorasED();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrCHorasEN',
+        Titulo: 'Horas EN',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200008,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrCHorasEN = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrCHorasEN();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrCHorasEFD',
+        Titulo: 'Horas EFD',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200009,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrCHorasEFD = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrCHorasEFD();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrCHorasEFN',
+        Titulo: 'Horas EFN',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200010,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrCHorasEFN = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrCHorasEFN();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrConceptoCesantias',
+        Titulo: 'Cesantías',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200011,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrConceptoCesantias = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrConceptoCesantias();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrConceptoIntCesantias',
+        Titulo: 'Cesantías',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200012,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrConceptoIntCesantias = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrConceptoIntCesantias();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrConceptoPrima',
+        Titulo: 'Prima',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200013,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrConceptoPrima = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrConceptoPrima();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrConceptoVacaciones',
+        Titulo: 'Vacaciones',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200014,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrConceptoVacaciones = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrConceptoVacaciones();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrConceptoVacacionesCom',
+        Titulo: 'Vacaciones C.',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200015,
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrConceptoVacacionesCom = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrConceptoVacacionesCom();
+        }, 1400);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Nombre: 'NominaStrConceptoApoyoSostenimiento',
+        Titulo: 'Apoyo Sostenimiento',
+        ValidarVacio: false,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        index: 231053200016,
+        Nombre_Function: "TeclaEnterNominaStrConceptoApoyoSostenimiento();",
+    }).then(function (Datos) {
+        $scope.TxtPrm_Nomina_StrConceptoApoyoSostenimiento = Datos;
+        setTimeout(function () {
+            Bloquear_NominaStrConceptoApoyoSostenimiento();
+        }, 1400);
+    });
+
+    SrvParametrosGenerales.Obtener().then(function (data) {
+
+        if (data.Datos != null) {
+            CargarCampos(data);
+        }
+
+        function CargarCampos(data) {
+
+            var datos = data.Datos;
+
+            $rootScope.Edicion = data.Edicion;
+
+            $rootScope.ValidaEdicionAplicativoParametrosGenerales($rootScope.Edicion);
+
+            //Campos Pestaña General
+            $("#TxtPrm_General_IntModoGral").dxRadioGroup({
+                items: datos_modo_contable,
+                layout: "vertical",
+                displayExpr: "Descripcion",
+                valueExpr: "Codigo",
+                disabled: true,
+                value: datos_modo_contable[SeleccionarItem(datos_modo_contable, datos.IntModoGral)].Codigo,
+                onValueChanged: function (data) {
+                    Datos_IntModoGral = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntModoGral = datos_modo_contable[SeleccionarItem(datos_modo_contable, datos.IntModoGral)].Codigo;
+
+                    $('#TxtPrm_General_IntModoGral').keydown(function (data) {
+                        if (data.keyCode == 13 || data.keyCode == 113) {
+                            TeclaEnterParametrosGenerales("TxtPrm_General_IntModoGral");
+                        }
+                    });
+                },
+            });
+
+            //Campos Pestaña Administrativo
+            if (sessionStorage.getItem("AplicacionCodigo") == 23) {
+
+                $("#tabs_parametros_Admin").show();
+
+                $("#TxtPrm_AdminGeneral_StrFormatoValor").dxTextBox({
+                    name: "TxtPrm_AdminGeneral_StrFormatoValor",
+                    accessKey: "TxtPrm_AdminGeneral_StrFormatoValor",
+                    mode: "text",
+                    width: "70%",
+                    disabled: true,
+                    value: datos.StrFormatoValor,
+                    onValueChanged: function (data) {
+                        Datos_StrFormatoValor = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_StrFormatoValor = datos.StrFormatoValor;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_StrFormatoValor");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_AdminGeneral_StrFormatoValorD").dxTextBox({
+                    name: "TxtPrm_AdminGeneral_StrFormatoValorD",
+                    accessKey: "TxtPrm_AdminGeneral_StrFormatoValorD",
+                    mode: "text",
+                    width: "70%",
+                    disabled: true,
+                    value: datos.StrFormatoValorD,
+                    onValueChanged: function (data) {
+                        Datos_StrFormatoValorD = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_StrFormatoValorD = datos.StrFormatoValorD;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_StrFormatoValorD");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_AdminGeneral_StrFormatoPrecio").dxTextBox({
+                    name: "TxtPrm_AdminGeneral_StrFormatoPrecio",
+                    accessKey: "TxtPrm_AdminGeneral_StrFormatoPrecio",
+                    mode: "text",
+                    width: "70%",
+                    disabled: true,
+                    value: datos.StrFormatoPrecio,
+                    onValueChanged: function (data) {
+                        Datos_StrFormatoPrecio = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_StrFormatoPrecio = datos.StrFormatoPrecio;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_StrFormatoPrecio");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_AdminGeneral_StrFormatoCantidad").dxTextBox({
+                    name: "TxtPrm_AdminGeneral_StrFormatoCantidad",
+                    accessKey: "TxtPrm_AdminGeneral_StrFormatoCantidad",
+                    mode: "text",
+                    width: "70%",
+                    disabled: true,
+                    value: datos.StrFormatoCantidad,
+                    onValueChanged: function (data) {
+                        Datos_StrFormatoCantidad = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_StrFormatoCantidad = datos.StrFormatoCantidad;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_StrFormatoCantidad");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_AdminGeneral_StrFormatoPorcentaje").dxTextBox({
+                    name: "TxtPrm_AdminGeneral_StrFormatoPorcentaje",
+                    accessKey: "TxtPrm_AdminGeneral_StrFormatoPorcentaje",
+                    mode: "text",
+                    width: "70%",
+                    disabled: true,
+                    value: datos.StrFormatoPorcentaje,
+                    onValueChanged: function (data) {
+                        Datos_StrFormatoPorcentaje = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_StrFormatoPorcentaje = datos.StrFormatoPorcentaje;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_StrFormatoPorcentaje");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_AdminGeneral_IntDecimalesAdm").dxNumberBox({
+                    name: "TxtPrm_AdminGeneral_IntDecimalesAdm",
+                    accessKey: "TxtPrm_AdminGeneral_IntDecimalesAdm",
+                    showSpinButtons: true,
+                    width: "70%",
+                    disabled: true,
+                    value: datos.IntDecimalesAdm,
+                    onValueChanged: function (data) {
+                        Datos_IntDecimalesAdm = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntDecimalesAdm = datos.IntDecimalesAdm;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_IntDecimalesAdm");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_AdminGeneral_IntDecimalesAdmD").dxNumberBox({
+                    name: "TxtPrm_AdminGeneral_IntDecimalesAdmD",
+                    accessKey: "TxtPrm_AdminGeneral_IntDecimalesAdmD",
+                    showSpinButtons: true,
+                    width: "70%",
+                    disabled: true,
+                    value: datos.IntDecimalesAdmD,
+                    onValueChanged: function (data) {
+                        Datos_IntDecimalesAdmD = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntDecimalesAdmD = datos.IntDecimalesAdmD;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_IntDecimalesAdmD");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_AdminGeneral_IntDecimalesPrecio").dxNumberBox({
+                    name: "TxtPrm_AdminGeneral_IntDecimalesPrecio",
+                    accessKey: "TxtPrm_AdminGeneral_IntDecimalesPrecio",
+                    showSpinButtons: true,
+                    width: "70%",
+                    disabled: true,
+                    value: datos.IntDecimalesPrecio,
+                    onValueChanged: function (data) {
+                        Datos_IntDecimalesPrecio = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntDecimalesPrecio = datos.IntDecimalesPrecio;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_IntDecimalesPrecio");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_AdminGeneral_IntDecimalesCan").dxNumberBox({
+                    name: "TxtPrm_AdminGeneral_IntDecimalesCan",
+                    accessKey: "TxtPrm_AdminGeneral_IntDecimalesCan",
+                    showSpinButtons: true,
+                    width: "70%",
+                    disabled: true,
+                    value: datos.IntDecimalesCan,
+                    onValueChanged: function (data) {
+                        Datos_IntDecimalesCan = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntDecimalesCan = datos.IntDecimalesCan;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_IntDecimalesCan");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({
+                    name: "TxtPrm_AdminGeneral_IntDecimalesPorcentaje",
+                    accessKey: "TxtPrm_AdminGeneral_IntDecimalesPorcentaje",
+                    showSpinButtons: true,
+                    width: "70%",
+                    disabled: true,
+                    value: datos.IntDecimalesPorcentaje,
+                    onValueChanged: function (data) {
+                        Datos_IntDecimalesPorcentaje = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntDecimalesPorcentaje = datos.IntDecimalesPorcentaje;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_AdminGeneral_IntDecimalesPorcentaje");
+                        }
+                    }
+                });
+
+
+                //CAMPOS EDICION 1 HAPPGI PLUS
+
+                //-- Subtab Inventarios del tab Administrativo
+
+
+                $("#TxtParametrosGenerales_KardexPorDefecto").dxCheckBox({
+                    //tabIndex: opcion_permiso + 1007,
+                    text: 'Kardex por defecto',
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_ParametrosGenerales_KardexPorDefecto = data.value;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_KardexPorDefecto");
+                        }
+                    }
+                });
+
+
+                $("#TxtParametrosGenerales_PrimeroEntradas").dxCheckBox({
+                    //tabIndex: opcion_permiso + 1007,
+                    text: 'Primero entradas',
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_ParametrosGenerales_PrimeroEntradas = data.value;
+                    }
+                });
+
+                $("#TxtParametrosGenerales_ManejaFactor").dxCheckBox({
+                    //tabIndex: opcion_permiso + 1007,
+                    text: 'Maneja factor',
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_ParametrosGenerales_ManejaFactor = data.value;
+                    }
+                });
+
+                $("#TxtParametrosGenerales_Saldos").dxCheckBox({
+                    //tabIndex: opcion_permiso + 1007,
+                    text: 'Saldos (0)',
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_ParametrosGenerales_Saldos = data.value;
+                    }
+                });
+
+                $("#TxtParametrosGenerales_ValidaCosteoSalidas").dxCheckBox({
+                    //tabIndex: opcion_permiso + 1007,
+                    text: 'Valida costeo salidas',
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_ParametrosGenerales_ValidaCosteoSalidas = data.value;
+                    }
+                });
+
+
+                $("#TxtParametrosGenerales_Valuacion").dxRadioGroup({
+                    tabIndex: opcion_permiso + 20,
+                    items: datos_valuacion,
+                    layout: "vertical",
+                    displayExpr: "Descripcion",
+                    valueExpr: "Codigo",
+                    onValueChanged: function (data) {
+                        Datos_ParametrosGenerales_Valuacion = data.value;
+                    },
+                    onContentReady: function (e) {
+                        $('#TxtParametrosGenerales_Valuacion').keydown(function (data) {
+                            if (data.keyCode == 13 || data.keyCode == 113) {
+                                $("#TxtParametrosGenerales_Costeo").focus();
+                            }
+                        });
+                    }
+                });
+
+
+                $("#TxtParametrosGenerales_Costeo").dxRadioGroup({
+                    tabIndex: opcion_permiso + 20,
+                    items: datos_costeo,
+                    layout: "vertical",
+                    displayExpr: "Descripcion",
+                    valueExpr: "Codigo",
+                    onValueChanged: function (data) {
+                        Datos_ParametrosGenerales_Costeo = data.value;
+                    }
+                    //onContentReady: function (e) {
+                    //    $('#TxtTransaccion_Doc_Plazo').keydown(function (data) {
+                    //        if (data.keyCode == 13 || data.keyCode == 113) {
+                    //            $("#TxtTransaccion_Doc_Margen").focus();
+                    //        }
+                    //    });
+                    //}
+                });
+
+                $("#TxtParametrosGenerales_IncluyeDescuento").dxCheckBox({
+                    //tabIndex: opcion_permiso + 1007,
+                    text: 'Incluye Descuento',
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_ParametrosGenerales_IncluyeDescuento = data.value;
+                    }
+                });
+
+
+                $("#TxtParametrosGenerales_PorDivision").dxCheckBox({
+                    //tabIndex: opcion_permiso + 1007,
+                    text: 'Por División',
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_ParametrosGenerales_PorDivision = data.value;
+                    }
+                });
+
+
+                $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({
+                    //tabIndex: opcion_permiso + 1007,
+                    text: '% Utilidad Sobre Venta',
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_ParametrosGenerales_UtilidadVenta = data.value;
+                    }
+                });
+
+
+                $("#TxtParametrosGenerales_PrecioCosto").dxCheckBox({
+                    //tabIndex: opcion_permiso + 1007,
+                    text: 'Precio 1% Costo',
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_ParametrosGenerales_PrecioCosto = data.value;
+                    }
+                });
+
+                $("#TxtParametrosGenerales_ActualizacionAutomatica").dxCheckBox({
+                    //tabIndex: opcion_permiso + 1007,
+                    text: 'Actualización Automática',
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_ParametrosGenerales_ActualizacionAutomatica = data.value;
+                    }
+                });
+
+                $("#TxtParametrosGenerales_Redondear").dxSelectBox({
+                    dataSource: new DevExpress.data.ArrayStore({
+                        key: "ID",
+                        data: datos_parametrosgenerales_redondear
+                    }),
+                    displayExpr: "Descripcion",
+                    valueExpr: "ID",
+                    tabIndex: 25301172,
+                    onValueChanged: function (data) {
+                        Datos_ParametrosGenerales_Redondear = data.value;
+                    }
+                });
+
+
+
+            }
+
+            //Campos Pestaña Contable
+            if (sessionStorage.getItem("AplicacionCodigo") == 24) {
+
+                $("#tabs_parametros_Contable").show();
+
+                $("#TxtPrm_Contable_IntInterfazLinea").dxCheckBox({
+                    text: 'Contabilización en Línea',
+                    value: datos.IntInterfazLinea,
+                    disabled: true,
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_IntInterfazLinea = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntInterfazLinea = datos.IntInterfazLinea;
+                        $('#TxtPrm_Contable_IntInterfazLinea').keydown(function (data) {
+                            if (data.keyCode == 13 || data.keyCode == 113) {
+                                TeclaEnterParametrosGenerales("TxtPrm_Contable_IntInterfazLinea");
+                            }
+                        });
+                    }
+                });
+
+                $("#TxtPrm_Contable_IntConCuadra").dxCheckBox({
+                    text: 'Cuadra Documentos',
+                    value: datos.IntConCuadra,
+                    disabled: true,
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_IntConCuadra = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntConCuadra = datos.IntConCuadra;
+                        $('#TxtPrm_Contable_IntConCuadra').keydown(function (data) {
+                            if (data.keyCode == 13 || data.keyCode == 113) {
+                                TeclaEnterParametrosGenerales("TxtPrm_Contable_IntConCuadra");
+                            }
+                        });
+                    }
+                });
+
+                $("#TxtPrm_Contable_IntDescuadreInterfaz").dxCheckBox({
+                    text: 'Descuadre Interfaz',
+                    value: datos.IntDescuadreInterfaz,
+                    disabled: true,
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_IntDescuadreInterfaz = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntDescuadreInterfaz = datos.IntDescuadreInterfaz;
+                        $('#TxtPrm_Contable_IntDescuadreInterfaz').keydown(function (data) {
+                            if (data.keyCode == 13 || data.keyCode == 113) {
+                                TeclaEnterParametrosGenerales("TxtPrm_Contable_IntDescuadreInterfaz");
+                            }
+                        });
+                    }
+                });
+
+                $("#TxtPrm_Contable_IntDecimalesCon").dxNumberBox({
+                    name: "TxtPrm_Contable_IntDecimalesCon",
+                    accessKey: "TxtPrm_Contable_IntDecimalesCon",
+                    showSpinButtons: true,
+                    width: "70%",
+                    disabled: true,
+                    value: datos.IntDecimalesCon,
+                    onValueChanged: function (data) {
+                        Datos_IntDecimalesCon = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntDecimalesCon = datos.IntDecimalesCon;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_Contable_IntDecimalesCon");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_Contable_StrFormatoValorContable").dxTextBox({
+                    name: "TxtPrm_Contable_StrFormatoValorContable",
+                    accessKey: "TxtPrm_Contable_StrFormatoValorContable",
+                    mode: "text",
+                    width: "70%",
+                    disabled: true,
+                    value: datos.StrFormatoValorContable,
+                    onValueChanged: function (data) {
+                        Datos_StrFormatoValorContable = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_StrFormatoValorContable = datos.StrFormatoValorContable;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_Contable_StrFormatoValorContable");
+                        }
+                    }
+                });
+
+                SrvFormatosNet.ConsultarSinPermiso("*", "4").then(function (data) {
+                    Actualiza_Maestro_ContableIntFormatoDocumentoCon(data);
+                    Bloquear_ContableIntFormatoDocumentoCon();
+                    Set_ContableIntFormatoDocumentoCon(datos.IntFormatoDocumentoCon);
+                });
+            }
+
+            //Campos Pestaña Nómina
+            if (sessionStorage.getItem("AplicacionCodigo") == 25) {
+
+                $("#tabs_parametros_Nomina").show();
+
+                //Campos Pestaña Nómina/General
+                $("#TxtPrm_Nomina_IntInTerValo").dxRadioGroup({
+                    items: datos_intervalo_nomina,
+                    layout: "vertical",
+                    displayExpr: "Descripcion",
+                    valueExpr: "Codigo",
+                    disabled: true,
+                    value: datos_intervalo_nomina[SeleccionarItem(datos_intervalo_nomina, datos.IntInTerValo)].Codigo,
+                    onValueChanged: function (data) {
+                        Datos_IntInTerValo = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntInTerValo = datos_intervalo_nomina[SeleccionarItem(datos_intervalo_nomina, datos.IntInTerValo)].Codigo;
+
+                        $('#TxtPrm_Nomina_IntInTerValo').keydown(function (data) {
+                            if (data.keyCode == 13 || data.keyCode == 113) {
+                                TeclaEnterParametrosGenerales("TxtPrm_Nomina_IntInTerValo");
+                            }
+                        });
+                    },
+                });
+
+                $("#TxtPrm_Nomina_IntPeriodosNom").dxNumberBox({
+                    name: "TxtPrm_Nomina_IntPeriodosNom",
+                    accessKey: "TxtPrm_Nomina_IntPeriodosNom",
+                    showSpinButtons: true,
+                    width: "40%",
+                    disabled: true,
+                    value: datos.IntPeriodosNom,
+                    onValueChanged: function (data) {
+                        Datos_IntPeriodosNom = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntPeriodosNom = datos.IntPeriodosNom;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_Nomina_IntPeriodosNom");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_Nomina_StrFormatoCantidadN").dxTextBox({
+                    name: "TxtPrm_Nomina_StrFormatoCantidadN",
+                    accessKey: "TxtPrm_Nomina_StrFormatoCantidadN",
+                    mode: "text",
+                    width: "40%",
+                    disabled: true,
+                    value: datos.StrFormatoCantidadN,
+                    onValueChanged: function (data) {
+                        Datos_StrFormatoCantidadN = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_StrFormatoCantidadN = datos.StrFormatoCantidadN;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_Nomina_StrFormatoCantidadN");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_Nomina_StrFormatoValorN").dxTextBox({
+                    name: "TxtPrm_Nomina_StrFormatoValorN",
+                    accessKey: "TxtPrm_Nomina_StrFormatoValorN",
+                    mode: "text",
+                    width: "40%",
+                    disabled: true,
+                    value: datos.StrFormatoValorN,
+                    onValueChanged: function (data) {
+                        Datos_StrFormatoValorN = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_StrFormatoValorN = datos.StrFormatoValorN;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_Nomina_StrFormatoValorN");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_Nomina_IntDecimalesNom").dxNumberBox({
+                    name: "TxtPrm_Nomina_IntDecimalesNom",
+                    accessKey: "TxtPrm_Nomina_IntDecimalesNom",
+                    showSpinButtons: true,
+                    width: "40%",
+                    disabled: true,
+                    value: datos.IntDecimalesNom,
+                    onValueChanged: function (data) {
+                        Datos_IntDecimalesNom = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntDecimalesNom = datos.IntDecimalesNom;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_Nomina_IntDecimalesNom");
+                        }
+                    }
+                });
+
+                SrvFormatosNet.ConsultarSinPermiso("*", "5").then(function (data) {
+                    Actualiza_Maestro_NominaIntFormatoDocumentoNom(data);
+                    Bloquear_NominaIntFormatoDocumentoNom();
+                    Set_NominaIntFormatoDocumentoNom(datos.IntFormatoDocumentoNom);
+                });
+
+                //Campos Pestaña Nómina/Conceptos
+                SrvConceptosNom.ObtenerSinPermiso().then(function (data) {
+
+                    console.log("StrConceptoBasico " + datos.StrConceptoBasico);
+
+                    Actualiza_Maestro_NominaStrConceptoBasico(data);
+                    Bloquear_NominaStrConceptoBasico();
+                    Set_NominaStrConceptoBasico(datos.StrConceptoBasico);
+
+                    Actualiza_Maestro_NominaStrConceptoBasicoTurno(data);
+                    Bloquear_NominaStrConceptoBasicoTurno();
+                    Set_NominaStrConceptoBasicoTurno(datos.StrConceptoBasicoTurno);
+
+                    Actualiza_Maestro_NominaStrCHorasOD(data);
+                    Bloquear_NominaStrCHorasOD();
+                    Set_NominaStrCHorasOD(datos.StrCHorasOd);
+
+                    Actualiza_Maestro_NominaStrCHorasON(data);
+                    Bloquear_NominaStrCHorasON();
+                    Set_NominaStrCHorasON(datos.StrCHorasON);
+
+                    Actualiza_Maestro_NominaStrCHorasFD(data);
+                    Bloquear_NominaStrCHorasFD();
+                    Set_NominaStrCHorasFD(datos.StrCHorasFD);
+
+                    Actualiza_Maestro_NominaStrCHorasFN(data);
+                    Bloquear_NominaStrCHorasFN();
+                    Set_NominaStrCHorasFN(datos.StrCHorasFN);
+
+                    Actualiza_Maestro_NominaStrCHorasED(data);
+                    Bloquear_NominaStrCHorasED();
+                    Set_NominaStrCHorasED(datos.StrCHorasED);
+
+                    Actualiza_Maestro_NominaStrCHorasEN(data);
+                    Bloquear_NominaStrCHorasEN();
+                    Set_NominaStrCHorasEN(datos.StrCHorasEN);
+
+                    Actualiza_Maestro_NominaStrCHorasEFD(data);
+                    Bloquear_NominaStrCHorasEFD();
+                    Set_NominaStrCHorasEFD(datos.StrCHorasEFD);
+
+                    Actualiza_Maestro_NominaStrCHorasEFN(data);
+                    Bloquear_NominaStrCHorasEFN();
+                    Set_NominaStrCHorasEFN(datos.StrCHorasEFN);
+
+                    Actualiza_Maestro_NominaStrConceptoCesantias(data);
+                    Bloquear_NominaStrConceptoCesantias();
+                    Set_NominaStrConceptoCesantias(datos.StrConceptoCesantias);
+
+                    Actualiza_Maestro_NominaStrConceptoIntCesantias(data);
+                    Bloquear_NominaStrConceptoIntCesantias();
+                    Set_NominaStrConceptoIntCesantias(datos.StrConceptoIntCesantias);
+
+                    Actualiza_Maestro_NominaStrConceptoPrima(data);
+                    Bloquear_NominaStrConceptoPrima();
+                    Set_NominaStrConceptoPrima(datos.StrConceptoPrima);
+
+                    Actualiza_Maestro_NominaStrConceptoVacaciones(data);
+                    Bloquear_NominaStrConceptoVacaciones();
+                    Set_NominaStrConceptoVacaciones(datos.StrConceptoVacaciones);
+
+                    Actualiza_Maestro_NominaStrConceptoVacacionesCom(data);
+                    Bloquear_NominaStrConceptoVacacionesCom();
+                    Set_NominaStrConceptoVacacionesCom(datos.StrConceptoVacacionesCom);
+
+                    Actualiza_Maestro_NominaStrConceptoApoyoSostenimiento(data);
+                    Bloquear_NominaStrConceptoApoyoSostenimiento();
+                    Set_NominaStrConceptoApoyoSostenimiento(datos.StrConceptoApoyoSostenimiento);
+
+
+                });
+            }
+
+            //Validar Permiso de Edición para Habilitar Campos y Botón
+
+            //BOTONES FORMULARIO
+            $("#BtnGuardar").dxButton({
+                icon: 'save',
+                text: "Guardar",
+                type: "default",
+                visible: false,
+                //validationGroup: GrupoValidarParametrosGenerales,
+                onClick: function (e) {
+                    GuardarParametros();
+                    /*var result = e.validationGroup.validate();
 					if (result.isValid) {
 						GuardarParametros();
 					}*/
-				}
-			});
-
-			$("#BtnEditar").dxButton({
-				icon: 'edit',
-				text: "Editar",
-				type: "default",
-				visible: data.Editar,
-				onClick: function (e) {
-					var result = e.validationGroup.validate();
-					if (result.isValid) {
-						HabilitarCampos();
-					}
-				}
-			});
-		}
-
-		function HabilitarCampos() {
-			TeclaEnterParametrosGenerales();
-			funcion_formulario = "Editar";
-			//Campos Pestaña General
-			$("#TxtPrm_General_IntModoGral").dxRadioGroup({ disabled: false });
-
-			//Campos Pestaña Administrativo
-			$("#TxtPrm_AdminGeneral_StrFormatoValor").dxTextBox({ disabled: false });
-			$("#TxtPrm_AdminGeneral_StrFormatoValorD").dxTextBox({ disabled: false });
-			$("#TxtPrm_AdminGeneral_StrFormatoPrecio").dxTextBox({ disabled: false });
-			$("#TxtPrm_AdminGeneral_StrFormatoCantidad").dxTextBox({ disabled: false });
-			$("#TxtPrm_AdminGeneral_StrFormatoPorcentaje").dxTextBox({ disabled: false });
-			$("#TxtPrm_AdminGeneral_IntDecimalesAdm").dxNumberBox({ disabled: false });
-			$("#TxtPrm_AdminGeneral_IntDecimalesAdmD").dxNumberBox({ disabled: false });
-			$("#TxtPrm_AdminGeneral_IntDecimalesPrecio").dxNumberBox({ disabled: false });
-			$("#TxtPrm_AdminGeneral_IntDecimalesCan").dxNumberBox({ disabled: false });
-			$("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({ disabled: false });
-
-			//Campos Pestaña Contable
-			$("#TxtPrm_Contable_IntInterfazLinea").dxCheckBox({ disabled: false });
-			$("#TxtPrm_Contable_IntConCuadra").dxCheckBox({ disabled: false });
-			$("#TxtPrm_Contable_IntDescuadreInterfaz").dxCheckBox({ disabled: false });
-			$("#TxtPrm_Contable_IntDecimalesCon").dxNumberBox({ disabled: false });
-			$("#TxtPrm_Contable_StrFormatoValorContable").dxTextBox({ disabled: false });
-			Desbloquear_ContableIntFormatoDocumentoCon();
-
-			//Campos Pestaña Nómina/General
-			$("#TxtPrm_Nomina_IntInTerValo").dxRadioGroup({ disabled: false });
-			$("#TxtPrm_Nomina_IntPeriodosNom").dxNumberBox({ disabled: false });
-			$("#TxtPrm_Nomina_StrFormatoCantidadN").dxTextBox({ disabled: false });
-			$("#TxtPrm_Nomina_StrFormatoValorN").dxTextBox({ disabled: false });
-			$("#TxtPrm_Nomina_IntDecimalesNom").dxNumberBox({ disabled: false });
-			Desbloquear_NominaIntFormatoDocumentoNom();
-
-			//Campos Pestaña Nómina/Conceptos
-			Desbloquear_NominaStrConceptoBasico();
-			Desbloquear_NominaStrConceptoBasicoTurno();
-			Desbloquear_NominaStrCHorasOD();
-			Desbloquear_NominaStrCHorasON();
-			Desbloquear_NominaStrCHorasFD();
-			Desbloquear_NominaStrCHorasFN();
-			Desbloquear_NominaStrCHorasED();
-			Desbloquear_NominaStrCHorasEN();
-			Desbloquear_NominaStrCHorasEFD();
-			Desbloquear_NominaStrCHorasEFN();
-			Desbloquear_NominaStrConceptoCesantias();
-			Desbloquear_NominaStrConceptoIntCesantias();
-			Desbloquear_NominaStrConceptoPrima();
-			Desbloquear_NominaStrConceptoVacaciones();
-			Desbloquear_NominaStrConceptoVacacionesCom();
-			Desbloquear_NominaStrConceptoApoyoSostenimiento();
-
-			//Grid pestaña Correos
-			$("#ParametrosGeneralesCorreos").dxDataGrid({ disabled: false, });
-
-			//Grid pestaña Plantillas
-			$("#gridParametrosGeneralesPlantillas").dxDataGrid({ disabled: false, });
-
-			$("#BtnGuardar").dxButton({ visible: true });
-			$("#BtnEditar").dxButton({ visible: false });
-		}
-
-		function InhabilitarCampos(datos) {
-			funcion_formulario = "Consultar";
-			//Campos Pestaña General
-			$("#TxtPrm_General_IntModoGral").dxRadioGroup({ disabled: true });
-
-			//Campos Pestaña Administrativo
-			$("#TxtPrm_AdminGeneral_StrFormatoValor").dxTextBox({ disabled: true });
-			$("#TxtPrm_AdminGeneral_StrFormatoValorD").dxTextBox({ disabled: true });
-			$("#TxtPrm_AdminGeneral_StrFormatoPrecio").dxTextBox({ disabled: true });
-			$("#TxtPrm_AdminGeneral_StrFormatoCantidad").dxTextBox({ disabled: true });
-			$("#TxtPrm_AdminGeneral_StrFormatoPorcentaje").dxTextBox({ disabled: true });
-			$("#TxtPrm_AdminGeneral_IntDecimalesAdm").dxNumberBox({ disabled: true });
-			$("#TxtPrm_AdminGeneral_IntDecimalesAdmD").dxNumberBox({ disabled: true });
-			$("#TxtPrm_AdminGeneral_IntDecimalesPrecio").dxNumberBox({ disabled: true });
-			$("#TxtPrm_AdminGeneral_IntDecimalesCan").dxNumberBox({ disabled: true });
-			$("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({ disabled: true });
-
-			//Campos Pestaña Contable
-			$("#TxtPrm_Contable_IntInterfazLinea").dxCheckBox({ disabled: true });
-			$("#TxtPrm_Contable_IntConCuadra").dxCheckBox({ disabled: true });
-			$("#TxtPrm_Contable_IntDescuadreInterfaz").dxCheckBox({ disabled: true });
-			$("#TxtPrm_Contable_IntDecimalesCon").dxNumberBox({ disabled: true });
-			$("#TxtPrm_Contable_StrFormatoValorContable").dxTextBox({ disabled: true });
-			Bloquear_ContableIntFormatoDocumentoCon();
-
-			//Campos Pestaña Nómina/General
-			$("#TxtPrm_Nomina_IntInTerValo").dxRadioGroup({ disabled: true });
-			$("#TxtPrm_Nomina_IntPeriodosNom").dxNumberBox({ disabled: true });
-			$("#TxtPrm_Nomina_StrFormatoCantidadN").dxTextBox({ disabled: true });
-			$("#TxtPrm_Nomina_StrFormatoValorN").dxTextBox({ disabled: true });
-			$("#TxtPrm_Nomina_IntDecimalesNom").dxNumberBox({ disabled: true });
-			Bloquear_NominaIntFormatoDocumentoNom();
-
-			//Campos Pestaña Nómina/Conceptos
-			Bloquear_NominaStrConceptoBasico();
-			Bloquear_NominaStrConceptoBasicoTurno();
-			Bloquear_NominaStrCHorasOD();
-			Bloquear_NominaStrCHorasON();
-			Bloquear_NominaStrCHorasFD();
-			Bloquear_NominaStrCHorasFN();
-			Bloquear_NominaStrCHorasED();
-			Bloquear_NominaStrCHorasEN();
-			Bloquear_NominaStrCHorasEFD();
-			Bloquear_NominaStrCHorasEFN();
-			Bloquear_NominaStrConceptoCesantias();
-			Bloquear_NominaStrConceptoIntCesantias();
-			Bloquear_NominaStrConceptoPrima();
-			Bloquear_NominaStrConceptoVacaciones();
-			Bloquear_NominaStrConceptoVacacionesCom();
-			Bloquear_NominaStrConceptoApoyoSostenimiento();
-
-			//Grid pestaña Correos
-			$("#ParametrosGeneralesCorreos").dxDataGrid({ disabled: true, });
-
-			//Grid pestaña Plantillas
-			$("#gridParametrosGeneralesPlantillas").dxDataGrid({ disabled: true, });
-
-			$("#BtnGuardar").dxButton({ visible: false });
-			$("#BtnEditar").dxButton({ visible: (datos != null) ? datos.Editar : false });
-		}
-
-		function GuardarParametros() {
-
-			var datos = ({
-				//General
-				IntModoGral: Datos_IntModoGral,
-
-				//Administrativo
-				StrFormatoValor: Datos_StrFormatoValor,
-				StrFormatoValorD: Datos_StrFormatoValorD,
-				StrFormatoPrecio: Datos_StrFormatoPrecio,
-				StrFormatoCantidad: Datos_StrFormatoCantidad,
-				StrFormatoPorcentaje: Datos_StrFormatoPorcentaje,
-				IntDecimalesAdm: Datos_IntDecimalesAdm,
-				IntDecimalesAdmD: Datos_IntDecimalesAdmD,
-				IntDecimalesPrecio: Datos_IntDecimalesPrecio,
-				IntDecimalesCan: Datos_IntDecimalesCan,
-				IntDecimalesPorcentaje: Datos_IntDecimalesPorcentaje,
-
-				//Contable
-				IntInterfazLinea: Datos_IntInterfazLinea,
-				IntConCuadra: Datos_IntConCuadra,
-				IntDescuadreInterfaz: Datos_IntDescuadreInterfaz,
-				IntDecimalesCon: Datos_IntDecimalesCon,
-				StrFormatoValorContable: Datos_StrFormatoValorContable,
-				IntFormatoDocumentoCon: txt_hgi_ContableIntFormatoDocumentoCon,
-
-				//Nómina/Generales
-				IntInTervalo: Datos_IntInTerValo,
-				IntPeriodosNom: Datos_IntPeriodosNom,
-				StrFormatoCantidadN: Datos_StrFormatoCantidadN,
-				StrFormatoValorN: Datos_StrFormatoValorN,
-				IntDecimalesNom: Datos_IntDecimalesNom,
-				IntFormatoDocumentoNom: txt_hgi_NominaIntFormatoDocumentoNom,
-
-				//Nómina/Conceptos
-				StrConceptoBasico: txt_hgi_NominaStrConceptoBasico,
-				StrConceptoBasicoTurno: txt_hgi_NominaStrConceptoBasicoTurno,
-				StrCHorasOD: txt_hgi_NominaStrCHorasOD,
-				StrCHorasON: txt_hgi_NominaStrCHorasON,
-				StrCHorasFD: txt_hgi_NominaStrCHorasFD,
-				StrCHorasFN: txt_hgi_NominaStrCHorasFN,
-				StrCHorasED: txt_hgi_NominaStrCHorasED,
-				StrCHorasEN: txt_hgi_NominaStrCHorasEN,
-				StrCHorasEFD: txt_hgi_NominaStrCHorasEFD,
-				StrCHorasEFN: txt_hgi_NominaStrCHorasEFN,
-				StrConceptoCesantias: txt_hgi_NominaStrConceptoCesantias,
-				StrConceptoIntCesantias: txt_hgi_NominaStrConceptoIntCesantias,
-				StrConceptoPrima: txt_hgi_NominaStrConceptoPrima,
-				StrConceptoVacaciones: txt_hgi_NominaStrConceptoVacaciones,
-				StrConceptoVacacionesCom: txt_hgi_NominaStrConceptoVacacionesCom,
-				StrConceptoApoyoSostenimiento: txt_hgi_NominaStrConceptoApoyoSostenimiento,
-			});
-
-			SrvParametrosGenerales.Editar(datos).then(function (data) {
-				CargarCampos(data);
-				InhabilitarCampos(data);
-
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-				try {
-					//Se actualizan los parametros generales configurados en la session del usuario.
-					$rootScope.ActualizarParametrosGeneralesConfig();
-				} catch (e) {
-
-				}
-			}, function (response) {
-				$('#txtIntIdTransaccion').focus();
-			});
-		}
-
-		function CambiarTab(Tab) {
-			$("#tabs_parametros_General").removeClass("active");
-			$("#tabs_parametros_content_General").removeClass("active");
-
-			$("#tabs_parametros_Admin").removeClass("active");
-			$("#tabs_parametros_content_Admin").removeClass("active");
-
-			$("#tabs_parametros_Contable").removeClass("active");
-			$("#tabs_parametros_content_Contable").removeClass("active");
-
-			$("#tabs_parametros_Nomina").removeClass("active");
-			$("#tabs_parametros_content_Nomina").removeClass("active");
-
-			$("#tabs_parametros_Mensajes").removeClass("active");
-			$("#tabs_parametros_content_Mensajes").removeClass("active");
-
-			$("#tabs_parametros_Plantilla").removeClass("active");
-			$("#tabs_parametros_content_Plantilla").removeClass("active");
-
-			$("#tabs_parametros_" + Tab).addClass("active");
-			$("#tabs_parametros_content_" + Tab).addClass("active");
-			$("#tabs_parametros_" + Tab).click();
-		}
-
-		function CambiarTabNomina(Tab) {
-			$("#tabs_parametros_Nomina" + Tab).addClass("active");
-			$("#tabs_parametros_content_Nomina" + Tab).addClass("active");
-			$("#tabs_parametros_Nomina" + Tab).click();
-
-			$("#tabs_parametrosNom_General").removeClass("active");
-			$("#tabs_parametrosNom_content_General").removeClass("active");
-
-			$("#tabs_parametrosNom_Conceptos").removeClass("active");
-			$("#tabs_parametrosNom_content_Conceptos").removeClass("active");
-
-			$("#tabs_parametrosNom_" + Tab).addClass("active");
-			$("#tabs_parametrosNom_content_" + Tab).addClass("active");
-			$("#tabs_parametrosNom_" + Tab).click();
-		}
-
-		function TeclaEnterParametrosGenerales(campo) {
-			var intervalo_cambio = 100;
-
-			switch (campo) {
-				//Campos Pestaña General
-				case "TxtPrm_General_IntModoGral":
-
-					if (sessionStorage.getItem("AplicacionCodigo") == 23) {
-						CambiarTab("Admin");
-						setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoValor"]').focus(); }, intervalo_cambio);
-					}
-					if (sessionStorage.getItem("AplicacionCodigo") == 24) {
-						CambiarTab("Contable");
-						setTimeout(function () { $('#TxtPrm_Contable_IntInterfazLinea').focus(); }, intervalo_cambio);
-					}
-					if (sessionStorage.getItem("AplicacionCodigo") == 25) {
-						setTimeout(function () { $('#TxtPrm_Nomina_IntInTerValo').focus(); }, intervalo_cambio);
-						CambiarTab("Nomina");
-						CambiarTabNomina("General");
-					}
-
-					break;
-
-					//Campos Pestaña Administrativo
-				case "TxtPrm_AdminGeneral_StrFormatoValor":
-					setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoValorD"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_AdminGeneral_StrFormatoValorD":
-					setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoPrecio"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_AdminGeneral_StrFormatoPrecio":
-					setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoCantidad"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_AdminGeneral_StrFormatoCantidad":
-					setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoPorcentaje"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_AdminGeneral_StrFormatoPorcentaje":
-					setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_IntDecimalesAdm"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_AdminGeneral_IntDecimalesAdm":
-					setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_IntDecimalesAdmD"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_AdminGeneral_IntDecimalesAdmD":
-					setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_IntDecimalesPrecio"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_AdminGeneral_IntDecimalesPrecio":
-					setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_IntDecimalesCan"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_AdminGeneral_IntDecimalesCan":
-					setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_IntDecimalesPorcentaje"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_AdminGeneral_IntDecimalesPorcentaje":
-					CambiarTab("Mensajes");
-					//setTimeout(function () { $("#ParametrosGeneralesCorreos").dxDataGrid("instance").focus(); }, intervalo_cambio);
-					break;
-
-					//Campos Pestaña Contable
-				case "TxtPrm_Contable_IntInterfazLinea":
-					setTimeout(function () { $('#TxtPrm_Contable_IntConCuadra').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_Contable_IntConCuadra":
-					setTimeout(function () { $('#TxtPrm_Contable_IntDescuadreInterfaz').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_Contable_IntDescuadreInterfaz":
-					setTimeout(function () { $('input[accesskey="TxtPrm_Contable_IntDecimalesCon"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_Contable_IntDecimalesCon":
-					setTimeout(function () { $('input[accesskey="TxtPrm_Contable_StrFormatoValorContable"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_Contable_StrFormatoValorContable":
-					setTimeout(function () { $('#txt_filtro_ContableIntFormatoDocumentoCon').focus(); }, intervalo_cambio);
-					break;
-
-				case "txt_filtro_ContableIntFormatoDocumentoCon":
-					CambiarTab("Mensajes");
-					//setTimeout(function () { $("#ParametrosGeneralesCorreos").dxDataGrid("instance").focus(); }, intervalo_cambio);
-					break;
-
-					//Campos Pestaña Nómina
-				case "TxtPrm_Nomina_IntInTerValo":
-					setTimeout(function () { $('input[accesskey="TxtPrm_Nomina_StrFormatoCantidadN"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_Nomina_StrFormatoCantidadN":
-					setTimeout(function () { $('input[accesskey="TxtPrm_Nomina_StrFormatoValorN"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_Nomina_StrFormatoValorN":
-					setTimeout(function () { $('input[accesskey="TxtPrm_Nomina_IntPeriodosNom"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_Nomina_IntPeriodosNom":
-					setTimeout(function () { $('input[accesskey="TxtPrm_Nomina_IntDecimalesNom"]').focus(); }, intervalo_cambio);
-					break;
-
-				case "TxtPrm_Nomina_IntDecimalesNom":
-					setTimeout(function () { $('#txt_filtro_NominaIntFormatoDocumentoNom').focus(); }, intervalo_cambio);
-					break;
-
-				case "txt_filtro_NominaIntFormatoDocumentoNom":
-					CambiarTabNomina("Conceptos");
-					setTimeout(function () { $('#txt_filtro_NominaStrConceptoBasico').focus(); }, intervalo_cambio);
-					break;
-
-				case "txt_filtro_NominaStrConceptoBasico":
-					CambiarTabNomina("Conceptos");
-					setTimeout(function () { $('#txt_filtro_NominaStrConceptoBasicoTurno').focus(); }, intervalo_cambio);
-					break;
-
-				case "txt_filtro_NominaStrConceptoApoyoSostenimiento":
-					CambiarTab("Mensajes");
-					break;
-
-				default:
-					CambiarTab("General");
-					setTimeout(function () { $('#TxtPrm_General_IntModoGral').focus(); }, intervalo_cambio);
-					break;
-			}
-		}
-
-
-		$scope.TeclaEnterComboConCtrl = function (campo) {
-			if (funcion_formulario == "Editar")
-				TeclaEnterParametrosGenerales("txt_filtro_" + campo);
-		}
-
-	}, function (response) {
-	});
-
-
-	/*PESTAÑA CORREOS*/
-	Maestro_Correos_Obtener(true);
-
-	function Maestro_Correos_Obtener(inhabilitar_grid) {
-		Correos_Storage = [];
-		AlmacenCorreos = new DevExpress.data.ArrayStore({
-			key: "IdSeguridad",
-			data: Correos_Storage
-		});
-		SrvCorreos.ObtenerTodo().then(function (response) {
-			$rootScope.ConsultarCorreos(response, inhabilitar_grid);
-		});
-	}
-
-	$rootScope.CargarCorreos = function (data) {
-		if (data != "") {
-			data.forEach(function (d) {
-				Correos_Storage = d;
-				AlmacenCorreos.push([{ type: "insert", data: Correos_Storage }]);
-			});
-		}
-	}
-
-	$rootScope.ConsultarCorreos = function (data, inhabilitar_grid) {
-		Agregar = data.Ingresar;
-		Editar = data.Editar;
-		Eliminar = data.Eliminar;
-
-		data = data.Datos;
-		Correos = data;
-		$rootScope.CargarCorreos(Correos);
-
-		$("#ParametrosGeneralesCorreos").dxDataGrid({
-			disabled: inhabilitar_grid,
-			dataSource: {
-				store: AlmacenCorreos,
-				reshapeOnPush: true
-			},
-			editing: {
-				mode: "row",
-				allowUpdating: Editar,
-				allowAdding: Agregar,
-				allowDeleting: Eliminar,
-				useIcons: true,
-				"texts": {
-					addRow: "Agregar",
-					cancelAllChanges: "Descartar",
-					cancelRowChanges: "Cancelar",
-					confirmDeleteMessage: "¿Desea eliminar el registro?",
-					deleteRow: "Eliminar",
-					editRow: "Editar",
-					saveAllChanges: "Guardar",
-					saveRowChanges: "Guardar",
-					undeleteRow: "Recuperar",
-					validationCancelChanges: "Cancelar"
-				},
-			},
-			rowAlternationEnabled: true,
-			showRowLines: true,
-			showColumnLines: true,
-			showBorders: true,
-			focusedRowEnabled: true,
-			columnMinWidth: 70,
-			columnAutoWidth: true,
-			keyExpr: "IdSeguridad",
-			filterRow: {
-				visible: true,
-				applyFilter: "auto"
-			},
-			headerFilter: {
-				visible: true
-			},
-			paging: {
-				pageSize: 10
-			},
-			pager: {
-				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
-				showInfo: true
-			},
-			// Insertar
-			onRowInserting: function (e) {
-				var ObjCorreos = ({
-					IdSeguridad: e.data.IdSeguridad,
-					StrtipoCorreo: e.data.StrtipoCorreo,
-					StrMailEnvio: e.data.StrMailEnvio,
-					StrMailEnvioNombre: e.data.StrMailEnvioNombre,
-					StrCuentaEnvio: e.data.StrCuentaEnvio,
-					StrMailEnvioCCO: e.data.StrMailEnvioCCO,
-				});
-
-				SrvCorreos.Guardar(ObjCorreos).then(function (data) {
-
-					var nuevoCorreos = [{
-						IdSeguridad: e.data.IdSeguridad,
-						StrMailEnvio: e.data.StrMailEnvio,
-						StrMailEnvioNombre: e.data.StrMailEnvioNombre,
-						StrCuentaEnvio: e.data.StrCuentaEnvio,
-						StrMailEnvioCCO: e.data.StrMailEnvioCCO,
-					}];
-				});
-			},
-			//Actualizar
-			onRowUpdating: function (e) {
-				var ObjCorreosActualizar = ({
-					StrMailEnvio: (e.newData.StrMailEnvio == undefined) ? e.oldData.StrMailEnvio : e.newData.StrMailEnvio,
-					StrMailEnvioNombre: (e.newData.StrMailEnvioNombre == undefined) ? e.oldData.StrMailEnvioNombre : e.newData.StrMailEnvioNombre,
-					StrCuentaEnvio: (e.newData.StrCuentaEnvio == undefined) ? e.oldData.StrCuentaEnvio : e.newData.StrCuentaEnvio,
-					StrMailEnvioCCO: (e.newData.StrMailEnvioCCO == undefined) ? e.oldData.StrMailEnvioCCO : e.newData.StrMailEnvioCCO,
-				});
-
-				SrvCorreos.Editar(e.key, ObjCorreosActualizar).then(function (data) {
-
-					var CorreosActualizado = {
-						StrMailEnvio: e.newData.StrMailEnvio,
-						StrMailEnvioNombre: e.newData.StrMailEnvioNombre,
-						StrCuentaEnvio: e.newData.StrCuentaEnvio,
-						StrMailEnvioCCO: e.newData.StrMailEnvioCCO,
-					}
-				});
-			},
-			//Eliminar
-			onRowRemoved: function (e) {
-				SrvCorreos.Eliminar(e.data.IdSeguridad).then(function (Data) {
-					AlmacenCorreos.push([{
-						type: "remove",
-						key: Data.IdSeguridad
-
-					}]);
-				});
-			},
-			onToolbarPreparing: function (e) {
-				var dataGrid = e.component;
-
-				e.toolbarOptions.items.unshift({
-
-					location: "after",
-					widget: "dxButton",
-					options: {
-						icon: "refresh", elementAttr: {
-							title: "Actualizar"
-						},
-						onClick: function () {
-							Maestro_Correos_Obtener();
-						}
-					}
-				})
-			},
-			columns: [{
-				caption: "Tipo",
-				dataField: "StrtipoCorreo",
-				dataType: "string",
-			}, {
-				caption: "Email Remite",
-				dataField: "StrMailEnvio",
-				dataType: "string",
-			}, {
-				caption: "Nombre Remite",
-				dataField: "StrMailEnvioNombre",
-				dataType: "string",
-			}, {
-				caption: "Cuenta",
-				dataField: "StrCuentaEnvio",
-				dataType: "string",
-			}, {
-				caption: "Email CCO",
-				dataField: "StrMailEnvioCCO",
-				dataType: "string",
-			},
-			]
-		});
-		$("#ParametrosGeneralesCorreos").dxDataGrid("instance").refresh();
-	}
-
-
-	/*PESTAÑA PLANTILLAS*/
-	Maestro_PlantillasCorreo_Obtener(true);
-
-	function Maestro_PlantillasCorreo_Obtener(inhabilitar_grid) {
-		PlantillasCorreo_Storage = [];
-		AlmacenPlantillasCorreo = new DevExpress.data.ArrayStore({
-			key: "IdSeguridad",
-			data: PlantillasCorreo_Storage
-		});
-		SrvPlantillasCorreo.ObtenerTodo().then(function (response) {
-
-			SrvDatosFijos.ConsultarPlantillaCorreo().then(function (data) {
-				Tipos_Planilla_Correos = data;
-				$rootScope.ConsultarPlantillasCorreo(response, inhabilitar_grid);
-			});
-
-		});
-	}
-
-	$rootScope.CargarPlantillasCorreo = function (data) {
-		if (data != "") {
-			data.forEach(function (d) {
-				PlantillasCorreo_Storage = d;
-				AlmacenPlantillasCorreo.push([{ type: "insert", data: PlantillasCorreo_Storage }]);
-			});
-		}
-	}
-
-	$rootScope.ConsultarPlantillasCorreo = function (data, inhabilitar_grid) {
-		Agregar = data.Ingresar;
-		Editar = data.Editar;
-		Eliminar = data.Eliminar;
-
-		data = data.Datos;
-		PlantillasCorreo = data;
-		$rootScope.CargarPlantillasCorreo(PlantillasCorreo);
-
-		$("#gridParametrosGeneralesPlantillas").dxDataGrid({
-			disabled: inhabilitar_grid,
-			dataSource: {
-				store: AlmacenPlantillasCorreo,
-				reshapeOnPush: true
-			},
-			editing: {
-				mode: "row",
-				allowUpdating: Editar,
-				allowAdding: Agregar,
-				allowDeleting: Eliminar,
-				useIcons: true,
-				"texts": {
-					addRow: "Agregar",
-					cancelAllChanges: "Descartar",
-					cancelRowChanges: "Cancelar",
-					confirmDeleteMessage: "¿Desea eliminar el registro?",
-					deleteRow: "Eliminar",
-					editRow: "Editar",
-					saveAllChanges: "Guardar",
-					saveRowChanges: "Guardar",
-					undeleteRow: "Recuperar",
-					validationCancelChanges: "Cancelar"
-				},
-			},
-			rowAlternationEnabled: true,
-			showRowLines: true,
-			showColumnLines: true,
-			showBorders: true,
-			focusedRowEnabled: true,
-			keyExpr: "IdSeguridad",
-			filterRow: {
-				visible: true,
-				applyFilter: "auto"
-			},
-			headerFilter: {
-				visible: true
-			},
-			paging: {
-				pageSize: 10
-			},
-			pager: {
-				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
-				showInfo: true
-			},
-			// Insertar
-			onRowInserting: function (e) {
-
-				var ObjCorreos = ({
-					IdSeguridad: e.data.IdSeguridad,
-					IntTipoPlantilla: e.data.IntTipoPlantilla,
-					StrTitulo: e.data.StrTitulo,
-					StrMensaje: e.data.StrMensaje,
-				});
-				SrvPlantillasCorreo.Guardar(ObjCorreos).then(function (data) {
-					var nuevoCorreos = [{
-						IdSeguridad: e.data.IdSeguridad,
-						IntTipoPlantilla: e.data.IntTipoPlantilla,
-						StrTitulo: e.data.StrTitulo,
-						StrMensaje: e.data.StrMensaje,
-					}];
-				});
-			},
-			//Actualizar
-			onRowUpdating: function (e) {
-
-				var ObjCorreosActualizar = ({
-					IdSeguridad: (e.newData.IdSeguridad == undefined) ? e.oldData.IdSeguridad : e.newData.IdSeguridad,
-					IntTipoPlantilla: (e.newData.IntTipoPlantilla == undefined) ? e.oldData.IntTipoPlantilla : e.newData.IntTipoPlantilla,
-					StrTitulo: (e.newData.StrTitulo == undefined) ? e.oldData.StrTitulo : e.newData.StrTitulo,
-					StrMensaje: (e.newData.StrMensaje == undefined) ? e.oldData.StrMensaje : e.newData.StrMensaje,
-				});
-				SrvPlantillasCorreo.Editar(ObjCorreosActualizar).then(function (data) {
-					var CorreosActualizado = {
-						IdSeguridad: e.newData.IdSeguridad,
-						IntTipoPlantilla: e.newData.IntTipoPlantilla,
-						StrTitulo: e.newData.StrTitulo,
-						StrMensaje: e.newData.StrMensaje,
-					}
-				});
-			},
-			//Eliminar
-			onRowRemoved: function (e) {
-				SrvPlantillasCorreo.Eliminar(IdSeguridad).then(function (Data) {
-					AlmacenCorreos.push([{
-						type: "remove",
-						key: Data.IdSeguridad
-					}]);
-				});
-			},
-			onToolbarPreparing: function (e) {
-				var dataGrid = e.component;
-
-				e.toolbarOptions.items.unshift({
-
-					location: "after",
-					widget: "dxButton",
-					options: {
-						icon: "refresh", elementAttr: {
-							title: "Actualizar"
-						},
-						onClick: function () {
-							Maestro_PlantillasCorreo_Obtener(false);
-						}
-					}
-				})
-			},
-			columns: [
-			{
-				caption: "Plantilla",
-				dataField: "IntTipoPlantilla",
-				width: "10%",
-				validationRules: [{ type: "required", message: 'Dese seleccionar el tipo de plantilla', }],
-				lookup: {
-					dataSource: Tipos_Planilla_Correos,
-					displayExpr: "Descripcion",
-					valueExpr: "Codigo"
-				},
-			},
-			{
-				caption: "Título",
-				dataField: "StrTitulo",
-				dataType: "string",
-				width: "20%",
-			},
-			{
-				caption: "Mensaje",
-				dataField: "StrMensaje",
-				dataType: "string",
-				width: "30%",
-			},
-			]
-		});
-		$("#gridParametrosGeneralesPlantillas").dxDataGrid("instance").refresh();
-	}
+                }
+            });
+
+            $("#BtnEditar").dxButton({
+                icon: 'edit',
+                text: "Editar",
+                type: "default",
+                visible: data.Editar,
+                onClick: function (e) {
+                    var result = e.validationGroup.validate();
+                    if (result.isValid) {
+                        HabilitarCampos();
+                    }
+                }
+            });
+        }
+
+        function HabilitarCampos() {
+            TeclaEnterParametrosGenerales();
+            funcion_formulario = "Editar";
+
+            //Campos Pestaña General
+            $("#TxtPrm_General_IntModoGral").dxRadioGroup({ disabled: false });
+
+            //Campos Pestaña Administrativo
+            $("#TxtPrm_AdminGeneral_StrFormatoValor").dxTextBox({ disabled: false });
+            $("#TxtPrm_AdminGeneral_StrFormatoValorD").dxTextBox({ disabled: false });
+            $("#TxtPrm_AdminGeneral_StrFormatoPrecio").dxTextBox({ disabled: false });
+            $("#TxtPrm_AdminGeneral_StrFormatoCantidad").dxTextBox({ disabled: false });
+            $("#TxtPrm_AdminGeneral_StrFormatoPorcentaje").dxTextBox({ disabled: false });
+            $("#TxtPrm_AdminGeneral_IntDecimalesAdm").dxNumberBox({ disabled: false });
+            $("#TxtPrm_AdminGeneral_IntDecimalesAdmD").dxNumberBox({ disabled: false });
+            $("#TxtPrm_AdminGeneral_IntDecimalesPrecio").dxNumberBox({ disabled: false });
+            $("#TxtPrm_AdminGeneral_IntDecimalesCan").dxNumberBox({ disabled: false });
+            $("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({ disabled: false });
+
+            if ($rootScope.Edicion >= 1) {
+
+                /// HAPPGI PLUS EDICIÓN 1
+                // Campos pestaña Administrativo
+
+                $("#TxtParametrosGenerales_KardexPorDefecto").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_PrimeroEntradas").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_ManejaFactor").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_Saldos").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_ValidaCosteoSalidas").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_Valuacion").dxRadioGroup({ disabled: false });
+                $("#TxtParametrosGenerales_Costeo").dxRadioGroup({ disabled: false });
+                $("#TxtParametrosGenerales_IncluyeDescuento").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_PorDivision").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_PrecioCosto").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_ActualizacionAutomatica").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_Redondear").dxSelectBox({ disabled: false });
+
+            }
+
+            //Campos Pestaña Contable
+            $("#TxtPrm_Contable_IntInterfazLinea").dxCheckBox({ disabled: false });
+            $("#TxtPrm_Contable_IntConCuadra").dxCheckBox({ disabled: false });
+            $("#TxtPrm_Contable_IntDescuadreInterfaz").dxCheckBox({ disabled: false });
+            $("#TxtPrm_Contable_IntDecimalesCon").dxNumberBox({ disabled: false });
+            $("#TxtPrm_Contable_StrFormatoValorContable").dxTextBox({ disabled: false });
+            Desbloquear_ContableIntFormatoDocumentoCon();
+
+            //Campos Pestaña Nómina/General
+            $("#TxtPrm_Nomina_IntInTerValo").dxRadioGroup({ disabled: false });
+            $("#TxtPrm_Nomina_IntPeriodosNom").dxNumberBox({ disabled: false });
+            $("#TxtPrm_Nomina_StrFormatoCantidadN").dxTextBox({ disabled: false });
+            $("#TxtPrm_Nomina_StrFormatoValorN").dxTextBox({ disabled: false });
+            $("#TxtPrm_Nomina_IntDecimalesNom").dxNumberBox({ disabled: false });
+            Desbloquear_NominaIntFormatoDocumentoNom();
+
+            //Campos Pestaña Nómina/Conceptos
+            Desbloquear_NominaStrConceptoBasico();
+            Desbloquear_NominaStrConceptoBasicoTurno();
+            Desbloquear_NominaStrCHorasOD();
+            Desbloquear_NominaStrCHorasON();
+            Desbloquear_NominaStrCHorasFD();
+            Desbloquear_NominaStrCHorasFN();
+            Desbloquear_NominaStrCHorasED();
+            Desbloquear_NominaStrCHorasEN();
+            Desbloquear_NominaStrCHorasEFD();
+            Desbloquear_NominaStrCHorasEFN();
+            Desbloquear_NominaStrConceptoCesantias();
+            Desbloquear_NominaStrConceptoIntCesantias();
+            Desbloquear_NominaStrConceptoPrima();
+            Desbloquear_NominaStrConceptoVacaciones();
+            Desbloquear_NominaStrConceptoVacacionesCom();
+            Desbloquear_NominaStrConceptoApoyoSostenimiento();
+
+            //Grid pestaña Correos
+            $("#ParametrosGeneralesCorreos").dxDataGrid({ disabled: false, });
+
+            //Grid pestaña Plantillas
+            $("#gridParametrosGeneralesPlantillas").dxDataGrid({ disabled: false, });
+
+            $("#BtnGuardar").dxButton({ visible: true });
+            $("#BtnEditar").dxButton({ visible: false });
+        }
+
+        function InhabilitarCampos(datos) {
+
+            funcion_formulario = "Consultar";
+
+            //Campos Pestaña General
+            $("#TxtPrm_General_IntModoGral").dxRadioGroup({ disabled: true });
+
+            //Campos Pestaña Administrativo
+            $("#TxtPrm_AdminGeneral_StrFormatoValor").dxTextBox({ disabled: true });
+            $("#TxtPrm_AdminGeneral_StrFormatoValorD").dxTextBox({ disabled: true });
+            $("#TxtPrm_AdminGeneral_StrFormatoPrecio").dxTextBox({ disabled: true });
+            $("#TxtPrm_AdminGeneral_StrFormatoCantidad").dxTextBox({ disabled: true });
+            $("#TxtPrm_AdminGeneral_StrFormatoPorcentaje").dxTextBox({ disabled: true });
+            $("#TxtPrm_AdminGeneral_IntDecimalesAdm").dxNumberBox({ disabled: true });
+            $("#TxtPrm_AdminGeneral_IntDecimalesAdmD").dxNumberBox({ disabled: true });
+            $("#TxtPrm_AdminGeneral_IntDecimalesPrecio").dxNumberBox({ disabled: true });
+            $("#TxtPrm_AdminGeneral_IntDecimalesCan").dxNumberBox({ disabled: true });
+            $("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({ disabled: true });
+
+
+            if ($rootScope.Edicion >= 1) {
+
+                /// HAPPGI PLUS EDICIÓN 1
+                // Campos pestaña Administrativo
+
+                $("#TxtParametrosGenerales_KardexPorDefecto").dxCheckBox({ disabled: true });
+                $("#TxtParametrosGenerales_PrimeroEntradas").dxCheckBox({ disabled: true });
+                $("#TxtParametrosGenerales_ManejaFactor").dxCheckBox({ disabled: true });
+                $("#TxtParametrosGenerales_Saldos").dxCheckBox({ disabled: true });
+                $("#TxtParametrosGenerales_ValidaCosteoSalidas").dxCheckBox({ disabled: true });
+                $("#TxtParametrosGenerales_Valuacion").dxRadioGroup({ disabled: true });
+                $("#TxtParametrosGenerales_Costeo").dxRadioGroup({ disabled: true });
+                $("#TxtParametrosGenerales_IncluyeDescuento").dxCheckBox({ disabled: true });
+                $("#TxtParametrosGenerales_PorDivision").dxCheckBox({ disabled: true });
+                $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({ disabled: true });
+                $("#TxtParametrosGenerales_PrecioCosto").dxCheckBox({ disabled: true });
+                $("#TxtParametrosGenerales_ActualizacionAutomatica").dxCheckBox({ disabled: true });
+                $("#TxtParametrosGenerales_Redondear").dxSelectBox({ disabled: true });
+
+            }
+
+            //Campos Pestaña Contable
+            $("#TxtPrm_Contable_IntInterfazLinea").dxCheckBox({ disabled: true });
+            $("#TxtPrm_Contable_IntConCuadra").dxCheckBox({ disabled: true });
+            $("#TxtPrm_Contable_IntDescuadreInterfaz").dxCheckBox({ disabled: true });
+            $("#TxtPrm_Contable_IntDecimalesCon").dxNumberBox({ disabled: true });
+            $("#TxtPrm_Contable_StrFormatoValorContable").dxTextBox({ disabled: true });
+            Bloquear_ContableIntFormatoDocumentoCon();
+
+            //Campos Pestaña Nómina/General
+            $("#TxtPrm_Nomina_IntInTerValo").dxRadioGroup({ disabled: true });
+            $("#TxtPrm_Nomina_IntPeriodosNom").dxNumberBox({ disabled: true });
+            $("#TxtPrm_Nomina_StrFormatoCantidadN").dxTextBox({ disabled: true });
+            $("#TxtPrm_Nomina_StrFormatoValorN").dxTextBox({ disabled: true });
+            $("#TxtPrm_Nomina_IntDecimalesNom").dxNumberBox({ disabled: true });
+            Bloquear_NominaIntFormatoDocumentoNom();
+
+            //Campos Pestaña Nómina/Conceptos
+            Bloquear_NominaStrConceptoBasico();
+            Bloquear_NominaStrConceptoBasicoTurno();
+            Bloquear_NominaStrCHorasOD();
+            Bloquear_NominaStrCHorasON();
+            Bloquear_NominaStrCHorasFD();
+            Bloquear_NominaStrCHorasFN();
+            Bloquear_NominaStrCHorasED();
+            Bloquear_NominaStrCHorasEN();
+            Bloquear_NominaStrCHorasEFD();
+            Bloquear_NominaStrCHorasEFN();
+            Bloquear_NominaStrConceptoCesantias();
+            Bloquear_NominaStrConceptoIntCesantias();
+            Bloquear_NominaStrConceptoPrima();
+            Bloquear_NominaStrConceptoVacaciones();
+            Bloquear_NominaStrConceptoVacacionesCom();
+            Bloquear_NominaStrConceptoApoyoSostenimiento();
+
+            //Grid pestaña Correos
+            $("#ParametrosGeneralesCorreos").dxDataGrid({ disabled: true, });
+
+            //Grid pestaña Plantillas
+            $("#gridParametrosGeneralesPlantillas").dxDataGrid({ disabled: true, });
+
+            $("#BtnGuardar").dxButton({ visible: false });
+            $("#BtnEditar").dxButton({ visible: (datos != null) ? datos.Editar : false });
+        }
+
+        function GuardarParametros() {
+
+            var datos = ({
+                //General
+                IntModoGral: Datos_IntModoGral,
+
+                //Administrativo
+                StrFormatoValor: Datos_StrFormatoValor,
+                StrFormatoValorD: Datos_StrFormatoValorD,
+                StrFormatoPrecio: Datos_StrFormatoPrecio,
+                StrFormatoCantidad: Datos_StrFormatoCantidad,
+                StrFormatoPorcentaje: Datos_StrFormatoPorcentaje,
+                IntDecimalesAdm: Datos_IntDecimalesAdm,
+                IntDecimalesAdmD: Datos_IntDecimalesAdmD,
+                IntDecimalesPrecio: Datos_IntDecimalesPrecio,
+                IntDecimalesCan: Datos_IntDecimalesCan,
+                IntDecimalesPorcentaje: Datos_IntDecimalesPorcentaje,
+
+                //Happgi Plus
+                KardexDef: Datos_ParametrosGenerales_KardexPorDefecto,
+                IntProcesaPEntradas: Datos_ParametrosGenerales_PrimeroEntradas,
+                IntSaldoCero: Datos_ParametrosGenerales_Saldos,
+                IntValidaCosteoSalidas: Datos_ParametrosGenerales_ValidaCosteoSalidas,
+                IntValuacionInventario: Datos_ParametrosGenerales_Valuacion,
+                IntFormaCosteo: Datos_ParametrosGenerales_Costeo,
+                IntIncluyeDescuentoEnCosto: Datos_ParametrosGenerales_IncluyeDescuento,
+                //Por División: Datos_ParametrosGenerales_PorDivision,
+                IntPorUtilidadSobreVenta: Datos_ParametrosGenerales_UtilidadVenta,
+                //Precio 1% Costo: Datos_ParametrosGenerales_PrecioCosto,
+                //Actualización automática
+
+
+
+
+
+
+                //Contable
+                IntInterfazLinea: Datos_IntInterfazLinea,
+                IntConCuadra: Datos_IntConCuadra,
+                IntDescuadreInterfaz: Datos_IntDescuadreInterfaz,
+                IntDecimalesCon: Datos_IntDecimalesCon,
+                StrFormatoValorContable: Datos_StrFormatoValorContable,
+                IntFormatoDocumentoCon: txt_hgi_ContableIntFormatoDocumentoCon,
+
+                //Nómina/Generales
+                IntInTervalo: Datos_IntInTerValo,
+                IntPeriodosNom: Datos_IntPeriodosNom,
+                StrFormatoCantidadN: Datos_StrFormatoCantidadN,
+                StrFormatoValorN: Datos_StrFormatoValorN,
+                IntDecimalesNom: Datos_IntDecimalesNom,
+                IntFormatoDocumentoNom: txt_hgi_NominaIntFormatoDocumentoNom,
+
+                //Nómina/Conceptos
+                StrConceptoBasico: txt_hgi_NominaStrConceptoBasico,
+                StrConceptoBasicoTurno: txt_hgi_NominaStrConceptoBasicoTurno,
+                StrCHorasOD: txt_hgi_NominaStrCHorasOD,
+                StrCHorasON: txt_hgi_NominaStrCHorasON,
+                StrCHorasFD: txt_hgi_NominaStrCHorasFD,
+                StrCHorasFN: txt_hgi_NominaStrCHorasFN,
+                StrCHorasED: txt_hgi_NominaStrCHorasED,
+                StrCHorasEN: txt_hgi_NominaStrCHorasEN,
+                StrCHorasEFD: txt_hgi_NominaStrCHorasEFD,
+                StrCHorasEFN: txt_hgi_NominaStrCHorasEFN,
+                StrConceptoCesantias: txt_hgi_NominaStrConceptoCesantias,
+                StrConceptoIntCesantias: txt_hgi_NominaStrConceptoIntCesantias,
+                StrConceptoPrima: txt_hgi_NominaStrConceptoPrima,
+                StrConceptoVacaciones: txt_hgi_NominaStrConceptoVacaciones,
+                StrConceptoVacacionesCom: txt_hgi_NominaStrConceptoVacacionesCom,
+                StrConceptoApoyoSostenimiento: txt_hgi_NominaStrConceptoApoyoSostenimiento,
+            });
+
+            SrvParametrosGenerales.Editar(datos).then(function (data) {
+                CargarCampos(data);
+                InhabilitarCampos(data);
+
+                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                try {
+                    //Se actualizan los parametros generales configurados en la session del usuario.
+
+                    $rootScope.ActualizarParametrosGeneralesConfig();
+
+                } catch (e) {
+
+                }
+            }, function (response) {
+                $('#txtIntIdTransaccion').focus();
+            });
+        }
+
+        function CambiarTab(Tab) {
+            $("#tabs_parametros_General").removeClass("active");
+            $("#tabs_parametros_content_General").removeClass("active");
+
+            $("#tabs_parametros_Admin").removeClass("active");
+            $("#tabs_parametros_content_Admin").removeClass("active");
+
+            $("#tabs_parametros_Contable").removeClass("active");
+            $("#tabs_parametros_content_Contable").removeClass("active");
+
+            $("#tabs_parametros_Nomina").removeClass("active");
+            $("#tabs_parametros_content_Nomina").removeClass("active");
+
+            $("#tabs_parametros_Mensajes").removeClass("active");
+            $("#tabs_parametros_content_Mensajes").removeClass("active");
+
+            $("#tabs_parametros_Plantilla").removeClass("active");
+            $("#tabs_parametros_content_Plantilla").removeClass("active");
+
+            $("#tabs_parametros_" + Tab).addClass("active");
+            $("#tabs_parametros_content_" + Tab).addClass("active");
+            $("#tabs_parametros_" + Tab).click();
+        }
+
+        function CambiarTabNomina(Tab) {
+            $("#tabs_parametros_Nomina" + Tab).addClass("active");
+            $("#tabs_parametros_content_Nomina" + Tab).addClass("active");
+            $("#tabs_parametros_Nomina" + Tab).click();
+
+            $("#tabs_parametrosNom_General").removeClass("active");
+            $("#tabs_parametrosNom_content_General").removeClass("active");
+
+            $("#tabs_parametrosNom_Conceptos").removeClass("active");
+            $("#tabs_parametrosNom_content_Conceptos").removeClass("active");
+
+            $("#tabs_parametrosNom_" + Tab).addClass("active");
+            $("#tabs_parametrosNom_content_" + Tab).addClass("active");
+            $("#tabs_parametrosNom_" + Tab).click();
+        }
+
+        function TeclaEnterParametrosGenerales(campo) {
+            var intervalo_cambio = 100;
+
+            switch (campo) {
+                //Campos Pestaña General
+                case "TxtPrm_General_IntModoGral":
+
+                    if (sessionStorage.getItem("AplicacionCodigo") == 23) {
+                        CambiarTab("Admin");
+                        setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoValor"]').focus(); }, intervalo_cambio);
+                    }
+                    if (sessionStorage.getItem("AplicacionCodigo") == 24) {
+                        CambiarTab("Contable");
+                        setTimeout(function () { $('#TxtPrm_Contable_IntInterfazLinea').focus(); }, intervalo_cambio);
+                    }
+                    if (sessionStorage.getItem("AplicacionCodigo") == 25) {
+                        setTimeout(function () { $('#TxtPrm_Nomina_IntInTerValo').focus(); }, intervalo_cambio);
+                        CambiarTab("Nomina");
+                        CambiarTabNomina("General");
+                    }
+
+                    break;
+
+                    //Campos Pestaña Administrativo
+                case "TxtPrm_AdminGeneral_StrFormatoValor":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoValorD"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_AdminGeneral_StrFormatoValorD":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoPrecio"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_AdminGeneral_StrFormatoPrecio":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoCantidad"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_AdminGeneral_StrFormatoCantidad":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoPorcentaje"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_AdminGeneral_StrFormatoPorcentaje":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_IntDecimalesAdm"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_AdminGeneral_IntDecimalesAdm":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_IntDecimalesAdmD"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_AdminGeneral_IntDecimalesAdmD":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_IntDecimalesPrecio"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_AdminGeneral_IntDecimalesPrecio":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_IntDecimalesCan"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_AdminGeneral_IntDecimalesCan":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_IntDecimalesPorcentaje"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_AdminGeneral_IntDecimalesPorcentaje":
+                    CambiarTab("Mensajes");
+                    //setTimeout(function () { $("#ParametrosGeneralesCorreos").dxDataGrid("instance").focus(); }, intervalo_cambio);
+                    break;
+
+
+                    //Campos del tab Administrativo para Happgi plus edición 1
+                case "TxtParametrosGenerales_KardexPorDefecto":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_KardexPorDefecto"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_PrimeroEntradas":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_PrimeroEntradas"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_ManejaFactor":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_ManejaFactor"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_Saldos":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Saldos"]').focus(); }, intervalo_cambio);
+                    break;
+
+
+
+                    //Campos Pestaña Contable
+                case "TxtPrm_Contable_IntInterfazLinea":
+                    setTimeout(function () { $('#TxtPrm_Contable_IntConCuadra').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_Contable_IntConCuadra":
+                    setTimeout(function () { $('#TxtPrm_Contable_IntDescuadreInterfaz').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_Contable_IntDescuadreInterfaz":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_Contable_IntDecimalesCon"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_Contable_IntDecimalesCon":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_Contable_StrFormatoValorContable"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_Contable_StrFormatoValorContable":
+                    setTimeout(function () { $('#txt_filtro_ContableIntFormatoDocumentoCon').focus(); }, intervalo_cambio);
+                    break;
+
+                case "txt_filtro_ContableIntFormatoDocumentoCon":
+                    CambiarTab("Mensajes");
+                    //setTimeout(function () { $("#ParametrosGeneralesCorreos").dxDataGrid("instance").focus(); }, intervalo_cambio);
+                    break;
+
+                    //Campos Pestaña Nómina
+                case "TxtPrm_Nomina_IntInTerValo":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_Nomina_StrFormatoCantidadN"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_Nomina_StrFormatoCantidadN":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_Nomina_StrFormatoValorN"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_Nomina_StrFormatoValorN":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_Nomina_IntPeriodosNom"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_Nomina_IntPeriodosNom":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_Nomina_IntDecimalesNom"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_Nomina_IntDecimalesNom":
+                    setTimeout(function () { $('#txt_filtro_NominaIntFormatoDocumentoNom').focus(); }, intervalo_cambio);
+                    break;
+
+                case "txt_filtro_NominaIntFormatoDocumentoNom":
+                    CambiarTabNomina("Conceptos");
+                    setTimeout(function () { $('#txt_filtro_NominaStrConceptoBasico').focus(); }, intervalo_cambio);
+                    break;
+
+                case "txt_filtro_NominaStrConceptoBasico":
+                    CambiarTabNomina("Conceptos");
+                    setTimeout(function () { $('#txt_filtro_NominaStrConceptoBasicoTurno').focus(); }, intervalo_cambio);
+                    break;
+
+                case "txt_filtro_NominaStrConceptoApoyoSostenimiento":
+                    CambiarTab("Mensajes");
+                    break;
+
+                default:
+                    CambiarTab("General");
+                    setTimeout(function () { $('#TxtPrm_General_IntModoGral').focus(); }, intervalo_cambio);
+                    break;
+            }
+        }
+
+
+        $scope.TeclaEnterComboConCtrl = function (campo) {
+            if (funcion_formulario == "Editar")
+                TeclaEnterParametrosGenerales("txt_filtro_" + campo);
+        }
+
+    }, function (response) {
+    });
+
+
+    /*PESTAÑA CORREOS*/
+    Maestro_Correos_Obtener(true);
+
+    function Maestro_Correos_Obtener(inhabilitar_grid) {
+        Correos_Storage = [];
+        AlmacenCorreos = new DevExpress.data.ArrayStore({
+            key: "IdSeguridad",
+            data: Correos_Storage
+        });
+        SrvCorreos.ObtenerTodo().then(function (response) {
+            $rootScope.ConsultarCorreos(response, inhabilitar_grid);
+        });
+    }
+
+    $rootScope.CargarCorreos = function (data) {
+        if (data != "") {
+            data.forEach(function (d) {
+                Correos_Storage = d;
+                AlmacenCorreos.push([{ type: "insert", data: Correos_Storage }]);
+            });
+        }
+    }
+
+    $rootScope.ConsultarCorreos = function (data, inhabilitar_grid) {
+        Agregar = data.Ingresar;
+        Editar = data.Editar;
+        Eliminar = data.Eliminar
+        data = data.Datos;
+        Correos = data;
+        $rootScope.CargarCorreos(Correos);
+
+        $("#ParametrosGeneralesCorreos").dxDataGrid({
+            disabled: inhabilitar_grid,
+            dataSource: {
+                store: AlmacenCorreos,
+                reshapeOnPush: true
+            },
+            editing: {
+                mode: "row",
+                allowUpdating: Editar,
+                allowAdding: Agregar,
+                allowDeleting: Eliminar,
+                useIcons: true,
+                "texts": {
+                    addRow: "Agregar",
+                    cancelAllChanges: "Descartar",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Desea eliminar el registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Guardar",
+                    saveRowChanges: "Guardar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            columnMinWidth: 70,
+            columnAutoWidth: true,
+            keyExpr: "IdSeguridad",
+            filterRow: {
+                visible: true,
+                applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 10
+            },
+            pager: {
+                showPageSizeSelector: true,
+                allowedPageSizes: [10, 15, 20],
+                showInfo: true
+            },
+            // Insertar
+            onRowInserting: function (e) {
+                var ObjCorreos = ({
+                    IdSeguridad: e.data.IdSeguridad,
+                    StrtipoCorreo: e.data.StrtipoCorreo,
+                    StrMailEnvio: e.data.StrMailEnvio,
+                    StrMailEnvioNombre: e.data.StrMailEnvioNombre,
+                    StrCuentaEnvio: e.data.StrCuentaEnvio,
+                    StrMailEnvioCCO: e.data.StrMailEnvioCCO,
+                });
+
+                SrvCorreos.Guardar(ObjCorreos).then(function (data) {
+
+                    var nuevoCorreos = [{
+                        IdSeguridad: e.data.IdSeguridad,
+                        StrMailEnvio: e.data.StrMailEnvio,
+                        StrMailEnvioNombre: e.data.StrMailEnvioNombre,
+                        StrCuentaEnvio: e.data.StrCuentaEnvio,
+                        StrMailEnvioCCO: e.data.StrMailEnvioCCO,
+                    }];
+                });
+            },
+            //Actualizar
+            onRowUpdating: function (e) {
+                var ObjCorreosActualizar = ({
+                    StrMailEnvio: (e.newData.StrMailEnvio == undefined) ? e.oldData.StrMailEnvio : e.newData.StrMailEnvio,
+                    StrMailEnvioNombre: (e.newData.StrMailEnvioNombre == undefined) ? e.oldData.StrMailEnvioNombre : e.newData.StrMailEnvioNombre,
+                    StrCuentaEnvio: (e.newData.StrCuentaEnvio == undefined) ? e.oldData.StrCuentaEnvio : e.newData.StrCuentaEnvio,
+                    StrMailEnvioCCO: (e.newData.StrMailEnvioCCO == undefined) ? e.oldData.StrMailEnvioCCO : e.newData.StrMailEnvioCCO,
+                });
+
+                SrvCorreos.Editar(e.key, ObjCorreosActualizar).then(function (data) {
+
+                    var CorreosActualizado = {
+                        StrMailEnvio: e.newData.StrMailEnvio,
+                        StrMailEnvioNombre: e.newData.StrMailEnvioNombre,
+                        StrCuentaEnvio: e.newData.StrCuentaEnvio,
+                        StrMailEnvioCCO: e.newData.StrMailEnvioCCO,
+                    }
+                });
+            },
+            //Eliminar
+            onRowRemoved: function (e) {
+                SrvCorreos.Eliminar(e.data.IdSeguridad).then(function (Data) {
+                    AlmacenCorreos.push([{
+                        type: "remove",
+                        key: Data.IdSeguridad
+
+                    }]);
+                });
+            },
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: {
+                            title: "Actualizar"
+                        },
+                        onClick: function () {
+                            Maestro_Correos_Obtener();
+                        }
+                    }
+                })
+            },
+            columns: [{
+                caption: "Tipo",
+                dataField: "StrtipoCorreo",
+                dataType: "string",
+            }, {
+                caption: "Email Remite",
+                dataField: "StrMailEnvio",
+                dataType: "string",
+            }, {
+                caption: "Nombre Remite",
+                dataField: "StrMailEnvioNombre",
+                dataType: "string",
+            }, {
+                caption: "Cuenta",
+                dataField: "StrCuentaEnvio",
+                dataType: "string",
+            }, {
+                caption: "Email CCO",
+                dataField: "StrMailEnvioCCO",
+                dataType: "string",
+            },
+            ]
+        });
+        $("#ParametrosGeneralesCorreos").dxDataGrid("instance").refresh();
+    }
+
+
+    /*PESTAÑA PLANTILLAS*/
+    Maestro_PlantillasCorreo_Obtener(true);
+
+    function Maestro_PlantillasCorreo_Obtener(inhabilitar_grid) {
+        PlantillasCorreo_Storage = [];
+        AlmacenPlantillasCorreo = new DevExpress.data.ArrayStore({
+            key: "IdSeguridad",
+            data: PlantillasCorreo_Storage
+        });
+        SrvPlantillasCorreo.ObtenerTodo().then(function (response) {
+
+            SrvDatosFijos.ConsultarPlantillaCorreo().then(function (data) {
+                Tipos_Planilla_Correos = data;
+                $rootScope.ConsultarPlantillasCorreo(response, inhabilitar_grid);
+            });
+
+        });
+    }
+
+    $rootScope.CargarPlantillasCorreo = function (data) {
+        if (data != "") {
+            data.forEach(function (d) {
+                PlantillasCorreo_Storage = d;
+                AlmacenPlantillasCorreo.push([{ type: "insert", data: PlantillasCorreo_Storage }]);
+            });
+        }
+    }
+
+    $rootScope.ConsultarPlantillasCorreo = function (data, inhabilitar_grid) {
+        Agregar = data.Ingresar;
+        Editar = data.Editar;
+        Eliminar = data.Eliminar;
+        data = data.Datos;
+        PlantillasCorreo = data;
+        $rootScope.CargarPlantillasCorreo(PlantillasCorreo);
+
+        $("#gridParametrosGeneralesPlantillas").dxDataGrid({
+            disabled: inhabilitar_grid,
+            dataSource: {
+                store: AlmacenPlantillasCorreo,
+                reshapeOnPush: true
+            },
+            editing: {
+                mode: "row",
+                allowUpdating: Editar,
+                allowAdding: Agregar,
+                allowDeleting: Eliminar,
+                useIcons: true,
+                "texts": {
+                    addRow: "Agregar",
+                    cancelAllChanges: "Descartar",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Desea eliminar el registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Guardar",
+                    saveRowChanges: "Guardar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            keyExpr: "IdSeguridad",
+            filterRow: {
+                visible: true,
+                applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 10
+            },
+            pager: {
+                showPageSizeSelector: true,
+                allowedPageSizes: [10, 15, 20],
+                showInfo: true
+            },
+            // Insertar
+            onRowInserting: function (e) {
+
+                var ObjCorreos = ({
+                    IdSeguridad: e.data.IdSeguridad,
+                    IntTipoPlantilla: e.data.IntTipoPlantilla,
+                    StrTitulo: e.data.StrTitulo,
+                    StrMensaje: e.data.StrMensaje,
+                });
+                SrvPlantillasCorreo.Guardar(ObjCorreos).then(function (data) {
+                    var nuevoCorreos = [{
+                        IdSeguridad: e.data.IdSeguridad,
+                        IntTipoPlantilla: e.data.IntTipoPlantilla,
+                        StrTitulo: e.data.StrTitulo,
+                        StrMensaje: e.data.StrMensaje,
+                    }];
+                });
+            },
+            //Actualizar
+            onRowUpdating: function (e) {
+
+                var ObjCorreosActualizar = ({
+                    IdSeguridad: (e.newData.IdSeguridad == undefined) ? e.oldData.IdSeguridad : e.newData.IdSeguridad,
+                    IntTipoPlantilla: (e.newData.IntTipoPlantilla == undefined) ? e.oldData.IntTipoPlantilla : e.newData.IntTipoPlantilla,
+                    StrTitulo: (e.newData.StrTitulo == undefined) ? e.oldData.StrTitulo : e.newData.StrTitulo,
+                    StrMensaje: (e.newData.StrMensaje == undefined) ? e.oldData.StrMensaje : e.newData.StrMensaje,
+                });
+                SrvPlantillasCorreo.Editar(ObjCorreosActualizar).then(function (data) {
+                    var CorreosActualizado = {
+                        IdSeguridad: e.newData.IdSeguridad,
+                        IntTipoPlantilla: e.newData.IntTipoPlantilla,
+                        StrTitulo: e.newData.StrTitulo,
+                        StrMensaje: e.newData.StrMensaje,
+                    }
+                });
+            },
+            //Eliminar
+            onRowRemoved: function (e) {
+                SrvPlantillasCorreo.Eliminar(IdSeguridad).then(function (Data) {
+                    AlmacenCorreos.push([{
+                        type: "remove",
+                        key: Data.IdSeguridad
+                    }]);
+                });
+            },
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: {
+                            title: "Actualizar"
+                        },
+                        onClick: function () {
+                            Maestro_PlantillasCorreo_Obtener(false);
+                        }
+                    }
+                })
+            },
+            columns: [
+            {
+                caption: "Plantilla",
+                dataField: "IntTipoPlantilla",
+                width: "10%",
+                validationRules: [{ type: "required", message: 'Dese seleccionar el tipo de plantilla', }],
+                lookup: {
+                    dataSource: Tipos_Planilla_Correos,
+                    displayExpr: "Descripcion",
+                    valueExpr: "Codigo"
+                },
+            },
+            {
+                caption: "Título",
+                dataField: "StrTitulo",
+                dataType: "string",
+                width: "20%",
+            },
+            {
+                caption: "Mensaje",
+                dataField: "StrMensaje",
+                dataType: "string",
+                width: "30%",
+            },
+            ]
+        });
+        $("#gridParametrosGeneralesPlantillas").dxDataGrid("instance").refresh();
+    }
 
 });
 
 function TeclaEnterContableIntFormatoDocumentoCon() {
-	angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("ContableIntFormatoDocumentoCon");
+    angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("ContableIntFormatoDocumentoCon");
 }
 
 function TeclaEnterNominaIntFormatoDocumentoNom() {
-	angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("NominaIntFormatoDocumentoNom");
+    angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("NominaIntFormatoDocumentoNom");
 }
 
 function TeclaEnterNominaStrConceptoApoyoSostenimiento() {
-	angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("NominaStrConceptoApoyoSostenimiento");
+    angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("NominaStrConceptoApoyoSostenimiento");
 }
 
 
@@ -1609,3 +1948,41 @@ var datos_intervalo_nomina = [
 { Codigo: 3, Descripcion: 'Quincenal', },
 { Codigo: 4, Descripcion: 'Mensual', },
 ];
+
+
+///HAPPGI PLUS
+
+
+
+var datos_valuacion = [
+{ Codigo: 0, Descripcion: 'Promedio Ponderado', },
+{ Codigo: 1, Descripcion: 'Ultimo Costo', },
+];
+
+
+var datos_costeo = [
+{ Codigo: 0, Descripcion: 'Desactivo', },
+{ Codigo: 1, Descripcion: 'Registro', },
+{ Codigo: 2, Descripcion: 'Documento', },
+
+];
+
+var datos_control = [
+{ Codigo: 0, Descripcion: 'No', },
+{ Codigo: 1, Descripcion: 'Alerta', },
+{ Codigo: 2, Descripcion: 'Bloqueo', },
+
+];
+
+var datos_parametrosgenerales_redondear = [
+{ Codigo: 0, Descripcion: '0', },
+{ Codigo: 1, Descripcion: '100', },
+{ Codigo: 2, Descripcion: '1.000', },
+{ Codigo: 3, Descripcion: '10.000', },
+];
+
+
+
+
+
+

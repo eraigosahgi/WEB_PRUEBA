@@ -70,7 +70,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					Ingresar = (opcion_usuario != null) ? opcion_usuario.Ingresar : false,
 					Editar = (opcion_usuario != null) ? opcion_usuario.Editar : false,
 					Eliminar = (opcion_usuario != null) ? opcion_usuario.Eliminar : false,
-					Datos = (empresa != null) ? Convertir(empresa) : null
+                    Edicion = auth.App_Edicion_Codigo,
+                    Datos = (empresa != null) ? Convertir(empresa) : null
 				};
 
 				//Respuesta exitosa
@@ -113,7 +114,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Datos = Convertir(empresa)
+                    Edicion = auth.App_Edicion_Codigo,
+                    Datos = Convertir(empresa)
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -249,7 +251,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.IntFestivosVacComp,
 				d.IntFestivoVacaciones,
 				d.IntFormaCarteraCXP,
-				d.IntFormaCosteo,
+				//d.IntFormaCosteo,
 				d.IntFormaReliquida,
 				d.IntFormatoCertificadoLab,
 				d.IntFormatoCesantias,
@@ -285,7 +287,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.IntIncentivoModo,
 				d.IntIncentivoPorDia,
 				d.IntIncentivoPorFestivo,
-				d.IntIncluyeDescuentoEnCosto,
+				//d.IntIncluyeDescuentoEnCosto,
 				d.IntIndirectosXtercero,
 				d.IntInfColumna1,
 				d.IntInfColumna1_1,
@@ -403,7 +405,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.IntPorUtilidadSobreVenta,
 				d.IntPrimaAuxTte,
 				d.IntProcesando,
-				d.IntProcesaPEntradas,
+				//d.IntProcesaPEntradas,
 				d.IntProcesosAdm,
 				d.IntRecalculaVrUnitario,
 				d.IntRecargoNovedad,
@@ -417,7 +419,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.IntResp35,
 				d.IntRestaNotasComisiones,
 				d.IntRetencionporproducto,
-				d.IntSaldoCero,
+				//d.IntSaldoCero,
 				d.IntSeguridadEnCampos,
 				d.IntSeparaCartera,
 				d.IntSeparaIva,
@@ -460,8 +462,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.IntVacOtroPeriodo,
 				d.IntVacPromBasico,
 				d.IntValDep,
-				d.IntValidaCosteoSalidas,
-				d.IntValuacionInventario,
+				//d.IntValidaCosteoSalidas,
+				//d.IntValuacionInventario,
 				d.IntVariableInventario,
 				d.IntVendedor0,
 				d.IntVisibleCodCom,
@@ -469,7 +471,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.IntVisibleDocTer,
 				d.IntVlrFondoSolidaridad,
 				d.IntWapFormato,
-				d.KardexDef,
+				//d.KardexDef,
 				Logo = (d.Logo != null) ? Convert.ToBase64String(d.Logo) : "",
 				d.Logo1,
 				d.LogoEnInformes,
