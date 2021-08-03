@@ -193,7 +193,14 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 				controlador_nomina.EnviarNominaE(datos, tipo_doc, ambiente, IdsetDian);
 
 
-				string sql = controlador_nomina.QueryPendientes();
+				string sql = string.Empty;
+				if (tipo_doc == 0)
+				{
+					sql=controlador_nomina.QueryPendientes();
+				}else
+				{
+					sql = controlador_nomina.ConsultarEnviados();
+				}
 				var resultado = ObtenerRespuesta(sql, auth);
 
 				//Respuesta correcta
