@@ -7,7 +7,8 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 	SrvDocumentosNominaElectronica.MensajedeInconsistencia().then(function (Documentos) {
 
 	}, function (d) {
-		permitir_enviar = false;
+		//Si existen inconsistencias, entonces bloqueo todo envio a la DIAN
+		permitir_enviar = false;		
 	});
 
 
@@ -329,7 +330,7 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 				showBorders: true,
 				focusedRowEnabled: true,
 				allowColumnResizing: true,
-				keyExpr: "IdSeguridad",
+				keyExpr: "Empleado",
 				//selection: {
 				//	mode: "multiple"
 				//},
