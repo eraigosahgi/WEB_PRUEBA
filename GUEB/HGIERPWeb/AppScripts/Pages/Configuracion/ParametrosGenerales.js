@@ -31,19 +31,19 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
     //Campos Pestaña Administrativo Happgi Plus
     var
-    Datos_ParametrosGenerales_KardexPorDefecto,
-	Datos_ParametrosGenerales_PrimeroEntradas,
-	Datos_ParametrosGenerales_ManejaFactor,
-	Datos_ParametrosGenerales_Saldos,
-	Datos_ParametrosGenerales_ValidaCosteoSalidas,
-	Datos_ParametrosGenerales_Valuacion,
-	Datos_ParametrosGenerales_Costeo,
-	Datos_ParametrosGenerales_IncluyeDescuento,
-	Datos_ParametrosGenerales_PorDivision,
-	Datos_ParametrosGenerales_UtilidadVenta,
-	Datos_ParametrosGenerales_PrecioCosto,
-	Datos_ParametrosGenerales_ActualizacionAutomatica,
-    Datos_ParametrosGenerales_Redondear
+    Datos_KardexPorDefecto,
+	Datos_IntPrimeroEntradas,
+	Datos_IntManejaFactor,
+	Datos_IntSaldos,
+	Datos_IntValidaCosteoSalidas,
+	Datos_IntValuacionInventario,
+	Datos_IntFormaCosteo,
+	Datos_IntIncluyeDescuento,
+	Datos_IntPorDivision,
+	Datos_IntUtilidadVenta,
+	Datos_IntPrecioCosto,
+	Datos_IntActualizacionAutomatica,
+    Datos_IntRedondear
 
 
 
@@ -602,18 +602,23 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 
                 $("#TxtParametrosGenerales_KardexPorDefecto").dxCheckBox({
-                    //tabIndex: opcion_permiso + 1007,
                     text: 'Kardex por defecto',
+                    value: datos.KardexDef,
+                    disabled: true,
                     onValueChanged: function (data) {
                         if (data.value == true)
                             data.value = 1;
                         else
                             data.value = 0;
-                        Datos_ParametrosGenerales_KardexPorDefecto = data.value;
-                    }, onKeyDown: function (data) {
-                        if (data.event.key == "Enter") {
-                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_KardexPorDefecto");
-                        }
+                        Datos_KardexPorDefecto = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_KardexPorDefecto = datos.KardexDef;
+                        $('#TxtParametrosGenerales_KardexPorDefecto').keydown(function (data) {
+                            if (data.keyCode == 13 || data.keyCode == 113) {
+                                TeclaEnterParametrosGenerales("TxtParametrosGenerales_KardexPorDefecto");
+                            }
+                        });
                     }
                 });
 
@@ -621,98 +626,143 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 $("#TxtParametrosGenerales_PrimeroEntradas").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Primero entradas',
+                    disabled: true,
+                    value: datos.IntProcesaPEntradas,
                     onValueChanged: function (data) {
                         if (data.value == true)
                             data.value = 1;
                         else
                             data.value = 0;
-                        Datos_ParametrosGenerales_PrimeroEntradas = data.value;
+                        Datos_IntPrimeroEntradas = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntPrimeroEntradas = datos.IntProcesaPEntradas;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_PrimeroEntradas");
+                        }
                     }
                 });
 
                 $("#TxtParametrosGenerales_ManejaFactor").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Maneja factor',
+                    disabled: true,
+                    //value: datos.KardexDef,
                     onValueChanged: function (data) {
                         if (data.value == true)
                             data.value = 1;
                         else
                             data.value = 0;
-                        Datos_ParametrosGenerales_ManejaFactor = data.value;
+                        Datos_IntManejaFactor = data.value;
+                    },
+                    onContentReady: function (data) {
+                        //Datos_IntManejaFactor = datos.IntProcesaPEntradas;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_ManejaFactor");
+                        }
                     }
                 });
 
                 $("#TxtParametrosGenerales_Saldos").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Saldos (0)',
+                    disabled: true,
+                    value: datos.IntSaldoCero,
                     onValueChanged: function (data) {
                         if (data.value == true)
                             data.value = 1;
                         else
                             data.value = 0;
-                        Datos_ParametrosGenerales_Saldos = data.value;
+                        Datos_IntSaldos = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntSaldos = datos.IntSaldoCero;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Saldos");
+                        }
                     }
                 });
 
                 $("#TxtParametrosGenerales_ValidaCosteoSalidas").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Valida costeo salidas',
+                    disabled: true,
+                    value: datos.IntValidaCosteoSalidas,
                     onValueChanged: function (data) {
                         if (data.value == true)
                             data.value = 1;
                         else
                             data.value = 0;
-                        Datos_ParametrosGenerales_ValidaCosteoSalidas = data.value;
+                        Datos_IntValidaCosteoSalidas = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntValidaCosteoSalidas = datos.IntValidaCosteoSalidas;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_ValidaCosteoSalidas");
+                        }
                     }
                 });
 
 
+
                 $("#TxtParametrosGenerales_Valuacion").dxRadioGroup({
-                    tabIndex: opcion_permiso + 20,
                     items: datos_valuacion,
                     layout: "vertical",
                     displayExpr: "Descripcion",
                     valueExpr: "Codigo",
+                    disabled: true,
+                    value: datos_valuacion[SeleccionarItem(datos_valuacion, datos.IntValuacionInventario)].Codigo,
                     onValueChanged: function (data) {
-                        Datos_ParametrosGenerales_Valuacion = data.value;
+                        Datos_IntValuacionInventario = data.value;
                     },
-                    onContentReady: function (e) {
+                    onContentReady: function (data) {
+                       Datos_IntValuacionInventario = datos_valuacion[SeleccionarItem(datos_valuacion, datos.IntValuacionInventario)].Codigo;
+
                         $('#TxtParametrosGenerales_Valuacion').keydown(function (data) {
-                            if (data.keyCode == 13 || data.keyCode == 113) {
-                                $("#TxtParametrosGenerales_Costeo").focus();
-                            }
-                        });
-                    }
+                        if (data.keyCode == 13 || data.keyCode == 113) {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Valuacion");
+                        }
+                    });
+                }
                 });
 
 
                 $("#TxtParametrosGenerales_Costeo").dxRadioGroup({
-                    tabIndex: opcion_permiso + 20,
                     items: datos_costeo,
                     layout: "vertical",
                     displayExpr: "Descripcion",
                     valueExpr: "Codigo",
+                    disabled: true,
+                    value: datos_costeo[SeleccionarItem(datos_costeo, datos.IntFormaCosteo)].Codigo,
                     onValueChanged: function (data) {
-                        Datos_ParametrosGenerales_Costeo = data.value;
+                        Datos_IntFormaCosteo = data.value;
                     }
-                    //onContentReady: function (e) {
-                    //    $('#TxtTransaccion_Doc_Plazo').keydown(function (data) {
-                    //        if (data.keyCode == 13 || data.keyCode == 113) {
-                    //            $("#TxtTransaccion_Doc_Margen").focus();
-                    //        }
-                    //    });
-                    //}
                 });
+
+
 
                 $("#TxtParametrosGenerales_IncluyeDescuento").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Incluye Descuento',
+                    disabled: true,
+                    value: datos.IntIncluyeDescuentoEnCosto,
                     onValueChanged: function (data) {
                         if (data.value == true)
                             data.value = 1;
                         else
                             data.value = 0;
-                        Datos_ParametrosGenerales_IncluyeDescuento = data.value;
+                        Datos_IntIncluyeDescuento = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntIncluyeDescuento = datos.IntIncluyeDescuentoEnCosto;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_IncluyeDescuento");
+                        }
                     }
                 });
 
@@ -720,25 +770,43 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 $("#TxtParametrosGenerales_PorDivision").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Por División',
+                    disabled: true,
                     onValueChanged: function (data) {
                         if (data.value == true)
                             data.value = 1;
                         else
                             data.value = 0;
-                        Datos_ParametrosGenerales_PorDivision = data.value;
+                        Datos_IntPorDivision = data.value;
+                    },
+                    onContentReady: function (data) {
+                        //Datos_IntPorDivision = datos.IntIncluyeDescuentoEnCosto;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_PorDivision");
+                        }
                     }
+
+
                 });
 
 
                 $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
+                    disabled: true,
                     text: '% Utilidad Sobre Venta',
                     onValueChanged: function (data) {
                         if (data.value == true)
                             data.value = 1;
                         else
                             data.value = 0;
-                        Datos_ParametrosGenerales_UtilidadVenta = data.value;
+                        Datos_IntUtilidadVenta = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntUtilidadVenta = datos.IntPorUtilidadSobreVenta;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_UtilidadVenta");
+                        }
                     }
                 });
 
@@ -746,38 +814,66 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 $("#TxtParametrosGenerales_PrecioCosto").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Precio 1% Costo',
+                    disabled: true,
                     onValueChanged: function (data) {
                         if (data.value == true)
                             data.value = 1;
                         else
                             data.value = 0;
-                        Datos_ParametrosGenerales_PrecioCosto = data.value;
+                        Datos_IntPrecioCosto = data.value;
+                    },
+
+                    onContentReady: function (data) {
+                        //Datos_IntPrecioCosto = datos.IntPorUtilidadSobreVenta;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_PrecioCosto");
+                        }
                     }
                 });
 
                 $("#TxtParametrosGenerales_ActualizacionAutomatica").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Actualización Automática',
+                    disabled: true,
                     onValueChanged: function (data) {
                         if (data.value == true)
                             data.value = 1;
                         else
                             data.value = 0;
-                        Datos_ParametrosGenerales_ActualizacionAutomatica = data.value;
+                        Datos_IntActualizacionAutomatica = data.value;
+                    },
+                    onContentReady: function (data) {
+                        //Datos_IntPrecioCosto = datos.IntPorUtilidadSobreVenta;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_PrecioCosto");
+                        }
                     }
+
                 });
 
                 $("#TxtParametrosGenerales_Redondear").dxSelectBox({
                     dataSource: new DevExpress.data.ArrayStore({
                         key: "ID",
-                        data: datos_parametrosgenerales_redondear
+                        data: Datos_Intredondear
                     }),
+                    disabled: true,
                     displayExpr: "Descripcion",
                     valueExpr: "ID",
                     tabIndex: 25301172,
                     onValueChanged: function (data) {
-                        Datos_ParametrosGenerales_Redondear = data.value;
+                        Datos_IntRedondear = data.value;
+                    },
+                    onContentReady: function (data) {
+                        //Datos_IntRedondear = datos.IntPorUtilidadSobreVenta;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Redondear");
+                        }
                     }
+
+
                 });
 
 
@@ -1220,19 +1316,19 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 /// HAPPGI PLUS EDICIÓN 1
                 // Campos pestaña Administrativo
 
-                $("#TxtParametrosGenerales_KardexPorDefecto").dxCheckBox({ disabled: true });
-                $("#TxtParametrosGenerales_PrimeroEntradas").dxCheckBox({ disabled: true });
-                $("#TxtParametrosGenerales_ManejaFactor").dxCheckBox({ disabled: true });
-                $("#TxtParametrosGenerales_Saldos").dxCheckBox({ disabled: true });
-                $("#TxtParametrosGenerales_ValidaCosteoSalidas").dxCheckBox({ disabled: true });
-                $("#TxtParametrosGenerales_Valuacion").dxRadioGroup({ disabled: true });
-                $("#TxtParametrosGenerales_Costeo").dxRadioGroup({ disabled: true });
-                $("#TxtParametrosGenerales_IncluyeDescuento").dxCheckBox({ disabled: true });
-                $("#TxtParametrosGenerales_PorDivision").dxCheckBox({ disabled: true });
-                $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({ disabled: true });
-                $("#TxtParametrosGenerales_PrecioCosto").dxCheckBox({ disabled: true });
-                $("#TxtParametrosGenerales_ActualizacionAutomatica").dxCheckBox({ disabled: true });
-                $("#TxtParametrosGenerales_Redondear").dxSelectBox({ disabled: true });
+                $("#TxtParametrosGenerales_KardexPorDefecto").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_PrimeroEntradas").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_ManejaFactor").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_Saldos").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_ValidaCosteoSalidas").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_Valuacion").dxRadioGroup({ disabled: false });
+                $("#TxtParametrosGenerales_Costeo").dxRadioGroup({ disabled: false });
+                $("#TxtParametrosGenerales_IncluyeDescuento").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_PorDivision").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_PrecioCosto").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_ActualizacionAutomatica").dxCheckBox({ disabled: false });
+                $("#TxtParametrosGenerales_Redondear").dxSelectBox({ disabled: false });
 
             }
 
@@ -1299,16 +1395,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 IntDecimalesPorcentaje: Datos_IntDecimalesPorcentaje,
 
                 //Happgi Plus
-                KardexDef: Datos_ParametrosGenerales_KardexPorDefecto,
-                IntProcesaPEntradas: Datos_ParametrosGenerales_PrimeroEntradas,
-                IntSaldoCero: Datos_ParametrosGenerales_Saldos,
-                IntValidaCosteoSalidas: Datos_ParametrosGenerales_ValidaCosteoSalidas,
-                IntValuacionInventario: Datos_ParametrosGenerales_Valuacion,
-                IntFormaCosteo: Datos_ParametrosGenerales_Costeo,
-                IntIncluyeDescuentoEnCosto: Datos_ParametrosGenerales_IncluyeDescuento,
-                //Por División: Datos_ParametrosGenerales_PorDivision,
-                IntPorUtilidadSobreVenta: Datos_ParametrosGenerales_UtilidadVenta,
-                //Precio 1% Costo: Datos_ParametrosGenerales_PrecioCosto,
+                KardexDef: Datos_KardexPorDefecto,
+                IntProcesaPEntradas: Datos_IntPrimeroEntradas,
+                IntSaldoCero: Datos_IntSaldos,
+                IntValidaCosteoSalidas: Datos_IntValidaCosteoSalidas,
+                IntValuacionInventario: Datos_IntValuacionInventario,
+                IntFormaCosteo: Datos_IntFormaCosteo,
+                IntIncluyeDescuentoEnCosto: Datos_IntIncluyeDescuento,
+                //Por División: Datos_IntPorDivision,
+                IntPorUtilidadSobreVenta: Datos_IntUtilidadVenta,
+                //Precio 1% Costo: Datos_IntPrecioCosto,
                 //Actualización automática
 
 
@@ -1490,6 +1586,42 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                 case "TxtParametrosGenerales_Saldos":
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Saldos"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_ValidaCosteoSalidas":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_ValidaCosteoSalidas"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_Valuacion":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Valuacion"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_Costeo":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Costeo"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_IncluyeDescuento":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_IncluyeDescuento"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_PorDivision":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_PorDivision"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_UtilidadVenta":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_UtilidadVenta"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_PrecioCosto":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_PrecioCosto"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_ActualizacionAutomatica":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_ActualizacionAutomatica"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_Redondear":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Redondear"]').focus(); }, intervalo_cambio);
                     break;
 
 
@@ -1974,7 +2106,7 @@ var datos_control = [
 
 ];
 
-var datos_parametrosgenerales_redondear = [
+var Datos_Intredondear = [
 { Codigo: 0, Descripcion: '0', },
 { Codigo: 1, Descripcion: '100', },
 { Codigo: 2, Descripcion: '1.000', },

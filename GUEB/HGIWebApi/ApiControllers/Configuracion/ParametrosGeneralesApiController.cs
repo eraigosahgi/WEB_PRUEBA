@@ -100,7 +100,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		public HttpResponseMessage Actualizar(TblEmpresas TblEmpresa)
 		{
 			try
-			{
+			 {
 				ActualizarPermisoAplicacion();
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
@@ -251,7 +251,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.IntFestivosVacComp,
 				d.IntFestivoVacaciones,
 				d.IntFormaCarteraCXP,
-				//d.IntFormaCosteo,
+				d.IntFormaCosteo,
 				d.IntFormaReliquida,
 				d.IntFormatoCertificadoLab,
 				d.IntFormatoCesantias,
@@ -287,7 +287,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.IntIncentivoModo,
 				d.IntIncentivoPorDia,
 				d.IntIncentivoPorFestivo,
-				//d.IntIncluyeDescuentoEnCosto,
+				d.IntIncluyeDescuentoEnCosto,
 				d.IntIndirectosXtercero,
 				d.IntInfColumna1,
 				d.IntInfColumna1_1,
@@ -405,7 +405,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.IntPorUtilidadSobreVenta,
 				d.IntPrimaAuxTte,
 				d.IntProcesando,
-				//d.IntProcesaPEntradas,
+				d.IntProcesaPEntradas,
 				d.IntProcesosAdm,
 				d.IntRecalculaVrUnitario,
 				d.IntRecargoNovedad,
@@ -419,7 +419,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.IntResp35,
 				d.IntRestaNotasComisiones,
 				d.IntRetencionporproducto,
-				//d.IntSaldoCero,
+				d.IntSaldoCero,
 				d.IntSeguridadEnCampos,
 				d.IntSeparaCartera,
 				d.IntSeparaIva,
@@ -462,8 +462,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.IntVacOtroPeriodo,
 				d.IntVacPromBasico,
 				d.IntValDep,
-				//d.IntValidaCosteoSalidas,
-				//d.IntValuacionInventario,
+				d.IntValidaCosteoSalidas,
+				d.IntValuacionInventario,
 				d.IntVariableInventario,
 				d.IntVendedor0,
 				d.IntVisibleCodCom,
@@ -471,7 +471,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.IntVisibleDocTer,
 				d.IntVlrFondoSolidaridad,
 				d.IntWapFormato,
-				//d.KardexDef,
+				d.KardexDef,
 				Logo = (d.Logo != null) ? Convert.ToBase64String(d.Logo) : "",
 				d.Logo1,
 				d.LogoEnInformes,
