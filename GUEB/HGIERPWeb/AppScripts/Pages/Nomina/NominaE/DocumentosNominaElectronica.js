@@ -179,7 +179,7 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 				showBorders: true,
 				focusedRowEnabled: true,
 				allowColumnResizing: true,
-				keyExpr: "Empleado",
+				keyExpr: "IdSeguridad",
 				selection: {
 					mode: "multiple"
 				},
@@ -330,7 +330,7 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 				showBorders: true,
 				focusedRowEnabled: true,
 				allowColumnResizing: true,
-				keyExpr: "Empleado",
+				keyExpr: "IdSeguridad",
 				//selection: {
 				//	mode: "multiple"
 				//},

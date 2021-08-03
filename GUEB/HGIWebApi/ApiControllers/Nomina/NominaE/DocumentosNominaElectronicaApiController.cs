@@ -196,8 +196,9 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 				string sql = string.Empty;
 				if (tipo_doc == 0)
 				{
-					sql=controlador_nomina.QueryPendientes();
-				}else
+					sql = controlador_nomina.QueryPendientes();
+				}
+				else
 				{
 					sql = controlador_nomina.ConsultarEnviados();
 				}
@@ -251,7 +252,7 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 
 					r = new RespuestaDocumentoNominaElectronica();
 
-					r.IdSeguridad = Guid.NewGuid();
+
 					r.Enviar = Convert.ToBoolean(registro["Enviar"].ToString());
 					r.Empresa = Convert.ToInt32(registro["Empresa"].ToString());
 					r.Ano = Convert.ToInt32(registro["Ano"].ToString());
@@ -260,6 +261,15 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 					r.Nombre = registro["Nombre"].ToString();
 					r.Contrato = Convert.ToInt32(registro["Contrato"].ToString());
 					r.Documento = registro["Documento"].ToString();
+
+					try
+					{
+						r.IdSeguridad = string.Format("{0}_{1}_{2}_{3}_{4}_{5}", r.Empresa, r.Ano, r.Mes, r.Empleado, r.Contrato, r.Documento);
+					}
+					catch (Exception)
+					{
+						r.IdSeguridad = Guid.NewGuid().ToString();
+					}
 					try
 					{
 						r.FechaEnv = (string.IsNullOrEmpty(registro["FechaEnv"].ToString())) ? string.Empty : Convert.ToDateTime(registro["FechaEnv"].ToString()).ToString(Cl_Fecha.formato_fecha_hginet);
@@ -292,7 +302,7 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 
 		public class RespuestaDocumentoNominaElectronica
 		{
-			public Guid IdSeguridad { get; set; }
+			public string IdSeguridad { get; set; }
 			public bool Enviar { get; set; }
 			public int Empresa { get; set; }
 			public int Ano { get; set; }
