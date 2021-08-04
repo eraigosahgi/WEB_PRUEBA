@@ -616,7 +616,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         Datos_KardexPorDefecto = datos.KardexDef;
                         $('#TxtParametrosGenerales_KardexPorDefecto').keydown(function (data) {
                             if (data.keyCode == 13 || data.keyCode == 113) {
-                                TeclaEnterParametrosGenerales("TxtParametrosGenerales_KardexPorDefecto");
+                                TeclaEnterParametrosGenerales("TxtParametrosGenerales_PrimeroEntradas");
                             }
                         });
                     }
@@ -793,6 +793,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
                     disabled: true,
+                    value: datos.IntPorUtilidadSobreVenta,
                     text: '% Utilidad Sobre Venta',
                     onValueChanged: function (data) {
                         if (data.value == true)
@@ -814,6 +815,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 $("#TxtParametrosGenerales_PrecioCosto").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Precio 1% Costo',
+                    value: datos.IntActualizaConPrecio1,
                     disabled: true,
                     onValueChanged: function (data) {
                         if (data.value == true)
@@ -824,7 +826,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     },
 
                     onContentReady: function (data) {
-                        //Datos_IntPrecioCosto = datos.IntPorUtilidadSobreVenta;
+                        Datos_IntPrecioCosto = datos.IntActualizaConPrecio1;
                     }, onKeyDown: function (data) {
                         if (data.event.key == "Enter") {
                             TeclaEnterParametrosGenerales("TxtParametrosGenerales_PrecioCosto");
@@ -836,6 +838,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Actualización Automática',
                     disabled: true,
+                    value: datos.IntActualizaPrecioAuto,
                     onValueChanged: function (data) {
                         if (data.value == true)
                             data.value = 1;
@@ -844,7 +847,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         Datos_IntActualizacionAutomatica = data.value;
                     },
                     onContentReady: function (data) {
-                        //Datos_IntPrecioCosto = datos.IntPorUtilidadSobreVenta;
+                        Datos_IntActualizacionAutomatica = datos.IntActualizaPrecioAuto;
                     }, onKeyDown: function (data) {
                         if (data.event.key == "Enter") {
                             TeclaEnterParametrosGenerales("TxtParametrosGenerales_PrecioCosto");
@@ -855,18 +858,19 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                 $("#TxtParametrosGenerales_Redondear").dxSelectBox({
                     dataSource: new DevExpress.data.ArrayStore({
-                        key: "ID",
-                        data: Datos_Intredondear
+                        key: "Codigo",
+                        data: datos_Intredondear
                     }),
                     disabled: true,
+                    value: datos.IntReordenar,
                     displayExpr: "Descripcion",
-                    valueExpr: "ID",
+                    valueExpr: "Codigo",
                     tabIndex: 25301172,
                     onValueChanged: function (data) {
                         Datos_IntRedondear = data.value;
                     },
                     onContentReady: function (data) {
-                        //Datos_IntRedondear = datos.IntPorUtilidadSobreVenta;
+                        Datos_IntRedondear = datos.IntReordenar;
                     }, onKeyDown: function (data) {
                         if (data.event.key == "Enter") {
                             TeclaEnterParametrosGenerales("TxtParametrosGenerales_Redondear");
@@ -1404,8 +1408,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 IntIncluyeDescuentoEnCosto: Datos_IntIncluyeDescuento,
                 //Por División: Datos_IntPorDivision,
                 IntPorUtilidadSobreVenta: Datos_IntUtilidadVenta,
-                //Precio 1% Costo: Datos_IntPrecioCosto,
-                //Actualización automática
+                IntActualizaConPrecio1: Datos_IntPrecioCosto,
+                IntActualizaPrecioAuto: Datos_IntActualizacionAutomatica,
+                IntReordenar: Datos_IntRedondear,
 
 
 
@@ -1573,35 +1578,35 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                     //Campos del tab Administrativo para Happgi plus edición 1
                 case "TxtParametrosGenerales_KardexPorDefecto":
-                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_KardexPorDefecto"]').focus(); }, intervalo_cambio);
-                    break;
-
-                case "TxtParametrosGenerales_PrimeroEntradas":
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_PrimeroEntradas"]').focus(); }, intervalo_cambio);
                     break;
 
-                case "TxtParametrosGenerales_ManejaFactor":
+                case "TxtParametrosGenerales_PrimeroEntradas":
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_ManejaFactor"]').focus(); }, intervalo_cambio);
                     break;
 
-                case "TxtParametrosGenerales_Saldos":
+                case "TxtParametrosGenerales_ManejaFactor":
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Saldos"]').focus(); }, intervalo_cambio);
                     break;
 
-                case "TxtParametrosGenerales_ValidaCosteoSalidas":
+                case "TxtParametrosGenerales_Saldos":
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_ValidaCosteoSalidas"]').focus(); }, intervalo_cambio);
                     break;
 
-                case "TxtParametrosGenerales_Valuacion":
+                case "TxtParametrosGenerales_ValidaCosteoSalidas":
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Valuacion"]').focus(); }, intervalo_cambio);
                     break;
 
-                case "TxtParametrosGenerales_Costeo":
+                case "TxtParametrosGenerales_Valuacion":
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Costeo"]').focus(); }, intervalo_cambio);
                     break;
 
-                case "TxtParametrosGenerales_IncluyeDescuento":
+                case "TxtParametrosGenerales_Costeo":
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_IncluyeDescuento"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_IncluyeDescuento":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_PorDivision"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtParametrosGenerales_PorDivision":
@@ -2106,7 +2111,7 @@ var datos_control = [
 
 ];
 
-var Datos_Intredondear = [
+var datos_Intredondear = [
 { Codigo: 0, Descripcion: '0', },
 { Codigo: 1, Descripcion: '100', },
 { Codigo: 2, Descripcion: '1.000', },

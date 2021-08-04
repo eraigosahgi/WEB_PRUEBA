@@ -247,7 +247,6 @@ namespace HGICtrlGeneral
                 objeto.StrNombreLote = "Lote";
                 objeto.StrInvDesTalla = "Talla";
                 objeto.StrInvDesColor = "Color";
-                //objeto.IntValidaCosteoSalidas = 1;
                 objeto.IntCasoAuto = 1;
                 objeto.StrIvaGeneral = "1";
                 objeto.IntPCajon = 1;
@@ -356,7 +355,6 @@ namespace HGICtrlGeneral
                 objeto.TblTiposDocDef = "01";
                 objeto.IntPermiteDatoCero = 1;
                 objeto.IntPermiteDatoCeroTbl = 1;
-                //objeto.KardexDef = 1;
                 objeto.CausacionImpuestos = true;
                 objeto.FotoAgenda = true;
                 objeto.StrFuenteNombre = "Arial";
@@ -492,9 +490,9 @@ namespace HGICtrlGeneral
                         objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
                         //Por División
                         objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
-                        //Precio 1% Costo.     objeto_retorno.IntActualizaConPrecio1 = objeto.IntActualizaConPrecio1;
-                        //Actualización automática  
-                        //Redondear
+                        objeto_retorno.IntActualizaConPrecio1 = objeto.IntActualizaConPrecio1;
+                        objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
+                        objeto_retorno.IntReordenar = objeto.IntReordenar;
                     }
 
                     #endregion
