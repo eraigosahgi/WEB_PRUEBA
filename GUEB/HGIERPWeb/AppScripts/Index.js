@@ -184,6 +184,9 @@ app.config(function ($routeProvider) {
 	.when("/InformesDeDocumentos", {
 	    templateUrl: '/Views/Pages/General/Informes/InformesDocumentos.html'
 	})
+	.when("/InformesCostos", {
+		templateUrl: '/Views/Pages/General/Informes/InformesCostos.html'
+	})
 
 	/*CONTABILIDAD*/
 	.when("/ConDocumentos", {

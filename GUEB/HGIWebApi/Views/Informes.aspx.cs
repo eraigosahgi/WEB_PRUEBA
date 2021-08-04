@@ -47,7 +47,7 @@ namespace HGIWebApi.Views
 					switch (condicion_grupo_reporte.InformePadre)
 					{
 						//Informes Documentos - Administrativo
-						case "2310411":
+						case "2310422":
 							{
 								Ctrl_IDocumentos IDocumentos = new Ctrl_IDocumentos(auth, tblempresa);
 								try
@@ -60,11 +60,26 @@ namespace HGIWebApi.Views
 								}
 								break;
 							}
+							//Informes Costos
+						case "2310411":
+							{
+								Ctrl_ICostos ICostos = new Ctrl_ICostos(auth, tblempresa);
+								try
+								{
+									Inf = ICostos.GenerarInforme(Inf, auth, condicion_grupo_reporte);									
+								}
+								catch (Exception ex)
+								{
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes. {0}", ex.Message));
+								}
+								break;
+							}
 						//Informes Contables
 						case "2420412":
 							{
 								Ctrl_IContable IContable = new Ctrl_IContable(auth, tblempresa);
 								try
+
 								{
 									Inf = IContable.GenerarInforme(Inf, auth, condicion_grupo_reporte);
 								}

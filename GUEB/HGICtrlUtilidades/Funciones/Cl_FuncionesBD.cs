@@ -266,9 +266,9 @@ namespace HGICtrlUtilidades.Funciones
 		public static int GetEmpresaCampoInteger(string Pcampo, int EmpresaActual, string conexion_sql = "")
 		{
 			string Strsql;
-			Strsql = "SELECT isnull(" + Pcampo + ",0)" + Constants.vbCrLf;
-			Strsql += "FROM TblEmpresas" + Constants.vbCrLf;
-			Strsql += "Where IntIdEmpresa = " + EmpresaActual + Constants.vbCrLf;
+			Strsql = "SELECT isnull(" + Pcampo + ",0)" + Environment.NewLine;
+			Strsql += "FROM TblEmpresas" + Environment.NewLine;
+			Strsql += "Where IntIdEmpresa = " + EmpresaActual + Environment.NewLine;
 			try
 			{
 				return (int)RetornaSql(Strsql, conexion_sql);
@@ -284,11 +284,11 @@ namespace HGICtrlUtilidades.Funciones
 		{
 			string Strsql;
 
-			Strsql = "SELECT " + Pcampo + Constants.vbCrLf;
-			Strsql += "FROM TBLCalendarioNom" + Constants.vbCrLf;
-			Strsql += "WHERE IntEmpresa = " + EmpresaActual + Constants.vbCrLf;
-			Strsql += "And intano = " + PintAno + Constants.vbCrLf;
-			Strsql += "And intPeriodo = " + PintPeriodo + Constants.vbCrLf;
+			Strsql = "SELECT " + Pcampo + Environment.NewLine;
+			Strsql += "FROM TBLCalendarioNom" + Environment.NewLine;
+			Strsql += "WHERE IntEmpresa = " + EmpresaActual + Environment.NewLine;
+			Strsql += "And intano = " + PintAno + Environment.NewLine;
+			Strsql += "And intPeriodo = " + PintPeriodo + Environment.NewLine;
 			try
 			{
 				return Convert.ToInt32(RetornaSql(Strsql, conexion_sql));
@@ -299,6 +299,28 @@ namespace HGICtrlUtilidades.Funciones
 			}
 		}
 
+
+		#endregion
+
+		#region GET Campos Byte 
+
+		public static byte GetEmpresaCampoByte(string Pcampo, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "SELECT isnull(" + Pcampo + ",0)" + Environment.NewLine;
+			Strsql += "FROM TblEmpresas" + Environment.NewLine;
+			Strsql += "Where IntIdEmpresa = " + EmpresaActual + Environment.NewLine;
+			try
+			{
+				return Convert.ToByte(RetornaSql(Strsql));
+			}
+			catch (Exception ex)
+			{
+				/*AMTR if (Cl_VariablesGlobales.IdAplicativo != 6)
+					Cl_Funciones.DesplegarError(ex);*/
+				return 0;
+			}
+		}
 
 		#endregion
 
