@@ -55,9 +55,9 @@ namespace HGICtrlNomina.Procesos
 
 		}
 
-		public string ConsultarPendientes()
+		public DataTable ConsultarPendientes()
 		{
-			string Query_Sql = string.Empty;
+			DataTable Query_Sql = new DataTable();
 
 			try
 			{
@@ -78,7 +78,7 @@ namespace HGICtrlNomina.Procesos
 					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 				}
 
-				Query_Sql = nominaE.ConsultaPendientes();
+				Query_Sql = nominaE.ConsultaDataTablePendientes();
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -93,9 +93,9 @@ namespace HGICtrlNomina.Procesos
 
 		}
 
-		public string QueryPendientes()
+		public DataTable QueryPendientes()
 		{
-			string Query_Sql = string.Empty;
+			DataTable Query_Sql = new DataTable();
 
 			try
 			{
@@ -116,7 +116,7 @@ namespace HGICtrlNomina.Procesos
 					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 				}
 
-				Query_Sql = nominaE.QueryPendientes();
+				Query_Sql = nominaE.QueryDataTablePendientes();
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -132,9 +132,9 @@ namespace HGICtrlNomina.Procesos
 		}
 
 		//Para llenar el grid de consulta de enviados y es el que se debe consultar al enviar desde esa misma grid de consulta
-		public string ConsultarEnviados()
+		public DataTable ConsultarEnviados()
 		{
-			string Query_Sql = string.Empty;
+			DataTable Query_Sql = new DataTable();
 
 			try
 			{
@@ -155,7 +155,7 @@ namespace HGICtrlNomina.Procesos
 					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 				}
 
-				Query_Sql = nominaE.ConsultaEnviados();
+				Query_Sql = nominaE.ConsultaDataTableEnviados();
 			}
 			catch (ExcepcionHgi e)
 			{
