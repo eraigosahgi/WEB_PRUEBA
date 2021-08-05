@@ -485,9 +485,9 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             StrDescripcion: datos.StrDescripcion,
 
             //Happgi plus
-            IntCausacion: data.IntCausacion,
-            IntPuntoVenta: data.IntPuntoVenta,
-            IntPagoF3: data.IntPagoF3,
+            IntCausacion: datos.IntCausacion,
+            IntPuntoVenta: datos.IntPuntoVenta,
+            IntPagoF3: datos.IntPagoF3,
 
             //
             IntCuadre: datos.IntCuadre,
@@ -497,15 +497,15 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             IntEstado: datos.IntEstado,
             IntPrecioUnitario: datos.IntPrecioUnitario,
             IntImprimeCant0: datos.IntImprimeCant0,
-            IntContFecha: data.IntContFecha,
+            IntContFecha: datos.IntContFecha,
             IntBloqueoFecha: datos.IntBloqueoFecha,
             IntControlPeriodo: datos.IntControlPeriodo,
             IntValidaDocRef: datos.IntValidaDocRef,
-            IntControlCambios: data.IntControlCambios,
+            IntControlCambios: datos.IntControlCambios,
             IntVisible: datos.IntVisible,
             IntEmailAuto: datos.IntEmailAuto,
             IntImpresionLote: datos.IntImpresionLote,
-            IntValidaEstado: data.IntValidaEstado,
+            IntValidaEstado: datos.IntValidaEstado,
 
 
             //Documentos
