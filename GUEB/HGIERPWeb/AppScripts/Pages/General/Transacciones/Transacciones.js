@@ -22,6 +22,7 @@ var
 Datos_Codigo = "",
 Datos_Descripcion = "",
 Lista_Datos_Tipo_Causacion = [],
+Datos_Tipo_Causacion = 1,
 Datos_PuntoVenta = 0,
 Lista_Datos_Validacion_F3 = [],
 Datos_TipoDocElectronico = 0,
@@ -1454,13 +1455,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
-            value: 0,
+            value: 1,
             searchEnabled: true,
             onValueChanged: function (data) {
                 Datos_Tipo_Causacion = data.value;
             }
         });
-        $("#txtTransaccion_Tipo").dxSelectBox({ value: Lista_Datos_Tipo_Causacion[SeleccionarItem(Lista_Datos_Tipo_Causacion, 0)].Codigo });
+        $("#txtTransaccion_Tipo").dxSelectBox({ value: Lista_Datos_Tipo_Causacion[SeleccionarItem(Lista_Datos_Tipo_Causacion, 1)].Codigo });
     });
 
     $("#TxtTransaccion_PuntoVenta").dxCheckBox({
