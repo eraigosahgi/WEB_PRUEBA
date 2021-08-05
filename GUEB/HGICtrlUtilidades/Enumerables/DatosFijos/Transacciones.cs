@@ -8,21 +8,6 @@ using System.Threading.Tasks;
 namespace HGICtrlUtilidades.Enumerables.DatosFijos
 {
 
-    #region TipoCausaciones
-    public enum TipoCausaciones
-    {
-        [Description("Documentos")]
-        Documentos = 0,
-
-        [Description("Pagos")]
-        Pagos = 1,
-
-        [Description("Causaciones")]
-        Causaciones = 2
-    }
-
-    #endregion
-
     #region ValidacionF3
 
     public enum ValidacionF3

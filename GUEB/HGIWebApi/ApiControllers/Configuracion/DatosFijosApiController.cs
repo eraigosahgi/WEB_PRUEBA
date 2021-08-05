@@ -1643,9 +1643,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
                 ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(TipoCausaciones)))
+                foreach (var value in Enum.GetValues(typeof(TipoTransaccion)))
                 {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoCausaciones>((int)value)))).Split(',');
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoTransaccion>((int)value)))).Split(',');
                     item = new ObjDatosFijos();
                     item.Codigo = datos_enum[0].ToString();
                     item.Descripcion = datos_enum[1].ToString();

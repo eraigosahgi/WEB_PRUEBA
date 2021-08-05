@@ -126,6 +126,7 @@
     <Compile Include="Enumerables\DatosFijos\TipoLiquidacion.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoPersona.cs" />
     <Compile Include="Enumerables\DatosFijos\TiposTerceros.cs" />
+    <Compile Include="Enumerables\DatosFijos\TipoTransaccion.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoUsuario.cs" />
     <Compile Include="Enumerables\DatosFijos\Transacciones.cs" />
     <Compile Include="Enumerables\DatosFijos\ValorBaseConceptoNom.cs" />
