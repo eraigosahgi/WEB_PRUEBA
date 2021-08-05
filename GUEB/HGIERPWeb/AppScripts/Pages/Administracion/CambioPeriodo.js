@@ -20,7 +20,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		Set_Anyo(datos_usuario[0].IntAnoAd);
 		Set_Periodo(datos_usuario[0].IntPeriodoAd);
 		Set_Empresa(datos_usuario[0].IntEmpresaAd);
-		Set_Modo(datos_usuario[0].IntModoCo);
+		Set_Modo(String(datos_usuario[0].IntModoCo));
 		$("#TxtCambioPeriodo_ValorLetras").dxTextBox({ value: (datos_usuario[0].StrMoneda == undefined || datos_usuario[0].StrMoneda == "undefined") ? "" : datos_usuario[0].StrMoneda });
 
 
