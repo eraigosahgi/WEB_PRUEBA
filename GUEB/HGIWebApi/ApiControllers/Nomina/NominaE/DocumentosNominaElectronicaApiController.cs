@@ -41,11 +41,11 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 
 				Ctrl_NominaE ctrl_nom = new Ctrl_NominaE(auth);
 
-				string sql = ctrl_nom.ConsultarPendientes();
+				DataTable tabla = ctrl_nom.ConsultarPendientes();
 
 
 				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, ObtenerRespuesta(sql, auth));
+				return Request.CreateResponse(HttpStatusCode.OK, ObtenerRespuesta(tabla));
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -71,11 +71,11 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 
 				Ctrl_NominaE ctrl_nom = new Ctrl_NominaE(auth);
 
-				string sql = ctrl_nom.ConsultarEnviados();
+				DataTable tabla = ctrl_nom.ConsultarEnviados();
 
 
 				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, ObtenerRespuesta(sql, auth));
+				return Request.CreateResponse(HttpStatusCode.OK, ObtenerRespuesta(tabla));
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -193,16 +193,16 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 				controlador_nomina.EnviarNominaE(datos, tipo_doc, ambiente, IdsetDian);
 
 
-				string sql = string.Empty;
+				DataTable tabla = new DataTable();
 				if (tipo_doc == 0)
 				{
-					sql = controlador_nomina.QueryPendientes();
+					tabla = controlador_nomina.QueryPendientes();
 				}
 				else
 				{
-					sql = controlador_nomina.ConsultarEnviados();
+					tabla = controlador_nomina.ConsultarEnviados();
 				}
-				var resultado = ObtenerRespuesta(sql, auth);
+				var resultado = ObtenerRespuesta(tabla);
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -222,80 +222,97 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 
 
 
-		public List<RespuestaDocumentoNominaElectronica> ObtenerRespuesta(string sql, ModeloAutenticacion auth)
+		public List<RespuestaDocumentoNominaElectronica> ObtenerRespuesta(DataTable registros)
 		{
-			SqlConnection cn_db = new SqlConnection();
-			SqlCommand cmd_db = new SqlCommand();
-
-			SqlDataReader registro;
-
-			cn_db.ConnectionString = string.Format("Data Source={0}; User ID='{1}';      Password = {2}; Initial Catalog = {3}; Trusted_Connection = True; MultipleActiveResultSets = True", auth.BD_Servidor, auth.BD_Usuario, auth.BD_Clave, auth.BD_Nombre);
-			cn_db.Open();
-
-			//Retrieve records from the Employees table into a DataReader.
-			cmd_db.Connection = cn_db;
-			cmd_db.CommandText = sql;
-
-			registro = cmd_db.ExecuteReader();
-
-			List<RespuestaDocumentoNominaElectronica> Lista_RespuestaDocumentoNominaElectronica = new List<RespuestaDocumentoNominaElectronica>();
-
-			RespuestaDocumentoNominaElectronica r = new RespuestaDocumentoNominaElectronica();
-
-
-			while (registro.Read())
+			string resultado = " 1 ";
+			try
 			{
+				//SqlConnection cn_db = new SqlConnection();
+				//SqlCommand cmd_db = new SqlCommand();
 
-				//Nombre = myField["ColumnName"].ToString();
-				try
+				//SqlDataReader registro;
+
+				//cn_db.ConnectionString = string.Format("Data Source={0}; User ID='{1}';      Password = {2}; Initial Catalog = {3}; Trusted_Connection = True; MultipleActiveResultSets = True", auth.BD_Servidor, auth.BD_Usuario, auth.BD_Clave, auth.BD_Nombre);
+				//resultado += " 2 ";
+				//cn_db.Open();
+
+				//resultado += " 3 ";
+				////Retrieve records from the Employees table into a DataReader.
+				//cmd_db.Connection = cn_db;
+				//resultado += " 4 ";
+				//cmd_db.CommandText = sql;
+				//resultado += " 5 ";
+				//registro = cmd_db.ExecuteReader();
+				//resultado += " 6 ";
+
+				List<RespuestaDocumentoNominaElectronica> Lista_RespuestaDocumentoNominaElectronica = new List<RespuestaDocumentoNominaElectronica>();
+
+				RespuestaDocumentoNominaElectronica r = new RespuestaDocumentoNominaElectronica();
+
+
+				foreach (DataRow registro in registros.Rows)
 				{
 
-					r = new RespuestaDocumentoNominaElectronica();
+				
 
+				//while (registro.Read())
+				//{
 
-					r.Enviar = Convert.ToBoolean(registro["Enviar"].ToString());
-					r.Empresa = Convert.ToInt32(registro["Empresa"].ToString());
-					r.Ano = Convert.ToInt32(registro["Ano"].ToString());
-					r.Mes = Convert.ToInt32(registro["Mes"].ToString());
-					r.Empleado = registro["Empleado"].ToString();
-					r.Nombre = registro["Nombre"].ToString();
-					r.Contrato = Convert.ToInt32(registro["Contrato"].ToString());
-					r.Documento = registro["Documento"].ToString();
-
+					//Nombre = myField["ColumnName"].ToString();
 					try
 					{
-						r.IdSeguridad = string.Format("{0}_{1}_{2}_{3}_{4}_{5}", r.Empresa, r.Ano, r.Mes, r.Empleado, r.Contrato, r.Documento);
-					}
-					catch (Exception)
-					{
-						r.IdSeguridad = Guid.NewGuid().ToString();
-					}
-					try
-					{
-						r.FechaEnv = (string.IsNullOrEmpty(registro["FechaEnv"].ToString())) ? string.Empty : Convert.ToDateTime(registro["FechaEnv"].ToString()).ToString(Cl_Fecha.formato_fecha_hginet);
-					}
-					catch (Exception)
-					{
-						r.FechaEnv = string.Empty;
-					}
-					r.Pagos = Convert.ToDecimal(registro["Pagos"].ToString());
-					r.Deducciones = Convert.ToDecimal(registro["Deducciones"].ToString());
-					r.NetoPagado = Convert.ToDecimal(registro["NetoPagado"].ToString());
-					r.Mensaje = registro["Mensaje"].ToString();
 
-					Lista_RespuestaDocumentoNominaElectronica.Add(r);
+						r = new RespuestaDocumentoNominaElectronica();
 
+
+						r.Enviar = Convert.ToBoolean(registro["Enviar"].ToString());
+						r.Empresa = Convert.ToInt32(registro["Empresa"].ToString());
+						r.Ano = Convert.ToInt32(registro["Ano"].ToString());
+						r.Mes = Convert.ToInt32(registro["Mes"].ToString());
+						r.Empleado = registro["Empleado"].ToString();
+						r.Nombre = registro["Nombre"].ToString();
+						r.Contrato = Convert.ToInt32(registro["Contrato"].ToString());
+						r.Documento = registro["Documento"].ToString();
+
+						try
+						{
+							r.IdSeguridad = string.Format("{0}_{1}_{2}_{3}_{4}_{5}", r.Empresa, r.Ano, r.Mes, r.Empleado, r.Contrato, r.Documento);
+						}
+						catch (Exception)
+						{
+							r.IdSeguridad = Guid.NewGuid().ToString();
+						}
+						try
+						{
+							r.FechaEnv = (string.IsNullOrEmpty(registro["FechaEnv"].ToString())) ? string.Empty : Convert.ToDateTime(registro["FechaEnv"].ToString()).ToString(Cl_Fecha.formato_fecha_hginet);
+						}
+						catch (Exception)
+						{
+							r.FechaEnv = string.Empty;
+						}
+						r.Pagos = Convert.ToDecimal(registro["Pagos"].ToString());
+						r.Deducciones = Convert.ToDecimal(registro["Deducciones"].ToString());
+						r.NetoPagado = Convert.ToDecimal(registro["NetoPagado"].ToString());
+						r.Mensaje = registro["Mensaje"].ToString();
+
+						Lista_RespuestaDocumentoNominaElectronica.Add(r);
+
+					}
+					catch (Exception ex)
+					{
+
+
+					}
 				}
-				catch (Exception EX)
-				{
-
-
-				}
+				//}
+				//registro.Close();
+				//cn_db.Close();
+				return Lista_RespuestaDocumentoNominaElectronica;
 			}
-			//}
-			registro.Close();
-			cn_db.Close();
-			return Lista_RespuestaDocumentoNominaElectronica;
+			catch (Exception ex)
+			{
+				throw new ApplicationException(string.Format("{0} {1}", ex.Message, resultado));
+			}
 		}
 
 
