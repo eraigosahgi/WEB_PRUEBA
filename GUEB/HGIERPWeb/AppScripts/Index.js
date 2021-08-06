@@ -184,6 +184,9 @@ app.config(function ($routeProvider) {
 	.when("/InformesDeDocumentos", {
 	    templateUrl: '/Views/Pages/General/Informes/InformesDocumentos.html'
 	})
+		.when("/InformesInventario", {
+			templateUrl: '/Views/Pages/General/Informes/InformesInventarios.html'
+		})
 	.when("/InformesCostos", {
 		templateUrl: '/Views/Pages/General/Informes/InformesCostos.html'
 	})
@@ -300,201 +303,234 @@ app.config(function ($routeProvider) {
 app.controller("indexController", function ($scope, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales) {
 
 
-    $('#lblRutaPagina').text("Inicio");
+	$('#lblRutaPagina').text("Inicio");
 
-    $scope.VersionAplicativo = "2021.3";
+	$scope.VersionAplicativo = "2021.3";
 
-    SrvMenu.ObtenerMenu().then(function (Datos) {
-        $scope.Menu = Datos;
-        CargarDatosMaster();
+	SrvMenu.ObtenerMenu().then(function (Datos) {
+		$scope.Menu = Datos;
+		CargarDatosMaster();
+
+		SrvAyuda.ObtenerDiccionarioAyuda().then(function (Datos) {
+			sessionStorage.setItem("DiccionarioAyuda", JSON.stringify(Datos));
+
+			//DIccionario de Ayuda
+			dataSourceAyuda = new DevExpress.data.DataSource({
+				store: {
+					type: "array",
+					key: "Etiqueta",
+					data: JSON.parse(sessionStorage.getItem("DiccionarioAyuda"))
+					//data: sessionStorage.getItem("DiccionarioAyuda")
+				},
+				pageSize: 10000
+			});
+
+		});
+	});
 
 
-        SrvAyuda.ObtenerDiccionarioAyuda().then(function (Datos) {
-            sessionStorage.setItem("DiccionarioAyuda", JSON.stringify(Datos));
+	$scope.CambiarEmpresa = function CambiarEmpresa(datos_empresa) {
 
-            //DIccionario de Ayuda
-            dataSourceAyuda = new DevExpress.data.DataSource({
-                store: {
-                    type: "array",
-                    key: "Etiqueta",
-                    data: JSON.parse(sessionStorage.getItem("DiccionarioAyuda"))
-                    //data: sessionStorage.getItem("DiccionarioAyuda")
-                },
-                pageSize: 10000
-            });
+		var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
-        });
-    });
-
-
-    $scope.CambiarEmpresa = function CambiarEmpresa(datos_empresa) {
-
-        var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
-
-        var
+		var
 		anyo = datos_usuario[0].IntAnoAd,
 		periodo = datos_usuario[0].IntPeriodoAd,
 		empresa_codigo = datos_usuario[0].IntEmpresaAd,
 		modo = datos_usuario[0].IntModoCo,
 		valor_letras = datos_usuario[0].StrMoneda;
-        aplicacion = datos_usuario[0].Aplicacion;
+		aplicacion = datos_usuario[0].Aplicacion;
 
-        //anyo, periodo, empresa_codigo, modo, valor_letras, empresa_identificacion
-        SrvUsuarios.CambioEmpresa(anyo, periodo, datos_empresa.IntIdEmpresa, modo, valor_letras, aplicacion).then(function (response) {
+		//anyo, periodo, empresa_codigo, modo, valor_letras, empresa_identificacion
+		SrvUsuarios.CambioEmpresa(anyo, periodo, datos_empresa.IntIdEmpresa, modo, valor_letras, aplicacion).then(function (response) {
 
-            try {
-                if (response != null) {
+			try {
+				if (response != null) {
 
-                    if (response.Notificacion != null)
-                        throw new Error(response.Notificacion.Mensaje);
-                    else {
-                        if (response.JwtToken != null && response.JwtToken != "") {
-                            SessionStorageToken(response);
-                            //#!/Master.html
-                            window.location.assign('Master.html');
+					if (response.Notificacion != null) {
+						if (response.Notificacion.Codigo == 7 || response.Notificacion.Codigo == 8) {
+							SessionStorageToken(response);
+							sessionStorage.setItem("TipoAlerta", response.Notificacion.Codigo);
+							sessionStorage.setItem("CargaAlerta", 1);
+							sessionStorage.setItem("MensajeCargaAlerta", response.Notificacion.Mensaje);
+							window.location.assign('Master.html');
+						}
+						else
+							throw new Error(response.Notificacion.Mensaje);
+					}
+					else {
+						if (response.JwtToken != null && response.JwtToken != "") {
+							SessionStorageToken(response);
+							//#!/Master.html
+							window.location.assign('Master.html');
 
-                        } else {
-                            LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
-                        }
-                    }
+						} else {
+							LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
+						}
+					}
 
-                }
-            } catch (e) {
-                $('#wait').hide();
-                swal.fire({
-                    title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-                });
-            }
+				}
+			} catch (e) {
+				$('#wait').hide();
+				swal.fire({
+					title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
+			}
 
-        }, function errorCallback(response) {
-            $('#wait').hide();
-            swal.fire({
-                title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-            });
-        });
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			swal.fire({
+				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+			});
+		});
 
-    };
+	};
 
-    $scope.CambiarAplicacion = function CambiarAplicacion(datos_app) {
+	$scope.CambiarAplicacion = function CambiarAplicacion(datos_app) {
 
-        if (datos_app.Notificacion)
-
-
-            SrvUsuarios.CambioModulo(datos_app.AplicacionCodigo).then(function (response) {
-
-                try {
-                    if (response != null) {
-
-                        if (response.Notificacion != null)
-                            throw new Error(response.Notificacion.Mensaje);
-                        else {
-                            if (response.JwtToken != null && response.JwtToken != "") {
-                                sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
-                                SessionStorageToken(response);
-                                //#!/Master.html
-                                window.location.assign('Master.html');
-
-                            } else {
-                                LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
-                            }
-                        }
-
-                    }
-                } catch (e) {
-                    $('#wait').hide();
-                    swal.fire({
-                        title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-                    });
-                }
-
-            }, function errorCallback(response) {
-                $('#wait').hide();
-                swal.fire({
-                    title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-                });
-            });
-
-    };
-
-    function CargarDatosMaster() {
-
-        var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
-        var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
-        var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
-
-        if (lista_empresas != undefined || lista_empresas != null) {
-            $scope.ListadoEmpresas = lista_empresas;
-
-            if (datos_usuario != undefined || datos_usuario != null) {
-                $('#LblUsuarioNombre').text(datos_usuario[0].StrNombre);
-                $('#LblUsuarioCodigo').text(datos_usuario[0].StrIdUsuario);
-                $('#LblUsuarioMail').text(datos_usuario[0].StrMail);
-
-                for (var i = 0; i < lista_empresas.length; i++) {
-                    if (datos_usuario[0].IntEmpresaAd == lista_empresas[i].IntIdEmpresa)
-                        $('#LblEmpresaAutenticada').text(lista_empresas[i].StrEmpresa);
-                }
-            }
-        }
-
-        if (datos_usuario != undefined || datos_usuario != null)
-            sessionStorage.setItem("AplicacionCodigo", datos_usuario[0].Aplicacion);
-
-        if (lista_modulos != undefined || lista_modulos != null) {
-            $scope.ListadoAplicaciones = lista_modulos;
-
-            var cod_app = sessionStorage.getItem("AplicacionCodigo");
-            if (cod_app == null) {
-                $('#LblAplicacionActual').text(lista_modulos[0].AplicacionDescripcion);
-            }
-            else {
-                for (var i = 0; i < lista_modulos.length; i++) {
-                    if (lista_modulos[i].AplicacionCodigo == cod_app)
-                        $('#LblAplicacionActual').text(lista_modulos[i].AplicacionDescripcion);
-                }
-            }
-        }
-
-    };
-
-    $scope.CerrarSession = function () {
-        SrvUsuarios.CerrarSession().then(function (Datos) {
-            sessionStorage.clear();
-            window.location.assign("../../Views/Pages/Login/Autenticacion.html");
-        });
-    }
+		if (datos_app.Notificacion)
 
 
-    var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+			SrvUsuarios.CambioModulo(datos_app.AplicacionCodigo).then(function (response) {
+
+				try {
+					if (response != null) {
+
+						if (response.Notificacion != null) {
+							if (response.Notificacion.Codigo == 7 || response.Notificacion.Codigo == 8) {
+								sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
+								SessionStorageToken(response);
+								sessionStorage.setItem("TipoAlerta", response.Notificacion.Codigo);
+								sessionStorage.setItem("CargaAlerta", 1);
+								sessionStorage.setItem("MensajeCargaAlerta", response.Notificacion.Mensaje);
+								window.location.assign('Master.html');
+							}
+							else
+								throw new Error(response.Notificacion.Mensaje);
+						}
+						else {
+							if (response.JwtToken != null && response.JwtToken != "") {
+								sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
+								SessionStorageToken(response);
+								//#!/Master.html
+								window.location.assign('Master.html');
+
+							} else {
+								LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
+							}
+						}
+
+					}
+				} catch (e) {
+					$('#wait').hide();
+					swal.fire({
+						title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+					});
+				}
+
+			}, function errorCallback(response) {
+				$('#wait').hide();
+				swal.fire({
+					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
+			});
+
+	};
+
+	function CargarDatosMaster() {
+
+		var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
+		var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+		var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+
+		if (lista_empresas != undefined || lista_empresas != null) {
+			$scope.ListadoEmpresas = lista_empresas;
+
+			if (datos_usuario != undefined || datos_usuario != null) {
+				$('#LblUsuarioNombre').text(datos_usuario[0].StrNombre);
+				$('#LblUsuarioCodigo').text(datos_usuario[0].StrIdUsuario);
+				$('#LblUsuarioMail').text(datos_usuario[0].StrMail);
+
+				for (var i = 0; i < lista_empresas.length; i++) {
+					if (datos_usuario[0].IntEmpresaAd == lista_empresas[i].IntIdEmpresa)
+						$('#LblEmpresaAutenticada').text(lista_empresas[i].StrEmpresa);
+				}
+			}
+		}
+
+		if (datos_usuario != undefined || datos_usuario != null)
+			sessionStorage.setItem("AplicacionCodigo", datos_usuario[0].Aplicacion);
+
+		if (lista_modulos != undefined || lista_modulos != null) {
+			$scope.ListadoAplicaciones = lista_modulos;
+
+			var cod_app = sessionStorage.getItem("AplicacionCodigo");
+			if (cod_app == null) {
+				$('#LblAplicacionActual').text(lista_modulos[0].AplicacionDescripcion);
+			}
+			else {
+				for (var i = 0; i < lista_modulos.length; i++) {
+					if (lista_modulos[i].AplicacionCodigo == cod_app)
+						$('#LblAplicacionActual').text(lista_modulos[i].AplicacionDescripcion);
+				}
+			}
+		}
+
+		CargarAlertaNofificacion();
+	};
+
+	function CargarAlertaNofificacion() {
+		if (sessionStorage.getItem("CargaAlerta") == 1) {
+			if (sessionStorage.getItem("TipoAlerta") == 7) {
+				LoadSwalRedirect('warning', 'Notificación', sessionStorage.getItem("MensajeCargaAlerta") + "<br />¿Desea Actualizar la Información?", 'btn btn-warning', 'Aceptar', 'Master.html#!/CambioPeriodo');
+			} else if (sessionStorage.getItem("TipoAlerta") == 8)
+				LoadSwalBasic('warning', 'Notificación', sessionStorage.getItem("MensajeCargaAlerta") + "<br />Seleccione una empresa en el menú superior para continuar.", 'btn btn-warning', 'Aceptar');
+
+			sessionStorage.removeItem("TipoAlerta");
+			sessionStorage.removeItem("CargaAlerta");
+			sessionStorage.removeItem("MensajeCargaAlerta");
+
+		}
+	}
+
+	$scope.CerrarSession = function () {
+		SrvUsuarios.CerrarSession().then(function (Datos) {
+			sessionStorage.clear();
+			window.location.assign("../../Views/Pages/Login/Autenticacion.html");
+		});
+	}
+
+
+	var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
 
 
-    SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
-        Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado, datos_usuario[0].IntModoCo);
-    });
+	SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
+		Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado, datos_usuario[0].IntModoCo);
+	});
 
-    try {
-        //Actualizar Parametros Generales Config
-        $rootScope.ActualizarParametrosGeneralesConfig = function () {
-            SrvParametrosGenerales.Obtener().then(function (data) {
-                var d = data.Datos;
-                ptro_gen_valor_decimales = d.IntDecimalesAdm;
-                ptro_gen_valor_decimales_d = d.IntDecimalesAdmD;
-                ptro_gen_precio_decimales = d.IntDecimalesPrecio;
-                ptro_gen_cantidad_decimales = d.IntDecimalesCan;
-                ptro_gen_porcentaje_decimales = d.IntDecimalesPorcentaje;
-                ptro_gen_IntInventarioLote = d.IntInventarioLote;
-                ptro_gen_IntInvTalla = d.IntInvTalla;
-                ptro_gen_IntInvColor = d.IntInvColor;
-                ptro_gen_IntDecimalesNom = d.IntDecimalesNom;
-            });
-        }
-        //Actualizar 
-        $rootScope.ActualizarParametrosGeneralesConfig();
+	try {
+		//Actualizar Parametros Generales Config
+		$rootScope.ActualizarParametrosGeneralesConfig = function () {
+			SrvParametrosGenerales.Obtener().then(function (data) {
+				var d = data.Datos;
+				ptro_gen_valor_decimales = d.IntDecimalesAdm;
+				ptro_gen_valor_decimales_d = d.IntDecimalesAdmD;
+				ptro_gen_precio_decimales = d.IntDecimalesPrecio;
+				ptro_gen_cantidad_decimales = d.IntDecimalesCan;
+				ptro_gen_porcentaje_decimales = d.IntDecimalesPorcentaje;
+				ptro_gen_IntInventarioLote = d.IntInventarioLote;
+				ptro_gen_IntInvTalla = d.IntInvTalla;
+				ptro_gen_IntInvColor = d.IntInvColor;
+				ptro_gen_IntDecimalesNom = d.IntDecimalesNom;
+			});
+		}
+		//Actualizar 
+		$rootScope.ActualizarParametrosGeneralesConfig();
 
-    } catch (e) {
+	} catch (e) {
 
-    }
+	}
 
 });
 
