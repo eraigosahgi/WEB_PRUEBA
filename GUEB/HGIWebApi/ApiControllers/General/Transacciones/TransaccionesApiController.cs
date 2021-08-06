@@ -700,7 +700,7 @@ namespace HGIWebApi.ApiControllers
 		}
 
 
-		
+
 
 		// GET: api/TransaccionesApi
 		[JwtAuthentication]
@@ -788,7 +788,8 @@ namespace HGIWebApi.ApiControllers
 					fecha_inicial_periodo = calendario.DatFechaInicial,
 					fecha_final_periodo = calendario.DatFechaFinal,
 					observaciones = transaccion.StrObservaciones,
-					existencia = (transaccion.IntMuestraExistencias == 1) ? true : false
+					existencia = (transaccion.IntMuestraExistencias == 1) ? true : false,
+					control_existencias = transaccion.IntControlExistencias
 				};
 
 				//Respuesta exitosa
