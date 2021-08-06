@@ -210,7 +210,7 @@ namespace WebApi.Jwt
 								case 25:
 									{
 										authentication.App_Parametros = new AutenticacionParametros();
-										authentication.App_Parametros.NumeroEmpresasApp = empresa_actual_modulo;
+										authentication.App_Parametros.UsuarioCodigoEmpresa = empresa_actual_modulo;
 
 										Ctrl_CalendarioNom ctrl_calendario_nom = new Ctrl_CalendarioNom(authentication);
 										TblCalendarioNom datos_calendario_nom = ctrl_calendario_nom.Consultar(anyo_actual_modulo, periodo_actual_modulo);
