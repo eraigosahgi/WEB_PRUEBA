@@ -14,8 +14,7 @@ var
 Datos_TomaFisica_Bodega,
 Datos_TomaFisica_Fisico,
 Datos_TomaFisica_Producto,
-Datos_TomaFisica_Precio1
-
+Datos_TomaFisica_Precio1;
 
 var detalle_toma_fisica_en_blanco = {
     habilitar_documento: true,
@@ -29,6 +28,10 @@ var detalle_toma_fisica_en_blanco = {
 };
 
 app.controller('TomaFisicaController', function TomaFisicaController($scope, $rootScope, $location, SrvComboTabla, SrvTomaFisica, SrvBodegas) {
+
+    var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+
 
     $('#lbltituloPagina').text("Toma Fisica");
     $('#lblRutaPagina').text("TomaFisica");
@@ -52,14 +55,14 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
         LargoTexto: 8,
         Campo_Seguridad: "IdSeguridad",
         Nombre_Function: "TeclaEnterTomaFisico_Bodegas();",
-        Nombre_Function: "CrearNuevoDetalle();",
+        //Nombre_Function: "CrearNuevoDetalle();",
         Grupo_Validacion: "ValidarGestionTomaFisica"
     }
 ).then(function (Datos) {
     $scope.TxtTomaFisica_Bodega = Datos;
     setTimeout(function () {
         $("#txt_filtro_TomaFisica_Bodega").focus();
-    }, 1000)
+    }, 500)
 });
 
 
@@ -75,14 +78,15 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
 
     $("#BtnCargar").dxButton({
-        tabIndex: 4,
+        tabIndex: 2,
         icon: 'search',
         text: "Cargar",
         type: "danger",
         validationGroup: ValidarGestionTomaFisica,
         onClick: function (e) {
-            SrvTomaFisica.ObtenerBodega(txt_hgi_TomaFisica_Bodega).then(function (response) {
+            SrvTomaFisica.ObtenerBodega(txt_hgi_TomaFisica_Bodega, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
                 ObtenerBodega(response.Datos);
+
             });
 
             var filtros = {
@@ -109,7 +113,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
 
     $("#TomaFisica_Producto").dxTextBox({
-        tabIndex: 2,
+        //tabIndex: 2,
         readOnly: true,
         name: "controlTomaFisica_Producto",
         onValueChanged: function (data) {
@@ -119,8 +123,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
 
     $("#TomaFisica_Precio1").dxNumberBox({
-        tabIndex: 3,
-        //format: "#,##0.00",
+        //tabIndex: 3,
         readOnly: true,
         name: "controlTomaFisica_Precio1",
         onValueChanged: function (data) {
@@ -173,6 +176,9 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
             IntFisico: data.IntFisico,
             StrObservaciones: data.StrObservaciones,
             IntImprimir: data.IntImprimir,
+            IntAno: data.IntAno,
+            IntPeriodo: data.IntPeriodo,
+
 
         });
 
@@ -186,6 +192,8 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                     IntFisico: data.IntFisico,
                     StrObservaciones: data.StrObservaciones,
                     IntImprimir: data.IntImprimir,
+                    IntAno: data.IntAno,
+                    IntPeriodo: data.IntPeriodo
 
 
                 }];
@@ -195,24 +203,22 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
             Detalle_actualizado_Toma_Fisica(index);
             //CrearNuevoDetalle(detalle_toma_fisica_en_blanco.detalles);
 
-            SrvTomaFisica.ObtenerBodega(txt_hgi_TomaFisica_Bodega).then(function (response) {
+            SrvTomaFisica.ObtenerBodega(txt_hgi_TomaFisica_Bodega, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
                 ObtenerBodega(response.Datos);
 
             });
         });
 
-
-
-
     }
+
+
+
 
     ObtenerBodega("");
 
     function ObtenerBodega(data) {
 
         TomaFisica_Storage = [];
-
-
 
         if (data == undefined || data == "") {
             documento_productos = detalle_toma_fisica_en_blanco.detalles;
@@ -241,6 +247,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
             scrolling: {
                 mode: "virtual"
             },
+
             onFocusedCellChanging: function (e) {
                 var registro_anterior = e.prevRowIndex + 1;
                 var registro_actual = e.newRowIndex + 1;
@@ -251,6 +258,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                             var datos = $("#txtDocumento_Detalle_Boton_" + registro_anterior);
                             if (datos[0].accessKey == "si") {
                                 ActualizarDocumentoDetalle(e.rows[e.prevRowIndex].data, registro_anterior);
+
                             }
                         } catch (e) {
                         }
@@ -259,13 +267,6 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
             },
             onContentReady: function (e) {
 
-                $("input[type=text]").focus(function () {
-                    this.select();
-                });
-                //Texto seleccionado al tener Foco
-                $("input[type=number]").focus(function () {
-                    this.select();
-                });
                 $('#gridTomaFisica tr td').keydown(function (data) {
                     if (data.keyCode == 13 || data.keyCode == 113) {
                         var dato = data.target;
@@ -302,37 +303,20 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                         .appendTo(container);
                 },
             },
-            ////Botón Eliminar
             //{
             //    caption: "",
-            //    width: "3%",
+            //    dataField: "IdSeguridad",
+            //    width: "0.1%",
+            //    visible: true,
             //    cellTemplate: function (container, options) {
-
-            //        Eliminar = (options.data.IdSeguridad != undefined && options.data.IdSeguridad != "" && data.habilitar_documento) ? "visibility" : "hidden";
-
-            //        $("<div>")
-            //        .append(
-            //                $('<a style="display: inline-block; visibility:' + Eliminar + '; margin-top:10px;" title="Eliminar Producto" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
-            //                    onClick: function () {
-            //                        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalle, options.data.IdSeguridad);
-            //                    }
-            //                }).removeClass("dx-button dx-button-normal dx-widget")
-            //        )
-            //            .append($(""))
+            //        $('<hidden>')
+            //            .append($('<hidden  id="txtIdSeguridad_' + consecutivoProducto + '">' + options.data.IdSeguridad + '</hidden>'))
             //            .appendTo(container);
-            //    }
+            //    },
             //},
-            {
-                caption: "",
-                dataField: "IdSeguridad",
-                width: "0.1%",
-                visible: true,
-                cellTemplate: function (container, options) {
-                    $('<hidden>')
-                        .append($('<hidden  id="txtIdSeguridad_' + consecutivoProducto + '">' + options.data.IdSeguridad + '</hidden>'))
-                        .appendTo(container);
-                },
-            },
+
+
+            //Producto
             {
                 caption: "Producto",
                 dataField: "StrProducto",
@@ -341,15 +325,18 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                 allowSorting: false,
                 //disabled: !data.habilitar_documento,
                 cellTemplate: function (container, options) {
+
                     Documento_Indice++;
                     $('<div id="txtDocumento_Detalle_Producto_' + consecutivoProducto + '"></div>').dxTextBox({
 
                         value: options.data.StrProducto,
-                        name: "txtDocumento_Detalle_Producto_" + consecutivoProducto,
-                        //disabled: !data.habilitar_documento,
                         inputAttr: {
-                            id: "txtDocumento_Detalle_Producto_cursor_" + consecutivoProducto,
+                            name: "txtDocumento_Detalle_Producto_" + consecutivoProducto,
+                            //disabled: !data.habilitar_documento,
+                            id: "txtDocumento_Detalle_Producto_cursor_" + consecutivoProducto
                         },
+
+
                         tabIndex: Documento_Indice,
                         accessKey: "codigo_producto",
 
@@ -362,6 +349,12 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                                 //ActualizarDocumentoDetalle(detalle);
                                 Detalle_Pendiente_Por_Actualizar_Toma_Fisica(options.row.rowIndex + 1);
                             }
+                        },
+                        onFocusIn: function (data) {
+                            if ($('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == "" || $('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == undefined) {
+                                ValidarCodigo(options.row.rowIndex + 1);
+                            }
+
                         },
                         onFocusOut: function (data) {
                             if ($('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == "" || $('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == undefined) {
@@ -386,14 +379,13 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                             }
                         }]
 
-
                     }).dxValidator({
                         validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto,
                         validationRules: [
                         {
                             type: "required",
                             min: configuracion_transaccion_documento.det_Fisico_minima,
-                            message: "La Fisico minima es " + configuracion_transaccion_documento.det_Fisico_minima
+                            message: "El producto es " + configuracion_transaccion_documento.det_Fisico_minima
                         },
                          {
                              type: "stringLength",
@@ -408,7 +400,6 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                 caption: "Fisico",
                 dataField: "IntFisico",
                 width: "9%",
-                format: "#,##0.00",
                 allowFiltering: false,
                 allowSorting: false,
                 //disabled: !data.habilitar_documento,
@@ -433,31 +424,31 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                                 Detalle_Pendiente_Por_Actualizar_Toma_Fisica(options.row.rowIndex + 1);
                             }
                         },
-                        onKeyDown: function (data) {
-                            if (data.event.key == "Enter") {
+                        //onKeyDown: function (data) {
+                        //    if (data.event.key == "Enter") {
 
-                            }
-                        }
+                        //    }
+                        //}
 
 
                     })
                     .dxValidator({
                         validationGroup: ValidarGestionTomaFisica,
-                    	validationRules: [{
-                    		type: "numeric",
-                    		message: "El campo debe ser numérico"
-                    	}, {
+                        validationRules: [{
+                            type: "numeric",
+                            message: "El campo debe ser numérico"
+                        }, {
 
-                    	    type: "required",
-                    	    min: configuracion_transaccion_documento.det_Fisico_minima,
-                    	    message: "La Fisico minima es " +configuracion_transaccion_documento.det_Fisico_minima
-                    	}
+                            type: "required",
+                            min: configuracion_transaccion_documento.det_Fisico_minima,
+                            message: "El Fisico minimo es " + configuracion_transaccion_documento.det_Fisico_minima
+                        }
                         //, {
                     	//	type: "range",
                     	//	min: configuracion_transaccion_documento.det_Fisico_minima,
                     	//	message: "La Fisico minima es " + configuracion_transaccion_documento.det_Fisico_minima
                         //}
-                    	]
+                        ]
                     })
                     .appendTo(container);
                 },
@@ -568,59 +559,15 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                         }
                     }).appendTo(container);
                 }
-            },
-
-            //
-
-            //Boton Guardar
-            {
-                width: "5%",
-                //disabled: !data.habilitar_documento,
-                cellTemplate: function (container, options) {
-                    //Documento_Indice++;
-                    $("<div id='txtDocumento_Detalle_Boton_" + consecutivoProducto + "' style='display:none;'></div>").dxButton({
-                        icon: "check",
-                        type: "success",
-                        name: "txtDocumento_Detalle_Boton" + consecutivoProducto,
-                        id: "txtDocumento_Detalle_Boton" + consecutivoProducto,
-                        //disabled: !data.habilitar_documento,
-                        validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto,
-                        inputAttr: {
-                            id: "txtDocumento_Detalle_Boton" + consecutivoProducto,
-                            style: "width: 100%; text-align:center;",
-                        },
-                        accessKey: "No",
-                        onClick: function (e) {
-                            var result = e.validationGroup.validate();
-                            if (result.isValid) {
-                                if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
-                                    GuardarTomaFisica(detalle, options.row.rowIndex + 1);
-                                    $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
-                                } else {
-                                    ActualizarDocumentoDetalle(options.data, (options.row.rowIndex + 1));
-                                }
-                            } else {
-                                DevExpress.ui.notify("Debe validar los campos que estan en color rojo para poder guardar", 'error', 3000);
-                            }
-
-                        },
-                        onContentReady: function (e) {
-
-                            setTimeout(function () {
-                                $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
-                            }
-                            , 200);
-
-                        }
-                    }).appendTo(container);
-                },
-
-            }
-            ]
+            }]
         });
 
         //Crear Nueva linea en blanco
         CrearNuevoDetalle(detalle_toma_fisica_en_blanco.detalles);
+        //Focus columna producto
+        setTimeout(function () {
+            $("#txtDocumento_Detalle_Producto_cursor_1").focus();
+        }, 50);
 
 
     }
@@ -654,7 +601,11 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
     //Tecla Enter Terceros
     $scope.TeclaEnterTomaFisico_BodegasCtrl = function (data) {
-        TeclaEnterToma_Fisico("txt_filtro_TomaFisica_Bodega");
+        //TeclaEnterToma_Fisico("txt_filtro_TomaFisica_Bodega");
+        SrvTomaFisica.ObtenerBodega(txt_hgi_TomaFisica_Bodega, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
+            ObtenerBodega(response.Datos);
+
+        });
     }
 
 
@@ -723,10 +674,10 @@ app.controller('F4TomaFisicaController', function F4TomaFisicaController($scope,
                     caption: "Descripcion",
                     dataField: "Descripcion"
                 }
-                //, {
-                //	caption: "Precio",
-                //	dataField: "Precio"
-                //}
+                , {
+                    caption: "Precio",
+                    dataField: "Precio"
+                }
                 ]
             });
 
@@ -747,12 +698,10 @@ app.controller('F4TomaFisicaController', function F4TomaFisicaController($scope,
         fLen = Datos_F4_Producto.length;
         var ProductoExiste = false;
         for (i = 0; i < fLen; i++) {
-            if (Datos_F4_Producto[i].Codigo == Codigo) {
-                $("#txtDocumento_Detalle_Producto_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Producto[i].Codigo });
-                //$('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text(Datos_F4_Producto[i].Descripcion.toString());
-                //$("#txtDocumento_Detalle_Cantidad_" + documento_idControlProducto).dxNumberBox({ value: 1 });
-                //$("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].Precio });
 
+            if (Datos_F4_Producto[i].Codigo == Codigo) {
+
+                $("#txtDocumento_Detalle_Producto_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Producto[i].Codigo });
                 $('#TomaFisica_Producto').dxTextBox({ value: Datos_F4_Producto[i].Descripcion.toString() });
                 $("#TomaFisica_Precio1").dxNumberBox({ value: Datos_F4_Producto[i].Precio });
                 documento_detalle_activo.StrProducto = Codigo;
@@ -760,10 +709,13 @@ app.controller('F4TomaFisicaController', function F4TomaFisicaController($scope,
                 ProductoExiste = true;
                 break;
             }
+
         }
 
         if (ProductoExiste == false) {
             //$('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text("");
+
+
             $('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).focus();
 
             $('#TomaFisica_Producto').dxTextBox({ value: "" });
@@ -774,6 +726,7 @@ app.controller('F4TomaFisicaController', function F4TomaFisicaController($scope,
         }
         return true;
     }
+
 
 });
 

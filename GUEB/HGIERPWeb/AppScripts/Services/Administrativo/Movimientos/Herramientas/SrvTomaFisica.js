@@ -14,8 +14,8 @@
     }
 
     //Obtener la bodega
-    this.ObtenerBodega = function (codigo_bodega) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/ConsultarBodega?codigo_bodega=' + codigo_bodega).then(function (response) {
+    this.ObtenerBodega = function ( codigo_bodega, anyo, periodo) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/ConsultarBodega?codigo_bodega=' + codigo_bodega + '&anyo=' + anyo + '&periodo=' + periodo).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

@@ -879,13 +879,21 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         else
                             data.value = 0;
                         Datos_IntActualizacionAutomatica = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntActualizacionAutomatica = datos.IntActualizaPrecioAuto;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Redondear");
+                        }
                     }
+
 
                 });
 
                 $("#TxtParametrosGenerales_Redondear").dxSelectBox({
                     dataSource: new DevExpress.data.ArrayStore({
-                        key: "Codigo",
+                        key: "ID",
                         data: datos_Intredondear
                     }),
                     tabIndex: 12,
@@ -898,12 +906,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     },
                     onContentReady: function (data) {
                         Datos_IntRedondear = datos.IntReordenar;
-                    }, onKeyDown: function (data) {
-                        if (data.event.key == "Enter") {
-                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Redondear");
-                        }
                     }
-
 
                 });
 

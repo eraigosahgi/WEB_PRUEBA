@@ -96,7 +96,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         [JwtAuthentication]
         [HttpGet]
         [Route("api/TomaFisica/ConsultarBodega")]
-        public HttpResponseMessage ConsultarBodega(string codigo_bodega)
+        public HttpResponseMessage ConsultarBodega(string codigo_bodega,short anyo , short periodo)
         {
             try
             {
@@ -105,7 +105,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
                 Ctrl_TomaFisica _TomaFisica = new Ctrl_TomaFisica(auth);
 
-                List<TblFisico> datos = _TomaFisica.ConsultarBodega(codigo_bodega);
+                List<TblFisico> datos = _TomaFisica.ConsultarBodega(codigo_bodega, anyo, periodo);
 
                 object resultado = new
                 {
