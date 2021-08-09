@@ -40,6 +40,8 @@ namespace HGICtrlFormatos.Informes
 		public int AnchoCombo9 { get; set; }
 		//*************** Propiedadades CboColumnas ***************
 
+		public int RgTipo1 { get; set; }
+
 		public int OperacionBoton { get; set; }
 		public bool Observaciones { get; set; }
 		public DateTime Fecha_Desde { get; set; }

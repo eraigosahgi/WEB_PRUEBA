@@ -70,6 +70,7 @@
     </Compile>
     <Compile Include="Ecommerce\Ctrl_EcommerceComprador.cs" />
     <Compile Include="Ecommerce\Ctrl_EcommerceDoc.cs" />
+    <Compile Include="Informes\Cl_FuncionesInv.cs" />
     <Compile Include="Informes\Ctrl_Inventarios.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosDocAdicionalDIAN.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosNotasDIAN.cs" />

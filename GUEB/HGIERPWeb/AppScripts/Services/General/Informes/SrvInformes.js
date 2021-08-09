@@ -24,8 +24,18 @@ app.service('SrvInformes', function ($http, $location, $q) {
 	}
 
 	//Campos ICostos
-	this.ConsultarCamposCostos = function (informe) {
+	this.ObtenerCamposCostos = function (informe) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/InformeCostos/ConsultarCamposCostos?informe=' + informe).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Campos Inventarios
+	this.ObtenerCamposInventarios = function (informe) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/InformeInventarios/ConsultarCamposInventarios?informe=' + informe).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

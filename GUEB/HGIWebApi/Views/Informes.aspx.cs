@@ -60,7 +60,21 @@ namespace HGIWebApi.Views
 								}
 								break;
 							}
-							//Informes Costos
+							//Informes Inventarios
+						case "2310413":
+							{
+								Ctrl_IInventarios IInventarios = new Ctrl_IInventarios(auth, tblempresa);
+								try
+								{
+									Inf = IInventarios.GenerarInforme(Inf, auth, condicion_grupo_reporte);
+								}
+								catch (Exception ex)
+								{
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes. {0}", ex.Message));
+								}
+								break;
+							}
+						//Informes Costos
 						case "2310411":
 							{
 								Ctrl_ICostos ICostos = new Ctrl_ICostos(auth, tblempresa);

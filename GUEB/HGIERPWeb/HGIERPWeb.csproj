@@ -228,6 +228,7 @@
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Documentos.js" />
     <Content Include="AppScripts\Pages\General\Informes\InformesCostos.js" />
     <Content Include="AppScripts\Pages\General\Informes\InformesDocumentos.js" />
+    <Content Include="AppScripts\Pages\General\Informes\InformesInventarios.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Barrios.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Bodegas.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\CentrosCostos.js" />
@@ -3269,6 +3270,7 @@
     <Content Include="Views\Pages\General\F4_Productos.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\BancosConsulta.html" />
     <Content Include="Views\Pages\General\Informes\InformesCostos.html" />
+    <Content Include="Views\Pages\General\Informes\InformesInventarios.html" />
     <Content Include="Views\Pages\General\Localizacion\BodegasConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\BodegasGestion.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\ConceptosPagoConsulta.html" />
@@ -3454,7 +3456,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55636/</IISUrl>
+          <IISUrl>http://localhost:56624/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

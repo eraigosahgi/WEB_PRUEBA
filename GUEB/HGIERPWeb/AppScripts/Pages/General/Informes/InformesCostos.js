@@ -7,10 +7,10 @@ var IdSeleccionado;
 
 app.controller('InformesCostosController', function InformesCostosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes) {
 
-	var txt_hgi_Fecha_Desde_Informe_Documentos = new Date().toDateString();
-	var txt_hgi_Fecha_Hasta_Informe_Documentos = new Date().toDateString();
-	var txt_hgi_Informe_Documentos;
-	var txt_hgi_Tipo_Fecha_Informe_Documentos = "Periodo";
+	var txt_hgi_Fecha_Desde_Informe_Costos = new Date().toDateString();
+	var txt_hgi_Fecha_Hasta_Informe_Costos = new Date().toDateString();
+	var txt_hgi_Informe_Costos;
+	var txt_hgi_Tipo_Fecha_Informe_Costos = "Periodo";
 	var txt_hgi_Expresado_En = "Pesos";
 	var combotablaGenerico;
 
@@ -34,11 +34,11 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 			displayExpr: "Descripcion",
 			valueExpr: "Opcion",
 			onValueChanged: function (data) {
-				txt_hgi_Informe_Documentos = data.value;
+				txt_hgi_Informe_Costos = data.value;
 				//*******************
-				if (txt_hgi_Informe_Documentos) {
+				if (txt_hgi_Informe_Costos) {
 
-					SrvInformes.ConsultarCamposCostos(txt_hgi_Informe_Documentos).then(function (result) {
+					SrvInformes.ObtenerCamposCostos(txt_hgi_Informe_Costos).then(function (result) {
 						CargarFiltros(result);
 						dataGrid.option({ disabled: false });
 					});
@@ -170,16 +170,16 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 							dataGrid._options.dataSource[6].Texto = "*";
 						}
 
-						if (txt_hgi_Tipo_Fecha_Informe_Documentos == "Fecha")
-							txt_hgi_Fecha_Hasta_Informe_Documentos = txt_hgi_Fecha_Desde_Informe_Documentos;
+						if (txt_hgi_Tipo_Fecha_Informe_Costos == "Fecha")
+							txt_hgi_Fecha_Hasta_Informe_Costos = txt_hgi_Fecha_Desde_Informe_Costos;
 
 						var reporte = {
-							InformePadre: "2310411",
-							Informe: txt_hgi_Informe_Documentos,
+							InformePadre: "2310422",
+							Informe: txt_hgi_Informe_Costos,
 							ExpresadoEn: txt_hgi_Expresado_En,
-							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Documentos,
-							Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Documentos,
-							Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Documentos,
+							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Costos,
+							Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Costos,
+							Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Costos,
 							AGrupoRep: dataGrid._options.dataSource
 						}
 
@@ -221,7 +221,7 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 			value: data_fechas[0],
 			layout: "horizontal",
 			onValueChanged: function (data) {
-				txt_hgi_Tipo_Fecha_Informe_Documentos = data.value;
+				txt_hgi_Tipo_Fecha_Informe_Costos = data.value;
 				if (data.value == "Periodo") {
 					$("#FechaDesde").dxDateBox({ visible: false });
 					$("#FechaHasta").dxDateBox({ visible: false });
@@ -247,9 +247,9 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 			displayFormat: "yyyy-MM-dd",
 			onValueChanged: function (data) {
 				if (data.value == "" || data.value == null) {
-					txt_hgi_Fecha_Desde_Informe_Documentos = null;
+					txt_hgi_Fecha_Desde_Informe_Costos = null;
 				} else {
-					txt_hgi_Fecha_Desde_Informe_Documentos = new Date(data.value).toDateString();
+					txt_hgi_Fecha_Desde_Informe_Costos = new Date(data.value).toDateString();
 				}
 			},
 			onKeyDown: function (data) { }
@@ -262,9 +262,9 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 			displayFormat: "yyyy-MM-dd",
 			onValueChanged: function (data) {
 				if (data.value == "" || data.value == null) {
-					txt_hgi_Fecha_Hasta_Informe_Documentos = null;
+					txt_hgi_Fecha_Hasta_Informe_Costos = null;
 				} else {
-					txt_hgi_Fecha_Hasta_Informe_Documentos = new Date(data.value).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_Costos = new Date(data.value).toDateString();
 				}
 			}
 			, onKeyDown: function (data) {
@@ -390,7 +390,7 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 							LargoTexto: 9,
 							EsFiltro: true,
 							index: 99999999,
-							Nombre_Function: "TeclaEnterInformeDocumentos_" + options.data.ID + "();",
+							Nombre_Function: "TeclaEnterInformeCostos_" + options.data.ID + "();",
 						}).then(function (Datos) {
 							$(Datos).appendTo(container);
 							setTimeout(function (e) {
@@ -582,7 +582,7 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 
 		function MostrarFiltros() {
 
-			if (txt_hgi_Informe_Documentos == "23104117") {
+			if (txt_hgi_Informe_Costos == "23104227") {
 				$("#RBFechas").dxRadioGroup({
 					value: data_fechas[1],
 				});
@@ -711,49 +711,49 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 
 		}
 
-		$scope.TeclaEnterInformeDocumentos_1Ctrl = function (valor) {
+		$scope.TeclaEnterInformeCostos_1Ctrl = function (valor) {
 			dataGrid._options.dataSource[0].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_2').focus();
 			}, 1000);
 		}
 
-		$scope.TeclaEnterInformeDocumentos_2Ctrl = function (valor) {
+		$scope.TeclaEnterInformeCostos_2Ctrl = function (valor) {
 			dataGrid._options.dataSource[1].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_3').focus();
 			}, 1000);
 		}
 
-		$scope.TeclaEnterInformeDocumentos_3Ctrl = function (valor) {
+		$scope.TeclaEnterInformeCostos_3Ctrl = function (valor) {
 			dataGrid._options.dataSource[2].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_4').focus();
 			}, 1000);
 		}
 
-		$scope.TeclaEnterInformeDocumentos_4Ctrl = function (valor) {
+		$scope.TeclaEnterInformeCostos_4Ctrl = function (valor) {
 			dataGrid._options.dataSource[3].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_5').focus();
 			}, 1000);
 		}
 
-		$scope.TeclaEnterInformeDocumentos_5Ctrl = function (valor) {
+		$scope.TeclaEnterInformeCostos_5Ctrl = function (valor) {
 			dataGrid._options.dataSource[4].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_6').focus();
 			}, 1000);
 		}
 
-		$scope.TeclaEnterInformeDocumentos_6Ctrl = function (valor) {
+		$scope.TeclaEnterInformeCostos_6Ctrl = function (valor) {
 			dataGrid._options.dataSource[5].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_7').focus();
 			}, 1000);
 		}
 
-		$scope.TeclaEnterInformeDocumentos_7Ctrl = function (valor) {
+		$scope.TeclaEnterInformeCostos_7Ctrl = function (valor) {
 			dataGrid._options.dataSource[6].Texto = valor;
 		}
 
@@ -904,10 +904,10 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 
 });
 
-function TeclaEnterInformeDocumentos_1() { angular.element('#InformesCostosController').scope().TeclaEnterInformeDocumentos_1Ctrl(txt_hgi_Lista_Filtro_1); }
-function TeclaEnterInformeDocumentos_2() { angular.element('#InformesCostosController').scope().TeclaEnterInformeDocumentos_2Ctrl(txt_hgi_Lista_Filtro_2); }
-function TeclaEnterInformeDocumentos_3() { angular.element('#InformesCostosController').scope().TeclaEnterInformeDocumentos_3Ctrl(txt_hgi_Lista_Filtro_3); }
-function TeclaEnterInformeDocumentos_4() { angular.element('#InformesCostosController').scope().TeclaEnterInformeDocumentos_4Ctrl(txt_hgi_Lista_Filtro_4); }
-function TeclaEnterInformeDocumentos_5() { angular.element('#InformesCostosController').scope().TeclaEnterInformeDocumentos_5Ctrl(txt_hgi_Lista_Filtro_5); }
-function TeclaEnterInformeDocumentos_6() { angular.element('#InformesCostosController').scope().TeclaEnterInformeDocumentos_6Ctrl(txt_hgi_Lista_Filtro_6); }
-function TeclaEnterInformeDocumentos_7() { angular.element('#InformesCostosController').scope().TeclaEnterInformeDocumentos_7Ctrl(txt_hgi_Lista_Filtro_7); }
+function TeclaEnterInformeCostos_1() { angular.element('#InformesCostosController').scope().TeclaEnterInformeCostos_1Ctrl(txt_hgi_Lista_Filtro_1); }
+function TeclaEnterInformeCostos_2() { angular.element('#InformesCostosController').scope().TeclaEnterInformeCostos_2Ctrl(txt_hgi_Lista_Filtro_2); }
+function TeclaEnterInformeCostos_3() { angular.element('#InformesCostosController').scope().TeclaEnterInformeCostos_3Ctrl(txt_hgi_Lista_Filtro_3); }
+function TeclaEnterInformeCostos_4() { angular.element('#InformesCostosController').scope().TeclaEnterInformeCostos_4Ctrl(txt_hgi_Lista_Filtro_4); }
+function TeclaEnterInformeCostos_5() { angular.element('#InformesCostosController').scope().TeclaEnterInformeCostos_5Ctrl(txt_hgi_Lista_Filtro_5); }
+function TeclaEnterInformeCostos_6() { angular.element('#InformesCostosController').scope().TeclaEnterInformeCostos_6Ctrl(txt_hgi_Lista_Filtro_6); }
+function TeclaEnterInformeCostos_7() { angular.element('#InformesCostosController').scope().TeclaEnterInformeCostos_7Ctrl(txt_hgi_Lista_Filtro_7); }
