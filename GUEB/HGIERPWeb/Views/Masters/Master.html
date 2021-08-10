@@ -173,12 +173,12 @@
 	<script src="../../AppScripts/Services/Administrativo/Movimientos/SrvDocumentos.js?vjs2021310"></script>
 	<script src="../../AppScripts/Pages/Administrativo/Movimientos/Documentos.js?vjs2021310"></script>
 
-    <!--Herramientas-->
+	<!--Herramientas-->
 
-    <script src="../../AppScripts/Pages/Administrativo/Movimientos/Herramientas/TomaFisica.js?vjs2021310"></script>
-    <script src="../../AppScripts/Services/Administrativo/Movimientos/Herramientas/SrvTomaFisica.js?vjs2021310"></script>
-    
-    <!-- /Administrativo -->
+	<script src="../../AppScripts/Pages/Administrativo/Movimientos/Herramientas/TomaFisica.js?vjs2021310"></script>
+	<script src="../../AppScripts/Services/Administrativo/Movimientos/Herramientas/SrvTomaFisica.js?vjs2021310"></script>
+
+	<!-- /Administrativo -->
 	<!-- Contable -->
 
 	<script src="../../AppScripts/Services/Contable/Configuracion/SrvComprobantes.js?vjs2021310"></script>
@@ -205,7 +205,7 @@
 	<script src="../../AppScripts/Pages/Nomina/Maestros/Empleados.js?vjs2021310"></script>
 	<script src="../../AppScripts/Services/Nomina/Maestros/SrvEmpleados.js?vjs2021310"></script>
 	<script src="../../AppScripts/Services/Nomina/Maestros/SrvEmpleadosContratos.js?vjs2021310"></script>
-    <script src="../../AppScripts/Services/Nomina/Maestros/SrvTiposCotizantes.js?vjs2021310"></script>
+	<script src="../../AppScripts/Services/Nomina/Maestros/SrvTiposCotizantes.js?vjs2021310"></script>
 	<script src="../../AppScripts/Services/Nomina/Maestros/SrvNetos.js?vjs2021310"></script>
 	<script src="../../AppScripts/Pages/Nomina/Procesos/LiquidarPeriodo.js?vjs2021310"></script>
 	<script src="../../AppScripts/Services/Nomina/Procesos/SrvLiquidarPeriodo.js?vjs2021310"></script>
@@ -220,7 +220,7 @@
 	<script src="../../AppScripts/Services/Nomina/NominaE/SrvDocumentosNominaElectronica.js?vjs2021310"></script>
 	<script src="../../AppScripts/Pages/Nomina/NominaE/DocumentosNominaElectronica.js?vjs2021310"></script>
 	<!-- /Nomina -->
-
+	<script src="../../AppScripts/Services/General/ProcesosGenerales.js?vjs2021310"></script>
 
 
 	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
@@ -460,6 +460,29 @@
 	</div>
 
 	<!--/Modal Info. Aplicación-->
+
+	<div class="modal" id="ModalValidaciones">
+		<div class="modal-dialog">
+			<div class="modal-content" style="text-align: center;">
+
+				<!-- Modal Header -->
+				<div>
+					<div class="swal2-header"><ul class="swal2-progress-steps" style="display: none;"></ul><div class="swal2-icon swal2-error" style="display: none;"><span class="swal2-x-mark"><span class="swal2-x-mark-line-left"></span><span class="swal2-x-mark-line-right"></span></span></div><div class="swal2-icon swal2-question" style="display: none;"></div><div class="swal2-icon swal2-warning swal2-animate-warning-icon" style="display: flex;"></div><div class="swal2-icon swal2-info" style="display: none;"></div><div class="swal2-icon swal2-success" style="display: none;"><div class="swal2-success-circular-line-left" style="background-color: rgb(255, 255, 255);"></div><span class="swal2-success-line-tip"></span> <span class="swal2-success-line-long"></span><div class="swal2-success-ring"></div> <div class="swal2-success-fix" style="background-color: rgb(255, 255, 255);"></div><div class="swal2-success-circular-line-right" style="background-color: rgb(255, 255, 255);"></div></div><img class="swal2-image" style="display: none;"><h2 class="swal2-title" id="swal2-title" style="display: flex;">Notificación</h2><button type="button" class="swal2-close" aria-label="Close this dialog" style="display: none;">×</button></div>
+				</div>
+
+				<!-- Modal body -->
+				<div class="modal-body">
+					<p id="lblValidacion"></p>
+				</div>
+
+				<!-- Modal footer -->
+				<div class="modal-footer" style="justify-content: center !important;">
+					<button type="button"  class="btn btn-danger" onclick="CerrarMensajeValidaciones();" >Aceptar</button>
+				</div>
+
+			</div>
+		</div>
+	</div>
 
 
 

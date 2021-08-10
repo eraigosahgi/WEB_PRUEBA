@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Usuarios;
+﻿using HGICtrlGeneral.Administrativo;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -208,6 +209,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+			
 				AutenticacionRespuesta respuesta_token = JwtManager.CambiarEmpresa(anyo, periodo, empresa_codigo, modo, valor_letras, User, aplicacion);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
@@ -222,6 +224,7 @@ namespace HGIWebApi.ApiControllers
 				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
 			}
 		}
+	
 
 		[JwtAuthentication]
 		[HttpPut]

@@ -346,6 +346,65 @@ function LoadSwalConfirm(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton
 	});
 }
 
+var lista_validaciones_inventario = [];
+var index_validaciones_inventario = 0;
+
+function LoadSwalConfirmLista(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton_confirm, texto_boton_confirm, clase_boton_cancel, texto_boton_cancel, function_confirm, prm_function_confirm, function_cancel, prm_function_cancel) {
+
+	tipo_alerta = (tipo_alerta == undefined || tipo_alerta == "") ? 'info' : tipo_alerta;
+	titulo_alerta = (titulo_alerta == undefined || titulo_alerta == "") ? 'Notificación' : titulo_alerta;
+	mensaje_alerta = (titulo_alerta == undefined || titulo_alerta == "") ? '' : mensaje_alerta;
+	clase_boton_confirm = (clase_boton_confirm == undefined || clase_boton_confirm == "") ? 'btn btn-primary' : clase_boton_confirm;
+	texto_boton_confirm = (texto_boton_confirm == undefined || texto_boton_confirm == "") ? 'Aceptar' : texto_boton_confirm;
+	clase_boton_cancel = (clase_boton_cancel == undefined || clase_boton_cancel == "") ? 'btn btn-light' : clase_boton_cancel;
+	texto_boton_cancel = (texto_boton_cancel == undefined || texto_boton_cancel == "") ? 'Cancelar' : texto_boton_cancel;
+
+
+
+	swal.fire({
+		type: tipo_alerta,
+		title: titulo_alerta,
+		html: mensaje_alerta,
+		buttonsStyling: false,
+		confirmButtonClass: clase_boton_confirm,
+		confirmButtonText: texto_boton_confirm,
+		cancelButtonClass: clase_boton_cancel,
+		cancelButtonText: texto_boton_cancel,
+		showCancelButton: false,
+	}).then(function (result) {
+		if (result.value) {
+			index_validaciones_inventario += 1;
+			try {
+				LoadSwalConfirmLista('warning', 'Notificación', lista_validaciones_inventario[index_validaciones_inventario]["Mensaje"], 'btn btn-warning', 'Aceptar');
+			} catch (e) {
+				cerrarModal('modal_CambioPeriodo');
+				LoadSwalRedirect('success', 'Notificación', 'Proceso realizado con éxitoso.', 'btn btn-success', 'Aceptar', 'Master.html');
+			}
+
+
+		}
+	});
+}
+
+function LoadSwalMensajeValidaciones(mensaje_alerta) {
+	document.getElementById("lblValidacion").innerHTML = mensaje_alerta;
+	$('#ModalValidaciones').modal();
+}
+
+function CerrarMensajeValidaciones() {
+	index_validaciones_inventario += 1;
+	try {
+		LoadSwalMensajeValidaciones(lista_validaciones_inventario[index_validaciones_inventario]["Mensaje"]);
+	} catch (e) {
+		$('#ModalValidaciones').modal('hide');
+		cerrarModal('modal_CambioPeriodo');
+		
+
+	}
+}
+
+
+
 
 function LoadNoty(tipo_alerta, mensaje_alerta) {
 	$('#wait').hide();

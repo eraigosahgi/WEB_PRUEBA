@@ -583,6 +583,24 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310311.
+        /// </summary>
+        internal static string Inventario {
+            get {
+                return ResourceManager.GetString("Inventario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 23103111.
+        /// </summary>
+        internal static string InventarioConSaldoInicial {
+            get {
+                return ResourceManager.GetString("InventarioConSaldoInicial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310111.
         /// </summary>
         internal static string Lineas {

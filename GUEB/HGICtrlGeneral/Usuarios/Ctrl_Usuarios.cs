@@ -3,6 +3,7 @@ using HGICtrlGeneral.Correos;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
+using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -483,10 +484,11 @@ namespace HGICtrlGeneral.Usuarios
 		/// <param name="modo">modo 0:PCGA - 1:NIIF</param>
 		/// <param name="valor_letras"></param>
 		/// <returns></returns>
-		public TblUsuarios ActualizarPeriodo(string codigo_usuario, short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, string codigo_app = "")
+		public TblUsuarios ActualizarPeriodo(string codigo_usuario, short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, out string mensaje, string codigo_app = "")
 		{
 			TblUsuarios datos_usuario = null;
 			TblUsuarios objeto_retorno = null;
+			mensaje = string.Empty;
 			try
 			{
 				datos_usuario = Consultar(codigo_usuario);
@@ -510,7 +512,7 @@ namespace HGICtrlGeneral.Usuarios
 					default:
 						if (datos_usuario.IntPeriodoAd < periodo && datos_usuario.IntProcesos == 1)
 						{
-							string mensaje_inventario = string.Empty;
+
 							//Proceso Inventario
 							try
 							{
@@ -519,11 +521,25 @@ namespace HGICtrlGeneral.Usuarios
 							}
 							catch (Exception ex)
 							{
-								if (string.IsNullOrEmpty(ex.Message))
-									mensaje_inventario = ex.Message;
-								 //hacer tratamiento de los mensajes del inventario
-								//throw;
+								List<MensajeResultado> lista_inconsistencias = new List<MensajeResultado>();
+
+								MensajeResultado mensaje_resultado = new MensajeResultado();
+								string datos = string.Empty;
+
+								string[] resultado = ex.Message.Split('|');
+
+								foreach (var item in resultado)
+								{
+									if (!item.Equals("Inconsistencia: "))
+									{
+										mensaje_resultado = new MensajeResultado();
+										mensaje_resultado.Mensaje = item.Replace("\r\n", "<br>");
+										lista_inconsistencias.Add(mensaje_resultado);
+									}
+								}
+								mensaje = JsonConvert.SerializeObject(lista_inconsistencias);
 							}
+
 						}
 						datos_usuario.IntPeriodoAd = periodo;
 						datos_usuario.IntAnoAd = anyo;
@@ -546,6 +562,13 @@ namespace HGICtrlGeneral.Usuarios
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
 			return objeto_retorno;
+		}
+
+		//Lista de resultado para el mensaje de invetarios
+		public class MensajeResultado
+		{
+			public string Mensaje { get; set; }
+
 		}
 
 

@@ -474,4 +474,10 @@
   <data name="InformesCostos" xml:space="preserve">
     <value>2310422</value>
   </data>
+  <data name="Inventario" xml:space="preserve">
+    <value>2310311</value>
+  </data>
+  <data name="InventarioConSaldoInicial" xml:space="preserve">
+    <value>23103111</value>
+  </data>
 </root>

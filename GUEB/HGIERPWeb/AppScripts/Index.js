@@ -12,104 +12,104 @@ var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "A
 
 //Configuración de posibles rutas de la aplicación
 app.config(function ($routeProvider) {
-    $routeProvider
+	$routeProvider
 
 
 
 	.when("/Productos", {
-	    templateUrl: "/Views/Pages/Administrativo/Productos/ProductosConsulta.html"
+		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosConsulta.html"
 	})
 	.when("/Tipos", {
-	    templateUrl: "/Views/Pages/Administrativo/Productos/TiposConsulta.html"
+		templateUrl: "/Views/Pages/Administrativo/Productos/TiposConsulta.html"
 	})
 
     .when("/Lineas", {
-        templateUrl: "/Views/Pages/Administrativo/Productos/LineasConsulta.html"
+    	templateUrl: "/Views/Pages/Administrativo/Productos/LineasConsulta.html"
     })
 
      .when("/Clases", {
-         templateUrl: "/Views/Pages/Administrativo/Productos/ClasesConsulta.html"
+     	templateUrl: "/Views/Pages/Administrativo/Productos/ClasesConsulta.html"
      })
 
     .when("/Grupos", {
-        templateUrl: "/Views/Pages/Administrativo/Productos/GruposConsulta.html"
+    	templateUrl: "/Views/Pages/Administrativo/Productos/GruposConsulta.html"
     })
     .when("/ProductosParametro1", {
-        templateUrl: "/Views/Pages/Administrativo/Productos/ProdParametro1Consulta.html"
+    	templateUrl: "/Views/Pages/Administrativo/Productos/ProdParametro1Consulta.html"
     })
 	.when("/ProductosGestion", {
-	    templateUrl: "/Views/Pages/Administrativo/Productos/ProductosGestion.html"
+		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosGestion.html"
 	})
 	.when("/CambioPeriodo", {
-	    templateUrl: "/Views/Pages/Administracion/CambioPeriodo.html"
+		templateUrl: "/Views/Pages/Administracion/CambioPeriodo.html"
 	})
 
 	.when("/Demo", {
-	    templateUrl: "/Views/Pages/Demo/Demo.html"
+		templateUrl: "/Views/Pages/Demo/Demo.html"
 	})
 	.when("/", {
-	    template: '<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%; opacity: 0.1;" />',
-	    controller: 'homeController'
+		template: '<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%; opacity: 0.1;" />',
+		controller: 'homeController'
 	})
 
 	/*IMPUESTOS Y UNIDADES*/
 	.when("/Monedas", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/MonedasConsulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/MonedasConsulta.html"
 	})
 	.when("/Unidades", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesConsulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesConsulta.html"
 	})
 	.when("/Unidades_Consulta.html", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesGestion.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesGestion.html"
 	})
 	.when("/TarifasIva", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasIvaConsulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasIvaConsulta.html"
 	})
 	.when("/TarifasRtFte", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasRetencionesConsulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasRetencionesConsulta.html"
 	})
 	.when("/TarifasImpuesto1", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasImpto1Consulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasImpto1Consulta.html"
 	})
 	.when("/FormasPago", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/FormasPagoConsulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/FormasPagoConsulta.html"
 	})
 
 	.when("/ConceptosPago", {
-	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/ConceptosPagoConsulta.html"
+		templateUrl: "/Views/Pages/General/ImpuestosUnidades/ConceptosPagoConsulta.html"
 	})
 
  	.when("/EntidadesFinancieras", {
- 	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/EntidadesFinancierasConsulta.html"
+ 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/EntidadesFinancierasConsulta.html"
  	})
 
  	.when("/TarifasCree", {
- 	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasCreeConsulta.html"
+ 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasCreeConsulta.html"
  	})
 
  	.when("/Bancos", {
- 	    templateUrl: "/Views/Pages/General/ImpuestosUnidades/BancosConsulta.html"
+ 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/BancosConsulta.html"
  	})
 
 	/*DOCUMENTOS*/
 	.when("/Documentos", {
-	    templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosConsulta.html'
+		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosConsulta.html'
 	})
 	.when("/DocumentosGestion/:IdSeguridad", {
-	    templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
+		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
 	})
 	.when("/DocumentosGestion", {
-	    templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
+		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
 	})
 	.when("/FacturaE", {
-	    templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html'
+		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html'
 	})
 
    /*MOVIMIENTOS*/
         /*HERRAMIENTAS*/
 
 .when("/TomaFisica", {
-    templateUrl: '/Views/Pages/Administrativo/Movimientos/Herramientas/TomaFisicaConsulta.html'
+	templateUrl: '/Views/Pages/Administrativo/Movimientos/Herramientas/TomaFisicaConsulta.html'
 })
 
 
@@ -117,72 +117,72 @@ app.config(function ($routeProvider) {
 
 	/*TRANSACCIONES*/
 	.when("/Transacciones", {
-	    templateUrl: '/Views/Pages/General/Transacciones/TransaccionesConsulta.html'
+		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesConsulta.html'
 	})
 	.when("/TransaccionesGestion/:IdSeguridad", {
-	    templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
+		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
 	})
 	.when("/TransaccionesGestion", {
-	    templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
+		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
 	})
 
 	/*CONFIGURACIÓN*/
 	.when("/Empresas", {
-	    templateUrl: '/Views/Pages/General/Configuracion/EmpresasConsulta.html'
+		templateUrl: '/Views/Pages/General/Configuracion/EmpresasConsulta.html'
 	})
 	.when("/Calendario", {
-	    templateUrl: '/Views/Pages/General/Configuracion/CalendarioConsulta.html'
+		templateUrl: '/Views/Pages/General/Configuracion/CalendarioConsulta.html'
 	})
 	.when("/Formatos", {
-	    templateUrl: "/Views/Pages/Administracion/FormatosConsulta.html"
+		templateUrl: "/Views/Pages/Administracion/FormatosConsulta.html"
 	}).when("/ParametrosGenerales", {
-	    templateUrl: '/Views/Pages/General/Configuracion/ParametrosGenerales.html'
+		templateUrl: '/Views/Pages/General/Configuracion/ParametrosGenerales.html'
 	})
 
 
 	/*USUARIOS Y PERMISOS*/
 	.when("/Usuarios", {
-	    templateUrl: '/Views/Pages/General/Usuarios/UsuariosConsulta.html'
+		templateUrl: '/Views/Pages/General/Usuarios/UsuariosConsulta.html'
 	})
 	.when("/UsuariosPermisos", {
-	    templateUrl: '/Views/Pages/General/Usuarios/UsuariosPermisos.html'
+		templateUrl: '/Views/Pages/General/Usuarios/UsuariosPermisos.html'
 	})
 
 	/*LOCALIZACIÓN*/
 	.when("/Ciudades", {
-	    templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'
+		templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'
 	})
 
    .when("/CentrosCostos", {
-       templateUrl: '/Views/Pages/General/Localizacion/CentrosCostosConsulta.html'
+   	templateUrl: '/Views/Pages/General/Localizacion/CentrosCostosConsulta.html'
    })
 
    .when("/SubCentrosCostos", {
-       templateUrl: '/Views/Pages/General/Localizacion/SubCentrosCostosConsulta.html'
+   	templateUrl: '/Views/Pages/General/Localizacion/SubCentrosCostosConsulta.html'
    })
 
    .when("/Bodegas", {
-       templateUrl: '/Views/Pages/General/Localizacion/BodegasConsulta.html'
+   	templateUrl: '/Views/Pages/General/Localizacion/BodegasConsulta.html'
    })
 
 	/*TERCEROS*/
 	.when("/Terceros", {
-	    templateUrl: '/Views/Pages/General/Terceros/TercerosConsulta.html'
+		templateUrl: '/Views/Pages/General/Terceros/TercerosConsulta.html'
 	})
 	.when("/ActividadesEconomicas", {
-	    templateUrl: '/Views/Pages/General/Terceros/ActividadesEconomicasConsulta.html'
+		templateUrl: '/Views/Pages/General/Terceros/ActividadesEconomicasConsulta.html'
 	})
 	.when("/TiposTercero", {
-	    templateUrl: '/Views/Pages/General/Terceros/TiposTercerosConsulta.html'
+		templateUrl: '/Views/Pages/General/Terceros/TiposTercerosConsulta.html'
 	})
 
     .when("/Vendedores", {
-        templateUrl: '/Views/Pages/General/Terceros/VendedoresConsulta.html'
+    	templateUrl: '/Views/Pages/General/Terceros/VendedoresConsulta.html'
     })
 
 	/*INFORMES ADMINISTRATIVO*/
 	.when("/InformesDeDocumentos", {
-	    templateUrl: '/Views/Pages/General/Informes/InformesDocumentos.html'
+		templateUrl: '/Views/Pages/General/Informes/InformesDocumentos.html'
 	})
 		.when("/InformesInventario", {
 			templateUrl: '/Views/Pages/General/Informes/InformesInventarios.html'
@@ -193,91 +193,91 @@ app.config(function ($routeProvider) {
 
 	/*CONTABILIDAD*/
 	.when("/ConDocumentos", {
-	    templateUrl: '/Views/Pages/Contable/Movimientos/ConDocumentosConsulta.html'
+		templateUrl: '/Views/Pages/Contable/Movimientos/ConDocumentosConsulta.html'
 	})
 	.when("/Comprobantes", {
-	    templateUrl: '/Views/Pages/Contable/Comprobantes/ComprobantesConsulta.html'
+		templateUrl: '/Views/Pages/Contable/Comprobantes/ComprobantesConsulta.html'
 	})
 	.when("/PlanContable", {
-	    templateUrl: '/Views/Pages/General/Contable/PlanContableConsulta.html'
+		templateUrl: '/Views/Pages/General/Contable/PlanContableConsulta.html'
 	})
 	.when("/GruposContables", {
-	    templateUrl: '/Views/Pages/Contable/Procesos/GruposContablesConsulta.html'
+		templateUrl: '/Views/Pages/Contable/Procesos/GruposContablesConsulta.html'
 	})
 	.when("/CierreAnual", {
-	    templateUrl: '/Views/Pages/Contable/Procesos/CierreAnualGestion.html'
+		templateUrl: '/Views/Pages/Contable/Procesos/CierreAnualGestion.html'
 	})
 
 	/*INFORMES CONTABLES*/
 	.when("/InformesContables", {
-	    templateUrl: '/Views/Pages/Contable/Informes/InformesContables.html'
+		templateUrl: '/Views/Pages/Contable/Informes/InformesContables.html'
 	})
 	.when("/InformesTributarios", {
-	    templateUrl: '/Views/Pages/Contable/Informes/InformesTributarios.html'
+		templateUrl: '/Views/Pages/Contable/Informes/InformesTributarios.html'
 	})
 
 
 	.when("/Ciudades", {
-	    templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'
+		templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'
 	})
 	 .when("/Barrios", {
-	     templateUrl: '/Views/Pages/General/Localizacion/BarriosConsulta.html'
+	 	templateUrl: '/Views/Pages/General/Localizacion/BarriosConsulta.html'
 	 })
 
     .when("/Sucursales", {
-        templateUrl: '/Views/Pages/General/Localizacion/SucursalesConsulta.html'
+    	templateUrl: '/Views/Pages/General/Localizacion/SucursalesConsulta.html'
     })
 
    .when("/Zonas", {
-       templateUrl: '/Views/Pages/General/Localizacion/ZonasConsulta.html'
+   	templateUrl: '/Views/Pages/General/Localizacion/ZonasConsulta.html'
    })
 
    .when("/Sectores", {
-       templateUrl: '/Views/Pages/General/Localizacion/SectoresConsulta.html'
+   	templateUrl: '/Views/Pages/General/Localizacion/SectoresConsulta.html'
    })
 
      /* NOMINA */
 	 .when("/ConceptosNomina", {
-	     templateUrl: '/Views/Pages/Nomina/Configuracion/ConceptosNomConsulta.html'
+	 	templateUrl: '/Views/Pages/Nomina/Configuracion/ConceptosNomConsulta.html'
 	 })
 
 	 /* NOVEDADES NÓMINA */
    .when("/Novedades/:Tipo", {
-       templateUrl: '/Views/Pages/Nomina/Novedades/NovedadesConsulta.html',
+   	templateUrl: '/Views/Pages/Nomina/Novedades/NovedadesConsulta.html',
    })
 
     /* MAESTROS NÓMINA*/
    .when("/Turnos", {
-       templateUrl: '/Views/Pages/Nomina/Maestros/TurnosConsulta.html'
+   	templateUrl: '/Views/Pages/Nomina/Maestros/TurnosConsulta.html'
    })
    .when("/Empleados", {
-       templateUrl: '/Views/Pages/Nomina/Maestros/EmpleadosConsulta.html'
+   	templateUrl: '/Views/Pages/Nomina/Maestros/EmpleadosConsulta.html'
    })
 
     /* CONFIGURACIÓN NÓMINA */
     .when("/CalendarioNomina", {
-        templateUrl: '/Views/Pages/Nomina/Configuracion/CalendarioNomConsulta.html'
+    	templateUrl: '/Views/Pages/Nomina/Configuracion/CalendarioNomConsulta.html'
     })
 	.when("/ConceptosNomina", {
-	    templateUrl: '/Views/Pages/Nomina/Configuracion/ConceptosNomConsulta.html'
+		templateUrl: '/Views/Pages/Nomina/Configuracion/ConceptosNomConsulta.html'
 	})
 
     /* PROCESOS NÓMINA */
 	.when("/LiquidacionPeriodo", {
-	    templateUrl: '/Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html'
+		templateUrl: '/Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html'
 	})
 
 	/* INFORMES NÓMINA */
 	.when("/PlanillaPago", {
-	    templateUrl: '/Views/Pages/Nomina/Informes/PlanillaPago.html'
+		templateUrl: '/Views/Pages/Nomina/Informes/PlanillaPago.html'
 	})
 	.when("/InformesNomina", {
-	    templateUrl: '/Views/Pages/Nomina/Informes/InformeLiquidacion.html'
+		templateUrl: '/Views/Pages/Nomina/Informes/InformeLiquidacion.html'
 	})
 
 	/* UTILIDADES/REGISTRO */
 	.when("/Registro", {
-	    templateUrl: '/Views/Pages/Utilitarios/Hgi/Registro.html'
+		templateUrl: '/Views/Pages/Utilitarios/Hgi/Registro.html'
 	})
 
     /* HERRAMIENTAS */
@@ -291,11 +291,17 @@ app.config(function ($routeProvider) {
 	.when("/ParametrosAño", {
 		templateUrl: '/Views/Pages/Nomina/Herramientas/Administracion/ParametrosAnoConsulta.html'
 	})
-
-
+	.when("/Procesos/:Proceso", {
+		templateUrl: '/Views/Pages/General/ProcesosGenerales.html'
+	})
+	.when("/Procesos/:Proceso", {
+		templateUrl: '/Views/Pages/General/ProcesosGenerales.html'
+	})
 	.otherwise({
-	    templateUrl: '/Views'
+		templateUrl: '/Views'
 	});
+
+
 
 });
 
@@ -535,10 +541,24 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 });
 
 app.controller("homeController", function ($scope, $location, $route) {
-    $('#lbltituloPagina').text("");
-    $('#lblRutaPagina').text("Inicio");
+	$('#lbltituloPagina').text("");
+	$('#lblRutaPagina').text("Inicio");
+});
 
+//controlador para procesos generales
+app.controller('ProcesosGeneralesController', function ProcesosGeneralesController($scope, $location, $routeParams, SrvProcesosGenerales) {
+	console.log($routeParams.Proceso);
 
+	if ($routeParams.Proceso == "Inventario" || $routeParams.Proceso == "Inventarioconsaldoinicial") {
+
+		var tipo = ($routeParams.Proceso == "Inventario") ? 0 : 1;
+		SrvProcesosGenerales.ProcesarInvetario(tipo).then(function (data) {
+			index_validaciones_inventario = 0;
+			var datos = JSON.parse(data);
+			lista_validaciones_inventario = datos;
+			LoadSwalMensajeValidaciones(lista_validaciones_inventario[index_validaciones_inventario]["Mensaje"]);
+		});
+	}
 });
 
 

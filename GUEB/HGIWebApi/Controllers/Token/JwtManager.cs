@@ -191,7 +191,8 @@ namespace WebApi.Jwt
 						TblEmpresas empresa_usuario = ctrl_empresas.Consultar(empresa_actual_modulo);
 						if (empresa_usuario == null)
 							respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.ERROR_EMPRESA_INEXISTENTE, new Exception(string.Format("No se encontró registrada la empresa {0} asociada al usuario para {1}.", empresa_actual_modulo, licencia_autenticacion.AplicacionDescripcion)));
-						else {
+						else
+						{
 							//Proceso para validar la existencia del calendario
 							switch (Modulo)
 							{
@@ -564,6 +565,7 @@ namespace WebApi.Jwt
 		{
 			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
+			string mensaje = string.Empty;
 			try
 			{
 				TokenApiController clase = new TokenApiController();
@@ -576,12 +578,24 @@ namespace WebApi.Jwt
 				Ctrl_Usuarios ctrl_usuarios = new Ctrl_Usuarios(modelo_autenticacion);
 
 				//Actualizar información cambio de periodo usuario.
-				TblUsuarios usuario_actualizado = ctrl_usuarios.ActualizarPeriodo(datos_token.CodigoUsuario, anyo, periodo, empresa_codigo, modo, valor_letras, codigo_app);
+				TblUsuarios usuario_actualizado = ctrl_usuarios.ActualizarPeriodo(datos_token.CodigoUsuario, anyo, periodo, empresa_codigo, modo, valor_letras, out mensaje, codigo_app);
 
 				if (usuario_actualizado != null)
 				{
 					RespuestaLicenciaHappgi respuesta_licenciamiento = ObtenerLicencia(datos_token.IdentificacionEmpresa);
 					respuesta_token = GenerateToken(respuesta_licenciamiento, datos_token.IdentificacionEmpresa, datos_token.CodigoUsuario, datos_token.ClaveUsuario, codigo_app);
+
+					if (!string.IsNullOrEmpty(mensaje))
+					{
+						try
+						{
+							throw new ApplicationException(mensaje);
+						}
+						catch (Exception ex)
+						{
+							respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, ex);
+						}
+					}
 				}
 			}
 			catch (Exception excepcion)
@@ -589,6 +603,8 @@ namespace WebApi.Jwt
 				respuesta_token.JwtToken = string.Empty;
 				respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
 			}
+
+
 			return respuesta_token;
 		}
 

@@ -206,22 +206,30 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 			try {
 				if (data != null) {
 
-					if (data.Notificacion != null)
-						throw new Error(data.Notificacion.Mensaje);
-					else {
-						if (data.JwtToken != null && data.JwtToken != "") {
-							SessionStorageToken(data);
-							//Actualiza el periodo en el MasterPage
-							SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
-								Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado, datos_usuario[0].IntModoCo);
-							});
-							cerrarModal('modal_CambioPeriodo');
-							//tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton
-							LoadSwalRedirect('success', 'Notificación', 'Cambio de periodo éxitoso.', 'btn btn-success', 'Aceptar', 'Master.html');
+
+
+					if (data.JwtToken != null && data.JwtToken != "") {
+						SessionStorageToken(data);
+						//Actualiza el periodo en el MasterPage
+						SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
+							Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado, datos_usuario[0].IntModoCo);
+						});
+
+						if (data.Notificacion != null) {
+							index_validaciones_inventario = 0;
+							var datos = JSON.parse(data.Notificacion.Mensaje);
+							lista_validaciones_inventario = datos;
+							LoadSwalMensajeValidaciones(lista_validaciones_inventario[index_validaciones_inventario]["Mensaje"]);
+
 						} else {
-							LoadSwalBasic('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar');
+							cerrarModal('modal_CambioPeriodo');
+							LoadSwalRedirect('success', 'Notificación', 'Cambio de periodo éxitoso.', 'btn btn-success', 'Aceptar', 'Master.html');
 						}
+
+					} else {
+						LoadSwalBasic('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar');
 					}
+
 
 				}
 			} catch (e) {
