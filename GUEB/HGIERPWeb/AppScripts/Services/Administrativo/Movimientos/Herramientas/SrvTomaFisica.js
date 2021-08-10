@@ -35,8 +35,8 @@
     }
 
     //Actualizar registro
-    this.Editar = function (data) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Actualizar/', data: data, method: 'Put' }).then(function (response) {
+    this.Editar = function (codigo, data) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Actualizar?codigo=' + codigo, data: data, method: 'Put' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -44,9 +44,9 @@
         });
     }
 
-    //Eliminar registro
+    //Eliminar Individual
     this.Eliminar = function (codigo) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Eliminar?codigo=' + codigo, method: 'DELETE' }).then(function (response) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Eliminacion_Individual?codigo=' + codigo, method: 'DELETE' }).then(function (response) {
             //DevExpress.ui.notify("Bancos Eliminada con exito", 'success', 3000);
             return response.data;
         }, function (response) {
@@ -54,5 +54,18 @@
             return $q.reject(response.data);
         });
     }
+
+    //Eliminar información completa
+    this.EliminarInfo = function (codigo_bodega, anyo, periodo) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Eliminar?codigo_bodega=' + codigo_bodega + '&anyo=' + anyo + '&periodo=' + periodo, method: 'DELETE' }).then(function (response) {
+            //DevExpress.ui.notify("Bancos Eliminada con exito", 'success', 3000);
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+
 
 });

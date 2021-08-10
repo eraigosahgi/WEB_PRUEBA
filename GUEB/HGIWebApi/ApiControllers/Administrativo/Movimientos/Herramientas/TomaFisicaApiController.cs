@@ -203,11 +203,65 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         }
         #endregion
 
-        #region Eliminar
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/TomaFisica/Actualizar")]
+        public HttpResponseMessage Actualizar(string codigo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_TomaFisica _TblFisico = new Ctrl_TomaFisica(auth);
+
+
+                TblFisico datos = _TblFisico.Consultar(codigo);
+
+                datos = _TblFisico.Actualizar(datos);
+
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        datos.IntEmpresa,
+                        datos.IntAno,
+                        datos.IntPeriodo,
+                        datos.IntBodega,
+                        datos.IntCantidad,
+                        datos.StrProducto,
+                        datos.IntFisico,
+                        datos.StrObservaciones,
+                        datos.IntImprimir,
+                        datos.IdSeguridad
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        #endregion
+
+        #region Eliminacion_Individual
         [JwtAuthentication]
         [HttpDelete]
-        [Route("api/TomaFisica/Eliminar")]
-        public HttpResponseMessage Eliminar(string codigo)
+        [Route("api/TomaFisica/Eliminacion_Individual")]
+        public HttpResponseMessage Eliminacion_Individual(string codigo)
         {
             try
             {
@@ -219,7 +273,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
                 TblFisico datos = _TblFisico.Consultar(codigo);
 
-                datos = _TblFisico.Eliminar(datos);
+                datos = _TblFisico.Eliminacion_Individual(datos);
 
                 var resultado = new
                 {
@@ -243,6 +297,44 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/TomaFisica/Eliminar")]
+        public HttpResponseMessage Eliminar(string codigo_bodega, short anyo, short periodo)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                Ctrl_TomaFisica _TomaFisica = new Ctrl_TomaFisica(auth);
+
+
+                List<TblFisico> datos = _TomaFisica.ConsultarBodega(codigo_bodega, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
+
+
+                foreach (var item in datos)
+                {
+                    _TomaFisica.Eliminar(item);
+                }
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
             }
             catch (ExcepcionHgi e)
             {

@@ -53,7 +53,7 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
 
         #endregion
 
-        #region Consultar_Codigo
+        #region Consultar_Codigo_Producto
         /// <summary>
         /// Obtiene datos por código
         /// </summary>
@@ -65,19 +65,13 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
                 throw new ApplicationException("No se encontró el código.");
 
             var datos = (from item in context.TblFisico
-                         where item.IntBodega.Equals(codigo)
+                         where item.StrProducto.Equals(codigo)
                          select item).FirstOrDefault();
 
 
             return datos;
-
-
         }
-
-
-
         #endregion
-
 
         #endregion
 
@@ -100,6 +94,7 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
 
                 objeto_retorno.IntBodega = objeto.IntBodega;
                 objeto_retorno.StrProducto = objeto.StrProducto;
+                objeto_retorno.IntFisico = objeto.IntFisico;
                 objeto_retorno.StrObservaciones = objeto.StrObservaciones;
                 objeto_retorno.IntImprimir = objeto.IntImprimir;
 
@@ -118,6 +113,86 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
 
             return objeto_retorno;
         }
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <param name="codigo">código actual</param>
+        /// <returns>objeto</returns>
+        public TblFisico Actualizar(TblFisico objeto)
+        {
+            TblFisico objeto_retorno = null;
+
+            objeto_retorno = Convertir(objeto);
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+            
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                objeto_retorno.IntBodega = objeto.IntBodega;
+                objeto_retorno.StrProducto = objeto.StrProducto;
+                objeto_retorno.IntFisico = objeto.IntFisico;
+                objeto_retorno.StrObservaciones = objeto.StrObservaciones;
+                objeto_retorno.IntImprimir = objeto.IntImprimir;
+
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}-{1}'", objeto.IntAno, objeto.IntPeriodo);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+
+        #endregion 
+
+        #region Eliminación_Individual
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblFisico Eliminacion_Individual(TblFisico objeto)
+        {
+            TblFisico objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntBodega);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+
         #endregion
 
         #region Eliminar
