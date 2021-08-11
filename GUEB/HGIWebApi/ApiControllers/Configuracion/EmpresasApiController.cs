@@ -1020,7 +1020,10 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.strResolContri,
 					Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : "",
 					empresa.IntPlantillaEcomerce,
-					empresa.StrProductoParametro1
+					empresa.StrProductoParametro1,
+					empresa.StrParam1Producto,
+					empresa.StrParam2Producto,
+					empresa.StrParam3Producto
 				};
 
 				//Respuesta exitosa

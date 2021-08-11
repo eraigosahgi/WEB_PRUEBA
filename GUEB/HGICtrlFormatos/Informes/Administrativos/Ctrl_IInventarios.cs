@@ -85,6 +85,12 @@ namespace HGICtrlFormatos.Informes
 							ImprimirDifFisico(ref Inf, condicion_grupo_reporte, Fuente, Tamano, auth);
 							break;
 						}
+					//Saldos
+					case "23104132":
+						{
+							ImprimirSaldos(ref Inf, condicion_grupo_reporte, Fuente, Tamano, auth);
+							break;
+						}
 					/*
 				//Kardex
 				case "23104131":
@@ -109,13 +115,7 @@ namespace HGICtrlFormatos.Informes
 					{
 						ImprimirRotacionInv(Forma.GrupoReporte, Fuente, Tamano);
 						break;
-					}
-				//Saldos
-				case "23104132":
-					{
-						ImprimirSaldos(Forma.GrupoReporte, Fuente, Tamano);
-						break;
-					}
+					}				
 				//Ultimo Costo
 				case "231041391":
 					{
@@ -2097,6 +2097,12 @@ namespace HGICtrlFormatos.Informes
 						result = new { ListaFiltros = ListaCamposDiferenciasFisico(), ListaCamposDefecto = ListaCamposDefectoDiferenciasFisico() };
 						break;
 					}
+				//Saldos
+				case "23104132":
+					{
+						result = new { ListaFiltros = ListaCamposSaldos(), ListaCamposDefecto = ListaCamposDefectoSaldos() };
+						break;
+					}
 					/* //Kardex
 					case "23104131":
 						{
@@ -2117,11 +2123,7 @@ namespace HGICtrlFormatos.Informes
 						{
 							break;
 						}
-					//Saldos
-					case "23104132":
-						{
-							break;
-						}
+					
 					//Ultimo Costo
 					case "231041391":
 						{

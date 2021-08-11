@@ -1,14 +1,15 @@
 ﻿
-app.controller('InformesInventariosController', function InformesInventariosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes) {
+app.controller('InformesInventariosController', function InformesInventariosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvEmpresas) {
 
 	var txt_hgi_Fecha_Desde_Informe_Inventario = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Inventario = new Date().toDateString();
 	var txt_hgi_Informe_Inventario;
 	var txt_hgi_Tipo_Fecha_Informe_Inventario = "Periodo";
 	var txt_hgi_Expresado_En = "Pesos";
-	var txt_hgi_Filtro1 = false;
-	var txt_hgi_Filtro2 = false;
-	var txt_hgi_Filtro3 = false;
+
+	var txt_hgi_Filtro1 = false, txt_hgi_Filtro2 = false, txt_hgi_Filtro3 = false, txt_hgi_Filtro4 = false;
+	var txt_hgi_Columna1 = "", txt_hgi_Columna2 = "", txt_hgi_Columna3 = "", txt_hgi_Columna4 = "";
+	var txt_hgi_Texto1 = 0;
 	var txt_hgi_RgTipo1;
 	var combotablaGenerico;
 
@@ -106,7 +107,13 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 							Filtro1: txt_hgi_Filtro1,
 							Filtro2: txt_hgi_Filtro2,
 							Filtro3: txt_hgi_Filtro3,
+							Filtro4: txt_hgi_Filtro4,
 							RgTipo1: txt_hgi_RgTipo1,
+							Combo1: txt_hgi_Columna1,
+							Combo2: txt_hgi_Columna2,
+							Combo3: txt_hgi_Columna3,
+							Combo4: txt_hgi_Columna4,
+							Texto1: txt_hgi_Texto1,
 							Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Inventario,
 							Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Inventario,
 							AGrupoRep: dataGrid._options.dataSource
@@ -228,6 +235,53 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 			}
 		});
 
+		$("#ChkFiltro4").dxCheckBox({
+			value: false,
+			onValueChanged: function (data) {
+				txt_hgi_Filtro4 = data.value;
+			}
+		});
+
+		$("#CboColumna1").dxSelectBox({
+			width: '60%',
+			placeholder: "",
+			onValueChanged: function (data) {
+				txt_hgi_Columna1 = data.value;
+			}
+		});
+
+		$("#CboColumna2").dxSelectBox({
+			width: '60%',
+			placeholder: "",
+			onValueChanged: function (data) {
+				txt_hgi_Columna2 = data.value;
+			}
+		});
+
+		$("#CboColumna3").dxSelectBox({
+			width: '60%',
+			placeholder: "",
+			onValueChanged: function (data) {
+				txt_hgi_Columna3 = data.value;
+			}
+		});
+
+		$("#CboColumna4").dxSelectBox({
+			width: '60%',
+			placeholder: "",
+			onValueChanged: function (data) {
+				txt_hgi_Columna4 = data.value;
+			}
+		});
+
+		$("#TxtTexto1").dxNumberBox({
+			value: 0,
+			width: '20%',
+			onValueChanged: function (data) {
+				txt_hgi_Texto1 = data.value;
+			}
+		});
+
 		$("#RgTipo1").dxRadioGroup({
 			layout: "vertical",
 			displayExpr: "Descripcion",
@@ -263,7 +317,6 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 					visible: false
 
 				},
-
 				{
 					dataField: "Muestra",
 					caption: "Muestra",
@@ -540,7 +593,13 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 			$("#ChkFiltro1").dxCheckBox({ visible: false });
 			$("#ChkFiltro2").dxCheckBox({ visible: false });
 			$("#ChkFiltro3").dxCheckBox({ visible: false });
+			$("#ChkFiltro4").dxCheckBox({ visible: false });
 			$("#RgTipo1").dxRadioGroup({ visible: false });
+			$("#CboColumna1").dxSelectBox({ visible: false });
+			$("#CboColumna2").dxSelectBox({ visible: false });
+			$("#CboColumna3").dxSelectBox({ visible: false });
+			$("#CboColumna4").dxSelectBox({ visible: false });
+			$("#TxtTexto1").dxNumberBox({ visible: false });
 
 			if (txt_hgi_Informe_Inventario == "23104134") {
 				$("#RBFechas").dxRadioGroup({ disabled: true });
@@ -548,6 +607,32 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 				$("#ChkFiltro2").dxCheckBox({ visible: true, text: 'Solo Diferencias', value: true });
 				$("#ChkFiltro3").dxCheckBox({ visible: true, text: 'Observaciones' });
 				$("#RgTipo1").dxRadioGroup({ visible: true, items: datos_RgTipo1_23104134, value: datos_RgTipo1_23104134[0].Codigo });
+			}
+
+			if (txt_hgi_Informe_Inventario == "23104132") {
+				$("#RBFechas").dxRadioGroup({ disabled: true });
+				$("#ChkFiltro1").dxCheckBox({ visible: true, text: 'Saldo Positivo', value: true });
+				$("#ChkFiltro2").dxCheckBox({ visible: true, text: 'Saldo Negativo', value: true });
+				$("#ChkFiltro3").dxCheckBox({ visible: true, text: 'Sin Saldo' });
+				$("#ChkFiltro4").dxCheckBox({ visible: true, text: 'Valoriza', value: true });
+
+				SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
+					var lista_combo1 = ["", "CodAlterno", "Ean", "Grupo", "Unidad", "Lote", "Ubicacion", "Ubic_Lote", response.StrParam1Producto, response.StrParam2Producto, response.StrParam3Producto];
+					$('#LblCboColumna1').text("Col 3");
+					$("#CboColumna1").dxSelectBox({ visible: true, items: lista_combo1 });
+				});
+
+				$('#LblCboColumna2').text("Col 5");
+				$("#CboColumna2").dxSelectBox({ visible: true, items: datos_CboColumna4_23104132 });
+
+				$('#LblCboColumna3').text("Col 6");
+				$("#CboColumna3").dxSelectBox({ visible: true, items: datos_CboColumna4_23104132 });
+
+				$('#LblCboColumna4').text("");
+				$("#CboColumna4").dxSelectBox({ visible: true, items: datos_CboColumna4_23104132, value: "Costo" });
+
+				$('#LblTxtTexto1').text("Cantidad <");
+				$("#TxtTexto1").dxNumberBox({ visible: true, value: 0 });
 			}
 		}
 
@@ -745,7 +830,6 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 			}
 		}
 
-
 	});
 
 	data_campos = [
@@ -894,6 +978,8 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 	}]
 
 	var datos_RgTipo1_23104134 = [{ Codigo: 0, Descripcion: 'Faltantes', }, { Codigo: 1, Descripcion: 'Sobrantes', }, { Codigo: 2, Descripcion: 'Ambos', }]
+
+	var datos_CboColumna4_23104132 = ["", "Costo", "Precio1", "Precio2", "Precio3", "Precio4", "Precio5", "Precio6", "Precio7", "Precio8", "PrecioCompra", "Ubicacion"];
 });
 
 
