@@ -264,9 +264,12 @@ namespace WebApi.Jwt
 						item.AplicacionCodigo,
 						item.AplicacionDescripcion,
 						item.EdicionAplicativo,
-						item.EdicionDescripcion,
+						EdicionDescripcion = (item.EdicionAplicativo == -1) ? "Edición Light" : (item.EdicionAplicativo == 1) ? "Edición Plus" : "",
 						item.EstadoLicencia,
-						item.Notificacion
+						item.Notificacion,
+						AplicacionIcono = (item.AplicacionCodigo.Equals(CodigosAplicativo.Happgi.GetHashCode().ToString())) ? "icon-cogs" 
+						: (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiContable.GetHashCode().ToString())) ? "icon-stats-growth" 
+						: (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiNomina.GetHashCode().ToString())) ? "icon-coins" : "",
 					}));
 
 					respuesta_token.ListadoModulos = json_modulos;

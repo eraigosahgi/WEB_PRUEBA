@@ -254,20 +254,16 @@
 		</div>
 		<div class="collapse navbar-collapse" id="navbar-mobile">
 			<ul class="navbar-nav">
-				<li class="nav-item">
-					<a class="badge badge-pill mr-md-auto" style="cursor:pointer; margin-top:35%" title="Acerca de..." onclick="abrirModal('modal_InfoAplicacion');">
-						<i class="icon-info22"></i>
-					</a>
-				</li>
 				<li class="nav-item dropdown">
 					<a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
-						<span class="icon-cogs" style="margin-right:1%"></span>
+						<span id="IconoModulo" style="margin-right:1%"></span>
 						<span id="LblAplicacionActual"></span>
 					</a>
 					<div class="dropdown-menu dropdown-menu-right">
 						<a class="dropdown-item" data-ng-repeat="item in ListadoAplicaciones" data-ng-click="CambiarAplicacion(item)">
 							<span>
-								<span class='font-weight-normal'>{{item.AplicacionDescripcion}}</span>
+								<span class="{{item.AplicacionIcono}}"></span>
+								<span class='font-weight-normal'>{{item.AplicacionDescripcion}} ({{item.EdicionDescripcion}})</span>
 							</span>
 						</a>
 					</div>
@@ -313,6 +309,11 @@
 						<div class="dropdown-divider"></div>
 						<a class="dropdown-item" ng-click="CerrarSession();"><i class="icon-switch2"></i> Cerrar</a>
 					</div>
+				</li>
+				<li class="nav-item dropdown dropdown-user" style="margin-top:2px;">
+					<a class="badge badge-pill mr-md-auto" style="cursor:pointer; margin-top:30%" title="Acerca de..." onclick="abrirModal('modal_InfoAplicacion');">
+						<i class="icon-info22"></i>
+					</a>
 				</li>
 			</ul>
 		</div>
@@ -372,7 +373,7 @@
 	<!-- /main content -->
 	<!-- /page content -->
 	<!-- Footer -->
-	<div class="navbar navbar-expand-lg navbar-light">
+	<div class="navbar navbar-light" style="align-items:center">
 		<!--<div class="text-center d-lg-none w-100">
 			<button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target="#navbar-footer">
 				<i class="icon-unfold mr-2"></i>
@@ -380,15 +381,20 @@
 			</button>
 		</div>-->
 		<!--<div class="navbar-collapse collapse" id="navbar-footer">-->
-		<span class="navbar-text">
-			Copyright © 2020 Happgi v2020.0 by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a> Todos los derechos reservados.
+		<span class="navbar-text text-center">
+			Copyright © 2020 Happgi {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a> Todos los derechos reservados.
 		</span>
+
+		<!--<img src="../../assets/img/LogoAplicacion.png" style="width:6% !important;" />-->
 		<!--<ul class="navbar-nav ml-lg-auto">
 			<li class="nav-item"><a href="https://kopyov.ticksy.com/" class="navbar-nav-link" target="_blank"><i class="icon-lifebuoy mr-2"></i> Support</a></li>
 			<li class="nav-item"><a href="http://demo.interface.club/limitless/docs/" class="navbar-nav-link" target="_blank"><i class="icon-file-text2 mr-2"></i> Docs</a></li>
 			<li class="nav-item"><a href="https://themeforest.net/item/limitless-responsive-web-application-kit/13080328?ref=kopyov" class="navbar-nav-link font-weight-semibold"><span class="text-pink-400"><i class="icon-cart2 mr-2"></i> Purchase</span></a></li>
 		</ul>-->
 		<!--</div>-->
+
+
+
 	</div>
 	<!-- /footer -->
 	<!--Modal de gestión de Cambio de Periodo-->
@@ -447,7 +453,7 @@
 								<a href="mailto:comercial@happgi.com">comercial@happgi.com</a>
 							</h6>
 							<span class="navbar-text text-center">
-								Copyright © 2020 Happgi v{{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a><br /> Todos los derechos reservados.
+								Copyright © 2020 Happgi {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a><br /> Todos los derechos reservados.
 							</span>
 						</div>
 
@@ -477,7 +483,7 @@
 
 				<!-- Modal footer -->
 				<div class="modal-footer" style="justify-content: center !important;">
-					<button type="button"  class="btn btn-danger" onclick="CerrarMensajeValidaciones();" >Aceptar</button>
+					<button type="button" class="btn btn-danger" onclick="CerrarMensajeValidaciones();">Aceptar</button>
 				</div>
 
 			</div>

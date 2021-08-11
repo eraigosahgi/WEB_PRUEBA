@@ -472,12 +472,16 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 
 			var cod_app = sessionStorage.getItem("AplicacionCodigo");
 			if (cod_app == null) {
-				$('#LblAplicacionActual').text(lista_modulos[0].AplicacionDescripcion);
+				$("#IconoModulo").addClass(lista_modulos[0].AplicacionIcono);
+				$('#LblAplicacionActual').text(lista_modulos[0].AplicacionDescripcion + " (" + (lista_modulos[0].EdicionDescripcion) + ")");
 			}
 			else {
 				for (var i = 0; i < lista_modulos.length; i++) {
-					if (lista_modulos[i].AplicacionCodigo == cod_app)
-						$('#LblAplicacionActual').text(lista_modulos[i].AplicacionDescripcion);
+					if (lista_modulos[i].AplicacionCodigo == cod_app) {
+						$("#IconoModulo").addClass(lista_modulos[i].AplicacionIcono);
+						$('#LblAplicacionActual').text(lista_modulos[i].AplicacionDescripcion + " (" + (lista_modulos[i].EdicionDescripcion) + ")");
+					}
+
 				}
 			}
 		}
@@ -529,6 +533,12 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 				ptro_gen_IntInvTalla = d.IntInvTalla;
 				ptro_gen_IntInvColor = d.IntInvColor;
 				ptro_gen_IntDecimalesNom = d.IntDecimalesNom;
+
+				if (d.Logo != undefined && d.Logo != "") {
+					$('#logo_empresa').attr("src", "data:image/png;base64, " + d.Logo);
+					$('#logo_empresa').show();
+				}
+
 			});
 		}
 		//Actualizar 
