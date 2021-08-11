@@ -475,19 +475,60 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
                         tabIndex: Documento_Indice,
 
-                        onFocusOut: function (data) {
-                            if (options.value != data.component._changedValue) {
+                        //onFocusOut: function (data) {
+                        //    if (options.value != data.component._changedValue) {
+                        //        detalle = options.data;
+                        //        detalle.IntFisico = data.component._changedValue;
+                        //        options.value = data.component._changedValue;
+                        //        Detalle_Pendiente_Por_Actualizar_Toma_Fisica(options.row.rowIndex + 1);
+                        //    }
+                        //},
+                        ////onKeyDown: function (data) {
+                        ////    if (data.event.key == "Enter") {
+
+                        ////    }
+                        ////}
+
+                        onValueChanged: function (data) {
+                            if (options.value != data.value) {
                                 detalle = options.data;
-                                detalle.IntFisico = data.component._changedValue;
-                                options.value = data.component._changedValue;
+                                detalle.IntFisico = data.value;
+                                options.value = data.value;
                                 Detalle_Pendiente_Por_Actualizar_Toma_Fisica(options.row.rowIndex + 1);
+                                value: options.data.IntFisico
                             }
                         },
-                        //onKeyDown: function (data) {
-                        //    if (data.event.key == "Enter") {
+                        onKeyDown: function (data) {
+                            if (data.event.key == "Enter") {
+                                //% descuento
+                                //if (!configuracion_transaccion_documento.det_capturar_valordesc && !configuracion_transaccion_documento.det_capturar_pordesc) {
+                                if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+                                    detalle = options.data;
+                                    detalle.IntFisico = data.component.options.text;
+                                } else {
+                                    var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+                                    if (datos[0].accessKey == "si") {
+                                        detalle = options.data;
+                                        detalle.IntFisico = data.component.options.text;
+                                    }
+                                }
+                            }
+                        },
 
-                        //    }
-                        //}
+
+                        //Clic para obtener la información del campo Producto y Precio 1
+                        onFocusIn: function (data) {
+                            if ($('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == "" || $('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == undefined) {
+                                ValidarCodigo(options.row.rowIndex + 1);
+                            }
+
+                        },
+                        onFocusOut: function (data) {
+                            if ($('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == "" || $('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == undefined) {
+                                ValidarCodigo(options.row.rowIndex + 1);
+                            }
+
+                        },
 
 
                     })
@@ -535,31 +576,47 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
                         tabIndex: Documento_Indice,
 
-                        onFocusOut: function (data) {
-                            if (options.value != data.component._changedValue) {
+                        onValueChanged: function (data) {
+                            if (options.value != data.value) {
                                 detalle = options.data;
-                                detalle.StrObservaciones = data.component._changedValue;
-                                options.value = data.component._changedValue;
+                                detalle.StrObservaciones = data.value;
+                                options.value = data.value;
                                 Detalle_Pendiente_Por_Actualizar_Toma_Fisica(options.row.rowIndex + 1);
+                                value: options.data.StrObservaciones
                             }
                         },
+
+
+                        //Clic para obtener la información del campo Producto y Precio 1
+                        onFocusIn: function (data) {
+                            if ($('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == "" || $('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == undefined) {
+                                ValidarCodigo(options.row.rowIndex + 1);
+                            }
+
+                        },
+                        onFocusOut: function (data) {
+                            if ($('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == "" || $('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == undefined) {
+                                ValidarCodigo(options.row.rowIndex + 1);
+                            }
+
+                        },
+
                         onKeyDown: function (data) {
                             if (data.event.key == "Enter") {
                                 //% descuento
                                 //if (!configuracion_transaccion_documento.det_capturar_valordesc && !configuracion_transaccion_documento.det_capturar_pordesc) {
                                 if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
                                     detalle = options.data;
-                                    detalle.StrObservaciones = data.component._changedValue;
+                                    detalle.StrObservaciones = data.component.options.text;
                                 } else {
                                     var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
                                     if (datos[0].accessKey == "si") {
                                         detalle = options.data;
-                                        detalle.StrObservaciones = data.component._changedValue;
+                                        detalle.StrObservaciones = data.component.options.text;
                                     }
                                 }
                             }
                         }
-
                         //****************************************************
                     })
                     .appendTo(container);
@@ -599,6 +656,19 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
                         },
 
+                        //Clic para obtener la información del campo Producto y Precio 1
+                        onFocusIn: function (data) {
+                            if ($('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == "" || $('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == undefined) {
+                                ValidarCodigo(options.row.rowIndex + 1);
+                            }
+
+                        },
+                        onFocusOut: function (data) {
+                            if ($('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == "" || $('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == undefined) {
+                                ValidarCodigo(options.row.rowIndex + 1);
+                            }
+
+                        },
 
                         onKeyDown: function (data) {
                             if (data.event.key == "Enter") {
@@ -668,6 +738,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                 }
 
             },
+
 
             //Botón Eliminar
             {
