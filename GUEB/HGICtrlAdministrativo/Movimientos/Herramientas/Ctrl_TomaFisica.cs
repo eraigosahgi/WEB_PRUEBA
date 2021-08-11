@@ -71,6 +71,22 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
 
             return datos;
         }
+
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public TblFisico ConsultarIdSeguridad(Guid IdSeguridad)
+        {
+
+            var datos = (from item in context.TblFisico
+                         where item.IdSeguridad == IdSeguridad
+                         select item).FirstOrDefault();
+
+
+            return datos;
+        }
         #endregion
 
         #endregion
@@ -133,18 +149,19 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-            
+                objeto_retorno = ConsultarIdSeguridad(objeto.IdSeguridad);
 
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
-
-                objeto_retorno.IntBodega = objeto.IntBodega;
+                
                 objeto_retorno.StrProducto = objeto.StrProducto;
                 objeto_retorno.IntFisico = objeto.IntFisico;
                 objeto_retorno.StrObservaciones = objeto.StrObservaciones;
                 objeto_retorno.IntImprimir = objeto.IntImprimir;
 
-                objeto_retorno = this.Edit(objeto_retorno);
+                 this.Delete(objeto);
+                objeto_retorno = this.Insertar(objeto_retorno);
+
 
             }
             catch (Exception e)

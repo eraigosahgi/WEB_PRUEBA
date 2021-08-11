@@ -96,7 +96,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         [JwtAuthentication]
         [HttpGet]
         [Route("api/TomaFisica/ConsultarBodega")]
-        public HttpResponseMessage ConsultarBodega(string codigo_bodega,short anyo , short periodo)
+        public HttpResponseMessage ConsultarBodega(string codigo_bodega)
         {
             try
             {
@@ -105,7 +105,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
                 Ctrl_TomaFisica _TomaFisica = new Ctrl_TomaFisica(auth);
 
-                List<TblFisico> datos = _TomaFisica.ConsultarBodega(codigo_bodega, anyo, periodo);
+                List<TblFisico> datos = _TomaFisica.ConsultarBodega(codigo_bodega, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
 
                 object resultado = new
                 {
@@ -207,7 +207,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         [JwtAuthentication]
         [HttpPut]
         [Route("api/TomaFisica/Actualizar")]
-        public HttpResponseMessage Actualizar(string codigo)
+        public HttpResponseMessage Actualizar(TblFisico TblFisico)
         {
             try
             {
@@ -215,10 +215,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
                 Ctrl_TomaFisica _TblFisico = new Ctrl_TomaFisica(auth);
 
-
-                TblFisico datos = _TblFisico.Consultar(codigo);
-
-                datos = _TblFisico.Actualizar(datos);
+                TblFisico = _TblFisico.Actualizar(TblFisico);
 
 
                 var resultado = new
@@ -228,16 +225,16 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
                     auth.App_Opcion_Usuario.Eliminar,
                     Datos = new
                     {
-                        datos.IntEmpresa,
-                        datos.IntAno,
-                        datos.IntPeriodo,
-                        datos.IntBodega,
-                        datos.IntCantidad,
-                        datos.StrProducto,
-                        datos.IntFisico,
-                        datos.StrObservaciones,
-                        datos.IntImprimir,
-                        datos.IdSeguridad
+                        TblFisico.IntEmpresa,
+                        TblFisico.IntAno,
+                        TblFisico.IntPeriodo,
+                        TblFisico.IntBodega,
+                        TblFisico.IntCantidad,
+                        TblFisico.StrProducto,
+                        TblFisico.IntFisico,
+                        TblFisico.StrObservaciones,
+                        TblFisico.IntImprimir,
+                        TblFisico.IdSeguridad
                     }
                 };
 

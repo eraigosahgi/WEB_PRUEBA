@@ -35,8 +35,8 @@
     }
 
     //Actualizar registro
-    this.Editar = function (codigo, data) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Actualizar?codigo=' + codigo, data: data, method: 'Put' }).then(function (response) {
+    this.Editar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Actualizar', data: datos, method: 'Put' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
