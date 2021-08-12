@@ -280,6 +280,10 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntCapturaCosto = objeto.IntCapturaCosto;
                     objeto_retorno.IntIvaenCosto = objeto.IntIvaenCosto;
 
+                    //-- Valida Costo
+                    objeto_retorno.IntValidaCosto = objeto.IntValidaCosto;
+
+
 
                     // Pedidos
 
