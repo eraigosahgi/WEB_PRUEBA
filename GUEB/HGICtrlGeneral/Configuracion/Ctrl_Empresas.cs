@@ -482,13 +482,12 @@ namespace HGICtrlGeneral
 
                         objeto_retorno.KardexDef = objeto.KardexDef;
                         objeto_retorno.IntProcesaPEntradas = objeto.IntProcesaPEntradas;
-                        //-- campo Maneja factor
                         objeto_retorno.IntSaldoCero = objeto.IntSaldoCero;
                         objeto_retorno.IntValidaCosteoSalidas = objeto.IntValidaCosteoSalidas;
                         objeto_retorno.IntValuacionInventario = objeto.IntValuacionInventario;
-                        objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
+                        objeto_retorno.IntKardexAut = objeto.IntKardexAut;
                         objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
-                        //Por División
+                        objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
                         objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
                         objeto_retorno.IntActualizaConPrecio1 = objeto.IntActualizaConPrecio1;
                         objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;

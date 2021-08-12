@@ -37,7 +37,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	Datos_IntSaldos,
 	Datos_IntValidaCosteoSalidas,
 	Datos_IntValuacionInventario,
-	Datos_IntFormaCosteo,
+	Datos_IntKardexAut,
 	Datos_IntIncluyeDescuento,
 	Datos_IntPorDivision,
 	Datos_IntUtilidadVenta,
@@ -658,28 +658,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     }
                 });
 
-                $("#TxtParametrosGenerales_ManejaFactor").dxCheckBox({
-                    //tabIndex: opcion_permiso + 1007,
-                    text: 'Maneja factor',
-                    disabled: true,
-                    tabIndex: 2,
-                    //value: datos.KardexDef,
-                    onValueChanged: function (data) {
-                        if (data.value == true)
-                            data.value = 1;
-                        else
-                            data.value = 0;
-                        Datos_IntManejaFactor = data.value;
-                    },
-                    onContentReady: function (data) {
-                        //Datos_IntManejaFactor = datos.IntProcesaPEntradas;
-                    }, onKeyDown: function (data) {
-                        if (data.event.key == "Enter") {
-                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_ManejaFactor");
-                        }
-                    }
-                });
-
+ 
                 $("#TxtParametrosGenerales_Saldos").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Saldos (0)',
@@ -756,13 +735,13 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     valueExpr: "Codigo",
                     disabled: true,
                     tabIndex: 6,
-                    value: datos_costeo[SeleccionarItem(datos_costeo, datos.IntFormaCosteo)].Codigo,
+                    value: datos_costeo[SeleccionarItem(datos_costeo, datos.IntKardexAut)].Codigo,
                     onValueChanged: function (data) {
-                        Datos_IntFormaCosteo = data.value;
+                        Datos_IntKardexAut = data.value;
                     },
 
                     onContentReady: function (data) {
-                        Datos_IntFormaCosteo = datos_costeo[SeleccionarItem(datos_costeo, datos.IntFormaCosteo)].Codigo;
+                        Datos_IntKardexAut = datos_costeo[SeleccionarItem(datos_costeo, datos.IntKardexAut)].Codigo;
 
                         $('#TxtParametrosGenerales_Costeo').keydown(function(data) {
                             if (data.keyCode == 13 || data.keyCode == 113) {
@@ -802,6 +781,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     text: 'Por División',
                     disabled: true,
                     tabIndex: 8,
+                    value: datos.IntFormaCosteo,
                     onValueChanged: function (data) {
                         if (data.value == true)
                             data.value = 1;
@@ -810,7 +790,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         Datos_IntPorDivision = data.value;
                     },
                     onContentReady: function (data) {
-                        //Datos_IntPorDivision = datos.IntIncluyeDescuentoEnCosto;
+                        Datos_IntPorDivision = datos.IntFormaCosteo;
                     }, onKeyDown: function (data) {
                         if (data.event.key == "Enter") {
                             TeclaEnterParametrosGenerales("TxtParametrosGenerales_PorDivision");
@@ -1267,7 +1247,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                 $("#TxtParametrosGenerales_KardexPorDefecto").dxCheckBox({ disabled: false });
                 $("#TxtParametrosGenerales_PrimeroEntradas").dxCheckBox({ disabled: false });
-                $("#TxtParametrosGenerales_ManejaFactor").dxCheckBox({ disabled: false });
                 $("#TxtParametrosGenerales_Saldos").dxCheckBox({ disabled: false });
                 $("#TxtParametrosGenerales_ValidaCosteoSalidas").dxCheckBox({ disabled: false });
                 $("#TxtParametrosGenerales_Valuacion").dxRadioGroup({ disabled: false });
@@ -1352,7 +1331,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                 $("#TxtParametrosGenerales_KardexPorDefecto").dxCheckBox({ disabled: true });
                 $("#TxtParametrosGenerales_PrimeroEntradas").dxCheckBox({ disabled: true });
-                $("#TxtParametrosGenerales_ManejaFactor").dxCheckBox({ disabled: true });
                 $("#TxtParametrosGenerales_Saldos").dxCheckBox({ disabled: true });
                 $("#TxtParametrosGenerales_ValidaCosteoSalidas").dxCheckBox({ disabled: true });
                 $("#TxtParametrosGenerales_Valuacion").dxRadioGroup({ disabled: true });
@@ -1434,9 +1412,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 IntSaldoCero: Datos_IntSaldos,
                 IntValidaCosteoSalidas: Datos_IntValidaCosteoSalidas,
                 IntValuacionInventario: Datos_IntValuacionInventario,
-                IntFormaCosteo: Datos_IntFormaCosteo,
+                IntKardexAut: Datos_IntKardexAut,
                 IntIncluyeDescuentoEnCosto: Datos_IntIncluyeDescuento,
-                //Por División: Datos_IntPorDivision,
+                IntFormaCosteo: Datos_IntPorDivision,
                 IntPorUtilidadSobreVenta: Datos_IntUtilidadVenta,
                 IntActualizaConPrecio1: Datos_IntPrecioCosto,
                 IntActualizaPrecioAuto: Datos_IntActualizacionAutomatica,
@@ -1611,11 +1589,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_PrimeroEntradas"]').focus(); }, intervalo_cambio);
                     break;
 
-                case "TxtParametrosGenerales_PrimeroEntradas":
-                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_ManejaFactor"]').focus(); }, intervalo_cambio);
-                    break;
 
-                case "TxtParametrosGenerales_ManejaFactor":
+                case "TxtParametrosGenerales_KardexPorDefecto":
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Saldos"]').focus(); }, intervalo_cambio);
                     break;
 
