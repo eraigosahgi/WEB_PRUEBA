@@ -4575,7 +4575,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
             //Campos General
 
-            $("#txtTransaccion_Tipo").dxSelectBox({ value: Lista_Datos_Tipo_Causacion[SeleccionarItem(Lista_Datos_Tipo_Causacion, data.IntCausacion)].Codigo });
+            try {
+                $("#txtTransaccion_Tipo").dxSelectBox({ value: Lista_Datos_Tipo_Causacion[SeleccionarItem(Lista_Datos_Tipo_Causacion, data.IntCausacion)].Codigo });
+
+            } catch (e) {
+
+            }
             $("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: data.IntPuntoVenta });
             $("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: Lista_Datos_Validacion_F3[SeleccionarItem(Lista_Datos_Validacion_F3, data.IntPagoF3)].Codigo });
             $("#TxtTransaccion_ControlFecha").dxCheckBox({ value: data.IntContFecha });
