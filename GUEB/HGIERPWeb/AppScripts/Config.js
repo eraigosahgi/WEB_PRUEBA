@@ -398,8 +398,7 @@ function CerrarMensajeValidaciones() {
 	} catch (e) {
 		$('#ModalValidaciones').modal('hide');
 		cerrarModal('modal_CambioPeriodo');
-		
-
+		window.location.assign('Master.html');
 	}
 }
 

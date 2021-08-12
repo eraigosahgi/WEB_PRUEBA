@@ -556,17 +556,23 @@ app.controller("homeController", function ($scope, $location, $route) {
 });
 
 //controlador para procesos generales
-app.controller('ProcesosGeneralesController', function ProcesosGeneralesController($scope, $location, $routeParams, SrvProcesosGenerales) {
-	console.log($routeParams.Proceso);
+app.controller('ProcesosGeneralesController', function ProcesosGeneralesController($scope, $location, $routeParams, SrvProcesosGenerales) {	
 
 	if ($routeParams.Proceso == "Inventario" || $routeParams.Proceso == "Inventarioconsaldoinicial") {
 
 		var tipo = ($routeParams.Proceso == "Inventario") ? 0 : 1;
 		SrvProcesosGenerales.ProcesarInvetario(tipo).then(function (data) {
-			index_validaciones_inventario = 0;
-			var datos = JSON.parse(data);
-			lista_validaciones_inventario = datos;
-			LoadSwalMensajeValidaciones(lista_validaciones_inventario[index_validaciones_inventario]["Mensaje"]);
+			if (data != "Proceso Realizado con Existo") {
+				index_validaciones_inventario = 0;
+				var datos = JSON.parse(data);
+				lista_validaciones_inventario = datos;
+				LoadSwalMensajeValidaciones(lista_validaciones_inventario[index_validaciones_inventario]["Mensaje"]);
+			} else {
+				LoadSwalBasic('success', 'Notificación', 'Proceso realizado con éxito.', 'btn btn-success', 'Aceptar');				
+				setTimeout(function () {
+					window.location.assign('Master.html');
+				}, 3000);
+			}
 		});
 	}
 });
