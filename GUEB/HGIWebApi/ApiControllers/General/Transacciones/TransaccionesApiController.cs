@@ -789,7 +789,11 @@ namespace HGIWebApi.ApiControllers
 					fecha_final_periodo = calendario.DatFechaFinal,
 					observaciones = transaccion.StrObservaciones,
 					existencia = (transaccion.IntMuestraExistencias == 1) ? true : false,
-					control_existencias = transaccion.IntControlExistencias
+					control_existencias = transaccion.IntControlExistencias,
+					costo=(transaccion.IntMuestraCosto==1)?true:false,
+					control_costo =transaccion.IntValidaCosto,
+					cantidad_minima= transaccion.IntCantidadMinima,
+					preciominimo = transaccion.IntValidaPrecio1
 				};
 
 				//Respuesta exitosa

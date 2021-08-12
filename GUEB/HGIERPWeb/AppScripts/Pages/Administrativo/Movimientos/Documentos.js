@@ -31,7 +31,19 @@ var txt_hgi_Documento_fecha2 = new Date().toDateString();
 var txt_hgi_Documento_fecha3 = new Date().toDateString();
 var txt_hgi_Documento_fecha4 = new Date().toDateString();
 var txt_hgi_documento_observaciones = "";
-var configuracion_transaccion_documento = { det_mostrar_valordesc: false, det_mostrar_pordesc: false, configuracion_transaccion_documento: 0, det_cantidad_minima: 0, fecha_inicial_periodo: txt_hgi_Documento_fecha, existencia: false, control_existencias: 0 };
+var configuracion_transaccion_documento = {
+	det_mostrar_valordesc: false,
+	det_mostrar_pordesc: false,
+	configuracion_transaccion_documento: 0,
+	det_cantidad_minima: 0,
+	fecha_inicial_periodo: txt_hgi_Documento_fecha,
+	existencia: false,
+	control_existencias: 0,
+	costo: false,
+	control_costo: 0,
+	cantidad_minima: 1,
+	preciominimo: 0
+};
 var documento_maneja_consecutivo = false;
 var txt_hgi_Documento_Referencia1 = "";
 
@@ -3401,6 +3413,22 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 	$rootScope.validaExistencia = function (Producto, index) {
+		if (configuracion_transaccion_documento.existencia) {
+			if (Producto != "") {
+
+				SrvProductos.ConsultarExistencia(Producto).then(function (data) {
+					$("#lbldocumento_existencia").text("Existencia: " + data);
+					$rootScope.ActualizarCantidadMaxima(index, data);
+				});
+			} else {
+				$("#lbldocumento_existencia").text("Existencia");
+			}
+		} else {
+			$("#lbldocumento_existencia").text("");
+		}
+	}
+
+	$rootScope.validaCosto = function (Producto, index) {
 		if (configuracion_transaccion_documento.existencia) {
 			if (Producto != "") {
 
