@@ -40,54 +40,68 @@ namespace HGICtrlUtilidades.Funciones
 
 		public static bool ReemplazarVista(string PstrTabla, string pstrSQL, string conexion_sql)
 		{
-			string Strsql;
-			bool ReemplazarVista = false;
-			if (Strings.Left(PstrTabla, 1) == "~")
+			try
+			{
+				string Strsql;
+				bool ReemplazarVista = false;
+				if (Strings.Left(PstrTabla, 1) == "~")
+					return ReemplazarVista;
+
+				if (Strings.UCase(Strings.Left(pstrSQL, 6)) != "SELECT")
+					return ReemplazarVista;
+				// PstrTabla = QuitaEspacios(PstrTabla)
+				// pstrSQL = ReemplazaCaracter(pstrSQL, ";", " ")
+
+				PstrTabla = PstrTabla;
+				pstrSQL = pstrSQL;
+
+				Strsql = "Alter View " + PstrTabla + Environment.NewLine;
+				Strsql += "As" + Environment.NewLine;
+				Strsql += pstrSQL + Environment.NewLine;
+				if (Cl_Funciones.EjecutaInstruccion(Strsql, 0, conexion_sql) == "OK")
+					ReemplazarVista = true;
+				else
+					ReemplazarVista = false;
+
 				return ReemplazarVista;
-
-			if (Strings.UCase(Strings.Left(pstrSQL, 6)) != "SELECT")
-				return ReemplazarVista;
-			// PstrTabla = QuitaEspacios(PstrTabla)
-			// pstrSQL = ReemplazaCaracter(pstrSQL, ";", " ")
-
-			PstrTabla = PstrTabla;
-			pstrSQL = pstrSQL;
-
-			Strsql = "Alter View " + PstrTabla + Environment.NewLine;
-			Strsql += "As" + Environment.NewLine;
-			Strsql += pstrSQL + Environment.NewLine;
-			if (Cl_Funciones.EjecutaInstruccion(Strsql, 0, conexion_sql) == "OK")
-				ReemplazarVista = true;
-			else
-				ReemplazarVista = false;
-
-			return ReemplazarVista;
+			}
+			catch (Exception exception)
+			{
+				return false;
+			}
 		}
 
 
 		public static bool CrearVista(string PstrTabla, string pstrSQL, string conexion_sql)
 		{
-			string Strsql;
-			bool CrearVista = false;
-			if (Strings.Left(PstrTabla, 1) == "~")
+			try
+			{
+				string Strsql;
+				bool CrearVista = false;
+				if (Strings.Left(PstrTabla, 1) == "~")
+					return CrearVista;
+				if (Strings.UCase(Strings.Left(pstrSQL, 6)) != "SELECT")
+					return CrearVista;
+				// PstrTabla = QuitaEspacios(PstrTabla)
+				// pstrSQL = ReemplazaCaracter(pstrSQL, ";", " ")
+
+				PstrTabla = PstrTabla;
+				pstrSQL = pstrSQL;
+
+				Strsql = "Create View " + PstrTabla + Environment.NewLine;
+				Strsql += "As" + Environment.NewLine;
+				Strsql += pstrSQL + Environment.NewLine;
+				if (Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql) == "OK")
+					CrearVista = true;
+				else
+					throw new ApplicationException(PstrTabla);
+
 				return CrearVista;
-			if (Strings.UCase(Strings.Left(pstrSQL, 6)) != "SELECT")
-				return CrearVista;
-			// PstrTabla = QuitaEspacios(PstrTabla)
-			// pstrSQL = ReemplazaCaracter(pstrSQL, ";", " ")
-
-			PstrTabla = PstrTabla;
-			pstrSQL = pstrSQL;
-
-			Strsql = "Create View " + PstrTabla + Environment.NewLine;
-			Strsql += "As" + Environment.NewLine;
-			Strsql += pstrSQL + Environment.NewLine;
-			if (Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql) == "OK")
-				CrearVista = true;
-			else
-				throw new ApplicationException(PstrTabla);
-
-			return CrearVista;
+			}
+			catch (Exception exception)
+			{
+				return false;
+			}
 		}
 
 		public static object RetornaSql(string Pstrsql, string conexion_sql = "", bool Pmensaje = true)
