@@ -245,7 +245,7 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 					enabled: true,
 					fileName: "ConDocumentos",
 					id: "BtnExportar",
-					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
+					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 				},
 				dataSource: {
 					store: AlmacenConDocumentosGeneral,
@@ -383,6 +383,8 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 
 										$("#txtConDocumentoGestion").focus();
 										$("#txtConDocumentoGestion").val(options.data.IntDocumento);
+										//txt_hgi_ConDocumento = options.data.IntDocumento;
+										//ConsultarConDocumento(options.data.IntDocumento);
 
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
@@ -1699,12 +1701,16 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 		$("#BtnEliminarConDocumento").dxButton({ visible: false });
 
 		txt_hgi_ConDocumento_fecha = new Date().toDateString();
-		txt_hgi_ConDocumento = "";
+
+		if (!EditandoDocumentoContable) {
+			txt_hgi_ConDocumento = "";
+			$("#txtConDocumentoGestion").val("");
+		}
 
 		txt_hgi_ConDocumento_idSeguridad = "";
 
 		$("#lbl_ConDocumento_ultimo_ConDocumento").text("")
-		$("#txtConDocumentoGestion").val("");
+
 		$("#Fecha_ConDocumento_Gestion_Comprobante").dxDateBox({ value: txt_hgi_ConDocumento_fecha });
 		//Detalle condocumento
 		ConsultarConDocumentosDetalle("");
@@ -2028,8 +2034,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 
 			LimpiarConDocumento();
 
-			$('#txtConDocumentoGestion').val("");
-			txt_hgi_ConDocumento = "";
 			SrvComprobantes.ConsultarConfiguracion(codigo_comprobante).then(function (datos) {
 
 				$("#lbl_ConDocumento_ultimo_ConDocumento").text(datos.ultimo_consecutivo);
@@ -2051,6 +2055,10 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 					} catch (e) {
 						EditandoDocumentoContable = false;
 					}
+				} else {
+					$('#txtConDocumentoGestion').val("");
+					txt_hgi_ConDocumento = "";
+
 				}
 
 
