@@ -47,7 +47,7 @@ namespace HGIWebApi.Views
 					switch (condicion_grupo_reporte.InformePadre)
 					{
 						//Informes Documentos - Administrativo
-						case "2310422":
+						case "2310411":
 							{
 								Ctrl_IDocumentos IDocumentos = new Ctrl_IDocumentos(auth, tblempresa);
 								try
@@ -75,7 +75,7 @@ namespace HGIWebApi.Views
 								break;
 							}
 						//Informes Costos
-						case "2310411":
+						case "2310422":
 							{
 								Ctrl_ICostos ICostos = new Ctrl_ICostos(auth, tblempresa);
 								try
