@@ -1,9 +1,9 @@
 ﻿app.controller('InformesNomLiquidacionController', function InformesNomLiquidacionController($scope, $rootScope, $location, SrvComboTabla, SrvInformes) {
 
-	var txt_hgi_Fecha_Desde_Informe_contable = new Date().toDateString();
-	var txt_hgi_Fecha_Hasta_Informe_contable = new Date().toDateString();
-	var txt_hgi_Informe_contable;
-	var txt_hgi_Tipo_Fecha_Informe_contable = "Periodo";
+	var txt_hgi_Fecha_Desde_Informe_Liquidacion = new Date().toDateString();
+	var txt_hgi_Fecha_Hasta_Informe_Liquidacion = new Date().toDateString();
+	var txt_hgi_Informe_Liquidacion;
+	var txt_hgi_Tipo_Fecha_Informe_Liquidacion = "Periodo";
 	var txt_hgi_Expresado_En = "Pesos";
 	var txt_hgi_Filtro1 = false;
 	var txt_hgi_Filtro3 = false;
@@ -32,12 +32,12 @@
 			valueExpr: "Opcion",
 
 			onValueChanged: function (data) {
-				txt_hgi_Informe_contable = data.value;
+				txt_hgi_Informe_Liquidacion = data.value;
 				//*******************
-				if (txt_hgi_Informe_contable) {
+				if (txt_hgi_Informe_Liquidacion) {
 
 					SrvInformes.ObtenerCamposNominaLiquidacion
-					(txt_hgi_Informe_contable).then(function (result) {
+					(txt_hgi_Informe_Liquidacion).then(function (result) {
 						CargarFiltros(result);
 						dataGrid.option({ disabled: false });
 					});
@@ -92,19 +92,19 @@
 							dataGrid._options.dataSource[6].Texto = "*";
 						}
 
-						if (txt_hgi_Tipo_Fecha_Informe_contable == "Fecha")
-							txt_hgi_Fecha_Hasta_Informe_contable = txt_hgi_Fecha_Desde_Informe_contable;
+						if (txt_hgi_Tipo_Fecha_Informe_Liquidacion == "Fecha")
+							txt_hgi_Fecha_Hasta_Informe_Liquidacion = txt_hgi_Fecha_Desde_Informe_Liquidacion;
 
 						var reporte = {
 							InformePadre: "2530421",
-							Informe: txt_hgi_Informe_contable,
+							Informe: txt_hgi_Informe_Liquidacion,
 							ExpresadoEn: txt_hgi_Expresado_En,
-							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_contable,
+							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Liquidacion,
 							Filtro1: txt_hgi_Filtro1,
 							Filtro3: txt_hgi_Filtro3,
 							Observaciones: txt_hgi_Observaciones,
-							Fecha_Desde: txt_hgi_Fecha_Desde_Informe_contable,
-							Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_contable,
+							Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Liquidacion,
+							Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Liquidacion,
 							AGrupoRep: dataGrid._options.dataSource
 						}
 
@@ -123,7 +123,7 @@
 			value: data_fechas[0],
 			layout: "horizontal",
 			onValueChanged: function (data) {
-				txt_hgi_Tipo_Fecha_Informe_contable = data.value;
+				txt_hgi_Tipo_Fecha_Informe_Liquidacion = data.value;
 
 				var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 				var anyo = datos_usuario[0].IntAnoAd;
@@ -133,27 +133,27 @@
 
 				if (data.value == "Periodo") {
 
-					txt_hgi_Fecha_Desde_Informe_contable = new Date(anyo, periodo, 1).toDateString();
-					txt_hgi_Fecha_Hasta_Informe_contable = new Date(anyo, periodo + 1, 1).toDateString();
+					txt_hgi_Fecha_Desde_Informe_Liquidacion = new Date(anyo, periodo, 1).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_Liquidacion = new Date(anyo, periodo + 1, 1).toDateString();
 
-					$("#FechaDesde").dxDateBox({ visible: false, value: txt_hgi_Fecha_Desde_Informe_contable });
-					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_contable });
+					$("#FechaDesde").dxDateBox({ visible: false, value: txt_hgi_Fecha_Desde_Informe_Liquidacion });
+					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Liquidacion });
 				}
 
 				if (data.value == "Rango") {
-					txt_hgi_Fecha_Desde_Informe_contable = new Date(anyo, periodo, 1).toDateString();
-					txt_hgi_Fecha_Hasta_Informe_contable = new Date(fecha_base).toDateString();
+					txt_hgi_Fecha_Desde_Informe_Liquidacion = new Date(anyo, periodo - 1, 1).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_Liquidacion = new Date(anyo, periodo - 1, fecha_base.getDate()).toDateString();
 
-					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_contable });
-					$("#FechaHasta").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_contable });
+					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Liquidacion });
+					$("#FechaHasta").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_Liquidacion });
 				}
 
 				if (data.value == "Fecha") {
-					txt_hgi_Fecha_Desde_Informe_contable = new Date(fecha_base).toDateString();
-					txt_hgi_Fecha_Hasta_Informe_contable = new Date(fecha_base).toDateString();
+					txt_hgi_Fecha_Desde_Informe_Liquidacion = new Date(fecha_base).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_Liquidacion = new Date(fecha_base).toDateString();
 
-					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_contable });
-					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_contable });
+					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Liquidacion });
+					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Liquidacion });
 				}
 
 			}
@@ -166,9 +166,9 @@
 			displayFormat: "yyyy-MM-dd",
 			onValueChanged: function (data) {
 				if (data.value == "" || data.value == null) {
-					txt_hgi_Fecha_Desde_Informe_contable = null;
+					txt_hgi_Fecha_Desde_Informe_Liquidacion = null;
 				} else {
-					txt_hgi_Fecha_Desde_Informe_contable = new Date(data.value).toDateString();
+					txt_hgi_Fecha_Desde_Informe_Liquidacion = new Date(data.value).toDateString();
 				}
 			}
 			, onKeyDown: function (data) {
@@ -184,9 +184,9 @@
 			displayFormat: "yyyy-MM-dd",
 			onValueChanged: function (data) {
 				if (data.value == "" || data.value == null) {
-					txt_hgi_Fecha_Hasta_Informe_contable = null;
+					txt_hgi_Fecha_Hasta_Informe_Liquidacion = null;
 				} else {
-					txt_hgi_Fecha_Hasta_Informe_contable = new Date(data.value).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_Liquidacion = new Date(data.value).toDateString();
 				}
 			}
 			, onKeyDown: function (data) {
@@ -334,7 +334,7 @@
 							LargoTexto: 9,
 							EsFiltro: true,
 							index: 99999999,
-							Nombre_Function: "TeclaEnterInformeContable_" + options.data.ID + "();",
+							Nombre_Function: "TeclaEnterInformeLiquidacion_" + options.data.ID + "();",
 						}).then(function (Datos) {
 							$(Datos).appendTo(container);
 							setTimeout(function (e) {
@@ -528,7 +528,7 @@
 
 			$("#ChkObservaciones").dxCheckBox({ visible: false });
 
-			if (txt_hgi_Informe_contable == "25304213") {
+			if (txt_hgi_Informe_Liquidacion == "25304213") {
 				$("#RBFechas").dxRadioGroup({ disabled: true });
 
 				$("#ChkFiltro1").dxCheckBox({ visible: true, text: 'General', value: true });
@@ -660,49 +660,49 @@
 
 		}
 
-		$scope.TeclaEnterInformeContable_1Ctrl = function (valor) {
+		$scope.TeclaEnterInformeLiquidacion_1Ctrl = function (valor) {
 			dataGrid._options.dataSource[0].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_2').focus();
 			}, 1000);
 		}
 
-		$scope.TeclaEnterInformeContable_2Ctrl = function (valor) {
+		$scope.TeclaEnterInformeLiquidacion_2Ctrl = function (valor) {
 			dataGrid._options.dataSource[1].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_3').focus();
 			}, 1000);
 		}
 
-		$scope.TeclaEnterInformeContable_3Ctrl = function (valor) {
+		$scope.TeclaEnterInformeLiquidacion_3Ctrl = function (valor) {
 			dataGrid._options.dataSource[2].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_4').focus();
 			}, 1000);
 		}
 
-		$scope.TeclaEnterInformeContable_4Ctrl = function (valor) {
+		$scope.TeclaEnterInformeLiquidacion_4Ctrl = function (valor) {
 			dataGrid._options.dataSource[3].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_5').focus();
 			}, 1000);
 		}
 
-		$scope.TeclaEnterInformeContable_5Ctrl = function (valor) {
+		$scope.TeclaEnterInformeLiquidacion_5Ctrl = function (valor) {
 			dataGrid._options.dataSource[4].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_6').focus();
 			}, 1000);
 		}
 
-		$scope.TeclaEnterInformeContable_6Ctrl = function (valor) {
+		$scope.TeclaEnterInformeLiquidacion_6Ctrl = function (valor) {
 			dataGrid._options.dataSource[5].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_7').focus();
 			}, 1000);
 		}
 
-		$scope.TeclaEnterInformeContable_7Ctrl = function (valor) {
+		$scope.TeclaEnterInformeLiquidacion_7Ctrl = function (valor) {
 			dataGrid._options.dataSource[6].Texto = valor;
 		}
 
@@ -835,30 +835,30 @@
 
 });
 
-function TeclaEnterInformeContable_1() {
-	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_1Ctrl(txt_hgi_Lista_Filtro_1);
+function TeclaEnterInformeLiquidacion_1() {
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeLiquidacion_1Ctrl(txt_hgi_Lista_Filtro_1);
 }
 
-function TeclaEnterInformeContable_2() {
-	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_2Ctrl(txt_hgi_Lista_Filtro_2);
+function TeclaEnterInformeLiquidacion_2() {
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeLiquidacion_2Ctrl(txt_hgi_Lista_Filtro_2);
 }
 
-function TeclaEnterInformeContable_3() {
-	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_3Ctrl(txt_hgi_Lista_Filtro_3);
+function TeclaEnterInformeLiquidacion_3() {
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeLiquidacion_3Ctrl(txt_hgi_Lista_Filtro_3);
 }
 
-function TeclaEnterInformeContable_4() {
-	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_4Ctrl(txt_hgi_Lista_Filtro_4);
+function TeclaEnterInformeLiquidacion_4() {
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeLiquidacion_4Ctrl(txt_hgi_Lista_Filtro_4);
 }
 
-function TeclaEnterInformeContable_5() {
-	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_5Ctrl(txt_hgi_Lista_Filtro_5);
+function TeclaEnterInformeLiquidacion_5() {
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeLiquidacion_5Ctrl(txt_hgi_Lista_Filtro_5);
 }
 
-function TeclaEnterInformeContable_6() {
-	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_6Ctrl(txt_hgi_Lista_Filtro_6);
+function TeclaEnterInformeLiquidacion_6() {
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeLiquidacion_6Ctrl(txt_hgi_Lista_Filtro_6);
 }
 
-function TeclaEnterInformeContable_7() {
-	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeContable_7Ctrl(txt_hgi_Lista_Filtro_7);
+function TeclaEnterInformeLiquidacion_7() {
+	angular.element('#InformesNomLiquidacionController').scope().TeclaEnterInformeLiquidacion_7Ctrl(txt_hgi_Lista_Filtro_7);
 }
