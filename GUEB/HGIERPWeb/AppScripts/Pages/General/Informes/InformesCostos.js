@@ -12,6 +12,7 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 	var txt_hgi_Informe_Costos;
 	var txt_hgi_Tipo_Fecha_Informe_Costos = "Periodo";
 	var txt_hgi_Expresado_En = "Pesos";
+	var txt_hgi_Filtro1 = false;
 	var combotablaGenerico;
 
 	//Se definen titulos para la pagina y su ubicación
@@ -47,85 +48,9 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 			}
 		})
 
-		$("#txtPlantilla").dxTextBox({
-			value: "Plantilla de Prueba"
-		});
-
-		$("#btnGuardarPlantilla").dxButton({
-			icon: "save",
-			onClick: function (e) {
-				DevExpress.ui.notify("The Done button was clicked");
-			}
-		});
-
-		$("#btnEliminarPlantilla").dxButton({
-			icon: "remove",
-			onClick: function (e) {
-				DevExpress.ui.notify("The Done button was clicked");
-			}
-		});
-
-		$("#btnUsuariosPlantilla").dxButton({
-			icon: "search",
-			onClick: function (e) {
-				DevExpress.ui.notify("The Done button was clicked");
-			}
-		});
-
-		$("#txtTitulo").dxTextBox({
-			value: "Título de Prueba"
-		});
-
 		CargarFiltros();
-		dataGrid.option({ disabled: true });
 
-		/*
-		$("#BtnSubir").dxButton({
-			icon: "arrowup",
-			onClick: function (e) {
-				if (indexSeleccionado > 0) {
-					var seleccionTemporal = IdSeleccionado;
-					data_campos.splice(indexSeleccionado, 1);
-					data_campos.splice(indexSeleccionado - 1, 0, seleccion);
-					dataGrid.refresh();
-	
-					indexSeleccionado = indexSeleccionado - 1;
-					dataGrid.option("focusedRowKey", 0);
-					dataGrid.option("focusedRowKey", IdSeleccionado);
-	
-					$("#BtnSubir").dxButton({ disabled: true });
-					setTimeout(function () {
-						dataGrid.option("focusedRowKey", 0);
-						dataGrid.option("focusedRowKey", seleccionTemporal);
-						$("#BtnSubir").dxButton({ disabled: false });
-					}, 500);
-				}
-			}
-		});
-	
-		$("#BtnBajar").dxButton({
-			icon: "arrowdown",
-			onClick: function (e) {
-				if (indexSeleccionado < 6) {
-					var seleccionTemporal = IdSeleccionado;
-					data_campos.splice(indexSeleccionado, 1);
-					data_campos.splice(indexSeleccionado + 1, 0, seleccion);
-					dataGrid.refresh();
-	
-					indexSeleccionado = indexSeleccionado + 1;
-					dataGrid.option("focusedRowKey", 0);
-					dataGrid.option("focusedRowKey", IdSeleccionado);
-	
-					$("#BtnBajar").dxButton({ disabled: true });
-					setTimeout(function () {
-						dataGrid.option("focusedRowKey", 0);
-						dataGrid.option("focusedRowKey", seleccionTemporal);
-						$("#BtnBajar").dxButton({ disabled: false });
-					}, 500);
-				}
-			}
-		});
-		*/
+		dataGrid.option({ disabled: true });
 
 		$("#BtnGenerar").dxButton({
 			stylingMode: "contained",
@@ -178,12 +103,13 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 							Informe: txt_hgi_Informe_Costos,
 							ExpresadoEn: txt_hgi_Expresado_En,
 							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Costos,
+							Filtro1: txt_hgi_Filtro1,
 							Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Costos,
 							Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Costos,
 							AGrupoRep: dataGrid._options.dataSource
 						}
 
-						openWindowWithPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
+						OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
 							auth: JSON.stringify(datos),
 							grupo_reporte: JSON.stringify(reporte)
 						});
@@ -193,28 +119,6 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 
 			}
 		});
-
-		function openWindowWithPost(url, data) {
-			var form = document.createElement("form");
-			form.target = "_blank";
-			form.method = "POST";
-			form.action = url;
-			form.style.display = "none";
-
-			for (var key in data) {
-				var input = document.createElement("input");
-				input.type = "hidden";
-				input.name = key;
-				input.value = data[key];
-				form.appendChild(input);
-			}
-
-			document.body.appendChild(form);
-			form.submit();
-			document.body.removeChild(form);
-		}
-
-		var data_fechas = ["Periodo", "Rango", "Fecha"];
 
 		$("#RBFechas").dxRadioGroup({
 			items: data_fechas,
@@ -295,6 +199,13 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 			value: data_expresado_en[0],
 			onValueChanged: function (data) {
 				txt_hgi_Expresado_En = data.value;
+			}
+		});
+
+		$("#ChkFiltro1").dxCheckBox({
+			value: false,
+			onValueChanged: function (data) {
+				txt_hgi_Filtro1 = data.value;
 			}
 		});
 
@@ -598,13 +509,11 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 		}
 
 		function MostrarFiltros() {
+			$("#ChkFiltro1").dxCheckBox({ visible: false, text: '' });
 
-			if (txt_hgi_Informe_Costos == "23104227") {
-				$("#RBFechas").dxRadioGroup({
-					value: data_fechas[1],
-				});
+			if (txt_hgi_Informe_Costos == "23104221") {
+				$("#ChkFiltro1").dxCheckBox({ visible: true, text: 'Solo Kardex' });
 			}
-
 		}
 
 		function LimpiarFiltro(id) {
@@ -900,6 +809,8 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 	];
 
 	var data_expresado_en = ["Pesos", "Miles", "Millones"];
+
+	var data_fechas = ["Periodo", "Rango", "Fecha"];
 
 	//0 Ninguno, 1 Izquierda, 2 Arriba, 4 Derecha, 8 Abajo, 15 todo, 14 Izquieda-Derecha, 28 Arriba-Abajo, 29 Izquieda-Derecha-Arriba</param>
 	var data_bordes = [
