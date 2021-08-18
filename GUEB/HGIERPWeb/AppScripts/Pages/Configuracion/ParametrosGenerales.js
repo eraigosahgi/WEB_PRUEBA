@@ -658,11 +658,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     }
                 });
 
- 
+
                 $("#TxtParametrosGenerales_Saldos").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Saldos (0)',
-                    tabIndex: 3,
+                    tabIndex: 2,
                     disabled: true,
                     value: datos.IntSaldoCero,
                     onValueChanged: function (data) {
@@ -685,7 +685,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Valida costeo salidas',
                     disabled: true,
-                    tabIndex: 4,
+                    tabIndex: 3,
                     value: datos.IntValidaCosteoSalidas,
                     onValueChanged: function (data) {
                         if (data.value == true)
@@ -711,7 +711,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     displayExpr: "Descripcion",
                     valueExpr: "Codigo",
                     disabled: true,
-                    tabIndex: 5,
+                    tabIndex: 4,
                     value: datos_valuacion[SeleccionarItem(datos_valuacion, datos.IntValuacionInventario)].Codigo,
                     onValueChanged: function (data) {
                         Datos_IntValuacionInventario = data.value;
@@ -734,7 +734,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     displayExpr: "Descripcion",
                     valueExpr: "Codigo",
                     disabled: true,
-                    tabIndex: 6,
+                    tabIndex: 5,
                     value: datos_costeo[SeleccionarItem(datos_costeo, datos.IntKardexAut)].Codigo,
                     onValueChanged: function (data) {
                         Datos_IntKardexAut = data.value;
@@ -743,7 +743,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     onContentReady: function (data) {
                         Datos_IntKardexAut = datos_costeo[SeleccionarItem(datos_costeo, datos.IntKardexAut)].Codigo;
 
-                        $('#TxtParametrosGenerales_Costeo').keydown(function(data) {
+                        $('#TxtParametrosGenerales_Costeo').keydown(function (data) {
                             if (data.keyCode == 13 || data.keyCode == 113) {
                                 $("#TxtParametrosGenerales_IncluyeDescuento").focus();
                             }
@@ -757,7 +757,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Incluye Descuento',
                     disabled: true,
-                    tabIndex: 7,
+                    tabIndex: 6,
                     value: datos.IntIncluyeDescuentoEnCosto,
                     onValueChanged: function (data) {
                         if (data.value == true)
@@ -780,7 +780,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Por División',
                     disabled: true,
-                    tabIndex: 8,
+                    tabIndex: 7,
                     value: datos.IntFormaCosteo,
                     onValueChanged: function (data) {
                         if (data.value == true)
@@ -804,7 +804,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({
                     //tabIndex: opcion_permiso + 1007,
                     disabled: true,
-                    tabIndex: 9,
+                    tabIndex: 8,
                     value: datos.IntPorUtilidadSobreVenta,
                     text: '% Utilidad Sobre Venta',
                     onValueChanged: function (data) {
@@ -829,7 +829,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     text: 'Precio 1% Costo',
                     value: datos.IntActualizaConPrecio1,
                     disabled: true,
-                    tabIndex: 10,
+                    tabIndex: 9,
                     onValueChanged: function (data) {
                         if (data.value == true)
                             data.value = 1;
@@ -851,7 +851,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     //tabIndex: opcion_permiso + 1007,
                     text: 'Actualización Automática',
                     disabled: true,
-                    tabIndex: 11,
+                    tabIndex: 10,
                     value: datos.IntActualizaPrecioAuto,
                     onValueChanged: function (data) {
                         if (data.value == true)
@@ -876,18 +876,14 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         key: "ID",
                         data: datos_Intredondear
                     }),
-                    tabIndex: 12,
                     disabled: true,
-                    value: datos.IntReordenar,
                     displayExpr: "Descripcion",
                     valueExpr: "Codigo",
+                    value: datos.IntReordenar,
+                    tabIndex: 11,
                     onValueChanged: function (data) {
                         Datos_IntRedondear = data.value;
                     },
-                    onContentReady: function (data) {
-                        Datos_IntRedondear = datos.IntReordenar;
-                    }
-
                 });
 
 
