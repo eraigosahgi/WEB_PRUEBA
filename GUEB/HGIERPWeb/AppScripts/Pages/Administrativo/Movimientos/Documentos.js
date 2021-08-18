@@ -962,6 +962,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		accessKey: "txtDocumento_Referencia1",
 		inputAttr: {
 			style: "text-align:right;",
+			id: "txtDocumento_Referencia1_Index"
 		}
 		, onValueChanged: function (data) {
 			txt_hgi_Documento_Referencia1 = data.value;
@@ -3132,7 +3133,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 				if (configuracion_transaccion_documento.encabezado_referencia1_maneja) {
 					ActivarTabUbicacion();
-					setTimeout(function () { $('#txtDocumento_Referencia1_consecutivo').focus(); }, intervalo_cambio);
+					setTimeout(function () { $('#txtDocumento_Referencia1_Index').focus(); }, intervalo_cambio);
 					break;
 				}
 
@@ -3223,7 +3224,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				}
 			case "txt_filtro_Documento_NotasDIAN":
 				if (configuracion_transaccion_documento.formas_pago) {
-					setTimeout(function () { $('#txtDocumento_Referencia1').focus(); }, intervalo_cambio);
+					setTimeout(function () { $('#txtDocumento_Referencia1_Index').focus(); }, intervalo_cambio);
 					break;
 				}
 
