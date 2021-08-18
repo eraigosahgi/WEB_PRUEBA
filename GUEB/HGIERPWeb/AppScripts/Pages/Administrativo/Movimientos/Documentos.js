@@ -42,7 +42,7 @@ var configuracion_transaccion_documento = {
 	costo: false,
 	control_costo: 0,
 	cantidad_minima: 1,
-	preciominimo: 0
+	valida_precio_minimo: false
 };
 var documento_maneja_consecutivo = false;
 var txt_hgi_Documento_Referencia1 = "";
@@ -1441,19 +1441,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						}
 
 
-					})
-					//.dxValidator({
-					//	validationGroup: ValidarGestionDocumentoDetalle,
-					//	validationRules: [{
-					//		type: "numeric",
-					//		message: "El campo debe ser numerico"
-					//	}, {
-					//		type: "range",
-					//		min: configuracion_transaccion_documento.det_cantidad_minima,
-					//		message: "La cantidad minima es " + configuracion_transaccion_documento.det_cantidad_minima
-					//	}]
-					//})
-					.appendTo(container);
+					}).dxValidator({
+						validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto,
+						validationRules: [{
+							type: "range",
+							min: configuracion_transaccion_documento.det_cantidad_minima,
+							message: "La cantidad minima es de : " + configuracion_transaccion_documento.det_cantidad_minima
+						}]
+					}).appendTo(container);
+
 				},
 
 
@@ -1483,6 +1479,19 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						format: {
 							type: "fixedPoint",
 							precision: ptro_gen_valor_decimales_d
+						},
+						onValueChanged: function (data) {
+							//if (options.value != data.component._parsedValue) {
+							//	detalle = options.data;
+							//	detalle.IntValorUnitario = data.component._parsedValue;
+							//	options.value = data.component._parsedValue;
+							//	Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
+							//	$rootScope.validaCosto(detalle.StrProducto, detalle.IntValorUnitario, options.row.rowIndex + 1);
+							//}
+							var n = {
+								value: 20
+							}
+							sendRequest(options, data);
 						},
 						onFocusOut: function (data) {
 							if (options.value != data.component._parsedValue) {
@@ -1516,14 +1525,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						//****************************************************
 					}).dxValidator({
 						validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto,
-						validationRules: [{
-							type: "numeric",
-							message: "El campo debe ser numerico"
-						}, {
-							type: "range",
-							min: configuracion_transaccion_documento.det_cantidad_minima,
-							message: "El valor minimo debe ser cero "
-						}]
+						validationRules:
+						[
+						//{
+						//	type: 'async',
+						//	message: "",
+						//	validationCallback: function (n) {
+						//		return sendRequest(options, n);
+						//	}
+						//}
+
+						]
 					}).appendTo(container);
 				},
 
@@ -1729,6 +1741,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				disabled: !data.habilitar_documento,
 				cellTemplate: function (container, options) {
 					//Documento_Indice++;
+					console.log("consecutivoProducto: ", consecutivoProducto);
 					$("<div id='txtDocumento_Detalle_Boton_" + consecutivoProducto + "' style='display:none;'></div>").dxButton({
 						icon: "check",
 						type: "success",
@@ -1746,18 +1759,41 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							if (result.isValid) {
 								GuardaOActualiza(options);
 							} else {
-								//
-								if (configuracion_transaccion_documento.control_existencias == 1 && result.brokenRules[0].message == "Saldo Inexistente") {//Alerta
+								//Validar exepcion de Alerta por Saldo Inexistente
+								if ((configuracion_transaccion_documento.control_existencias == 1 && result.brokenRules[0].message == "Saldo Inexistente")) {//Alerta
 									GuardaOActualiza(options);
 								} else {
-									var index = options.row.rowIndex + 1;
-									try {
-										DevExpress.ui.notify(result.brokenRules[0].message, 'error', 3000);
-									} catch (e) {
-										DevExpress.ui.notify("Debe validar los campos que estan en color rojo para poder guardar", 'error', 3000);
+								//Se valida exepcion de Alerta por valor unitario por debajo del costo
+									if ((configuracion_transaccion_documento.valida_precio_minimo == false) && (configuracion_transaccion_documento.control_costo == 1 && result.brokenRules[0].message == " Precio por Debajo Del costo")) {//Alerta
+										GuardaOActualiza(options);
+									} else {
+										//**********************
+										var index = options.row.rowIndex + 1;
+										try {
+											DevExpress.ui.notify(result.brokenRules[0].message, 'error', 3000);
+										} catch (e) {
+											DevExpress.ui.notify("Debe validar los campos que estan en color rojo para poder guardar", 'error', 3000);
+										}
+
+										switch (result.brokenRules[0].message) {
+											case "Precio por debajo del costo":
+												$("#txtDocumento_Detalle_ValorUnitario_" + index).focus();
+												break;
+											case " Precio por Debajo Del costo":
+												$("#txtDocumento_Detalle_ValorUnitario_" + index).focus();
+												break;
+											case "Precio por debajo del Registrado al Producto":
+												$("#txtDocumento_Detalle_ValorUnitario_" + index).focus();
+												break;
+											case "Saldo Inexistente":
+												$("#txtDocumento_Detalle_Cantidad_cursor_" + index).focus();
+												break;
+											default:
+												// code block
+										}
+										//********************
 									}
 
-									$("#txtDocumento_Detalle_Cantidad_cursor_" + index).focus();
 								}
 
 							}
@@ -2750,8 +2786,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			});
 		} else {
 			SrvDocumentos.EditarDetalle(detalle).then(function (data) {
-				console.log("data ", data);
-				console.log("index ", index);
 				var lista_detalles_actualizados = data.detalles;
 				consecutivoProducto = 0;
 				LlenarEncabezado_Documento(data)
@@ -3426,21 +3460,127 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		} else {
 			$("#lbldocumento_existencia").text("");
 		}
+
 	}
 
-	$rootScope.validaCosto = function (Producto, index) {
-		if (configuracion_transaccion_documento.existencia) {
+
+	var sendRequest = function (options, n) {
+		//var d = $.Deferred();
+
+		try {
+			if (configuracion_transaccion_documento.control_costo > 0 || valida_precio_minimo == true) {
+				var fecha_doc = $("#txtDocumento_Fecha").dxDateBox("instance").option().value;
+				SrvDocumentos.ValidaVlrUnitario(txt_hgi_Documento_Transaccion, options.data.StrProducto, '0', txt_hgi_Documento_Tercero, fecha_doc, n.value).then(function (data) {
+					if (data.Resultado > 0) {
+						//****
+						var index = options.rowIndex + 1;
+						$('#txtDocumento_Detalle_ValorUnitario_' + index).dxNumberBox().dxValidator({
+							validationGroup: "ValidarGestionDocumentoDetalle_" + index,
+							validationRules: [
+							{
+								type: "range",
+								max: n.value - 1,
+								message: data.Mensaje
+							},
+							//{
+							//	type: 'async',
+							//	message: "",
+							//	validationCallback: function (n) {
+							//		return sendRequest(options, n);
+							//	}
+							//}
+							]
+						});
+						//****
+
+
+						//n.rule.message = data.Mensaje;
+						//console.log(n.isValid);
+						//d.resolve(false);
+
+						if (data.Resultado == 1) {//Alerta de precio por debajo del Costo o por debajo del precio
+							DevExpress.ui.notify(data.Mensaje, 'warning', 3000);
+						}
+
+					} else {
+
+						var index = options.rowIndex + 1;
+						$('#txtDocumento_Detalle_ValorUnitario_' + index).dxNumberBox().dxValidator({
+							validationGroup: "ValidarGestionDocumentoDetalle_" + index,
+							validationRules: [
+							{
+								type: "range",
+								max: n.value + 1,
+								message: data.Mensaje
+							},
+							//{
+							//	type: 'async',
+							//	message: "",
+							//	validationCallback: function (n) {
+							//		return sendRequest(options, n);
+							//	}
+							//}
+							]
+						});
+
+						//d.resolve(true);
+					}
+					//return d.promise();
+				});
+			}
+		} catch (e) {
+			//n.rule.message = e;
+			//d.resolve(false);
+			//return d.promise();
+		}
+
+		//return d.promise();
+	}
+
+
+	$rootScope.validaCosto = function (Producto, Precio, index) {
+		if (configuracion_transaccion_documento.control_costo > 0 || configuracion_transaccion_documento.preciominimo > 0) {
 			if (Producto != "") {
 
-				SrvProductos.ConsultarExistencia(Producto).then(function (data) {
-					$("#lbldocumento_existencia").text("Existencia: " + data);
-					$rootScope.ActualizarCantidadMaxima(index, data);
+				//transaccion, producto, bodega, tercero, fecha, valor_unitario
+				var fecha_doc = $("#txtDocumento_Fecha").dxDateBox("instance").option().value;
+				SrvDocumentos.ValidaVlrUnitario(txt_hgi_Documento_Transaccion, Producto, '0', txt_hgi_Documento_Tercero, fecha_doc, Precio).then(function (data) {
+					//$("#lbldocumento_existencia").text("Existencia: " + data);
+					//$rootScope.ActualizarPrecioMinimo(index);					
+					return false;
 				});
-			} else {
-				$("#lbldocumento_existencia").text("Existencia");
 			}
-		} else {
-			$("#lbldocumento_existencia").text("");
+		}
+	}
+
+	$rootScope.ActualizarPrecioMinimo = function (index) {
+		if (configuracion_transaccion_documento.control_costo > 0 || configuracion_transaccion_documento.valida_precio_minimo > 0) {
+			$('#txtDocumento_Detalle_ValorUnitario_' + index).dxNumberBox().dxValidator({
+				validationGroup: "ValidarGestionDocumentoDetalle_" + index,
+			}).dxValidator({
+				validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto,
+			}).dxValidator({
+				validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto,
+				validationRules: [{
+					type: "numeric",
+					message: "El campo debe ser numerico"
+				}, {
+					type: "range",
+					min: configuracion_transaccion_documento.det_cantidad_minima,
+					message: "El valor minimo debe ser cero "
+				}]
+			}).appendTo(container);
+
+			//if (configuracion_transaccion_documento.control_costo == 1) {//Alerta
+			//	if ($("#txtDocumento_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad) {
+			//		DevExpress.ui.notify("Cantidad Inexistente", 'warning', 3000);
+			//	}
+			//}
+			//if (configuracion_transaccion_documento.control_costo == 2) {//Bloqueo
+			//	if ($("#txtDocumento_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad) {
+			//		DevExpress.ui.notify("Cantidad Inexistente", 'error', 3000);
+			//	}
+			//}
 		}
 	}
 
@@ -3555,7 +3695,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 			if (Datos_F4_Producto[i].Codigo == Codigo) {
 				$("#txtDocumento_Detalle_Producto_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Producto[i].Codigo });
 				$('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text(Datos_F4_Producto[i].Descripcion.toString());
-				$("#txtDocumento_Detalle_Cantidad_" + documento_idControlProducto).dxNumberBox({ value: 1 });
+				$("#txtDocumento_Detalle_Cantidad_" + documento_idControlProducto).dxNumberBox({ value: configuracion_transaccion_documento.det_cantidad_minima });
 				$("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].Precio });
 				documento_detalle_activo.StrProducto = Codigo;
 

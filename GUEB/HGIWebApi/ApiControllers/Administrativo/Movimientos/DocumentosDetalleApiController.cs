@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlAdministrativo.Movimientos;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -395,6 +396,49 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 
 
+		// GET: api/TransaccionesApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocumentosDetalle/ValidaVlrUnitario")]
+		public HttpResponseMessage ValidaVlrUnitario(string transaccion, string producto, string bodega, string tercero, DateTime fecha, double valor_unitario)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_ProcesosAdmin _controlador = new Ctrl_ProcesosAdmin(auth);
+
+				string Mensaje = "Precio por debajo del costo";// string.Empty;
+				int result = 0;
+				try
+				{
+					result = _controlador.ValidaVlrUnitario(producto, bodega, transaccion, tercero, fecha, valor_unitario, ref Mensaje);
+				}
+				catch (Exception)
+				{
+					//Validar Error					
+				}				
+
+				object resultado = new
+				{
+					Resultado = result,
+					Mensaje = (result == 0) ? "" : Mensaje
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 
 	}
 }

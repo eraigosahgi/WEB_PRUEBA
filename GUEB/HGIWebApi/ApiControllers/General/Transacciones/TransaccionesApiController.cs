@@ -1,4 +1,5 @@
 ﻿using HGICtrlAdministrativo.Informes;
+using HGICtrlAdministrativo.Movimientos;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Recursos;
@@ -701,7 +702,6 @@ namespace HGIWebApi.ApiControllers
 
 
 
-
 		// GET: api/TransaccionesApi
 		[JwtAuthentication]
 		[HttpGet]
@@ -743,6 +743,14 @@ namespace HGIWebApi.ApiControllers
 					codigo_tercero = true,
 					//depende del resultado indica si el DocRef del encabezado esta permitido para ingresar informacion solo numerica
 					documento_referencia = (transaccion.IntDctoRef == 1) ? true : false,
+
+					//habilita el campo referencia1 en el encabezado y permite el ingreso de información numerica o alfanumerica según el campo IntAlfaRef1
+					encabezado_referencia1_maneja = (transaccion.IntManReferencia1 == 1) ? true : false,
+					//indica si el campo referencia1 permite valores numericos o alfanumericos
+					encabezado_referencia1_alfa = (transaccion.IntAlfaRef1 == 1) ? true : false,
+					//titulo del campo referencia1 en el encabezado
+					encabezado_referencia1_texto = transaccion.StrTextoReferencia1,
+
 					//Si es una Nota habilita el campo para que ingrese la transaccion donde se hizo la Factura.
 					codigo_transaccion_aux = (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4) ? true : false,
 					//Permite ingresar la fecha del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
@@ -790,10 +798,10 @@ namespace HGIWebApi.ApiControllers
 					observaciones = transaccion.StrObservaciones,
 					existencia = (transaccion.IntMuestraExistencias == 1) ? true : false,
 					control_existencias = transaccion.IntControlExistencias,
-					costo=(transaccion.IntMuestraCosto==1)?true:false,
-					control_costo =transaccion.IntValidaCosto,
-					cantidad_minima= transaccion.IntCantidadMinima,
-					preciominimo = transaccion.IntValidaPrecio1
+					costo = (transaccion.IntMuestraCosto == 1) ? true : false,
+					control_costo = transaccion.IntValidaCosto,
+					cantidad_minima = transaccion.IntCantidadMinima,
+					valida_precio_minimo = (transaccion.IntValidaPrecio1 == 1) ? true : false
 				};
 
 				//Respuesta exitosa
@@ -1765,6 +1773,8 @@ namespace HGIWebApi.ApiControllers
 
 		}
 		#endregion
+
+
 
 
 	}

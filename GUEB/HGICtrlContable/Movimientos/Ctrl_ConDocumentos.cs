@@ -282,7 +282,7 @@ namespace HGICtrlContable.Movimientos
 			}
 			catch (Exception e)
 			{
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, e.Message);
+				throw e;
 			}
 
 			return true;

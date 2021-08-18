@@ -17,7 +17,7 @@
 	//Obtener todos los Documentos
 	this.ObtenerGeneral = function (codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultaGeneral?codigo_transaccion=' + codigo_transaccion + '&fecha_inicial=' + fecha_inicial + '&fecha_final=' + fecha_final + '&numero_documento=' + numero_documento + '&tercero=' + tercero).then(function (response) {
-			return response.data;			
+			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
 			return $q.reject(response.data);
@@ -58,7 +58,7 @@
 
 	//Guardar Documento
 	this.Guardar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Insertar/', data: datos, method: 'Post' }).then(function (response) {			
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -68,7 +68,7 @@
 
 	//Editar  Documento
 	this.Editar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Actualizar/', data: datos, method: 'Put' }).then(function (response) {			
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -78,7 +78,7 @@
 
 	//Eliminar Documento
 	this.Eliminar = function (IdSeguridadDoc) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Eliminar?doc_idSeguridad=' + IdSeguridadDoc, method: 'DELETE' }).then(function (response) {			
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Eliminar?doc_idSeguridad=' + IdSeguridadDoc, method: 'DELETE' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -101,7 +101,7 @@
 	//**********************************************************************************************************************************************************
 	//Guardar Detalle del Documento
 	this.GuardarDetalle = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Insertar/', data: datos, method: 'Post' }).then(function (response) {			
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Insertar/', data: datos, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -111,7 +111,7 @@
 
 	//Editar  Documento
 	this.EditarDetalle = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Actualizar/', data: datos, method: 'Put' }).then(function (response) {						
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -121,7 +121,16 @@
 
 	//Eliminar Detalle del Documento
 	this.EliminarDetalle = function (IdSeguridad) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Eliminar?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {			
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Eliminar?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ValidaVlrUnitario = function (transaccion, producto, bodega, tercero, fecha, valor_unitario) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/ValidaVlrUnitario?transaccion=' + transaccion + '&producto=' + producto + '&bodega=' + bodega + '&tercero=' + tercero + '&fecha=' + fecha + '&valor_unitario=' + valor_unitario).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
