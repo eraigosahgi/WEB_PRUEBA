@@ -97,6 +97,7 @@
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -123,6 +124,7 @@
     <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.DocumentosPago.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IInventarios.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IInventarios.DiferenciasFisico.cs" />
+    <Compile Include="Informes\Administrativos\Ctrl_IInventarios.Kardex.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IInventarios.Saldos.cs" />
     <Compile Include="Informes\Cl_Informes.cs" />
     <Compile Include="Informes\Contables\Ctrl_IContable.Auxiliar.cs" />

@@ -239,6 +239,34 @@ namespace HGICtrlUtilidades.Funciones
 			}
 		}
 
+		public static string GetOrdenKardex(bool POrdenAsc, int IntCostoxLote, int EmpresaActual, string conexion_sql = "")
+		{
+			string Orden;
+			if (POrdenAsc)
+				Orden = " Asc ";
+			else
+				Orden = " Desc";
+			string Strsql;
+			Strsql = " ORDER BY TblProductos.StrIdProducto" + Orden + Environment.NewLine;
+
+			if (IntCostoxLote == 1)
+				Strsql += ",TblDetalleDocumentos.StrLote" + Orden + Environment.NewLine;
+
+			Strsql += ",TblDetalleDocumentos.IntBodega" + Orden + Environment.NewLine;
+			Strsql += ",cast(left(TblDocumentos.DatFecha,11) as datetime)" + Orden + Environment.NewLine;
+
+			if (GetEmpresaCampoByte("IntProcesaPEntradas", EmpresaActual, conexion_sql) == 0)
+				Strsql += ",TblDocumentos.DatFechaGra" + Orden + Environment.NewLine;
+
+			Strsql += ",TblTransacciones.IntTipoTransaccion" + Orden + Environment.NewLine;
+			Strsql += ",TblDocumentos.IntTransaccion" + Orden + Environment.NewLine;
+			Strsql += ",TblDocumentos.IntDocumento " + Orden + Environment.NewLine;
+			Strsql += ",TblDetalleDocumentos.StrSerie" + Orden + Environment.NewLine;
+			Strsql += ",TblDetalleDocumentos.StrSerie1" + Orden + Environment.NewLine;
+			return Strsql;
+		}
+
+
 		#endregion
 
 		#region GET Campos Integer

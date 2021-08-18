@@ -91,55 +91,55 @@ namespace HGICtrlFormatos.Informes
 							ImprimirSaldos(ref Inf, condicion_grupo_reporte, Fuente, Tamano, auth);
 							break;
 						}
-					/*
-				//Kardex
-				case "23104131":
-					{
-						ImprimirKardex(Forma.GrupoReporte, Fuente, Tamano);
-						break;
-					}
-				//Máximos y Mínimos
-				case "23104133":
-					{
-						ImprimirMaxMin(Forma.GrupoReporte, Fuente, Tamano, PDestino);
-						break;
-					}
-				//Productos Sin Movimiento
-				case "23104136":
-					{
-						ImprimirProductosSinMvto(Forma.GrupoReporte, Fuente, Tamano);
-						break;
-					}
-				//Rotación de Inventarios
-				case "23104135":
-					{
-						ImprimirRotacionInv(Forma.GrupoReporte, Fuente, Tamano);
-						break;
-					}				
-				//Ultimo Costo
-				case "231041391":
-					{
-						ImprimirUltimoCoto(Forma.GrupoReporte, Fuente, Tamano);
-						break;
-					}
-				//Ensamble
-				case "23104137":
-					{
-						ImprimirEnsamble(Forma.GrupoReporte, Fuente, Tamano);
-						break;
-					}
-				//Saldos Vs Pedidos
-				case "23104138":
-					{
-						ImprimirSaldosVsPedidos(Forma.GrupoReporte, Fuente, Tamano);
-						break;
-					}
-				//Movimiento
-				case "23104139":
-					{
-						ImprimirMvto(Forma.GrupoReporte, Fuente, Tamano);
-						break;
-					}*/
+
+					//Kardex
+					case "23104131":
+						{
+							ImprimirKardex(ref Inf, condicion_grupo_reporte, Fuente, Tamano, auth);
+							break;
+						}
+					/*//Máximos y Mínimos
+					case "23104133":
+						{
+							ImprimirMaxMin(Forma.GrupoReporte, Fuente, Tamano, PDestino);
+							break;
+						}
+					//Productos Sin Movimiento
+					case "23104136":
+						{
+							ImprimirProductosSinMvto(Forma.GrupoReporte, Fuente, Tamano);
+							break;
+						}
+					//Rotación de Inventarios
+					case "23104135":
+						{
+							ImprimirRotacionInv(Forma.GrupoReporte, Fuente, Tamano);
+							break;
+						}				
+					//Ultimo Costo
+					case "231041391":
+						{
+							ImprimirUltimoCoto(Forma.GrupoReporte, Fuente, Tamano);
+							break;
+						}
+					//Ensamble
+					case "23104137":
+						{
+							ImprimirEnsamble(Forma.GrupoReporte, Fuente, Tamano);
+							break;
+						}
+					//Saldos Vs Pedidos
+					case "23104138":
+						{
+							ImprimirSaldosVsPedidos(Forma.GrupoReporte, Fuente, Tamano);
+							break;
+						}
+					//Movimiento
+					case "23104139":
+						{
+							ImprimirMvto(Forma.GrupoReporte, Fuente, Tamano);
+							break;
+						}*/
 					default:
 						{
 							/*AMTR Cl_FuncionesForms.NoCampo();
@@ -2103,12 +2103,13 @@ namespace HGICtrlFormatos.Informes
 						result = new { ListaFiltros = ListaCamposSaldos(), ListaCamposDefecto = ListaCamposDefectoSaldos() };
 						break;
 					}
-					/* //Kardex
+					 //Kardex
 					case "23104131":
-						{
-							break;
+					{
+						result = new { ListaFiltros = ListaCamposKardex(), ListaCamposDefecto = ListaCamposDefectoKardex() };
+						break;
 						}
-					//Máximos y Mínimos
+					/*//Máximos y Mínimos
 					case "23104133":
 						{
 							break;

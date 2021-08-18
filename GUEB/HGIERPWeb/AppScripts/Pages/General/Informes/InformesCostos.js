@@ -222,19 +222,36 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 			layout: "horizontal",
 			onValueChanged: function (data) {
 				txt_hgi_Tipo_Fecha_Informe_Costos = data.value;
+
+				var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+				var anyo = datos_usuario[0].IntAnoAd;
+				var periodo = datos_usuario[0].IntPeriodoAd;
+
+				var fecha_base = new Date();
+
 				if (data.value == "Periodo") {
-					$("#FechaDesde").dxDateBox({ visible: false });
-					$("#FechaHasta").dxDateBox({ visible: false });
+
+					txt_hgi_Fecha_Desde_Informe_Costos = new Date(anyo, periodo, 1).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_Costos = new Date(anyo, periodo + 1, 1).toDateString();
+
+					$("#FechaDesde").dxDateBox({ visible: false, value: txt_hgi_Fecha_Desde_Informe_Costos });
+					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Costos });
 				}
 
 				if (data.value == "Rango") {
-					$("#FechaDesde").dxDateBox({ visible: true });
-					$("#FechaHasta").dxDateBox({ visible: true });
+					txt_hgi_Fecha_Desde_Informe_Costos = new Date(anyo, periodo - 1, 1).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_Costos = new Date(anyo, periodo - 1, fecha_base.getDate()).toDateString();
+
+					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Costos });
+					$("#FechaHasta").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_Costos });
 				}
 
 				if (data.value == "Fecha") {
-					$("#FechaDesde").dxDateBox({ visible: true });
-					$("#FechaHasta").dxDateBox({ visible: false });
+					txt_hgi_Fecha_Desde_Informe_Costos = new Date(fecha_base).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_Costos = new Date(fecha_base).toDateString();
+
+					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Costos });
+					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Costos });
 				}
 
 			}

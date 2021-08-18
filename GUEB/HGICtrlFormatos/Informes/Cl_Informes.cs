@@ -576,6 +576,30 @@ namespace HGICtrlFormatos.Informes
 			}
 		}
 
+		/// <summary>
+		/// Llena el arreglo con los campos para el informe
+		/// </summary>
+		/// <param name="Campos">Campos</param>
+		/// <param name="PCampo">Campo</param>
+		/// <param name="PNombre"></param>
+		/// <param name="Arr"></param>
+		/// <param name="Alto">Alto</param>
+		/// <param name="PObjeto">0 Label, 1 Campo, 2 Linea, 3 PageInfo, 4 Imagen, 5 Shape, 6 Codigo Barra, 7 Campo Calculado , 8 Texto Enriquecido, 9 CheckBox, 10 Salto de pag</param>
+		/// <param name="PTipoDato">0 Texto, 1 Numero, 2 Fecha, 3 Hora (PI), 4 Pagina (PI), 5 Rectangulo Ov (sh), 6 Rectangula (Sh)</param>
+		/// <param name="PAlin">0 Izquierda, 1 Derecha, 2 Centro, 3 Justificado</param>
+		/// <param name="PTotal">1 Suma, 2 Promedio, 3 Máximo, 4 Mínimo, 5 Cuenta, 6 Porcentaje, 11 Suma Dif, 15 Cuenta Dif</param>
+		/// <param name="PFuente">Fuente</param>
+		/// <param name="PTamano">Tamaño</param>
+		/// <param name="PNegrilla">True o False</param>
+		/// <param name="PBorde">0 Ninguno, 1 Izquierda, 2 Arriba, 4 Derecha, 8 Abajo, 15 todo, 14 Izquieda-Derecha, 28 Arriba-Abajo, 29 Izquieda-Derecha-Arriba</param>
+		/// <param name="PColorFondo">Color de fondo</param>
+		/// <param name="PColorTexto">Color de texto</param>
+		/// <param name="PColorBorde">Color de borde</param>
+		/// <param name="PRotacion">Rotación</param>
+		/// <param name="PFormato">Formato</param>
+		/// <param name="PCrece">True o False</param>
+		/// <param name="PScript">Script</param>
+		/// <param name="PAjusteLinea">True o False</param>
 		public void LlenarArr(Cl_VariablesGlobales.CamposInf Campos, string PCampo, string PNombre, int Arr, int Alto, byte PObjeto, byte PTipoDato, byte PAlin, byte PTotal, string PFuente, double PTamano, bool PNegrilla, int PBorde, System.Drawing.Color PColorFondo, System.Drawing.Color PColorTexto, System.Drawing.Color PColorBorde, byte PRotacion, string PFormato, bool PCrece, string PScript = "", bool PAjusteLinea = false)
 		{
 			int j;
@@ -1423,6 +1447,56 @@ namespace HGICtrlFormatos.Informes
 			return Strsql;
 		}
 
+		public static string SelectGNiv(GruposReporte pGrupoReporte, byte PResta)
+		{
+			string Strsql = "";
+			int j;
+			for (j = 1; j <= pGrupoReporte.VUltimo - PResta; j++)
+			{
+				if (pGrupoReporte.AGrupoRep[j].Muestra == true)
+				{
+					{
+						var withBlock = pGrupoReporte.ACampos[j];
+						if (withBlock.StrCampoC.Length > 0)
+							Strsql += "," + withBlock.StrCampoC + Environment.NewLine;
+						if (withBlock.StrCampoD.Length > 0)
+							Strsql += "," + withBlock.StrCampoD + Environment.NewLine;
+						if (withBlock.StrCampo1.Length > 0)
+							Strsql += "," + withBlock.StrCampo1 + Environment.NewLine;
+						if (withBlock.StrCampo2.Length > 0)
+							Strsql += "," + withBlock.StrCampo2 + Environment.NewLine;
+						if (withBlock.StrCampo3.Length > 0)
+							Strsql += "," + withBlock.StrCampo3 + Environment.NewLine;
+						if (withBlock.StrCampo4.Length > 0)
+							Strsql += "," + withBlock.StrCampo4 + Environment.NewLine;
+						if (withBlock.StrCampo5.Length > 0)
+							Strsql += "," + withBlock.StrCampo5 + Environment.NewLine;
+						if (withBlock.StrCampo6.Length > 0)
+							Strsql += "," + withBlock.StrCampo6 + Environment.NewLine;
+						if (withBlock.StrCampo7.Length > 0)
+							Strsql += "," + withBlock.StrCampo7 + Environment.NewLine;
+						if (withBlock.StrCampo8.Length > 0)
+							Strsql += "," + withBlock.StrCampo8 + Environment.NewLine;
+						if (withBlock.StrCampo9.Length > 0)
+							Strsql += "," + withBlock.StrCampo9 + Environment.NewLine;
+						if (withBlock.StrCampo10.Length > 0)
+							Strsql += "," + withBlock.StrCampo10 + Environment.NewLine;
+						if (withBlock.StrCampo11.Length > 0)
+							Strsql += "," + withBlock.StrCampo11 + Environment.NewLine;
+						if (withBlock.StrCampo12.Length > 0)
+							Strsql += "," + withBlock.StrCampo12 + Environment.NewLine;
+						if (withBlock.StrCampo13.Length > 0)
+							Strsql += "," + withBlock.StrCampo13 + Environment.NewLine;
+						if (withBlock.StrCampo14.Length > 0)
+							Strsql += "," + withBlock.StrCampo14 + Environment.NewLine;
+						if (withBlock.StrCampo15.Length > 0)
+							Strsql += "," + withBlock.StrCampo15 + Environment.NewLine;
+					}
+				}
+			}
+
+			return Strsql;
+		}
 
 		public static bool EvaluaTextoGrupo(string PTexto, ref string pStrSql)
 		{

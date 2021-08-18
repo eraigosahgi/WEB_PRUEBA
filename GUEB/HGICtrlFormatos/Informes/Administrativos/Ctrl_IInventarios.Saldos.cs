@@ -534,10 +534,10 @@ namespace HGICtrlFormatos.Informes
 			{
 				List<ObjListaCampos> Lista = new List<ObjListaCampos>();
 				Lista.Add(new ObjListaCampos() { Campo = "Bodega", ruta_servicio = "api/Bodegas/Consultar" });
-				Lista.Add(new ObjListaCampos() { Campo = "Clase", ruta_servicio = "xxxxxxxxxxxxxxxxxxx" });
+				Lista.Add(new ObjListaCampos() { Campo = "Clase", ruta_servicio = "api/Clases/Consultar" });
 				Lista.Add(new ObjListaCampos() { Campo = "Estado", ruta_servicio = "" });
-				Lista.Add(new ObjListaCampos() { Campo = "Grupo", ruta_servicio = "xxxxxxxxxxxxxxxxxxx" });
-				Lista.Add(new ObjListaCampos() { Campo = "Linea", ruta_servicio = "xxxxxxxxxxxxxxxxxxx" });
+				Lista.Add(new ObjListaCampos() { Campo = "Grupo", ruta_servicio = "api/Grupos/Consultar" });
+				Lista.Add(new ObjListaCampos() { Campo = "Linea", ruta_servicio = "api/Lineas/Consultar" });
 				Lista.Add(new ObjListaCampos() { Campo = "LoteFecha", ruta_servicio = "" });
 				Lista.Add(new ObjListaCampos() { Campo = "Producto", ruta_servicio = "api/Productos/Consultar" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Proveedor", ruta_servicio = "xxxxxxxxxxxxxxxxxxx" });

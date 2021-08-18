@@ -138,8 +138,8 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 				}
 
 				if (data.value == "Rango") {
-					txt_hgi_Fecha_Desde_Informe_Tributario = new Date(anyo, periodo, 1).toDateString();
-					txt_hgi_Fecha_Hasta_Informe_Tributario = new Date(fecha_base).toDateString();
+					txt_hgi_Fecha_Desde_Informe_Tributario = new Date(anyo, periodo - 1, 1).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_Tributario = new Date(anyo, periodo - 1, fecha_base.getDate()).toDateString();
 
 					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Tributario });
 					$("#FechaHasta").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_Tributario });

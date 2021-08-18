@@ -152,8 +152,8 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 				}
 
 				if (data.value == "Rango") {
-					txt_hgi_Fecha_Desde_Informe_Inventario = new Date(anyo, periodo, 1).toDateString();
-					txt_hgi_Fecha_Hasta_Informe_Inventario = new Date(fecha_base).toDateString();
+					txt_hgi_Fecha_Desde_Informe_Inventario = new Date(anyo, periodo - 1, 1).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_Inventario = new Date(anyo, periodo - 1, fecha_base.getDate()).toDateString();
 
 					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Inventario });
 					$("#FechaHasta").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_Inventario });
@@ -535,7 +535,7 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 						TieneMaestro: false,
 						Muestra: Lista_Campos_Defecto[i].Muestra,
 						Campo: Lista_Campos_Defecto[i].Campo,
-						Texto: "",
+						Texto: Lista_Campos_Defecto[i].Texto,
 						ID: contador,
 						Sp: false,
 						Repite: false,
@@ -600,6 +600,10 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 			$("#CboColumna3").dxSelectBox({ visible: false });
 			$("#CboColumna4").dxSelectBox({ visible: false });
 			$("#TxtTexto1").dxNumberBox({ visible: false });
+			$('#LblCboColumna1').text("");
+			$('#LblCboColumna2').text("");
+			$('#LblCboColumna3').text("");
+			$('#LblTxtTexto1').text("");
 
 			if (txt_hgi_Informe_Inventario == "23104134") {
 				$("#RBFechas").dxRadioGroup({ disabled: true });
@@ -633,6 +637,10 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 
 				$('#LblTxtTexto1').text("Cantidad <");
 				$("#TxtTexto1").dxNumberBox({ visible: true, value: 0 });
+			}
+			if (txt_hgi_Informe_Inventario == "23104131") {
+				$("#RBFechas").dxRadioGroup({ disabled: false });
+				$("#ChkFiltro1").dxCheckBox({ visible: true, text: 'Solo Cantidad', value: false });
 			}
 		}
 
