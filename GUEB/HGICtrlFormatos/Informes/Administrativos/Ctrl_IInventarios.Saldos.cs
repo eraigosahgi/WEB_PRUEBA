@@ -310,6 +310,7 @@ namespace HGICtrlFormatos.Informes
 			// End Select
 
 			Informe.CrearTotal("Total", 5, Informe.ACampos);
+			Inf.ScriptsSource = Informe.StrScript;
 			//AMTR Informe.MostrarInformeScript();
 		}
 
