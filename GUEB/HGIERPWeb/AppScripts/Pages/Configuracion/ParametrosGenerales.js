@@ -874,7 +874,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 $("#TxtParametrosGenerales_Redondear").dxSelectBox({
                     dataSource: new DevExpress.data.ArrayStore({
                         key: "ID",
-                        data: datos_Intredondear
+                        data: datos_redondear
                     }),
                     disabled: true,
                     displayExpr: "Descripcion",
@@ -883,7 +883,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     tabIndex: 11,
                     onValueChanged: function (data) {
                         Datos_IntRedondear = data.value;
-                    },
+
+                    }
                 });
 
 
@@ -2113,7 +2114,7 @@ var datos_control = [
 
 ];
 
-var datos_Intredondear = [
+var datos_redondear = [
 { Codigo: 0, Descripcion: '0', },
 { Codigo: 1, Descripcion: '100', },
 { Codigo: 2, Descripcion: '1.000', },

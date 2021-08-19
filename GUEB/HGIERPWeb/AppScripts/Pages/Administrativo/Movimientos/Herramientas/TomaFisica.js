@@ -156,8 +156,14 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
             }]);
 
             ObtenerBodega(false);
+            $("#gridTomaFisica").dxDataGrid("instance").refresh();
             $('#TomaFisica_Producto').dxTextBox({ value: "" });
             $("#TomaFisica_Precio1").dxNumberBox({ value: 0 });
+
+            //Focus columna producto
+            setTimeout(function () {
+                $("#txtDocumento_Detalle_Producto_cursor_1").focus();
+            }, 50);
 
         });
     }
@@ -174,9 +180,14 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
             }]);
 
             $("#gridTomaFisica").dxDataGrid("instance").refresh();
-
             $('#TomaFisica_Producto').dxTextBox({ value: "" });
             $("#TomaFisica_Precio1").dxNumberBox({ value: 0 });
+
+            //Focus columna producto
+            setTimeout(function () {
+                $("#txtDocumento_Detalle_Producto_cursor_1").focus();
+            }, 50);
+
 
         });
 
