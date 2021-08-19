@@ -19,6 +19,7 @@ namespace HGICtrlFormatos.Informes
 		private void ImprimirKardex(ref XtraReport Inf, CondicionReporte PGrupoReporte, string PFuente, float PTamano, ModeloAutenticacion auth)
 		{
 			Cl_VariablesGlobales.FormatoIValor = tblempresa.StrFormatoIValor;
+			Cl_VariablesGlobales.FormatoICantidad = tblempresa.StrFormatoICantidad;
 			PTamano = Convert.ToInt16(tblempresa.StrFuenteTamano);
 			PFuente = tblempresa.StrFuenteNombre;
 
@@ -26,7 +27,6 @@ namespace HGICtrlFormatos.Informes
 			string PstrInforme;
 			string PstrCaracteristicas = "";
 			string StrSql = "";
-			Inf.ScriptsSource = "";
 			try
 			{
 				//AMTR Forma.GrupoReporte.ValidaGrupos();
@@ -100,7 +100,6 @@ namespace HGICtrlFormatos.Informes
 					Informe.SetAnchoCampo(ref VCampos, 39, 55);
 				}
 
-				// AMTR
 				nombre_informe = "Kardex";
 
 				//Agrega nombre de tabla y tambien tabla con Campo para hacer el where
@@ -118,7 +117,7 @@ namespace HGICtrlFormatos.Informes
 				if (PGrupoReporte.GruposReporte.MuestraDetalle("Producto") == false)
 				{
 					// If RelProducto.BolRelacion = False Then
-					//AMTR Cl_FuncionesForms.MensajeAdvertencia("En este informe es necesario Incluir el Producto");
+					//AMTR Cl_FuncionesForms.MensajeAdvertencia("En este informe es necesario Incluir el Producto");					
 					return;
 				}
 
@@ -134,7 +133,7 @@ namespace HGICtrlFormatos.Informes
 
 				Informe.CrearInforme(ref Inf, StrSql, "INFORME", auth, tblempresa);
 
-				if (!PGrupoReporte.Filtro1)
+				if (PGrupoReporte.Filtro1 == false)
 					Informe.Horizontal(true);
 
 				Array.Resize(ref Informe.ACampos, 0);
@@ -277,10 +276,9 @@ namespace HGICtrlFormatos.Informes
 
 				Informe.CrearTotal("Total", 5, Informe.ACampos);
 
-				//Inf.ScriptsSource = Informe.StrScript;
-				//Inf.CreateDocument(true);
+				Inf.ScriptsSource = Informe.StrScript;
 
-				//Informe.MostrarInformeScript(ref Inf, autenticacion);
+				//AMTR Informe.MostrarInformeScript();
 			}
 			catch (Exception ex)
 			{
@@ -430,9 +428,9 @@ namespace HGICtrlFormatos.Informes
 			// If PDocumento.BolRelacion = True Then
 
 			if (BolDocumento == true)
-				StrGrupox = "TblDetalleDocumentos.IntEmpresa" + Cl_Informes.SelectGNiv(GrupoReporte, 1);
+				StrGrupox = "TblDetalleDocumentos.IntEmpresa" + Cl_Informes.SelectGNiv(GrupoReporte, 2);
 			else
-				StrGrupox = "TblDetalleDocumentos.IntEmpresa" + Cl_Informes.SelectGNiv(GrupoReporte, 0);
+				StrGrupox = "TblDetalleDocumentos.IntEmpresa" + Cl_Informes.SelectGNiv(GrupoReporte, 1);
 			// StrGrupox += ",TblDetalleDocumentos.StrProducto"
 
 			Strsql += ",(CASE ROW_NUMBER() OVER (PARTITION BY " + StrGrupox + " ORDER BY  TblDetalleDocumentos.IntEmpresa) When 1 THEN max(QryK1.SaldoII)  ELSE 0 END) AS SaldoII" + Environment.NewLine;
@@ -469,7 +467,6 @@ namespace HGICtrlFormatos.Informes
 			// Strsql += ",TblDetalleDocumentos.StrProducto"
 			// If PDocumento.BolRelacion And PProducto.BolRelacion And PBodega.BolRelacion Then
 			if (BolDocumento & RelProducto.BolRelacion & RelBodega.BolRelacion)
-
 				Strsql += Cl_FuncionesBD.GetOrdenKardex(true, tblempresa.IntCostoLote, autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql) + Environment.NewLine;
 
 			return Strsql;

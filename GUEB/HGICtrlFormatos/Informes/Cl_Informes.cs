@@ -1451,7 +1451,7 @@ namespace HGICtrlFormatos.Informes
 		{
 			string Strsql = "";
 			int j;
-			for (j = 1; j <= pGrupoReporte.VUltimo - PResta; j++)
+			for (j = 0; j <= pGrupoReporte.VUltimo - PResta; j++)
 			{
 				if (pGrupoReporte.AGrupoRep[j].Muestra == true)
 				{
