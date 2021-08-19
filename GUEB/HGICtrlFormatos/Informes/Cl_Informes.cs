@@ -1912,7 +1912,7 @@ namespace HGICtrlFormatos.Informes
 					case 3:
 						{
 							// Dim ruta As String = LibreriaGlobalHGInet.General.Directorio.CrearDirectorio(String.Format("{0}\FacturaElectronica", Cl_VariablesGlobales.RutaDocumentos))
-							RutaExp = Cl_Directorio.CrearDirectorio(string.Format(@"{0}\FacturaElectronica", Cl_Dms.ObtenerCarpeta(Cl_FuncionesBD.GetEmpresaCampoString("StrRutaDocumentos", auth.App_Parametros.UsuarioCodigoEmpresa), auth.Empresa_Identificacion, "1", Cl_VariablesGlobales.EmpresaActual, Cl_Dms.DmsTipo.Documento, true))) + PTransaccion + "-" + Ndoc + ".pdf";
+							RutaExp = Cl_Directorio.CrearDirectorio(string.Format(@"{0}\FacturaElectronica", Cl_Dms.ObtenerCarpeta(Cl_FuncionesBD.GetEmpresaCampoString("StrRutaDocumentos", auth.App_Parametros.UsuarioCodigoEmpresa), auth.Empresa_Identificacion, "1", auth.App_Parametros.UsuarioCodigoEmpresa, Cl_Dms.DmsTipo.Documento, true))) + PTransaccion + "-" + Ndoc + ".pdf";
 
 							Reporte.ExportToPdf(RutaExp);
 							break;
@@ -1922,7 +1922,7 @@ namespace HGICtrlFormatos.Informes
 				// Si el documento es vacio es por que es un formato anexo de FacturaE, viene del proceso de imprimir y no lo exporta de nuevo, lo hace en el proceso de grabar
 				if (Cl_VariablesGlobales.ExportarAlImprimir == true & Ndoc != "")
 				{
-					RutaExp = Cl_Dms.ObtenerCarpeta(Cl_FuncionesBD.GetEmpresaCampoString("StrRutaDocumentos", auth.App_Parametros.UsuarioCodigoEmpresa), auth.Empresa_Identificacion, "1", Cl_VariablesGlobales.EmpresaActual, Cl_Dms.DmsTipo.Documento, true) + @"\" + PTransaccion + "-" + Ndoc + ".pdf";
+					RutaExp = Cl_Dms.ObtenerCarpeta(Cl_FuncionesBD.GetEmpresaCampoString("StrRutaDocumentos", auth.App_Parametros.UsuarioCodigoEmpresa), auth.Empresa_Identificacion, "1", auth.App_Parametros.UsuarioCodigoEmpresa, Cl_Dms.DmsTipo.Documento, true) + @"\" + PTransaccion + "-" + Ndoc + ".pdf";
 					Reporte.ExportToPdf(RutaExp);
 				}
 			}
@@ -2327,7 +2327,7 @@ namespace HGICtrlFormatos.Informes
 					{
 						string Pmensaje;
 						Pmensaje = "Proceso Finalizado" + Environment.NewLine;
-						if (Cl_VariablesGlobales.IdAplicativo == 3)
+						if (auth.App_Codigo == 3)
 							Pmensaje += "Documento(s) Genenerados en " + Cl_VariablesGlobales.RutaTempo;
 						else
 							Pmensaje += "Documento(s) Genenerados en " + Cl_VariablesGlobales.RutaDocumentos;

@@ -31,15 +31,15 @@ namespace HGICtrlFormatos.Informes
 
 			Informe.SetAnchoCampo(ref VCampos, 1, 70);
 			Informe.SetAnchoCampo(ref VCampos, 2, 150);
-			Informe.SetAnchoCampo(ref VCampos, 3, 60);
+			Informe.SetAnchoCampo(ref VCampos, 3, 40);
 			Informe.SetAnchoCampo(ref VCampos, 4, 70);
 			Informe.SetAnchoCampo(ref VCampos, 5, 80);
 			Informe.SetAnchoCampo(ref VCampos, 6, 70);
 			Informe.SetAnchoCampo(ref VCampos, 7, 80);
 			Informe.SetAnchoCampo(ref VCampos, 8, 70);
 			Informe.SetAnchoCampo(ref VCampos, 9, 70);
-			Informe.SetAnchoCampo(ref VCampos, 10, 40);
-			Informe.SetAnchoCampo(ref VCampos, 11, 40);
+			Informe.SetAnchoCampo(ref VCampos, 10, 50);
+			Informe.SetAnchoCampo(ref VCampos, 11, 50);
 			Informe.SetAnchoCampo(ref VCampos, 21, 70);
 			Informe.SetAnchoCampo(ref VCampos, 22, 250);
 			Informe.SetAnchoCampo(ref VCampos, 31, 70);
@@ -84,7 +84,7 @@ namespace HGICtrlFormatos.Informes
 
 			Informe.LlenarArr(VCampos[1], "CODIGO", "CODIGO", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			Informe.LlenarArr(VCampos[2], "DESCRIPCION", "DESCRIPCION", PintArr, PintAlto, 0, 0, 0, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-			Informe.LlenarArr(VCampos[3], "CANTIDAD", "CANTIDAD", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
+			Informe.LlenarArr(VCampos[3], "CANT.", "CANTIDAD", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			Informe.LlenarArr(VCampos[4], "VR.UNITARIO", "VRUNITARIO", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			Informe.LlenarArr(VCampos[5], "VR.TOTAL", "VRTOTAL", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			Informe.LlenarArr(VCampos[6], "CT.UNITARIO", "CTUNITARIO", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
@@ -137,9 +137,9 @@ namespace HGICtrlFormatos.Informes
 			Informe.StrScript += "  End Try" + Environment.NewLine;
 			Informe.StrScript += "End Sub" + Environment.NewLine;
 
-			Informe.LlenarArr(VCampos[11], "Porcentaje", "TPorcentaje", PintArr, PintAlto, 1, 1, 1, 1, PFuente, PTamano, PbolNegrilla, Pborde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "p0", false);
+			Informe.LlenarArr(VCampos[11], "Porcentaje", "TPorcentaje", PintArr, PintAlto, 1, 1, 1, 1, PFuente, PTamano, PbolNegrilla, Pborde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "p0", false, "TPorcentajeImp");
 
-			/*Informe.StrScript += "Private Sub TPorcentajeImp(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
+			Informe.StrScript += "Private Sub TPorcentajeImp(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
 			Informe.StrScript += "  Try" + Environment.NewLine;
 			Informe.StrScript += "    Valor = 0" + Environment.NewLine;
 
@@ -160,7 +160,7 @@ namespace HGICtrlFormatos.Informes
 			Informe.StrScript += "    Sender.text = Valor.ToString(\"n2\")" + Environment.NewLine;
 			Informe.StrScript += "  Catch ex As Exception" + Environment.NewLine;
 			Informe.StrScript += "  End Try" + Environment.NewLine;
-			Informe.StrScript += "End Sub" + Environment.NewLine;*/
+			Informe.StrScript += "End Sub" + Environment.NewLine;
 
 			Informe.LlenarArr(VCampos[5], "VrTotal", "TVrTotal", PintArr, PintAlto, 1, 1, 1, 1, PFuente, PTamano, PbolNegrilla, Pborde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, "TVrTotalImp");
 			Informe.StrScript += "Private Sub TVrTotalImp(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
@@ -193,6 +193,7 @@ namespace HGICtrlFormatos.Informes
 			Informe.StrScript += "End Sub" + Environment.NewLine;
 
 			Informe.CrearTotal("Total", 5, Informe.ACampos);
+			Inf.ScriptsSource = Informe.StrScript;
 			//AMTR Informe.MostrarInformeScript();
 		}
 
@@ -243,7 +244,7 @@ namespace HGICtrlFormatos.Informes
 			// Strsql += ",Sum((TblDetalleDocumentos.IntValorTotal - TblDetalleDocumentos.IntValorDescuento)  * tbltransacciones.IntUtilidad) as VrTotal" & vbCrLf
 			// Strsql += ",Sum(TblDetalleDocumentos.IntValorCosto * tbltransacciones.IntUtilidad) as CostoTotal" & vbCrLf
 			// Strsql += ",Sum((TblDetalleDocumentos.IntValorTotal - TblDetalleDocumentos.IntValorDescuento) * tbltransacciones.IntUtilidad) - Sum(TblDetalleDocumentos.IntValorCosto * tbltransacciones.IntUtilidad)   as UtTotal"
-
+			
 			StrValorT = "Sum((TblDetalleDocumentos.IntValorTotal - TblDetalleDocumentos.IntValorDescuento)  * tbltransacciones.IntUtilidad)";
 			StrCostoT = "Sum(TblDetalleDocumentos.IntValorCosto * tbltransacciones.IntUtilidad)";
 			StrUtilidadT = StrValorT + " - " + StrCostoT;
@@ -251,14 +252,7 @@ namespace HGICtrlFormatos.Informes
 			StrCostoT = "(TblDetalleDocumentos.IntValorCosto * tbltransacciones.IntUtilidad)" + Environment.NewLine;
 			StrUtilidadT = StrValorT + " - " + StrCostoT + Environment.NewLine;
 			Strsql = "SELECT  TblDocumentos.IntEmpresa as Empresa";
-
-			string StrCantidad = "Sum(TblDetalleDocumentos.IntCantidad * tbltransacciones.IntUtilidad)";
-			Strsql += "," + StrCantidad + " as Cantidad" + Environment.NewLine;
-
-			Strsql += ",CASE WHEN " + StrCantidad + "<> 0 THEN Sum(" + StrValorT + ")" + " / " + StrCantidad + " ELSE 0 END as VrUnitario" + Environment.NewLine;
-			Strsql += ",CASE WHEN " + StrCantidad + "<> 0 THEN Sum(" + StrCostoT + ")" + " / " + StrCantidad + " ELSE 0 END as CostoUnitario" + Environment.NewLine;
-			Strsql += ",CASE WHEN " + StrCantidad + "<> 0 THEN (Sum(" + StrValorT + ")" + " / " + StrCantidad + ") - (Sum(" + StrCostoT + ")" + " / " + StrCantidad + ") ELSE 0 END as UtUnitario" + Environment.NewLine;
-
+			Strsql += ",Sum(TblDetalleDocumentos.IntCantidad * tbltransacciones.IntUtilidad) as Cantidad" + Environment.NewLine;
 			Strsql += ",Sum(" + StrValorT + ") as VrTotal" + Environment.NewLine;
 			Strsql += ",Sum(" + StrCostoT + ") as CostoTotal" + Environment.NewLine;
 			Strsql += ",Sum(" + StrUtilidadT + ") as UtTotal" + Environment.NewLine;
@@ -336,9 +330,8 @@ namespace HGICtrlFormatos.Informes
 
 			if (StrCampo == "Producto")
 			{
-				Informe.LlenarArr(VCampos[4], "VrUnitario", "VrUnitario" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-
-				/*AMTR Informe.StrScript += "Private Sub VrUnitarioImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
+				Informe.LlenarArr(VCampos[4], "VrUnitario", "VrUnitario" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, "VrUnitarioImp" + PintNivel);
+				Informe.StrScript += "Private Sub VrUnitarioImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
 				Informe.StrScript += "  Try" + Environment.NewLine;
 				Informe.StrScript += "    Valor = 0" + Environment.NewLine;
 				Informe.StrScript += "    If VGCantidad <> 0 then" + Environment.NewLine;
@@ -348,11 +341,10 @@ namespace HGICtrlFormatos.Informes
 				// Informe.StrScript += "  Sender.Text = Valor.ToString(""" & Cl_VariablesGlobales.FormatoIValor & """)" & vbCrLf
 				Informe.StrScript += "  Catch ex As Exception" + Environment.NewLine;
 				Informe.StrScript += "  End Try" + Environment.NewLine;
-				Informe.StrScript += "End Sub" + Environment.NewLine;*/
+				Informe.StrScript += "End Sub" + Environment.NewLine;
 
-				Informe.LlenarArr(VCampos[6], "CostoUnitario", "CostoUnitario" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-
-				/*AMTR Informe.StrScript += "Private Sub CostoUnitarioImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
+				Informe.LlenarArr(VCampos[6], "CostoUnitario", "CostoUnitario" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, "CostoUnitarioImp" + PintNivel);
+				Informe.StrScript += "Private Sub CostoUnitarioImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
 				Informe.StrScript += "  Try" + Environment.NewLine;
 				Informe.StrScript += "    Valor = 0" + Environment.NewLine;
 				Informe.StrScript += "    If VGCantidad <> 0 then" + Environment.NewLine;
@@ -362,11 +354,10 @@ namespace HGICtrlFormatos.Informes
 				Informe.StrScript += "    Sender.text = Valor.ToString(\"n2\")" + Environment.NewLine;
 				Informe.StrScript += "  Catch ex As Exception" + Environment.NewLine;
 				Informe.StrScript += "  End Try" + Environment.NewLine;
-				Informe.StrScript += "End Sub" + Environment.NewLine;*/
+				Informe.StrScript += "End Sub" + Environment.NewLine;
 
-				Informe.LlenarArr(VCampos[8], "UtUnitario", "UtUnitario" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-
-				/*AMTR Informe.StrScript += "Private Sub UtUnitarioImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
+				Informe.LlenarArr(VCampos[8], "UtUnitario", "UtUnitario" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false, "UtUnitarioImp" + PintNivel);
+				Informe.StrScript += "Private Sub UtUnitarioImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
 				Informe.StrScript += "  Try" + Environment.NewLine;
 				Informe.StrScript += "    Valor = 0" + Environment.NewLine;
 				Informe.StrScript += "    If VGCantidad <> 0 then" + Environment.NewLine;
@@ -378,7 +369,7 @@ namespace HGICtrlFormatos.Informes
 				Informe.StrScript += "    Sender.text = Valor.ToString(\"n0\")" + Environment.NewLine;
 				Informe.StrScript += "  Catch ex As Exception" + Environment.NewLine;
 				Informe.StrScript += "  End Try" + Environment.NewLine;
-				Informe.StrScript += "End Sub" + Environment.NewLine;*/
+				Informe.StrScript += "End Sub" + Environment.NewLine;
 			}
 			else
 			{
@@ -387,10 +378,17 @@ namespace HGICtrlFormatos.Informes
 				Informe.LlenarArr(VCampos[8], "", "UtUnitario" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			}
 
-			Informe.LlenarArr(VCampos[3], "Cantidad", "Cantidad" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoICantidad, false);
+			Informe.LlenarArr(VCampos[3], "Cantidad", "Cantidad" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, tblempresa.StrFormatoICantidad, false, "CantidadImp" + PintNivel);
 
-			Informe.LlenarArr(VCampos[11], "Porcentaje", "Porcentaje" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "p2", false);
+			Informe.StrScript += "Private Sub CantidadImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
+			Informe.StrScript += "  VGCantidad = 0" + Environment.NewLine;
+			Informe.StrScript += "  Try" + Environment.NewLine;
+			Informe.StrScript += "    VGCantidad = Convert.ToDouble(Sender.text)" + Environment.NewLine;
+			Informe.StrScript += "  Catch ex As Exception" + Environment.NewLine;
+			Informe.StrScript += "  End Try" + Environment.NewLine;
+			Informe.StrScript += "End Sub" + Environment.NewLine;
 
+			Informe.LlenarArr(VCampos[11], "Porcentaje", "Porcentaje" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "p2", false, "PorcentajeImp" + PintNivel);
 			Informe.StrScript += "Private Sub PorcentajeImp" + PintNivel + "(ByVal sender As Object, ByVal e As DevExpress.XtraReports.UI.PrintOnPageEventArgs)" + Environment.NewLine;
 			Informe.StrScript += "  Try" + Environment.NewLine;
 			Informe.StrScript += "    Valor = 0" + Environment.NewLine;
