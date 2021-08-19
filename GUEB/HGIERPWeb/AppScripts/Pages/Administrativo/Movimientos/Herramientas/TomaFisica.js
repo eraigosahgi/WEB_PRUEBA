@@ -163,7 +163,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
             //Focus columna producto
             setTimeout(function () {
                 $("#txtDocumento_Detalle_Producto_cursor_1").focus();
-            }, 50);
+            }, 1000);
 
         });
     }
@@ -186,7 +186,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
             //Focus columna producto
             setTimeout(function () {
                 $("#txtDocumento_Detalle_Producto_cursor_1").focus();
-            }, 50);
+            }, 1000);
 
 
         });
