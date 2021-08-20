@@ -338,7 +338,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 						inventario = inventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
 				}
 
-				
+
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, inventario);
@@ -397,7 +397,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 			//select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
 		}
-		
+
 		//GET: api/SaldosApi
 		[JwtAuthentication]
 		[HttpGet]
@@ -412,9 +412,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				//Consultamos el saldo
 				var datos = _objeto.ConsultarSaldos(id_producto);
 
-				Ctrl_Permisos permiso = new Ctrl_Permisos(auth);
-				//Validamos si tiene permiso para ver el costo del producto
-				TblOpcXUsuario opcion = permiso.Consultar(auth.App_Usuario, CodigosPermisos.Costo);
+				//Ctrl_Permisos permiso = new Ctrl_Permisos(auth);
+				////Validamos si tiene permiso para ver el costo del producto
+				//TblOpcXUsuario opcion = permiso.Consultar(auth.App_Usuario, CodigosPermisos.Costo);
 
 				Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
 				//Validamos si en los parametros generales, estan habilitados algunos campos como talla,lote y color
@@ -422,14 +422,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 				var resultado = datos.Select(d => new
 				{
-					Mostrar_Costo = (opcion.Activado) ? true : false,
+					Mostrar_Costo = true, //(opcion.Activado) ? true : false,
 					d.Empresa,
 					d.Bodega,
 					Lote = (empresa.IntInventarioLote == 1) ? d.Lote : "",
 					Talla = (empresa.IntInvTalla == 1) ? d.Talla : "",
 					Color = (empresa.IntInvColor == 1) ? d.Color : "",
 					d.Saldo,
-					Costo = (opcion.Activado) ? d.Costo : 0,
+					Costo = 1,//(opcion.Activado) ? d.Costo : 0,
 					d.Ubicacion
 				});
 				//Respuesta exitosa
@@ -462,9 +462,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				//Consultamos las entradas
 				var datos = _objeto.ConsultarEntradas(id_producto);
 
-				Ctrl_Permisos permiso = new Ctrl_Permisos(auth);
-				//Validamos si tiene permiso para ver el costo del producto
-				TblOpcXUsuario opcion = permiso.Consultar(auth.App_Usuario, CodigosPermisos.Costo);
+				//Ctrl_Permisos permiso = new Ctrl_Permisos(auth);
+				////Validamos si tiene permiso para ver el costo del producto
+				//TblOpcXUsuario opcion = permiso.Consultar(auth.App_Usuario, CodigosPermisos.Costo);
 
 				Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
 				//Validamos si en los parametros generales, estan habilitados algunos campos como talla,lote y color
@@ -472,7 +472,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 				var result = datos.Select(d => new
 				{
-					Mostrar_Costo = (opcion.Activado) ? true : false,
+					Mostrar_Costo = true,//(opcion.Activado) ? true : false,
 					d.Tr,
 					d.Descripcion,
 					d.Doc,
@@ -481,11 +481,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					d.Nombre,
 					d.Cantidad,
 					d.Valor,
-					Costo = (opcion.Activado) ? d.Costo : 0,
+					Costo =1,// (opcion.Activado) ? d.Costo : 0,
 					d.Serie,
 					Lote = (empresa.IntInventarioLote == 1) ? d.Lote : ""
 				});
-				
+
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
@@ -514,9 +514,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				//Consultaos los datos de salida
 				var datos = _objeto.ConsultarSalidas(id_producto);
 
-				Ctrl_Permisos permiso = new Ctrl_Permisos(auth);
-				//Validamos si tiene permiso para ver el costo del producto
-				TblOpcXUsuario opcion = permiso.Consultar(auth.App_Usuario, CodigosPermisos.Costo);
+				//Ctrl_Permisos permiso = new Ctrl_Permisos(auth);
+				////Validamos si tiene permiso para ver el costo del producto
+				//TblOpcXUsuario opcion = permiso.Consultar(auth.App_Usuario, CodigosPermisos.Costo);
 
 				Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
 				//Validamos si en los parametros generales, estan habilitados algunos campos como talla,lote y color
@@ -524,7 +524,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 				var result = datos.Select(d => new
 				{
-					Mostrar_Costo = (opcion.Activado) ? true : false,
+					Mostrar_Costo =true,// (opcion.Activado) ? true : false,
 					d.Tr,
 					d.Descripcion,
 					d.Doc,
@@ -533,7 +533,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					d.Nombre,
 					d.Cantidad,
 					d.Valor,
-					Costo = (opcion.Activado) ? d.Costo : 0,
+					Costo = 1,//(opcion.Activado) ? d.Costo : 0,
 					d.Serie,
 					Lote = (empresa.IntInventarioLote == 1) ? d.Lote : ""
 				});

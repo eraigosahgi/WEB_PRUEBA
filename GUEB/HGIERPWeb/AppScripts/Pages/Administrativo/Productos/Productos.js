@@ -1036,7 +1036,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		$("#txtEAN").dxTextBox({ value: data.Strauxiliar });
 		$("#txtPrecioVenta").dxNumberBox({ value: data.IntPrecio1 });
 		$("#txtImpConsumo").dxNumberBox({ value: data.IntImpConsumo });
-		Set_AIU(data.IntAIU);
+		Set_AIU(String(data.IntAIU));
 		Proceso = "Editar";
 		//Deshabilitamos el control de cogido
 		//Si la Ediciòn es mayor a 1, entonces se toman en cuenta los siguientes campos
@@ -1117,7 +1117,7 @@ app.controller('GestionProductosController', function GestionProductosController
 			Set_Proveedor("");
 			$("#txtMaestroProductos_CodigoAlterno").dxTextBox({ value: "" });
 			$("#txtMaestroProductos_Orden").dxTextBox({ value: "" });
-			Set_Producto_Principal("");
+			Set_Producto_Principal("0");
 			$("#txtMaestroProductos_PrecioVenta2").dxNumberBox({ value: "" });
 			$("#txtMaestroProductos_PrecioVenta3").dxNumberBox({ value: "" });
 			$("#txtMaestroProductos_PrecioVenta4").dxNumberBox({ value: "" });
@@ -1365,7 +1365,7 @@ app.controller('GestionProductosController', function GestionProductosController
 			{
 				caption: "Costo",
 				dataField: "Costo",
-				visible:false
+				visible: false
 			},
 			{
 				caption: "Ubicacion",
@@ -1697,12 +1697,12 @@ app.controller('GestionProductosController', function GestionProductosController
 					{
 						caption: "Serie",
 						dataField: "Serie",
-					},					
+					},
 					{
 						caption: "Lote",
 						dataField: "Lote",
 						visible: (ptro_gen_IntInventarioLote == 1) ? true : false
-					},					
+					},
 					{
 						caption: "Producto",
 						dataField: "Producto",
@@ -1945,8 +1945,8 @@ app.controller('GestionProductosController', function GestionProductosController
 		});
 
 	}
-	
-		
+
+
 
 	//************************************************
 
