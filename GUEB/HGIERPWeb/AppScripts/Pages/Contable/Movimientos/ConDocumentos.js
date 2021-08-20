@@ -591,7 +591,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 
 
 	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Comprobante",
+		Titulo: "Comprobante .",
 		Nombre: 'Duplicar_ConDocumento_Gestion_Comprobante',
 		urlapi: '/api/Comprobantes/Consultar?valida_permiso=false',
 		ValidarVacio: true,
@@ -847,6 +847,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 		value: now,
 		width: '30%',
 		displayFormat: "yyyy-MM-dd",
+		tabIndex: 2,
 		inputAttr: {
 			id: "Fecha_ConDocumento_Gestion_Comprobante_cursor",
 		},
@@ -973,6 +974,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			},
 			onFocusedCellChanging: function (e) {
 
+				console.log("Cambio de Fila");
 				var registro_anterior = e.prevRowIndex + 1;
 				var registro_actual = e.newRowIndex + 1;
 				if (registro_anterior != registro_actual) {
@@ -1502,6 +1504,10 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 										}
 										else {
 											setTimeout(function () {
+												try {
+													$("#txtConDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).click();
+												} catch (e) {
+												}
 												$("#txtConDocumento_Detalle_CuentaContable_cursor_" + (options.row.rowIndex + 2)).focus();
 											}
 										, 200);
