@@ -302,22 +302,6 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
         }]
     });
 
-
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Tercero",
-        Nombre: 'txtTerceros',
-        urlapi: '/api/Terceros/Consultar?cuenta_movimiento=true&valida_permiso=false',
-        ValidarVacio: true,
-        index: 23101315,
-        LargoCodigo: 4,
-        LargoTexto: 8,
-        Grupo_Validacion: ValidarGestionBodegas
-    }).then(function (Datos) {
-        $scope.txtTerceros = Datos;
-    });
-
-
-
     SrvDatosFijos.ConsultarTiposBodegas().then(function (Datos) {
         $("#txtListaPrecios").dxSelectBox({
             tabIndex: 23101316,
@@ -388,7 +372,6 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
                 IntIdBodega: Datos_IntIdBodega,
                 StrBodega: Datos_StrBodega,
                 StrResponsable: Datos_StrResponsable,
-                StrTercero: txt_hgi_txtTerceros,
                 StrDireccion: Datos_StrDireccion,
                 StrTelefono: Datos_StrTelefono,
                 IntEstado: Datos_IntEstado,
@@ -401,7 +384,6 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
                     IntIdBodega: Datos_IntIdBodega,
                     StrBodega: Datos_StrBodega,
                     StrResponsable: Datos_StrResponsable,
-                    StrTercero: txt_hgi_txtTerceros,
                     StrDireccion: Datos_StrDireccion,
                     StrTelefono: Datos_StrTelefono,
                     IntEstado: Datos_IntEstado,
@@ -426,7 +408,6 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
                 IntIdBodega: Datos_IntIdBodega,
                 StrBodega: Datos_StrBodega,
                 StrResponsable: Datos_StrResponsable,
-                StrTercero: txt_hgi_txtTerceros,
                 StrDireccion: Datos_StrDireccion,
                 StrTelefono: Datos_StrTelefono,
                 IntEstado: Datos_IntEstado,
@@ -439,7 +420,6 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
                     IntIdBodega: Datos_IntIdBodega,
                     StrBodega: Datos_StrBodega,
                     StrResponsable: Datos_StrResponsable,
-                    StrTercero: txt_hgi_txtTerceros,
                     StrDireccion: Datos_StrDireccion,
                     StrTelefono: Datos_StrTelefono,
                     IntEstado: Datos_IntEstado,
@@ -496,9 +476,11 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
         $("#txtTelefono").dxTextBox({ value: data.StrTelefono });
         $("#txtResponsable").dxTextBox({ value: data.StrResponsable });
         $("#txtListaPrecios").dxSelectBox({ value: data.IntListaPrecio });
-        $("#txtEstado").dxRadioGroup({ value: datos_IntEstado[SeleccionarItem(datos_IntEstado, data.IntEstado)].Codigo });
-        Set_txtTerceros(data.StrTercero);
+        try {
+            $("#txtEstado").dxRadioGroup({ value: datos_IntEstado[SeleccionarItem(datos_IntEstado, data.IntEstado)].Codigo });
+        } catch (e) {
 
+        }
 
         Proceso = "Editar";
         //Deshabilitamos el control de cógido
@@ -519,7 +501,6 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
         $("#txtResponsable").dxTextBox({ value: "" });
         $("#txtListaPrecios").dxSelectBox({ value: "" });
         $("#txtEstado").dxRadioGroup({ value: "" });
-        Set_txtTerceros("");
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
