@@ -184,11 +184,14 @@ app.config(function ($routeProvider) {
 	.when("/InformesDeDocumentos", {
 		templateUrl: '/Views/Pages/General/Informes/InformesDocumentos.html'
 	})
-		.when("/InformesInventario", {
-			templateUrl: '/Views/Pages/General/Informes/InformesInventarios.html'
-		})
+	.when("/InformesInventario", {
+		templateUrl: '/Views/Pages/General/Informes/InformesInventarios.html'
+	})
 	.when("/InformesCostos", {
 		templateUrl: '/Views/Pages/General/Informes/InformesCostos.html'
+	})
+	.when("/InformesCartera", {
+		templateUrl: '/Views/Pages/General/Informes/InformesCartera.html'
 	})
 
 	/*CONTABILIDAD*/

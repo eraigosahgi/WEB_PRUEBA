@@ -88,6 +88,19 @@ namespace HGIWebApi.Views
 								}
 								break;
 							}
+						case "2310412":
+							{
+								Ctrl_ICartera ICostos = new Ctrl_ICartera(auth, tblempresa);
+								try
+								{
+									Inf = ICostos.GenerarInforme(Inf, auth, condicion_grupo_reporte);
+								}
+								catch (Exception ex)
+								{
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes. {0}", ex.Message));
+								}
+								break;
+							}
 						//Informes Contables
 						case "2420412":
 							{

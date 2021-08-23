@@ -43,6 +43,16 @@ app.service('SrvInformes', function ($http, $location, $q) {
 		});
 	}
 
+	//Campos ICartera
+	this.ObtenerCamposCartera = function (informe) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/InformeCartera/ConsultarCamposCartera?informe=' + informe).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	/*Contable*/
 	this.ObtenerInformesContables = function (informe) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/InformeContable/ConsultarInformes?informe=' + informe).then(function (response) {

@@ -12,6 +12,7 @@ namespace HGICtrlFormatos.Informes
 		public string InformePadre { get; set; }
 		public string Informe { get; set; }
 		public string ExpresadoEn { get; set; }
+		public string PostFechado { get; set; }
 		public string OptIntervalo { get; set; }
 		public bool Filtro1 { get; set; }
 		public bool Filtro2 { get; set; }
@@ -42,7 +43,9 @@ namespace HGICtrlFormatos.Informes
 
 		public int Texto1 { get; set; }
 		public int RgTipo1 { get; set; }
-
+		public string RgTipoCartera { get; set; }
+		public int DiasI { get; set; }
+		public int DiasF { get; set; }
 		public int OperacionBoton { get; set; }
 		public bool Observaciones { get; set; }
 		public DateTime Fecha_Desde { get; set; }

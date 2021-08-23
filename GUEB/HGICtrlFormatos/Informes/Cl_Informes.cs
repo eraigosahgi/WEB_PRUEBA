@@ -378,6 +378,37 @@ namespace HGICtrlFormatos.Informes
 			Banda.Controls.Add((XRControl)Campo);
 		}
 
+		public void CrearTotalGrupo1(string PstrGrupo, byte PNivel, int PintAlto, bool PbolNegrilla, CamposInf[] ACampos)
+		{
+			DevExpress.XtraReports.UI.GroupFooterBand Grupo = new DevExpress.XtraReports.UI.GroupFooterBand();
+			// Dim Grupo As New DevExpress.XtraReports.UI.GroupFooterUnion
+			int j;
+			Grupo.Height = PintAlto;
+			Grupo.Name = PstrGrupo;
+			Grupo.GroupUnion = GroupFooterUnion.None;
+
+			Grupo.Level = PNivel;
+
+			// Grupo.RepeatEveryPage = True
+
+			Inf.Bands.Add(Grupo);
+			for (j = 0; j <= ACampos.Length - 1; j++)
+				CrearCampoTotalGrupo(ref Grupo, PNivel, ACampos[j].Nombre, ACampos[j].Campo, ACampos[j].Izq, ACampos[j].Arr, ACampos[j].Ancho, ACampos[j].Alto, ACampos[j].Objeto, ACampos[j].TipoDato, ACampos[j].Alin, ACampos[j].Total, ACampos[j].Fuente, ACampos[j].Tamano, ACampos[j].Negrilla, ACampos[j].Borde, ACampos[j].ColorFondo, ACampos[j].ColorBorde, ACampos[j].ColorTexto, ACampos[j].Rotacion, ACampos[j].Formato, ACampos[j].Crece, ACampos[j].AjusteLinea, ACampos[j].Script);
+		}
+
+		private void CrearCampoTotalGrupo(ref GroupFooterBand Banda, byte Pnivel, string PNombre, string PCampo, int izq, int Arr, int Ancho, int Alto, byte PObjeto, byte PTipoDato, byte PAlin, byte PTotal, string PFuente, float PTamano, bool PNegrilla, int Pborde, Color PColorFondo, Color PcolorTexto, Color PcolorBorde, byte PRotacion, string PFormato, bool PCrece, bool PAjusteLinea, string PScript)
+		{
+			object Campo = null;
+			try
+			{
+				AdicionarCampo(2, Pnivel, ref Campo, PCampo, PNombre, (DataSet)Inf.DataSource, izq, Arr, Ancho, Alto, PObjeto, PTipoDato, PAlin, PTotal, PFuente, PTamano, PNegrilla, Pborde, PColorFondo, PcolorBorde, PcolorTexto, PRotacion, PFormato, PCrece, PAjusteLinea, PScript);
+				Banda.Controls.Add((XRControl)Campo);
+			}
+			catch (Exception ex)
+			{
+			}
+		}
+
 		public void CrearDetalle(string PstrDetalle, string PstrCampoOrden, bool PAsc, int PintAlto, bool PbolVisible, bool PBolEstilo, bool PbolSalto, int PColumnas)
 		{
 			var Detalle = new DevExpress.XtraReports.UI.DetailBand();
@@ -553,8 +584,8 @@ namespace HGICtrlFormatos.Informes
 				ACampos[j].Objeto = PObjeto;
 				ACampos[j].TipoDato = PTipoDato;
 				ACampos[j].Alin = PAlin;
-				// ACampos(j).Fuente = PFuente
-				// ACampos(j).Tamano = PTamano
+				// ACampos[j].Fuente = PFuente
+				// ACampos[j].Tamano = PTamano
 				ACampos[j].Fuente = Cl_VariablesGlobales.FuenteInf.Name;
 				ACampos[j].Tamano = Cl_VariablesGlobales.FuenteInf.Size;
 				ACampos[j].Negrilla = PNegrilla;
@@ -621,8 +652,8 @@ namespace HGICtrlFormatos.Informes
 				ACampos[j].Objeto = PObjeto;
 				ACampos[j].TipoDato = PTipoDato;
 				ACampos[j].Alin = PAlin;
-				// ACampos(j).Fuente = PFuente
-				// ACampos(j).Tamano = PTamano
+				// ACampos[j].Fuente = PFuente
+				// ACampos[j].Tamano = PTamano
 
 				ACampos[j].Fuente = Cl_VariablesGlobales.FuenteInf.Name;
 				ACampos[j].Tamano = Cl_VariablesGlobales.FuenteInf.Size;

@@ -115,6 +115,10 @@
     <Compile Include="Controladores\Cl_FuncionesFormatos.cs" />
     <Compile Include="Controladores\Ctrl_Contable.cs" />
     <Compile Include="Controladores\Ctrl_Nomina.cs" />
+    <Compile Include="Informes\Administrativos\Ctrl_ICartera.cs" />
+    <Compile Include="Informes\Administrativos\Ctrl_ICartera.Pagos.cs" />
+    <Compile Include="Informes\Administrativos\Ctrl_ICartera.PagosDet.cs" />
+    <Compile Include="Informes\Administrativos\Ctrl_ICartera.PorEdades.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_ICostos.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_ICostos.UtilidadOperativa.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IDocumentos.ComprobanteInformeDiario.cs" />

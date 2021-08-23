@@ -400,6 +400,61 @@ namespace HGICtrlUtilidades.Funciones
 
 		#endregion
 
+		#region Qry
+
+		public static void QryCarteraEdad(DateTime PFecha, string conexion_sql = "")
+		{
+			string StrSql;
+
+			Cl_Version.EstablecerConfiguracionRegional();
+
+			StrSql = "Select IntEmpresa" + Constants.vbCrLf;
+			StrSql += ",IntAno" + Constants.vbCrLf;
+			StrSql += ",IntPeriodo" + Constants.vbCrLf;
+			StrSql += ",IntTransaccion" + Constants.vbCrLf;
+			StrSql += ",IntDocumento" + Constants.vbCrLf;
+			StrSql += ",StrClase" + Constants.vbCrLf;
+			StrSql += ",IntCuota" + Constants.vbCrLf;
+			StrSql += ",max(StrPrefijo) as StrPrefijo" + Constants.vbCrLf;
+			StrSql += ",StrGrupo" + Constants.vbCrLf;
+			StrSql += ",StrTipoCartera" + Constants.vbCrLf;
+			StrSql += ",max(DatFecha) as DatFecha" + Constants.vbCrLf;
+			StrSql += ",max(DatVencimiento) as DatVencimiento" + Constants.vbCrLf;
+			StrSql += ",max(DatVencimientoDoc) as DatVencimientoDoc" + Constants.vbCrLf;
+			StrSql += ",cast('" + PFecha + "' as DateTime)  as DatFechaActual" + Constants.vbCrLf;
+			StrSql += ",Sum(IntVrDocumento) as IntVrDocumento" + Constants.vbCrLf;
+			StrSql += ",Sum(IntSaldoI) as IntSaldoI" + Constants.vbCrLf;
+			StrSql += ",Sum(IntIngresos) as IntIngresos" + Constants.vbCrLf;
+			StrSql += ",Sum(IntPagos) as IntPagos" + Constants.vbCrLf;
+			StrSql += ",Sum(IntSaldoI + IntIngresos - IntPagos) as IntSaldoF" + Constants.vbCrLf;
+			StrSql += ",Sum(IntIntereses) as IntIntereses" + Constants.vbCrLf;
+
+			StrSql += "from qrycarteradet" + Constants.vbCrLf;
+			StrSql += "Group by IntEmpresa" + Constants.vbCrLf;
+			StrSql += ",IntAno" + Constants.vbCrLf;
+			StrSql += ",IntPeriodo" + Constants.vbCrLf;
+			StrSql += ",IntTransaccion" + Constants.vbCrLf;
+			StrSql += ",IntDocumento" + Constants.vbCrLf;
+			StrSql += ",StrClase" + Constants.vbCrLf;
+			StrSql += ",IntCuota" + Constants.vbCrLf;
+			StrSql += ",StrGrupo" + Constants.vbCrLf;
+			StrSql += ",StrTipoCartera" + Constants.vbCrLf;
+
+			ActualizaConsulta("QryCarteraEdad", StrSql, conexion_sql);
+		}
+
+		#endregion
+
+		#region Script
+		public static string StringEdadPago()
+		{
+			// Return "CAST(TblDocPagos.DatFechaPago AS int) - CAST(TblDocumentos.DatFecha AS int)"
+			// StrSql = "Select Sum(DATEDIFF(day,TblDocumentos.DatVencimiento,TblDocPagos.datFecha))/Count(TblDetallePagos.IntDocumento) AS Expr1" & vbCrLf
+			return "DATEDIFF(day,TblDocumentos.DatVencimiento,TblDocPagos.datFecha)" + Constants.vbCrLf;
+		}
+
+		#endregion
+
 		public static bool ValidaEmail(string PSql, byte POrigen)
 		{
 			string StrSql;
@@ -437,6 +492,31 @@ namespace HGICtrlUtilidades.Funciones
 				//AMTR Cl_Funciones.DesplegarError(ex);
 				return 0;
 			}
+		}
+
+		public static string GetCondRadioG(string hgiRadioG, string Pcond, int EmpresaActual)
+		{
+			//GetCondRadioG = "";
+			string Str;
+			Str = " And " + Pcond + " IN (Select IntIdTransaccion From TblTransacciones ";
+			Str = Str + " Where  IntEmpresa = " + EmpresaActual;
+
+			switch (hgiRadioG)
+			{
+				case "CxC":
+					{
+						Str = Str + " And  IntCxC = 1";
+						break;
+					}
+
+				case "CxP":
+					{
+						Str = Str + " And  IntCxP = 1";
+						break;
+					}
+			}
+			Str = Str + ")";
+			return Str;
 		}
 
 		public static bool TblCorreosBloqueadosValida(string PEmail)
