@@ -357,6 +357,49 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 		}
 
+		/// <summary>
+		/// Es el mismo consultar existencia, solo que este es para el administrativo y debe mostar el valor negativo
+		/// </summary>
+		/// <param name="codigo_producto">Codigo de Producto</param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarExistenciaAdmin")]
+		public HttpResponseMessage ConsultarExistenciaAdmin(string codigo_producto)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
+				List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(codigo_producto, "0", "*", "*", "*");
+
+				decimal inventario = 0;
+
+				foreach (var item_saldo in saldos_producto)
+				{
+					inventario = inventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
+				}
+
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, inventario);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
 
 		// GET: api/ProductosApi
 		[JwtAuthentication]
@@ -481,7 +524,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					d.Nombre,
 					d.Cantidad,
 					d.Valor,
-					Costo =1,// (opcion.Activado) ? d.Costo : 0,
+					Costo = 1,// (opcion.Activado) ? d.Costo : 0,
 					d.Serie,
 					Lote = (empresa.IntInventarioLote == 1) ? d.Lote : ""
 				});
@@ -524,7 +567,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 				var result = datos.Select(d => new
 				{
-					Mostrar_Costo =true,// (opcion.Activado) ? true : false,
+					Mostrar_Costo = true,// (opcion.Activado) ? true : false,
 					d.Tr,
 					d.Descripcion,
 					d.Doc,

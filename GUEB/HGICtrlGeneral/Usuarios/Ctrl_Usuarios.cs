@@ -106,24 +106,20 @@ namespace HGICtrlGeneral.Usuarios
 									  && item.StrClave.Equals(StrClave)
 									  select item).FirstOrDefault();
 
-				//Proceso de evaluación para ejecutar script de actualización para el menu
+				//Proceso para ejecución de script según necesidades adicionales al proceso de actualización
 				try
 				{
-					var edicion = (from permiso in context.TblOpciones
-								   where permiso.IdOpcion.Equals("2310145")
-								   && permiso.Edicion != -1
-								   select permiso).FirstOrDefault();
-
-					if (edicion != null)
+					if (autenticacion.App_Codigo == CodigosAplicativo.HappgiNomina.GetHashCode())
 					{
 						string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
-						string archivo_ayuda = string.Format(@"{0}\Diccionarios\Script_TblOpciones.txt", raiz);
+						string archivo_ayuda = string.Format(@"{0}\Diccionarios\Script_General.txt", raiz);
 						StreamReader reader = new StreamReader(archivo_ayuda, Encoding.Default);
 
 						string sql_script = reader.ReadToEnd();
 
 						var datos = context.Database.ExecuteSqlCommand(sql_script);
 					}
+
 				}
 				catch (Exception)
 				{

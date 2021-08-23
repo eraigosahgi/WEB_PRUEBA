@@ -18,7 +18,7 @@
 
 	//Obtener 
 	this.ConsultarExistencia = function (codigo_producto) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistencia?codigo_producto=' + codigo_producto).then(function (response) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto).then(function (response) {
 			return response.data;
 		}, function (response) {
 			rrorGeneral(response.data);
