@@ -130,6 +130,9 @@
     <Compile Include="Informes\Administrativos\Ctrl_IInventarios.DiferenciasFisico.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IInventarios.Kardex.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_IInventarios.Saldos.cs" />
+    <Compile Include="Informes\Administrativos\Ctrl_ITesoreria.Bancos.cs" />
+    <Compile Include="Informes\Administrativos\Ctrl_ITesoreria.cs" />
+    <Compile Include="Informes\Administrativos\Ctrl_ITesoreria.PagosBanco.cs" />
     <Compile Include="Informes\Cl_Informes.cs" />
     <Compile Include="Informes\Contables\Ctrl_IContable.Auxiliar.cs" />
     <Compile Include="Informes\Contables\Ctrl_IContable.BalancePrueba.cs" />

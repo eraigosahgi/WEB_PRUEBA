@@ -60,7 +60,7 @@ namespace HGIWebApi.Views
 								}
 								break;
 							}
-							//Informes Inventarios
+						//Informes Inventarios
 						case "2310413":
 							{
 								Ctrl_IInventarios IInventarios = new Ctrl_IInventarios(auth, tblempresa);
@@ -80,7 +80,7 @@ namespace HGIWebApi.Views
 								Ctrl_ICostos ICostos = new Ctrl_ICostos(auth, tblempresa);
 								try
 								{
-									Inf = ICostos.GenerarInforme(Inf, auth, condicion_grupo_reporte);									
+									Inf = ICostos.GenerarInforme(Inf, auth, condicion_grupo_reporte);
 								}
 								catch (Exception ex)
 								{
@@ -88,12 +88,27 @@ namespace HGIWebApi.Views
 								}
 								break;
 							}
+						//Informes Cartera
 						case "2310412":
 							{
-								Ctrl_ICartera ICostos = new Ctrl_ICartera(auth, tblempresa);
+								Ctrl_ICartera ICartera = new Ctrl_ICartera(auth, tblempresa);
 								try
 								{
-									Inf = ICostos.GenerarInforme(Inf, auth, condicion_grupo_reporte);
+									Inf = ICartera.GenerarInforme(Inf, auth, condicion_grupo_reporte);
+								}
+								catch (Exception ex)
+								{
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes. {0}", ex.Message));
+								}
+								break;
+							}
+						//Informes Tesorería
+						case "2310415":
+							{
+								Ctrl_ITesoreria ITesoreria = new Ctrl_ITesoreria(auth, tblempresa);
+								try
+								{
+									Inf = ITesoreria.GenerarInforme(Inf, auth, condicion_grupo_reporte);
 								}
 								catch (Exception ex)
 								{

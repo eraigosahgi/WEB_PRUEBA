@@ -118,6 +118,124 @@ namespace HGICtrlUtilidades.Funciones
 			cmd = null/* TODO Change to default(_) if this is not a reference type */;
 		}
 
+		public static void GeneraSaldosXBanco(int PintAno, int PintPeriodo, string PstrBanco, string ServidorSQL, string BaseDatosSql, int ModoAut, string UsrSql, string PwdSql, int IdAplicativo, string Usuario, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql;
+			string Banco;
+			Cl_EjecutarSQL Cmd;
+			DataTable Lector;
+			int J;
+			J = 0;
+			try
+			{
+				Strsql = " SELECT StrIdBanco as Banco" + Constants.vbCrLf;
+				Strsql += "FROM TblBancos" + Constants.vbCrLf;
+
+				if (Strings.Len(PstrBanco) > 0)
+				{
+				}
+				Cmd = new Cl_EjecutarSQL(1, ServidorSQL, BaseDatosSql, ModoAut, UsrSql, PwdSql, IdAplicativo, Usuario);
+				Lector = new DataTable();
+				Lector = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+
+				// paralelismo con for para crear los saldos del banco
+				Parallel.For(1, Lector.Rows.Count, i =>
+				{
+					Banco = Convert.ToString(Lector.Rows[i]["Banco"]);
+					GetSaldoBancoPeriodo(Banco, PintAno, PintPeriodo, ServidorSQL, BaseDatosSql, ModoAut, UsrSql, PwdSql, IdAplicativo, Usuario, EmpresaActual, conexion_sql);
+				});
+			}
+			catch (Exception ex)
+			{
+				//AMTR Cl_FuncionesForms.MensajeCritico(ex.Message);
+			}
+		}
+
+		public static void GetSaldoBancoPeriodo(string PBanco, int PAno, int PPeriodo, string ServidorSQL, string BaseDatosSql, int ModoAut, string UsrSql, string PwdSql, int IdAplicativo, string Usuario, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql;
+			Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, ServidorSQL, BaseDatosSql, ModoAut, UsrSql, PwdSql, IdAplicativo, Usuario);
+			DataTable Lector = new DataTable();
+			double Saldo;
+			double IntValor;
+			byte IntTipo;
+			try
+			{
+				Cl_Version.EstablecerConfiguracionRegional();
+
+				Saldo = GetBancoSaldoCampoDouble(PBanco, PAno, PPeriodo, "IntSaldoF", true, EmpresaActual, PAno, conexion_sql);
+				SetSaldoBancoCampoDouble(PBanco, PAno, PPeriodo, "IntSaldoI", Saldo, EmpresaActual, conexion_sql);
+
+				Strsql = "SELECT Tblforpagos.IntEmpresa as Empresa" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntTipoRecibo as Transaccion" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntRecibo as Documento" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntRegistro as Id" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntForPago as ForPago" + Environment.NewLine;
+				Strsql += ",Tblforpagos.StrBanco as Banco" + Environment.NewLine;
+				Strsql += ",Tblforpagos.StrDocumento as DocRef" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntValor as Valor" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntSaldo as Saldo" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntNaturaleza as Naturaleza" + Environment.NewLine;
+
+				Strsql += ",TblDocPagos.DatFecha" + Environment.NewLine;
+				Strsql += ",TblTransacciones.IntTipoPago" + Environment.NewLine;
+				Strsql += ",TblTransacciones.IntCuadre as Cuadre" + Environment.NewLine;
+				Strsql += "FROM TblForPagos " + Environment.NewLine;
+				Strsql += "INNER JOIN TblDocPagos ON Tblforpagos.IntEmpresa = TblDocPagos.IntEmpresa And  Tblforpagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo  AND Tblforpagos.IntRecibo = TblDocPagos.IntRecibo " + Environment.NewLine;
+				Strsql += "INNER JOIN TblTransacciones ON TblDocPagos.IntEmpresa = TblTransacciones.IntEmpresa And TblDocPagos.IntTipoRecibo = TblTransacciones.IntidTransaccion " + Environment.NewLine;
+				Strsql += "Where TblDocPagos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+				Strsql += "And TblDocPagos.DatFecha >= '" + GetCalendarioAdmCampoDate(PAno, PPeriodo, "DatFechaInicial", conexion_sql) + "'" + Environment.NewLine;
+				Strsql += "And TblDocPagos.DatFecha <= '" + GetCalendarioAdmCampoDate(PAno, PPeriodo, "DatFechaFinal", conexion_sql) + "'" + Environment.NewLine;
+				Strsql += "And Tblforpagos.StrBanco = '" + PBanco + "'" + Environment.NewLine;
+				// Strsql += "ORDER BY TblDocPagos.DatFecha, TblDocPagos.InttipoRecibo, TblDocPagos.IntRecibo, TblforPAgos.StrDocumento" & vbCrLf
+				Strsql += "ORDER BY TblDocPagos.DatFecha, TblForPagos.IntRegistro,TblForpagos.IntTipoRecibo,TblForpagos.IntRecibo,TblForpagos.StrDocumento" + Environment.NewLine;
+
+				Cmd = new Cl_EjecutarSQL(1, ServidorSQL, BaseDatosSql, ModoAut, UsrSql, PwdSql, IdAplicativo, Usuario);
+				Lector = new DataTable();
+				Lector = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+				int J;
+				int Id;
+				J = 0;
+				for (J = 0; J <= Lector.Rows.Count - 1; J++)
+				{
+					IntTipo = Convert.ToByte(Lector.Rows[J]["Naturaleza"]);
+					Id = Convert.ToInt32(Lector.Rows[J]["Id"]);
+					try
+					{
+						IntValor = Convert.ToDouble(Lector.Rows[J]["Valor"]);
+					}
+					catch (Exception ex)
+					{
+						IntValor = 0;
+					}
+
+					if (IntValor < 0)
+					{
+						if (IntTipo == 1)
+							IntTipo = 2;
+						else
+							IntTipo = 1;
+					}
+
+					IntValor = Math.Abs(IntValor * Convert.ToDouble(Lector.Rows[J]["Cuadre"]));
+
+					if (IntValor == 150000)
+						IntTipo = IntTipo;
+
+					if (IntTipo == 1)
+						Saldo = Saldo + IntValor;
+					else
+						Saldo = Saldo - IntValor;
+					if (Saldo != Convert.ToDouble(Lector.Rows[J]["Saldo"]))
+						Cl_FuncionesBD.SetForPagoCampoDouble(Id, Convert.ToString(Lector.Rows[J]["Transaccion"]), Convert.ToInt64(Lector.Rows[J]["Documento"]), Convert.ToInt32(Lector.Rows[J]["ForPago"]), Convert.ToString(Lector.Rows[J]["Banco"]), Convert.ToString(Lector.Rows[J]["DocRef"]), "IntSaldo", Saldo, EmpresaActual, conexion_sql);
+				}
+				SetSaldoBancoCampoDouble(PBanco, PAno, PPeriodo, "IntSaldoF", Saldo, EmpresaActual, conexion_sql);
+			}
+			catch (Exception ex)
+			{
+			}
+		}
+
 		#region GET Campos String
 
 		public static string GetTransaccionCampoString(string PTransaccion, string Pcampo, int empresa_actual)
@@ -361,6 +479,188 @@ namespace HGICtrlUtilidades.Funciones
 				/*AMTR if (Cl_VariablesGlobales.IdAplicativo != 6)
 					Cl_Funciones.DesplegarError(ex);*/
 				return 0;
+			}
+		}
+
+		public static byte GetAnoPeriodosAno(int PintAno, byte PbytApl, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql = "";
+			switch (PbytApl)
+			{
+				case 1:
+				case 4:
+					{
+						Strsql = "select intPeriodosAdm" + Constants.vbCrLf;
+						break;
+					}
+				case 2:
+					{
+						Strsql = "select intPeriodosCon" + Constants.vbCrLf;
+						break;
+					}
+				case 3:
+					{
+						Strsql = "select intPeriodosNom" + Constants.vbCrLf;
+						break;
+					}
+				default:
+					{
+						Strsql = "select intPeriodos" + Constants.vbCrLf;
+						break;
+					}
+			}
+			switch (PbytApl)
+			{
+				case 3:
+					{
+						Strsql += "From TblEmpresas Where IntIdEmpresa =" + EmpresaActual + Constants.vbCrLf;
+						break;
+					}
+				default:
+					{
+						Strsql += "From tblAnos where IntIdAno = " + PintAno + Constants.vbCrLf;
+						break;
+					}
+			}
+
+			try
+			{
+				return Convert.ToByte(RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception ex)
+			{
+				return 0;
+			}
+		}
+
+		#endregion
+
+		#region GET double
+
+		public static double GetBancoSaldoCampoDouble(string PstrBanco, int PintAno, int PintPeriodo, string PCampo, bool PAnterior, int EmpresaActual, int AgnoActual, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "SELECT " + PCampo;
+			Strsql = Strsql + " From TblSaldosBancos";
+			Strsql = Strsql + " WHERE Strbanco = '" + PstrBanco + "'";
+			Strsql = Strsql + " And IntEmpresa  = " + EmpresaActual;
+			if (PAnterior)
+			{
+				if (PintPeriodo == 1)
+				{
+					Strsql = Strsql + " AND Intano = " + (PintAno - 1);
+					Strsql = Strsql + " AND IntPeriodo = " + GetAnoPeriodosAno(AgnoActual, 1, EmpresaActual, conexion_sql);
+				}
+				else
+				{
+					Strsql = Strsql + " AND Intano = " + PintAno;
+					Strsql = Strsql + " AND IntPeriodo = " + (PintPeriodo - 1);
+				}
+			}
+			else
+			{
+				Strsql = Strsql + " AND Intano = " + PintAno;
+				Strsql = Strsql + " AND IntPeriodo = " + PintPeriodo;
+			}
+			try
+			{
+				return Convert.ToDouble(RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception ex)
+			{
+				return 0;
+			}
+		}
+
+		public static void SetSaldoBancoCampoDouble(string PBanco, int Pano, int PPeriodo, string Pcampo, double PValor, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql;
+			if (ValidaSaldoBanco(PBanco, Pano, PPeriodo, EmpresaActual, conexion_sql) == false)
+			{
+				Strsql = "INSERT INTO TblSaldosBancos ( IntAno, IntPeriodo, StrBanco,IntEmpresa)";
+				Strsql = Strsql + " SELECT " + Pano + " AS Expr1, " + PPeriodo + " AS Expr2, '" + PBanco + "' AS Expr3, " + EmpresaActual + " as Expr4";
+
+				Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+			}
+
+			Strsql = "UPDATE TblSaldosBancos SET " + Pcampo + " = " + PValor;
+			Strsql = Strsql + " WHERE IntEmpresa = " + EmpresaActual;
+			Strsql = Strsql + " And IntAno = " + Pano;
+			Strsql = Strsql + " AND IntPeriodo = " + PPeriodo;
+			Strsql = Strsql + " AND StrBanco = '" + PBanco + "'";
+			Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+		}
+
+		public static string SetForPagoCampoDouble(int PId, string PTransaccion, long PDocumento, int PForPago, string PBanco, string PdocRef, string PCampo, double Pvalor, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "Update TblForPagos Set " + PCampo + "= " + Pvalor + Constants.vbCrLf;
+			Strsql += "WHERE IntRegistro = " + PId + Constants.vbCrLf;
+			Strsql += "And IntEmpresa = " + EmpresaActual + Constants.vbCrLf;
+			Strsql += "AND IntTipoRecibo = '" + PTransaccion + "'" + Constants.vbCrLf;
+			Strsql += "AND IntRecibo = " + PDocumento + Constants.vbCrLf;
+			Strsql += "AND IntForPago = " + PForPago + Constants.vbCrLf;
+			Strsql += "AND StrBanco = '" + PBanco + "'" + Constants.vbCrLf;
+			Strsql += "AND StrDocumento = '" + PdocRef + "'" + Constants.vbCrLf;
+
+			try
+			{
+				return Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+			}
+			catch (Exception ex)
+			{
+				return "";
+			}
+		}
+
+
+		#endregion
+
+		#region GET Boolean
+
+		public static bool ValidaSaldoBanco(string PBanco, int PAno, int PPeriodo, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql;
+			int Veces;
+
+			Strsql = "Select Count(StrBanco)  From TblSaldosBancos ";
+			Strsql = Strsql + " WHERE IntEmpresa = " + EmpresaActual;
+			Strsql = Strsql + " And IntAno = " + PAno;
+			Strsql = Strsql + " AND IntPeriodo = " + PPeriodo;
+			Strsql = Strsql + " AND StrBanco = '" + PBanco + "'";
+			try
+			{
+				Veces = Convert.ToInt32(RetornaSql(Strsql, conexion_sql));
+				if (Veces > 0)
+					return true;
+				else
+					return false;
+			}
+			catch (Exception ex)
+			{
+				return false;
+			}
+		}
+
+		#endregion
+
+		#region GET DatETime
+
+		public static DateTime GetCalendarioAdmCampoDate(int PIntAno, int PIntPeriodo, string PCampo, string conexion_sql = "")
+		{
+			string Strsql;
+
+			Strsql = "SELECT " + PCampo + Constants.vbCrLf;
+			Strsql += "FROM TBLCalendarioAdm" + Constants.vbCrLf;
+			Strsql += "Where intano = " + PIntAno + Constants.vbCrLf;
+			Strsql += "And intPeriodo = " + PIntPeriodo + Constants.vbCrLf;
+			try
+			{
+				return Convert.ToDateTime(RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception ex)
+			{
+				return new DateTime();
 			}
 		}
 

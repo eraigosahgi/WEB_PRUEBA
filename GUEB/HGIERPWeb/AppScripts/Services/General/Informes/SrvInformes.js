@@ -53,6 +53,16 @@ app.service('SrvInformes', function ($http, $location, $q) {
 		});
 	}
 
+	//Campos ITesoreria
+	this.ObtenerCamposTesoreria = function (informe) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/InformeTesoreria/ConsultarCamposTesoreria?informe=' + informe).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	/*Contable*/
 	this.ObtenerInformesContables = function (informe) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/InformeContable/ConsultarInformes?informe=' + informe).then(function (response) {

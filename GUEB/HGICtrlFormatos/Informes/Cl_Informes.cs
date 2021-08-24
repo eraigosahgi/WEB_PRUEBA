@@ -563,6 +563,35 @@ namespace HGICtrlFormatos.Informes
 				CrearCampoEnc(ref Encabezado, 0, ACampos[j].Campo, ACampos[j].Nombre, ACampos[j].Izq, ACampos[j].Arr, ACampos[j].Ancho, ACampos[j].Alto, ACampos[j].Objeto, ACampos[j].TipoDato, ACampos[j].Alin, ACampos[j].Total, ACampos[j].Fuente, ACampos[j].Tamano, ACampos[j].Negrilla, ACampos[j].Borde, ACampos[j].ColorFondo, ACampos[j].ColorTexto, ACampos[j].ColorBorde, ACampos[j].Rotacion, ACampos[j].Formato, ACampos[j].Crece, ACampos[j].AjusteLinea, ACampos[j].Script);
 		}
 
+		public void CrearGrupoAnt(string PstrGrupo, string PstrCampo1, string PstrCampo2, byte PNivel, int PintAlto, bool PbolNegrilla, bool PbolSaltaPagina, bool PbolRepiteEnPagina, CamposInf[] ApCampos)
+		{
+			GroupHeaderBand Grupo = new GroupHeaderBand();
+			GroupField Campogrupo1 = new GroupField();
+			GroupField Campogrupo2 = new GroupField();
+
+			int j;
+
+			Grupo.Height = PintAlto;
+			Grupo.Name = PstrGrupo;
+			Campogrupo1.FieldName = PstrCampo1;
+			Campogrupo2.FieldName = PstrCampo2;
+
+			Grupo.GroupFields.Add(Campogrupo1);
+			Grupo.GroupFields.Add(Campogrupo2);
+
+			Grupo.Level = PNivel;
+
+			Grupo.GroupUnion = DevExpress.XtraReports.UI.GroupUnion.WithFirstDetail;
+			Grupo.RepeatEveryPage = PbolRepiteEnPagina;
+
+			if (PbolSaltaPagina == true)
+				Grupo.PageBreak = DevExpress.XtraReports.UI.PageBreak.BeforeBand;
+			Inf.Bands.Add(Grupo);
+			for (j = 0; j <= ACampos.Length - 1; j++)
+				CrearCampoGrupo(ref Grupo, PNivel, ACampos[j].Nombre, ACampos[j].Campo, ACampos[j].Izq, ACampos[j].Arr, ACampos[j].Ancho, ACampos[j].Alto, ACampos[j].Objeto, ACampos[j].TipoDato, ACampos[j].Alin, ACampos[j].Total, ACampos[j].Fuente, ACampos[j].Tamano, ACampos[j].Negrilla, ACampos[j].Borde, ACampos[j].ColorFondo, ACampos[j].ColorBorde, ACampos[j].ColorTexto, ACampos[j].Rotacion, ACampos[j].Formato, ACampos[j].Crece, ACampos[j].AjusteLinea, ACampos[j].Script);
+		}
+
+
 		public void LlenarArr(Cl_VariablesGlobales.CamposInf Campos, string PCampo, int Arr, int Alto, byte PObjeto, byte PTipoDato, byte PAlin, byte PTotal, string PFuente, double PTamano, bool PNegrilla, int PBorde, System.Drawing.Color PColorFondo, System.Drawing.Color PColorTexto, System.Drawing.Color PColorBorde, byte PRotacion, string PFormato, bool PCrece, string PScript = "", bool PAjusteLinea = false)
 		{
 			int j;
