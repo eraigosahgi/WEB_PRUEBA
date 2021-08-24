@@ -104,6 +104,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						IntPorDescuento = det.IntPorDescuento,
 						det.IntValorDescuento,
 						det.IntVrImpuesto1,
+						det.IntValorCosto,
 						det.IntVlrBaseImpto,
 						det.IdSeguridad,
 						det.IntId
@@ -223,6 +224,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						IntPorDescuento = det.IntPorDescuento,
 						det.IntValorDescuento,
 						det.IntVrImpuesto1,
+						det.IntValorCosto,
 						det.IntVlrBaseImpto,
 						det.IdSeguridad,
 						det.IntId
@@ -356,6 +358,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						IntPorDescuento = det.IntPorDescuento,
 						det.IntValorDescuento,
 						det.IntVrImpuesto1,
+						det.IntValorCosto,
 						det.IntVlrBaseImpto,
 						det.IdSeguridad,
 						det.IntId
@@ -417,12 +420,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				catch (Exception)
 				{
 					//Validar Error					
-				}				
+				}
 
 				object resultado = new
 				{
 					Resultado = result,
-					Mensaje = (result == 0) ? "" : Mensaje
+					Mensaje = (result == 0) ? "" : Mensaje					
 				};
 
 				//Respuesta exitosa
@@ -438,6 +441,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
+		}
+
+		
+
+		public double ObtenerCosto(string producto)
+		{
+			return 10000;
 		}
 
 	}

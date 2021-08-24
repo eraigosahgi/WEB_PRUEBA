@@ -7,15 +7,19 @@ var Interceptor = function ($q) {
 			config.headers = config.headers || {};
 			//if ($localStorage.token) {
 			//config.headers["Unidad"]="123456";
-			$('#wait').show();
+			if (imagen_de_carga) {
+				$('#wait').show();
+			}
 			return config;
 		},
 		//Termina correctamente
 		response: function (result) {
+			imagen_de_carga = true;
 			$('#wait').hide();
 			return result;
 		},
 		responseError: function (rejection) {
+			imagen_de_carga = true;
 			$('#wait').hide();
 			return $q.reject(rejection);
 		}
@@ -41,6 +45,7 @@ var myInterceptorToken = function ($q) {
 		},
 		//Termina correctamente
 		response: function (result) {
+			imagen_de_carga = true;
 			$('#wait').hide();
 
 			if (result == undefined) {

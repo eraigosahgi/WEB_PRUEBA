@@ -234,6 +234,9 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto_bd = Convertir(objeto_bd);
 				objeto_bd = CalcularValores(objeto_bd);
 
+				//Validar si el costo se debe colocar aqui sin validacion de ningun tipo
+				objeto_bd.IntValorCosto = objeto.IntValorCosto;
+
 				objeto_bd = this.Add(objeto_bd);
 
 

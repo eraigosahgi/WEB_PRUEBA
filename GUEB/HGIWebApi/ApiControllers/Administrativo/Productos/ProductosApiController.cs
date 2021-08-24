@@ -1,4 +1,5 @@
 ﻿using HGICtrlAdministrativo.Informes;
+using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlGeneral;
 using HGICtrlGeneral.Usuarios;
@@ -647,16 +648,45 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
             //select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
         }
-        #endregion
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarCosto")]
+		public HttpResponseMessage ConsultarCosto(string producto, string bodega)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_ProcesosAdmin _controlador = new Ctrl_ProcesosAdmin(auth);
+
+				var resultado = HGIErp.Ctrl_Administrativo.ObtenerCostoProducto(producto, "0", bodega);
 
 
-        #endregion
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
 
 
-        #region Ecommerce
+		#endregion
 
-        // GET: api/ProductosApi
-        [JwtAuthentication]
+
+		#region Ecommerce
+
+		// GET: api/ProductosApi
+		[JwtAuthentication]
         [HttpGet]
         [Route("api/Productos/ConsultarPorId")]
         public HttpResponseMessage ConsultarPorId(string codigo_producto)

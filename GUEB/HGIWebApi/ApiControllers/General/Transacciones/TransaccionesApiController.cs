@@ -800,6 +800,8 @@ namespace HGIWebApi.ApiControllers
 					control_existencias = transaccion.IntControlExistencias,
 					costo = (transaccion.IntMuestraCosto == 1) ? true : false,
 					control_costo = transaccion.IntValidaCosto,
+					det_mostrar_costo = (transaccion.IntMuestraCosto == 1) ? true : false,
+					det_capturar_costo = (transaccion.IntCapturaCosto == 1) ? true : false,
 					cantidad_minima = transaccion.IntCantidadMinima,
 					valida_precio_minimo = (transaccion.IntValidaPrecio1 == 1) ? true : false
 				};

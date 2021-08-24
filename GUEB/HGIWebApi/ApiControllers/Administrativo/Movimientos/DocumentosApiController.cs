@@ -235,6 +235,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						IntPorDescuento = det.IntPorDescuento,
 						det.IntValorDescuento,
 						det.IntVrImpuesto1,
+						det.IntValorCosto,
 						det.IntVlrBaseImpto,
 						det.IdSeguridad,
 						det.IntId
@@ -359,6 +360,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						IntPorDescuento = det.IntPorDescuento,
 						det.IntValorDescuento,
 						det.IntVrImpuesto1,
+						det.IntValorCosto,
 						det.IntVlrBaseImpto,
 						det.IdSeguridad,
 						det.IntId
@@ -467,6 +469,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						IntPorDescuento = det.IntPorDescuento,
 						det.IntValorDescuento,
 						det.IntVrImpuesto1,
+						det.IntValorCosto,
 						det.IntVlrBaseImpto,
 						det.IdSeguridad,
 						det.IntId
@@ -596,6 +599,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						IntPorDescuento = det.IntPorDescuento,
 						det.IntValorDescuento,
 						det.IntVrImpuesto1,
+						det.IntValorCosto,						
 						det.IntVlrBaseImpto,
 						det.IdSeguridad,
 						det.IntId

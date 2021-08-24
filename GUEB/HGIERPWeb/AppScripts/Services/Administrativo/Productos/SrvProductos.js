@@ -14,13 +14,26 @@
 		});
 	}
 
-	
+
 
 	//Obtener 
 	this.ConsultarExistencia = function (codigo_producto) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto).then(function (response) {
 			return response.data;
+			imagen_de_carga = true;
 		}, function (response) {
+			imagen_de_carga = true;
+			rrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+	//
+	this.ConsultarCosto = function (codigo_producto, bodega) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarCosto?producto=' + codigo_producto + '&bodega=' + bodega).then(function (response) {
+			return response.data;
+			imagen_de_carga = true;
+		}, function (response) {
+			imagen_de_carga = true;
 			rrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
@@ -85,17 +98,17 @@
 		});
 	}
 
-    //Obtiene los productos que seleccionaron kardex
+	//Obtiene los productos que seleccionaron kardex
 
 	this.ConsultarProductoKardex = function () {
-	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarProductoKardex').then(function (response) {
-	        return response.data;
-	    }, function (response) {
-	        ErrorGeneral(response.data);
-	        return $q.reject(response.data);
-	    });
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarProductoKardex').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
 	}
-    //
+	//
 
 
 	this.ObtenerEcommerce = function (id_comprador, codigo_producto, codigo_categoria, codigo_parametro1, ip_imagenes, cantidad_registros, cantidad_omision, filtra_precios,
