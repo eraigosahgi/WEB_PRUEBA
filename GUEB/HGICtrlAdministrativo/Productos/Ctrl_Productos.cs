@@ -539,18 +539,28 @@ namespace HGICtrlAdministrativo.Productos
 			return datos;
 		}
 
+        #region Productos_Kardex
+        public List<TblProductos> ConsultarKardex()
+        {
+            context.Configuration.LazyLoadingEnabled = false;
+            var datos = (from item in context.TblProductos.AsNoTracking()
+                         where item.IntKardex == 1
+                         select item).ToList();
+
+            return datos;
+        }
+
+        #endregion
 
 
+        #endregion
 
-
-		#endregion
-
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblProductos Insertar(TblProductos objeto)
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblProductos Insertar(TblProductos objeto)
 		{
 			TblProductos objeto_retorno = null;
 

@@ -31,20 +31,19 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
             return datos;
         }
 
-
         #region ConsultarBodega
 
-        public List<TblFisico> ConsultarBodega( string codigo_bodega , short anyo, short periodo)
+        public List<TblFisico> ConsultarBodega(string codigo_bodega, short anyo, short periodo)
         {
             if (anyo == 0)
                 throw new ApplicationException("No se encontró el año.");
             if (periodo == 0)
                 throw new ApplicationException("No se encontró el periodo.");
 
-            var datos = (from item in context.TblFisico.Include("TblBodegas")
+            var datos = (from item in context.TblFisico.Include("TblProductos")
                          where item.IntAno == anyo
                          && item.IntPeriodo == periodo
-                        && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
                          where item.IntBodega.Equals(codigo_bodega)
                          select item).ToList();
 
@@ -71,7 +70,9 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
 
             return datos;
         }
+        #endregion
 
+        #region Consulta_IdSeguridad
         /// <summary>
         /// Obtiene datos por código
         /// </summary>
@@ -80,7 +81,7 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
         public TblFisico ConsultarIdSeguridad(Guid IdSeguridad)
         {
 
-            var datos = (from item in context.TblFisico
+            var datos = (from item in context.TblFisico.Include("TblProductos")
                          where item.IdSeguridad == IdSeguridad
                          select item).FirstOrDefault();
 
@@ -109,6 +110,7 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
                     throw new ApplicationException("No se encontraron datos.");
 
                 objeto_retorno.IntBodega = objeto.IntBodega;
+                objeto_retorno.IntCantidad = objeto.IntCantidad;
                 objeto_retorno.StrProducto = objeto.StrProducto;
                 objeto_retorno.IntFisico = objeto.IntFisico;
                 objeto_retorno.StrObservaciones = objeto.StrObservaciones;
@@ -153,14 +155,14 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
 
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
-                
+
                 objeto_retorno.StrProducto = objeto.StrProducto;
+                objeto_retorno.IntCantidad = objeto.IntCantidad;
                 objeto_retorno.IntFisico = objeto.IntFisico;
                 objeto_retorno.StrObservaciones = objeto.StrObservaciones;
                 objeto_retorno.IntImprimir = objeto.IntImprimir;
 
-                 this.Delete(objeto);
-                objeto_retorno = this.Insertar(objeto_retorno);
+                objeto_retorno = this.Edit(objeto_retorno);
 
 
             }

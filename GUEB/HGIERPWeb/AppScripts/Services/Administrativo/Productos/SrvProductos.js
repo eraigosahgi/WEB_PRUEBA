@@ -85,6 +85,18 @@
 		});
 	}
 
+    //Obtiene los productos que seleccionaron kardex
+
+	this.ConsultarProductoKardex = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarProductoKardex').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+    //
+
 
 	this.ObtenerEcommerce = function (id_comprador, codigo_producto, codigo_categoria, codigo_parametro1, ip_imagenes, cantidad_registros, cantidad_omision, filtra_precios,
 	menor_precio, mayor_precio, tipo_filtro, texto_filtro, orden_datos, precio_tercero) {
