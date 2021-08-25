@@ -214,7 +214,6 @@ app.controller('ConsultaBancosController', function ConsultaBancosController($sc
                     dataField: "StrIdBanco",
                     caption: "Codigo",
                     dataType: "string",
-                    width: "20%",
                 },
                 {
                     caption: "Descripción",
@@ -224,7 +223,7 @@ app.controller('ConsultaBancosController', function ConsultaBancosController($sc
 
                     caption: "Consecutivo",
                     dataField: "IntConsecutivo",
-
+                    dataType: "int"
                 }, {
 
                     caption: "Cuenta PCGA",
@@ -369,9 +368,6 @@ app.controller('GestionBancosController', function GestionBancosController($scop
     }).dxValidator({
         validationGroup: ValidarGestionBancos,
         validationRules: [{
-            type: "required",
-            message: "Debe indicar la descripción del banco"
-        }, {
             type: "stringLength",
             max: 50,
             min: 0,
@@ -586,6 +582,19 @@ app.controller('GestionBancosController', function GestionBancosController($scop
     function GuardarBancos() {
         //Nuevo
         if (Proceso == "Nuevo") {
+
+            if (Datos_Bancos_StrNumCuenta == "" ) {
+
+                Datos_Bancos_StrNumCuenta = 0
+
+
+            } else {
+
+                $("#txtBancos_NroCuenta").dxNumberBox({ value: Datos_Bancos_StrNumCuenta });
+
+            }
+
+
             var ObjBancos = ({
 
                 StrIdBanco: Datos_Bancos_StrIdBanco,
@@ -613,20 +622,20 @@ app.controller('GestionBancosController', function GestionBancosController($scop
                                 {
 
 
-                                    StrIdBanco: Datos_Bancos_StrIdBanco,
-                                    StrDescripcion: Datos_Bancos_StrDescripcion,
-                                    StrCuentaNIIF: txt_hgi_CuentaNIIF,
-                                    StrCuentaPCGA: txt_hgi_CuentaPCGA,
-                                    StrNumCuenta: Datos_Bancos_StrNumCuenta,
-                                    StrCCosto: txt_hgi_txtMaestroBancos_CCosto,
-                                    IntConsecutivo: Datos_Bancos_IntConsecutivo,
-                                    IntIncrementa: Datos_Bancos_IntIncrementa,
-                                    IntFormatoEgreso: Datos_Bancos_IntFormatoEgreso,
-                                    StrEntidad: txt_hgi_txtMaestroBancos_EntidadFin,
-                                    IntAch: Datos_Bancos_IntAch,
-                                    IntTipoCuenta: Datos_Bancos_IntTipoCuenta,
-                                    StrTercero: txt_hgi_txtMaestroBancos_Tercero,
-                                    IdSeguridad: Datos_Bancos_IdSeguridad
+                                    StrIdBanco: data.Datos.StrIdBanco,
+                                    StrDescripcion: data.Datos.StrDescripcion,
+                                    StrCuentaNIIF: data.Datos.StrCuentaNIIF,
+                                    StrCuentaPCGA: data.Datos.StrCuentaPCGA,
+                                    StrNumCuenta: data.Datos.StrNumCuenta,
+                                    StrCCosto: data.Datos.StrCCosto,
+                                    IntConsecutivo: data.Datos.IntConsecutivo,
+                                    IntIncrementa: data.Datos.IntIncrementa,
+                                    IntFormatoEgreso: data.Datos.IntFormatoEgreso,
+                                    StrEntidad: data.Datos.StrEntidad,
+                                    IntAch: data.Datos.IntAch,
+                                    IntTipoCuenta: data.Datos.IntTipoCuenta,
+                                    StrTercero: data.Datos.StrTercero,
+                                    IdSeguridad: CodigoBancosGlobal
 
 
                                 }];
@@ -647,6 +656,17 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         }
         //Editar
         if (Proceso == "Editar") {
+
+            if (Datos_Bancos_StrNumCuenta == "" || Datos_Bancos_StrNumCuenta == undefined || Datos_Bancos_StrNumCuenta == null) {
+
+                Datos_Bancos_StrNumCuenta = 0
+
+
+            } else {
+
+                $("#txtBancos_NroCuenta").dxNumberBox({ value: Datos_Bancos_StrNumCuenta });
+
+            }
 
             var ObjBancos = ({
 
@@ -675,20 +695,20 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
                                 {
 
-                                    StrIdBanco: Datos_Bancos_StrIdBanco,
-                                    StrDescripcion: Datos_Bancos_StrDescripcion,
-                                    StrCuentaNIIF: txt_hgi_CuentaNIIF,
-                                    StrCuentaPCGA: txt_hgi_CuentaPCGA,
-                                    StrNumCuenta: Datos_Bancos_StrNumCuenta,
-                                    StrCCosto: txt_hgi_txtMaestroBancos_CCosto,
-                                    IntConsecutivo: Datos_Bancos_IntConsecutivo,
-                                    IntIncrementa: Datos_Bancos_IntIncrementa,
-                                    IntFormatoEgreso: Datos_Bancos_IntFormatoEgreso,
-                                    StrEntidad: txt_hgi_txtMaestroBancos_EntidadFin,
-                                    IntAch: Datos_Bancos_IntAch,
-                                    IntTipoCuenta: Datos_Bancos_IntTipoCuenta,
-                                    StrTercero: txt_hgi_txtMaestroBancos_Tercero,
-                                    IdSeguridad: Datos_Bancos_IdSeguridad
+                                    StrIdBanco: data.Datos.StrIdBanco,
+                                    StrDescripcion: data.Datos.StrDescripcion,
+                                    StrCuentaNIIF: data.Datos.StrCuentaNIIF,
+                                    StrCuentaPCGA: data.Datos.StrCuentaPCGA,
+                                    StrNumCuenta: data.Datos.StrNumCuenta,
+                                    StrCCosto: data.Datos.StrCCosto,
+                                    IntConsecutivo: data.Datos.IntConsecutivo,
+                                    IntIncrementa: data.Datos.IntIncrementa,
+                                    IntFormatoEgreso: data.Datos.IntFormatoEgreso,
+                                    StrEntidad: data.Datos.StrEntidad,
+                                    IntAch: data.Datos.IntAch,
+                                    IntTipoCuenta: data.Datos.IntTipoCuenta,
+                                    StrTercero: data.Datos.StrTercero,
+                                    IdSeguridad: CodigoBancosGlobal
                                 }
 
 
@@ -755,7 +775,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         Set_CuentaPCGA((data.StrCuentaPCGA == 0) ? "0" : data.StrCuentaPCGA);
         Set_CuentaNIIF((data.StrCuentaNIIF == 0) ? "0" : data.StrCuentaNIIF);
         $("#txtBancos_Tipo").dxSelectBox({ value: data.IntTipoCuenta });
-        Set_txtMaestroBancos_EntidadFin(data.StrEntidad);
+        Set_txtMaestroBancos_EntidadFin((data.StrEntidad == 0) ? "0" : data.StrEntidad)
         Set_txtMaestroBancos_Tercero(data.StrTercero);
         $("#txtBancos_Formato").dxSelectBox({ value: data.IntFormatoEgreso });
         Set_txtMaestroBancos_CCosto(data.StrCCosto);
