@@ -372,9 +372,9 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         validationGroup: ValidarGestionVendedores,
         validationRules: [{
             type: "stringLength",
-            max: 50,
+            max: 6,
             min: 0,
-            message: "La Lista de Precios no puede ser mayor a 50 caracteres"
+            message: "La Lista de Precios no permite más de 6 dígitos."
         }]
     });
 
