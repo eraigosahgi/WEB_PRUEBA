@@ -264,7 +264,7 @@ namespace WebApi.Jwt
 						item.AplicacionCodigo,
 						item.AplicacionDescripcion,
 						item.EdicionAplicativo,
-						EdicionDescripcion = (item.EdicionAplicativo == -1) ? "Edición Light" : (item.EdicionAplicativo == 1) ? "Edición Plus" : "",
+						item.EdicionDescripcion,
 						item.EstadoLicencia,
 						item.Notificacion,
 						AplicacionIcono = (item.AplicacionCodigo.Equals(CodigosAplicativo.Happgi.GetHashCode().ToString())) ? "icon-cogs" 

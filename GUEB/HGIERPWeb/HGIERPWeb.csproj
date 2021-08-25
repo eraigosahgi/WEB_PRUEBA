@@ -362,6 +362,8 @@
     <Content Include="assets\img\LoadingEcommerce.gif" />
     <Content Include="assets\img\LogoAplicacion.png" />
     <Content Include="assets\img\LogoAppBlanco.png" />
+    <Content Include="assets\img\LogoAppBlancoLight.png" />
+    <Content Include="assets\img\LogoAppBlancoPlus.png" />
     <Content Include="assets\img\MensajeInicioEcommerce.png" />
     <Content Include="assets\img\producto-sin-imagen.png" />
     <Content Include="assets\js\app.js" />

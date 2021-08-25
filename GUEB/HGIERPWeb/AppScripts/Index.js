@@ -479,13 +479,15 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 			var cod_app = sessionStorage.getItem("AplicacionCodigo");
 			if (cod_app == null) {
 				$("#IconoModulo").addClass(lista_modulos[0].AplicacionIcono);
-				$('#LblAplicacionActual').text(lista_modulos[0].AplicacionDescripcion + " (" + (lista_modulos[0].EdicionDescripcion) + ")");
+				$('#LblAplicacionActual').text(lista_modulos[0].AplicacionDescripcion);
+				CargarLogoApp(lista_modulos[0].EdicionAplicativo);
 			}
 			else {
 				for (var i = 0; i < lista_modulos.length; i++) {
 					if (lista_modulos[i].AplicacionCodigo == cod_app) {
 						$("#IconoModulo").addClass(lista_modulos[i].AplicacionIcono);
-						$('#LblAplicacionActual').text(lista_modulos[i].AplicacionDescripcion + " (" + (lista_modulos[i].EdicionDescripcion) + ")");
+						$('#LblAplicacionActual').text(lista_modulos[i].AplicacionDescripcion);
+						CargarLogoApp(lista_modulos[i].EdicionAplicativo);
 					}
 
 				}
@@ -494,6 +496,23 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 
 		CargarAlertaNofificacion();
 	};
+
+	function CargarLogoApp(edicion_app) {
+
+		var imgtag = document.getElementById("ImgLogoApp");
+
+		if (edicion_app == -1) {
+			imgtag.src = "../../assets/img/LogoAppBlancoLight.png";
+		}
+		else if (edicion_app == 1) {
+			imgtag.src = "../../assets/img/LogoAppBlancoPlus.png";
+		} else {
+			imgtag.src = "../../assets/img/LogoAppBlanco.png";
+		}
+
+
+
+	}
 
 	function CargarAlertaNofificacion() {
 		if (sessionStorage.getItem("CargaAlerta") == 1) {
@@ -562,7 +581,7 @@ app.controller("homeController", function ($scope, $location, $route) {
 });
 
 //controlador para procesos generales
-app.controller('ProcesosGeneralesController', function ProcesosGeneralesController($scope, $location, $routeParams, SrvProcesosGenerales) {	
+app.controller('ProcesosGeneralesController', function ProcesosGeneralesController($scope, $location, $routeParams, SrvProcesosGenerales) {
 
 	if ($routeParams.Proceso == "Inventario" || $routeParams.Proceso == "Inventarioconsaldoinicial") {
 
@@ -574,7 +593,7 @@ app.controller('ProcesosGeneralesController', function ProcesosGeneralesControll
 				lista_validaciones_inventario = datos;
 				LoadSwalMensajeValidaciones(lista_validaciones_inventario[index_validaciones_inventario]["Mensaje"]);
 			} else {
-				LoadSwalBasic('success', 'Notificación', 'Proceso realizado con éxito.', 'btn btn-success', 'Aceptar');				
+				LoadSwalBasic('success', 'Notificación', 'Proceso realizado con éxito.', 'btn btn-success', 'Aceptar');
 				setTimeout(function () {
 					window.location.assign('Master.html');
 				}, 3000);
