@@ -269,7 +269,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
     Datos_StrCargo = "",
     Datos_StrCedula = "",
     Datos_StrSupervisor = "",
-    Datos_IntListaPrecios = 0,
+    Datos_IntListaPrecios = "",
     Datos_StrReferencia = "",
     Datos_StrPwd = "",
     Datos_IntEstado = 0;
@@ -484,7 +484,21 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
     function GuardarVendedores() {
         //Nuevo
         if (Proceso == "Nuevo") {
+
+            if (Datos_IntListaPrecios ==  "") {
+
+                Datos_IntListaPrecios = 0
+
+
+            } else {
+
+                $("#txtVendedores_ListaPr").dxNumberBox({ value: Datos_IntListaPrecios });
+
+            }
+
+
             var ObjVendedores = ({
+
 
                 StrIdVendedor: Datos_StrIdVendedor,
                 StrNombre: Datos_StrNombre,
@@ -506,17 +520,17 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 
                 var nuevoVendedores = [
                                 {
-                                    StrIdVendedor: Datos_StrIdVendedor,
-                                    StrNombre: Datos_StrNombre,
-                                    StrCargo: txt_hgi_txtMaestroVendedores_Cargo,
-                                    StrSupervisor: txt_hgi_txtMaestroVendedores_ReporteA,
-                                    IntListaPrecios: Datos_IntListaPrecios,
-                                    StrReferencia: txt_hgi_txtMaestroVendedores_Referencia,
-                                    StrVendDato1: Datos_StrVendDato1,
-                                    StrSucursal: txt_hgi_txtMaestroVendedores_Sucursal,
-                                    StrPwd: Datos_StrPwd,
-                                    IntEstado: Datos_IntEstado,
-                                    IdSeguridad: Datos_IdSeguridad
+                                    StrIdVendedor: data.Datos.StrIdVendedor,
+                                    StrNombre: data.Datos.StrNombre,
+                                    StrCargo: data.Datos.StrCargo,
+                                    StrSupervisor: data.Datos.StrSupervisor,
+                                    IntListaPrecios: data.Datos.IntListaPrecios,
+                                    StrReferencia: data.Datos.StrReferencia,
+                                    StrVendDato1: data.Datos.StrVendDato1,
+                                    StrSucursal: data.Datos.StrSucursal,
+                                    StrPwd: data.Datos.StrPwd,
+                                    IntEstado: data.Datos.IntEstado,
+                                    IdSeguridad: data.Datos.IdSeguridad
 
 
                                 }];
@@ -537,6 +551,17 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         }
         //Editar
         if (Proceso == "Editar") {
+
+            if (Datos_IntListaPrecios == "" || Datos_IntListaPrecios == undefined || Datos_IntListaPrecios == null) {
+
+                Datos_IntListaPrecios = 0
+
+
+            } else {
+
+                $("#txtVendedores_ListaPr").dxNumberBox({ value: Datos_IntListaPrecios });
+
+            }
 
             var ObjVendedores = ({
 
@@ -560,17 +585,17 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 
 
                                 {
-                                    StrIdVendedor: Datos_StrIdVendedor,
-                                    StrNombre: Datos_StrNombre,
-                                    StrCargo: txt_hgi_txtMaestroVendedores_Cargo,
-                                    StrSupervisor: txt_hgi_txtMaestroVendedores_ReporteA,
-                                    IntListaPrecios: Datos_IntListaPrecios,
-                                    StrReferencia: txt_hgi_txtMaestroVendedores_Referencia,
-                                    StrVendDato1: Datos_StrVendDato1,
-                                    StrSucursal: txt_hgi_txtMaestroVendedores_Sucursal,
-                                    StrPwd: Datos_StrPwd,
-                                    IntEstado: Datos_IntEstado,
-                                    IdSeguridad: Datos_IdSeguridad
+                                    StrIdVendedor: data.Datos.StrIdVendedor,
+                                    StrNombre: data.Datos.StrNombre,
+                                    StrCargo: data.Datos.StrCargo,
+                                    StrSupervisor: data.Datos.StrSupervisor,
+                                    IntListaPrecios: data.Datos.IntListaPrecios,
+                                    StrReferencia: data.Datos.StrReferencia,
+                                    StrVendDato1: data.Datos.StrVendDato1,
+                                    StrSucursal: data.Datos.StrSucursal,
+                                    StrPwd: data.Datos.StrPwd,
+                                    IntEstado: data.Datos.IntEstado,
+                                    IdSeguridad: data.Datos.IdSeguridad
                                 }
 
 
@@ -652,7 +677,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         $("#txtVendedores_Nombre").dxTextBox({ value: "" });
         Set_txtMaestroVendedores_Cargo("");
         Set_txtMaestroVendedores_ReporteA("");
-        $("#txtVendedores_ListaPr").dxNumberBox({ value: ""});
+        $("#txtVendedores_ListaPr").dxNumberBox({ value: "" });
         Set_txtMaestroVendedores_Referencia(""),
         $("#txtVendedores_Dato").dxTextBox({ value: "" }),
         Set_txtMaestroVendedores_Sucursal(""),

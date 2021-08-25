@@ -13,7 +13,6 @@ namespace HGICtrlGeneral.Terceros
 {
     public class Ctrl_Vendedores : BaseObject<TblVendedores>
     {
-        public object IntListaPrecios { get; private set; }
 
         #region Constructores 
 
