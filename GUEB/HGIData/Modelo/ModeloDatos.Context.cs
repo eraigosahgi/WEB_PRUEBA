@@ -452,6 +452,7 @@ namespace HGIData.Modelo
         public virtual DbSet<QryConDetalleDocumentosPCGA> QryConDetalleDocumentosPCGA { get; set; }
         public virtual DbSet<QryConDetalleDocumentosSalNIIF> QryConDetalleDocumentosSalNIIF { get; set; }
         public virtual DbSet<QryConDetalleDocumentosSalPCGA> QryConDetalleDocumentosSalPCGA { get; set; }
+        public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {

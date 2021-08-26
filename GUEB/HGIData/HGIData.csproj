@@ -129,6 +129,9 @@
     <Compile Include="Modelo\QryFactor.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\QrySaldoPedidos.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\Sp_Cartera_Result.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>

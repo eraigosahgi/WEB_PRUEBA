@@ -8634,6 +8634,55 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="IntBase" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntBase2" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="QrySaldoPedidos">
+          <Key>
+            <PropertyRef Name="intEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="IntDocumento" />
+            <PropertyRef Name="StrProducto" />
+            <PropertyRef Name="StrTercero" />
+            <PropertyRef Name="StrDVendedor" />
+            <PropertyRef Name="DatFecha" />
+            <PropertyRef Name="DatVence" />
+            <PropertyRef Name="IntBodega" />
+            <PropertyRef Name="StrLote" />
+            <PropertyRef Name="StrTalla" />
+            <PropertyRef Name="StrColor" />
+            <PropertyRef Name="StrSerie" />
+            <PropertyRef Name="IntDocumentoRef" />
+            <PropertyRef Name="StrVinculado" />
+            <PropertyRef Name="IntPedidoInicial" />
+          </Key>
+          <Property Name="intEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="IntAno" Type="smallint" Nullable="false" />
+          <Property Name="IntPeriodo" Type="smallint" Nullable="false" />
+          <Property Name="IntTransaccion" Type="varchar" MaxLength="50" />
+          <Property Name="IntDocumento" Type="int" Nullable="false" />
+          <Property Name="StrProducto" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntId" Type="int" />
+          <Property Name="StrTercero" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrDVendedor" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DatFecha" Type="datetime" Nullable="false" />
+          <Property Name="DatVence" Type="datetime" Nullable="false" />
+          <Property Name="IntBodega" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="StrLote" Type="int" Nullable="false" />
+          <Property Name="StrTalla" Type="int" Nullable="false" />
+          <Property Name="StrColor" Type="int" Nullable="false" />
+          <Property Name="StrSerie" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="IntDocumentoRef" Type="int" Nullable="false" />
+          <Property Name="StrVinculado" Type="int" Nullable="false" />
+          <Property Name="IntValor" Type="numeric" Precision="17" Scale="5" />
+          <Property Name="IntPorDescuento" Type="numeric" Precision="22" Scale="10" />
+          <Property Name="IntPedidoInicial" Type="int" Nullable="false" />
+          <Property Name="IntSaldoAnterior" Type="numeric" Precision="38" Scale="5" />
+          <Property Name="IntPedido" Type="numeric" Precision="38" Scale="8" />
+          <Property Name="IntDespachado" Type="numeric" Precision="38" Scale="8" />
+          <Property Name="IntCancelado" Type="numeric" Precision="38" Scale="8" />
+          <Property Name="IntSaldoFinal" Type="numeric" Precision="38" Scale="5" />
+        </EntityType>
         <Association Name="FK_TblActividadEco_TblTarifasCree">
           <End Role="TblTarifasCree" Type="Self.TblTarifasCree" Multiplicity="0..1" />
           <End Role="TblActividadEco" Type="Self.TblActividadEco" Multiplicity="*" />
@@ -13320,6 +13369,36 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
     [QryConDetalleDocumentosSalPCGA].[IntBase2] AS [IntBase2]
     FROM [dbo].[QryConDetalleDocumentosSalPCGA] AS [QryConDetalleDocumentosSalPCGA]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="QrySaldoPedidos" EntityType="Self.QrySaldoPedidos" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [QrySaldoPedidos].[intEmpresa] AS [intEmpresa], 
+    [QrySaldoPedidos].[IntAno] AS [IntAno], 
+    [QrySaldoPedidos].[IntPeriodo] AS [IntPeriodo], 
+    [QrySaldoPedidos].[IntTransaccion] AS [IntTransaccion], 
+    [QrySaldoPedidos].[IntDocumento] AS [IntDocumento], 
+    [QrySaldoPedidos].[StrProducto] AS [StrProducto], 
+    [QrySaldoPedidos].[IntId] AS [IntId], 
+    [QrySaldoPedidos].[StrTercero] AS [StrTercero], 
+    [QrySaldoPedidos].[StrDVendedor] AS [StrDVendedor], 
+    [QrySaldoPedidos].[DatFecha] AS [DatFecha], 
+    [QrySaldoPedidos].[DatVence] AS [DatVence], 
+    [QrySaldoPedidos].[IntBodega] AS [IntBodega], 
+    [QrySaldoPedidos].[StrLote] AS [StrLote], 
+    [QrySaldoPedidos].[StrTalla] AS [StrTalla], 
+    [QrySaldoPedidos].[StrColor] AS [StrColor], 
+    [QrySaldoPedidos].[StrSerie] AS [StrSerie], 
+    [QrySaldoPedidos].[IntDocumentoRef] AS [IntDocumentoRef], 
+    [QrySaldoPedidos].[StrVinculado] AS [StrVinculado], 
+    [QrySaldoPedidos].[IntValor] AS [IntValor], 
+    [QrySaldoPedidos].[IntPorDescuento] AS [IntPorDescuento], 
+    [QrySaldoPedidos].[IntPedidoInicial] AS [IntPedidoInicial], 
+    [QrySaldoPedidos].[IntSaldoAnterior] AS [IntSaldoAnterior], 
+    [QrySaldoPedidos].[IntPedido] AS [IntPedido], 
+    [QrySaldoPedidos].[IntDespachado] AS [IntDespachado], 
+    [QrySaldoPedidos].[IntCancelado] AS [IntCancelado], 
+    [QrySaldoPedidos].[IntSaldoFinal] AS [IntSaldoFinal]
+    FROM [dbo].[QrySaldoPedidos] AS [QrySaldoPedidos]</DefiningQuery>
+          </EntitySet>
           <AssociationSet Name="FK_TblActividadEco_TblTarifasCree" Association="Self.FK_TblActividadEco_TblTarifasCree">
             <End Role="TblTarifasCree" EntitySet="TblTarifasCree" />
             <End Role="TblActividadEco" EntitySet="TblActividadEco" />
@@ -16223,6 +16302,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <EntitySet Name="QryConDetalleDocumentosPCGA" EntityType="Modelo.QryConDetalleDocumentosPCGA" />
           <EntitySet Name="QryConDetalleDocumentosSalNIIF" EntityType="Modelo.QryConDetalleDocumentosSalNIIF" />
           <EntitySet Name="QryConDetalleDocumentosSalPCGA" EntityType="Modelo.QryConDetalleDocumentosSalPCGA" />
+          <EntitySet Name="QrySaldoPedidos" EntityType="Modelo.QrySaldoPedidos" />
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -29555,6 +29635,53 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
           <Property Name="IntBase" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntBase2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
         </EntityType>
+        <EntityType Name="QrySaldoPedidos">
+          <Key>
+            <PropertyRef Name="intEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="IntDocumento" />
+            <PropertyRef Name="StrProducto" />
+            <PropertyRef Name="StrTercero" />
+            <PropertyRef Name="StrDVendedor" />
+            <PropertyRef Name="DatFecha" />
+            <PropertyRef Name="DatVence" />
+            <PropertyRef Name="IntBodega" />
+            <PropertyRef Name="StrLote" />
+            <PropertyRef Name="StrTalla" />
+            <PropertyRef Name="StrColor" />
+            <PropertyRef Name="StrSerie" />
+            <PropertyRef Name="IntDocumentoRef" />
+            <PropertyRef Name="StrVinculado" />
+            <PropertyRef Name="IntPedidoInicial" />
+          </Key>
+          <Property Name="intEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="IntTransaccion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntDocumento" Type="Int32" Nullable="false" />
+          <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntId" Type="Int32" />
+          <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDVendedor" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatFecha" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DatVence" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IntBodega" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="StrLote" Type="Int32" Nullable="false" />
+          <Property Name="StrTalla" Type="Int32" Nullable="false" />
+          <Property Name="StrColor" Type="Int32" Nullable="false" />
+          <Property Name="StrSerie" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IntDocumentoRef" Type="Int32" Nullable="false" />
+          <Property Name="StrVinculado" Type="Int32" Nullable="false" />
+          <Property Name="IntValor" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntPorDescuento" Type="Decimal" Precision="22" Scale="10" />
+          <Property Name="IntPedidoInicial" Type="Int32" Nullable="false" />
+          <Property Name="IntSaldoAnterior" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntPedido" Type="Decimal" Precision="38" Scale="8" />
+          <Property Name="IntDespachado" Type="Decimal" Precision="38" Scale="8" />
+          <Property Name="IntCancelado" Type="Decimal" Precision="38" Scale="8" />
+          <Property Name="IntSaldoFinal" Type="Decimal" Precision="38" Scale="5" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -38025,6 +38152,38 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryConDetalleDocumentosSalPCGA' n
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QrySaldoPedidos">
+            <EntityTypeMapping TypeName="Modelo.QrySaldoPedidos">
+              <MappingFragment StoreEntitySet="QrySaldoPedidos">
+                <ScalarProperty Name="IntSaldoFinal" ColumnName="IntSaldoFinal" />
+                <ScalarProperty Name="IntCancelado" ColumnName="IntCancelado" />
+                <ScalarProperty Name="IntDespachado" ColumnName="IntDespachado" />
+                <ScalarProperty Name="IntPedido" ColumnName="IntPedido" />
+                <ScalarProperty Name="IntSaldoAnterior" ColumnName="IntSaldoAnterior" />
+                <ScalarProperty Name="IntPedidoInicial" ColumnName="IntPedidoInicial" />
+                <ScalarProperty Name="IntPorDescuento" ColumnName="IntPorDescuento" />
+                <ScalarProperty Name="IntValor" ColumnName="IntValor" />
+                <ScalarProperty Name="StrVinculado" ColumnName="StrVinculado" />
+                <ScalarProperty Name="IntDocumentoRef" ColumnName="IntDocumentoRef" />
+                <ScalarProperty Name="StrSerie" ColumnName="StrSerie" />
+                <ScalarProperty Name="StrColor" ColumnName="StrColor" />
+                <ScalarProperty Name="StrTalla" ColumnName="StrTalla" />
+                <ScalarProperty Name="StrLote" ColumnName="StrLote" />
+                <ScalarProperty Name="IntBodega" ColumnName="IntBodega" />
+                <ScalarProperty Name="DatVence" ColumnName="DatVence" />
+                <ScalarProperty Name="DatFecha" ColumnName="DatFecha" />
+                <ScalarProperty Name="StrDVendedor" ColumnName="StrDVendedor" />
+                <ScalarProperty Name="StrTercero" ColumnName="StrTercero" />
+                <ScalarProperty Name="IntId" ColumnName="IntId" />
+                <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
+                <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
+                <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="intEmpresa" ColumnName="intEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
