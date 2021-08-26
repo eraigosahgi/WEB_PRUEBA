@@ -633,10 +633,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					{
 						_toma.Insertar(fisico);
 					}
-					catch (Exception)
-					{						
-					}
-				}
+                    catch (ExcepcionHgi e)
+                    {
+                        //Aqui debemos colocar el objeto con el que se va a responder
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+                    }
+                    catch (Exception e)
+                    {
+                        //Aqui debemos colocar el objeto con el que se va a responder
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                    }
+                }
 
 				//Luego consultamos la tabla de toma fisica con los datos insertados, 
 				//para ese periodo, año y bodega en la que esta el usuario

@@ -208,7 +208,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                 key: TomaFisica
             }]);
 
-            ObtenerBodega("");
+            ObtenerBodega(false);
             $('#TomaFisica_Producto').dxTextBox({ value: "" });
             $("#TomaFisica_Precio1").dxNumberBox({ value: 0 });
 
