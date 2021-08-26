@@ -100,8 +100,8 @@
 
 	//Obtiene los productos que seleccionaron kardex
 
-	this.ConsultarProductoKardex = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarProductoKardex').then(function (response) {
+	this.ConsultarProductoKardex = function (bodega, cantidad) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarProductoKardex?bodega=' + bodega + "&cantidad=" + cantidad).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
