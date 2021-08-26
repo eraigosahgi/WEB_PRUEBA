@@ -180,7 +180,7 @@ namespace HGICtrlFormatos.Informes
 							case "Detalle":
 								{
 									Pnivel.Combo.Tabla = "";
-									Pnivel.Combo.LblNombre.Text = "TblForPagos.StrDocumento";
+									Pnivel.Combo.LblNombre.Text = "TblForPagos.IntRecibo";
 									//AMTR Pnivel.Combo.CboDatos.Visible = false;
 									break;
 								}
