@@ -164,7 +164,17 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
         text: "Importar",
         type: "normal",
         onClick: function (e) {
-            $('#InputImportarTomaFisica').trigger('click');
+            if (txt_hgi_TomaFisica_Bodega == "") {
+
+                LoadSwalBasic('error', 'Notificación', 'El campo bodega es obligatorio para obtener la información.', 'btn btn-danger', 'Aceptar');
+
+            } else {
+
+                $('#InputImportarTomaFisica').trigger('click');
+            }
+
+
+
         }
 
     });
