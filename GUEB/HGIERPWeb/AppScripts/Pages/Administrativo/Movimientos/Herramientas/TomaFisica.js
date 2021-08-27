@@ -2,8 +2,6 @@
 var Editar = false;
 var Eliminar = false;
 
-
-
 TomaFisica_Storage = [];
 AlmacenTomaFisica = new DevExpress.data.ArrayStore({
     key: "IdSeguridad",
@@ -46,6 +44,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 	    validationGroup: ValidarGestionTomaFisica
 	});
 
+
     //Campos
     SrvComboTabla.ObtenerFiltro({
         Titulo: "Bodega",
@@ -78,6 +77,18 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
         onKeyDown: function (data) {
             if (data.event.key == "Enter") {
+                if (Datos_TomaFisica_Cantidad == undefined) {
+
+                    Datos_TomaFisica_Cantidad = 0
+
+                } else {
+
+                    $("#TomaFisica_Cantidad").dxNumberBox({ value: Datos_TomaFisica_Cantidad });
+                }
+
+
+
+
                 if (txt_hgi_TomaFisica_Bodega == "") {
 
                     LoadSwalBasic('error', 'Notificación', 'El campo bodega es obligatorio para obtener la información.', 'btn btn-danger', 'Aceptar');
@@ -209,7 +220,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
             }]);
 
             ObtenerBodega(false);
-            $('#TomaFisica_Producto').dxTextBox({ value: "" });
+            $("#TomaFisica_Producto").dxTextBox({ value: "" });
             $("#TomaFisica_Precio1").dxNumberBox({ value: 0 });
 
             //Focus columna producto
@@ -277,7 +288,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
     GuardarTomaFisica = function (data, index) {
 
-       //Insertar
+        //Insertar
         console.log("Datos de la toma Fisica: ", data);
         var ObjTomaFisica = ({
 
@@ -890,10 +901,11 @@ app.controller('F4TomaFisicaController', function F4TomaFisicaController($scope,
                     if (data.event.originalEvent.key == 'Enter') {
                         Obtener_F4_Prodcuto(CodigoProductoGlobal);
                         cerrarModal('modal_F4_Productos');
-
+                        $("#txtDocumento_Detalle_Fisico_" + consecutivoProducto).dxNumberBox({ value: Datos_TomaFisica_Cantidad });
                         setTimeout(function () { $('#txtDocumento_Detalle_Fisico_cursor_' + documento_idControlProducto).focus(); }, 200);
 
                     }
+
                 }
                 , onFocusedRowChanged: function (e) {
                     try {
@@ -905,7 +917,7 @@ app.controller('F4TomaFisicaController', function F4TomaFisicaController($scope,
                 onRowDblClick: function (e) {
                     Obtener_F4_Prodcuto(e.key);
                     cerrarModal('modal_F4_Productos');
-
+                    $("#txtDocumento_Detalle_Fisico_" + consecutivoProducto).dxNumberBox({ value: Datos_TomaFisica_Cantidad });
                     setTimeout(function () { $('#txtDocumento_Detalle_Fisico_cursor_' + documento_idControlProducto).focus(); }, 200);
 
                 },
@@ -947,6 +959,7 @@ app.controller('F4TomaFisicaController', function F4TomaFisicaController($scope,
                 $("#txtDocumento_Detalle_Producto_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Producto[i].Codigo });
                 $('#TomaFisica_Producto').dxTextBox({ value: Datos_F4_Producto[i].Descripcion.toString() });
                 $("#TomaFisica_Precio1").dxNumberBox({ value: Datos_F4_Producto[i].Precio });
+
                 documento_detalle_activo.StrProducto = Codigo;
 
                 ProductoExiste = true;
@@ -956,13 +969,14 @@ app.controller('F4TomaFisicaController', function F4TomaFisicaController($scope,
         }
 
         if (ProductoExiste == false) {
-            //$('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text("");
+            $('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text("");
 
 
             $('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).focus();
 
             $('#TomaFisica_Producto').dxTextBox({ value: "" });
             $("#TomaFisica_Precio1").dxNumberBox({ value: 0 });
+            $("#txtDocumento_Detalle_Fisico_" + consecutivoProducto).dxNumberBox({ value: 0 });
 
             DevExpress.ui.notify("Producto No Existe", 'error', 3000);
             return false;

@@ -626,6 +626,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					fisico.IntBodega = bodega;
 					fisico.StrProducto = item.StrIdProducto;
 					fisico.IntCantidad = cantidad;
+                    fisico.IntFisico = cantidad;
 					fisico.IntPeriodo = auth.App_Parametros.UsuarioPeriodo;
 					fisico.IntAno = auth.App_Parametros.UsuarioAnyo;
 
