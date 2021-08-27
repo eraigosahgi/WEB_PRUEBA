@@ -91,7 +91,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
                 if (txt_hgi_TomaFisica_Bodega == "") {
 
-                    LoadSwalBasic('error', 'Notificación', 'El campo bodega es obligatorio para obtener la información.', 'btn btn-danger', 'Aceptar');
+                    alert("El campo bodega es obligatorio para obtener la información.");
 
                 } else {
 
