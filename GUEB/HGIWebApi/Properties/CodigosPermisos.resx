@@ -480,4 +480,16 @@
   <data name="InventarioConSaldoInicial" xml:space="preserve">
     <value>23103111</value>
   </data>
+  <data name="InformesCartera" xml:space="preserve">
+    <value>2310412</value>
+  </data>
+  <data name="InformesInventario" xml:space="preserve">
+    <value>2310413</value>
+  </data>
+  <data name="InformesPedidos" xml:space="preserve">
+    <value>2310414</value>
+  </data>
+  <data name="InformesTesoreria" xml:space="preserve">
+    <value>2310415</value>
+  </data>
 </root>

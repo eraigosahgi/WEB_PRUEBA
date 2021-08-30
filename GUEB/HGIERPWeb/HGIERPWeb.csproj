@@ -230,6 +230,7 @@
     <Content Include="AppScripts\Pages\General\Informes\InformesCostos.js" />
     <Content Include="AppScripts\Pages\General\Informes\InformesDocumentos.js" />
     <Content Include="AppScripts\Pages\General\Informes\InformesInventarios.js" />
+    <Content Include="AppScripts\Pages\General\Informes\InformesPedidos.js" />
     <Content Include="AppScripts\Pages\General\Informes\InformesTesoreria.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Barrios.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Bodegas.js" />
@@ -3277,6 +3278,7 @@
     <Content Include="Views\Pages\General\Informes\InformesCartera.html" />
     <Content Include="Views\Pages\General\Informes\InformesCostos.html" />
     <Content Include="Views\Pages\General\Informes\InformesInventarios.html" />
+    <Content Include="Views\Pages\General\Informes\InformesPedidos.html" />
     <Content Include="Views\Pages\General\Informes\InformesTesoreria.html" />
     <Content Include="Views\Pages\General\Localizacion\BodegasConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\BodegasGestion.html" />

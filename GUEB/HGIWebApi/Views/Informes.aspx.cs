@@ -116,6 +116,20 @@ namespace HGIWebApi.Views
 								}
 								break;
 							}
+						//Informes Pedidos
+						case "2310414":
+							{
+								Ctrl_IPedidos IPedidos = new Ctrl_IPedidos(auth, tblempresa);
+								try
+								{
+									Inf = IPedidos.GenerarInforme(Inf, auth, condicion_grupo_reporte);
+								}
+								catch (Exception ex)
+								{
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes. {0}", ex.Message));
+								}
+								break;
+							}
 						//Informes Contables
 						case "2420412":
 							{

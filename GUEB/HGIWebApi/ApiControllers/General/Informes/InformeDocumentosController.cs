@@ -74,7 +74,7 @@ namespace HGIWebApi
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.InformesCostos, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.InformesInventario, true, Crud.Consultar, User);
 				var resultado = Ctrl_IInventarios.ListaCampos(Informe);
 
 				//Respuesta exitosa
@@ -95,7 +95,7 @@ namespace HGIWebApi
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.InformesCostos, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.InformesCartera, true, Crud.Consultar, User);
 				var resultado = Ctrl_ICartera.ListaCampos(Informe);
 
 				//Respuesta exitosa
@@ -116,8 +116,28 @@ namespace HGIWebApi
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.InformesCostos, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.InformesTesoreria, true, Crud.Consultar, User);
 				var resultado = Ctrl_ITesoreria.ListaCampos(Informe);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/InformePedidos/ConsultarCamposPedidos")]
+		public HttpResponseMessage ConsultarCamposPedidos(string Informe, bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.InformesPedidos, true, Crud.Consultar, User);
+				var resultado = Ctrl_IPedidos.ListaCampos(Informe);
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
