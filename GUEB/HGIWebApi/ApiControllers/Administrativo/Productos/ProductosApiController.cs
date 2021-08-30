@@ -694,9 +694,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
-				Ctrl_ProcesosAdmin _controlador = new Ctrl_ProcesosAdmin(auth);
+				HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
 
-				var resultado = HGIErp.Ctrl_Administrativo.ObtenerCostoProducto(producto, "0", bodega);
+				var resultado = _controlador.ObtenerCostoProducto(producto, "0", bodega);
 
 
 				//Respuesta exitosa

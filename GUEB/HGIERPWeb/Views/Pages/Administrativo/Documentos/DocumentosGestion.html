@@ -16,6 +16,18 @@
 		zoom: 1;
 		cursor: default;
 	}
+
+	.dx-field-label {
+		width: 30% !important;
+	}
+
+	.dx-field-value:not(.dx-switch):not(.dx-checkbox):not(.dx-button), .dx-field-value-static {
+		width: 70% !important;
+	}
+
+	/*.row {
+		flex-wrap: nowrap;
+	}*/
 </style>
 
 
@@ -105,8 +117,8 @@
 						<div class="tab-content">
 							<!--General-->
 							<div class="tab-pane p-0 active" id="tabs_documento_content_General">
-								<div class="row" style="margin-bottom: -35px;">
-									<div class="col-md-5">
+								<div class="row">
+									<div class="col-md-4">
 										<div class="dx-field">
 											<div class="dx-field-label">Tercero</div>
 											<div class="dx-field-value">
@@ -114,23 +126,22 @@
 											</div>
 										</div>
 									</div>
-
 									<div class="col-md-3">
 										<div class="dx-field">
-											<div class="dx-field-label">Doc Ref.</div>
+											<div class="dx-field-label">Bodega</div>
 											<div class="dx-field-value">
-												<div id="txtDocumento_Referencia"></div>
+												<div data-hgi-combo="Documento_Bodega"></div>
 											</div>
 										</div>
 									</div>
-
-									<div class="col-md-1">
+									<div class="col-md-2">
 										<div class="dx-field">
-											<!--<div class="dx-field-label">Tran Ref.</div>
-											<div class="dx-field-value">-->
-											<div data-hgi-combo="Documento_transaccion_ref"></div>
-											<!--</div>-->
+											<div class="dx-field-label">Pedido</div>
+											<div class="dx-field-value">
+												<div data-hgi-combo="Documento_Pedido"></div>
+											</div>
 										</div>
+
 									</div>
 
 									<div class="col-md-3">
@@ -143,22 +154,29 @@
 									</div>
 
 								</div>
-								<!--//*-->
+
 								<div class="row">
-									<div class="col-md-5">
-										<div class="dx-field">
 
+									<div class="col-md-4">
+										<div class="dx-field">
+										</div>
+									</div>
+									<div class="col-md-3">
+										<div class="dx-field">
+											<div class="dx-field-label">Doc Ref.</div>
+											<div class="dx-field-value">
+												<div id="txtDocumento_Referencia"></div>
+											</div>
 										</div>
 									</div>
 
 									<div class="col-md-2">
 										<div class="dx-field">
-
+											<div class="dx-field-label">Trans. Ref.</div>
+											<div class="dx-field-value">
+												<div data-hgi-combo="Documento_transaccion_ref"></div>
+											</div>
 										</div>
-									</div>
-
-									<div class="col-md-2">
-
 									</div>
 
 
@@ -172,7 +190,6 @@
 									</div>
 
 								</div>
-
 								<!--//*-->
 								<div class="row">
 									<div class="col-md-5">
@@ -188,7 +205,8 @@
 									</div>
 
 									<div class="col-md-2">
-
+										<div class="dx-field">
+										</div>
 									</div>
 
 
@@ -206,18 +224,17 @@
 								<div class="row">
 									<div class="col-md-5">
 										<div class="dx-field">
-
 										</div>
 									</div>
 
 									<div class="col-md-2">
 										<div class="dx-field">
-
 										</div>
 									</div>
 
 									<div class="col-md-2">
-
+										<div class="dx-field">
+										</div>
 									</div>
 
 
@@ -375,7 +392,7 @@
 					<hr />
 					<div>
 						<div class="row">
-							
+
 
 
 							<div class="col-md-4">
@@ -518,6 +535,45 @@
 						<div id="summary_documento"></div>
 						<hr />
 						<div id="summary_documento_detalle"></div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="modal_Documento_Pedidos" class="modal fade" style="display: none;">
+
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div id="EncabezadoModal" class="modal-header">
+					<h5 style="margin-bottom: 10px;">CARGAR PEDIDO</h5>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Pedidos');">x</button>
+
+				</div>
+
+				<div>
+					<hr />
+					<div class="card-body">
+						<div class="dx-field">
+							<div class="dx-field-label">Transacción</div>
+							<div class="dx-field-value">
+								<div data-hgi-combo="Documento_Transaccion_Pedido"></div>
+							</div>
+						</div>
+						<div class="dx-field">
+							<div class="dx-field-label">Documento Inicial</div>
+							<div class="dx-field-value">
+								<div id="Documento_Inicial_Pedido"></div>
+							</div>
+						</div>
+						<div id="summary_documento_pedido"></div>
+						<div class="col-md-12 text-right">
+							<div style="margin-bottom:-10px; z-index:9999 ">
+								<div id="Btn_Documento_Pedido_Aceptar"></div>
+								<div id="Btn_Documento_Pedido_Cancelar"></div>
+							</div>
+						</div>
 					</div>
 
 				</div>

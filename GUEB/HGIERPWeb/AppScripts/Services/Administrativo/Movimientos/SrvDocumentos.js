@@ -14,6 +14,16 @@
 		});
 	}
 
+	//ConsultarQrySaldoPedidos
+	this.ConsultarQrySaldoPedidos = function (bodega, tercero, transaccion) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarQrySaldoPedidos?bodega=' + bodega + '&tercero=' + tercero + '&transaccion=' + transaccion).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Obtener todos los Documentos
 	this.ObtenerGeneral = function (codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultaGeneral?codigo_transaccion=' + codigo_transaccion + '&fecha_inicial=' + fecha_inicial + '&fecha_final=' + fecha_final + '&numero_documento=' + numero_documento + '&tercero=' + tercero).then(function (response) {

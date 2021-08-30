@@ -23,6 +23,59 @@ namespace HGICtrlAdministrativo.Movimientos
 		#endregion
 
 
+		public TblDetalleDocumentos InsertarPedidoDetalle(TblDetalleDocumentos objeto)
+		{
+			TblDetalleDocumentos objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(autenticacion);
+				TblDocumentos documento = _documento.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
+
+				if (_documento.Validaciones_documento(documento, objeto.IntTransaccion, 0, 2) == true)
+				{
+					objeto = Convertir(objeto);
+					objeto = CalcularValores(objeto);
+					objeto.IdSeguridad = Guid.NewGuid();
+
+					objeto_retorno = this.Add(objeto);
+
+					byte PMensaje= 1;
+					string PmensajeRet= string.Empty;
+					//Proceso Inventario
+					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+					bool PDescuentoTercero = false;
+					proceso_admin.InsertarPedidoDetalle(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto, objeto.StrUnidad, objeto.StrLote, objeto.StrTalla, objeto.StrColor, objeto.IntDocRefD.ToString(), objeto.StrTercero,Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntValorUnitario), objeto.StrSerie, objeto.StrSerie1, objeto.StrSerie2, objeto.StrSerie3, Convert.ToDouble(objeto.IntFactor), objeto.DatFecha1.Value, objeto.DatFecha2.Value, objeto.IntBodega, PDescuentoTercero, Convert.ToDouble(objeto.IntPorDescuento),Convert.ToDouble(objeto.IntPorDescuento), "", objeto.StrVendedor, objeto.StrSucursal, objeto.StrCCosto, objeto.StrSubCCosto,Convert.ToByte(objeto.IntTipo),Convert.ToDouble(objeto.IntValorCosto), objeto.StrDescripcion1, false, PMensaje,ref PmensajeRet);
+
+				}
+
+			}
+			catch (ExcepcionHgi e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				//if (objeto != null)
+				//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				{
+					if (objeto != null)
+						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+				}
+				else
+				{
+					mensaje_adicional = e.Excepcion.Message;
+				}
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+
 		/// <summary>
 		/// Crear
 		/// </summary>
@@ -563,7 +616,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						objeto.IntBienCubierto = 0;
 					}
 				}
-					
+
 
 			}
 			catch (Exception e)
@@ -619,7 +672,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			return iva;
 		}
 
-		public int ValidarCantidad(TblTransacciones transaccion, TblProductos producto, string cantidad_doc, string lote, string talla, string color, string bodega, string ubicacion ,ref string Mensaje)
+		public int ValidarCantidad(TblTransacciones transaccion, TblProductos producto, string cantidad_doc, string lote, string talla, string color, string bodega, string ubicacion, ref string Mensaje)
 		{
 
 			//Si se quiere hacer con logica directa en happgi
@@ -629,7 +682,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			//Proceso Inventario
 			Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
-			cantidad = proceso_admin.ValidaCantidad(transaccion.IntIdTransaccion, (byte)transaccion.IntMensajeMAx, (byte)transaccion.IntMensajeMin, (byte)transaccion.IntTipoTransaccion, (byte)transaccion.IntControlExistencias, (byte)transaccion.IntManEnsamble, producto.StrIdProducto, producto.StrUnidad, lote, talla, color, bodega, cantidad_doc, transaccion.IntCantidadMinima, ubicacion,ref Mensaje);
+			cantidad = proceso_admin.ValidaCantidad(transaccion.IntIdTransaccion, (byte)transaccion.IntMensajeMAx, (byte)transaccion.IntMensajeMin, (byte)transaccion.IntTipoTransaccion, (byte)transaccion.IntControlExistencias, (byte)transaccion.IntManEnsamble, producto.StrIdProducto, producto.StrUnidad, lote, talla, color, bodega, cantidad_doc, transaccion.IntCantidadMinima, ubicacion, ref Mensaje);
 
 			return cantidad;
 

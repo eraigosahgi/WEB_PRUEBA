@@ -23,6 +23,57 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 		[JwtAuthentication]
 		[HttpPost]
+		[Route("api/DocumentosDetalle/InsertarPedidoDetalle")]
+		public HttpResponseMessage InsertarPedidoDetalle(TblDetalleDocumentos TblDocumentosDetalle)
+		{
+
+			try
+			{
+
+				ModeloAutenticacion auth = null;
+				try
+				{
+					auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+				}
+				catch (Exception)
+				{
+					auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+				}
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle _detalle = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle(auth);				
+
+				//Guardamos registro
+				TblDocumentosDetalle.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+				TblDetalleDocumentos detalle = _detalle.Insertar(TblDocumentosDetalle);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
+
+				//Proceso que hace ERP
+				_documento.TotalesDocumento(ref documento);
+
+				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+
+				var resultado = Convertir(documento, habilitar_documento, auth);
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+		[JwtAuthentication]
+		[HttpPost]
 		[Route("api/DocumentosDetalle/Insertar")]
 		public HttpResponseMessage Insertar(TblDetalleDocumentos TblDocumentosDetalle)
 		{
@@ -56,78 +107,80 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 				//Generamos respuesta de la petición
-				var resultado = new
-				{
-					habilitar_documento,
-					documento.IntTransaccion,
-					documento.IntDocumento,
-					documento.StrTercero,
-					documento.DatFecha,
-					documento.IntTranAux,
-					documento.IntDocRef,
-					documento.DatVencimiento,
-					documento.StrPlazo,
-					documento.StrFormaDePagoDian,
-					documento.IntPorDescuento,
-					documento.IntValor,
-					documento.IntSubtotal,
-					documento.IntDDescuento,
-					documento.IntIva,
-					documento.IntVrImpuesto1,
-					documento.IntTotal,
-					documento.IntRetFte,
-					documento.IntRetIva,
-					documento.IntRetCree,
-					documento.IntRetIca,
-					documento.IntNeto,
-					documento.IdSeguridad,
-					documento.StrObservaciones,
-					documento.StrMoneda,
-					documento.IntConceptoNotasDian,
-					documento.StrConceptoDocAdicional,
-					documento.DatFecha1,
-					documento.DatFecha2,
-					documento.DatFecha3,
-					documento.DatFecha4,
-					detalles = documento.TblDetalleDocumentos.Select(det => new
-					{
-						det.IntTransaccion,
-						det.IntDocumento,
-						det.StrProducto,
-						det.TblProductos.StrDescripcion,
-						det.IntGratis,
-						det.IntBienCubierto,
-						det.IntCantidad,
-						det.IntValorUnitario,
-						det.IntValorIva,
-						det.IntValorTotal,
-						IntPorDescuento = det.IntPorDescuento,
-						det.IntValorDescuento,
-						det.IntVrImpuesto1,
-						det.IntValorCosto,
-						det.IntVlrBaseImpto,
-						det.IdSeguridad,
-						det.IntId
-					}).OrderBy(d => d.IntId),
-					facturae = new
-					{
-						IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
-						descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
-						StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
-						StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
-						IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
-						IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
-						StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
-						StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
-					},
-					Permiso = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						auth.App_Opcion_Usuario.Imprimir,
-					}
-				};
+				//var resultado = new
+				//{
+				//	habilitar_documento,
+				//	documento.IntTransaccion,
+				//	documento.IntDocumento,
+				//	documento.StrTercero,
+				//	documento.DatFecha,
+				//	documento.IntTranAux,
+				//	documento.IntDocRef,
+				//	documento.DatVencimiento,
+				//	documento.StrPlazo,
+				//	documento.StrFormaDePagoDian,
+				//	documento.IntPorDescuento,
+				//	documento.IntValor,
+				//	documento.IntSubtotal,
+				//	documento.IntDDescuento,
+				//	documento.IntIva,
+				//	documento.IntVrImpuesto1,
+				//	documento.IntTotal,
+				//	documento.IntRetFte,
+				//	documento.IntRetIva,
+				//	documento.IntRetCree,
+				//	documento.IntRetIca,
+				//	documento.IntNeto,
+				//	documento.IdSeguridad,
+				//	documento.StrObservaciones,
+				//	documento.StrMoneda,
+				//	documento.IntConceptoNotasDian,
+				//	documento.StrConceptoDocAdicional,
+				//	documento.DatFecha1,
+				//	documento.DatFecha2,
+				//	documento.DatFecha3,
+				//	documento.DatFecha4,
+				//	detalles = documento.TblDetalleDocumentos.Select(det => new
+				//	{
+				//		det.IntTransaccion,
+				//		det.IntDocumento,
+				//		det.StrProducto,
+				//		det.TblProductos.StrDescripcion,
+				//		det.IntGratis,
+				//		det.IntBienCubierto,
+				//		det.IntCantidad,
+				//		det.IntValorUnitario,
+				//		det.IntValorIva,
+				//		det.IntValorTotal,
+				//		IntPorDescuento = det.IntPorDescuento,
+				//		det.IntValorDescuento,
+				//		det.IntVrImpuesto1,
+				//		det.IntValorCosto,
+				//		det.IntVlrBaseImpto,
+				//		det.IdSeguridad,
+				//		det.IntId
+				//	}).OrderBy(d => d.IntId),
+				//	facturae = new
+				//	{
+				//		IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
+				//		descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
+				//		StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
+				//		StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
+				//		IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
+				//		IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
+				//		StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
+				//		StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
+				//	},
+				//	Permiso = new
+				//	{
+				//		auth.App_Opcion_Usuario.Ingresar,
+				//		auth.App_Opcion_Usuario.Editar,
+				//		auth.App_Opcion_Usuario.Eliminar,
+				//		auth.App_Opcion_Usuario.Imprimir,
+				//	}
+				//};
+
+				var resultado = Convertir(documento, habilitar_documento, auth);
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -176,78 +229,79 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 				//Generamos respuesta de la petición
-				var resultado = new
-				{
-					habilitar_documento,
-					documento.IntTransaccion,
-					documento.IntDocumento,
-					documento.StrTercero,
-					documento.DatFecha,
-					documento.IntTranAux,
-					documento.IntDocRef,
-					documento.DatVencimiento,
-					documento.StrPlazo,
-					documento.StrFormaDePagoDian,
-					documento.IntPorDescuento,
-					documento.IntValor,
-					documento.IntSubtotal,
-					documento.IntDDescuento,
-					documento.IntIva,
-					documento.IntVrImpuesto1,
-					documento.IntTotal,
-					documento.IntRetFte,
-					documento.IntRetIva,
-					documento.IntRetCree,
-					documento.IntRetIca,
-					documento.IntNeto,
-					documento.IdSeguridad,
-					documento.StrObservaciones,
-					documento.StrMoneda,
-					documento.IntConceptoNotasDian,
-					documento.StrConceptoDocAdicional,
-					documento.DatFecha1,
-					documento.DatFecha2,
-					documento.DatFecha3,
-					documento.DatFecha4,
-					detalles = documento.TblDetalleDocumentos.Select(det => new
-					{
-						det.IntTransaccion,
-						det.IntDocumento,
-						det.StrProducto,
-						det.TblProductos.StrDescripcion,
-						det.IntGratis,
-						det.IntBienCubierto,
-						det.IntCantidad,
-						det.IntValorUnitario,
-						det.IntValorIva,
-						det.IntValorTotal,
-						IntPorDescuento = det.IntPorDescuento,
-						det.IntValorDescuento,
-						det.IntVrImpuesto1,
-						det.IntValorCosto,
-						det.IntVlrBaseImpto,
-						det.IdSeguridad,
-						det.IntId
-					}).OrderBy(d => d.IntId),
-					facturae = new
-					{
-						IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
-						descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
-						StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
-						StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
-						IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
-						IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
-						StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
-						StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
-					},
-					Permiso = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						auth.App_Opcion_Usuario.Imprimir,
-					}
-				};
+				//var resultado = new
+				//{
+				//	habilitar_documento,
+				//	documento.IntTransaccion,
+				//	documento.IntDocumento,
+				//	documento.StrTercero,
+				//	documento.DatFecha,
+				//	documento.IntTranAux,
+				//	documento.IntDocRef,
+				//	documento.DatVencimiento,
+				//	documento.StrPlazo,
+				//	documento.StrFormaDePagoDian,
+				//	documento.IntPorDescuento,
+				//	documento.IntValor,
+				//	documento.IntSubtotal,
+				//	documento.IntDDescuento,
+				//	documento.IntIva,
+				//	documento.IntVrImpuesto1,
+				//	documento.IntTotal,
+				//	documento.IntRetFte,
+				//	documento.IntRetIva,
+				//	documento.IntRetCree,
+				//	documento.IntRetIca,
+				//	documento.IntNeto,
+				//	documento.IdSeguridad,
+				//	documento.StrObservaciones,
+				//	documento.StrMoneda,
+				//	documento.IntConceptoNotasDian,
+				//	documento.StrConceptoDocAdicional,
+				//	documento.DatFecha1,
+				//	documento.DatFecha2,
+				//	documento.DatFecha3,
+				//	documento.DatFecha4,
+				//	detalles = documento.TblDetalleDocumentos.Select(det => new
+				//	{
+				//		det.IntTransaccion,
+				//		det.IntDocumento,
+				//		det.StrProducto,
+				//		det.TblProductos.StrDescripcion,
+				//		det.IntGratis,
+				//		det.IntBienCubierto,
+				//		det.IntCantidad,
+				//		det.IntValorUnitario,
+				//		det.IntValorIva,
+				//		det.IntValorTotal,
+				//		IntPorDescuento = det.IntPorDescuento,
+				//		det.IntValorDescuento,
+				//		det.IntVrImpuesto1,
+				//		det.IntValorCosto,
+				//		det.IntVlrBaseImpto,
+				//		det.IdSeguridad,
+				//		det.IntId
+				//	}).OrderBy(d => d.IntId),
+				//	facturae = new
+				//	{
+				//		IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
+				//		descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
+				//		StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
+				//		StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
+				//		IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
+				//		IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
+				//		StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
+				//		StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
+				//	},
+				//	Permiso = new
+				//	{
+				//		auth.App_Opcion_Usuario.Ingresar,
+				//		auth.App_Opcion_Usuario.Editar,
+				//		auth.App_Opcion_Usuario.Eliminar,
+				//		auth.App_Opcion_Usuario.Imprimir,
+				//	}
+				//};
+				var resultado = Convertir(documento, habilitar_documento, auth);
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -310,78 +364,79 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 				//Generamos respuesta de la petición
-				var resultado = new
-				{
-					habilitar_documento,
-					documento.IntTransaccion,
-					documento.IntDocumento,
-					documento.StrTercero,
-					documento.DatFecha,
-					documento.IntTranAux,
-					documento.IntDocRef,
-					documento.DatVencimiento,
-					documento.StrPlazo,
-					documento.StrFormaDePagoDian,
-					documento.IntPorDescuento,
-					documento.IntValor,
-					documento.IntSubtotal,
-					documento.IntDDescuento,
-					documento.IntIva,
-					documento.IntVrImpuesto1,
-					documento.IntTotal,
-					documento.IntRetFte,
-					documento.IntRetIva,
-					documento.IntRetCree,
-					documento.IntRetIca,
-					documento.IntNeto,
-					documento.IdSeguridad,
-					documento.StrObservaciones,
-					documento.StrMoneda,
-					documento.IntConceptoNotasDian,
-					documento.StrConceptoDocAdicional,
-					documento.DatFecha1,
-					documento.DatFecha2,
-					documento.DatFecha3,
-					documento.DatFecha4,
-					detalles = documento.TblDetalleDocumentos.Select(det => new
-					{
-						det.IntTransaccion,
-						det.IntDocumento,
-						det.StrProducto,
-						det.TblProductos.StrDescripcion,
-						det.IntGratis,
-						det.IntBienCubierto,
-						det.IntCantidad,
-						det.IntValorUnitario,
-						det.IntValorIva,
-						det.IntValorTotal,
-						IntPorDescuento = det.IntPorDescuento,
-						det.IntValorDescuento,
-						det.IntVrImpuesto1,
-						det.IntValorCosto,
-						det.IntVlrBaseImpto,
-						det.IdSeguridad,
-						det.IntId
-					}).OrderBy(d => d.IntId),
-					facturae = new
-					{
-						IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
-						descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
-						StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
-						StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
-						IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
-						IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
-						StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
-						StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
-					},
-					Permiso = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						auth.App_Opcion_Usuario.Imprimir,
-					}
-				};
+				//var resultado = new
+				//{
+				//	habilitar_documento,
+				//	documento.IntTransaccion,
+				//	documento.IntDocumento,
+				//	documento.StrTercero,
+				//	documento.DatFecha,
+				//	documento.IntTranAux,
+				//	documento.IntDocRef,
+				//	documento.DatVencimiento,
+				//	documento.StrPlazo,
+				//	documento.StrFormaDePagoDian,
+				//	documento.IntPorDescuento,
+				//	documento.IntValor,
+				//	documento.IntSubtotal,
+				//	documento.IntDDescuento,
+				//	documento.IntIva,
+				//	documento.IntVrImpuesto1,
+				//	documento.IntTotal,
+				//	documento.IntRetFte,
+				//	documento.IntRetIva,
+				//	documento.IntRetCree,
+				//	documento.IntRetIca,
+				//	documento.IntNeto,
+				//	documento.IdSeguridad,
+				//	documento.StrObservaciones,
+				//	documento.StrMoneda,
+				//	documento.IntConceptoNotasDian,
+				//	documento.StrConceptoDocAdicional,
+				//	documento.DatFecha1,
+				//	documento.DatFecha2,
+				//	documento.DatFecha3,
+				//	documento.DatFecha4,
+				//	detalles = documento.TblDetalleDocumentos.Select(det => new
+				//	{
+				//		det.IntTransaccion,
+				//		det.IntDocumento,
+				//		det.StrProducto,
+				//		det.TblProductos.StrDescripcion,
+				//		det.IntGratis,
+				//		det.IntBienCubierto,
+				//		det.IntCantidad,
+				//		det.IntValorUnitario,
+				//		det.IntValorIva,
+				//		det.IntValorTotal,
+				//		IntPorDescuento = det.IntPorDescuento,
+				//		det.IntValorDescuento,
+				//		det.IntVrImpuesto1,
+				//		det.IntValorCosto,
+				//		det.IntVlrBaseImpto,
+				//		det.IdSeguridad,
+				//		det.IntId
+				//	}).OrderBy(d => d.IntId),
+				//	facturae = new
+				//	{
+				//		IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
+				//		descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
+				//		StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
+				//		StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
+				//		IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
+				//		IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
+				//		StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
+				//		StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
+				//	},
+				//	Permiso = new
+				//	{
+				//		auth.App_Opcion_Usuario.Ingresar,
+				//		auth.App_Opcion_Usuario.Editar,
+				//		auth.App_Opcion_Usuario.Eliminar,
+				//		auth.App_Opcion_Usuario.Imprimir,
+				//	}
+				//};
+				var resultado = Convertir(documento, habilitar_documento, auth);
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -425,7 +480,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				object resultado = new
 				{
 					Resultado = result,
-					Mensaje = (result == 0) ? "" : Mensaje					
+					Mensaje = (result == 0) ? "" : Mensaje
 				};
 
 				//Respuesta exitosa
@@ -443,11 +498,88 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 			}
 		}
 
-		
 
-		public double ObtenerCosto(string producto)
+
+
+		private static object Convertir(TblDocumentos documento, bool habilitar_documento, ModeloAutenticacion auth)
 		{
-			return 10000;
+
+			object resultado = new
+			{
+				habilitar_documento,
+				documento.IntTransaccion,
+				documento.IntDocumento,
+				documento.StrTercero,
+				documento.DatFecha,
+				documento.IntTranAux,
+				documento.IntDocRef,
+				documento.DatVencimiento,
+				documento.StrPlazo,
+				documento.StrFormaDePagoDian,
+				documento.IntPorDescuento,
+				documento.IntValor,
+				documento.IntSubtotal,
+				documento.IntDDescuento,
+				documento.IntIva,
+				documento.IntVrImpuesto1,
+				documento.IntTotal,
+				documento.IntRetFte,
+				documento.IntRetIva,
+				documento.IntRetCree,
+				documento.IntRetIca,
+				documento.IntNeto,
+				documento.IdSeguridad,
+				documento.StrObservaciones,
+				documento.StrMoneda,
+				documento.IntConceptoNotasDian,
+				documento.StrConceptoDocAdicional,
+				documento.DatFecha1,
+				documento.DatFecha2,
+				documento.DatFecha3,
+				documento.DatFecha4,
+				documento.IntBodega,
+				documento.IntPedido,
+				detalles = documento.TblDetalleDocumentos.Select(det => new
+				{
+					det.IntTransaccion,
+					det.IntDocumento,
+					det.StrProducto,
+					det.TblProductos.StrDescripcion,
+					det.IntGratis,
+					det.IntBienCubierto,
+					det.IntCantidad,
+					det.IntValorUnitario,
+					det.IntValorIva,
+					det.IntValorTotal,
+					IntPorDescuento = det.IntPorDescuento,
+					det.IntValorDescuento,
+					det.IntVrImpuesto1,
+					det.IntValorCosto,
+					det.IntVlrBaseImpto,
+					det.IdSeguridad,
+					det.IntId
+				}).OrderBy(d => d.IntId),
+				facturae = new
+				{
+					IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
+					descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
+					StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
+					StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
+					IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
+					IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
+					StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
+					StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
+				},
+				Permiso = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
+				}
+			};
+
+			return resultado;
 		}
 
 	}

@@ -803,7 +803,10 @@ namespace HGIWebApi.ApiControllers
 					det_mostrar_costo = (transaccion.IntMuestraCosto == 1) ? true : false,
 					det_capturar_costo = (transaccion.IntCapturaCosto == 1) ? true : false,
 					cantidad_minima = transaccion.IntCantidadMinima,
-					valida_precio_minimo = (transaccion.IntValidaPrecio1 == 1) ? true : false
+					valida_precio_minimo = (transaccion.IntValidaPrecio1 == 1) ? true : false,
+					encabezado_maneja_bodega = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntBodega == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa la bodega
+					encabezado_maneja_pedido = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntPedido == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa el pedido
+					encabezado_pedido_transaccion = transaccion.IntTransaccionPedido
 				};
 
 				//Respuesta exitosa
@@ -823,6 +826,46 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
+
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Transacciones/ConsultarDocumentoConsecutivo")]
+		public HttpResponseMessage ConsultarDocumentoConsecutivo(string codigo_transaccion)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+
+				TblTransacciones transaccion = _transaccion.Consultar(codigo_transaccion);
+
+				if (transaccion == null)
+					throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "la transacción", codigo_transaccion));
+				else if (transaccion.IntEstado != 1)
+					throw new ApplicationException(string.Format("La transacción {0} no se encuentra activa.", codigo_transaccion));
+
+				//Se obtiene el consecutivo de esta transaccion para no tener que consultarlo cuando se va empezar hacer el documento
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+				int consecutivo = _documento.ConsultarDocumentoConsecutivo(codigo_transaccion);
+
+				return Request.CreateResponse(HttpStatusCode.OK, consecutivo);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
 		#endregion
 
 		#region Insertar

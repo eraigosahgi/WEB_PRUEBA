@@ -50,6 +50,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
     </Reference>
+    <Reference Include="HGIFe, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Documentacion\Librerias\HGIFe.dll</HintPath>
+    </Reference>
     <Reference Include="HGInetFeAPI">
       <HintPath>..\Documentacion\Librerias\HGInetFeAPI.dll</HintPath>
     </Reference>
@@ -84,6 +88,7 @@
     <Compile Include="Movimientos\Ctrl_DocumentosDetalle.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosElectronicos.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosPagos.cs" />
+    <Compile Include="Movimientos\Ctrl_QrySaldoPedidos.cs" />
     <Compile Include="Movimientos\Herramientas\Ctrl_TomaFisica.cs" />
     <Compile Include="Movimientos\Ctrl_ProcesosAdmin.cs" />
     <Compile Include="Productos\Ctrl_ProdParametro1.cs" />

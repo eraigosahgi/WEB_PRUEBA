@@ -100,5 +100,60 @@ namespace HGICtrlAdministrativo.Movimientos
 			return Respuesta;
 		}
 
+
+
+		///<summary>
+		///crea el detalle del documento realizando las validaciones
+		///</summary>
+		///<param name="PTransaccion"></param>
+		///<param name="PDocumento"></param>
+		///<param name="PProducto"></param>
+		///<param name="PStrUnidad"></param>
+		///<param name="PLote"></param>
+		///<param name="PTalla"></param>
+		///<param name="PColor"></param>
+		///<param name="PstrDocRefD"></param>
+		///<param name="PstrTercero1"></param>
+		///<param name="PintCantidad"></param>
+		///<param name="PintCantidadInv"></param>
+		///<param name="PintPrecio1"></param>
+		///<param name="PstrSerie"></param>
+		///<param name="PstrSerie1"></param>
+		///<param name="PstrSerie2"></param>
+		///<param name="PstrSerie3"></param>
+		///<param name="PintFactor"></param>
+		///<param name="PDatFecha1"></param>
+		///<param name="PDatFecha2"></param>
+		///<param name="PstrBodega"></param>
+		///<param name="PDescuentoTercero"></param>
+		///<param name="PDescuentoU"></param>
+		///<param name="PPorDescuento"></param>
+		///<param name="PStrDependencia"></param>
+		///<param name="PVendedor"></param>
+		///<param name="PSucursal"></param>
+		///<param name="PCCosto"></param>
+		///<param name="PSubCCosto"></param>
+		///<param name="PTipo"></param>
+		///<param name="PintValorCosto"></param>
+		///<param name="PDescripcion1"></param>
+		///<param name="PActualizaPrecio0"></param>
+		///<param name="PMensaje"></param>
+		///<param name="PmensajeRet"></param>
+		///<param name="PPedido">Indica si el detale que se esta insertando es desde el pedido</param>
+		///<returns></returns>
+		public bool InsertarPedidoDetalle(string PTransaccion, long PDocumento, string PProducto, string PStrUnidad, string PLote, string PTalla, string PColor, string PstrDocRefD, string PstrTercero1, double PintCantidad, double PintCantidadInv, double PintPrecio1, string PstrSerie, string PstrSerie1, string PstrSerie2, string PstrSerie3, double PintFactor, DateTime PDatFecha1, DateTime PDatFecha2, string PstrBodega, bool PDescuentoTercero, double PDescuentoU, double PPorDescuento, string PStrDependencia, string PVendedor, string PSucursal, string PCCosto, string PSubCCosto, byte PTipo, double PintValorCosto, string PDescripcion1, bool PActualizaPrecio0, byte PMensaje, ref string PmensajeRet, bool PPedido = false, bool PGratis = false, double PValorBaseImpuesto = 0, double IntValRteFuente = 0, double StrUbicacion = 0)
+		{
+
+			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+			HGIFe.Cl_FuncionesDoc.CreaDetalleDocumentos(PTransaccion, PDocumento, PProducto, PStrUnidad, PLote, PTalla, PColor, PstrDocRefD, PstrTercero1, PintCantidad, PintCantidadInv, PintPrecio1, PstrSerie, PstrSerie1, PstrSerie2, PstrSerie3, PintFactor, PDatFecha1, PDatFecha2, PstrBodega, PDescuentoTercero, PDescuentoU, PPorDescuento, PStrDependencia, PVendedor, PSucursal, PCCosto, PSubCCosto, PTipo, PintValorCosto, PDescripcion1, PActualizaPrecio0, PMensaje, ref PmensajeRet, PPedido, PGratis, PValorBaseImpuesto, IntValRteFuente, StrUbicacion);
+
+			return true;
+		}
+
+
+
+
 	}
 }

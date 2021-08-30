@@ -204,6 +204,8 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.StrObservaciones = objeto.StrObservaciones;
 					objeto_bd.IntVrImpuesto1 = objeto.IntVrImpuesto1;
 					objeto_bd.StrReferencia1 = objeto.StrReferencia1;
+					objeto_bd.IntBodega = objeto.IntBodega;
+					objeto_bd.IntPedido = objeto.IntPedido;
 
 					RecalcularValores(objeto_bd);
 
