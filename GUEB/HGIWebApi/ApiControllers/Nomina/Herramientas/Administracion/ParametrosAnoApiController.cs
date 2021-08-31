@@ -17,6 +17,32 @@ namespace HGIWebApi.ApiControllers.Nomina.Herramientas
     {
         private string CodigoOpcion = CodigosPermisos.ParametrosAñoNom;
 
+        #region ActualizarPermisoAplicacion
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+                case 24:
+                    CodigoOpcion = CodigosPermisos.ConParametrosAno; //Permiso Contable
+                    break;
+                case 25:
+                    CodigoOpcion = CodigosPermisos.ParametrosAñoNom; // Permiso de Nómina
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.ParametrosAno; //Permiso administrativo
+                    break;
+            }
+        }
+
+
+
+        #endregion
+
         #region Consultar
         // GET: api/ParametrosAno
         [JwtAuthentication]
@@ -26,6 +52,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Herramientas
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_ParametrosAno _Anos = new Ctrl_ParametrosAno(auth);
@@ -108,6 +136,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Herramientas
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_ParametrosAno _Anos = new Ctrl_ParametrosAno(auth);
@@ -174,6 +204,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Herramientas
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Cl_Configuraciones _Anos = new Cl_Configuraciones();
@@ -241,6 +273,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Herramientas
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_ParametrosAno _Anos = new Ctrl_ParametrosAno(auth);
@@ -307,6 +341,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Herramientas
 
             try
             {
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -372,6 +407,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Herramientas
 
             try
             {
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 

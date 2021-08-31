@@ -331,6 +331,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2420533.
+        /// </summary>
+        internal static string ConParametrosAno {
+            get {
+                return ResourceManager.GetString("ConParametrosAno", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2420532.
         /// </summary>
         internal static string ConParametrosGenerales {
@@ -948,6 +957,15 @@ namespace HGIWebApi.Properties {
         internal static string Parametros {
             get {
                 return ResourceManager.GetString("Parametros", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2310533.
+        /// </summary>
+        internal static string ParametrosAno {
+            get {
+                return ResourceManager.GetString("ParametrosAno", resourceCulture);
             }
         }
         
