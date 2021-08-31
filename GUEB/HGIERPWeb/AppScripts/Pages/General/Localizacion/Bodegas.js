@@ -304,7 +304,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 
     SrvDatosFijos.ConsultarTiposBodegas().then(function (Datos) {
         $("#txtListaPrecios").dxSelectBox({
-            tabIndex: 23101316,
+            tabIndex: 23101315,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
@@ -320,7 +320,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 
 
     $("#txtEstado").dxRadioGroup({
-        tabIndex: 23101317,
+        tabIndex: 23101316,
         items: datos_IntEstado,
         layout: "vertical",
         displayExpr: "Descripcion",
@@ -339,7 +339,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 
     //Botón guardar
     $("#BtnActualizarBodega").dxButton({
-        tabIndex: 23101318,
+        tabIndex: 23101317,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -354,7 +354,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
     });
 
     $("#BtnCancelarBodega").dxButton({
-        tabIndex: 23101319,
+        tabIndex: 23101318,
         icon: "close",
         text: "Cerrar",
         type: "normal",
