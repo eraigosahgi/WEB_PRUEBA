@@ -941,7 +941,9 @@ app.controller('F4TomaFisicaController', function F4TomaFisicaController($scope,
                 }
                 , {
                     caption: "Precio",
-                    dataField: "Precio"
+                    dataField: "Precio",
+                    dataType: "int",
+                    
                 }
                 ]
             });
