@@ -36,6 +36,9 @@ namespace HGIWebApi.ApiControllers
                 default:
                     CodigoOpcion = CodigosPermisos.Ciudades; //Permiso administrativo
                     break;
+                case 24:
+                    CodigoOpcion = CodigosPermisos.ConCiudades; //Permiso Contabilidad
+                    break;
             }
         }
         #endregion

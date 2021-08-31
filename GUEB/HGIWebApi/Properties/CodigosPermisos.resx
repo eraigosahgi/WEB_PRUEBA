@@ -492,4 +492,10 @@
   <data name="InformesTesoreria" xml:space="preserve">
     <value>2310415</value>
   </data>
+  <data name="ConCiudades" xml:space="preserve">
+    <value>2420117</value>
+  </data>
+  <data name="ConBancos" xml:space="preserve">
+    <value>2420118</value>
+  </data>
 </root>

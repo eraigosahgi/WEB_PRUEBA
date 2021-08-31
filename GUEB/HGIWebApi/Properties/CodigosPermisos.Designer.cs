@@ -205,6 +205,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2420118.
+        /// </summary>
+        internal static string ConBancos {
+            get {
+                return ResourceManager.GetString("ConBancos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2420132.
         /// </summary>
         internal static string ConCalendario {
@@ -237,6 +246,15 @@ namespace HGIWebApi.Properties {
         internal static string ConCierreAnual {
             get {
                 return ResourceManager.GetString("ConCierreAnual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2420117.
+        /// </summary>
+        internal static string ConCiudades {
+            get {
+                return ResourceManager.GetString("ConCiudades", resourceCulture);
             }
         }
         
