@@ -70,9 +70,9 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="FworkHgi, Version=2021.3.1.0, Culture=neutral, processorArchitecture=x86">
+    <Reference Include="FworkHgi, Version=2021.3.1.6, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
+      <HintPath>..\..\..\HGInetERP\OtroTronco\HGInetFramework\bin\Debug\FworkHgi.dll</HintPath>
     </Reference>
     <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>

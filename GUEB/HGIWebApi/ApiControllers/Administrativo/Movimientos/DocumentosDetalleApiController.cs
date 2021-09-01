@@ -40,7 +40,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 				}
 
-				HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle _detalle = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle(auth);				
+				HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle _detalle = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle(auth);
 
 				//Guardamos registro
 				TblDocumentosDetalle.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
@@ -539,6 +539,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				documento.DatFecha4,
 				documento.IntBodega,
 				documento.IntPedido,
+				documento.IntCartera,
 				detalles = documento.TblDetalleDocumentos.Select(det => new
 				{
 					det.IntTransaccion,

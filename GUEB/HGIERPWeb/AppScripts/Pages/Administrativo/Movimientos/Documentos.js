@@ -47,7 +47,9 @@ var configuracion_transaccion_documento = {
 	det_capturar_costo: false,
 	encabezado_maneja_bodega: false,
 	encabezado_maneja_pedido: false,
-	encabezado_pedido_transaccion: ""
+	encabezado_pedido_transaccion: "",
+	encabezado_captura_cartera: false,
+	encabezado_cartera_predeterminada: false
 };
 var documento_maneja_consecutivo = false;
 var txt_hgi_Documento_Referencia1 = "";
@@ -875,6 +877,20 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}]
 	});
 
+
+	$("#txtDocumento_Cartera").dxCheckBox({
+		value: false,
+		tabIndex: 3,
+		accessKey: "txtDocumento_Cartera",
+		onValueChanged: function (data) {
+			txt_hgi_DocRef = data.value;
+		},
+		onKeyDown: function (data) {
+			if (data.event.key == "Enter") {
+				TeclaEnterDocumento("txtDocumento_Cartera");
+			}
+		}
+	});
 	//Fecha del documento
 	$("#txtDocumento_Fecha").dxDateBox({
 		value: txt_hgi_Documento_fecha,
@@ -1354,11 +1370,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							min: configuracion_transaccion_documento.det_cantidad_minima,
 							message: "La cantidad minima es " + configuracion_transaccion_documento.det_cantidad_minima
 						},
-						 {
-						 	type: "stringLength",
-						 	max: 50,
-						 	message: "Producto invalido"
-						 }]
+						{
+							type: "stringLength",
+							max: 50,
+							message: "Producto invalido"
+						}]
 					}).appendTo(container);
 				}
 			},
@@ -2390,6 +2406,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			value: (data.StrReferencia1 == null || data.StrReferencia1 == "") ? "" : data.StrReferencia1,
 		});
 
+		$("#txtDocumento_Cartera").dxCheckBox({ value: data.IntCartera });
+
 
 		if (data.StrFormaDePagoDian > 0) {
 			Set_Documento_FormasPagoDIAN(data.StrFormaDePagoDian);
@@ -2881,7 +2899,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			StrObservaciones: txt_hgi_documento_observaciones,
 			StrReferencia1: txt_hgi_Documento_Referencia1,
 			IntBodega: txt_hgi_Documento_Bodega,
-			IntPedido: txt_hgi_Documento_Pedido
+			IntPedido: txt_hgi_Documento_Pedido,
+			IntCartera: ($("#txtDocumento_Cartera").dxCheckBox("instance").option().value) ? 1 : 0
 		});
 
 		if (txt_hgi_Documento_idSeguridad == "" || txt_hgi_Documento_idSeguridad == undefined) {
@@ -3066,6 +3085,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			txt_hgi_Documento_transaccion_ref = "0";
 		}
 
+
+		$("#txtDocumento_Cartera").dxCheckBox({ disabled: !datos.encabezado_captura_cartera });
+		$("#txtDocumento_Cartera").dxCheckBox({ value: datos.encabezado_cartera_predeterminada });
+
+
 		$("#txtDocumento_Fecha").dxDateBox(
 		{
 			disabled: !datos.fecha_doc,
@@ -3187,6 +3211,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					setTimeout(function () { $('#txt_filtro_Documento_Bodega').focus(); }, intervalo_cambio);
 					break;
 				}
+				if (configuracion_transaccion_documento.encabezado_captura_cartera) {
+					setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
+					break;
+				}
 				if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
 					setTimeout(function () { $('#txt_filtro_Documento_Pedido').focus(); }, intervalo_cambio);
 					break;
@@ -3224,6 +3252,47 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 				break;
 			case "txt_filtro_Documento_Bodega":
+				if (configuracion_transaccion_documento.encabezado_captura_cartera) {
+					setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
+					break;
+				}
+				if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
+					setTimeout(function () { $('#txt_filtro_Documento_Pedido').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a transaccion referencia
+				if (configuracion_transaccion_documento.codigo_transaccion_aux) {
+					setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a documento referencia
+				if (configuracion_transaccion_documento.documento_referencia) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a fecha documento
+				if (configuracion_transaccion_documento.fecha_doc) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a fecha vence
+				if (configuracion_transaccion_documento.fecha_vence) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a plazo
+				if (configuracion_transaccion_documento.plazo_doc) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a Descuento
+				if (configuracion_transaccion_documento.descuento) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+					break;
+				}
+
+				break;
+			case "txtDocumento_Cartera":
 				if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
 					setTimeout(function () { $('#txt_filtro_Documento_Pedido').focus(); }, intervalo_cambio);
 					break;
@@ -3625,6 +3694,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
 			Actualiza_TabIndex_Documento_Bodega(index);
+			index += 1;
+		}
+		if (configuracion_transaccion_documento.encabezado_captura_cartera) {
+			$("#txtDocumento_Cartera").dxCheckBox({ tabIndex: index });
 			index += 1;
 		}
 		if (configuracion_transaccion_documento.encabezado_maneja_pedido) {

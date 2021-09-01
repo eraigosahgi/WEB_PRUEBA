@@ -806,7 +806,9 @@ namespace HGIWebApi.ApiControllers
 					valida_precio_minimo = (transaccion.IntValidaPrecio1 == 1) ? true : false,
 					encabezado_maneja_bodega = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntBodega == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa la bodega
 					encabezado_maneja_pedido = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntPedido == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa el pedido
-					encabezado_pedido_transaccion = transaccion.IntTransaccionPedido
+					encabezado_pedido_transaccion = transaccion.IntTransaccionPedido,
+					encabezado_captura_cartera = (transaccion.IntCapCartera == 1) ? true : false,
+					encabezado_cartera_predeterminada = (transaccion.IntDefaultCartera == 1) ? true : false
 				};
 
 				//Respuesta exitosa

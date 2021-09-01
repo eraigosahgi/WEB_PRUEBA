@@ -206,6 +206,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.StrReferencia1 = objeto.StrReferencia1;
 					objeto_bd.IntBodega = objeto.IntBodega;
 					objeto_bd.IntPedido = objeto.IntPedido;
+					objeto_bd.IntCartera = objeto.IntCartera;
 
 					RecalcularValores(objeto_bd);
 
