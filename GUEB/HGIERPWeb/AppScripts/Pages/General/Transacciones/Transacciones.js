@@ -2313,7 +2313,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_CuentaCobrar").dxCheckBox({
         //tabIndex: opcion_permiso + 1015,
         text: 'Cuenta por cobrar',
-        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2327,7 +2326,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_CuentaPagar").dxCheckBox({
         //  tabIndex: opcion_permiso + 1015,
         text: 'Cuentas por pagar',
-        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2341,7 +2339,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_CapturaCartera").dxCheckBox({
         //  tabIndex: opcion_permiso + 1015,
         text: 'Captura Cartera',
-        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2371,7 +2368,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_CarteraPredeterm").dxCheckBox({
         //  tabIndex: opcion_permiso + 1015,
         text: 'Cartera Predeterm',
-        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2388,7 +2384,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         //tabIndex: opcion_permiso + 1019,
         items: datos_totalneto,
         layout: "horizontal",
-        visible: false,
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
         onValueChanged: function (data) {
@@ -2439,6 +2434,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_CapturaValorT").dxCheckBox({
         //  tabIndex: opcion_permiso + 1015,
         text: 'Captura valor Total',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2452,6 +2448,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_TotalManual").dxCheckBox({
         //   tabIndex: opcion_permiso + 1015,
         text: 'Total manual',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2465,6 +2462,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_MuestraCantidadK").dxCheckBox({
         //  tabIndex: opcion_permiso + 1015,
         text: 'Muestra cantidad K',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2479,6 +2477,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_Fletes").dxCheckBox({
         //   tabIndex: opcion_permiso + 1015,
         text: 'Fletes',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2492,6 +2491,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_IvaEnFletes").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Iva en fletes',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2505,6 +2505,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_FleteXCiudad").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Flete X ciudad',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2558,6 +2559,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_ValidaPrecioMinimo").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Valida precio mínimo',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2572,6 +2574,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_ActualizaMoneda").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Actualiza moneda',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2586,6 +2589,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_CargarConF8").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Cargar con F8',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2600,6 +2604,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_Ajuste").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Ajuste',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2800,6 +2805,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_CapturaCosto").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Captura Costo',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2813,6 +2819,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_ImpuestosCosto").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Impuestos Costo',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2826,6 +2833,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Valida_Costo").dxRadioGroup({
         tabIndex: opcion_permiso + 1019,
         items: datos_valida_costo,
+        visible: false,
         layout: "vertical",
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
