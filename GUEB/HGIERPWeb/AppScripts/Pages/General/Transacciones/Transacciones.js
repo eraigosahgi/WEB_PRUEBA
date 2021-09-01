@@ -122,7 +122,7 @@ Datos_Permite_Ajuste = 0;
 Datos_Validad_Cantidad = 0;
 Datos_Unidad_Media = 0;
 Datos_CambiarVr_Unitario = 0;
-Datos_Regresaba_Doc = 0;
+Datos_Regraba_Doc = 0;
 Datos_Muestra_Costo = 0;
 Datos_Captura_Costo = 0;
 Datos_Impuestos_Costo = 0;
@@ -993,7 +993,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
                     $("#TxtTransaccion_Cartera_PermitePago").dxCheckBox({ tabIndex: opcion_permiso + 70 });
 
-                    CargarTransaccion(opcion_permiso + 71);
+                    //CargarTransaccion(opcion_permiso + 71);
 
                     $("#TxtTransaccion_Cartera_CapturaValorT").dxCheckBox({ tabIndex: opcion_permiso + 72 });
                     $("#TxtTransaccion_Cartera_TotalManual").dxCheckBox({ tabIndex: opcion_permiso + 73 });
@@ -1037,7 +1037,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_Validad_Cantidad").dxCheckBox({ tabIndex: 91 });
                     $("#TxtTransaccion_Unidad_Media").dxCheckBox({ tabIndex: 92 });
                     $("#TxtTransaccion_CambiaVr_Unitario").dxCheckBox({ tabIndex: 93 });
-                    $("#TxtTransaccion_Regresaba_Doc").dxCheckBox({ tabIndex: 94 });
+                    $("#TxtTransaccion_Regraba_Doc").dxCheckBox({ tabIndex: 94 });
                     $("#TxtTransaccion_MuestraCosto").dxCheckBox({ tabIndex: 95 });
                     $("#TxtTransaccion_CapturaCosto").dxCheckBox({ tabIndex: 96 });
                     $("#TxtTransaccion_ImpuestosCosto").dxCheckBox({ tabIndex: 97 });
@@ -1064,7 +1064,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_BodegaAux").dxCheckBox({ tabIndex: 103 });
                     $("#TxtTransaccion_TerceroAux").dxCheckBox({ tabIndex: 104 });
                     $("#TxtTransaccion_DocAuxCartera").dxCheckBox({ tabIndex: 105 });
-                    CargarTransaccionPedidos(106);
+                    //CargarTransaccionPedidos(106);
                     $("#TxtTransaccion_Porcentaje").dxNumberBox({ tabIndex: 107 });
 
 
@@ -1139,7 +1139,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_TerceroRefCia").dxCheckBox({ tabIndex: 147 });
                     $("#TxtTransaccion_TextoNombre").dxTextBox({ tabIndex: 148 });
                     $("#TxtTransaccion_AdjuntaFormatoPDF").dxCheckBox({ tabIndex: 149 });
-                    CargarTipoTercero(150);
+                    //CargarTipoTercero(150);
 
                     //Pagos
 
@@ -1261,23 +1261,23 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
         //Transacción
 
-        function CargarTransaccion(index) {
-            SrvTransacciones.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_TxtTransaccion_Cartera_Transaccion(data);
-                Actualiza_TabIndex_TxtTransaccion_Cartera_Transaccion(index);
-            });
-        }
+        //function CargarTransaccion(index) {
+        //    SrvTransacciones.ObtenerSinPermiso().then(function (data) {
+        //        Actualiza_Maestro_TxtTransaccion_Cartera_Transaccion(data);
+        //        Actualiza_TabIndex_TxtTransaccion_Cartera_Transaccion(index);
+        //    });
+        //}
 
 
 
         //Transacción
 
-        function CargarTransaccionPedidos(index) {
-            SrvTransacciones.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_TxtTransaccion_TransaccionPedidos(data);
-                Actualiza_TabIndex_TxtTransaccion_TransaccionPedidos(index);
-            });
-        }
+        //function CargarTransaccionPedidos(index) {
+        //    SrvTransacciones.ObtenerSinPermiso().then(function (data) {
+        //        Actualiza_Maestro_TxtTransaccion_TransaccionPedidos(data);
+        //        Actualiza_TabIndex_TxtTransaccion_TransaccionPedidos(index);
+        //    });
+        //}
 
 
 
@@ -1291,12 +1291,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
 
         //Tipo Tercero
-        function CargarTipoTercero(index) {
-            SrvTiposTerceros.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_TipoTercero(data);
-                Actualiza_TabIndex_TipoTercero(index);
-            });
-        }
+        //function CargarTipoTercero(index) {
+        //    SrvTiposTerceros.ObtenerSinPermiso().then(function (data) {
+        //        Actualiza_Maestro_TipoTercero(data);
+        //        Actualiza_TabIndex_TipoTercero(index);
+        //    });
+        //}
 
 
         //Dian
@@ -1466,6 +1466,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     $("#TxtTransaccion_PuntoVenta").dxCheckBox({
         tabIndex: opcion_permiso + 100,
+        visible: false,
         text: 'Punto Venta',
         onValueChanged: function (data) {
             Datos_PuntoVenta = (data.value == true || data.value == "1") ? 1 : 0;
@@ -1477,6 +1478,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_ValidacionF3").dxSelectBox({
             tabIndex: opcion_permiso + 100,
             dataSource: Datos,
+            visible: false,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
             value: 0,
@@ -1580,6 +1582,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_NoControlPeriodo").dxCheckBox({
         //tabIndex: opcion_permiso + 1006,
         text: 'No Control Periodo',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1592,6 +1595,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_ValidaDocRef").dxCheckBox({
         //tabIndex: opcion_permiso + 1006,
         text: 'Valida Doc Ref',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1604,6 +1608,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_ControlCambios").dxCheckBox({
         //tabIndex: opcion_permiso + 1006,
         text: 'Control Cambios',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1618,6 +1623,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Visible").dxCheckBox({
         tabIndex: opcion_permiso + 7,
         text: 'Visible',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1647,6 +1653,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_ImprimeCantidad").dxCheckBox({
         //tabIndex: opcion_permiso + 1006,
         text: 'Imprime Cantidad 0',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1659,6 +1666,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_EmailAutomatico").dxCheckBox({
         //tabIndex: opcion_permiso + 1006,
         text: 'Email Automático',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1671,6 +1679,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_ImpresionLote").dxCheckBox({
         //tabIndex: opcion_permiso + 1006,
         text: 'Impresión Lote',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1683,6 +1692,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_ValidaEstado").dxCheckBox({
         //tabIndex: opcion_permiso + 1006,
         text: 'Valida Estado',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1704,6 +1714,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Sucursal").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Sucursal',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1717,6 +1728,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_CCosto").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Centro. Costo',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1729,6 +1741,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_SubCCosto").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'SubCentro. Costo',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1741,6 +1754,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Clase").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Clase',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1753,6 +1767,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Vendedor").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Vendedor',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1765,6 +1780,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_VendedorUsuario").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Vendedor Usuario',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1777,6 +1793,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Dependencia").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Dependencia',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1789,6 +1806,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Imagenes").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Imagenes',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1802,6 +1820,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Casos").dxCheckBox({
         // tabIndex: opcion_permiso + 1007,
         text: 'Casos',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1843,6 +1862,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Doc_Pagos").dxCheckBox({
         // tabIndex: opcion_permiso + 1007,
         text: 'Pagos',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1894,6 +1914,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Doc_Bodega_Aux").dxCheckBox({
         //tabIndex: opcion_permiso + 1010,
         text: 'Bodega Aux',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1907,6 +1928,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Doc_Tipo_Evento").dxCheckBox({
         // tabIndex: opcion_permiso + 1010,
         text: 'Tipo Evento',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1925,6 +1947,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Detalle_Sucursal").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Sucursal',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1937,6 +1960,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Detalle_CCosto").dxCheckBox({
         // tabIndex: opcion_permiso + 1007,
         text: 'Centro. Costo',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1949,6 +1973,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Detalle_SubCCosto").dxCheckBox({
         // tabIndex: opcion_permiso + 1007,
         text: 'SubCentro. Costo',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1962,6 +1987,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Detalle_Vendedor").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Vendedor',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1974,6 +2000,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Detalle_Tercero").dxCheckBox({
         // tabIndex: opcion_permiso + 1007,
         text: 'Tercero',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1986,6 +2013,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Detalle_Dependencia").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Dependencia',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1998,6 +2026,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Detalle_Existencias").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Existencias',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2010,6 +2039,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Detalle_Bodega").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Bodega',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2035,6 +2065,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Detalle_Maneja_Doc_Ref").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Maneja Doc Ref',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2130,7 +2161,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     $("#TxtTransaccion_Tribu_BasesTrip").dxCheckBox({
         //tabIndex: opcion_permiso + 1015,
-        text: 'Bases Trip x Ter Ref',
+        text: 'Bases Trib x Ter Ref',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2144,6 +2176,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Tribu_Iva_Monofasico").dxCheckBox({
         // tabIndex: opcion_permiso + 1015,
         text: 'Iva Monofásico',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2238,7 +2271,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
         onValueChanged: function (data) {
-            Datos_ControlConsecutivo = data.value;
+            Datos_Doc_Consecutivo = data.value;
         }
     });
 
@@ -2280,6 +2313,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_CuentaCobrar").dxCheckBox({
         //tabIndex: opcion_permiso + 1015,
         text: 'Cuenta por cobrar',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2293,6 +2327,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_CuentaPagar").dxCheckBox({
         //  tabIndex: opcion_permiso + 1015,
         text: 'Cuentas por pagar',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2306,6 +2341,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_CapturaCartera").dxCheckBox({
         //  tabIndex: opcion_permiso + 1015,
         text: 'Captura Cartera',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2319,6 +2355,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_CapturaCarteraOtroPeriodo").dxCheckBox({
         // tabIndex: opcion_permiso + 1015,
         text: 'Captura Cartera Otro Periodo',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2334,6 +2371,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_CarteraPredeterm").dxCheckBox({
         //  tabIndex: opcion_permiso + 1015,
         text: 'Cartera Predeterm',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2350,6 +2388,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         //tabIndex: opcion_permiso + 1019,
         items: datos_totalneto,
         layout: "horizontal",
+        visible: false,
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
         onValueChanged: function (data) {
@@ -2369,6 +2408,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Cartera_PermitePago").dxCheckBox({
         // tabIndex: opcion_permiso + 1015,
         text: 'Cartera Permite Pago',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2383,6 +2423,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     SrvComboTabla.ObtenerFiltro({
         Titulo: "Transacción",
+        visible: false,
         Nombre: 'TxtTransaccion_Cartera_Transaccion',
         urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
         ValidarVacio: true,
@@ -2667,6 +2708,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_PermiteAjuste").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Permite Ajuste',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2697,6 +2739,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Unidad_Media").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Unidad Media',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2711,6 +2754,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_CambiaVr_Unitario").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Cambiar Vr Unitario',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2722,16 +2766,17 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
 
-    $("#TxtTransaccion_Regresaba_Doc").dxCheckBox({
+    $("#TxtTransaccion_Regraba_Doc").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
-        text: 'Regresaba Doc',
+        text: 'Regraba Doc',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
             else
                 data.value = 0;
 
-            Datos_Regresaba_Doc = data.value;
+            Datos_Regraba_Doc = data.value;
         }
     });
 
@@ -2794,17 +2839,34 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
     $("#TxtTransaccion_ManejaPedido").dxCheckBox({
-        tabIndex: opcion_permiso + 1015,
+        tabIndex: opcion_permiso + 1040,
         text: 'Maneja Pedido',
         onValueChanged: function (data) {
-            if (data.value == true)
-                data.value = 1;
-            else
-                data.value = 0;
-
-            Datos_ManejaPedido = data.value;
-        }
+            Datos_ManejaPedido = (data.value) ? 1 : 0;
+        },
     });
+
+
+
+
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: "Transacción",
+        Nombre: 'TxtTransaccion_Transaccion',
+        urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 9,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        //Grupo_Validacion: GrupoValidarTransaccionGestion
+    }).then(function (Datos) {
+        $scope.TxtTransaccion_Transaccion = Datos;
+        setTimeout(function () {
+            //Bloquear_Transaccion();
+        }, 1400);
+
+    });
+
 
     $("#TxtTransaccion_Pedido").dxSelectBox({
         dataSource: new DevExpress.data.ArrayStore({
@@ -2839,6 +2901,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_GeneraDocAux").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Genera Doc Aux',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2852,6 +2915,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_BodegaAux").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Bodega Aux',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2866,6 +2930,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_TerceroAux").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Tercero Aux',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2879,6 +2944,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_DocAuxCartera").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Doc Aux Cartera',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2890,23 +2956,25 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
 
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Transacción",
-        Nombre: 'TxtTransaccion_TransaccionPedidos',
-        urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
-        ValidarVacio: true,
-        index: 9,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        //Grupo_Validacion: GrupoValidarTransaccionGestion
-    }).then(function (Datos) {
-        $scope.TxtTransaccion_TransaccionPedidos = Datos;
-    });
+    //SrvComboTabla.ObtenerFiltro({
+    //    Titulo: "Transacción",
+    //    visible: false,
+    //    Nombre: 'TxtTransaccion_TransaccionPedidos',
+    //    urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+    //    ValidarVacio: true,
+    //    index: 9,
+    //    LargoCodigo: 3,
+    //    LargoTexto: 9,
+    //    //Grupo_Validacion: GrupoValidarTransaccionGestion
+    //}).then(function (Datos) {
+    //    $scope.TxtTransaccion_TransaccionPedidos = Datos;
+    //});
 
 
 
     $("#TxtTransaccion_Porcentaje").dxNumberBox({
         format: "#,##0.##%",
+        visible: false,
         tabIndex: opcion_permiso + 1018,
         onValueChanged: function (data) {
             Datos_porcentaje = data.value;
@@ -3258,6 +3326,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Parametros_Referencia2").dxCheckBox({
         tabIndex: opcion_permiso + 1040,
         text: 'Referencia 2',
+        visible: false,
         onValueChanged: function (data) {
             Datos_Parametros_TReferencia2 = (data.value) ? 1 : 0;
 
@@ -3278,6 +3347,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Texto2").dxTextBox({
         tabIndex: opcion_permiso + 1037,
         name: "ParametroTexto2",
+        visible: false,
         onValueChanged: function (data) {
             Datos_Texto2 = data.value;
         }
@@ -3287,6 +3357,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Parametros_AlfaRef2").dxCheckBox({
         tabIndex: opcion_permiso + 1040,
         text: 'Alfa 2',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -3299,6 +3370,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Parametros_Referencia3").dxCheckBox({
         tabIndex: opcion_permiso + 1040,
         text: 'Referencia 3',
+        visible: false,
         onValueChanged: function (data) {
             Datos_Parametros_TReferencia3 = (data.value) ? 1 : 0;
 
@@ -3319,6 +3391,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Texto3").dxTextBox({
         tabIndex: opcion_permiso + 1037,
         name: "ParametroTexto3",
+        visible: false,
         onValueChanged: function (data) {
             Datos_Texto3 = data.value;
 
@@ -3330,6 +3403,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Parametros_AlfaRef3").dxCheckBox({
         tabIndex: opcion_permiso + 1040,
         text: 'Alfa 3',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -3420,6 +3494,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }),
         displayExpr: "Descripcion",
         valueExpr: "ID",
+        visible: false,
         tabIndex: 25301172,
         onValueChanged: function (data) {
             Datos_TextoDoc = data.value;
@@ -3433,6 +3508,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_TerceroRefCia").dxCheckBox({
         tabIndex: opcion_permiso + 1040,
         text: 'Tercero RefCia ',
+        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -3446,6 +3522,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_TextoNombre").dxTextBox({
         tabIndex: opcion_permiso + 1037,
         name: "Texto",
+        visible: false,
         onValueChanged: function (data) {
             Datos_TextoNombre = data.value;
         }
@@ -3460,6 +3537,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         ValidarVacio: true,
         index: 9,
         LargoCodigo: 3,
+        visible: false,
         LargoTexto: 9,
         EsFiltro: true,
         //Grupo_Validacion: GrupoValidarTransaccionGestion
@@ -3474,6 +3552,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     $("#TxtTransaccion_AdjuntaFormatoPDF").dxCheckBox({
         tabIndex: opcion_permiso + 1040,
+        visible: false,
         text: 'Adjunta el documento en formato PDF ',
         onValueChanged: function (data) {
             if (data.value == true)
@@ -4014,7 +4093,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrDescripcion: Datos_Descripcion,
                 IntCausacion: Datos_Tipo_Causacion,
                 IntPuntoVenta: Datos_PuntoVenta,
-                IntPagoF3: Datos_Validacion_F3,
+                //IntPagoF3: Datos_Validacion_F3,
                 IntCuadre: txt_hgi_Cuadre,
                 IntOperacionDoc: txt_hgi_OperacionDoc,
                 IntTipoDocumentoElectronico: txt_hgi_TipoDocElectronico,
@@ -4093,7 +4172,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntDefaultCartera: Datos_Cartera_CarteraPredeterm,
                 IntSoloNeto: Datos_IntSoloNeto,
                 IntPermitePago: Datos_Cartera_PermitePago,
-                IntTipoReciboPago: txt_hgi_TxtTransaccion_Cartera_Transaccion,
+                //IntTipoReciboPago: txt_hgi_TxtTransaccion_Cartera_Transaccion,
                 IntCapturaTotal: Datos_Cartera_CapturaValorT,
                 IntTotalesManual: Datos_Cartera_TotalManual,
                 IntMuestraCantidad: Datos_Cartera_MuestraCantidadK,
@@ -4119,7 +4198,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntValidaCantidad: Datos_Validad_Cantidad,
                 IntUndMedida: Datos_Unidad_Media,
                 IntCambiaVrUnitario: Datos_CambiarVr_Unitario,
-                IntRegrabaDoc: Datos_Regresaba_Doc,
+                IntRegrabaDoc: Datos_Regraba_Doc,
                 IntMuestraCosto: Datos_Muestra_Costo,
                 IntCapturaCosto: Datos_Captura_Costo,
                 IntIvaenCosto: Datos_Impuestos_Costo,
@@ -4134,7 +4213,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntBodegaAux: Datos_BodegaAux,
                 IntDocumentoAuxTerceroAux: Datos_TerceroAux,
                 IntGenDocumentoCar: Datos_DocAuxCartera,
-                IntTransaccionGenDocumento: txt_hgi_TxtTransaccion_TransaccionPedidos,
+                //IntTransaccionGenDocumento: txt_hgi_TxtTransaccion_TransaccionPedidos,
                 IntPorcentajeGen: Datos_porcentaje,
 
 
@@ -4184,7 +4263,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntMuestraTexto1: Datos_TextoDoc,
                 IntTerceroRfcia: Datos_Parametros_TerceroRefCia,
                 StrNombreTerceroRef: Datos_TextoNombre,
-                StrTipoTerceroRef: txt_hgi_TipoTercero,
+                //StrTipoTerceroRef: txt_hgi_TipoTercero,
                 IntSmartPdfAdjunto: Datos_Parametros_AdjuntaFormatoPDF,
 
 
@@ -4271,7 +4350,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrDescripcion: Datos_Descripcion,
                 IntCausacion: Datos_Tipo_Causacion,
                 IntPuntoVenta: Datos_PuntoVenta,
-                IntPagoF3: Datos_Validacion_F3,
+                //IntPagoF3: Datos_Validacion_F3,
                 IntCuadre: txt_hgi_Cuadre,
                 IntOperacionDoc: txt_hgi_OperacionDoc,
                 IntTipoDocumentoElectronico: txt_hgi_TipoDocElectronico,
@@ -4345,7 +4424,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntDefaultCartera: Datos_Cartera_CarteraPredeterm,
                 IntSoloNeto: Datos_IntSoloNeto,
                 IntPermitePago: Datos_Cartera_PermitePago,
-                IntTipoReciboPago: txt_hgi_TxtTransaccion_Cartera_Transaccion,
+                //IntTipoReciboPago: txt_hgi_TxtTransaccion_Cartera_Transaccion,
                 IntCapturaTotal: Datos_Cartera_CapturaValorT,
                 IntTotalesManual: Datos_Cartera_TotalManual,
                 IntMuestraCantidad: Datos_Cartera_MuestraCantidadK,
@@ -4369,7 +4448,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntValidaCantidad: Datos_Validad_Cantidad,
                 IntUndMedida: Datos_Unidad_Media,
                 IntCambiaVrUnitario: Datos_CambiarVr_Unitario,
-                IntRegrabaDoc: Datos_Regresaba_Doc,
+                IntRegrabaDoc: Datos_Regraba_Doc,
                 IntMuestraCosto: Datos_Muestra_Costo,
                 IntCapturaCosto: Datos_Captura_Costo,
                 IntIvaenCosto: Datos_Impuestos_Costo,
@@ -4384,7 +4463,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntBodegaAux: Datos_BodegaAux,
                 IntDocumentoAuxTerceroAux: Datos_TerceroAux,
                 IntGenDocumentoCar: Datos_DocAuxCartera,
-                IntTransaccionGenDocumento: txt_hgi_TxtTransaccion_TransaccionPedidos,
+                //IntTransaccionGenDocumento: txt_hgi_TxtTransaccion_TransaccionPedidos,
                 IntPorcentajeGen: Datos_porcentaje,
 
 
@@ -4435,7 +4514,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntMuestraTexto1: Datos_TextoDoc,
                 IntTerceroRfcia: Datos_Parametros_TerceroRefCia,
                 StrNombreTerceroRef: Datos_TextoNombre,
-                StrTipoTerceroRef: txt_hgi_TipoTercero,
+                //StrTipoTerceroRef: txt_hgi_TipoTercero,
                 IntSmartPdfAdjunto: Datos_Parametros_AdjuntaFormatoPDF,
 
                 //pagos
@@ -4582,7 +4661,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
             }
             $("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: data.IntPuntoVenta });
-            $("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: Lista_Datos_Validacion_F3[SeleccionarItem(Lista_Datos_Validacion_F3, data.IntPagoF3)].Codigo });
+            //$("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: Lista_Datos_Validacion_F3[SeleccionarItem(Lista_Datos_Validacion_F3, data.IntPagoF3)].Codigo });
             $("#TxtTransaccion_ControlFecha").dxCheckBox({ value: data.IntContFecha });
             $("#TxtTransaccion_BloqueoFecha").dxCheckBox({ value: data.IntBloqueoFecha });
             $("#TxtTransaccion_NoControlPeriodo").dxCheckBox({ value: data.IntControlPeriodo });
@@ -4632,7 +4711,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Cartera_CarteraPredeterm").dxCheckBox({ value: data.IntDefaultCartera });
             $("#TxtTransaccion_Cartera_TotalNeto").dxRadioGroup({ value: data.IntSoloNeto });
             $("#TxtTransaccion_Cartera_PermitePago").dxCheckBox({ value: data.IntPermitePago });
-            Set_TxtTransaccion_Cartera_Transaccion(data.IntTipoReciboPago);
+            //Set_TxtTransaccion_Cartera_Transaccion(data.IntTipoReciboPago);
             $("#TxtTransaccion_Cartera_CapturaValorT").dxCheckBox({ value: data.IntCapturaTotal });
             $("#TxtTransaccion_Cartera_TotalManual").dxCheckBox({ value: data.IntTotalesManual });
             $("#TxtTransaccion_Cartera_MuestraCantidadK").dxCheckBox({ value: data.IntMuestraCantidad });
@@ -4651,16 +4730,16 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //Inventarios
             $("#txtTransaccion_TipoMvto").dxSelectBox({ value: data.IntTipoTransaccion });
             $("#txtTransaccion_Costeo").dxSelectBox({ value: data.IntTipoCosteo });
-        	try {
-        		$("#TxtTransaccion_Control_Existencias").dxRadioGroup({ value: datos_control_existencias[SeleccionarItem(datos_control_existencias, data.IntControlExistencias)].Codigo });
-        	} catch (e) {
+            try {
+                $("#TxtTransaccion_Control_Existencias").dxRadioGroup({ value: datos_control_existencias[SeleccionarItem(datos_control_existencias, data.IntControlExistencias)].Codigo });
+            } catch (e) {
 
-        	}
+            }
             $("#TxtTransaccion_PermiteAjuste").dxCheckBox({ value: data.IntPermiteAjuste });
             $("#TxtTransaccion_Validad_Cantidad").dxCheckBox({ value: data.IntValidaCantidad });
             $("#TxtTransaccion_Unidad_Media").dxCheckBox({ value: data.IntUndMedida });
             $("#TxtTransaccion_CambiaVr_Unitario").dxCheckBox({ value: data.IntCambiaVrUnitario });
-            $("#TxtTransaccion_Regresaba_Doc").dxCheckBox({ value: data.IntRegrabaDoc });
+            $("#TxtTransaccion_Regraba_Doc").dxCheckBox({ value: data.IntRegrabaDoc });
             $("#TxtTransaccion_MuestraCosto").dxCheckBox({ value: data.IntMuestraCosto });
             $("#TxtTransaccion_CapturaCosto").dxCheckBox({ value: data.IntCapturaCosto });
             $("#TxtTransaccion_ImpuestosCosto").dxCheckBox({ value: data.IntIvaenCosto });
@@ -4675,7 +4754,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_BodegaAux").dxCheckBox({ value: data.IntBodegaAux });
             $("#TxtTransaccion_TerceroAux").dxCheckBox({ value: data.IntDocumentoAuxTerceroAux });
             $("#TxtTransaccion_DocAuxCartera").dxCheckBox({ value: data.IntGenDocumentoCar });
-            Set_TxtTransaccion_TransaccionPedidos(data.IntTransaccionGenDocumento);
+            //Set_TxtTransaccion_TransaccionPedidos(data.IntTransaccionGenDocumento);
             $("#TxtTransaccion_Porcentaje").dxNumberBox({ value: data.IntPorcentajeGen });
 
 
@@ -4715,14 +4794,19 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_TerceroRefCia").dxCheckBox({ value: data.IntTerceroRfcia });
             $("#TxtTransaccion_TextoNombre").dxTextBox({ value: data.StrNombreTerceroRef });
 
-            Set_TipoTercero(data.StrTipoTerceroRef);
+            //Set_TipoTercero(data.StrTipoTerceroRef);
             $("#TxtTransaccion_AdjuntaFormatoPDF").dxCheckBox({ value: data.IntSmartPdfAdjunto });
 
 
 
 
             //pagos
-            $("#TxtTransaccion_Pagos_AplicaA").dxRadioGroup({ value: datos_AplicaA[SeleccionarItem(datos_AplicaA, data.IntTipoPago)].Codigo });
+            try {
+                $("#TxtTransaccion_Pagos_AplicaA").dxRadioGroup({ value: datos_AplicaA[SeleccionarItem(datos_AplicaA, data.IntTipoPago)].Codigo });
+            } catch (e) {
+
+            }
+
             $("#TxtTransaccion_Pagos_TerceroDetalle").dxCheckBox({ value: data.IntNit });
             $("#TxtTransaccion_Pagos_Tercero2Detalle").dxCheckBox({ value: data.IntTercero2Detalle });
             $("#TxtTransaccion_Pagos_Cuenta").dxCheckBox({ value: data.IntCuenta });
@@ -4876,7 +4960,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //Campos General
             $("#txtTransaccion_Tipo").dxSelectBox({ value: "0" });
             $("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: "" });
-            $("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: "0" });
+            //$("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: "0" });
 
             $("#TxtTransaccion_ControlFecha").dxCheckBox({ value: "" });
             $("#TxtTransaccion_BloqueoFecha").dxCheckBox({ value: "" });
@@ -4927,7 +5011,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Cartera_CarteraPredeterm").dxCheckBox({ value: 1 });
             $("#TxtTransaccion_Cartera_TotalNeto").dxRadioGroup({ value: 0 });
             $("#TxtTransaccion_Cartera_PermitePago").dxCheckBox({ value: "" });
-            Set_TxtTransaccion_Cartera_Transaccion("03A");
+            //Set_TxtTransaccion_Cartera_Transaccion("03A");
             $("#TxtTransaccion_Cartera_CapturaValorT").dxCheckBox({ value: "" });
             $("#TxtTransaccion_Cartera_TotalManual").dxCheckBox({ value: "" });
             $("#TxtTransaccion_Cartera_MuestraCantidadK").dxCheckBox({ value: "" });
@@ -4949,7 +5033,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Validad_Cantidad").dxCheckBox({ value: "" });
             $("#TxtTransaccion_Unidad_Media").dxCheckBox({ value: "" });
             $("#TxtTransaccion_CambiaVr_Unitario").dxCheckBox({ value: "" });
-            $("#TxtTransaccion_Regresaba_Doc").dxCheckBox({ value: "" });
+            $("#TxtTransaccion_Regraba_Doc").dxCheckBox({ value: "" });
             $("#TxtTransaccion_MuestraCosto").dxCheckBox({ value: "" });
             $("#TxtTransaccion_CapturaCosto").dxCheckBox({ value: "" });
             $("#TxtTransaccion_ImpuestosCosto").dxCheckBox({ value: "" });
@@ -4964,7 +5048,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_BodegaAux").dxCheckBox({ value: "" });
             $("#TxtTransaccion_TerceroAux").dxCheckBox({ value: "" });
             $("#TxtTransaccion_DocAuxCartera").dxCheckBox({ value: "" });
-            Set_TxtTransaccion_TransaccionPedidos("03A");
+            //Set_TxtTransaccion_TransaccionPedidos("03A");
             $("#TxtTransaccion_Porcentaje").dxNumberBox({ value: 0 });
 
             //Dian
@@ -5004,7 +5088,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Texto_Doc").dxSelectBox({ value: 0 });
             $("#TxtTransaccion_TerceroRefCia").dxCheckBox({ value: "" });
             $("#TxtTransaccion_TextoNombre").dxTextBox({ value: "" });
-            Set_TipoTercero("*");
+            //Set_TipoTercero("*");
             $("#TxtTransaccion_AdjuntaFormatoPDF").dxCheckBox({ value: "" });
 
 
@@ -5851,9 +5935,7 @@ var datos_plazo = [
 
 var datos_consecutivo = [
 { Codigo: 0, Descripcion: 'Al Grabar', },
-{
-    Codigo: 1, Descripcion: 'Al Imprimir',
-},
+{ Codigo: 1, Descripcion: 'Al Imprimir', },
 ];
 
 
@@ -5915,8 +5997,8 @@ var datos_tipo_mvto = [
     { ID: 0, Descripcion: "Saldo Inicial" },
     { ID: 1, Descripcion: "Entrada" },
     { ID: 2, Descripcion: "No Kardex" },
-    { ID: 3, Descripcion: "Traslado" },
-    { ID: 4, Descripcion: "Salida" },
+    //{ ID: 3, Descripcion: "Traslado" },
+    { ID: 3, Descripcion: "Salida" },
 
 ];
 

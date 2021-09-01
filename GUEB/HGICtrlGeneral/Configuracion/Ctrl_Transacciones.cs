@@ -128,6 +128,8 @@ namespace HGICtrlGeneral.Configuracion
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
+                objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
                 objeto = Convertir(objeto);
 
                 objeto_retorno = this.Add(objeto);
@@ -228,6 +230,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntIvaMonofasico = objeto.IntIvaMonofasico;
 
                     objeto_retorno.IntFormatoFecha = objeto.IntFormatoFecha;
+                    objeto_retorno.IntActualizaConsecutivo = objeto.IntActualizaConsecutivo;
                     objeto_retorno.IntObservacionTercero = objeto.IntObservacionTercero;
 
 
@@ -280,10 +283,6 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntCapturaCosto = objeto.IntCapturaCosto;
                     objeto_retorno.IntIvaenCosto = objeto.IntIvaenCosto;
 
-                    //-- Valida Costo
-                    objeto_retorno.IntValidaCosto = objeto.IntValidaCosto;
-
-
 
                     // Pedidos
 
@@ -312,7 +311,6 @@ namespace HGICtrlGeneral.Configuracion
 
                     //-- Doc Ref XML
 
-                    objeto_retorno.IntDocRefDian = objeto.IntDocRefDian;
                     objeto_retorno.InDespatchReference = objeto.InDespatchReference;
                     objeto_retorno.IntReceiptDocument = objeto.IntReceiptDocument;
                     objeto_retorno.IntAdditionalReference = objeto.IntAdditionalReference;
@@ -321,8 +319,6 @@ namespace HGICtrlGeneral.Configuracion
 
                     // Parámetros
 
-                    objeto_retorno.IntManReferencia1 = objeto.IntManReferencia1;
-                    objeto_retorno.StrTextoReferencia1 = objeto.StrTextoReferencia1;
                     objeto_retorno.IntManReferencia2 = objeto.IntManReferencia2;
                     objeto_retorno.StrTextoReferencia2 = objeto.StrTextoReferencia2;
                     objeto_retorno.IntManReferencia3 = objeto.IntManReferencia3;
@@ -333,7 +329,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.StrFecha2 = objeto.StrFecha2;
                     objeto_retorno.StrFecha3 = objeto.StrFecha3;
                     objeto_retorno.StrFecha4 = objeto.StrFecha4;
-                    objeto_retorno.IntAlfaRef1 = objeto.IntAlfaRef1;
+
                     objeto_retorno.IntAlfaRef2 = objeto.IntAlfaRef2;
                     objeto_retorno.IntAlfaRef3 = objeto.IntAlfaRef3;
                     objeto_retorno.IntMuestraTexto1 = objeto.IntMuestraTexto1;
@@ -379,7 +375,6 @@ namespace HGICtrlGeneral.Configuracion
                 #endregion
 
                 #region General
-                objeto_retorno.IntEmpresa = objeto.IntEmpresa;
                 objeto_retorno.IntIdTransaccion = objeto.IntIdTransaccion;
                 objeto_retorno.StrDescripcion = objeto.StrDescripcion;
                 objeto_retorno.IntCuadre = objeto.IntCuadre;
@@ -407,7 +402,6 @@ namespace HGICtrlGeneral.Configuracion
                 objeto_retorno.IntDecimalesTotales = objeto.IntDecimalesTotales;
                 objeto_retorno.IntPlazoDoc = objeto.IntPlazoDoc;
                 objeto_retorno.IntUtilidad = objeto.IntUtilidad;
-                objeto_retorno.IntActualizaConsecutivo = objeto.IntActualizaConsecutivo;
                 objeto_retorno.StrObservaciones = objeto.StrObservaciones;
 
                 objeto_retorno.IntDescuento = objeto.IntDescuento;
@@ -434,7 +428,15 @@ namespace HGICtrlGeneral.Configuracion
                 objeto_retorno.StrIdSetDian = objeto.StrIdSetDian;
                 objeto_retorno.StrResolucion = objeto.StrResolucion;
                 objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
+                objeto_retorno.IntDocRefDian = objeto.IntDocRefDian;
                 #endregion
+
+                #region Parametros
+                objeto_retorno.IntManReferencia1 = objeto.IntManReferencia1;
+                objeto_retorno.StrTextoReferencia1 = objeto.StrTextoReferencia1;
+                objeto_retorno.IntAlfaRef1 = objeto.IntAlfaRef1;
+                #endregion
+
 
                 #region Impuestos
                 objeto_retorno.IntBaseReteFteXTercero = objeto.IntBaseReteFteXTercero;

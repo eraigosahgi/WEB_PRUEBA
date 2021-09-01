@@ -10,12 +10,12 @@ namespace HGICtrlUtilidades.Enumerables.DatosFijos
 	public enum TipoTransaccion
 	{
 		[Description("Documentos")]
-		Documentos = 1,
+		Documentos = 0,
 
 		[Description("Pagos")]
-		Pagos = 2,
+		Pagos = 1,
 
-		[Description("Causaciones")]
-		Causaciones = 3
+		//[Description("Causaciones")]
+		//Causaciones = 2
 	}
 }
