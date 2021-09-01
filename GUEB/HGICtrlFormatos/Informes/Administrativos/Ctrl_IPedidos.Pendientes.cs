@@ -30,13 +30,13 @@ namespace HGICtrlFormatos.Informes
 
 			Informe.SetAnchoCampo(ref VCampos, 1, 80);
 			Informe.SetAnchoCampo(ref VCampos, 2, 280);
-			Informe.SetAnchoCampo(ref VCampos, 3, 60);
-			Informe.SetAnchoCampo(ref VCampos, 4, 60);
-			Informe.SetAnchoCampo(ref VCampos, 5, 60);
-			Informe.SetAnchoCampo(ref VCampos, 6, 60);
-			Informe.SetAnchoCampo(ref VCampos, 7, 60);
-			Informe.SetAnchoCampo(ref VCampos, 7, 60);
-			Informe.SetAnchoCampo(ref VCampos, 8, 60);
+			Informe.SetAnchoCampo(ref VCampos, 3, 54);
+			Informe.SetAnchoCampo(ref VCampos, 4, 54);
+			Informe.SetAnchoCampo(ref VCampos, 5, 54);
+			Informe.SetAnchoCampo(ref VCampos, 6, 54);
+			Informe.SetAnchoCampo(ref VCampos, 7, 54);
+			Informe.SetAnchoCampo(ref VCampos, 7, 54);
+			Informe.SetAnchoCampo(ref VCampos, 8, 54);
 			Informe.SetAnchoCampo(ref VCampos, 9, 80);
 			Informe.SetAnchoCampo(ref VCampos, 12, 30);
 			Informe.SetAnchoCampo(ref VCampos, 13, 50);
@@ -48,18 +48,29 @@ namespace HGICtrlFormatos.Informes
 
 			if (PGrupoReporte.Filtro3 == true & PGrupoReporte.Filtro2 == true)
 			{
-				Informe.SetAnchoCampo(ref VCampos, 10, 150);
-				Informe.SetAnchoCampo(ref VCampos, 11, 140);
+				Informe.SetAnchoCampo(ref VCampos, 10, 142);
+				Informe.SetAnchoCampo(ref VCampos, 11, 142);
 			}
 			else if (PGrupoReporte.Filtro3)
 			{
-				Informe.SetAnchoCampo(ref VCampos, 10, 0);
-				Informe.SetAnchoCampo(ref VCampos, 11, 250);
+				Informe.SetAnchoCampo(ref VCampos, 10, 10);
+				Informe.SetAnchoCampo(ref VCampos, 11, 270);
 			}
 			else if (PGrupoReporte.Filtro2)
 			{
 				Informe.SetAnchoCampo(ref VCampos, 10, 250);
 				Informe.SetAnchoCampo(ref VCampos, 11, 0);
+			}
+			else
+			{
+				Informe.SetAnchoCampo(ref VCampos, 3, 60);
+				Informe.SetAnchoCampo(ref VCampos, 4, 60);
+				Informe.SetAnchoCampo(ref VCampos, 5, 60);
+				Informe.SetAnchoCampo(ref VCampos, 6, 60);
+				Informe.SetAnchoCampo(ref VCampos, 7, 60);
+				Informe.SetAnchoCampo(ref VCampos, 7, 60);
+				Informe.SetAnchoCampo(ref VCampos, 8, 60);
+				Informe.SetAnchoCampo(ref VCampos, 9, 80);
 			}
 
 			nombre_informe = "Pendientes";
@@ -121,6 +132,8 @@ namespace HGICtrlFormatos.Informes
 
 			if (PGrupoReporte.Filtro2)
 				Informe.LlenarArr(VCampos[10], "Detalle", PintArr, PintAlto, 0, 0, 2, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
+			else
+				Informe.LlenarArr(VCampos[10], "", PintArr, PintAlto, 0, 0, 2, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 
 			if (PGrupoReporte.Filtro3)
 				Informe.LlenarArr(VCampos[11], "OBSERVACIONES", PintArr, PintAlto, 0, 0, 2, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
@@ -593,7 +606,7 @@ namespace HGICtrlFormatos.Informes
 			Informe.LlenarArr(VCampos[6], "Cancelado", "Cancelado" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoICantidad, false);
 			Informe.LlenarArr(VCampos[7], "Saldo", "Saldo" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false);
 			Informe.LlenarArr(VCampos[8], "Valor", "Valor" + PintNivel, PintArr, PintAlto, 1, 1, 1, 1, Pfuente, Ptamano, pBolNegrilla, PBorde, Cl_VariablesGlobales.ColorIFondo, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, Cl_VariablesGlobales.FormatoIValor, false);
-		
+
 			Informe.ImprimeSeccion(PGrupoReporte.GruposReporte, Pnivel, PintNivel, VCampos);
 		}
 
@@ -612,7 +625,7 @@ namespace HGICtrlFormatos.Informes
 				//Lista.Add(new ObjListaCampos() { Campo = "Lote", ruta_servicio = "xxxxxxxxxxxxx" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Talla", ruta_servicio = "xxxxxxxxxxxxx" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Color", ruta_servicio = "xxxxxxxxxxxxx" });
-				Lista.Add(new ObjListaCampos() { Campo = "Pedido", ruta_servicio = ""});
+				Lista.Add(new ObjListaCampos() { Campo = "Pedido", ruta_servicio = "" });
 				Lista.Add(new ObjListaCampos() { Campo = "Producto", ruta_servicio = "api/Productos/Consultar" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Referencia", ruta_servicio = "xxxxxxxxxxxxx" });
 				Lista.Add(new ObjListaCampos() { Campo = "Serie", ruta_servicio = "" });
