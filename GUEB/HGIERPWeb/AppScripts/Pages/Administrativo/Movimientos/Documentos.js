@@ -1320,7 +1320,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						onFocusIn: function (data) {
 							var valor = options.data.StrProducto;
 							var index = options.row.rowIndex + 1;
-							$rootScope.validaExistencia(valor, index);
+							//JAFM$rootScope.validaExistencia(valor, index);
 						},
 						onFocusOut: function (data) {
 							if ($('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == "" || $('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text() == undefined) {
@@ -1485,7 +1485,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 								detalle.IntCantidad = data.component._parsedValue;
 								options.value = data.component._parsedValue;
 								Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
-								$rootScope.validaExistencia(detalle.StrProducto, options.row.rowIndex + 1);
+								//JAFM$rootScope.validaExistencia(detalle.StrProducto, options.row.rowIndex + 1);
 							}
 						},
 						onFocusOut: function (data) {
