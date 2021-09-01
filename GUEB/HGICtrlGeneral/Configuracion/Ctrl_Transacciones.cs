@@ -287,6 +287,7 @@ namespace HGICtrlGeneral.Configuracion
                     // Pedidos
 
                     objeto_retorno.IntPedido = objeto.IntPedido;
+                    objeto_retorno.IntTransaccionPedido = objeto.IntTransaccionPedido;
                     objeto_retorno.IntTipoPedido = objeto.IntTipoPedido;
                     objeto_retorno.IntGestionPedidos = objeto.IntGestionPedidos;
 
@@ -353,6 +354,8 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntMonedaPago = objeto.IntMonedaPago;
                     objeto_retorno.IntManCartera = objeto.IntManCartera;
                     objeto_retorno.IntRevCartera = objeto.IntRevCartera;
+                    objeto_retorno.StrConceptoPago = objeto.StrConceptoPago;
+                    objeto_retorno.StrTipoCarteraDiferencia = objeto.StrTipoCarteraDiferencia;
                     objeto_retorno.IntOrigenConceptoPago = objeto.IntOrigenConceptoPago;
                     objeto_retorno.IntDocRefF9 = objeto.IntDocRefF9;
                     objeto_retorno.StrPagoAbr = objeto.StrPagoAbr;

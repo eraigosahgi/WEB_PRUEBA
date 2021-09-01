@@ -194,6 +194,7 @@ namespace HGIWebApi.ApiControllers
 							//PEDIDOS
 
 							transaccion.IntPedido,
+							transaccion.IntTransaccionPedido,
 							transaccion.IntTipoPedido,
 							transaccion.IntGestionPedidos,
 							transaccion.IntGenDocumento,
@@ -202,7 +203,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntGenDocumentoCar,
 							transaccion.IntTransaccionGenDocumento,
 							transaccion.IntPorcentajeGen,
-							transaccion.IntTransaccionPedido,
 							transaccion.IntTipoComprobante,
 
 							//DIAN
@@ -275,12 +275,12 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntManCartera,
 							//transaccion.IntParametro1,
 							transaccion.IntRevCartera,
+							transaccion.StrConceptoPago,
+							transaccion.StrTipoCarteraDiferencia,
 							transaccion.IntOrigenConceptoPago,
 							transaccion.IntDocRefF9,
 							transaccion.StrPagoAbr,
 							transaccion.IntFormaPagoCap,
-							transaccion.StrConceptoPago,
-							transaccion.StrTipoCarteraDiferencia,
 							transaccion.IntTipoReciboAux,
 
 							//IMPUESTOS

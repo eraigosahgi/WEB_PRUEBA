@@ -2851,11 +2851,15 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         text: 'Maneja Pedido',
         onValueChanged: function (data) {
             Datos_ManejaPedido = (data.value) ? 1 : 0;
+            if (data.value) {
+                Desbloquear_TxtTransaccion_Transaccion();
+            } else {
+                Bloquear_TxtTransaccion_Transaccion();
+            }
+
         },
+
     });
-
-
-
 
 
     SrvComboTabla.ObtenerFiltro({
@@ -2869,10 +2873,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_Transaccion = Datos;
-        setTimeout(function () {
-            //Bloquear_Transaccion();
-        }, 1400);
-
     });
 
 
@@ -3731,18 +3731,52 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Pagos_ReversaCartera").dxCheckBox({
         tabIndex: opcion_permiso + 1040,
         text: 'Reversa cartera',
         onValueChanged: function (data) {
-            if (data.value == true)
-                data.value = 1;
-            else
-                data.value = 0;
-            Datos_Pagos_ReversaCartera = data.value;
-        }
+            Datos_Pagos_ReversaCartera = (data.value) ? 1 : 0;
+
+            if (data.value) {
+                $("#PnlComboTabla_ReservaCartera").show();
+
+            } else {
+                $("#PnlComboTabla_ReservaCartera").hide();
+            }
+        },
     });
+
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: "Concepto",
+        Nombre: 'TxtTransaccion_Pagos_Concepto',
+        urlapi: '/api/ConceptosNom/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 9,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        EsFiltro: true,
+        //Grupo_Validacion: GrupoValidarTransaccionGestion
+    }).then(function (Datos) {
+        $scope.TxtTransaccion_Pagos_Concepto = Datos;
+    });
+
+    //SrvComboTabla.ObtenerFiltro({
+    //    Titulo: "T.Cartera Dife",
+    //    Nombre: 'TxtTransaccion_Pagos_TCarteraDife',
+    //    urlapi: '/api/ConceptosNom/Consultar?valida_permiso=false',
+    //    ValidarVacio: true,
+    //    index: 9,
+    //    LargoCodigo: 3,
+    //    visible: false,
+    //    LargoTexto: 9,
+    //    EsFiltro: true,
+    //    //Grupo_Validacion: GrupoValidarTransaccionGestion
+    //}).then(function (Datos) {
+    //    $scope.TxtTransaccion_Pagos_TCarteraDife = Datos;
+    //});
+
+
 
 
     SrvDatosFijos.ConsultarOrConcepto().then(function (Datos) {
@@ -4215,6 +4249,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 //Pedidos
 
                 IntPedido: Datos_ManejaPedido,
+                IntTransaccionPedido: TxtTransaccion_Transaccion,
                 IntTipoPedido: Datos_Pedido,
                 IntGestionPedidos: Datos_GestionPedido,
                 IntGenDocumento: Datos_GeneraDocAux,
@@ -4292,6 +4327,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntMonedaPago: Datos_Pagos_ManejaMoneda,
                 IntManCartera: Datos_Pagos_NoMuestraCarrera,
                 IntRevCartera: Datos_Pagos_ReversaCartera,
+                StrConceptoPago: TxtTransaccion_Pagos_Concepto,
+                StrTipoCarteraDiferencia: TxtTransaccion_Pagos_TCarteraDife,
                 IntOrigenConceptoPago: Datos_OrConcepto,
                 IntDocRefF9: Datos_DocRefF9,
                 StrPagoAbr: Datos_Pagos_Abrev,
@@ -4466,6 +4503,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
                 IntPedido: Datos_ManejaPedido,
                 IntTipoPedido: Datos_Pedido,
+                IntTransaccionPedido: TxtTransaccion_Transaccion,
                 IntGestionPedidos: Datos_GestionPedido,
                 IntGenDocumento: Datos_GeneraDocAux,
                 IntBodegaAux: Datos_BodegaAux,
@@ -4541,6 +4579,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntMonedaPago: Datos_Pagos_ManejaMoneda,
                 IntManCartera: Datos_Pagos_NoMuestraCarrera,
                 IntRevCartera: Datos_Pagos_ReversaCartera,
+                StrConceptoPago: TxtTransaccion_Pagos_Concepto,
+                StrTipoCarteraDiferencia: TxtTransaccion_Pagos_TCarteraDife,
                 IntOrigenConceptoPago: Datos_OrConcepto,
                 IntDocRefF9: Datos_DocRefF9,
                 StrPagoAbr: Datos_Pagos_Abrev,
@@ -4756,6 +4796,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //  Pedidos
 
             $("#TxtTransaccion_ManejaPedido").dxCheckBox({ value: data.IntPedido });
+            Set_TxtTransaccion_Transaccion(data.IntTransaccionPedido);
             $("#TxtTransaccion_Pedido").dxSelectBox({ value: data.IntTipoPedido });
             $("#TxtTransaccion_GestionPedidos").dxCheckBox({ value: data.IntGestionPedidos });
             $("#TxtTransaccion_GeneraDocAux").dxCheckBox({ value: data.IntGenDocumento });
@@ -4827,6 +4868,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Pagos_ManejaMoneda").dxCheckBox({ value: data.IntMonedaPago });
             $("#TxtTransaccion_Pagos_NoMuestraCartera").dxCheckBox({ value: data.IntManCartera });
             $("#TxtTransaccion_Pagos_ReversaCartera").dxCheckBox({ value: data.IntRevCartera });
+            Set_TxtTransaccion_Pagos_Concepto(data.StrConceptoPago),
+            //Set_TxtTransaccion_Pagos_TCarteraDife(data.StrTipoCarteraDiferencia),
             $("#TxtTransaccion_OrConcepto").dxSelectBox({ value: Lista_Datos_OrConcepto[SeleccionarItem(Lista_Datos_OrConcepto, data.IntOrigenConceptoPago)].Codigo });;
             $("#TxtTransaccion_DocRefF9").dxSelectBox({ value: Lista_Datos_DocRefF9[SeleccionarItem(Lista_Datos_DocRefF9, data.IntDocRefF9)].Codigo });
             $("#TxtTransaccion_Pagos_Abrev").dxCheckBox({ value: data.StrPagoAbr });
@@ -5050,6 +5093,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //  Pedidos
 
             $("#TxtTransaccion_ManejaPedido").dxCheckBox({ value: "" });
+            Set_TxtTransaccion_Transaccion("0");
             $("#TxtTransaccion_Pedido").dxSelectBox({ value: 0 });
             $("#TxtTransaccion_GestionPedidos").dxCheckBox({ value: "" });
             $("#TxtTransaccion_GeneraDocAux").dxCheckBox({ value: "" });
@@ -5058,6 +5102,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_DocAuxCartera").dxCheckBox({ value: "" });
             //Set_TxtTransaccion_TransaccionPedidos("03A");
             $("#TxtTransaccion_Porcentaje").dxNumberBox({ value: 0 });
+            Set_TxtTransaccion_Pagos_Concepto("0"),
+            //Set_TxtTransaccion_Pagos_TCarteraDife("0"),
 
             //Dian
             $("#TxtTransaccion_Dian_ControlRangos").dxCheckBox({ value: "" });
