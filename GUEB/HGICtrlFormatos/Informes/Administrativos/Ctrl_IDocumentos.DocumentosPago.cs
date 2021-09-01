@@ -246,7 +246,7 @@ namespace HGICtrlFormatos.Informes
 				List<ObjListaCampos> Lista = new List<ObjListaCampos>();
 				Lista.Add(new ObjListaCampos() { Campo = "Transaccion", ruta_servicio = "api/Transacciones/Consultar" });
 				Lista.Add(new ObjListaCampos() { Campo = "Documento", ruta_servicio = "" });
-				//Lista.Add(new ObjListaCampos() { Campo = "FormaPago", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "FormaPago", ruta_servicio = "api/FormasPago/Consultar" });
 
 				return Lista;
 			}
