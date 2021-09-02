@@ -2805,7 +2805,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_CapturaCosto").dxCheckBox({
         tabIndex: opcion_permiso + 1015,
         text: 'Captura Costo',
-        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2833,7 +2832,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Valida_Costo").dxRadioGroup({
         tabIndex: opcion_permiso + 1019,
         items: datos_valida_costo,
-        visible: false,
         layout: "vertical",
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
