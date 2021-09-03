@@ -695,7 +695,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			//Se agrega validacion del documento si esta en un estado pausado por la DIAN para que no lo puedan modificar y solo se pueda enviar
 			HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos _docFe = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos(auth);
-			TblFacturaE documento_fe = _docFe.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
+			TblFacturaE documento_fe = _docFe.ConsultarPorCodigo(documento.IntTransaccion, documento.IntDocumento);
 
 			var habilitar_btndian = true;
 			if (documento_fe != null && documento_fe.IntProceso.Equals(94))
