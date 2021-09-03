@@ -2653,6 +2653,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			disabled: !data.habilitar_documento
 		});
 
+		$("#BtnEliminarDocumento").dxButton({
+			disabled: !data.habilitar_documento
+		});
+
+		$("#BtnDian").dxButton({
+			disabled: !data.habilitar_btndian
+		});
+
+
 		//$("#txtDocumento").focus();
 	}
 

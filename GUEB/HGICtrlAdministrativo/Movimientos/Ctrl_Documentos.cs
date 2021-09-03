@@ -728,8 +728,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				{
 					Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
 					TblFacturaE doc_facturae = _facturae.ConsultarPorCodigo((Guid)documento.IdSeguridad);
-					if (doc_facturae != null && doc_facturae.IntProceso > 6)
+					if (doc_facturae != null && ((doc_facturae.IntProceso > 6 && doc_facturae.IntProceso < 92) || doc_facturae.IntProceso == 99))
 						throw new ApplicationException("El documento ya fue sincronizado a Facturación Electrónica.");
+					else if (doc_facturae != null && doc_facturae.IntProceso == 94)
+						throw new ApplicationException("El documento se envio a la DIAN sin obtener respueta, por favor no modifique el documento y haga de nuevo el envio.");
 
 					//Validacion de la Factura
 					if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode())
