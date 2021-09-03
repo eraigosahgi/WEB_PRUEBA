@@ -279,7 +279,16 @@ namespace HGICtrlFormatos.Informes
 			//Strsql += ",Sum(TblDetalleDocumentos.IntValorUnitario) / " + IntExpresado + "  AS VrUnitario" + Environment.NewLine;
 			//Strsql += ",Sum(((TblDetalleDocumentos.IntValorTotal-TblDetalleDocumentos.IntValorDescuento) / TblDetalleDocumentos.IntCantidadDoc) *TblTransacciones.IntOperacionDoc) / " + IntExpresado + " AS VrUnitario" + Environment.NewLine;
 
-			Strsql += ",Sum((TblDetalleDocumentos.IntValorTotal-TblDetalleDocumentos.IntValorDescuento)*TblTransacciones.IntOperacionDoc) / 1 / Sum (TblDetalleDocumentos.IntCantidadDoc*TblTransacciones.IntOperacionDoc) AS VrUnitario" + Environment.NewLine;
+			//AMTR Strsql += ",Sum((TblDetalleDocumentos.IntValorTotal-TblDetalleDocumentos.IntValorDescuento)*TblTransacciones.IntOperacionDoc) / 1 / Sum (TblDetalleDocumentos.IntCantidadDoc*TblTransacciones.IntOperacionDoc) AS VrUnitario" + Environment.NewLine;
+
+			string StrCantidadDoc = "Sum (TblDetalleDocumentos.IntCantidadDoc*TblTransacciones.IntOperacionDoc)";
+
+			Strsql += ",case " + StrCantidadDoc + "" + Environment.NewLine;
+			Strsql += "when  0 then Sum((TblDetalleDocumentos.IntValorTotal-TblDetalleDocumentos.IntValorDescuento)*TblTransacciones.IntOperacionDoc) / 1" + Environment.NewLine;
+			Strsql += "else ";
+			Strsql += "Sum((TblDetalleDocumentos.IntValorTotal-TblDetalleDocumentos.IntValorDescuento)*TblTransacciones.IntOperacionDoc) / 1 / " + StrCantidadDoc + "" + Environment.NewLine;
+			Strsql += "End";
+			Strsql += "  AS VrUnitario" + Environment.NewLine;
 
 			Strsql += ",Sum((TblDetalleDocumentos.IntValorTotal)*TblTransacciones.IntOperacionDoc) / " + IntExpresado + " AS Valor" + Environment.NewLine;
 
