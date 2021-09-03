@@ -6058,9 +6058,9 @@ var data_cartera_cantidadMinima = [
 
 var datos_tipo_costeo = [
 
-    { ID: 0, Descripcion: "Valor documento" },
-    { ID: 1, Descripcion: "Costo" },
-    { ID: 2, Descripcion: "Valor costo" },
+    { ID: 1, Descripcion: "Valor documento" },
+    { ID: 2, Descripcion: "Costo" },
+    { ID: 3, Descripcion: "Valor costo" },
 
 
 ];
