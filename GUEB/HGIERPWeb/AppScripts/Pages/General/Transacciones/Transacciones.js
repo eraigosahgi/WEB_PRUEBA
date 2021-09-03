@@ -21,6 +21,7 @@ AlmacenTransacciones = new DevExpress.data.ArrayStore({
 var
 Datos_Codigo = "",
 Datos_Descripcion = "",
+Datos_Tipo_Causacion = 0,
 Lista_Datos_Tipo_Causacion = [],
 //Datos_PuntoVenta = 0,
 //Lista_Datos_Validacion_F3 = [],
@@ -114,7 +115,7 @@ data_Cartera_numero = 0,
 
 //Inventarios
 
-Datos_Tipo_Mvto = 0;
+Lista_Datos_Tipo_Mvto = [],
 Datos_Costeo = 0;
 Datos_Control_Existencias = 0;
 //Datos_Permite_Ajuste = 0;
@@ -2682,17 +2683,20 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     /*PESTAÑA INVENTARIOS*/
     //Happgi Plus
 
-    $("#txtTransaccion_TipoMvto").dxSelectBox({
-        dataSource: new DevExpress.data.ArrayStore({
-            key: "ID",
-            data: datos_tipo_mvto
-        }),
-        displayExpr: "Descripcion",
-        valueExpr: "ID",
-        tabIndex: 25301172,
-        onValueChanged: function (data) {
-            Datos_Tipo_Mvto = data.value;
-        }
+    SrvDatosFijos.ConsultarTipoMvto().then(function (Datos) {
+        Lista_Datos_Tipo_Mvto = Datos;
+        $("#txtTransaccion_TipoMvto").dxSelectBox({
+            TabIndex: opcion_permiso + 100,
+            dataSource: Datos,
+            displayExpr: "Descripcion",
+            valueExpr: "Codigo",
+            value: 1,
+            searchEnabled: true,
+            onValueChanged: function (data) {
+                Datos_Tipo_Mvto = data.value;
+            }
+        });
+        $("#txtTransaccion_TipoMvto").dxSelectBox({ value: Lista_Datos_Tipo_Mvto[SeleccionarItem(Lista_Datos_Tipo_Mvto, 1)].Codigo });
     });
 
 
@@ -3609,11 +3613,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         tabIndex: opcion_permiso + 1040,
         text: 'Tercero Detalle',
         onValueChanged: function (data) {
-            if (data.value == true)
-                data.value = 1;
-            else
-                data.value = 0;
-            Datos_Pagos_TerceroDetalle = data.value;
+            Datos_Pagos_TerceroDetalle = (data.value) ? 1 : 0;
         }
     });
 
@@ -4784,7 +4784,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
             //Inventarios
-            $("#txtTransaccion_TipoMvto").dxSelectBox({ value: data.IntTipoTransaccion });
+
+            try {
+                $("#txtTransaccion_TipoMvto").dxSelectBox({value: Lista_Datos_Tipo_Mvto[SeleccionarItem(Lista_Datos_Tipo_Mvto, data.IntTipoTransaccion)].Codigo});
+
+            } catch (e) {
+
+            }
             $("#txtTransaccion_Costeo").dxSelectBox({ value: data.IntTipoCosteo });
             try {
                 $("#TxtTransaccion_Control_Existencias").dxRadioGroup({ value: datos_control_existencias[SeleccionarItem(datos_control_existencias, data.IntControlExistencias)].Codigo });
@@ -4885,7 +4891,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
             //Defecto
-            Set_TerceroDef(data.StrTerceroDef);
+            Set_TerceroDef((data.StrTerceroDef == 0) ? "0" : data.StrTerceroDef);
             Set_ClaseDef(data.StrClaseDef);
             Set_FPAnticipos(data.StrFPAnticiposDef);
             Set_BodegaDef(data.StrBodegaDef);
@@ -5085,7 +5091,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_Cartera_Ajuste").dxCheckBox({ value: "" });
 
             //Inventarios
-            $("#txtTransaccion_TipoMvto").dxSelectBox({ value: 0 });
+            $("#txtTransaccion_TipoMvto").dxSelectBox({ value: "0" });
             $("#txtTransaccion_Costeo").dxSelectBox({ value: 0 });
             $("#TxtTransaccion_Control_Existencias").dxRadioGroup({ value: datos_control_existencias[0].Codigo });
             //$("#TxtTransaccion_PermiteAjuste").dxCheckBox({ value: "" });
@@ -5186,7 +5192,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Set_SucursalDef("0");
             Set_CentroCostoDef("0");
             Set_SubCentroCostoDef("0");
-            Set_TransaccionDef("03A");
+            Set_TransaccionDef("0");
             Set_FPagoDef("0");
         }
 
@@ -6050,17 +6056,6 @@ var data_Doc_Order_Reference = [
     { ID: 4, Descripcion: "Pedido" },
     { ID: 5, Descripcion: "Ninguno" },
 
-
-];
-
-
-var datos_tipo_mvto = [
-
-    { ID: 0, Descripcion: "Saldo Inicial" },
-    { ID: 1, Descripcion: "Entrada" },
-    { ID: 3, Descripcion: "No Kardex" },
-    //{ ID: 4, Descripcion: "Traslado" },
-    { ID: 20, Descripcion: "Salida" },
 
 ];
 

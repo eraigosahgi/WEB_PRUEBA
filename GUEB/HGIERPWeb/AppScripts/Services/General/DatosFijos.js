@@ -334,6 +334,15 @@
         });
     }
 
+    this.ConsultarTipoMvto = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoMvto/').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     this.ConsultarValidacionF3 = function () {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarValidacionF3/').then(function (response) {
             return response.data;

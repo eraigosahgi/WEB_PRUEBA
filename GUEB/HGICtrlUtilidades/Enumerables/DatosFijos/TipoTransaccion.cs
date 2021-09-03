@@ -18,4 +18,28 @@ namespace HGICtrlUtilidades.Enumerables.DatosFijos
 		//[Description("Causaciones")]
 		//Causaciones = 2
 	}
+
+    public enum TipoMvto
+    {
+        [Description("Saldo Inicial")]
+        SaldoInicial = 0,
+
+        [Description("Entrada")]
+        Entrada = 1,
+
+        [Description("No Kardex")]
+        NoKardex = 2,
+
+        //[Description("Traslado")]
+        //Traslado = 3,
+
+        [Description("Salida")]
+        Salida = 20,
+
+
+    }
+
+
+
+
 }

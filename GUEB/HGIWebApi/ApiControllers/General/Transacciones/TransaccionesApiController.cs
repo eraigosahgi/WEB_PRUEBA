@@ -263,6 +263,7 @@ namespace HGIWebApi.ApiControllers
 
 							//PAGOS
 							transaccion.IntTipoPago,
+							transaccion.IntNit,
 							transaccion.IntTercero2Detalle,
 							transaccion.IntCuenta,
 							transaccion.IntBase,
@@ -619,7 +620,8 @@ namespace HGIWebApi.ApiControllers
 
 						//PAGOS
 						transaccion.IntTipoPago,
-						transaccion.IntTercero2Detalle,
+                        transaccion.IntNit,
+                        transaccion.IntTercero2Detalle,
 						transaccion.IntCuenta,
 						transaccion.IntBase,
 						transaccion.IntBeneficiario,
@@ -1106,7 +1108,8 @@ namespace HGIWebApi.ApiControllers
 
 							//PAGOS
 							transaccion.IntTipoPago,
-							transaccion.IntTercero2Detalle,
+                            transaccion.IntNit,
+                            transaccion.IntTercero2Detalle,
 							transaccion.IntCuenta,
 							transaccion.IntBase,
 							transaccion.IntBeneficiario,
@@ -1423,7 +1426,8 @@ namespace HGIWebApi.ApiControllers
 
 							//PAGOS
 							transaccion.IntTipoPago,
-							transaccion.IntTercero2Detalle,
+                            transaccion.IntNit,
+                            transaccion.IntTercero2Detalle,
 							transaccion.IntCuenta,
 							transaccion.IntBase,
 							transaccion.IntBeneficiario,
@@ -1740,7 +1744,8 @@ namespace HGIWebApi.ApiControllers
 
 							//PAGOS
 							transaccion.IntTipoPago,
-							transaccion.IntTercero2Detalle,
+                            transaccion.IntNit,
+                            transaccion.IntTercero2Detalle,
 							transaccion.IntCuenta,
 							transaccion.IntBase,
 							transaccion.IntBeneficiario,
