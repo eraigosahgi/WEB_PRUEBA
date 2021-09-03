@@ -247,7 +247,6 @@ namespace HGICtrlGeneral.Configuracion
 
                     //-- Doc Ref XML
 
-                    objeto_retorno.InDespatchReference = objeto.InDespatchReference;
                     objeto_retorno.IntReceiptDocument = objeto.IntReceiptDocument;
                     objeto_retorno.IntAdditionalReference = objeto.IntAdditionalReference;
                     objeto_retorno.IntFechaAdditionalReference = objeto.IntFechaAdditionalReference;
@@ -347,6 +346,7 @@ namespace HGICtrlGeneral.Configuracion
                 objeto_retorno.IntAvisoRangoDias = objeto.IntAvisoRangoDias;
                 objeto_retorno.IntEstadoFacturaE = objeto.IntEstadoFacturaE;
                 objeto_retorno.StrIdSetDian = objeto.StrIdSetDian;
+                objeto_retorno.InDespatchReference = objeto.InDespatchReference;
                 objeto_retorno.StrResolucion = objeto.StrResolucion;
                 objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
                 objeto_retorno.IntDocRefDian = objeto.IntDocRefDian;

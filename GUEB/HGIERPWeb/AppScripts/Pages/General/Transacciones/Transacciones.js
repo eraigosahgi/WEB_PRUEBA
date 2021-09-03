@@ -852,8 +852,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
                 $('#TxtTransaccion_Doc_Formato_Factura').keydown(function (data) {
                     if (data.keyCode == 13 || data.keyCode == 113) {
-                        CambiarTab("Impuestos");
-                        $("#TxtTransaccion_Impto_ReteFteTercero").focus();
+                        CambiarTab("Parametros");
+                        $("#TxtTransaccion_Parametros_Referencia1").focus();
                     }
                 });
 
@@ -1109,15 +1109,14 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_Dian_EnviaEmailDependencia").dxCheckBox({ tabIndex: 64 });
                     $("#TxtTransaccion_Dian_Mandatario").dxCheckBox({ tabIndex: 65 });
                     $("#TxtTransaccion_Dian_AgrupaDetalle").dxCheckBox({ tabIndex: 66 });
-                    $("#TxtTransaccion_Dian_IdSetDian").dxTextBox({ tabIndex: 67 });
-                    $("#TxtTransaccion_Dian_FormatoResolucion").dxTextBox({ tabIndex: 68 });
-                    $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({ tabIndex: 69 });
-                    $("#TxtTransaccion_Doc_Order_Reference").dxSelectBox({ tabIndex: 70 });
-                    $("#TxtTransaccion_Doc_DespatchDocumentReference").dxSelectBox({ tabIndex: 71 });
-                    $("#TxtTransaccion_Doc_ReceiptDocumentReference").dxSelectBox({ tabIndex: 72 });
-                    $("#TxtTransaccion_Doc_AdditionalDocumentReference").dxSelectBox({ tabIndex: 73 });
-                    $("#TxtTransaccion_Doc_Fecha_AdditionalDocument").dxSelectBox({ tabIndex: 74 });
-
+                    $("#TxtTransaccion_Doc_Order_Reference").dxSelectBox({ tabIndex: 67 });
+                    //CargarDianOrderReference(68);
+                    //CargarDianDespatchDocumentReference(69);
+                    //CargarDianReceiptDocumentReference(70);
+                    //CargarDianFecha_AdditionalDocument(71);
+                    $("#TxtTransaccion_Dian_IdSetDian").dxTextBox({ tabIndex: 72 });
+                    $("#TxtTransaccion_Dian_FormatoResolucion").dxTextBox({ tabIndex: 73 });
+                    $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({ tabIndex: 74 });
                     //$('#TxtTransaccion_Doc_Fecha_AdditionalDocument').keydown(function (data) {
                     //    if (data.keyCode == 13 || data.keyCode == 113) {
                     //        CambiarTab("Parametros");
@@ -1301,6 +1300,21 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 Actualiza_TabIndex_DianAmbiente(index);
             });
         }
+
+        //function CargarDianOrderReference(index) {
+        //    SrvDatosFijos.DocRefDian().then(function (data) {
+        //        //Actualiza_Maestro_TxtTransaccion_TransaccionPedidos(data);
+        //        Actualiza_TabIndex_DianOrderReference(index);
+        //    });
+        //}
+
+
+
+
+
+
+
+
 
         //Tipo Tercero
         //function CargarTipoTercero(index) {
@@ -2529,6 +2543,73 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'OrderReference',
+        Nombre: 'DianOrderReference',
+        urlapi: '/api/DatosFijos/DocRefDian/',
+        ValidarVacio: true,
+        index: opcion_permiso + 1037,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Grupo_Validacion: GrupoValidarConsultaDian
+    }).then(function (Datos) {
+        $scope.TxtTransaccion_Dian_OrderReference = Datos;
+    });
+
+    //Happgi plus
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'DespatchDocumentReference',
+        Nombre: 'DespatchDocumentReference',
+        urlapi: '/api/DatosFijos/DocRefDian/',
+        ValidarVacio: true,
+        //index: opcion_permiso + 1036,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarConsultaDian : ""
+    }).then(function (Datos) {
+        $scope.TxtTransaccion_Dian_DespatchDocumentReference = Datos;
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'ReceiptDocumentReference',
+        Nombre: 'ReceiptDocumentReference',
+        urlapi: '/api/DatosFijos/DocRefDian/',
+        ValidarVacio: true,
+        //index: opcion_permiso + 1036,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarConsultaDian : ""
+    }).then(function (Datos) {
+        $scope.TxtTransaccion_Dian_ReceiptDocumentReference = Datos;
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'AdditionalDocumentReference',
+        Nombre: 'AdditionalDocumentReference',
+        urlapi: '/api/DatosFijos/DocRefDian/',
+        ValidarVacio: true,
+        //index: opcion_permiso + 1036,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarConsultaDian : ""
+    }).then(function (Datos) {
+        $scope.TxtTransaccion_Dian_AdditionalDocumentReference = Datos;
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'FechaAdditionalDocument',
+        Nombre: 'FechaAdditionalDocument',
+        urlapi: '/api/DatosFijos/DocRefDian/',
+        ValidarVacio: true,
+        //index: opcion_permiso + 1036,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarConsultaDian : ""
+    }).then(function (Datos) {
+        $scope.TxtTransaccion_Dian_Fecha_AdditionalDocument = Datos;
+    });
+
 
     SrvDatosFijos.AsumeCantidad().then(function (Datos) {
         Lista_Datos_CarteraAsumeCantidad = Datos;
@@ -2633,7 +2714,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     SrvDatosFijos.ConsultarManejaDescuento().then(function (Datos) {
         Lista_Datos_Cartera_Maneja_Descuento = Datos;
         $("#TxtTransaccion_Cartera_Maneja_Descuento").dxSelectBox({
-            //tabIndex: opcion_permiso + 1023,
+            tabIndex: opcion_permiso + 1023,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
@@ -3224,78 +3305,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             }
         }
     });
-
-
-    //Happgi plus
-
-    $("#TxtTransaccion_Doc_Order_Reference").dxSelectBox({
-        dataSource: new DevExpress.data.ArrayStore({
-            key: "ID",
-            data: data_Doc_Order_Reference
-        }),
-        displayExpr: "Descripcion",
-        valueExpr: "ID",
-        tabIndex: 25301172,
-        onValueChanged: function (data) {
-            Data_Doc_Order_Reference = data.value;
-        }
-    });
-
-    $("#TxtTransaccion_Doc_DespatchDocumentReference").dxSelectBox({
-        dataSource: new DevExpress.data.ArrayStore({
-            key: "ID",
-            data: data_Doc_Order_Reference
-        }),
-        displayExpr: "Descripcion",
-        valueExpr: "ID",
-        tabIndex: 25301172,
-        onValueChanged: function (data) {
-            Data_Doc_DespatchDocumentReference = data.value;
-        }
-    });
-
-
-    $("#TxtTransaccion_Doc_ReceiptDocumentReference").dxSelectBox({
-        dataSource: new DevExpress.data.ArrayStore({
-            key: "ID",
-            data: data_Doc_Order_Reference
-        }),
-        displayExpr: "Descripcion",
-        valueExpr: "ID",
-        tabIndex: 25301172,
-        onValueChanged: function (data) {
-            Data_Doc_ReceiptDocumentReference = data.value;
-        }
-    });
-
-
-    $("#TxtTransaccion_Doc_AdditionalDocumentReference").dxSelectBox({
-        dataSource: new DevExpress.data.ArrayStore({
-            key: "ID",
-            data: data_Doc_Order_Reference
-        }),
-        displayExpr: "Descripcion",
-        valueExpr: "ID",
-        tabIndex: 25301172,
-        onValueChanged: function (data) {
-            Data_Doc_AdditionalDocumentReference = data.value;
-        }
-    });
-
-
-    $("#TxtTransaccion_Doc_Fecha_AdditionalDocument").dxSelectBox({
-        dataSource: new DevExpress.data.ArrayStore({
-            key: "ID",
-            data: data_Doc_Order_Reference
-        }),
-        displayExpr: "Descripcion",
-        valueExpr: "ID",
-        tabIndex: 25301172,
-        onValueChanged: function (data) {
-            Data_Doc_Fecha_AdditionalDocument = data.value;
-        }
-    });
-
 
 
 
@@ -4288,11 +4297,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntEmailDependencia: Datos_Dian_EnviaEmailDependencia,
                 IntMandatario: Datos_Dian_Mandatario,
                 IntAgrupaDetalle: Datos_Dian_AgrupaDetalle,
-                IntDocRefDian: Data_Doc_Order_Reference,
-                InDespatchReference: Data_Doc_DespatchDocumentReference,
-                IntReceiptDocument: Data_Doc_ReceiptDocumentReference,
-                IntAdditionalReference: Data_Doc_AdditionalDocumentReference,
-                IntFechaAdditionalReference: Data_Doc_Fecha_AdditionalDocument,
+                IntDocRefDian: txt_hgi_DianOrderReference,
+                InDespatchReference: txt_hgi_DespatchDocumentReference,
+                IntReceiptDocument: txt_hgi_ReceiptDocumentReference,
+                IntAdditionalReference: txt_hgi_AdditionalDocumentReference,
+                IntFechaAdditionalReference: txt_hgi_FechaAdditionalDocument,
 
 
                 //Parametros
@@ -4542,11 +4551,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntEmailDependencia: Datos_Dian_EnviaEmailDependencia,
                 IntMandatario: Datos_Dian_Mandatario,
                 IntAgrupaDetalle: Datos_Dian_AgrupaDetalle,
-                IntDocRefDian: Data_Doc_Order_Reference,
-                InDespatchReference: Data_Doc_DespatchDocumentReference,
-                IntReceiptDocument: Data_Doc_ReceiptDocumentReference,
-                IntAdditionalReference: Data_Doc_AdditionalDocumentReference,
-                IntFechaAdditionalReference: Data_Doc_Fecha_AdditionalDocument,
+                IntDocRefDian: txt_hgi_DianOrderReference,
+                InDespatchReference: txt_hgi_DespatchDocumentReference,
+                IntReceiptDocument: txt_hgi_ReceiptDocumentReference,
+                IntAdditionalReference: txt_hgi_AdditionalDocumentReference,
+                IntFechaAdditionalReference: txt_hgi_FechaAdditionalDocument,
 
 
                 //Parametros
@@ -4786,7 +4795,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //Inventarios
 
             try {
-                $("#txtTransaccion_TipoMvto").dxSelectBox({value: Lista_Datos_Tipo_Mvto[SeleccionarItem(Lista_Datos_Tipo_Mvto, data.IntTipoTransaccion)].Codigo});
+                $("#txtTransaccion_TipoMvto").dxSelectBox({ value: Lista_Datos_Tipo_Mvto[SeleccionarItem(Lista_Datos_Tipo_Mvto, data.IntTipoTransaccion)].Codigo });
 
             } catch (e) {
 
@@ -4829,11 +4838,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Dian_AgrupaDetalle").dxCheckBox({ value: data.IntAgrupaDetalle });
 
             //--Doc Ref XML
-            $("#TxtTransaccion_Doc_Order_Reference").dxSelectBox({ value: data.IntDocRefDian });
-            $("#TxtTransaccion_Doc_DespatchDocumentReference").dxSelectBox({ value: data.InDespatchReference });
-            $("#TxtTransaccion_Doc_ReceiptDocumentReference").dxSelectBox({ value: data.IntReceiptDocument });
-            $("#TxtTransaccion_Doc_AdditionalDocumentReference").dxSelectBox({ value: data.IntAdditionalReference });
-            $("#TxtTransaccion_Doc_Fecha_AdditionalDocument").dxSelectBox({ value: data.IntFechaAdditionalReference });
+            Set_DespatchDocumentReference((data.InDespatchReference == 0) ? "0" : data.InDespatchReference);
+            Set_ReceiptDocumentReference((data.IntReceiptDocument == 0) ? "0" : data.IntReceiptDocument);
+            Set_AdditionalDocumentReference((data.IntAdditionalReference == 0) ? "0" : data.IntAdditionalReference);
+            Set_FechaAdditionalDocument((data.IntFechaAdditionalReference == 0) ? "0" : data.IntFechaAdditionalReference);
 
             //Parametros
 
@@ -4943,6 +4951,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Cartera_Captura_Descuento").dxCheckBox({ value: data.IntCapturaDescuento });
 
         //DIAN
+        Set_DianOrderReference((data.IntDocRefDian == 0) ? "0" : data.IntDocRefDian);
         $("#TxtTransaccion_Dian_NroResolucion").dxTextBox({ value: data.StrNumResolucion });
         $("#TxtTransaccion_Dian_Prefijo").dxTextBox({ value: data.StrPrefijo });
         $("#TxtTransaccion_Dian_FechaInicial").dxDateBox({ value: data.DatFechaIniResol });
@@ -5127,11 +5136,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Dian_AgrupaDetalle").dxCheckBox({ value: "" });
 
             //--Doc Ref XML
-            $("#TxtTransaccion_Doc_Order_Reference").dxSelectBox({ value: 0 });
-            $("#TxtTransaccion_Doc_DespatchDocumentReference").dxSelectBox({ value: 0 });
-            $("#TxtTransaccion_Doc_ReceiptDocumentReference").dxSelectBox({ value: 0 });
-            $("#TxtTransaccion_Doc_AdditionalDocumentReference").dxSelectBox({ value: 0 });
-            $("#TxtTransaccion_Doc_Fecha_AdditionalDocument").dxSelectBox({ value: 5 });
+            Set_DespatchDocumentReference("0");
+            Set_ReceiptDocumentReference("0");
+            Set_AdditionalDocumentReference("0");
+            Set_FechaAdditionalDocument("0");
 
 
 
@@ -5243,6 +5251,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Dian_AvisoRango").dxNumberBox({ value: "0" });
         $("#TxtTransaccion_Dian_AvisoDias").dxNumberBox({ value: "0" });
         Set_DianAmbiente("0");
+        Set_DianOrderReference("0");
         $("#TxtTransaccion_Dian_IdSetDian").dxTextBox({ value: "" });
         $("#TxtTransaccion_Dian_FormatoResolucion").dxTextBox({ value: "" });
         $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({ value: 0 });
@@ -6046,18 +6055,6 @@ var data_cartera_cantidadMinima = [
 ];
 
 
-
-var data_Doc_Order_Reference = [
-
-    { ID: 0, Descripcion: "DocRef" },
-    { ID: 1, Descripcion: "Referencia 1" },
-    { ID: 2, Descripcion: "Referencia 2" },
-    { ID: 3, Descripcion: "Referencia 3" },
-    { ID: 4, Descripcion: "Pedido" },
-    { ID: 5, Descripcion: "Ninguno" },
-
-
-];
 
 var datos_tipo_costeo = [
 
