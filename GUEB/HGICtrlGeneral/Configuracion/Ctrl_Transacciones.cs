@@ -26,6 +26,7 @@ namespace HGICtrlGeneral.Configuracion
         {
             var datos = (from item in context.TblTransacciones
                          where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && !item.IntCausacion.Equals(3)
                          select item).ToList();
 
             return datos;

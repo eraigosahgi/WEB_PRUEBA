@@ -7,17 +7,17 @@ using System.Threading.Tasks;
 
 namespace HGICtrlUtilidades.Enumerables.DatosFijos
 {
-	public enum TipoTransaccion
-	{
-		[Description("Documentos")]
-		Documentos = 1,
+    public enum TipoTransaccion
+    {
+        [Description("Documentos")]
+        Documentos = 1,
 
-		[Description("Pagos")]
-		Pagos = 2,
+        [Description("Pagos")]
+        Pagos = 2,
 
-		//[Description("Causaciones")]
-		//Causaciones = 2
-	}
+        //[Description("Causaciones")]
+        //Causaciones = 3
+    }
 
     public enum TipoMvto
     {
