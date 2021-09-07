@@ -472,7 +472,7 @@ namespace HGICtrlUtilidades.Funciones
 			Strsql += "Where IntIdEmpresa = " + EmpresaActual + Environment.NewLine;
 			try
 			{
-				return Convert.ToByte(RetornaSql(Strsql));
+				return Convert.ToByte(RetornaSql(Strsql, conexion_sql));
 			}
 			catch (Exception ex)
 			{
