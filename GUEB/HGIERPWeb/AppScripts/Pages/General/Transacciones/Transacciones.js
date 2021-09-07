@@ -419,12 +419,13 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			}, {
 			    caption: "Descripción",
 			    dataField: "StrDescripcion",
-			    dataType: "string"
+			    dataType: "string",
+			    width: "40%"
 			},
 			 {
 			     caption: "Consecutivo",
 			     dataField: "IntManConsecutivo",
-			     width: "10%",
+			     width: "20%",
 			     alignment: "center",
 			     cellTemplate: function (container, options) {
 			         Documento_Indice++;
@@ -436,7 +437,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			 }, {
 			     caption: "Activo",
 			     dataField: "IntEstado",
-			     width: "10%",
+			     width: "20%",
 			     alignment: "center",
 			     cellTemplate: function (container, options) {
 			         Documento_Indice++;
@@ -4799,7 +4800,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_Cartera_CapturaCarteraOtroPeriodo").dxCheckBox({ value: data.IntCarteraOtroPeriodo });
             $("#TxtTransaccion_Cartera_CarteraPredeterm").dxCheckBox({ value: data.IntDefaultCartera });
             $("#TxtTransaccion_Cartera_TotalNeto").dxRadioGroup({ value: data.IntSoloNeto });
-            $("#TxtTransaccion_Cartera_PermitePago").dxCheckBox({ value: data.IntPermitePago });
+            //$("#TxtTransaccion_Cartera_PermitePago").dxCheckBox({ value: data.IntPermitePago });
             //Set_TxtTransaccion_Cartera_Transaccion(data.IntTipoReciboPago);
             //$("#TxtTransaccion_Cartera_CapturaValorT").dxCheckBox({ value: data.IntCapturaTotal });
             //$("#TxtTransaccion_Cartera_TotalManual").dxCheckBox({ value: data.IntTotalesManual });
@@ -5112,7 +5113,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_Cartera_CapturaCarteraOtroPeriodo").dxCheckBox({ value: "" });
             $("#TxtTransaccion_Cartera_CarteraPredeterm").dxCheckBox({ value: 1 });
             $("#TxtTransaccion_Cartera_TotalNeto").dxRadioGroup({ value: 0 });
-            $("#TxtTransaccion_Cartera_PermitePago").dxCheckBox({ value: "" });
+            //$("#TxtTransaccion_Cartera_PermitePago").dxCheckBox({ value: "" });
             //Set_TxtTransaccion_Cartera_Transaccion("03A");
             //$("#TxtTransaccion_Cartera_CapturaValorT").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Cartera_TotalManual").dxCheckBox({ value: "" });
