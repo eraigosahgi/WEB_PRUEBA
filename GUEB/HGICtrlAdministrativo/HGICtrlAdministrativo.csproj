@@ -57,8 +57,9 @@
     <Reference Include="HGInetFeAPI">
       <HintPath>..\Documentacion\Librerias\HGInetFeAPI.dll</HintPath>
     </Reference>
-    <Reference Include="HGInetFormularios">
-      <HintPath>..\Documentacion\Librerias\HGInetFormularios.dll</HintPath>
+    <Reference Include="HGInetFormularios, Version=0.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\HGInetERP\OtroTronco\HGInetFormularios\bin\Debug\HGInetFormularios.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>

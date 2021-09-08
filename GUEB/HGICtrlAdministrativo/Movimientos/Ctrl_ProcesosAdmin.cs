@@ -95,8 +95,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 			double Respuesta = HGIErp.Ctrl_Administrativo.ObtenerCostoProducto(PProducto, PLote, PBodega);
-
-
+			
 			return Respuesta;
 		}
 
@@ -153,6 +152,16 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
 
+		public bool CargarPedido_Compartido(string TransaccionPedido, string Pedido, string KeyCode, short Transaccion_TipoPedido, string Transaccion, string Documento, string Tercero, bool TransaccionFacturaE, string Bodega)
+		{
+			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+			HGIErp.Ctrl_Administrativo.Pedido_Compartido_KeyDown(false, TransaccionPedido, Pedido, KeyCode, Transaccion_TipoPedido, Transaccion, Documento, Tercero, TransaccionFacturaE, Bodega);
+
+
+			return true;
+		}
 
 
 	}

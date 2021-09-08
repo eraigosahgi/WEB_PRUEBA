@@ -474,7 +474,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					Talla = (empresa.IntInvTalla == 1) ? d.Talla : "",
 					Color = (empresa.IntInvColor == 1) ? d.Color : "",
 					d.Saldo,
-					Costo = 1,//(opcion.Activado) ? d.Costo : 0,
+					Costo = d.Costo,
 					d.Ubicacion
 				});
 				//Respuesta exitosa
@@ -526,7 +526,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					d.Nombre,
 					d.Cantidad,
 					d.Valor,
-					Costo = 1,// (opcion.Activado) ? d.Costo : 0,
+					Costo = d.Costo,
 					d.Serie,
 					Lote = (empresa.IntInventarioLote == 1) ? d.Lote : ""
 				});
@@ -578,7 +578,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					d.Nombre,
 					d.Cantidad,
 					d.Valor,
-					Costo = 1,//(opcion.Activado) ? d.Costo : 0,
+					Costo = d.Costo,
 					d.Serie,
 					Lote = (empresa.IntInventarioLote == 1) ? d.Lote : ""
 				});
@@ -602,10 +602,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Productos/ConsultarProductoKardex")]
-		public HttpResponseMessage ConsultarProductoKardex(string bodega,int cantidad)
+		public HttpResponseMessage ConsultarProductoKardex(string bodega, int cantidad)
 		{
 			try
-			{				
+			{
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -626,7 +626,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					fisico.IntBodega = bodega;
 					fisico.StrProducto = item.StrIdProducto;
 					fisico.IntCantidad = cantidad;
-                    fisico.IntFisico = cantidad;
+					fisico.IntFisico = cantidad;
 					fisico.IntPeriodo = auth.App_Parametros.UsuarioPeriodo;
 					fisico.IntAno = auth.App_Parametros.UsuarioAnyo;
 
@@ -634,17 +634,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					{
 						_toma.Insertar(fisico);
 					}
-                    catch (ExcepcionHgi e)
-                    {
-                        //Aqui debemos colocar el objeto con el que se va a responder
-                        return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-                    }
-                    catch (Exception e)
-                    {
-                        //Aqui debemos colocar el objeto con el que se va a responder
-                        return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-                    }
-                }
+					catch (ExcepcionHgi e)
+					{
+						//Aqui debemos colocar el objeto con el que se va a responder
+						return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+					}
+					catch (Exception e)
+					{
+						//Aqui debemos colocar el objeto con el que se va a responder
+						return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+					}
+				}
 
 				//Luego consultamos la tabla de toma fisica con los datos insertados, 
 				//para ese periodo, año y bodega en la que esta el usuario
@@ -716,8 +716,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		#endregion
 
 
-		#endregion
 
+		#endregion
 
 		#region Ecommerce
 

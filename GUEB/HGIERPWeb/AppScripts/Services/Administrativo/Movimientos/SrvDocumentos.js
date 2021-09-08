@@ -148,4 +148,16 @@
 		});
 	}
 
+	//Cargar Pedido
+	this.CargarPedido = function (transaccion_pedido, pedido, bodega, key_code, transaccion, documento, tercero) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/CargarPedido?transaccion_pedido=' + transaccion_pedido + '&pedido=' + pedido + '&bodega=' + bodega + '&key_code=' + key_code + '&transaccion=' + transaccion + '&documento=' + documento + '&tercero=' + tercero + '&bodega=' + bodega).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	
+
 });

@@ -664,6 +664,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 	//Eliminar Documento
 	function EliminarDocumento(IdSeguridad) {
 		SrvDocumentos.Eliminar(IdSeguridad).then(function (data) {
+			$("#lbldocumento_existencia").text("");
 			try {
 				if (data != "" && data != undefined) {
 					LoadSwalBasic('error', 'Proceso', data, 'btn btn-danger', 'Aceptar');
@@ -2031,6 +2032,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 	function EliminarDetalle(IdSeguridad) {
+		$("#lbldocumento_existencia").text("");
 		SrvDocumentos.EliminarDetalle(IdSeguridad).then(function (data) {
 			AlmacenDocumentos.push([{
 				type: "remove",
@@ -2369,7 +2371,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		Bloquear_Documento_Tercero();
 		$("#txt_filtro_Documento_Tercero").attr("readOnly", "true");
 		Set_Documento_Tercero(data.StrTercero);
-		$("#txtDocumento_Referencia").dxNumberBox({ value: data.IntDocRef, disabled: !data.habilitar_documento });
+
+		
+		$("#txtDocumento_Referencia").dxNumberBox({ value: data.IntDocRef });
+		if (configuracion_transaccion_documento.documento_referencia) {
+			$("#txtDocumento_Referencia").dxNumberBox({ disabled: !data.habilitar_documento });
+		}
+
 		$("#txtDocumento_Fecha").dxDateBox({
 			type: "date",
 			displayFormat: "yyyy-MM-dd",
@@ -2434,6 +2442,20 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						SrvDocumentos.ConsultarQrySaldoPedidos(txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, configuracion_transaccion_documento.encabezado_pedido_transaccion).then(function (result) {
 							Actualiza_Maestro_Documento_Pedido(result);
 							Set_Documento_Pedido(data.IntPedido);
+
+							$("#txt_filtro_Documento_Pedido").keydown(function (data) {
+								//
+								if (data.key == "F8") {
+									console.log("Se van a cargar los pedidos");
+									var transaccion_pedido = configuracion_transaccion_documento.encabezado_pedido_transaccion;
+
+									SrvDocumentos.CargarPedido(transaccion_pedido, txt_hgi_Documento_Pedido, txt_hgi_Documento_Bodega, "119", txt_hgi_Documento_Transaccion, txt_hgi_Documento, txt_hgi_Documento_Tercero).then(function (data) {
+										//Guardamos el documento para recalcularlo
+										GuardarEncabezado();
+									});
+								}
+							});
+
 						});
 					}
 				}
@@ -2667,6 +2689,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//Limpia el formulario 
 	LimpiarDocumento = function () {
+
+		$("#lbldocumento_existencia").text("");
 
 		$("#BtnGuardarDocumento").dxButton({
 			disabled: false

@@ -1342,22 +1342,22 @@ app.controller('GestionProductosController', function GestionProductosController
 				caption: "Bodega",
 				dataField: "Bodega",
 			},
-			{
-				caption: "Talla",
-				dataField: "Talla",
-				visible: (ptro_gen_IntInvTalla == 1) ? true : false
-			},
-			{
-				caption: "Lote",
-				dataField: "Lote",
-				visible: (ptro_gen_IntInventarioLote == 1) ? true : false
-			},
-			{
-				caption: "Color",
-				dataField: "Color",
-				visible: (ptro_gen_IntInvColor == 1) ? true : false
-			}
-			,
+			//{
+			//	caption: "Talla",
+			//	dataField: "Talla",
+			//	visible: (ptro_gen_IntInvTalla == 1) ? true : false
+			//},
+			//{
+			//	caption: "Lote",
+			//	dataField: "Lote",
+			//	visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+			//},
+			//{
+			//	caption: "Color",
+			//	dataField: "Color",
+			//	visible: (ptro_gen_IntInvColor == 1) ? true : false
+			//}
+			//,
 			{
 				caption: "Saldo",
 				dataField: "Saldo",
@@ -1367,10 +1367,10 @@ app.controller('GestionProductosController', function GestionProductosController
 				dataField: "Costo",
 				visible: false
 			},
-			{
-				caption: "Ubicacion",
-				dataField: "Ubicacion",
-			}
+			//{
+			//	caption: "Ubicacion",
+			//	dataField: "Ubicacion",
+			//}
 			]
 		});
 
@@ -1382,7 +1382,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		SrvProductos.ObtenerSaldos(idProducto).then(function (response) {
 
 
-			var costo = response[0].Mostrar_Costo;
+			//var costo = response[0].Mostrar_Costo;
 			//Cargar Grid gridProductos
 			$("#gridProductosSaldos").dxDataGrid({
 				dataSource: response,
@@ -1455,22 +1455,22 @@ app.controller('GestionProductosController', function GestionProductosController
 					caption: "Bodega",
 					dataField: "Bodega",
 				},
-				{
-					caption: "Talla",
-					dataField: "Talla",
-					visible: (ptro_gen_IntInvTalla == 1) ? true : false
-				},
-				{
-					caption: "Lote",
-					dataField: "Lote",
-					visible: (ptro_gen_IntInventarioLote == 1) ? true : false
-				},
-				{
-					caption: "Color",
-					dataField: "Color",
-					visible: (ptro_gen_IntInvColor == 1) ? true : false
-				},
-				,
+				//{
+				//	caption: "Talla",
+				//	dataField: "Talla",
+				//	visible: (ptro_gen_IntInvTalla == 1) ? true : false
+				//},
+				//{
+				//	caption: "Lote",
+				//	dataField: "Lote",
+				//	visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+				//},
+				//{
+				//	caption: "Color",
+				//	dataField: "Color",
+				//	visible: (ptro_gen_IntInvColor == 1) ? true : false
+				//},
+				//,
 				{
 					caption: "Saldo",
 					dataField: "Saldo",
@@ -1478,12 +1478,12 @@ app.controller('GestionProductosController', function GestionProductosController
 				{
 					caption: "Costo",
 					dataField: "Costo",
-					visible: costo
+					//visible: costo
 				},
-				{
-					caption: "Ubicacion",
-					dataField: "Ubicacion",
-				}
+				//{
+				//	caption: "Ubicacion",
+				//	dataField: "Ubicacion",
+				//}
 				]
 
 			});
@@ -1561,15 +1561,15 @@ app.controller('GestionProductosController', function GestionProductosController
 						dataField: "Costo",
 						visible: false
 					},
-					{
-						caption: "Serie",
-						dataField: "Serie",
-					},
-					{
-						caption: "Lote",
-						dataField: "Lote",
-						visible: (ptro_gen_IntInventarioLote == 1) ? true : false
-					},
+					//{
+					//	caption: "Serie",
+					//	dataField: "Serie",
+					//},
+					//{
+					//	caption: "Lote",
+					//	dataField: "Lote",
+					//	visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+					//},
 					{
 						caption: "Producto",
 						dataField: "Producto",
@@ -1584,7 +1584,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	function ObtenerEntradas(idProducto) {
 
 		SrvProductos.ObtenerEntradas(idProducto).then(function (response) {
-			var costo = response[0].Mostrar_Costo;
+			//var costo = response[0].Mostrar_Costo;
 			//Cargar Grid gridProductos
 			$("#gridProductosEntradas").dxDataGrid({
 				dataSource: response,
@@ -1692,17 +1692,17 @@ app.controller('GestionProductosController', function GestionProductosController
 					{
 						caption: "Costo",
 						dataField: "Costo",
-						visible: costo
+						//visible: costo
 					},
-					{
-						caption: "Serie",
-						dataField: "Serie",
-					},
-					{
-						caption: "Lote",
-						dataField: "Lote",
-						visible: (ptro_gen_IntInventarioLote == 1) ? true : false
-					},
+					//{
+					//	caption: "Serie",
+					//	dataField: "Serie",
+					//},
+					//{
+					//	caption: "Lote",
+					//	dataField: "Lote",
+					//	visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+					//},
 					{
 						caption: "Producto",
 						dataField: "Producto",
@@ -1787,15 +1787,15 @@ app.controller('GestionProductosController', function GestionProductosController
 						dataField: "Costo",
 						visible: false
 					},
-					{
-						caption: "Serie",
-						dataField: "Serie",
-					},
-					{
-						caption: "Lote",
-						dataField: "Lote",
-						visible: (ptro_gen_IntInventarioLote == 1) ? true : false
-					},
+					//{
+					//	caption: "Serie",
+					//	dataField: "Serie",
+					//},
+					//{
+					//	caption: "Lote",
+					//	dataField: "Lote",
+					//	visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+					//},
 					{
 						caption: "Producto",
 						dataField: "Producto",
@@ -1812,7 +1812,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 		SrvProductos.ObtenerSalidas(idProducto).then(function (response) {
 
-			var costo = response[0].Mostrar_Costo;
+			//var costo = response[0].Mostrar_Costo;
 
 			//Cargar Grid gridProductos
 			$("#gridProductosSalidas").dxDataGrid({
@@ -1851,7 +1851,7 @@ app.controller('GestionProductosController', function GestionProductosController
                     fieldHtml = "";
 					try {
 
-						if (options.column.dataField == "Valor") {
+						if (options.column.dataField == "Valor" || options.column.dataField == "Costo") {
 							if (fieldData != undefined) {
 								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 								options.cellElement.html(resultado);
@@ -1920,17 +1920,17 @@ app.controller('GestionProductosController', function GestionProductosController
 					{
 						caption: "Costo",
 						dataField: "Costo",
-						visible: costo
+						//visible: costo
 					},
-					{
-						caption: "Serie",
-						dataField: "Serie",
-					},
-					{
-						caption: "Lote",
-						dataField: "Lote",
-						visible: (ptro_gen_IntInventarioLote == 1) ? true : false
-					},
+					//{
+					//	caption: "Serie",
+					//	dataField: "Serie",
+					//},
+					//{
+					//	caption: "Lote",
+					//	dataField: "Lote",
+					//	visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+					//},
 					{
 						caption: "Producto",
 						dataField: "Producto",

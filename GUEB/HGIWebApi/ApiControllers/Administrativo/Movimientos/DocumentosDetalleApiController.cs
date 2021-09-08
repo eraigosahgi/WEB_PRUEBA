@@ -499,6 +499,49 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 
 
+		#region Pedidos
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocumentosDetalle/CargarPedido")]
+		public HttpResponseMessage CargarPedido(string transaccion_pedido, string pedido, string key_code, string transaccion, int documento, string tercero, string bodega)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
+
+				//Se deben validar estas variables
+				short transaccion_tipo_pedido = 1;
+				bool transaccion_facturaE = true;
+
+				//Cargamos el pedido usando las librerias del ERP
+				var result_pedido = _controlador.CargarPedido_Compartido(transaccion_pedido, pedido, key_code, transaccion_tipo_pedido, transaccion, documento.ToString(), tercero, transaccion_facturaE, bodega);
+
+				//Consultamos el documento
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+				TblDocumentos tdocumento = _documento.ConsultarPorCodigo(transaccion, documento);
+
+				//Proceso que hace ERP
+				_documento.RecalcularValores(tdocumento);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, "Pedido Cargado");
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
 
 
 		private static object Convertir(TblDocumentos documento, bool habilitar_documento, ModeloAutenticacion auth)
