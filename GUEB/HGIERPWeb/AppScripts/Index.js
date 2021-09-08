@@ -105,6 +105,11 @@ app.config(function ($routeProvider) {
 		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html'
 	})
 
+	.when("/DocumentosPago", {
+	    templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosPago.html'
+	})
+
+
    /*MOVIMIENTOS*/
         /*HERRAMIENTAS*/
 
