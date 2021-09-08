@@ -151,14 +151,25 @@ namespace HGICtrlAdministrativo.Movimientos
 			return true;
 		}
 
-
-		public bool CargarPedido_Compartido(string TransaccionPedido, string Pedido, string KeyCode, short Transaccion_TipoPedido, string Transaccion, string Documento, string Tercero, bool TransaccionFacturaE, string Bodega)
+		/// <summary>
+		/// Cargar el pedido usando la libreria del ERP
+		/// </summary>
+		/// <param name="TransaccionPedido"></param>
+		/// <param name="Pedido"></param>
+		/// <param name="KeyCode"></param>
+		/// <param name="Transaccion_TipoPedido"></param>
+		/// <param name="Transaccion"></param>
+		/// <param name="Documento"></param>
+		/// <param name="Tercero"></param>
+		/// <param name="TransaccionFacturaE"></param>
+		/// <param name="Bodega"></param>
+		/// <returns></returns>
+		public bool CargarPedido_Compartido(string TransaccionPedido, int Pedido, string KeyCode, short Transaccion_TipoPedido, string Transaccion, string Documento, string Tercero, bool TransaccionFacturaE, string Bodega)
 		{
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			HGIErp.Ctrl_Administrativo.Pedido_Compartido_KeyDown(false, TransaccionPedido, Pedido, KeyCode, Transaccion_TipoPedido, Transaccion, Documento, Tercero, TransaccionFacturaE, Bodega);
-
+			HGIErp.Ctrl_Administrativo.Pedido_Compartido_KeyDown(false, TransaccionPedido, Pedido.ToString(), KeyCode, Transaccion_TipoPedido, Transaccion, Documento, Tercero, TransaccionFacturaE, Bodega);
 
 			return true;
 		}

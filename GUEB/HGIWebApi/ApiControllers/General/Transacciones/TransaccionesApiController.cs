@@ -620,8 +620,8 @@ namespace HGIWebApi.ApiControllers
 
 						//PAGOS
 						transaccion.IntTipoPago,
-                        transaccion.IntNit,
-                        transaccion.IntTercero2Detalle,
+						transaccion.IntNit,
+						transaccion.IntTercero2Detalle,
 						transaccion.IntCuenta,
 						transaccion.IntBase,
 						transaccion.IntBeneficiario,
@@ -791,8 +791,6 @@ namespace HGIWebApi.ApiControllers
 					det_mostrar_producto_gratis = (transaccion.IntGratis == 1) ? true : false,
 					det_capturar_valor_unitario = true,
 					det_cantidad_minima = transaccion.IntCantidadMinima,
-					//Defecto
-					defecto_doc_adicional = transaccion.StrConceptoDocAdicionalDef,
 					//Permite indicar que productos son cubiertos y se habilita siempre y cuando sea el dia que esta en tabla
 					det_producto_cubierto = dias_siniva,
 					fecha_inicial_periodo = calendario.DatFechaInicial,
@@ -810,7 +808,19 @@ namespace HGIWebApi.ApiControllers
 					encabezado_maneja_pedido = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntPedido == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa el pedido
 					encabezado_pedido_transaccion = transaccion.IntTransaccionPedido,
 					encabezado_captura_cartera = (transaccion.IntCapCartera == 1) ? true : false,
-					encabezado_cartera_predeterminada = (transaccion.IntDefaultCartera == 1) ? true : false
+					encabezado_cartera_predeterminada = (transaccion.IntDefaultCartera == 1) ? true : false,
+					//Defecto
+					defecto_doc_adicional = transaccion.StrConceptoDocAdicionalDef,
+					defecto_tercero = transaccion.StrTerceroDef,
+					defecto_Clase = transaccion.StrClaseDef,
+					defecto_FPAnticipos = transaccion.StrFPAnticiposDef,
+					defecto_bodega = transaccion.StrBodegaDef,
+					defecto_centro_costo = transaccion.StrCCostoDef,
+					defecto_sub_centro_costo = transaccion.StrSubCCostoDef,
+					defecto_sucursales = transaccion.StrSucursalesDef,
+					defecto_transaccion = transaccion.StrTransaccionDef,
+					defecto_forma_de_pago = transaccion.StrFormaDePagoDef,
+					defecto_concepto_doc_adicional = transaccion.StrConceptoDocAdicionalDef
 				};
 
 				//Respuesta exitosa
@@ -1108,8 +1118,8 @@ namespace HGIWebApi.ApiControllers
 
 							//PAGOS
 							transaccion.IntTipoPago,
-                            transaccion.IntNit,
-                            transaccion.IntTercero2Detalle,
+							transaccion.IntNit,
+							transaccion.IntTercero2Detalle,
 							transaccion.IntCuenta,
 							transaccion.IntBase,
 							transaccion.IntBeneficiario,
@@ -1426,8 +1436,8 @@ namespace HGIWebApi.ApiControllers
 
 							//PAGOS
 							transaccion.IntTipoPago,
-                            transaccion.IntNit,
-                            transaccion.IntTercero2Detalle,
+							transaccion.IntNit,
+							transaccion.IntTercero2Detalle,
 							transaccion.IntCuenta,
 							transaccion.IntBase,
 							transaccion.IntBeneficiario,
@@ -1744,8 +1754,8 @@ namespace HGIWebApi.ApiControllers
 
 							//PAGOS
 							transaccion.IntTipoPago,
-                            transaccion.IntNit,
-                            transaccion.IntTercero2Detalle,
+							transaccion.IntNit,
+							transaccion.IntTercero2Detalle,
 							transaccion.IntCuenta,
 							transaccion.IntBase,
 							transaccion.IntBeneficiario,

@@ -42,12 +42,12 @@ namespace HGICtrlAdministrativo.Movimientos
 
 					objeto_retorno = this.Add(objeto);
 
-					byte PMensaje= 1;
-					string PmensajeRet= string.Empty;
+					byte PMensaje = 1;
+					string PmensajeRet = string.Empty;
 					//Proceso Inventario
 					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
 					bool PDescuentoTercero = false;
-					proceso_admin.InsertarPedidoDetalle(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto, objeto.StrUnidad, objeto.StrLote, objeto.StrTalla, objeto.StrColor, objeto.IntDocRefD.ToString(), objeto.StrTercero,Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntValorUnitario), objeto.StrSerie, objeto.StrSerie1, objeto.StrSerie2, objeto.StrSerie3, Convert.ToDouble(objeto.IntFactor), objeto.DatFecha1.Value, objeto.DatFecha2.Value, objeto.IntBodega, PDescuentoTercero, Convert.ToDouble(objeto.IntPorDescuento),Convert.ToDouble(objeto.IntPorDescuento), "", objeto.StrVendedor, objeto.StrSucursal, objeto.StrCCosto, objeto.StrSubCCosto,Convert.ToByte(objeto.IntTipo),Convert.ToDouble(objeto.IntValorCosto), objeto.StrDescripcion1, false, PMensaje,ref PmensajeRet);
+					proceso_admin.InsertarPedidoDetalle(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto, objeto.StrUnidad, objeto.StrLote, objeto.StrTalla, objeto.StrColor, objeto.IntDocRefD.ToString(), objeto.StrTercero, Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntValorUnitario), objeto.StrSerie, objeto.StrSerie1, objeto.StrSerie2, objeto.StrSerie3, Convert.ToDouble(objeto.IntFactor), objeto.DatFecha1.Value, objeto.DatFecha2.Value, objeto.IntBodega, PDescuentoTercero, Convert.ToDouble(objeto.IntPorDescuento), Convert.ToDouble(objeto.IntPorDescuento), "", objeto.StrVendedor, objeto.StrSucursal, objeto.StrCCosto, objeto.StrSubCCosto, Convert.ToByte(objeto.IntTipo), Convert.ToDouble(objeto.IntValorCosto), objeto.StrDescripcion1, false, PMensaje, ref PmensajeRet);
 
 				}
 
@@ -190,9 +190,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntSaldoI = 0;
 				objeto.IntSaldoF = 0;
 				objeto.IntVUSaldoI = 0;
-				objeto.IntVUSaldoF = 0;
-
-				objeto.IntDocRefD = 0;
+				objeto.IntVUSaldoF = 0;				
 				objeto.StrCCosto = "0";
 				objeto.StrSubCCosto = "0";
 				objeto.StrSucursal = "0";
@@ -671,6 +669,8 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			return iva;
 		}
+
+		
 
 		public int ValidarCantidad(TblTransacciones transaccion, TblProductos producto, string cantidad_doc, string lote, string talla, string color, string bodega, string ubicacion, ref string Mensaje)
 		{
