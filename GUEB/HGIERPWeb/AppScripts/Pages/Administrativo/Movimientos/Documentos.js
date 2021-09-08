@@ -1911,47 +1911,62 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						},
 						accessKey: "No",
 						onClick: function (e) {
+							var index = options.row.rowIndex + 1;
 							var result = e.validationGroup.validate();
 							if (result.isValid) {
 								GuardaOActualiza(options);
 							} else {
-								//Validar exepcion de Alerta por Saldo Inexistente
-								if ((configuracion_transaccion_documento.control_existencias == 1 && result.brokenRules[0].message == "Saldo Inexistente")) {//Alerta
-									GuardaOActualiza(options);
-								} else {
-									//Se valida exepcion de Alerta por valor unitario por debajo del costo
-									if ((configuracion_transaccion_documento.valida_precio_minimo == false) && (configuracion_transaccion_documento.control_costo == 1 && result.brokenRules[0].message == " Precio por Debajo Del costo")) {//Alerta
-										GuardaOActualiza(options);
-									} else {
-										//**********************
-										var index = options.row.rowIndex + 1;
-										try {
-											DevExpress.ui.notify(result.brokenRules[0].message, 'error', 3000);
-										} catch (e) {
-											DevExpress.ui.notify("Debe validar los campos que estan en color rojo para poder guardar", 'error', 3000);
+								var permite_guardar = true;
+								try {
+									result.brokenRules.forEach(function (v) {
+
+										if (configuracion_transaccion_documento.control_existencias == 2 && v.message == "Saldo Inexistente") {
+											permite_guardar = false;
+											DevExpress.ui.notify(v.message, 'error', 3000);
+											setTimeout(function () {
+												$("#txtDocumento_Detalle_Cantidad_cursor_" + index).focus();
+											}, 500);
+											throw "Salir del forEach";
+										}
+										if ((configuracion_transaccion_documento.control_costo == 2 && v.message == " Precio por Debajo Del costo")) {//Bloqueo
+											permite_guardar = false;
+											DevExpress.ui.notify(v.message, 'error', 3000);
+
+
+											try {
+												DevExpress.ui.notify(result.brokenRules[0].message, 'error', 3000);
+											} catch (e) {
+												DevExpress.ui.notify("Debe validar los campos que estan en color rojo para poder guardar", 'error', 3000);
+											}
+											setTimeout(function () {
+												switch (v.message) {
+													case "Precio por debajo del costo":
+														$("#txtDocumento_Detalle_ValorUnitario_cursor_" + index).focus();
+														break;
+													case " Precio por Debajo Del costo":
+														$("#txtDocumento_Detalle_ValorUnitario_cursor_" + index).focus();
+														break;
+													case "Precio por debajo del Registrado al Producto":
+														$("#txtDocumento_Detalle_ValorUnitario_cursor_" + index).focus();
+														break;
+													case "Saldo Inexistente":
+														$("#txtDocumento_Detalle_Cantidad_cursor_" + index).focus();
+														break;
+													default:
+														// code block
+												}
+											}, 500);
+											throw "Salir del forEach";
 										}
 
-										switch (result.brokenRules[0].message) {
-											case "Precio por debajo del costo":
-												$("#txtDocumento_Detalle_ValorUnitario_" + index).focus();
-												break;
-											case " Precio por Debajo Del costo":
-												$("#txtDocumento_Detalle_ValorUnitario_" + index).focus();
-												break;
-											case "Precio por debajo del Registrado al Producto":
-												$("#txtDocumento_Detalle_ValorUnitario_" + index).focus();
-												break;
-											case "Saldo Inexistente":
-												$("#txtDocumento_Detalle_Cantidad_cursor_" + index).focus();
-												break;
-											default:
-												// code block
-										}
-										//********************
-									}
+									});
+								} catch (e) {
 
 								}
 
+								if (permite_guardar) {
+									GuardaOActualiza(options);
+								}
 							}
 
 						},
@@ -2372,7 +2387,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#txt_filtro_Documento_Tercero").attr("readOnly", "true");
 		Set_Documento_Tercero(data.StrTercero);
 
-		
+
 		$("#txtDocumento_Referencia").dxNumberBox({ value: data.IntDocRef });
 		if (configuracion_transaccion_documento.documento_referencia) {
 			$("#txtDocumento_Referencia").dxNumberBox({ disabled: !data.habilitar_documento });
