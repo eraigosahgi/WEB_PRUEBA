@@ -518,7 +518,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				bool transaccion_facturaE = true;
 
 				//Cargamos el pedido usando las librerias del ERP
-				var result_pedido = _controlador.CargarPedido_Compartido(transaccion_pedido, pedido, key_code, transaccion_tipo_pedido, transaccion, documento.ToString(), tercero, transaccion_facturaE, bodega);
+				var result_pedido = _controlador.CargarPedido_Compartido(transaccion_pedido, Convert.ToInt32(pedido), key_code, transaccion_tipo_pedido, transaccion, documento.ToString(), tercero, transaccion_facturaE, bodega);
 
 				//Consultamos el documento
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
