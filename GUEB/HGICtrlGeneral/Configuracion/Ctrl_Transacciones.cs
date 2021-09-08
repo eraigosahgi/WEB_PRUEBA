@@ -189,6 +189,7 @@ namespace HGICtrlGeneral.Configuracion
                     //Documentos
                      objeto_retorno.IntBodega = objeto.IntBodega;
                      objeto_retorno.IntActualizaIvaIncluido = objeto.IntActualizaIvaIncluido;
+                     objeto_retorno.IntMuestraExistencias = objeto.IntMuestraExistencias;
 
                     //-- Tributarios
                     objeto_retorno.IntFormatoFecha = objeto.IntFormatoFecha;
@@ -461,7 +462,6 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntVendedorDet = 0;
                     objeto.IntTerceroDet = 0;
                     objeto.IntVinculadoDet = 0;
-                    objeto.IntMuestraExistencias = 0;
                     objeto.IntBodegaDet = 0;
                     objeto.IntManDocRefD = 0;
 

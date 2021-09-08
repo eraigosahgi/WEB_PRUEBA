@@ -62,7 +62,7 @@ Datos_Doc_Bodega_Aux = 0,
 //Datos_Det_Vendedor = 0,
 //Datos_Det_Tercero = 0,
 //Datos_Det_Dependencia = 0,
-//Datos_Det_Existencias = 0,
+Datos_Det_Existencias = 0,
 //Datos_Det_Bodega = 0,
 Datos_Det_AutoincSerie = 0,
 //Datos_Det_Maneja_Doc_Ref = 0,
@@ -949,7 +949,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     //$("#TxtTransaccion_Detalle_Vendedor").dxCheckBox({ tabIndex: opcion_permiso + 40 });
                     //$("#TxtTransaccion_Detalle_Tercero").dxCheckBox({ tabIndex: opcion_permiso + 41 });
                     //$("#TxtTransaccion_Detalle_Dependencia").dxCheckBox({ tabIndex: opcion_permiso + 42 });
-                    //$("#TxtTransaccion_Detalle_Existencias").dxCheckBox({ tabIndex: opcion_permiso + 43 });
+                    $("#TxtTransaccion_Detalle_Existencias").dxCheckBox({ tabIndex: opcion_permiso + 43 });
                     //$("#TxtTransaccion_Detalle_Bodega").dxCheckBox({ tabIndex: opcion_permiso + 44 });
                     $("#TxtTransaccion_Detalle_AutoincSerie").dxCheckBox({ tabIndex: opcion_permiso + 15 });
                     //$("#TxtTransaccion_Detalle_Maneja_Doc_Ref").dxCheckBox({ tabIndex: opcion_permiso + 46 });
@@ -2071,7 +2071,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Detalle_Existencias").dxCheckBox({
         //tabIndex: opcion_permiso + 1007,
         text: 'Existencias',
-        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -4215,7 +4214,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 //IntVendedorDet: Datos_Det_Vendedor,
                 //IntTerceroDet: Datos_Det_Tercero,
                 //IntVinculadoDet: Datos_Det_Dependencia,
-                //IntMuestraExistencias: Datos_Det_Existencias,
+                IntMuestraExistencias: Datos_Det_Existencias,
                 //IntBodegaDet: Datos_Det_Bodega,
                 IntIncrementaSerie: Datos_Det_AutoincSerie,
                 //IntManDocRefD: Datos_Det_Maneja_Doc_Ref,
@@ -4475,7 +4474,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 //IntVendedorDet: Datos_Det_Vendedor,
                 //IntTerceroDet: Datos_Det_Tercero,
                 //IntVinculadoDet: Datos_Det_Dependencia,
-                //IntMuestraExistencias: Datos_Det_Existencias,
+                IntMuestraExistencias: Datos_Det_Existencias,
                 //IntBodegaDet: Datos_Det_Bodega,
                 IntIncrementaSerie: Datos_Det_AutoincSerie,
                 //IntManDocRefD: Datos_Det_Maneja_Doc_Ref,
@@ -4782,7 +4781,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_Detalle_Vendedor").dxCheckBox({ value: data.IntVendedorDet });
             //$("#TxtTransaccion_Detalle_Tercero").dxCheckBox({ value: data.IntTerceroDet });
             //$("#TxtTransaccion_Detalle_Dependencia").dxCheckBox({ value: data.IntVinculadoDet });
-            //$("#TxtTransaccion_Detalle_Existencias").dxCheckBox({ value: data.IntMuestraExistencias });
+            $("#TxtTransaccion_Detalle_Existencias").dxCheckBox({ value: data.IntMuestraExistencias });
             //$("#TxtTransaccion_Detalle_Bodega").dxCheckBox({ value: data.IntBodegaDet });
             $("#TxtTransaccion_Detalle_AutoincSerie").dxCheckBox({ value: data.IntIncrementaSerie });
             //$("#TxtTransaccion_Detalle_Maneja_Doc_Ref").dxCheckBox({ value: data.IntManDocRefD });
@@ -5095,7 +5094,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_Detalle_Vendedor").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Detalle_Tercero").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Detalle_Dependencia").dxCheckBox({ value: "" });
-            //$("#TxtTransaccion_Detalle_Existencias").dxCheckBox({ value: "" });
+            $("#TxtTransaccion_Detalle_Existencias").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Detalle_Bodega").dxCheckBox({ value: "" });
             $("#TxtTransaccion_Detalle_AutoincSerie").dxCheckBox({ value: 1 });
             //$("#TxtTransaccion_Detalle_Maneja_Doc_Ref").dxCheckBox({ value: "" });
