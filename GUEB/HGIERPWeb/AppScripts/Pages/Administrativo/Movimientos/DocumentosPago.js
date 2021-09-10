@@ -9,8 +9,8 @@ AlmacenDocumentosPago = new DevExpress.data.ArrayStore({
 });
 
 var
-//Datos_DocumentosPago_Bodega,
-//Datos_DocumentosPago_Cantidad,
+Datos_DocumentosPago_Fecha,
+Datos_DocumentosPago_F_Pago,
 Datos_DocumentosPago_Banco,
 Datos_DocumentosPago_Pago,
 Datos_DocumentosPago_Diferencia,
@@ -47,10 +47,20 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         }, 500)
     });
 
-
     $("#TxtDocumentosPago_Documento").dxNumberBox({
-        name: "Documento",
         tabIndex: 1,
+        name: "Documento",
+        onValueChanged: function (data) {
+            Datos_DocumentosPago_Banco = data.value;
+        },
+        //onKeyDown: function (data) {
+        //    if (data.event.key == "Enter") {
+        //        SrvTomaFisica.ObtenerBodega(txt_hgi_TomaFisica_Bodega, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
+        //            ObtenerBodega(response.Datos);
+        //        });
+        //    }
+        //}
+
     });
 
 
@@ -59,7 +69,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         Nombre: 'DocumentosPago_Tercero',
         urlapi: '/api/Terceros/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        index: 3,
+        index: 2,
         LargoCodigo: 3,
         LargoTexto: 9,
         Grupo_Validacion: ValidarGestionDocumentosPago
@@ -71,13 +81,21 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
     $("#TxtDocumentosPago_Fecha").dxDateBox({
         type: "date",
+        tabIndex: 3,
         pickerType: "calendar",
+        onValueChanged: function (data) {
+            Datos_DocumentosPago_Fecha = data.value;
+        }
     });
 
 
     $("#TxtDocumentosPago_F_Pago").dxDateBox({
         type: "date",
+        tabIndex: 4,
         pickerType: "calendar",
+        onValueChanged: function (data) {
+            Datos_DocumentosPago_F_Pago = data.value;
+        }
     });
 
 
@@ -86,7 +104,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         icon: "save",
         text: "Grabar",
         type: "success",
-        tabIndex: 2,
+        tabIndex: 5,
         validationGroup: ValidarGestionDocumentosPago,
         //onClick: function (e) {
         //    var result = e.validationGroup.validate();
@@ -100,7 +118,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     });
 
 
-    $("#BtnEliminar").dxButton({
+    $("#BtnCerrar").dxButton({
         tabIndex: 14,
         icon: "close",
         text: "Cerrar",
@@ -135,18 +153,130 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     })
 
 
-    $("#BtnProceso").dxButton({
-        tabIndex: 14,
-        icon: "explicit",
-        text: "Proceso",
-        //onClick: function (e) {
-        //    $("#PnlgridBancos").show();
-        //    $("#PnlGestionBancos").hide();
-        //}
-    })
+
+    /*Campos después de las grids*/
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: "Concepto",
+        Nombre: 'DocumentosPago_Concepto',
+        urlapi: '/api/ConceptosPago/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 6,
+        LargoCodigo: 12,
+        LargoTexto: 0,
+        Ocultar_Lista: true,
+        Grupo_Validacion: "ValidarGestionDocumentosPago"
+    }
+).then(function (Datos) {
+    $scope.TxtDocumentosPago_Concepto = Datos;
+});
+
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: "Cuenta",
+        Nombre: 'DocumentosPago_Cuenta',
+        urlapi: '/api/PlanContable/ConsultarPCGA?cuenta_movimiento=true&valida_permiso=false',
+        //urlapi2:'/api/PlanContable/ConsultarNIIF?cuenta_movimiento=true&valida_permiso=false',
+        ValidarVacio: true,
+        index: 7,
+        LargoCodigo: 12,
+        LargoTexto: 0,
+        Ocultar_Lista: true,
+        Grupo_Validacion: "ValidarGestionDocumentosPago",
+    }
+).then(function (Datos) {
+    $scope.TxtDocumentosPago_Cuenta = Datos;
+});
+
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: "Tercero",
+        Nombre: 'DocumentosPago_Terceros',
+        urlapi: '/api/Terceros/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 8,
+        LargoCodigo: 12,
+        LargoTexto: 0,
+        Ocultar_Lista: true,
+        Grupo_Validacion: "ValidarGestionDocumentosPago"
+    }
+	).then(function (Datos) {
+	    $scope.TxtDocumentosPago_Terceros = Datos;
+	});
+
+
+    $("#TxtDocumentosPago_Banco").dxNumberBox({
+        tabIndex: 11,
+        name: "Banco",
+        format: "#,##0.00",
+        inputAttr: {
+            style: "text-align:right;",
+        },
+        onValueChanged: function (data) {
+            Datos_DocumentosPago_Banco = data.value;
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionDocumentosPago,
+        validationRules: [{
+            type: "stringLength",
+            max: 50,
+            message: "El banco no puede ser mayor a 50 caracteres"
+        }]
+    });
+
+
+    $("#TxtDocumentosPago_Pago").dxNumberBox({
+        tabIndex: 9,
+        name: "Pago",
+        format: "#,##0.00",
+        inputAttr: {
+            style: "text-align:right;",
+        },
+        onValueChanged: function (data) {
+            Datos_DocumentosPago_Pago = data.value;
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionDocumentosPago,
+        validationRules: [{
+            type: "stringLength",
+            max: 50,
+            message: "El pago no puede ser mayor a 50 caracteres"
+        }]
+    });
+
+    $("#TxtDocumentosPago_Diferencia").dxNumberBox({
+        tabIndex: 10,
+        name: "Diferencia",
+        format: "#,##0.00",
+        inputAttr: {
+            style: "text-align:right;",
+        },
+        onValueChanged: function (data) {
+            Datos_DocumentosPago_Diferencia = data.value;
+        }
+    });
+
+    $("#TxtDocumentosPago_Observaciones").dxTextArea({
+        tabIndex: 12,
+        placeholder: 'Observaciones',
+        name: "DocumentosPago_Observaciones",
+        onValueChanged: function (data) {
+            Datos_DocumentosPago_Observaciones = data.value;
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionDocumentosPago,
+        validationRules: [{
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "No está permitido caracteres mayor a 50. "
+        }]
+    });
 
 
 
+
+    /*GRIDS*/
 
     //Cargar Grid Movimiento Bancario
     $("#gridMovimiento_Bancario").dxDataGrid({
@@ -176,16 +306,15 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
         {
             caption: "Forma Pago",
-            //dataField: "StridSeguridad",
-
         },
         {
+
+            //dataField: "Banco",
             caption: "Banco",
-            //dataField: "Ano",
         },
         {
             caption: "Doc Ref",
-            //dataField: "Periodo",
+
         },
         {
             caption: "Valor",
@@ -244,8 +373,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
             //dataField: "SaldoI",
         },
         {
-            caption: "Inmueble",
             //dataField: "SaldoF",
+            caption: "Inmueble",
 
         }, {
             caption: "Referencia",
@@ -322,97 +451,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         ]
     });
 
-
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Concepto",
-        Nombre: 'DocumentosPago_Concepto',
-        urlapi: '/api/ConceptosNom/Consultar?valida_permiso=false',
-        ValidarVacio: true,
-        index: 2,
-        LargoCodigo: 12,
-        LargoTexto: 0,
-        Ocultar_Lista: true,
-        Grupo_Validacion: "ValidarGestionDocumentosPago"
-    }
-	).then(function (Datos) {
-	    $scope.TxtDocumentosPago_Concepto = Datos;
-	});
-
-    $("#TxtDocumentosPago_Banco").dxNumberBox({
-        tabIndex: 2,
-        name: "Banco",
-        format: "#,##0.00",
-        inputAttr: {
-            style: "text-align:right;",
-        },
-        onValueChanged: function (data) {
-            Datos_DocumentosPago_Banco = data.value;
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionDocumentosPago,
-        validationRules: [{
-            type: "stringLength",
-            max: 50,
-            message: "El banco no puede ser mayor a 50 caracteres"
-        }]
-    });
-
-
-    $("#TxtDocumentosPago_Pago").dxNumberBox({
-        tabIndex: 2,
-        name: "Pago",
-        format: "#,##0.00",
-        inputAttr: {
-            style: "text-align:right;",
-        },
-        onValueChanged: function (data) {
-            Datos_DocumentosPago_Pago = data.value;
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionDocumentosPago,
-        validationRules: [{
-            type: "stringLength",
-            max: 50,
-            message: "El pago no puede ser mayor a 50 caracteres"
-        }]
-    });
-
-    $("#TxtDocumentosPago_Diferencia").dxNumberBox({
-        tabIndex: 2,
-        name: "Direrencia",
-        format: "#,##0.00",
-        inputAttr: {
-			    style: "text-align:right;",
-		},
-        onValueChanged: function (data) {
-            Datos_DocumentosPago_Diferencia = data.value;
-        }
-    });
-
-    //$("#TxtDocumentosPago_Observaciones").dxTextArea({
-    //    tabIndex: 2,
-    //    placeholder: "Observaciones",
-    //    onValueChanged: function (data) {
-    //        Datos_DocumentosPago_Observaciones = data.value;
-    //    }
-    //});
-
-
-    $("#TxtDocumentosPago_Observaciones").dxTextArea({
-        tabIndex: opcion_permiso + 1022,
-        placeholder: 'Observaciones',
-        name: "DocumentosPago_Observaciones",
-        onValueChanged: function (data) {
-            Datos_DocumentosPago_Observaciones = data.value;
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionDocumentosPago,
-        validationRules: [{
-            type: "stringLength",
-            max: 50,
-            message: "No está permitido caracteres mayor a 50. "
-        }]
-    });
 
 
 });
