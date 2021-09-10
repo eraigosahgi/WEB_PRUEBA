@@ -342,6 +342,9 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         tabIndex: 2,
         name: "Banco",
         format: "#,##0.00",
+        inputAttr: {
+            style: "text-align:right;",
+        },
         onValueChanged: function (data) {
             Datos_DocumentosPago_Banco = data.value;
         }
@@ -359,6 +362,9 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         tabIndex: 2,
         name: "Pago",
         format: "#,##0.00",
+        inputAttr: {
+            style: "text-align:right;",
+        },
         onValueChanged: function (data) {
             Datos_DocumentosPago_Pago = data.value;
         }
@@ -375,6 +381,9 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         tabIndex: 2,
         name: "Direrencia",
         format: "#,##0.00",
+        inputAttr: {
+			    style: "text-align:right;",
+		},
         onValueChanged: function (data) {
             Datos_DocumentosPago_Diferencia = data.value;
         }
@@ -395,12 +404,14 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         name: "DocumentosPago_Observaciones",
         onValueChanged: function (data) {
             Datos_DocumentosPago_Observaciones = data.value;
-        },
-        //onKeyDown: function (data) {
-        //    if (data.event.keyCode == "13") {
-        //        CambiarTab("Cartera");
-        //    }
-        //},
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionDocumentosPago,
+        validationRules: [{
+            type: "stringLength",
+            max: 50,
+            message: "No está permitido caracteres mayor a 50. "
+        }]
     });
 
 
