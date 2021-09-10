@@ -106,7 +106,7 @@ app.config(function ($routeProvider) {
 	})
 
 	.when("/DocumentosPago", {
-	    templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosPago.html'
+		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosPago.html'
 	})
 
 
@@ -489,6 +489,7 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 				$("#IconoModulo").addClass(lista_modulos[0].AplicacionIcono);
 				$('#LblAplicacionActual').text(lista_modulos[0].AplicacionDescripcion);
 				CargarLogoApp(lista_modulos[0].EdicionAplicativo);
+				CargarManualApp(lista_modulos[0].AplicacionCodigo);
 			}
 			else {
 				for (var i = 0; i < lista_modulos.length; i++) {
@@ -496,8 +497,8 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 						$("#IconoModulo").addClass(lista_modulos[i].AplicacionIcono);
 						$('#LblAplicacionActual').text(lista_modulos[i].AplicacionDescripcion);
 						CargarLogoApp(lista_modulos[i].EdicionAplicativo);
+						CargarManualApp(lista_modulos[i].AplicacionCodigo);
 					}
-
 				}
 			}
 		}
@@ -517,7 +518,26 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 		} else {
 			imgtag.src = "../../assets/img/LogoAppBlanco.png";
 		}
+	}
 
+	function CargarManualApp(codigo_app) {
+		var link_manual = document.getElementById("LinkManualUsuarioApp");
+
+		switch (codigo_app) {
+			case 23:
+				link_manual.href = "/Manuales/ManualUsuarioHappgiNomina.pdf";
+				break;
+			case 24:
+				link_manual.href = "/Manuales/ManualUsuarioHappgiNomina.pdf";
+				break;
+			case 25:
+				link_manual.href = "/Manuales/ManualUsuarioHappgiNomina.pdf";
+				break;
+			default:
+				link_manual.href = "/Manuales/ManualUsuarioHappgiNomina.pdf";
+				break;
+
+		}
 
 
 	}
