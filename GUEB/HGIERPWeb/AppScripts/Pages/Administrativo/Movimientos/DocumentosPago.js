@@ -17,7 +17,7 @@ Datos_DocumentosPago_Diferencia,
 Datos_DocumentosPago_Observaciones;
 
 
-app.controller('DocumentosPagoController', function DocumentosPagoController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentosPago, SrvTerceros, SrvTransacciones) {
+app.controller('DocumentosPagoController', function DocumentosPagoController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentosPago, SrvTerceros, SrvTransacciones, SrvConceptosPago, SrvPlanContable, SrvConDocumentos) {
 
     $('#lbltituloPagina').text("Documentos de Pago");
     $('#lblRutaPagina').text("DocumentosPago");
@@ -175,8 +175,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     SrvComboTabla.ObtenerFiltro({
         Titulo: "Cuenta",
         Nombre: 'DocumentosPago_Cuenta',
-        urlapi: '/api/PlanContable/ConsultarPCGA?cuenta_movimiento=true&valida_permiso=false',
-        //urlapi2:'/api/PlanContable/ConsultarNIIF?cuenta_movimiento=true&valida_permiso=false',
+        urlapi: '/api/PlanContable/Consultar?valida_permiso=false',
         ValidarVacio: true,
         index: 7,
         LargoCodigo: 12,
@@ -184,9 +183,9 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         Ocultar_Lista: true,
         Grupo_Validacion: "ValidarGestionDocumentosPago",
     }
-).then(function (Datos) {
-    $scope.TxtDocumentosPago_Cuenta = Datos;
-});
+        ).then(function (Datos) {
+            $scope.TxtDocumentosPago_Cuenta = Datos;
+        });
 
 
     SrvComboTabla.ObtenerFiltro({
