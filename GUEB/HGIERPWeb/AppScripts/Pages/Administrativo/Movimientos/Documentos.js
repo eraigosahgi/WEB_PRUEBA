@@ -824,8 +824,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Pedido",
 		Nombre: 'Documento_Pedido',
-		//urlapi2: '/api/Bodegas/Consultar?valida_permiso=false',
-		//urlapi3: '/api/Bodegas/ConsultarPorCodigo?codigo_identificacion=',
 		ValidarVacio: true,
 		index: 1,
 		LargoCodigo: 12,
@@ -2459,22 +2457,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		try {
 			if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
 				if (data.IntPedido != "") {
-					if (Datos_hgi_Documento_Pedido.length > 0) {
-						Set_Documento_Pedido(data.IntPedido);
-					} else {
-						SrvDocumentos.ConsultarQrySaldoPedidos(txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, configuracion_transaccion_documento.encabezado_pedido_transaccion).then(function (result) {
-							Actualiza_Maestro_Documento_Pedido(result);
-							Set_Documento_Pedido(data.IntPedido);
-
-							$("#txt_filtro_Documento_Pedido").keydown(function (tecla) {
-								//
-								if (tecla.key == "F8") {
-									LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + data.IntPedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
-								}
-							});
-
-						});
-					}
+					Set_Documento_Pedido(data.IntPedido.toString());
+					txt_hgi_Documento_Pedido = data.IntPedido.toString();
+					$('#txt_filtro_Documento_Pedido').val(data.IntPedido);
 				}
 			}
 		} catch (e) {
@@ -2703,11 +2688,34 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	}
 
+	//Cargar Detalle del Pedido
 	$rootScope.CargarPedido = function () {
 		var transaccion_pedido = configuracion_transaccion_documento.encabezado_pedido_transaccion;
 		SrvDocumentos.CargarPedido(transaccion_pedido, txt_hgi_Documento_Pedido, txt_hgi_Documento_Bodega, "119", txt_hgi_Documento_Transaccion, txt_hgi_Documento, txt_hgi_Documento_Tercero).then(function (data) {
 			//Guardamos el documento para recalcularlo
 			GuardarEncabezado();
+		});
+	}
+
+	//Cargar Encabezado del Pedido
+	$rootScope.CargarEncabezadoPedido = function () {
+		var transaccion_pedido = txt_hgi_Documento_Transaccion_Pedido;
+		var documento_pedido = $('#Documento_Inicial_Pedido').dxNumberBox("instance").option().value;
+		SrvDocumentos.CargarEncabezadoPedido(transaccion_pedido, documento_pedido, txt_hgi_Documento_Bodega, "119", txt_hgi_Documento_Transaccion, "0", "0").then(function (data) {
+			try {
+				if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
+					LoadSwalBasic('error', 'Proceso', data.mensaje_contable, 'btn btn-danger', 'Aceptar');
+				} else {
+					DevExpress.ui.notify("Pedido cargado con exito", 'success', 3000);
+				}
+			} catch (e) {
+				//Se coloca esta validación ya que no siempre llega esta propiedad
+			}
+
+			$("#txtDocumento").val(data.IntDocumento);
+			txt_hgi_Documento = data.IntDocumento;
+			ConsultarDocumento(data.IntDocumento);
+			//GuardarEncabezado();
 		});
 	}
 
@@ -3912,7 +3920,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	if ($routeParams.IdSeguridad != undefined && $routeParams.IdSeguridad != '') {
 		SrvDocumentos.ObtenerPorIdSeguridad($routeParams.IdSeguridad).then(function (doc) {
-			
+
 			CargarConfiguracionTransaccion(doc).then(function (documento) {
 				//Edición del formulario desde la lista de documentos
 				if (documento != "" && documento != undefined) {
@@ -4212,13 +4220,21 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		tabIndex: 2002,
 		validationGroup: ValidarGestionDocumentoPedido,
 		onClick: function (e) {
-			var result = e.validationGroup.validate();
-			if (result.isValid) {
-				//Proceso de Pedido
-				cerrarModal('modal_Documento_Pedidos');
-			} else {
-				DevExpress.ui.notify("Fantan Datos para realizar el pedido", 'error', 3000);
+
+
+			//Proceso de Pedido
+			try {
+				if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
+					var documento = $('#Documento_Inicial_Pedido').dxNumberBox("instance").option().value;
+					LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + documento + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarEncabezadoPedido);
+					cerrarModal('modal_Documento_Pedidos');
+
+				}
+			} catch (e) {
+
 			}
+
+
 		},
 
 	});

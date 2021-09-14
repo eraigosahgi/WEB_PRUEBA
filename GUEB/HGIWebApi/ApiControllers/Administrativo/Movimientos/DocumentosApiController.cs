@@ -693,6 +693,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		private static object Convertir(TblDocumentos documento, string msg_excep, ModeloAutenticacion auth, bool habilitar_documento)
 		{
 
+			if (documento == null)
+			{
+				throw new ApplicationException("No se encontro documento");
+			}
 			//Se agrega validacion del documento si esta en un estado pausado por la DIAN para que no lo puedan modificar y solo se pueda enviar
 			HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos _docFe = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos(auth);
 			TblFacturaE documento_fe = _docFe.ConsultarPorCodigo(documento.IntTransaccion, documento.IntDocumento);
@@ -832,6 +836,82 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 		}
+
+		#region Pedidos
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Documentos/CargarPedido")]
+		public HttpResponseMessage CargarPedido(string transaccion_pedido, string pedido, string key_code, string transaccion, int documento, string tercero, string bodega)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
+
+				//Se deben validar estas variables
+				short transaccion_tipo_pedido = 1;
+				bool transaccion_facturaE = true;
+				string mensaje = string.Empty;
+				string doc = "0";
+				//Cargamos el pedido usando las librerias del ERP
+				try
+				{
+					var result_pedido = _controlador.CargarPedido_Encabezado(transaccion_pedido, Convert.ToInt32(pedido), key_code, transaccion_tipo_pedido, transaccion, ref doc, tercero, transaccion_facturaE, bodega, ref mensaje);
+				}
+				catch (Exception)
+				{
+
+				}
+
+				//Consultamos el documento
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+				TblDocumentos tdocumento = _documento.ConsultarPorCodigo(transaccion, Convert.ToInt32(doc));				
+
+				//Proceso que hace ERP
+				_documento.RecalcularValores(tdocumento);
+
+				tdocumento = _documento.ConsultarPorCodigo(transaccion, Convert.ToInt32(doc));
+
+				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+				//HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
+
+				//guarda el mensaje de excepcion si genera la contabilidad
+				string msg_excep = string.Empty;
+
+				//Proceso de Contabilizacion en Linea
+				if (empresa.IntInterfazLinea == 1)
+				{
+					try
+					{
+						FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(tdocumento.IntDocumento, tdocumento.IntTransaccion, auth, ref msg_excep);
+					}
+					catch (Exception e)
+					{
+						mensaje = mensaje + " | "+e.Message;
+					}
+				}
+
+				var resultado = Convertir(tdocumento, mensaje, auth, true);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
 
 
 

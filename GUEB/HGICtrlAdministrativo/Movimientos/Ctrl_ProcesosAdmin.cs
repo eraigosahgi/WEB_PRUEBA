@@ -40,7 +40,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			});
 		}
 
-		public int ValidaCantidad(string codigo_transaccion,byte valida_maximo, byte valida_minimo, byte MintTipoTransaccion, byte MintControlExistencias, byte MBytManejaEnsamble, string PProducto, string PUnidad, string PLote, string PTalla, string PColor,string PBodega, string PCantidad, int PCantidadMinima, string PstrUbicacion, ref string Mensaje)
+		public int ValidaCantidad(string codigo_transaccion, byte valida_maximo, byte valida_minimo, byte MintTipoTransaccion, byte MintControlExistencias, byte MBytManejaEnsamble, string PProducto, string PUnidad, string PLote, string PTalla, string PColor, string PBodega, string PCantidad, int PCantidadMinima, string PstrUbicacion, ref string Mensaje)
 		{
 
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
@@ -48,7 +48,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			int respuesta = 0;
 
-			respuesta = proceso_admin.ValidaCantidad(codigo_transaccion, valida_maximo, valida_minimo, MintTipoTransaccion, MintControlExistencias, MBytManejaEnsamble, PProducto, PUnidad, PLote, PTalla, PColor,ref PBodega,ref PCantidad, PCantidadMinima, PstrUbicacion,ref Mensaje);
+			respuesta = proceso_admin.ValidaCantidad(codigo_transaccion, valida_maximo, valida_minimo, MintTipoTransaccion, MintControlExistencias, MBytManejaEnsamble, PProducto, PUnidad, PLote, PTalla, PColor, ref PBodega, ref PCantidad, PCantidadMinima, PstrUbicacion, ref Mensaje);
 
 
 			return respuesta;
@@ -66,7 +66,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <param name="Pvalor">Valor Unitario ingresado</param>
 		/// <param name="Mensaje">Mensaje de Validacion</param>
 		/// <returns>Respuesta: 1 - Alerta, 2 - Bloqueo</returns>
-		public int ValidaVlrUnitario(string PProducto,string PBodega, string PTransaccion, string PTercero, DateTime PFecha, double Pvalor, ref string Mensaje)
+		public int ValidaVlrUnitario(string PProducto, string PBodega, string PTransaccion, string PTercero, DateTime PFecha, double Pvalor, ref string Mensaje)
 		{
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
@@ -89,13 +89,13 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
 
-		public double ObtenerCostoProducto(string PProducto,string PLote, string PBodega)
+		public double ObtenerCostoProducto(string PProducto, string PLote, string PBodega)
 		{
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 			double Respuesta = HGIErp.Ctrl_Administrativo.ObtenerCostoProducto(PProducto, PLote, PBodega);
-			
+
 			return Respuesta;
 		}
 
@@ -152,7 +152,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
 		/// <summary>
-		/// Cargar el pedido usando la libreria del ERP
+		/// Cargar el detalle de un pedido usando la libreria del ERP
 		/// </summary>
 		/// <param name="TransaccionPedido"></param>
 		/// <param name="Pedido"></param>
@@ -174,6 +174,30 @@ namespace HGICtrlAdministrativo.Movimientos
 			return true;
 		}
 
+
+		/// <summary>
+		/// Cargar el encabezado y detalle del pedido usando la libreria del ERP
+		/// </summary>
+		/// <param name="TransaccionPedido"></param>
+		/// <param name="Pedido"></param>
+		/// <param name="KeyCode"></param>
+		/// <param name="Transaccion_TipoPedido"></param>
+		/// <param name="Transaccion"></param>
+		/// <param name="Documento"></param>
+		/// <param name="Tercero"></param>
+		/// <param name="TransaccionFacturaE"></param>
+		/// <param name="Bodega"></param>
+		/// <returns></returns>
+		public bool CargarPedido_Encabezado(string TransaccionPedido, int Pedido, string KeyCode, short Transaccion_TipoPedido, string Transaccion, ref string Documento, string Tercero, bool TransaccionFacturaE, string Bodega,ref string Mensaje )
+		{
+			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+
+			HGIErp.Ctrl_Administrativo.Pedido_Compartido(false, TransaccionPedido, Pedido.ToString(), KeyCode, Transaccion_TipoPedido, Transaccion, ref Documento, Tercero, TransaccionFacturaE, Bodega, ref Mensaje);
+
+			return true;
+		}
 
 	}
 }
