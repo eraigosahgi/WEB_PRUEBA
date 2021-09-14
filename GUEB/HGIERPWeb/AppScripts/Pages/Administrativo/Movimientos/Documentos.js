@@ -742,7 +742,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 
 
-
+	$("#txtDocumento").off("keydown");
 
 	$("#txtDocumento").keydown(function (data) {
 		//
@@ -3832,9 +3832,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 
 	function ActivarF8Pedido() {
+		$("#txt_filtro_Documento_Pedido").off("keydown");
 		$("#txt_filtro_Documento_Pedido").keydown(function (data) {
 			if (data.key == 'F8') {
-
+				LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
 			}
 		});
 	}
