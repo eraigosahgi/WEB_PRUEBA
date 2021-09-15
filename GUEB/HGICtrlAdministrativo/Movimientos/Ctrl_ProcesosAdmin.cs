@@ -199,5 +199,72 @@ namespace HGICtrlAdministrativo.Movimientos
 			return true;
 		}
 
+		public bool GuardarPago(TblDocPagos doc_pago, TblTransacciones transaccion_pago)
+		{
+
+			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+			var tbl_pago = (dynamic)null;
+			tbl_pago = doc_pago;
+
+			var tbl_transaccion = (dynamic)null;
+			tbl_transaccion = transaccion_pago;
+
+			HGIErp.Ctrl_Administrativo.CrearDocPagos(ref tbl_pago, ref tbl_transaccion);
+
+			return true;
+		}
+
+		public string ObtenerCarteraPago(TblTransacciones transaccion_pago, string Tercero)
+		{
+			string datos_json = string.Empty;
+
+			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+			datos_json = HGIErp.Ctrl_Administrativo.ObtenerCartera(Tercero, "0", transaccion_pago.IntIdTransaccion, (byte)transaccion_pago.IntTipoPago);
+
+			return datos_json;
+
+
+		}
+
+		public async Task ProcesosPedidos(int anyo, int mes)
+		{
+			var Tarea = TareaProcesosPedidos(anyo, mes);
+			await Task.WhenAny(Tarea);
+		}
+
+		public async Task TareaProcesosPedidos(int anyo, int mes)
+		{
+
+			await Task.Factory.StartNew(() =>
+			{
+				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+				proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+				HGIErp.Ctrl_Administrativo.GeneraSaldoPedidos(anyo, mes);
+			});
+		}
+
+		public async Task ProcesosCartera(int anyo, int mes)
+		{
+			var Tarea = TareaProcesosCartera(anyo, mes);
+			await Task.WhenAny(Tarea);
+		}
+
+		public async Task TareaProcesosCartera(int anyo, int mes)
+		{
+
+			await Task.Factory.StartNew(() =>
+			{
+				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+				proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+				HGIErp.Ctrl_Administrativo.GeneraCartera(anyo, mes);
+			});
+		}
+
 	}
 }
