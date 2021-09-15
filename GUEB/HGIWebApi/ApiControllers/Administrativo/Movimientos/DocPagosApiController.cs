@@ -15,7 +15,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 {
 	public class DocPagosApiController : ApiController
 	{
-		private string CodigoOpcion = CodigosPermisos.Documentos;//Se dee crear la opcion de DocPagos
+		private string CodigoOpcion = CodigosPermisos.DocumentosPagos;
 
 		[JwtAuthentication]
 		[HttpGet]
