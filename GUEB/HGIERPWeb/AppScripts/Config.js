@@ -178,7 +178,9 @@ document.addEventListener('keypress', function (evt) {
 		if (!element.classList.contains('dx-Grid-Next')) {
 			if (!element.classList.contains('dx-checkbox')) {
 				if (!element.classList.contains('dx-radiobutton')) {
-					return;
+					if (!element.classList.contains('dx-Next')) {
+						return;
+					}
 				}
 			}
 		}

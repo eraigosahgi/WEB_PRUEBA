@@ -891,10 +891,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$("#txtDocumento_Cartera").dxCheckBox({
 		value: false,
 		tabIndex: 3,
-		accessKey: "txtDocumento_Cartera",
-		onValueChanged: function (data) {
-			txt_hgi_DocRef = data.value;
-		},
+		accessKey: "txtDocumento_Cartera",		
 		onKeyDown: function (data) {
 			if (data.event.key == "Enter") {
 				TeclaEnterDocumento("txtDocumento_Cartera");
