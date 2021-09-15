@@ -197,11 +197,14 @@
     <Compile Include="ApiControllers\Administracion\ParametrosAnyoApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\ConceptosDocAdicionalDIANApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\ConceptosNotasDianApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Movimientos\DetallePagoApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosDetalleApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosElectronicosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosInterfazApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosPagosController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\Herramientas\TomaFisicaApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Movimientos\MovimientoBancarioApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Procesos\InventariosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ClasesApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\Generales\CategoriasProdApiController.cs" />

@@ -86,12 +86,14 @@
     <Compile Include="Informes\Ctrl_Inventarios.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosDocAdicionalDIAN.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosNotasDIAN.cs" />
+    <Compile Include="Movimientos\Ctrl_DetallePago.cs" />
     <Compile Include="Movimientos\Ctrl_DocPagos.cs" />
     <Compile Include="Movimientos\Ctrl_Documentos.cs" />
     <Compile Include="Movimientos\Ctrl_Documentos.Fe.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosDetalle.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosElectronicos.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosPagos.cs" />
+    <Compile Include="Movimientos\Ctrl_MovimientoBancario.cs" />
     <Compile Include="Movimientos\Ctrl_QrySaldoPedidos.cs" />
     <Compile Include="Movimientos\Herramientas\Ctrl_TomaFisica.cs" />
     <Compile Include="Movimientos\Ctrl_ProcesosAdmin.cs" />
