@@ -1,4 +1,5 @@
-﻿using HGIData.ControllerSql;
+﻿using HGICtrlUtilidades;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -33,9 +34,53 @@ namespace HGICtrlAdministrativo.Movimientos
 			{
 				this.Delete(datos);
 			}
+		}
 
 
+		public List<TblDocPagos> ConsultarGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_pago, string tercero)
+		{
 
+			long num_doc = -1;
+			long.TryParse(numero_pago, out num_doc);
+
+			if (num_doc > 0)
+			{
+				var datos_Documento = (from Doc in context.TblDocPagos
+									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							 && Doc.IntPago == num_doc
+									   select Doc).ToList();
+
+				return datos_Documento;
+			}
+
+			List<string> Lstcodigo_transaccion = null;
+			if (string.IsNullOrEmpty(codigo_transaccion))
+			{
+				codigo_transaccion = "*";
+				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+			}
+			else
+			{
+				Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+			}
+
+			fecha_inicial = fecha_inicial.Date;
+
+			fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
+
+			if (string.IsNullOrEmpty(tercero))
+			{
+				tercero = "*";
+			}
+
+			var datos = (from Doc in context.TblDocPagos//.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
+						 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
+						 && (Lstcodigo_transaccion.Contains(Doc.IntTipoRecibo.ToString()) || codigo_transaccion.Equals("*"))
+						 && ((Doc.StrTercero.Equals(tercero)) || tercero.Equals("*"))
+						 select Doc).ToList();
+
+			return datos;
 		}
 
 

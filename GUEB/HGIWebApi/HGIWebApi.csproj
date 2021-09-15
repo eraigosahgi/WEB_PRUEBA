@@ -198,11 +198,11 @@
     <Compile Include="ApiControllers\Administrativo\Movimientos\ConceptosDocAdicionalDIANApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\ConceptosNotasDianApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DetallePagoApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Movimientos\DocPagosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosDetalleApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosElectronicosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosInterfazApiController.cs" />
-    <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosPagosController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\Herramientas\TomaFisicaApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\MovimientoBancarioApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Procesos\InventariosApiController.cs" />
@@ -433,7 +433,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:54621/</IISUrl>
+          <IISUrl>http://localhost:56000/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
