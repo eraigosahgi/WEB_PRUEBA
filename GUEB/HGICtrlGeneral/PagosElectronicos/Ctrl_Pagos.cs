@@ -80,7 +80,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 				if (string.IsNullOrWhiteSpace(objeto_base.StrRutaDestino))
 					objeto_base.StrRutaDestino = "";
 
-				try
+				/*try
 				{
 					objeto_base.StrAuthToken = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaPagos");
 				}
@@ -96,7 +96,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 				catch (Exception)
 				{
 					objeto_base.StrIdTercero = "811021438";
-				}
+				}*/
 
 				objeto_base.IntAuthCompania = 1;
 				objeto_base.IntAuthEmpresa = 1;

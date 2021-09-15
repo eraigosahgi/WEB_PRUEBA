@@ -9,13 +9,13 @@ namespace HGICtrlUtilidades
 {
 	public enum TipoFormato
 	{
-		/*[Description("Documentos")]
+		[Description("Documentos")]
 		Documentos = 1,
 
 		[Description("Pagos")]
 		Pagos = 2,
 
-		[Description("Causaciones")]
+		/*[Description("Causaciones")]
 		Causaciones = 3,*/
 
 		[Description("Comprobante")]

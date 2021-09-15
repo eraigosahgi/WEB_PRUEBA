@@ -129,6 +129,7 @@ namespace HGICtrlUtilidades
 		/// </summary>
 		public DateTime FechaProximaValidacion { get; set; }
 
+		public string RutaPublicaEcommerce { get; set; }
 		/// <summary>
 		/// Información del registro de servidor
 		/// </summary>
