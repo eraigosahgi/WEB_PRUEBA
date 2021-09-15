@@ -3230,6 +3230,7 @@
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosGestion.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosPago.html" />
+    <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosPagoConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\Herramientas\TomaFisicaConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosElectronicosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ClasesConsulta.html" />

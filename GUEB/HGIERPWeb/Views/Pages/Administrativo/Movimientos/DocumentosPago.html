@@ -1,166 +1,166 @@
 ﻿<div class="card" ng-app="app" ng-controller="DocumentosPagoController" id="DocumentosPagoController">
 
-    <div class="card-body">
+	<div class="card-body">
 
-        <div class="row">
-            <div class="col-md-5">
-                <div class="dx-field">
-                    <div class="dx-field-label">Transacción</div>
-                    <div class="dx-field-value">
-                        <div data-hgi-combo="TxtDocumentosPago_Transaccion"></div>
-                    </div>
-                </div>
-                <br />
-                <br />
-                <br />
-                <div class="dx-field">
-                    <div class="dx-field-label">Tercero</div>
-                    <div class="dx-field-value">
-                        <div data-hgi-combo="TxtDocumentosPago_Tercero"></div>
-                    </div>
-                </div>
+		<div class="row">
+			<div class="col-md-4">
+				<div class="dx-field">
+					<div class="dx-field-label">Transacción</div>
+					<div class="dx-field-value">
+						<div data-hgi-combo="TxtDocumentosPago_Transaccion"></div>
+					</div>
+				</div>
+			</div>
+			
 
-            </div>
+			<div class="col-md-5 offset-3">
+				<div class="dx-field-label" style="font-size:15px; font-weight:bolder">Documento</div>
+				<div class="dx-field-value">
+					<div id="TxtDocumentosPago_Documento"></div>
+				</div>
+				<div id="summary_Documentos_Pago"></div>
 
-            <div class="col-md-2" style="margin-top:55px;">
-                <br />
-                <br />
-                <div class="dx-field">
-                    <div class="dx-field-label">Fecha</div>
-                    <div class="dx-field-value">
-                        <div id="TxtDocumentosPago_Fecha"></div>
-                    </div>
-                </div>
-                <div class="dx-field">
-                    <div class="dx-field-label">F.Pago</div>
-                    <div class="dx-field-value">
-                        <div id="TxtDocumentosPago_F_Pago"></div>
-                    </div>
-                </div>
+				
+			</div>
 
-            </div>
+			<div class="col-md-4">
+				<div class="dx-field">
+					<div class="dx-field-label">Tercero</div>
+					<div class="dx-field-value">
+						<div data-hgi-combo="TxtDocumentosPago_Tercero"></div>
+					</div>
+				</div>
+			</div>
 
-            <div class="col-md-5">
-                <div class="dx-field-label" style="font-size:15px; font-weight:bolder">Documento</div>
-                <div class="dx-field-value">
-                    <div id="TxtDocumentosPago_Documento"></div>
-                </div>
-                <br />
-                <div id="summary_Documentos_Pago"></div>
-                <div style="margin-bottom:-10px; z-index:9999 ">
-                    <br />
-                    <br />
-                    <br />
-                    <div id="BtnGrabar"></div>
-                    <div id="BtnCerrar"></div>
-                    <div id="BtnAnular"></div>
-                    <div id="BtnImprimir"></div>
-                </div>
-
-            </div>
-
-        </div>
-        <hr />
+			<div class="col-md-3">
+				<div class="dx-field">
+					<div class="dx-field-label">Fecha</div>
+					<div class="dx-field-value">
+						<div id="TxtDocumentosPago_Fecha"></div>
+					</div>
+				</div>
 
 
+			</div>
 
-        <!--Grid Movimiento Bancario-->
-        <div class="row">
+			
 
-            <div class="col-md-5">
-                <div class="card-body">
-                    <center><p>Movimiento Bancario</p></center>
-                    <div id="gridMovimiento_Bancario"></div>
-                </div>
-            </div>
+			<div class="col-md-3 offset-4">
+				<div class="dx-field">
+					<div class="dx-field-label">F.Pago</div>
+					<div class="dx-field-value">
+						<div id="TxtDocumentosPago_F_Pago"></div>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-5 text-right">
+				<div style="margin-bottom:-10px; z-index:9999 ">
+					<div id="BtnCerrar"></div>
+					<div id="BtnAnular"></div>
+					<div id="BtnImprimir"></div>
+					<div id="BtnGrabar"></div>
+				</div>
+			</div>
 
-
-            <div class="col-md-7">
-                <div class="card-body">
-                    <center><p>Cartera</p></center>
-                    <div id="gridCartera"></div>
-                </div>
-
-            </div>
-
-        </div>
-        <hr />
-
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card-body">
-                    <center><p>Documentos del Pago</p></center>
-                    <div id="gridDocumentos_Pago"></div>
-                </div>
-
-            </div>
-
-
-        </div>
-        <hr />
-        <br />
-        <div class="row">
-            <div class="col-md-3">
-                <div class="dx-field">
-                    <div class="dx-field-label">Concepto</div>
-                    <div class="dx-field-value">
-                        <div data-hgi-combo="TxtDocumentosPago_Concepto"></div>
-                    </div>
-                </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Cuenta</div>
-                    <div class="dx-field-value">
-                        <div data-hgi-combo="TxtDocumentosPago_Cuenta"></div>
-                    </div>
-                </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Tercero</div>
-                    <div class="dx-field-value">
-                        <div data-hgi-combo="TxtDocumentosPago_Terceros"></div>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="col-md-3">
-                <p>Cuadre del documento</p>
-                <div class="dx-field">
-                    <div class="dx-field-label">Banco</div>
-                    <div class="dx-field-value">
-                        <div id="TxtDocumentosPago_Banco"></div>
-                    </div>
-                </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Pago</div>
-                    <div class="dx-field-value">
-                        <div id="TxtDocumentosPago_Pago"></div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="col-md-2">
-                <br />
-                <br />
-                <div class="dx-field">
-                    <div class="dx-field-label" style="font-size:13px;">Diferencia</div>
-                </div>
-                <div class="dx-field-value" style="float:left; margin-top:-10px;">
-                    <div id="TxtDocumentosPago_Diferencia"></div>
-                </div>
-
-            </div>
-
-            <div id="TxtDocumentosPago_Observaciones" style="height:100px; width:300px; margin-top:35px;"></div>
-
-        </div>
+		</div>
+		<hr />
 
 
 
-    </div>
+		<!--Grid Movimiento Bancario-->
+
+
+		<div class="col-md-12">
+			<center><p>Cartera</p></center>
+			<div id="gridCartera"></div>
+		</div>
+
+
+		<hr />
+
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card-body">
+					<center><p>Documentos del Pago</p></center>
+					<div id="gridDocumentos_Pago"></div>
+				</div>
+
+			</div>
+
+		</div>
+		<hr />
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card-body">
+					<center><p>Movimiento Bancario</p></center>
+					<div id="gridMovimiento_Bancario"></div>
+				</div>
+			</div>
+		</div>
+
+		<br />
+		<div class="row">
+			<div class="col-md-3">
+				<div class="dx-field">
+					<div class="dx-field-label">Concepto</div>
+					<div class="dx-field-value">
+						<div data-hgi-combo="TxtDocumentosPago_Concepto"></div>
+					</div>
+				</div>
+
+				<div class="dx-field">
+					<div class="dx-field-label">Cuenta</div>
+					<div class="dx-field-value">
+						<div data-hgi-combo="TxtDocumentosPago_Cuenta"></div>
+					</div>
+				</div>
+
+				<div class="dx-field">
+					<div class="dx-field-label">Tercero</div>
+					<div class="dx-field-value">
+						<div data-hgi-combo="TxtDocumentosPago_Terceros"></div>
+					</div>
+				</div>
+			</div>
+
+
+			<div class="col-md-3">
+				<p>Cuadre del documento</p>
+				<div class="dx-field">
+					<div class="dx-field-label">Banco</div>
+					<div class="dx-field-value">
+						<div id="TxtDocumentosPago_Banco"></div>
+					</div>
+				</div>
+
+				<div class="dx-field">
+					<div class="dx-field-label">Pago</div>
+					<div class="dx-field-value">
+						<div id="TxtDocumentosPago_Pago"></div>
+					</div>
+				</div>
+
+			</div>
+
+			<div class="col-md-2">
+				<br />
+				<br />
+				<div class="dx-field">
+					<div class="dx-field-label" style="font-size:13px;">Diferencia</div>
+				</div>
+				<div class="dx-field-value" style="float:left; margin-top:-10px;">
+					<div id="TxtDocumentosPago_Diferencia"></div>
+				</div>
+
+			</div>
+
+			<div id="TxtDocumentosPago_Observaciones" style="height:100px; width:300px; margin-top:35px;"></div>
+
+		</div>
+
+
+
+	</div>
 
 
 
