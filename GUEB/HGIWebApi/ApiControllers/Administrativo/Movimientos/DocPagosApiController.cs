@@ -1,8 +1,10 @@
 ﻿using HGICtrlAdministrativo.Movimientos;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -43,39 +45,16 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						d.IdSeguridad,
 						IntTransaccion = string.Format("{0}-{1}", d.IntTipoRecibo, d.TblTransacciones.StrDescripcion),
 						StrTransaccion = d.IntTipoRecibo,
-						IntDocumento = string.Format("{0}{1}", (string.IsNullOrEmpty(d.TblTransacciones.StrPrefijo) ? "" : string.Format("{0} - ", d.TblTransacciones.StrPrefijo)), d.IntPago),
+						d.IntRecibo,
 						d.DatFecha,
-						//d.DatVencimiento,
-						//d.IntDocRef,
 						d.StrTercero,
 						Nombre_Tercero = (d.TblTerceros != null) ? d.TblTerceros.StrNombre : "",
-						//IntValor = d.IntValor * d.TblTransacciones.IntOperacionDoc,
-						//IntTotal = d.IntTotal * d.TblTransacciones.IntOperacionDoc,
-						//IntValor1 = d.IntValor1 * d.TblTransacciones.IntOperacionDoc,
-						//IntValor2 = d.IntValor2 * d.TblTransacciones.IntOperacionDoc,
-						//IntValor3 = d.IntValor3 * d.TblTransacciones.IntOperacionDoc,
-						//IntValor4 = d.IntValor4 * d.TblTransacciones.IntOperacionDoc,
-						//IntSubtotal = d.IntSubtotal * d.TblTransacciones.IntOperacionDoc,
-						//IntIva = d.IntIva * d.TblTransacciones.IntOperacionDoc,
-						//IntRetIva = d.IntRetIva * d.TblTransacciones.IntOperacionDoc,
-						//IntRetIca = d.IntRetIca * d.TblTransacciones.IntOperacionDoc,
-						//IntRetFte = d.IntRetFte * d.TblTransacciones.IntOperacionDoc,
-						//d.StrPlazo,
-						//d.StrFormaDePagoDian,
-						//d.IntPorDescuento,
-						//IntDDescuento = d.IntDDescuento * d.TblTransacciones.IntOperacionDoc,
-						//IntVrImpuesto1 = d.IntVrImpuesto1 * d.TblTransacciones.IntOperacionDoc,
-						//IntNeto = d.IntNeto * d.TblTransacciones.IntOperacionDoc,
-						//d.StrReferencia1,
-
+						d.IntPago,
+						IntBanco = d.TblDetallePagos.Sum(x => x.IntPago),
+						d.IntDiferencia
 
 					})
 				};
-
-
-
-
-
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -87,6 +66,167 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 		}
+
+		// GET: api/DocumentosApi
+		//[JwtAuthentication]
+		//[HttpGet]
+		//[Route("api/DocPagos/ConsultarPorDocumento")]
+		//public HttpResponseMessage ConsultarPorDocumento(Guid id_seguridad)
+		//{
+		//	try
+		//	{
+		//		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+		//		Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
+
+		//		TblDocPagos documento = _documento.ConsultarPorCodigo(id_seguridad);
+
+		//		if (documento == null)
+		//			throw new ApplicationException("Documento no encontrado");
+
+		//		//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
+		//		//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
+		//		//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
+		//		var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+
+
+		//		var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
+
+		//		//Respuesta exitosa
+		//		return Request.CreateResponse(HttpStatusCode.OK, resultado);
+		//	}
+		//	catch (ExcepcionHgi e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+		//	}
+		//	catch (Exception e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+		//	}
+
+
+		//}
+
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocPagos/ConsultarPorDocumento")]
+		public HttpResponseMessage ConsultarPorDocumento(string codigo_transaccion, int codigo_documento)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
+
+				TblDocPagos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
+
+				if (documento == null)
+					throw new ApplicationException("Documento no encontrado");
+
+				//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
+				//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
+				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
+				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+
+				var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+
+		/// <summary>
+		/// Convertir la respuesta de documentos
+		/// </summary>
+		/// <param name="documento"></param>
+		/// <param name="msg_excep"></param>
+		/// <param name="auth"></param>
+		/// <returns></returns>
+		private static object Convertir(TblDocPagos documento, string msg_excep, ModeloAutenticacion auth, bool habilitar_documento)
+		{
+
+			if (documento == null)
+			{
+				throw new ApplicationException("No se encontro documento");
+			}
+			Ctrl_Transacciones _Transacciones = new Ctrl_Transacciones(auth);
+			TblTransacciones transaccion = _Transacciones.Consultar(documento.IntTipoRecibo);
+			Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(auth);
+
+			string cart = _ProcesosAdmin.ObtenerCarteraPago(transaccion, documento.StrTercero);
+
+			var datos = JsonConvert.DeserializeObject(cart);
+
+			object resultado = new
+			{
+				habilitar_documento = habilitar_documento,
+				mensaje_contable = msg_excep,
+				documento.IntTipoRecibo,
+				documento.IntRecibo,
+				documento.StrTercero,
+				documento.DatFecha,
+				documento.DatFechaPago,
+				documento.IntPago,
+				documento.IntDiferencia,
+				documento.IdSeguridad,
+				documento.StrMoneda,
+				documento.StrObservaciones,
+				detalles = documento.TblDetallePagos.Select(det => new
+				{
+					Tr = det.IntTransaccion,
+					Doc = det.IntDocumento,
+					det.IdSeguridad,
+					Tipo = det.StrTipoCartera,
+					Grupo = det.StrGrupo,
+					Cpto = det.StrConcepto,
+					Cuenta = det.StrCuentaNIIF,
+					CtaPCGA = det.StrCuentaPCGA,
+					N = det.IntNaturaleza,
+					Tercero = det.StrTercero,
+					DocRef = det.IntDocRef,
+					Valor = det.IntPago,
+					Base = det.IntBase,
+					Base2 = det.IntBase2,
+					Detalle = det.StrDetalle
+				}),
+				banco = documento.TblForPagos.Select(banco => new
+				{
+					FPago = banco.IntForPago,
+					Banco = banco.StrBanco,
+					DocRef = banco.StrDocumento,
+					Valor = banco.IntValor,
+					N = banco.IntNaturaleza
+				}),
+				cartera = datos,
+				Permiso = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
+				}
+			};
+
+			return resultado;
+		}
+
+
 
 
 	}

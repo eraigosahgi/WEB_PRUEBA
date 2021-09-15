@@ -36,7 +36,15 @@ namespace HGICtrlAdministrativo.Movimientos
 			}
 		}
 
-
+		/// <summary>
+		/// Obtiene la lista de pagos para la consulta general
+		/// </summary>
+		/// <param name="codigo_transaccion"></param>
+		/// <param name="fecha_inicial"></param>
+		/// <param name="fecha_final"></param>
+		/// <param name="numero_pago"></param>
+		/// <param name="tercero"></param>
+		/// <returns></returns>
 		public List<TblDocPagos> ConsultarGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_pago, string tercero)
 		{
 
@@ -45,9 +53,9 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			if (num_doc > 0)
 			{
-				var datos_Documento = (from Doc in context.TblDocPagos
+				var datos_Documento = (from Doc in context.TblDocPagos.Include("TblDetallePagos")
 									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							 && Doc.IntPago == num_doc
+							 && Doc.IntRecibo == num_doc
 									   select Doc).ToList();
 
 				return datos_Documento;
@@ -73,12 +81,27 @@ namespace HGICtrlAdministrativo.Movimientos
 				tercero = "*";
 			}
 
-			var datos = (from Doc in context.TblDocPagos//.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
+			var datos = (from Doc in context.TblDocPagos.Include("TblDetallePagos").Include("TblForPagos")
 						 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 						 && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
 						 && (Lstcodigo_transaccion.Contains(Doc.IntTipoRecibo.ToString()) || codigo_transaccion.Equals("*"))
 						 && ((Doc.StrTercero.Equals(tercero)) || tercero.Equals("*"))
 						 select Doc).ToList();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public TblDocPagos ConsultarPorCodigo(string codigo_transaccion, int documento)
+		{
+			var datos = (from item in context.TblDocPagos.Include("TblDetallePagos").Include("TblForPagos")
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IntTipoRecibo.Equals(codigo_transaccion)
+							   && item.IntRecibo == documento
+						 select item).FirstOrDefault();
 
 			return datos;
 		}
