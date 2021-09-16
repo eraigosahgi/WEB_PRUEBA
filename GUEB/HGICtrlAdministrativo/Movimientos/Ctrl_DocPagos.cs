@@ -106,6 +106,25 @@ namespace HGICtrlAdministrativo.Movimientos
 			return datos;
 		}
 
+		public int ConsultarPagoConsecutivo(string codigo_transaccion)
+		{
+
+			var datos = (from item in context.TblDocPagos
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IntTipoRecibo.Equals(codigo_transaccion)
+						 select item).OrderByDescending(x => x.IntRecibo).Take(1).FirstOrDefault();
+
+			if (datos != null)
+			{
+				return datos.IntRecibo;
+			}
+			else
+			{
+				return 0;
+			}
+
+		}
+
 
 	}
 }
