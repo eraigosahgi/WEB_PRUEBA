@@ -27,7 +27,7 @@ var Datos_CalendarioNom_IntAno = 0,
     Datos_CalendarioNom_IntNovedadesP = 0,
     Datos_CalendarioNom_IdSeguridad = "",
     txt_hgi_CalendarioNom_DatFechaInicial = new Date().toDateString();
-txt_hgi_CalendarioNom_DatFechaFinal = new Date().toDateString();
+    txt_hgi_CalendarioNom_DatFechaFinal = new Date().toDateString();
 
 //Controlador de Consulta de Grid
 app.controller('ConsultaCalendarioNomController', function ConsultaCalendarioNomController($scope, $rootScope, $location, SrvCalendarioNom, SrvFestivos) {
@@ -685,7 +685,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         $("#txtCalendarioNom_Numero").dxNumberBox({ value: "" });
         $("#txtCalendarioNom_Descipcion").dxTextBox({ value: "" });
         $("#txtCalendarioNom_Festivos").dxNumberBox({ value: 0 });
-        $("#txtCalendarioNom_Años").dxNumberBox({ value: datos_usuario[0].IntAnoAd });
+        $("#txtCalendarioNom_Años").dxNumberBox({ value: datos_usuario[0].IntAnoAd, disabled: false });
         $("#txtCalendarioNom_NovedadesPeriodo").dxCheckBox({ value: "" });
 
 
@@ -791,12 +791,11 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
 
                     });
 
-                    SrvFestivos.Guardar(ObjFestivos, e.data.DatFecha).then(function (data) {
+                    SrvFestivos.Guardar(ObjFestivos).then(function (data) {
 
                         var nuevoFestivos = [
                     {
 
-                        IdSeguridad: e.data.IdSeguridad,
                         DatFecha: e.data.DatFecha,
 
                     }];
@@ -862,8 +861,8 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                     {
                         caption: "Día Festivo",
                         dataField: "DatFecha",
-                        format: "yyyy-MM-dd",
                         dataType: "date",
+                        format: "yyyy-MM-dd",
                         validationRules: [{ type: "required", message: 'Es requerida la fecha.', }],
 
                     }]

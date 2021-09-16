@@ -84,7 +84,7 @@ namespace HGICtrlNomina.Maestros
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto</returns>
-        public TblFestivos Insertar(TblFestivos objeto, DateTime DatFecha)
+        public TblFestivos Insertar(TblFestivos objeto)
         {
             TblFestivos objeto_retorno = null;
 
