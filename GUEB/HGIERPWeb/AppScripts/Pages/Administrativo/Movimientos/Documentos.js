@@ -439,23 +439,46 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 								$(linkPDF).dxButton({
 									elementAttr: { title: "Vista Previa" },
 									onClick: function () {
-										if (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF) {
-											window.open(options.data.facturae.StrRutaPDF);
-										} else {
 
-											if (options.data.IdSeguridad == null) {
-												LoadSwalBasic('error', 'Proceso', "Documento sin Id de Seguridad", 'btn btn-danger', 'Aceptar');
+										if (options.data.tipo_documento > 0) {
+											if (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF) {
+												window.open(options.data.facturae.StrRutaPDF);
 											} else {
-												SrvDocumentosElectronicos.ObtenerDocumento(options.data.IdSeguridad, options.data.StrTransaccion).then(function (data) {
-													if (data.Ruta_Plataforma != "No se encontró una configuración para el ambiente y la versión solicitados.") {
-														window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
-													} else {
-														LoadSwalBasic('error', 'Proceso', "Debe configurar un ambiente en la transacción", 'btn btn-danger', 'Aceptar');
-													}
-												});
-											}
 
+												if (options.data.IdSeguridad == null) {
+													LoadSwalBasic('error', 'Proceso', "Documento sin Id de Seguridad", 'btn btn-danger', 'Aceptar');
+												} else {
+													SrvDocumentosElectronicos.ObtenerDocumento(options.data.IdSeguridad, options.data.StrTransaccion).then(function (data) {
+														if (data.Ruta_Plataforma != "No se encontró una configuración para el ambiente y la versión solicitados.") {
+															window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
+														} else {
+															LoadSwalBasic('error', 'Proceso', "Debe configurar un ambiente en la transacción", 'btn btn-danger', 'Aceptar');
+														}
+													});
+												}
+
+											}
 										}
+										else {
+					
+											$.ajax({
+												url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+												headers:
+												{
+													'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+												},
+												success: function (datos) {
+													OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
+														auth: JSON.stringify(datos),
+														id_seguridad: options.data.IdSeguridad,
+														tipo_documento: options.data.tipo_transaccion,
+														codigo_transaccion: options.data.StrTransaccion,
+														numero_documento: options.data.documento
+													});
+												}
+											});
+										}
+
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
 						).append(
@@ -2265,20 +2288,44 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		text: "Imprimir",
 		visible: false,
 		onClick: function (e) {
-			if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
-				window.open(url_pdf);
-			} else {
-				SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
-					if (data.Ruta_Plataforma != "No se encontró una configuración para el ambiente y la versión solicitados.") {
-						window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
-					} else {
-						LoadSwalBasic('error', 'Proceso', "Debe configurar un ambiente en la transacción", 'btn btn-danger', 'Aceptar');
-					}
-				});
 
+			if (configuracion_transaccion_documento.tipo_documento > 0) {
+					if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
+						window.open(url_pdf);
+					} else {
+						SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
+							if (data.Ruta_Plataforma != "No se encontró una configuración para el ambiente y la versión solicitados.") {
+								window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
+							} else {
+								LoadSwalBasic('error', 'Proceso', "Debe configurar un ambiente en la transacción", 'btn btn-danger', 'Aceptar');
+							}
+						});
+
+					}
+					//$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();			
+				}
+				else {
+					
+					$.ajax({
+						url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+						headers:
+						{
+							'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+						},
+						success: function (datos) {
+							OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
+								auth: JSON.stringify(datos),
+								id_seguridad: txt_hgi_Documento_idSeguridad,
+								tipo_documento: configuracion_transaccion_documento.tipo_transaccion,
+								codigo_transaccion: txt_hgi_Documento_Transaccion,
+								numero_documento: txt_hgi_Documento
+							});
+						}
+					});
+				}
 			}
-			//$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();			
-		}
+
+			
 	});
 
 

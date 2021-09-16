@@ -820,7 +820,9 @@ namespace HGIWebApi.ApiControllers
 					defecto_sucursales = transaccion.StrSucursalesDef,
 					defecto_transaccion = transaccion.StrTransaccionDef,
 					defecto_forma_de_pago = transaccion.StrFormaDePagoDef,
-					defecto_concepto_doc_adicional = transaccion.StrConceptoDocAdicionalDef
+					defecto_concepto_doc_adicional = transaccion.StrConceptoDocAdicionalDef,
+					//Indica si es un documento o pago(1 - 2) para el proceso de impresion si es de plataforma de FE o con reportes diseñados
+					tipo_transaccion = transaccion.IntCausacion,
 				};
 
 				//Respuesta exitosa

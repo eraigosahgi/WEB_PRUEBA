@@ -126,6 +126,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						IntVrImpuesto1 = d.IntVrImpuesto1 * d.TblTransacciones.IntOperacionDoc,
 						IntNeto = d.IntNeto * d.TblTransacciones.IntOperacionDoc,
 						d.StrReferencia1,
+						tipo_documento = d.TblTransacciones.IntTipoDocumentoElectronico,
+						tipo_transaccion = d.TblTransacciones.IntCausacion,
+						documento = d.IntDocumento,
 						facturae = new
 						{
 							IntEstado = (d.TblFacturaE != null) ? d.TblFacturaE.IntEstado : 0,
