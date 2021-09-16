@@ -24,6 +24,16 @@ app.service('SrvDocPagos', function ($http, $location, $q) {
 		});
 	}
 
+	//Obtener Consecutivo
+	this.ConsultarPagoConsecutivo = function (codigo_transaccion) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocPagos/ConsultarPagoConsecutivo?codigo_transaccion=' + codigo_transaccion).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Guardar Documento
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocPagos/Insertar/', data: datos, method: 'Post' }).then(function (response) {

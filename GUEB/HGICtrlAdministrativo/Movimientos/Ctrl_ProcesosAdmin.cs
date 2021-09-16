@@ -212,8 +212,12 @@ namespace HGICtrlAdministrativo.Movimientos
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
+			//Proceso de Convertir
+			doc_pago.StrVendedor = (string.IsNullOrEmpty(doc_pago.StrVendedor)) ? "0" : doc_pago.StrVendedor;
+			doc_pago.StrParametroDoc = (string.IsNullOrEmpty(doc_pago.StrParametroDoc)) ? "0" : doc_pago.StrParametroDoc;
+
 			var json_doc = JsonConvert.SerializeObject(doc_pago);
-			
+
 			HGIErp.Ctrl_Administrativo.CrearDocPagos(json_doc);
 
 			return true;

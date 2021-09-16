@@ -150,7 +150,35 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 		}
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocPagos/ConsultarPagoConsecutivo")]
+		public HttpResponseMessage ConsultarPagoConsecutivo(string codigo_transaccion)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
+				Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
+
+				int consecutivo = _documento.ConsultarPagoConsecutivo(codigo_transaccion);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, consecutivo);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
 
 		[JwtAuthentication]
 		[HttpPost]
@@ -163,8 +191,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
-				
+
 				Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(auth);
+
+				documento.IdSeguridad = Guid.NewGuid();
+
+				documento.IntRecibo = _documento.ConsultarPagoConsecutivo(documento.IntTipoRecibo) + 1;
 
 				bool Guardo = _ProcesosAdmin.GuardarPago(documento);
 
