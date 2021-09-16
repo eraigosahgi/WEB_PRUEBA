@@ -200,6 +200,12 @@ namespace HGICtrlAdministrativo.Movimientos
 			return true;
 		}
 
+		/// <summary>
+		/// Proceso para grabar el encabzado del documento de pago por medio del proceso de ERP
+		/// </summary>
+		/// <param name="doc_pago">TblDocPagos del pago a insertar</param>
+		/// <param name="transaccion_pago">TblTransacciones del pago a insertar</param>
+		/// <returns></returns>
 		public bool GuardarPago(TblDocPagos doc_pago)
 		{
 
@@ -213,6 +219,12 @@ namespace HGICtrlAdministrativo.Movimientos
 			return true;
 		}
 
+		/// <summary>
+		/// Proceso que obtiene la Cartera del Tercero a quien se le va hacer un Pago
+		/// </summary>
+		/// <param name="transaccion_pago">TblTransacciones del pago</param>
+		/// <param name="Tercero">Identificacion del tercero</param>
+		/// <returns></returns>
 		public string ObtenerCarteraPago(TblTransacciones transaccion_pago, string Tercero)
 		{
 			string datos_json = string.Empty;
@@ -226,6 +238,36 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 		}
+
+		/// <summary>
+		/// Proceso de nota credito que afecta la cartera
+		/// </summary>
+		/// <param name="Documento">TblDocumentos de la nota credito generada</param>
+		/// <returns></returns>
+		public async Task ProcesoReversaCartera(TblDocumentos Documento, bool elimina_documento)
+		{
+			var Tarea = TareaProcesoReversaCartera(Documento, elimina_documento);
+			await Task.WhenAny(Tarea);
+		}
+
+		public async Task TareaProcesoReversaCartera(TblDocumentos Documento, bool elimina_documento)
+		{
+
+			await Task.Factory.StartNew(() =>
+			{
+				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+				proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+				TblTransacciones Transaccion = new TblTransacciones();
+				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+				Transaccion = _transaccion.Consultar(Documento.IntTransaccion);
+
+				if (Transaccion.IntRevCartera == 1 && Documento.IntCartera == 1)
+					HGIErp.Ctrl_Administrativo.ReversaCartera(Documento, elimina_documento);
+				
+			});
+		}
+
 
 		public async Task ProcesosPedidos(int anyo, int mes)
 		{

@@ -870,6 +870,10 @@ namespace HGICtrlAdministrativo.Movimientos
 					{
 						Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "Eliminando documento contable", e.Message, e.InnerException.Message);
 					}
+
+					//Elimina el Pago si es un documento Tipo Nota
+					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+					Task cartera_nota = proceso_admin.ProcesoReversaCartera(objeto, true);
 				}
 
 			}
@@ -1149,6 +1153,9 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			//Proceso que hace ERP
 			TotalesDocumento(ref objeto);
+
+			//Proceso Cartera Notas
+			Task cartera_nota = proceso_admin.ProcesoReversaCartera(objeto, false);
 		}
 
 	}
