@@ -20,6 +20,8 @@
 
 			<asp:HiddenField ID="HiddenFieldAuth" runat="server" />
 			<asp:HiddenField ID="HiddenFieldIdSeguridad" runat="server" />
+			<asp:HiddenField ID="HiddenFieldCodTransaccion" runat="server" />
+			<asp:HiddenField ID="HiddenFieldNumeroDoc" runat="server" />
 
 			<dx:ASPxWebDocumentViewer runat="server" ID="ASPxWebDocumentViewerWeb">
 			</dx:ASPxWebDocumentViewer>

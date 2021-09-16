@@ -9,6 +9,9 @@ namespace HGIData.Objetos
 	public class DocumentoDetalle
 	{
 		public int Id { get; set; }
+		public int Empresa { get; set; }
+		public string Transaccion { get; set; }
+		public int Documento { get; set; }
 		/// <summary>
 		/// StrDescripcion1
 		/// </summary>

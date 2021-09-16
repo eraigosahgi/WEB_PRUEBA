@@ -54,6 +54,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 
 				TblUsuarios usuario = controlador_usuario.Consultar(datos_token.CodigoUsuario);
 				modelo_autenticacion.App_Parametros.UsuarioNombre = usuario.StrNombre;
+				modelo_autenticacion.App_Parametros.UsuarioMoneda = usuario.StrMoneda;
 
 				//valida el modo en que esta trabajando
 				modelo_autenticacion.App_Parametros.UsuarioModoContable = controlador_usuario.modo_contable(usuario);

@@ -323,7 +323,7 @@ namespace HGICtrlFormatos
 		/// <param name="IdSeguridad"></param>
 		/// <param name="TipoDocumento"></param>
 		/// <returns></returns>
-		public XtraReport ObtenerFormato(Guid IdSeguridad, int TipoDocumento)
+		public XtraReport ObtenerFormato(Guid IdSeguridad, int TipoDocumento, string codigo_transaccion, int numero_documento)
 		{
 			XtraReport report = new XtraReport();
 			try
@@ -342,11 +342,15 @@ namespace HGICtrlFormatos
 
 				switch (tipo_doc)
 				{
-					/*case TipoFormato.Documentos:
-						break;
 					case TipoFormato.Pagos:
+					case TipoFormato.Documentos:
+						Ctrl_Administrativo ctrl_administrativo = new Ctrl_Administrativo(autenticacion);
+						report = ctrl_administrativo.Formato(tipo_doc, codigo_transaccion, numero_documento);
+
+						return report;
+
 						break;
-					case TipoFormato.Causaciones:
+					/*case TipoFormato.Causaciones:
 						break;*/
 					case TipoFormato.Comprobante:
 

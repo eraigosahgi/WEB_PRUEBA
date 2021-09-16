@@ -113,6 +113,7 @@
     <Compile Include="Configuracion\Ctrl_FormatosNet.cs" />
     <Compile Include="Configuracion\SerializeReport.cs" />
     <Compile Include="Controladores\Cl_FuncionesFormatos.cs" />
+    <Compile Include="Controladores\Ctrl_Administrativo.cs" />
     <Compile Include="Controladores\Ctrl_Contable.cs" />
     <Compile Include="Controladores\Ctrl_Nomina.cs" />
     <Compile Include="Informes\Administrativos\Ctrl_ICartera.cs" />

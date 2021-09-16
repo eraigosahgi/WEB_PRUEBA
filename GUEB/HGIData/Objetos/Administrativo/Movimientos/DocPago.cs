@@ -11,7 +11,8 @@ namespace HGIData.Objetos
 		public int Origen { get; set; }
 		public int Id { get; set; }
 		public int Empresa { get; set; }
-		public int NumeroPago { get; set; }
+		public string TrPago { get; set; }
+		public int DocumentoPago { get; set; }		
 		public short ForPago { get; set; }
 		public string Banco { get; set; }
 		public string Transaccion { get; set; }

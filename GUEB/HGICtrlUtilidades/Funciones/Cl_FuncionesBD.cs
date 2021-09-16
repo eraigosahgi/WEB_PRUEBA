@@ -128,8 +128,8 @@ namespace HGICtrlUtilidades.Funciones
 			J = 0;
 			try
 			{
-				Strsql = " SELECT StrIdBanco as Banco" + Constants.vbCrLf;
-				Strsql += "FROM TblBancos" + Constants.vbCrLf;
+				Strsql = " SELECT StrIdBanco as Banco" + Environment.NewLine;
+				Strsql += "FROM TblBancos" + Environment.NewLine;
 
 				if (Strings.Len(PstrBanco) > 0)
 				{
@@ -384,6 +384,23 @@ namespace HGICtrlUtilidades.Funciones
 			return Strsql;
 		}
 
+		public static string GetFormatoCampoString(int PCodigo, string Pcampo, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "Select isnull(" + Pcampo + ",'')" + Environment.NewLine;
+			Strsql += "From tblFormatosNet" + Environment.NewLine;
+			Strsql += "Where IntIdFormato = " + PCodigo;
+			try
+			{
+				return RetornaSql(Strsql, conexion_sql).ToString();
+			}
+			catch (Exception ex)
+			{
+				//AMTR Cl_Funciones.DesplegarError(ex);
+				return "0";
+			}
+		}
+
 
 		#endregion
 
@@ -459,6 +476,22 @@ namespace HGICtrlUtilidades.Funciones
 			}
 		}
 
+		public static int GetTransaccionCampoInteger(string pTransaccion, string Pcampo, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "SELECT isnull(" + Pcampo + ",0) FROM Tbltransacciones where IntIdTransaccion = '" + pTransaccion + "'";
+			Strsql = Strsql + "  And Intempresa = " + EmpresaActual;
+			try
+			{
+				return Convert.ToInt32(RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception ex)
+			{
+				//AMTR Cl_Funciones.DesplegarError(ex);
+				return 0;
+			}
+		}
+
 
 		#endregion
 
@@ -490,22 +523,22 @@ namespace HGICtrlUtilidades.Funciones
 				case 1:
 				case 4:
 					{
-						Strsql = "select intPeriodosAdm" + Constants.vbCrLf;
+						Strsql = "select intPeriodosAdm" + Environment.NewLine;
 						break;
 					}
 				case 2:
 					{
-						Strsql = "select intPeriodosCon" + Constants.vbCrLf;
+						Strsql = "select intPeriodosCon" + Environment.NewLine;
 						break;
 					}
 				case 3:
 					{
-						Strsql = "select intPeriodosNom" + Constants.vbCrLf;
+						Strsql = "select intPeriodosNom" + Environment.NewLine;
 						break;
 					}
 				default:
 					{
-						Strsql = "select intPeriodos" + Constants.vbCrLf;
+						Strsql = "select intPeriodos" + Environment.NewLine;
 						break;
 					}
 			}
@@ -513,12 +546,12 @@ namespace HGICtrlUtilidades.Funciones
 			{
 				case 3:
 					{
-						Strsql += "From TblEmpresas Where IntIdEmpresa =" + EmpresaActual + Constants.vbCrLf;
+						Strsql += "From TblEmpresas Where IntIdEmpresa =" + EmpresaActual + Environment.NewLine;
 						break;
 					}
 				default:
 					{
-						Strsql += "From tblAnos where IntIdAno = " + PintAno + Constants.vbCrLf;
+						Strsql += "From tblAnos where IntIdAno = " + PintAno + Environment.NewLine;
 						break;
 					}
 			}
@@ -532,6 +565,30 @@ namespace HGICtrlUtilidades.Funciones
 				return 0;
 			}
 		}
+
+		public static byte GetTransaccionCampoByte(string pTransaccion, string Pcampo, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "SELECT isnull(" + Pcampo + ",0)" + Environment.NewLine;
+			Strsql += "FROM Tbltransacciones" + Environment.NewLine;
+			Strsql += "where IntIdTransaccion = '" + pTransaccion + "'" + Environment.NewLine;
+			Strsql += "And Intempresa = " + EmpresaActual;
+			try
+			{
+				return Convert.ToByte(RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception ex)
+			{
+				/*AMTR if (Cl_VariablesGlobales.IdAplicativo == 10 | Cl_VariablesGlobales.IdAplicativo == 11)
+				{
+				}
+				else
+					Cl_Funciones.DesplegarError(ex, Strsql);*/
+
+				return 0;
+			}
+		}
+
 
 		#endregion
 
@@ -594,14 +651,14 @@ namespace HGICtrlUtilidades.Funciones
 		public static string SetForPagoCampoDouble(int PId, string PTransaccion, long PDocumento, int PForPago, string PBanco, string PdocRef, string PCampo, double Pvalor, int EmpresaActual, string conexion_sql = "")
 		{
 			string Strsql;
-			Strsql = "Update TblForPagos Set " + PCampo + "= " + Pvalor + Constants.vbCrLf;
-			Strsql += "WHERE IntRegistro = " + PId + Constants.vbCrLf;
-			Strsql += "And IntEmpresa = " + EmpresaActual + Constants.vbCrLf;
-			Strsql += "AND IntTipoRecibo = '" + PTransaccion + "'" + Constants.vbCrLf;
-			Strsql += "AND IntRecibo = " + PDocumento + Constants.vbCrLf;
-			Strsql += "AND IntForPago = " + PForPago + Constants.vbCrLf;
-			Strsql += "AND StrBanco = '" + PBanco + "'" + Constants.vbCrLf;
-			Strsql += "AND StrDocumento = '" + PdocRef + "'" + Constants.vbCrLf;
+			Strsql = "Update TblForPagos Set " + PCampo + "= " + Pvalor + Environment.NewLine;
+			Strsql += "WHERE IntRegistro = " + PId + Environment.NewLine;
+			Strsql += "And IntEmpresa = " + EmpresaActual + Environment.NewLine;
+			Strsql += "AND IntTipoRecibo = '" + PTransaccion + "'" + Environment.NewLine;
+			Strsql += "AND IntRecibo = " + PDocumento + Environment.NewLine;
+			Strsql += "AND IntForPago = " + PForPago + Environment.NewLine;
+			Strsql += "AND StrBanco = '" + PBanco + "'" + Environment.NewLine;
+			Strsql += "AND StrDocumento = '" + PdocRef + "'" + Environment.NewLine;
 
 			try
 			{
@@ -650,10 +707,10 @@ namespace HGICtrlUtilidades.Funciones
 		{
 			string Strsql;
 
-			Strsql = "SELECT " + PCampo + Constants.vbCrLf;
-			Strsql += "FROM TBLCalendarioAdm" + Constants.vbCrLf;
-			Strsql += "Where intano = " + PIntAno + Constants.vbCrLf;
-			Strsql += "And intPeriodo = " + PIntPeriodo + Constants.vbCrLf;
+			Strsql = "SELECT " + PCampo + Environment.NewLine;
+			Strsql += "FROM TBLCalendarioAdm" + Environment.NewLine;
+			Strsql += "Where intano = " + PIntAno + Environment.NewLine;
+			Strsql += "And intPeriodo = " + PIntPeriodo + Environment.NewLine;
 			try
 			{
 				return Convert.ToDateTime(RetornaSql(Strsql, conexion_sql));
@@ -708,37 +765,37 @@ namespace HGICtrlUtilidades.Funciones
 
 			Cl_Version.EstablecerConfiguracionRegional();
 
-			StrSql = "Select IntEmpresa" + Constants.vbCrLf;
-			StrSql += ",IntAno" + Constants.vbCrLf;
-			StrSql += ",IntPeriodo" + Constants.vbCrLf;
-			StrSql += ",IntTransaccion" + Constants.vbCrLf;
-			StrSql += ",IntDocumento" + Constants.vbCrLf;
-			StrSql += ",StrClase" + Constants.vbCrLf;
-			StrSql += ",IntCuota" + Constants.vbCrLf;
-			StrSql += ",max(StrPrefijo) as StrPrefijo" + Constants.vbCrLf;
-			StrSql += ",StrGrupo" + Constants.vbCrLf;
-			StrSql += ",StrTipoCartera" + Constants.vbCrLf;
-			StrSql += ",max(DatFecha) as DatFecha" + Constants.vbCrLf;
-			StrSql += ",max(DatVencimiento) as DatVencimiento" + Constants.vbCrLf;
-			StrSql += ",max(DatVencimientoDoc) as DatVencimientoDoc" + Constants.vbCrLf;
-			StrSql += ",cast('" + PFecha + "' as DateTime)  as DatFechaActual" + Constants.vbCrLf;
-			StrSql += ",Sum(IntVrDocumento) as IntVrDocumento" + Constants.vbCrLf;
-			StrSql += ",Sum(IntSaldoI) as IntSaldoI" + Constants.vbCrLf;
-			StrSql += ",Sum(IntIngresos) as IntIngresos" + Constants.vbCrLf;
-			StrSql += ",Sum(IntPagos) as IntPagos" + Constants.vbCrLf;
-			StrSql += ",Sum(IntSaldoI + IntIngresos - IntPagos) as IntSaldoF" + Constants.vbCrLf;
-			StrSql += ",Sum(IntIntereses) as IntIntereses" + Constants.vbCrLf;
+			StrSql = "Select IntEmpresa" + Environment.NewLine;
+			StrSql += ",IntAno" + Environment.NewLine;
+			StrSql += ",IntPeriodo" + Environment.NewLine;
+			StrSql += ",IntTransaccion" + Environment.NewLine;
+			StrSql += ",IntDocumento" + Environment.NewLine;
+			StrSql += ",StrClase" + Environment.NewLine;
+			StrSql += ",IntCuota" + Environment.NewLine;
+			StrSql += ",max(StrPrefijo) as StrPrefijo" + Environment.NewLine;
+			StrSql += ",StrGrupo" + Environment.NewLine;
+			StrSql += ",StrTipoCartera" + Environment.NewLine;
+			StrSql += ",max(DatFecha) as DatFecha" + Environment.NewLine;
+			StrSql += ",max(DatVencimiento) as DatVencimiento" + Environment.NewLine;
+			StrSql += ",max(DatVencimientoDoc) as DatVencimientoDoc" + Environment.NewLine;
+			StrSql += ",cast('" + PFecha + "' as DateTime)  as DatFechaActual" + Environment.NewLine;
+			StrSql += ",Sum(IntVrDocumento) as IntVrDocumento" + Environment.NewLine;
+			StrSql += ",Sum(IntSaldoI) as IntSaldoI" + Environment.NewLine;
+			StrSql += ",Sum(IntIngresos) as IntIngresos" + Environment.NewLine;
+			StrSql += ",Sum(IntPagos) as IntPagos" + Environment.NewLine;
+			StrSql += ",Sum(IntSaldoI + IntIngresos - IntPagos) as IntSaldoF" + Environment.NewLine;
+			StrSql += ",Sum(IntIntereses) as IntIntereses" + Environment.NewLine;
 
-			StrSql += "from qrycarteradet" + Constants.vbCrLf;
-			StrSql += "Group by IntEmpresa" + Constants.vbCrLf;
-			StrSql += ",IntAno" + Constants.vbCrLf;
-			StrSql += ",IntPeriodo" + Constants.vbCrLf;
-			StrSql += ",IntTransaccion" + Constants.vbCrLf;
-			StrSql += ",IntDocumento" + Constants.vbCrLf;
-			StrSql += ",StrClase" + Constants.vbCrLf;
-			StrSql += ",IntCuota" + Constants.vbCrLf;
-			StrSql += ",StrGrupo" + Constants.vbCrLf;
-			StrSql += ",StrTipoCartera" + Constants.vbCrLf;
+			StrSql += "from qrycarteradet" + Environment.NewLine;
+			StrSql += "Group by IntEmpresa" + Environment.NewLine;
+			StrSql += ",IntAno" + Environment.NewLine;
+			StrSql += ",IntPeriodo" + Environment.NewLine;
+			StrSql += ",IntTransaccion" + Environment.NewLine;
+			StrSql += ",IntDocumento" + Environment.NewLine;
+			StrSql += ",StrClase" + Environment.NewLine;
+			StrSql += ",IntCuota" + Environment.NewLine;
+			StrSql += ",StrGrupo" + Environment.NewLine;
+			StrSql += ",StrTipoCartera" + Environment.NewLine;
 
 			ActualizaConsulta("QryCarteraEdad", StrSql, conexion_sql);
 		}
@@ -750,7 +807,7 @@ namespace HGICtrlUtilidades.Funciones
 		{
 			// Return "CAST(TblDocPagos.DatFechaPago AS int) - CAST(TblDocumentos.DatFecha AS int)"
 			// StrSql = "Select Sum(DATEDIFF(day,TblDocumentos.DatVencimiento,TblDocPagos.datFecha))/Count(TblDetallePagos.IntDocumento) AS Expr1" & vbCrLf
-			return "DATEDIFF(day,TblDocumentos.DatVencimiento,TblDocPagos.datFecha)" + Constants.vbCrLf;
+			return "DATEDIFF(day,TblDocumentos.DatVencimiento,TblDocPagos.datFecha)" + Environment.NewLine;
 		}
 
 		#endregion

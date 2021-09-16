@@ -10,10 +10,6 @@ namespace HGIData.Objetos
 	{
 		public int Empresa { get; set; }
 		public string Transaccion { get; set; }
-
-		/// <summary>
-		/// en SQL cambiar a Documento a Numero
-		/// </summary>
 		public int Numero { get; set; }
 		public DateTime Fecha { get; set; }
 		public DateTime Vence { get; set; }

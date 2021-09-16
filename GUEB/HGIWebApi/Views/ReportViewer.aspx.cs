@@ -29,8 +29,24 @@ namespace HGIWebApi.Views
 					HiddenFieldIdSeguridad.Value = Request.Form["tipo_documento"];
 
 
+					string codigo_transaccion = string.Empty;
+					int numero_documento = 0;
+					try
+					{
+						codigo_transaccion = Convert.ToString((Request.Form["codigo_transaccion"]));
+						HiddenFieldCodTransaccion.Value = Request.Form["codigo_transaccion"];
+
+						numero_documento = Convert.ToInt32((Request.Form["numero_documento"]));
+						HiddenFieldNumeroDoc.Value = Request.Form["numero_documento"];
+					}
+					catch (Exception)
+					{
+						codigo_transaccion = string.Empty;
+						numero_documento = 0;
+					}
+
 					Ctrl_FormatosNet clase_formatos = new Ctrl_FormatosNet(auth);
-					XtraReport datos_formato = clase_formatos.ObtenerFormato(id_seguridad, tipo_documento);
+					XtraReport datos_formato = clase_formatos.ObtenerFormato(id_seguridad, tipo_documento, codigo_transaccion, numero_documento);
 
 					ASPxWebDocumentViewerWeb.OpenReport(datos_formato);
 				}

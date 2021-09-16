@@ -40,6 +40,24 @@ namespace HGIWebApi.Views {
         protected global::System.Web.UI.WebControls.HiddenField HiddenFieldIdSeguridad;
         
         /// <summary>
+        /// Control HiddenFieldCodTransaccion.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField HiddenFieldCodTransaccion;
+        
+        /// <summary>
+        /// Control HiddenFieldNumeroDoc.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField HiddenFieldNumeroDoc;
+        
+        /// <summary>
         /// Control ASPxWebDocumentViewerWeb.
         /// </summary>
         /// <remarks>

@@ -19,8 +19,6 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 	//	text: "Ver Doc.Contable",
 	//	type: "normal",
 	//	onClick: function () {
-
-
 	//		$.ajax({
 	//			url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
 	//			headers:
@@ -30,13 +28,13 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 	//			success: function (datos) {
 	//				OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
 	//					auth: JSON.stringify(datos),
-	//					id_seguridad: '036a08f5-2080-4a9c-81ad-fbfa35741eb5',
-	//					tipo_documento: 4,
+	//					id_seguridad: '2fef1794-0ef8-40c3-a42d-611887d5ffbe',
+	//					tipo_documento: 1,
+	//					codigo_transaccion: '03',
+	//					numero_documento: 990008274
 	//				});
 	//			}
 	//		});
-
-
 	//	}
 	//});
 
