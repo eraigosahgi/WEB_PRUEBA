@@ -1,6 +1,7 @@
 ﻿using HGICtrlGeneral.Configuracion;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -188,7 +189,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <param name="TransaccionFacturaE"></param>
 		/// <param name="Bodega"></param>
 		/// <returns></returns>
-		public bool CargarPedido_Encabezado(string TransaccionPedido, int Pedido, string KeyCode, short Transaccion_TipoPedido, string Transaccion, ref string Documento, string Tercero, bool TransaccionFacturaE, string Bodega,ref string Mensaje )
+		public bool CargarPedido_Encabezado(string TransaccionPedido, int Pedido, string KeyCode, short Transaccion_TipoPedido, string Transaccion, ref string Documento, string Tercero, bool TransaccionFacturaE, string Bodega, ref string Mensaje)
 		{
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
@@ -199,19 +200,15 @@ namespace HGICtrlAdministrativo.Movimientos
 			return true;
 		}
 
-		public bool GuardarPago(TblDocPagos doc_pago, TblTransacciones transaccion_pago)
+		public bool GuardarPago(TblDocPagos doc_pago)
 		{
 
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			var tbl_pago = (dynamic)null;
-			tbl_pago = doc_pago;
-
-			var tbl_transaccion = (dynamic)null;
-			tbl_transaccion = transaccion_pago;
-
-			HGIErp.Ctrl_Administrativo.CrearDocPagos(ref tbl_pago, ref tbl_transaccion);
+			var json_doc = JsonConvert.SerializeObject(doc_pago);
+			
+			HGIErp.Ctrl_Administrativo.CrearDocPagos(json_doc);
 
 			return true;
 		}

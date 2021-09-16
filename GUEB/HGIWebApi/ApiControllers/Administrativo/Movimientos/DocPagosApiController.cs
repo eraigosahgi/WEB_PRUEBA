@@ -151,6 +151,143 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 
 
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/DocPagos/Insertar")]
+		public HttpResponseMessage Insertar(TblDocPagos documento)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
+				
+				Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(auth);
+
+				bool Guardo = _ProcesosAdmin.GuardarPago(documento);
+
+				if (!Guardo)
+				{
+				}
+
+				TblDocPagos documento_consulta = _documento.ConsultarPorCodigo(documento.IntTipoRecibo, documento.IntRecibo);
+
+				if (documento_consulta == null)
+					throw new ApplicationException("Documento no encontrado");
+
+				var resultado = Convertir(documento_consulta, "", auth, true);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
+
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+		//[JwtAuthentication]
+		//[HttpPut]
+		//[Route("api/Documentos/Actualizar")]
+		//public HttpResponseMessage Actualizar(TblDocumentos TblDocumentos)
+		//{
+
+		//	try
+		//	{
+		//		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+		//		HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+		//		//Guardamos registro
+		//		TblDocumentos documento = _documento.Actualizar(TblDocumentos);
+
+		//		HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+		//		TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+		//		//HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
+
+		//		//guarda el mensaje de excepcion si genera la contabilidad
+		//		string msg_excep = string.Empty;
+
+		//		//Proceso de Contabilizacion en Linea
+		//		if (empresa.IntInterfazLinea == 1)
+		//		{
+		//			try
+		//			{
+		//				FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(documento.IntDocumento, documento.IntTransaccion, auth, ref msg_excep);
+		//			}
+		//			catch (Exception e)
+		//			{
+		//				msg_excep = e.Message;
+		//			}
+		//		}
+
+
+		//		var resultado = Convertir(documento, msg_excep, auth, true);
+		//		//Respuesta correcta
+		//		return Request.CreateResponse(HttpStatusCode.OK, resultado);
+		//	}
+		//	catch (ExcepcionHgi e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+		//	}
+		//	catch (Exception e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+		//	}
+
+		//}
+
+
+		//[JwtAuthentication]
+		//[HttpDelete]
+		//[Route("api/Documentos/Eliminar")]
+		//public HttpResponseMessage Eliminar(Guid doc_idSeguridad)
+		//{
+
+		//	try
+		//	{
+		//		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+		//		HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+		//		TblDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
+
+		//		string mensaje = "";
+
+		//		_documento.Eliminar(documento, out mensaje);
+
+		//		return Request.CreateResponse(HttpStatusCode.OK, mensaje);
+		//	}
+		//	catch (ExcepcionHgi e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+		//	}
+		//	catch (Exception e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+		//	}
+
+		//}
+
+
+
+
 		/// <summary>
 		/// Convertir la respuesta de documentos
 		/// </summary>
@@ -182,11 +319,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				documento.StrTercero,
 				documento.DatFecha,
 				documento.DatFechaPago,
-				documento.IntPago,
-				documento.IntDiferencia,
 				documento.IdSeguridad,
 				documento.StrMoneda,
 				documento.StrObservaciones,
+				IntPago = documento.TblDetallePagos.Sum(x => x.IntPago),
+				IntBanco = documento.TblForPagos.Sum(x => x.IntValor),
+				IntDiferencia = (documento.TblDetallePagos.Sum(x => x.IntPago) - documento.TblForPagos.Sum(x => x.IntValor)),
 				detalles = documento.TblDetallePagos.Select(det => new
 				{
 					Tr = det.IntTransaccion,
