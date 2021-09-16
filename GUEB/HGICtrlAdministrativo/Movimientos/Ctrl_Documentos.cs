@@ -558,9 +558,9 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// Obtiene todos los datos
 		/// </summary>
 		/// <returns>objetos</returns>
-		public TblDocumentos ConsultarPorCodigoEcommerce(string codigo_transaccion, int documento)
+		public TblDocumentos ConsultarPorCodigoEcommerce(string codigo_transaccion, int documento, bool lazy_loading)
 		{
-			context.Configuration.LazyLoadingEnabled = true;
+			context.Configuration.LazyLoadingEnabled = lazy_loading;
 			var datos = (from item in context.TblDocumentos
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 							   && item.IntTransaccion.Equals(codigo_transaccion)
@@ -779,8 +779,11 @@ namespace HGICtrlAdministrativo.Movimientos
 						//Si va eliminar el documento se elimina el pago cuando sea un nota
 						if (seccion == 1 && operacion == 2)
 						{
-							Ctrl_DocPagos _pago = new Ctrl_DocPagos(autenticacion);
-							_pago.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
+							//Ctrl_DocPagos _pago = new Ctrl_DocPagos(autenticacion);
+							//_pago.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
+
+							Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+							Task cartera_nota = proceso_admin.ProcesoReversaCartera(documento, true);
 
 						}
 
@@ -870,10 +873,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					{
 						Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "Eliminando documento contable", e.Message, e.InnerException.Message);
 					}
-
-					//Elimina el Pago si es un documento Tipo Nota
-					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
-					Task cartera_nota = proceso_admin.ProcesoReversaCartera(objeto, true);
+					
 				}
 
 			}

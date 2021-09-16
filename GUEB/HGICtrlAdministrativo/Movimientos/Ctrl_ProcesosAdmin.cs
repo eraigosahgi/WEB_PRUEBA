@@ -267,7 +267,18 @@ namespace HGICtrlAdministrativo.Movimientos
 				Transaccion = _transaccion.Consultar(Documento.IntTransaccion);
 
 				if (Transaccion.IntRevCartera == 1 && Documento.IntCartera == 1)
-					HGIErp.Ctrl_Administrativo.ReversaCartera(Documento, elimina_documento);
+				{
+					//Se consulta de nuevo para que no traiga relaciones de otras tablas y se permita la serializacion
+					TblDocumentos doc = new TblDocumentos();
+					Ctrl_Documentos _doc = new Ctrl_Documentos(autenticacion);
+					doc = _doc.ConsultarPorCodigoEcommerce(Documento.IntTransaccion, Documento.IntDocumento, false); 
+
+					var json_doc = JsonConvert.SerializeObject(doc);
+
+					HGIErp.Ctrl_Administrativo.ReversaCartera(json_doc, elimina_documento);
+
+				}
+					
 				
 			});
 		}
