@@ -583,7 +583,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				TblEcommerceDoc documento_ecommerce = _ecommerceDoc.Consultar(id_seguridad);
 				List<TblDetalleDocumentos> detalles_doc = _ecommerceDoc.ObtenerDocumentoEcommerceDoc(id_seguridad);
 				TblEcommerceComprador datos_comprador = _comprador.ConsultarCompradorEnDocumento(id_seguridad);
-
+			
 				datos_pago.StrIdSeguridadDoc = id_seguridad;
 				datos_pago.StrClienteTipoId = datos_comprador.StrTipoId;
 				datos_pago.StrClienteIdentificacion = datos_comprador.IntIdentificacion;
@@ -598,8 +598,8 @@ namespace HGICtrlAdministrativo.Ecommerce
 				datos_pago.StrAuthToken = identificacion_empresa;
 
 				datos_pago.IntIdAplicativo = AplicativosPlataforma.TiendaVirtual.GetHashCode();
-
-				string url_publica_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPrincipalEcommerce");
+				
+				string url_publica_web = respuesta_licencia.DatosAdicionales.RutaPublicaEcommerce;							
 				datos_pago.StrRutaDestino = string.Format("{0}/Views/Pages/Ecommerce/Tienda.html?ref_doc={1}", url_publica_web, id_seguridad);
 
 				decimal valor_pago = 0;

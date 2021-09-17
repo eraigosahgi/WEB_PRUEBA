@@ -70,6 +70,7 @@ namespace HGIERPWeb.Controllers.Registro
 				respuesta_licencia.DatosAdicionales = new InformacionAdicional();
 				respuesta_licencia.DatosAdicionales.RutaServiciosWeb = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_IpServicios");
 				respuesta_licencia.DatosAdicionales.CodigoEmpresa = Convert.ToInt16(Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_CodigoEmpresa"));
+				respuesta_licencia.DatosAdicionales.RutaPublicaEcommerce = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_RutaPublica");
 				respuesta_licencia.DatosAdicionales.InfoServidor = new InformacionServidor();
 				respuesta_licencia.DatosAdicionales.InfoServidor.IdentificacionEmpresa = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_NitEmpresa");
 				respuesta_licencia.DatosAdicionales.InfoServidor.Servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_ServidorBD");
@@ -77,7 +78,7 @@ namespace HGIERPWeb.Controllers.Registro
 				respuesta_licencia.DatosAdicionales.InfoServidor.UsuarioBd = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_UserBD");
 				respuesta_licencia.DatosAdicionales.InfoServidor.ClaveBaseDatos = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_PassBD");
 				respuesta_licencia.DatosAdicionales.InfoServidor.CodigoEmpresaEcommerce = Convert.ToInt16(Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_CodigoEmpresa"));
-
+											
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_licencia);
 			}
 			catch (Exception excepcion)

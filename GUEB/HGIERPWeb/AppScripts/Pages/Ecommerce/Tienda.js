@@ -90,11 +90,39 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 						else
 							$scope.TextoPrm1 = "Parámetro 1";
 
-						$('#LblDireccionEmpresa').text(response.StrDireccion);
-						$('#LblEmailEmpresa').text(response.StrMail);
-						$('#LblTelefonoEmpresa').text(response.StrTelefono);
-						$('#LblWebEmpresa').text(response.StrWeb);
-						document.getElementById('LinkWebEmpresa').setAttribute('href', response.StrWeb);
+						//Dirección Empresa - FOOTER
+						if (response.StrDireccion != null && response.StrDireccion != "") {
+							$('#DivDireccionEmpresa').show();
+							$('#LblDireccionEmpresa').text(response.StrDireccion);
+						} else {
+							$('#DivDireccionEmpresa').hide();
+						}
+
+						//Email Empresa - FOOTER
+						if (response.StrMail != null && response.StrMail != "") {
+							$('#DivEmailEmpresa').show();
+							$('#LblEmailEmpresa').text(response.StrMail);
+						} else {
+							$('#DivEmailEmpresa').hide();
+						}
+
+						//Telefono Empresa - FOOTER
+						if (response.StrTelefono != null && response.StrTelefono != "") {
+							$('#DivTelefonoEmpresa').show();
+							$('#LblTelefonoEmpresa').text(response.StrTelefono);
+						} else {
+							$('#DivTelefonoEmpresa').hide();
+						}
+
+						//Web Empresa - FOOTER
+						if (response.StrWeb != null && response.StrWeb != "") {
+							$('#DivWebEmpresa').show();
+							$('#LblWebEmpresa').text(response.StrWeb);
+							document.getElementById('LinkWebEmpresa').setAttribute('href', response.StrWeb);
+						} else {
+							$('#DivWebEmpresa').hide();
+						}
+
 
 						if (response.Logo != undefined && response.Logo != "") {
 							$('#logo_empresa').attr("src", "data:image/png;base64, " + response.Logo);
@@ -414,7 +442,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 						} else
 							CargarPrm1("*");
 					}
-					
+
 
 				}
 
