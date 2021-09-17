@@ -1,4 +1,6 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.ImpuestosUnidades;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -113,6 +115,53 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrGrupo = (string.IsNullOrEmpty(objeto.StrGrupo)) ? "0" : objeto.StrGrupo;
 				objeto.StrTipoCartera = (string.IsNullOrEmpty(objeto.StrTipoCartera)) ? "0" : objeto.StrTipoCartera;
 				objeto.StrSucursal = (string.IsNullOrEmpty(objeto.StrSucursal)) ? "0" : objeto.StrSucursal;
+
+				if (descarga == true)
+				{
+					Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+					TblTransacciones transaccion_documento = _transaccion.Consultar(objeto.IntTransaccion);
+					TblTransacciones transaccion_pago = _transaccion.Consultar(objeto.IntTipoRecibo);
+					Ctrl_Documentos documento_cartera = new Ctrl_Documentos(autenticacion);
+					TblDocumentos doc_cartera = documento_cartera.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
+
+					switch (transaccion_pago.IntOrigenConceptoPago)
+					{
+						case 0:
+							objeto.StrConcepto = (string.IsNullOrEmpty(doc_cartera.TblClases.StrConcepto) || doc_cartera.TblClases.StrConcepto.Equals("0")) ? transaccion_pago.StrConceptoPago : doc_cartera.TblClases.StrConcepto;
+
+							break;
+
+						case 1:
+							//Cartera por Tipo 
+							
+							break;
+
+						case 2:
+							//Cartera por Grupo
+
+							break;
+
+						default:
+							break;
+					}
+
+					Ctrl_ConceptosPago _concepto = new Ctrl_ConceptosPago(autenticacion);
+					TblConceptosPago concepto = new TblConceptosPago();
+					concepto = _concepto.Consultar(objeto.StrConcepto);
+
+					objeto.StrCuentaPCGA = concepto.StrCuentaPCGA;
+					objeto.StrCuentaNIIF = concepto.StrCuentaNIIF;
+
+					//si al descargar la cartera la transaccion aplica a cxc  toma naturaleza 2
+					if (transaccion_documento.IntCxC == 1)
+						objeto.IntNaturaleza = 2;
+
+					//si al descargar la cartera la transaccion aplica a cXP  toma naturaleza 1 
+					if (transaccion_documento.IntCxP == 1)
+						objeto.IntNaturaleza = 1;
+
+				}
+
 
 				objeto_retorno = this.Add(objeto);
 			}
