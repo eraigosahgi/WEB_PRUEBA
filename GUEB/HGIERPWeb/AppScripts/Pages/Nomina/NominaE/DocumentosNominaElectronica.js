@@ -94,7 +94,7 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 
 
 
-	$("#Documentos_NominaElectronica_IdSetDian").dxNumberBox({
+	$("#Documentos_NominaElectronica_IdSetDian").dxTextBox({
 		value: "",
 		tabIndex: 1,
 		visible: false,
@@ -136,15 +136,15 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 	$scope.TeclaEnterDocumentoNominaElectronicaAmbientesCtrl = function (codigo_Ambiente) {
 
 		if (codigo_Ambiente == 2) { //Habilitacion
-			$("#Documentos_NominaElectronica_IdSetDian").dxNumberBox({ visible: true });
+			$("#Documentos_NominaElectronica_IdSetDian").dxTextBox({ visible: true });
 			$('#lblIdSetDian').attr("style", "display:block");
 			setTimeout(function () {
 				$('#Documentos_NominaElectronica_IdSetDian_Cursor').focus();
 			}, 500);
 
-			$("#Documentos_NominaElectronica_IdSetDian").dxNumberBox({ value: "" });
+			$("#Documentos_NominaElectronica_IdSetDian").dxTextBox({ value: "" });
 		} else {
-			$("#Documentos_NominaElectronica_IdSetDian").dxNumberBox({ visible: false });
+			$("#Documentos_NominaElectronica_IdSetDian").dxTextBox({ visible: false });
 			$('#lblIdSetDian').attr("style", "display:none");
 		}
 
@@ -481,12 +481,12 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 	EnviarDian = function (lista_de_documentos, tipo_documento, consulta_de_documentos) {
 		if (txt_hgi_Documentos_Electronicos_Ambiente != "") {
 
-			if (txt_hgi_Documentos_Electronicos_Ambiente == "2" && $("#Documentos_NominaElectronica_IdSetDian").dxNumberBox("instance").option().value == "") {
+			if (txt_hgi_Documentos_Electronicos_Ambiente == "2" && $("#Documentos_NominaElectronica_IdSetDian").dxTextBox("instance").option().value == "") {
 				DevExpress.ui.notify("Debe indicar el IdSetDIAN", 'error', 6000);
 			} else {
 				if (lista_de_documentos.length > 0) {
 					if (permitir_enviar) {
-						SrvDocumentosNominaElectronica.Enviar_FE(lista_de_documentos, tipo_documento, txt_hgi_Documentos_Electronicos_Ambiente, $("#Documentos_NominaElectronica_IdSetDian").dxNumberBox("instance").option().value).then(function (data) {
+						SrvDocumentosNominaElectronica.Enviar_FE(lista_de_documentos, tipo_documento, txt_hgi_Documentos_Electronicos_Ambiente, $("#Documentos_NominaElectronica_IdSetDian").dxTextBox("instance").option().value).then(function (data) {
 							if (consulta_de_documentos) {
 								$("#ListagridDocumentosNominaElectronica").dxDataGrid({ dataSource: data });
 							} else {
