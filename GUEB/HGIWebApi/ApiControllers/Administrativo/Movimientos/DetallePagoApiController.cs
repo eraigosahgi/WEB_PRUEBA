@@ -1,8 +1,10 @@
 ﻿using HGICtrlAdministrativo.Movimientos;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,217 +15,276 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 {
-    public class DetallePagoApiController : ApiController
-    {
+	public class DetallePagoApiController : ApiController
+	{
 
-        private string CodigoOpcion = CodigosPermisos.DocumentosPagos;
+		private string CodigoOpcion = CodigosPermisos.DocumentosPagos;
 
-        #region Consultar
-        // GET: api/DetallePago
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DetallePago/Consultar")]
-        public HttpResponseMessage Consultar(bool valida_permiso = true)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+		#region Consultar
+		// GET: api/DetallePago
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DetallePago/Consultar")]
+		public HttpResponseMessage Consultar(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                Ctrl_DetallePago _detallePago = new Ctrl_DetallePago(auth);
+				Ctrl_DetallePago _detallePago = new Ctrl_DetallePago(auth);
 
-                List<TblDetallePagos> detallePago = _detallePago.Consultar();
+				List<TblDetallePagos> detallePago = _detallePago.Consultar();
 
-                object resultado;
-                //Resultado de validación con permisos
-                if (valida_permiso)
-                {
-                    resultado = new
-                    {
-                        auth.App_Opcion_Usuario.Ingresar,
-                        auth.App_Opcion_Usuario.Editar,
-                        auth.App_Opcion_Usuario.Eliminar,
-                        auth.App_Opcion_Usuario.Imprimir,
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
 
-                    };
-                }
+					};
+				}
 
-                //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-
-
-        }
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 
 
-        // GET: api/LineaApi
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DetallePago/ConsultarPorCodigo")]
-        public HttpResponseMessage ConsultarPorCodigo(string codigo)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+		}
 
-                Ctrl_DetallePago _detallePago = new Ctrl_DetallePago(auth);
 
-                TblDetallePagos detallePago = _detallePago.Consultar(codigo);
+		// GET: api/LineaApi
+		//[JwtAuthentication]
+		//[HttpGet]
+		//[Route("api/DetallePago/ConsultarPorCodigo")]
+		//public HttpResponseMessage ConsultarPorCodigo(string codigo)
+		//{
+		//	try
+		//	{
+		//		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
-                    Datos = Convertir(detallePago)
-                };
+		//		Ctrl_DetallePago _detallePago = new Ctrl_DetallePago(auth);
 
-                //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-        }
+		//		TblDetallePagos detallePago = _detallePago.Consultar(codigo);
 
-        #endregion
+		//		var resultado = new
+		//		{
+		//			auth.App_Opcion_Usuario.Ingresar,
+		//			auth.App_Opcion_Usuario.Editar,
+		//			auth.App_Opcion_Usuario.Eliminar,
+		//			auth.App_Opcion_Usuario.Imprimir,
+		//			Datos = Convertir(detallePago)
+		//		};
 
-        #region Insertar
-        [JwtAuthentication]
-        [HttpPost]
-        [Route("api/DetallePago/Insertar")]
-        public HttpResponseMessage Insertar(TblDetallePagos TblFestivo)
-        {
+		//		//Respuesta exitosa
+		//		return Request.CreateResponse(HttpStatusCode.OK, resultado);
+		//	}
+		//	catch (ExcepcionHgi e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+		//	}
+		//	catch (Exception e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+		//	}
+		//}
 
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+		#endregion
 
-                Ctrl_DetallePago _DetallePago = new Ctrl_DetallePago(auth);
+		#region Insertar
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/DetallePago/Insertar")]
+		public HttpResponseMessage Insertar(TblDetallePagos DetallePagos)
+		{
 
-                //Guardamos registro
-                TblDetallePagos TblDetallePagos = _DetallePago.Insertar(TblFestivo);
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-                //Generamos respuesta de la petición
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
-                    Datos = Convertir(TblDetallePagos)
+				Ctrl_DetallePago _DetallePago = new Ctrl_DetallePago(auth);
 
-                };
-                //Respuesta correcta
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
 
-        }
-        #endregion
 
-        #region Eliminar
-        [JwtAuthentication]
-        [HttpDelete]
-        [Route("api/DetallePago/Eliminar")]
-        public HttpResponseMessage Eliminar(string codigo, TblDetallePagos TblDetallePagos)
-        {
-            try
-            {
+				//Guardamos registro
+				TblDetallePagos TblDetallePagos = _DetallePago.Insertar(DetallePagos);
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+				Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
+				TblDocPagos pago = _Pago.ConsultarPorCodigo(DetallePagos.IntTipoRecibo, DetallePagos.IntRecibo);
 
-                Ctrl_DetallePago _TblDetallePago = new Ctrl_DetallePago(auth);
+				//Generamos respuesta de la petición
+				var resultado = DocPagosApiController.Convertir(pago, "", auth, true);
 
-                TblDetallePagos TblDetallePago = _TblDetallePago.Consultar(codigo);
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 
-                TblDetallePago = _TblDetallePago.Eliminar(TblDetallePagos);
+		}
 
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
-                    Datos = Convertir(TblDetallePagos)
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/DetallePago/InsertarLista")]
+		public HttpResponseMessage InsertarLista(List<TblDetallePagos> lista_detalle_pagos)
+		{
 
-                };
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
+				Ctrl_DetallePago _DetallePago = new Ctrl_DetallePago(auth);
 
-        }
-        #endregion
+				//Guardamos registro
+				foreach (var detalle_pago in lista_detalle_pagos)
+				{
+					TblDetallePagos TblDetallePagos = _DetallePago.Insertar(detalle_pago);
+				}
 
-        #region Convertir
-        private static object Convertir(TblDetallePagos d)
-        {
+				Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
+				TblDocPagos pago = _Pago.ConsultarPorCodigo(lista_detalle_pagos.FirstOrDefault().IntTipoRecibo, lista_detalle_pagos.FirstOrDefault().IntRecibo);
 
-            object resultado = new
-            {
-                d.IntTipoRecibo,
-                d.IntRecibo,
-                d.IntRegistro,
-                d.IntTransaccion,
-                d.IntDocumento,
-                d.IntCuota,
-                d.StrConcepto,
-                d.StrGrupo,
-                d.StrTipoCartera,
-                d.IntPago,
-                d.IntGrupo,
-                d.IntDocRef,
-                d.StrTercero,
-                d.StrTercero2,
-                d.IntNaturaleza,
-                d.StrCuentaNIIF,
-                d.StrCuentaPCGA,
-                d.IntBase,
-                d.IntBase2,
-                d.StrSucursal,
-                d.StrCCosto,
-                d.StrSubCCosto,
-                d.StrDetalle
-            };
-            return resultado;
-        }
-        #endregion
+				//Generamos respuesta de la petición
+				var resultado = DocPagosApiController.Convertir(pago, "", auth, true);
 
-    }
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+		#endregion
+
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/DetallePago/Actualizar")]
+		public HttpResponseMessage Actualizar(TblDetallePagos detalle_pago)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				Ctrl_DetallePago _documento = new Ctrl_DetallePago(auth);
+
+				detalle_pago.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+
+				TblDetallePagos detalle = _documento.ConsultarIdSeguridad(detalle_pago.IdSeguridad);
+
+				//Guardamos registro
+				TblDetallePagos documento = _documento.Eliminar(detalle);
+
+				detalle.IntTipoRecibo = detalle_pago.IntTipoRecibo;
+				detalle.IntRecibo = detalle_pago.IntRecibo;
+				detalle.IntDocumento = detalle_pago.IntDocumento;
+				detalle.IntRegistro = detalle_pago.IntRegistro;
+				detalle.StrConcepto = detalle_pago.StrConcepto;
+				detalle.StrCuentaNIIF = detalle_pago.StrCuentaNIIF;
+				detalle.StrCuentaPCGA = detalle_pago.StrCuentaPCGA;
+				detalle.StrTercero = detalle_pago.StrTercero;
+				detalle.IntDocRef = detalle_pago.IntDocRef;
+				detalle.IntPago = detalle_pago.IntPago;
+				detalle.IntBase = detalle_pago.IntBase;
+				detalle.IntBase2 = detalle_pago.IntBase2;
+				detalle.StrDetalle = detalle_pago.StrDetalle;
+				detalle.IntTransaccion = detalle_pago.IntTransaccion;
+				detalle.IntNaturaleza = detalle_pago.IntNaturaleza;
+
+				TblDetallePagos nuevo_pago = _documento.Insertar(detalle);
+
+				Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
+				TblDocPagos pago = _Pago.ConsultarPorCodigo(detalle.IntTipoRecibo, detalle.IntRecibo);
+
+				var resultado = DocPagosApiController.Convertir(pago, "", auth, true);
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
+		#region Eliminar
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/DetallePago/Eliminar")]
+		public HttpResponseMessage Eliminar(string codigo, TblDetallePagos TblDetallePagos)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+				Ctrl_DetallePago _TblDetallePago = new Ctrl_DetallePago(auth);
+
+				TblDetallePagos TblDetallePago = _TblDetallePago.Consultar(codigo);
+
+				TblDetallePago = _TblDetallePago.Eliminar(TblDetallePagos);
+
+				Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
+				TblDocPagos pago = _Pago.ConsultarPorCodigo(TblDetallePago.IntTipoRecibo, TblDetallePago.IntRecibo);
+
+				var resultado = DocPagosApiController.Convertir(pago, "", auth, true);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+		#endregion
+
+
+	}
 }

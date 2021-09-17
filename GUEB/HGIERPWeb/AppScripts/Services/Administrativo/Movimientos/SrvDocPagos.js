@@ -42,11 +42,54 @@ app.service('SrvDocPagos', function ($http, $location, $q) {
 			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
-	}
+	}		
 
 	//Editar  Documento
 	this.Editar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocPagos/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+
+	///Detalle Documentos Pagos
+
+	//Guardar Detalle del Pago
+	this.GuardarDetalle = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DetallePago/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Guardar Lista de Detalles de Pago
+	this.GuardarLista = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DetallePago/InsertarLista/', data: datos, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Editar  Pago
+	this.EditarDetalle = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DetallePago/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Eliminar Detalle del Documento
+	this.EliminarDetalle = function (IdSeguridad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DetallePago/Eliminar?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

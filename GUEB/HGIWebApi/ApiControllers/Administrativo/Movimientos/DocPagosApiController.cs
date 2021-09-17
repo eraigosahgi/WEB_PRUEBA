@@ -195,9 +195,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(auth);
 
 				documento.IdSeguridad = Guid.NewGuid();
-
 				documento.IntRecibo = _documento.ConsultarPagoConsecutivo(documento.IntTipoRecibo) + 1;
-
 				bool Guardo = _ProcesosAdmin.GuardarPago(documento);
 
 				if (!Guardo)
@@ -327,7 +325,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		/// <param name="msg_excep"></param>
 		/// <param name="auth"></param>
 		/// <returns></returns>
-		private static object Convertir(TblDocPagos documento, string msg_excep, ModeloAutenticacion auth, bool habilitar_documento)
+		public static object Convertir(TblDocPagos documento, string msg_excep, ModeloAutenticacion auth, bool habilitar_documento)
 		{
 
 			if (documento == null)
@@ -354,9 +352,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				documento.IdSeguridad,
 				documento.StrMoneda,
 				documento.StrObservaciones,
-				IntPago = documento.TblDetallePagos.Sum(x => x.IntPago),
+				IntPago = documento.TblDetallePagos.Where(x => x.IntNaturaleza == 2).Sum(x => x.IntPago),
 				IntBanco = documento.TblForPagos.Sum(x => x.IntValor),
-				IntDiferencia = (documento.TblDetallePagos.Sum(x => x.IntPago) - documento.TblForPagos.Sum(x => x.IntValor)),
+				IntDiferencia = (documento.TblForPagos.Sum(x => x.IntValor)) - (documento.TblDetallePagos.Where(x => x.IntNaturaleza == 2).Sum(x => x.IntPago)),
 				detalles = documento.TblDetallePagos.Select(det => new
 				{
 					Tr = det.IntTransaccion,
@@ -365,8 +363,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					Tipo = det.StrTipoCartera,
 					Grupo = det.StrGrupo,
 					Cpto = det.StrConcepto,
-					Cuenta = det.StrCuentaNIIF,
-					CtaPCGA = det.StrCuentaPCGA,
+					det.StrCuentaNIIF,
+					det.StrCuentaPCGA,
 					N = det.IntNaturaleza,
 					Tercero = det.StrTercero,
 					DocRef = det.IntDocRef,
