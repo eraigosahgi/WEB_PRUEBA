@@ -511,7 +511,7 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 		var imgtag = document.getElementById("ImgLogoApp");
 
 		if (edicion_app == -1) {
-			imgtag.src = "../../assets/img/LogoAppBlancoLight.png";
+			imgtag.src = "../../assets/img/LogoAppBlancoLite.png";
 		}
 		else if (edicion_app == 1) {
 			imgtag.src = "../../assets/img/LogoAppBlancoPlus.png";
