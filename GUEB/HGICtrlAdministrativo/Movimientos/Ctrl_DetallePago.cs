@@ -93,12 +93,13 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
 		/// <returns>objeto</returns>
-		public TblDetallePagos Insertar(TblDetallePagos objeto)
+		public TblDetallePagos Insertar(TblDetallePagos objeto, bool descarga = false)
 		{
 			TblDetallePagos objeto_retorno = null;
 
 			try
 			{
+
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
