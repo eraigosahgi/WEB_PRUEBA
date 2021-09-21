@@ -381,7 +381,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
 
     SrvComboTabla.ObtenerFiltro({
-        Titulo: "BancoTCredito",
+        Titulo: "Banco TCredito",
         Nombre: 'txtMaestroClases_BancoTCredito',
         urlapi: '/api/Bancos/Consultar?valida_permiso=false',
         ValidarVacio: true,
