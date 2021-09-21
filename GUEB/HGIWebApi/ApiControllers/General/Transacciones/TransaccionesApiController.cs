@@ -66,7 +66,7 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntOperacionDoc,
 							transaccion.IntTipoDocumentoElectronico,
 							transaccion.IntEstado,
-							transaccion.IntFormatoFactura,
+                            transaccion.IntFormatoFactura,
 							transaccion.IntManConsecutivo,
 							transaccion.IntContFecha,
 							transaccion.IntBloqueoFecha,

@@ -185,9 +185,10 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntCausacion = objeto.IntCausacion;
                     objeto_retorno.IntContFecha = objeto.IntContFecha;
                     objeto_retorno.IntBloqueoFecha = objeto.IntBloqueoFecha;
+                    objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
 
                     //Documentos
-                     objeto_retorno.IntBodega = objeto.IntBodega;
+                    objeto_retorno.IntBodega = objeto.IntBodega;
                      objeto_retorno.IntActualizaIvaIncluido = objeto.IntActualizaIvaIncluido;
                      objeto_retorno.IntMuestraExistencias = objeto.IntMuestraExistencias;
 
@@ -347,7 +348,6 @@ namespace HGICtrlGeneral.Configuracion
                 objeto_retorno.StrIdSetDian = objeto.StrIdSetDian;
                 objeto_retorno.InDespatchReference = objeto.InDespatchReference;
                 objeto_retorno.StrResolucion = objeto.StrResolucion;
-                objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
                 objeto_retorno.IntDocRefDian = objeto.IntDocRefDian;
                 #endregion
 
