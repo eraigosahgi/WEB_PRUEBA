@@ -75,7 +75,7 @@ namespace HGICtrlAdministrativo.Productos
 					new SqlParameter("@StrIdClase", objeto.StrIdClase),
 					new SqlParameter("@StrDescripcion", Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
 					new SqlParameter("@StrConcepto", objeto.StrConcepto),
-					new SqlParameter("@StrCuentaNIIF", objeto.StrCuentaNIIF),
+					//new SqlParameter("@StrCuentaNIIF", objeto.StrCuentaNIIF),
 					new SqlParameter("@StrCuentaPCGA", objeto.StrCuentaPCGA),
 					new SqlParameter("@IntTipo", objeto.IntTipo),
 					new SqlParameter("@StrIdBanco", objeto.StrIdBanco),
@@ -90,7 +90,7 @@ namespace HGICtrlAdministrativo.Productos
 				string sql_script = string.Format("UPDATE TblClases set {0} ", cambio_codigo)
 				+ "StrDescripcion = @StrDescripcion, "
 				+ "StrConcepto = @StrConcepto, "
-				+ "StrCuentaNIIF = @StrCuentaNIIF, "
+				//+ "StrCuentaNIIF = @StrCuentaNIIF, "
 				+ "StrCuentaPCGA = @StrCuentaPCGA, "
 				+ "IntTipo = @IntTipo, "
 				+ "StrIdBanco = @StrIdBanco, "

@@ -155,7 +155,6 @@ app.controller('ConsultaClasesController', function ConsultaClasesController($sc
                                             StrIdClase: options.data.StrIdClase,
                                             StrDescripcion: options.data.StrDescripcion,
                                             StrConcepto: options.data.StrConcepto,
-                                            StrCuentaNIIF: options.data.StrCuentaNIIF,
                                             StrCuentaPCGA: options.data.StrCuentaPCGA,
                                             IntTipo: options.data.IntTipo,
                                             StrIdBanco: options.data.StrIdBanco,
@@ -280,7 +279,6 @@ app.controller('GestionClasesController', function GestionClasesController($scop
     var Datos_StrIdClase = "";
     var Datos_StrDescripcion = "";
     var Datos_StrConcepto = "";
-    var Datos_StrCuentaNIIF = "";
     var Datos_StrCuentaPCGA = "";
     var Datos_IntTipo = 0;
     var Datos_StrIdBanco = "";
@@ -296,7 +294,6 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
     $("#txtStrIdClase").dxTextBox({
         tabIndex: 23101130,
-        index: 101431000,
         accessKey: "StrIdClase",
         onValueChanged: function (data) {
             Datos_StrIdClase = data.value;
@@ -323,7 +320,6 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
     $("#txtDescripcion").dxTextBox({
         tabIndex: 23101131,
-        index: 101431001,
         name: "controlDescripcion",
         onValueChanged: function (data) {
             Datos_StrDescripcion = data.value;
@@ -357,29 +353,16 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
 
     SrvComboTabla.ObtenerFiltro({
-        Titulo: "Cuenta NIIF",
-        Nombre: 'txtMaestroClases_CuentaNIIF',
-        urlapi: '/api/PlanContable/ConsultarNIIF?cuenta_movimiento=true&valida_permiso=false',
+        Titulo: "Cuenta",
+        Nombre: 'txtMaestroClases_Cuenta',
+        urlapi: '/api/PlanContable/Consultar?valida_permiso=false',
         ValidarVacio: true,
         index: 23101133,
         LargoCodigo: 4,
         LargoTexto: 8,
         Grupo_Validacion: "ValidarGestionClases"
     }).then(function (Datos) {
-        $scope.txtMaestroClases_CuentaNIIF = Datos;
-    });
-
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Cuenta PCGA",
-        Nombre: 'txtMaestroClases_CuentaPCGA',
-        urlapi: '/api/PlanContable/ConsultarPCGA?cuenta_movimiento=true&valida_permiso=false',
-        ValidarVacio: true,
-        index: 23101134,
-        LargoCodigo: 4,
-        LargoTexto: 8,
-        Grupo_Validacion: "ValidarGestionClases"
-    }).then(function (Datos) {
-        $scope.txtMaestroClases_CuentaPCGA = Datos;
+        $scope.txtMaestroClases_Cuenta = Datos;
     });
 
 
@@ -388,7 +371,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
         Nombre: 'txtMaestroClases_Banco',
         urlapi: 'api/Bancos/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        index: 23101135,
+        index: 23101134,
         LargoCodigo: 4,
         LargoTexto: 8,
         Grupo_Validacion: "ValidarGestionClases"
@@ -402,7 +385,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
         Nombre: 'txtMaestroClases_BancoTCredito',
         urlapi: '/api/Bancos/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        index: 23101136,
+        index: 23101135,
         LargoCodigo: 4,
         LargoTexto: 8,
         Grupo_Validacion: "ValidarGestionClases"
@@ -415,8 +398,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
     SrvDatosFijos.ConsultarTipoClase().then(function (Datos) {
        // Datos_IntTipo = Datos;
         $("#txtTipo").dxSelectBox({
-            tabIndex: 23101137,
-            index: 101431007,
+            tabIndex: 23101136,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
@@ -433,8 +415,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
     //Botón guardar
     $("#BtnActualizarClases").dxButton({
-        tabIndex: 23101138,
-        index: 101431008,
+        tabIndex: 23101137,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -449,8 +430,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
 
     $("#BtnCancelarClases").dxButton({
-        tabIndex: 23101139,
-        index: 101431009,
+        tabIndex: 23101138,
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -469,8 +449,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
                 StrIdClase: Datos_StrIdClase,
                 StrDescripcion: Datos_StrDescripcion,
                 StrConcepto: txt_hgi_txtMaestroClases_Concepto,
-                StrCuentaNIIF: txt_hgi_txtMaestroClases_CuentaNIIF,
-                StrCuentaPCGA: txt_hgi_txtMaestroClases_CuentaPCGA,
+                StrCuentaPCGA: txt_hgi_txtMaestroClases_Cuenta,
                 IntTipo: Datos_IntTipo,
                 StrIdBanco: txt_hgi_txtMaestroClases_Banco,
                 StrIdBancoTCredito: txt_hgi_txtMaestroClases_BancoTCredito,
@@ -487,8 +466,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 								    StrIdClase: Datos_StrIdClase,
 								    StrDescripcion: Datos_StrDescripcion,
 								    StrConcepto: txt_hgi_txtMaestroClases_Concepto,
-								    StrCuentaNIIF: txt_hgi_txtMaestroClases_CuentaNIIF,
-								    StrCuentaPCGA: txt_hgi_txtMaestroClases_CuentaPCGA,
+								    StrCuentaPCGA: txt_hgi_txtMaestroClases_Cuenta,
 								    IntTipo: Datos_IntTipo,
 								    StrIdBanco: txt_hgi_txtMaestroClases_Banco,
 								    StrIdBancoTCredito: txt_hgi_txtMaestroClases_BancoTCredito,
@@ -519,8 +497,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
                 StrIdClase: Datos_StrIdClase,
                 StrDescripcion: Datos_StrDescripcion,
                 StrConcepto: txt_hgi_txtMaestroClases_Concepto,
-                StrCuentaNIIF: txt_hgi_txtMaestroClases_CuentaNIIF,
-                StrCuentaPCGA: txt_hgi_txtMaestroClases_CuentaPCGA,
+                StrCuentaPCGA: txt_hgi_txtMaestroClases_Cuenta,
                 IntTipo: Datos_IntTipo,
                 StrIdBanco: txt_hgi_txtMaestroClases_Banco,
                 StrIdBancoTCredito: txt_hgi_txtMaestroClases_BancoTCredito,
@@ -538,8 +515,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 								    StrIdClase: Datos_StrIdClase,
 								    StrDescripcion: Datos_StrDescripcion,
 								    StrConcepto: txt_hgi_txtMaestroClases_Concepto,
-								    StrCuentaNIIF: txt_hgi_txtMaestroClases_CuentaNIIF,
-								    StrCuentaPCGA: txt_hgi_txtMaestroClases_CuentaPCGA,
+								    StrCuentaPCGA: txt_hgi_txtMaestroClases_Cuenta,
 								    IntTipo: Datos_IntTipo,
 								    StrIdBanco: txt_hgi_txtMaestroClases_Banco,
 								    StrIdBancoTCredito: txt_hgi_txtMaestroClases_BancoTCredito,
@@ -595,8 +571,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
         $("#txtStrIdClase").dxTextBox({ value: data.StrIdClase });
         $("#txtDescripcion").dxTextBox({ value: data.StrDescripcion });
         Set_txtMaestroClases_Concepto(data.StrConcepto);
-        Set_txtMaestroClases_CuentaNIIF(data.StrCuentaNIIF);
-        Set_txtMaestroClases_CuentaPCGA(data.StrCuentaPCGA);
+        Set_txtMaestroClases_Cuenta(data.StrCuentaPCGA);
         $("#txtTipo").dxSelectBox({ value: data.IntTipo });
         Set_txtMaestroClases_Banco(data.StrIdBanco);
         Set_txtMaestroClases_BancoTCredito(data.StrIdBancoTCredito);
@@ -618,8 +593,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
         $("#txtStrIdClase").dxTextBox({ value: "" });
         $("#txtDescripcion").dxTextBox({ value: "" });
         Set_txtMaestroClases_Concepto("");
-        Set_txtMaestroClases_CuentaNIIF("");
-        Set_txtMaestroClases_CuentaPCGA("");
+        Set_txtMaestroClases_Cuenta("");
         $("#txtTipo").dxSelectBox({ value: false });
         Set_txtMaestroClases_Banco("");
         Set_txtMaestroClases_BancoTCredito("");
