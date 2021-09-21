@@ -240,6 +240,7 @@ namespace HGICtrlGeneral.Terceros
 				objeto_retorno.StrNombreComercial = objeto.StrNombreComercial;
 				objeto_retorno.DatFechaIngreso = objeto.DatFechaIngreso;
 				objeto_retorno.StrDireccion = objeto.StrDireccion;
+				objeto_retorno.IntTipoTercero = objeto.IntTipoTercero;
 				objeto_retorno.StrTelefono = objeto.StrTelefono;
 				objeto_retorno.StrCelular = objeto.StrCelular;
 				objeto_retorno.IntTipoPersona = objeto.IntTipoPersona;
@@ -287,7 +288,6 @@ namespace HGICtrlGeneral.Terceros
 				objeto.StrCategoriaPuntos = "0";
 				objeto.StrVendedor = "0";
 				objeto.IntTEstado = 1;
-				objeto.IntTipoTercero = "0";
 				objeto.IdSeguridad = Guid.NewGuid();
 				objeto.IntDvC = 0;
 				objeto.IntPlazo = 0;
