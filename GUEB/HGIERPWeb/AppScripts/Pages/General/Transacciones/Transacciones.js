@@ -3789,7 +3789,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     SrvComboTabla.ObtenerFiltro({
         Titulo: "Concepto",
         Nombre: 'TxtTransaccion_Pagos_Concepto',
-        urlapi: '/api/ConceptosNom/Consultar?valida_permiso=false',
+        urlapi: '/api/ConceptosPago/Consultar?valida_permiso=false',
         index: 9,
         LargoCodigo: 3,
         LargoTexto: 9,
