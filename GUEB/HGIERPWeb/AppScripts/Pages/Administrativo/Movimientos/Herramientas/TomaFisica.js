@@ -540,7 +540,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
             {
                 caption: "Fisico",
                 dataField: "IntFisico",
-                width: "9%",
+                width: "10%",
                 allowFiltering: false,
                 allowSorting: false,
                 //disabled: !data.habilitar_documento,
@@ -755,7 +755,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
             //Boton Guardar
             {
-                width: "5%",
+                width: "10%",
                 cellTemplate: function (container, options) {
                     Documento_Indice++;
 
