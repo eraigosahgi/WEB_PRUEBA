@@ -312,7 +312,9 @@
     <Content Include="AppScripts\Services\General\Localizacion\SrvZonas.js" />
     <Content Include="AppScripts\Services\General\PagosElectronicos\SrvPagoExterno.js" />
     <Content Include="AppScripts\Services\General\PlataformaServicios\SrvPSConfiguraciones.js" />
+    <Content Include="AppScripts\Services\General\ProcesosCartera.js" />
     <Content Include="AppScripts\Services\General\ProcesosGenerales.js" />
+    <Content Include="AppScripts\Services\General\ProcesosPedidos.js" />
     <Content Include="AppScripts\Services\General\SrvAyuda.js" />
     <Content Include="AppScripts\Services\General\SrvComboTabla.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
@@ -3320,7 +3322,9 @@
     <Content Include="Views\Pages\General\Localizacion\SucursalesGestion.html" />
     <Content Include="Views\Pages\General\Localizacion\ZonasConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\ZonasGestion.html" />
+    <Content Include="Views\Pages\General\ProcesosCartera.html" />
     <Content Include="Views\Pages\General\ProcesosGenerales.html" />
+    <Content Include="Views\Pages\General\ProcesosPedidos.html" />
     <Content Include="Views\Pages\General\Terceros\ActividadesEconomicasConsulta.html" />
     <Content Include="Views\Pages\General\Terceros\ActividadesEconomicasGestion.html" />
     <Content Include="Views\Pages\General\Terceros\TercerosConsulta.html" />
@@ -3471,7 +3475,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:56615/</IISUrl>
+          <IISUrl>http://localhost:55619/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
