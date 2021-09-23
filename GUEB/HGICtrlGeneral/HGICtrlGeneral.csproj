@@ -78,7 +78,7 @@
     </Compile>
     <Compile Include="Administracion\Ctrl_CalendarioEstado.cs" />
     <Compile Include="Administracion\Ctrl_ParametrosAnyo.cs" />
-    <Compile Include="Administrativo\Ctl_Procesos1.cs" />
+    <Compile Include="Administrativo\Ctrl_Procesos.cs" />
     <Compile Include="ApiFE\Ctrl_FEListas.cs" />
     <Compile Include="ApiFE\Ctrl_Resolucion.cs" />
     <Compile Include="Cl_VariablesGlobales.cs" />
