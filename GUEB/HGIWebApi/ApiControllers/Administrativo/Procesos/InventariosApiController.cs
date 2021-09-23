@@ -40,7 +40,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Procesos
 				//Proceso Inventario
 				try
 				{
-					Ctrl_Inventario proceso_admin = new Ctrl_Inventario(auth);
+					Ctrl_Procesos proceso_admin = new Ctrl_Procesos(auth);
 					proceso_admin.ProcesarInvetario(saldo_anterior);
 				}
 				catch (Exception ex)

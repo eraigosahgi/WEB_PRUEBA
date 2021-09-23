@@ -507,4 +507,10 @@
   <data name="DocumentosPagos" xml:space="preserve">
     <value>2310212</value>
   </data>
+  <data name="Cartera" xml:space="preserve">
+    <value>2310312</value>
+  </data>
+  <data name="Pedidos" xml:space="preserve">
+    <value>2310313</value>
+  </data>
 </root>

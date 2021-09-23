@@ -169,6 +169,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310312.
+        /// </summary>
+        internal static string Cartera {
+            get {
+                return ResourceManager.GetString("Cartera", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310138.
         /// </summary>
         internal static string CentrosCosto {
@@ -1002,6 +1011,15 @@ namespace HGIWebApi.Properties {
         internal static string ParametrosGeneralesNom {
             get {
                 return ResourceManager.GetString("ParametrosGeneralesNom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2310313.
+        /// </summary>
+        internal static string Pedidos {
+            get {
+                return ResourceManager.GetString("Pedidos", resourceCulture);
             }
         }
         
