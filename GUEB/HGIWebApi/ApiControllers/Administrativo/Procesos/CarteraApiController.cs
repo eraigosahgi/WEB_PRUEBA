@@ -37,8 +37,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Procesos
                 //Proceso Cartera
                 try
                 {
-                    Ctrl_Procesos proceso_cartera = new Ctrl_Procesos(auth);
-                    proceso_cartera.ProcesarCartera();
+                    Ctrl_Procesos proceso_admin = new Ctrl_Procesos(auth);
+                    proceso_admin.ProcesarCartera();
                 }
                 catch (Exception ex)
                 {
