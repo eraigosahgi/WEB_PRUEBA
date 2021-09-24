@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.ImpuestosUnidades;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -13,310 +14,381 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 {
-    public class BancosApiController : ApiController
-    {
-        private string CodigoOpcion = CodigosPermisos.Bancos;
+	public class BancosApiController : ApiController
+	{
+		private string CodigoOpcion = CodigosPermisos.Bancos;
 
-        #region ActualizarPermisoAplicacion
-        /// <summary>
-        /// actualiza el permiso según la aplicación actual del Token
-        /// </summary>
-        private void ActualizarPermisoAplicacion()
-        {
-            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+		#region ActualizarPermisoAplicacion
+		/// <summary>
+		/// actualiza el permiso según la aplicación actual del Token
+		/// </summary>
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
-            switch (aplicacion)
-            {
+			switch (aplicacion)
+			{
 
-                case 25:
-                    CodigoOpcion = CodigosPermisos.NomBancos;//Permiso Nomina
-                    break;
-                default:
-                    CodigoOpcion = CodigosPermisos.Bancos; //Permiso administrativo
-                    break;
-                case 24:
-                    CodigoOpcion = CodigosPermisos.ConBancos; //Permiso Contabilidad
-                    break;
-            }
-        }
-        #endregion
+				case 25:
+					CodigoOpcion = CodigosPermisos.NomBancos;//Permiso Nomina
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.Bancos; //Permiso administrativo
+					break;
+				case 24:
+					CodigoOpcion = CodigosPermisos.ConBancos; //Permiso Contabilidad
+					break;
+			}
+		}
+		#endregion
 
-        #region Consultar
-        //GET: api/BancosApi
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/Bancos/Consultar")]
-        public HttpResponseMessage Consultar(bool valida_permiso = true)
-        {
-            try
-            {
-                ActualizarPermisoAplicacion();
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+		#region Consultar
+		//GET: api/BancosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Bancos/Consultar")]
+		public HttpResponseMessage Consultar(bool valida_permiso = true)
+		{
+			try
+			{
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
 
-                List<TblBancos> datos = _objeto.Consultar();
+				List<TblBancos> datos = _objeto.Consultar();
 
-                object resultado;
-                //Resultado de validación con permisos
-                if (valida_permiso)
-                {
-                    resultado = new
-                    {
-                        auth.App_Opcion_Usuario.Ingresar,
-                        auth.App_Opcion_Usuario.Editar,
-                        auth.App_Opcion_Usuario.Eliminar,
-                        auth.App_Opcion_Usuario.Imprimir,
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
 
-                        Datos = datos.Select(data => new
-                        {
-                            data.StrIdBanco,
-                            data.StrDescripcion,
-                            data.StrCuentaNIIF,
-                            data.StrCuentaPCGA,
-                            data.StrCCosto,
-                            data.IntConsecutivo,
-                            data.IntIncrementa,
-                            data.IntFormatoEgreso,
-                            data.IntTipoCuenta,
-                            data.StrEntidad,
-                            data.IntAch,
-                            data.StrTercero,
-                            data.StrNumCuenta,
-                            data.IdSeguridad
-                        })
-                    };
-                }
-                else
-                {
-                    //Resultado de validación sin permisos
-                    resultado = datos.Select(item => new
-                    {
-                        Codigo = item.StrIdBanco.ToString(),
-                        Descripcion = item.StrDescripcion
-                    });
-                }
+						Datos = datos.Select(data => new
+						{
+							data.StrIdBanco,
+							data.StrDescripcion,
+							data.StrCuentaNIIF,
+							data.StrCuentaPCGA,
+							data.StrCCosto,
+							data.IntConsecutivo,
+							data.IntIncrementa,
+							data.IntFormatoEgreso,
+							data.IntTipoCuenta,
+							data.StrEntidad,
+							data.IntAch,
+							data.StrTercero,
+							data.StrNumCuenta,
+							data.IdSeguridad
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = datos.Select(item => new
+					{
+						Codigo = item.StrIdBanco.ToString(),
+						Descripcion = item.StrDescripcion
+					});
+				}
 
-                //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-        }
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 
-        //GET: api/BancosApi
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/Bancos/ConsultarSaldos")]
-        public HttpResponseMessage ConsultarSaldos(string id_banco, bool valida_permiso = true)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Bancos/ConsultarPorCodigo")]
+		public HttpResponseMessage ConsultarPorCodigo(string codigo, bool valida_permiso = false)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                var datos = _objeto.ConsultarSaldos(id_banco);
-               
-                //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, datos);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-        }
-        #endregion
+				Ctrl_Bancos _banco = new Ctrl_Bancos(auth);
 
-        #region Insertar
-        [JwtAuthentication]
-        [HttpPost]
-        [Route("api/Bancos/Insertar")]
-        public HttpResponseMessage Insertar(TblBancos TblBancos)
-        {
-            try
-            {
-                ActualizarPermisoAplicacion();
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+				TblBancos data = _banco.Consultar(codigo);
+				object resultado;
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
 
-                HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
+						Datos = new
+						{
+							StrIdBanco = data.StrIdBanco.ToString(),
+							data.StrDescripcion,
+							data.StrCuentaNIIF,
+							data.StrCuentaPCGA,
+							data.StrCCosto,
+							data.IntConsecutivo,
+							data.IntIncrementa,
+							data.IntFormatoEgreso,
+							data.IntTipoCuenta,
+							data.StrEntidad,
+							data.IntAch,
+							data.StrTercero,
+							data.StrNumCuenta,
+							data.IdSeguridad
+						}
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = new
+					{
+						Codigo = data.StrIdBanco.ToString(),
+						Descripcion = data.StrDescripcion
+					};
+				}
 
-                //Guardamos registro
-                TblBancos datos = _objeto.Insertar(TblBancos);
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 
-                //Generamos respuesta de la petición
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
 
-                    Datos = new
-                    {
-                        datos.StrIdBanco,
-                        datos.StrDescripcion,
-                        datos.StrCuentaNIIF,
-                        datos.StrCuentaPCGA,
-                        datos.StrCCosto,
-                        datos.IntConsecutivo,
-                        datos.IntIncrementa,
-                        datos.IntFormatoEgreso,
-                        datos.IntTipoCuenta,
-                        datos.StrEntidad,
-                        datos.IntAch,
-                        datos.StrTercero,
-                        datos.StrNumCuenta,
-                        datos.IdSeguridad
+		}
 
-                    }
-                };
-                //Respuesta correcta
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-        }
-        #endregion
 
-        #region Actualizar
-        [JwtAuthentication]
-        [HttpPut]
-        [Route("api/Bancos/Actualizar")]
-        public HttpResponseMessage Actualizar(TblBancos TblBancos, string StrIdBanco)
-        {
-            try
-            {
-                ActualizarPermisoAplicacion();
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-                HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
+		//GET: api/BancosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Bancos/ConsultarSaldos")]
+		public HttpResponseMessage ConsultarSaldos(string id_banco, bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                TblBancos datos = _objeto.Actualizar(TblBancos, StrIdBanco);
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
 
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
+				var datos = _objeto.ConsultarSaldos(id_banco);
 
-                    Datos = new
-                    {
-                        datos.StrIdBanco,
-                        datos.StrDescripcion,
-                        datos.StrCuentaNIIF,
-                        datos.StrCuentaPCGA,
-                        datos.StrCCosto,
-                        datos.IntConsecutivo,
-                        datos.IntIncrementa,
-                        datos.IntFormatoEgreso,
-                        datos.IntTipoCuenta,
-                        datos.StrEntidad,
-                        datos.IntAch,
-                        datos.StrTercero,
-                        datos.StrNumCuenta,
-                        datos.IdSeguridad
-                    }
-                };
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, datos);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-        }
-        #endregion
+		#region Insertar
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/Bancos/Insertar")]
+		public HttpResponseMessage Insertar(TblBancos TblBancos)
+		{
+			try
+			{
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-        #region Eliminar
-        [JwtAuthentication]
-        [HttpDelete]
-        [Route("api/Bancos/Eliminar")]
-        public HttpResponseMessage Eliminar(string StrIdBanco)
-        {
-            try
-            {
-                ActualizarPermisoAplicacion();
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
 
-                HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
+				//Guardamos registro
+				TblBancos datos = _objeto.Insertar(TblBancos);
 
-                TblBancos datos = _objeto.Consultar(StrIdBanco);
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
 
-                datos = _objeto.Eliminar(datos);
+					Datos = new
+					{
+						datos.StrIdBanco,
+						datos.StrDescripcion,
+						datos.StrCuentaNIIF,
+						datos.StrCuentaPCGA,
+						datos.StrCCosto,
+						datos.IntConsecutivo,
+						datos.IntIncrementa,
+						datos.IntFormatoEgreso,
+						datos.IntTipoCuenta,
+						datos.StrEntidad,
+						datos.IntAch,
+						datos.StrTercero,
+						datos.StrNumCuenta,
+						datos.IdSeguridad
 
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
 
-                    Datos = new
-                    {
-                        datos.StrIdBanco,
-                        datos.StrDescripcion,
-                        datos.StrCuentaNIIF,
-                        datos.StrCuentaPCGA,
-                        datos.StrCCosto,
-                        datos.IntConsecutivo,
-                        datos.IntIncrementa,
-                        datos.IntFormatoEgreso,
-                        datos.IntTipoCuenta,
-                        datos.StrEntidad,
-                        datos.IntAch,
-                        datos.StrTercero,
-                        datos.StrNumCuenta,
-                        datos.IdSeguridad
-                    }
-                };
+		#region Actualizar
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Bancos/Actualizar")]
+		public HttpResponseMessage Actualizar(TblBancos TblBancos, string StrIdBanco)
+		{
+			try
+			{
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
 
-        }
+				TblBancos datos = _objeto.Actualizar(TblBancos, StrIdBanco);
 
-        #endregion
-    }
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
+
+					Datos = new
+					{
+						datos.StrIdBanco,
+						datos.StrDescripcion,
+						datos.StrCuentaNIIF,
+						datos.StrCuentaPCGA,
+						datos.StrCCosto,
+						datos.IntConsecutivo,
+						datos.IntIncrementa,
+						datos.IntFormatoEgreso,
+						datos.IntTipoCuenta,
+						datos.StrEntidad,
+						datos.IntAch,
+						datos.StrTercero,
+						datos.StrNumCuenta,
+						datos.IdSeguridad
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
+
+		#region Eliminar
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/Bancos/Eliminar")]
+		public HttpResponseMessage Eliminar(string StrIdBanco)
+		{
+			try
+			{
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
+
+				TblBancos datos = _objeto.Consultar(StrIdBanco);
+
+				datos = _objeto.Eliminar(datos);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
+
+					Datos = new
+					{
+						datos.StrIdBanco,
+						datos.StrDescripcion,
+						datos.StrCuentaNIIF,
+						datos.StrCuentaPCGA,
+						datos.StrCCosto,
+						datos.IntConsecutivo,
+						datos.IntIncrementa,
+						datos.IntFormatoEgreso,
+						datos.IntTipoCuenta,
+						datos.StrEntidad,
+						datos.IntAch,
+						datos.StrTercero,
+						datos.StrNumCuenta,
+						datos.IdSeguridad
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		#endregion
+	}
 }
 
 

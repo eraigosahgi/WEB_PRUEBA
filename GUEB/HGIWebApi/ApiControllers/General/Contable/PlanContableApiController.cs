@@ -22,7 +22,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 
 
 		#region Consultar
-		
+
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/PlanContable/ConsultarPCGA")]
@@ -97,7 +97,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-		
+
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/PlanContable/ConsultarNIIF")]
@@ -241,6 +241,44 @@ namespace HGIWebApi.ApiControllers.General.Contable
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/PlanContable/ConsultarPorCodigo")]
+		public HttpResponseMessage ConsultarPorCodigo(bool ModoActual = true, string codigo = "0")
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_PlanContable _concepto = new Ctrl_PlanContable(auth);
+
+				PlanContable concepto = new PlanContable();
+				if (ModoActual)
+				{
+					concepto = _concepto.Consultar(codigo, auth.App_Parametros.UsuarioModoContable);
+				}
+				else
+				{
+					concepto = _concepto.ConsultarEQ(codigo, auth.App_Parametros.UsuarioModoContable);
+				}
+
+				var resultado = new
+				{
+					Codigo = concepto.IdCuenta,
+					Descripcion = concepto.Descripcion,
+				};
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
 			catch (Exception e)
 			{

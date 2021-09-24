@@ -32,10 +32,7 @@ var txt_hgi_Documento_fecha3 = new Date().toDateString();
 var txt_hgi_Documento_fecha4 = new Date().toDateString();
 var txt_hgi_documento_observaciones = "";
 var configuracion_transaccion_documento = {
-	det_mostrar_valordesc: false,
-	det_mostrar_pordesc: false,
 	configuracion_transaccion_documento: 0,
-	det_cantidad_minima: 0,
 	fecha_inicial_periodo: txt_hgi_Documento_fecha,
 	existencia: false,
 	control_existencias: 0,
@@ -45,6 +42,10 @@ var configuracion_transaccion_documento = {
 	valida_precio_minimo: false,
 	det_mostrar_costo: false,
 	det_capturar_costo: false,
+	det_valida_cantidad: false,
+	det_cantidad_minima: 0,
+	det_mostrar_valordesc: false,
+	det_mostrar_pordesc: false,
 	encabezado_maneja_bodega: false,
 	encabezado_maneja_pedido: false,
 	encabezado_pedido_transaccion: "",
@@ -61,6 +62,7 @@ var configuracion_transaccion_documento = {
 	defecto_transaccion: "",
 	defecto_forma_de_pago: "",
 	defecto_concepto_doc_adicional: ""
+
 };
 var documento_maneja_consecutivo = false;
 var txt_hgi_Documento_Referencia1 = "";
@@ -460,7 +462,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 											}
 										}
 										else {
-					
+
 											$.ajax({
 												url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
 												headers:
@@ -914,7 +916,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$("#txtDocumento_Cartera").dxCheckBox({
 		value: false,
 		tabIndex: 3,
-		accessKey: "txtDocumento_Cartera",		
+		accessKey: "txtDocumento_Cartera",
 		onKeyDown: function (data) {
 			if (data.event.key == "Enter") {
 				TeclaEnterDocumento("txtDocumento_Cartera");
@@ -2290,42 +2292,42 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		onClick: function (e) {
 
 			if (configuracion_transaccion_documento.tipo_documento > 0) {
-					if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
-						window.open(url_pdf);
-					} else {
-						SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
-							if (data.Ruta_Plataforma != "No se encontró una configuración para el ambiente y la versión solicitados.") {
-								window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
-							} else {
-								LoadSwalBasic('error', 'Proceso', "Debe configurar un ambiente en la transacción", 'btn btn-danger', 'Aceptar');
-							}
-						});
-
-					}
-					//$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();			
-				}
-				else {
-					
-					$.ajax({
-						url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
-						headers:
-						{
-							'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-						},
-						success: function (datos) {
-							OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
-								auth: JSON.stringify(datos),
-								id_seguridad: txt_hgi_Documento_idSeguridad,
-								tipo_documento: configuracion_transaccion_documento.tipo_transaccion,
-								codigo_transaccion: txt_hgi_Documento_Transaccion,
-								numero_documento: txt_hgi_Documento
-							});
+				if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
+					window.open(url_pdf);
+				} else {
+					SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
+						if (data.Ruta_Plataforma != "No se encontró una configuración para el ambiente y la versión solicitados.") {
+							window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
+						} else {
+							LoadSwalBasic('error', 'Proceso', "Debe configurar un ambiente en la transacción", 'btn btn-danger', 'Aceptar');
 						}
 					});
-				}
-			}
 
-			
+				}
+				//$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();			
+			}
+			else {
+
+				$.ajax({
+					url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+					headers:
+					{
+						'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+					},
+					success: function (datos) {
+						OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
+							auth: JSON.stringify(datos),
+							id_seguridad: txt_hgi_Documento_idSeguridad,
+							tipo_documento: configuracion_transaccion_documento.tipo_transaccion,
+							codigo_transaccion: txt_hgi_Documento_Transaccion,
+							numero_documento: txt_hgi_Documento
+						});
+					}
+				});
+			}
+		}
+
+
 	});
 
 
@@ -4042,7 +4044,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 	$rootScope.ActualizarCantidadMaxima = function (index, cantidad) {
-		if (configuracion_transaccion_documento.control_existencias > 0) { //Bloquea y Alerta
+		if (configuracion_transaccion_documento.control_existencias > 0 && configuracion_transaccion_documento.det_valida_cantidad) { //Bloquea y Alerta
 			$('#txtDocumento_Detalle_Cantidad_' + index).dxNumberBox().dxValidator({
 				validationGroup: "ValidarGestionDocumentoDetalle_" + index,
 				validationRules: [{
@@ -4082,7 +4084,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 	$rootScope.validaExistencia = function (Producto, index) {
-		if (configuracion_transaccion_documento.existencia) {
+		if (configuracion_transaccion_documento.existencia || configuracion_transaccion_documento.det_valida_cantidad) {
 			if (Producto != "") {
 				imagen_de_carga = false;
 				SrvProductos.ConsultarExistencia(Producto).then(function (data) {

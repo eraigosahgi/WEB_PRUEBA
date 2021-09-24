@@ -54,8 +54,16 @@ app.service('SrvDocPagos', function ($http, $location, $q) {
 		});
 	}
 
+	this.Eliminar = function (IdSeguridad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocPagos/Eliminar?doc_idSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 
-	///Detalle Documentos Pagos
+	///Detalle Documentos Pagos///////////////////////////////
 
 	//Guardar Detalle del Pago
 	this.GuardarDetalle = function (datos) {
@@ -89,7 +97,39 @@ app.service('SrvDocPagos', function ($http, $location, $q) {
 
 	//Eliminar Detalle del Documento
 	this.EliminarDetalle = function (IdSeguridad) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DetallePago/Eliminar?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DetallePago/Eliminar?codigo=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	///Banco Documentos Pagos///////////////////////////////
+
+	//Guardar Detalle del Pago
+	this.GuardarBanco = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/MovimientoBancario/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Editar  Banco
+	this.EditarBanco = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/MovimientoBancario/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Eliminar Detalle del Documento
+	this.EliminarBanco = function (IdSeguridad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/MovimientoBancario/Eliminar?codigo=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

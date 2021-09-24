@@ -121,7 +121,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				Ctrl_DetallePago _DetallePago = new Ctrl_DetallePago(auth);
 
 
-
+				DetallePagos.IntRegistro = _DetallePago.ConsultarConsecutivo(DetallePagos.IntTipoRecibo, DetallePagos.IntRecibo) + 1;
 				//Guardamos registro
 				TblDetallePagos TblDetallePagos = _DetallePago.Insertar(DetallePagos);
 
@@ -162,7 +162,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Guardamos registro
 				foreach (var detalle_pago in lista_detalle_pagos)
 				{
-					TblDetallePagos TblDetallePagos = _DetallePago.Insertar(detalle_pago);
+					TblDetallePagos TblDetallePagos = _DetallePago.Insertar(detalle_pago, true);
 				}
 
 				Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
@@ -223,6 +223,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				detalle.StrDetalle = detalle_pago.StrDetalle;
 				detalle.IntTransaccion = detalle_pago.IntTransaccion;
 				detalle.IntNaturaleza = detalle_pago.IntNaturaleza;
+				detalle.IntRegistro = detalle_pago.IntRegistro;
 
 				TblDetallePagos nuevo_pago = _documento.Insertar(detalle);
 
@@ -251,7 +252,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		[JwtAuthentication]
 		[HttpDelete]
 		[Route("api/DetallePago/Eliminar")]
-		public HttpResponseMessage Eliminar(string codigo, TblDetallePagos TblDetallePagos)
+		public HttpResponseMessage Eliminar(Guid codigo)
 		{
 			try
 			{
@@ -260,12 +261,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				Ctrl_DetallePago _TblDetallePago = new Ctrl_DetallePago(auth);
 
-				TblDetallePagos TblDetallePago = _TblDetallePago.Consultar(codigo);
+				TblDetallePagos detalle_pago = _TblDetallePago.ConsultarPorIdSeguridad(codigo);
 
-				TblDetallePago = _TblDetallePago.Eliminar(TblDetallePagos);
+				detalle_pago = _TblDetallePago.Eliminar(detalle_pago);
 
 				Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
-				TblDocPagos pago = _Pago.ConsultarPorCodigo(TblDetallePago.IntTipoRecibo, TblDetallePago.IntRecibo);
+				TblDocPagos pago = _Pago.ConsultarPorCodigo(detalle_pago.IntTipoRecibo, detalle_pago.IntRecibo);
 
 				var resultado = DocPagosApiController.Convertir(pago, "", auth, true);
 

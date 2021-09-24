@@ -9,111 +9,155 @@ using System.Threading.Tasks;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
-    public class Ctrl_MovimientoBancario : BaseObject<TblForPagos>
-    {
-        #region Controlador
-        public Ctrl_MovimientoBancario(ModeloAutenticacion autenticacion) : base(autenticacion)
-        {
-        }
-        #endregion
+	public class Ctrl_MovimientoBancario : BaseObject<TblForPagos>
+	{
+		#region Controlador
+		public Ctrl_MovimientoBancario(ModeloAutenticacion autenticacion) : base(autenticacion)
+		{
+		}
+		#endregion
 
-        #region Consultar
-        /// <summary>
-        /// Obtiene todos los datos
-        /// </summary>
-        /// <returns>objetos</returns>
-        public List<TblForPagos> Consultar()
-        {
-            var datos = (from item in context.TblForPagos
-                         select item).ToList();
+		#region Consultar
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public List<TblForPagos> Consultar()
+		{
+			var datos = (from item in context.TblForPagos
+						 select item).ToList();
 
-            return datos;
-        }
+			return datos;
+		}
 
-        /// <summary>
-        /// Obtiene datos por código
-        /// </summary>
-        /// <param name="codigo">código</param>
-        /// <returns>objeto</returns>
-        public TblForPagos Consultar(string codigo)
-        {
-            if (string.IsNullOrEmpty(codigo))
-                throw new ApplicationException("No se encontró el código.");
+		/// <summary>
+		/// Obtiene datos por código
+		/// </summary>
+		/// <param name="codigo">código</param>
+		/// <returns>objeto</returns>
+		public TblForPagos Consultar(string codigo)
+		{
+			if (string.IsNullOrEmpty(codigo))
+				throw new ApplicationException("No se encontró el código.");
 
-            var datos = (from item in context.TblForPagos
-                         where item.IntTipoRecibo == codigo
-                         && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                         select item).FirstOrDefault();
+			var datos = (from item in context.TblForPagos
+						 where item.IntTipoRecibo == codigo
+						 && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 select item).FirstOrDefault();
 
-            return datos;
-        }
+			return datos;
+		}
 
+		/// <summary>
+		/// Consulta un pago por id de seguridad
+		/// </summary>
+		/// <param name="id_seguridad">IdSeguridad</param>
+		/// <returns></returns>
+		public TblForPagos ConsultarPorIdSeguridad(Guid id_seguridad)
+		{
 
+			var datos = (from item in context.TblForPagos
+						 where item.IdSeguridad == id_seguridad
+						 && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 select item).FirstOrDefault();
 
-        #endregion
+			return datos;
+		}
 
-        #region Insertar
-        /// <summary>
-        /// Crear
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblForPagos Insertar(TblForPagos objeto)
-        {
-            TblForPagos objeto_retorno = null;
+		/// <summary>
+		/// Consulta el consecutivo actual para el campo IntRegistro
+		/// </summary>
+		/// <param name="tipo">IntTipoRecibo</param>
+		/// <param name="recibo">IntRecibo</param>
+		/// <returns>int</returns>
+		public int ConsultarConsecutivo(string tipo, int recibo)
+		{
+			if (string.IsNullOrEmpty(tipo))
+				throw new ApplicationException("No se encontró el tipo.");
+			int datos = 0;
+			try
+			{
+				datos = (from item in context.TblForPagos
+						 where item.IntTipoRecibo == tipo
+						 && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && item.IntRecibo == recibo
+						 select item).Max(x => x.IntRegistro);
+			}
+			catch (Exception)
+			{
+				return 0;
+			}
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+			return datos;
+		}
 
-                objeto_retorno = this.Add(objeto);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+		#endregion
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoRecibo);
+		#region Insertar
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblForPagos Insertar(TblForPagos objeto)
+		{
+			TblForPagos objeto_retorno = null;
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-            return objeto_retorno;
-        }
-        #endregion
+				objeto.StrCaja = (string.IsNullOrEmpty(objeto.StrCaja)) ? "0" : objeto.StrCaja;
+				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;				
+				objeto.StrDocumento = (string.IsNullOrEmpty(objeto.StrDocumento)) ? "0" : objeto.StrDocumento;
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-        #region Eliminar
-        /// <summary>
-        /// Eliminar
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblForPagos Eliminar(TblForPagos objeto)
-        {
-            TblForPagos objeto_retorno = null;
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoRecibo);
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-                this.Delete(objeto);
-                objeto_retorno = objeto;
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+			return objeto_retorno;
+		}
+		#endregion
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoRecibo);
+		#region Eliminar
+		/// <summary>
+		/// Eliminar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblForPagos Eliminar(TblForPagos objeto)
+		{
+			TblForPagos objeto_retorno = null;
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-            return objeto_retorno;
-        }
-        #endregion
+				this.Delete(objeto);
+				objeto_retorno = objeto;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-    }
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoRecibo);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+		#endregion
+
+	}
 }

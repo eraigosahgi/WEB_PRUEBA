@@ -188,8 +188,17 @@ document.addEventListener('keypress', function (evt) {
 	//}
 	// AQUI logica para encontrar el siguiente
 	let tabIndex = element.tabIndex + 1;
-	var next = document.querySelector('[tabindex="' + tabIndex + '"]');
-	console.log("Tecla Enter Config ");
+	var next = "";// = document.querySelectorAll('[tabindex="' + tabIndex + '"]');
+
+	document.querySelectorAll('[tabindex="' + tabIndex + '"]').forEach(el => {
+
+		if (el.style.display != 'none') {
+			if (next == "") {
+				next = el;
+			}
+		}
+	});
+
 	// Si encontramos un elemento
 	if (next) {
 		try {

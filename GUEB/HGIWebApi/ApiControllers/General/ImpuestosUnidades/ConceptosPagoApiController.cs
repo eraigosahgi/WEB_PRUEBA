@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.ImpuestosUnidades;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -12,247 +13,277 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 {
-    public class ConceptosPagoApiController : ApiController
-    {
-        private string CodigoOpcion = CodigosPermisos.ConceptosdePago;
+	public class ConceptosPagoApiController : ApiController
+	{
+		private string CodigoOpcion = CodigosPermisos.ConceptosdePago;
 
-        #region Consultar
-        //GET: api/ConceptosPagoApi
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/ConceptosPago/Consultar")]
-        public HttpResponseMessage Consultar(bool valida_permiso = true)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+		#region Consultar
+		//GET: api/ConceptosPagoApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/ConceptosPago/Consultar")]
+		public HttpResponseMessage Consultar(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago(auth);
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago(auth);
 
-                List<TblConceptosPago> datos = _objeto.Consultar();
+				List<TblConceptosPago> datos = _objeto.Consultar();
 
-                object resultado;
-                //Resultado de validación con permisos
-                if (valida_permiso)
-                {
-                    resultado = new
-                    {
-                        auth.App_Opcion_Usuario.Ingresar,
-                        auth.App_Opcion_Usuario.Editar,
-                        auth.App_Opcion_Usuario.Eliminar,
-                        auth.App_Opcion_Usuario.Imprimir,
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
 
-                        Datos = datos.Select(data => new
-                        {
-                            data.StrIdConceptoPago,
-                            data.StrDescripcion,
-                            data.IntTipoConcepto,
-                            data.StrCuentaNIIF,
-                            data.StrCuentaPCGA,
-                            data.IntValor,
-                            data.IntCartera,
-                            data.IntActualizaValor,
-                            data.IntValidasaldocartera,
-                            data.IntOperacion,
-                            data.IntComision,
-                            data.IdSeguridad
-                        })
-                    };
-                }
-                else
-                {
-                    //Resultado de validación sin permisos
-                    resultado = datos.Select(item => new
-                    {
-                         Codigo = item.StrIdConceptoPago,
-                         Descripcion =  item.StrDescripcion,
-                         item.IdSeguridad
-                    });
-                }
+						Datos = datos.Select(data => new
+						{
+							data.StrIdConceptoPago,
+							data.StrDescripcion,
+							data.IntTipoConcepto,
+							data.StrCuentaNIIF,
+							data.StrCuentaPCGA,
+							data.IntValor,
+							data.IntCartera,
+							data.IntActualizaValor,
+							data.IntValidasaldocartera,
+							data.IntOperacion,
+							data.IntComision,
+							data.IdSeguridad
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = datos.Select(item => new
+					{
+						Codigo = item.StrIdConceptoPago,
+						Descripcion = item.StrDescripcion,
+						item.IdSeguridad
+					});
+				}
 
-                //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-        }
-        #endregion
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 
-        #region Insertar
-        [JwtAuthentication]
-        [HttpPost]
-        [Route("api/ConceptosPago/Insertar")]
-        public HttpResponseMessage Insertar(TblConceptosPago TblConceptosPago)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/ConceptosPago/ConsultarPorCodigo")]
+		public HttpResponseMessage ConsultarPorCodigo(string codigo)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-                HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago(auth);
+				Ctrl_ConceptosPago _concepto = new Ctrl_ConceptosPago(auth);
 
-                //Guardamos registro
-                TblConceptosPago datos = _objeto.Insertar(TblConceptosPago);
+				TblConceptosPago concepto = _concepto.Consultar(codigo);
 
-                //Generamos respuesta de la petición
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
+				var resultado = new
+				{
+					Codigo = concepto.StrIdConceptoPago,
+					Descripcion = concepto.StrDescripcion,
+				};
 
-                    Datos = new
-                    {
-                        datos.StrIdConceptoPago,
-                        datos.StrDescripcion,
-                        datos.IntTipoConcepto,
-                        datos.StrCuentaNIIF,
-                        datos.StrCuentaPCGA,
-                        datos.IntValor,
-                        datos.IntCartera,
-                        datos.IntActualizaValor,
-                        datos.IntValidasaldocartera,
-                        datos.IntOperacion,
-                        datos.IntComision,
-                        datos.IdSeguridad
 
-                    }
-                };
-                //Respuesta correcta
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-        }
-        #endregion
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
 
-        #region Actualizar
-        [JwtAuthentication]
-        [HttpPut]
-        [Route("api/ConceptosPago/Actualizar")]
-        public HttpResponseMessage Actualizar(TblConceptosPago TblConceptosPago, string StrIdConceptoPago)
-        {
-            try
-             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+		#region Insertar
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/ConceptosPago/Insertar")]
+		public HttpResponseMessage Insertar(TblConceptosPago TblConceptosPago)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-                HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago(auth);
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago(auth);
 
-                TblConceptosPago datos = _objeto.Actualizar(TblConceptosPago, StrIdConceptoPago);
+				//Guardamos registro
+				TblConceptosPago datos = _objeto.Insertar(TblConceptosPago);
 
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
 
-                    Datos = new
-                    {
-                        datos.StrDescripcion,
-                        datos.StrIdConceptoPago,
-                        datos.IntTipoConcepto,
-                        datos.StrCuentaNIIF,
-                        datos.StrCuentaPCGA,                       
-                        datos.IntValor,
-                        datos.IntCartera,
-                        datos.IntActualizaValor,
-                        datos.IntValidasaldocartera,
-                        datos.IntOperacion,
-                        datos.IntComision,
-                        datos.IdSeguridad
-                    }
-                };
+					Datos = new
+					{
+						datos.StrIdConceptoPago,
+						datos.StrDescripcion,
+						datos.IntTipoConcepto,
+						datos.StrCuentaNIIF,
+						datos.StrCuentaPCGA,
+						datos.IntValor,
+						datos.IntCartera,
+						datos.IntActualizaValor,
+						datos.IntValidasaldocartera,
+						datos.IntOperacion,
+						datos.IntComision,
+						datos.IdSeguridad
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-        }
-        #endregion
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
 
-        #region Eliminar
-        [JwtAuthentication]
-        [HttpDelete]
-        [Route("api/ConceptosPago/Eliminar")]
-        public HttpResponseMessage Eliminar(string StrIdConceptoPago)
-        {
-            try
-            {
+		#region Actualizar
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/ConceptosPago/Actualizar")]
+		public HttpResponseMessage Actualizar(TblConceptosPago TblConceptosPago, string StrIdConceptoPago)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago(auth);
 
-                HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago(auth);
+				TblConceptosPago datos = _objeto.Actualizar(TblConceptosPago, StrIdConceptoPago);
 
-                TblConceptosPago datos = _objeto.Consultar(StrIdConceptoPago);
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
 
-                datos = _objeto.Eliminar(datos);
+					Datos = new
+					{
+						datos.StrDescripcion,
+						datos.StrIdConceptoPago,
+						datos.IntTipoConcepto,
+						datos.StrCuentaNIIF,
+						datos.StrCuentaPCGA,
+						datos.IntValor,
+						datos.IntCartera,
+						datos.IntActualizaValor,
+						datos.IntValidasaldocartera,
+						datos.IntOperacion,
+						datos.IntComision,
+						datos.IdSeguridad
+					}
+				};
 
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
 
-                    Datos = new
-                    {
-                        datos.StrDescripcion,
-                        datos.StrIdConceptoPago,
-                        datos.IntTipoConcepto,
-                        datos.StrCuentaNIIF,
-                        datos.StrCuentaPCGA,
-                        datos.IntValor,
-                        datos.IntCartera,
-                        datos.IntActualizaValor,
-                        datos.IntValidasaldocartera,
-                        datos.IntOperacion,
-                        datos.IntComision,
-                        datos.IdSeguridad
-                    }
-                };
+		#region Eliminar
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/ConceptosPago/Eliminar")]
+		public HttpResponseMessage Eliminar(string StrIdConceptoPago)
+		{
+			try
+			{
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
-        }
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago(auth);
 
-        #endregion
-    }
+				TblConceptosPago datos = _objeto.Consultar(StrIdConceptoPago);
+
+				datos = _objeto.Eliminar(datos);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
+
+					Datos = new
+					{
+						datos.StrDescripcion,
+						datos.StrIdConceptoPago,
+						datos.IntTipoConcepto,
+						datos.StrCuentaNIIF,
+						datos.StrCuentaPCGA,
+						datos.IntValor,
+						datos.IntCartera,
+						datos.IntActualizaValor,
+						datos.IntValidasaldocartera,
+						datos.IntOperacion,
+						datos.IntComision,
+						datos.IdSeguridad
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		#endregion
+	}
 }
 
 

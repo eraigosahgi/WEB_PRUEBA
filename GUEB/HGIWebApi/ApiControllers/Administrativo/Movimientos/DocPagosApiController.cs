@@ -1,4 +1,5 @@
-﻿using HGICtrlAdministrativo.Movimientos;
+﻿using FworkHgi;
+using HGICtrlAdministrativo.Movimientos;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
@@ -33,6 +34,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				List<TblDocPagos> documentos = _documento.ConsultarGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero);
 
 				object resultado;
+
+				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+				proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
 				//Resultado de validación con permisos
 				resultado = new
 				{
@@ -49,10 +54,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						d.DatFecha,
 						d.StrTercero,
 						Nombre_Tercero = (d.TblTerceros != null) ? d.TblTerceros.StrNombre : "",
-						d.IntPago,
-						IntBanco = d.TblDetallePagos.Sum(x => x.IntPago),
-						d.IntDiferencia
-
+						IntBanco = Cl_FuncionesBD.GetPagoTotalBanco(d.IntTipoRecibo, d.IntRecibo),
+						IntPago = Cl_FuncionesBD.GetPagoTotalDetalle(d.IntTipoRecibo, d.IntRecibo),
+						IntDiferencia = (Cl_FuncionesBD.GetPagoTotalBanco(d.IntTipoRecibo, d.IntRecibo) - Cl_FuncionesBD.GetPagoTotalDetalle(d.IntTipoRecibo, d.IntRecibo))
 					})
 				};
 				//Respuesta exitosa
@@ -282,38 +286,38 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		//}
 
 
-		//[JwtAuthentication]
-		//[HttpDelete]
-		//[Route("api/Documentos/Eliminar")]
-		//public HttpResponseMessage Eliminar(Guid doc_idSeguridad)
-		//{
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/DocPagos/Eliminar")]
+		public HttpResponseMessage Eliminar(Guid doc_idSeguridad)
+		{
 
-		//	try
-		//	{
-		//		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-		//		HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+				Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
 
-		//		TblDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
+				TblDocPagos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
 
-		//		string mensaje = "";
+				_documento.Eliminar(documento);
 
-		//		_documento.Eliminar(documento, out mensaje);
+				string mensaje = "Documento Eliminado con Exito";
 
-		//		return Request.CreateResponse(HttpStatusCode.OK, mensaje);
-		//	}
-		//	catch (ExcepcionHgi e)
-		//	{
-		//		//Aqui debemos colocar el objeto con el que se va a responder
-		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-		//	}
-		//	catch (Exception e)
-		//	{
-		//		//Aqui debemos colocar el objeto con el que se va a responder
-		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-		//	}
+				return Request.CreateResponse(HttpStatusCode.OK, mensaje);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 
-		//}
+		}
 
 
 
@@ -340,6 +344,23 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			var datos = JsonConvert.DeserializeObject(cart);
 
+			double total_pago = 0;
+			double total_banco = 0;
+			double total_diferencia = 0;
+
+			try
+			{
+
+				total_banco = Cl_FuncionesBD.GetPagoTotalBanco(documento.IntTipoRecibo, documento.IntRecibo);
+				total_pago = Cl_FuncionesBD.GetPagoTotalDetalle(documento.IntTipoRecibo, documento.IntRecibo);
+				total_diferencia = (total_banco - total_pago);
+			}
+			catch (Exception)
+			{
+
+				throw;
+			}
+
 			object resultado = new
 			{
 				habilitar_documento = habilitar_documento,
@@ -352,9 +373,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				documento.IdSeguridad,
 				documento.StrMoneda,
 				documento.StrObservaciones,
-				IntPago = documento.TblDetallePagos.Where(x => x.IntNaturaleza == 2).Sum(x => x.IntPago),
-				IntBanco = documento.TblForPagos.Sum(x => x.IntValor),
-				IntDiferencia = (documento.TblForPagos.Sum(x => x.IntValor)) - (documento.TblDetallePagos.Where(x => x.IntNaturaleza == 2).Sum(x => x.IntPago)),
+				IntPago = total_pago,// documento.TblDetallePagos.Where(x => x.IntNaturaleza == 2).Sum(x => x.IntPago),
+				IntBanco = total_banco,//documento.TblForPagos.Sum(x => x.IntValor),
+				IntDiferencia = total_diferencia,//(documento.TblForPagos.Sum(x => x.IntValor)) - (documento.TblDetallePagos.Where(x => x.IntNaturaleza == 2).Sum(x => x.IntPago)),
 				detalles = documento.TblDetallePagos.Select(det => new
 				{
 					Tr = det.IntTransaccion,
@@ -371,15 +392,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					Valor = det.IntPago,
 					Base = det.IntBase,
 					Base2 = det.IntBase2,
-					Detalle = det.StrDetalle
-				}),
+					Detalle = det.StrDetalle,
+					det.IntRegistro
+
+				}).OrderBy(x => x.IntRegistro),
 				banco = documento.TblForPagos.Select(banco => new
 				{
-					FPago = banco.IntForPago,
-					Banco = banco.StrBanco,
-					DocRef = banco.StrDocumento,
+					banco.IdSeguridad,
+					FPago = banco.IntForPago.ToString(),
+					Banco = banco.StrBanco.ToString(),
+					DocRef = banco.StrDocumento.ToString(),
 					Valor = banco.IntValor,
-					N = banco.IntNaturaleza
+					N = banco.IntNaturaleza.ToString()
 				}),
 				cartera = datos,
 				Permiso = new

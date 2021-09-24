@@ -18,38 +18,38 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 		private string CodigoOpcion = CodigosPermisos.FormasdePago;
 
 
-        #region ActualizarPermisoAplicacion
-        /// <summary>
-        /// actualiza el permiso según la aplicación actual del Token
-        /// </summary>
-        private void ActualizarPermisoAplicacion()
-        {
-            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+		#region ActualizarPermisoAplicacion
+		/// <summary>
+		/// actualiza el permiso según la aplicación actual del Token
+		/// </summary>
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
-            switch (aplicacion)
-            {
+			switch (aplicacion)
+			{
 
-                case 25:
-                    CodigoOpcion = CodigosPermisos.NomFormasdePago;//Permiso Nomina
-                    break;
-                default:
-                    CodigoOpcion = CodigosPermisos.FormasdePago; //Permiso administrativo
-                    break;
-            }
-        }
-        #endregion
+				case 25:
+					CodigoOpcion = CodigosPermisos.NomFormasdePago;//Permiso Nomina
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.FormasdePago; //Permiso administrativo
+					break;
+			}
+		}
+		#endregion
 
-        // GET: api/FormasPagoApi
-        [JwtAuthentication]
+		// GET: api/FormasPagoApi
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/FormasPago/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
 		{
 			try
 			{
-                ActualizarPermisoAplicacion();
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
 
@@ -66,14 +66,14 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 						auth.App_Opcion_Usuario.Eliminar,
 						Datos = datos.Select(item => new
 						{
-							IntComision = item.IntComision ,
+							IntComision = item.IntComision,
 							item.IntConsulta,
 							item.IntDescuento,
 							item.IntFpGrupo,
 							item.IntFpPuntosColombia,
 							item.IntIdFormaPago,
 							item.IntPos,
-							IntRetencion = item.IntRetencion ,
+							IntRetencion = item.IntRetencion,
 							item.StrCodigoDIAN,
 							item.StrDescripcion
 						})
@@ -114,9 +114,9 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 		{
 			try
 			{
-                ActualizarPermisoAplicacion();
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
 
@@ -134,7 +134,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 						datos.IntDescuento,
 						datos.IntFpGrupo,
 						datos.IntFpPuntosColombia,
-						datos.IntIdFormaPago,
+						IntIdFormaPago = datos.IntIdFormaPago.ToString(),
 						datos.IntPos,
 						datos.IntRetencion,
 						datos.StrCodigoDIAN,
@@ -166,9 +166,9 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 		{
 			try
 			{
-                ActualizarPermisoAplicacion();
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
 
@@ -218,9 +218,9 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 		{
 			try
 			{
-                ActualizarPermisoAplicacion();
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
 
@@ -268,9 +268,9 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 		{
 			try
 			{
-                ActualizarPermisoAplicacion();
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
 

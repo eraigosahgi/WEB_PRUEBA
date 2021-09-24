@@ -1,5 +1,6 @@
 ﻿using HGICtrlAdministrativo.Informes;
 using HGICtrlAdministrativo.Movimientos;
+using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Recursos;
@@ -66,7 +67,7 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntOperacionDoc,
 							transaccion.IntTipoDocumentoElectronico,
 							transaccion.IntEstado,
-                            transaccion.IntFormatoFactura,
+							transaccion.IntFormatoFactura,
 							transaccion.IntManConsecutivo,
 							transaccion.IntContFecha,
 							transaccion.IntBloqueoFecha,
@@ -730,6 +731,10 @@ namespace HGIWebApi.ApiControllers
 				HGICtrlGeneral.Configuracion.Ctrl_Calendario _calendario = new Ctrl_Calendario(auth);
 				TblCalendarioAdm calendario = _calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
 				bool dias_siniva = _calendario.ConsultarDiasSinIvas(Cl_Fecha.GetFecha().Date);
+
+				Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(auth);
+				TblEmpresas datos_empresa = controlador_empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
 				if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.Factura.GetHashCode() && dias_siniva == true)
 				{
 					dias_siniva = false;
@@ -791,6 +796,7 @@ namespace HGIWebApi.ApiControllers
 					det_mostrar_producto_gratis = (transaccion.IntGratis == 1) ? true : false,
 					det_capturar_valor_unitario = true,
 					det_cantidad_minima = transaccion.IntCantidadMinima,
+					det_valida_cantidad = (transaccion.IntValidaCantidad == 1) ? true : false,
 					//Permite indicar que productos son cubiertos y se habilita siempre y cuando sea el dia que esta en tabla
 					det_producto_cubierto = dias_siniva,
 					fecha_inicial_periodo = calendario.DatFechaInicial,
@@ -823,6 +829,14 @@ namespace HGIWebApi.ApiControllers
 					defecto_concepto_doc_adicional = transaccion.StrConceptoDocAdicionalDef,
 					//Indica si es un documento o pago(1 - 2) para el proceso de impresion si es de plataforma de FE o con reportes diseñados
 					tipo_transaccion = transaccion.IntCausacion,
+					/////////Pagos
+					pagos_tipo_pago = (transaccion.IntTipoPago == 1) ? true : false,
+					pagos_maneja_tercero = (transaccion.IntNit == 1) ? true : false,
+					pagos_maneja_cuenta = (transaccion.IntCuenta == 1) ? true : false,
+					pagos_maneja_base = (transaccion.IntBase == 1) ? true : false,
+					pagos_maneja_detalle = (transaccion.IntDetalle == 1) ? true : false,
+					modo_contable_usuario = (datos_empresa.IntModoGral == 2) ? auth.App_Parametros.UsuarioModoContable : datos_empresa.IntModoGral,
+					modo_contable_empresa = datos_empresa.IntModoGral,
 				};
 
 				//Respuesta exitosa

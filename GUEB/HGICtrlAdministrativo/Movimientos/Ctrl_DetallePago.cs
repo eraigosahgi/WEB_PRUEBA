@@ -32,6 +32,15 @@ namespace HGICtrlAdministrativo.Movimientos
 			return datos;
 		}
 
+		public TblDetallePagos ConsultarPorIdSeguridad(Guid codigo)
+		{
+			var datos = (from item in context.TblDetallePagos
+						 where item.IdSeguridad == codigo
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
 		/// <summary>
 		/// Obtiene datos por código
 		/// </summary>
@@ -61,12 +70,19 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 			if (string.IsNullOrEmpty(tipo))
 				throw new ApplicationException("No se encontró el tipo.");
-
-			var datos = (from item in context.TblDetallePagos
+			int datos = 0;
+			try
+			{
+				datos = (from item in context.TblDetallePagos
 						 where item.IntTipoRecibo == tipo
 						 && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
 						 && item.IntRecibo == recibo
 						 select item).Max(x => x.IntRegistro);
+			}
+			catch (Exception)
+			{
+				return 0;
+			}
 
 			return datos;
 		}
@@ -105,24 +121,28 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+				TblTransacciones transaccion_documento = _transaccion.Consultar(objeto.IntTransaccion);
+				TblTransacciones transaccion_pago = _transaccion.Consultar(objeto.IntTipoRecibo);
+				Ctrl_Documentos documento_cartera = new Ctrl_Documentos(autenticacion);
+				TblDocumentos doc_cartera = documento_cartera.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 
-				//Ubico el registro mas alto y le sumamos uno para que tenga orden
-				objeto.IntRegistro = ConsultarConsecutivo(objeto.IntTipoRecibo, objeto.IntRecibo) + 1;
+
+				//Ubico el registro mas alto y le sumamos uno para que tenga orden				
 				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 				objeto.StrTercero2 = (string.IsNullOrEmpty(objeto.StrTercero2)) ? "0" : objeto.StrTercero2;
-				objeto.StrCCosto = (string.IsNullOrEmpty(objeto.StrCCosto)) ? "0" : objeto.StrCCosto;
-				objeto.StrSubCCosto = (string.IsNullOrEmpty(objeto.StrSubCCosto)) ? "0" : objeto.StrSubCCosto;
+				objeto.StrCCosto = doc_cartera.StrCCosto;
+				objeto.StrSubCCosto = doc_cartera.StrSubCCosto;
 				objeto.StrGrupo = (string.IsNullOrEmpty(objeto.StrGrupo)) ? "0" : objeto.StrGrupo;
 				objeto.StrTipoCartera = (string.IsNullOrEmpty(objeto.StrTipoCartera)) ? "0" : objeto.StrTipoCartera;
-				objeto.StrSucursal = (string.IsNullOrEmpty(objeto.StrSucursal)) ? "0" : objeto.StrSucursal;
+				objeto.StrSucursal = doc_cartera.StrSucursal;
+				objeto.IdSeguridad = Guid.NewGuid();
+				objeto.StrTercero = (string.IsNullOrEmpty(objeto.StrTercero)) ? "0" : objeto.StrTercero;
+				objeto.StrCuentaPCGA = (string.IsNullOrEmpty(objeto.StrCuentaPCGA)) ? "0" : objeto.StrCuentaPCGA;
+				objeto.StrCuentaNIIF = (string.IsNullOrEmpty(objeto.StrCuentaNIIF)) ? "0" : objeto.StrCuentaNIIF;
 
 				if (descarga == true)
 				{
-					Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
-					TblTransacciones transaccion_documento = _transaccion.Consultar(objeto.IntTransaccion);
-					TblTransacciones transaccion_pago = _transaccion.Consultar(objeto.IntTipoRecibo);
-					Ctrl_Documentos documento_cartera = new Ctrl_Documentos(autenticacion);
-					TblDocumentos doc_cartera = documento_cartera.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 
 					switch (transaccion_pago.IntOrigenConceptoPago)
 					{
@@ -133,7 +153,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 						case 1:
 							//Cartera por Tipo 
-							
+
 							break;
 
 						case 2:

@@ -106,6 +106,31 @@ namespace HGICtrlAdministrativo.Movimientos
 			return datos;
 		}
 
+		/// <summary>
+		/// Obtiene un documento de pago por el id de seguridad
+		/// </summary>
+		/// <param name="id_seguridad">id_seguridad</param>
+		/// <param name="LazyLoading">Indica si quiere consultar con LazyLoading</param>
+		/// <returns>TblDocPagos</returns>
+		public TblDocPagos ConsultarPorCodigo(Guid id_seguridad, bool LazyLoading = false)
+		{
+			context.Configuration.LazyLoadingEnabled = LazyLoading;
+
+			var datos = (from item in context.TblDocPagos
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IdSeguridad == id_seguridad
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+
+
+		/// <summary>
+		/// Retorna el consecutivo del detalle documento en el cual esta en ese momento
+		/// </summary>
+		/// <param name="codigo_transaccion">Transacción</param>
+		/// <returns>int</returns>
 		public int ConsultarPagoConsecutivo(string codigo_transaccion)
 		{
 
@@ -123,6 +148,36 @@ namespace HGICtrlAdministrativo.Movimientos
 				return 0;
 			}
 
+		}
+
+
+		/// <summary>
+		/// Elimina un detalle documento
+		/// </summary>
+		/// <param name="objeto">TblDocPagos</param>
+		/// <returns>TblDocPagos</returns>
+		public TblDocPagos Eliminar(TblDocPagos objeto)
+		{
+			TblDocPagos objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				this.Delete(objeto);
+				objeto_retorno = objeto;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoRecibo);
+
+			}
+
+			return objeto_retorno;
 		}
 
 
