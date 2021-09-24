@@ -129,7 +129,8 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrTipoEvento = "0";
 				objeto.IntAno = this.autenticacion.App_Parametros.UsuarioAnyo;
 				objeto.IntPeriodo = this.autenticacion.App_Parametros.UsuarioPeriodo;
-				objeto.IntPeriodoCartera = 1;
+				objeto.IntAnoCartera = objeto.IntAno;
+				objeto.IntPeriodoCartera = objeto.IntPeriodo;
 				objeto.IdSeguridad = Guid.NewGuid();
 
 				//objeto.IntTranAux = "0";
@@ -207,6 +208,8 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.IntBodega = objeto.IntBodega;
 					objeto_bd.IntPedido = objeto.IntPedido;
 					objeto_bd.IntCartera = objeto.IntCartera;
+					objeto_bd.IntAnoCartera = (objeto_bd.IntAnoCartera == 0 && objeto_bd.IntAno != 0) ? objeto_bd.IntAno : objeto_bd.IntAnoCartera;
+					objeto_bd.IntPeriodoCartera = (objeto_bd.IntPeriodoCartera == 1 && objeto_bd.IntPeriodo != 0) ? objeto_bd.IntPeriodo : objeto_bd.IntPeriodoCartera;
 
 					RecalcularValores(objeto_bd);
 
