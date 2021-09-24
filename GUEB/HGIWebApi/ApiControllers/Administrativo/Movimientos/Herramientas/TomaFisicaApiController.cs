@@ -258,7 +258,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/TomaFisica/Eliminacion_Individual")]
-        public HttpResponseMessage Eliminacion_Individual(string codigo)
+        public HttpResponseMessage Eliminacion_Individual(Guid IdSeguridad)
         {
             try
             {
@@ -267,10 +267,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
                 Ctrl_TomaFisica _TblFisico = new Ctrl_TomaFisica(auth);
 
+                TblFisico TblFisico = _TblFisico.ConsultarIdSeguridad(IdSeguridad);
 
-                TblFisico datos = _TblFisico.Consultar(codigo);
-
-                datos = _TblFisico.Eliminacion_Individual(datos);
+                TblFisico = _TblFisico.Eliminacion_Individual(IdSeguridad);
 
                 var resultado = new
                 {
@@ -280,16 +279,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
                     auth.App_Opcion_Usuario.Imprimir,
                     Datos = new
                     {
-                        datos.IntEmpresa,
-                        datos.IntAno,
-                        datos.IntPeriodo,
-                        datos.IntBodega,
-                        datos.IntCantidad,
-                        datos.StrProducto,
-                        datos.IntFisico,
-                        datos.StrObservaciones,
-                        datos.IntImprimir,
-                        datos.IdSeguridad
+                        TblFisico.IntEmpresa,
+                        TblFisico.IntAno,
+                        TblFisico.IntPeriodo,
+                        TblFisico.IntBodega,
+                        TblFisico.IntCantidad,
+                        TblFisico.StrProducto,
+                        TblFisico.IntFisico,
+                        TblFisico.StrObservaciones,
+                        TblFisico.IntImprimir,
+                        TblFisico.IdSeguridad
+
                     }
                 };
 

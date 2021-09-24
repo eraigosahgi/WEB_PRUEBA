@@ -183,36 +183,61 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
 
         #region Eliminación_Individual
         /// <summary>
-        /// Eliminar
+        /// Elimina un registro de TblFisico
         /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblFisico Eliminacion_Individual(TblFisico objeto)
+        /// <param name="objeto"></param>
+        /// <returns></returns>
+        public TblFisico Eliminacion_Individual(Guid IdSeguridad)
         {
             TblFisico objeto_retorno = null;
 
             try
             {
-                if (objeto == null)
+                if (IdSeguridad == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                this.Delete(objeto);
-                objeto_retorno = objeto;
+                objeto_retorno = ConsultarIdSeguridad(IdSeguridad);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+
+                this.Delete(objeto_retorno);
+
             }
             catch (Exception e)
             {
                 string mensaje_adicional = string.Empty;
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntBodega);
+                if (IdSeguridad != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto_retorno);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
             }
 
             return objeto_retorno;
         }
 
         #endregion
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         #region Eliminar
         /// <summary>

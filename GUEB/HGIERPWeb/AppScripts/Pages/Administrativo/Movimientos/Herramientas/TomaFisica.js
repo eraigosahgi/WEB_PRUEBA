@@ -244,8 +244,8 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
     ////Eliminación Individual
 
-    function EliminarTomaFisica(TomaFisica) {
-        SrvTomaFisica.Eliminar(TomaFisica).then(function (data) {
+    function EliminarTomaFisica(IdSeguridad) {
+        SrvTomaFisica.Eliminar(IdSeguridad).then(function (data) {
             AlmacenTomaFisica.push([{
                 type: "remove",
                 key: data.Datos.IdSeguridad,
@@ -306,6 +306,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
             IntCantidad: Datos_TomaFisica_Cantidad,
             StrProducto: data.StrProducto,
             IntFisico: data.IntFisico,
+            IntImprimir: data.IntImprimir,
             StrObservaciones: data.StrObservaciones,
 
 
@@ -322,6 +323,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                     IntFisico: data.IntFisico,
                     StrObservaciones: data.StrObservaciones,
                     IntImprimir: data.IntImprimir,
+                    IdSeguridad: data.IdSeguridad
 
 
                 }];
@@ -731,17 +733,12 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
                         },
 
-                        onKeyDown: function (data) {
-                            if (data.event.key == "Enter") {
-                                $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).focus();
-                            }
-                        },
 
                         onContentReady: function (data) {
                             var indice = options.row.rowIndex + 1;
                             setTimeout(function () {
                                 $("input[name='txtDocumento_Detalle_Producto_Imprimir_cursor_" + indice + "']").parent().keydown(function () {
-                                    setTimeout(function () { $("#txtDocumento_Detalle_Cantidad_cursor_" + indice).focus() }, 200);
+                                    setTimeout(function () { $("#txtDocumento_Detalle_Boton_" + indice).focus() }, 200);
                                 });
 
                             }, 1000);
@@ -812,7 +809,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                             $('<a style="display: inline-block; visibility:' + Eliminar + '; margin-top:10px;" title="Eliminar Cuenta" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
                                 onClick: function () {
 
-                                    LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarTomaFisica, options.data.StrProducto);
+                                    LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarTomaFisica, options.data.IdSeguridad);
                                 }
                             }).removeClass("dx-button dx-button-normal dx-widget")
                     )
@@ -943,7 +940,7 @@ app.controller('F4TomaFisicaController', function F4TomaFisicaController($scope,
                     caption: "Precio",
                     dataField: "Precio",
                     dataType: "int",
-                    
+
                 }
                 ]
             });

@@ -45,15 +45,16 @@
     }
 
     //Eliminar Individual
-    this.Eliminar = function (codigo) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Eliminacion_Individual?codigo=' + codigo, method: 'DELETE' }).then(function (response) {
-            //DevExpress.ui.notify("Bancos Eliminada con exito", 'success', 3000);
+
+    this.Eliminar = function (IdSeguridad) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Eliminacion_Individual?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
             return $q.reject(response.data);
         });
     }
+
 
     //Eliminar información completa
     this.EliminarInfo = function (codigo_bodega, anyo, periodo) {
