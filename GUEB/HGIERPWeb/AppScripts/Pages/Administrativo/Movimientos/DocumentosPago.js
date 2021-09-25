@@ -267,6 +267,7 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 	//Obtener lista de documentos
 	function ObtenerDocumentos(Transacciones, f_inicio, f_fin, Documento, Tercero) {
 		var existe_diferencia = false;
+
 		SrvDocPagos.ObtenerGeneral(Transacciones, f_inicio, f_fin, Documento, Tercero).then(function (Documentos) {
 			Eliminar = Documentos.Eliminar;
 			Editar = Documentos.Editar;
@@ -998,7 +999,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		}
 		SrvDocPagos.ObtenerPorDocumento(transaccion, documento).then(function (data) {
 			LlenarEncabezado_DocumentoPago(data);
-			//LlenarCartera_Documento(data.cartera);
+			$("#TxtDocumentosPago_Documento_Cursor").focus();
 		});
 
 
@@ -1013,6 +1014,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		txt_hgi_Documento_pago_idSeguridad = doc.IdSeguridad;
 		Set_DocumentosPago_Transaccion(doc.IntTipoRecibo);
 		Set_DocumentosPago_Tercero(doc.StrTercero);
+		Bloquear_DocumentosPago_Tercero();
 		$("#TxtDocumentosPago_Fecha").dxDateBox({ value: doc.DatFecha });
 		$("#TxtDocumentosPago_F_Pago").dxDateBox({ value: doc.DatFechaPago });
 		$("#TxtDocumentosPago_Documento").dxNumberBox({ value: doc.IntRecibo });
@@ -1106,23 +1108,23 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 					, 500);
 			});
 		} else {
-			if (txt_hgi_Documento == "" || txt_hgi_Documento == undefined) {
-				DevExpress.ui.notify("Documento invalido", 'error', 6000);
-			} else {
-				SrvDocPagos.Editar(ObjDocumento).then(function (data) {
-					DevExpress.ui.notify("Documento actualizado con exito", 'success', 3000);
-					DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
-					LlenarEncabezado_DocumentoPago(data);
-					//$("#txtDocumento").val(data.IntDocumento);
-					//txt_hgi_Documento = data.IntDocumento;
-					txt_hgi_Documento_pago_idSeguridad = data.IdSeguridad;
-					//ConsultarDetalleProductos(data);
-					setTimeout(function () {
-						$('input[accesskey="codigo_Tr"]:last').focus();
-					}
-						, 500);
-				});
-			}
+			//if (txt_hgi_Documento == "" || txt_hgi_Documento == undefined) {
+			//	DevExpress.ui.notify("Documento invalido", 'error', 6000);
+			//} else {
+			SrvDocPagos.Editar(ObjDocumento).then(function (data) {
+				DevExpress.ui.notify("Documento actualizado con exito", 'success', 3000);
+				DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
+				LlenarEncabezado_DocumentoPago(data);
+				//$("#txtDocumento").val(data.IntDocumento);
+				//txt_hgi_Documento = data.IntDocumento;
+				txt_hgi_Documento_pago_idSeguridad = data.IdSeguridad;
+				//ConsultarDetalleProductos(data);
+				setTimeout(function () {
+					$('input[accesskey="codigo_Tr"]:last').focus();
+				}
+					, 500);
+			});
+			//}
 		}
 	}
 
@@ -1254,35 +1256,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						.appendTo(container);
 				},
 			},
-
-			//*************Prueba
-			//{
-			//	caption: "Tr 2",
-			//	dataField: "Tr",
-			//	//fixed: true,
-			//	width: "200px",
-			//	allowFiltering: false,
-			//	allowSorting: false,
-			//	disabled: !data.habilitar_documento,
-			//	cellTemplate: function (container, options) {
-			//		Documento_Pago_Indice++;
-			//		SrvComboTabla.ObtenerFiltro({
-			//			Titulo: "Transacción",
-			//			Nombre: 'DocumentosPago_Transaccion' + consecutivoPago,
-			//			ValidarVacio: true,
-			//			index: Documento_Pago_Indice,
-			//			LargoCodigo: 3,
-			//			LargoTexto: 9,
-			//			Grupo_Validacion: ValidarGestionDocumentosPago,
-			//			//Nombre_Function: "TeclaEnterDocumentoPagosTransacciones();",
-			//		}).then(function (Datos) {
-			//			$('<div>').append(Datos).appendTo(container);
-			//		})
-
-			//	}
-			//},
-
-			//*******************
 			//Transacción 
 			{
 				caption: "Tr",
@@ -1432,7 +1405,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						Titulo: "Cuenta",
 						Nombre: 'DocumentosPago_Detalle_Cuenta_' + consecutivoPago,
 						urlapi2: '/api/PlanContable/Consultar?cuenta_movimiento=true&valida_permiso=false',
-						urlapi3: '/api/PlanContable/ConsultarPorCodigo?ModoActual=true,codigo=',
+						urlapi3: '/api/PlanContable/ConsultarPorCodigo?ModoActual=true&codigo=',
 						ValidarVacio: true,
 						index: Documento_Pago_Indice,
 						LargoCodigo: 12,
@@ -1468,7 +1441,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						Titulo: (configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? "CuentaNIIF" : "CuentaPCGA",
 						Nombre: 'DocumentosPago_Detalle_CuentaEQ_' + consecutivoPago,
 						urlapi2: '/api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=true&valida_permiso=false',
-						urlapi3: '/api/PlanContable/ConsultarPorCodigo?ModoActual=false,codigo=',
+						urlapi3: '/api/PlanContable/ConsultarPorCodigo?ModoActual=false&codigo=',
 						ValidarVacio: true,
 						index: Documento_Pago_Indice,
 						LargoCodigo: 12,
@@ -2400,36 +2373,55 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 	//Campos de solo lectura para mostrar descripción
 	//Detalle
-	var Datos_F4_PlanContableEquivalente = [];
-	$("#TxtDocumentosPago_Concepto").dxSelectBox({
-		dataSource: new DevExpress.data.ArrayStore({
-			data: Datos_F4_PlanContableEquivalente,
-			key: "IdCuenta"
-		}),
-		displayExpr: "Descripcion",
-		valueExpr: "IdCuenta",
-		value: 0,
-		readOnly: true,
-		placeholder: ""
+	function actualizar_descripcion_campos_encabezado(registro_actual) {
+		var Cpto = $("#txt_filtro_DocumentosPago_Detalle_Concepto_" + registro_actual).val();
+		if (Cpto != undefined) {
+			$("#TxtDocumentosPago_Concepto").dxSelectBox({ value: Cpto });
+		} else {
+			$("#TxtDocumentosPago_Concepto").dxSelectBox({ value: "" });
+		}
+
+		var Cuenta = $("#txt_filtro_DocumentosPago_Detalle_Cuenta_" + registro_actual).val();
+		if (Cpto != undefined) {
+			$("#TxtDocumentosPago_Cuenta").dxSelectBox({ value: Cuenta });
+		} else {
+			$("#TxtDocumentosPago_Cuenta").dxSelectBox({ value: "" });
+		}
+	}
+
+	SrvPlanContable.ObtenerSinPermiso().then(function (data) {
+		$("#TxtDocumentosPago_Cuenta").dxSelectBox({
+			//dataSource: new DevExpress.data.ArrayStore({
+			//	data: data,
+			//	key: "Codigo"
+			//}),
+			displayExpr: "Descripcion",
+			valueExpr: "IdCuenta",
+			value: 0,
+			readOnly: true,
+			placeholder: ""
+		});
 	});
 
-	$("#TxtDocumentosPago_Cuenta").dxSelectBox({
-		dataSource: new DevExpress.data.ArrayStore({
-			data: Datos_F4_PlanContableEquivalente,
-			key: "IdCuenta"
-		}),
+
+
+	$("#TxtDocumentosPago_Concepto").dxSelectBox({
+		//dataSource: new DevExpress.data.ArrayStore({
+		//	data: data,
+		//	key: "Codigo"
+		//}),
 		displayExpr: "Descripcion",
-		valueExpr: "IdCuenta",
+		valueExpr: "Codigo",
 		value: 0,
 		readOnly: true,
 		placeholder: ""
 	});
 
 	$("#TxtDocumentosPago_Terceros").dxSelectBox({
-		dataSource: new DevExpress.data.ArrayStore({
-			data: Datos_F4_PlanContableEquivalente,
-			key: "IdCuenta"
-		}),
+		//dataSource: new DevExpress.data.ArrayStore({
+		//	data: Datos_F4_PlanContableEquivalente,
+		//	key: "IdCuenta"
+		//}),
 		displayExpr: "Descripcion",
 		valueExpr: "IdCuenta",
 		value: 0,
@@ -2439,10 +2431,10 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 	/////banco
 	$("#TxtDocumentosPago_FPago").dxSelectBox({
-		dataSource: new DevExpress.data.ArrayStore({
-			data: Datos_F4_PlanContableEquivalente,
-			key: "IdCuenta"
-		}),
+		//dataSource: new DevExpress.data.ArrayStore({
+		//	data: Datos_F4_PlanContableEquivalente,
+		//	key: "IdCuenta"
+		//}),
 		displayExpr: "Descripcion",
 		valueExpr: "IdCuenta",
 		value: 0,
@@ -2451,10 +2443,10 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 	});
 
 	$("#TxtDocumentosPago_DescBanco").dxSelectBox({
-		dataSource: new DevExpress.data.ArrayStore({
-			data: Datos_F4_PlanContableEquivalente,
-			key: "IdCuenta"
-		}),
+		//dataSource: new DevExpress.data.ArrayStore({
+		//	data: Datos_F4_PlanContableEquivalente,
+		//	key: "IdCuenta"
+		//}),
 		displayExpr: "Descripcion",
 		valueExpr: "IdCuenta",
 		value: 0,
@@ -2462,6 +2454,10 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		placeholder: ""
 	});
 	//**************************************************
+
+
+
+
 });
 
 //Tecla Enter Transacciones
@@ -2478,6 +2474,7 @@ function DocumenetosPagoIrAConsulta() {
 }
 
 function DocumenetosPagoIrAGestion() {
+	Desbloquear_DocumentosPago_Tercero();
 	$("#PnlGestionDocumentosPago").show();
 	$("#PnlConsultaDocumentosPago").hide();
 	$("#txt_filtro_DocumentosPago_Transaccion").focus();

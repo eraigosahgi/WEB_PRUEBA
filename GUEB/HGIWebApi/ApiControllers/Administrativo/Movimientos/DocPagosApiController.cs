@@ -232,6 +232,52 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 
 
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/DocPagos/Actualizar")]
+		public HttpResponseMessage Actualizar(TblDocPagos documento)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
+
+				TblDocPagos pago = new TblDocPagos();
+
+				pago = _documento.ConsultarPorCodigo(documento.IdSeguridad, false);
+
+				pago.DatFecha = documento.DatFecha;
+				pago.DatFechaPago = documento.DatFechaPago;
+
+				pago = _documento.Actualizar(pago);
+
+				if (pago == null)
+					throw new ApplicationException("Documento no encontrado");
+
+				var resultado = Convertir(pago, "", auth, true);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
+
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+
 		//[JwtAuthentication]
 		//[HttpPut]
 		//[Route("api/Documentos/Actualizar")]
@@ -383,11 +429,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					det.IdSeguridad,
 					Tipo = det.StrTipoCartera,
 					Grupo = det.StrGrupo,
-					Cpto = det.StrConcepto,
-					det.StrCuentaNIIF,
-					det.StrCuentaPCGA,
-					N = det.IntNaturaleza,
-					Tercero = det.StrTercero,
+					Cpto = det.StrConcepto.ToString(),
+					StrCuentaNIIF=det.StrCuentaNIIF.ToString(),
+					StrCuentaPCGA=det.StrCuentaPCGA.ToString(),
+					N = det.IntNaturaleza.ToString(),
+					Tercero = det.StrTercero.ToString(),
 					DocRef = det.IntDocRef,
 					Valor = det.IntPago,
 					Base = det.IntBase,

@@ -179,6 +179,35 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			return objeto_retorno;
 		}
+		/// <summary>
+		/// Actaliza los datos del documento Pago
+		/// </summary>
+		/// <param name="objeto"></param>
+		/// <returns></returns>
+
+		public TblDocPagos Actualizar(TblDocPagos objeto)
+		{
+			TblDocPagos objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				this.Edit(objeto);
+				objeto_retorno = objeto;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoRecibo);
+
+			}
+
+			return objeto_retorno;
+		}
 
 
 	}
