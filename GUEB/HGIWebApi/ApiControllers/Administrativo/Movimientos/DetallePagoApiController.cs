@@ -162,6 +162,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Guardamos registro
 				foreach (var detalle_pago in lista_detalle_pagos)
 				{
+					detalle_pago.IntRegistro = _DetallePago.ConsultarConsecutivo(detalle_pago.IntTipoRecibo, detalle_pago.IntRecibo) + 1;
 					TblDetallePagos TblDetallePagos = _DetallePago.Insertar(detalle_pago, true);
 				}
 
