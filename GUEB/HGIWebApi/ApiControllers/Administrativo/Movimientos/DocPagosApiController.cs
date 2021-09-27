@@ -200,6 +200,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				documento.IdSeguridad = Guid.NewGuid();
 				documento.IntRecibo = _documento.ConsultarPagoConsecutivo(documento.IntTipoRecibo) + 1;
+				documento.IntVinculado = "0";
 				bool Guardo = _ProcesosAdmin.GuardarPago(documento);
 
 				if (!Guardo)
@@ -251,6 +252,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				pago.DatFecha = documento.DatFecha;
 				pago.DatFechaPago = documento.DatFechaPago;
+				pago.StrObservaciones = documento.StrObservaciones;
+				pago.IdSeguridad = documento.IdSeguridad;
 
 				pago = _documento.Actualizar(pago);
 
@@ -430,8 +433,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					Tipo = det.StrTipoCartera,
 					Grupo = det.StrGrupo,
 					Cpto = det.StrConcepto.ToString(),
-					StrCuentaNIIF=det.StrCuentaNIIF.ToString(),
-					StrCuentaPCGA=det.StrCuentaPCGA.ToString(),
+					StrCuentaNIIF = det.StrCuentaNIIF.ToString(),
+					StrCuentaPCGA = det.StrCuentaPCGA.ToString(),
 					N = det.IntNaturaleza.ToString(),
 					Tercero = det.StrTercero.ToString(),
 					DocRef = det.IntDocRef,

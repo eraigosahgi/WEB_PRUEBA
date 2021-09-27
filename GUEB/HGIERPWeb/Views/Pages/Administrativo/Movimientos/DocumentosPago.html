@@ -123,7 +123,10 @@
 
 		<div class="col-md-12">
 			<center><p>Cartera</p></center>
-			<div id="gridCartera" style="max-height:250px"></div>
+			<div id="gridCartera" style="max-height:260px"></div>
+			<div class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important">
+				<label id="Total" class="text-semibold text-right" style="font-size: medium;"></label>
+			</div>
 		</div>
 
 
@@ -134,6 +137,9 @@
 				<div class="card-body">
 					<center><p>Documentos del Pago</p></center>
 					<div id="gridDocumentos_DetallePago" style="max-height:280px"></div>
+					<div class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important">
+						<label id="TotalDetalle" class="text-semibold text-right" style="font-size: medium;"></label>
+					</div>
 				</div>
 
 			</div>
@@ -145,13 +151,16 @@
 				<div class="card-body">
 					<center><p>Movimiento Bancario</p></center>
 					<div id="gridMovimiento_Bancario" style="max-height:250px"></div>
+					<div class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important">
+						<label id="TotalBanco" class="text-semibold text-right" style="font-size: medium;"></label>
+					</div>
 				</div>
 			</div>
 		</div>
 
 		<br />
 		<div class="row">
-			<div class="col-md-3" id="PnlDescripcionDetallePago">
+			<div class="col-md-4" id="PnlDescripcionDetallePago" style="display:none">
 				<div class="dx-field">
 					<div class="dx-field-label">Concepto</div>
 					<div class="dx-field-value">
@@ -173,7 +182,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-md-3" id="PnlDescripcionBancoPago" style="display:none">
+			<div class="col-md-4" id="PnlDescripcionBancoPago">
 				<div class="dx-field">
 					<div class="dx-field-label">Forma de Pago</div>
 					<div class="dx-field-value">
