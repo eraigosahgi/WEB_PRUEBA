@@ -182,10 +182,10 @@ namespace HGICtrlGeneral.Configuracion
                 if (autenticacion.App_Edicion_Codigo >= 1)
                 {
                     //General
+                    objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
                     objeto_retorno.IntCausacion = objeto.IntCausacion;
                     objeto_retorno.IntContFecha = objeto.IntContFecha;
                     objeto_retorno.IntBloqueoFecha = objeto.IntBloqueoFecha;
-                    objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
 
                     //Documentos
                     objeto_retorno.IntBodega = objeto.IntBodega;
@@ -295,6 +295,12 @@ namespace HGICtrlGeneral.Configuracion
                 #endregion
 
                 #region General
+
+                if (autenticacion.App_Edicion_Codigo == -1)
+                {
+                  objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
+                }
+
                 objeto_retorno.IntIdTransaccion = objeto.IntIdTransaccion;
                 objeto_retorno.StrDescripcion = objeto.StrDescripcion;
                 objeto_retorno.IntCuadre = objeto.IntCuadre;

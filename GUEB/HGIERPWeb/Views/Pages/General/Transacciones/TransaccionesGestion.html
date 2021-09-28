@@ -86,14 +86,28 @@
                                             <div id="TxtTransaccion_Activa"></div>
                                         </div>
 
+                                        <!--Campo formato para Happgi Plus y Happgi Lite-->
                                         <div ng-show="Edicion>=1">
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Formato</div>
-                                                <div class="dx-field-value">
-                                                    <div data-hgi-combo="TxtTransaccion_Formato"></div>
+                                            <div class="card-body" id="PnlFormatos">
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Formato</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtTransaccion_Formato"></div>
+                                                    </div>
                                                 </div>
                                             </div>
+
+                                            <div class="dx-field">
+
+                                                <div class="dx-field-value">
+                                                    <div id="TxtTransaccion_Formato"></div>
+                                                </div>
+                                            </div>
+
                                         </div>
+
+
+
                                         <br />
 
                                         <div class="dx-field">
@@ -955,14 +969,25 @@
                                             </div>
                                         </div>
 
-                                        <div class="dx-field text-right">
-                                            <div id="BtnTransaccion_Dian_Consultar"></div>
+
+                                        <div ng-show="Edicion==-1">
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Formato Factura</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtTransaccion_Doc_Formato_Factura"></div>
+                                                </div>
+                                            </div>
+                                            <br />
+
+                                            <div class="dx-field text-right">
+                                                <div id="BtnTransaccion_Dian_Consultar"></div>
+                                            </div>
+
                                         </div>
 
                                     </div>
 
                                 </div>
-
                             </div>
 
 

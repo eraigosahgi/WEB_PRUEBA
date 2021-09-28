@@ -25,7 +25,6 @@ Datos_Tipo_Causacion = 0,
 Lista_Datos_Tipo_Causacion = [],
 //Datos_PuntoVenta = 0,
 //Lista_Datos_Validacion_F3 = [],
-Datos_TipoDocElectronico = 0,
 Datos_Activa = 0,
 Datos_ControlConsecutivo = 0,
 Datos_ControlFecha = 0,
@@ -859,12 +858,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     }
                 });
 
-                    $('#TxtTransaccion_Impto_ReteCreeProducto').keydown(function (data) {
-                        if (data.keyCode == 13 || data.keyCode == 113) {
-                            CambiarTab("Defecto", $rootScope.Edicion);
-                            $("#txt_filtro_TxtTransaccion_CboCptoDocAdicional").focus();
-                        }
-                    });
+                $('#TxtTransaccion_Impto_ReteCreeProducto').keydown(function (data) {
+                    if (data.keyCode == 13 || data.keyCode == 113) {
+                        CambiarTab("Defecto", $rootScope.Edicion);
+                        $("#txt_filtro_TxtTransaccion_CboCptoDocAdicional").focus();
+                    }
+                });
 
 
                 break;
@@ -878,6 +877,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     //$("#TxtTransaccion_ValidacionF3").dxSelectBox({ tabIndex: 4 });
                     $("#TxtTransaccion_Activa").dxCheckBox({ tabIndex: 3 });
                     CargarFormato(4);
+                    $("#TxtTransaccion_Formato").dxNumberBox({ tabIndex: 4 });
                     CargarCuadre(5);
                     CargarOperacionDoc(6);
                     CargarTipoDocumentoElectronico(7);
@@ -1548,19 +1548,46 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
+
+
+    // Formato para edición Happgi Plus y Happgi Lite
     //Happgi Plus
     SrvComboTabla.ObtenerFiltro({
         Nombre: 'Formato',
         Titulo: 'Formato',
         urlapi: '/api/FormatosNet/ConsultarTodo?valida_permiso=false',
-        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTransaccionGestion : "",
         //index: 3,
         LargoCodigo: 3,
         LargoTexto: 9,
     }).then(function (Datos) {
         $scope.TxtTransaccion_Formato = Datos;
     });
-    //
+
+    $("#TxtTransaccion_Formato").dxNumberBox({
+        tabIndex: 4,
+        onValueChanged: function (data) {
+            txt_hgi_Formato = data.value;
+        }
+    });
+
+
+    //Formato para Happgi Lite
+
+    $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({
+        tabIndex: 38,
+        onValueChanged: function (data) {
+            txt_hgi_Formato = data.value;
+        },
+        onContentReady: function (e) {
+            $('#TxtTransaccion_Doc_Formato_Factura').keydown(function (data) {
+                if (data.keyCode == 13 || data.keyCode == 113) {
+                    CambiarTab("Parametros", $rootScope.Edicion);
+                    $("#TxtTransaccion_Parametros_Referencia1").focus();
+                }
+            });
+        }
+    });
+
 
     SrvComboTabla.ObtenerFiltro({
         Nombre: 'Cuadre',
@@ -1589,6 +1616,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         Nombre: 'TipoDocElectronico',
         Titulo: 'Tipo Documento Electrónico',
         urlapi: '/api/DatosFijos/ConsultarTipoDocumentoElectronico/',
+        Nombre_Function: "TeclaEnterTransacciones_TipoDocElectronico();",
         ValidarVacio: true,
         index: 5,
         LargoCodigo: 3,
@@ -3238,14 +3266,14 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         onValueChanged: function (data) {
             Datos_Dian_FormatoResolucion = data.value;
         },
-        onContentReady: function (e) {
-            $('#TxtTransaccion_Dian_FormatoResolucion').keydown(function (data) {
-                if (data.keyCode == 13 || data.keyCode == 113) {
-                    CambiarTab("Parametros", $rootScope.Edicion);
-                    $("#TxtTransaccion_Parametros_Referencia1").focus();
-                }
-            });
-        }
+        //onContentReady: function (e) {
+        //    $('#TxtTransaccion_Dian_FormatoResolucion').keydown(function (data) {
+        //        if (data.keyCode == 13 || data.keyCode == 113) {
+        //            CambiarTab("Parametros", $rootScope.Edicion);
+        //            $("#TxtTransaccion_Parametros_Referencia1").focus();
+        //        }
+        //    });
+        //}
 
     });
 
@@ -4155,6 +4183,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         //Nuevo
         if (Proceso == "Nuevo") {
 
+
             var ObjTransacciones = ({
                 //General
                 IntEmpresa: cod_empresa,
@@ -4412,7 +4441,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
         //Editar
         if (Proceso == "Editar") {
-
 
 
             var ObjTransacciones = ({
@@ -4737,7 +4765,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             } catch (e) {
 
             }
-            Set_Formato((data.IntFormatoFactura == 0) ? "0" : data.IntFormatoFactura);
+
+            $("#TxtTransaccion_Formato").dxNumberBox({
+                value: data.IntFormatoFactura
+            });
+
+            Set_Formato(data.IntFormatoFactura);
             //$("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: data.IntPuntoVenta });
             //$("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: Lista_Datos_Validacion_F3[SeleccionarItem(Lista_Datos_Validacion_F3, data.IntPagoF3)].Codigo });
             $("#TxtTransaccion_ControlFecha").dxCheckBox({ value: data.IntContFecha });
@@ -4922,14 +4955,21 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
         }
 
+
+        $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({
+            value: data.IntFormatoFactura
+        });
+
+
         $("#TxtTransaccion_Codigo").dxTextBox({ disabled: true, value: data.IntIdTransaccion });
         $("#TxtTransaccion_Descripcion").dxTextBox({ value: data.StrDescripcion });
 
         //GENERAL
+
         //$("#TxtTransaccion_Cuadre").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntCuadre)].Codigo });
         //$("#TxtTransaccion_OperacionDoc").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntOperacionDoc)].Codigo });
         Set_Cuadre(data.IntCuadre);
-        Set_OperacionDoc((data.IntOperacionDoc == 0)? "0" : data.IntOperacionDoc);
+        Set_OperacionDoc((data.IntOperacionDoc == 0) ? "0" : data.IntOperacionDoc);
         Set_TipoDocElectronico((data.IntTipoDocumentoElectronico == 0) ? "0" : data.IntTipoDocumentoElectronico);
         $("#TxtTransaccion_Activa").dxCheckBox({ value: data.IntEstado });
         $("#TxtTransaccion_ControlConsecutivo").dxCheckBox({ value: data.IntManConsecutivo });
@@ -5050,6 +5090,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //Campos General
             $("#txtTransaccion_Tipo").dxSelectBox({ value: "1" });
             Set_Formato("");
+            $("#TxtTransaccion_Formato").dxNumberBox({ value: "" });
+
             //$("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: "0" });
 
@@ -5221,8 +5263,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
         $("#TxtTransaccion_Codigo").dxTextBox({ disabled: false, value: "" });
         $("#TxtTransaccion_Descripcion").dxTextBox({ value: "" });
+        $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({ value: "" });
 
         //GENERAL
+
         //$("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: 0 });
         //$("#TxtTransaccion_Cuadre").dxRadioGroup({ value: datos_operaciones[0].Codigo });
         //$("#TxtTransaccion_OperacionDoc").dxRadioGroup({ value: datos_operaciones[0].Codigo });
@@ -5871,7 +5915,39 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     }
 
 
+
+    //Tecla Enter Tipo Doc Electrónico
+    $scope.TeclaEnterTransacciones_TipoDocElectronicoCtrl = function (data) {
+        if (txt_hgi_TipoDocElectronico > 0) {
+
+            $("#PnlFormatos").hide();
+
+            $("#TxtTransaccion_Formato").dxNumberBox({
+                visible: true,
+            });
+
+        }
+        else {
+
+            $("#TxtTransaccion_Formato").dxNumberBox({
+                visible: false,
+            });
+
+            $("#PnlFormatos").show();
+
+        }
+
+    }
+
 });
+
+
+//Tecla Enter TipoDocElectronico
+function TeclaEnterTransacciones_TipoDocElectronico() {
+    console.log("Prueba Tecla Enter TipoDoc Electronico");
+    angular.element('#TransaccionesGestionController').scope().TeclaEnterTransacciones_TipoDocElectronicoCtrl(txt_hgi_TipoDocElectronico);
+}
+
 
 
 function ContruirObjeto(data) {
