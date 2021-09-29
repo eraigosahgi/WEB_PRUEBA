@@ -711,6 +711,9 @@ namespace HGIWebApi.ApiControllers
 		[Route("api/Transacciones/ConsultarConfiguracion")]
 		public HttpResponseMessage ConsultarConfiguracion(string codigo_transaccion)
 		{
+			//Tipo = 1 Documentos
+			//Tpo =2 Pagos
+
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
@@ -724,9 +727,23 @@ namespace HGIWebApi.ApiControllers
 				else if (transaccion.IntEstado != 1)
 					throw new ApplicationException(string.Format("La transacción {0} no se encuentra activa.", codigo_transaccion));
 
+
 				//Se obtiene el consecutivo de esta transaccion para no tener que consultarlo cuando se va empezar hacer el documento
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-				int consecutivo = _documento.ConsultarDocumentoConsecutivo(codigo_transaccion);
+				int consecutivo = 0;
+				//Indica si es un documento o pago(1 - 2) para el proceso de impresion si es de plataforma de FE o con reportes diseñados
+				//Si es documento, busca el ultimo documento de esa transacción en la tabla de documentos
+				if (transaccion.IntCausacion == 1)
+				{
+					consecutivo = _documento.ConsultarDocumentoConsecutivo(codigo_transaccion);
+				}
+
+				//Si es pago, busca el ultimo documento de esa transacción en la tabla de pagos
+				if (transaccion.IntCausacion == 2)
+				{
+					Ctrl_DocPagos _controlador_pago = new Ctrl_DocPagos(auth);
+					consecutivo = _controlador_pago.ConsultarPagoConsecutivo(codigo_transaccion);
+				}
 
 				HGICtrlGeneral.Configuracion.Ctrl_Calendario _calendario = new Ctrl_Calendario(auth);
 				TblCalendarioAdm calendario = _calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);

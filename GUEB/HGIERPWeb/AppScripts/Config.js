@@ -146,6 +146,7 @@ function cerrarModal(ventana) {
 
 //Cierra ventanas modal
 function cerrarModalComboTabla(ventana) {
+	$('.tr_temp').addClass("dx-row");
 	$('#' + ventana + '').removeAttr('style');
 	$('#panelfondoComboTabla').removeClass("modal-backdrop fade in");
 }

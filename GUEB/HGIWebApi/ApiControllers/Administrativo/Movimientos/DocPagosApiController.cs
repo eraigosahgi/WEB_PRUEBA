@@ -248,12 +248,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				TblDocPagos pago = new TblDocPagos();
 
-				pago = _documento.ConsultarPorCodigo(documento.IdSeguridad, false);
+				pago = _documento.ConsultarPorCodigo(documento.IdSeguridad, true);
 
 				pago.DatFecha = documento.DatFecha;
 				pago.DatFechaPago = documento.DatFechaPago;
 				pago.StrObservaciones = documento.StrObservaciones;
 				pago.IdSeguridad = documento.IdSeguridad;
+				try
+				{
+					pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo));
+				}
+				catch (Exception)
+				{
+				}
 
 				pago = _documento.Actualizar(pago);
 
