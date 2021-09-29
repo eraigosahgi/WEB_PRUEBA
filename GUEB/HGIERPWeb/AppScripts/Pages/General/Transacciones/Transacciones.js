@@ -1564,7 +1564,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
     $("#TxtTransaccion_Formato").dxNumberBox({
-        tabIndex: 4,
+        //tabIndex: 4,
         onValueChanged: function (data) {
             txt_hgi_Formato = data.value;
         }
