@@ -274,7 +274,7 @@ namespace HGICtrlGeneral
                 objeto.StrContador = "0";
                 objeto.StrRevisorFiscal = "0";
                 objeto.IntPedidosSoloTercero = 1;
-                objeto.IntPeriodosNom = 24;
+                //objeto.IntPeriodosNom = 24;
                 objeto.StrNovedadProducto = "0";
                 objeto.StrConceptoBasico = "0";
                 objeto.StrConceptoBasicoTurno = "0";
