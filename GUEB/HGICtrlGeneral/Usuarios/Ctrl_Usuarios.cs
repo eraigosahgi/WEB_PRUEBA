@@ -509,14 +509,11 @@ namespace HGICtrlGeneral.Usuarios
                         if (datos_usuario.IntPeriodoAd < periodo && datos_usuario.IntProcesos == 1)
                         {
 
-                            //Proceso 
-                            try
+							//Proceso 
+							Ctrl_Procesos proceso_admin = new Ctrl_Procesos(autenticacion);
+							try
                             {
-                                Ctrl_Procesos proceso_admin = new Ctrl_Procesos(autenticacion);
                                 proceso_admin.ProcesarInvetario(1);
-                                proceso_admin.ProcesarCartera();
-                                proceso_admin.ProcesarPedidos();
-
                             }
                             catch (Exception ex)
                             {
@@ -539,7 +536,57 @@ namespace HGICtrlGeneral.Usuarios
                                 mensaje = JsonConvert.SerializeObject(lista_inconsistencias);
                             }
 
-                        }
+							try
+							{
+								proceso_admin.ProcesarCartera();
+							}
+							catch (Exception ex)
+							{
+								List<MensajeResultado> lista_inconsistencias = new List<MensajeResultado>();
+
+								MensajeResultado mensaje_resultado = new MensajeResultado();
+								string datos = string.Empty;
+
+								string[] resultado = ex.Message.Split('|');
+
+								foreach (var item in resultado)
+								{
+									if (!item.Equals("Inconsistencia: "))
+									{
+										mensaje_resultado = new MensajeResultado();
+										mensaje_resultado.Mensaje = item.Replace("\r\n", "<br>");
+										lista_inconsistencias.Add(mensaje_resultado);
+									}
+								}
+								mensaje = JsonConvert.SerializeObject(lista_inconsistencias);
+							}
+
+							try
+							{
+								proceso_admin.ProcesarPedidos();
+							}
+							catch (Exception ex)
+							{
+								List<MensajeResultado> lista_inconsistencias = new List<MensajeResultado>();
+
+								MensajeResultado mensaje_resultado = new MensajeResultado();
+								string datos = string.Empty;
+
+								string[] resultado = ex.Message.Split('|');
+
+								foreach (var item in resultado)
+								{
+									if (!item.Equals("Inconsistencia: "))
+									{
+										mensaje_resultado = new MensajeResultado();
+										mensaje_resultado.Mensaje = item.Replace("\r\n", "<br>");
+										lista_inconsistencias.Add(mensaje_resultado);
+									}
+								}
+								mensaje = JsonConvert.SerializeObject(lista_inconsistencias);
+							}
+
+						}
                         datos_usuario.IntPeriodoAd = periodo;
                         datos_usuario.IntAnoAd = anyo;
                         datos_usuario.IntEmpresaAd = empresa_codigo;

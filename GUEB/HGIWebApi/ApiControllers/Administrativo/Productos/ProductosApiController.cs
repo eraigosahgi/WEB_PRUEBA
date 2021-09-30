@@ -224,7 +224,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				}
 				else
 				{
-					terceros_genericos = _producto.ConsultarControlGenerico();
+					terceros_genericos = _producto.ConsultarControlGenerico("*", "*","*", "*");
 				}
 
 				//Resultado de validación con permisos
@@ -715,6 +715,49 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		}
 		#endregion
 
+
+		// GET: api/ProductosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarPorListaP")]
+		public HttpResponseMessage ConsultarPorListaP(string identificacion_tercero, string bodega, string codigo_producto, string vinculado)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+
+				if (string.IsNullOrWhiteSpace(identificacion_tercero))
+					identificacion_tercero = "*";
+
+				if (string.IsNullOrWhiteSpace(bodega))
+					bodega = "*";
+
+				if (string.IsNullOrWhiteSpace(codigo_producto))
+					codigo_producto = "*";
+
+				if (string.IsNullOrWhiteSpace(vinculado))
+					vinculado = "0";
+
+				object productos_genericos = _producto.ConsultarControlGenerico(identificacion_tercero, bodega, codigo_producto, vinculado);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, productos_genericos);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
 
 
 		#endregion

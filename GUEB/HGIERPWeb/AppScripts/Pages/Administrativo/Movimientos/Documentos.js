@@ -2239,6 +2239,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarEncabezado();
+				//Se debe Validar si se va a colocar dentro del tecla enter del tercero
+				$rootScope.ConsultarProductos();
 			} else {
 				abrirModal("modal_Documento_validacion");
 			}
@@ -2375,7 +2377,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			//DevExpress.ui.notify("Debe ingresar el numero del documento", 'error', 3000);
 			return false;
 		}
+
 		SrvDocumentos.ObtenerPorDocumento(txt_hgi_Documento_Transaccion, txt_hgi_Documento).then(function (data) {
+
+			//Se debe Validar si se va a colocar dentro del tecla enter del tercero
+			txt_hgi_Documento_Tercero = data.StrTercero
+			txt_hgi_Documento_Bodega = data.IntBodega
+			$rootScope.ConsultarProductos();
 
 			if (data.facturae.IntEstado == 0) {
 				$("#BtnDian").dxDropDownButton({
@@ -3973,6 +3981,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				if (documento != "" && documento != undefined) {
 					txt_hgi_Documento_idSeguridad = documento.IdSeguridad;
 					txt_hgi_Documento = documento.IntDocumento;
+					//Se debe Validar si se va a colocar dentro del tecla enter del tercero
+					txt_hgi_Documento_Tercero = documento.StrTercero
+					txt_hgi_Documento_Bodega  = documento.IntBodega
+					$rootScope.ConsultarProductos();
 
 					$("#txtDocumento").val(documento.IntDocumento);
 					try {
@@ -4310,7 +4322,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 
 
 	$rootScope.ConsultarProductos = function () {
-		SrvProductos.ObtenerSinPermiso().then(function (data) {
+		SrvProductos.ObtenerPorLista(txt_hgi_Documento_Tercero, txt_hgi_Documento_Bodega).then(function (data) {
 			Datos_F4_Producto = data;
 			$("#gridF4Productos").dxDataGrid({
 				dataSource: data,
@@ -4393,10 +4405,6 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 
 		});
 	}
-
-
-	//Se debe Validar si se va a colocar dentro del tecla enter del tercero
-	$rootScope.ConsultarProductos();
 
 	//Proceso que gestiona el producto seleccionado
 	Obtener_F4_Prodcuto = function (Codigo) {

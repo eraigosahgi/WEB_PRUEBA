@@ -86,7 +86,7 @@
 		});
 	}
 
-	//Ontener todos los Productos sin permisos
+	//Obtener todos los Productos sin permisos
 	this.ObtenerSinPermiso = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/Consultar?valida_permiso=false').then(function (response) {
 			return response.data;
@@ -166,6 +166,16 @@
 	this.Eliminar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/Eliminar?codigo_producto=' + datos, method: 'DELETE' }).then(function (response) {
 			//DevExpress.ui.notify("Producto Eliminado con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Obtener todos los Productos sin permisos
+	this.ObtenerPorLista = function (identificacion_tercero, bodega) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarPorListaP?identificacion_tercero=' + identificacion_tercero + "&bodega=" + bodega + "&codigo_producto=*" + "&vinculado=0").then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
