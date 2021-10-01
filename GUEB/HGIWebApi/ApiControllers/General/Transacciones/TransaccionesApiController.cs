@@ -275,8 +275,9 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntBloqueaPagoNoTercero,
 							transaccion.IntMonedaPago,
 							transaccion.IntManCartera,
-							//transaccion.IntParametro1,
-							transaccion.IntRevCartera,
+                            //transaccion.IntParametro1,
+                            transaccion.IntAccion,
+                            transaccion.IntRevCartera,
 							transaccion.StrConceptoPago,
 							transaccion.StrTipoCarteraDiferencia,
 							transaccion.IntOrigenConceptoPago,
@@ -632,8 +633,9 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntBloqueaPagoNoTercero,
 						transaccion.IntMonedaPago,
 						transaccion.IntManCartera,
-						//transaccion.IntParametro1,
-						transaccion.IntRevCartera,
+                        //transaccion.IntParametro1,
+                        transaccion.IntAccion,
+                        transaccion.IntRevCartera,
 						transaccion.IntOrigenConceptoPago,
 						transaccion.IntDocRefF9,
 						transaccion.StrPagoAbr,
@@ -1162,8 +1164,9 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntBloqueaPagoNoTercero,
 							transaccion.IntMonedaPago,
 							transaccion.IntManCartera,
-							//transaccion.IntParametro1,
-							transaccion.IntRevCartera,
+                            //transaccion.IntParametro1,
+                            transaccion.IntAccion,
+                            transaccion.IntRevCartera,
 							transaccion.IntOrigenConceptoPago,
 							transaccion.IntDocRefF9,
 							transaccion.StrPagoAbr,
@@ -1480,6 +1483,7 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntBloqueaPagoNoTercero,
 							transaccion.IntMonedaPago,
 							transaccion.IntManCartera,
+							transaccion.IntAccion,
 							transaccion.IntRevCartera,
 							transaccion.IntOrigenConceptoPago,
 							transaccion.IntDocRefF9,
@@ -1798,8 +1802,9 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntBloqueaPagoNoTercero,
 							transaccion.IntMonedaPago,
 							transaccion.IntManCartera,
-							//transaccion.IntParametro1,
-							transaccion.IntRevCartera,
+                            //transaccion.IntParametro1,
+                            transaccion.IntAccion,
+                            transaccion.IntRevCartera,
 							transaccion.IntOrigenConceptoPago,
 							transaccion.IntDocRefF9,
 							transaccion.StrPagoAbr,
@@ -1868,8 +1873,6 @@ namespace HGIWebApi.ApiControllers
 
 		}
 		#endregion
-
-
 
 
 	}

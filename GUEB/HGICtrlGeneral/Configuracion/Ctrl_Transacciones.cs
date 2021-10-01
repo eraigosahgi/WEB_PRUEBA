@@ -276,6 +276,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntDetalle = objeto.IntDetalle;
                     objeto_retorno.IntMuestraCxcYCxp = objeto.IntMuestraCxcYCxp;
                     objeto_retorno.IntComision = objeto.IntComision;
+                    objeto_retorno.IntAccion = objeto.IntAccion;
                     objeto_retorno.IntRevCartera = objeto.IntRevCartera;
                     objeto_retorno.StrConceptoPago = objeto.StrConceptoPago;
                     objeto_retorno.IntOrigenConceptoPago = objeto.IntOrigenConceptoPago;
