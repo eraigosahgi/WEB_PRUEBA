@@ -1011,7 +1011,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     /* TAB LABORAL*/
     //Cargar Grid Contratos
 
-    ObtenerContratos(true)
+    //ObtenerContratos(true)
 
     function ObtenerContratos(empleado) {
         EmpleadosContratos_Storage = [];
@@ -1205,6 +1205,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                           caption: "Contrato",
                           dataField: "IntContrato",
                           dataType: "int",
+                          width: "10%",
                           validationRules: [{ type: "required", message: 'Es requerido ingresar el contrato.', }],
 
                       }, {
@@ -1223,7 +1224,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                           caption: "Cotizante",
                           dataField: "StrTipoCotizante",
                           dataType: "string",
-                          width: "10%",
+                          width: "15%",
                           validationRules: [{ type: "required", message: 'Es obligatorio selecconar el tipo de contizante.', }],
                           lookup: {
                               dataSource: Tipos_Cotizantes,
@@ -1237,6 +1238,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                           dataField: "IntSalarioActual",
                           format: "#,##0.00",
                           dataType: "decimal",
+                          width: "10%",
                           validationRules: [{ type: "required", message: 'Es requerido ingresar el salario.', }],
 
                       }, {
@@ -1245,6 +1247,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                           dataField: "datFecIngreso",
                           format: "yyyy-MM-dd",
                           dataType: "date",
+                          width: "10%",
                           validationRules: [{ type: "required", message: 'Es requerida la fecha de ingreso.', }],
 
 
@@ -1253,26 +1256,30 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                           caption: "Fecha Final",
                           dataField: "DatVenceContrato",
                           format: "yyyy-MM-dd",
-                          dataType: "date"
+                          dataType: "date",
+                          width: "10%",
 
                       }, {
 
                           caption: "Fecha Retiro",
                           dataField: "DatFecRetiro",
                           format: "yyyy-MM-dd",
-                          dataType: "date"
+                          dataType: "date",
+                          width: "10%",
 
                       }, {
 
                           caption: "Estado",
                           dataField: "IntEstado",
                           dataType: "int",
+                          width: "10%",
                           validationRules: [{ type: "required", message: 'Es requerido el estado.', }],
 
                       }, {
                           caption: "Motivo Retiro",
                           dataField: "StrMotivoRetiro",
-                          dataType: "string"
+                          dataType: "string",
+                          width: "10%",
                       }]
 
             });
