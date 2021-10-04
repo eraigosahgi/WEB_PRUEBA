@@ -1071,6 +1071,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 showColumnLines: true,
                 showBorders: true,
                 focusedRowEnabled: true,
+                allowColumnResizing: true,
                 keyExpr: "IdSeguridad",
                 filterRow: {
                     visible: true,
