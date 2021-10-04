@@ -3739,6 +3739,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$scope.TeclaEnterDocumentoTransaccionesCtrl = function (codigo_transaccion, documento) {
 
 		if (Tecla_Enter_Transaccion) {
+			$('#txt_filtro_Documento_Tercero').focus();
 			//Validamos que la transacción no este vacia para ir a buscar la configuración
 			if (codigo_transaccion != undefined && codigo_transaccion != "") {
 				$('#txtDocumento').val("");
@@ -3788,6 +3789,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					//Configura los indices de los campos
 					ConfigurarIndexDocumento();
 
+					$('#txt_filtro_Documento_Tercero').focus();
+					setTimeout(function () { $('#txt_filtro_Documento_Tercero').focus(); }, 1000);
 				});
 			}
 

@@ -74,4 +74,14 @@ app.service('SrvConceptosNom', function ($http, $location, $q) {
 		});
 	}
 
+	//
+	this.CargarDefecto = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ConceptosNom/CargarDefecto').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 });

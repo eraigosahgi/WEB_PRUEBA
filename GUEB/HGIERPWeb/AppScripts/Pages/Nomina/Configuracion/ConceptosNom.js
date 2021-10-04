@@ -114,7 +114,22 @@ app.controller('ConsultaConceptosNomController', function ConsultaConceptosNomCo
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
 
-				e.toolbarOptions.items.unshift({
+				e.toolbarOptions.items.unshift(
+				{
+					location: 'after',
+					widget: 'dxButton',
+					options:
+						{
+							icon: 'sortup',
+							text: 'Cargar',
+
+							onClick: function () {
+								SrvConceptosNom.CargarDefecto().then(function (data) {
+									Maestro_ConceptosNom_Obtener();
+								});
+							}
+						},
+				}, {
 
 					location: "after",
 					widget: "dxButton",
@@ -782,7 +797,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 	$rootScope.editarConceptoNom = function (data) {
 		CodigoConceptoNomGlobal = data.StrIdConcepto;
 		Proceso = "Editar";
-		
+
 		//CAMPOS PESTAÑA GENERAL
 		$("#txtConceptosNom_StrIdConcepto").dxTextBox({ value: data.StrIdConcepto, disabled: true });
 		$("#txtConceptosNom_StrDescripcion").dxTextBox({ value: data.StrDescripcion });
@@ -800,7 +815,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 		Set_ConceptosNomPeriodicidad(data.StrPeriodicidad);
 		Set_ConceptosNomGrupoLiquidacion(data.IntGrupo);
 		Set_ConceptosNomAusentismo(data.IntTipoAusentismo);
-		$("#txtConceptosNom_IntPorcentajeBase").dxNumberBox({ value: data.IntPorcentajeBase });		
+		$("#txtConceptosNom_IntPorcentajeBase").dxNumberBox({ value: data.IntPorcentajeBase });
 		$("#txtConceptosNom_IntRestaHorasBase").dxCheckBox({ value: data.IntRestaHorasBase });
 
 		//CAMPOS PESTAÑA BASE ACUMULADOS

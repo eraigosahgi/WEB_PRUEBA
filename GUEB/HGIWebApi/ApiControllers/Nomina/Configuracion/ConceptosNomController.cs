@@ -306,6 +306,32 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 
 		#endregion
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/ConceptosNom/CargarDefecto")]
+		public HttpResponseMessage CargarDefecto()
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+				Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
+
+				ctrl_conceptos.CargarDefecto();
+
+				return Request.CreateResponse(HttpStatusCode.OK, "Proceso ejecutado con Exito");
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
 
 		private static object Convertir(TblConceptosNom item)
 		{
