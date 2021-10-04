@@ -9,6 +9,7 @@ namespace HGICtrlFormatos.Informes
 {
 	public class CondicionReporte
 	{
+		public string TblPlantilla_Plantilla { get; set; }
 		public string InformePadre { get; set; }
 		public string Informe { get; set; }
 		public string ExpresadoEn { get; set; }

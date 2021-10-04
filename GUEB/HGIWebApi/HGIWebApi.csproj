@@ -236,6 +236,7 @@
     <Compile Include="ApiControllers\General\ApiFE\FEResolucionApiController.cs" />
     <Compile Include="ApiControllers\General\AyudaController.cs" />
     <Compile Include="ApiControllers\General\Contable\PlanContableApiController.cs" />
+    <Compile Include="ApiControllers\General\Formatos\PlantillasApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\BancosApiController.cs" />
     <Compile Include="ApiControllers\General\Informes\InformeCostoApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\BodegasApiController.cs" />
@@ -435,7 +436,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52000/</IISUrl>
+          <IISUrl>http://localhost:52615/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -749,7 +749,7 @@ namespace HGICtrlFormatos.Informes
 				Lista.Add(new ObjListaCampos() { Campo = "Tercero", ruta_servicio = "api/Terceros/Consultar" });
 				Lista.Add(new ObjListaCampos() { Campo = "TerceroAux", ruta_servicio = "api/Terceros/Consultar" });
 				Lista.Add(new ObjListaCampos() { Campo = "TerceroDet", ruta_servicio = "api/Terceros/Consultar" });
-				Lista.Add(new ObjListaCampos() { Campo = "TipoTercero", ruta_servicio = "xxxxxxxxxxxxx" });
+				Lista.Add(new ObjListaCampos() { Campo = "TipoTercero", ruta_servicio = "api/TiposTerceros/Consultar" });
 				Lista.Add(new ObjListaCampos() { Campo = "Transaccion", ruta_servicio = "api/Transacciones/Consultar" });
 				Lista.Add(new ObjListaCampos() { Campo = "Unidad", ruta_servicio = "api/Unidades/Consultar" });
 				Lista.Add(new ObjListaCampos() { Campo = "Usuario", ruta_servicio = "api/Usuarios/Consultar" });

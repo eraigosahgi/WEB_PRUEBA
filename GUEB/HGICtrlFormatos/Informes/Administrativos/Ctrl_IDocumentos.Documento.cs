@@ -462,7 +462,7 @@ namespace HGICtrlFormatos.Informes
 				//Lista.Add(new ObjListaCampos() { Campo = "TipoEvento", ruta_servicio = "" });
 				//Lista.Add(new ObjListaCampos() { Campo = "TipoTercero", ruta_servicio = "TblTiposTercero" });
 				Lista.Add(new ObjListaCampos() { Campo = "Transaccion", ruta_servicio = "api/Transacciones/Consultar" });
-				Lista.Add(new ObjListaCampos() { Campo = "Usuario", ruta_servicio = "" });
+				Lista.Add(new ObjListaCampos() { Campo = "Usuario", ruta_servicio = "api/Usuarios/Consultar" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Vendedor", ruta_servicio = "" });
 				//Lista.Add(new ObjListaCampos() { Campo = "Zona", ruta_servicio = "" });
 				//Forma.GrupoReporte.ALista(37) = Cl_VariablesGlobales.DocParametro1

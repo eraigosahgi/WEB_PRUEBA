@@ -5,11 +5,12 @@ var seleccion;
 var indexSeleccionado = 0;
 var IdSeleccionado;
 
-app.controller('InformesDocumentosController', function InformesDocumentosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes) {
+app.controller('InformesDocumentosController', function InformesDocumentosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvPlantillas) {
 
 	var txt_hgi_Fecha_Desde_Informe_Documentos = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Documentos = new Date().toDateString();
 	var txt_hgi_Informe_Documentos;
+	var txt_hgi_Plantilla_Documentos;
 	var txt_hgi_Tipo_Fecha_Informe_Documentos = "Periodo";
 	var txt_hgi_Expresado_En = "Pesos";
 	var combotablaGenerico;
@@ -22,6 +23,44 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 	$('#Lista_Informes').dxSelectBox({
 		placeholder: "",
 	});
+
+	$('#Lista_Plantillas').dxSelectBox({
+		placeholder: "Seleccione una Plantilla",
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'Usuario',
+		Titulo: 'Usuario',
+		urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 1,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.txtPlantillaFiltros_Usuario = Datos;
+	});
+
+	$("#BtnCancelarCopiaPlantillaFiltros").dxButton({
+		icon: "close",
+		text: "Cerrar",
+		type: "normal",
+		onClick: function (e) {
+			cerrarModal('modal_CopiaPlantillaFiltros');
+		}
+	});
+
+	$("#BtnGuardarCopiaPlantillaFiltros").dxButton({
+		icon: "copy",
+		text: "Copiar",
+		type: "default",
+		onClick: function (e) {
+			cerrarModal('modal_CopiaPlantillaFiltros');
+			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Documentos, txt_hgi_Plantilla_Documentos, txt_hgi_Usuario).then(function (result) {
+				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Usuario, 'btn btn-success', 'Aceptar');
+			});
+		}
+	});
+
 	//Consultar lista de informes a los que tiene permiso	
 	SrvInformes.ObtenerInformes("2310411").then(function (result) {
 
@@ -37,104 +76,78 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			onValueChanged: function (data) {
 				txt_hgi_Informe_Documentos = data.value;
 				//*******************
-				if (txt_hgi_Informe_Documentos) {
-
-					SrvInformes.ObtenerCampos(txt_hgi_Informe_Documentos).then(function (result) {
-						CargarFiltros(result);
-						dataGrid.option({ disabled: false });
-					});
-				}
+				Evento_Lista_Informes();
 				//*******************
 			}
 		})
 
-		$("#txtPlantilla").dxTextBox({
-			value: "Plantilla de Prueba"
-		});
-
-		$("#btnGuardarPlantilla").dxButton({
-			icon: "save",
-			onClick: function (e) {
-				DevExpress.ui.notify("The Done button was clicked");
-			}
-		});
-
-		$("#btnEliminarPlantilla").dxButton({
-			icon: "remove",
-			onClick: function (e) {
-				DevExpress.ui.notify("The Done button was clicked");
-			}
-		});
-
-		$("#btnUsuariosPlantilla").dxButton({
-			icon: "search",
-			onClick: function (e) {
-				DevExpress.ui.notify("The Done button was clicked");
-			}
-		});
-
-
-
-
-		$("#txtTitulo").dxTextBox({
-			value: "Título de Prueba"
-		});
-
-
-
-
 		CargarFiltros();
 		dataGrid.option({ disabled: true });
 
-
-		/*
-		$("#BtnSubir").dxButton({
-			icon: "arrowup",
+		$("#BtnGuardarPlantillaInforme").dxButton({
+			icon: "save",
+			hint: "Guardar Plantilla",
 			onClick: function (e) {
-				if (indexSeleccionado > 0) {
-					var seleccionTemporal = IdSeleccionado;
-					data_campos.splice(indexSeleccionado, 1);
-					data_campos.splice(indexSeleccionado - 1, 0, seleccion);
-					dataGrid.refresh();
-	
-					indexSeleccionado = indexSeleccionado - 1;
-					dataGrid.option("focusedRowKey", 0);
-					dataGrid.option("focusedRowKey", IdSeleccionado);
-	
-					$("#BtnSubir").dxButton({ disabled: true });
-					setTimeout(function () {
-						dataGrid.option("focusedRowKey", 0);
-						dataGrid.option("focusedRowKey", seleccionTemporal);
-						$("#BtnSubir").dxButton({ disabled: false });
-					}, 500);
+				if (!txt_hgi_Informe_Documentos)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
+				else if (!txt_hgi_Plantilla_Documentos)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar o digitar el nombre de plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+				else {
+					var filtros = ConstruirFiltros();
+					SrvPlantillas.Guardar(filtros).then(function (result) {
+						CargarPlantillasInforme();
+					});
 				}
 			}
 		});
-	
-		$("#BtnBajar").dxButton({
-			icon: "arrowdown",
+
+		$("#BtnEliminarPlantillaInforme").dxButton({
+			icon: "clear",
+			hint: "Eliminar Plantilla",
 			onClick: function (e) {
-				if (indexSeleccionado < 6) {
-					var seleccionTemporal = IdSeleccionado;
-					data_campos.splice(indexSeleccionado, 1);
-					data_campos.splice(indexSeleccionado + 1, 0, seleccion);
-					dataGrid.refresh();
-	
-					indexSeleccionado = indexSeleccionado + 1;
-					dataGrid.option("focusedRowKey", 0);
-					dataGrid.option("focusedRowKey", IdSeleccionado);
-	
-					$("#BtnBajar").dxButton({ disabled: true });
-					setTimeout(function () {
-						dataGrid.option("focusedRowKey", 0);
-						dataGrid.option("focusedRowKey", seleccionTemporal);
-						$("#BtnBajar").dxButton({ disabled: false });
-					}, 500);
+				if (!txt_hgi_Informe_Documentos)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
+				else if (!txt_hgi_Plantilla_Documentos)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+				else {
+					SrvPlantillas.Eliminar(txt_hgi_Informe_Documentos, txt_hgi_Plantilla_Documentos).then(function (result) {
+
+						Evento_Lista_Informes();
+
+					});
 				}
 			}
 		});
-		*/
 
+		$("#BtnCopiarPlantillaInforme").dxButton({
+			icon: "copy",
+			hint: "Copiar Plantilla",
+			onClick: function (e) {
+
+				if (!txt_hgi_Informe_Documentos)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
+				else if (!txt_hgi_Plantilla_Documentos)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+				else {
+					abrirModal("modal_CopiaPlantillaFiltros");
+				}
+
+			}
+		});
+
+		$("#BtnCargarPlantillaDefectoInforme").dxButton({
+			icon: "refresh",
+			hint: "Cargar Plantilla Defecto",
+			onClick: function (e) {
+
+				if (!txt_hgi_Informe_Documentos)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
+				else {
+					Evento_Lista_Informes();
+				}
+
+			}
+		});
 
 		$("#BtnGenerar").dxButton({
 			stylingMode: "contained",
@@ -151,49 +164,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 					},
 					success: function (datos) {
 
-
-						if (dataGrid._options.dataSource[0].TieneMaestro && txt_hgi_Lista_Filtro_1 == "" && dataGrid._options.dataSource[0].Texto != "") {
-							dataGrid._options.dataSource[0].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[1].TieneMaestro && txt_hgi_Lista_Filtro_2 == "" && dataGrid._options.dataSource[1].Texto != "") {
-							dataGrid._options.dataSource[1].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[2].TieneMaestro && txt_hgi_Lista_Filtro_3 == "" && dataGrid._options.dataSource[2].Texto != "") {
-							dataGrid._options.dataSource[2].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[3].TieneMaestro && txt_hgi_Lista_Filtro_4 == "" && dataGrid._options.dataSource[3].Texto != "") {
-							dataGrid._options.dataSource[3].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[4].TieneMaestro && txt_hgi_Lista_Filtro_5 == "" && dataGrid._options.dataSource[4].Texto != "") {
-							dataGrid._options.dataSource[4].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[5].TieneMaestro && txt_hgi_Lista_Filtro_6 == "" && dataGrid._options.dataSource[5].Texto != "") {
-							dataGrid._options.dataSource[5].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[6].TieneMaestro && txt_hgi_Lista_Filtro_7 == "" && dataGrid._options.dataSource[6].Texto != "") {
-							dataGrid._options.dataSource[6].Texto = "*";
-						}
-
-						if (txt_hgi_Tipo_Fecha_Informe_Documentos == "Fecha")
-							txt_hgi_Fecha_Hasta_Informe_Documentos = txt_hgi_Fecha_Desde_Informe_Documentos;
-
-						var reporte = {
-							InformePadre: "2310411",
-							Informe: txt_hgi_Informe_Documentos,
-							ExpresadoEn: txt_hgi_Expresado_En,
-							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Documentos,
-							Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Documentos,
-							Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Documentos,
-							AGrupoRep: dataGrid._options.dataSource
-						}
-
-
+						var reporte = ConstruirFiltros();
 
 						//window.open(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", "Happgi", "width=" + screen.width - 100 + ",height=" + screen.height - 100 + ",scrollbars=NO")
 						openWindowWithPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
@@ -230,7 +201,6 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			form.submit();
 			document.body.removeChild(form);
 		}
-
 
 		var data_fechas = ["Periodo", "Rango", "Fecha"];
 
@@ -301,6 +271,96 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				txt_hgi_Expresado_En = data.value;
 			}
 		});
+
+		function Evento_Lista_Informes() {
+			if (txt_hgi_Informe_Documentos) {
+
+				SrvInformes.ObtenerCampos(txt_hgi_Informe_Documentos).then(function (result) {
+					CargarFiltros(result);
+					dataGrid.option({ disabled: false });
+
+					$('#Lista_Plantillas').dxSelectBox({ value: null });
+					CargarPlantillasInforme();
+				});
+			}
+		}
+
+		function CargarPlantillasInforme() {
+			SrvPlantillas.ObtenerPlantillasInforme(txt_hgi_Informe_Documentos).then(function (result) {
+
+				$("#BtnGuardarPlantillaInforme").dxButton({ disabled: (result.Editar) ? false : true });
+				$("#BtnEliminarPlantillaInforme").dxButton({ disabled: (result.Eliminar) ? false : true });
+				$("#BtnCopiarPlantillaInforme").dxButton({ disabled: (result.Editar) ? false : true });
+
+				$('#Lista_Plantillas').dxSelectBox({
+					placeholder: "Seleccione una Plantilla",
+					dataSource: new DevExpress.data.ArrayStore({
+						data: result.Datos,
+						key: "IdSeguridad"
+					}),
+					displayExpr: "Plantilla",
+					valueExpr: "IdSeguridad",
+					acceptCustomValue: true,
+					searchEnabled: true,
+					onValueChanged: function (data) {
+
+						if (data.value != undefined) {
+							var datos_item = data.component.option('selectedItem');
+							txt_hgi_Plantilla_Documentos = datos_item.Plantilla;
+
+							CargarPlantillaFiltros(datos_item);
+						} else
+							txt_hgi_Plantilla_Documentos = data.component.option('selectedItem');
+					}
+				});
+			});
+		}
+
+		function ConstruirFiltros() {
+			if (dataGrid._options.dataSource[0].TieneMaestro && txt_hgi_Lista_Filtro_1 == "" && dataGrid._options.dataSource[0].Texto != "") {
+				dataGrid._options.dataSource[0].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[1].TieneMaestro && txt_hgi_Lista_Filtro_2 == "" && dataGrid._options.dataSource[1].Texto != "") {
+				dataGrid._options.dataSource[1].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[2].TieneMaestro && txt_hgi_Lista_Filtro_3 == "" && dataGrid._options.dataSource[2].Texto != "") {
+				dataGrid._options.dataSource[2].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[3].TieneMaestro && txt_hgi_Lista_Filtro_4 == "" && dataGrid._options.dataSource[3].Texto != "") {
+				dataGrid._options.dataSource[3].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[4].TieneMaestro && txt_hgi_Lista_Filtro_5 == "" && dataGrid._options.dataSource[4].Texto != "") {
+				dataGrid._options.dataSource[4].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[5].TieneMaestro && txt_hgi_Lista_Filtro_6 == "" && dataGrid._options.dataSource[5].Texto != "") {
+				dataGrid._options.dataSource[5].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[6].TieneMaestro && txt_hgi_Lista_Filtro_7 == "" && dataGrid._options.dataSource[6].Texto != "") {
+				dataGrid._options.dataSource[6].Texto = "*";
+			}
+
+			if (txt_hgi_Tipo_Fecha_Informe_Documentos == "Fecha")
+				txt_hgi_Fecha_Hasta_Informe_Documentos = txt_hgi_Fecha_Desde_Informe_Documentos;
+
+			var reporte = {
+				InformePadre: "2310411",
+				Informe: txt_hgi_Informe_Documentos,
+				ExpresadoEn: txt_hgi_Expresado_En,
+				OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Documentos,
+				Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Documentos,
+				Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Documentos,
+				AGrupoRep: dataGrid._options.dataSource,
+				TblPlantilla_Plantilla: txt_hgi_Plantilla_Documentos
+			}
+
+			return reporte;
+		}
 
 		function CargarFiltros(Lista_Datos) {
 
@@ -814,7 +874,6 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			}
 		}
 
-
 	});
 
 
@@ -921,40 +980,48 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 
 	//0 Ninguno, 1 Izquierda, 2 Arriba, 4 Derecha, 8 Abajo, 15 todo, 14 Izquieda-Derecha, 28 Arriba-Abajo, 29 Izquieda-Derecha-Arriba</param>
 	var data_bordes = [
-		{ ID: 0, Descripcion: "Ninguno", icon: "" },
-		{ ID: 2, Descripcion: "Arriba", icon: "" },
-		{ ID: 8, Descripcion: "Abajo", icon: "" },
-		{ ID: 28, Descripcion: "Arriba-Abajo", icon: "" },
-		{ ID: 15, Descripcion: "Todo", icon: "" },
-		{ ID: 1, Descripcion: "Izquierda", icon: "" },
-		{ ID: 4, Descripcion: "Derecha", icon: "" },
-		{ ID: 14, Descripcion: "Izquierda-Derecha", icon: "" },
-		{ ID: 29, Descripcion: "Izquieda-Derecha-Arriba", icon: "" },
+	{ ID: 0, Descripcion: "Ninguno", icon: "" },
+	{
+		ID: 2, Descripcion: "Arriba", icon: ""
+	},
+	{
+		ID: 8, Descripcion: "Abajo", icon: ""
+	},
+	{
+		ID: 28, Descripcion: "Arriba-Abajo", icon: ""
+	},
+	{
+		ID: 15, Descripcion: "Todo", icon: ""
+	},
+	{
+		ID: 1, Descripcion: "Izquierda", icon: ""
+	},
+	{
+		ID: 4, Descripcion: "Derecha", icon: ""
+	},
+	{
+		ID: 14, Descripcion: "Izquierda-Derecha", icon: ""
+	},
+	{
+		ID: 29, Descripcion: "Izquieda-Derecha-Arriba", icon: ""
+	},
 	];
-
-
-	var data_informes = [
-		{ ID: 1, Descripcion: "Documentos" },
-		//{ ID: 2, Descripcion: "DocumentosT" },
-		//{ ID: 3, Descripcion: "Detalle" },
-		//{ ID: 4, Descripcion: "DetalleT" }
-	];
-
-
 
 	var Lista_Orden_AZ = [
-		{ ID: true, Descripcion: "A-Z" },
-		{ ID: false, Descripcion: "Z-A" }
+	{ ID: true, Descripcion: "A-Z" },
+	{
+		ID: false, Descripcion: "Z-A"
+	}
 	];
 
 
 
 	Lista_Campo_Orden = [
 	{
-		Campo: "Codigo",
+		Campo: "Código",
 		ID: "Codigo",
 	}, {
-		Campo: "Descripcion",
+		Campo: "Descripción",
 		ID: "Descripcion",
 	}]
 

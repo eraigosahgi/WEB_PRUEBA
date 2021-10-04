@@ -511,3 +511,118 @@ var _captura_productos = [
 		{ ID: 0, Descripcion: "Cantidad" },
 		{ ID: 1, Descripcion: "Peso" },
 ];
+
+function CargarPlantillaFiltros(datos_plantilla) {
+
+	var listas_plantilla = [
+	{
+		ID: 1,
+		TieneMaestro: false,
+		Muestra: datos_plantilla.Muestra1,
+		Campo: datos_plantilla.StrCampo1,
+		Texto: datos_plantilla.StrTexto1,
+		Sp: datos_plantilla.IntSp1,
+		Repite: datos_plantilla.IntRepite1,
+		Alto: datos_plantilla.IntAlto1,
+		Borde: datos_plantilla.IntBorde1,
+		OrdenC: (datos_plantilla.StrOrden1 != "") ? datos_plantilla.StrOrden1 : Lista_Campo_Orden[0].ID,
+		OrdenAsc: (datos_plantilla.IntOrden1 == 0) ? true : false,
+		CargaDefecto: (datos_plantilla.ApiRest1 == "") ? false : true,
+	},
+	{
+		ID: 2,
+		TieneMaestro: false,
+		Muestra: datos_plantilla.Muestra2,
+		Campo: datos_plantilla.StrCampo2,
+		Texto: datos_plantilla.StrTexto2,
+		Sp: datos_plantilla.IntSp2,
+		Repite: datos_plantilla.IntRepite2,
+		Alto: datos_plantilla.IntAlto2,
+		Borde: datos_plantilla.IntBorde2,
+		OrdenC: (datos_plantilla.StrOrden2 != "") ? datos_plantilla.StrOrden2 : Lista_Campo_Orden[0].ID,
+		OrdenAsc: (datos_plantilla.IntOrden2 == 0) ? true : false,
+		CargaDefecto: (datos_plantilla.ApiRest2 == "") ? false : true,
+	},
+	{
+		ID: 3,
+		TieneMaestro: false,
+		Muestra: datos_plantilla.Muestra3,
+		Campo: datos_plantilla.StrCampo3,
+		Texto: datos_plantilla.StrTexto3,
+		Sp: datos_plantilla.IntSp3,
+		Repite: datos_plantilla.IntRepite3,
+		Alto: datos_plantilla.IntAlto3,
+		Borde: datos_plantilla.IntBorde3,
+		OrdenC: (datos_plantilla.StrOrden3 != "") ? datos_plantilla.StrOrden3 : Lista_Campo_Orden[0].ID,
+		OrdenAsc: (datos_plantilla.IntOrden3 == 0) ? true : false,
+		CargaDefecto: (datos_plantilla.ApiRest3 == "") ? false : true,
+	},
+	{
+		ID: 4,
+		TieneMaestro: false,
+		Muestra: datos_plantilla.Muestra4,
+		Campo: datos_plantilla.StrCampo4,
+		Texto: datos_plantilla.StrTexto4,
+		Sp: datos_plantilla.IntSp4,
+		Repite: datos_plantilla.IntRepite4,
+		Alto: datos_plantilla.IntAlto4,
+		Borde: datos_plantilla.IntBorde4,
+		OrdenC: (datos_plantilla.StrOrden4 != "") ? datos_plantilla.StrOrden4 : Lista_Campo_Orden[0].ID,
+		OrdenAsc: (datos_plantilla.IntOrden4 == 0) ? true : false,
+		CargaDefecto: (datos_plantilla.ApiRest4 == "") ? false : true,
+	},
+	{
+		ID: 5,
+		TieneMaestro: false,
+		Muestra: datos_plantilla.Muestra5,
+		Campo: datos_plantilla.StrCampo5,
+		Texto: datos_plantilla.StrTexto5,
+		Sp: datos_plantilla.IntSp5,
+		Repite: datos_plantilla.IntRepite5,
+		Alto: datos_plantilla.IntAlto5,
+		Borde: datos_plantilla.IntBorde5,
+		OrdenC: (datos_plantilla.StrOrden5 != "") ? datos_plantilla.StrOrden5 : Lista_Campo_Orden[0].ID,
+		OrdenAsc: (datos_plantilla.IntOrden5 == 0) ? true : false,
+		CargaDefecto: (datos_plantilla.ApiRest5 == "") ? false : true,
+	},
+	{
+		ID: 6,
+		TieneMaestro: false,
+		Muestra: datos_plantilla.Muestra6,
+		Campo: datos_plantilla.StrCampo6,
+		Texto: datos_plantilla.StrTexto6,
+		Sp: datos_plantilla.IntSp6,
+		Repite: datos_plantilla.IntRepite6,
+		Alto: datos_plantilla.IntAlto6,
+		Borde: datos_plantilla.IntBorde6,
+		OrdenC: (datos_plantilla.StrOrden6 != "") ? datos_plantilla.StrOrden6 : Lista_Campo_Orden[0].ID,
+		OrdenAsc: (datos_plantilla.IntOrden6 == 0) ? true : false,
+		CargaDefecto: (datos_plantilla.ApiRest6 == "") ? false : true,
+	},
+	{
+		ID: 7,
+		TieneMaestro: false,
+		Muestra: datos_plantilla.Muestra7,
+		Campo: datos_plantilla.StrCampo7,
+		Texto: datos_plantilla.StrTexto7,
+		Sp: datos_plantilla.IntSp7,
+		Repite: datos_plantilla.IntRepite7,
+		Alto: datos_plantilla.IntAlto7,
+		Borde: datos_plantilla.IntBorde7,
+		OrdenC: (datos_plantilla.StrOrden7 != "") ? datos_plantilla.StrOrden7 : Lista_Campo_Orden[0].ID,
+		OrdenAsc: (datos_plantilla.IntOrden7 == 0) ? true : false,
+		CargaDefecto: (datos_plantilla.ApiRest7 == "") ? false : true,
+	},
+	];
+
+	dataGrid = $("#Informes").dxDataGrid({
+		height: 310,
+		dataSource: listas_plantilla,
+		keyExpr: "ID",
+	}).dxDataGrid("instance");
+
+	//Check
+
+	//Combo
+
+}
