@@ -589,6 +589,18 @@ namespace HGIData.Modelo
         public int IntTiempoSincronizacion { get; set; }
         public string StrTransaccionDocCRM { get; set; }
         public short IntInvUbicacion { get; set; }
+        public string StrParam4Producto { get; set; }
+        public string StrParam5Producto { get; set; }
+        public string StrParam6Producto { get; set; }
+        public string StrParam7Producto { get; set; }
+        public string StrParam8Producto { get; set; }
+        public string StrParam9Producto { get; set; }
+        public short IntParam4ProductoAncho { get; set; }
+        public short IntParam5ProductoAncho { get; set; }
+        public short IntParam6ProductoAncho { get; set; }
+        public short IntParam7ProductoAncho { get; set; }
+        public short IntParam8ProductoAncho { get; set; }
+        public short IntParam9ProductoAncho { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }

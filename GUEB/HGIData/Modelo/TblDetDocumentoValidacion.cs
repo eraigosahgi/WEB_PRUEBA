@@ -21,5 +21,6 @@ namespace HGIData.Modelo
         public decimal IntCantidad { get; set; }
         public decimal IntCantidadDoc { get; set; }
         public decimal IntDiferencia { get; set; }
+        public int IntId { get; set; }
     }
 }

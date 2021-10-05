@@ -119,6 +119,13 @@ namespace HGIData.Modelo
         public System.Guid IdSeguridad { get; set; }
         public short IntIncentivo { get; set; }
         public string StrConceptoPago { get; set; }
+        public string StrParam4 { get; set; }
+        public string StrParam5 { get; set; }
+        public string StrParam6 { get; set; }
+        public string StrParam7 { get; set; }
+        public string StrParam8 { get; set; }
+        public string StrParam9 { get; set; }
+        public string StrDescripcionUrlEcomerce { get; set; }
     
         public virtual TblClases TblClases { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
