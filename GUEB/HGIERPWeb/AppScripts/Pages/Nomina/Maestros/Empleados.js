@@ -8,7 +8,7 @@ AlmacenEmpleados = new DevExpress.data.ArrayStore({
     data: Empleados_Storage
 });
 
-EmpleadosContratos_Storage = [], Tipos_Contratos = [];
+EmpleadosContratos_Storage = [], Tipos_Contratos = [], Tipos_Cotizantes = [];
 AlmacenEmpleadosContratos = new DevExpress.data.ArrayStore({
     key: "IdSeguridad",
     data: EmpleadosContratos_Storage
@@ -912,7 +912,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleado_SNombre").dxTextBox({ value: data.StrSNombre });
         $("#txtEmpleado_Direccion").dxTextBox({ value: data.StrDireccion });
         $("#txtEmpleados_Mail").dxTextBox({ value: data.StrMail });
-        $("#txtEmpleado_Estado").dxRadioGroup({value: datos_estado[SeleccionarItem(datos_estado, data.IntEstado)].Codigo });
+        $("#txtEmpleado_Estado").dxRadioGroup({ value: datos_estado[SeleccionarItem(datos_estado, data.IntEstado)].Codigo });
         Set_TipoId(data.StrTipoId);
         Set_Turno((data.IntTurno == 0) ? "0" : data.IntTurno);
         Set_Ciudad(data.StrCiudadLab);
@@ -1214,26 +1214,32 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                           dataField: "IntTipoContrato",
                           dataType: "int",
                           width: "10%",
-                          validationRules: [{ type: "required", message: 'Es obligatorio selecconar el tipo de contrato', }],
                           lookup: {
                               dataSource: Tipos_Contratos,
                               displayExpr: "Descripcion",
                               valueExpr: "Codigo"
                           },
+                          validationRules: [{ type: "required", message: 'Es obligatorio selecconar el tipo de contrato', }],
 
-                      }, {
+
+                      },
+
+                      {
                           caption: "Cotizante",
                           dataField: "StrTipoCotizante",
-                          dataType: "string",
-                          width: "15%",
-                          validationRules: [{ type: "required", message: 'Es obligatorio selecconar el tipo de contizante.', }],
+                          width: 150,
+                          allowSorting: true,
                           lookup: {
                               dataSource: Tipos_Cotizantes,
-                              displayExpr: "Descripcion",
-                              valueExpr: "Codigo"
+                              valueExpr: "Codigo",
+                              displayExpr: "Descripcion"
                           },
+                          validationRules: [{ type: "required" }],
+                          editCellTemplate: PlantillaEditorCuadroDesplegable
+                      }
 
-                      }, {
+
+                      , {
 
                           caption: "Salario",
                           dataField: "IntSalarioActual",
@@ -1289,6 +1295,36 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     }
 
+    function PlantillaEditorCuadroDesplegable(cellElement, cellInfo) {
+        return $("<div>").dxDropDownBox({
+            dropDownOptions: { width: 700 },
+            dataSource: Tipos_Cotizantes,
+            value: cellInfo.value,
+            valueExpr: "Codigo",
+            displayExpr: "Descripcion",
+            contentTemplate: function (e) {
+                return $("<div>").dxDataGrid({
+                    dataSource: Tipos_Cotizantes,
+                    accessKey: 'IdSeguridad',
+                    remoteOperations: true,
+                    columns: ["Descripcion"],
+                    hoverStateEnabled: true,
+                    scrolling: { mode: "virtual" },
+                    height: 250,
+                    selection: { mode: "single" },
+                    selectedRowKeys: [cellInfo.value],
+                    focusedRowKey: cellInfo.value,
+                    onSelectionChanged: function (selectionChangedArgs) {
+                        e.component.option("value", selectionChangedArgs.selectedRowKeys[value]);
+
+                    }
+
+                })
+            }
+
+
+        });
+    }
 
 
     /* TAB NOMINA*/
