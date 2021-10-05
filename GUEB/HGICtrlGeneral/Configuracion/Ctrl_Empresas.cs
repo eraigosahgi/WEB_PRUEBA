@@ -276,8 +276,8 @@ namespace HGICtrlGeneral
                 objeto.IntPedidosSoloTercero = 1;
                 //objeto.IntPeriodosNom = 24;
                 objeto.StrNovedadProducto = "0";
-                objeto.StrConceptoBasico = "0";
-                objeto.StrConceptoBasicoTurno = "0";
+                //objeto.StrConceptoBasico = "0";
+                //objeto.StrConceptoBasicoTurno = "0";
                 objeto.StrConceptoCesantias = "0";
                 objeto.StrConceptoIntCesantias = "0";
                 objeto.StrConceptoPrima = "0";
