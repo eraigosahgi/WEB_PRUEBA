@@ -8,7 +8,7 @@ AlmacenEmpleados = new DevExpress.data.ArrayStore({
     data: Empleados_Storage
 });
 
-EmpleadosContratos_Storage = [], Tipos_Contratos = [], Tipos_Cotizantes = [];
+EmpleadosContratos_Storage = [], Tipos_Contratos = [];
 AlmacenEmpleadosContratos = new DevExpress.data.ArrayStore({
     key: "IdSeguridad",
     data: EmpleadosContratos_Storage
@@ -1214,32 +1214,28 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                           dataField: "IntTipoContrato",
                           dataType: "int",
                           width: "10%",
+                          validationRules: [{ type: "required", message: 'Es obligatorio selecconar el tipo de contrato', }],
                           lookup: {
                               dataSource: Tipos_Contratos,
                               displayExpr: "Descripcion",
                               valueExpr: "Codigo"
                           },
-                          validationRules: [{ type: "required", message: 'Es obligatorio selecconar el tipo de contrato', }],
 
-
-                      },
-
-                      {
+                      }, {
                           caption: "Cotizante",
                           dataField: "StrTipoCotizante",
-                          width: 150,
-                          allowSorting: true,
+                          dataType: "string",
+                          width: "15%",
                           lookup: {
                               dataSource: Tipos_Cotizantes,
                               valueExpr: "Codigo",
                               displayExpr: "Descripcion"
+
                           },
-                          validationRules: [{ type: "required" }],
+                          validationRules: [{ type: "required", message: 'Es obligatorio selecconar el tipo de contizante.'}],
                           editCellTemplate: PlantillaEditorCuadroDesplegable
-                      }
 
-
-                      , {
+                      }, {
 
                           caption: "Salario",
                           dataField: "IntSalarioActual",
@@ -1295,37 +1291,40 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     }
 
+
     function PlantillaEditorCuadroDesplegable(cellElement, cellInfo) {
         return $("<div>").dxDropDownBox({
             dropDownOptions: { width: 700 },
             dataSource: Tipos_Cotizantes,
             value: cellInfo.value,
-            valueExpr: "Codigo",
             displayExpr: "Descripcion",
+            valueExpr: "Codigo",
             contentTemplate: function (e) {
                 return $("<div>").dxDataGrid({
+                    keyExpr: "Codigo",
                     dataSource: Tipos_Cotizantes,
-                    accessKey: 'IdSeguridad',
                     remoteOperations: true,
                     columns: ["Descripcion"],
                     hoverStateEnabled: true,
                     scrolling: { mode: "virtual" },
-                    height: 250,
+                    height: 500,
                     selection: { mode: "single" },
                     selectedRowKeys: [cellInfo.value],
+                    focusedRowEnabled: true,
                     focusedRowKey: cellInfo.value,
                     onSelectionChanged: function (selectionChangedArgs) {
-                        e.component.option("value", selectionChangedArgs.selectedRowKeys[value]);
-
+                        e.component.option("value", selectionChangedArgs.selectedRowKeys[0]);
+                        cellInfo.setValue(selectionChangedArgs.selectedRowKeys[0]);
+                        if (selectionChangedArgs.selectedRowKeys.length > 0) {
+                            e.component.close();
+                        }
                     }
 
-                })
-            }
-
-
+                });
+            },
         });
-    }
 
+    }
 
     /* TAB NOMINA*/
     //Cargar Grid Pagos
