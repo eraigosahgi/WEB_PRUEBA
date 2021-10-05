@@ -1,4 +1,5 @@
 ﻿using HGICtrlFormatos.Informes;
+using HGICtrlGeneral;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
@@ -198,7 +199,23 @@ namespace HGICtrlFormatos
 			try
 			{
 				objeto_retorno.IdSeguridad = Guid.NewGuid();
+				objeto_retorno.Titulo = condicion_reporte.Titulo_Informe;
 
+				try
+				{
+					Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
+					TblEmpresas datos_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+					if (datos_empresa != null)
+					{
+						objeto_retorno.IntFuenteTam = datos_empresa.StrFuenteTamano;
+						objeto_retorno.StrFuenteNom = datos_empresa.StrFuenteNombre;
+					}
+				}
+				catch (Exception)
+				{
+				}				
+				
 				//************************************ LISTAS ************************************
 				objeto_retorno.Muestra1 = condicion_reporte.AGrupoRep[0].Muestra;
 				objeto_retorno.StrCampo1 = condicion_reporte.AGrupoRep[0].Campo;

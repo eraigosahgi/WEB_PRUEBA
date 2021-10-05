@@ -72,7 +72,7 @@ namespace HGICtrlFormatos.Informes
 			//JAFM
 
 			StrSql = SqlDocumentos(PGrupoReporte);
-			PstrInforme = PGrupoReporte.Informe;
+			PstrInforme = PGrupoReporte.Titulo_Informe;
 			var switchExpr = PGrupoReporte.OptIntervalo;
 			switch (switchExpr)
 			{

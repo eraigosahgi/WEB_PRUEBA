@@ -10,7 +10,9 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 	var txt_hgi_Fecha_Desde_Informe_Documentos = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Documentos = new Date().toDateString();
 	var txt_hgi_Informe_Documentos;
-	var txt_hgi_Plantilla_Documentos;
+	var txt_hgi_Plantilla_Filtros;
+	var txt_hgi_Titulo_Informe;
+	var Ingresar, Editar, Eliminar, titulo_informe_defecto;
 	var txt_hgi_Tipo_Fecha_Informe_Documentos = "Periodo";
 	var txt_hgi_Expresado_En = "Pesos";
 	var combotablaGenerico;
@@ -55,9 +57,18 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		type: "default",
 		onClick: function (e) {
 			cerrarModal('modal_CopiaPlantillaFiltros');
-			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Documentos, txt_hgi_Plantilla_Documentos, txt_hgi_Usuario).then(function (result) {
+			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Documentos, txt_hgi_Plantilla_Filtros, txt_hgi_Usuario).then(function (result) {
 				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Usuario, 'btn btn-success', 'Aceptar');
 			});
+		}
+	});
+
+	$("#txtInformeTitulo").dxTextBox({
+		value: "",
+		showClearButton: true,
+		placeholder: "Título del Informe",
+		onValueChanged: function (data) {
+			txt_hgi_Titulo_Informe = data.value;
 		}
 	});
 
@@ -72,9 +83,20 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			}),
 			displayExpr: "Descripcion",
 			valueExpr: "Opcion",
-
 			onValueChanged: function (data) {
 				txt_hgi_Informe_Documentos = data.value;
+
+				var datos_item = data.component.option('selectedItem');
+				Ingresar = datos_item.Ingresar;
+				Editar = datos_item.Editar;
+				Eliminar = datos_item.Eliminar;
+
+				titulo_informe_defecto = datos_item.Descripcion;
+
+				$("#txtInformeTitulo").dxTextBox({
+					value: titulo_informe_defecto,
+				});
+
 				//*******************
 				Evento_Lista_Informes();
 				//*******************
@@ -90,7 +112,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			onClick: function (e) {
 				if (!txt_hgi_Informe_Documentos)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
-				else if (!txt_hgi_Plantilla_Documentos)
+				else if (!txt_hgi_Plantilla_Filtros)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar o digitar el nombre de plantilla para continuar.", 'btn btn-danger', 'Aceptar');
 				else {
 					var filtros = ConstruirFiltros();
@@ -107,13 +129,11 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			onClick: function (e) {
 				if (!txt_hgi_Informe_Documentos)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
-				else if (!txt_hgi_Plantilla_Documentos)
+				else if (!txt_hgi_Plantilla_Filtros)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
 				else {
-					SrvPlantillas.Eliminar(txt_hgi_Informe_Documentos, txt_hgi_Plantilla_Documentos).then(function (result) {
-
+					SrvPlantillas.Eliminar(txt_hgi_Informe_Documentos, txt_hgi_Plantilla_Filtros).then(function (result) {
 						Evento_Lista_Informes();
-
 					});
 				}
 			}
@@ -126,7 +146,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 
 				if (!txt_hgi_Informe_Documentos)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
-				else if (!txt_hgi_Plantilla_Documentos)
+				else if (!txt_hgi_Plantilla_Filtros)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
 				else {
 					abrirModal("modal_CopiaPlantillaFiltros");
@@ -276,6 +296,10 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			if (txt_hgi_Informe_Documentos) {
 
 				SrvInformes.ObtenerCampos(txt_hgi_Informe_Documentos).then(function (result) {
+					$("#txtInformeTitulo").dxTextBox({
+						value: titulo_informe_defecto,
+					});
+
 					CargarFiltros(result);
 					dataGrid.option({ disabled: false });
 
@@ -288,14 +312,14 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		function CargarPlantillasInforme() {
 			SrvPlantillas.ObtenerPlantillasInforme(txt_hgi_Informe_Documentos).then(function (result) {
 
-				$("#BtnGuardarPlantillaInforme").dxButton({ disabled: (result.Editar) ? false : true });
-				$("#BtnEliminarPlantillaInforme").dxButton({ disabled: (result.Eliminar) ? false : true });
-				$("#BtnCopiarPlantillaInforme").dxButton({ disabled: (result.Editar) ? false : true });
+				$("#BtnGuardarPlantillaInforme").dxButton({ disabled: (Editar) ? false : true });
+				$("#BtnEliminarPlantillaInforme").dxButton({ disabled: (Eliminar) ? false : true });
+				$("#BtnCopiarPlantillaInforme").dxButton({ disabled: (Editar) ? false : true });
 
 				$('#Lista_Plantillas').dxSelectBox({
 					placeholder: "Seleccione una Plantilla",
 					dataSource: new DevExpress.data.ArrayStore({
-						data: result.Datos,
+						data: result,
 						key: "IdSeguridad"
 					}),
 					displayExpr: "Plantilla",
@@ -306,11 +330,11 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 
 						if (data.value != undefined) {
 							var datos_item = data.component.option('selectedItem');
-							txt_hgi_Plantilla_Documentos = datos_item.Plantilla;
+							txt_hgi_Plantilla_Filtros = datos_item.Plantilla;
 
 							CargarPlantillaFiltros(datos_item);
 						} else
-							txt_hgi_Plantilla_Documentos = data.component.option('selectedItem');
+							txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
 					}
 				});
 			});
@@ -356,7 +380,8 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Documentos,
 				Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Documentos,
 				AGrupoRep: dataGrid._options.dataSource,
-				TblPlantilla_Plantilla: txt_hgi_Plantilla_Documentos
+				TblPlantilla_Plantilla: txt_hgi_Plantilla_Filtros,
+				Titulo_Informe: txt_hgi_Titulo_Informe,
 			}
 
 			return reporte;

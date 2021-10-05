@@ -121,7 +121,7 @@ namespace HGICtrlFormatos.Informes
 					return;
 				}
 
-				PstrInforme = PGrupoReporte.Informe;
+				PstrInforme = PGrupoReporte.Titulo_Informe;
 
 				PstrCaracteristicas = "Periodo " + auth.App_Parametros.UsuarioPeriodo + " de " + auth.App_Parametros.UsuarioAnyo;
 
@@ -172,7 +172,7 @@ namespace HGICtrlFormatos.Informes
 				Informe.LlenarArr(VCampos[11], "V.Unit", "VUnitF", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, 15, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 				Informe.LlenarArr(VCampos[12], "V.Total", "VTotalF", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, 15, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 
-				Informe.CrearEnc("Encabezado", 100, nombre_informe, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
+				Informe.CrearEnc("Encabezado", 100, PstrInforme, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
 
 				Informe.StrScript += "Private Valor As Decimal = 0" + Environment.NewLine;
 				Informe.StrScript += "Private VGEntradas As Decimal = 0" + Environment.NewLine;

@@ -5,11 +5,14 @@ var seleccion;
 var indexSeleccionado = 0;
 var IdSeleccionado;
 
-app.controller('InformesCostosController', function InformesCostosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes) {
+app.controller('InformesCostosController', function InformesCostosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvPlantillas) {
 
 	var txt_hgi_Fecha_Desde_Informe_Costos = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Costos = new Date().toDateString();
 	var txt_hgi_Informe_Costos;
+	var txt_hgi_Plantilla_Filtros;
+	var txt_hgi_Titulo_Informe;
+	var Ingresar, Editar, Eliminar, titulo_informe_defecto;
 	var txt_hgi_Tipo_Fecha_Informe_Costos = "Periodo";
 	var txt_hgi_Expresado_En = "Pesos";
 	var txt_hgi_Filtro1 = false;
@@ -21,6 +24,52 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 
 	$('#Lista_Informes').dxSelectBox({
 		placeholder: "",
+	});
+
+	$('#Lista_Plantillas').dxSelectBox({
+		placeholder: "Seleccione una Plantilla",
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'Usuario',
+		Titulo: 'Usuario',
+		urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 1,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.txtPlantillaFiltros_Usuario = Datos;
+	});
+
+	$("#BtnCancelarCopiaPlantillaFiltros").dxButton({
+		icon: "close",
+		text: "Cerrar",
+		type: "normal",
+		onClick: function (e) {
+			cerrarModal('modal_CopiaPlantillaFiltros');
+		}
+	});
+
+	$("#BtnGuardarCopiaPlantillaFiltros").dxButton({
+		icon: "copy",
+		text: "Copiar",
+		type: "default",
+		onClick: function (e) {
+			cerrarModal('modal_CopiaPlantillaFiltros');
+			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Costos, txt_hgi_Plantilla_Filtros, txt_hgi_Usuario).then(function (result) {
+				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Usuario, 'btn btn-success', 'Aceptar');
+			});
+		}
+	});
+
+	$("#txtInformeTitulo").dxTextBox({
+		value: "",
+		showClearButton: true,
+		placeholder: "Título del Informe",
+		onValueChanged: function (data) {
+			txt_hgi_Titulo_Informe = data.value;
+		}
 	});
 
 	//Consultar lista de informes a los que tiene permiso	
@@ -36,21 +85,90 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 			valueExpr: "Opcion",
 			onValueChanged: function (data) {
 				txt_hgi_Informe_Costos = data.value;
-				//*******************
-				if (txt_hgi_Informe_Costos) {
 
-					SrvInformes.ObtenerCamposCostos(txt_hgi_Informe_Costos).then(function (result) {
-						CargarFiltros(result);
-						dataGrid.option({ disabled: false });
-					});
-				}
+				var datos_item = data.component.option('selectedItem');
+				Ingresar = datos_item.Ingresar;
+				Editar = datos_item.Editar;
+				Eliminar = datos_item.Eliminar;
+
+				titulo_informe_defecto = datos_item.Descripcion;
+
+				$("#txtInformeTitulo").dxTextBox({
+					value: titulo_informe_defecto,
+				});
+
+				//*******************
+				Evento_Lista_Informes();
 				//*******************
 			}
 		})
 
 		CargarFiltros();
-
 		dataGrid.option({ disabled: true });
+
+		$("#BtnGuardarPlantillaInforme").dxButton({
+			icon: "save",
+			hint: "Guardar Plantilla",
+			onClick: function (e) {
+				if (!txt_hgi_Informe_Costos)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
+				else if (!txt_hgi_Plantilla_Filtros)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar o digitar el nombre de plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+				else {
+					var filtros = ConstruirFiltros();
+					SrvPlantillas.Guardar(filtros).then(function (result) {
+						CargarPlantillasInforme();
+					});
+				}
+			}
+		});
+
+		$("#BtnEliminarPlantillaInforme").dxButton({
+			icon: "clear",
+			hint: "Eliminar Plantilla",
+			onClick: function (e) {
+				if (!txt_hgi_Informe_Costos)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
+				else if (!txt_hgi_Plantilla_Filtros)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+				else {
+					SrvPlantillas.Eliminar(txt_hgi_Informe_Costos, txt_hgi_Plantilla_Filtros).then(function (result) {
+						Evento_Lista_Informes();
+					});
+				}
+			}
+		});
+
+		$("#BtnCopiarPlantillaInforme").dxButton({
+			icon: "copy",
+			hint: "Copiar Plantilla",
+			onClick: function (e) {
+
+				if (!txt_hgi_Informe_Costos)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
+				else if (!txt_hgi_Plantilla_Filtros)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+				else {
+					abrirModal("modal_CopiaPlantillaFiltros");
+				}
+
+			}
+		});
+
+		$("#BtnCargarPlantillaDefectoInforme").dxButton({
+			icon: "refresh",
+			hint: "Cargar Plantilla Defecto",
+			onClick: function (e) {
+
+				if (!txt_hgi_Informe_Costos)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
+				else {
+					Evento_Lista_Informes();
+					CargarFiltros();
+				}
+
+			}
+		});
 
 		$("#BtnGenerar").dxButton({
 			stylingMode: "contained",
@@ -67,47 +185,7 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 					},
 					success: function (datos) {
 
-						if (dataGrid._options.dataSource[0].TieneMaestro && txt_hgi_Lista_Filtro_1 == "" && dataGrid._options.dataSource[0].Texto != "") {
-							dataGrid._options.dataSource[0].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[1].TieneMaestro && txt_hgi_Lista_Filtro_2 == "" && dataGrid._options.dataSource[1].Texto != "") {
-							dataGrid._options.dataSource[1].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[2].TieneMaestro && txt_hgi_Lista_Filtro_3 == "" && dataGrid._options.dataSource[2].Texto != "") {
-							dataGrid._options.dataSource[2].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[3].TieneMaestro && txt_hgi_Lista_Filtro_4 == "" && dataGrid._options.dataSource[3].Texto != "") {
-							dataGrid._options.dataSource[3].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[4].TieneMaestro && txt_hgi_Lista_Filtro_5 == "" && dataGrid._options.dataSource[4].Texto != "") {
-							dataGrid._options.dataSource[4].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[5].TieneMaestro && txt_hgi_Lista_Filtro_6 == "" && dataGrid._options.dataSource[5].Texto != "") {
-							dataGrid._options.dataSource[5].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[6].TieneMaestro && txt_hgi_Lista_Filtro_7 == "" && dataGrid._options.dataSource[6].Texto != "") {
-							dataGrid._options.dataSource[6].Texto = "*";
-						}
-
-						if (txt_hgi_Tipo_Fecha_Informe_Costos == "Fecha")
-							txt_hgi_Fecha_Hasta_Informe_Costos = txt_hgi_Fecha_Desde_Informe_Costos;
-
-						var reporte = {
-							InformePadre: "2310422",
-							Informe: txt_hgi_Informe_Costos,
-							ExpresadoEn: txt_hgi_Expresado_En,
-							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Costos,
-							Filtro1: txt_hgi_Filtro1,
-							Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Costos,
-							Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Costos,
-							AGrupoRep: dataGrid._options.dataSource
-						}
+						var reporte = ConstruirFiltros();
 
 						OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
 							auth: JSON.stringify(datos),
@@ -208,6 +286,111 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 				txt_hgi_Filtro1 = data.value;
 			}
 		});
+
+		function Evento_Lista_Informes() {
+			if (txt_hgi_Informe_Costos) {
+
+				SrvInformes.ObtenerCamposCostos(txt_hgi_Informe_Costos).then(function (result) {
+					$("#txtInformeTitulo").dxTextBox({
+						value: titulo_informe_defecto,
+					});
+
+					CargarFiltros(result);
+					dataGrid.option({ disabled: false });
+
+					$('#Lista_Plantillas').dxSelectBox({ value: null });
+					CargarPlantillasInforme();
+				});
+			}
+		}
+
+		function CargarPlantillasInforme() {
+			SrvPlantillas.ObtenerPlantillasInforme(txt_hgi_Informe_Costos).then(function (result) {
+
+				$("#BtnGuardarPlantillaInforme").dxButton({ disabled: (Editar) ? false : true });
+				$("#BtnEliminarPlantillaInforme").dxButton({ disabled: (Eliminar) ? false : true });
+				$("#BtnCopiarPlantillaInforme").dxButton({ disabled: (Editar) ? false : true });
+
+				$('#Lista_Plantillas').dxSelectBox({
+					placeholder: "Seleccione una Plantilla",
+					dataSource: new DevExpress.data.ArrayStore({
+						data: result,
+						key: "IdSeguridad"
+					}),
+					displayExpr: "Plantilla",
+					valueExpr: "IdSeguridad",
+					acceptCustomValue: true,
+					searchEnabled: true,
+					onValueChanged: function (data) {
+
+						if (data.value != undefined) {
+							var datos_item = data.component.option('selectedItem');
+							txt_hgi_Plantilla_Filtros = datos_item.Plantilla;
+							CargarPlantillaFiltros(datos_item);
+							CargarFiltrosPorInforme(datos_item);
+						} else
+							txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
+					}
+				});
+			});
+		}
+
+		function CargarFiltrosPorInforme(datos_item) {
+			if (txt_hgi_Informe_Costos == "23104221") {
+
+				$("#ChkFiltro1").dxCheckBox({
+					value: datos_item.IntChk1,
+				});
+			}
+		}
+
+		function ConstruirFiltros() {
+			if (dataGrid._options.dataSource[0].TieneMaestro && txt_hgi_Lista_Filtro_1 == "" && dataGrid._options.dataSource[0].Texto != "") {
+				dataGrid._options.dataSource[0].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[1].TieneMaestro && txt_hgi_Lista_Filtro_2 == "" && dataGrid._options.dataSource[1].Texto != "") {
+				dataGrid._options.dataSource[1].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[2].TieneMaestro && txt_hgi_Lista_Filtro_3 == "" && dataGrid._options.dataSource[2].Texto != "") {
+				dataGrid._options.dataSource[2].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[3].TieneMaestro && txt_hgi_Lista_Filtro_4 == "" && dataGrid._options.dataSource[3].Texto != "") {
+				dataGrid._options.dataSource[3].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[4].TieneMaestro && txt_hgi_Lista_Filtro_5 == "" && dataGrid._options.dataSource[4].Texto != "") {
+				dataGrid._options.dataSource[4].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[5].TieneMaestro && txt_hgi_Lista_Filtro_6 == "" && dataGrid._options.dataSource[5].Texto != "") {
+				dataGrid._options.dataSource[5].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[6].TieneMaestro && txt_hgi_Lista_Filtro_7 == "" && dataGrid._options.dataSource[6].Texto != "") {
+				dataGrid._options.dataSource[6].Texto = "*";
+			}
+
+			if (txt_hgi_Tipo_Fecha_Informe_Costos == "Fecha")
+				txt_hgi_Fecha_Hasta_Informe_Costos = txt_hgi_Fecha_Desde_Informe_Costos;
+
+			var reporte = {
+				InformePadre: "2310422",
+				Informe: txt_hgi_Informe_Costos,
+				ExpresadoEn: txt_hgi_Expresado_En,
+				OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Costos,
+				Filtro1: txt_hgi_Filtro1,
+				Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Costos,
+				Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Costos,
+				AGrupoRep: dataGrid._options.dataSource,
+				TblPlantilla_Plantilla: txt_hgi_Plantilla_Filtros,
+				Titulo_Informe: txt_hgi_Titulo_Informe,
+			}
+
+			return reporte;
+		}
 
 		function CargarFiltros(Lista_Datos) {
 
@@ -512,7 +695,7 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 			$("#ChkFiltro1").dxCheckBox({ visible: false, text: '' });
 
 			if (txt_hgi_Informe_Costos == "23104221") {
-				$("#ChkFiltro1").dxCheckBox({ visible: true, text: 'Solo Kardex' });
+				$("#ChkFiltro1").dxCheckBox({ visible: true, text: 'Solo Kardex', value: false });
 			}
 		}
 
@@ -827,8 +1010,8 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 
 	var Lista_Orden_AZ = [{ ID: true, Descripcion: "A-Z" }, { ID: false, Descripcion: "Z-A" }];
 
-	Lista_Campo_Orden = [{ Campo: "Codigo", ID: "Codigo", },
-	{ Campo: "Descripcion", ID: "Descripcion", }]
+	Lista_Campo_Orden = [{ Campo: "Código", ID: "Codigo", },
+	{ Campo: "Descripción", ID: "Descripcion", }]
 
 });
 

@@ -51,7 +51,7 @@ namespace HGICtrlFormatos.Informes
 			LlenarCombo(PGrupoReporte.GruposReporte.Nivel7);
 
 			StrSql = SqlPlanilladePago(PGrupoReporte);
-			PstrInforme = PGrupoReporte.Informe; //PstrInforme = Forma.Informe.Titulo.Text;
+			PstrInforme = PGrupoReporte.Titulo_Informe; //PstrInforme = Forma.Informe.Titulo.Text;
 
 			Informe.CrearInforme(ref Inf, StrSql, "INFORME", auth, tblempresa);
 
@@ -94,7 +94,7 @@ namespace HGICtrlFormatos.Informes
 				Informe.LlenarArr(VCampos[11], "OBSERVACIONES", PintArr, PintAlto, 0, 0, 2, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			}
 
-			Informe.CrearEnc("Encabezado", 100, nombre_informe, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
+			Informe.CrearEnc("Encabezado", 100, PstrInforme, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
 			Informe.StrScript += "Private Valor As Double = 0" + Environment.NewLine;
 
 			byte i;

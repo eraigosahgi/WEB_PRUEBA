@@ -514,6 +514,10 @@ var _captura_productos = [
 
 function CargarPlantillaFiltros(datos_plantilla) {
 
+	$("#txtInformeTitulo").dxTextBox({
+		value: datos_plantilla.Titulo,
+	});
+
 	var listas_plantilla = [
 	{
 		ID: 1,
@@ -526,7 +530,7 @@ function CargarPlantillaFiltros(datos_plantilla) {
 		Alto: datos_plantilla.IntAlto1,
 		Borde: datos_plantilla.IntBorde1,
 		OrdenC: (datos_plantilla.StrOrden1 != "") ? datos_plantilla.StrOrden1 : Lista_Campo_Orden[0].ID,
-		OrdenAsc: (datos_plantilla.IntOrden1 == 0) ? true : false,
+		OrdenAsc: (datos_plantilla.IntOrden1 == 0) ? false : true,
 		CargaDefecto: (datos_plantilla.ApiRest1 == "") ? false : true,
 	},
 	{
@@ -540,7 +544,7 @@ function CargarPlantillaFiltros(datos_plantilla) {
 		Alto: datos_plantilla.IntAlto2,
 		Borde: datos_plantilla.IntBorde2,
 		OrdenC: (datos_plantilla.StrOrden2 != "") ? datos_plantilla.StrOrden2 : Lista_Campo_Orden[0].ID,
-		OrdenAsc: (datos_plantilla.IntOrden2 == 0) ? true : false,
+		OrdenAsc: (datos_plantilla.IntOrden2 == 0) ? false : true,
 		CargaDefecto: (datos_plantilla.ApiRest2 == "") ? false : true,
 	},
 	{
@@ -554,7 +558,7 @@ function CargarPlantillaFiltros(datos_plantilla) {
 		Alto: datos_plantilla.IntAlto3,
 		Borde: datos_plantilla.IntBorde3,
 		OrdenC: (datos_plantilla.StrOrden3 != "") ? datos_plantilla.StrOrden3 : Lista_Campo_Orden[0].ID,
-		OrdenAsc: (datos_plantilla.IntOrden3 == 0) ? true : false,
+		OrdenAsc: (datos_plantilla.IntOrden3 == 0) ? false : true,
 		CargaDefecto: (datos_plantilla.ApiRest3 == "") ? false : true,
 	},
 	{
@@ -568,7 +572,7 @@ function CargarPlantillaFiltros(datos_plantilla) {
 		Alto: datos_plantilla.IntAlto4,
 		Borde: datos_plantilla.IntBorde4,
 		OrdenC: (datos_plantilla.StrOrden4 != "") ? datos_plantilla.StrOrden4 : Lista_Campo_Orden[0].ID,
-		OrdenAsc: (datos_plantilla.IntOrden4 == 0) ? true : false,
+		OrdenAsc: (datos_plantilla.IntOrden4 == 0) ? false : true,
 		CargaDefecto: (datos_plantilla.ApiRest4 == "") ? false : true,
 	},
 	{
@@ -582,7 +586,7 @@ function CargarPlantillaFiltros(datos_plantilla) {
 		Alto: datos_plantilla.IntAlto5,
 		Borde: datos_plantilla.IntBorde5,
 		OrdenC: (datos_plantilla.StrOrden5 != "") ? datos_plantilla.StrOrden5 : Lista_Campo_Orden[0].ID,
-		OrdenAsc: (datos_plantilla.IntOrden5 == 0) ? true : false,
+		OrdenAsc: (datos_plantilla.IntOrden5 == 0) ? false : true,
 		CargaDefecto: (datos_plantilla.ApiRest5 == "") ? false : true,
 	},
 	{
@@ -596,7 +600,7 @@ function CargarPlantillaFiltros(datos_plantilla) {
 		Alto: datos_plantilla.IntAlto6,
 		Borde: datos_plantilla.IntBorde6,
 		OrdenC: (datos_plantilla.StrOrden6 != "") ? datos_plantilla.StrOrden6 : Lista_Campo_Orden[0].ID,
-		OrdenAsc: (datos_plantilla.IntOrden6 == 0) ? true : false,
+		OrdenAsc: (datos_plantilla.IntOrden6 == 0) ? false : true,
 		CargaDefecto: (datos_plantilla.ApiRest6 == "") ? false : true,
 	},
 	{
@@ -610,7 +614,7 @@ function CargarPlantillaFiltros(datos_plantilla) {
 		Alto: datos_plantilla.IntAlto7,
 		Borde: datos_plantilla.IntBorde7,
 		OrdenC: (datos_plantilla.StrOrden7 != "") ? datos_plantilla.StrOrden7 : Lista_Campo_Orden[0].ID,
-		OrdenAsc: (datos_plantilla.IntOrden7 == 0) ? true : false,
+		OrdenAsc: (datos_plantilla.IntOrden7 == 0) ? false : true,
 		CargaDefecto: (datos_plantilla.ApiRest7 == "") ? false : true,
 	},
 	];
@@ -621,8 +625,32 @@ function CargarPlantillaFiltros(datos_plantilla) {
 		keyExpr: "ID",
 	}).dxDataGrid("instance");
 
+
 	//Check
+	/*$("#ChkFiltro1").dxCheckBox({
+		value: datos_plantilla.IntChk1,
+	});
+
+	$("#ChkFiltro2").dxCheckBox({
+		value: datos_plantilla.IntChk2,
+	});
+
+	$("#ChkFiltro3").dxCheckBox({
+		value: datos_plantilla.IntChk3,
+	});
+
+	$("#ChkFiltro4").dxCheckBox({
+		value: datos_plantilla.IntChk4,
+	});
 
 	//Combo
-
+	$("#CboColumna1").dxSelectBox({ value: datos_plantilla.StrCol1 });
+	$("#CboColumna2").dxSelectBox({ value: datos_plantilla.StrCol2 });
+	$("#CboColumna3").dxSelectBox({ value: datos_plantilla.StrCol3 });
+	$("#CboColumna4").dxSelectBox({ value: datos_plantilla.StrCol4 });
+	$("#CboColumna5").dxSelectBox({ value: datos_plantilla.StrCol5 });
+	$("#CboColumna6").dxSelectBox({ value: datos_plantilla.StrCol6 });
+	$("#CboColumna7").dxSelectBox({ value: datos_plantilla.StrCol7 });
+	$("#CboColumna8").dxSelectBox({ value: datos_plantilla.StrCol8 });
+	$("#CboColumna9").dxSelectBox({ value: datos_plantilla.StrCol9 });*/
 }

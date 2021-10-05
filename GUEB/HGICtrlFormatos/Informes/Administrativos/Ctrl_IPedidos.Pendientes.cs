@@ -87,7 +87,7 @@ namespace HGICtrlFormatos.Informes
 			StrSql = SqlPendientescantidadDetalle(PGrupoReporte);
 
 			// PstrInforme = "Informe de " & Forma.Informe.CboInforme.Text & "   " & Forma.HgiReadioGrupo1.EditValue
-			PstrInforme = PGrupoReporte.Informe;
+			PstrInforme = PGrupoReporte.Titulo_Informe;
 			PstrCaracteristicas = "Periodo " + auth.App_Parametros.UsuarioPeriodo + " de " + auth.App_Parametros.UsuarioAnyo;
 
 			switch (PGrupoReporte.OptIntervalo)
@@ -138,7 +138,7 @@ namespace HGICtrlFormatos.Informes
 			if (PGrupoReporte.Filtro3)
 				Informe.LlenarArr(VCampos[11], "OBSERVACIONES", PintArr, PintAlto, 0, 0, 2, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 
-			Informe.CrearEnc("Encabezado", 100, nombre_informe, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
+			Informe.CrearEnc("Encabezado", 100, PstrInforme, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
 
 			Informe.StrScript += "Private Valor As Double = 0" + Environment.NewLine;
 

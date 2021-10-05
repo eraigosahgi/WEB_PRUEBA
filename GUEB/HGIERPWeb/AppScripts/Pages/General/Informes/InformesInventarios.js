@@ -1,9 +1,12 @@
 ﻿
-app.controller('InformesInventariosController', function InformesInventariosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvEmpresas) {
+app.controller('InformesInventariosController', function InformesInventariosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvEmpresas, SrvPlantillas) {
 
 	var txt_hgi_Fecha_Desde_Informe_Inventario = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Inventario = new Date().toDateString();
 	var txt_hgi_Informe_Inventario;
+	var txt_hgi_Plantilla_Filtros;
+	var txt_hgi_Titulo_Informe;
+	var Ingresar, Editar, Eliminar, titulo_informe_defecto;
 	var txt_hgi_Tipo_Fecha_Informe_Inventario = "Periodo";
 	var txt_hgi_Expresado_En = "Pesos";
 
@@ -17,9 +20,54 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 	$('#lbltituloPagina').text("Informes de Inventarios");
 	$('#lblRutaPagina').text("Informes");
 
-
 	$('#Lista_Informes').dxSelectBox({
 		placeholder: "",
+	});
+
+	$('#Lista_Plantillas').dxSelectBox({
+		placeholder: "Seleccione una Plantilla",
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Nombre: 'Usuario',
+		Titulo: 'Usuario',
+		urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 1,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.txtPlantillaFiltros_Usuario = Datos;
+	});
+
+	$("#BtnCancelarCopiaPlantillaFiltros").dxButton({
+		icon: "close",
+		text: "Cerrar",
+		type: "normal",
+		onClick: function (e) {
+			cerrarModal('modal_CopiaPlantillaFiltros');
+		}
+	});
+
+	$("#BtnGuardarCopiaPlantillaFiltros").dxButton({
+		icon: "copy",
+		text: "Copiar",
+		type: "default",
+		onClick: function (e) {
+			cerrarModal('modal_CopiaPlantillaFiltros');
+			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Inventario, txt_hgi_Plantilla_Filtros, txt_hgi_Usuario).then(function (result) {
+				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Usuario, 'btn btn-success', 'Aceptar');
+			});
+		}
+	});
+
+	$("#txtInformeTitulo").dxTextBox({
+		value: "",
+		showClearButton: true,
+		placeholder: "Título del Informe",
+		onValueChanged: function (data) {
+			txt_hgi_Titulo_Informe = data.value;
+		}
 	});
 
 	//Consultar lista de informes a los que tiene permiso	
@@ -36,21 +84,90 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 
 			onValueChanged: function (data) {
 				txt_hgi_Informe_Inventario = data.value;
-				//*******************
-				if (txt_hgi_Informe_Inventario) {
 
-					SrvInformes.ObtenerCamposInventarios(txt_hgi_Informe_Inventario).then(function (result) {
-						CargarFiltros(result);
-						dataGrid.option({ disabled: false });
-					});
-				}
+				var datos_item = data.component.option('selectedItem');
+				Ingresar = datos_item.Ingresar;
+				Editar = datos_item.Editar;
+				Eliminar = datos_item.Eliminar;
+
+				titulo_informe_defecto = datos_item.Descripcion;
+
+				$("#txtInformeTitulo").dxTextBox({
+					value: titulo_informe_defecto,
+				});
+
+				//*******************
+				Evento_Lista_Informes();
 				//*******************
 			}
 		})
 
 		CargarFiltros();
-
 		dataGrid.option({ disabled: true });
+
+		$("#BtnGuardarPlantillaInforme").dxButton({
+			icon: "save",
+			hint: "Guardar Plantilla",
+			onClick: function (e) {
+				if (!txt_hgi_Informe_Inventario)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
+				else if (!txt_hgi_Plantilla_Filtros)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar o digitar el nombre de plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+				else {
+					var filtros = ConstruirFiltros();
+					SrvPlantillas.Guardar(filtros).then(function (result) {
+						CargarPlantillasInforme();
+					});
+				}
+			}
+		});
+
+		$("#BtnEliminarPlantillaInforme").dxButton({
+			icon: "clear",
+			hint: "Eliminar Plantilla",
+			onClick: function (e) {
+				if (!txt_hgi_Informe_Inventario)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
+				else if (!txt_hgi_Plantilla_Filtros)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+				else {
+					SrvPlantillas.Eliminar(txt_hgi_Informe_Inventario, txt_hgi_Plantilla_Filtros).then(function (result) {
+						Evento_Lista_Informes();
+					});
+				}
+			}
+		});
+
+		$("#BtnCopiarPlantillaInforme").dxButton({
+			icon: "copy",
+			hint: "Copiar Plantilla",
+			onClick: function (e) {
+
+				if (!txt_hgi_Informe_Inventario)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
+				else if (!txt_hgi_Plantilla_Filtros)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+				else {
+					abrirModal("modal_CopiaPlantillaFiltros");
+				}
+
+			}
+		});
+
+		$("#BtnCargarPlantillaDefectoInforme").dxButton({
+			icon: "refresh",
+			hint: "Cargar Plantilla Defecto",
+			onClick: function (e) {
+
+				if (!txt_hgi_Informe_Inventario)
+					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
+				else {
+					Evento_Lista_Informes();
+					CargarFiltros();
+				}
+
+			}
+		});
 
 		$("#BtnGenerar").dxButton({
 			stylingMode: "contained",
@@ -67,57 +184,7 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 					},
 					success: function (datos) {
 
-
-						if (dataGrid._options.dataSource[0].TieneMaestro && txt_hgi_Lista_Filtro_1 == "" && dataGrid._options.dataSource[0].Texto != "") {
-							dataGrid._options.dataSource[0].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[1].TieneMaestro && txt_hgi_Lista_Filtro_2 == "" && dataGrid._options.dataSource[1].Texto != "") {
-							dataGrid._options.dataSource[1].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[2].TieneMaestro && txt_hgi_Lista_Filtro_3 == "" && dataGrid._options.dataSource[2].Texto != "") {
-							dataGrid._options.dataSource[2].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[3].TieneMaestro && txt_hgi_Lista_Filtro_4 == "" && dataGrid._options.dataSource[3].Texto != "") {
-							dataGrid._options.dataSource[3].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[4].TieneMaestro && txt_hgi_Lista_Filtro_5 == "" && dataGrid._options.dataSource[4].Texto != "") {
-							dataGrid._options.dataSource[4].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[5].TieneMaestro && txt_hgi_Lista_Filtro_6 == "" && dataGrid._options.dataSource[5].Texto != "") {
-							dataGrid._options.dataSource[5].Texto = "*";
-						}
-
-						if (dataGrid._options.dataSource[6].TieneMaestro && txt_hgi_Lista_Filtro_7 == "" && dataGrid._options.dataSource[6].Texto != "") {
-							dataGrid._options.dataSource[6].Texto = "*";
-						}
-
-						if (txt_hgi_Tipo_Fecha_Informe_Inventario == "Fecha")
-							txt_hgi_Fecha_Hasta_Informe_Inventario = txt_hgi_Fecha_Desde_Informe_Inventario;
-
-						var reporte = {
-							InformePadre: "2310413",
-							Informe: txt_hgi_Informe_Inventario,
-							ExpresadoEn: txt_hgi_Expresado_En,
-							OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Inventario,
-							Filtro1: txt_hgi_Filtro1,
-							Filtro2: txt_hgi_Filtro2,
-							Filtro3: txt_hgi_Filtro3,
-							Filtro4: txt_hgi_Filtro4,
-							RgTipo1: txt_hgi_RgTipo1,
-							Combo1: txt_hgi_Columna1,
-							Combo2: txt_hgi_Columna2,
-							Combo3: txt_hgi_Columna3,
-							Combo4: txt_hgi_Columna4,
-							Texto1: txt_hgi_Texto1,
-							Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Inventario,
-							Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Inventario,
-							AGrupoRep: dataGrid._options.dataSource
-						}
+						var reporte = ConstruirFiltros();
 
 						OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
 							auth: JSON.stringify(datos),
@@ -290,6 +357,159 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 				txt_hgi_RgTipo1 = data.value;
 			},
 		});
+
+		function Evento_Lista_Informes() {
+			if (txt_hgi_Informe_Inventario) {
+
+				SrvInformes.ObtenerCamposInventarios(txt_hgi_Informe_Inventario).then(function (result) {
+					$("#txtInformeTitulo").dxTextBox({
+						value: titulo_informe_defecto,
+					});
+
+					CargarFiltros(result);
+					dataGrid.option({ disabled: false });
+
+					$('#Lista_Plantillas').dxSelectBox({ value: null });
+					CargarPlantillasInforme();
+				});
+			}
+		}
+
+		function CargarPlantillasInforme() {
+			SrvPlantillas.ObtenerPlantillasInforme(txt_hgi_Informe_Inventario).then(function (result) {
+
+				$("#BtnGuardarPlantillaInforme").dxButton({ disabled: (Editar) ? false : true });
+				$("#BtnEliminarPlantillaInforme").dxButton({ disabled: (Eliminar) ? false : true });
+				$("#BtnCopiarPlantillaInforme").dxButton({ disabled: (Editar) ? false : true });
+
+				$('#Lista_Plantillas').dxSelectBox({
+					placeholder: "Seleccione una Plantilla",
+					dataSource: new DevExpress.data.ArrayStore({
+						data: result,
+						key: "IdSeguridad"
+					}),
+					displayExpr: "Plantilla",
+					valueExpr: "IdSeguridad",
+					acceptCustomValue: true,
+					searchEnabled: true,
+					onValueChanged: function (data) {
+
+						if (data.value != undefined) {
+							var datos_item = data.component.option('selectedItem');
+							txt_hgi_Plantilla_Filtros = datos_item.Plantilla;
+
+							CargarPlantillaFiltros(datos_item);
+
+						} else
+							txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
+					}
+				});
+			});
+		}
+
+		function CargarFiltrosPorInforme(datos_item) {
+			if (txt_hgi_Informe_Inventario == "23104134") {
+				$("#ChkFiltro1").dxCheckBox({
+					value: datos_item.IntChk1,
+				});
+
+				$("#ChkFiltro2").dxCheckBox({
+					value: datos_item.IntChk2,
+				});
+
+				$("#ChkFiltro3").dxCheckBox({
+					value: datos_item.IntChk3,
+				});
+			}
+
+			if (txt_hgi_Informe_Inventario == "23104132") {
+				$("#ChkFiltro1").dxCheckBox({
+					value: datos_item.IntChk1,
+				});
+
+				$("#ChkFiltro2").dxCheckBox({
+					value: datos_item.IntChk2,
+				});
+
+				$("#ChkFiltro3").dxCheckBox({
+					value: datos_item.IntChk3,
+				});
+
+				$("#ChkFiltro4").dxCheckBox({
+					value: datos_item.IntChk4,
+				});
+
+				$("#CboColumna1").dxSelectBox({ value: datos_item.StrCol1 });
+				$("#CboColumna2").dxSelectBox({ value: datos_item.StrCol2 });
+				$("#CboColumna3").dxSelectBox({ value: datos_item.StrCol3 });
+				$("#CboColumna4").dxSelectBox({ value: datos_item.StrCol4 });
+
+				$("#TxtTexto1").dxNumberBox({ value: datos_item.StrTxt1 });
+			}
+
+			if (txt_hgi_Informe_Inventario == "23104131") {
+				$("#ChkFiltro1").dxCheckBox({
+					value: datos_item.IntChk1,
+				});
+			}
+		}
+
+		function ConstruirFiltros() {
+			if (dataGrid._options.dataSource[0].TieneMaestro && txt_hgi_Lista_Filtro_1 == "" && dataGrid._options.dataSource[0].Texto != "") {
+				dataGrid._options.dataSource[0].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[1].TieneMaestro && txt_hgi_Lista_Filtro_2 == "" && dataGrid._options.dataSource[1].Texto != "") {
+				dataGrid._options.dataSource[1].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[2].TieneMaestro && txt_hgi_Lista_Filtro_3 == "" && dataGrid._options.dataSource[2].Texto != "") {
+				dataGrid._options.dataSource[2].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[3].TieneMaestro && txt_hgi_Lista_Filtro_4 == "" && dataGrid._options.dataSource[3].Texto != "") {
+				dataGrid._options.dataSource[3].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[4].TieneMaestro && txt_hgi_Lista_Filtro_5 == "" && dataGrid._options.dataSource[4].Texto != "") {
+				dataGrid._options.dataSource[4].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[5].TieneMaestro && txt_hgi_Lista_Filtro_6 == "" && dataGrid._options.dataSource[5].Texto != "") {
+				dataGrid._options.dataSource[5].Texto = "*";
+			}
+
+			if (dataGrid._options.dataSource[6].TieneMaestro && txt_hgi_Lista_Filtro_7 == "" && dataGrid._options.dataSource[6].Texto != "") {
+				dataGrid._options.dataSource[6].Texto = "*";
+			}
+
+			if (txt_hgi_Tipo_Fecha_Informe_Inventario == "Fecha")
+				txt_hgi_Fecha_Hasta_Informe_Inventario = txt_hgi_Fecha_Desde_Informe_Inventario;
+
+			var reporte = {
+				InformePadre: "2310413",
+				Informe: txt_hgi_Informe_Inventario,
+				ExpresadoEn: txt_hgi_Expresado_En,
+				OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Inventario,
+				Filtro1: txt_hgi_Filtro1,
+				Filtro2: txt_hgi_Filtro2,
+				Filtro3: txt_hgi_Filtro3,
+				Filtro4: txt_hgi_Filtro4,
+				RgTipo1: txt_hgi_RgTipo1,
+				Combo1: txt_hgi_Columna1,
+				Combo2: txt_hgi_Columna2,
+				Combo3: txt_hgi_Columna3,
+				Combo4: txt_hgi_Columna4,
+				Texto1: txt_hgi_Texto1,
+				Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Inventario,
+				Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Inventario,
+				AGrupoRep: dataGrid._options.dataSource,
+				TblPlantilla_Plantilla: txt_hgi_Plantilla_Filtros,
+				Titulo_Informe: txt_hgi_Titulo_Informe,
+			}
+
+			return reporte;
+		}
 
 		function CargarFiltros(Lista_Datos) {
 
@@ -607,9 +827,9 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 
 			if (txt_hgi_Informe_Inventario == "23104134") {
 				$("#RBFechas").dxRadioGroup({ disabled: true });
-				$("#ChkFiltro1").dxCheckBox({ visible: true, text: 'Físico' });
+				$("#ChkFiltro1").dxCheckBox({ visible: true, text: 'Físico', value: false });
 				$("#ChkFiltro2").dxCheckBox({ visible: true, text: 'Solo Diferencias', value: true });
-				$("#ChkFiltro3").dxCheckBox({ visible: true, text: 'Observaciones' });
+				$("#ChkFiltro3").dxCheckBox({ visible: true, text: 'Observaciones', value: false });
 				$("#RgTipo1").dxRadioGroup({ visible: true, items: datos_RgTipo1_23104134, value: datos_RgTipo1_23104134[0].Codigo });
 			}
 
@@ -617,20 +837,20 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 				$("#RBFechas").dxRadioGroup({ disabled: true });
 				$("#ChkFiltro1").dxCheckBox({ visible: true, text: 'Saldo Positivo', value: true });
 				$("#ChkFiltro2").dxCheckBox({ visible: true, text: 'Saldo Negativo', value: true });
-				$("#ChkFiltro3").dxCheckBox({ visible: true, text: 'Sin Saldo' });
+				$("#ChkFiltro3").dxCheckBox({ visible: true, text: 'Sin Saldo', value: false });
 				$("#ChkFiltro4").dxCheckBox({ visible: true, text: 'Valoriza', value: true });
 
 				SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
 					var lista_combo1 = ["", "CodAlterno", "Ean", "Grupo", "Unidad", "Lote", "Ubicacion", "Ubic_Lote", response.StrParam1Producto, response.StrParam2Producto, response.StrParam3Producto];
 					$('#LblCboColumna1').text("Col 3");
-					$("#CboColumna1").dxSelectBox({ visible: true, items: lista_combo1 });
+					$("#CboColumna1").dxSelectBox({ visible: true, items: lista_combo1, value: "" });
 				});
 
 				$('#LblCboColumna2').text("Col 5");
-				$("#CboColumna2").dxSelectBox({ visible: true, items: datos_CboColumna4_23104132 });
+				$("#CboColumna2").dxSelectBox({ visible: true, items: datos_CboColumna4_23104132, value: "" });
 
 				$('#LblCboColumna3').text("Col 6");
-				$("#CboColumna3").dxSelectBox({ visible: true, items: datos_CboColumna4_23104132 });
+				$("#CboColumna3").dxSelectBox({ visible: true, items: datos_CboColumna4_23104132, value: "" });
 
 				$('#LblCboColumna4').text("");
 				$("#CboColumna4").dxSelectBox({ visible: true, items: datos_CboColumna4_23104132, value: "Costo" });
@@ -638,6 +858,7 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 				$('#LblTxtTexto1').text("Cantidad <");
 				$("#TxtTexto1").dxNumberBox({ visible: true, value: 0 });
 			}
+
 			if (txt_hgi_Informe_Inventario == "23104131") {
 				$("#RBFechas").dxRadioGroup({ disabled: false });
 				$("#ChkFiltro1").dxCheckBox({ visible: true, text: 'Solo Cantidad', value: false });
@@ -976,14 +1197,8 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 	}
 	];
 
-	Lista_Campo_Orden = [
-	{
-		Campo: "Codigo",
-		ID: "Codigo",
-	}, {
-		Campo: "Descripcion",
-		ID: "Descripcion",
-	}]
+	Lista_Campo_Orden = [{ Campo: "Código", ID: "Codigo", },
+{ Campo: "Descripción", ID: "Descripcion", }]
 
 	var datos_RgTipo1_23104134 = [{ Codigo: 0, Descripcion: 'Faltantes', }, { Codigo: 1, Descripcion: 'Sobrantes', }, { Codigo: 2, Descripcion: 'Ambos', }]
 

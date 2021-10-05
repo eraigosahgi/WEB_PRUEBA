@@ -61,7 +61,7 @@ namespace HGICtrlFormatos.Informes
 			LlenarCombo(PGrupoReporte.GruposReporte.Nivel7);
 
 			StrSql = SqlBanco(PGrupoReporte);
-			PstrInforme = PGrupoReporte.Informe;
+			PstrInforme = PGrupoReporte.Titulo_Informe;
 
 			PstrCaracteristicas = "Periodo " + autenticacion.App_Parametros.UsuarioPeriodo + " de " + autenticacion.App_Parametros.UsuarioAnyo;
 
@@ -85,7 +85,7 @@ namespace HGICtrlFormatos.Informes
 			Informe.LlenarArr(VCampos[7], "ABONO", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			Informe.LlenarArr(VCampos[8], "CARGO", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 			Informe.LlenarArr(VCampos[9], "SALDO", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
-			Informe.CrearEnc("Encabezado", 100, nombre_informe, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
+			Informe.CrearEnc("Encabezado", 100, PstrInforme, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
 
 			Array.Resize(ref Informe.ACampos, 0);
 			//AMTR PintAlto = Forma.GrupoReporte.Nivel1.TxtAlto.Text;			

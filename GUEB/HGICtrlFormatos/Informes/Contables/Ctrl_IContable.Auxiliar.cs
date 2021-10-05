@@ -88,7 +88,7 @@ namespace HGICtrlFormatos.Informes
 				LlenarCombo(PGrupoReporte.GruposReporte.Nivel7);
 
 				StrSql = SqlAuxiliar(PGrupoReporte);
-				PstrInforme = PGrupoReporte.Informe; //PstrInforme = Forma.Informe.Titulo.Text;
+				PstrInforme = PGrupoReporte.Titulo_Informe; //PstrInforme = Forma.Informe.Titulo.Text;
 
 				if (PGrupoReporte.OptIntervalo.Equals("Periodo"))
 					PstrCaracteristicas = "Periodo " + auth.App_Parametros.UsuarioPeriodo + " de " + auth.App_Parametros.UsuarioAnyo;
@@ -144,7 +144,7 @@ namespace HGICtrlFormatos.Informes
 				if (PGrupoReporte.Filtro1)
 					Informe.LlenarArr(VCampos[7], "BASE", "Col5", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 
-				Informe.CrearEnc("Encabezado", 100, nombre_informe, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
+				Informe.CrearEnc("Encabezado", 100, PstrInforme, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
 
 				Informe.StrScript += "Private Valor As Double = 0" + Environment.NewLine;
 				Informe.StrScript += "Private VSaldoAnt As Double = 0" + Environment.NewLine;

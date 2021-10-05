@@ -112,7 +112,7 @@ namespace HGICtrlFormatos.Informes
 				StrSql = SqlCarteraXEdades(PTercero, PGrupoReporte);
 
 				// PstrInforme = "Informe de " & Forma.Informe.CboInforme.Text & "   " & Forma.HgiReadioGrupo1.EditValue
-				PstrInforme = PGrupoReporte.Informe;
+				PstrInforme = PGrupoReporte.Titulo_Informe;
 
 				PstrCaracteristicas = "Periodo " + auth.App_Parametros.UsuarioPeriodo + " de " + auth.App_Parametros.UsuarioAnyo;
 
@@ -151,7 +151,7 @@ namespace HGICtrlFormatos.Informes
 						}
 				}
 
-				Informe.CrearEnc("Encabezado", 100, nombre_informe, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
+				Informe.CrearEnc("Encabezado", 100, PstrInforme, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
 
 				Informe.StrScript += "Private Valor As Double = 0" + Environment.NewLine;
 

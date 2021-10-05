@@ -74,7 +74,7 @@ namespace HGICtrlFormatos.Informes
 
 			StrSql = SqlPagos(PGrupoReporte);
 
-			PstrInforme = nombre_informe + "   " + PGrupoReporte.RgTipoCartera;
+			PstrInforme = PGrupoReporte.Titulo_Informe + "   " + PGrupoReporte.RgTipoCartera;
 
 			PstrCaracteristicas = "Periodo " + autenticacion.App_Parametros.UsuarioPeriodo + " de " + autenticacion.App_Parametros.UsuarioAnyo;
 

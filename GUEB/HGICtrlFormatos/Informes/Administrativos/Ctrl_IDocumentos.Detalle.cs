@@ -105,7 +105,7 @@ namespace HGICtrlFormatos.Informes
 			LlenarCombo(PGrupoReporte.GruposReporte.Nivel7);
 
 			StrSql = SqlDetalle(PGrupoReporte);
-			PstrInforme = PGrupoReporte.Informe;
+			PstrInforme = PGrupoReporte.Titulo_Informe;
 
 			switch (PGrupoReporte.OptIntervalo)
 			{

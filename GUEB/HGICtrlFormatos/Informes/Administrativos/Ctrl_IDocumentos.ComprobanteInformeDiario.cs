@@ -89,7 +89,7 @@ namespace HGICtrlFormatos.Informes
 			QryDocsComprobanteDiario(PGrupoReporte);
 			StrSql = SqlComprobanteDiario(PGrupoReporte);
 
-			PstrInforme = PGrupoReporte.Informe; //PstrInforme = Forma.Informe.Titulo.Text;
+			PstrInforme = PGrupoReporte.Titulo_Informe; //PstrInforme = Forma.Informe.Titulo.Text;
 
 			switch (PGrupoReporte.OptIntervalo)
 			{
@@ -147,7 +147,7 @@ namespace HGICtrlFormatos.Informes
 
 			Informe.LlenarArr(VCampos[10], PGrupoReporte.Combo6, "Col6", PintArr, PintAlto, 0, 0, 1, 0, PFuente, PTamano, true, Cl_VariablesGlobales.BordeTit, Cl_VariablesGlobales.ColorIFondoTit, Cl_VariablesGlobales.ColorITexto, Cl_VariablesGlobales.ColorIBorde, 0, "", false);
 
-			Informe.CrearEnc("Encabezado", 100, nombre_informe, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
+			Informe.CrearEnc("Encabezado", 100, PstrInforme, PstrCaracteristicas, Informe.ACampos, true, true, PFuente, PTamano);
 
 			Informe.StrScript += "Private Valor As Double = 0" + Environment.NewLine;
 
