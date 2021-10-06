@@ -3,6 +3,14 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 	//REVISAR ORDERBY EN CONSULTA DE PRODUCTOS.
 
+
+	$rootScope.consultarDetalleProducto = function (codigo, plantilla_params, control_params) {
+		var plantilla = plantilla_params;
+		var control_params = control_params;
+		document.location = "/Views/Pages/Ecommerce/Producto.html?ID=" + codigo
+		//window.open("/Views/Pages/Ecommerce/Producto.html?ID=" + codigo, "_self");
+	}
+
 	var contador = 0;
 	var id_comprador = "00000000-0000-0000-0000-000000000000", lista_productos = [], lista_seleccion = [], codigo_categoria = "*", codigo_parametro1 = "*", numero_pagina = 0, cantidad_omision = 0, cantidad_registros = 18,
 	filtra_precios = false, menor_precio = 0, mayor_precio = 0, tipo_filtro = 0, texto_busqueda = "*", orden_datos = 0, codigo_transaccion = "", plantilla_ecommerce, precio_tercero = false, actualiza_prm1 = true;
@@ -426,6 +434,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							ProductoAgotado: response[i].ProductoAgotado,
 							CantidadNoDisponible: response[i].CantidadNoDisponible,
 							MensajeDisponibilidad: response[i].MensajeDisponibilidad,
+							StrDescripcionUrlEcomerce: response[i].StrDescripcionUrlEcomerce
 						};
 
 						lista_productos.push(data);
@@ -617,8 +626,13 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			var seleccion_session = [];
 			seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
 
-			var id_dxNumber = "CantPlantilla" + plantilla_ecommerce + datos_producto.CodigoControl;
-			var cantidad_item = $("#" + id_dxNumber).dxNumberBox('instance').option('value');
+			var cantidad_item = 0;
+			try {
+				var id_dxNumber = "CantPlantilla" + plantilla_ecommerce + datos_producto.CodigoControl;
+				cantidad_item = $("#" + id_dxNumber).dxNumberBox('instance').option('value');
+			} catch (e) {
+				cantidad_item = $("#intcantidad").dxNumberBox('instance').option('value');
+			}
 
 			if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
 				i = 0;

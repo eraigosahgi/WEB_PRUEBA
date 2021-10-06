@@ -53,6 +53,8 @@ namespace HGICtrlAdministrativo.Productos
 			public bool ProductoAgotado { get; set; }
 			public bool CantidadNoDisponible { get; set; }
 			public string MensajeDisponibilidad { get; set; }
+			public string StrDescripcionUrlEcomerce { get; set; }
+
 		}
 
 		public class Imagenes
@@ -100,7 +102,7 @@ namespace HGICtrlAdministrativo.Productos
 			}
 			else
 			{
-				
+
 				Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
 				double lista_precio = proceso_admin.ObtenerListaPrecioP(codigo_producto, identificacion_tercero, bodega, vinculado);
 
@@ -277,10 +279,16 @@ namespace HGICtrlAdministrativo.Productos
 		/// <param name="orden_datos">1: ordena por código - 2: ordena por descripción - 3: ordena por precio (no disponible)</param>
 		/// <param name="precio_tercero">indica si los precios serán cargados por tercero</param>
 		/// <returns></returns>
-		public List<ProductoEcommerce> ConsultarEcommerce(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false, int cantidad_seleccion = 0)
+		public List<ProductoEcommerce> ConsultarEcommerce(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false, int cantidad_seleccion = 0, string descripcion_url_ecomerce = "*")
 		{
 			try
 			{
+
+				if (descripcion_url_ecomerce.Equals("undefined") || descripcion_url_ecomerce.Equals(""))
+				{
+					descripcion_url_ecomerce = "*";
+				}
+
 				List<TblProductos> datos_retorno = new List<TblProductos>();
 
 				TblTransacciones transaccion = new TblTransacciones();
@@ -339,24 +347,41 @@ namespace HGICtrlAdministrativo.Productos
 					codigos_categorias = codigos_categorias.Distinct().ToList();
 				}
 
-				IEnumerable<TblProductos> productos = (from producto in context.TblProductos
-													   join categoria in context.TblProductosXCategoria on producto.StrIdProducto equals categoria.StrProducto
-													   join categoria_prod in context.TblCategoriasProd on categoria.StrCategoria equals categoria_prod.StrIdCategoria
-													   join categoria_padre in context.TblCategoriasProd on categoria_prod.StrIdCategoriaPadre equals categoria_padre.StrIdCategoria
-													   join parametro1 in context.TblProdParametro1 on producto.StrPParametro1 equals parametro1.StrIdPParametro1
-													   where producto.IntHabilitarProd == 1 && producto.IntVigente == 1 && categoria.IntValor.Value == true
-													   && (codigos_productos.Contains(producto.StrIdProducto) || codigo_producto.Equals("*"))
-													   && (codigos_categorias.Contains(categoria.StrCategoria) || codigo_categoria.Equals("*"))
-													   && (codigos_parametros1.Contains(parametro1.StrIdPParametro1) || codigo_parametro1.Equals("*"))
-													   && ((texto_filtro != "*") ?
-													   producto.StrIdProducto.Contains(texto_filtro) ||
-													   producto.StrDescripcion.Contains(texto_filtro) ||
-													   categoria_prod.StrDescripcion.Contains(texto_filtro) ||
-													   categoria_padre.StrDescripcion.Contains(texto_filtro) ||
-													   parametro1.StrDescripcion.Contains(texto_filtro) :
-													   producto.StrIdProducto != null)
-													   select producto).Distinct().OrderBy(x => x.StrDescripcion
-													   ).Skip(cantidad_omision).Take(cantidad_registros).ToList();
+				IEnumerable<TblProductos> productos = null;
+				if (descripcion_url_ecomerce.Equals("*"))
+				{
+
+					productos = (from producto in context.TblProductos
+								 join categoria in context.TblProductosXCategoria on producto.StrIdProducto equals categoria.StrProducto
+								 join categoria_prod in context.TblCategoriasProd on categoria.StrCategoria equals categoria_prod.StrIdCategoria
+								 join categoria_padre in context.TblCategoriasProd on categoria_prod.StrIdCategoriaPadre equals categoria_padre.StrIdCategoria
+								 join parametro1 in context.TblProdParametro1 on producto.StrPParametro1 equals parametro1.StrIdPParametro1
+								 where producto.IntHabilitarProd == 1 && producto.IntVigente == 1 && categoria.IntValor.Value == true
+								 && (codigos_productos.Contains(producto.StrIdProducto) || codigo_producto.Equals("*"))
+								 && (codigos_categorias.Contains(categoria.StrCategoria) || codigo_categoria.Equals("*"))
+								 && (codigos_parametros1.Contains(parametro1.StrIdPParametro1) || codigo_parametro1.Equals("*"))
+								 && ((texto_filtro != "*") ?
+								 producto.StrIdProducto.Contains(texto_filtro) ||
+								 producto.StrDescripcion.Contains(texto_filtro) ||
+								 categoria_prod.StrDescripcion.Contains(texto_filtro) ||
+								 categoria_padre.StrDescripcion.Contains(texto_filtro) ||
+								 parametro1.StrDescripcion.Contains(texto_filtro) :
+								 producto.StrIdProducto != null)
+								 select producto).Distinct().OrderBy(x => x.StrDescripcion
+														   ).Skip(cantidad_omision).Take(cantidad_registros).ToList();
+				}
+				else
+				{
+					productos = (from producto in context.TblProductos
+								 join categoria in context.TblProductosXCategoria on producto.StrIdProducto equals categoria.StrProducto
+								 join categoria_prod in context.TblCategoriasProd on categoria.StrCategoria equals categoria_prod.StrIdCategoria
+								 join categoria_padre in context.TblCategoriasProd on categoria_prod.StrIdCategoriaPadre equals categoria_padre.StrIdCategoria
+								 join parametro1 in context.TblProdParametro1 on producto.StrPParametro1 equals parametro1.StrIdPParametro1
+								 where producto.IntHabilitarProd == 1 && producto.IntVigente == 1 && categoria.IntValor.Value == true
+								 && (producto.StrDescripcionUrlEcomerce.Equals(descripcion_url_ecomerce))
+								 && (producto.StrIdProducto != null)
+								 select producto).ToList();
+				}
 
 				List<TblProductos> productos_filtro = new List<TblProductos>();
 
@@ -484,6 +509,7 @@ namespace HGICtrlAdministrativo.Productos
 					}
 
 					item_producto.CodigoProducto = item.StrIdProducto;
+					item_producto.StrDescripcionUrlEcomerce = item.StrDescripcionUrlEcomerce;
 					item_producto.DescripcionProducto = item.StrDescripcion;
 					item_producto.CodigoUnidadPrincipal = item.StrUnidad;
 					item_producto.PorcentajeIva = (item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0;
@@ -665,28 +691,28 @@ namespace HGICtrlAdministrativo.Productos
 			return datos;
 		}
 
-        #region Productos_Kardex
-        public List<TblProductos> ConsultarKardex()
-        {
-            context.Configuration.LazyLoadingEnabled = false;
-            var datos = (from item in context.TblProductos.AsNoTracking()
-                         where item.IntKardex == 1
-                         select item).ToList();
+		#region Productos_Kardex
+		public List<TblProductos> ConsultarKardex()
+		{
+			context.Configuration.LazyLoadingEnabled = false;
+			var datos = (from item in context.TblProductos.AsNoTracking()
+						 where item.IntKardex == 1
+						 select item).ToList();
 
-            return datos;
-        }
+			return datos;
+		}
 
-        #endregion
+		#endregion
 
 
-        #endregion
+		#endregion
 
-        /// <summary>
-        /// Crear
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblProductos Insertar(TblProductos objeto)
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblProductos Insertar(TblProductos objeto)
 		{
 			TblProductos objeto_retorno = null;
 

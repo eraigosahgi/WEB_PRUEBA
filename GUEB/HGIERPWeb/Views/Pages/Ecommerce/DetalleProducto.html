@@ -1,5 +1,4 @@
-﻿
-<style>
+﻿<!--<style>
 	* {
 		box-sizing: border-box;
 	}
@@ -22,74 +21,205 @@
 		width: 600px;
 		height: 600px;
 	}
+
 </style>
 
 
+<script>
+	var app = angular.module('app', ['dx', "ngRoute", "AppSrvComboTabla", 'AppSrvLicenciamiento', 'AppSrvAutenticacion', "AppSrvProductos", "AppSrvCiudades", "AppSrvDatosFijos", "AppSrvEmpresas"]);
+</script>
+
+
+<script src="../../../AppScripts/Pages/Ecommerce/DetalleProducto.js"></script>-->
+
+
+<!DOCTYPE html>
+<head>
+	<title>Tienda Virtual</title>
+
+	<!--Plantilla-->
+
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
+
+	<link href="../../../global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../global_assets/css/icons/fontawesome/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../global_assets/css/icons/material/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/components.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/colors.min.css" rel="stylesheet" type="text/css">
+
+	<script src="../../../global_assets/js/main/jquery.min.js"></script>
+	<script src="../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
+	<script src="../../../global_assets/js/plugins/loaders/blockui.min.js"></script>
+	<script src="../../../global_assets/js/plugins/ui/slinky.min.js"></script>
+
+	<script src="../../../global_assets/js/plugins/visualization/d3/d3.min.js"></script>
+	<script src="../../../global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
+	<script src="../../../global_assets/js/plugins/forms/styling/switchery.min.js"></script>
+	<script src="../../../global_assets/js/plugins/ui/moment/moment.min.js"></script>
+	<script src="../../../global_assets/js/plugins/pickers/daterangepicker.js"></script>
+	<script src="../../../global_assets/js/plugins/notifications/sweet_alert.min.js"></script>
+	<script src="../../../global_assets/js/plugins/notifications/noty.min.js"></script>
+
+	<script src="../../../global_assets/js/demo_pages/dashboard.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/streamgraph.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/sparklines.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/lines.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/areas.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/donuts.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/bars.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
+
+	<!--<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />-->
+	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.greenmist.css" />
+	<link href="../../../Content/dx.common.css" rel="stylesheet" />
+	<link href="../../../Content/dx.greenmist.css" rel="stylesheet" />
+	<script src="../../../assets/js/jquery.min.js"></script>
+	<link href="../../../assets/css/style_ecommerce.css" rel="stylesheet" />
+	<link href="../../../assets/css/style_happgi.css" rel="stylesheet" />
+
+	<!--<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>-->
+	<script src="../../../Scripts/angular.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.2/jszip.min.js"></script>
+	<!--<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>-->
+	<script src="../../../Scripts/dx.all.js"></script>
+	<!--<script src="https://cdn3.devexpress.com/jslib/19.1.6/js/localization/dx.messages.es.js"></script>-->
+
+
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+	<script src="../../../AppScripts/Config.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/Tienda.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleProducto.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleOrden.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleCompra.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleProducto.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/ConfirmarCompra.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/AutenticacionComprador.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/RestablecerClaveComprador.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/VerificarCuentaComprador.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/PedidoEnCurso.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/RegistroComprador.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/MisPedidos.js?vjs2020706"></script>
+
+
+	<script src="../../../AppScripts/Services/Interceptor.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/General/SrvComboTabla.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Login/SrvAutenticacion.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Administrativo/Productos/SrvProdParametro1.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Administrativo/Productos/Generales/SrvCategoriasProd.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Administrativo/Productos/SrvProductos.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Registro/SrvLicenciamiento.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/General/Localizacion/SrvCiudades.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Ecommerce/SrvEcommerceDoc.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/General/DatosFijos.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Ecommerce/SrvProcesosEcommerce.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Configuracion/SrvEmpresas.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Ecommerce/SrvEcommerceComprador.js?vjs2020706"></script>
+
+	<style type="text/css">
+		#Navegacion #Menu #BarraSuperior {
+			position: fixed;
+			font-family: verdana,arial;
+			font-size: 11pt;
+			text-align: center;
+			padding: 10px 5px 10px 5px; /* margen con valores: arriba - derecha - abajo - izquierda */
+			top: 0px; /* Distancia hasta el borde superior */
+			left: 0px; /* Distancia hasta el borde izquierdo */
+			width: 100%;
+			background-color: white;
+			z-index: 1; /* hace que la capa sea opaca  */
+		}
+
+
+		/*effect-underline*/
+		a.effect-underline:after {
+			content: '';
+			position: absolute;
+			left: 0;
+			display: inline-block;
+			height: 1em;
+			width: 50%;
+			border-bottom: 1px solid;
+			margin-top: 10px;
+			opacity: 0;
+			-webkit-transition: opacity 0.35s, -webkit-transform 0.35s;
+			transition: opacity 0.35s, transform 0.35s;
+			-webkit-transform: scale(0,1);
+			transform: scale(0,1);
+		}
+
+		a.effect-underline:hover:after {
+			opacity: 1;
+			-webkit-transform: scale(1);
+			transform: scale(1);
+		}
+	</style>
+
+</head>
+
+
+<body ng-app="app" ng-controller="ControllerCarroCompras" style="background-color:white" onload="nobackbutton();">
 
 
 
-
-
-
-
-<div ng-app="app" ng-controller="ControllerDetalleProdutos">
-	<div class="row">
-		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
-			<div data-ng-click="CerrarFormulario()" class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer">X</div>
-		</div>
-		<div class="col-md-5">
-			<div class="col-md-12">
-
-				<!--<div class="tab-content pt-0" style="width:100%; height:100%; ">
-					<div class="tab-pane card card-flat border-top-orange-400 border-bottom-orange-400 box" id="product-{{item.IntOrden}}-item" data-ng-repeat="item in Datos.imagenes" style="width:100%; height:100%;">
-						<img data-ng-if="item.imagen!=''" src="{{item.imagen}}" id="imagen-{{item.IntOrden}}-item" alt="" class="img-fluid mx-auto d-block rounded" style="width:100%; height:100%; max-height:400px; ">
-						<div data-ng-if="$last" data-ng-init="ActivaPrimeraImagen()"></div>
+	<div ng-app="app" ng-controller="ControllerDetalleProdutos">
+		<div class="row">
+			<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+				<div data-ng-click="CerrarFormulario()" class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer">X</div>
+			</div>
+			<div class="col-md-5">
+				<div class="col-md-12">				
+					<div style="width:100%; height:100%; ">
+						<div class="tab-pane card card-flat border-top-orange-400 border-bottom-orange-400 box" style="width:100%; height:100%;">
+							<div id="targetGallery"></div>
+						</div>
 					</div>
-				</div>-->
 
 
-				<div style="width:100%; height:100%; ">
-					<div class="tab-pane card card-flat border-top-orange-400 border-bottom-orange-400 box" style="width:100%; height:100%;">
-						<div id="targetGallery"></div>
-					</div>
+					<ul class="nav nav-pills nav-justified" data-ng-if="Datos.imagenes.length>1" style="padding-top:10px;">
+						<li data-ng-if="item.imagen!=''" class="nav-item card card-flat border-top-orange-400 border-bottom-orange-400 box" style="max-width:100px; max-height:100px;  margin-left: 6px;" data-ng-repeat="item in Datos.imagenes">
+							<a class="nav-link product-thumb" style="width:100%; height:100%;    padding: 2px; ">
+								<img src="{{item.imagen}}" style="width:100%; height:100%; max-width:100px; max-height:100px;  " ng-click="ActivarImagenDetalle(item.IntOrden)">
+							</a>
+						</li>
+
+					</ul>
 				</div>
+			</div>
 
 
-				<ul class="nav nav-pills nav-justified" data-ng-if="Datos.imagenes.length>1" style="padding-top:10px;">
-					<li data-ng-if="item.imagen!=''" class="nav-item card card-flat border-top-orange-400 border-bottom-orange-400 box" style="max-width:100px; max-height:100px;  margin-left: 6px;" data-ng-repeat="item in Datos.imagenes">
-						<a class="nav-link product-thumb" style="width:100%; height:100%;    padding: 2px; ">
-							<img src="{{item.imagen}}" style="width:100%; height:100%; max-width:100px; max-height:100px;  " ng-click="ActivarImagenDetalle(item.IntOrden)">
-						</a>
-					</li>
+			<div class="col-md-7">
+				<div class="pl-xl-3 mt-3 mt-xl-0">
 
-				</ul>
+					<h4 class="mb-3">{{Datos.DescripcionProducto}}</h4>
+
+					<h5 class="mb-4">Codigo :  <b class="text-muted mb-4">{{Datos.CodigoProducto}}</b></h5>
+					<h4 class="mb-4">Precio :  <b>{{Datos.PrecioConIva | currency:"$"}}</b></h4>
+					<form class="form-inline mb-4" data-ng-class="ClassProductoDisponible(Datos.ProductoAgotado)">
+						<label class="my-1 mr-2" for="quantityinput">Cantidad</label>
+						<div id="intcantidad"></div>
+
+						<div style="padding:20px">
+							<div id="btnAgregarCarrito"></div>
+						</div>
+					</form>
+
+					<div class="TextProductoAgotado" style="cursor: not-allowed; text-align:left !important" data-ng-class="ClassProductoAgotado(Datos.ProductoAgotado)">Agotado</div>
+
+					<p class="text-muted mb-4" id="txtDesCortaProductoDet"></p>
+					
+				</div>
 			</div>
 		</div>
 
-
-		<div class="col-md-7">
-			<div class="pl-xl-3 mt-3 mt-xl-0">
-
-				<h4 class="mb-3">{{Datos.DescripcionProducto}}</h4>
-
-				<h5 class="mb-4">Codigo :  <b class="text-muted mb-4">{{Datos.CodigoProducto}}</b></h5>
-				<h4 class="mb-4">Precio :  <b>{{Datos.PrecioConIva | currency:"$"}}</b></h4>
-				<form class="form-inline mb-4" data-ng-class="ClassProductoDisponible(Datos.ProductoAgotado)">
-					<label class="my-1 mr-2" for="quantityinput">Cantidad</label>
-					<div id="intcantidad"></div>
-
-					<div style="padding:20px">
-						<div id="btnAgregarCarrito"></div>
-					</div>
-				</form>
-
-				<div class="TextProductoAgotado" style="cursor: not-allowed; text-align:left !important" data-ng-class="ClassProductoAgotado(Datos.ProductoAgotado)">Agotado</div>
-
-				<p class="text-muted mb-4" id="txtDesCortaProductoDet"></p>
-
-				<!--<div id="myresult" class="img-zoom-result" style="position:absolute; top:0px; width:300px;height:300px;"></div>-->
-			</div>
-		</div>
 	</div>
-
-</div>
+</body>

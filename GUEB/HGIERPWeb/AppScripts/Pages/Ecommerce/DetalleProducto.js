@@ -1,54 +1,132 @@
-﻿app.controller('ControllerDetalleProdutos', function ControllerDetalleProdutos($scope, $rootScope, $http, $location, SrvProductos) {
-	var nombre_control;
+﻿app.controller('ControllerDetalleProdutos', function ControllerDetalleProdutos($scope, $rootScope, $http, $location, SrvProductos, SrvLicenciamiento, SrvAutenticacion) {
+	var nombre_control = "";
 	var scroll = 0;
+	var plantilla = '';
+	var control_params = '';
 
-	$rootScope.consultarDetalleProducto = function (codigo, plantilla, control) {
-		SrvProductos.ObtenerEcommerce("00000000-0000-0000-0000-000000000000", codigo, "*", "*", sessionStorage.getItem("RutaServicios"), 1, 0, false, 0, 0, 0, "*", 0, true, false).then(function (data) {
-			try {
-				scroll = $(window).scrollTop();
-				console.log(data);
-				$('#txtDesCortaProductoDet').html(data[0].DescrcipcionCorta);
+	$rootScope.consultarDetalleProducto = function (codigo, plantilla_params, control_params) {
+		var plantilla = plantilla_params;
+		var control = control_params;
 
-			} catch (e) {
-			}
-			nombre_control = plantilla + control;
-			$scope.Datos = data[0];
-			$rootScope.OcultarPaneles();
-			$("#ListaProductosEcommerce").hide();
-			$("#PnlDetalleProducto").show();
-			ObtenerCantidaddelCarrito(data[0].IdSeguridad);
+		window.location.assign("DetalleProducto.html?ID=" + codigo);
+		console.log("consultarDetalleProducto");
+	}
 
-			var lista_imagenes = [];
-			var imagenes = $rootScope.GestionarListaImagenes(data[0].Imagenes);
+	$rootScope.IrAlaTienda = function () {		
+		document.location = '/Views/Pages/Ecommerce/Tienda.html';		
+	}
 
-			if (imagenes.length == 0) {
-				lista_imagenes.push("../../../assets/img/producto-sin-imagen.png");
-			} else {
-				for (var i = 0; i < imagenes.length; i++) {
-					lista_imagenes.push(imagenes[i].imagen);
-				}
-			}			
+	var id_producto = location.search.split('ID=')[1];
 
-			$rootScope.ActualizarItemTienda(data[0]);
+	if (id_producto != undefined && id_producto != "") {
+		if (sessionStorage.getItem("RutaServicios") != "" && sessionStorage.getItem("RutaServicios") != undefined) {
+			ConsultarProducto(id_producto);
+		} else {
 
-			$("#targetGallery").dxGallery({
-				dataSource: new DevExpress.data.DataSource({ store: lista_imagenes }),
-				showNavButtons: true,
-				width: "100%",
-				height: "500",
-				swipeEnabled: true,
-				showNavButtons: true,
-				showIndicator: true,
-				onContentReady: function () {
-					$('.dx-gallery-item-image')
-						.on('dxpinch', function (args) {
-							this._currentScale = this._currentScale ? this._currentScale * args.deltaScale : args.scale;
-							$(this).css('transform', 'scale(' + this._currentScale + ')');
-						});
-				}
+			//***********************
+			SrvLicenciamiento.ValidacionLicenciaEcommerce().then(function (response_lic) {
+
+
+				sessionStorage.setItem("RutaServicios", response_lic.DatosAdicionales.RutaServiciosWeb);
+
+				SrvAutenticacion.AuthenticationEcommerce(response_lic).then(function (response) {
+
+					if (response.JwtToken == null || response.JwtToken == "") {
+						try {
+							if (response.Notificacion != null)
+								throw new Error(response.Notificacion.Mensaje);
+							else
+								throw new Error("Ha ocurrido un error en la carga de productos.");
+						} catch (e) {
+							$("#ListaProductosEcommerce").hide();
+							$('#wait').hide();
+							swal.fire({
+								title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',//cancelButtonClass: 'btn btn-light'
+							});
+						}
+
+					}
+					else {
+						sessionStorage.setItem("Token", response.JwtToken);
+						ConsultarProducto(id_producto);
+					}
+				});
+
 			});
+
+			//***********************
+		}
+	}
+	//**************
+
+	function ConsultarProducto(codigo) {
+
+		SrvProductos.ObtenerEcommerce("00000000-0000-0000-0000-000000000000", "*", "*", "*", sessionStorage.getItem("RutaServicios"), 1, 0, false, 0, 0, 0, "*", 0, true, codigo).then(function (data) {
+
+			if (data.length > 0) {
+
+				$("#pnl_panel_producto_no_encontrado").hide();
+				$("#pnl_panel_producto").show();
+
+				try {
+					scroll = $(window).scrollTop();
+					console.log(data);
+					$('#txtDesCortaProductoDet').html(data[0].DescrcipcionCorta);
+
+				} catch (e) {
+				}
+				try {
+					nombre_control = plantilla + control;
+				} catch (e) {
+
+				}
+				$scope.Datos = data[0];
+				$rootScope.OcultarPaneles();
+				$("#ListaProductosEcommerce").hide();
+				$("#PnlDetalleProducto").show();
+				ObtenerCantidaddelCarrito(data[0].IdSeguridad);
+
+				var lista_imagenes = [];
+				var imagenes = $rootScope.GestionarListaImagenes(data[0].Imagenes);
+
+				if (imagenes.length == 0) {
+					lista_imagenes.push("../../../assets/img/producto-sin-imagen.png");
+				} else {
+					for (var i = 0; i < imagenes.length; i++) {
+						lista_imagenes.push(imagenes[i].imagen);
+					}
+				}
+
+				try {
+					$rootScope.ActualizarItemTienda(data[0]);
+				} catch (e) {
+
+				}
+
+				$("#targetGallery").dxGallery({
+					dataSource: new DevExpress.data.DataSource({ store: lista_imagenes }),
+					showNavButtons: true,
+					width: "100%",
+					height: "500",
+					swipeEnabled: true,
+					showNavButtons: true,
+					showIndicator: true,
+					onContentReady: function () {
+						$('.dx-gallery-item-image')
+							.on('dxpinch', function (args) {
+								this._currentScale = this._currentScale ? this._currentScale * args.deltaScale : args.scale;
+								$(this).css('transform', 'scale(' + this._currentScale + ')');
+							});
+					}
+				});
+			} else {
+				$("#pnl_panel_producto_no_encontrado").show();
+				$("#pnl_panel_producto").hide();
+			}
+
 		});
 	}
+	//**********************
 
 	$scope.ActivarImagenDetalle = function (index) {
 		$("#targetGallery").dxGallery({ selectedIndex: index });
@@ -66,7 +144,9 @@
 		useSubmitBehavior: false,
 		onClick: function (e) {
 			$("#Cant" + nombre_control).dxNumberBox({ value: $("#intcantidad").dxNumberBox('instance').option('value') });
-			$("#BtnAgregar" + nombre_control).click();
+			//$("#BtnAgregar" + nombre_control).click();
+
+			$rootScope.AgregarProducto($scope.Datos);
 		}
 	});
 
