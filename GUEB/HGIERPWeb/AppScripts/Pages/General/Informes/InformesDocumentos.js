@@ -326,6 +326,16 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 					valueExpr: "IdSeguridad",
 					acceptCustomValue: true,
 					searchEnabled: true,
+					inputAttr: {
+						id: "SlbListaPlantillas",
+					},
+					onFocusOut: function (data) {
+						$('#Lista_Plantillas').dxSelectBox({ placeholder: "" });
+						$('#SlbListaPlantillas').val(txt_hgi_Plantilla_Filtros);
+					},
+					onKeyUp: function (data) {
+						txt_hgi_Plantilla_Filtros = $('#SlbListaPlantillas').val();
+					},
 					onValueChanged: function (data) {
 
 						if (data.value != undefined) {
@@ -337,6 +347,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
 					}
 				});
+
 			});
 		}
 
