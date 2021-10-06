@@ -1294,7 +1294,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     function PlantillaEditorCuadroDesplegable(cellElement, cellInfo) {
         return $("<div>").dxDropDownBox({
-            dropDownOptions: { width: 700 },
+            dropDownOptions: { width: 500 },
             dataSource: Tipos_Cotizantes,
             value: cellInfo.value,
             displayExpr: "Descripcion",
@@ -1307,7 +1307,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     columns: ["Descripcion"],
                     hoverStateEnabled: true,
                     scrolling: { mode: "virtual" },
-                    height: 500,
+                    height: 230,
                     selection: { mode: "single" },
                     selectedRowKeys: [cellInfo.value],
                     focusedRowEnabled: true,
