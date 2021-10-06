@@ -1474,7 +1474,7 @@ var Tipos_Cotizantes = [
     { Codigo: "33", Descripcion: 'Beneficiario del fondo de solidaridad pensional', },
     { Codigo: "34", Descripcion: 'Concejal amparado por póliza de salud', },
     { Codigo: "40", Descripcion: 'Beneficiario UPC adicional', },
-    { Codigo: "41", Descripcion: 'Cotizante independiente sin ingresos con pago por un terceroa', },
+    { Codigo: "41", Descripcion: 'Cotizante independiente sin ingresos con pago por un tercero', },
     { Codigo: "42", Descripcion: 'Cotizante pago solo salud', },
     { Codigo: "43", Descripcion: 'Cotizante independiente no obligado a cotizar a pensiones con pago por tercero', },
     { Codigo: "44", Descripcion: 'Cotizante dependiente del empleado de emergencia mayor a un mes', },
