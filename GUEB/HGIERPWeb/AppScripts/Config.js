@@ -625,32 +625,4 @@ function CargarPlantillaFiltros(datos_plantilla) {
 		keyExpr: "ID",
 	}).dxDataGrid("instance");
 
-
-	//Check
-	/*$("#ChkFiltro1").dxCheckBox({
-		value: datos_plantilla.IntChk1,
-	});
-
-	$("#ChkFiltro2").dxCheckBox({
-		value: datos_plantilla.IntChk2,
-	});
-
-	$("#ChkFiltro3").dxCheckBox({
-		value: datos_plantilla.IntChk3,
-	});
-
-	$("#ChkFiltro4").dxCheckBox({
-		value: datos_plantilla.IntChk4,
-	});
-
-	//Combo
-	$("#CboColumna1").dxSelectBox({ value: datos_plantilla.StrCol1 });
-	$("#CboColumna2").dxSelectBox({ value: datos_plantilla.StrCol2 });
-	$("#CboColumna3").dxSelectBox({ value: datos_plantilla.StrCol3 });
-	$("#CboColumna4").dxSelectBox({ value: datos_plantilla.StrCol4 });
-	$("#CboColumna5").dxSelectBox({ value: datos_plantilla.StrCol5 });
-	$("#CboColumna6").dxSelectBox({ value: datos_plantilla.StrCol6 });
-	$("#CboColumna7").dxSelectBox({ value: datos_plantilla.StrCol7 });
-	$("#CboColumna8").dxSelectBox({ value: datos_plantilla.StrCol8 });
-	$("#CboColumna9").dxSelectBox({ value: datos_plantilla.StrCol9 });*/
 }

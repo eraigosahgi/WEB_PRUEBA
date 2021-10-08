@@ -321,6 +321,16 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 					valueExpr: "IdSeguridad",
 					acceptCustomValue: true,
 					searchEnabled: true,
+					inputAttr: {
+						id: "SlbListaPlantillas",
+					},
+					onFocusOut: function (data) {
+						$('#Lista_Plantillas').dxSelectBox({ placeholder: "" });
+						$('#SlbListaPlantillas').val(txt_hgi_Plantilla_Filtros);
+					},
+					onKeyUp: function (data) {
+						txt_hgi_Plantilla_Filtros = $('#SlbListaPlantillas').val();
+					},
 					onValueChanged: function (data) {
 
 						if (data.value != undefined) {

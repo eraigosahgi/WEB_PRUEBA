@@ -347,7 +347,6 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
 					}
 				});
-
 			});
 		}
 
