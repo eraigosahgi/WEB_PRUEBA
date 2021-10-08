@@ -513,8 +513,8 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 						}).then(function (Datos) {
 							$(Datos).appendTo(container);
 							setTimeout(function (e) {
-								LimpiarFiltro(options.data.ID);
-							}, 1000);
+								asignarValorComboTabla(options.data.ID, options.value);
+							}, 4000);
 
 						});
 
