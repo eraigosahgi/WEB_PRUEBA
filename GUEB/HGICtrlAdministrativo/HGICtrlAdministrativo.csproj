@@ -92,6 +92,7 @@
     <Compile Include="Movimientos\Ctrl_Documentos.Fe.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosDetalle.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosElectronicos.cs" />
+    <Compile Include="Movimientos\Ctrl_DocumentosPago.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosPagos.cs" />
     <Compile Include="Movimientos\Ctrl_MovimientoBancario.cs" />
     <Compile Include="Movimientos\Ctrl_QrySaldoPedidos.cs" />

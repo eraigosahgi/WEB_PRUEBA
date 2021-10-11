@@ -856,6 +856,8 @@ namespace HGIWebApi.ApiControllers
 					pagos_maneja_detalle = (transaccion.IntDetalle == 1) ? true : false,
 					modo_contable_usuario = (datos_empresa.IntModoGral == 2) ? auth.App_Parametros.UsuarioModoContable : datos_empresa.IntModoGral,
 					modo_contable_empresa = datos_empresa.IntModoGral,
+					//Documento Tipo POS(Punto de Venta)
+					punto_venta = (transaccion.IntPuntoVenta == 1) ? true : false,
 				};
 
 				//Respuesta exitosa

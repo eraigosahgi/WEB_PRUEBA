@@ -94,6 +94,7 @@
 								<div id="BtnImprimirDocumento"></div>
 								<div id="BtnGuardarDocumento"></div>
 								<div id="BtnDian"></div>
+								<div id="BtnPago"></div>
 							</div>
 						</div>
 					</div>
@@ -583,5 +584,71 @@
 			</div>
 		</div>
 	</div>
+
+	<div id="modal_Documento_Pagos" class="modal fade" style="display: none;">
+
+		<div class="modal-dialog">
+			<div class="modal-content" style="min-width:800px">
+				<div id="EncabezadoModal" class="modal-header">
+					<h5 style="margin-bottom: 10px;">PAGO DOCUMENTO</h5>
+					<!--<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Pagos');">x</button>-->
+
+				</div>
+
+				<div class="card-body">
+					<div class="row">
+						<div class="col-md-1" style="margin-top: 10px; FONT-SIZE: medium;">
+							<label>TOTAL</label>
+						</div>
+						<div class="col-md-4">
+							<div id="txtdocumento_banco_pago_Total_doc" style="font-size: medium;"></div>
+						</div>
+					</div>
+				</div>
+
+				<div>
+					<hr style="margin-top: -10px;"/>
+					<div class="card-body" style="margin-top: -50px;">
+						<div class="row">
+							<div class="col-md-12">
+								<div class="card-body">
+									<center><p style="font-size: large;">Detalle de Pagos</p></center>
+									<div id="gridMovimiento_Pagos" style="max-height:350px"></div>
+									<div class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important">
+										<!--<div id="CambioPos" class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important"></div>-->
+										<!--<label id="TotalBanco" class="text-semibold text-right" style="font-size: medium;"></label>-->
+										<div class="card-body" style="margin-top: -30px;">
+											<div class="row">
+												<div class="col-md-2 offset-5" style="margin-top: 10px; FONT-SIZE: medium;">
+													<label>PAGO</label>
+												</div>
+												<div class="col-md-4" style="text-align:right;">
+													<div id="TotalBanco" style="font-size: medium;"></div>
+												</div>
+												<div class="col-md-2 offset-5" style="margin-top: 10px; FONT-SIZE: medium;">
+													<label>CAMBIO</label>
+												</div>
+												<div class="col-md-4" style="text-align:right;">
+													<div id="CambioPos" style="font-size: medium;"></div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-12 text-right">
+										<div style="margin-bottom:-10px; z-index:9999 ">
+											<div id="Btn_Documento_Pos_Aceptar"></div>
+											<div id="Btn_Documento_Pos_Cancelar"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
 </div>
 

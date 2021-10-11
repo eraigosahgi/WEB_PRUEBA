@@ -176,6 +176,11 @@ namespace HGICtrlAdministrativo.Movimientos
 								doc_bd.IdSeguridad = Guid.Parse(item.CodigoRegistro);
 								try
 								{
+									//Si pasa correcto se incrementa las impresiones en el documento
+									if ((item.IdProceso > 2 && item.IdProceso < 92) || item.IdProceso > 96)
+									{
+										doc_bd.Impresiones += 1;
+									}
 									_documento.Edit(doc_bd);
 								}
 								catch (Exception)

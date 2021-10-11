@@ -720,10 +720,26 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				}
 			}
 
+			var habilitar_btnpago = false;
+			HGICtrlGeneral.Configuracion.Ctrl_Transacciones _tran = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+			TblTransacciones transaccion = _tran.Consultar(documento.IntTransaccion);
+
+			if (transaccion.IntPuntoVenta == 1 && habilitar_documento == true)
+			{
+				habilitar_btnpago = true;
+			}
+
+			if (auth.App_Opcion_Usuario.Gestion == false && habilitar_documento == true && documento.Impresiones > 0 && auth.App_Opcion_Usuario.Gestion == true)
+			{
+				habilitar_documento = false;
+				habilitar_btnpago = false;
+			}
+
 			object resultado = new
 			{
 				habilitar_documento = habilitar_documento,
 				habilitar_btndian,
+				habilitar_btnpago,
 				mensaje_contable = msg_excep,
 				documento.IntTransaccion,
 				documento.IntDocumento,
@@ -916,7 +932,300 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 		#endregion
 
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Documentos/ConsultarPorDocumentoPagoPos")]
+		public HttpResponseMessage ConsultarPorDocumentoPagoPos(string codigo_transaccion, int codigo_documento)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
+				//Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
+
+				//List<TblDocumentosPago> documento = _documento.ConsultarPagosPos(codigo_transaccion, codigo_documento);
+
+				//if (documento == null)
+				//	return Request.CreateResponse(HttpStatusCode.OK, string.Empty);
+
+				//Ctrl_Documentos doc = new Ctrl_Documentos(auth);
+				//TblDocumentos objeto_doc = doc.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
+
+				//decimal Pagado = documento.Sum(x => x.IntValor);
+
+				//decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
+
+				//object resultado = new
+				//{
+				//	Cambio,
+				//	Pagado,
+				//	pago = documento.Select(pago => new
+				//	{
+				//		pago.IdSeguridad,
+				//		FPago = pago.IntForPago.ToString(),
+				//		Banco = pago.StrBanco.ToString(),
+				//		DocRef = pago.StrDocref,
+				//		Valor = pago.IntValor,
+				//		StrObservaciones = pago.StrObservaciones
+						
+				//	})
+				//};
+
+				//Generamos respuesta de la petición
+				var resultado = ConvertirDocumentoPago(codigo_transaccion, codigo_documento, auth);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/DocumentosPago/Insertar")]
+		public HttpResponseMessage Insertar(TblDocumentosPago DocumentoPago)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
+
+				if (auth.App_Parametros != null)
+					DocumentoPago.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+				else
+					DocumentoPago.IntEmpresa = 1;
+
+				//Guardamos registro
+				TblDocumentosPago documento = _documento.Insertar(DocumentoPago);
+
+				//Ctrl_Documentos doc = new Ctrl_Documentos(auth);
+				//TblDocumentos objeto_doc = doc.ConsultarPorCodigo(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
+
+				//List<TblDocumentosPago> documentos_pago = _documento.ConsultarPagosPos(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
+
+				//decimal Pagado = documentos_pago.Sum(x => x.IntValor);
+
+				//decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
+
+				//if (Cambio > 0)
+				//{
+				//	objeto_doc.IntPago = Pagado;
+				//	objeto_doc.IntCambio = Cambio;
+				//	doc.Actualizar(objeto_doc);
+				//}
+
+				////Generamos respuesta de la petición
+				//var resultado = new
+				//{
+				//	documento.IntTransaccion,
+				//	documento.IntDocumento,
+				//	documento.IdSeguridad,
+				//	documento.StrObservaciones,
+				//	documento.IntForPago,
+				//	documento.IntValor,
+				//	documento.StrDocref,
+				//	documento.StrBanco,
+				//	Cambio,
+				//	Pagado
+				//};
+
+				//Generamos respuesta de la petición
+				var resultado = ConvertirDocumentoPago(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento, auth);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
+
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/DocumentosPago/Actualizar")]
+		public HttpResponseMessage Actualizar(TblDocumentosPago DocumentoPago)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
+
+				if (auth.App_Parametros != null)
+					DocumentoPago.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+				else
+					DocumentoPago.IntEmpresa = 1;
+
+				//Guardamos registro
+				TblDocumentosPago documento = _documento.Actualizar(DocumentoPago);
+
+				//Ctrl_Documentos doc = new Ctrl_Documentos(auth);
+				//TblDocumentos objeto_doc = doc.ConsultarPorCodigo(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
+
+				//decimal Pagado = _documento.ConsultarPagosPos(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento).Sum(x => x.IntValor);
+
+				//decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
+
+				//if (Cambio > 0)
+				//{
+				//	objeto_doc.IntPago = Pagado;
+				//	objeto_doc.IntCambio = Cambio;
+				//	doc.Actualizar(objeto_doc);
+				//}
+
+				////Generamos respuesta de la petición
+				//var resultado = new
+				//{
+				//	documento.IntTransaccion,
+				//	documento.IntDocumento,
+				//	documento.IdSeguridad,
+				//	documento.StrObservaciones,
+				//	documento.IntForPago,
+				//	documento.IntValor,
+				//	documento.StrDocref,
+				//	documento.StrBanco,
+				//	Cambio,
+				//	Pagado
+				//};
+
+				//Generamos respuesta de la petición
+				var resultado = ConvertirDocumentoPago(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento, auth);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/DocumentosPago/EliminarPagoPos")]
+		public HttpResponseMessage EliminarPagoPos(Guid IdSeguridad)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
+				TblDocumentosPago DocumentoPago = _documento.ConsultarPorCodigo(IdSeguridad);
+
+				//Eliminamos registro
+				_documento.Eliminar(DocumentoPago);
+
+				//Ctrl_Documentos doc = new Ctrl_Documentos(auth);
+				//TblDocumentos objeto_doc = doc.ConsultarPorCodigo(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
+
+				//decimal Pagado = _documento.ConsultarPagosPos(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento).Sum(x => x.IntValor);
+
+				//decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
+
+				//if (Cambio > 0)
+				//{
+				//	objeto_doc.IntPago = Pagado;
+				//	objeto_doc.IntCambio = Cambio;
+				//	doc.Actualizar(objeto_doc);
+				//}
+
+				//Generamos respuesta de la petición
+				var resultado = ConvertirDocumentoPago(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento, auth);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		public static object ConvertirDocumentoPago(string codigo_transaccion, int codigo_documento, ModeloAutenticacion auth)
+		{
+
+			Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
+
+			List<TblDocumentosPago> documento = _documento.ConsultarPagosPos(codigo_transaccion, codigo_documento);
+
+			if (documento == null)
+				return string.Empty;
+
+			Ctrl_Documentos doc = new Ctrl_Documentos(auth);
+			TblDocumentos objeto_doc = doc.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
+
+			decimal Pagado = documento.Sum(x => x.IntValor);
+
+			decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
+
+			if (Cambio > 0)
+			{
+				objeto_doc.IntPago = Pagado;
+				objeto_doc.IntCambio = Cambio;
+				doc.Actualizar(objeto_doc);
+			}
+
+			//Generamos respuesta de la petición
+			object resultado = new
+			{
+				Cambio,
+				Pagado,
+				pago = documento.Select(pago => new
+				{
+					IdSeguridad = pago.IdSeguridad,
+					IdRegistro = pago.IdRegistro,
+					IntTransaccion = pago.IntTransaccion,
+					IntDocumento = pago.IntDocumento,
+					IntForPago = pago.IntForPago.ToString(),
+					StrBanco = pago.StrBanco.ToString(),
+					StrDocref = pago.StrDocref,
+					IntValor = pago.IntValor,
+					StrObservaciones = pago.StrObservaciones
+
+				})
+			};
+
+			return resultado;
+		}
 
 	}
 

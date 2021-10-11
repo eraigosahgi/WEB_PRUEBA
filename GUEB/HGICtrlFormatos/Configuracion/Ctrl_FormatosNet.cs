@@ -347,6 +347,30 @@ namespace HGICtrlFormatos
 						Ctrl_Administrativo ctrl_administrativo = new Ctrl_Administrativo(autenticacion);
 						report = ctrl_administrativo.Formato(tipo_doc, codigo_transaccion, numero_documento);
 
+						//Se incrementa la cantidad de impresion para bloquear el documento si no tiene permiso de gestion
+						try
+						{
+							if (tipo_doc == TipoFormato.Documentos)
+							{
+								HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _doc = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(autenticacion);
+								TblDocumentos documento = _doc.ConsultarPorCodigo(IdSeguridad);
+								documento.Impresiones += 1;
+								_doc.Actualizar(documento);
+							}
+							else
+							{
+								HGICtrlAdministrativo.Movimientos.Ctrl_DocPagos _doc = new HGICtrlAdministrativo.Movimientos.Ctrl_DocPagos(autenticacion);
+								TblDocPagos docpago = _doc.ConsultarPorCodigo(IdSeguridad);
+								docpago.Impresiones += 1;
+								_doc.Actualizar(docpago);
+
+							}
+							
+						}
+						catch (Exception)
+						{
+						}
+
 						return report;
 
 						break;
@@ -359,6 +383,17 @@ namespace HGICtrlFormatos
 
 						Ctrl_ConDocumentos ctrl = new Ctrl_ConDocumentos(autenticacion);
 						data = ctrl.ConvertirFormato(IdSeguridad);
+
+						//Se incrementa la cantidad de impresion para bloquear el documento si no tiene permiso de gestion
+						try
+						{
+							TblConDocumentos datos_doc = ctrl.ConsultarPorCodigo(IdSeguridad);
+							datos_doc.Impresiones += 1;
+							ctrl.Actualizar(datos_doc);
+						}
+						catch (Exception)
+						{
+						}
 
 						break;
 					case TipoFormato.Planilla:
