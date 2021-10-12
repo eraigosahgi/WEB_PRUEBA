@@ -132,7 +132,7 @@
 </head>
 
 
-<body ng-app="app" ng-controller="ControllerCarroCompras" style="background-color:white" id="ControllerCarroCompras">
+<body ng-app="app" ng-controller="ControllerCarroCompras" data-ng-init="CargarVitrina();" style="background-color:white" id="ControllerCarroCompras">
 
 
 	<div id="wait" style="display: none; z-index: 9999;">
@@ -174,8 +174,7 @@
 								</li>
 								
 								
-								<li class="nav-item dropdown dropdown-user" id="ItemAutenticarComprador" title="Cuenta">
-									<a href="#" class="dropdown-item" data-ng-click="Prueba()"><i class="icon-user-plus"></i>Prueba</a>
+								<li class="nav-item dropdown dropdown-user" id="ItemAutenticarComprador" title="Cuenta">									
 
 									<a class="navbar-nav-link" data-toggle="dropdown" style="text-align:center">
 										<span class="icon-user" style="font-size:24px"></span><br />

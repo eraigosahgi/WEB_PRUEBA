@@ -1,4 +1,4 @@
-﻿app.controller('ControllerDetalleProdutos', function ControllerDetalleProdutos($scope, $rootScope, $http, $location, SrvProductos, SrvLicenciamiento, SrvAutenticacion) {
+﻿app.controller('ControllerDetalleProdutos', function ControllerDetalleProdutos($scope, $rootScope, $http, $location, SrvProductos, SrvLicenciamiento, SrvAutenticacion,SrvEmpresas) {
 	var nombre_control = "";
 	var scroll = 0;
 	var plantilla = '';
@@ -13,8 +13,8 @@
 	//}
 
 	$rootScope.IrAlaTienda = function () {
-		//document.location = '/';				
-		window.history.back();
+		document.location = '/';				
+		//window.history.back();
 	}
 
 	var id_producto = location.search.split('ID=')[1];
@@ -29,7 +29,7 @@
 
 
 				sessionStorage.setItem("RutaServicios", response_lic.DatosAdicionales.RutaServiciosWeb);
-
+				
 				SrvAutenticacion.AuthenticationEcommerce(response_lic).then(function (response) {
 
 					if (response.JwtToken == null || response.JwtToken == "") {
@@ -53,11 +53,77 @@
 					}
 				});
 
+				//CargarImagenPrincipal();
+				
+				
 			});
 
+			
 			//***********************
 		}
 	}
+
+	function CargarImagenPrincipal() {
+		SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
+
+			if (response.IntPlantillaEcomerce == null || response.IntPlantillaEcomerce == undefined || response.IntPlantillaEcomerce == '' || response.IntPlantillaEcomerce == 0)
+				plantilla_ecommerce = 1;
+
+			plantilla_ecommerce = response.IntPlantillaEcomerce;
+			sessionStorage.setItem("PlantillaEcommerce", plantilla_ecommerce);
+
+			if (response.StrProductoParametro1 != null || response.StrProductoParametro1 != undefined || response.StrProductoParametro1 != '')
+				$scope.TextoPrm1 = response.StrProductoParametro1;
+			else
+				$scope.TextoPrm1 = "Parámetro 1";
+
+			//Dirección Empresa - FOOTER
+			if (response.StrDireccion != null && response.StrDireccion != "") {
+				$('#DivDireccionEmpresa').show();
+				$('#LblDireccionEmpresa').text(response.StrDireccion);
+			} else {
+				$('#DivDireccionEmpresa').hide();
+			}
+
+			//Email Empresa - FOOTER
+			if (response.StrMail != null && response.StrMail != "") {
+				$('#DivEmailEmpresa').show();
+				$('#LblEmailEmpresa').text(response.StrMail);
+			} else {
+				$('#DivEmailEmpresa').hide();
+			}
+
+			//Telefono Empresa - FOOTER
+			if (response.StrTelefono != null && response.StrTelefono != "") {
+				$('#DivTelefonoEmpresa').show();
+				$('#LblTelefonoEmpresa').text(response.StrTelefono);
+			} else {
+				$('#DivTelefonoEmpresa').hide();
+			}
+
+			//Web Empresa - FOOTER
+			if (response.StrWeb != null && response.StrWeb != "") {
+				$('#DivWebEmpresa').show();
+				$('#LblWebEmpresa').text(response.StrWeb);
+				document.getElementById('LinkWebEmpresa').setAttribute('href', response.StrWeb);
+			} else {
+				$('#DivWebEmpresa').hide();
+			}
+
+
+			if (response.Logo != undefined && response.Logo != "") {
+				$('#logo_empresa').attr("src", "data:image/png;base64, " + response.Logo);
+				$('#logo_empresa').show();
+				$('#logo_empresa_footer').attr("src", "data:image/png;base64, " + response.Logo);
+				$('#logo_empresa_footer').show();
+			} else {
+				$('#logo_empresa').hide();
+				$('#logo_empresa_footer').hide();
+			}
+		});
+	}
+	
+
 	//**************
 
 	function ConsultarProducto(codigo) {
@@ -150,7 +216,7 @@
 				$("#pnl_panel_producto_no_encontrado").show();
 				$("#pnl_panel_producto").hide();
 			}
-
+			CargarImagenPrincipal();
 		});
 	}
 	//**********************
