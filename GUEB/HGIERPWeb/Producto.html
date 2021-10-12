@@ -1,0 +1,415 @@
+﻿<!DOCTYPE html>
+<head>
+	<title>Tienda Virtual</title>
+
+	<!--Plantilla-->
+
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
+
+	<link href="../../../global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../global_assets/css/icons/fontawesome/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../global_assets/css/icons/material/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/components.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../assets/css/colors.min.css" rel="stylesheet" type="text/css">
+
+	<script src="../../../global_assets/js/main/jquery.min.js"></script>
+	<script src="../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
+	<script src="../../../global_assets/js/plugins/loaders/blockui.min.js"></script>
+	<script src="../../../global_assets/js/plugins/ui/slinky.min.js"></script>
+
+	<script src="../../../global_assets/js/plugins/visualization/d3/d3.min.js"></script>
+	<script src="../../../global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
+	<script src="../../../global_assets/js/plugins/forms/styling/switchery.min.js"></script>
+	<script src="../../../global_assets/js/plugins/ui/moment/moment.min.js"></script>
+	<script src="../../../global_assets/js/plugins/pickers/daterangepicker.js"></script>
+	<script src="../../../global_assets/js/plugins/notifications/sweet_alert.min.js"></script>
+	<script src="../../../global_assets/js/plugins/notifications/noty.min.js"></script>
+
+	<script src="../../../global_assets/js/demo_pages/dashboard.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/streamgraph.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/sparklines.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/lines.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/areas.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/donuts.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/bars.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
+	<script src="../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
+
+	<!--<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />-->
+	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.greenmist.css" />
+	<link href="../../../Content/dx.common.css" rel="stylesheet" />
+	<link href="../../../Content/dx.greenmist.css" rel="stylesheet" />
+	<script src="../../../assets/js/jquery.min.js"></script>
+	<link href="../../../assets/css/style_ecommerce.css" rel="stylesheet" />
+	<link href="../../../assets/css/style_happgi.css" rel="stylesheet" />
+
+	<!--<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>-->
+	<script src="../../../Scripts/angular.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.2/jszip.min.js"></script>
+	<!--<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>-->
+	<script src="../../../Scripts/dx.all.js"></script>
+	<!--<script src="https://cdn3.devexpress.com/jslib/19.1.6/js/localization/dx.messages.es.js"></script>-->
+
+
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+	<script src="../../../AppScripts/Config.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/Tienda.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleProducto.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleOrden.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleCompra.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/DetalleProducto.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/ConfirmarCompra.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/AutenticacionComprador.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/RestablecerClaveComprador.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/VerificarCuentaComprador.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/PedidoEnCurso.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/RegistroComprador.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/MisPedidos.js?vjs2020706"></script>
+
+
+	<script src="../../../AppScripts/Services/Interceptor.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/General/SrvComboTabla.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Login/SrvAutenticacion.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Administrativo/Productos/SrvProdParametro1.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Administrativo/Productos/Generales/SrvCategoriasProd.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Administrativo/Productos/SrvProductos.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Registro/SrvLicenciamiento.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/General/Localizacion/SrvCiudades.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Ecommerce/SrvEcommerceDoc.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/General/DatosFijos.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Ecommerce/SrvProcesosEcommerce.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Configuracion/SrvEmpresas.js?vjs2020706"></script>
+	<script src="../../../AppScripts/Services/Ecommerce/SrvEcommerceComprador.js?vjs2020706"></script>
+
+	<style type="text/css">
+		#Navegacion #Menu #BarraSuperior {
+			position: fixed;
+			font-family: verdana,arial;
+			font-size: 11pt;
+			text-align: center;
+			padding: 10px 5px 10px 5px; /* margen con valores: arriba - derecha - abajo - izquierda */
+			top: 0px; /* Distancia hasta el borde superior */
+			left: 0px; /* Distancia hasta el borde izquierdo */
+			width: 100%;
+			background-color: white;
+			z-index: 1; /* hace que la capa sea opaca  */
+		}
+
+
+		/*effect-underline*/
+		a.effect-underline:after {
+			content: '';
+			position: absolute;
+			left: 0;
+			display: inline-block;
+			height: 1em;
+			width: 50%;
+			border-bottom: 1px solid;
+			margin-top: 10px;
+			opacity: 0;
+			-webkit-transition: opacity 0.35s, -webkit-transform 0.35s;
+			transition: opacity 0.35s, transform 0.35s;
+			-webkit-transform: scale(0,1);
+			transform: scale(0,1);
+		}
+
+		a.effect-underline:hover:after {
+			opacity: 1;
+			-webkit-transform: scale(1);
+			transform: scale(1);
+		}
+	</style>
+
+</head>
+
+
+<body ng-app="app" ng-controller="ControllerCarroCompras" style="background-color:white" onload="nobackbutton();">
+
+
+	<div id="wait" style="display: none; z-index: 9999;">
+		<div class="modal" style="opacity: 0.4; display: block;"></div>
+		<div>
+			<img class="divImgLoading" style="position: absolute; left: 25%; top: 10%; z-index: 9999; width: 50%; height: auto;" src="../../../assets/img/LoadingEcommerce.gif" />
+		</div>
+	</div>
+
+
+	<div class="content" id="PanelTiendaVirtual">
+
+		<div id="Navegacion">
+			<div id="Menu">
+				<div id="BarraSuperior" style="position: relative !important">
+					<div class="navbar navbar-expand-md navbar-default" style="border-bottom-color:lightgray;">
+
+						<img class="img-responsive" style="width:130px !important; height:80px !important;" id="logo_empresa" />
+
+
+
+						<div class="d-md-none">
+							<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-mobile">
+								<i class="icon-tree5"></i>
+							</button>
+						</div>
+
+						<div class="collapse navbar-collapse" id="navbar-mobile">
+							<ul class="navbar-nav ml-md-auto">
+
+								<li class="nav-item dropdown dropdown-user" style="margin-top:8%;font-size:small;">
+									<span id="LblNombreComprador"></span>
+								</li>
+
+								<!--<li class="nav-item dropdown dropdown-user" id="ItemAutenticarComprador" title="Cuenta">
+									<a class="navbar-nav-link" data-toggle="dropdown" style="text-align:center">
+										<span class="icon-user" style="font-size:24px"></span><br />
+									</a>
+
+									<div class="dropdown-menu dropdown-menu-right">
+										<a href="#" class="dropdown-item" data-ng-click="CargarFormRegistrarComprador();"><i class="icon-user-plus"></i>Registrarme</a>
+										<a href="#" class="dropdown-item" data-ng-click="CargarFormAutenticacion();"><i class="icon-vcard"></i>Autenticarme</a>
+									</div>
+								</li>
+
+								<li class="nav-item dropdown dropdown-user" style="display:none;" id="ItemMenuComprador">
+									<a class="navbar-nav-link" data-toggle="dropdown" style="text-align:center">
+										<span class="icon-user" style="margin-bottom: -12%; font-size:24px"></span><br />
+									</a>
+
+									<div class="dropdown-menu dropdown-menu-right">
+										<a href="#" class="dropdown-item" data-ng-click="CargarFormRegistrarComprador();"><i class="icon-vcard"></i>Mis Datos</a>
+										<a href="#" class="dropdown-item" data-ng-click="CargarPedidosComprador();"><i class="icon-paste2"></i>Mis Pedidos</a>
+										<div class="dropdown-divider"></div>
+										<a href="#" class="dropdown-item" data-ng-click="CerrarSesion();"><i class="icon-switch"></i>Cerrar Sesión</a>
+									</div>
+								</li>-->
+								<!--<li class="nav-item nav-item-dropdown-lg dropdown" title="Bolsa">
+									<a class="navbar-nav-link" data-toggle="dropdown" aria-expanded="true">
+										<i class="icon-bag" style="font-size:24px"></i>
+										<span class="badge badge-danger badge-pill badge-float border-2 border-white" id="items_carrito">0</span>
+									</a>
+
+									<div class="dropdown-menu dropdown-menu-right dropdown-content wmin-lg-350">
+										<div class="dropdown-content-header">
+											<span class="font-size-sm line-height-sm text-uppercase font-weight-semibold">Bolsa de Productos</span>
+										</div>
+
+										<div class="dropdown-content-body dropdown-scrollable p-2" style="margin-top:-3%">
+											<div id="PanelCarritoVacio" class="text-center">
+												<div class="font-size-lg text-muted">
+													<a class="btn bg-transparent border-warning-400 text-warning-400 rounded-round border-2 btn-icon legitRipple">
+														<i class="icon-bag"></i>
+													</a><br />
+													No has agregado items a tu bolsa
+												</div>
+											</div>
+
+
+											<ul class="media-list media-list-linked media-list-bordered" data-ng-repeat="item in SeleccionProductos">
+												<li>
+													<div class="media">
+														<div class="mr-3">
+															<img src="{{item.ImagenPresentacion}}" class="rounded-circle" width="50" height="50" alt="">
+														</div>
+
+														<div class="media-body">
+
+															<div class="media-title d-flex justify-content-between">
+																<h6 class="m-0">{{item.DescripcionProducto}}</h6>
+																<a class="text-muted icon-trash" style="cursor:pointer" data-ng-click="EliminarItemCarrito(item, false)"></a>
+															</div>
+
+															<div class="font-size-sm text-muted">{{item.CantidadProducto}} - {{item.CodigoUnidadPrincipal}}</div>
+															<div class="font-size-sm text-muted">{{item.PrecioTotal | currency:"$"}}</div>
+															<div class="font-size-sm text-muted">{{item.MensajeDisponibilidad}}</div>
+														</div>
+													</div>
+												</li>
+											</ul>
+
+										</div>
+
+										<div class="dropdown-content-footer bg-light">
+											<a class="font-size-sm line-height-sm text-uppercase font-weight-semibold text-body mr-auto" id="TotalCompra"></a>
+											<div>
+												<a class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer" data-ng-click="ConsultarDetalleOrden()">Ver Detalle</a>
+											</div>
+										</div>
+									</div>
+								</li>-->
+
+							</ul>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		<div ng-app="app" ng-controller="ControllerDetalleProdutos">
+			<div class="row">
+				<!--<div class="col-md-12" style="text-align: right;margin-bottom: 10px;padding-top: 10px;">
+					<div data-ng-click="IrAlaTienda()" class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer">X</div>
+				</div>-->
+				<div id="pnl_panel_producto" class="row">
+					<div class="col-md-5">
+						<div class="col-md-12">
+							<div style="width:100%; height:100%; ">
+								<div class="tab-pane card card-flat border-top-orange-400 border-bottom-orange-400 box" style="width:100%; height:100%;">
+									<div id="targetGallery"></div>
+								</div>
+							</div>
+
+
+							<ul class="nav nav-pills nav-justified" data-ng-if="Datos.imagenes.length>1" style="padding-top:10px;">
+								<li data-ng-if="item.imagen!=''" class="nav-item card card-flat border-top-orange-400 border-bottom-orange-400 box" style="max-width:100px; max-height:100px;  margin-left: 6px;" data-ng-repeat="item in Datos.imagenes">
+									<a class="nav-link product-thumb" style="width:100%; height:100%;    padding: 2px; ">
+										<img src="{{item.imagen}}" style="width:100%; height:100%; max-width:100px; max-height:100px;  " ng-click="ActivarImagenDetalle(item.IntOrden)">
+									</a>
+								</li>
+
+							</ul>
+						</div>
+					</div>
+
+
+					<div class="col-md-7">
+						<div class="pl-xl-3 mt-3 mt-xl-0">
+
+							<h4 class="mb-3">{{Datos.DescripcionProducto}}</h4>
+
+							<h5 class="mb-4">Codigo :  <b class="text-muted mb-4">{{Datos.CodigoProducto}}</b></h5>
+							<h4 class="mb-4">Precio :  <b>{{Datos.PrecioConIva | currency:"$"}}</b></h4>
+							<form class="form-inline mb-4" data-ng-class="ClassProductoDisponible(Datos.ProductoAgotado)">
+								<label class="my-1 mr-2" for="quantityinput">Cantidad</label>
+								<div id="intcantidad"></div>
+
+								<div style="padding:20px">
+									<div id="btnAgregarCarrito"></div>
+								</div>
+							</form>
+
+							<div class="TextProductoAgotado" style="cursor: not-allowed; text-align:left !important" data-ng-class="ClassProductoAgotado(Datos.ProductoAgotado)">Agotado</div>
+
+							<p class="text-muted mb-4" id="txtDesCortaProductoDet"></p>
+
+						</div>
+					</div>
+				</div>
+				<div id="pnl_panel_producto_no_encontrado" class="col-md-12" style="text-align: center; display:none;">
+					<label style="color:red;">Producto no Encontrado</label>
+				</div>
+			</div>
+
+		</div>
+
+	</div>
+
+
+
+	<footer style="background-color:dimgrey; margin-top:4%" class="text-white">
+
+		<div class="text-center">
+			<img src="../../../assets/img/banner-ecommerce-1.jpg" style="margin-top: 0.5%; margin-bottom:0.5%; width: 90%" class="img-responsive" />
+		</div>
+
+		<div class="row" style="margin:2%">
+
+			<div class="col-md-4" style="border-right: double; border-color: white">
+				<label style="font-size:25px">Nosotros</label><br />
+				<div style="margin-bottom:2%" id="DivDireccionEmpresa">
+					<a class="icon-location4"></a>
+					<label id="LblDireccionEmpresa" style="margin-left:2%"></label>
+				</div>
+				<div style="margin-bottom:2%" id="DivTelefonoEmpresa">
+					<a class="icon-phone"></a>
+					<label id="LblTelefonoEmpresa" style="margin-left:2%"></label>
+				</div>
+				<div style="margin-bottom:2%" id="DivEmailEmpresa">
+					<a class="icon-envelop"></a>
+					<label id="LblEmailEmpresa" style="margin-left:2%"></label>
+				</div>
+				<div style="margin-bottom:2%" id="DivWebEmpresa">
+					<a href="#" class="effect-underline" target="_blank" style="text-decoration:none; color:white;" id="LinkWebEmpresa">
+						<span class="icon-sphere"></span>
+						<label id="LblWebEmpresa" style="margin-left:2%"></label>
+					</a>
+				</div>
+				<!--<div style="margin-bottom:2%" id="DivWhatsApp">
+					<a href="https://wa.link/srq9o2" class="effect-underline" target="_blank" style="text-decoration:none; color:white;" id="LinkWhatsAppEmpresa">
+						<label id="LblWhatsAppEmpresa">WhatsApp: 314 285 14 46</label>
+					</a>
+				</div>-->
+			</div>
+
+			<div class="col-md-4" style="border-right: double; border-color: white">
+				<label style="font-size:25px">Acerca de</label><br />
+				<div style="margin-bottom:2%">
+					<a href="#" class="effect-underline" target="_blank" style="text-decoration:none; color:white;"><span class="icon-book3"></span>  Aviso de privacidad</a>
+				</div>
+				<div style="margin-bottom:2%">
+					<a href="#" class="effect-underline" target="_blank" style="text-decoration:none; color:white;"><span class="icon-certificate"></span>  Términos y Condiciones</a>
+				</div>
+				<div style="margin-bottom:2%">
+					<a href="#" class="effect-underline" target="_blank" style="text-decoration:none; color:white;"><span class="icon-book"></span> Guía de Uso</a>
+				</div>
+			</div>
+
+			<div class="col-md-4 text-center">
+
+				<label style="font-size:25px">Síguenos en</label><br />
+				<div class="row text-center">
+					<div class="col-md-3"></div>
+					<div class="col-md-2">
+						<a href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
+							<i class="icon-facebook2 text-white" style="font-size:24px"></i>
+						</a>
+
+						<a href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
+							<i class="icon-youtube3 text-white" style="font-size:24px"></i>
+						</a>
+					</div>
+
+					<div class="col-md-2">
+						<a href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
+							<i class="icon-twitter2 text-white" style="font-size:24px"></i>
+						</a>
+
+						<a href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
+							<i class="icon-linkedin text-white" style="font-size:24px"></i>
+						</a>
+					</div>
+
+					<div class="col-md-2">
+						<a href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
+							<i class="icon-instagram text-white" style="font-size:24px"></i>
+						</a>
+
+						<a href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
+							<i class="icon-flickr3 text-white" style="font-size:24px"></i>
+						</a>
+					</div>
+					<div class="col-md-3"></div>
+				</div>
+
+			</div>
+
+		</div>
+
+		<div class="text-center">
+			<label style="font-size:smaller;"> Copyright © 2021 HGI Store by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a> Todos los derechos reservados.</label>
+		</div>
+
+	</footer>
+
+	<div id="panelfondo" style="opacity: 0.4; "></div>
+</body>
+

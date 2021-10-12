@@ -812,6 +812,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
 					auth.App_Opcion_Usuario.Imprimir,
+					auth.App_Opcion_Usuario.Gestion,
 				}
 			};
 

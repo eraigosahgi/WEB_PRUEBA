@@ -4,7 +4,7 @@
 
 	$rootScope.ConsultarDetalleOrden = function () {
 
-		var seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
+		var seleccion_session = localStorage.getItem("SeleccionEcommerce");
 
 		if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
 
@@ -25,7 +25,7 @@
 
 			SrvProductos.ValidarListaEcommerce(lista_seleccion).then(function (data) {
 				lista_seleccion = data;
-				sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
+				localStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
 				$rootScope.CargarDatos();
 				$rootScope.CargarResumenCarrito();
 			});
@@ -61,7 +61,7 @@
 		useSubmitBehavior: false,
 		onClick: function (e) {
 
-			sessionStorage.removeItem("SeleccionEcommerce");
+			localStorage.removeItem("SeleccionEcommerce");
 			lista_productos = [];
 			lista_seleccion = [];
 			$rootScope.CargarResumenCarrito();
@@ -187,7 +187,7 @@
 													lista_seleccion[i].MensajeDisponibilidad = data.MensajeDisponibilidad;
 													lista_seleccion[i].SaldoInventario = data.SaldoInventario;
 
-													sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
+													localStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
 
 													$rootScope.ActualizarItemTienda(data);
 													$rootScope.CargarResumenCarrito();
@@ -199,7 +199,7 @@
 													lista_seleccion[i].CantidadProducto = cantidad_anterior;
 													lista_seleccion[i].PrecioTotal = cantidad_anterior * lista_seleccion[i].PrecioConIva;
 
-													sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
+													localStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
 													$rootScope.CargarResumenCarrito();
 
 													LoadNoty('warning', "El producto " + options.data.CodigoProducto + " - " + options.data.DescripcionProducto + " no se encuentra disponible en la cantidad ingresada.");
@@ -213,7 +213,7 @@
 
 													lista_seleccion[i].ClaveSeguridad = data.ClaveSeguridad;
 
-													sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
+													localStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
 													$rootScope.CargarResumenCarrito();
 
 													LoadNoty('info', "La cantidad del producto " + options.data.CodigoProducto + " - " + options.data.DescripcionProducto + " ha sido actualizado.");

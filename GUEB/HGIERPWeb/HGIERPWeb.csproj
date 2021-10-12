@@ -1232,6 +1232,7 @@
     <Content Include="global_assets\scss\_config.scss" />
     <Content Include="Manuales\ManualUsuarioHappgiNomina.pdf" />
     <None Include="Properties\PublishProfiles\Happgi.pubxml" />
+    <Content Include="Producto.html" />
     <Content Include="RutasEcommerce.json" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="global_assets\css\extras\animate.min.css" />
@@ -3269,6 +3270,7 @@
     <Content Include="Views\Pages\Ecommerce\Producto.html" />
     <Content Include="Views\Pages\Ecommerce\RegistroComprador.html" />
     <Content Include="Views\Pages\Ecommerce\RestablecerClaveComprador.html" />
+    <Content Include="Views\Pages\Ecommerce\index.html" />
     <Content Include="Views\Pages\Ecommerce\Tienda.html" />
     <Content Include="Views\Pages\Ecommerce\VerificarCuentaComprador.html" />
     <Content Include="Views\Pages\General\F4_TomaFisica.html" />

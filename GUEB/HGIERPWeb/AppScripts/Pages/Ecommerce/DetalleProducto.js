@@ -4,16 +4,17 @@
 	var plantilla = '';
 	var control_params = '';
 
-	$rootScope.consultarDetalleProducto = function (codigo, plantilla_params, control_params) {
-		var plantilla = plantilla_params;
-		var control = control_params;
+	//$rootScope.consultarDetalleProducto = function (codigo, plantilla_params, control_params) {
+	//	var plantilla = plantilla_params;
+	//	var control = control_params;
 
-		window.location.assign("DetalleProducto.html?ID=" + codigo);
-		console.log("consultarDetalleProducto");
-	}
+	//	window.location.assign("DetalleProducto.html?ID=" + codigo);
+	//	console.log("consultarDetalleProducto");
+	//}
 
-	$rootScope.IrAlaTienda = function () {		
-		document.location = '/Views/Pages/Ecommerce/Tienda.html';		
+	$rootScope.IrAlaTienda = function () {
+		//document.location = '/';				
+		window.history.back();
 	}
 
 	var id_producto = location.search.split('ID=')[1];
@@ -80,8 +81,34 @@
 				} catch (e) {
 
 				}
-				$scope.Datos = data[0];
-				$rootScope.OcultarPaneles();
+
+
+				var datos = {
+					CodigoControl: "CodigoControl" + data[0].CodigoProducto, //contador,
+					CodigoProducto: data[0].CodigoProducto,
+					DescripcionProducto: data[0].DescripcionProducto,
+					ImagenPresentacion: $rootScope.GestionarImgPresentacion(data[0].Imagenes),
+					PorcentajeIva: data[0].PorcentajeIva,
+					PrecioLista: data[0].PrecioLista,
+					PrecioConIva: data[0].PrecioConIva,
+					PrecioSinIva: data[0].PrecioSinIva,
+					ValorDescuento: data[0].ValorDescuento,
+					ValorIva: data[0].ValorIva,
+					CantidadProducto: 0,
+					PrecioTotal: 0,
+					CodigoUnidadPrincipal: data[0].CodigoUnidadPrincipal,
+					IdSeguridad: data[0].IdSeguridad,
+					Imagenes: $rootScope.GestionarListaImagenes(data[0].Imagenes),
+					ClaveSeguridad: "",
+					SaldoInventario: data[0].SaldoInventario,
+					ProductoAgotado: data[0].ProductoAgotado,
+					CantidadNoDisponible: data[0].CantidadNoDisponible,
+					MensajeDisponibilidad: data[0].MensajeDisponibilidad,
+					StrDescripcionUrlEcomerce: data[0].StrDescripcionUrlEcomerce
+				};
+
+				$scope.Datos = datos;
+				//$rootScope.OcultarPaneles();
 				$("#ListaProductosEcommerce").hide();
 				$("#PnlDetalleProducto").show();
 				ObtenerCantidaddelCarrito(data[0].IdSeguridad);
@@ -172,7 +199,7 @@
 
 	function ObtenerCantidaddelCarrito(IdSeguridad) {
 		var seleccion_session = [], lista_seleccion = [], count;
-		seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
+		seleccion_session = localStorage.getItem("SeleccionEcommerce");
 		if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
 			count = 0;
 		} else {
