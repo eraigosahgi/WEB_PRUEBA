@@ -858,6 +858,8 @@ namespace HGIWebApi.ApiControllers
 					modo_contable_empresa = datos_empresa.IntModoGral,
 					//Documento Tipo POS(Punto de Venta)
 					punto_venta = (transaccion.IntPuntoVenta == 1) ? true : false,
+					//Permite Ajuste en Inventario(Proceso de toma Fisica)
+					permite_ajuste = (transaccion.IntPermiteAjuste == 1) ? true : false,
 				};
 
 				//Respuesta exitosa

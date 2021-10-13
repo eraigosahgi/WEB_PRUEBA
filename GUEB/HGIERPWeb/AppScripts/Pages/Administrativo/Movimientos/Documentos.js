@@ -747,6 +747,21 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 		});
 	}
 
+	//Ajuste Inventario Documento
+	function AjusteDocumento(IdSeguridad) {
+
+		SrvDocumentos.AjusteDocumento(IdSeguridad).then(function (data) {
+
+			DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
+			$("#txtDocumento").val(data.IntDocumento);
+			txt_hgi_Documento = data.IntDocumento;
+			txt_hgi_Documento_idSeguridad = data.IdSeguridad;
+			ConsultarDetalleProductos(data);
+		});
+
+	}
+
+
 });
 
 var ValidarGestionDocumentoDetalle = "ValidarGestionDocumentoDetalle";
@@ -812,6 +827,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			$("#BtnEliminarDocumento").dxButton({ disabled: false });
 			$("#BtnDian").dxDropDownButton({ disabled: false });
 			$("#BtnPago").dxButton({ disabled: false });
+			$("#BtnAjuste").dxButton({ disabled: false });
 
 			//Asignamos el valor del textbox a la variable
 			txt_hgi_Documento = $("#txtDocumento").val();
@@ -844,6 +860,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#BtnEliminarDocumento").dxButton({ disabled: true });
 		$("#BtnDian").dxDropDownButton({ disabled: true });
 		$("#BtnPago").dxButton({ disabled: true });
+		$("#BtnAjuste").dxButton({ disabled: true });
 		$("#gridDocumentos").dxDataGrid({ disabled: true });
 	});
 
@@ -2427,6 +2444,34 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	});
 
+	$("#BtnAjuste").dxButton({
+		text: "AJUSTE",
+		icon: "fieldchooser",
+		visible: false,
+		onClick: function (e) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
+				LoadSwalConfirm('error', 'Proceso', '¿Desea Realizar el Ajuste de Inventario ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', AjusteDocumento, txt_hgi_Documento_idSeguridad);
+			} else {
+				abrirModal("modal_Documento_validacion");
+			}
+		}
+	});
+
+	//Ajuste Inventario Documento
+	function AjusteDocumento(IdSeguridad) {
+
+		SrvDocumentos.AjusteDocumento(IdSeguridad).then(function (data) {
+
+			DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
+			$("#txtDocumento").val(data.IntDocumento);
+			txt_hgi_Documento = data.IntDocumento;
+			txt_hgi_Documento_idSeguridad = data.IdSeguridad;
+			ConsultarDetalleProductos(data);
+		});
+
+	}
+
 	//Consultar Documento
 	ConsultarDocumento = function (Codigo) {
 		LimpiarDocumento();
@@ -2506,6 +2551,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		if (configuracion_transaccion_documento.punto_venta == true) {
 			$("#BtnPago").dxButton({
+				visible: true,
+				disabled: !data.habilitar_documento
+			});
+		}
+
+		if (configuracion_transaccion_documento.permite_ajuste == true) {
+			$("#BtnAjuste").dxButton({
 				visible: true,
 				disabled: !data.habilitar_documento
 			});
@@ -2859,6 +2911,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 
 		$("#BtnPago").dxButton({
+			visible: false
+		});
+
+		$("#BtnAjuste").dxButton({
 			visible: false
 		});
 
@@ -3403,6 +3459,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		if (datos.punto_venta == true) {
 			$("#BtnPago").dxButton({ disabled: false, visible: true });
+		}
+
+		if (datos.permite_ajuste == true) {
+			$("#BtnAjuste").dxButton({ disabled: false, visible: true });
 		}
 
 	}

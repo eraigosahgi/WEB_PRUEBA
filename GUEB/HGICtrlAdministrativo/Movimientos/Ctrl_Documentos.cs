@@ -1161,5 +1161,41 @@ namespace HGICtrlAdministrativo.Movimientos
 			Task cartera_nota = proceso_admin.ProcesoReversaCartera(objeto, false);
 		}
 
+		/// <summary>
+		///Genera el ajuste del documento cuando se hace el proceso e informe de Toma Fisica
+		/// </summary>
+		/// <param name="objeto"></param>
+		public void AjusteDocumento(TblDocumentos objeto)
+		{
+			if (objeto == null)
+				throw new ApplicationException("No se encontraron datos.");
+
+			Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+			TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
+
+			if (objeto.TblDetalleDocumentos != null && objeto.TblDetalleDocumentos.Count > 0 )
+			{
+
+				Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(autenticacion);
+				List<TblDetalleDocumentos> detalles_documento = _detalle.Consultar(objeto.IntTransaccion, objeto.IntDocumento);
+
+				//Se elimina los detalles que tenga el documento para ingresar de nuevo la informacion
+				foreach (TblDetalleDocumentos item in detalles_documento)
+				{
+					_detalle.Eliminar(item);
+				}
+			}
+
+			//Proceso Inventario
+			Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+
+			proceso_admin.InsertarAjusteDetalle(objeto.IntTransaccion, objeto.IntDocumento, objeto.IntBodega, transaccion.IntTipoTransaccion);
+
+			Task envio = proceso_admin.ProcesosInventario("1", objeto);
+
+			//Proceso que hace ERP
+			TotalesDocumento(ref objeto);
+		}
+
 	}
 }

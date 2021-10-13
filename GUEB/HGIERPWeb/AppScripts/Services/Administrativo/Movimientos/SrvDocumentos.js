@@ -209,6 +209,16 @@
 		});
 	}
 
+	//Eliminar Detalle del Documento
+	this.AjusteDocumento = function (id_seguridad) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/AjusteDocumento?doc_idSeguridad=' + id_seguridad).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	
 
 });

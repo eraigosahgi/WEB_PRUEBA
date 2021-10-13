@@ -735,11 +735,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				habilitar_btnpago = false;
 			}
 
+			var habilitar_btnajuste = false;
+			if (transaccion.IntPermiteAjuste == 1 && habilitar_documento == true)
+			{
+				habilitar_btnajuste = true;
+			}
+
 			object resultado = new
 			{
 				habilitar_documento = habilitar_documento,
 				habilitar_btndian,
 				habilitar_btnpago,
+				habilitar_btnajuste,
 				mensaje_contable = msg_excep,
 				documento.IntTransaccion,
 				documento.IntDocumento,
@@ -1226,6 +1233,45 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 			};
 
 			return resultado;
+		}
+
+
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Documentos/AjusteDocumento")]
+		public HttpResponseMessage AjusteDocumento(Guid doc_idSeguridad)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
+
+				TblDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
+
+				_documento.AjusteDocumento(documento);
+
+				documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
+
+				var resultado = Convertir(documento, string.Empty, auth, true);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
 		}
 
 	}

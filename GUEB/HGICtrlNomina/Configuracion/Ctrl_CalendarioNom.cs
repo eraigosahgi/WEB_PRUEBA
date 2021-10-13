@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.Usuarios;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -194,7 +195,14 @@ namespace HGICtrlNomina.Configuracion
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                this.Delete(objeto);
+				Ctrl_Usuarios usuarios = new Ctrl_Usuarios(autenticacion);
+				int list_usuarios = usuarios.Consultar().Where(x => x.IntPeriodoNo == objeto.IntPeriodo).Count();
+
+
+				if (list_usuarios > 0)
+					throw new ApplicationException("No es posible eliminar el registro, se encontraron usuarios en este periodo. Por favor valide e intente de nuevo");
+
+				this.Delete(objeto);
                 objeto_retorno = objeto;
             }
             catch (Exception e)

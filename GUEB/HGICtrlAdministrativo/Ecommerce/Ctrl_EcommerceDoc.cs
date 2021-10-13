@@ -696,8 +696,8 @@ namespace HGICtrlAdministrativo.Ecommerce
 								documento_ecommerce.DatFechaDocumento = documento.DatFecha;
 
 								//Se realiza el pago del documento en TblDocumentoPago
-								Ctrl_DocumentosPagos _controlador_pago = new Ctrl_DocumentosPagos(autenticacion);
-								_controlador_pago.Insertar(ObjetoPago, documento);
+								Ctrl_DocumentosPago _controlador_pago = new Ctrl_DocumentosPago(autenticacion);
+								_controlador_pago.InsertarPagoEcommerce(ObjetoPago, documento);
 
 								Ctrl_Documentos ctrl_documentos = new Ctrl_Documentos(autenticacion);
 
