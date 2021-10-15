@@ -30,8 +30,8 @@ namespace HGICtrlUtilidades.Enumerables.DatosFijos
         [Description("No Kardex")]
         NoKardex = 2,
 
-        //[Description("Traslado")]
-        //Traslado = 3,
+        [Description("Traslado")]
+        Traslado = 3,
 
         [Description("Salida")]
         Salida = 20,

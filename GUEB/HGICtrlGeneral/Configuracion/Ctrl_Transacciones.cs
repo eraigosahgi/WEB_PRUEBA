@@ -182,6 +182,7 @@ namespace HGICtrlGeneral.Configuracion
                 if (autenticacion.App_Edicion_Codigo >= 1)
                 {
                     //General
+                    objeto_retorno.IntPuntoVenta = objeto.IntPuntoVenta;
                     objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
                     objeto_retorno.IntCausacion = objeto.IntCausacion;
                     objeto_retorno.IntContFecha = objeto.IntContFecha;
@@ -189,8 +190,9 @@ namespace HGICtrlGeneral.Configuracion
 
                     //Documentos
                     objeto_retorno.IntBodega = objeto.IntBodega;
-                     objeto_retorno.IntActualizaIvaIncluido = objeto.IntActualizaIvaIncluido;
-                     objeto_retorno.IntMuestraExistencias = objeto.IntMuestraExistencias;
+                    objeto_retorno.IntActualizaIvaIncluido = objeto.IntActualizaIvaIncluido;
+                    objeto_retorno.IntMuestraExistencias = objeto.IntMuestraExistencias;
+                    objeto_retorno.IntBodegaDestino = objeto.IntBodegaDestino;
 
                     //-- Tributarios
                     objeto_retorno.IntFormatoFecha = objeto.IntFormatoFecha;
@@ -227,6 +229,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntValidaCantidad = objeto.IntValidaCantidad;
                     objeto_retorno.IntRegrabaDoc = objeto.IntRegrabaDoc;
 
+                    objeto_retorno.IntPermiteAjuste = objeto.IntPermiteAjuste;
                     //-- costo
                     objeto_retorno.IntMuestraCosto = objeto.IntMuestraCosto;
                     objeto_retorno.IntCapturaCosto = objeto.IntCapturaCosto;
@@ -238,7 +241,10 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntTransaccionPedido = objeto.IntTransaccionPedido;
                     objeto_retorno.IntTipoPedido = objeto.IntTipoPedido;
                     objeto_retorno.IntGestionPedidos = objeto.IntGestionPedidos;
-
+                    objeto_retorno.IntGenDocumento = objeto.IntGenDocumento;
+                    objeto_retorno.IntBodegaAux = objeto.IntBodegaAux;
+                    objeto_retorno.IntDocumentoAuxTerceroAux = objeto.IntDocumentoAuxTerceroAux;
+                    objeto_retorno.IntGenDocumentoCar = objeto.IntGenDocumentoCar;
 
                     /// Dian
 
@@ -299,7 +305,7 @@ namespace HGICtrlGeneral.Configuracion
 
                 if (autenticacion.App_Edicion_Codigo == -1)
                 {
-                  objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
+                    objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
                 }
 
                 objeto_retorno.IntIdTransaccion = objeto.IntIdTransaccion;
@@ -434,7 +440,7 @@ namespace HGICtrlGeneral.Configuracion
                 if (autenticacion.App_Edicion_Codigo >= 1)
                 {
                     //General
-                    objeto.IntPuntoVenta = 0;
+                    //objeto.IntPuntoVenta = 0;
                     objeto.IntPagoF3 = 0;
                     objeto.IntControlPeriodo = 0;
                     objeto.IntValidaDocRef = 0;
@@ -456,7 +462,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntImagenes = 0;
                     objeto.IntCasos = 0;
                     objeto.IntPagos = 0;
-                    objeto.IntBodegaDestino = 0;
+                    //objeto.IntBodegaDestino = 0;
                     objeto.IntTipoEvento = 0;
 
                     //--Campos Detalle
@@ -495,7 +501,7 @@ namespace HGICtrlGeneral.Configuracion
 
                     //Inventarios
 
-                    objeto.IntPermiteAjuste = 0;
+                    //objeto.IntPermiteAjuste = 0;
                     objeto.IntUndMedida = 0;
 
                     //-- costo
@@ -505,10 +511,10 @@ namespace HGICtrlGeneral.Configuracion
                     // Pedidos
                     //-- documento auxiliar
 
-                    objeto.IntGenDocumento = 0;
-                    objeto.IntBodegaAux = 0;
-                    objeto.IntDocumentoAuxTerceroAux = 0;
-                    objeto.IntGenDocumentoCar = 0;
+                    //objeto.IntGenDocumento = 0;
+                    //objeto.IntBodegaAux = 0;
+                    //objeto.IntDocumentoAuxTerceroAux = 0;
+                    //objeto.IntGenDocumentoCar = 0;
                     objeto.IntPorcentajeGen = 0;
 
 
@@ -574,7 +580,7 @@ namespace HGICtrlGeneral.Configuracion
                 objeto.IntTrEnsamble = "0";
                 //objeto.StrBodegaDef = "0";
                 //objeto.StrBodegaDDef = "0";
-                 objeto.StrCCostoDef = "0";
+                objeto.StrCCostoDef = "0";
                 objeto.StrSubCCostoDef = "0";
                 //objeto.StrSucursalesDef = "0";
                 objeto.IntCambiaVrUnitario = 0;
