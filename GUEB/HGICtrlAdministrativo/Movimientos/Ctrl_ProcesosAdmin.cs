@@ -342,5 +342,16 @@ namespace HGICtrlAdministrativo.Movimientos
 			return respuesta;
 		}
 
+		public bool CrearDocumentoAuxiliar(string PTransaccion, long PDocumento, int PIntAnyoCartera, int PIntPeriodoCartera, bool IntVrUnitarioProduccion)
+		{
+
+			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+			bool respuesta = proceso_admin.CrearDocumentoAuxiliar(PTransaccion, PDocumento, PIntAnyoCartera, PIntPeriodoCartera, IntVrUnitarioProduccion);
+
+			return respuesta;
+		}
+
 	}
 }

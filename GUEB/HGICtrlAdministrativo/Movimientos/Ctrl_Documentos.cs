@@ -108,7 +108,9 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto.StrDVendedor = "0";
 
 				objeto.StrTransportador = "0";
-				objeto.IntBodegaDes = "0";
+
+				if (string.IsNullOrWhiteSpace(objeto.IntBodegaDes))
+					objeto.IntBodegaDes = "0";
 				objeto.IntCaja = "0";
 				objeto.StrCCosto = "0";
 				objeto.StrSubCCosto = "0";
@@ -206,6 +208,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.IntVrImpuesto1 = objeto.IntVrImpuesto1;
 					objeto_bd.StrReferencia1 = objeto.StrReferencia1;
 					objeto_bd.IntBodega = objeto.IntBodega;
+					objeto_bd.IntBodegaDes = objeto.IntBodegaDes;
 					objeto_bd.IntPedido = objeto.IntPedido;
 					objeto_bd.IntCartera = objeto.IntCartera;
 					objeto_bd.IntAnoCartera = (objeto_bd.IntAnoCartera == 0 && objeto_bd.IntAno != 0) ? objeto_bd.IntAno : objeto_bd.IntAnoCartera;
@@ -876,7 +879,39 @@ namespace HGICtrlAdministrativo.Movimientos
 					{
 						Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "Eliminando documento contable", e.Message, e.InnerException.Message);
 					}
-					
+
+					Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+
+					TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
+
+					//Valida si el documento genera documento Auxiliar
+					if (transaccion.IntGenDocumento == 1)
+					{
+						//Proceso Inventario
+						Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+						try
+						{
+							TblDocumentos documento_aux = ConsultarPorCodigo(transaccion.IntTransaccionGenDocumento, objeto.IntDocumento);
+
+							if (documento_aux != null)
+							{
+								this.Delete(documento_aux);
+
+								//Proceso Inventario
+								Task envio = proceso_admin.ProcesosInventario("1", documento_aux);
+							}
+							else
+							{
+								mensaje = "No se encoontró documento Auxiliar";
+							}
+						}
+						catch (Exception e)
+						{
+							Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "Eliminando documento auxiliar", e.Message, e.InnerException.Message);
+						}
+
+					}
+
 				}
 
 			}

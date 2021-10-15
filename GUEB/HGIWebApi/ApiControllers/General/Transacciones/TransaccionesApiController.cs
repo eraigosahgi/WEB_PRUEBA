@@ -830,6 +830,7 @@ namespace HGIWebApi.ApiControllers
 					cantidad_minima = transaccion.IntCantidadMinima,
 					valida_precio_minimo = (transaccion.IntValidaPrecio1 == 1) ? true : false,
 					encabezado_maneja_bodega = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntBodega == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa la bodega
+					encabezado_maneja_bodega_d = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntBodegaDestino == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa la bodega
 					encabezado_maneja_pedido = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntPedido == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa el pedido
 					encabezado_pedido_transaccion = transaccion.IntTransaccionPedido,
 					encabezado_captura_cartera = (transaccion.IntCapCartera == 1) ? true : false,
@@ -840,6 +841,7 @@ namespace HGIWebApi.ApiControllers
 					defecto_Clase = transaccion.StrClaseDef,
 					defecto_FPAnticipos = transaccion.StrFPAnticiposDef,
 					defecto_bodega = transaccion.StrBodegaDef,
+					defecto_bodega_d = transaccion.StrBodegaDDef,
 					defecto_centro_costo = transaccion.StrCCostoDef,
 					defecto_sub_centro_costo = transaccion.StrSubCCostoDef,
 					defecto_sucursales = transaccion.StrSucursalesDef,

@@ -10,6 +10,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
@@ -558,6 +559,44 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					}
 				}
 
+				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+
+				TblTransacciones transaccion = _transaccion.Consultar(TblDocumentos.IntTransaccion);
+
+				//Valida si genera documento Auxiliar
+				if (transaccion.IntGenDocumento == 1)
+				{
+					//Proceso Inventario
+					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(auth);
+
+					try
+					{
+						bool IntVrUnitarioProduccion = (transaccion.IntVrUnitarioProduccion == 1) ? true : false;
+
+						proceso_admin.CrearDocumentoAuxiliar(TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento, documento.IntAnoCartera, documento.IntPeriodoCartera, IntVrUnitarioProduccion);
+					}
+					catch (Exception e)
+					{
+						msg_excep = string.Format("{0} No se pudo generar el documento Auxiliar. Detalle: {1}", msg_excep, e.Message);
+					}
+
+					try
+					{
+						TblDocumentos documento_aux = _documento.ConsultarPorCodigo(transaccion.IntTransaccionGenDocumento, TblDocumentos.IntDocumento);
+
+						if (documento_aux != null)
+						{
+							//Proceso Inventario
+							Task envio = proceso_admin.ProcesosInventario("1", documento_aux);
+						}
+					}
+					catch (Exception e)
+					{
+						msg_excep = string.Format("{0} No se pudo procesar el invetario para el documento Auxiliar. Detalle: {1}", msg_excep, e.Message);
+					}
+
+				}
+
 				//Generamos respuesta de la petición
 				//Resultado de validación con permisos
 				//var resultado = new
@@ -780,6 +819,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				documento.DatFecha4,
 				documento.StrReferencia1,
 				documento.IntBodega,
+				documento.IntBodegaDes,
 				documento.IntPedido,
 				documento.IntCartera,
 				detalles = documento.TblDetalleDocumentos.Select(det => new

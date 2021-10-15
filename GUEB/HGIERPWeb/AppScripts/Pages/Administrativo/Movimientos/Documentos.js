@@ -48,6 +48,7 @@ var configuracion_transaccion_documento = {
 	det_mostrar_valordesc: false,
 	det_mostrar_pordesc: false,
 	encabezado_maneja_bodega: false,
+	encabezado_maneja_bodega_d: false,
 	encabezado_maneja_pedido: false,
 	encabezado_pedido_transaccion: "",
 	encabezado_captura_cartera: false,
@@ -57,6 +58,7 @@ var configuracion_transaccion_documento = {
 	defecto_Clase: "",
 	defecto_FPAnticipos: "",
 	defecto_bodega: "",
+	defecto_bodega_d: "",
 	defecto_centro_costo: "",
 	defecto_sub_centro_costo: "",
 	defecto_sucursales: "",
@@ -899,6 +901,24 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	).then(function (Datos) {
 		$scope.Documento_Bodega = Datos;
 	});
+
+	//Bodega_D
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "BodegaD",
+		Nombre: 'Documento_Bodega_D',
+		urlapi: '/api/Bodegas/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 1,
+		LargoCodigo: 4,
+		LargoTexto: 8,
+		//Campo_Seguridad: "IdSeguridad",
+		Nombre_Function: "TeclaEnterDocumentoBodega_D();",
+		Grupo_Validacion: "ValidarGestionDocumento"
+	}
+	).then(function (Datos) {
+		$scope.Documento_Bodega_D = Datos;
+	});
+
 	//Pedido
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Pedido",
@@ -2490,6 +2510,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			//Se debe Validar si se va a colocar dentro del tecla enter del tercero
 			txt_hgi_Documento_Tercero = data.StrTercero
 			txt_hgi_Documento_Bodega = data.IntBodega
+			txt_hgi_Documento_Bodega_D = data.IntBodegaDes
 			$rootScope.ConsultarProductos();
 
 			if (data.facturae.IntEstado == 0) {
@@ -2631,6 +2652,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 
 		try {
+			Set_Documento_Bodega_D(data.IntBodegaDes);
+		} catch (e) {
+
+		}
+
+		try {
 			if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
 				if (data.IntPedido != "") {
 					Set_Documento_Pedido(data.IntPedido.toString());
@@ -2677,6 +2704,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			Bloquear_Documento_Cpto_Doc_Adicional();
 			Bloquear_Documento_FormasPagoDIAN();
 			Bloquear_Documento_Bodega();
+			Bloquear_Documento_Bodega_D();
 			Bloquear_Documento_Pedido();
 		} else {
 			//Se deben validar si realmente se deben habilitar estos campos según la configuración de la transacción
@@ -2692,6 +2720,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 			if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
 				Desbloquear_Documento_Bodega();
+			}
+
+			if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
+				Desbloquear_Documento_Bodega_D();
 			}
 			if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
 				Desbloquear_Documento_Pedido();
@@ -2931,6 +2963,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		//General
 		Set_Documento_Tercero(configuracion_transaccion_documento.defecto_tercero);
 		Set_Documento_Bodega(configuracion_transaccion_documento.defecto_bodega);
+		Set_Documento_Bodega_D(configuracion_transaccion_documento.defecto_bodega_d);
 		Set_Documento_Pedido("");
 		Set_Documento_transaccion_ref(configuracion_transaccion_documento.defecto_transaccion);
 		$('#txt_filtro_Documento_transaccion_ref').val(0);
@@ -3152,6 +3185,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			StrObservaciones: txt_hgi_documento_observaciones,
 			StrReferencia1: txt_hgi_Documento_Referencia1,
 			IntBodega: txt_hgi_Documento_Bodega,
+			IntBodegaDes: txt_hgi_Documento_Bodega_D,
 			IntPedido: txt_hgi_Documento_Pedido,
 			IntCartera: ($("#txtDocumento_Cartera").dxCheckBox("instance").option().value) ? 1 : 0
 		});
@@ -3412,6 +3446,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			Set_Documento_Bodega(datos.defecto_bodega);
 		}
 
+		if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
+			Desbloquear_Documento_Bodega_D();
+		} else {
+			Bloquear_Documento_Bodega_D();
+			Set_Documento_Bodega_D(datos.defecto_bodega_d);
+		}
+
 		if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
 			Desbloquear_Documento_Pedido()
 		} else {
@@ -3476,6 +3517,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					setTimeout(function () { $('#txt_filtro_Documento_Bodega').focus(); }, intervalo_cambio);
 					break;
 				}
+				if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
+					setTimeout(function () { $('#txt_filtro_Documento_Bodega_D').focus(); }, intervalo_cambio);
+					break;
+				}
 				if (configuracion_transaccion_documento.encabezado_captura_cartera) {
 					setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
 					break;
@@ -3517,6 +3562,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 				break;
 			case "txt_filtro_Documento_Bodega":
+				if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
+					setTimeout(function () { $('#txt_filtro_Documento_Bodega_D').focus(); }, intervalo_cambio);
+					break;
+				}
 				if (configuracion_transaccion_documento.encabezado_captura_cartera) {
 					setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
 					break;
@@ -3953,6 +4002,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			Actualiza_TabIndex_Documento_Bodega(index);
 			index += 1;
 		}
+		if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
+			Actualiza_TabIndex_Documento_Bodega_D(index);
+			index += 1;
+		}
 		if (configuracion_transaccion_documento.encabezado_captura_cartera) {
 			$("#txtDocumento_Cartera").dxCheckBox({ tabIndex: index });
 			index += 1;
@@ -4127,6 +4180,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					//Se debe Validar si se va a colocar dentro del tecla enter del tercero
 					txt_hgi_Documento_Tercero = documento.StrTercero
 					txt_hgi_Documento_Bodega = documento.IntBodega
+					txt_hgi_Documento_Bodega_D = documento.IntBodegaDes
 					$rootScope.ConsultarProductos();
 
 					$("#txtDocumento").val(documento.IntDocumento);
@@ -5244,9 +5298,13 @@ function TeclaEnterDocumentoTerceros() {
 	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoTercerosCtrl(txt_hgi_Documento_Tercero);
 }
 
-//Tecla Enter Transacciones
+//Tecla Enter Bodega
 function TeclaEnterDocumentoBodega() {
 	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoBodegaCtrl(txt_hgi_Documento_Bodega);
+}
+//Tecla Enter Bodega_D
+function TeclaEnterDocumentoBodega_D() {
+	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoBodega_DCtrl(txt_hgi_Documento_Bodega_D);
 }
 //Tecla Enter Transacciones
 function TeclaEnterDocumentoPedido() {

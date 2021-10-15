@@ -602,6 +602,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				documento.DatFecha3,
 				documento.DatFecha4,
 				documento.IntBodega,
+				documento.IntBodegaDes,
 				documento.IntPedido,
 				documento.IntCartera,
 				detalles = documento.TblDetalleDocumentos.Select(det => new

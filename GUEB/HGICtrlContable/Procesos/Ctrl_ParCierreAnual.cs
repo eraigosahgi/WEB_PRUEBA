@@ -1,4 +1,6 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlContable.Movimientos;
+using HGICtrlGeneral.Administracion;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -194,6 +196,98 @@ namespace HGICtrlContable.Procesos
 
 		#endregion
 
+
+		public string Procesar(string grupo, string comprobante, int documento, DateTime fecha, bool detalle, string tercero, string detalle_descripcion)
+		{
+			string respuesta = String.Empty;
+
+			try
+			{
+				//valida que el documento no exista
+				Ctrl_ConDocumentos ctrlcondocumentos = new Ctrl_ConDocumentos(autenticacion);
+				//Consultamos el documento contable
+				TblConDocumentos objeto_bd = ctrlcondocumentos.ConsultarPorCodigo(comprobante, documento);
+
+				if (objeto_bd != null)
+					throw new ApplicationException("Documento ya existe ");
+
+				//valida si el periodo esta guardado
+				Ctrl_CalendarioEstado _calendarioestado = new Ctrl_CalendarioEstado(autenticacion);
+				TblCalendarioEstado calendarioestado = _calendarioestado.Consultar(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Codigo);
+				if (calendarioestado != null)
+				{
+					if (calendarioestado.IntCerrado == 1)
+						throw new ApplicationException("El periodo se encuentra cerrado");
+				}
+
+				//Valida que la fecha del documento este en el periodo del usuario
+				if (fecha.Month != this.autenticacion.App_Parametros.UsuarioPeriodo)
+				{
+					throw new ApplicationException("Fecha del documento no pertenece al periodo");
+				}
+
+				//Se guarda el encabezado del documento
+				objeto_bd.StrComprobante = comprobante;
+				objeto_bd.IntDocumento = documento;
+				objeto_bd.DatFecha = fecha;
+
+				try
+				{
+					objeto_bd = ctrlcondocumentos.Insertar(objeto_bd);
+				}
+				catch (ExcepcionHgi e)
+				{
+					string mensaje_adicional = string.Format("Se presentó inconvenientes guardando el documento. Detalle: {0}", e.Excepcion.Message);
+
+					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				}
+
+				//Generar proceso para insertar informacion en el detalle
+				List<TblParCierreAnual> parametros_cierre = Consultar();
+
+				foreach (TblParCierreAnual item in parametros_cierre)
+				{
+					
+				}
+
+
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return respuesta;
+		}
+
+
+		public void CuentasAplicar( string CuentaIni, string CuentaFin, string CuentaDestino, int Tipo , string Tercero1)
+		{
+			string Strsql;
+
+			Strsql = "SELECT Sum(tblConSaldos.IntSaldo) AS SumaDeIntSaldo" + Environment.NewLine;
+
+			if (autenticacion.App_Parametros.UsuarioModoContable == 1)
+				Strsql += "From QryConsaldosNIIF as TblConsaldos" + Environment.NewLine;
+			else
+				Strsql += "From QryConsaldosPCGA as TblConsaldos" + Environment.NewLine;
+
+
+			Strsql += "Where tblConSaldos.IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+
+			Strsql += "AND tblConSaldos.IntAno = " + autenticacion.App_Parametros.UsuarioAnyo;
+
+			Strsql += "AND tblConSaldos.IntPeriodo = " + autenticacion.App_Parametros.UsuarioPeriodo;
+
+			Strsql += "AND tblConSaldos.StrCuenta >='" + CuentaIni + "'" + Environment.NewLine;
+
+			Strsql += "And tblConSaldos.StrCuenta <='" + CuentaFin + "'" + Environment.NewLine;
+
+
+		}
 
 
 	}
