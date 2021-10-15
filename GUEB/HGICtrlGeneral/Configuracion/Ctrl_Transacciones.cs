@@ -245,6 +245,9 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntBodegaAux = objeto.IntBodegaAux;
                     objeto_retorno.IntDocumentoAuxTerceroAux = objeto.IntDocumentoAuxTerceroAux;
                     objeto_retorno.IntGenDocumentoCar = objeto.IntGenDocumentoCar;
+                    objeto_retorno.IntTransaccionGenDocumento = objeto.IntTransaccionGenDocumento;
+                    objeto_retorno.IntPorcentajeGen = objeto.IntPorcentajeGen;
+
 
                     /// Dian
 
@@ -297,6 +300,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.StrTransaccionDef = objeto.StrTransaccionDef;
                     objeto_retorno.StrFormaDePagoDef = objeto.StrFormaDePagoDef;
                     objeto_retorno.StrConceptoDocAdicionalDef = objeto.StrConceptoDocAdicionalDef;
+                    objeto_retorno.StrBodegaDDef = objeto.StrBodegaDDef;
 
                 }
                 #endregion
@@ -515,8 +519,8 @@ namespace HGICtrlGeneral.Configuracion
                     //objeto.IntBodegaAux = 0;
                     //objeto.IntDocumentoAuxTerceroAux = 0;
                     //objeto.IntGenDocumentoCar = 0;
-                    objeto.IntPorcentajeGen = 0;
-
+                    //objeto.IntPorcentajeGen = 0;
+                    //objeto.IntTransaccionGenDocumento = 0;
 
                     // Parámetros
 
@@ -589,7 +593,7 @@ namespace HGICtrlGeneral.Configuracion
                 //Pedidos
                 //objeto.IntTransaccionPedido = "0";
                 objeto.IntTipoComprobante = "0";
-                objeto.IntTransaccionGenDocumento = "0";
+                //objeto.IntTransaccionGenDocumento = "0";
 
                 //Dian
                 objeto.IntVersionFe = 1;

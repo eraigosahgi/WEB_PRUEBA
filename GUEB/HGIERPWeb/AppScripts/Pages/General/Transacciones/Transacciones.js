@@ -733,6 +733,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             StrClaseDef: datos.StrClaseDef,
             StrFPAnticiposDef: datos.StrFPAnticiposDef,
             StrBodegaDef: datos.StrBodegaDef,
+            StrBodegaDDef: datos.StrBodegaDDef,
             StrCCostoDef: datos.StrCCostoDef,
             StrSubCCostoDef: datos.StrSubCCostoDef,
             StrSucursalesDef: datos.StrSucursalesDef,
@@ -1063,15 +1064,15 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     });
 
 
-                    $("#TxtTransaccion_PermiteAjuste").dxCheckBox({ tabIndex: 90 });
-                    $("#TxtTransaccion_Validad_Cantidad").dxCheckBox({ tabIndex: 47 });
+                    $("#TxtTransaccion_PermiteAjuste").dxCheckBox({ tabIndex: 47 });
+                    $("#TxtTransaccion_Validad_Cantidad").dxCheckBox({ tabIndex: 48 });
                     //$("#TxtTransaccion_Unidad_Media").dxCheckBox({ tabIndex: 92 });
                     //$("#TxtTransaccion_CambiaVr_Unitario").dxCheckBox({ tabIndex: 93 });
                     //$("#TxtTransaccion_Regraba_Doc").dxCheckBox({ tabIndex: 45 });
-                    $("#TxtTransaccion_MuestraCosto").dxCheckBox({ tabIndex: 48 });
-                    $("#TxtTransaccion_CapturaCosto").dxCheckBox({ tabIndex: 49 });
+                    $("#TxtTransaccion_MuestraCosto").dxCheckBox({ tabIndex: 49 });
+                    $("#TxtTransaccion_CapturaCosto").dxCheckBox({ tabIndex: 50 });
                     // $("#TxtTransaccion_ImpuestosCosto").dxCheckBox({ tabIndex:  });
-                    $("#TxtTransaccion_Valida_Costo").dxRadioGroup({ tabIndex: 50 });
+                    $("#TxtTransaccion_Valida_Costo").dxRadioGroup({ tabIndex: 51 });
 
 
                     $('#TxtTransaccion_Valida_Costo').keydown(function (data) {
@@ -1087,15 +1088,15 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
                     //Pedidos
-                    $("#TxtTransaccion_ManejaPedido").dxCheckBox({ tabIndex: 51 });
-                    $("#TxtTransaccion_Pedido").dxSelectBox({ tabIndex: 52 });
-                    $("#TxtTransaccion_GestionPedidos").dxCheckBox({ tabIndex: 53 });
-                    $("#TxtTransaccion_GeneraDocAux").dxCheckBox({ tabIndex: 102 });
-                    $("#TxtTransaccion_BodegaAux").dxCheckBox({ tabIndex: 103 });
-                    $("#TxtTransaccion_TerceroAux").dxCheckBox({ tabIndex: 104 });
-                    $("#TxtTransaccion_DocAuxCartera").dxCheckBox({ tabIndex: 105 });
-                    //CargarTransaccionPedidos(106);
-                    //$("#TxtTransaccion_Porcentaje").dxNumberBox({ tabIndex: 107 });
+                    $("#TxtTransaccion_ManejaPedido").dxCheckBox({ tabIndex: 52 });
+                    $("#TxtTransaccion_Pedido").dxSelectBox({ tabIndex: 53 });
+                    $("#TxtTransaccion_GestionPedidos").dxCheckBox({ tabIndex: 54 });
+                    $("#TxtTransaccion_GeneraDocAux").dxCheckBox({ tabIndex: 55 });
+                    $("#TxtTransaccion_BodegaAux").dxCheckBox({ tabIndex: 56 });
+                    $("#TxtTransaccion_TerceroAux").dxCheckBox({ tabIndex: 57 });
+                    $("#TxtTransaccion_DocAuxCartera").dxCheckBox({ tabIndex: 58 });
+                    CargarTransaccionPedidos(59);
+                    $("#TxtTransaccion_Porcentaje").dxNumberBox({ tabIndex: 60 });
 
 
                     $('#TxtTransaccion_GestionPedidos').keydown(function (data) {
@@ -1111,8 +1112,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     //Dian 
 
 
-                    $("#TxtTransaccion_Dian_NroResolucion").dxTextBox({ tabIndex: 54 });
-                    $("#TxtTransaccion_Dian_Prefijo").dxTextBox({ tabIndex: 55 });
+                    $("#TxtTransaccion_Dian_NroResolucion").dxTextBox({ tabIndex: 61 });
+                    $("#TxtTransaccion_Dian_Prefijo").dxTextBox({ tabIndex: 62});
                     $("#TxtTransaccion_Dian_FechaInicial").dxDateBox({ tabIndex: 56 });
                     $("#TxtTransaccion_Dian_FechaFinal").dxDateBox({ tabIndex: 57 });
                     $("#TxtTransaccion_Dian_FechaAprobacion").dxDateBox({ tabIndex: 58 });
@@ -1326,12 +1327,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
         //Transacción
 
-        //function CargarTransaccionPedidos(index) {
-        //    SrvTransacciones.ObtenerSinPermiso().then(function (data) {
-        //        Actualiza_Maestro_TxtTransaccion_TransaccionPedidos(data);
-        //        Actualiza_TabIndex_TxtTransaccion_TransaccionPedidos(index);
-        //    });
-        //}
+        function CargarTransaccionPedidos(index) {
+            SrvTransacciones.ObtenerSinPermiso().then(function (data) {
+                Actualiza_Maestro_TxtTransaccion_TransaccionPedidos(data);
+                Actualiza_TabIndex_TxtTransaccion_TransaccionPedidos(index);
+            });
+        }
 
 
 
@@ -3123,25 +3124,23 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
 
-    //SrvComboTabla.ObtenerFiltro({
-    //    Titulo: "Transacción",
-    //    visible: false,
-    //    Nombre: 'TxtTransaccion_TransaccionPedidos',
-    //    urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
-    //    ValidarVacio: true,
-    //    index: 9,
-    //    LargoCodigo: 3,
-    //    LargoTexto: 9,
-    //    //Grupo_Validacion: GrupoValidarTransaccionGestion
-    //}).then(function (Datos) {
-    //    $scope.TxtTransaccion_TransaccionPedidos = Datos;
-    //});
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: "Transacción",
+        Nombre: 'TxtTransaccion_TransaccionPedidos',
+        urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 9,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        //Grupo_Validacion: GrupoValidarTransaccionGestion
+    }).then(function (Datos) {
+        $scope.TxtTransaccion_TransaccionPedidos = Datos;
+    });
 
 
 
     $("#TxtTransaccion_Porcentaje").dxNumberBox({
         format: "#,##0.##%",
-        visible: false,
         tabIndex: 1018,
         onValueChanged: function (data) {
             Datos_porcentaje = data.value;
@@ -4048,6 +4047,19 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
     SrvComboTabla.ObtenerFiltro({
+        Titulo: "Bodega Aux Def",
+        Nombre: 'BodegaAuxDef',
+        urlapi: '/api/Bodegas/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 9,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        //Grupo_Validacion: GrupoValidarTransaccionGestion
+    }).then(function (Datos) {
+        $scope.TxtTransaccion_BodegaAuxDef = Datos;
+    });
+
+    SrvComboTabla.ObtenerFiltro({
         Titulo: "Sucursal",
         Nombre: 'SucursalDef',
         urlapi: '/api/Sucursales/Consultar?valida_permiso=false',
@@ -4348,8 +4360,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntBodegaAux: Datos_BodegaAux,
                 IntDocumentoAuxTerceroAux: Datos_TerceroAux,
                 IntGenDocumentoCar: Datos_DocAuxCartera,
-                //IntTransaccionGenDocumento: txt_hgi_TxtTransaccion_TransaccionPedidos,
-                //IntPorcentajeGen: Datos_porcentaje,
+                IntTransaccionGenDocumento: txt_hgi_TxtTransaccion_TransaccionPedidos,
+                IntPorcentajeGen: Datos_porcentaje,
 
 
                 //Dian
@@ -4440,6 +4452,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 //StrClaseDef: txt_hgi_ClaseDef,
                 StrFPAnticiposDef: txt_hgi_FPAnticipos,
                 StrBodegaDef: txt_hgi_BodegaDef,
+                StrBodegaDDef: txt_hgi_BodegaAuxDef,
                 //StrCCostoDef: txt_hgi_CentroCostoDef,
                 //StrSubCCostoDef: txt_hgi_SubCentroCostoDef,
                 StrSucursalesDef: txt_hgi_SucursalDef,
@@ -4601,8 +4614,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntBodegaAux: Datos_BodegaAux,
                 IntDocumentoAuxTerceroAux: Datos_TerceroAux,
                 IntGenDocumentoCar: Datos_DocAuxCartera,
-                //IntTransaccionGenDocumento: txt_hgi_TxtTransaccion_TransaccionPedidos,
-                //IntPorcentajeGen: Datos_porcentaje,
+                IntTransaccionGenDocumento: txt_hgi_TxtTransaccion_TransaccionPedidos,
+                IntPorcentajeGen: Datos_porcentaje,
 
 
 
@@ -4689,6 +4702,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 //StrClaseDef: txt_hgi_ClaseDef,
                 StrFPAnticiposDef: txt_hgi_FPAnticipos,
                 StrBodegaDef: txt_hgi_BodegaDef,
+                StrBodegaDDef: txt_hgi_BodegaAuxDef,
                 //StrCCostoDef: txt_hgi_CentroCostoDef,
                 //StrSubCCostoDef: txt_hgi_SubCentroCostoDef,
                 StrSucursalesDef: txt_hgi_SucursalDef,
@@ -4909,8 +4923,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_BodegaAux").dxCheckBox({ value: data.IntBodegaAux });
             $("#TxtTransaccion_TerceroAux").dxCheckBox({ value: data.IntDocumentoAuxTerceroAux });
             $("#TxtTransaccion_DocAuxCartera").dxCheckBox({ value: data.IntGenDocumentoCar });
-            //Set_TxtTransaccion_TransaccionPedidos(data.IntTransaccionGenDocumento);
-            //$("#TxtTransaccion_Porcentaje").dxNumberBox({ value: data.IntPorcentajeGen });
+            Set_TxtTransaccion_TransaccionPedidos(data.IntTransaccionGenDocumento);
+            $("#TxtTransaccion_Porcentaje").dxNumberBox({ value: data.IntPorcentajeGen });
 
 
             //Dian
@@ -4984,6 +4998,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //Set_ClaseDef(data.StrClaseDef);
             Set_FPAnticipos(data.StrFPAnticiposDef);
             Set_BodegaDef(data.StrBodegaDef);
+            Set_BodegaAuxDef(data.StrBodegaDDef);
             Set_SucursalDef(data.StrSucursalesDef);
             //Set_CentroCostoDef(data.StrCCostoDef);
             //Set_SubCentroCostoDef(data.StrSubCCostoDef);
@@ -5220,8 +5235,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_BodegaAux").dxCheckBox({ value: "" });
             $("#TxtTransaccion_TerceroAux").dxCheckBox({ value: "" });
             $("#TxtTransaccion_DocAuxCartera").dxCheckBox({ value: "" });
-            //Set_TxtTransaccion_TransaccionPedidos("03A");
-            //$("#TxtTransaccion_Porcentaje").dxNumberBox({ value: 0 });
+            Set_TxtTransaccion_TransaccionPedidos("03A");
+            $("#TxtTransaccion_Porcentaje").dxNumberBox({ value: 0 });
             Set_TxtTransaccion_Pagos_Concepto("0"),
             //Set_TxtTransaccion_Pagos_TCarteraDife("0"),
 
@@ -5291,6 +5306,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //Set_ClaseDef("0");
             Set_FPAnticipos("0");
             Set_BodegaDef("0");
+            Set_BodegaAuxDef("0");
             Set_SucursalDef("0");
             //Set_CentroCostoDef("0");
             //Set_SubCentroCostoDef("0");
