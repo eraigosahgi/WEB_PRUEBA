@@ -253,6 +253,7 @@
     <Compile Include="ApiControllers\General\ImpuestosUnidades\UnidadesApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\DepartamentosApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\CargosApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\CausasApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\EstadoTercerosApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\BarriosApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\SectoresApiController.cs" />
@@ -436,7 +437,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52000/</IISUrl>
+          <IISUrl>http://localhost:54621/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

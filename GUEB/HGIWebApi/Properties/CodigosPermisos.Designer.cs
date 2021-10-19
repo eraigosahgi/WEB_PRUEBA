@@ -178,6 +178,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310707.
+        /// </summary>
+        internal static string Causas {
+            get {
+                return ResourceManager.GetString("Causas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310138.
         /// </summary>
         internal static string CentrosCosto {

@@ -595,6 +595,7 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
                 ptro_gen_IntInvTalla = d.IntInvTalla;
                 ptro_gen_IntInvColor = d.IntInvColor;
                 ptro_gen_IntDecimalesNom = d.IntDecimalesNom;
+                sessionStorage.setItem("Valores_Defecto", JSON.stringify(data.Datos));
 
                 if (d.Logo != undefined && d.Logo != "") {
                     $('#logo_empresa').attr("src", "data:image/png;base64, " + d.Logo);

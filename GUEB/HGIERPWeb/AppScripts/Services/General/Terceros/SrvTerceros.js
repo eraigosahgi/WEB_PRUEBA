@@ -1,82 +1,120 @@
 ﻿var AppSrvTerceros = angular.module('AppSrvTerceros', ['dx'])
 .config(function ($httpProvider) {
-	$httpProvider.interceptors.push(myInterceptorToken);
+    $httpProvider.interceptors.push(myInterceptorToken);
 })
 .service('SrvTerceros', function ($http, $location, $q) {
 
-	//Ontener todos los Terceros
-	this.Obtener = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/Consultar').then(function (response) {
-			return response.data;
-		}, function (response) {
-			 ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    //Ontener todos los Terceros
+    this.Obtener = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/Consultar').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-	//Obtener Con Paginacion
-	this.ObtenerConPaginacion = function (desde, hasta) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ConsultarConPaginacion?desde=' + desde + '&hasta=' + hasta).then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    //Obtener Con Paginacion
+    this.ObtenerConPaginacion = function (desde, hasta) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ConsultarConPaginacion?desde=' + desde + '&hasta=' + hasta).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-	//Ontener todos los Terceros sin permisos
-	this.ObtenerSinPermiso = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/Consultar?valida_permiso=false').then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    //Ontener todos los Terceros sin permisos
+    this.ObtenerSinPermiso = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/Consultar?valida_permiso=false').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-	//Guardar Tercero
-	this.Guardar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Insertar/', data: datos, method: 'Post' }).then(function (response) {
-			DevExpress.ui.notify("Tercero Creado con exito", 'success', 3000);
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    // Servicios de los Grids en el tab Movimiento
 
-	//Editar  Tercero
-	this.Editar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
-			DevExpress.ui.notify("Tercero Actualizado con exito", 'success', 3000);
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
-
-	//Eliminar Tercero
-	this.Eliminar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Eliminar?codigo_identificacion=' + datos, method: 'DELETE' }).then(function (response) {
-			DevExpress.ui.notify("Tercero Eliminado con exito", 'success', 3000);
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    //Obtener Movimientos
+    this.ObtenerMovimientos = function (id_tercero) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ConsultarMovimientos?id_tercero=' + id_tercero).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
 
-	//Obtener Dv
-	this.ObtenerDv = function (datos) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + 'api/Terceros/CalcularDv?codigo_identificacion=' + datos).then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    //Obtener Productos
+    this.ObtenerProductos = function (id_tercero) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ConsultarProductos?id_tercero=' + id_tercero).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+
+    //Obtener Pagos
+    this.ObtenerPagos = function (id_tercero) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ConsultarPagos?id_tercero=' + id_tercero).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+
+    //*****************************
+
+
+    //Guardar Tercero
+    this.Guardar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+            DevExpress.ui.notify("Tercero Creado con exito", 'success', 3000);
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    //Editar  Tercero
+    this.Editar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
+            DevExpress.ui.notify("Tercero Actualizado con exito", 'success', 3000);
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    //Eliminar Tercero
+    this.Eliminar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Eliminar?codigo_identificacion=' + datos, method: 'DELETE' }).then(function (response) {
+            DevExpress.ui.notify("Tercero Eliminado con exito", 'success', 3000);
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+
+    //Obtener Dv
+    this.ObtenerDv = function (datos) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + 'api/Terceros/CalcularDv?codigo_identificacion=' + datos).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
 
 

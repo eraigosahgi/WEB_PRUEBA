@@ -320,6 +320,7 @@
     <Content Include="AppScripts\Services\General\SrvComboTabla.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvActividadesEconomicas.js" />
+    <Content Include="AppScripts\Services\General\Terceros\SrvCausas.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTerceros.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTiposTerceros.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvVendedores.js" />
@@ -3479,7 +3480,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:56636/</IISUrl>
+          <IISUrl>http://localhost:55619/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

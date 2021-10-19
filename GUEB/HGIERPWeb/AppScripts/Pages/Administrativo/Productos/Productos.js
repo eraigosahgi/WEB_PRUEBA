@@ -1095,10 +1095,13 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	//Limpia la pantalla para crear nuevo registro
 	limpiarProducto = function () {
+
+	    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+
 		$("#txtIdProducto").dxTextBox({ disabled: false });
 		$("#txtIdProducto").dxTextBox({ value: "" });
 		$("#txtDescripcion").dxTextBox({ value: "" });
-		Set_Unidad("");
+		Set_Unidad(Valores_Defecto.TblUnidadesDef);
 		Set_TarifaIva("");
 		Set_TarifasRteFte("");
 		Set_TarifaImpto1("");
@@ -1108,11 +1111,11 @@ app.controller('GestionProductosController', function GestionProductosController
 		Set_AIU("");
 		//Si la Ediciòn es mayor a 1, entonces se toman en cuenta los siguientes campos
 		if ($rootScope.Edicion >= 1) {
-			Set_Linea("");
-			Set_Grupo("");
+		    Set_Linea(Valores_Defecto.TblLineasDef);
+		    Set_Grupo(Valores_Defecto.TblGruposDef);
 			Set_Clase("");
 			Set_Tipo("");
-			Set_Unidad_Compra("");
+			Set_Unidad_Compra(Valores_Defecto.TblUnidadesDef);
 			Set_Moneda("");
 			Set_Proveedor("");
 			$("#txtMaestroProductos_CodigoAlterno").dxTextBox({ value: "" });

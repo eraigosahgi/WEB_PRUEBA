@@ -636,7 +636,20 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.StrValidaSerie2,
 				d.StrValidaSerie3,
 				d.StrWeb,
-			};
+                d.TblTiposDef,
+                d.TblVendedoresDef,
+                d.TblCiudadesDef,
+                d.TblSectoresDef,
+                d.TblBarriosDef,
+                d.TblEntidadesDef,
+                d.TblSucursalesDef,
+                d.TblCCostoDef,
+                d.TblSubCCostoDef,
+                d.TblLineasDef,
+                d.TblGruposDef,
+                d.TblUnidadesDef,
+                d.TblIvasDef,
+            };
 			return resultado;
 		}
 	}

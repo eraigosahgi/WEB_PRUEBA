@@ -307,29 +307,29 @@ namespace HGICtrlGeneral
                 objeto.IntRecargoNovedad = 1;
                 objeto.IntDeduccionRteFte = 1;
                 objeto.TblActividadDef = "0";
-                objeto.TblBarriosDef = "0";
+                //objeto.TblBarriosDef = "0";
                 objeto.TblBancosDef = "0";
                 objeto.TblBodegasDef = "0";
-                objeto.TblCCostoDef = "0";
+                //objeto.TblCCostoDef = "0";
                 objeto.TblCausasDef = "0";
-                objeto.TblCiudadesDef = "0";
+                //objeto.TblCiudadesDef = "0";
                 objeto.TblClasesDef = "0";
                 objeto.TblConceptosPagoDef = "0";
                 objeto.TblConceptosPagoDef = "0";
                 objeto.TblConceptoPagoMVPDef = "0";
                 objeto.TblCptoCambioMoneda = "0";
                 objeto.TblDiagnosticosDef = "0";
-                objeto.TblEntidadesDef = "0";
+                //objeto.TblEntidadesDef = "0";
                 objeto.TblEstadosDef = "0";
                 objeto.TblEstadosCierre = "0";
                 objeto.TblFormasDePAgoDef = "0";
                 objeto.TblFormaDefPagoPSE = "0";
                 objeto.TblFormaDefPagoTaCredito = "0";
                 objeto.TblFPAnticipoDef = "0";
-                objeto.TblGruposDef = "0";
+                //objeto.TblGruposDef = "0";
                 objeto.TblImpuesto1Def = "0";
-                objeto.TblIvasDef = "0";
-                objeto.TblLineasDef = "0";
+                //objeto.TblIvasDef = "0";
+                //objeto.TblLineasDef = "0";
                 objeto.TblMonedasDef = "0";
                 objeto.TblNivelEventoDef = "0";
                 objeto.TblProdParametro1Def = "0";
@@ -338,18 +338,18 @@ namespace HGICtrlGeneral
                 objeto.TblReferenciasDef = "0";
                 objeto.TblRegimenLabDef = "0";
                 objeto.TblRetencionFteDef = "0";
-                objeto.TblSectoresDef = "0";
-                objeto.TblSubCCostoDef = "0";
-                objeto.TblSucursalesDef = "0";
+                //objeto.TblSectoresDef = "0";
+                //objeto.TblSubCCostoDef = "0";
+                //objeto.TblSucursalesDef = "0";
                 objeto.TblTercerosDef = "0";
                 objeto.TblTerParametro1Def = "0";
                 objeto.TblTerParametro2Def = "0";
-                objeto.TblTiposDef = "0";
+                //objeto.TblTiposDef = "0";
                 objeto.TblTiposEventoDef = "0";
                 objeto.TblTiposTerceroDef = "0";
                 objeto.TblTransportadoresDef = "0";
-                objeto.TblUnidadesDef = "0";
-                objeto.TblVendedoresDef = "0";
+                //objeto.TblUnidadesDef = "0";
+                //objeto.TblVendedoresDef = "0";
                 objeto.IntTipoPersonaDef = 1;
                 objeto.IntRegimenDef = 1;
                 objeto.TblTiposDocDef = "01";
@@ -473,6 +473,21 @@ namespace HGICtrlGeneral
                     objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
                     objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
                     objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
+
+                    //Campos pestaña Defecto
+                    objeto_retorno.TblTiposDef = objeto.TblTiposDef;
+                    objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
+                    objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
+                    objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
+                    objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
+                    objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
+                    objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
+                    objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
+                    objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
+                    objeto_retorno.TblLineasDef = objeto.TblLineasDef;
+                    objeto_retorno.TblGruposDef = objeto.TblGruposDef;
+                    objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
+                    objeto_retorno.TblIvasDef = objeto.TblIvasDef;
 
 
                     #region Happgi Plus

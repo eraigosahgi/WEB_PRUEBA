@@ -376,6 +376,213 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
+
+       //Campos pestaña Defecto
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'Tipo Tercero',
+        Nombre: 'TipoTercero',
+        urlapi: 'api/TiposTerceros/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 231053200017,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+    }).then(function (Datos) {
+        $scope.txtTercero_TipoTercero = Datos;
+        setTimeout(function () {
+            Bloquear_TipoTercero();
+        }, 1000);
+    });
+
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'Vendedor',
+        Nombre: 'Vendedor',
+        urlapi: 'api/Vendedores/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 231053200018,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+    }).then(function (Datos) {
+        $scope.txtTercero_Vendedor = Datos;
+        setTimeout(function () {
+            Bloquear_Vendedor();
+        }, 1000);
+    });
+
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'Ciudad',
+        Nombre: 'Ciudad',
+        urlapi: 'api/Ciudades/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 231053200019,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+    }).then(function (Datos) {
+        $scope.txtTercero_Ciudad = Datos;
+        setTimeout(function () {
+            Bloquear_Ciudad();
+        }, 1000);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'Sector',
+        Nombre: 'Sector',
+        urlapi: 'api/Sectores/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 231053200020,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+    }).then(function (Datos) {
+        $scope.txtTercero_Sector = Datos;
+        setTimeout(function () {
+            Bloquear_Sector();
+        }, 1000);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'Barrio',
+        Nombre: 'Barrio',
+        urlapi: 'api/Barrios/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 231053200021,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+    }).then(function (Datos) {
+        $scope.txtTercero_Barrio = Datos;
+        setTimeout(function () {
+            Bloquear_Barrio();
+        }, 1000);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'Entidad',
+        Nombre: 'Entidad',
+        urlapi: 'api/EntidadesFinancieras/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 231053200022,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+    }).then(function (Datos) {
+        $scope.txtTercero_Entidad = Datos;
+        setTimeout(function () {
+            Bloquear_Entidad();
+        }, 1000);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'Sucursal',
+        Nombre: 'Sucursal',
+        urlapi: 'api/Sucursales/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 231053200023,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+    }).then(function (Datos) {
+        $scope.txtTercero_Sucursal = Datos;
+        setTimeout(function () {
+            Bloquear_Sucursal();
+        }, 1000);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'CCosto',
+        Nombre: 'CCosto',
+        urlapi: 'api/CentrosCostos/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 231053200024,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+    }).then(function (Datos) {
+        $scope.txtTercero_CCosto = Datos;
+        setTimeout(function () {
+            Bloquear_CCosto();
+        }, 1000);
+    });
+
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'SubCCosto',
+        Nombre: 'SubCCosto',
+        urlapi: 'api/SubCentrosCostos/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 231053200025,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+    }).then(function (Datos) {
+        $scope.txtTercero_SubCCosto = Datos;
+        setTimeout(function () {
+            Bloquear_SubCCosto();
+        }, 1000);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'Linea',
+        Nombre: 'Linea',
+        urlapi: 'api/Lineas/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 231053200026,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+    }).then(function (Datos) {
+        $scope.txtTercero_Lineas = Datos;
+        setTimeout(function () {
+            Bloquear_Linea();
+        }, 1000);
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'Grupo',
+        Nombre: 'Grupo',
+        urlapi: 'api/Grupos/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 231053200027,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+    }).then(function (Datos) {
+        $scope.txtTercero_Grupo = Datos;
+        setTimeout(function () {
+            Bloquear_Grupo();
+        }, 1000)
+    });
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'Unidad',
+        Nombre: 'Unidad',
+        urlapi: 'api/Unidades/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 231053200028,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+    }).then(function (Datos) {
+        $scope.txtTercero_Unidad = Datos;
+        setTimeout(function () {
+            Bloquear_Unidad();
+        }, 1000)
+    });
+
+
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'Tarifa',
+        Nombre: 'Tarifa',
+        urlapi: 'api/TarifasCree/Consultar?valida_permiso=false',
+        ValidarVacio: true,
+        index: 231053200029,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+    }).then(function (Datos) {
+        $scope.txtTercero_TarifaIva = Datos;
+        setTimeout(function () {
+            Bloquear_Tarifa();
+        }, 1000)
+    });
+
+
+
+
+
+
     SrvParametrosGenerales.Obtener().then(function (data) {
 
         if (data.Datos != null) {
@@ -887,7 +1094,45 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     }
                 });
 
+                //Campos combo tabla de pestaña Defecto
+                Bloquear_TipoTercero();
+                Set_TipoTercero(datos.TblTiposDef);
 
+                Bloquear_Vendedor();
+                Set_Vendedor(datos.TblVendedoresDef);
+
+                Bloquear_Ciudad();
+                Set_Ciudad(datos.TblCiudadesDef);
+
+                Bloquear_Sector();
+                Set_Sector(datos.TblSectoresDef);
+
+                Bloquear_Barrio();
+                Set_Barrio(datos.TblBarriosDef);
+
+                Bloquear_Entidad();
+                Set_Entidad(datos.TblEntidadesDef);
+
+                Bloquear_Sucursal();
+                Set_Sucursal(datos.TblSucursalesDef);
+
+                Bloquear_CCosto();
+                Set_CCosto(datos.TblCCostoDef);
+
+                Bloquear_SubCCosto();
+                Set_SubCCosto(datos.TblSubCCostoDef);
+
+                Bloquear_Linea();
+                Set_Linea(datos.TblLineasDef);
+
+                Bloquear_Grupo();
+                Set_Grupo(datos.TblGruposDef);
+
+                Bloquear_Unidad();
+                Set_Unidad(datos.TblUnidadesDef);
+
+                Bloquear_Tarifa();
+                Set_Tarifa(datos.TblIvasDef);
 
             }
 
@@ -1002,6 +1247,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     Bloquear_ContableIntFormatoDocumentoCon();
                     Set_ContableIntFormatoDocumentoCon(datos.IntFormatoDocumentoCon);
                 });
+
+
             }
 
             //Campos Pestaña Nómina
@@ -1291,6 +1538,23 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             Desbloquear_NominaStrConceptoVacacionesCom();
             Desbloquear_NominaStrConceptoApoyoSostenimiento();
 
+
+
+            //Desbloquear los campos de la pestaña Defecto
+            Desbloquear_TipoTercero();
+            Desbloquear_Vendedor();
+            Desbloquear_Ciudad();
+            Desbloquear_Sector();
+            Desbloquear_Barrio();
+            Desbloquear_Entidad();
+            Desbloquear_Sucursal();
+            Desbloquear_CCosto();
+            Desbloquear_SubCCosto();
+            Desbloquear_Linea();
+            Desbloquear_Grupo();
+            Desbloquear_Unidad();
+            Desbloquear_Tarifa();
+
             //Grid pestaña Correos
             $("#ParametrosGeneralesCorreos").dxDataGrid({ disabled: false, });
 
@@ -1375,6 +1639,22 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             Bloquear_NominaStrConceptoVacacionesCom();
             Bloquear_NominaStrConceptoApoyoSostenimiento();
 
+
+            //Bloquear los campos de la pestaña Defecto
+            Bloquear_TipoTercero();
+            Bloquear_Vendedor();
+            Bloquear_Ciudad();
+            Bloquear_Sector();
+            Bloquear_Barrio();
+            Bloquear_Entidad();
+            Bloquear_Sucursal();
+            Bloquear_CCosto();
+            Bloquear_SubCCosto();
+            Bloquear_Linea();
+            Bloquear_Grupo();
+            Bloquear_Unidad();
+            Bloquear_Tarifa();
+
             //Grid pestaña Correos
             $("#ParametrosGeneralesCorreos").dxDataGrid({ disabled: true, });
 
@@ -1418,9 +1698,20 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 IntReordenar: Datos_IntRedondear,
 
 
-
-
-
+                //Campos Defecto
+                TblTiposDef: txt_hgi_TipoTercero,
+                TblVendedoresDef: txt_hgi_Vendedor,
+                TblCiudadesDef: txt_hgi_Ciudad,
+                TblSectoresDef: txt_hgi_Sector,
+                TblBarriosDef: txt_hgi_Barrio,
+                TblEntidadesDef: txt_hgi_Entidad,
+                TblSucursalesDef: txt_hgi_Sucursal,
+                TblCCostoDef: txt_hgi_CCosto,
+                TblSubCCostoDef: txt_hgi_SubCCosto,
+                TblLineasDef: txt_hgi_Linea,
+                TblGruposDef: txt_hgi_Grupo,
+                TblUnidadesDef: txt_hgi_Unidad,
+                TblIvasDef: txt_hgi_Tarifa,
 
                 //Contable
                 IntInterfazLinea: Datos_IntInterfazLinea,
@@ -1493,6 +1784,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
             $("#tabs_parametros_Plantilla").removeClass("active");
             $("#tabs_parametros_content_Plantilla").removeClass("active");
+
+            $("#tabs_parametros_Defecto").removeClass("active");
+            $("#tabs_parametros_content_Defecto").removeClass("active");
 
             $("#tabs_parametros_" + Tab).addClass("active");
             $("#tabs_parametros_content_" + Tab).addClass("active");

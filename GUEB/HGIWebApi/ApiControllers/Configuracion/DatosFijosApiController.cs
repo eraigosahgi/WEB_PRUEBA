@@ -1254,8 +1254,51 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		}
 
 
-		/* NOMINA */
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/TipoTercero")]
+        public HttpResponseMessage TipoTercero()
+        {
+            try
+            {
+                List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoTercero)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoTercero>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    resultado.Add(item);
+                }
+
+                var result = resultado.Select(d => new {
+                    Codigo = Convert.ToInt32(d.Codigo),
+                    Descripcion = d.Descripcion
+                });
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+
+
+
+        /* NOMINA */
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarTiposEmpleados")]
 		public HttpResponseMessage ConsultarTiposEmpleados()
