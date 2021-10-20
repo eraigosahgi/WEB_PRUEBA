@@ -174,8 +174,8 @@
 	}
 
 	//Obtener todos los Productos sin permisos
-	this.ObtenerPorLista = function (identificacion_tercero, bodega) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarPorListaP?identificacion_tercero=' + identificacion_tercero + "&bodega=" + bodega + "&codigo_producto=*" + "&vinculado=0").then(function (response) {
+	this.ObtenerPorLista = function (identificacion_tercero, bodega, transaccion) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarPorListaP?identificacion_tercero=' + identificacion_tercero + "&bodega=" + bodega + "&transaccion=" + transaccion + "&codigo_producto=*" + "&vinculado=0").then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

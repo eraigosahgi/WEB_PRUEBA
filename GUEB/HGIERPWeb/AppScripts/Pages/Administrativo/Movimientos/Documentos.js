@@ -1653,7 +1653,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					$('<div id="txtDocumento_Detalle_ValorUnitario_' + consecutivoProducto + '"></div>').dxNumberBox({
 						value: options.data.IntValorUnitario,
 						name: "txtDocumento_Detalle_ValorUnitario_" + consecutivoProducto,
-						disabled: !data.habilitar_documento,
+						disabled: configuracion_transaccion_documento.det_capturar_valor_unitario,
 						inputAttr: {
 							id: "txtDocumento_Detalle_ValorUnitario_cursor_" + consecutivoProducto,
 							style: "width: 100%; text-align:right;",
@@ -2094,6 +2094,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 	function GuardaOActualiza(options) {
+		detalle.IntValorUnitario = $('#txtDocumento_Detalle_ValorUnitario_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value;
 		if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
 			//Crear Nuevo Detalle
 			detalle = {
@@ -5163,7 +5164,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 
 
 	$rootScope.ConsultarProductos = function () {
-		SrvProductos.ObtenerPorLista(txt_hgi_Documento_Tercero, txt_hgi_Documento_Bodega).then(function (data) {
+		SrvProductos.ObtenerPorLista(txt_hgi_Documento_Tercero, txt_hgi_Documento_Bodega, txt_hgi_Documento_Transaccion).then(function (data) {
 			Datos_F4_Producto = data;
 			$("#gridF4Productos").dxDataGrid({
 				dataSource: data,

@@ -83,13 +83,13 @@ namespace HGICtrlAdministrativo.Productos
 		/// Obtiene todos los datos
 		/// </summary>
 		/// <returns>objetos</returns>
-		public object ConsultarControlGenerico(string identificacion_tercero, string bodega, string codigo_producto, string vinculado = "0")
+		public object ConsultarControlGenerico(string identificacion_tercero, string bodega, string codigo_producto, string vinculado = "0", string codigo_transaccion = "0")
 		{
 			context.Configuration.LazyLoadingEnabled = false;
 
 			var datos = (dynamic)null;
 
-			if (autenticacion.App_Edicion_Codigo.Equals(-1))
+			if (autenticacion.App_Edicion_Codigo.Equals(-1) || codigo_transaccion.Equals("0"))
 			{
 				datos = (from item in context.TblProductos.AsNoTracking()
 						 select new ObjComboTabla
@@ -103,118 +103,163 @@ namespace HGICtrlAdministrativo.Productos
 			else
 			{
 
-				Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
-				double lista_precio = proceso_admin.ObtenerListaPrecioP(codigo_producto, identificacion_tercero, bodega, vinculado);
+				TblTransacciones transaccion = new TblTransacciones();
 
-				switch (Convert.ToInt16(lista_precio))
+				Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
+				transaccion = ctrl_transaccion.Consultar(codigo_transaccion);
+
+				if (transaccion.IntPrecioUnitario == 2 || transaccion.IntPrecioUnitario == 4)
 				{
-					case 1:
-						datos = (from item in context.TblProductos.AsNoTracking()
-								 select new ObjComboTabla
-								 {
-									 Codigo = item.StrIdProducto,
-									 Descripcion = item.StrDescripcion,
-									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio1
-								 });
+					Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(autenticacion);
 
-						break;
+					//Proceso de inventario
+					List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(codigo_producto, bodega, "*", "*", "*");
 
-					case 2:
-						datos = (from item in context.TblProductos.AsNoTracking()
-								 select new ObjComboTabla
-								 {
-									 Codigo = item.StrIdProducto,
-									 Descripcion = item.StrDescripcion,
-									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio2
-								 });
+					datos = (from item in saldos_producto
+							 select new ObjComboTabla
+							 {
+								 Codigo = item.StrIdProducto,
+								 Descripcion = ConsultarDescripcion(item.StrIdProducto),
+								 //IdSeguridad = item.IdSeguridad,
+								 Precio = (decimal)item.IntValorFinal
+							 });
 
-						break;
-
-					case 3:
-						datos = (from item in context.TblProductos.AsNoTracking()
-								 select new ObjComboTabla
-								 {
-									 Codigo = item.StrIdProducto,
-									 Descripcion = item.StrDescripcion,
-									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio3
-								 });
-
-						break;
-
-					case 4:
-						datos = (from item in context.TblProductos.AsNoTracking()
-								 select new ObjComboTabla
-								 {
-									 Codigo = item.StrIdProducto,
-									 Descripcion = item.StrDescripcion,
-									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio4
-								 });
-
-						break;
-
-					case 5:
-						datos = (from item in context.TblProductos.AsNoTracking()
-								 select new ObjComboTabla
-								 {
-									 Codigo = item.StrIdProducto,
-									 Descripcion = item.StrDescripcion,
-									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio5
-								 });
-
-						break;
-
-					case 6:
-						datos = (from item in context.TblProductos.AsNoTracking()
-								 select new ObjComboTabla
-								 {
-									 Codigo = item.StrIdProducto,
-									 Descripcion = item.StrDescripcion,
-									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio6
-								 });
-
-						break;
-
-					case 7:
-						datos = (from item in context.TblProductos.AsNoTracking()
-								 select new ObjComboTabla
-								 {
-									 Codigo = item.StrIdProducto,
-									 Descripcion = item.StrDescripcion,
-									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio7
-								 });
-
-						break;
-
-					case 8:
-						datos = (from item in context.TblProductos.AsNoTracking()
-								 select new ObjComboTabla
-								 {
-									 Codigo = item.StrIdProducto,
-									 Descripcion = item.StrDescripcion,
-									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio8
-								 });
-
-						break;
-
-					default:
-						datos = (from item in context.TblProductos.AsNoTracking()
-								 select new ObjComboTabla
-								 {
-									 Codigo = item.StrIdProducto,
-									 Descripcion = item.StrDescripcion,
-									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio1
-								 });
-						break;
 				}
+				else
+				{
+
+					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+					double lista_precio = proceso_admin.ObtenerListaPrecioP(codigo_producto, identificacion_tercero, bodega, vinculado);
+
+					if (transaccion.IntPrecioUnitario == 0)
+					{
+						lista_precio = 0;
+					}
+
+					switch (Convert.ToInt16(lista_precio))
+					{
+						case 0:
+							datos = (from item in context.TblProductos.AsNoTracking()
+									 select new ObjComboTabla
+									 {
+										 Codigo = item.StrIdProducto,
+										 Descripcion = item.StrDescripcion,
+										 IdSeguridad = item.IdSeguridad,
+										 Precio = 0
+									 });
+
+							break;
+
+						case 1:
+							datos = (from item in context.TblProductos.AsNoTracking()
+									 select new ObjComboTabla
+									 {
+										 Codigo = item.StrIdProducto,
+										 Descripcion = item.StrDescripcion,
+										 IdSeguridad = item.IdSeguridad,
+										 Precio = item.IntPrecio1
+									 });
+
+							break;
+
+						case 2:
+							datos = (from item in context.TblProductos.AsNoTracking()
+									 select new ObjComboTabla
+									 {
+										 Codigo = item.StrIdProducto,
+										 Descripcion = item.StrDescripcion,
+										 IdSeguridad = item.IdSeguridad,
+										 Precio = item.IntPrecio2
+									 });
+
+							break;
+
+						case 3:
+							datos = (from item in context.TblProductos.AsNoTracking()
+									 select new ObjComboTabla
+									 {
+										 Codigo = item.StrIdProducto,
+										 Descripcion = item.StrDescripcion,
+										 IdSeguridad = item.IdSeguridad,
+										 Precio = item.IntPrecio3
+									 });
+
+							break;
+
+						case 4:
+							datos = (from item in context.TblProductos.AsNoTracking()
+									 select new ObjComboTabla
+									 {
+										 Codigo = item.StrIdProducto,
+										 Descripcion = item.StrDescripcion,
+										 IdSeguridad = item.IdSeguridad,
+										 Precio = item.IntPrecio4
+									 });
+
+							break;
+
+						case 5:
+							datos = (from item in context.TblProductos.AsNoTracking()
+									 select new ObjComboTabla
+									 {
+										 Codigo = item.StrIdProducto,
+										 Descripcion = item.StrDescripcion,
+										 IdSeguridad = item.IdSeguridad,
+										 Precio = item.IntPrecio5
+									 });
+
+							break;
+
+						case 6:
+							datos = (from item in context.TblProductos.AsNoTracking()
+									 select new ObjComboTabla
+									 {
+										 Codigo = item.StrIdProducto,
+										 Descripcion = item.StrDescripcion,
+										 IdSeguridad = item.IdSeguridad,
+										 Precio = item.IntPrecio6
+									 });
+
+							break;
+
+						case 7:
+							datos = (from item in context.TblProductos.AsNoTracking()
+									 select new ObjComboTabla
+									 {
+										 Codigo = item.StrIdProducto,
+										 Descripcion = item.StrDescripcion,
+										 IdSeguridad = item.IdSeguridad,
+										 Precio = item.IntPrecio7
+									 });
+
+							break;
+
+						case 8:
+							datos = (from item in context.TblProductos.AsNoTracking()
+									 select new ObjComboTabla
+									 {
+										 Codigo = item.StrIdProducto,
+										 Descripcion = item.StrDescripcion,
+										 IdSeguridad = item.IdSeguridad,
+										 Precio = item.IntPrecio8
+									 });
+
+							break;
+
+						default:
+							datos = (from item in context.TblProductos.AsNoTracking()
+									 select new ObjComboTabla
+									 {
+										 Codigo = item.StrIdProducto,
+										 Descripcion = item.StrDescripcion,
+										 IdSeguridad = item.IdSeguridad,
+										 Precio = item.IntPrecio1
+									 });
+							break;
+					}
+
+				}
+
 
 
 			}
@@ -259,6 +304,29 @@ namespace HGICtrlAdministrativo.Productos
 						 select item).FirstOrDefault();
 
 			return datos;
+		}
+
+		public string ConsultarDescripcion(string codigo)
+		{
+			try
+			{
+				if (string.IsNullOrEmpty(codigo))
+					throw new ApplicationException("No se encontró el código.");
+
+				var datos = (from item in context.TblProductos
+							.Include("TblPresentacion")
+							 where item.StrIdProducto.Equals(codigo)
+							 select item.StrDescripcion).FirstOrDefault();
+
+				return datos;
+			}
+			catch (Exception)
+			{
+
+				return codigo;
+			}
+
+			
 		}
 
 		/// <summary>

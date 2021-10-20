@@ -802,7 +802,7 @@ namespace HGIWebApi.ApiControllers
 					//habilita la columna en el detalle del Valor unitario para mostrar el precio del producto - Por defecto Lista Precio1
 					det_mostrar_valunit = true,
 					//Permite cambiar el precio del producto en el detalle - Por defecto Lista Precio1
-					det_capturar_valunit = true,
+					det_capturar_valor_unitario = (transaccion.IntPrecioUnitario == 1) || (transaccion.IntPrecioUnitario == 2) ? false : true,
 					//Permite mostrar el valor descuento generado en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
 					det_mostrar_valordesc = (transaccion.IntDescuento == 1) ? true : false,
 					//Permite mostrar el porcentaje de descuento en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
@@ -813,22 +813,21 @@ namespace HGIWebApi.ApiControllers
 					det_capturar_pordesc = (transaccion.IntCapPorDescuento == 1) ? true : false,
 					det_mostrar_vrimpuesto1 = (transaccion.IntManImpuesto1 == 1) ? true : false,
 					det_mostrar_producto_gratis = (transaccion.IntGratis == 1) ? true : false,
-					det_capturar_valor_unitario = true,
-					det_cantidad_minima = transaccion.IntCantidadMinima,
-					det_valida_cantidad = (transaccion.IntValidaCantidad == 1) ? true : false,
+					det_cantidad_minima = (auth.App_Edicion_Codigo.Equals(1)) ? transaccion.IntCantidadMinima : 0,
+					det_valida_cantidad = ((transaccion.IntValidaCantidad == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
 					//Permite indicar que productos son cubiertos y se habilita siempre y cuando sea el dia que esta en tabla
 					det_producto_cubierto = dias_siniva,
 					fecha_inicial_periodo = calendario.DatFechaInicial,
 					fecha_final_periodo = calendario.DatFechaFinal,
 					observaciones = transaccion.StrObservaciones,
-					existencia = (transaccion.IntMuestraExistencias == 1) ? true : false,
-					control_existencias = transaccion.IntControlExistencias,
+					existencia = ((transaccion.IntMuestraExistencias == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
+					control_existencias = auth.App_Edicion_Codigo.Equals(1) ? transaccion.IntControlExistencias : 0,
 					costo = (transaccion.IntMuestraCosto == 1) ? true : false,
-					control_costo = transaccion.IntValidaCosto,
-					det_mostrar_costo = (transaccion.IntMuestraCosto == 1) ? true : false,
-					det_capturar_costo = (transaccion.IntCapturaCosto == 1) ? true : false,
-					cantidad_minima = transaccion.IntCantidadMinima,
-					valida_precio_minimo = (transaccion.IntValidaPrecio1 == 1) ? true : false,
+					control_costo = auth.App_Edicion_Codigo.Equals(1) ? transaccion.IntValidaCosto : 0,
+					det_mostrar_costo = ((transaccion.IntMuestraCosto == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
+					det_capturar_costo = ((transaccion.IntCapturaCosto == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
+					cantidad_minima = (auth.App_Edicion_Codigo.Equals(1)) ? transaccion.IntCantidadMinima : 0,
+					valida_precio_minimo = ((transaccion.IntValidaPrecio1 == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
 					encabezado_maneja_bodega = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntBodega == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa la bodega
 					encabezado_maneja_bodega_d = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntBodegaDestino == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa la bodega
 					encabezado_maneja_pedido = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntPedido == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa el pedido
@@ -859,9 +858,9 @@ namespace HGIWebApi.ApiControllers
 					modo_contable_usuario = (datos_empresa.IntModoGral == 2) ? auth.App_Parametros.UsuarioModoContable : datos_empresa.IntModoGral,
 					modo_contable_empresa = datos_empresa.IntModoGral,
 					//Documento Tipo POS(Punto de Venta)
-					punto_venta = (transaccion.IntPuntoVenta == 1) ? true : false,
+					punto_venta = ((transaccion.IntPuntoVenta == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
 					//Permite Ajuste en Inventario(Proceso de toma Fisica)
-					permite_ajuste = (transaccion.IntPermiteAjuste == 1) ? true : false,
+					permite_ajuste = ((transaccion.IntPermiteAjuste == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
 				};
 
 				//Respuesta exitosa

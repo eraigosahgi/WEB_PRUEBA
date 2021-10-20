@@ -720,7 +720,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Productos/ConsultarPorListaP")]
-		public HttpResponseMessage ConsultarPorListaP(string identificacion_tercero, string bodega, string codigo_producto, string vinculado)
+		public HttpResponseMessage ConsultarPorListaP(string identificacion_tercero, string bodega, string transaccion, string codigo_producto, string vinculado)
 		{
 			try
 			{
@@ -740,7 +740,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				if (string.IsNullOrWhiteSpace(vinculado))
 					vinculado = "0";
 
-				object productos_genericos = _producto.ConsultarControlGenerico(identificacion_tercero, bodega, codigo_producto, vinculado);
+				if (string.IsNullOrWhiteSpace(transaccion))
+					transaccion = "0";
+
+				object productos_genericos = _producto.ConsultarControlGenerico(identificacion_tercero, bodega, codigo_producto, vinculado, transaccion);
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, productos_genericos);
