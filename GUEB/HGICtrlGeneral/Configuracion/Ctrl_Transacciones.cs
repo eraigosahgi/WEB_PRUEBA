@@ -183,6 +183,7 @@ namespace HGICtrlGeneral.Configuracion
                 {
                     //General
                     objeto_retorno.IntPuntoVenta = objeto.IntPuntoVenta;
+                    objeto_retorno.IntPrecioUnitario = objeto.IntPrecioUnitario;
                     objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
                     objeto_retorno.IntCausacion = objeto.IntCausacion;
                     objeto_retorno.IntContFecha = objeto.IntContFecha;
@@ -549,7 +550,7 @@ namespace HGICtrlGeneral.Configuracion
 
 
                 //General
-                objeto.IntPrecioUnitario = 1;
+                //objeto.IntPrecioUnitario = 1;
 
                 //Documentos
                 objeto.IntOpControlReferencia = 0;

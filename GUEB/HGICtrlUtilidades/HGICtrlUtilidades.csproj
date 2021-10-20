@@ -125,6 +125,7 @@
     <Compile Include="Enumerables\DatosFijos\TipoIva.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoLiquidacion.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoPersona.cs" />
+    <Compile Include="Enumerables\DatosFijos\TipoPrecioUnitario.cs" />
     <Compile Include="Enumerables\DatosFijos\TiposTerceros.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoTercero.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoTransaccion.cs" />

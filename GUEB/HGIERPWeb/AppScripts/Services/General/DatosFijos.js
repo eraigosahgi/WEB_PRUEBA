@@ -415,4 +415,14 @@
     	});
     }
 
+    this.ConsultarTipoPrecioUnitario = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoPrecioUnitario/').then(function (response) {
+    		return response.data;
+    	}, function (response) {
+    		ErrorGeneral(response.data);
+    		return $q.reject(response.data);
+    	});
+    }
+
+
 });
