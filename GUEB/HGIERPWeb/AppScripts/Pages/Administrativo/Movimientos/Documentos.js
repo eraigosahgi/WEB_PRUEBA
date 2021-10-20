@@ -1647,7 +1647,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				allowSorting: false,
 				disabled: !data.habilitar_documento,
 				cellTemplate: function (container, options) {
-					if (configuracion_transaccion_documento.det_capturar_valor_unitario) {
+					if (!configuracion_transaccion_documento.det_capturar_valor_unitario) {
 						Documento_Indice++;
 					}
 					$('<div id="txtDocumento_Detalle_ValorUnitario_' + consecutivoProducto + '"></div>').dxNumberBox({
