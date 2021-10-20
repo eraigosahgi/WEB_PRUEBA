@@ -64,8 +64,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
     $scope.Edicion;
 
-    $('#lbltituloPagina').text("Parámetros Generales");
-    $('#lblRutaPagina').text("Administración");
 
 
     //Validar Edición
@@ -622,6 +620,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             //Campos Pestaña Administrativo
             if (sessionStorage.getItem("AplicacionCodigo") == 23) {
 
+                $('#lbltituloPagina').text("Parámetros Generales");
+                $('#lblRutaPagina').text("Administración");
+
                 $("#tabs_parametros_Admin").show();
 
                 $("#TxtPrm_AdminGeneral_StrFormatoValor").dxTextBox({
@@ -1139,6 +1140,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             //Campos Pestaña Contable
             if (sessionStorage.getItem("AplicacionCodigo") == 24) {
 
+                $('#lbltituloPagina').text("Parámetros Generales");
+                $('#lblRutaPagina').text("Contabilidad");
+
+
                 $("#tabs_parametros_Contable").show();
 
                 $("#TxtPrm_Contable_IntInterfazLinea").dxCheckBox({
@@ -1249,12 +1254,58 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 });
 
 
+                //Campos combo tabla de pestaña Defecto
+                Bloquear_TipoTercero();
+                Set_TipoTercero(datos.TblTiposDef);
+
+                Bloquear_Vendedor();
+                Set_Vendedor(datos.TblVendedoresDef);
+
+                Bloquear_Ciudad();
+                Set_Ciudad(datos.TblCiudadesDef);
+
+                Bloquear_Sector();
+                Set_Sector(datos.TblSectoresDef);
+
+                Bloquear_Barrio();
+                Set_Barrio(datos.TblBarriosDef);
+
+                Bloquear_Entidad();
+                Set_Entidad(datos.TblEntidadesDef);
+
+                Bloquear_Sucursal();
+                Set_Sucursal(datos.TblSucursalesDef);
+
+                Bloquear_CCosto();
+                Set_CCosto(datos.TblCCostoDef);
+
+                Bloquear_SubCCosto();
+                Set_SubCCosto(datos.TblSubCCostoDef);
+
+                Bloquear_Linea();
+                Set_Linea(datos.TblLineasDef);
+
+                Bloquear_Grupo();
+                Set_Grupo(datos.TblGruposDef);
+
+                Bloquear_Unidad();
+                Set_Unidad(datos.TblUnidadesDef);
+
+                Bloquear_Tarifa();
+                Set_Tarifa(datos.TblIvasDef);
+
+
+
             }
 
             //Campos Pestaña Nómina
             if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
+                $('#lbltituloPagina').text("Parámetros Generales");
+                $('#lblRutaPagina').text("Nómina");
+
                 $("#tabs_parametros_Nomina").show();
+                $("#tabs_parametros_Defecto").hide();
 
                 //Campos Pestaña Nómina/General
                 $("#TxtPrm_Nomina_IntInTerValo").dxRadioGroup({

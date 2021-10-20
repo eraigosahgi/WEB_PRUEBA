@@ -522,6 +522,23 @@ namespace HGICtrlGeneral
                     objeto_retorno.IntDecimalesCon = objeto.IntDecimalesCon;
                     objeto_retorno.StrFormatoValorContable = objeto.StrFormatoValorContable;
                     objeto_retorno.IntFormatoDocumentoCon = objeto.IntFormatoDocumentoCon;
+
+                    //Campos pestaña Defecto
+                    objeto_retorno.TblTiposDef = objeto.TblTiposDef;
+                    objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
+                    objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
+                    objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
+                    objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
+                    objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
+                    objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
+                    objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
+                    objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
+                    objeto_retorno.TblLineasDef = objeto.TblLineasDef;
+                    objeto_retorno.TblGruposDef = objeto.TblGruposDef;
+                    objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
+                    objeto_retorno.TblIvasDef = objeto.TblIvasDef;
+
+
                 }
                 else if (this.autenticacion.App_Codigo == 25)
                 {
