@@ -118,6 +118,11 @@ app.config(function ($routeProvider) {
 })
 
 
+    /*UTILITARIOS*/
+
+	.when("/Activar", {
+	    templateUrl: '/Views/Pages/General/Utilitarios/ActivarDocumentos.html'
+	})
 
 
 	/*TRANSACCIONES*/

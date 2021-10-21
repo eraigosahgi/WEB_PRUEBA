@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HGIWebApi.Properties;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -9,5 +10,8 @@ namespace HGIWebApi.ApiControllers.General.Utilitarios
 {
     public class ActivarDocumentosApiController : ApiController
     {
+
+        private string CodigoOpcion = CodigosPermisos.ActivarDocumentos;
+
     }
 }
