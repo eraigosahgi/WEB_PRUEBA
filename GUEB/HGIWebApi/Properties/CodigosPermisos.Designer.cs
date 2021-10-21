@@ -70,6 +70,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310634.
+        /// </summary>
+        internal static string ActivarDocumentos {
+            get {
+                return ResourceManager.GetString("ActivarDocumentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310127.
         /// </summary>
         internal static string ActividadesEco {

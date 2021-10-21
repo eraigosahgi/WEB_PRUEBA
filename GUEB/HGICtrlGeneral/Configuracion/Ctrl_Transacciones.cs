@@ -188,6 +188,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntCausacion = objeto.IntCausacion;
                     objeto_retorno.IntContFecha = objeto.IntContFecha;
                     objeto_retorno.IntBloqueoFecha = objeto.IntBloqueoFecha;
+                    objeto_retorno.IntValidaDocRef = objeto.IntValidaDocRef;
 
                     //Documentos
                     objeto_retorno.IntBodega = objeto.IntBodega;
@@ -448,7 +449,7 @@ namespace HGICtrlGeneral.Configuracion
                     //objeto.IntPuntoVenta = 0;
                     objeto.IntPagoF3 = 0;
                     objeto.IntControlPeriodo = 0;
-                    objeto.IntValidaDocRef = 0;
+                    //objeto.IntValidaDocRef = 0;
                     objeto.IntControlCambios = 0;
                     objeto.IntImprimeCant0 = 0;
                     objeto.IntEmailAuto = 0;
