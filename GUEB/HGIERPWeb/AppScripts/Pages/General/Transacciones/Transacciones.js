@@ -40,9 +40,9 @@ Datos_Visible = 1,
 //Datos_ValidaEstado = 0,
 
 //Documentos
-//Datos_Doc_Sucursal = 0,
-//Datos_Doc_CCosto = 0,
-//Datos_Doc_SubCCosto = 0,
+Datos_Doc_Sucursal = 0,
+Datos_Doc_CCosto = 0,
+Datos_Doc_SubCCosto = 0,
 //Datos_Doc_Clase = 0,
 //Datos_Doc_Vendedor = 0,
 //Datos_Doc_VendedorUsuario = 0,
@@ -56,9 +56,9 @@ Datos_Doc_CptoAdicional = 0,
 Datos_Doc_Bodega = 0,
 Datos_Doc_Bodega_Aux = 0,
 //Datos_Doc_Tipo_Evento = 0,
-//Datos_Det_Sucursal = 0,
-//Datos_Det_CCosto = 0,
-//Datos_Det_SubCCosto = 0,
+Datos_Det_Sucursal = 0,
+Datos_Det_CCosto = 0,
+Datos_Det_SubCCosto = 0,
 //Datos_Det_Vendedor = 0,
 //Datos_Det_Tercero = 0,
 //Datos_Det_Dependencia = 0,
@@ -952,9 +952,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_Doc_Bodega").dxCheckBox({ tabIndex: 18 });
                     $("#TxtTransaccion_Doc_Bodega_Aux").dxCheckBox({ tabIndex: 19 });
                     //$("#TxtTransaccion_Doc_Tipo_Evento").dxCheckBox({ tabIndex: 36 });
-                    //$("#TxtTransaccion_Detalle_Sucursal").dxCheckBox({ tabIndex: 37 });
-                    //$("#TxtTransaccion_Detalle_CCosto").dxCheckBox({ tabIndex: 38 });
-                    //$("#TxtTransaccion_Detalle_SubCCosto").dxCheckBox({ tabIndex: 39 });
+                    $("#TxtTransaccion_Detalle_Sucursal").dxCheckBox({ tabIndex: 37 });
+                    $("#TxtTransaccion_Detalle_CCosto").dxCheckBox({ tabIndex: 38 });
+                    $("#TxtTransaccion_Detalle_SubCCosto").dxCheckBox({ tabIndex: 39 });
                     //$("#TxtTransaccion_Detalle_Vendedor").dxCheckBox({ tabIndex: 40 });
                     //$("#TxtTransaccion_Detalle_Tercero").dxCheckBox({ tabIndex: 41 });
                     //$("#TxtTransaccion_Detalle_Dependencia").dxCheckBox({ tabIndex: 42 });
@@ -1853,7 +1853,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Sucursal").dxCheckBox({
         //tabIndex: 1007,
         text: 'Sucursal',
-        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1867,7 +1866,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_CCosto").dxCheckBox({
         //tabIndex: 1007,
         text: 'Centro. Costo',
-        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1880,7 +1878,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_SubCCosto").dxCheckBox({
         //tabIndex: 1007,
         text: 'SubCentro. Costo',
-        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2085,7 +2082,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Detalle_Sucursal").dxCheckBox({
         //tabIndex: 1007,
         text: 'Sucursal',
-        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2098,7 +2094,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Detalle_CCosto").dxCheckBox({
         // tabIndex: 1007,
         text: 'Centro. Costo',
-        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2111,7 +2106,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Detalle_SubCCosto").dxCheckBox({
         // tabIndex: 1007,
         text: 'SubCentro. Costo',
-        visible: false,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -4286,9 +4280,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 //IntValidaEstado: Datos_ValidaEstado,
 
                 //Documentos
-                //IntManSucursal: Datos_Doc_Sucursal,
-                //IntManCCosto: Datos_Doc_CCosto,
-                //IntManSubCCosto: Datos_Doc_SubCCosto,
+                IntManSucursal: Datos_Doc_Sucursal,
+                IntManCCosto: Datos_Doc_CCosto,
+                IntManSubCCosto: Datos_Doc_SubCCosto,
                 //IntManClase: Datos_Doc_Clase,
                 //IntVendedor: Datos_Doc_Vendedor,
                 //IntVendedorUsuario: Datos_Doc_VendedorUsuario,
@@ -4302,9 +4296,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntBodega: Datos_Doc_Bodega,
                 IntBodegaDestino: Datos_Doc_Bodega_Aux,
                 //IntTipoEvento: Datos_Doc_Tipo_Evento,
-                //IntSucursalDet: Datos_Det_Sucursal,
-                //IntCCostoDet: Datos_Det_CCosto,
-                //IntSubCCostoDet: Datos_Det_SubCCosto,
+                IntSucursalDet: Datos_Det_Sucursal,
+                IntCCostoDet: Datos_Det_CCosto,
+                IntSubCCostoDet: Datos_Det_SubCCosto,
                 //IntVendedorDet: Datos_Det_Vendedor,
                 //IntTerceroDet: Datos_Det_Tercero,
                 //IntVinculadoDet: Datos_Det_Dependencia,
@@ -4548,9 +4542,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 //IntValidaEstado: Datos_ValidaEstado,
 
                 //Documentos
-                //IntManSucursal: Datos_Doc_Sucursal,
-                //IntManCCosto: Datos_Doc_CCosto,
-                //IntManSubCCosto: Datos_Doc_SubCCosto,
+                IntManSucursal: Datos_Doc_Sucursal,
+                IntManCCosto: Datos_Doc_CCosto,
+                IntManSubCCosto: Datos_Doc_SubCCosto,
                 //IntManClase: Datos_Doc_Clase,
                 //IntVendedor: Datos_Doc_Vendedor,
                 //IntVendedorUsuario: Datos_Doc_VendedorUsuario,
@@ -4564,9 +4558,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntBodega: Datos_Doc_Bodega,
                 IntBodegaDestino: Datos_Doc_Bodega_Aux,
                 //IntTipoEvento: Datos_Doc_Tipo_Evento,
-                //IntSucursalDet: Datos_Det_Sucursal,
-                //IntCCostoDet: Datos_Det_CCosto,
-                //IntSubCCostoDet: Datos_Det_SubCCosto,
+                IntSucursalDet: Datos_Det_Sucursal,
+                IntCCostoDet: Datos_Det_CCosto,
+                IntSubCCostoDet: Datos_Det_SubCCosto,
                 //IntVendedorDet: Datos_Det_Vendedor,
                 //IntTerceroDet: Datos_Det_Tercero,
                 //IntVinculadoDet: Datos_Det_Dependencia,
@@ -4866,9 +4860,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_ValidaEstado").dxCheckBox({ value: data.IntValidaEstado });
 
             //Documentos
-            //$("#TxtTransaccion_Sucursal").dxCheckBox({ value: data.IntManSucursal });
-            //$("#TxtTransaccion_CCosto").dxCheckBox({ value: data.IntManCCosto });
-            //$("#TxtTransaccion_SubCCosto").dxCheckBox({ value: data.IntManSubCCosto });
+            $("#TxtTransaccion_Sucursal").dxCheckBox({ value: data.IntManSucursal });
+            $("#TxtTransaccion_CCosto").dxCheckBox({ value: data.IntManCCosto });
+            $("#TxtTransaccion_SubCCosto").dxCheckBox({ value: data.IntManSubCCosto });
             //$("#TxtTransaccion_Clase").dxCheckBox({ value: data.IntManClase });
             //$("#TxtTransaccion_Vendedor").dxCheckBox({ value: data.IntVendedor });
             //$("#TxtTransaccion_VendedorUsuario").dxCheckBox({ value: data.IntVendedorUsuario });
@@ -4879,9 +4873,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Doc_Bodega").dxCheckBox({ value: data.IntBodega });
             $("#TxtTransaccion_Doc_Bodega_Aux").dxCheckBox({ value: data.IntBodegaDestino });
             //$("#TxtTransaccion_Doc_Tipo_Evento").dxCheckBox({ value: data.IntTipoEvento });
-            //$("#TxtTransaccion_Detalle_Sucursal").dxCheckBox({ value: data.IntSucursalDet });
-            //$("#TxtTransaccion_Detalle_CCosto").dxCheckBox({ value: data.IntCCostoDet });
-            //$("#TxtTransaccion_Detalle_SubCCosto").dxCheckBox({ value: data.IntSubCCostoDet });
+            $("#TxtTransaccion_Detalle_Sucursal").dxCheckBox({ value: data.IntSucursalDet });
+            $("#TxtTransaccion_Detalle_CCosto").dxCheckBox({ value: data.IntCCostoDet });
+            $("#TxtTransaccion_Detalle_SubCCosto").dxCheckBox({ value: data.IntSubCCostoDet });
             //$("#TxtTransaccion_Detalle_Vendedor").dxCheckBox({ value: data.IntVendedorDet });
             //$("#TxtTransaccion_Detalle_Tercero").dxCheckBox({ value: data.IntTerceroDet });
             //$("#TxtTransaccion_Detalle_Dependencia").dxCheckBox({ value: data.IntVinculadoDet });
@@ -5190,9 +5184,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_ValidaEstado").dxCheckBox({ value: "" });
 
             //Documentos
-            //$("#TxtTransaccion_Sucursal").dxCheckBox({ value: "" });
-            //$("#TxtTransaccion_CCosto").dxCheckBox({ value: "" });
-            //$("#TxtTransaccion_SubCCosto").dxCheckBox({ value: "" });
+            $("#TxtTransaccion_Sucursal").dxCheckBox({ value: "" });
+            $("#TxtTransaccion_CCosto").dxCheckBox({ value: "" });
+            $("#TxtTransaccion_SubCCosto").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Clase").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Vendedor").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_VendedorUsuario").dxCheckBox({ value: "" });
@@ -5203,9 +5197,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Doc_Bodega").dxCheckBox({ value: "" });
             $("#TxtTransaccion_Doc_Bodega_Aux").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Doc_Tipo_Evento").dxCheckBox({ value: "" });
-            //$("#TxtTransaccion_Detalle_Sucursal").dxCheckBox({ value: "" });
-            //$("#TxtTransaccion_Detalle_CCosto").dxCheckBox({ value: "" });
-            //$("#TxtTransaccion_Detalle_SubCCosto").dxCheckBox({ value: "" });
+            $("#TxtTransaccion_Detalle_Sucursal").dxCheckBox({ value: "" });
+            $("#TxtTransaccion_Detalle_CCosto").dxCheckBox({ value: "" });
+            $("#TxtTransaccion_Detalle_SubCCosto").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Detalle_Vendedor").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Detalle_Tercero").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Detalle_Dependencia").dxCheckBox({ value: "" });

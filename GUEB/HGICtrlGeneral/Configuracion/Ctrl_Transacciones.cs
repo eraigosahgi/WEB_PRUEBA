@@ -191,10 +191,17 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntValidaDocRef = objeto.IntValidaDocRef;
 
                     //Documentos
+                    objeto_retorno.IntManSucursal = objeto.IntManSucursal;
+                    objeto_retorno.IntManCCosto = objeto.IntManCCosto;
+                    objeto_retorno.IntManSubCCosto = objeto.IntManSubCCosto;
                     objeto_retorno.IntBodega = objeto.IntBodega;
                     objeto_retorno.IntActualizaIvaIncluido = objeto.IntActualizaIvaIncluido;
                     objeto_retorno.IntMuestraExistencias = objeto.IntMuestraExistencias;
                     objeto_retorno.IntBodegaDestino = objeto.IntBodegaDestino;
+
+                    objeto_retorno.IntSucursalDet = objeto.IntSucursalDet;
+                    objeto_retorno.IntCCostoDet = objeto.IntCCostoDet;
+                    objeto_retorno.IntSubCCostoDet = objeto.IntSubCCostoDet;
 
                     //-- Tributarios
                     objeto_retorno.IntFormatoFecha = objeto.IntFormatoFecha;
@@ -458,9 +465,9 @@ namespace HGICtrlGeneral.Configuracion
 
                     //Documentos
                     //-- Campos Encabezado
-                    objeto.IntManSucursal = 0;
-                    objeto.IntManCCosto = 0;
-                    objeto.IntManSubCCosto = 0;
+                    //objeto.IntManSucursal = 0;
+                    //objeto.IntManCCosto = 0;
+                    //objeto.IntManSubCCosto = 0;
                     objeto.IntManClase = 0;
                     objeto.IntVendedor = 0;
                     objeto.IntVendedorUsuario = 0;
@@ -472,9 +479,9 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntTipoEvento = 0;
 
                     //--Campos Detalle
-                    objeto.IntSucursalDet = 0;
-                    objeto.IntCCostoDet = 0;
-                    objeto.IntSubCCostoDet = 0;
+                    //objeto.IntSucursalDet = 0;
+                    //objeto.IntCCostoDet = 0;
+                    //objeto.IntSubCCostoDet = 0;
                     objeto.IntVendedorDet = 0;
                     objeto.IntTerceroDet = 0;
                     objeto.IntVinculadoDet = 0;
