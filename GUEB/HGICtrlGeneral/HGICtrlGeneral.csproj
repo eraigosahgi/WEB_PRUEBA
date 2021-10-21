@@ -139,6 +139,7 @@
     <Compile Include="Usuarios\Ctrl_Opciones.cs" />
     <Compile Include="Usuarios\Ctrl_Permisos.cs" />
     <Compile Include="Usuarios\Ctrl_Usuarios.cs" />
+    <Compile Include="Utilitarios\Ctrl_ActivarDocumentos.cs" />
     <Compile Include="Utilitarios\Ctrl_Registro.cs" />
   </ItemGroup>
   <ItemGroup>

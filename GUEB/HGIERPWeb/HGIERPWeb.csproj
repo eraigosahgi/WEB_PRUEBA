@@ -248,6 +248,7 @@
     <Content Include="AppScripts\Pages\General\Transacciones\Transacciones.js" />
     <Content Include="AppScripts\Pages\General\Usuarios\Usuarios.js" />
     <Content Include="AppScripts\Pages\General\Usuarios\UsuariosPermisos.js" />
+    <Content Include="AppScripts\Pages\General\Utilitarios\ActivarDocumentos.js" />
     <Content Include="AppScripts\Pages\Login\Autenticacion.js" />
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
     <Content Include="AppScripts\Pages\Nomina\Configuracion\CalendarioNom.js" />
@@ -328,6 +329,7 @@
     <Content Include="AppScripts\Services\General\Transacciones\SrvTransacciones.js" />
     <Content Include="AppScripts\Services\General\Usuarios\SrvOpcionesPorUsuario.js" />
     <Content Include="AppScripts\Services\General\Usuarios\SrvUsuarios.js" />
+    <Content Include="AppScripts\Services\General\Utilitarios\SrvActivarDocumentos.js" />
     <Content Include="AppScripts\Services\Interceptor.js" />
     <Content Include="AppScripts\Services\Login\SrvAutenticacion.js" />
     <Content Include="AppScripts\Services\Login\SrvRestablecerClave.js" />
@@ -3343,6 +3345,7 @@
     <Content Include="Views\Pages\General\Usuarios\UsuariosConsulta.html" />
     <Content Include="Views\Pages\General\Usuarios\UsuariosGestion.html" />
     <Content Include="Views\Pages\General\Usuarios\UsuariosPermisos.html" />
+    <Content Include="Views\Pages\General\Utilitarios\ActivarDocumentos.html" />
     <Content Include="Views\Pages\Login\Autenticacion.html" />
     <Content Include="Views\Pages\Login\RestablecerClave.html" />
     <Content Include="Views\Pages\Nomina\Configuracion\CalendarioNomConsulta.html" />
