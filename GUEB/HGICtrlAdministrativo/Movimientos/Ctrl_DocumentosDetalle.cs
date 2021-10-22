@@ -146,11 +146,13 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (string.IsNullOrWhiteSpace(objeto.StrUbicacion))
 					objeto.StrUbicacion = "0";
 
+				Ctrl_Documentos _doc = new Ctrl_Documentos(autenticacion);
+				TblDocumentos documento = _doc.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
 
 				objeto.StrLote = "0";
 				objeto.StrTalla = "0";
 				objeto.StrColor = "0";
-				objeto.IntBodega = "0";
+				objeto.IntBodega = !string.IsNullOrWhiteSpace(documento.IntBodega) ? documento.IntBodega : "0" ;
 
 				//Se agrega logica para validar que la serie no se repita en algún producto
 				int numero_mas_alto = 0;

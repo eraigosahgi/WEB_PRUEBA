@@ -729,6 +729,17 @@ namespace HGICtrlAdministrativo.Movimientos
 					_pago.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
 				}
 
+				//valida si la transaccion tiene activo control documento referencia
+				if (transaccion.IntValidaDocRef == 1)
+				{
+					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+					long doc_ref = proceso_admin.ValidaDocumentoReferencia(documento.IntTransaccion, documento.IntDocumento, documento.StrTercero, documento.IntDocRef);
+
+					if (doc_ref > 0)
+						throw new ApplicationException(string.Format("El Documento Referencia {0} ya existe para este tercero en el documento {1}.", documento.IntDocRef, doc_ref));
+
+				}
+
 				//Validacion de sincronizacion y afectacion de notas credito
 				if (transaccion.IntTipoDocumentoElectronico > 0)
 				{

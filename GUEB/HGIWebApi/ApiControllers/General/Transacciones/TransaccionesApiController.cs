@@ -817,6 +817,8 @@ namespace HGIWebApi.ApiControllers
 					det_valida_cantidad = ((transaccion.IntValidaCantidad == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
 					//Permite indicar que productos son cubiertos y se habilita siempre y cuando sea el dia que esta en tabla
 					det_producto_cubierto = dias_siniva,
+					//El costo del producto se muestra en Valor unitario solo si tiene la opcion de valor kardex sugerido o fijo y si el producto tiene costo
+					det_costo_precio_unitario = (transaccion.IntPrecioUnitario == 2 || transaccion.IntPrecioUnitario == 4) ? true : false,
 					fecha_inicial_periodo = calendario.DatFechaInicial,
 					fecha_final_periodo = calendario.DatFechaFinal,
 					observaciones = transaccion.StrObservaciones,

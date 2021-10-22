@@ -1620,7 +1620,21 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						},
 						onKeyDown: function (data) {
 							if (data.event.key == "Enter") {
-
+								if (!configuracion_transaccion_documento.det_capturar_valordesc && !configuracion_transaccion_documento.det_capturar_pordesc && configuracion_transaccion_documento.det_capturar_valor_unitario) {
+									if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+										detalle = options.data;
+										detalle.IntCantidad = data.component._parsedValue;
+										GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
+										$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+									} else {
+										var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+										if (datos[0].accessKey == "si") {
+											detalle = options.data;
+											detalle.IntCantidad = data.component._parsedValue;
+											ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+										}
+									}
+								}
 							}
 						}
 
@@ -2094,7 +2108,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 	function GuardaOActualiza(options) {
-		detalle.IntValorUnitario = $('#txtDocumento_Detalle_ValorUnitario_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value;
+		detalle.IntValorUnitario = parseInt($("#txtDocumento_Detalle_ValorUnitario_cursor_" + (options.row.rowIndex + 1)).val().toString().replace(".", "")); //$('#txtDocumento_Detalle_ValorUnitario_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value;
 		if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
 			//Crear Nuevo Detalle
 			detalle = {
@@ -4309,13 +4323,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 
 
-		if (configuracion_transaccion_documento.det_capturar_costo || configuracion_transaccion_documento.det_mostrar_costo) {
+		if (configuracion_transaccion_documento.det_capturar_costo || configuracion_transaccion_documento.det_mostrar_costo || configuracion_transaccion_documento.det_costo_precio_unitario) {
 			if (Producto != "") {
 				imagen_de_carga = false;
 				SrvProductos.ConsultarCosto(Producto, txt_hgi_Documento_Bodega).then(function (costo) {
 					try {
 						var cantidad_productos = $('#txtDocumento_Detalle_Cantidad_' + index).dxNumberBox("instance").option().value;
 						$('#txtDocumento_Detalle_VrCosto_' + index).dxNumberBox({ value: (costo * cantidad_productos) });
+						$('#txtDocumento_Detalle_ValorUnitario_' + index).dxNumberBox({ value: costo });
 					} catch (e) {
 						console.log("sendRequest: ", e);
 					}
