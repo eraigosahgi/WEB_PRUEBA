@@ -2418,7 +2418,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			//Consultamos el documento
-			ConsultarDocumento(txt_hgi_Documento);
+			//ConsultarDocumento(txt_hgi_Documento);
 		}
 
 
@@ -2526,6 +2526,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			txt_hgi_Documento_Tercero = data.StrTercero
 			txt_hgi_Documento_Bodega = data.IntBodega
 			txt_hgi_Documento_Bodega_D = data.IntBodegaDes
+			txt_hgi_Documento_idSeguridad = data.IdSeguridad
 			$rootScope.ConsultarProductos();
 
 			if (data.facturae.IntEstado == 0) {
