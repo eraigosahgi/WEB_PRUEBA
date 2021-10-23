@@ -6,13 +6,14 @@ AlmacenActivarDocumentos = new DevExpress.data.ArrayStore({
 
 var CodigoActivarDocumentosGlobal;
 
-var Datos_ActivarDocumentos,
-
-Proceso = "Activar";
-
 
 //Controlador de gestión del Activar Documentos
 app.controller('ActivarDocumentosController', function ActivarDocumentosController($scope, $rootScope, $location, SrvComboTabla, SrvActivarDocumentos) {
+
+    var
+    Datos_ActivarDocumentos_DocPagos,
+    Datos_ActivarDocumentos_DocumentoI,
+    Datos_ActivarDocumentos_DocumentoF;
 
     //Se definen titulos para la pagina y su ubicación
     $('#lbltituloPagina').text("Activación de Documentos");
@@ -33,7 +34,7 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
         onValueChanged: function (data) {
-            Datos_ActivarDocumentos = data.value;
+            Datos_ActivarDocumentos_DocPagos = data.value;
         }, onContentReady: function (e) {
             $('#txtActivarDocumentos_Documentos_Pagos').keydown(function (data) {
                 if (data.keyCode == 13 || data.keyCode == 113) {
@@ -60,17 +61,26 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
     });
 
 
-
     $("#txtActivarDocumentos_DocumentoI").dxTextBox({
         tabIndex: 2,
-
+        onValueChanged: function (data) {
+          Datos_ActivarDocumentos_DocumentoI = data.value;
+        } ,
+        onKeyDown: function (data) {
+            if (data.event.key == "Enter") {
+                $("#txtActivarDocumentos_DocumentoF").dxTextBox({ value: Datos_ActivarDocumentos_DocumentoI });
+            }
+        }
 
     });
 
 
     $("#txtActivarDocumentos_DocumentoF").dxTextBox({
         tabIndex: 3,
-
+        name: "documentoF",
+        onValueChanged: function (data) {
+            Datos_ActivarDocumentos_DocumentoF = data.value;
+        }
 
     });
 
@@ -85,7 +95,7 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
         onClick: function (e) {
             var result = e.validationGroup.validate();
             if (result.isValid) {
-                //ActivarDocumento();
+                ActivarDocumento();
             }
         }
 
@@ -95,23 +105,23 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
     $('.validation-summary-errors').remove();
 
 
-    //function ActivarDocumento() {
-    //    //Nuevo
-    //    if (Proceso == "Activar") {
+    function ActivarDocumento() {
+        //Nuevo
+        if (Proceso == "Activar") {
 
-    //        SrvActivarPeriodo.ActivarPeriodo(txt_hgi_Banco, txt_hgi_FormaPago, txt_hgi_Empleado).then(function (data) {
-    //            LoadSwalBasic('success', 'Notificación', 'Proceso Finalizado', 'btn btn-success', 'Aceptar');
+            SrvActivarDocumentos.Activar(Datos_ActivarDocumentos_DocPagos, txt_hgi_Transaccion, Datos_ActivarDocumentos_DocumentoI, Datos_ActivarDocumentos_DocumentoF).then(function (data) {
+                LoadSwalBasic('success', 'Notificación', 'Proceso Finalizado', 'btn btn-success', 'Aceptar');
 
-    //        }, function (response) {
-    //        });
-    //    }
+            }, function (response) {
+            });
+        }
 
-    //}
+    }
 
 
 });
 
 var documentos_pagos = [
      { Codigo: 1, Descripcion: 'Documentos', },
-     { Codigo: 0, Descripcion: 'Pagos', }
+     { Codigo: 2, Descripcion: 'Pagos', }
 ];
