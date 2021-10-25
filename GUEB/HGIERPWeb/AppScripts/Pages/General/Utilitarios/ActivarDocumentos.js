@@ -6,15 +6,13 @@ AlmacenActivarDocumentos = new DevExpress.data.ArrayStore({
 
 var CodigoActivarDocumentosGlobal;
 
+var
+Datos_ActivarDocumentos_DocPagos,
+Datos_ActivarDocumentos_DocumentoI,
+Datos_ActivarDocumentos_DocumentoF;
 
 //Controlador de gestión del Activar Documentos
 app.controller('ActivarDocumentosController', function ActivarDocumentosController($scope, $rootScope, $location, SrvComboTabla, SrvActivarDocumentos) {
-
-    var
-    Datos_ActivarDocumentos_DocPagos,
-    Datos_ActivarDocumentos_DocumentoI,
-    Datos_ActivarDocumentos_DocumentoF;
-
     //Se definen titulos para la pagina y su ubicación
     $('#lbltituloPagina').text("Activación de Documentos");
     $('#lblRutaPagina').text("Activar");
@@ -43,7 +41,7 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
                     }, 300);
 
                 }
-            });
+            })
         }
     });
 
@@ -60,27 +58,24 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
         $scope.txtActivarDocumentos_Transaccion = Datos;
     });
 
-
     $("#txtActivarDocumentos_DocumentoI").dxTextBox({
         tabIndex: 2,
+        Nombre: "Documento_I",
         onValueChanged: function (data) {
-          Datos_ActivarDocumentos_DocumentoI = data.value;
-        } ,
-        onKeyDown: function (data) {
-            if (data.event.key == "Enter") {
-                $("#txtActivarDocumentos_DocumentoF").dxTextBox({ value: Datos_ActivarDocumentos_DocumentoI });
-            }
+            Datos_ActivarDocumentos_DocumentoI = data.value;
+
         }
-
     });
-
 
     $("#txtActivarDocumentos_DocumentoF").dxTextBox({
         tabIndex: 3,
         name: "documentoF",
         onValueChanged: function (data) {
             Datos_ActivarDocumentos_DocumentoF = data.value;
-        }
+        },
+        onFocusIn: function (data) {
+            $("#txtActivarDocumentos_DocumentoF").dxTextBox({ value: Datos_ActivarDocumentos_DocumentoI });
+        },
 
     });
 
