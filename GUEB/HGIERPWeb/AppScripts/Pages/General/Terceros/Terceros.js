@@ -382,6 +382,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
                     }
                 });
+
                 break;
 
             case 1://Happgi Plus
@@ -447,6 +448,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     $("#BtnGuardarTercero").dxButton({
                         tabIndex: 52
                     });
+
 
                 }, 500);
                 break;
@@ -892,6 +894,20 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         $scope.txtTercero_Ciudad = Datos;
     });
 
+    //Códigos Postales DIAN
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: 'Códigos Postales DIAN',
+        Nombre: 'PostalCodigoDIAN',
+        urlapi: '/api/FEListasApi/Consultar?codigo_lista=1',
+        ValidarVacio: true,
+        index: 19,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Grupo_Validacion: GrupoValidarTerceroGestion
+    }
+	).then(function (Datos) {
+	    $scope.txtTercero_CodigoPostalDIAN = Datos;
+	});
 
     //Campo Sector Edición Plus
     SrvComboTabla.ObtenerFiltro({
@@ -1146,7 +1162,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         Nombre: 'Estado',
         urlapi: 'api/EstadoTerceros/Consultar',
         ValidarVacio: true,
-        index: 19,
+        index: 20,
         LargoCodigo: 3,
         LargoTexto: 9,
         Grupo_Validacion: GrupoValidarTerceroGestion,
@@ -1272,7 +1288,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         Nombre: 'RegimenVentas',
         urlapi: 'api/RegimenVentas/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        index: 19,
+        index: 20,
         LargoCodigo: 3,
         LargoTexto: 9,
         Grupo_Validacion: GrupoValidarTerceroGestion
@@ -1299,7 +1315,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 
     $("#txtTercero_Resp05").dxCheckBox({
-        tabIndex: 20,
+        tabIndex: 21,
         value: false,
         text: '05 - Impto. renta y compl. régimen ordinario',
         onValueChanged: function (data) {
@@ -1308,7 +1324,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     $("#txtTercero_Resp07").dxCheckBox({
-        tabIndex: 21,
+        tabIndex: 22,
         value: false,
         text: '07 - Retención en la fuente a título de renta',
         onValueChanged: function (data) {
@@ -1317,7 +1333,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     $("#txtTercero_Resp09").dxCheckBox({
-        tabIndex: 22,
+        tabIndex: 23,
         value: false,
         text: '09 - Retención en la fuente en el IVA',
         onValueChanged: function (data) {
@@ -1326,7 +1342,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     $("#txtTercero_Resp13").dxCheckBox({
-        tabIndex: 23,
+        tabIndex: 24,
         value: false,
         text: '13 - Gran Contribuyente',
         onValueChanged: function (data) {
@@ -1335,7 +1351,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     $("#txtTercero_Resp15").dxCheckBox({
-        tabIndex: 24,
+        tabIndex: 25,
         value: false,
         text: '15 - Auto Retenedor',
         onValueChanged: function (data) {
@@ -1344,7 +1360,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     $("#txtTercero_Resp35").dxCheckBox({
-        tabIndex: 25,
+        tabIndex: 26,
         value: false,
         text: '35 - Impuesto sobre la renta para la equidad CREE',
         onValueChanged: function (data) {
@@ -1478,7 +1494,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 IntRegimen: txt_hgi_RegimenVentas,
                 StrMailFE: Datos_Tercero_EmailFE,
                 StrMail: Datos_Tercero_Email,
-                //StrCodPostal: txt_hgi_PostalCodigoDIAN,
+                StrCodPostal: txt_hgi_PostalCodigoDIAN,
                 IntAutoRetenedor: (Datos_Tercero_Resp15 == true) ? 1 : 0,
                 IntGranContribuyente: (Datos_Tercero_Resp13 == true) ? 1 : 0,
                 IntResp05: (Datos_Tercero_Resp05 == true) ? 1 : 0,
@@ -1613,7 +1629,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 IntRegimen: txt_hgi_RegimenVentas,
                 StrMailFE: Datos_Tercero_EmailFE,
                 StrMail: Datos_Tercero_Email,
-                //StrCodPostal: txt_hgi_PostalCodigoDIAN,
+                StrCodPostal: txt_hgi_PostalCodigoDIAN,
                 IntAutoRetenedor: (Datos_Tercero_Resp15 == true) ? 1 : 0,
                 IntGranContribuyente: (Datos_Tercero_Resp13 == true) ? 1 : 0,
                 IntResp05: (Datos_Tercero_Resp05 == true) ? 1 : 0,
@@ -1811,6 +1827,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: data.IntNoManejaBases });
             $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: data.IntContratoEstabilidad });
 
+
+            $('#ActividadEconomica').keydown(function (data) {
+                if (data.keyCode == 13 || data.keyCode == 113) {
+                    CambiarTabTerceros("Mvto");
+                }
+            });
+
         }
 
         //Deshabilitamos el control de cogido
@@ -1835,7 +1858,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         $("#txtTercero_Email").dxTextBox({ value: data.StrMail });
         $("#txtTercero_EmailFE").dxTextBox({ value: data.StrMailFE });
         Set_ActividadEconomica(data.StrActividadEco);
-        //Set_PostalCodigoDIAN(data.StrCodPostal);
+        Set_PostalCodigoDIAN(data.StrCodPostal);
         Set_RegimenVentas((data.IntRegimen == 0) ? "0" : data.IntRegimen);
         $("#txtTercero_Resp05").dxCheckBox({ value: data.IntResp05 });
         $("#txtTercero_Resp07").dxCheckBox({ value: data.IntResp07 });
@@ -1903,7 +1926,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         $("#txtTercero_Email").dxTextBox({ value: "" });
         $("#txtTercero_EmailFE").dxTextBox({ value: "" });
         Set_ActividadEconomica("01");
-        //Set_PostalCodigoDIAN("");
+        Set_PostalCodigoDIAN("");
         Set_RegimenVentas("0");
         $("#txtTercero_Resp05").dxCheckBox({ value: "" });
         $("#txtTercero_Resp07").dxCheckBox({ value: "" });

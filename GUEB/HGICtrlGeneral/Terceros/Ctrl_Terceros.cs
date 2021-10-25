@@ -255,7 +255,7 @@ namespace HGICtrlGeneral.Terceros
                 objeto_retorno.IntRegimen = objeto.IntRegimen;
                 objeto_retorno.StrMailFE = objeto.StrMailFE;
                 objeto_retorno.StrMail = objeto.StrMail;
-                //objeto_retorno.StrCodPostal = objeto.StrCodPostal;
+                objeto_retorno.StrCodPostal = objeto.StrCodPostal;
                 objeto_retorno.IntAutoRetenedor = objeto.IntAutoRetenedor;
                 objeto_retorno.IntGranContribuyente = objeto.IntGranContribuyente;
                 objeto_retorno.IntResp05 = objeto.IntResp05;
