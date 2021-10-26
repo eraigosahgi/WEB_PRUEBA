@@ -35,7 +35,6 @@ Datos_Tercero_Fax = "",
 Datos_Tercero_Web = "",
 Datos_Tercero_Email = "",
 Datos_Tercero_EmailFE,
-//Datos_Tercero_CodigoPostal,
 Datos_Tercero_Resp05,
 Datos_Tercero_Resp07,
 Datos_Tercero_Resp09,
@@ -355,7 +354,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 
 var txt_hgi_Tercero_FechaIng = new Date().toDateString();
 
-app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvComboTabla, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades) {
+app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvComboTabla, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas) {
 
 
     $("#summary_Terceros").dxValidationSummary(
@@ -412,13 +411,16 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         tabIndex: 28
                     });
                     $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: 29 });
+
+                    CargarPostalCodigoDIAN(30);
+
                     $("#txtTercero_Direccion2").dxTextBox({
-                        tabIndex: 30
+                        tabIndex: 31
                     });
-                    Actualiza_TabIndex_Estado(31);
-                    //CargarCausaRetiro(32);
+                    Actualiza_TabIndex_Estado(32);
+                    CargarCausaRetiro(33);
                     $("#txtTercero_FechaRetiro").dxDateBox({
-                        tabIndex: 33
+                        tabIndex: 34
                     });
                     //$("#txtTercero_Marcado").dxCheckBox({ tabIndex: 34 });
                     //$("#txtTercero_ActualizaNombre").dxCheckBox({ tabIndex: 35 });
@@ -426,27 +428,27 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     //$("#txtTercero_EmailHabeasData").dxCheckBox({ tabIndex: 37 });
                     //$("#txtTercero_TelefonoHabeasData").dxCheckBox({ tabIndex: 38 });
                     //$("#txtTercero_DireccionHabeasData").dxCheckBox({ tabIndex: 39 });
-                    Actualiza_TabIndex_RegimenVentas(40);
+                    Actualiza_TabIndex_RegimenVentas(35);
                     //$("#txtTercero_Regimen_Fiscal").dxSelectBox({ tabIndex: 41 });
                     $("#txtTercero_Resp05").dxCheckBox({
-                        tabIndex: 41
+                        tabIndex: 36
                     });
-                    $("#txtTercero_Resp07").dxCheckBox({ tabIndex: 42 });
-                    $("#txtTercero_Resp09").dxCheckBox({ tabIndex: 43 });
+                    $("#txtTercero_Resp07").dxCheckBox({ tabIndex: 37 });
+                    $("#txtTercero_Resp09").dxCheckBox({ tabIndex: 38 });
                     $("#txtTercero_Resp13").dxCheckBox({
+                        tabIndex: 39
+                    });
+                    $("#txtTercero_Resp15").dxCheckBox({ tabIndex: 40 });
+                    $("#txtTercero_Resp35").dxCheckBox({ tabIndex: 41 });
+                    $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: 42 });
+                    $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: 43 });
+                    $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({
                         tabIndex: 44
                     });
-                    $("#txtTercero_Resp15").dxCheckBox({ tabIndex: 45 });
-                    $("#txtTercero_Resp35").dxCheckBox({ tabIndex: 46 });
-                    $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: 47 });
-                    $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: 48 });
-                    $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({
-                        tabIndex: 49
-                    });
-                    $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: 50 });
-                    Actualiza_TabIndex_ActividadEconomica(51);
+                    $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: 45 });
+                    Actualiza_TabIndex_ActividadEconomica(46);
                     $("#BtnGuardarTercero").dxButton({
-                        tabIndex: 52
+                        tabIndex: 47
                     });
 
 
@@ -520,14 +522,24 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             });
         }
 
+        //Causa Codigo Postal DIAN
+        function CargarPostalCodigoDIAN(index) {
+            //SrvEntidadesFinancieras.ObtenerSinPermiso().then(function (data) {
+                //Actualiza_Maestro_PostalCodigoDIAN(data);
+                Campo_Requerido_PostalCodigoDIAN("ValidarGestionTerceros");
+                Actualiza_TabIndex_PostalCodigoDIAN(index);
+            //});
+        }
+
+
         //Causa Retiro
-        //function CargarCausaRetiro(index) {
-        //    SrvCausas.ObtenerSinPermiso().then(function (data) {
-        //        Actualiza_Maestro_CausaRetiro(data);
-        //        Campo_Requerido_CausaRetiro("ValidarGestionTerceros");
-        //        Actualiza_TabIndex_CausaRetiro(index);
-        //    });
-        //}
+        function CargarCausaRetiro(index) {
+            SrvCausas.ObtenerSinPermiso().then(function (data) {
+                Actualiza_Maestro_CausaRetiro(data);
+                Campo_Requerido_CausaRetiro("ValidarGestionTerceros");
+                Actualiza_TabIndex_CausaRetiro(index);
+            });
+        }
     }
 
     //***********************************************
@@ -1415,7 +1427,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         Nombre: 'ActividadEconomica',
         urlapi: '/api/ActividadesEconomicas/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        index: 26,
+        index: 27,
         LargoCodigo: 3,
         LargoTexto: 9,
         Grupo_Validacion: GrupoValidarTerceroGestion
@@ -1427,7 +1439,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     //Botoón guardar
     $("#BtnGuardarTercero").dxButton({
-        tabIndex: 27,
+        tabIndex: 28,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -1766,13 +1778,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     $rootScope.editarTercero = function (data) {
 
 
-        //try {
-        //    if (txt_Error_hgi_PostalCodigoDIAN != "") {
-        //        $("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
-        //    }
-        //} catch (e) {
-        //    $("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
-        //}
+        try {
+            if (txt_Error_hgi_PostalCodigoDIAN != "") {
+                $("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
+            }
+        } catch (e) {
+            $("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
+        }
 
         CodigoTerceroGlobal = data.IdSeguridad;
 

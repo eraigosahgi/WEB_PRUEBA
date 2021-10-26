@@ -1,4 +1,4 @@
-﻿config(function ($httpProvider) {
+﻿app.config(function ($httpProvider) {
     $httpProvider.interceptors.push(myInterceptorToken);
 })
 .service('SrvCausas', function ($http, $location, $q) {
