@@ -886,7 +886,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_PuntoVenta").dxCheckBox({ tabIndex: 3 });
                     //$("#TxtTransaccion_ValidacionF3").dxSelectBox({ tabIndex: 4 });
                     $("#TxtTransaccion_Activa").dxCheckBox({ tabIndex: 4 });
-                    $("#TxtTransaccion_Precio_Unitario").dxSelectBox({tabIndex: 5});
+                    $("#TxtTransaccion_Precio_Unitario").dxSelectBox({ tabIndex: 5 });
 
                     if (TxtTransaccion_Activa.addEventListener) {
 
@@ -1126,7 +1126,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     CargarDianAmbiente(80);
                     $("#TxtTransaccion_Dian_ControlRangos").dxCheckBox({ tabIndex: 81 });
                     $("#TxtTransaccion_Dian_ManejaAnexos").dxCheckBox({ tabIndex: 82 });
-                    $("#TxtTransaccion_Dian_EnviaEmailDependencia").dxCheckBox({ tabIndex: 83});
+                    $("#TxtTransaccion_Dian_EnviaEmailDependencia").dxCheckBox({ tabIndex: 83 });
                     $("#TxtTransaccion_Dian_Mandatario").dxCheckBox({ tabIndex: 84 });
                     $("#TxtTransaccion_Dian_AgrupaDetalle").dxCheckBox({ tabIndex: 85 });
                     $("#TxtTransaccion_Dian_IdSetDian").dxTextBox({ tabIndex: 86 });
@@ -1249,15 +1249,15 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     CargarBodegaDef(113);
                     CargarBodegaAuxDef(114);
                     CargarSucursalDef(115);
-                    //CargarCentroCostoDef(97);
-                    //CargarSubCentroCostoDef(98);
-                    CargarTransaccionDef(116);
-                    CargarFPagoDef(117);
-                    CargarCptoDocAdicional(118);
+                    CargarCentroCostoDef(116);
+                    CargarSubCentroCostoDef(117);
+                    CargarTransaccionDef(118);
+                    CargarFPagoDef(119);
+                    CargarCptoDocAdicional(120);
 
 
                     //Botón de guardar registro
-                    $("#BtnGuardarTransaccion").dxButton({ tabIndex: 119 });
+                    $("#BtnGuardarTransaccion").dxButton({ tabIndex: 121 });
 
 
                 }, 500);
@@ -1424,20 +1424,20 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
 
         //CentroCosto Def
-        //function CargarCentroCostoDef(index) {
-        //    SrvCentrosCostos.ObtenerSinPermiso().then(function (data) {
-        //        Actualiza_Maestro_CentroCostoDef(data);
-        //        Actualiza_TabIndex_CentroCostoDef(index);
-        //    });
-        //}
+        function CargarCentroCostoDef(index) {
+            SrvCentrosCostos.ObtenerSinPermiso().then(function (data) {
+                Actualiza_Maestro_CentroCostoDef(data);
+                Actualiza_TabIndex_CentroCostoDef(index);
+            });
+        }
 
         ////SubCentroCosto Def
-        //function CargarSubCentroCostoDef(index) {
-        //    SrvSubCentrosCostos.ObtenerSinPermiso().then(function (data) {
-        //        Actualiza_Maestro_SubCentroCostoDef(data);
-        //        Actualiza_TabIndex_SubCentroCostoDef(index);
-        //    });
-        //}
+        function CargarSubCentroCostoDef(index) {
+            SrvSubCentrosCostos.ObtenerSinPermiso().then(function (data) {
+                Actualiza_Maestro_SubCentroCostoDef(data);
+                Actualiza_TabIndex_SubCentroCostoDef(index);
+            });
+        }
 
         //Transaccion Def
         function CargarTransaccionDef(index) {
@@ -4099,7 +4099,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         Nombre: 'CentroCostoDef',
         urlapi: '/api/CentrosCostos/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        visible: false,
         index: 9,
         LargoCodigo: 3,
         LargoTexto: 9,
@@ -4113,7 +4112,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         Nombre: 'SubCentroCostoDef',
         urlapi: '/api/SubCentrosCostos/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        visible: false,
         index: 100,
         LargoCodigo: 3,
         LargoTexto: 9,
@@ -4476,8 +4474,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrFPAnticiposDef: txt_hgi_FPAnticipos,
                 StrBodegaDef: txt_hgi_BodegaDef,
                 StrBodegaDDef: txt_hgi_BodegaAuxDef,
-                //StrCCostoDef: txt_hgi_CentroCostoDef,
-                //StrSubCCostoDef: txt_hgi_SubCentroCostoDef,
+                StrCCostoDef: txt_hgi_CentroCostoDef,
+                StrSubCCostoDef: txt_hgi_SubCentroCostoDef,
                 StrSucursalesDef: txt_hgi_SucursalDef,
                 StrTransaccionDef: txt_hgi_TransaccionDef,
                 StrFormaDePagoDef: txt_hgi_FPagoDef,
@@ -4727,8 +4725,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrFPAnticiposDef: txt_hgi_FPAnticipos,
                 StrBodegaDef: txt_hgi_BodegaDef,
                 StrBodegaDDef: txt_hgi_BodegaAuxDef,
-                //StrCCostoDef: txt_hgi_CentroCostoDef,
-                //StrSubCCostoDef: txt_hgi_SubCentroCostoDef,
+                StrCCostoDef: txt_hgi_CentroCostoDef,
+                StrSubCCostoDef: txt_hgi_SubCentroCostoDef,
                 StrSucursalesDef: txt_hgi_SucursalDef,
                 StrTransaccionDef: txt_hgi_TransaccionDef,
                 StrFormaDePagoDef: txt_hgi_FPagoDef,
@@ -5025,8 +5023,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Set_BodegaDef(data.StrBodegaDef);
             Set_BodegaAuxDef(data.StrBodegaDDef);
             Set_SucursalDef(data.StrSucursalesDef);
-            //Set_CentroCostoDef(data.StrCCostoDef);
-            //Set_SubCentroCostoDef(data.StrSubCCostoDef);
+            Set_CentroCostoDef(data.StrCCostoDef);
+            Set_SubCentroCostoDef(data.StrSubCCostoDef);
             Set_TransaccionDef(data.StrTransaccionDef);
             Set_FPagoDef(data.StrFormaDePagoDef);
 
@@ -5333,8 +5331,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Set_BodegaDef("0");
             Set_BodegaAuxDef("0");
             Set_SucursalDef("0");
-            //Set_CentroCostoDef("0");
-            //Set_SubCentroCostoDef("0");
+            Set_CentroCostoDef("0");
+            Set_SubCentroCostoDef("0");
             Set_TransaccionDef("0");
             Set_FPagoDef("0");
         }

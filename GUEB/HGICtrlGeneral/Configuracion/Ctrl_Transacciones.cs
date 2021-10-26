@@ -306,6 +306,8 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.StrFPAnticiposDef = objeto.StrFPAnticiposDef;
                     objeto_retorno.StrBodegaDef = objeto.StrBodegaDef;
                     objeto_retorno.StrSucursalesDef = objeto.StrSucursalesDef;
+                    objeto_retorno.StrCCostoDef = objeto.StrCCostoDef;
+                    objeto_retorno.StrSubCCostoDef = objeto.StrSubCCostoDef;
                     objeto_retorno.StrTransaccionDef = objeto.StrTransaccionDef;
                     objeto_retorno.StrFormaDePagoDef = objeto.StrFormaDePagoDef;
                     objeto_retorno.StrConceptoDocAdicionalDef = objeto.StrConceptoDocAdicionalDef;
@@ -593,8 +595,8 @@ namespace HGICtrlGeneral.Configuracion
                 objeto.IntTrEnsamble = "0";
                 //objeto.StrBodegaDef = "0";
                 //objeto.StrBodegaDDef = "0";
-                objeto.StrCCostoDef = "0";
-                objeto.StrSubCCostoDef = "0";
+                //objeto.StrCCostoDef = "0";
+                //objeto.StrSubCCostoDef = "0";
                 //objeto.StrSucursalesDef = "0";
                 objeto.IntCambiaVrUnitario = 0;
                 //objeto.IntRegrabaDoc = 0;
