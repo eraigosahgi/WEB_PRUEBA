@@ -307,6 +307,18 @@ namespace HGICtrlFormatos.Informes
 			RelProducto.BolRelacion = true;
 			// RelLote1.BolRelacion = True
 
+			//Usuario con el que se va a crear las vistas para que no genere error el .com 
+			//de los usuarios que manejan correos
+			string usuario_vistas = autenticacion.App_Usuario;
+			try
+			{
+				usuario_vistas = usuario_vistas.Split('@').FirstOrDefault();
+			}
+			catch (Exception)
+			{
+			}
+
+
 			StrCondicion = " Where TblDocumentos.IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
 
 			if (PGruponivel.OptIntervalo == "Periodo")
@@ -352,7 +364,7 @@ namespace HGICtrlFormatos.Informes
 			Strsql1 += ") Q" + Environment.NewLine;
 			Strsql1 += "Where nroreg = 1" + Environment.NewLine;
 
-			Cl_FuncionesBD.ActualizaConsulta(string.Format("QryK1{0}", autenticacion.App_Usuario), Strsql1, conexion_sql);
+			Cl_FuncionesBD.ActualizaConsulta(string.Format("QryK1{0}", usuario_vistas), Strsql1, conexion_sql);
 
 			Strsql2 = "Select * From (Select TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
 			Strsql2 += ",TblProductos.StrLinea " + Environment.NewLine;
@@ -384,7 +396,7 @@ namespace HGICtrlFormatos.Informes
 
 			Strsql2 += ") Q" + Environment.NewLine;
 			Strsql2 += "Where nroreg = 1" + Environment.NewLine;
-			Cl_FuncionesBD.ActualizaConsulta(string.Format("QryK2{0}", autenticacion.App_Usuario), Strsql2, conexion_sql);
+			Cl_FuncionesBD.ActualizaConsulta(string.Format("QryK2{0}", usuario_vistas), Strsql2, conexion_sql);
 
 			StrGrupox = "TblDetalleDocumentos.IntEmpresa";
 			StrGrupox += ",TblProductos.StrIdProducto";
@@ -443,13 +455,13 @@ namespace HGICtrlFormatos.Informes
 			Strsql += Cl_Informes.SelectGNiveles(GrupoReporte, 1) + Environment.NewLine;
 			Strsql += " FROM QryDetalleDocumentosCosto as TblDetalleDocumentos " + Environment.NewLine;
 			Strsql += " inner join TblDocumentos on TblDetalleDocumentos.IntEmpresa = tblDocumentos.intEmpresa And TblDetalleDocumentos.IntTransaccion = tblDocumentos.intTransaccion And TblDetalleDocumentos.IntDocumento = tblDocumentos.intDocumento" + Environment.NewLine;
-			Strsql += " inner join " + string.Format("QryK1{0}", autenticacion.App_Usuario) + " As QryK1  on TblDetalleDocumentos.IntEmpresa = QryK1.intEmpresa and TblDetalleDocumentos.StrProducto = QryK1.StrProducto" + Environment.NewLine;
+			Strsql += " inner join " + string.Format("QryK1{0}", usuario_vistas) + " As QryK1  on TblDetalleDocumentos.IntEmpresa = QryK1.intEmpresa and TblDetalleDocumentos.StrProducto = QryK1.StrProducto" + Environment.NewLine;
 			if (PCostoXLote == 1)
 				Strsql += "And TblDetalleDocumentos.StrLote = QryK1.StrLote ";
 			Strsql += "And TblDetalleDocumentos.IntBodega = QryK1.intBodega " + Environment.NewLine;
 
 
-			Strsql += "inner join " + string.Format("QryK2{0}", autenticacion.App_Usuario) + " As QryK2 on TblDetalleDocumentos.IntEmpresa = QryK2.intEmpresa and TblDetalleDocumentos.StrProducto = QryK2.StrProducto" + Environment.NewLine;
+			Strsql += "inner join " + string.Format("QryK2{0}", usuario_vistas) + " As QryK2 on TblDetalleDocumentos.IntEmpresa = QryK2.intEmpresa and TblDetalleDocumentos.StrProducto = QryK2.StrProducto" + Environment.NewLine;
 			if (PCostoXLote == 1)
 				Strsql += "And TblDetalleDocumentos.StrLote = QryK2.StrLote ";
 			Strsql += "And TblDetalleDocumentos.IntBodega = QryK2.intBodega " + Environment.NewLine;
@@ -471,6 +483,7 @@ namespace HGICtrlFormatos.Informes
 
 			return Strsql;
 		}
+
 
 		private void LlenarCamposGrupoKardex(ref XtraReport Inf, Cl_Informes Informe, CondicionReporte PGrupoReporte, byte PintNivel, int PintArr, int PintAlto, string Pfuente, float Ptamano, Cl_VariablesGlobales.CamposInf[] VCampos)
 		{
