@@ -558,12 +558,19 @@ namespace HGICtrlGeneral.Configuracion
 
                 }
 
+                if (autenticacion.App_Edicion_Codigo >=-1) {
 
-                //General
-                //objeto.IntPrecioUnitario = 1;
+                    //General
+                    objeto.IntPrecioUnitario = 1;
 
-                //Documentos
-                objeto.IntOpControlReferencia = 0;
+
+                };
+
+
+
+
+                    //Documentos
+                    objeto.IntOpControlReferencia = 0;
                 //objeto.IntGratis = 0;
                 objeto.IntVlrBaseImpto = 0;
                 objeto.IntTalla = 0;

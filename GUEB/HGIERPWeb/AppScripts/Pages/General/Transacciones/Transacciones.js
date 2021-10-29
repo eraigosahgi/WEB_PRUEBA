@@ -24,6 +24,7 @@ Datos_Descripcion = "",
 Datos_Tipo_Causacion = 0,
 Lista_Datos_Tipo_Causacion = [],
 Datos_PuntoVenta = 0,
+Datos_Precio_Unitario,
 //Lista_Datos_Validacion_F3 = [],
 Lista_Datos_Tipo_Precio_Unitario = [],
 Datos_Activa = 0,
@@ -1014,14 +1015,15 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_Cartera_CuentaPagar").dxCheckBox({ tabIndex: 44 });
                     $("#TxtTransaccion_Cartera_CapturaCartera").dxCheckBox({ tabIndex: 45 });
                     //$("#TxtTransaccion_Cartera_CapturaCarteraOtroPeriodo").dxCheckBox({ tabIndex: 67 });
-                    $("#TxtTransaccion_Cartera_TotalNeto").dxRadioGroup({ tabIndex: 46 });
+                    $("#TxtTransaccion_Cartera_CarteraPredeterm").dxCheckBox({ tabIndex: 46 });
+                    $("#TxtTransaccion_Cartera_TotalNeto").dxRadioGroup({ tabIndex: 47 });
 
                     $('#TxtTransaccion_Cartera_TotalNeto').keydown(function (data) {
                         if (data.keyCode == 13 || data.keyCode == 113) {
-                            $("#TxtTransaccion_Cartera_CarteraPredeterm").focus();
+                            $("#TxtTransaccion_Cartera_Maneja_Descuento").focus();
                         }
                     });
-                    $("#TxtTransaccion_Cartera_CarteraPredeterm").dxCheckBox({ tabIndex: 47 });
+
                     //$("#TxtTransaccion_Cartera_PermitePago").dxCheckBox({ tabIndex: 70 });
 
                     //CargarTransaccion(71);
@@ -2509,31 +2511,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
-
-    $("#TxtTransaccion_Cartera_TotalNeto").dxRadioGroup({
-        //tabIndex: 1019,
-        items: datos_totalneto,
-        layout: "horizontal",
-        displayExpr: "Descripcion",
-        valueExpr: "Codigo",
-        onValueChanged: function (data) {
-            Datos_IntSoloNeto = data.value;
-        },
-
-        onKeyDown: function (data) {
-            if (data.event.key == "Enter") {
-                $('#TxtTransaccion_Cartera_TotalNeto').keydown(function (data) {
-                    if (data.keyCode == 13 || data.keyCode == 113) {
-                        $("#TxtTransaccion_Cartera_Maneja_Descuento").focus();
-                    }
-                });
-
-            }
-        }
-
-    });
-
     $("#TxtTransaccion_Cartera_PermitePago").dxCheckBox({
         // tabIndex: 1015,
         text: 'Cartera Permite Pago',
@@ -2548,6 +2525,17 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
+
+    $("#TxtTransaccion_Cartera_TotalNeto").dxRadioGroup({
+        //tabIndex: 20,
+        items: datos_totalneto,
+        layout: "horizontal",
+        displayExpr: "Descripcion",
+        valueExpr: "Codigo",
+        onValueChanged: function (data) {
+            Datos_IntSoloNeto = data.value;
+        }
+    });
 
 
     SrvComboTabla.ObtenerFiltro({
@@ -4846,7 +4834,15 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Set_Formato(data.IntFormatoFactura);
             $("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: data.IntPuntoVenta });
             //$("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: Lista_Datos_Validacion_F3[SeleccionarItem(Lista_Datos_Validacion_F3, data.IntPagoF3)].Codigo });
-            $("#TxtTransaccion_Precio_Unitario").dxSelectBox({ value: Lista_Datos_Tipo_Precio_Unitario[SeleccionarItem(Lista_Datos_Tipo_Precio_Unitario, data.IntPrecioUnitario)].Codigo });
+            try {
+                $("#TxtTransaccion_Precio_Unitario").dxSelectBox({
+                    value: Lista_Datos_Tipo_Precio_Unitario[SeleccionarItem(Lista_Datos_Tipo_Precio_Unitario, data.IntPrecioUnitario)].Codigo
+                });
+
+            } catch (e) {
+
+            }
+
             $("#TxtTransaccion_ControlFecha").dxCheckBox({ value: data.IntContFecha });
             $("#TxtTransaccion_BloqueoFecha").dxCheckBox({ value: data.IntBloqueoFecha });
             //$("#TxtTransaccion_NoControlPeriodo").dxCheckBox({ value: data.IntControlPeriodo });
