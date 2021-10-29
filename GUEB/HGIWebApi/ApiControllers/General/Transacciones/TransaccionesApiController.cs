@@ -758,6 +758,7 @@ namespace HGIWebApi.ApiControllers
 				{
 					dias_siniva = false;
 				}
+
 				var resultado = new
 				{
 					//habilita la opcion en el encabezado para ingresar el codigo de la transaccion a usar - debe ser asi por defecto
@@ -777,8 +778,13 @@ namespace HGIWebApi.ApiControllers
 					//titulo del campo referencia1 en el encabezado
 					encabezado_referencia1_texto = transaccion.StrTextoReferencia1,
 
+					//habilita los campos de sucursal, centro y sub centro de costo
+					encabezado_maneja_sucursal = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSucursal == 1) ? true : false,
+					encabezado_maneja_ccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManCCosto == 1) ? true : false,
+					encabezado_maneja_Subccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSubCCosto == 1) ? true : false,
+
 					//Si es una Nota habilita el campo para que ingrese la transaccion donde se hizo la Factura.
-					codigo_transaccion_aux = (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4) ? true : false,
+					codigo_transaccion_aux = (transaccion.IntRevCartera == 1) || (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4) ? true : false, //(transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4) ? true : false,
 					//Permite ingresar la fecha del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
 					fecha_doc = true,
 					//Permite ingresar la fecha de vencimiento del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
@@ -819,6 +825,11 @@ namespace HGIWebApi.ApiControllers
 					det_producto_cubierto = dias_siniva,
 					//El costo del producto se muestra en Valor unitario solo si tiene la opcion de valor kardex sugerido o fijo y si el producto tiene costo
 					det_costo_precio_unitario = (transaccion.IntPrecioUnitario == 2 || transaccion.IntPrecioUnitario == 4) ? true : false,
+
+					det_mostrar_sucursal = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntSucursalDet == 1) ? true : false,
+					det_mostrar_ccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCCostoDet == 1) ? true : false,
+					det_mostrar_subccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntSubCCostoDet == 1) ? true : false,
+
 					fecha_inicial_periodo = calendario.DatFechaInicial,
 					fecha_final_periodo = calendario.DatFechaFinal,
 					observaciones = transaccion.StrObservaciones,

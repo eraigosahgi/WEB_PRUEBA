@@ -52,9 +52,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-				Ctrl_Sucursales _ciudad = new Ctrl_Sucursales(auth);
+				Ctrl_Sucursales _sucursal = new Ctrl_Sucursales(auth);
 
-				List<TblSucursales> datos = _ciudad.Consultar();
+				List<TblSucursales> datos = _sucursal.Consultar();
 
 				object resultado;
 				//Resultado de validación con permisos
@@ -101,6 +101,65 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
 
 		}
+
+		// GET: api/SucursalesApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Sucursales/ConsultarPorCodigo")]
+		public HttpResponseMessage ConsultarPorCodigo(bool valida_permiso, string codigo_objeto)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_Sucursales _sucursal = new Ctrl_Sucursales(auth);
+
+				TblSucursales sucursal = _sucursal.Consultar(codigo_objeto);
+
+				object resultado;
+
+				if (valida_permiso)
+				{
+
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = new
+						{
+							sucursal.IdSeguridad,
+							sucursal.StrIdSucursal,
+							sucursal.StrDescripcion,
+							sucursal.IntEstado,
+						}
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = new
+					{
+						Codigo = sucursal.StrIdSucursal,
+						Descripcion = sucursal.StrDescripcion,
+					};
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 		#endregion
 
 		#region Insertar

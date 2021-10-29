@@ -41,6 +41,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
 				TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
 
+				TblDocumentos documento = ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
+				if (documento != null)
+					throw new ApplicationException("Documento ya Existe.");
+
 				objeto = Convertir(objeto);
 
 				if (Validaciones_documento(objeto, objeto.IntTransaccion, 0, 1) == true)
@@ -213,6 +217,9 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.IntCartera = objeto.IntCartera;
 					objeto_bd.IntAnoCartera = (objeto_bd.IntAnoCartera == 0 && objeto_bd.IntAno != 0) ? objeto_bd.IntAno : objeto_bd.IntAnoCartera;
 					objeto_bd.IntPeriodoCartera = (objeto_bd.IntPeriodoCartera == 1 && objeto_bd.IntPeriodo != 0) ? objeto_bd.IntPeriodo : objeto_bd.IntPeriodoCartera;
+					objeto_bd.StrSucursal = objeto.StrSucursal;
+					objeto_bd.StrCCosto = objeto.StrCCosto;
+					objeto_bd.StrSubCCosto = objeto.StrSubCCosto;
 
 					RecalcularValores(objeto_bd);
 
@@ -707,7 +714,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						throw new ApplicationException("El periodo se encuentra cerrado");
 				}
 
-				if (transaccion.IntManConsecutivo == 1 && seccion == 1)
+				if (transaccion.IntManConsecutivo == 1 && seccion == 1 && transaccion.IntPuntoVenta != 1)
 				{
 					int consecutivo = ConsultarDocumentoConsecutivo(documento.IntTransaccion);
 					if (consecutivo + 1 != documento.IntDocumento && operacion == 0)

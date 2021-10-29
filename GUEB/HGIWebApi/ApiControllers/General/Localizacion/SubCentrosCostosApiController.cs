@@ -99,6 +99,65 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
 
 		}
+
+		// GET: api/SubCentrosCostosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/SubCentrosCostos/ConsultarPorCodigo")]
+		public HttpResponseMessage ConsultarPorCodigo( bool valida_permiso , string codigo_objeto)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_SubcentrosCostos _consulta = new Ctrl_SubcentrosCostos(auth);
+
+				TblSubCCosto objeto = _consulta.Consultar(codigo_objeto);
+
+				object resultado;
+
+				if (valida_permiso)
+				{
+
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = new
+						{
+							objeto.IdSeguridad,
+							objeto.StrIdSubCCosto,
+							objeto.StrDescripcion,
+							objeto.IntEstado,
+						}
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = new
+					{
+						Codigo = objeto.StrIdSubCCosto,
+						Descripcion = objeto.StrDescripcion,
+					};
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 		#endregion
 
 		#region Insertar

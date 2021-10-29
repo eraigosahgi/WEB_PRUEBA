@@ -193,9 +193,9 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntSaldoF = 0;
 				objeto.IntVUSaldoI = 0;
 				objeto.IntVUSaldoF = 0;				
-				objeto.StrCCosto = "0";
-				objeto.StrSubCCosto = "0";
-				objeto.StrSucursal = "0";
+				objeto.StrCCosto = detalle.StrCCosto;
+				objeto.StrSubCCosto = detalle.StrSubCCosto;
+				objeto.StrSucursal = detalle.StrSucursal;
 				objeto.StrTercero = "0";
 				objeto.StrVinculado = "0";
 				objeto.IntTipo = 0;
@@ -279,6 +279,9 @@ namespace HGICtrlAdministrativo.Movimientos
 				}
 
 				objeto_bd.IntGratis = objeto.IntGratis;
+				objeto_bd.StrSucursal = objeto.StrSucursal;
+				objeto_bd.StrCCosto = objeto.StrCCosto;
+				objeto_bd.StrSubCCosto = objeto.StrSubCCosto;
 
 				objeto_bd.IntBienCubierto = objeto.IntBienCubierto;
 

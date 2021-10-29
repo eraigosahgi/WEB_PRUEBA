@@ -605,6 +605,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				documento.IntBodegaDes,
 				documento.IntPedido,
 				documento.IntCartera,
+				documento.StrSucursal,
+				documento.StrCCosto,
+				documento.StrSubCCosto,
 				detalles = documento.TblDetalleDocumentos.Select(det => new
 				{
 					det.IntTransaccion,
@@ -623,7 +626,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					det.IntValorCosto,
 					det.IntVlrBaseImpto,
 					det.IdSeguridad,
-					det.IntId
+					det.IntId,
+					det.StrSucursal,
+					det.StrCCosto,
+					det.StrSubCCosto,
 				}).OrderBy(d => d.IntId),
 				facturae = new
 				{
