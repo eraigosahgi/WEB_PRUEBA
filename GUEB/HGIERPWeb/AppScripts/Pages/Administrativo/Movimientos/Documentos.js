@@ -114,6 +114,10 @@ var opciones_btndian2 = [
 	{ id: 1, name: "Enviar", icon: "check" },
 ];
 
+//Objeto para saber en que fila esta el usuario
+var detalle_documento_actual = {
+	"IdSeguridad": ""
+}
 
 var detalle_en_blanco = {
 	habilitar_documento: true,
@@ -2475,7 +2479,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 				});
 			}
-			
+
 		}
 	});
 
@@ -4330,8 +4334,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				SrvProductos.ConsultarCosto(Producto, txt_hgi_Documento_Bodega).then(function (costo) {
 					try {
 						var cantidad_productos = $('#txtDocumento_Detalle_Cantidad_' + index).dxNumberBox("instance").option().value;
-						$('#txtDocumento_Detalle_VrCosto_' + index).dxNumberBox({ value: (costo * cantidad_productos) });
-						$('#txtDocumento_Detalle_ValorUnitario_' + index).dxNumberBox({ value: costo });
+
+						if (detalle_documento_actual.IdSeguridad == "" || detalle_documento_actual.IdSeguridad == undefined) {
+							$('#txtDocumento_Detalle_VrCosto_' + index).dxNumberBox({ value: (costo * cantidad_productos) });
+							$('#txtDocumento_Detalle_ValorUnitario_' + index).dxNumberBox({ value: costo });
+						}
 					} catch (e) {
 						console.log("sendRequest: ", e);
 					}
@@ -4620,7 +4627,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				mode: "virtual"
 			},
 			onFocusedCellChanging: function (e) {
-
+				detalle_documento_actual = e.rows[e.newRowIndex].data;
 				var registro_anterior = e.prevRowIndex + 1;
 				var registro_actual = e.newRowIndex + 1;
 				if (registro_anterior != registro_actual) {
