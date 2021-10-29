@@ -41,6 +41,7 @@ Datos_Tercero_Resp09,
 Datos_Tercero_Resp13,
 Datos_Tercero_Resp15,
 Datos_Tercero_Resp35,
+Datos_Tercero_Observaciones,
 Datos_Tercero_Estado,
 Datos_Tercero_LineaNegocio = "";
 Datos_Tercero_RetenedorIca = 0,
@@ -440,15 +441,16 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     });
                     $("#txtTercero_Resp15").dxCheckBox({ tabIndex: 40 });
                     $("#txtTercero_Resp35").dxCheckBox({ tabIndex: 41 });
-                    $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: 42 });
-                    $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: 43 });
+                    $("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: 42 });
+                    $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: 43 });
+                    $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: 44 });
                     $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({
-                        tabIndex: 44
+                        tabIndex: 45
                     });
-                    $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: 45 });
-                    Actualiza_TabIndex_ActividadEconomica(46);
+                    $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: 46 });
+                    Actualiza_TabIndex_ActividadEconomica(47);
                     $("#BtnGuardarTercero").dxButton({
-                        tabIndex: 47
+                        tabIndex: 48
                     });
 
 
@@ -1381,6 +1383,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
 
+    $("#TxtTerceros_Observaciones").dxTextArea({
+        tabIndex: 20,
+        placeholder: 'Observaciones',
+        name: "control_Observaciones",
+        onValueChanged: function (data) {
+            Datos_Tercero_Observaciones = data.value;
+        },
+    });
+
+
+
+
+
     // Campos Edición 1 Happgi Plus
     // Otros
 
@@ -1513,6 +1528,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 IntResp07: (Datos_Tercero_Resp07 == true) ? 1 : 0,
                 IntResp09: (Datos_Tercero_Resp09 == true) ? 1 : 0,
                 IntResp35: (Datos_Tercero_Resp35 == true) ? 1 : 0,
+                //Datos_Tercero_Observaciones,
                 IntTEstado: txt_hgi_Estado,
                 StrLineaNegocio: Datos_Tercero_LineaNegocio,
                 ///Happgi Plus
@@ -1648,6 +1664,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 IntResp07: (Datos_Tercero_Resp07 == true) ? 1 : 0,
                 IntResp09: (Datos_Tercero_Resp09 == true) ? 1 : 0,
                 IntResp35: (Datos_Tercero_Resp35 == true) ? 1 : 0,
+                //Datos_Tercero_Observaciones,
                 IntTEstado: txt_hgi_Estado,
                 StrLineaNegocio: Datos_Tercero_LineaNegocio,
                 ///Happgi Plus
