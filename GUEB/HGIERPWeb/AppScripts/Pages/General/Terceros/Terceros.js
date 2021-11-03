@@ -441,14 +441,25 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     });
                     $("#txtTercero_Resp15").dxCheckBox({ tabIndex: 40 });
                     $("#txtTercero_Resp35").dxCheckBox({ tabIndex: 41 });
-                    $("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: 42 });
-                    $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: 43 });
-                    $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: 44 });
+                    $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: 42 });
+                    $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: 43 });
                     $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({
-                        tabIndex: 45
+                        tabIndex: 44
                     });
-                    $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: 46 });
-                    Actualiza_TabIndex_ActividadEconomica(47);
+                    $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: 45 });
+                    Actualiza_TabIndex_ActividadEconomica(46);
+
+                    $('#ActividadEconomica').keydown(function (data) {
+                        if (data.keyCode == 13 || data.keyCode == 113) {
+                            CambiarTabTerceros("Parametros");
+                            setTimeout(function (e) {
+                                $("#TxtTerceros_Observaciones").focus();
+                            }, 400);
+
+                        }
+                    });
+
+                    $("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: 47});
                     $("#BtnGuardarTercero").dxButton({
                         tabIndex: 48
                     });
@@ -527,9 +538,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         //Causa Codigo Postal DIAN
         function CargarPostalCodigoDIAN(index) {
             //SrvEntidadesFinancieras.ObtenerSinPermiso().then(function (data) {
-                //Actualiza_Maestro_PostalCodigoDIAN(data);
-                Campo_Requerido_PostalCodigoDIAN("ValidarGestionTerceros");
-                Actualiza_TabIndex_PostalCodigoDIAN(index);
+            //Actualiza_Maestro_PostalCodigoDIAN(data);
+            Campo_Requerido_PostalCodigoDIAN("ValidarGestionTerceros");
+            Actualiza_TabIndex_PostalCodigoDIAN(index);
             //});
         }
 
@@ -1782,6 +1793,12 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         //Aqui debe ocultar el tab de Movimiento
         $("#tabs_tercero_Mvto").hide();
         $("#tabs_tercero_content_Mvto").removeClass("active");
+
+
+        $("#tabs_tercero_Parametros").removeClass("active");
+        $("#tabs_tercero_General").addClass("active");
+
+
         $("#tabs_tercero_Tributaria").removeClass("active");
         $("#tabs_tercero_General").addClass("active");
         $("#tabs_tercero_General").click();
@@ -1821,6 +1838,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         $("#tabs_tercero_Mvto").show();
         $("#tabs_tercero_General").click();
 
+        $("#tabs_tercero_Parametros").removeClass("active");
+        $("#tabs_tercero_General").addClass("active");
+
         $("#tabs_tercero_Mvto").removeClass("active");
         $("#tabs_tercero_General").addClass("active");
 
@@ -1857,9 +1877,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: data.IntContratoEstabilidad });
 
 
+            //$('#TxtTerceros_Observaciones').keydown(function (data) {
+            //    if (data.keyCode == 13 || data.keyCode == 113) {
+            //        CambiarTabTerceros("Mvto");
+            //    }
+            //});
+
             $('#ActividadEconomica').keydown(function (data) {
                 if (data.keyCode == 13 || data.keyCode == 113) {
-                    CambiarTabTerceros("Mvto");
+                    CambiarTabTerceros("Parametros");
+                    setTimeout(function (e) {
+                        $("#TxtTerceros_Observaciones").focus();
+                    }, 400);
+
                 }
             });
 
@@ -2025,8 +2055,12 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         $("#tabs_tercero_Tributaria").removeClass("active");
         $("#tabs_tercero_content_Tributaria").removeClass("active");
 
+        $("#tabs_tercero_Parametros").removeClass("active");
+        $("#tabs_tercero_content_Parametros").removeClass("active");
+
         $("#tabs_tercero_Mvto").removeClass("active");
         $("#tabs_tercero_content_Mvto").removeClass("active");
+
 
         $("#tabs_tercero_" + Tab).addClass("active");
         $("#tabs_tercero_content_" + Tab).addClass("active");
