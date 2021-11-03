@@ -134,7 +134,8 @@ namespace HGIWebApi.ApiControllers
                             d.IntRetenedorIca,
                             d.IntNoManejaBasesReteIva,
                             d.IntNoManejaBases,
-                            d.IntContratoEstabilidad
+                            d.IntContratoEstabilidad,
+                            d.StrOtrosDatos
 
                         })
                     };
@@ -467,7 +468,8 @@ namespace HGIWebApi.ApiControllers
                             tercero.IntRetenedorIca,
                             tercero.IntNoManejaBasesReteIva,
                             tercero.IntNoManejaBases,
-                            tercero.IntContratoEstabilidad
+                            tercero.IntContratoEstabilidad,
+                            tercero.StrOtrosDatos
                         }
                     };
                 }
@@ -578,7 +580,8 @@ namespace HGIWebApi.ApiControllers
                         d.IntRetenedorIca,
                         d.IntNoManejaBasesReteIva,
                         d.IntNoManejaBases,
-                        d.IntContratoEstabilidad
+                        d.IntContratoEstabilidad,
+                        d.StrOtrosDatos
 
                     })
                 };
@@ -691,6 +694,7 @@ namespace HGIWebApi.ApiControllers
                         tercero.IntNoManejaBasesReteIva,
                         tercero.IntNoManejaBases,
                         tercero.IntContratoEstabilidad,
+                        tercero.StrOtrosDatos,
                         tercero.IdSeguridad,
                     }
                 };
@@ -802,6 +806,7 @@ namespace HGIWebApi.ApiControllers
                         tercero.IntNoManejaBasesReteIva,
                         tercero.IntNoManejaBases,
                         tercero.IntContratoEstabilidad,
+                        tercero.StrOtrosDatos,
                         tercero.IdSeguridad,
                     }
                 };
@@ -1037,6 +1042,7 @@ namespace HGIWebApi.ApiControllers
                         d.IntNoManejaBasesReteIva,
                         d.IntNoManejaBases,
                         d.IntContratoEstabilidad,
+                        d.StrOtrosDatos,
                         d.IdSeguridad,
 
                     })

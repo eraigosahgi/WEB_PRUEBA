@@ -1539,7 +1539,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 IntResp07: (Datos_Tercero_Resp07 == true) ? 1 : 0,
                 IntResp09: (Datos_Tercero_Resp09 == true) ? 1 : 0,
                 IntResp35: (Datos_Tercero_Resp35 == true) ? 1 : 0,
-                //Datos_Tercero_Observaciones,
                 IntTEstado: txt_hgi_Estado,
                 StrLineaNegocio: Datos_Tercero_LineaNegocio,
                 ///Happgi Plus
@@ -1560,7 +1559,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 IntRetenedorIca: Datos_Tercero_RetenedorIca,
                 IntNoManejaBasesReteIva: Datos_Tercero_NoManejaBaseReteIva,
                 IntNoManejaBases: Datos_Tercero_NoManejaBaseReteFte,
-                IntContratoEstabilidad: Datos_Tercero_ContratoEstabilidadJuridica
+                IntContratoEstabilidad: Datos_Tercero_ContratoEstabilidadJuridica,
+                StrOtrosDatos: Datos_Tercero_Observaciones,
                 //IdSeguridad: Datos_Tercero_IdSeguridad
 
             });
@@ -1621,7 +1621,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     IntRetenedorIca: data.IntRetenedorIca,
                     IntNoManejaBasesReteIva: data.IntNoManejaBasesReteIva,
                     IntNoManejaBases: data.IntNoManejaBases,
-                    IntContratoEstabilidad: data.IntContratoEstabilidad
+                    IntContratoEstabilidad: data.IntContratoEstabilidad,
+                    StrOtrosDatos: data.StrOtrosDatos,
 
                 }];
 
@@ -1675,7 +1676,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 IntResp07: (Datos_Tercero_Resp07 == true) ? 1 : 0,
                 IntResp09: (Datos_Tercero_Resp09 == true) ? 1 : 0,
                 IntResp35: (Datos_Tercero_Resp35 == true) ? 1 : 0,
-                //Datos_Tercero_Observaciones,
                 IntTEstado: txt_hgi_Estado,
                 StrLineaNegocio: Datos_Tercero_LineaNegocio,
                 ///Happgi Plus
@@ -1696,7 +1696,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 IntRetenedorIca: Datos_Tercero_RetenedorIca,
                 IntNoManejaBasesReteIva: Datos_Tercero_NoManejaBaseReteIva,
                 IntNoManejaBases: Datos_Tercero_NoManejaBaseReteFte,
-                IntContratoEstabilidad: Datos_Tercero_ContratoEstabilidadJuridica
+                IntContratoEstabilidad: Datos_Tercero_ContratoEstabilidadJuridica,
+                StrOtrosDatos: Datos_Tercero_Observaciones,
                 //IdSeguridad: Datos_Tercero_IdSeguridad
 
             });
@@ -1758,7 +1759,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     IntRetenedorIca: data.IntRetenedorIca,
                     IntNoManejaBasesReteIva: data.IntNoManejaBasesReteIva,
                     IntNoManejaBases: data.IntNoManejaBases,
-                    IntContratoEstabilidad: data.IntContratoEstabilidad
+                    IntContratoEstabilidad: data.IntContratoEstabilidad,
+                    StrOtrosDatos: data.StrOtrosDatos,
                 };
 
                 //Si solo cambio datos de la unidad, entonces solo hacemos update
@@ -1875,13 +1877,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: data.IntNoManejaBasesReteIva });
             $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: data.IntNoManejaBases });
             $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: data.IntContratoEstabilidad });
-
-
-            //$('#TxtTerceros_Observaciones').keydown(function (data) {
-            //    if (data.keyCode == 13 || data.keyCode == 113) {
-            //        CambiarTabTerceros("Mvto");
-            //    }
-            //});
+            $("#TxtTerceros_Observaciones").dxTextArea({ value: data.StrOtrosDatos });
 
             $('#ActividadEconomica').keydown(function (data) {
                 if (data.keyCode == 13 || data.keyCode == 113) {
@@ -1962,6 +1958,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: 0 });
             $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: 0 });
             $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: 0 });
+            $("#TxtTerceros_Observaciones").dxTextArea({ value: "" });
         }
 
         $("#txtTercero_Id").dxTextBox({ disabled: false, value: "" });

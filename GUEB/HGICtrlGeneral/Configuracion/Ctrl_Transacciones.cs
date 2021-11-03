@@ -202,6 +202,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntSucursalDet = objeto.IntSucursalDet;
                     objeto_retorno.IntCCostoDet = objeto.IntCCostoDet;
                     objeto_retorno.IntSubCCostoDet = objeto.IntSubCCostoDet;
+                    objeto_retorno.IntTotalesManual = objeto.IntTotalesManual;
 
                     //-- Tributarios
                     objeto_retorno.IntFormatoFecha = objeto.IntFormatoFecha;
@@ -504,7 +505,6 @@ namespace HGICtrlGeneral.Configuracion
 
 
                     objeto.IntCapturaTotal = 0;
-                    objeto.IntTotalesManual = 0;
                     objeto.IntMuestraCantidad = 0;
                     objeto.IntFletes = 0;
                     objeto.IntFleteNoBases = 0;
