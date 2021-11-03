@@ -116,9 +116,9 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (string.IsNullOrWhiteSpace(objeto.IntBodegaDes))
 					objeto.IntBodegaDes = "0";
 				objeto.IntCaja = "0";
-				objeto.StrCCosto = "0";
-				objeto.StrSubCCosto = "0";
-				objeto.StrSucursal = "0";
+				objeto.StrCCosto = (!string.IsNullOrWhiteSpace(objeto.StrCCosto) || !objeto.StrCCosto.Equals("0")) ? objeto.StrCCosto : "0";
+				objeto.StrSubCCosto = (!string.IsNullOrWhiteSpace(objeto.StrSubCCosto) || !objeto.StrSubCCosto.Equals("0")) ? objeto.StrSubCCosto : "0";
+				objeto.StrSucursal = (!string.IsNullOrWhiteSpace(objeto.StrSucursal) || !objeto.StrSucursal.Equals("0")) ? objeto.StrSucursal : "0";
 				objeto.StrCampo1 = "0";
 				objeto.StrClase = "0";
 				objeto.StrLocal = "0";
@@ -151,6 +151,15 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (maneja_consecutivo == 1 || objeto.IntDocumento == 0)
 				{
 					objeto.IntDocumento = ConsultarDocumentoConsecutivo(objeto.IntTransaccion) + 1;
+				}
+
+				//Se valida si debe mostrar las observaciones que tiene el tercero segun la parametrizacion de la transaccion.
+				int observacion_tercero = ctrl_T.Consultar(objeto.IntTransaccion).IntObservacionTercero;
+
+				if (observacion_tercero == 1)
+				{
+					Ctrl_Terceros ctrl_tercero = new Ctrl_Terceros(autenticacion);
+					objeto.StrObservaciones = ctrl_tercero.Consultar(objeto.StrTercero).StrOtrosDatos;
 				}
 
 
@@ -220,6 +229,9 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.StrSucursal = objeto.StrSucursal;
 					objeto_bd.StrCCosto = objeto.StrCCosto;
 					objeto_bd.StrSubCCosto = objeto.StrSubCCosto;
+					objeto_bd.IntRetFte = (objeto.IntRetFte > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetFte : 0 ;
+					objeto_bd.IntRetIva = (objeto.IntRetIva > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetIva : 0 ;
+					objeto_bd.IntTotalesManual = objeto.IntTotalesManual;
 
 					RecalcularValores(objeto_bd);
 
@@ -332,36 +344,23 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
 				documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
 
-				#region Calculo Retención
-				//Falta por agregar las demas validaciones con respecto al calculo de la Rete Fte
-				decimal rete_fte_calculada = CalculaRetFte(transaccion, documento, detalles, documento.TblTerceros);
-				documento.IntRetFte = decimal.Round(rete_fte_calculada, decimales_totales, MidpointRounding.AwayFromZero);
-				/*
-				var det = detalles.Where(r => (r.TblProductos.TblRetencionFte.IntPorcentaje > 0 || r.TblProductos.TblRetencionFte.IntPorcentajePn > 0) && (r.TblProductos.TblRetencionFte.IntBase > 0)).FirstOrDefault();
-				if (det != null)
+				if (transaccion.IntTotalesManual != 1 && documento.IntTotalesManual != 1)
 				{
+					#region Calculo Retención
+					//Falta por agregar las demas validaciones con respecto al calculo de la Rete Fte
+					decimal rete_fte_calculada = CalculaRetFte(transaccion, documento, detalles, documento.TblTerceros);
+					documento.IntRetFte = decimal.Round(rete_fte_calculada, decimales_totales, MidpointRounding.AwayFromZero);
 
-					int tipo_persona = documento.TblTerceros.IntTipoPersona;
-					int resp05 = documento.TblTerceros.IntResp05;
-					decimal por_retfte = (tipo_persona == 2) ? det.TblProductos.TblRetencionFte.IntPorcentaje : ((resp05 == 1) ? det.TblProductos.TblRetencionFte.IntPorcentaje : det.TblProductos.TblRetencionFte.IntPorcentajePn);
-					decimal rete_fte = 0;
-					if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
-						rete_fte = documento.IntSubtotal * por_retfte;
+					#endregion
 
-					if (documento.IntRetFte != rete_fte)
-						documento.IntRetFte = decimal.Round(rete_fte, decimales_totales, MidpointRounding.AwayFromZero);
+
+					#region Calculo ReteIVA
+
+					decimal rete_iva_calculada = CalculaReteIva(transaccion, documento, detalles, documento.TblTerceros);
+					documento.IntRetIva = decimal.Round(rete_iva_calculada, decimales_totales, MidpointRounding.AwayFromZero);
+
+					#endregion
 				}
-				*/
-
-				#endregion
-
-
-				#region Calculo ReteIVA
-
-				decimal rete_iva_calculada = CalculaReteIva(transaccion, documento, detalles, documento.TblTerceros);
-				documento.IntRetIva = decimal.Round(rete_iva_calculada, decimales_totales, MidpointRounding.AwayFromZero);
-
-				#endregion
 
 				#region Calculo Autorete
 

@@ -847,6 +847,7 @@ namespace HGIWebApi.ApiControllers
 					encabezado_pedido_transaccion = transaccion.IntTransaccionPedido,
 					encabezado_captura_cartera = (transaccion.IntCapCartera == 1) ? true : false,
 					encabezado_cartera_predeterminada = (transaccion.IntDefaultCartera == 1) ? true : false,
+					encabezado_totales_manuales = (transaccion.IntTotalesManual == 1) ? true : false,
 					//Defecto
 					defecto_doc_adicional = transaccion.StrConceptoDocAdicionalDef,
 					defecto_tercero = transaccion.StrTerceroDef,

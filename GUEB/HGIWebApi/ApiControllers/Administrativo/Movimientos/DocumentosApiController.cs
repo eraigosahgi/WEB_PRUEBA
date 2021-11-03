@@ -825,6 +825,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				documento.StrSucursal,
 				documento.StrCCosto,
 				documento.StrSubCCosto,
+				documento.IntTotalesManual,
 				detalles = documento.TblDetalleDocumentos.Select(det => new
 				{
 					det.IntTransaccion,

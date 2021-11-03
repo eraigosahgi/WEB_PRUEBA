@@ -32,6 +32,7 @@ var txt_hgi_Documento_fecha2 = new Date().toDateString();
 var txt_hgi_Documento_fecha3 = new Date().toDateString();
 var txt_hgi_Documento_fecha4 = new Date().toDateString();
 var txt_hgi_documento_observaciones = "";
+var txt_hgi_documento_totales_manuales = 0;
 var configuracion_transaccion_documento = {
 	configuracion_transaccion_documento: 0,
 	fecha_inicial_periodo: txt_hgi_Documento_fecha,
@@ -59,6 +60,7 @@ var configuracion_transaccion_documento = {
 	encabezado_maneja_sucursal: false,
 	encabezado_maneja_ccosto: false,
 	encabezado_maneja_Subccosto: false,
+	encabezado_totales_manuales: false,
 	defecto_doc_adicional: "",
 	defecto_tercero: "",
 	defecto_Clase: "",
@@ -2048,22 +2050,22 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						var index = (options.row.rowIndex + 1);
 						$("#txt_filtro_Documento_Detalle_Sucursal_" + index).change(function (data) {
 
+							if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+								detalle = options.data;
+								detalle.StrSucursal = $(this).val();
+								//GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
+								//$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+								$('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
+							} else {
+								var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+								options.data.StrSucursal = $(this).val();
+								detalle = options.data;
+								//ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+								$('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
+							}
 
 							if ((!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_capturar_costo)) {
 								Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
-								if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
-									detalle = options.data;
-									detalle.StrSucursal = data.component._parsedValue;
-									//GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
-									//$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
-									$('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
-								} else {
-									var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
-									options.data.StrSucursal = $(this).val();
-									detalle = options.data;
-									//ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
-									$('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
-								}
 							}
 
 							//var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
@@ -2110,21 +2112,21 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						var index = (options.row.rowIndex + 1);
 						$("#txt_filtro_Documento_Detalle_Ccosto_" + index).change(function (data) {
 
+							if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+								detalle = options.data;
+								detalle.StrCCosto = $(this).val();
+								//GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
+								//$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+								$('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
+							} else {
+								var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+								options.data.StrCCosto = $(this).val();
+								detalle = options.data;
+								//ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+								$('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
+							}
 							if ((!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_capturar_costo)) {
 								Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
-								if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
-									detalle = options.data;
-									detalle.StrCCosto = data.component._parsedValue;
-									//GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
-									//$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
-									$('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
-								} else {
-									var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
-									options.data.StrCCosto = $(this).val();
-									detalle = options.data;
-									//ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
-									$('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
-								}
 							}
 
 							//var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
@@ -2172,22 +2174,22 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						var index = (options.row.rowIndex + 1);
 						$("#txt_filtro_Documento_Detalle_SubCcosto_" + index).change(function (data) {
 
+							if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+								detalle = options.data;
+								detalle.StrSubCCosto = $(this).val();
+								//GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
+								//$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+								$('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
+							} else {
+								var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+								options.data.StrSubCCosto = $(this).val();
+								detalle = options.data;
+								//ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+								$('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
+							}
 
 							if ((!configuracion_transaccion_documento.det_capturar_costo)) {
 								Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
-								if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
-									detalle = options.data;
-									detalle.StrSubCCosto = $(this).val();
-									//GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
-									//$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
-									$('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();									
-								} else {
-									var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
-									options.data.StrSubCCosto = $(this).val();
-									detalle = options.data;
-									//ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
-									$('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();									
-								}
 							}
 
 							//var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
@@ -2478,6 +2480,40 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			txt_hgi_documento_observaciones = data.value;
 		}
 	}).dxTextArea("instance");
+
+	$("#txtDocumento_Totales_Manuales").dxRadioGroup({
+		items: datos_totales_manuales,
+		layout: "horizontal",
+		displayExpr: "Descripcion",
+		valueExpr: "Codigo",
+		disabled: !configuracion_transaccion_documento.encabezado_totales_manuales,
+		value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, txt_hgi_documento_totales_manuales)].Codigo,
+		onValueChanged: function (data) {
+			txt_hgi_documento_totales_manuales = data.value;
+
+			if (txt_hgi_documento_totales_manuales == 1)
+			{
+				$("#txtDocumento_RteFte").dxNumberBox({
+					readOnly: false,
+				});
+
+				$("#txtDocumento_RetIva").dxNumberBox({
+					readOnly: false,
+				});
+			}
+
+			
+		},
+		//onContentReady: function (data) {
+		//	txt_hgi_documento_totales_manuales = datos_totales_manuales[SeleccionarItem(datos_totales_manuales, datos.IntModoGral)].Codigo;
+
+			//$('#txtDocumento_Totales_Manuales').keydown(function (data) {
+			//	if (data.keyCode == 13 || data.keyCode == 113) {
+			//		TeclaEnterParametrosGenerales("txtDocumento_Totales_Manuales");
+			//	}
+			//});
+		//},
+	});
 
 	$("#txtDocumento_RteFte").dxNumberBox({
 		readOnly: true,
@@ -3065,6 +3101,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		//**********************Totales
 		$("#txtDocumento_Observaciones").dxTextArea({ value: data.StrObservaciones });
 
+		$("#txtDocumento_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, data.IntTotalesManual)].Codigo });
+
 		$("#txtDocumento_RteFte").dxNumberBox(
 		{
 			readOnly: true,
@@ -3348,6 +3386,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		//**********************Totales
 		$("#txtDocumento_Observaciones").dxTextArea({ value: "" });
+		$("#txtDocumento_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, 0)].Codigo });
 		$("#txtDocumento_RteFte").dxNumberBox(
 		{
 			readOnly: true,
@@ -3530,6 +3569,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			StrSucursal: txt_hgi_Documento_Sucursal,
 			StrCCosto: txt_hgi_Documento_Ccosto,
 			StrSubCCosto: txt_hgi_Documento_SubCcosto,
+			IntTotalesManual: txt_hgi_documento_totales_manuales,
+			IntRetFte: (txt_hgi_documento_totales_manuales == 1) ? $("#txtDocumento_RteFte").dxNumberBox("instance").option().value : 0,
+			IntRetIva: (txt_hgi_documento_totales_manuales == 1) ? $("#txtDocumento_RetIva").dxNumberBox("instance").option().value : 0,
 		});
 
 		if (txt_hgi_Documento_idSeguridad == "" || txt_hgi_Documento_idSeguridad == undefined) {
@@ -3538,6 +3580,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				$("#txtDocumento").val(data.IntDocumento);
 				txt_hgi_Documento = data.IntDocumento;
 				txt_hgi_Documento_idSeguridad = data.IdSeguridad;
+				txt_hgi_documento_observaciones = data.StrObservaciones;
+				$("#txtDocumento_Observaciones").dxTextArea({
+					value: data.StrObservaciones,
+				});
 				ConsultarDetalleProductos(data);
 				setTimeout(function () {
 					$('input[accesskey="codigo_producto"]:last').focus();
@@ -3700,6 +3746,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#txtDocumento_Observaciones").dxTextArea(
 		{
 			value: datos.observaciones
+		});
+
+		$("#txtDocumento_Totales_Manuales").dxRadioGroup(
+		{
+			disabled: !datos.encabezado_totales_manuales
 		});
 
 		$("#txtDocumento_Referencia").dxNumberBox(
@@ -5985,5 +6036,11 @@ function Detalle_actualizado(index) {
 	$("#txtDocumento_Detalle_Boton_" + index).dxButton({ accessKey: "no" });
 	//$("#txtDocumento_Detalle_Boton_" + index).dxButton({ visible: false });
 }
+
+var datos_totales_manuales = [
+{ Codigo: 0, Descripcion: 'A', },
+{ Codigo: 1, Descripcion: 'M', },
+{ Codigo: 2, Descripcion: 'NB', },
+];
 
 
