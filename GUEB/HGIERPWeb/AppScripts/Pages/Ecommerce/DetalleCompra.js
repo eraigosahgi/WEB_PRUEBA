@@ -7,7 +7,8 @@ app.controller('ControllerDetalleCompra', function ControllerDetalleCompra($scop
 		text: 'Nueva Compra',
 		onClick: function (e) {
 			sessionStorage.removeItem("ref_doc");
-			window.location.replace('/Views/Pages/Ecommerce/Tienda.html');
+			//window.location.replace('/Views/Pages/Ecommerce/Tienda.html');
+			window.location.replace('/');
 		}
 	});
 

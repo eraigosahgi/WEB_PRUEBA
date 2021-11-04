@@ -21,7 +21,8 @@
 			$rootScope.SessionComprador(data);
 
 			setTimeout(function () {
-				window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
+				//window.location.assign('/Views/Pages/Ecommerce/Tienda.html');
+				window.location.assign('/');
 			}, 1000);
 
 		}, function errorCallback(response) {
