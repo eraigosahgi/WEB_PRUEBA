@@ -91,7 +91,11 @@ AppPagoElectronicoExterno.controller('ControllerPagoElectronicoExterno', functio
 			Dato_Observaciones = data.value;
 		}
 	}).dxValidator({
-		validationRules: [{
+		validationRules: [
+		{
+			type: "required",
+			message: "El campo Observaciones es requerido."
+		}, {
 			type: "stringLength",
 			max: 60,
 			message: "Maximo 60 caracteres en la descripción"
