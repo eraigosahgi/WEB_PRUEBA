@@ -4695,6 +4695,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			$("#txtDocumento_Fecha4").dxDateBox({ tabIndex: index });
 			index += 1;
 		}
+		$("#BtnGuardarDocumento").attr("tabindex", index);
 
 	}
 
