@@ -872,13 +872,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
 	$("#txtDocumento").change(function (data) {
-		$("#BtnGuardarDocumento").dxButton({ disabled: true });
-		$("#BtnImprimirDocumento").dxButton({ disabled: true });
-		$("#BtnEliminarDocumento").dxButton({ disabled: true });
-		$("#BtnDian").dxDropDownButton({ disabled: true });
-		$("#BtnPago").dxButton({ disabled: true });
-		$("#BtnAjuste").dxButton({ disabled: true });
-		$("#gridDocumentos").dxDataGrid({ disabled: true });
+		if (txt_hgi_Documento_idSeguridad != "" && txt_hgi_Documento_idSeguridad != undefined) {
+			$("#BtnGuardarDocumento").dxButton({ disabled: true });
+			$("#BtnImprimirDocumento").dxButton({ disabled: true });
+			$("#BtnEliminarDocumento").dxButton({ disabled: true });
+			$("#BtnDian").dxDropDownButton({ disabled: true });
+			$("#BtnPago").dxButton({ disabled: true });
+			$("#BtnAjuste").dxButton({ disabled: true });
+			$("#gridDocumentos").dxDataGrid({ disabled: true });
+		}	
 	});
 
 
@@ -3346,21 +3348,21 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		//Ubicación		
 
-		Set_Documento_Moneda("");
-		$('#txt_filtro_Documento_Moneda').val(0);
-		txt_hgi_Documento_Moneda = 0;
+		Set_Documento_Moneda("0");
+		//$('#txt_filtro_Documento_Moneda').val(0);
+		//txt_hgi_Documento_Moneda = 0;
 
-		Set_Documento_Sucursal("");
-		$('#txt_filtro_Documento_Sucursal').val(0);
-		txt_hgi_Documento_Sucursal = 0;
+		Set_Documento_Sucursal(configuracion_transaccion_documento.defecto_sucursales);
+		//$('#txt_filtro_Documento_Sucursal').val("0");
+		//txt_hgi_Documento_Sucursal = 0;
 
-		Set_Documento_Ccosto("");
-		$('#txt_filtro_Documento_Ccosto').val(0);
-		txt_hgi_Documento_Ccosto = 0;
+		Set_Documento_Ccosto(configuracion_transaccion_documento.defecto_centro_costo);
+		//$('#txt_filtro_Documento_Ccosto').val(0);
+		//txt_hgi_Documento_Ccosto = 0;
 
-		Set_Documento_SubCcosto("");
-		$('#txt_filtro_Documento_SubCcosto').val(0);
-		txt_hgi_Documento_SubCcosto = 0;
+		Set_Documento_SubCcosto(configuracion_transaccion_documento.defecto_sub_centro_costo);
+		//$('#txt_filtro_Documento_SubCcosto').val(0);
+		//txt_hgi_Documento_SubCcosto = 0;
 
 		Set_Documento_NotasDIAN("");
 		$('#txt_filtro_Documento_NotasDIAN').val(0);
