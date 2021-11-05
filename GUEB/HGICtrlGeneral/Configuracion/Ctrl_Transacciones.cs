@@ -558,19 +558,27 @@ namespace HGICtrlGeneral.Configuracion
 
                 }
 
-                if (autenticacion.App_Edicion_Codigo >=-1) {
+                if (autenticacion.App_Edicion_Codigo >= -1)
+                {
 
                     //General
                     objeto.IntPrecioUnitario = 1;
 
+                    //Defecto
+                    objeto.StrTerceroDef = "0";
+                    objeto.StrFPAnticiposDef = "0";
+                    objeto.StrBodegaDef = "0";
+                    objeto.StrBodegaDDef = "0";
+                    objeto.StrSucursalesDef = "0";
+                    objeto.StrCCostoDef = "0";
+                    objeto.StrSubCCostoDef = "0";
+                    objeto.StrTransaccionDef = "0";
+                    objeto.StrFormaDePagoDef = "0";
 
                 };
 
-
-
-
-                    //Documentos
-                    objeto.IntOpControlReferencia = 0;
+                //Documentos
+                objeto.IntOpControlReferencia = 0;
                 //objeto.IntGratis = 0;
                 objeto.IntVlrBaseImpto = 0;
                 objeto.IntTalla = 0;
