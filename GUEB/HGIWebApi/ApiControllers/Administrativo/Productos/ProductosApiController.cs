@@ -367,14 +367,15 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Productos/ConsultarExistenciaAdmin")]
-		public HttpResponseMessage ConsultarExistenciaAdmin(string codigo_producto)
+		public HttpResponseMessage ConsultarExistenciaAdmin(string codigo_producto,string bodega="0")
 		{
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
-				List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(codigo_producto, "0", "*", "*", "*");
+
+				List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(codigo_producto, bodega, "*", "*", "*");
 
 				decimal inventario = 0;
 

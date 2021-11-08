@@ -15,8 +15,8 @@
 	}
 
 	//Obtener 
-	this.ConsultarExistencia = function (codigo_producto) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto).then(function (response) {
+	this.ConsultarExistencia = function (codigo_producto, bodega) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto + '&bodega=' + bodega).then(function (response) {
 			return response.data;
 			imagen_de_carga = true;
 		}, function (response) {
@@ -110,7 +110,7 @@
 
 
 	this.ObtenerEcommerce = function (id_comprador, codigo_producto, codigo_categoria, codigo_parametro1, ip_imagenes, cantidad_registros, cantidad_omision, filtra_precios,
-	menor_precio, mayor_precio, tipo_filtro, texto_filtro, orden_datos, precio_tercero,descripcion_url_ecomerce) {
+	menor_precio, mayor_precio, tipo_filtro, texto_filtro, orden_datos, precio_tercero, descripcion_url_ecomerce) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarEcommerce?id_comprador=' + id_comprador + '&codigo_producto=' + codigo_producto + '&codigo_categoria=' + codigo_categoria
 	+ '&codigo_parametro1=' + codigo_parametro1 + '&ip_imagenes=' + ip_imagenes + '&cantidad_registros=' + cantidad_registros + '&cantidad_omision=' + cantidad_omision + '&filtra_precios=' + filtra_precios
 	+ '&menor_precio=' + menor_precio + '&mayor_precio=' + mayor_precio + '&tipo_filtro=' + tipo_filtro

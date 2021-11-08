@@ -57,6 +57,9 @@ app_restablecer_clave.controller("ControllerRestablecerClave", function ($scope,
 										$("#TxtClavePrincipal").dxTextBox({
 											tabIndex: 0,
 											mode: "password",
+											inputAttr: {
+												id: "TxtClavePrincipal_cursor_",												
+											},
 											placeholder: "Contraseña",
 											onValueChanged: function (data) {
 												usuario_clave = data.value;
@@ -65,6 +68,17 @@ app_restablecer_clave.controller("ControllerRestablecerClave", function ($scope,
 												setTimeout(function () {
 													e.component.focus();
 												}, 0);
+											},
+											onKeyUp: function (data) {											
+												var datos = $('#TxtClavePrincipal_cursor_').val();
+												if (datos.includes('+')) {
+													$('#TxtClavePrincipal_cursor_').val("");
+													DevExpress.ui.notify("El caracter '+' no esta permitido", 'error', 6000);													
+												}
+												if (datos.includes('&')) {
+													$('#TxtClavePrincipal_cursor_').val("");
+													DevExpress.ui.notify("El caracter '&' no esta permitido", 'error', 6000);
+												}
 											}
 										}).dxValidator({
 											validationRules: [{

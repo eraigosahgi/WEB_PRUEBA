@@ -880,7 +880,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			$("#BtnPago").dxButton({ disabled: true });
 			$("#BtnAjuste").dxButton({ disabled: true });
 			$("#gridDocumentos").dxDataGrid({ disabled: true });
-		}	
+		}
 	});
 
 
@@ -2493,8 +2493,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		onValueChanged: function (data) {
 			txt_hgi_documento_totales_manuales = data.value;
 
-			if (txt_hgi_documento_totales_manuales == 1)
-			{
+			if (txt_hgi_documento_totales_manuales == 1) {
 				$("#txtDocumento_RteFte").dxNumberBox({
 					readOnly: false,
 				});
@@ -2504,16 +2503,16 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				});
 			}
 
-			
+
 		},
 		//onContentReady: function (data) {
 		//	txt_hgi_documento_totales_manuales = datos_totales_manuales[SeleccionarItem(datos_totales_manuales, datos.IntModoGral)].Codigo;
 
-			//$('#txtDocumento_Totales_Manuales').keydown(function (data) {
-			//	if (data.keyCode == 13 || data.keyCode == 113) {
-			//		TeclaEnterParametrosGenerales("txtDocumento_Totales_Manuales");
-			//	}
-			//});
+		//$('#txtDocumento_Totales_Manuales').keydown(function (data) {
+		//	if (data.keyCode == 13 || data.keyCode == 113) {
+		//		TeclaEnterParametrosGenerales("txtDocumento_Totales_Manuales");
+		//	}
+		//});
 		//},
 	});
 
@@ -4929,7 +4928,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		if (configuracion_transaccion_documento.existencia || configuracion_transaccion_documento.det_valida_cantidad) {
 			if (Producto != "") {
 				imagen_de_carga = false;
-				SrvProductos.ConsultarExistencia(Producto).then(function (data) {
+				SrvProductos.ConsultarExistencia(Producto, txt_hgi_Documento_Bodega).then(function (data) {
 					$("#lbldocumento_existencia").text("Existencia: " + data);
 					$rootScope.ActualizarCantidadMaxima(index, data);
 				});
