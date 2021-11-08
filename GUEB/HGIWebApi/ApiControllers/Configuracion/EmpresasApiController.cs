@@ -12,6 +12,7 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using HGICtrlGeneral.Terceros;
 
 namespace HGIWebApi.ApiControllers.Configuracion
 {
@@ -96,7 +97,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
+                    Edicion = auth.App_Edicion_Codigo,
+
+                    Datos = new
 					{
 						empresa.IntApl1,
 						empresa.IntApl2,
@@ -168,7 +171,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
+                    Edicion = auth.App_Edicion_Codigo,
+                    Datos = new
 					{
 						empresa.IntApl1,
 						empresa.IntApl2,
@@ -296,7 +300,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
+                    Edicion = auth.App_Edicion_Codigo,
+                    Datos = new
 					{
 						empresa.IntApl1,
 						empresa.IntApl2,
@@ -372,7 +377,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
-						Datos = empresas.Select(d => new
+                        Edicion = auth.App_Edicion_Codigo,
+                        Datos = empresas.Select(d => new
 						{
 							d.BitAgrupaSeccion,
 							d.BitAutoGuardar,
@@ -921,7 +927,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
+                    Edicion = auth.App_Edicion_Codigo,
+                    Datos = new
 					{
 						empresa.IntApl1,
 						empresa.IntApl2,
