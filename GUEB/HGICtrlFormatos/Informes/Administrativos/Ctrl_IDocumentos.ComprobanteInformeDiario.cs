@@ -384,6 +384,17 @@ namespace HGICtrlFormatos.Informes
 			SetRelaciones();
 			EvaluarListas(PGruponivel.GruposReporte, PGruponivel.ExpresadoEn);
 
+			//Usuario con el que se va a crear las vistas para que no genere error el .com 
+			//de los usuarios que manejan correos
+			string usuario_vistas = autenticacion.App_Usuario;
+			try
+			{
+				usuario_vistas = usuario_vistas.Split('@').FirstOrDefault();
+			}
+			catch (Exception)
+			{
+			}
+
 			StrCondicion = " Where TblDocumentos.IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
 			switch (PGruponivel.OptIntervalo)
 			{
@@ -427,7 +438,7 @@ namespace HGICtrlFormatos.Informes
 
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-			Cl_FuncionesBD.ActualizaConsulta(string.Format("QryDocsComprobanteDiario{0}", autenticacion.App_Usuario), Strsql, conexion_sql);
+			Cl_FuncionesBD.ActualizaConsulta(string.Format("QryDocsComprobanteDiario{0}", usuario_vistas), Strsql, conexion_sql);
 		}
 
 		#endregion
@@ -445,6 +456,17 @@ namespace HGICtrlFormatos.Informes
 			QuitaRelaciones();
 			SetRelaciones();
 			EvaluarListas(PGruponivel.GruposReporte, PGruponivel.ExpresadoEn);
+
+			//Usuario con el que se va a crear las vistas para que no genere error el .com 
+			//de los usuarios que manejan correos
+			string usuario_vistas = autenticacion.App_Usuario;
+			try
+			{
+				usuario_vistas = usuario_vistas.Split('@').FirstOrDefault();
+			}
+			catch (Exception)
+			{
+			}
 
 			StrCondicion1 = " Where TblDocumentos.IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
 			switch (PGruponivel.OptIntervalo)
@@ -581,7 +603,7 @@ namespace HGICtrlFormatos.Informes
 			if (RelDetalledocumentos.BolRelacion == false)
 				Strsql += RelDetalledocumentos.StrRelacion;
 			Strsql += EvaluarRelaciones() + Environment.NewLine;
-			Strsql += "INNER JOIN QryDocsComprobanteDiario" + autenticacion.App_Usuario + " as QryDocsComprobanteDiario ON QryDocsComprobanteDiario.IntEmpresa = TblDocumentos.IntEmpresa  and QryDocsComprobanteDiario.IntTransaccion = TblDocumentos.IntTransaccion" + Environment.NewLine;
+			Strsql += "INNER JOIN QryDocsComprobanteDiario" + usuario_vistas + " as QryDocsComprobanteDiario ON QryDocsComprobanteDiario.IntEmpresa = TblDocumentos.IntEmpresa  and QryDocsComprobanteDiario.IntTransaccion = TblDocumentos.IntTransaccion" + Environment.NewLine;
 			Strsql += StrCondicion + Environment.NewLine;
 			if (RelTransaccion.BolRelacion == true)
 				Strsql += " GROUP BY TblDocumentos.IntEmpresa,TblTransacciones.StrPrefijo" + Environment.NewLine;
