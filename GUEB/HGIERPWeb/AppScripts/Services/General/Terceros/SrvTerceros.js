@@ -84,8 +84,8 @@
     }
 
     //Editar  Tercero
-    this.Editar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
+    this.Editar = function (codigo_identificacion, datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Actualizar?codigo_identificacion=' + codigo_identificacion, data: datos, method: 'Put' }).then(function (response) {
             DevExpress.ui.notify("Tercero Actualizado con exito", 'success', 3000);
             return response.data;
         }, function (response) {
@@ -95,8 +95,8 @@
     }
 
     //Eliminar Tercero
-    this.Eliminar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Eliminar?codigo_identificacion=' + datos, method: 'DELETE' }).then(function (response) {
+    this.Eliminar = function (codigo_identificacion) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Eliminar?codigo_identificacion=' + codigo_identificacion, method: 'DELETE' }).then(function (response) {
             DevExpress.ui.notify("Tercero Eliminado con exito", 'success', 3000);
             return response.data;
         }, function (response) {

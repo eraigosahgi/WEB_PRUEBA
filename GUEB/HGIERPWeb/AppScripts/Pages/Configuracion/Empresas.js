@@ -820,7 +820,11 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
             $("#tabs_empresas_Tercero").removeClass("active");
             $("#tabs_empresas_General").addClass("active");
             $("#tabs_empresas_General").click();
+
+            $("#tabs_empresas_Tercero").hide();
+
         }
+
 
         setTimeout(function () {
             $("input[name=controlTxtEmpresa_Codigo]").parent().focus()
@@ -836,7 +840,6 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         Datos_Apl4 = data.IntApl4;
 
         Proceso = "Editar";
-
         if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
             $("#tabs_empresas_General").removeClass("active");
@@ -846,6 +849,10 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
             $("#tabs_empresas_Tercero").removeClass("active");
             $("#tabs_empresas_General").addClass("active");
             $("#tabs_empresas_General").click();
+
+            $("#tabs_empresas_Tercero").show();
+
+            ObtenerTerceros(data.IntIdEmpresa);
         }
 
 
@@ -948,10 +955,11 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
         //}
 
+
         setTimeout(function () {
             //Enviamos el foco a la descripción del registro
             $('input[name="controltxtEmpresa_Descripcion"]').focus();
-        }, 100);
+        }, 500);
     }
 
     limpiarEmpresa = function () {
@@ -1002,225 +1010,255 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
             //Validamos si la clave primaria del maestro esta llena
             if (CodigoEmpresaGlobal != undefined && CodigoEmpresaGlobal != "") {
                 AlmacenEmpresas.byKey(CodigoEmpresaGlobal)
-					.done(function (data) {
-					    EmpresasIrAGestion();
-					    $rootScope.editarEmpresa(data);
-					})
-					.fail(function (error) {
-					    console.log(error);
-					});
+                    .done(function (data) {
+                        EmpresasIrAGestion();
+                        $rootScope.editarEmpresa(data);
+                    })
+                    .fail(function (error) {
+                        console.log(error);
+                    });
             }
         }
     });
 
 
-    //Grid Terceros
-    ObtenerTerceros(true)
+    //Grid Terceros para Nómina y Happgi Plus
+    if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
+        //Grid Terceros
+        ObtenerTerceros(true)
 
-    // Obtener información
-    function ObtenerTerceros() {
-        Terceros_Storage = [];
+        // Obtener información
+        function ObtenerTerceros() {
+            Terceros_Storage = [];
 
-        //SrvTerceros.Obtener().then(function (response) {
+            SrvTerceros.Obtener().then(function (response) {
 
-        //AlmacenTerceros = new DevExpress.data.ArrayStore({
-        //    key: "IdSeguridad",
-        //    data: response
-        //});
-
-        //Cargar Grid Terceros
-        $("#gridEmpresas_Terceros").dxDataGrid({
-            dataSource: {
-                store: AlmacenTerceros,
-                reshapeOnPush: true
-            },
-            editing: {
-                mode: "row",
-                allowUpdating: true,
-                allowAdding: true,
-                allowDeleting: true,
-                useIcons: true,
-                "texts": {
-                    addRow: "Agregar una fila",
-                    cancelAllChanges: "Descartar cambios",
-                    cancelRowChanges: "Cancelar",
-                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                    deleteRow: "Eliminar",
-                    editRow: "Editar",
-                    saveAllChanges: "Salvar cambios",
-                    saveRowChanges: "Salvar",
-                    undeleteRow: "Recuperar",
-                    validationCancelChanges: "Cancelar cambios"
-
-                },
-
-            },
-            "export": {
-                enabled: true,
-                fileName: "Terceros",
-                id: "BtnExportar",
-                allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-            },
-            rowAlternationEnabled: true,
-            showRowLines: true,
-            showColumnLines: true,
-            showBorders: true,
-            focusedRowEnabled: true,
-            allowColumnResizing: true,
-            keyExpr: "IdSeguridad",
-            filterRow: {
-                visible: true,
-                applyFilter: "auto"
-            },
-            headerFilter: {
-                visible: true
-            },
-            paging: {
-                pageSize: 10
-            },
-            pager: {
-                showPageSizeSelector: true,
-                allowedPageSizes: [10, 15, 20],
-                showInfo: true
-            },
-
-            // Insertar
-            onRowInserting: function (e) {
-                console.log("Insertando " + e.data.StrApellido1);
-
-                var ObjTerceros = ({
-
-                    StrApellido1: e.data.StrApellido1,
-                    StrApellido2: e.data.StrApellido2,
-                    StrNombre1: e.data.StrNombre1,
-                    StrNombre2: e.data.StrNombre2,
-                    StrNombreComercial: e.data.StrNombreComercial,
-                    StrMailFE: e.data.StrMailFE,
-
+                AlmacenTerceros = new DevExpress.data.ArrayStore({
+                    key: "IdSeguridad",
+                    data: response.Datos
                 });
 
-                SrvTerceros.Guardar(ObjTerceros).then(function (data) {
+                //Cargar Grid Terceros
+                $("#gridEmpresas_Terceros").dxDataGrid({
+                    dataSource: {
+                        store: AlmacenTerceros,
+                        reshapeOnPush: true
+                    },
+                    editing: {
+                        mode: "row",
+                        allowUpdating: true,
+                        allowAdding: true,
+                        allowDeleting: true,
+                        useIcons: true,
+                        "texts": {
+                            addRow: "Agregar una fila",
+                            cancelAllChanges: "Descartar cambios",
+                            cancelRowChanges: "Cancelar",
+                            confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                            deleteRow: "Eliminar",
+                            editRow: "Editar",
+                            saveAllChanges: "Salvar cambios",
+                            saveRowChanges: "Salvar",
+                            undeleteRow: "Recuperar",
+                            validationCancelChanges: "Cancelar cambios"
 
-                    var nuevoTerceros = [
-                {
+                        },
 
-                    StrApellido1: e.data.StrApellido1,
-                    StrApellido2: e.data.StrApellido2,
-                    StrNombre1: e.data.StrNombre1,
-                    StrNombre2: e.data.StrNombre2,
-                    StrNombreComercial: e.data.StrNombreComercial,
-                    StrMailFE: e.data.StrMailFE,
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "Terceros",
+                        id: "BtnExportar",
+                        allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+                    },
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    showColumnLines: true,
+                    showBorders: true,
+                    focusedRowEnabled: true,
+                    keyExpr: "IdSeguridad",
+                    filterRow: {
+                        visible: true,
+                        applyFilter: "auto"
+                    },
+                    headerFilter: {
+                        visible: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 15, 20],
+                        showInfo: true
+                    },
 
-                }];
-                    LoadSwalBasic('success', 'Notificación', 'Tercero almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    // Insertar
+                    onRowInserting: function (e) {
+                        console.log("Insertando " + e.data.StrNombre1);
 
-                });
-            },
+                        if (e.data.StrNombre2 == undefined) {
 
-            //Actualizar
-            onRowUpdating: function (e) {
-                console.log("Actualizando " + e.newData.StrApellido1);
-
-                var ObjTercerosActualizar = ({
-
-                    StrApellido1: (e.newData.StrApellido1 == undefined) ? e.oldData.StrApellido1 : e.newData.StrApellido1,
-                    StrApellido2: (e.newData.StrApellido2 == undefined) ? e.oldData.StrApellido2 : e.newData.StrApellido2,
-                    StrNombre1: (e.newData.StrNombre1 == undefined) ? e.oldData.StrNombre1 : e.newData.StrNombre1,
-                    StrNombre2: (e.newData.StrNombre2 == undefined) ? e.oldData.StrNombre2 : e.newData.StrNombre2,
-                    StrNombreComercial: (e.newData.StrNombreComercial == undefined) ? e.oldData.StrNombreComercial : e.newData.StrNombreComercial,
-                    StrMailFE: (e.newData.StrMailFE == undefined) ? e.oldData.StrMailFE : e.newData.StrMailFE,
-
-                })
-
-
-                SrvTerceros.Editar(ObjTercerosActualizar).then(function (data) {
-
-                    var TercerosActualizado =
-
-                           {
-                               StrApellido1: e.newData.StrApellido1,
-                               StrApellido2: e.newData.StrApellido2,
-                               StrNombre1: e.newData.StrNombre1,
-                               StrNombre2: e.newData.StrNombre2,
-                               StrNombreComercial: e.newData.StrNombreComercial,
-                               StrMailFE: e.newData.StrMailFE,
-                           }
-                })
-                LoadSwalBasic('success', 'Notificación', 'Tercero actualizada correctamente.', 'btn btn-success', 'Aceptar');
-            },
-
-            //Eliminar
-            onRowRemoved: function (e) {
-                SrvTerceros.Eliminar(e.data.IdSeguridad).then(function (Data) {
-                    AlmacenTerceros.push([{
-                        type: "remove",
-                        key: Data.IdSeguridad
-
-                    }]);
-                    LoadSwalBasic('success', 'Notificación', 'Fecha eliminada correctamente.', 'btn btn-success', 'Aceptar');
-                })
-
-            },
-
-            onToolbarPreparing: function (e) {
-                var dataGrid = e.component;
-
-                e.toolbarOptions.items.unshift({
-
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        icon: "refresh", elementAttr: { title: "Actualizar" },
-                        onClick: function () {
-                            Obtener();
+                            e.data.StrNombre2 = ""
                         }
-                    }
-                })
-            },
 
-            columns: [
+                        if (e.data.StrApellido2 == undefined) {
 
-        {
-            dataField: "StrApellido1",
-            caption: "Apellido1",
-            dataType: "string",
-            validationRules: [{ type: "required", message: 'El primer apellido es obligatorio.', }]
+                            e.data.StrApellido2 = ""
 
-        }, {
-            caption: "Apellido2",
-            dataField: "StrApellido2",
-            dataType: "string"
+                        }
 
-        }, {
-            caption: "Nombre1",
-            dataField: "StrNombre1",
-            dataType: "string",
-            validationRules: [{ type: "required", message: 'El primer apellido es obligatorio.', }]
+                        var ObjTerceros = ({
 
-        }, {
-            caption: "Nombre2",
-            dataField: "StrNombre2",
-            dataType: "string"
-        }, {
-            caption: "Nombre Comercial",
-            dataField: "StrNombreComercial",
-            dataType: "string",
-
-        }, {
-            caption: "Email FE",
-            dataField: "StrMailFE",
-            dataType: "string",
-            validationRules: [{ type: "required", message: 'El Email FE es obligatorio.' }],
-            //validationRules: [{ type: "email", message: "El EmailFE no tiene el formato correcto." }],
-
-        }]
-        });
+                            StrIdTercero: Datos_Identificacion,
+                            StrApellido1: e.data.StrApellido1,
+                            StrApellido2: e.data.StrApellido2,
+                            StrNombre1: e.data.StrNombre1,
+                            StrNombre2: e.data.StrNombre2,
+                            StrNombreComercial: e.data.StrNombreComercial,
+                            StrMailFE: e.data.StrMailFE,
+                            ////////////////////////////
+                            StrTipoId: txt_hgi_TipoId,
+                            StrNombre: e.data.StrApellido1 + "   " + e.data.StrApellido2 + "   " + e.data.StrNombre1 + "   " + e.data.StrNombre2,
 
 
-        //});
+                        });
 
+                        SrvTerceros.Guardar(ObjTerceros).then(function (data) {
+
+                            var nuevoTerceros = [
+                        {
+
+                            StrIdTercero: e.data.StrIdTercero,
+                            StrApellido1: e.data.StrApellido1,
+                            StrApellido2: e.data.StrApellido2,
+                            StrNombre1: e.data.StrNombre1,
+                            StrNombre2: e.data.StrNombre2,
+                            StrNombreComercial: e.data.StrNombreComercial,
+                            StrMailFE: e.data.StrMailFE,
+                            ///////////////////////////
+                            StrTipoId: e.data.StrTipoId,
+                            StrNombre: StrApellido1 + StrApellido2 + StrNombre1 + StrNombre2,
+
+                        }];
+                            LoadSwalBasic('success', 'Notificación', 'Tercero almacenado correctamente.', 'btn btn-success', 'Aceptar');
+
+                        });
+                    },
+
+                    //Actualizar
+                    onRowUpdating: function (e) {
+                        console.log("Actualizando " + e.newData.StrNombre1);
+
+                        var ObjTercerosActualizar = ({
+
+                            //StrIdTercero: (e.newData.StrIdTercero == undefined) ? e.oldData.StrIdTercero : e.newData.StrIdTercero,
+                            StrApellido1: (e.newData.StrApellido1 == undefined) ? e.oldData.StrApellido1 : e.newData.StrApellido1,
+                            StrApellido2: (e.newData.StrApellido2 == undefined) ? e.oldData.StrApellido2 : e.newData.StrApellido2,
+                            StrNombre1: (e.newData.StrNombre1 == undefined) ? e.oldData.StrNombre1 : e.newData.StrNombre1,
+                            StrNombre2: (e.newData.StrNombre2 == undefined) ? e.oldData.StrNombre2 : e.newData.StrNombre2,
+                            StrNombreComercial: (e.newData.StrNombreComercial == undefined) ? e.oldData.StrNombreComercial : e.newData.StrNombreComercial,
+                            StrMailFE: (e.newData.StrMailFE == undefined) ? e.oldData.StrMailFE : e.newData.StrMailFE,
+                            StrTipoId: (e.newData.StrTipoId == undefined) ? e.oldData.StrTipoId : e.newData.StrTipoId,
+                            StrNombre: (e.newData.StrNombre == undefined) ? e.oldData.StrNombre : e.newData.StrNombre,
+
+
+
+                        })
+
+
+                        SrvTerceros.Editar(e.key, ObjTercerosActualizar).then(function (data) {
+
+                            var TercerosActualizado =
+
+                                   {
+                                      // StrIdTercero: e.newData.StrIdTercero,
+                                       StrApellido1: e.newData.StrApellido1,
+                                       StrApellido2: e.newData.StrApellido2,
+                                       StrNombre1: e.newData.StrNombre1,
+                                       StrNombre2: e.newData.StrNombre2,
+                                       StrNombreComercial: e.newData.StrNombreComercial,
+                                       StrMailFE: e.newData.StrMailFE,
+                                       StrTipoId: e.newData.StrTipoId,
+                                       StrNombre: e.newData.StrNombre,
+                                   }
+                        })
+                        LoadSwalBasic('success', 'Notificación', 'Tercero actualizada correctamente.', 'btn btn-success', 'Aceptar');
+                    },
+
+                    //Eliminar
+                    onRowRemoved: function (e) {
+                        SrvTerceros.Eliminar(e.data.IdSeguridad).then(function (Data) {
+                            AlmacenTerceros.push([{
+                                type: "remove",
+                                key: Data.IdSeguridad
+
+                            }]);
+                            LoadSwalBasic('success', 'Notificación', 'Tercero eliminado correctamente.', 'btn btn-success', 'Aceptar');
+                        })
+
+                    },
+
+                    onToolbarPreparing: function (e) {
+                        var dataGrid = e.component;
+
+                        e.toolbarOptions.items.unshift({
+
+                            location: "after",
+                            widget: "dxButton",
+                            options: {
+                                icon: "refresh", elementAttr: { title: "Actualizar" },
+                                onClick: function () {
+                                    ObtenerTerceros();
+                                }
+                            }
+                        })
+                    },
+
+                    columns: [
+
+                {
+                    dataField: "StrApellido1",
+                    caption: "Apellido1",
+                    dataType: "string",
+                    validationRules: [{ type: "required", message: 'El primer apellido es obligatorio.', }]
+
+                }, {
+                    caption: "Apellido2",
+                    dataField: "StrApellido2",
+                    dataType: "string"
+
+                }, {
+                    caption: "Nombre1",
+                    dataField: "StrNombre1",
+                    dataType: "string",
+                    validationRules: [{ type: "required", message: 'El primer nombre es obligatorio.', }]
+
+                }, {
+                    caption: "Nombre2",
+                    dataField: "StrNombre2",
+                    dataType: "string"
+                }, {
+                    caption: "Nombre Comercial",
+                    dataField: "StrNombreComercial",
+                    dataType: "string",
+
+                }, {
+                    caption: "Email FE",
+                    dataField: "StrMailFE",
+                    dataType: "string",
+                    validationRules: [{ type: "required", message: 'El Email FE es obligatorio.' }],
+
+                }]
+                });
+
+
+            });
+
+        }
     }
+
 
 
     function CambiarTabEmpresas(Tab) {
