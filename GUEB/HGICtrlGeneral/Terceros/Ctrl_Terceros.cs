@@ -355,8 +355,15 @@ namespace HGICtrlGeneral.Terceros
                     objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");
                     objeto.StrCausaRetiro = "0";
 
+                }
+
+                if (this.autenticacion.App_Codigo == 25)
+                {
+
+                    objeto.StrSucursal = "0";
 
                 }
+
                 //Se debe actualizar sin importar la edición
                 objeto.StrTarjetapuntos = "0";
                 objeto.IntSms = 0;
