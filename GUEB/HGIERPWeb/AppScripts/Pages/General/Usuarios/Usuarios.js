@@ -60,7 +60,7 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
 				enabled: true,
 				fileName: "Usuarios",
 				id: "BtnExportar",
-				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -134,7 +134,8 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
+							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								elementAttr: { title: "Editar" },
 								onClick: function () {
 									abrirModal('modal_Usuarios');
 									$rootScope.editarUsuario(options.data);
@@ -142,7 +143,8 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el usuario ' + options.data.StrIdUsuario + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarUsuario, options.data.IdSeguridad);
 								}
@@ -299,6 +301,20 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 		onValueChanged: function (data) {
 			txt_hgi_usuario_clave = data.value;
 		},
+		inputAttr: {
+			id: "txtUsuario_Clave_cursor_",
+		},
+		onKeyUp: function (data) {
+			var datos = $('#txtUsuario_Clave_cursor_').val();
+			if (datos.includes('+')) {
+				$('#txtUsuario_Clave_cursor_').val("");
+				DevExpress.ui.notify("El caracter '+' no esta permitido", 'error', 6000);
+			}
+			if (datos.includes('&')) {
+				$('#txtUsuario_Clave_cursor_').val("");
+				DevExpress.ui.notify("El caracter '&' no esta permitido", 'error', 6000);
+			}
+		}
 	}).dxValidator({
 		validationGroup: ValidarGestionUsuarios,
 		validationRules: [
