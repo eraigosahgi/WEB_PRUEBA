@@ -12,5 +12,7 @@ namespace HGICtrlUtilidades.Objetos.Generales
 		public string Descripcion { get; set; }
 		public Guid IdSeguridad { get; set; }
 		public decimal Precio { get; set; }
+		public decimal PreciosinIva { get; set; }
+
 	}
 }

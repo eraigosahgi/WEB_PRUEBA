@@ -771,6 +771,8 @@ namespace HGIWebApi.ApiControllers
 					//depende del resultado indica si el DocRef del encabezado esta permitido para ingresar informacion solo numerica
 					documento_referencia = (transaccion.IntDctoRef == 1) ? true : false,
 
+					impuestos_incluidos = (transaccion.IntIvaIncluido == 1) ? true : false,
+
 					//habilita el campo referencia1 en el encabezado y permite el ingreso de información numerica o alfanumerica según el campo IntAlfaRef1
 					encabezado_referencia1_maneja = (transaccion.IntManReferencia1 == 1) ? true : false,
 					//indica si el campo referencia1 permite valores numericos o alfanumericos

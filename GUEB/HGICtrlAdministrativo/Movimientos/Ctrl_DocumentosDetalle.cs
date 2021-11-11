@@ -518,11 +518,11 @@ namespace HGICtrlAdministrativo.Movimientos
 						resta_procentaje += producto.TblIvas.intValor.Value;
 					}
 
-					if (producto.TblImpuesto1.intValor.Value > 0)
+					if (producto.TblImpuesto1.intValor.Value > 0 && transaccion.IntManImpuesto1 == 1)
 					{
 						resta_procentaje += producto.TblImpuesto1.intValor.Value;
 					}
-					else if (producto.IntImpConsumo > 0)
+					else if (producto.IntImpConsumo > 0 && transaccion.IntManImpuesto1 == 1)
 					{
 						resta_valor = producto.IntImpConsumo * objeto.IntCantidad;
 					}

@@ -61,6 +61,7 @@ var configuracion_transaccion_documento = {
 	encabezado_maneja_ccosto: false,
 	encabezado_maneja_Subccosto: false,
 	encabezado_totales_manuales: false,
+	impuestos_incluidos: false,
 	defecto_doc_adicional: "",
 	defecto_tercero: "",
 	defecto_Clase: "",
@@ -136,6 +137,7 @@ var detalle_en_blanco = {
 		"IntBienCubierto": 0,
 		"IntCantidad": configuracion_transaccion_documento.det_cantidad_minima,
 		"IntValorUnitario": 0,
+		"IntValorUnitarioSin": 0,
 		"IntValorTotal": 0,
 		"IntValorIva": 0,
 		"IdSeguridad": "",
@@ -1688,10 +1690,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 								options.value = data.component._parsedValue;
 								Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
 							}
-							if (txt_hgi_Documento_Descuento > 0) {
+							if (txt_hgi_Documento_Descuento > 0 && configuracion_transaccion_documento.impuestos_incluidos == false) {
 
 								//txtDocumento_Detalle_VrDes_
 								detalle.IntValorDescuento = ($("#txtDocumento_Detalle_ValorUnitario_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value * txt_hgi_Documento_Descuento) * detalle.IntCantidad;
+								$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
+
+							}
+							else if (configuracion_transaccion_documento.impuestos_incluidos == true) {
+								detalle.IntValorDescuento = ($("#txtDocumento_Detalle_ValorUnitario_Sin_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value * txt_hgi_Documento_Descuento) * detalle.IntCantidad;
 								$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
 
 							}
@@ -1773,10 +1780,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 								options.value = data.component._parsedValue;
 								Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
 							}
-							if (txt_hgi_Documento_Descuento > 0) {
+							if (txt_hgi_Documento_Descuento > 0 && configuracion_transaccion_documento.impuestos_incluidos == false) {
 
 								//txtDocumento_Detalle_VrDes_
 								detalle.IntValorDescuento = (detalle.IntValorUnitario * txt_hgi_Documento_Descuento) * $("#txtDocumento_Detalle_Cantidad_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value;
+								$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
+
+							}
+							else if (configuracion_transaccion_documento.impuestos_incluidos == true) {
+								detalle.IntValorDescuento = ($("#txtDocumento_Detalle_ValorUnitario_Sin_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value * txt_hgi_Documento_Descuento) * $("#txtDocumento_Detalle_Cantidad_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value;
 								$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
 
 							}
@@ -1822,6 +1834,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				},
 
 
+			},
+			//Vlr. Unitario sin IVA
+			{
+				caption: "",
+				dataField: "IntValorUnitarioSin",
+				width: "0.1%",
+				visible: true,
+				cellTemplate: function (container, options) {
+					$('<hidden>')
+						.append($('<hidden  id="txtDocumento_Detalle_ValorUnitario_Sin_' + consecutivoProducto + '">' + options.data.IntValorUnitarioSin, + '</hidden>'))
+						.appendTo(container);
+				}
 			},
 			//Vr Total
 			{
@@ -3710,6 +3734,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				$("#txtDocumento_Detalle_Producto_Cubierto_" + index).dxCheckBox({ value: documento_detalle_pendiente[i].IntBienCubierto });
 				$("#txtDocumento_Detalle_Cantidad_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntCantidad });
 				$("#txtDocumento_Detalle_ValorUnitario_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntValorUnitario });
+				$("#txtDocumento_Detalle_ValorUnitario_Sin_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntValorUnitarioSin });
 				$("#txtDocumento_Detalle_total_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntValorTotal, ptro_gen_valor_decimales));
 				$("#txtDocumento_Detalle_Porcentaje_Des_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntPorDescuento });
 				$("#txtDocumento_Detalle_VrDes_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntValorDescuento });
@@ -5896,6 +5921,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 				$('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text(Datos_F4_Producto[i].Descripcion.toString());
 				$("#txtDocumento_Detalle_Cantidad_" + documento_idControlProducto).dxNumberBox({ value: configuracion_transaccion_documento.det_cantidad_minima });
 				$("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].Precio });
+				$("#txtDocumento_Detalle_ValorUnitario_Sin_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].PreciosinIva });
 				documento_detalle_activo.StrProducto = Codigo;
 
 				if (txt_hgi_Documento_Descuento > 0) {
