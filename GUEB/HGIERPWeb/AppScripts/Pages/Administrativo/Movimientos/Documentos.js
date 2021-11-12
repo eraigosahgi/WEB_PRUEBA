@@ -61,7 +61,7 @@ var configuracion_transaccion_documento = {
 	encabezado_maneja_ccosto: false,
 	encabezado_maneja_Subccosto: false,
 	encabezado_totales_manuales: false,
-	impuestos_incluidos: false,
+	//impuestos_incluidos: false,
 	defecto_doc_adicional: "",
 	defecto_tercero: "",
 	defecto_Clase: "",
@@ -1690,18 +1690,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 								options.value = data.component._parsedValue;
 								Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
 							}
-							if (txt_hgi_Documento_Descuento > 0 && configuracion_transaccion_documento.impuestos_incluidos == false) {
+							//if (txt_hgi_Documento_Descuento > 0 && configuracion_transaccion_documento.impuestos_incluidos == false) {
 
-								//txtDocumento_Detalle_VrDes_
-								detalle.IntValorDescuento = ($("#txtDocumento_Detalle_ValorUnitario_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value * txt_hgi_Documento_Descuento) * detalle.IntCantidad;
-								$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
+							//	//txtDocumento_Detalle_VrDes_
+							//	detalle.IntValorDescuento = ($("#txtDocumento_Detalle_ValorUnitario_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value * txt_hgi_Documento_Descuento) * detalle.IntCantidad;
+							//	$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
 
-							}
-							else if (configuracion_transaccion_documento.impuestos_incluidos == true) {
-								detalle.IntValorDescuento = ($("#txtDocumento_Detalle_ValorUnitario_Sin_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value * txt_hgi_Documento_Descuento) * detalle.IntCantidad;
-								$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
+							//}
+							//else if (configuracion_transaccion_documento.impuestos_incluidos == true) {
+							//	detalle.IntValorDescuento = ($("#txtDocumento_Detalle_ValorUnitario_Sin_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value * txt_hgi_Documento_Descuento) * detalle.IntCantidad;
+							//	$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
 
-							}
+							//}
 						},
 						onKeyDown: function (data) {
 							if (data.event.key == "Enter") {
@@ -1780,18 +1780,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 								options.value = data.component._parsedValue;
 								Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
 							}
-							if (txt_hgi_Documento_Descuento > 0 && configuracion_transaccion_documento.impuestos_incluidos == false) {
+							//if (txt_hgi_Documento_Descuento > 0 && configuracion_transaccion_documento.impuestos_incluidos == false) {
 
-								//txtDocumento_Detalle_VrDes_
-								detalle.IntValorDescuento = (detalle.IntValorUnitario * txt_hgi_Documento_Descuento) * $("#txtDocumento_Detalle_Cantidad_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value;
-								$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
+							//	//txtDocumento_Detalle_VrDes_
+							//	detalle.IntValorDescuento = (detalle.IntValorUnitario * txt_hgi_Documento_Descuento) * $("#txtDocumento_Detalle_Cantidad_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value;
+							//	$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
 
-							}
-							else if (configuracion_transaccion_documento.impuestos_incluidos == true) {
-								detalle.IntValorDescuento = ($("#txtDocumento_Detalle_ValorUnitario_Sin_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value * txt_hgi_Documento_Descuento) * $("#txtDocumento_Detalle_Cantidad_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value;
-								$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
+							//}
+							//else if (configuracion_transaccion_documento.impuestos_incluidos == true) {
+							//	detalle.IntValorDescuento = ($("#txtDocumento_Detalle_ValorUnitario_Sin_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value * txt_hgi_Documento_Descuento) * $("#txtDocumento_Detalle_Cantidad_" + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value;
+							//	$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
 
-							}
+							//}
 						},
 						onKeyDown: function (data) {
 							if (data.event.key == "Enter") {
@@ -5929,8 +5929,8 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 					detalle.IntPorDescuento = txt_hgi_Documento_Descuento;
 
 					//txtDocumento_Detalle_VrDes_
-					detalle.IntValorDescuento = (Datos_F4_Producto[i].Precio * txt_hgi_Documento_Descuento) * configuracion_transaccion_documento.det_cantidad_minima;
-					$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
+					//detalle.IntValorDescuento = (Datos_F4_Producto[i].Precio * txt_hgi_Documento_Descuento) * configuracion_transaccion_documento.det_cantidad_minima;
+					//$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
 
 				}
 

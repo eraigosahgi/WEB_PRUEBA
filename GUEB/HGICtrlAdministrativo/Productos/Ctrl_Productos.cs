@@ -97,8 +97,7 @@ namespace HGICtrlAdministrativo.Productos
 							 Codigo = item.StrIdProducto,
 							 Descripcion = item.StrDescripcion,
 							 IdSeguridad = item.IdSeguridad,
-							 Precio = item.IntPrecio1,
-							 PreciosinIva = (item.IntPrecio1 / (1 + (decimal)item.TblIvas.intValor)),
+							 Precio = item.IntPrecio1
 						 });
 			}
 			else
@@ -127,8 +126,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = 0,
-									 PreciosinIva = 0
+									 Precio = 0
 								 });
 
 						break;
@@ -140,8 +138,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio1,
-									 PreciosinIva = (item.IntPrecio1 / (1 + (decimal)item.TblIvas.intValor))
+									 Precio = item.IntPrecio1
 								 });
 
 						break;
@@ -153,8 +150,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio2,
-									 PreciosinIva = (item.IntPrecio2 / (1 + (decimal)item.TblIvas.intValor))
+									 Precio = item.IntPrecio2
 								 });
 
 						break;
@@ -166,8 +162,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio3,
-									 PreciosinIva = (item.IntPrecio3 / (1 + (decimal)item.TblIvas.intValor))
+									 Precio = item.IntPrecio3
 								 });
 
 						break;
@@ -179,8 +174,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio4,
-									 PreciosinIva = (item.IntPrecio4 / (1 + (decimal)item.TblIvas.intValor))
+									 Precio = item.IntPrecio4
 								 });
 
 						break;
@@ -192,8 +186,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio5,
-									 PreciosinIva = (item.IntPrecio5 / (1 + (decimal)item.TblIvas.intValor))
+									 Precio = item.IntPrecio5
 								 });
 
 						break;
@@ -205,8 +198,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio6,
-									 PreciosinIva = (item.IntPrecio6 / (1 + (decimal)item.TblIvas.intValor))
+									 Precio = item.IntPrecio6
 								 });
 
 						break;
@@ -218,8 +210,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio7,
-									 PreciosinIva = (item.IntPrecio7 / (1 + (decimal)item.TblIvas.intValor))
+									 Precio = item.IntPrecio7
 								 });
 
 						break;
@@ -231,8 +222,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio8,
-									 PreciosinIva = (item.IntPrecio8 / (1 + (decimal)item.TblIvas.intValor))
+									 Precio = item.IntPrecio8
 								 });
 
 						break;
@@ -244,8 +234,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio1,
-									 PreciosinIva = (item.IntPrecio1 / (1 + (decimal)item.TblIvas.intValor))
+									 Precio = item.IntPrecio1
 								 });
 						break;
 				}
