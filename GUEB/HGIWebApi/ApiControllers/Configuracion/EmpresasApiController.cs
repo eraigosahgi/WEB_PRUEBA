@@ -12,7 +12,6 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
-using HGICtrlGeneral.Terceros;
 
 namespace HGIWebApi.ApiControllers.Configuracion
 {
@@ -128,6 +127,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						empresa.StrTelefono,
 						empresa.StrTipoId,
 						empresa.StrWeb,
+						empresa.IdSeguridad,
 						empresa.strResolContri,
 						Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : ""
 					}
@@ -202,6 +202,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						empresa.StrTipoId,
 						empresa.StrWeb,
 						empresa.strResolContri,
+						empresa.IdSeguridad,
 						Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : ""
 					}
 				};
@@ -330,6 +331,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						empresa.StrTelefono,
 						TipoId = empresa.StrTipoId.ToString(),
 						empresa.StrWeb,
+                        empresa.IdSeguridad,
 						empresa.strResolContri,
 					}
 				};
@@ -875,6 +877,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 							d.StrValidaSerie2,
 							d.StrValidaSerie3,
 							d.StrWeb,
+                            d.IdSeguridad
 
 						})
 					};
@@ -957,7 +960,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						empresa.StrTelefono,
 						empresa.StrTipoId,
 						empresa.StrWeb,
-						empresa.strResolContri,
+                        empresa.IdSeguridad,
+                        empresa.strResolContri,
 						Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : "",
 						empresa.IntPlantillaEcomerce,
 						empresa.StrProductoParametro1
@@ -1024,6 +1028,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.StrTelefono,
 					empresa.StrTipoId,
 					empresa.StrWeb,
+                    empresa.IdSeguridad,
 					empresa.strResolContri,
 					Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : "",
 					empresa.IntPlantillaEcomerce,

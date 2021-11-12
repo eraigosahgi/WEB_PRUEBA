@@ -161,6 +161,38 @@ namespace HGICtrlGeneral.Terceros
 
                 objeto = Convertir(objeto);
 
+                if (this.autenticacion.App_Codigo == 25)
+                {
+
+
+                    objeto.IntTipoTercero = "0";
+                    objeto.StrVendedor = "0";
+                    objeto.IntTEstado = 1;
+                    objeto.StrActividadEco = "01";
+
+                    if (autenticacion.App_Edicion_Codigo == 1)
+                    {
+
+                        objeto.StrSucursal = "0";
+                        objeto.StrVendedor = "0";
+                        objeto.StrSector = "0";
+                        objeto.StrBarrio = "0";
+                        objeto.IntContratoEstabilidad = 0;
+                        objeto.IntNoManejaBases = 0;
+                        objeto.IntNoManejaBasesReteIva = 0;
+                        objeto.IntTipoCuenta = 1;
+                        objeto.StrEntidad = "0";
+                        objeto.StrCiudadBanco = "0";
+                        objeto.StrCodigoBanco = "0";
+                        objeto.IntRetenedorIca = 0;
+                        objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");
+                        objeto.StrCausaRetiro = "0";
+
+                    }
+
+                }
+
+
                 objeto_retorno = this.Add(objeto);
             }
             catch (Exception e)
@@ -266,6 +298,7 @@ namespace HGICtrlGeneral.Terceros
                 objeto_retorno.IntTEstado = objeto.IntTEstado;
                 objeto_retorno.StrLineaNegocio = objeto.StrLineaNegocio;
 
+
                 #region Validar Edición 1 Happgi Plus 
                 //Si la edición es mayor a 1 entonces podemos actualizar ese campo, de lo contrario
                 //es mejor dejar el campo con su valor por defecto ya que la vista enviaria un null o undefined
@@ -354,13 +387,6 @@ namespace HGICtrlGeneral.Terceros
                     objeto.IntRetenedorIca = 0;
                     objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");
                     objeto.StrCausaRetiro = "0";
-
-                }
-
-                if (this.autenticacion.App_Codigo == 25)
-                {
-
-                    objeto.StrSucursal = "0";
 
                 }
 

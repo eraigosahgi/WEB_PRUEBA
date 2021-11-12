@@ -69,6 +69,17 @@
     }
 
 
+    //Obtener Identificación : Formulario del maestro Empresas
+    this.ObtenerIdentificacion = function (Codigo_Tercero) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ConsultarIdentificacion?Codigo_Tercero=' + Codigo_Tercero).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+
     //*****************************
 
 
@@ -84,9 +95,9 @@
     }
 
     //Editar  Tercero
-    this.Editar = function (codigo_identificacion, datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Actualizar?codigo_identificacion=' + codigo_identificacion, data: datos, method: 'Put' }).then(function (response) {
-            DevExpress.ui.notify("Tercero Actualizado con exito", 'success', 3000);
+    this.Editar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Actualizar', data: datos, method: 'Put' }).then(function (response) {
+            //DevExpress.ui.notify("Tercero Actualizado con exito", 'success', 3000);
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

@@ -572,11 +572,65 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         onClick: function (e) {
             var result = e.validationGroup.validate();
             if (result.isValid) {
+
+                if (sessionStorage.getItem("AplicacionCodigo") == 25) {
+
+
+                    var ObjTercerosUpdate = ({
+
+
+                        StrIdTercero: Datos_Identificacion,
+                        IntDv: Datos_Dv,
+                        IntIdentificacion: Datos_Identificacion,
+                        StrTelefono: Datos_StrTelefono,
+                        StrDireccion: Datos_Direccion,
+                        IntTipoPersona: txt_hgi_TipoPersona,
+                        //StrApellido1: data.StrApellido1,
+                        //StrApellido2: data.StrApellido2,
+                        //StrNombre1: data.StrNombre1,
+                        //StrNombre2: data.StrNombre2,
+                        //StrNombre : "prueba",
+                        StrCiudad: txt_hgi_Ciudades,
+                        StrTipoId: txt_hgi_TipoId,
+                        IdSeguridad: txt_id_seguridad_tercero,
+
+
+                    })
+
+                    SrvTerceros.Editar(ObjTercerosUpdate).then(function (data) {
+
+                        var TercerosUpdate =
+
+                               {
+                                   StrIdTercero: data.StrIdTercero,
+                                   IntDv: data.IntDv,
+                                   IntIdentificacion: data.IntIdentificacion,
+                                   StrApellido1: data.StrApellido1,
+                                   StrApellido2: data.StrApellido2,
+                                   StrNombre1: data.StrNombre1,
+                                   StrNombre2: data.StrNombre2,
+                                   StrNombreComercial: data.StrNombreComercial,
+                                   StrMailFE: data.StrMailFE,
+                                   StrTipoId: data.StrTipoId,
+                                   IntTipoTercero: data.IntTipoTercero,
+                                   StrNombre: data.StrNombre,
+                                   StrVendedor: data.StrVendedor,
+                                   StrDireccion: data.StrDireccion,
+                                   StrTelefono: data.StrTelefono,
+                                   StrCelular: data.StrCelular,
+                                   DatFechaIngreso: data.DatFechaIngreso,
+                                   IntTipoPersona: data.IntTipoPersona,
+                                   StrFax: data.StrFax,
+                                   IdSeguridad: data.IdSeguridad,
+                               }
+                    })
+                }
                 GuardarEmpresa();
             }
         }
 
     });
+
 
     $("#BtnCancelarEmpresa").dxButton({
         icon: "close",
@@ -852,7 +906,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
             $("#tabs_empresas_Tercero").show();
 
-            ObtenerTerceros(data.IntIdEmpresa);
+            ObtenerTerceros(data.StrNit);
         }
 
 
@@ -1021,30 +1075,35 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         }
     });
 
+    //Definir variable para guardar el id de seguridad del tercero
+    var txt_id_seguridad_tercero = "";
 
     //Grid Terceros para Nómina y Happgi Plus
     if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
         //Grid Terceros
-        ObtenerTerceros(true)
+        ObtenerTerceros(true);
 
         // Obtener información
-        function ObtenerTerceros() {
+        function ObtenerTerceros(Codigo_Tercero) {
             Terceros_Storage = [];
 
-            SrvTerceros.Obtener().then(function (response) {
+            SrvTerceros.ObtenerIdentificacion(Codigo_Tercero).then(function (response) {
 
-                AlmacenTerceros = new DevExpress.data.ArrayStore({
-                    key: "IdSeguridad",
-                    data: response.Datos
-                });
+                try {
+                    txt_id_seguridad_tercero = response[0].IdSeguridad;
+                } catch (e) {
+
+                }
+
+                //AlmacenTerceros = new DevExpress.data.ArrayStore({
+                //    key: "IdSeguridad",
+                //    data: response
+                //});
 
                 //Cargar Grid Terceros
                 $("#gridEmpresas_Terceros").dxDataGrid({
-                    dataSource: {
-                        store: AlmacenTerceros,
-                        reshapeOnPush: true
-                    },
+                    dataSource: response,
                     editing: {
                         mode: "row",
                         allowUpdating: true,
@@ -1111,7 +1170,14 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
                         var ObjTerceros = ({
 
+
                             StrIdTercero: Datos_Identificacion,
+                            IntDv: Datos_Dv,
+                            IntIdentificacion: Datos_Identificacion,
+                            StrTelefono: Datos_StrTelefono,
+                            StrDireccion: Datos_Direccion,
+                            IntTipoPersona: txt_hgi_TipoPersona,
+                            StrCiudad: txt_hgi_Ciudades,
                             StrApellido1: e.data.StrApellido1,
                             StrApellido2: e.data.StrApellido2,
                             StrNombre1: e.data.StrNombre1,
@@ -1130,7 +1196,6 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                             var nuevoTerceros = [
                         {
 
-                            StrIdTercero: e.data.StrIdTercero,
                             StrApellido1: e.data.StrApellido1,
                             StrApellido2: e.data.StrApellido2,
                             StrNombre1: e.data.StrNombre1,
@@ -1138,8 +1203,52 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                             StrNombreComercial: e.data.StrNombreComercial,
                             StrMailFE: e.data.StrMailFE,
                             ///////////////////////////
+                            StrIdTercero: e.data.StrIdTercero,
+                            IntDv: e.data.IntDv,
+                            IntIdentificacion: e.data.IntIdentificacion,
+                            IntTipoPersona: e.IntTipoPersona,
                             StrTipoId: e.data.StrTipoId,
-                            StrNombre: StrApellido1 + StrApellido2 + StrNombre1 + StrNombre2,
+                            IntTipoTercero: e.data.IntTipoTercero,
+                            StrNombre: e.data.StrApellido1 + e.data.StrApellido2 + e.data.StrNombre1 + e.data.StrNombre2,
+                            StrVendedor: e.data.StrVendedor,
+                            StrDireccion: e.data.StrDireccion,
+                            StrTelefono: e.data.StrTelefono,
+                            StrCelular: e.data.StrCelular,
+                            DatFechaIngreso: e.data.DatFechaIngreso,
+                            StrFax: e.data.StrFax,
+                            StrWeb: e.data.StrWeb,
+                            StrCiudad: e.data.StrCiudad,
+                            StrMailFE: e.data.StrMailFE,
+                            StrActividadEco: e.data.StrActividadEco,
+                            StrCodPostal: e.data.StrCodPostal,
+                            IntRegimen: e.data.IntRegimen,
+                            IntResp05: e.data.IntResp05,
+                            IntResp07: e.data.IntResp07,
+                            IntResp09: e.data.IntResp09,
+                            IntGranContribuyente: e.data.IntGranContribuyente,
+                            IntAutoRetenedor: e.data.IntAutoRetenedor,
+                            IntResp35: e.data.IntResp35,
+                            IntTEstado: e.data.IntTEstado,
+                            StrLineaNegocio: e.data.StrLineaNegocio,
+                            StrSector: e.data.StrSector,
+                            StrSucursal: e.data.StrSucursal,
+                            StrBarrio: e.data.StrBarrio,
+                            StrEntidad: e.data.StrEntidad,
+                            StrCiudadBanco: e.data.StrCiudadBanco,
+                            StrCausaRetiro: e.data.StrCausaRetiro,
+                            IntTipoCuenta: e.data.IntTipoCuenta,
+                            StrCodigoBanco: e.data.StrCodigoBanco,
+                            StrCuenta: e.data.StrCuenta,
+                            IntDescuento: e.data.IntDescuento,
+                            IntPorGenDocAux: e.data.IntPorGenDocAux,
+                            StrDireccion2: e.data.StrDireccion2,
+                            DatFechaRetiro: e.data.DatFechaRetiro,
+                            IntRetenedorIca: e.data.IntRetenedorIca,
+                            IntNoManejaBasesReteIva: e.data.IntNoManejaBasesReteIva,
+                            IntNoManejaBases: e.data.IntNoManejaBases,
+                            IntContratoEstabilidad: e.data.IntContratoEstabilidad,
+                            StrOtrosDatos: e.data.StrOtrosDatos,
+                            IdSeguridad: e.data.IdSeguridad
 
                         }];
                             LoadSwalBasic('success', 'Notificación', 'Tercero almacenado correctamente.', 'btn btn-success', 'Aceptar');
@@ -1151,9 +1260,20 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                     onRowUpdating: function (e) {
                         console.log("Actualizando " + e.newData.StrNombre1);
 
+
+
+
                         var ObjTercerosActualizar = ({
 
-                            //StrIdTercero: (e.newData.StrIdTercero == undefined) ? e.oldData.StrIdTercero : e.newData.StrIdTercero,
+                            StrIdTercero: Datos_Identificacion,
+                            IntDv: Datos_Dv,
+                            IntIdentificacion: Datos_Identificacion,
+                            StrTelefono: Datos_StrTelefono,
+                            StrDireccion: Datos_Direccion,
+                            IntTipoPersona: txt_hgi_TipoPersona,
+                            StrCiudad: txt_hgi_Ciudades,
+                            /////////////////////////////////////////////////////
+                            StrIdTercero: (e.newData.StrIdTercero == undefined) ? e.oldData.StrIdTercero : e.newData.StrIdTercero,
                             StrApellido1: (e.newData.StrApellido1 == undefined) ? e.oldData.StrApellido1 : e.newData.StrApellido1,
                             StrApellido2: (e.newData.StrApellido2 == undefined) ? e.oldData.StrApellido2 : e.newData.StrApellido2,
                             StrNombre1: (e.newData.StrNombre1 == undefined) ? e.oldData.StrNombre1 : e.newData.StrNombre1,
@@ -1163,17 +1283,62 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                             StrTipoId: (e.newData.StrTipoId == undefined) ? e.oldData.StrTipoId : e.newData.StrTipoId,
                             StrNombre: (e.newData.StrNombre == undefined) ? e.oldData.StrNombre : e.newData.StrNombre,
 
+                            //StrNombre: (e.newData.StrApellido1 == undefined + e.newData.StrApellido2 == undefined + e.newData.StrNombre1 == undefined + e.newData.StrNombre2 == undefined) 
+                            //    ? e.oldData.StrApellido1 : e.newData.StrApellido1,
 
+                            ////////////////////////////////////////////////////////////////////////////////////////////
+                            //IntTipoPersona: (e.newData.IntTipoPersona == undefined) ? e.oldData.IntTipoPersona : e.newData.IntTipoPersona,
+                            StrVendedor: (e.newData.StrVendedor == undefined) ? e.oldData.StrVendedor : e.newData.StrVendedor,
+                            IntTipoTercero: (e.newData.IntTipoTercero == undefined) ? e.oldData.IntTipoTercero : e.newData.IntTipoTercero,
+                            //StrDireccion: (e.newData.StrDireccion == undefined) ? e.oldData.StrDireccion : e.newData.StrDireccion,
+                            //StrTelefono: (e.newData.StrTelefono == undefined) ? e.oldData.StrTelefono : e.newData.StrTelefono,
+                            StrCelular: (e.newData.StrCelular == undefined) ? e.oldData.StrCelular : e.newData.StrCelular,
+                            DatFechaIngreso: (e.newData.DatFechaIngreso == undefined) ? e.oldData.DatFechaIngreso : e.newData.DatFechaIngreso,
+                            StrFax: (e.newData.StrFax == undefined) ? e.oldData.StrFax : e.newData.StrFax,
+                            StrWeb: (e.newData.StrWeb == undefined) ? e.oldData.StrWeb : e.newData.StrWeb,
+                            //StrCiudad: (e.newData.StrCiudad == undefined) ? e.oldData.StrCiudad : e.newData.StrCiudad,
+                            StrActividadEco: (e.newData.StrActividadEco == undefined) ? e.oldData.StrActividadEco : e.newData.StrActividadEco,
+                            StrCodPostal: (e.newData.StrCodPostal == undefined) ? e.oldData.StrCodPostal : e.newData.StrCodPostal,
+                            IntRegimen: (e.newData.IntRegimen == undefined) ? e.oldData.IntRegimen : e.newData.IntRegimen,
+                            IntResp05: (e.newData.IntResp05 == undefined) ? e.oldData.IntResp05 : e.newData.IntResp05,
+                            IntResp07: (e.newData.IntResp07 == undefined) ? e.oldData.IntResp07 : e.newData.IntResp07,
+                            IntResp09: (e.newData.IntResp09 == undefined) ? e.oldData.IntResp09 : e.newData.IntResp09,
+                            IntGranContribuyente: (e.newData.IntGranContribuyente == undefined) ? e.oldData.IntGranContribuyente : e.newData.IntGranContribuyente,
+                            IntAutoRetenedor: (e.newData.IntAutoRetenedor == undefined) ? e.oldData.IntAutoRetenedor : e.newData.IntAutoRetenedor,
+                            IntResp35: (e.newData.IntResp35 == undefined) ? e.oldData.IntResp35 : e.newData.IntResp35,
+                            IntTEstado: (e.newData.IntTEstado == undefined) ? e.oldData.IntTEstado : e.newData.IntTEstado,
+                            StrLineaNegocio: (e.newData.StrLineaNegocio == undefined) ? e.oldData.StrLineaNegocio : e.newData.StrLineaNegocio,
+                            StrSector: (e.newData.StrSector == undefined) ? e.oldData.StrSector : e.newData.StrSector,
+                            StrSucursal: (e.newData.StrSucursal == undefined) ? e.oldData.StrSucursal : e.newData.StrSucursal,
+                            StrBarrio: (e.newData.StrBarrio == undefined) ? e.oldData.StrBarrio : e.newData.StrBarrio,
+                            StrEntidad: (e.newData.StrEntidad == undefined) ? e.oldData.StrEntidad : e.newData.StrEntidad,
+                            StrCiudadBanco: (e.newData.StrCiudadBanco == undefined) ? e.oldData.StrCiudadBanco : e.newData.StrCiudadBanco,
+                            StrCausaRetiro: (e.newData.StrCausaRetiro == undefined) ? e.oldData.StrCausaRetiro : e.newData.StrCausaRetiro,
+                            IntTipoCuenta: (e.newData.IntTipoCuenta == undefined) ? e.oldData.IntTipoCuenta : e.newData.IntTipoCuenta,
+                            StrCodigoBanco: (e.newData.StrCodigoBanco == undefined) ? e.oldData.StrCodigoBanco : e.newData.StrCodigoBanco,
+                            StrCuenta: (e.newData.StrCuenta == undefined) ? e.oldData.StrCuenta : e.newData.StrCuenta,
+                            IntDescuento: (e.newData.IntDescuento == undefined) ? e.oldData.IntDescuento : e.newData.IntDescuento,
+                            IntPorGenDocAux: (e.newData.IntPorGenDocAux == undefined) ? e.oldData.IntPorGenDocAux : e.newData.IntPorGenDocAux,
+                            StrDireccion2: (e.newData.StrDireccion2 == undefined) ? e.oldData.StrDireccion2 : e.newData.StrDireccion2,
+                            DatFechaRetiro: (e.newData.DatFechaRetiro == undefined) ? e.oldData.DatFechaRetiro : e.newData.DatFechaRetiro,
+                            IntRetenedorIca: (e.newData.IntRetenedorIca == undefined) ? e.oldData.IntRetenedorIca : e.newData.IntRetenedorIca,
+                            IntNoManejaBasesReteIva: (e.newData.IntNoManejaBasesReteIva == undefined) ? e.oldData.IntNoManejaBasesReteIva : e.newData.IntNoManejaBasesReteIva,
+                            IntNoManejaBases: (e.newData.IntNoManejaBases == undefined) ? e.oldData.IntNoManejaBases : e.newData.IntNoManejaBases,
+                            IntContratoEstabilidad: (e.newData.undefined == undefined) ? e.oldData.IntContratoEstabilidad : e.newData.IntContratoEstabilidad,
+                            StrOtrosDatos: (e.newData.StrOtrosDatos == undefined) ? e.oldData.StrOtrosDatos : e.newData.StrOtrosDatos,
+                            IdSeguridad: (e.newData.IdSeguridad == undefined) ? e.oldData.IdSeguridad : e.newData.IdSeguridad,
 
                         })
 
 
-                        SrvTerceros.Editar(e.key, ObjTercerosActualizar).then(function (data) {
+                        SrvTerceros.Editar(ObjTercerosActualizar).then(function (data) {
 
                             var TercerosActualizado =
 
                                    {
-                                      // StrIdTercero: e.newData.StrIdTercero,
+                                       StrIdTercero: e.newData.StrIdTercero,
+                                       IntDv: e.newData.IntDv,
+                                       IntIdentificacion: e.newData.IntIdentificacion,
                                        StrApellido1: e.newData.StrApellido1,
                                        StrApellido2: e.newData.StrApellido2,
                                        StrNombre1: e.newData.StrNombre1,
@@ -1181,10 +1346,50 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                                        StrNombreComercial: e.newData.StrNombreComercial,
                                        StrMailFE: e.newData.StrMailFE,
                                        StrTipoId: e.newData.StrTipoId,
-                                       StrNombre: e.newData.StrNombre,
+                                       IntTipoTercero: e.newData.IntTipoTercero,
+                                       StrNombre: e.newData.StrApellido1 + e.newData.StrApellido2 + e.newData.StrNombre1 + e.newData.StrNombre2,
+                                       StrVendedor: e.newData.StrVendedor,
+                                       StrDireccion: e.newData.StrDireccion,
+                                       StrTelefono: e.newData.StrTelefono,
+                                       StrCelular: e.newData.StrCelular,
+                                       DatFechaIngreso: e.newData.DatFechaIngreso,
+                                       IntTipoPersona: e.newData.IntTipoPersona,
+                                       StrFax: e.newData.StrFax,
+                                       StrWeb: e.newData.StrWeb,
+                                       StrCiudad: e.newData.StrCiudad,
+                                       StrActividadEco: e.newData.StrActividadEco,
+                                       StrCodPostal: e.newData.StrCodPostal,
+                                       IntRegimen: e.newData.IntRegimen,
+                                       IntResp05: e.newData.IntResp05,
+                                       IntResp07: e.newData.IntResp07,
+                                       IntResp09: e.newData.IntResp09,
+                                       IntGranContribuyente: e.newData.IntGranContribuyente,
+                                       IntAutoRetenedor: e.newData.IntAutoRetenedor,
+                                       IntResp35: e.newData.IntResp35,
+                                       IntTEstado: e.newData.IntTEstado,
+                                       StrLineaNegocio: e.newData.StrLineaNegocio,
+                                       StrSector: e.newData.StrSector,
+                                       StrSucursal: e.newData.StrSucursal,
+                                       StrBarrio: e.newData.StrBarrio,
+                                       StrEntidad: e.newData.StrEntidad,
+                                       StrCiudadBanco: e.newData.StrCiudadBanco,
+                                       StrCausaRetiro: e.newData.StrCausaRetiro,
+                                       IntTipoCuenta: e.newData.IntTipoCuenta,
+                                       StrCodigoBanco: e.newData.StrCodigoBanco,
+                                       StrCuenta: e.newData.StrCuenta,
+                                       IntDescuento: e.newData.IntDescuento,
+                                       IntPorGenDocAux: e.newData.IntPorGenDocAux,
+                                       StrDireccion2: e.newData.StrDireccion2,
+                                       DatFechaRetiro: e.newData.DatFechaRetiro,
+                                       IntRetenedorIca: e.newData.IntRetenedorIca,
+                                       IntNoManejaBasesReteIva: e.newData.IntNoManejaBasesReteIva,
+                                       IntNoManejaBases: e.newData.IntNoManejaBases,
+                                       IntContratoEstabilidad: e.newData.IntContratoEstabilidad,
+                                       StrOtrosDatos: e.newData.StrOtrosDatos,
+                                       IdSeguridad: e.newData.IdSeguridad,
                                    }
                         })
-                        LoadSwalBasic('success', 'Notificación', 'Tercero actualizada correctamente.', 'btn btn-success', 'Aceptar');
+
                     },
 
                     //Eliminar
@@ -1200,6 +1405,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
                     },
 
+
                     onToolbarPreparing: function (e) {
                         var dataGrid = e.component;
 
@@ -1210,7 +1416,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                             options: {
                                 icon: "refresh", elementAttr: { title: "Actualizar" },
                                 onClick: function () {
-                                    ObtenerTerceros();
+                                    ObtenerTerceros(Codigo_Tercero);
                                 }
                             }
                         })
@@ -1258,6 +1464,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
         }
     }
+
 
 
 

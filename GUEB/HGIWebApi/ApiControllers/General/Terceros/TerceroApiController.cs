@@ -606,6 +606,107 @@ namespace HGIWebApi.ApiControllers
 
             //select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
         }
+
+
+
+        /// Consulta de Empresas y Terceros
+        #region Empresas_Terceros
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Terceros/ConsultarIdentificacion")]
+        public HttpResponseMessage ConsultarIdentificacion(string Codigo_Tercero)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_EmpresasTerceros _Tercero = new Ctrl_EmpresasTerceros(auth);
+
+                List<TblTerceros> tercero = _Tercero.Consultar_Identificacion(Codigo_Tercero);
+
+                object resultado;
+                //Resultado de validación con permisos
+                resultado = tercero.Select(d => new
+                {
+                    d.IdSeguridad,
+                    d.StrIdTercero,
+                    Identificacion = string.Format("{0} {1}", d.StrTipoId, d.StrIdTercero),
+                    d.IntDv,
+                    StrApellido1 = (string.IsNullOrEmpty(d.StrApellido1)) ? string.Empty : d.StrApellido1,
+                    StrApellido2 = (string.IsNullOrEmpty(d.StrApellido2)) ? string.Empty : d.StrApellido2,
+                    d.StrNombre,
+                    StrNombre1 = (string.IsNullOrEmpty(d.StrNombre1)) ? string.Empty : d.StrNombre1,
+                    StrNombre2 = (string.IsNullOrEmpty(d.StrNombre2)) ? string.Empty : d.StrNombre2,
+                    d.StrNombreComercial,
+                    d.DatFechaIngreso,
+                    d.DatFechaAct,
+                    d.StrDireccion,
+                    d.StrTelefono,
+                    d.StrCelular,
+                    d.IntTipoTercero,
+                    d.StrVendedor,
+                    d.StrCiudad,
+                    //Nombre_ciudad = d.TblCiudades.StrDescripcion,
+                    d.StrTipoId,
+                    d.IntTipoPersona,
+                    d.StrMailFE,
+                    d.StrMail,
+                    d.StrWeb,
+                    d.StrFax,
+                    d.StrCodPostal,
+                    d.IntRegimen,
+                    d.StrActividadEco,
+                    d.IntResp05,
+                    d.IntResp07,
+                    d.IntResp09,
+                    d.IntResp35,
+                    d.IntAutoRetenedor,
+                    d.IntGranContribuyente,
+                    d.StrParametro1,
+                    d.IntTEstado,
+                    d.StrLineaNegocio,
+                    d.StrSector,
+                    d.StrSucursal,
+                    d.StrBarrio,
+                    d.StrCuenta,
+                    d.StrEntidad,
+                    d.StrCiudadBanco,
+                    d.StrCodigoBanco,
+                    d.IntTipoCuenta,
+                    d.StrDireccion2,
+                    d.DatFechaRetiro,
+                    d.StrCausaRetiro,
+                    d.IntDescuento,
+                    d.IntPorGenDocAux,
+                    d.IntRetenedorIca,
+                    d.IntNoManejaBasesReteIva,
+                    d.IntNoManejaBases,
+                    d.IntContratoEstabilidad,
+                    d.StrOtrosDatos
+
+                });
+
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        #endregion
+
         #endregion
 
         #region Actualizar

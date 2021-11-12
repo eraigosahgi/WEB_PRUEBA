@@ -928,7 +928,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         index: 19,
         LargoCodigo: 3,
         LargoTexto: 9,
-        Grupo_Validacion: GrupoValidarTerceroGestion
+        //Grupo_Validacion: GrupoValidarTerceroGestion
     }
 	).then(function (Datos) {
 	    $scope.txtTercero_CodigoPostalDIAN = Datos;

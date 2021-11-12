@@ -124,6 +124,7 @@
     <Compile Include="Terceros\Ctl_Cargos.cs" />
     <Compile Include="Terceros\Ctrl_ActividadesEconomicas.cs" />
     <Compile Include="Terceros\Ctrl_Causas.cs" />
+    <Compile Include="Terceros\Ctrl_EmpresasTerceros.cs" />
     <Compile Include="Terceros\Ctrl_EstadoTerceros.cs" />
     <Compile Include="Terceros\Ctrl_Parametro1Terceros.cs" />
     <Compile Include="Terceros\Ctrl_Parametro2Terceros.cs" />
