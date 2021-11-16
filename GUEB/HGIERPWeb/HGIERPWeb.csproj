@@ -241,6 +241,7 @@
     <Content Include="AppScripts\Pages\General\Localizacion\Sucursales.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Zonas.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\SubCentrosCostos.js" />
+    <Content Include="AppScripts\Pages\General\Perfiles\Perfiles.js" />
     <Content Include="AppScripts\Pages\General\Terceros\ActividadesEconomicas.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Terceros.js" />
     <Content Include="AppScripts\Pages\General\Terceros\TiposTerceros.js" />
@@ -313,6 +314,7 @@
     <Content Include="AppScripts\Services\General\Localizacion\SrvSucursales.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvZonas.js" />
     <Content Include="AppScripts\Services\General\PagosElectronicos\SrvPagoExterno.js" />
+    <Content Include="AppScripts\Services\General\Perfiles\SrvPerfiles.js" />
     <Content Include="AppScripts\Services\General\PlataformaServicios\SrvPSConfiguraciones.js" />
     <Content Include="AppScripts\Services\General\ProcesosCartera.js" />
     <Content Include="AppScripts\Services\General\ProcesosGenerales.js" />
@@ -3329,6 +3331,8 @@
     <Content Include="Views\Pages\General\Localizacion\SucursalesGestion.html" />
     <Content Include="Views\Pages\General\Localizacion\ZonasConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\ZonasGestion.html" />
+    <Content Include="Views\Pages\General\Perfiles\PerfilesConsulta.html" />
+    <Content Include="Views\Pages\General\Perfiles\PerfilesGestion.html" />
     <Content Include="Views\Pages\General\ProcesosCartera.html" />
     <Content Include="Views\Pages\General\ProcesosGenerales.html" />
     <Content Include="Views\Pages\General\ProcesosPedidos.html" />
