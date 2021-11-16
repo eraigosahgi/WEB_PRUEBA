@@ -973,24 +973,24 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({ tabIndex: 38 });
                     $("#TxtTransaccion_Doc_Margen").dxRadioGroup({ tabIndex: 39 });
 
+                    //$('#TxtTransaccion_Doc_Margen').keydown(function (data) {
+                    //    if (data.keyCode == 13 || data.keyCode == 113) {
+                    //        $("#TxtTransaccion_Doc_Consecutivo").focus();
+                    //    }
+                    //});
+
+                    //$("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({ tabIndex: 40 });
+
                     $('#TxtTransaccion_Doc_Margen').keydown(function (data) {
-                        if (data.keyCode == 13 || data.keyCode == 113) {
-                            $("#TxtTransaccion_Doc_Consecutivo").focus();
-                        }
-                    });
-
-                    $("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({ tabIndex: 40 });
-
-                    $('#TxtTransaccion_Doc_Consecutivo').keydown(function (data) {
                         if (data.keyCode == 13 || data.keyCode == 113) {
                             $("#TxtTransaccion_Observacion_Tercero").focus();
                         }
                     });
 
 
-                    $("#TxtTransaccion_Observacion_Tercero").dxCheckBox({ tabIndex: 41 });
+                    $("#TxtTransaccion_Observacion_Tercero").dxCheckBox({ tabIndex: 40 });
 
-                    $("#TxtTransaccion_Doc_Observaciones").dxTextArea({ tabIndex: 42 });
+                    $("#TxtTransaccion_Doc_Observaciones").dxTextArea({ tabIndex: 41 });
 
                     $('#TxtTransaccion_Doc_Observaciones').keydown(function (data) {
                         if (data.keyCode == 13 || data.keyCode == 113) {
@@ -1004,12 +1004,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
                     //Cartera
-                    $("#TxtTransaccion_Cartera_CuentaCobrar").dxCheckBox({ tabIndex: 43 });
-                    $("#TxtTransaccion_Cartera_CuentaPagar").dxCheckBox({ tabIndex: 44 });
-                    $("#TxtTransaccion_Cartera_CapturaCartera").dxCheckBox({ tabIndex: 45 });
+                    $("#TxtTransaccion_Cartera_CuentaCobrar").dxCheckBox({ tabIndex: 42 });
+                    $("#TxtTransaccion_Cartera_CuentaPagar").dxCheckBox({ tabIndex: 43 });
+                    $("#TxtTransaccion_Cartera_CapturaCartera").dxCheckBox({ tabIndex: 44 });
                     //$("#TxtTransaccion_Cartera_CapturaCarteraOtroPeriodo").dxCheckBox({ tabIndex: 67 });
-                    $("#TxtTransaccion_Cartera_CarteraPredeterm").dxCheckBox({ tabIndex: 46 });
-                    $("#TxtTransaccion_Cartera_TotalNeto").dxRadioGroup({ tabIndex: 47 });
+                    $("#TxtTransaccion_Cartera_CarteraPredeterm").dxCheckBox({ tabIndex: 45 });
+                    $("#TxtTransaccion_Cartera_TotalNeto").dxRadioGroup({ tabIndex: 46 });
 
                     $('#TxtTransaccion_Cartera_TotalNeto').keydown(function (data) {
                         if (data.keyCode == 13 || data.keyCode == 113) {
@@ -1023,16 +1023,18 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     //CargarTransaccion(71);
 
                     //$("#TxtTransaccion_Cartera_CapturaValorT").dxCheckBox({ tabIndex: 72 });
-                    $("#TxtTransaccion_Cartera_TotalManual").dxCheckBox({ tabIndex: 48 });
+                    $("#TxtTransaccion_Cartera_TotalManual").dxCheckBox({ tabIndex: 47 });
                     //$("#TxtTransaccion_Cartera_MuestraCantidadK").dxCheckBox({ tabIndex: 74 });
                     //$("#TxtTransaccion_Cartera_Fletes").dxCheckBox({ tabIndex: 75 });
                     //$("#TxtTransaccion_Cartera_IvaEnFletes").dxCheckBox({ tabIndex: 76 });
                     //$("#TxtTransaccion_Cartera_FleteXCiudad").dxCheckBox({ tabIndex: 77 });
-                    $("#TxtTransaccion_Cartera_Maneja_Descuento").dxSelectBox({ tabIndex: 51 });
-                    $("#TxtTransaccion_Cartera_Captura_Porcentaje_Descuento").dxSelectBox({ tabIndex: 52 });
-                    $("#TxtTransaccion_Cartera_Captura_Descuento").dxCheckBox({ tabIndex: 53 });
-                    $("#TxtTransaccion_Cartera_AsumeCantidad").dxSelectBox({ tabIndex: 49 });
-                    $("#TxtTransaccion_Cartera_CantidadMinima").dxNumberBox({ tabIndex: 50 });
+
+                    $("#TxtTransaccion_Cartera_AsumeCantidad").dxSelectBox({ tabIndex: 48 });
+                    $("#TxtTransaccion_Cartera_CantidadMinima").dxNumberBox({ tabIndex: 49 });
+                    $("#TxtTransaccion_Cartera_Maneja_Descuento").dxSelectBox({ tabIndex: 50 });
+                    $("#TxtTransaccion_Cartera_Captura_Porcentaje_Descuento").dxSelectBox({ tabIndex: 51 });
+                    $("#TxtTransaccion_Cartera_Captura_Descuento").dxCheckBox({ tabIndex: 52 });
+
                     //$("#TxtTransaccion_Cartera_ValidaPrecioMinimo").dxCheckBox({ tabIndex: 80 });
                     //$("#TxtTransaccion_Cartera_ActualizaMoneda").dxCheckBox({ tabIndex: 81 });
                     //$("#TxtTransaccion_Cartera_CargarConF8").dxCheckBox({ tabIndex: 82 });
@@ -1050,9 +1052,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     });
 
                     //Inventarios
-                    $("#txtTransaccion_TipoMvto").dxSelectBox({ tabIndex: 54 });
-                    $("#txtTransaccion_Costeo").dxSelectBox({ tabIndex: 55 });
-                    $("#TxtTransaccion_Control_Existencias").dxRadioGroup({ tabIndex: 56 });
+                    $("#txtTransaccion_TipoMvto").dxSelectBox({ tabIndex: 53 });
+                    $("#txtTransaccion_Costeo").dxSelectBox({ tabIndex: 54 });
+                    $("#TxtTransaccion_Control_Existencias").dxRadioGroup({ tabIndex: 55 });
 
                     $('#TxtTransaccion_Control_Existencias').keydown(function (data) {
                         if (data.keyCode == 13 || data.keyCode == 113) {
@@ -1061,15 +1063,15 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     });
 
 
-                    $("#TxtTransaccion_PermiteAjuste").dxCheckBox({ tabIndex: 57 });
-                    $("#TxtTransaccion_Validad_Cantidad").dxCheckBox({ tabIndex: 58 });
+                    $("#TxtTransaccion_PermiteAjuste").dxCheckBox({ tabIndex: 56 });
+                    $("#TxtTransaccion_Validad_Cantidad").dxCheckBox({ tabIndex: 57 });
                     //$("#TxtTransaccion_Unidad_Media").dxCheckBox({ tabIndex: 92 });
                     //$("#TxtTransaccion_CambiaVr_Unitario").dxCheckBox({ tabIndex: 93 });
                     //$("#TxtTransaccion_Regraba_Doc").dxCheckBox({ tabIndex: 45 });
-                    $("#TxtTransaccion_MuestraCosto").dxCheckBox({ tabIndex: 59 });
-                    $("#TxtTransaccion_CapturaCosto").dxCheckBox({ tabIndex: 60 });
+                    $("#TxtTransaccion_MuestraCosto").dxCheckBox({ tabIndex: 58 });
+                    $("#TxtTransaccion_CapturaCosto").dxCheckBox({ tabIndex: 59 });
                     // $("#TxtTransaccion_ImpuestosCosto").dxCheckBox({ tabIndex:  });
-                    $("#TxtTransaccion_Valida_Costo").dxRadioGroup({ tabIndex: 61 });
+                    $("#TxtTransaccion_Valida_Costo").dxRadioGroup({ tabIndex: 60 });
 
 
                     $('#TxtTransaccion_Valida_Costo').keydown(function (data) {
@@ -1085,15 +1087,15 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
                     //Pedidos
-                    $("#TxtTransaccion_ManejaPedido").dxCheckBox({ tabIndex: 62 });
-                    $("#TxtTransaccion_Pedido").dxSelectBox({ tabIndex: 63 });
-                    $("#TxtTransaccion_GestionPedidos").dxCheckBox({ tabIndex: 64 });
-                    $("#TxtTransaccion_GeneraDocAux").dxCheckBox({ tabIndex: 65 });
-                    $("#TxtTransaccion_BodegaAux").dxCheckBox({ tabIndex: 66 });
-                    $("#TxtTransaccion_TerceroAux").dxCheckBox({ tabIndex: 67 });
-                    $("#TxtTransaccion_DocAuxCartera").dxCheckBox({ tabIndex: 68 });
-                    CargarTransaccionPedidos(69);
-                    $("#TxtTransaccion_Porcentaje").dxNumberBox({ tabIndex: 70 });
+                    $("#TxtTransaccion_ManejaPedido").dxCheckBox({ tabIndex: 61 });
+                    $("#TxtTransaccion_Pedido").dxSelectBox({ tabIndex: 62 });
+                    $("#TxtTransaccion_GestionPedidos").dxCheckBox({ tabIndex: 63 });
+                    $("#TxtTransaccion_GeneraDocAux").dxCheckBox({ tabIndex: 64 });
+                    $("#TxtTransaccion_BodegaAux").dxCheckBox({ tabIndex: 65 });
+                    $("#TxtTransaccion_TerceroAux").dxCheckBox({ tabIndex: 66 });
+                    $("#TxtTransaccion_DocAuxCartera").dxCheckBox({ tabIndex: 67 });
+                    CargarTransaccionPedidos(68);
+                    $("#TxtTransaccion_Porcentaje").dxNumberBox({ tabIndex: 69 });
 
 
                     $('#TxtTransaccion_Porcentaje').keydown(function (data) {
@@ -1109,24 +1111,24 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     //Dian 
 
 
-                    $("#TxtTransaccion_Dian_NroResolucion").dxTextBox({ tabIndex: 71 });
-                    $("#TxtTransaccion_Dian_Prefijo").dxTextBox({ tabIndex: 72 });
-                    $("#TxtTransaccion_Dian_FechaInicial").dxDateBox({ tabIndex: 73 });
-                    $("#TxtTransaccion_Dian_FechaFinal").dxDateBox({ tabIndex: 74 });
-                    $("#TxtTransaccion_Dian_FechaAprobacion").dxDateBox({ tabIndex: 75 });
-                    $("#TxtTransaccion_Dian_Desde").dxNumberBox({ tabIndex: 76 });
-                    $("#TxtTransaccion_Dian_Hasta").dxNumberBox({ tabIndex: 77 });
-                    $("#TxtTransaccion_Dian_ClaveTecnica").dxTextBox({ tabIndex: 78 });
-                    $("#TxtTransaccion_Dian_AvisoRango").dxNumberBox({ tabIndex: 79 });
-                    $("#TxtTransaccion_Dian_AvisoDias").dxNumberBox({ tabIndex: 80 });
-                    CargarDianAmbiente(81);
-                    $("#TxtTransaccion_Dian_ControlRangos").dxCheckBox({ tabIndex: 82 });
-                    $("#TxtTransaccion_Dian_ManejaAnexos").dxCheckBox({ tabIndex: 83 });
-                    $("#TxtTransaccion_Dian_EnviaEmailDependencia").dxCheckBox({ tabIndex: 84 });
-                    $("#TxtTransaccion_Dian_Mandatario").dxCheckBox({ tabIndex: 85 });
-                    $("#TxtTransaccion_Dian_AgrupaDetalle").dxCheckBox({ tabIndex: 86 });
-                    $("#TxtTransaccion_Dian_IdSetDian").dxTextBox({ tabIndex: 87 });
-                    $("#TxtTransaccion_Dian_FormatoResolucion").dxTextBox({ tabIndex: 88 });
+                    $("#TxtTransaccion_Dian_NroResolucion").dxTextBox({ tabIndex: 70 });
+                    $("#TxtTransaccion_Dian_Prefijo").dxTextBox({ tabIndex: 71 });
+                    $("#TxtTransaccion_Dian_FechaInicial").dxDateBox({ tabIndex: 72 });
+                    $("#TxtTransaccion_Dian_FechaFinal").dxDateBox({ tabIndex: 73 });
+                    $("#TxtTransaccion_Dian_FechaAprobacion").dxDateBox({ tabIndex: 74 });
+                    $("#TxtTransaccion_Dian_Desde").dxNumberBox({ tabIndex: 75 });
+                    $("#TxtTransaccion_Dian_Hasta").dxNumberBox({ tabIndex: 76 });
+                    $("#TxtTransaccion_Dian_ClaveTecnica").dxTextBox({ tabIndex: 77 });
+                    $("#TxtTransaccion_Dian_AvisoRango").dxNumberBox({ tabIndex: 78 });
+                    $("#TxtTransaccion_Dian_AvisoDias").dxNumberBox({ tabIndex: 79 });
+                    CargarDianAmbiente(80);
+                    $("#TxtTransaccion_Dian_ControlRangos").dxCheckBox({ tabIndex: 81 });
+                    $("#TxtTransaccion_Dian_ManejaAnexos").dxCheckBox({ tabIndex: 82 });
+                    $("#TxtTransaccion_Dian_EnviaEmailDependencia").dxCheckBox({ tabIndex: 83 });
+                    $("#TxtTransaccion_Dian_Mandatario").dxCheckBox({ tabIndex: 84 });
+                    $("#TxtTransaccion_Dian_AgrupaDetalle").dxCheckBox({ tabIndex: 85 });
+                    $("#TxtTransaccion_Dian_IdSetDian").dxTextBox({ tabIndex: 86 });
+                    $("#TxtTransaccion_Dian_FormatoResolucion").dxTextBox({ tabIndex: 87 });
 
                     $('#TxtTransaccion_Dian_FormatoResolucion').keydown(function (data) {
                         if (data.keyCode == 13 || data.keyCode == 113) {
@@ -1139,9 +1141,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     });
 
                     //Parametros
-                    $("#TxtTransaccion_Parametros_Referencia1").dxCheckBox({ tabIndex: 89 });
-                    $("#TxtTransaccion_Texto1").dxTextBox({ tabIndex: 90 });
-                    $("#TxtTransaccion_Parametros_AlfaRef1").dxCheckBox({ tabIndex: 91 });
+                    $("#TxtTransaccion_Parametros_Referencia1").dxCheckBox({ tabIndex: 88 });
+                    $("#TxtTransaccion_Texto1").dxTextBox({ tabIndex: 89 });
+                    $("#TxtTransaccion_Parametros_AlfaRef1").dxCheckBox({ tabIndex: 90 });
 
                     //$("#TxtTransaccion_Parametros_Referencia2").dxCheckBox({ tabIndex: 135 });
                     //$("#TxtTransaccion_Texto2").dxTextBox({ tabIndex: 136 });
@@ -1151,11 +1153,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     //$("#TxtTransaccion_Texto3").dxTextBox({ tabIndex: 139 });
                     //$("#TxtTransaccion_Parametros_AlfaRef3").dxCheckBox({ tabIndex: 140 });
 
-                    $("#TxtTransaccion_Parametros_Fechas").dxCheckBox({ tabIndex: 92 });
-                    $("#TxtTransaccion_Fecha1").dxTextBox({ tabIndex: 93 });
-                    $("#TxtTransaccion_Fecha2").dxTextBox({ tabIndex: 94 });
-                    $("#TxtTransaccion_Fecha3").dxTextBox({ tabIndex: 95 });
-                    $("#TxtTransaccion_Fecha4").dxTextBox({ tabIndex: 96 });
+                    $("#TxtTransaccion_Parametros_Fechas").dxCheckBox({ tabIndex: 91 });
+                    $("#TxtTransaccion_Fecha1").dxTextBox({ tabIndex: 92 });
+                    $("#TxtTransaccion_Fecha2").dxTextBox({ tabIndex: 93 });
+                    $("#TxtTransaccion_Fecha3").dxTextBox({ tabIndex: 94 });
+                    $("#TxtTransaccion_Fecha4").dxTextBox({ tabIndex: 95 });
 
                     $('#TxtTransaccion_Fecha4').keydown(function (data) {
                         if (data.keyCode == 13 || data.keyCode == 113) {
@@ -2394,6 +2396,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({
         tabIndex: 1021,
         items: datos_consecutivo,
+        visible: false, 
         layout: "horizontal",
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
@@ -4292,7 +4295,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntDecimalesTotales: Datos_Doc_Decimales_Totales,
                 IntPlazoDoc: Datos_Doc_Plazo,
                 IntUtilidad: Datos_Doc_Margen,
-                IntActualizaConsecutivo: Datos_Doc_Consecutivo,
+                //IntActualizaConsecutivo: Datos_Doc_Consecutivo,
                 StrObservaciones: Datos_Doc_Observaciones,
                 IntDescuento: Datos_Cartera_Maneja_Descuento,
                 IntCapPorDescuento: Datos_Cartera_Captura_Porcentaje_Descuento,
@@ -4554,7 +4557,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntDecimalesTotales: Datos_Doc_Decimales_Totales,
                 IntPlazoDoc: Datos_Doc_Plazo,
                 IntUtilidad: Datos_Doc_Margen,
-                IntActualizaConsecutivo: Datos_Doc_Consecutivo,
+                //IntActualizaConsecutivo: Datos_Doc_Consecutivo,
                 StrObservaciones: Datos_Doc_Observaciones,
 
                 //Cartera
@@ -5049,7 +5052,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Doc_Decimales_Totales").dxNumberBox({ value: data.IntDecimalesTotales });
         $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({ value: datos_plazo[SeleccionarItem(datos_plazo, data.IntPlazoDoc)].Codigo });
         $("#TxtTransaccion_Doc_Margen").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntUtilidad)].Codigo });
-        $("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({ value: datos_consecutivo[SeleccionarItem(datos_consecutivo, data.IntActualizaConsecutivo)].Codigo });
+        //$("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({ value: datos_consecutivo[SeleccionarItem(datos_consecutivo, data.IntActualizaConsecutivo)].Codigo });
         $("#TxtTransaccion_Doc_Observaciones").dxTextArea({ value: data.StrObservaciones });
         //Cartera		
         $("#TxtTransaccion_Cartera_Maneja_Descuento").dxSelectBox({ value: Lista_Datos_Cartera_Maneja_Descuento[SeleccionarItem(Lista_Datos_Cartera_Maneja_Descuento, data.IntDescuento)].Codigo });
@@ -5350,7 +5353,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Doc_Decimales_Totales").dxNumberBox({ value: 0 });
         $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({ value: datos_plazo[0].Codigo });
         $("#TxtTransaccion_Doc_Margen").dxRadioGroup({ value: datos_operaciones[2].Codigo });
-        $("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({ value: datos_consecutivo[0].Codigo });
+        //$("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({ value: datos_consecutivo[0].Codigo });
         $("#TxtTransaccion_Doc_Observaciones").dxTextArea({ value: "" });
 
         //DIAN

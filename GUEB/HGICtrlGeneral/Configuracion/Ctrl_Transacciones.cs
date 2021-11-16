@@ -206,7 +206,7 @@ namespace HGICtrlGeneral.Configuracion
 
                     //-- Tributarios
                     objeto_retorno.IntFormatoFecha = objeto.IntFormatoFecha;
-                    objeto_retorno.IntActualizaConsecutivo = objeto.IntActualizaConsecutivo;
+                    //objeto_retorno.IntActualizaConsecutivo = objeto.IntActualizaConsecutivo;
                     objeto_retorno.IntObservacionTercero = objeto.IntObservacionTercero;
 
                     //Cartera
@@ -480,6 +480,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntPagos = 0;
                     //objeto.IntBodegaDestino = 0;
                     objeto.IntTipoEvento = 0;
+                    objeto.IntActualizaConsecutivo = 0;
 
                     //--Campos Detalle
                     //objeto.IntSucursalDet = 0;
