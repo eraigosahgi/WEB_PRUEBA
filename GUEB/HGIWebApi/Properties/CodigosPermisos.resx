@@ -522,4 +522,10 @@
   <data name="Perfiles" xml:space="preserve">
     <value>2310521</value>
   </data>
+  <data name="PermisosxPerfil" xml:space="preserve">
+    <value>2310522</value>
+  </data>
+  <data name="UsuariosxPerfil" xml:space="preserve">
+    <value>2310523</value>
+  </data>
 </root>
