@@ -1,10 +1,21 @@
-﻿<!DOCTYPE html>
-<html>
-<head>
-    <title></title>
-	<meta charset="utf-8" />
-</head>
-<body>
+﻿<div class="row">
+    <div class="col-md-12">
 
-</body>
-</html>
+
+        <div class="card" ng-app="app" ng-controller="ConsultaPerfilesController">
+
+            <div class="card-body" id="PnlGridPerfiles">
+
+                <div id="gridPerfiles"></div>
+            </div>
+
+            <div id="PnlGestionPerfiles" style="display:none">
+                <div data-ng-include="'/Views/Pages/General/Perfiles/PerfilesGestion.html'"></div>
+            </div>
+
+
+        </div>
+    </div>
+
+</div>
+

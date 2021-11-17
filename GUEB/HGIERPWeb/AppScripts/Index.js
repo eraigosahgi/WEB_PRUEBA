@@ -1,4 +1,5 @@
-﻿/// <reference path="E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIERPWeb\Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html" />
+﻿/// <reference path="E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIERPWeb\Views/Pages/General/Perfiles/PerfilesConsulta.html" />
+/// <reference path="E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIERPWeb\Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html" />
 /// <reference path="E:\Desarrollo\nmarin\Proyectos\Rama Happgi\HGIERPWeb\Views/Pages/General/Terceros/VendedoresConsulta.html" />
 
 DevExpress.config({ decimalSeparator: '.' });
@@ -157,6 +158,13 @@ app.config(function ($routeProvider) {
 	.when("/UsuariosPermisos", {
 	    templateUrl: '/Views/Pages/General/Usuarios/UsuariosPermisos.html'
 	})
+
+	/*PERFILES*/
+	.when("/Perfiles", {
+	    templateUrl: '/Views/Pages/General/Perfiles/PerfilesConsulta.html'
+	})
+
+
 
 	/*LOCALIZACIÓN*/
 	.when("/Ciudades", {

@@ -1042,6 +1042,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310521.
+        /// </summary>
+        internal static string Perfiles {
+            get {
+                return ResourceManager.GetString("Perfiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310512.
         /// </summary>
         internal static string PermisosxUsuario {

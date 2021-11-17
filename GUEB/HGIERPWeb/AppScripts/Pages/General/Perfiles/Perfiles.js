@@ -1,1 +1,490 @@
-﻿
+﻿Perfiles_Storage = [];
+AlmacenPerfiles = new DevExpress.data.ArrayStore({
+    key: "IdPerfil",
+    data: Perfiles_Storage
+});
+
+//Cotrolador de Consulta de Grid
+app.controller('ConsultaPerfilesController', function ConsultaPerfilesController($scope, $rootScope, $location, SrvPerfiles) {
+
+    //Se definen titulos para la pagina y su ubicación
+    $('#lbltituloPagina').text("Maestro de Perfiles");
+    $('#lblRutaPagina').text("Perfiles");
+
+    ObtenerPerfiles();
+
+    function ObtenerPerfiles() {
+        Perfiles_Storage = [];
+
+        SrvPerfiles.Obtener().then(function (response) {
+
+            Eliminar = response.Eliminar;
+            Agregar = response.Ingresar;
+            Editar = response.Editar
+            AlmacenPerfiles = new DevExpress.data.ArrayStore({
+                key: "IdPerfil",
+                data: response.Datos
+            });
+
+            //Cargar Grid
+            $("#gridPerfiles").dxDataGrid({
+                dataSource: {
+                    store: AlmacenPerfiles,
+                    reshapeOnPush: true
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "Perfiles",
+                    id: "BtnExportar",
+                    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+                },
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                keyExpr: "IdPerfil",
+                filterRow: {
+                    visible: true,
+                    applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 15, 20],
+                    showInfo: true
+                },
+                columnChooser: {
+                    enabled: true,
+                    mode: "select",
+                    title: "Selector de Columnas"
+                },
+                onContentReady: function (e) {
+                    $("#gridPerfiles").dxDataGrid({
+                        onToolbarPreparing: function (e) {
+                            e.toolbarOptions.items.unshift({
+
+                                location: "after",
+                                widget: "dxButton",
+                                options: {
+                                    icon: "refresh", elementAttr: { title: "Actualizar" },
+                                    onClick: function () {
+                                        ObtenerPerfiles();
+                                    }
+                                }
+                            },
+                                {
+                                    location: "after",
+                                    widget: "dxButton",
+                                    visible: Agregar,
+                                    options: {
+                                        icon: "add", elementAttr: { title: "Nuevo" },
+                                        onClick: function () {
+                                            PerfilesIrAGestion();
+                                            $rootScope.nuevoPerfil();
+                                        }
+                                    }
+                                })
+                        }
+                    });
+                },
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
+
+                    e.toolbarOptions.items.unshift({
+
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                ObtenerPerfiles();
+                            }
+                        }
+                    },
+                    {
+                        location: "after",
+                        widget: "dxButton",
+                        visible: Agregar,
+                        options: {
+                            icon: "add", elementAttr: { title: "Nuevo" },
+                            onClick: function () {
+                                PerfilesIrAGestion();
+                                $rootScope.nuevoPerfil();
+                            }
+                        }
+                    })
+                },
+                onFocusedRowChanged: function (e) {
+                    try {
+                        CodigoPerfilGlobal = e.row.key;
+                    } catch (e) {
+                        $("#gridPerfiles").dxDataGrid("instance").refresh();
+                    }
+                },
+                columns: [
+                {
+                    caption: "Gestión",
+                    width: "auto",
+                    cellTemplate: function (container, options) {
+
+
+
+                        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+                        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+
+                        $("<div>")
+                            .append(
+                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    elementAttr: { title: "Editar" },
+                                    onClick: function () {
+                                        PerfilesIrAGestion();
+                                        var data =
+                                        {
+                                            IdPerfil: options.data.IdPerfil,
+                                            Descripcion: options.data.Descripcion,
+                                        };
+                                        $rootScope.editarPerfil(data);
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                        )
+                        .append(
+                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                    elementAttr: { title: "Eliminar" },
+                                    onClick: function () {
+                                        LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IdPerfil + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarPerfil, options.data.IdPerfil);
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                        )
+                            .append($(""))
+                            .appendTo(container);
+                    }
+                },
+
+                {
+                    dataField: "IdPerfil",
+                    caption: "Codigo",
+                    dataType: "string",
+                    width: "50%",
+                },
+                {
+                    caption: "Descripción",
+                    dataField: "Descripcion",
+                    dataType: "string"
+                }
+                ]
+
+
+
+            });
+
+
+        });
+
+
+
+    }
+
+    function CargarPerfiles(data) {
+        if (data != "") {
+            data.forEach(function (d) {
+                Documentos = d;
+                AlmacenPerfiles.push([{ type: "insert", data: Documentos }]);
+            });
+        }
+    }
+    ////**************************************************************************
+
+
+
+    $scope.CodigoPerfil;
+    //Consultar Perfiles
+    $rootScope.consultarPerfiles = function (data) {
+        Perfiles = data;
+        $rootScope.cargarPerfiles(Perfiles);
+        $("#gridPerfiles").dxDataGrid({
+            dataSource: {
+                store: AlmacenPerfiles,
+                reshapeOnPush: true
+            }
+        });
+        $("#gridPerfiles").dxDataGrid("instance").refresh();
+
+    }
+    //Eliminar Perfil
+    $rootScope.EliminarPerfil = function (Perfil) {
+        SrvPerfiles.Eliminar(Perfil).then(function (data) {
+            AlmacenPerfiles.push([{
+                type: "remove",
+                key: Perfil
+            }]);
+
+            $("#gridPerfiles").dxDataGrid("instance").refresh();
+        });
+    }
+    //Boton actualizar
+    $("#BtnActualizarPerfil").dxButton({
+        icon: "refresh", elementAttr: { title: "Actualizar" },
+        onClick: function (e) {
+            ObtenerPerfiles();
+        }
+    });
+    //Carga los Datos al array
+    $rootScope.cargarPerfiles = function (data) {
+        if (data != "") {
+            data.forEach(function (d) {
+                Perfiles_Storage = d;
+                AlmacenPerfiles.push([{ type: "insert", data: Perfiles_Storage }]);
+            });
+        }
+    }
+
+});
+
+//Controlador de gestión del Perfil
+app.controller('GestionPerfilesController', function GestionPerfilesController($scope, $rootScope, $location, SrvPerfiles, SrvComboTabla) {
+
+    var Datos_Perfiles_IdPerfil;
+    var Datos_Perfiles_Descripcion;
+
+    var ValidarGestionPerfiles = "ValidarGestionPerfiles";
+    $("#summary_Perfiles").dxValidationSummary(
+	{
+	    validationGroup: ValidarGestionPerfiles
+	});
+
+    $("#txtIdPerfiles").dxTextBox({
+        tabIndex: 0,
+        accessKey: "IdPerfil",
+        onValueChanged: function (data) {
+            Datos_Perfiles_IdPerfil = data.value;
+        }
+		, onFocusOut: function (data) {
+		    console.log(Proceso);
+		    if (Proceso == "Nuevo") {
+		        MaestroExiste(AlmacenPerfiles, "IdPerfil", "Descripcion", data.component._changedValue);
+		    }
+		}
+
+    }).dxValidator({
+        validationGroup: ValidarGestionPerfiles,
+        validationRules: [{
+            type: "required",
+            message: "Debe Indicar el código del perfil"
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "El código del perfil no puede ser mayor a 50 caracteres"
+        }]
+    });
+
+
+    $("#txtDescripcion").dxTextBox({
+        tabIndex: 1,
+        name: "controlDescripcion",
+        onValueChanged: function (data) {
+            Datos_Perfiles_Descripcion = data.value;
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionPerfiles,
+        validationRules: [{
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "La descripción no puede ser mayor a 50 caracteres"
+        }]
+    });
+
+
+
+    //Botón guardar
+    $("#BtnGuardarPerfiles").dxButton({
+        tabIndex: 2,
+        icon: 'save',
+        text: "Guardar",
+        type: "default",
+        validationGroup: ValidarGestionPerfiles,
+        onClick: function (e) {
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                GuardarPerfil();
+            }
+        }
+    });
+
+    $("#BtnCancelarPerfiles").dxButton({
+        tabIndex: 3,
+        icon: "close",
+        text: "Cerrar",
+        type: "normal",
+        onClick: function (e) {
+            $("#PnlGridPerfiles").show();
+            $("#PnlGestionPerfiles").hide();
+        }
+    });
+
+
+    //Guardar Perfil
+    function GuardarPerfil() {
+        //Nuevo
+        if (Proceso == "Nuevo") {
+            var ObjPerfil = ({
+                IdPerfil: Datos_Perfiles_IdPerfil,
+                Descripcion: Datos_Perfiles_Descripcion,
+
+
+            });
+
+            SrvPerfiles.Guardar(ObjPerfil).then(function (data) {
+
+
+                var NuevoPerfil = [
+								{
+								    IdPerfil: Datos_Perfiles_IdPerfil,
+								    Descripcion: Datos_Perfiles_Descripcion,
+
+								}];
+                CodigoPerfilGlobal = data.Datos.IdPerfil;
+                $rootScope.cargarPerfiles(NuevoPerfil);
+                FocoRegistro(data.Datos.IdPerfil);
+                $("#gridPerfiles").dxDataGrid("instance").refresh();
+                $("#gridPerfiles").dxDataGrid("instance").focus();
+
+                //Cierro la vista modal
+                //cerrarModal('modal_Perfiles');
+                $("#PnlGridPerfiles").show();
+                $("#PnlGestionPerfiles").hide();
+                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+            }, function (response) {
+                $('#txtIdPerfiles').focus();
+            });
+        }
+        //Editar
+        if (Proceso == "Editar") {
+
+            var ObjPerfil = ({
+                IdPerfil: Datos_Perfiles_IdPerfil,
+                Descripcion: Datos_Perfiles_Descripcion,
+
+            });
+
+            SrvPerfiles.Editar(ObjPerfil, CodigoPerfilGlobal).then(function (data) {
+
+                var PerfilActualizado =
+
+
+								{
+								    IdPerfil: Datos_Perfiles_IdPerfil,
+								    Descripcion: Datos_Perfiles_Descripcion,
+
+								}
+
+
+
+                //Si solo cambio datos del Perfil, entonces solo hacemos update
+                AlmacenPerfiles.push([{
+                    type: "update",
+                    key: data.Datos.IdPerfil,
+                    data: PerfilActualizado
+                }]);
+
+                limpiarPerfil();
+                FocoRegistro(data.Datos.IdPerfil);
+                $("#gridPerfiles").dxDataGrid("instance").refresh();
+                $("#gridPerfiles").dxDataGrid("instance").focus();
+                //Cierro la vista modal				
+                //cerrarModal('modal_Perfiles');
+                $("#PnlGridPerfiles").show();
+                $("#PnlGestionPerfiles").hide();
+                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+            }, function (response) {
+                $('#txtIdPerfiles').focus();
+            });
+        }
+
+    }
+
+
+    function FocoRegistro(registro) {
+        setTimeout(function () {
+            $("#gridPerfiles").dxDataGrid({ focusedRowKey: registro });
+        }, 500);
+    }
+
+    //Nuevo
+    $rootScope.nuevoPerfil = function () {
+        limpiarPerfil();
+        Proceso = "Nuevo";
+        $('input[accesskey="IdPerfil"]').attr('id', 'txtIdPerfilesfocus');
+        setTimeout(function () {
+            $('#txtIdPerfilesfocus').focus();
+        }, 500);
+    }
+
+    //Editar
+    $rootScope.editarPerfil = function (data) {
+        CodigoPerfilGlobal = data.Perfil;
+        $("#txtIdPerfiles").dxTextBox({ value: data.IdPerfil });
+        $("#txtDescripcion").dxTextBox({ value: data.Descripcion })
+
+        Proceso = "Editar";
+        //Deshabilitamos el control de cogido
+        $("#txtIdPerfiles").dxTextBox({ disabled: true });
+        setTimeout(function () {
+            //Enviamos el foco a la descripción del registro
+            $('input[name="controlDescripcion"]').focus();
+        }, 500);
+    }
+
+    //Limpia la pantalla para crear nuevo registro
+    limpiarPerfil = function () {
+        $("#txtIdPerfiles").dxTextBox({ disabled: false });
+        $("#txtIdPerfiles").dxTextBox({ value: "" });
+        $("#txtDescripcion").dxTextBox({ value: "" });
+
+
+        Proceso = "Nuevo";
+        $('.validation-summary-errors').remove();
+    }
+
+
+    document.addEventListener('keyup', function (evt) {
+        //Validamos tecla F2 para actualizar
+        if (evt.key == 'F2' && Editar == "visibility") {
+            //Validamos si la clave primaria del maestro esta llena
+            if (CodigoPerfilGlobal != undefined && CodigoPerfilGlobal != "") {
+                AlmacenPerfiles.byKey(CodigoPerfilGlobal)
+					.done(function (data) {
+					    //abrirModal('modal_Perfiles');
+					    $("#PnlGridPerfiles").hide();
+					    $("#PnlGestionPerfiles").show();
+					    $rootScope.editarPerfil(data);
+					})
+					.fail(function (error) {
+					    console.log(error);
+					});
+            }
+        }
+
+    });
+
+
+
+});
+
+//Gestionar consulta y edición
+function PerfilesIrAConsulta() {
+    $("#PnlGridPerfiles").show();
+    $("#PnlGestionPerfiles").hide();
+}
+
+function PerfilesIrAGestion() {
+    $("#PnlGridPerfiles").hide();
+    $("#PnlGestionPerfiles").show();
+}
