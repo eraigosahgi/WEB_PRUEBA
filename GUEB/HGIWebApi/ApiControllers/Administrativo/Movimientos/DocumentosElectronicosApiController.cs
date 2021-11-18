@@ -228,7 +228,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				Config.tipo_documento = (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode()) ? TipoDocumentoElectronico.Factura.GetHashCode() : transaccion.IntTipoDocumentoElectronico;
 				Config.color = Color.Red;
 				Config.texto = "DOCUMENTO SIN VALIDAR POR LA DIAN";
-				Config.codigo_formato = 1;
+				Config.codigo_formato = transaccion.IntFormatoFactura;
 				Config.marca_de_agua = true;
 
 				//Se valida que el documento tenga detalles para no enviar la petición a la plataforma de vista previa
