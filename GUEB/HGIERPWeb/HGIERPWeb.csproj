@@ -243,6 +243,7 @@
     <Content Include="AppScripts\Pages\General\Localizacion\SubCentrosCostos.js" />
     <Content Include="AppScripts\Pages\General\Perfiles\Perfiles.js" />
     <Content Include="AppScripts\Pages\General\Perfiles\PermisosPerfil.js" />
+    <Content Include="AppScripts\Pages\General\Perfiles\UsuariosPerfil.js" />
     <Content Include="AppScripts\Pages\General\Terceros\ActividadesEconomicas.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Terceros.js" />
     <Content Include="AppScripts\Pages\General\Terceros\TiposTerceros.js" />
@@ -317,6 +318,7 @@
     <Content Include="AppScripts\Services\General\PagosElectronicos\SrvPagoExterno.js" />
     <Content Include="AppScripts\Services\General\Perfiles\SrvPerfiles.js" />
     <Content Include="AppScripts\Services\General\Perfiles\SrvPermisosPerfil.js" />
+    <Content Include="AppScripts\Services\General\Perfiles\SrvUsuariosPerfil.js" />
     <Content Include="AppScripts\Services\General\PlataformaServicios\SrvPSConfiguraciones.js" />
     <Content Include="AppScripts\Services\General\ProcesosCartera.js" />
     <Content Include="AppScripts\Services\General\ProcesosGenerales.js" />
@@ -3336,6 +3338,7 @@
     <Content Include="Views\Pages\General\Perfiles\PerfilesConsulta.html" />
     <Content Include="Views\Pages\General\Perfiles\PerfilesGestion.html" />
     <Content Include="Views\Pages\General\Perfiles\PermisosPerfilConsulta.html" />
+    <Content Include="Views\Pages\General\Perfiles\UsuariosPerfil.html" />
     <Content Include="Views\Pages\General\ProcesosCartera.html" />
     <Content Include="Views\Pages\General\ProcesosGenerales.html" />
     <Content Include="Views\Pages\General\ProcesosPedidos.html" />

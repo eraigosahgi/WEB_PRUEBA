@@ -164,6 +164,9 @@ app.config(function ($routeProvider) {
 	    templateUrl: '/Views/Pages/General/Perfiles/PerfilesConsulta.html'
 	})
 
+	.when("/UsuariosPerfil", {
+	    templateUrl: '/Views/Pages/General/Perfiles/UsuariosPerfil.html'
+	})
 
 
 	/*LOCALIZACIÓN*/

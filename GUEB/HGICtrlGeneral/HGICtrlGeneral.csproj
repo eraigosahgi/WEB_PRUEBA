@@ -107,6 +107,7 @@
     <Compile Include="PagosElectronicos\Ctrl_Pagos.cs" />
     <Compile Include="Perfiles\Ctrl_Perfiles.cs" />
     <Compile Include="Perfiles\Ctrl_PermisosPerfil.cs" />
+    <Compile Include="Perfiles\Ctrl_UsuariosPerfil.cs" />
     <Compile Include="ProgramacionBD\Ctrl_FuncionesBD.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_FormasPago.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_Monedas.cs" />

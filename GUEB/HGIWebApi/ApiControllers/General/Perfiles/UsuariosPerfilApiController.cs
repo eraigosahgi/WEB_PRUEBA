@@ -1,0 +1,281 @@
+﻿using HGICtrlGeneral.Perfiles;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
+{
+    public class UsuariosPerfilApiController : ApiController
+    {
+        private string CodigoOpcion = CodigosPermisos.UsuariosxPerfil;
+
+        #region Consultar
+        // GET: api/UsuariosPerfil
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/UsuariosPerfil/Consultar")]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_UsuariosPerfil _UsuariosPerfil = new Ctrl_UsuariosPerfil(auth);
+
+                List<TblUsuariosXPerfil> UsuariosPerfil = _UsuariosPerfil.Consultar();
+
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        auth.App_Opcion_Usuario.Imprimir,
+
+                        Datos = UsuariosPerfil.Select(usuariosperfil => new
+                        {
+                            usuariosperfil.IdSeguridad,
+                            usuariosperfil.Perfil,
+                            usuariosperfil.Usuario,
+                            usuariosperfil.Activado,
+
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = UsuariosPerfil.Select(d => new
+                    {
+                        Descripcion = d.Usuario,
+                        Activado = d.Activado
+
+                    });
+
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/UsuariosPerfil/ConsultarUsuario")]
+        public HttpResponseMessage Consultar_Perfil(string Codigo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_UsuariosPerfil _Usuario= new Ctrl_UsuariosPerfil(auth);
+
+                List<TblUsuariosXPerfil> usuario= _Usuario.Consultar_Perfil(Codigo);
+
+                object resultado;
+                //Resultado de validación con permisos
+                resultado = usuario.Select(d => new
+                {
+                    d.IdSeguridad,
+                    d.Perfil,
+                    d.Usuario,
+                    d.Activado,
+
+                });
+
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        #endregion
+
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/UsuariosPerfil/Insertar")]
+        public HttpResponseMessage Insertar(TblUsuariosXPerfil TblUsuariosXPerfil)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                Ctrl_UsuariosPerfil _UsuariosPerfil = new Ctrl_UsuariosPerfil(auth);
+
+                //Guardamos registro
+                TblUsuariosXPerfil _perfil = _UsuariosPerfil.Insertar(TblUsuariosXPerfil);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+
+                    Datos = new
+                    {
+                        TblUsuariosXPerfil.IdSeguridad,
+                        TblUsuariosXPerfil.Perfil,
+                        TblUsuariosXPerfil.Usuario,
+                        TblUsuariosXPerfil.Activado,
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/UsuariosPerfil/Actualizar")]
+        public HttpResponseMessage Actualizar(TblUsuariosXPerfil TblUsuariosXPerfil)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_UsuariosPerfil _TblUsuariosXPerfil = new Ctrl_UsuariosPerfil(auth);
+
+                TblUsuariosXPerfil _UsuariosXPerfil = _TblUsuariosXPerfil.Actualizar(TblUsuariosXPerfil);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+
+                    Datos = new
+                    {
+                        TblUsuariosXPerfil.IdSeguridad,
+                        TblUsuariosXPerfil.Perfil,
+                        TblUsuariosXPerfil.Usuario,
+                        TblUsuariosXPerfil.Activado,
+
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/UsuariosPerfil/Eliminar")]
+        public HttpResponseMessage Eliminar(string identificacion)
+        {
+            try
+            {
+
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                HGICtrlGeneral.Perfiles.Ctrl_UsuariosPerfil _usuariosPerfil = new HGICtrlGeneral.Perfiles.Ctrl_UsuariosPerfil(auth);
+
+                TblUsuariosXPerfil usuarios = _usuariosPerfil.Consultar(identificacion);
+
+                usuarios = _usuariosPerfil.Eliminar(usuarios);
+
+                if (usuarios == null)
+                    throw new ApplicationException(string.Format("No se eliminó el registro {0}", identificacion));
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Edicion = auth.App_Edicion_Codigo,
+                    Datos = new
+                    {
+                        usuarios.IdSeguridad,
+                        usuarios.Perfil,
+                        usuarios.Usuario,
+                        usuarios.Activado,
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+
+    }
+}
