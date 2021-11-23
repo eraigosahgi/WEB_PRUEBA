@@ -987,6 +987,78 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 		#endregion
 
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Documentos/CargarDocumentoF8")]
+		public HttpResponseMessage CargarDocumentoF8(string transaccion, int documento_nuevo, string transaccion_carga, int documento_cargar)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
+
+				string mensaje = string.Empty;
+	
+				//Cargamos el pedido usando las librerias del ERP
+				try
+				{
+					var result_documento = _controlador.CargarDocumentoF8( transaccion, documento_nuevo.ToString(), transaccion_carga, documento_cargar, ref mensaje);
+				}
+				catch (Exception)
+				{
+
+				}
+
+				//Consultamos el documento
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+				TblDocumentos tdocumento = _documento.ConsultarPorCodigo(transaccion, documento_nuevo);
+
+				//Proceso que hace ERP
+				_documento.RecalcularValores(tdocumento);
+
+				tdocumento = _documento.ConsultarPorCodigo(transaccion, documento_nuevo);
+
+				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+				//HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
+
+				//guarda el mensaje de excepcion si genera la contabilidad
+				string msg_excep = string.Empty;
+
+				//Proceso de Contabilizacion en Linea
+				if (empresa.IntInterfazLinea == 1)
+				{
+					try
+					{
+						FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(tdocumento.IntDocumento, tdocumento.IntTransaccion, auth, ref msg_excep);
+					}
+					catch (Exception e)
+					{
+						mensaje = mensaje + " | " + e.Message;
+					}
+				}
+
+				var resultado = Convertir(tdocumento, mensaje, auth, true);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+
 		// GET: api/DocumentosApi
 		[JwtAuthentication]
 		[HttpGet]

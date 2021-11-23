@@ -168,6 +168,16 @@
 		});
 	}
 
+	//Cargar Documento
+	this.CargarDocumentoF8 = function (transaccion, documento_nuevo, transaccion_carga, documento_cargar) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/CargarDocumentoF8?transaccion=' + transaccion + '&documento_nuevo=' + documento_nuevo + '&transaccion_carga=' + transaccion_carga + '&documento_cargar=' + documento_cargar).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 
 	//Obtener Pago POS
 	this.ObtenerPorDocumentoPagoPos = function (codigo_transaccion, codigo_documento) {

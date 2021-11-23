@@ -850,6 +850,7 @@ namespace HGIWebApi.ApiControllers
 					encabezado_captura_cartera = (transaccion.IntCapCartera == 1) ? true : false,
 					encabezado_cartera_predeterminada = (transaccion.IntDefaultCartera == 1) ? true : false,
 					encabezado_totales_manuales = (transaccion.IntTotalesManual == 1) ? true : false,
+					encabezado_carga_documento_F8 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCargarF8 == 1) ? true : false,
 					//Defecto
 					defecto_doc_adicional = transaccion.StrConceptoDocAdicionalDef,
 					defecto_tercero = transaccion.StrTerceroDef,

@@ -871,6 +871,23 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				$('#txt_filtro_Documento_Transaccion_Pedido').focus();
 			}
 		}
+
+		if (data.key == "F8") {
+			if (txt_hgi_Documento_Transaccion != "" && configuracion_transaccion_documento.encabezado_carga_documento_F8) {
+				abrirModal('modal_Documento_Carga');
+				Actualiza_Maestro_Documento_Transaccion_Carga(Datos_hgi_Documento_Transaccion);
+				Set_Documento_Transaccion_Carga(txt_hgi_Documento_Transaccion);
+				imagen_de_carga = false;
+				SrvTransacciones.ConsultarDocumentoConsecutivo(txt_hgi_Documento_Transaccion).then(function (ultimo_consecutivo) {
+					$("#Documento_Carga").dxNumberBox({
+						value: ultimo_consecutivo
+					});
+					txt_hgi_Documento = ultimo_consecutivo;
+				});
+
+				$('#txt_filtro_Documento_Transaccion_Carga').focus();
+			}
+		}
 	});
 
 	$("#txtDocumento").change(function (data) {
@@ -3319,6 +3336,28 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 	}
 
+	//Cargar Encabezado del Pedido
+	$rootScope.CargarDocumentoF8 = function () {
+		var documento_carga = $('#Documento_Carga').dxNumberBox("instance").option().value;
+		//var transaccion_carga = $('#Documento_Transaccion_Carga').dxNumberBox("instance").option().value;
+		SrvDocumentos.CargarDocumentoF8(txt_hgi_Documento_Transaccion, txt_hgi_Documento + 1, txt_hgi_Documento_Transaccion_Carga, documento_carga).then(function (data) {
+			try {
+				if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
+					LoadSwalBasic('error', 'Proceso', data.mensaje_contable, 'btn btn-danger', 'Aceptar');
+				} else {
+					DevExpress.ui.notify("Documento cargado con exito", 'success', 3000);
+				}
+			} catch (e) {
+				//Se coloca esta validación ya que no siempre llega esta propiedad
+			}
+
+			$("#txtDocumento").val(data.IntDocumento);
+			txt_hgi_Documento = data.IntDocumento;
+			ConsultarDocumento(data.IntDocumento);
+			//GuardarEncabezado();
+		});
+	}
+
 	//Limpia el formulario 
 	LimpiarDocumento = function () {
 
@@ -5098,6 +5137,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	}
 
+	$scope.TeclaEnterDocumentoTransaccionesCargaCtrl = function (codigo_transaccion) {
+
+		if ((codigo_transaccion != "" && codigo_transaccion != undefined) && configuracion_transaccion_documento.encabezado_maneja_pedido) {
+			imagen_de_carga = false;
+			SrvTransacciones.ConsultarDocumentoConsecutivo(codigo_transaccion).then(function (ultimo_consecutivo) {
+				$("#Documento_Carga").dxNumberBox({
+					value: ultimo_consecutivo
+				});
+			});
+		}
+	}
+
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Transacción",
 		Nombre: 'Documento_Transaccion_Pedido',
@@ -5166,6 +5217,78 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		},
 
 	});
+
+	$("#Btn_Documento_Carga_Aceptar").dxButton({
+		text: "Aceptar",
+		type: "success",
+		tabIndex: 2002,
+		validationGroup: ValidarGestionDocumentoPedido,
+		onClick: function (e) {
+
+
+			//Proceso Cargar documento F8
+			try {
+				if (configuracion_transaccion_documento.encabezado_carga_documento_F8) {
+					var documento = $('#Documento_Carga').dxNumberBox("instance").option().value;
+					LoadSwalConfirm('warning', 'Cargar Documento', '¿Desea cargar el documento ' + documento + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarDocumentoF8);
+					cerrarModal('modal_Documento_Carga');
+
+				}
+			} catch (e) {
+
+			}
+
+
+		},
+
+	});
+
+	$("#Btn_Documento_Carga_Cancelar").dxButton({
+		text: "Cancelar",
+		type: "danger",
+		tabIndex: 2003,
+		validationGroup: ValidarGestionDocumentoPedido,
+		onClick: function (e) {
+			cerrarModal('modal_Documento_Carga');
+		},
+
+	});
+
+
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "Transacción",
+		Nombre: 'Documento_Transaccion_Carga',
+		urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 2000,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Nombre_Function: "TeclaEnterDocumentoTransaccionesCarga();",
+		//Grupo_Validacion: "ValidarGestionDocumento"
+	}
+	).then(function (Datos) {
+		$scope.Documento_Transaccion_Carga = Datos;
+	});
+
+
+	$("#Documento_Carga").dxNumberBox({
+		value: 0,
+		tabIndex: 2001,
+		inputAttr: {
+			style: "text-align:right;",
+		}
+	}).dxValidator({
+		validationGroup: ValidarGestionDocumentoPedido,
+		validationRules: [{
+			type: "required",
+			message: "Documento Requerido"
+		}, {
+			type: "range",
+			min: 0,
+			message: "Documento no Valido"
+		}]
+	});
+
 
 	//Pago en Documento Tipo Pos
 	function ConsultarDocumentosPagoPos(data) {
@@ -5970,6 +6093,11 @@ function TeclaEnterDocumentoTransacciones() {
 function TeclaEnterDocumentoTransaccionesPedidos() {
 
 	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoTransaccionesPedidosCtrl(txt_hgi_Documento_Transaccion_Pedido);
+}
+
+function TeclaEnterDocumentoTransaccionesCarga() {
+
+	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoTransaccionesCargaCtrl(txt_hgi_Documento_Transaccion);
 }
 
 

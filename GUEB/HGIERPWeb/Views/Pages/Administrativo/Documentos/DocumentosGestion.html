@@ -692,5 +692,44 @@
 		</div>
 	</div>
 
+	<div id="modal_Documento_Carga" class="modal fade" style="display: none;">
+
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div id="EncabezadoModal" class="modal-header">
+					<h5 style="margin-bottom: 10px;">CARGAR DOCUMENTO</h5>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Carga');">x</button>
+
+				</div>
+
+				<div>
+					<hr />
+					<div class="card-body">
+						<div class="dx-field">
+							<div class="dx-field-label">Transacción</div>
+							<div class="dx-field-value">
+								<div data-hgi-combo="Documento_Transaccion_Carga"></div>
+							</div>
+						</div>
+						<div class="dx-field">
+							<div class="dx-field-label">Documento</div>
+							<div class="dx-field-value">
+								<div id="Documento_Carga"></div>
+							</div>
+						</div>
+						<div id="summary_documento_carga"></div>
+						<div class="col-md-12 text-right">
+							<div style="margin-bottom:-10px; z-index:9999 ">
+								<div id="Btn_Documento_Carga_Aceptar"></div>
+								<div id="Btn_Documento_Carga_Cancelar"></div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
 </div>
 
