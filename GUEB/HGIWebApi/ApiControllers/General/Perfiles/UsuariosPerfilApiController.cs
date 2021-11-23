@@ -85,7 +85,7 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
         [JwtAuthentication]
         [HttpGet]
         [Route("api/UsuariosPerfil/ConsultarUsuario")]
-        public HttpResponseMessage Consultar_Perfil(string Codigo)
+        public HttpResponseMessage Consultar_Perfil(string codigo)
         {
             try
             {
@@ -93,7 +93,7 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 
                 Ctrl_UsuariosPerfil _Usuario= new Ctrl_UsuariosPerfil(auth);
 
-                List<TblUsuariosXPerfil> usuario= _Usuario.Consultar_Perfil(Codigo);
+                List<TblUsuariosXPerfil> usuario= _Usuario.Consultar_Perfil(codigo);
 
                 object resultado;
                 //Resultado de validación con permisos
