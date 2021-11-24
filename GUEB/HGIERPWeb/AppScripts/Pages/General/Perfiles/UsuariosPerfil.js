@@ -110,8 +110,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
 
 
-    //Grid de Usuarios
-    LimpiarUsuariosPerfil(true);
+
 
     function LimpiarUsuariosPerfil() {
         UsuariosPerfil_Storage = [];
@@ -161,22 +160,35 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
     }
 
-    //var lista_usuarios = [];
-    //Tecla Enter Perfil    
 
+
+    var lista_usuarios = [];
+
+    var lista_perfil = [];
+
+    SrvPerfiles.ObtenerSinPermiso().then(function (perfiles) {
+
+        lista_perfil = perfiles;
+        LimpiarUsuariosPerfil(true);
+
+    });
+
+    SrvUsuarios.ObtenerSinPermiso().then(function (usuarios) {
+
+        lista_usuarios = usuarios;
+        LimpiarUsuariosPerfil(true);
+
+    });
 
     function ObtenerUsuariosPerfil(codigo) {
         UsuariosPerfil_Storage = [];
 
+
         if (Datos_UsuariosPerfil_Perfil_Usuarios == "Usuario") {
 
+            //Obtiene la información buscando por el usuario
+
             SrvUsuariosPerfil.ObtenerUsuario(txt_hgi_Usuario).then(function (response) {
-
-                //SrvUsuarios.Obtener().then(function (usuarios) {
-
-                //    lista_usuarios = usuarios;
-
-                //});
 
                 //AlmacenUsuariosPerfil = new DevExpress.data.ArrayStore({
                 //    key: "IdSeguridad",
@@ -238,38 +250,9 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                     // Insertar
                     onRowInserting: function (e) {
 
-                        console.log("Insertando " + e.data.Perfil);
+                        console.log("Insertando " + txt_hgi_Usuario);
 
-                        if (Datos_UsuariosPerfil_Perfil_Usuarios == "Perfil" || Datos_UsuariosPerfil_Perfil_Usuarios == undefined) {
-
-                            var ObjUsuariosPerfil = ({
-
-                                Perfil: txt_hgi_Perfil,
-                                Usuario: e.data.Usuario,
-                                Activado: e.data.Activado,
-
-
-                            });
-
-                            SrvUsuariosPerfil.Guardar(ObjUsuariosPerfil).then(function (data) {
-
-                                var nuevoUsuariosPerfil = [
-                            {
-
-                                Perfil: txt_hgi_Perfil,
-                                Usuario: e.data.Usuario,
-                                Activado: e.data.Activado,
-                                IdSeguridad: e.data.IdSeguridad
-
-
-                            }];
-                                LoadSwalBasic('success', 'Notificación', 'Usuario almacenado correctamente.', 'btn btn-success', 'Aceptar');
-
-                            });
-
-
-                        } else if (Datos_UsuariosPerfil_Perfil_Usuarios == "Usuario") {
-
+                        {
 
                             var ObjUsuariosPerfil = ({
 
@@ -292,7 +275,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
 
                             }];
-                                LoadSwalBasic('success', 'Notificación', 'Usuario almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                                LoadSwalBasic('success', 'Notificación', 'Perfil almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
                             });
 
@@ -303,64 +286,34 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
                     //Actualizar
                     onRowUpdating: function (e) {
-                        console.log("Actualizando " + e.newData.Perfil);
-
-
-                        if (Datos_UsuariosPerfil_Perfil_Usuarios == "Perfil" || Datos_UsuariosPerfil_Perfil_Usuarios == undefined) {
-
-                            var ObjUsuariosPerfilActualizar = ({
-
-
-                                Perfil: txt_hgi_Perfil,
-                                Usuario: (e.newData.Usuario == undefined) ? e.oldData.Usuario : e.newData.Usuario,
-                                Activado: (e.newData.Activado == undefined) ? e.oldData.Activado : e.newData.Activado,
-                                IdSeguridad: (e.newData.IdSeguridad == undefined) ? e.oldData.IdSeguridad : e.newData.IdSeguridad,
-
-                            })
-
-
-                            SrvUsuariosPerfil.Editar(ObjUsuariosPerfilActualizar).then(function (data) {
-
-                                var UsuariosPerfilActualizado =
-
-                                       {
-                                           Perfil: e.newData.Perfil,
-                                           Usuario: e.newData.Usuario,
-                                           Activado: e.newData.Activado,
-                                           IdSeguridad: e.newData.IdSeguridad,
-                                       }
-                            })
-                            LoadSwalBasic('success', 'Notificación', 'Usuario actualizado correctamente.', 'btn btn-success', 'Aceptar');
-
-                        } else {
-
-                            var ObjUsuariosPerfilActualizar = ({
-
-
-                                Perfil: txt_hgi_Usuario,
-                                Usuario: (e.newData.Usuario == undefined) ? e.oldData.Usuario : e.newData.Usuario,
-                                Activado: (e.newData.Activado == undefined) ? e.oldData.Activado : e.newData.Activado,
-                                IdSeguridad: (e.newData.IdSeguridad == undefined) ? e.oldData.IdSeguridad : e.newData.IdSeguridad,
-
-                            })
-
-
-                            SrvUsuariosPerfil.Editar(ObjUsuariosPerfilActualizar).then(function (data) {
-
-                                var UsuariosPerfilActualizado =
-
-                                       {
-                                           Perfil: e.newData.Perfil,
-                                           Usuario: e.newData.Usuario,
-                                           Activado: e.newData.Activado,
-                                           IdSeguridad: e.newData.IdSeguridad,
-                                       }
-                            })
-                            LoadSwalBasic('success', 'Notificación', 'Usuario actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                        console.log("Actualizando " + txt_hgi_Usuario);
 
 
 
-                        }
+                        var ObjUsuariosPerfilActualizar = ({
+
+
+                            Perfil: txt_hgi_Usuario,
+                            Usuario: (e.newData.Usuario == undefined) ? e.oldData.Usuario : e.newData.Usuario,
+                            Activado: (e.newData.Activado == undefined) ? e.oldData.Activado : e.newData.Activado,
+                            IdSeguridad: (e.newData.IdSeguridad == undefined) ? e.oldData.IdSeguridad : e.newData.IdSeguridad,
+
+                        })
+
+
+                        SrvUsuariosPerfil.Editar(e.key, ObjUsuariosPerfilActualizar).then(function (data) {
+
+                            var UsuariosPerfilActualizado =
+
+                                   {
+                                       Perfil: txt_hgi_Usuario,
+                                       Usuario: e.newData.Usuario,
+                                       Activado: e.newData.Activado,
+                                       IdSeguridad: e.newData.IdSeguridad,
+
+                                   }
+                        })
+                        LoadSwalBasic('success', 'Notificación', 'Perfil actualizado correctamente.', 'btn btn-success', 'Aceptar');
 
                     },
 
@@ -372,7 +325,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                                 key: Data.IdSeguridad
 
                             }]);
-                            LoadSwalBasic('success', 'Notificación', 'Usuario eliminado correctamente.', 'btn btn-success', 'Aceptar');
+                            LoadSwalBasic('success', 'Notificación', 'Perfil eliminado correctamente.', 'btn btn-success', 'Aceptar');
                         })
 
                     },
@@ -397,25 +350,15 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
                         {
 
-                            //caption: "Usuario",
-                            //dataField: "Usuario",
-                            //dataType: "string",
-                            //validationRules: [{ type: "required", message: 'Es requerido seleccionar el usuario.', }],
-                            //lookup: {
-                            //    dataSource: lista_usuarios,
-                            //    valueExpr: "StrIdUsuario",
-                            //    displayExpr: "StrNombre"
-                            //}
-
-
                             dataField: 'Usuario',
                             caption: 'Usuario',
                             dataType: 'string',
-                            //lookup: {
-                            //    dataSource: lista_usuarios,
-                            //    valueExpr: "StrIdUsuario",
-                            //    displayExpr: "StrIdUsuario"
-                            //},
+                            validationRules: [{ type: "required", message: 'Es requerido seleccionar el usuario.', }],
+                            lookup: {
+                                dataSource: lista_perfil,
+                                valueExpr: "Descripcion",
+                                displayExpr: "Descripcion",
+                            },
 
 
                         }, {
@@ -423,7 +366,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                             caption: "Activado",
                             dataField: "Activado",
                             width: "20%",
-                            text: 1,
+                            value: "1"
 
                         }]
                 });
@@ -433,13 +376,9 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
         } else {
 
+            //Obtiene la información buscando por el perfil
+
             SrvUsuariosPerfil.ObtenerUsuario(txt_hgi_Perfil).then(function (response) {
-
-                //SrvUsuarios.Obtener().then(function (usuarios) {
-
-                //    lista_usuarios = usuarios;
-
-                //});
 
                 //AlmacenUsuariosPerfil = new DevExpress.data.ArrayStore({
                 //    key: "IdSeguridad",
@@ -501,130 +440,62 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                     // Insertar
                     onRowInserting: function (e) {
 
-                        console.log("Insertando " + e.data.Perfil);
-
-                        if (Datos_UsuariosPerfil_Perfil_Usuarios == "Perfil" || Datos_UsuariosPerfil_Perfil_Usuarios == undefined) {
-
-                            var ObjUsuariosPerfil = ({
-
-                                Perfil: txt_hgi_Perfil,
-                                Usuario: e.data.Usuario,
-                                Activado: e.data.Activado,
+                        console.log("Insertando " + txt_hgi_Usuario);
 
 
-                            });
+                        var ObjUsuariosPerfil = ({
 
-                            SrvUsuariosPerfil.Guardar(ObjUsuariosPerfil).then(function (data) {
-
-                                var nuevoUsuariosPerfil = [
-                            {
-
-                                Perfil: txt_hgi_Perfil,
-                                Usuario: e.data.Usuario,
-                                Activado: e.data.Activado,
-                                IdSeguridad: e.data.IdSeguridad
+                            Perfil: txt_hgi_Perfil,
+                            Usuario: e.data.Usuario,
+                            Activado: e.data.Activado,
 
 
-                            }];
-                                LoadSwalBasic('success', 'Notificación', 'Usuario almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                        });
 
-                            });
+                        SrvUsuariosPerfil.Guardar(ObjUsuariosPerfil).then(function (data) {
 
+                            var nuevoUsuariosPerfil = [
+                        {
 
-                        } else if (Datos_UsuariosPerfil_Perfil_Usuarios == "Usuario") {
-
-
-                            var ObjUsuariosPerfil = ({
-
-                                Perfil: txt_hgi_Usuario,
-                                Usuario: e.data.Usuario,
-                                Activado: e.data.Activado,
+                            Perfil: txt_hgi_Perfil,
+                            Usuario: e.data.Usuario,
+                            Activado: e.data.Activado,
+                            IdSeguridad: e.data.IdSeguridad
 
 
-                            });
+                        }];
+                            LoadSwalBasic('success', 'Notificación', 'Usuario almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
-                            SrvUsuariosPerfil.Guardar(ObjUsuariosPerfil).then(function (data) {
-
-                                var nuevoUsuariosPerfil = [
-                            {
-
-                                Perfil: txt_hgi_Usuario,
-                                Usuario: e.data.Usuario,
-                                Activado: e.data.Activado,
-                                IdSeguridad: e.data.IdSeguridad
-
-
-                            }];
-                                LoadSwalBasic('success', 'Notificación', 'Usuario almacenado correctamente.', 'btn btn-success', 'Aceptar');
-
-                            });
-
-                        }
-
+                        });
 
                     },
 
                     //Actualizar
                     onRowUpdating: function (e) {
-                        console.log("Actualizando " + e.newData.Perfil);
+
+                        var ObjUsuariosPerfilActualizar = ({
 
 
-                        if (Datos_UsuariosPerfil_Perfil_Usuarios == "Perfil" || Datos_UsuariosPerfil_Perfil_Usuarios == undefined) {
+                            Perfil: txt_hgi_Perfil,
+                            Usuario: (e.newData.Usuario == undefined) ? e.oldData.Usuario : e.newData.Usuario,
+                            Activado: (e.newData.Activado == undefined) ? e.oldData.Activado : e.newData.Activado,
+                            IdSeguridad: (e.newData.IdSeguridad == undefined) ? e.oldData.IdSeguridad : e.newData.IdSeguridad,
 
-                            var ObjUsuariosPerfilActualizar = ({
-
-
-                                Perfil: txt_hgi_Perfil,
-                                Usuario: (e.newData.Usuario == undefined) ? e.oldData.Usuario : e.newData.Usuario,
-                                Activado: (e.newData.Activado == undefined) ? e.oldData.Activado : e.newData.Activado,
-                                IdSeguridad: (e.newData.IdSeguridad == undefined) ? e.oldData.IdSeguridad : e.newData.IdSeguridad,
-
-                            })
+                        })
 
 
-                            SrvUsuariosPerfil.Editar(ObjUsuariosPerfilActualizar).then(function (data) {
+                        SrvUsuariosPerfil.Editar(e.key, ObjUsuariosPerfilActualizar).then(function (data) {
 
-                                var UsuariosPerfilActualizado =
+                            var UsuariosPerfilActualizado =
 
-                                       {
-                                           Perfil: e.newData.Perfil,
-                                           Usuario: e.newData.Usuario,
-                                           Activado: e.newData.Activado,
-                                           IdSeguridad: e.newData.IdSeguridad,
-                                       }
-                            })
-                            LoadSwalBasic('success', 'Notificación', 'Usuario actualizado correctamente.', 'btn btn-success', 'Aceptar');
-
-                        } else {
-
-                            var ObjUsuariosPerfilActualizar = ({
-
-
-                                Perfil: txt_hgi_Usuario,
-                                Usuario: (e.newData.Usuario == undefined) ? e.oldData.Usuario : e.newData.Usuario,
-                                Activado: (e.newData.Activado == undefined) ? e.oldData.Activado : e.newData.Activado,
-                                IdSeguridad: (e.newData.IdSeguridad == undefined) ? e.oldData.IdSeguridad : e.newData.IdSeguridad,
-
-                            })
-
-
-                            SrvUsuariosPerfil.Editar(ObjUsuariosPerfilActualizar).then(function (data) {
-
-                                var UsuariosPerfilActualizado =
-
-                                       {
-                                           Perfil: e.newData.Perfil,
-                                           Usuario: e.newData.Usuario,
-                                           Activado: e.newData.Activado,
-                                           IdSeguridad: e.newData.IdSeguridad,
-                                       }
-                            })
-                            LoadSwalBasic('success', 'Notificación', 'Usuario actualizado correctamente.', 'btn btn-success', 'Aceptar');
-
-
-
-                        }
-
+                                   {
+                                       Perfil: e.newData.Perfil,
+                                       Usuario: e.newData.Usuario,
+                                       Activado: e.newData.Activado,
+                                       IdSeguridad: e.newData.IdSeguridad,
+                                   }
+                        })
+                        LoadSwalBasic('success', 'Notificación', 'Usuario actualizada correctamente.', 'btn btn-success', 'Aceptar');
                     },
 
                     //Eliminar
@@ -660,25 +531,16 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
                         {
 
-                            //caption: "Usuario",
-                            //dataField: "Usuario",
-                            //dataType: "string",
-                            //validationRules: [{ type: "required", message: 'Es requerido seleccionar el usuario.', }],
-                            //lookup: {
-                            //    dataSource: lista_usuarios,
-                            //    valueExpr: "StrIdUsuario",
-                            //    displayExpr: "StrNombre"
-                            //}
-
 
                             dataField: 'Usuario',
                             caption: 'Usuario',
                             dataType: 'string',
-                            //lookup: {
-                            //    dataSource: lista_usuarios,
-                            //    valueExpr: "StrIdUsuario",
-                            //    displayExpr: "StrIdUsuario"
-                            //},
+                            validationRules: [{ type: "required", message: 'Es requerido seleccionar el usuario.', }],
+                            lookup: {
+                                dataSource: lista_usuarios,
+                                valueExpr: "Codigo",
+                                displayExpr: "Descripcion"
+                            },
 
 
                         }, {
@@ -686,22 +548,16 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                             caption: "Activado",
                             dataField: "Activado",
                             width: "20%",
-                            text: 1,
+                            value: "1"
 
                         }]
                 });
 
             });
-        }
-
-
-
-
-        $scope.TeclaEnterPerfilCTRL = function () {
-            //Obtener la información de la grid Usuarios.
-
 
         }
+
+
     }
 
 });

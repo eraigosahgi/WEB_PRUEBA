@@ -31,6 +31,17 @@
 		});
 	}
 
+
+    //Ontener todos los Usuarios sin permisos
+	this.ObtenerSinPermiso = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Consultar?valida_permiso=false').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Insertar/', data: datos, method: 'Post' }).then(function (response) {
 			return response.data;

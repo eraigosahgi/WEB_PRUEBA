@@ -124,7 +124,7 @@ namespace HGICtrlGeneral.Perfiles
         /// <param name="objeto">datos del objeto</param>
         /// <param name="codigo">código actual</param>
         /// <returns>objeto</returns>
-        public TblUsuariosXPerfil Actualizar(TblUsuariosXPerfil objeto)
+        public TblUsuariosXPerfil Actualizar(Guid IdSeguridad, TblUsuariosXPerfil objeto)
         {
             TblUsuariosXPerfil objeto_retorno = null;
 
@@ -138,7 +138,7 @@ namespace HGICtrlGeneral.Perfiles
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
-                //objeto_retorno.Usuario = objeto.Usuario;
+                objeto_retorno.Usuario = objeto.Usuario;
                 objeto_retorno.Activado = objeto.Activado;
 
                 objeto_retorno = this.Edit(objeto_retorno);

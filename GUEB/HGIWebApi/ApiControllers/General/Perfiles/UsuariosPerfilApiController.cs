@@ -180,7 +180,7 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
         [JwtAuthentication]
         [HttpPut]
         [Route("api/UsuariosPerfil/Actualizar")]
-        public HttpResponseMessage Actualizar(TblUsuariosXPerfil TblUsuariosXPerfil)
+        public HttpResponseMessage Actualizar(Guid IdSeguridad, TblUsuariosXPerfil TblUsuariosXPerfil)
         {
             try
             {
@@ -189,7 +189,7 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 
                 Ctrl_UsuariosPerfil _TblUsuariosXPerfil = new Ctrl_UsuariosPerfil(auth);
 
-                TblUsuariosXPerfil _UsuariosXPerfil = _TblUsuariosXPerfil.Actualizar(TblUsuariosXPerfil);
+                TblUsuariosXPerfil _UsuariosXPerfil = _TblUsuariosXPerfil.Actualizar(IdSeguridad, TblUsuariosXPerfil);
 
                 var resultado = new
                 {
