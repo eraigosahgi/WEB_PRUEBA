@@ -261,9 +261,9 @@ namespace HGICtrlGeneral
                 objeto.StrFormatoValorD = "n";
                 objeto.StrFormatoPorcentaje = "p";
                 objeto.StrFormatoValorContable = "n";
-                objeto.StrFormatoValorN = "n";
+                //objeto.StrFormatoValorN = "n";
                 objeto.StrFormatoCantidad = "n";
-                objeto.StrFormatoCantidadN = "n";
+                //objeto.StrFormatoCantidadN = "n";
                 objeto.StrFormatoPrecio = "n";
                 objeto.IntDecimalesCan = 2;
                 objeto.IntDecimalesPrecio = 2;
