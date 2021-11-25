@@ -84,7 +84,7 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/UsuariosPerfil/ConsultarUsuario")]
+        [Route("api/UsuariosPerfil/ConsultarPerfil")]
         public HttpResponseMessage Consultar_Perfil(string codigo)
         {
             try
@@ -125,6 +125,54 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 
         }
 
+        #region Consultar_Usuario
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/UsuariosPerfil/ConsultarUsuario")]
+        public HttpResponseMessage Consultar_Usuario(string codigo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_UsuariosPerfil _Usuario = new Ctrl_UsuariosPerfil(auth);
+
+                List<TblUsuariosXPerfil> usuario = _Usuario.Consultar_Usuario(codigo);
+
+                object resultado;
+                //Resultado de validación con permisos
+                resultado = usuario.Select(d => new
+                {
+                    d.IdSeguridad,
+                    d.Perfil,
+                    d.Usuario,
+                    d.Activado,
+
+                });
+
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+
+        #endregion
+
+
         #endregion
 
         #region Insertar
@@ -142,6 +190,55 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 
                 //Guardamos registro
                 TblUsuariosXPerfil _perfil = _UsuariosPerfil.Insertar(TblUsuariosXPerfil);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+
+                    Datos = new
+                    {
+                        TblUsuariosXPerfil.IdSeguridad,
+                        TblUsuariosXPerfil.Perfil,
+                        TblUsuariosXPerfil.Usuario,
+                        TblUsuariosXPerfil.Activado,
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region InsertarPerfil
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/UsuariosPerfil/InsertarPerfil")]
+        public HttpResponseMessage InsertarPerfil(TblUsuariosXPerfil TblUsuariosXPerfil)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                Ctrl_UsuariosPerfil _UsuariosPerfil = new Ctrl_UsuariosPerfil(auth);
+
+                //Guardamos registro
+                TblUsuariosXPerfil _perfil = _UsuariosPerfil.InsertarPerfil(TblUsuariosXPerfil);
 
                 //Generamos respuesta de la petición
                 var resultado = new

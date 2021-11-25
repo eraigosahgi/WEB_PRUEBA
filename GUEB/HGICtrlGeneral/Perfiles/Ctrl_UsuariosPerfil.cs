@@ -50,6 +50,19 @@ namespace HGICtrlGeneral.Perfiles
         }
 
 
+        public List<TblUsuariosXPerfil> Consultar_Usuario(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblUsuariosXPerfil
+                         where item.Usuario.Equals(codigo)
+                         select item).ToList();
+
+            return datos;
+        }
+
+
         #region ConsultarIdSeguridad
         /// <summary>
         /// Obtiene datos por código
@@ -91,6 +104,39 @@ namespace HGICtrlGeneral.Perfiles
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto</returns>
         public TblUsuariosXPerfil Insertar(TblUsuariosXPerfil objeto)
+        {
+            TblUsuariosXPerfil objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.Usuario);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+
+        #endregion Insertar
+
+        #region InsertarPerfil
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblUsuariosXPerfil InsertarPerfil(TblUsuariosXPerfil objeto)
         {
             TblUsuariosXPerfil objeto_retorno = null;
 

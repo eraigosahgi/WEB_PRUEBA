@@ -14,6 +14,15 @@ app.service('SrvUsuariosPerfil', function ($http, $location, $q) {
     }
 
 
+    this.ObtenerPerfil = function (codigo) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/UsuariosPerfil/ConsultarPerfil?codigo=' + codigo).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     this.ObtenerUsuario = function (codigo) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/UsuariosPerfil/ConsultarUsuario?codigo=' + codigo).then(function (response) {
             return response.data;
@@ -23,9 +32,23 @@ app.service('SrvUsuariosPerfil', function ($http, $location, $q) {
         });
     }
 
-    //Guardar Clase
+
+
+    //Guardar Usuario
     this.Guardar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/UsuariosPerfil/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+            //DevExpress.ui.notify("Producto Creado con exito", 'success', 3000);
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+
+    //Guardar Perfil
+    this.GuardarPerfil = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/UsuariosPerfil/InsertarPerfil/', data: datos, method: 'Post' }).then(function (response) {
             //DevExpress.ui.notify("Producto Creado con exito", 'success', 3000);
             return response.data;
         }, function (response) {

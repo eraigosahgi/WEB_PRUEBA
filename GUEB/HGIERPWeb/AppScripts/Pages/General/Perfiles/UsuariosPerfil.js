@@ -97,21 +97,6 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
 
 
-    //$("#BtnGuardar_Usuario_Perfil").dxButton({
-    //    text: "Guardar",
-    //    icon: "save",
-    //    type: "default",
-    //    onClick: function e (){
-
-    //        SrvUsuariosPerfil.ObtenerUsuario(txt_hgi_Perfil);
-
-    //    }
-    //});
-
-
-
-
-
     function LimpiarUsuariosPerfil() {
         UsuariosPerfil_Storage = [];
 
@@ -120,43 +105,86 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
             data: []
         });
 
+        if (Datos_UsuariosPerfil_Perfil_Usuarios == "Usuario") {
 
-        //Cargar Grid UsuariosPerfil
-        $("#gridUsuarios").dxDataGrid({
-            dataSource: {
-                store: AlmacenUsuariosPerfil,
-                reshapeOnPush: true
-            },
-            onToolbarPreparing: function (e) {
-                var dataGrid = e.component;
+            //Cargar Grid por Usuarios
+            $("#gridUsuarios").dxDataGrid({
+                dataSource: {
+                    store: AlmacenUsuariosPerfil,
+                    reshapeOnPush: true
+                },
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
 
-                e.toolbarOptions.items.unshift({
+                    e.toolbarOptions.items.unshift({
 
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        icon: "refresh", elementAttr: { title: "Actualizar" },
-                        onClick: function () {
-                            ObtenerUsuariosPerfil(txt_hgi_Perfil);
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                ObtenerUsuariosPerfil(txt_hgi_Usuario);
+                            }
                         }
-                    }
-                })
-            },
+                    })
+                },
 
-            columns: [
+                columns: [
 
-             {
-                 caption: "Usuario",
-                 dataField: "Usuario",
-                 dataType: "string",
+                 {
+                     caption: "Perfil",
+                     dataField: "Perfil",
+                     dataType: "string",
 
-             }, {
-                 caption: "Activado",
-                 dataField: "Activado",
-                 dataType: "int"
+                 }, {
+                     caption: "Activado",
+                     dataField: "Activado",
+                     dataType: "int"
 
-             }]
-        });
+                 }]
+            });
+
+
+        } else {
+
+            //Cargar Grid por Perfil
+            $("#gridUsuarios").dxDataGrid({
+                dataSource: {
+                    store: AlmacenUsuariosPerfil,
+                    reshapeOnPush: true
+                },
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
+
+                    e.toolbarOptions.items.unshift({
+
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                ObtenerUsuariosPerfil(txt_hgi_Perfil);
+                            }
+                        }
+                    })
+                },
+
+                columns: [
+
+                 {
+                     caption: "Usuario",
+                     dataField: "Usuario",
+                     dataType: "string",
+
+                 }, {
+                     caption: "Activado",
+                     dataField: "Activado",
+                     dataType: "int"
+
+                 }]
+            });
+        }
+
 
     }
 
@@ -169,7 +197,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
     SrvPerfiles.ObtenerSinPermiso().then(function (perfiles) {
 
         lista_perfil = perfiles;
-        LimpiarUsuariosPerfil(true);
+
 
     });
 
@@ -256,20 +284,20 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
                             var ObjUsuariosPerfil = ({
 
-                                Perfil: txt_hgi_Usuario,
-                                Usuario: e.data.Usuario,
+                                Usuario: txt_hgi_Usuario,
+                                Perfil: e.data.Perfil,
                                 Activado: e.data.Activado,
 
 
                             });
 
-                            SrvUsuariosPerfil.Guardar(ObjUsuariosPerfil).then(function (data) {
+                            SrvUsuariosPerfil.GuardarPerfil(ObjUsuariosPerfil).then(function (data) {
 
                                 var nuevoUsuariosPerfil = [
                             {
 
-                                Perfil: txt_hgi_Usuario,
-                                Usuario: e.data.Usuario,
+                                Usuario: txt_hgi_Usuario,
+                                Perfil: e.data.Perfil,
                                 Activado: e.data.Activado,
                                 IdSeguridad: e.data.IdSeguridad
 
@@ -350,14 +378,14 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
                         {
 
-                            dataField: 'Usuario',
-                            caption: 'Usuario',
+                            dataField: 'Perfil',
+                            caption: 'Perfil',
                             dataType: 'string',
-                            validationRules: [{ type: "required", message: 'Es requerido seleccionar el usuario.', }],
+                            validationRules: [{ type: "required", message: 'Es obligatorio seleccionar el perfil.', }],
                             lookup: {
                                 dataSource: lista_perfil,
-                                valueExpr: "Descripcion",
-                                displayExpr: "Descripcion",
+                                valueExpr: "Codigo",
+                                displayExpr: "Descripcion"
                             },
 
 
@@ -366,7 +394,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                             caption: "Activado",
                             dataField: "Activado",
                             width: "20%",
-                            value: "1"
+                            //value: "1"
 
                         }]
                 });
@@ -378,7 +406,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
             //Obtiene la información buscando por el perfil
 
-            SrvUsuariosPerfil.ObtenerUsuario(txt_hgi_Perfil).then(function (response) {
+            SrvUsuariosPerfil.ObtenerPerfil(txt_hgi_Perfil).then(function (response) {
 
                 //AlmacenUsuariosPerfil = new DevExpress.data.ArrayStore({
                 //    key: "IdSeguridad",
@@ -442,6 +470,11 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
                         console.log("Insertando " + txt_hgi_Usuario);
 
+
+                        if (e.data.Activado == undefined) {
+
+                            Activado: 1
+                        }
 
                         var ObjUsuariosPerfil = ({
 
@@ -535,7 +568,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                             dataField: 'Usuario',
                             caption: 'Usuario',
                             dataType: 'string',
-                            validationRules: [{ type: "required", message: 'Es requerido seleccionar el usuario.', }],
+                            validationRules: [{ type: "required", message: 'Es obligatorio seleccionar el usuario.', }],
                             lookup: {
                                 dataSource: lista_usuarios,
                                 valueExpr: "Codigo",
@@ -548,7 +581,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                             caption: "Activado",
                             dataField: "Activado",
                             width: "20%",
-                            value: "1"
+                            //value: 1
 
                         }]
                 });
