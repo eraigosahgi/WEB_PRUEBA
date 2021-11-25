@@ -280,6 +280,11 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
                         console.log("Insertando " + txt_hgi_Usuario);
 
+                        if (e.data.Activado == undefined) {
+
+                            e.data.Activado = 1
+                        }
+
                         {
 
                             var ObjUsuariosPerfil = ({
@@ -394,7 +399,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                             caption: "Activado",
                             dataField: "Activado",
                             width: "20%",
-                            //value: "1"
+                            value: 1
 
                         }]
                 });
@@ -468,12 +473,12 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                     // Insertar
                     onRowInserting: function (e) {
 
-                        console.log("Insertando " + txt_hgi_Usuario);
+                        console.log("Insertando " + txt_hgi_Perfil);
 
 
                         if (e.data.Activado == undefined) {
 
-                            Activado: 1
+                            e.data.Activado = 1
                         }
 
                         var ObjUsuariosPerfil = ({
@@ -581,7 +586,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                             caption: "Activado",
                             dataField: "Activado",
                             width: "20%",
-                            //value: 1
+                            value: 1
 
                         }]
                 });
