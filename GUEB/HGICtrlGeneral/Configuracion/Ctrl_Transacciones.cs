@@ -216,7 +216,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntCapCartera = objeto.IntCapCartera;
                     objeto_retorno.IntDefaultCartera = objeto.IntDefaultCartera;
                     objeto_retorno.IntSoloNeto = objeto.IntSoloNeto;
-
+                    objeto_retorno.IntCargarF8 = objeto.IntCargarF8;
 
 
                     //-- reglas
@@ -512,7 +512,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntFleteXCiudad = 0;
                     objeto.IntListaPreciosMinimo = 0;
                     objeto.IntMoneda = 0;
-                    objeto.IntCargarF8 = 0;
+                    //objeto.IntCargarF8 = 0;
                     objeto.IntAjuste = 0;
 
                     //Inventarios
