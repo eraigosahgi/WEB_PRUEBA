@@ -1,10 +1,81 @@
-﻿<!DOCTYPE html>
-<html>
-<head>
-    <title></title>
-	<meta charset="utf-8" />
-</head>
-<body>
+﻿<div class="card" ng-app="app" ng-controller="PermisosPerfilConsultaController">
 
-</body>
-</html>
+    <div class="card-body">
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="dx-field">
+                    <div class="dx-field-label">Perfil</div>
+                    <div class="dx-field-value">
+                        <div data-hgi-combo="PermisosPerfil_Perfil"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 text-right">
+                <div style="margin-right:20px; margin-bottom:20px; z-index:9999 ">
+                    <div id="BtnGuardarPermisosPerfil"></div>
+                </div>
+            </div>
+
+
+
+        </div>
+
+
+        <hr />
+
+        <div class="row">
+
+            <div class="col-md-12">
+
+                <!--Panel Encabezado del documento-->
+                <div class="menu dropdown-content wmin-xl- show">
+                    <ul class="nav nav-tabs ">
+                        <li class="nav-item"><a href="!#tabs_PerfilPermisos_geneal" id="tabs_PerfilPermisos_geneal" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i>Opciones Generales</a></li>
+                        <!--<li class="nav-item"><a href="!#Produccion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Producción</a></li>-->
+                    </ul>
+
+                    <div class="tab-content">
+                        <!--General-->
+                        <div class="tab-pane p-0 active" id="tabs_PerfilPermisos_geneal">
+
+                            <div class="col-md-12">
+
+
+                                <div class="col-md-12" style="margin-top: 3%">
+                                    <label>Permisos de Perfil:</label>
+                                    <div class="loadpanel"></div>
+                                    <div id="treeListOpcionesPermisos" dx-tree-list="treeListOpcionesPermisos">
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+
+
+
+
+                            <div id="summary_permisos_Perfil"></div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+
+
+
+
+
+
+    </div>
+
+
+
+</div>

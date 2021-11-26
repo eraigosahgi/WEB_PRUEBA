@@ -155,6 +155,11 @@ app.config(function ($routeProvider) {
 	.when("/Usuarios", {
 	    templateUrl: '/Views/Pages/General/Usuarios/UsuariosConsulta.html'
 	})
+
+	.when("/PermisosPerfil", {
+	    templateUrl: '/Views/Pages/General/Perfiles/PermisosPerfilConsulta.html'
+	})
+
 	.when("/UsuariosPermisos", {
 	    templateUrl: '/Views/Pages/General/Usuarios/UsuariosPermisos.html'
 	})
