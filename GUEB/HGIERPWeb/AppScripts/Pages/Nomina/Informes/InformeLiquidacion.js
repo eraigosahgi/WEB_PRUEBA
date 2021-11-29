@@ -904,6 +904,32 @@
 			dataGrid._options.dataSource[6].Texto = valor;
 		}
 
+		function asignarValorComboTabla(ID, Valor) {
+
+			switch (ID) {
+				case 1:
+					Set_Lista_Filtro_1(Valor);
+					break;
+				case 2:
+					Set_Lista_Filtro_2(Valor);
+					break;
+				case 3:
+					Set_Lista_Filtro_3(Valor);
+					break;
+				case 4:
+					Set_Lista_Filtro_4(Valor);
+					break;
+				case 5:
+					Set_Lista_Filtro_5(Valor);
+					break;
+				case 6:
+					Set_Lista_Filtro_6(Valor);
+					break;
+				case 7:
+					Set_Lista_Filtro_7(Valor);
+					break;
+			}
+		}
 	});
 
 	data_campos = [

@@ -370,9 +370,9 @@ namespace HGICtrlGeneral
                 objeto.IntGridAltoTit = 30;
                 objeto.IntGridAltoFila = 20;
                 objeto.IntGridAltoAnchar = true;
-                objeto.StrFormatoIValor = "#,###";
-                objeto.StrFormatoICantidad = "#,###";
-                objeto.StrFormatoIPrecio = "#,###";
+                //objeto.StrFormatoIValor = "#,###";
+                //objeto.StrFormatoICantidad = "#,###";
+                //objeto.StrFormatoIPrecio = "#,###";
                 objeto.StrDocParametro1 = "Parametro 1";
                 objeto.StrProductoParametro1 = "Parametro 1";
                 objeto.StrProductoParametro2 = "Parametro2";
@@ -459,8 +459,11 @@ namespace HGICtrlGeneral
 
                 //Campos pestaña General
                 objeto_retorno.IntModoGral = objeto.IntModoGral;
+				objeto_retorno.StrFormatoIValor = objeto.StrFormatoIValor;
+				objeto_retorno.StrFormatoICantidad = objeto.StrFormatoICantidad;
+				objeto_retorno.StrFormatoIPrecio = objeto.StrFormatoIPrecio;
 
-                if (this.autenticacion.App_Codigo == 23)
+				if (this.autenticacion.App_Codigo == 23)
                 {
                     //Campos pestaña Admin/General
                     objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;

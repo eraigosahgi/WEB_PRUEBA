@@ -21,6 +21,8 @@ namespace HGICtrlFormatos.Informes
 			string StrSql = "";
 			//AMTR GrupoReporte.ValidaGrupos();
 			var VCampos = new Cl_VariablesGlobales.CamposInf[14];
+			Cl_VariablesGlobales.FormatoIValor = tblempresa.StrFormatoIValor;
+			Cl_VariablesGlobales.FormatoICantidad = tblempresa.StrFormatoICantidad;
 
 			//VCampos[1].Izquierda = 420;
 			//VCampos[1].Ancho = 80;
