@@ -344,11 +344,13 @@ namespace HGIWebApi.ApiControllers.Contable.Procesos
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
+				Ctrl_ParCierreAnual _controlador = new Ctrl_ParCierreAnual(auth);
+
 				//Proceso de cierre Anual
-				///------------------------------------
+				string respuesta = _controlador.Procesar(grupo, comprobante, documento, fecha, detalle, tercero, detalle_descripcion);
 
 				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, "Cierre Anual");
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 
 			}
 			catch (ExcepcionHgi e)

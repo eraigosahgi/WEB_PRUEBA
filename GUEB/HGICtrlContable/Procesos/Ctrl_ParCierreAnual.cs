@@ -226,29 +226,44 @@ namespace HGICtrlContable.Procesos
 					throw new ApplicationException("Fecha del documento no pertenece al periodo");
 				}
 
-				//Se guarda el encabezado del documento
-				objeto_bd.StrComprobante = comprobante;
-				objeto_bd.IntDocumento = documento;
-				objeto_bd.DatFecha = fecha;
-
 				try
 				{
-					objeto_bd = ctrlcondocumentos.Insertar(objeto_bd);
+
+					Ctrl_ProcesosContable controlador_contable = new Ctrl_ProcesosContable(autenticacion);
+
+					controlador_contable.Cierre_Anual(grupo, comprobante, documento, fecha.Date, detalle, tercero, detalle_descripcion);
+
 				}
-				catch (ExcepcionHgi e)
+				catch (Exception exc)
 				{
-					string mensaje_adicional = string.Format("Se presentó inconvenientes guardando el documento. Detalle: {0}", e.Excepcion.Message);
-
-					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				 
 				}
 
-				//Generar proceso para insertar informacion en el detalle
-				List<TblParCierreAnual> parametros_cierre = Consultar();
+				respuesta = "Proceso Concluido";
 
-				foreach (TblParCierreAnual item in parametros_cierre)
-				{
-					
-				}
+				//Se guarda el encabezado del documento
+				//objeto_bd.StrComprobante = comprobante;
+				//objeto_bd.IntDocumento = documento;
+				//objeto_bd.DatFecha = fecha;
+
+				//try
+				//{
+				//	objeto_bd = ctrlcondocumentos.Insertar(objeto_bd);
+				//}
+				//catch (ExcepcionHgi e)
+				//{
+				//	string mensaje_adicional = string.Format("Se presentó inconvenientes guardando el documento. Detalle: {0}", e.Excepcion.Message);
+
+				//	ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				//}
+
+				////Generar proceso para insertar informacion en el detalle
+				//List<TblParCierreAnual> parametros_cierre = Consultar();
+
+				//foreach (TblParCierreAnual item in parametros_cierre)
+				//{
+
+				//}
 
 
 
