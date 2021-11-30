@@ -226,18 +226,9 @@ namespace HGICtrlContable.Procesos
 					throw new ApplicationException("Fecha del documento no pertenece al periodo");
 				}
 
-				try
-				{
+				Ctrl_ProcesosContable controlador_contable = new Ctrl_ProcesosContable(autenticacion);
 
-					Ctrl_ProcesosContable controlador_contable = new Ctrl_ProcesosContable(autenticacion);
-
-					controlador_contable.Cierre_Anual(grupo, comprobante, documento, fecha.Date, detalle, tercero, detalle_descripcion);
-
-				}
-				catch (Exception exc)
-				{
-				 
-				}
+				controlador_contable.Cierre_Anual(grupo, comprobante, documento, fecha.Date, detalle, tercero, detalle_descripcion);
 
 				respuesta = "Proceso Concluido";
 
