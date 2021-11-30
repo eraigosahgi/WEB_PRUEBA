@@ -376,7 +376,16 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 2420512.
+        ///   Busca una cadena traducida similar a 2420541.
+        /// </summary>
+        internal static string ConPerfiles {
+            get {
+                return ResourceManager.GetString("ConPerfiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2430542.
         /// </summary>
         internal static string ConPermisosXUsuario {
             get {
@@ -426,6 +435,15 @@ namespace HGIWebApi.Properties {
         internal static string ConUsuarios {
             get {
                 return ResourceManager.GetString("ConUsuarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2420543.
+        /// </summary>
+        internal static string ConUsuariosxPerfil {
+            get {
+                return ResourceManager.GetString("ConUsuariosxPerfil", resourceCulture);
             }
         }
         
@@ -880,6 +898,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2530541.
+        /// </summary>
+        internal static string NomPerfiles {
+            get {
+                return ResourceManager.GetString("NomPerfiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2530512.
         /// </summary>
         internal static string NomPermisosXUsuario {
@@ -921,6 +948,15 @@ namespace HGIWebApi.Properties {
         internal static string NomUsuarios {
             get {
                 return ResourceManager.GetString("NomUsuarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530543.
+        /// </summary>
+        internal static string NomUsuariosXPerfil {
+            get {
+                return ResourceManager.GetString("NomUsuariosXPerfil", resourceCulture);
             }
         }
         

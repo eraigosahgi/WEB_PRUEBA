@@ -18,6 +18,31 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
     {
         private string CodigoOpcion = CodigosPermisos.Perfiles;
 
+
+        #region ActualizarPermisoAplicacion
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 25:
+                    CodigoOpcion = CodigosPermisos.NomPerfiles;//Permiso Nomina
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Perfiles; //Permiso administrativo
+                    break;
+                case 24:
+                    CodigoOpcion = CodigosPermisos.ConPerfiles; //Permiso Contabilidad
+                    break;
+            }
+        }
+        #endregion
+
         #region Consultar
         // GET: api/Perfiles
         [JwtAuthentication]
@@ -27,6 +52,8 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Perfiles _perfiles = new Ctrl_Perfiles(auth);
@@ -91,6 +118,8 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_Perfiles _perfiles = new Ctrl_Perfiles(auth);
@@ -138,6 +167,8 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Perfiles _perfiles = new Ctrl_Perfiles(auth);
@@ -185,6 +216,7 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
         {
             try
             {
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -232,6 +264,7 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
         {
             try
             {
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 

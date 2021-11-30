@@ -17,6 +17,30 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
     {
         private string CodigoOpcion = CodigosPermisos.UsuariosxPerfil;
 
+        #region ActualizarPermisoAplicacion
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 25:
+                    CodigoOpcion = CodigosPermisos.NomUsuariosXPerfil;//Permiso Nomina
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.UsuariosxPerfil; //Permiso administrativo
+                    break;
+                case 24:
+                    CodigoOpcion = CodigosPermisos.ConUsuariosxPerfil; //Permiso Contabilidad
+                    break;
+            }
+        }
+        #endregion
+
         #region Consultar
         // GET: api/UsuariosPerfil
         [JwtAuthentication]
@@ -26,6 +50,9 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
         {
             try
             {
+
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_UsuariosPerfil _UsuariosPerfil = new Ctrl_UsuariosPerfil(auth);
@@ -89,6 +116,8 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 Ctrl_UsuariosPerfil _Usuario= new Ctrl_UsuariosPerfil(auth);
@@ -184,6 +213,8 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_UsuariosPerfil _UsuariosPerfil = new Ctrl_UsuariosPerfil(auth);
@@ -233,6 +264,8 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_UsuariosPerfil _UsuariosPerfil = new Ctrl_UsuariosPerfil(auth);
@@ -282,6 +315,8 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
             try
             {
 
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_UsuariosPerfil _TblUsuariosXPerfil = new Ctrl_UsuariosPerfil(auth);
@@ -329,7 +364,7 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
         {
             try
             {
-
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
