@@ -284,6 +284,7 @@
     <Compile Include="ApiControllers\General\Transacciones\TransaccionesApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\OpcionesPorUsuarioApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\UsuariosApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Configuracion\NoLiquidablesApiController.cs" />
     <Compile Include="ApiControllers\Nomina\NominaE\DocumentosNominaElectronicaApiController.cs" />
     <Compile Include="Controllers\HGIServiciosWeb\Ctrl_ValidacionesAplicativo.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\CalendarioNomApiController.cs" />

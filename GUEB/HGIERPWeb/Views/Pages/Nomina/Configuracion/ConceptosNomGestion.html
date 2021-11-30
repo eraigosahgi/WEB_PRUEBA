@@ -1,236 +1,255 @@
 ﻿<div class="demo-container" ng-app="app" ng-controller="GestionConceptosNomController" id="GestionConceptosNomController">
 
 
-	<form id="frmProducto">
-		<div class="card-body">
+    <form id="frmProducto">
+        <div class="card-body">
 
-			<!--CAMPOS PRINCIPALES-->
-			<div class="row">
-				<div class="col-md-6">
-					<div class="dx-field">
-						<div class="dx-field-label">Código<span class="text-danger" style="margin-left:1%">*</span></div>
-						<div class="dx-field-value">
-							<div id="txtConceptosNom_StrIdConcepto"></div>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-6">
-					<div class="dx-field">
-						<div class="dx-field-label">Concepto DIAN<span class="text-danger" style="margin-left:1%">*</span></div>
-						<div class="dx-field-value">
-							<div data-hgi-combo="txtConceptosNom_StrCodigoDian"></div>
-						</div>
-					</div>
-				</div>
-				<br /><br />
-				<div class="col-md-6">
-					<div class="dx-field">
-						<div class="dx-field-label">Descripción<span class="text-danger" style="margin-left:1%">*</span></div>
-						<div class="dx-field-value">
-							<div id="txtConceptosNom_StrDescripcion"></div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<!--/CAMPOS PRINCIPALES-->
-			<hr />
-
-
-			<div class="menu dropdown-content wmin-xl- show">
-				<ul class="nav nav-tabs ">
-					<li class="nav-item"><a href="!#Tab_ConceptosNom_Content_General"  id="Tab_ConceptosNom_General"class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-					<li class="nav-item"><a href="!#Tab_ConceptosNom_Content_BaseAcumulados"  id="Tab_ConceptosNom_BaseAcumulados"class="nav-link border-left-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Base Acumulados</a></li>
-				</ul>
-
-				<div class="tab-content">
-
-					<!-- Pestaña General-->
-					<div class="tab-pane p-0 active" id="Tab_ConceptosNom_Content_General">
-
-						<div class="row">
-
-							<div class="col-md-6">
-
-								<div class="dx-field">
-									<div class="dx-field-label">Tipo liquidación</div>
-									<div class="dx-field-value">
-										<div data-hgi-combo="txtConceptosNom_IntFormaLiquida"></div>
-									</div>
-								</div>
-
-								<div class="row">
-									<div class="col-md-4" id="PnltxtConceptosNom_IntRecargo">
-										<div class="dx-field">
-											<div class="dx-field-label">Porcentaje</div>
-											<div class="dx-field-value">
-												<div id="txtConceptosNom_IntRecargo"></div>
-											</div>
-										</div>
-									</div>
-									<div class="col-md-4" id="PnltxtConceptosNom_IntValor">
-										<div class="dx-field">
-											<div class="dx-field-label">Valor</div>
-											<div class="dx-field-value">
-												<div id="txtConceptosNom_IntValor"></div>
-											</div>
-										</div>
-									</div>
-									<div class="col-md-4" id="PnltxtConceptosNom_IntBase">
-										<div class="dx-field">
-											<div class="dx-field-label">Base</div>
-											<div class="dx-field-value">
-												<div id="txtConceptosNom_IntBase"></div>
-											</div>
-										</div>
-									</div>
-								</div>
-
-								<div class="dx-field" style="margin-top: 1%" id="PnltxtConceptosNom_IntValorBase">
-									<div class="dx-field-label">Valor base</div>
-									<div class="dx-field-value">
-										<div data-hgi-combo="txtConceptosNom_IntValorBase"></div>
-									</div>
-								</div>
-
-							</div>
-
-							<div class="col-md-1">
-							</div>
-
-							<div class="col-md-5">
-
-								<div class="dx-field">
-									<div class="dx-field-label">Tipo</div>
-									<div class="dx-field-value">
-										<div data-hgi-combo="txtConceptosNom_IntTipoConcepto"></div>
-									</div>
-								</div>
-
-								<div class="row">
-
-									<div class="col-md-6">
-										<div class="dx-field">
-											<div class="dx-field-label">En periodo</div>
-											<div class="dx-field-value">
-												<div id="txtConceptosNom_IntPeriodicidad"></div>
-											</div>
-										</div>
-
-										<div class="dx-field">
-											<div class="dx-field-label">Prioridad</div>
-											<div class="dx-field-value">
-												<div id="txtConceptosNom_IntPrioridad"></div>
-											</div>
-										</div>
-									</div>
-
-									<div class="col-md-6">
-										<div id="txtConceptosNom_IntEstado"></div>
-										<br /><br />
-										<label class="font-weight-semibold">Horas</label>
-										<div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
-										<div id="txtConceptosNom_IntOperacionHoras"></div>
-									</div>
-
-								</div>
-
-							</div>
-
-						</div>
-
-						<br /><br />
-
-						<div class="row">
-
-							<div class="col-md-6">
-								<div id="txtConceptosNom_IntRestaHorasBase"></div>
-							</div>
-
-							<div class="col-md-1">
-							</div>
-
-							<div class="col-md-5">
-								<div class="dx-field">
-									<div class="dx-field-label">Periodicidad</div>
-									<div class="dx-field-value">
-										<div data-hgi-combo="txtConceptosNom_StrPeriodicidad"></div>
-									</div>
-								</div>
-								<div class="dx-field">
-									<div class="dx-field-label">Grupo</div>
-									<div class="dx-field-value">
-										<div data-hgi-combo="txtConceptosNom_IntGrupo"></div>
-									</div>
-								</div>
-								<div class="dx-field">
-									<div class="dx-field-label">Ausentismo</div>
-									<div class="dx-field-value">
-										<div data-hgi-combo="txtConceptosNom_IntTipoAusentismo"></div>
-									</div>
-								</div>
-								<div class="dx-field" id="PnltxtConceptosNom_IntPorcentajeBase">
-									<div class="dx-field-label">Porcentaje base</div>
-									<div class="dx-field-value">
-										<div id="txtConceptosNom_IntPorcentajeBase"></div>
-									</div>
-								</div>
-							</div>
-
-						</div>
-
-						<hr />
-
-						<div class="row" id="PnlgridConceptosNom" style="margin-left:5% !important;margin-right:5% !important">
-							<div class="col-md-4">
-								<div id="gridConceptosNom_Origen"></div>
-							</div>
-
-							<div class="col-md-4 text-center">
-								<div id="BtnConceptosNom_AddItem"></div><br /><br />
-								<div id="BtnConceptosNom_AddAll"></div><br /><br />
-								<div id="BtnConceptosNom_RemoveItem"></div><br /><br />
-								<div id="BtnConceptosNom_RemoveAll"></div>
-							</div>
-
-							<div class="col-md-4">
-								<div id="gridConceptosNom_Destino"></div>
-							</div>
-						</div>
-
-					</div>
-					<!--/Pestaña General-->
-
-					<!-- Pestaña Base Acumulados-->
-					<div class="tab-pane p-0" id="Tab_ConceptosNom_Content_BaseAcumulados">
-						<div class="row">
-							<div class="col-md-3">
-								<label class="font-weight-semibold">Operación</label>
-								<div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
-								<div id="txtConceptosNom_IntOperacion"></div>
-							</div>
-						</div>
-					</div>
-					<!--/Pestaña Base Acumulados-->
-
-				</div>
-
-			</div>
+            <!--CAMPOS PRINCIPALES-->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="dx-field">
+                        <div class="dx-field-label">Código<span class="text-danger" style="margin-left:1%">*</span></div>
+                        <div class="dx-field-value">
+                            <div id="txtConceptosNom_StrIdConcepto"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="dx-field">
+                        <div class="dx-field-label">Concepto DIAN<span class="text-danger" style="margin-left:1%">*</span></div>
+                        <div class="dx-field-value">
+                            <div data-hgi-combo="txtConceptosNom_StrCodigoDian"></div>
+                        </div>
+                    </div>
+                </div>
+                <br /><br />
+                <div class="col-md-6">
+                    <div class="dx-field">
+                        <div class="dx-field-label">Descripción<span class="text-danger" style="margin-left:1%">*</span></div>
+                        <div class="dx-field-value">
+                            <div id="txtConceptosNom_StrDescripcion"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/CAMPOS PRINCIPALES-->
+            <hr />
 
 
-			<!--BOTONES-->
-			<div class="row">
-				<div id="summary_ConceptosNom"></div>
+            <div class="menu dropdown-content wmin-xl- show">
+                <ul class="nav nav-tabs ">
+                    <li class="nav-item"><a href="!#Tab_ConceptosNom_Content_General" id="Tab_ConceptosNom_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                    <li class="nav-item"><a href="!#Tab_ConceptosNom_Content_BaseAcumulados" id="Tab_ConceptosNom_BaseAcumulados" class="nav-link border-left-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Base Acumulados</a></li>
+                    <li class="nav-item"><a href="!#Tab_ConceptosNom_Content_NoLiquidables" id="Tab_ConceptosNom_NoLiquidables" class="nav-link border-left-0" data-toggle="tab"><i class="icon-compose mr-2"></i> No Liquidables</a></li>
+                </ul>
+
+                <div class="tab-content">
+
+                    <!-- Pestaña General-->
+                    <div class="tab-pane p-0 active" id="Tab_ConceptosNom_Content_General">
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Tipo liquidación</div>
+                                    <div class="dx-field-value">
+                                        <div data-hgi-combo="txtConceptosNom_IntFormaLiquida"></div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4" id="PnltxtConceptosNom_IntRecargo">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Porcentaje</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtConceptosNom_IntRecargo"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4" id="PnltxtConceptosNom_IntValor">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Valor</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtConceptosNom_IntValor"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4" id="PnltxtConceptosNom_IntBase">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Base</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtConceptosNom_IntBase"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="dx-field" style="margin-top: 1%" id="PnltxtConceptosNom_IntValorBase">
+                                    <div class="dx-field-label">Valor base</div>
+                                    <div class="dx-field-value">
+                                        <div data-hgi-combo="txtConceptosNom_IntValorBase"></div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-1">
+                            </div>
+
+                            <div class="col-md-5">
+
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Tipo</div>
+                                    <div class="dx-field-value">
+                                        <div data-hgi-combo="txtConceptosNom_IntTipoConcepto"></div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col-md-6">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">En periodo</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtConceptosNom_IntPeriodicidad"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Prioridad</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtConceptosNom_IntPrioridad"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div id="txtConceptosNom_IntEstado"></div>
+                                        <br /><br />
+                                        <label class="font-weight-semibold">Horas</label>
+                                        <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                        <div id="txtConceptosNom_IntOperacionHoras"></div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <br /><br />
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <div id="txtConceptosNom_IntRestaHorasBase"></div>
+                            </div>
+
+                            <div class="col-md-1">
+                            </div>
+
+                            <div class="col-md-5">
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Periodicidad</div>
+                                    <div class="dx-field-value">
+                                        <div data-hgi-combo="txtConceptosNom_StrPeriodicidad"></div>
+                                    </div>
+                                </div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Grupo</div>
+                                    <div class="dx-field-value">
+                                        <div data-hgi-combo="txtConceptosNom_IntGrupo"></div>
+                                    </div>
+                                </div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Ausentismo</div>
+                                    <div class="dx-field-value">
+                                        <div data-hgi-combo="txtConceptosNom_IntTipoAusentismo"></div>
+                                    </div>
+                                </div>
+                                <div class="dx-field" id="PnltxtConceptosNom_IntPorcentajeBase">
+                                    <div class="dx-field-label">Porcentaje base</div>
+                                    <div class="dx-field-value">
+                                        <div id="txtConceptosNom_IntPorcentajeBase"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <hr />
+
+                        <div class="row" id="PnlgridConceptosNom" style="margin-left:5% !important;margin-right:5% !important">
+                            <div class="col-md-4">
+                                <div id="gridConceptosNom_Origen"></div>
+                            </div>
+
+                            <div class="col-md-4 text-center">
+                                <div id="BtnConceptosNom_AddItem"></div><br /><br />
+                                <div id="BtnConceptosNom_AddAll"></div><br /><br />
+                                <div id="BtnConceptosNom_RemoveItem"></div><br /><br />
+                                <div id="BtnConceptosNom_RemoveAll"></div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div id="gridConceptosNom_Destino"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!--/Pestaña General-->
+                    <!-- Pestaña Base Acumulados-->
+                    <div class="tab-pane p-0" id="Tab_ConceptosNom_Content_BaseAcumulados">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="font-weight-semibold">Operación</label>
+                                <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                <div id="txtConceptosNom_IntOperacion"></div>
+                            </div>
+                        </div>
 
 
-				<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-					<div id="BtnCancelarConceptosNom"></div>
-					<div id="BtnGuardarConceptosNom"></div>
-				</div>
-			</div>
-			<!--/BOTONES-->
+                    </div>
 
-		</div>
-	</form>
+
+                    <!--/Pestaña Base Acumulados-->
+                    <br />
+                    <div class="tab-pane p-0" id="Tab_ConceptosNom_Content_NoLiquidables">
+                        <div class="row">
+                            <div class="col-md-12" style="width:500px; height:300px">
+                                <div id="Panel_ConceptosNom_NoLiquidables">
+                                    <div id="card-body">
+                                        <div id="GridConceptosNom_NoLiquidables"></div>
+                                    </div>
+
+                                </div>
+                            </div>  
+                        </div>
+                    </div>
+
+                    <!--/Pestaña No Liquidables-->
+
+                </div>
+
+            </div>
+
+
+            <!--BOTONES-->
+            <div class="row">
+                <div id="summary_ConceptosNom"></div>
+
+
+                <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                    <div id="BtnCancelarConceptosNom"></div>
+                    <div id="BtnGuardarConceptosNom"></div>
+                </div>
+            </div>
+            <!--/BOTONES-->
+
+        </div>
+    </form>
 
 
 </div>

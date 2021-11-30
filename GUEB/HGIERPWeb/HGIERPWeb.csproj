@@ -343,6 +343,7 @@
     <Content Include="AppScripts\Services\Nomina\Configuracion\SrvConceptosNom.js" />
     <Content Include="AppScripts\Services\Nomina\Configuracion\SrvConceptosNomDIAN.js" />
     <Content Include="AppScripts\Services\Nomina\Configuracion\SrvFestivos.js" />
+    <Content Include="AppScripts\Services\Nomina\Configuracion\SrvNoLiquidables.js" />
     <Content Include="AppScripts\Services\Nomina\Herramientas\Administracion\SrvParametrosAno.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvEmpleados.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvEmpleadosContratos.js" />
