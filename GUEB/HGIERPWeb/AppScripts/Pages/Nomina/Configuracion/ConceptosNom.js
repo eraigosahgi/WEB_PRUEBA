@@ -798,6 +798,8 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         limpiarConceptoNom();
         HabilitarCampos();
         Proceso = "Nuevo";
+        $("#GridConceptosNom_NoLiquidables").dxDataGrid({ visible: false });
+        $("#Tab_ConceptosNom_NoLiquidables").hide();
         CambiarTabConceptos("General");
         $('input[accesskey="txtConceptosNom_StrIdConcepto"]').attr('id', 'txtConceptosNom_StrIdConcepto');
         setTimeout(function () {
@@ -811,7 +813,11 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         CodigoConceptoNomGlobal = data.StrIdConcepto;
         Proceso = "Editar";
 
-        $("#GridConceptosNom_NoLiquidables").show();
+        $("#Tab_ConceptosNom_NoLiquidables").show();
+
+
+
+        $("#GridConceptosNom_NoLiquidables").dxDataGrid({ visible: true });
 
         Limpiar(data.StrIdConcepto);
 
