@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using FworkHgi;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -39,6 +40,23 @@ namespace HGICtrlAdministrativo.Informes
 			}
 		}
 
+
+
+		public double ConsultarInventario(string codigo_producto, string codigo_bodega, string codigo_lote, string codigo_talla, string codigo_color)
+		{
+			try
+			{
+
+				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+				proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			
+				return Cl_FuncionesBD.GetInventarioSaldo(codigo_producto, codigo_lote, codigo_talla, codigo_color, codigo_bodega, "0", false, false, false, true);
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
 
 		#endregion
 
