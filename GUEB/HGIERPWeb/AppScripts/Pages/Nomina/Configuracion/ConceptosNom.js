@@ -1513,12 +1513,6 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
         SrvNoLiquidables.ObtenerPorCodigo(codigo).then(function (response) {
 
-            //AlmacenEmpleadosContratos = new DevExpress.data.ArrayStore({s
-            //    key: "IdSeguridad",
-            //    data: response
-            //});
-
-            //Cargar Grid gridContratos
 
             $("#GridConceptosNom_NoLiquidables").dxDataGrid({
                 dataSource: response,
@@ -1547,7 +1541,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                 },
                 "export": {
                     enabled: true,
-                    fileName: "Contratos",
+                    fileName: "No Liquidables",
                     id: "BtnExportar",
                     allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
                 },
@@ -1577,7 +1571,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                 onRowInserting: function (e) {
 
 
-                    var ObjContratosEmpleado = ({
+                    var ObjEmpleado = ({
 
                         StrRegimen: "*",
                         StrCargo: "*",
@@ -1590,9 +1584,9 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
                     });
 
-                    SrvNoLiquidables.Guardar(ObjContratosEmpleado).then(function (data) {
+                    SrvNoLiquidables.Guardar(ObjEmpleado).then(function (data) {
 
-                        var nuevoContratosEmpleado = [
+                        var nuevoEmpleado = [
                     {
                         StrRegimen: e.data.StrRegimen,
                         StrCargo: e.data.StrCargo,
@@ -1610,7 +1604,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                 //Actualizar
                 onRowUpdating: function (e) {
 
-                    var ObjContratosEmpleadoActualizar = ({
+                    var ObjEmpleadoActualizar = ({
 
                         StrRegimen: "*",
                         StrCargo: "*",
@@ -1623,9 +1617,9 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
                     })
 
-                    SrvNoLiquidables.Editar(e.key, ObjContratosEmpleadoActualizar).then(function (data) {
+                    SrvNoLiquidables.Editar(e.key, ObjEmpleadoActualizar).then(function (data) {
 
-                        var ContratosEmpleadoActualizado =
+                        var EmpleadoActualizado =
 
                                {
 
@@ -1645,7 +1639,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                 onRowRemoved: function (e) {
 
                     SrvNoLiquidables.Eliminar(e.data.IdSeguridad).then(function (Data) {
-                        AlmacenEmpleadosContratos.push([{
+                        AlmacenNoLiquidables.push([{
                             type: "remove",
                             key: Data.IdSeguridad
 

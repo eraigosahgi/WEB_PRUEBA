@@ -34,14 +34,14 @@ Datos_Empleado_Mail = "",
 Datos_Empleado_IntEstado = 0,
 Datos_Empleado_IntHorasDia = 0,
 Datos_Empleado_StrTipoSalario = "",
-Datos_Empleado_IntContratoActual = 0;
-Datos_Empleado_IntSubTipoCotizante = 0;
-Datos_Empleado_IntSalarioIntegral = 0;
-Datos_Empleado_IntPagaTransporte = 0;
-Datos_Empleado_IntRiesgoAFP = 0;
-Datos_Empleado_Cuenta = "";
-Datos_Empleado_TipoCuenta = 0;
-Datos_IdSeguridad = "";
+Datos_Empleado_IntContratoActual = 0,
+Datos_Empleado_IntSubTipoCotizante = 0,
+Datos_Empleado_IntSalarioIntegral = 0,
+Datos_Empleado_IntPagaTransporte = 0,
+Datos_Empleado_IntRiesgoAFP = 0,
+Datos_Empleado_Cuenta = "",
+Datos_Empleado_TipoCuenta = 0,
+Datos_IdSeguridad = "",
 Proceso = "Nuevo";
 
 
@@ -1092,6 +1092,12 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 onRowInserting: function (e) {
 
 
+                    if (e.data.IntEstado == undefined) {
+
+                        e.data.IntEstado = 1
+                    }
+
+
                     var ObjContratosEmpleados = ({
 
                         IntContrato: e.data.IntContrato,
@@ -1276,7 +1282,8 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                           dataField: "IntEstado",
                           dataType: "int",
                           width: "10%",
-                          validationRules: [{ type: "required", message: 'Es requerido el estado.', }],
+                          value: 1,
+                          //validationRules: [{ type: "required", message: 'Es requerido el estado.', }],
 
                       }, {
                           caption: "Motivo Retiro",
