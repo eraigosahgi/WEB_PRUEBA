@@ -156,10 +156,6 @@ app.config(function ($routeProvider) {
 	    templateUrl: '/Views/Pages/General/Usuarios/UsuariosConsulta.html'
 	})
 
-	.when("/PermisosPerfil", {
-	    templateUrl: '/Views/Pages/General/Perfiles/PermisosPerfilConsulta.html'
-	})
-
 	.when("/UsuariosPermisos", {
 	    templateUrl: '/Views/Pages/General/Usuarios/UsuariosPermisos.html'
 	})
@@ -167,6 +163,10 @@ app.config(function ($routeProvider) {
 	/*PERFILES*/
 	.when("/Perfiles", {
 	    templateUrl: '/Views/Pages/General/Perfiles/PerfilesConsulta.html'
+	})
+
+	.when("/PermisosPerfil", {
+	    templateUrl: '/Views/Pages/General/Perfiles/PermisosPerfilConsulta.html'
 	})
 
 	.when("/UsuariosPerfil", {

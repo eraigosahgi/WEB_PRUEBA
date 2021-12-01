@@ -540,4 +540,10 @@
   <data name="ConUsuariosxPerfil" xml:space="preserve">
     <value>2420543</value>
   </data>
+  <data name="ConPermisosxPerfil" xml:space="preserve">
+    <value>2420544</value>
+  </data>
+  <data name="NomPermisosxPerfil" xml:space="preserve">
+    <value>2530544</value>
+  </data>
 </root>

@@ -385,6 +385,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2420544.
+        /// </summary>
+        internal static string ConPermisosxPerfil {
+            get {
+                return ResourceManager.GetString("ConPermisosxPerfil", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2430542.
         /// </summary>
         internal static string ConPermisosXUsuario {
@@ -903,6 +912,15 @@ namespace HGIWebApi.Properties {
         internal static string NomPerfiles {
             get {
                 return ResourceManager.GetString("NomPerfiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530544.
+        /// </summary>
+        internal static string NomPermisosxPerfil {
+            get {
+                return ResourceManager.GetString("NomPermisosxPerfil", resourceCulture);
             }
         }
         
