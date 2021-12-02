@@ -287,6 +287,7 @@
     <Content Include="AppScripts\Services\Configuracion\SrvPlantillasCorreo.js" />
     <Content Include="AppScripts\Services\Contable\Configuracion\SrvComprobantes.js" />
     <Content Include="AppScripts\Services\Contable\Movimientos\SrvConDocumentos.js" />
+    <Content Include="AppScripts\Services\Contable\Procesos\SrvActualizaMovimiento.js" />
     <Content Include="AppScripts\Services\Contable\Procesos\SrvCierreAnual.js" />
     <Content Include="AppScripts\Services\Contable\Procesos\SrvGruposContables.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceComprador.js" />
@@ -3266,6 +3267,7 @@
     <Content Include="Views\Pages\Contable\Informes\InformesTributarios.html" />
     <Content Include="Views\Pages\Contable\Movimientos\ConDocumentosConsulta.html" />
     <Content Include="Views\Pages\Contable\Movimientos\ConDocumentosGestion.html" />
+    <Content Include="Views\Pages\Contable\Procesos\ActualizaMovimiento.html" />
     <Content Include="Views\Pages\Contable\Procesos\CierreAnualGestion.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesConsulta.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesGestion.html" />
@@ -3494,7 +3496,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55619/</IISUrl>
+          <IISUrl>http://localhost:52629/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

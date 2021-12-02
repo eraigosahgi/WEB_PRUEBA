@@ -546,4 +546,7 @@
   <data name="NomPermisosxPerfil" xml:space="preserve">
     <value>2530544</value>
   </data>
+  <data name="ConActualizaMovimiento" xml:space="preserve">
+    <value>2420311</value>
+  </data>
 </root>

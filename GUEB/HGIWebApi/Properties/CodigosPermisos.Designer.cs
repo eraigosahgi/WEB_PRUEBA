@@ -232,6 +232,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2420311.
+        /// </summary>
+        internal static string ConActualizaMovimiento {
+            get {
+                return ResourceManager.GetString("ConActualizaMovimiento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2420118.
         /// </summary>
         internal static string ConBancos {

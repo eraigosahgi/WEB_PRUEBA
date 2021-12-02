@@ -1,4 +1,5 @@
-﻿/// <reference path="E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIERPWeb\Views/Pages/General/Perfiles/PerfilesConsulta.html" />
+﻿/// <reference path="E:\Desarrollo\jzea\Proyectos\HGIERPWeb\Codigo\HGIERPWeb\Views/Pages/Contable/Procesos/ActualizaMovimiento.html" />
+/// <reference path="E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIERPWeb\Views/Pages/General/Perfiles/PerfilesConsulta.html" />
 /// <reference path="E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIERPWeb\Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html" />
 /// <reference path="E:\Desarrollo\nmarin\Proyectos\Rama Happgi\HGIERPWeb\Views/Pages/General/Terceros/VendedoresConsulta.html" />
 
@@ -241,6 +242,9 @@ app.config(function ($routeProvider) {
 	})
 	.when("/CierreAnual", {
 	    templateUrl: '/Views/Pages/Contable/Procesos/CierreAnualGestion.html'
+	})
+	.when("/ActualizaMovimiento", {
+		templateUrl: '/Views/Pages/Contable/Procesos/ActualizaMovimiento.html'
 	})
 
 	/*INFORMES CONTABLES*/
@@ -679,5 +683,15 @@ app.controller('ProcesosPedidosController', function ProcesosCarteraController($
     SrvProcesosPedidos.ProcesarPedidos().then(function (data) {
 
     });
+
+});
+
+//controlador para Actualizar Movimiento Contable
+app.controller('ActualizaMovimientoController', function ActualizaMovimientoController($scope, $location, $routeParams, SrvActualizaMovimiento) {
+
+
+	SrvActualizaMovimiento.Actualizar().then(function (data) {
+
+	});
 
 });
