@@ -21,46 +21,38 @@ namespace HGICtrlGeneral.Perfiles
 
 
         #region Consultar
-        public object ObtenerPorPerfil(string perfil, bool es_servicio = false, string opcion_Perfil = "*")
+        public object Consultar(string Perfil)
         {
             try
             {
+                var datos = (from opciones_por_Perfil in context.TblOpcXPerfil
+                             join opciones in context.TblOpciones on opciones_por_Perfil.Opcion equals opciones.IdOpcion
+                             where opciones_por_Perfil.Perfil.Equals(Perfil)
+                             && opciones.Aplicacion == this.autenticacion.App_Codigo // opción de aplicación relacionada
+                             && opciones.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
+                             && !string.IsNullOrEmpty(opciones.StrClaseCss)
+                             select new
+                             {
+                                 Codigo = opciones.IdOpcion,
+                                 Dependencia = opciones.OpcionPadre,
+                                 opciones.Descripcion,
+                                 opciones_por_Perfil.Aplicacion,
+                                 opciones_por_Perfil.Activado,
+                                 opciones_por_Perfil.Editar,
+                                 opciones_por_Perfil.Ingresar,
+                                 opciones_por_Perfil.Anular,
+                                 opciones_por_Perfil.Imprimir,
+                                 opciones_por_Perfil.Gestion,
+                                 opciones_por_Perfil.Servicios,
+                                 opciones_por_Perfil.Eliminar,
 
-                // obtiene aplicaciones relacionadas
-                //List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
+                             }).ToList();
 
-                var listadoPerfil =
-                        (from OpcPerfil in context.TblOpcXPerfil
-                         join opciones in context.TblOpciones on OpcPerfil.Opcion equals opciones.IdOpcion
-                         where (OpcPerfil.Perfil.Equals(perfil) || perfil.Equals("*"))
-                         && (opciones.IdOpcion.Equals(opcion_Perfil) || opcion_Perfil.Equals("*"))
-                        //&& ids_apps.Contains(Opcion.Aplicacion) // opción de aplicación relacionada
-                        && OpcPerfil.Aplicacion == this.autenticacion.App_Codigo
-                         && opciones.Menu.Equals("Ppal")
-                         && opciones.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
-                         && !string.IsNullOrEmpty(opciones.StrClaseCss)
-                         select new
-                         {
-                             Codigo = opciones.IdOpcion,
-                             Dependencia = opciones.OpcionPadre,
-                             opciones.Descripcion,
-                             OpcPerfil.Aplicacion,
-                             OpcPerfil.Activado,
-                             OpcPerfil.Editar,
-                             OpcPerfil.Ingresar,
-                             OpcPerfil.Anular,
-                             OpcPerfil.Imprimir,
-                             OpcPerfil.Gestion,
-                             OpcPerfil.Servicios,
-                             OpcPerfil.Eliminar,
-                         }).Distinct().ToList();
-
-
-                return listadoPerfil;
+                return (datos.Count() == 0) ? null : datos;
             }
-            catch (Exception e)
+            catch (Exception exception)
             {
-                throw new ApplicationException(e.Message, e.InnerException);
+                throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
 
@@ -133,13 +125,23 @@ namespace HGICtrlGeneral.Perfiles
         /// </summary>
         /// <param name="opciones_Perfil"></param>
         /// <returns></returns>
-        public List<TblOpcXPerfil> CrearOpciones(string perfil, List<TblOpcXPerfil> opciones_Perfil)
+		public List<TblOpcXPerfil> GestionarOpciones(List<TblOpcXPerfil> opciones_Perfil, string codigo_Perfil)
         {
             try
             {
+
+                List<TblOpcXPerfil> opciones_grabar = new List<TblOpcXPerfil>();
+
                 foreach (TblOpcXPerfil item in opciones_Perfil)
                 {
-                    Insertar(item);
+                    try
+                    {
+                        Actualizar(item);
+                    }
+                    catch (Exception)
+                    {
+
+                    }
                 }
 
                 return opciones_Perfil;

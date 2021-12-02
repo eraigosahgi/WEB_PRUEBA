@@ -21,7 +21,7 @@ CodigoPermisosPerfilGlobal,
 txt_hgi_Permisos_Perfil,
 loadPanel;
 
-app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvPermisosPerfil, SrvOpcionesPorUsuario) {
+app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvPermisosPerfil) {
 
     $('#lbltituloPagina').text("Permisos X Perfil");
     $('#lblRutaPagina').text("Permisos X Perfil");

@@ -59,7 +59,7 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
 
                 Ctrl_PermisosPerfil _opciones = new Ctrl_PermisosPerfil(auth);
 
-                var Lista_Opciones = _opciones.ObtenerPorPerfil(perfil);
+                var Lista_Opciones = _opciones.Consultar(perfil);
 
 
                 if (Lista_Opciones == null)
@@ -84,7 +84,7 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
         #region GestionarOpciones
         [JwtAuthentication]
         [HttpPost]
-        public HttpResponseMessage GestionarOpciones( string perfil, List<TblOpcXPerfil> opciones_Perfil)
+        public HttpResponseMessage GestionarOpciones(string Perfil, List<TblOpcXPerfil> opciones_Perfil)
         {
             try
             {
@@ -95,7 +95,7 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
 
                 Ctrl_PermisosPerfil _opciones = new Ctrl_PermisosPerfil(auth);
 
-                var Lista_Opciones = _opciones.CrearOpciones(perfil, opciones_Perfil);
+                var Lista_Opciones = _opciones.GestionarOpciones(opciones_Perfil, Perfil);
 
                 return Request.CreateResponse(HttpStatusCode.OK, Lista_Opciones);
             }
@@ -104,7 +104,6 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
 
         }
 
