@@ -69,7 +69,8 @@ namespace HGICtrlNomina.Configuracion
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                //objeto.IdSeguridad = Guid.NewGuid();
+                objeto.IdSeguridad = Guid.NewGuid();
+
                 objeto_retorno = this.Add(objeto);
             }
             catch (Exception e)
@@ -108,7 +109,10 @@ namespace HGICtrlNomina.Configuracion
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
+                //Se debe Eliminar ya que se esta intando modificar la clave primaria de la tabla.
+                objeto_retorno = Eliminar(IdSeguridad);
 
+                //Se actualiza el nuevo valor
                 objeto_retorno.StrRegimen = "*";
                 objeto_retorno.StrCargo = "*";
                 objeto_retorno.StrSucursal = "*";
@@ -116,19 +120,8 @@ namespace HGICtrlNomina.Configuracion
                 objeto_retorno.StrSubCCosto = "*";
                 objeto_retorno.StrEmpleado = objeto.StrEmpleado;
 
-
-                //Se debe Eliminar ya que se esta intando modificar la clave primaria de la tabla.
-                //objeto_retorno = Eliminar(IdSeguridad);
-
-                //Se actualiza el nuevo valor
-                //objeto_retorno.DatFecha = objeto.DatFecha;
-
-                //Se inserta nuevamente el registro modificado, ya que EntityFramework, no permite
-                //objeto_retorno = this.Add(objeto_retorno);
-
-                objeto_retorno = this.Edit(objeto_retorno);
-
-
+                //Se inserta nuevamente el registro modificado, ya que EntityFramework, no permite 
+                objeto_retorno = this.Add(objeto_retorno);
 
             }
             catch (Exception e)

@@ -770,7 +770,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                     data: ConceptoNomActualizado
                 }]);
 
-                limpiarConceptoNom();
+                ObtenerNoLiquidablesConceptoNom();
                 FocoRegistro(data.Datos.StrIdConcepto);
                 $("#gridConceptosNom").dxDataGrid("instance").refresh();
                 $("#gridConceptosNom").dxDataGrid("instance").focus();
@@ -795,7 +795,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
     }
 
     $rootScope.NuevoConceptoNom = function () {
-        limpiarConceptoNom();
+        ObtenerNoLiquidablesConceptoNom();
         HabilitarCampos();
         Proceso = "Nuevo";
         $("#GridConceptosNom_NoLiquidables").dxDataGrid({ visible: false });
@@ -819,7 +819,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
         $("#GridConceptosNom_NoLiquidables").dxDataGrid({ visible: true });
 
-        Limpiar(data.StrIdConcepto);
+        ObtenerNoLiquidables(data.StrIdConcepto);
 
 
 
@@ -1206,7 +1206,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         });
     }
 
-    limpiarConceptoNom = function () {
+    ObtenerNoLiquidablesConceptoNom = function () {
 
 
         //CAMPOS PESTAÑA GENERAL
@@ -1412,101 +1412,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
     //Grid No Liquidables.
 
-    Limpiar(true);
-
-
-
-    function Limpiar() {
-        NoLiquidables_Storage = [];
-
-        AlmacenNoLiquidables = new DevExpress.data.ArrayStore({
-            key: "IdSeguridad",
-            data: []
-        });
-
-        //Cargar Grid Productos
-        $("#GridConceptosNom_NoLiquidables").dxDataGrid({
-            dataSource: {
-                store: AlmacenNoLiquidables,
-                reshapeOnPush: true
-            },
-            onToolbarPreparing: function (e) {
-                var dataGrid = e.component;
-
-                e.toolbarOptions.items.unshift({
-
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        icon: "refresh", elementAttr: { title: "Actualizar" },
-                        onClick: function () {
-                            ObtenerNoLiquidables(Datos_StrIdConcepto);
-                        }
-                    }
-                })
-            },
-
-            columns: [
-
-
-                     {
-                         visible: false,
-                         caption: "Regimen",
-                         dataField: "StrRegimen",
-                         dataType: "string"
-
-                     }, {
-
-                         visible: false,
-                         caption: "Cargo",
-                         dataField: "StrCargo",
-                         dataType: "string"
-
-                     }, {
-
-                         visible: false,
-                         caption: "Sucursal",
-                         dataField: "StrSucursal",
-                         dataType: "string"
-
-                     }, {
-
-                         visible: false,
-                         caption: "CCosto",
-                         dataField: "StrCCosto",
-                         dataType: "string"
-
-                     }, {
-
-                         visible: false,
-                         caption: "SubCCosto",
-                         dataField: "StrSubCCosto",
-                         dataType: "string"
-
-                     }, {
-
-                         visible: false,
-                         caption: "SubCCosto",
-                         dataField: "StrSubCCosto",
-                         dataType: "string"
-
-
-                     }, {
-
-                         caption: "Empleado",
-                         dataField: "StrEmpleado",
-                         dataType: "string",
-
-
-                     }
-
-
-
-            ]
-        });
-
-    }
-
+    ObtenerNoLiquidables(true);
 
     function ObtenerNoLiquidables(codigo) {
         NoLiquidables_Storage = [];
