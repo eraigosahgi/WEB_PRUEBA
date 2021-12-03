@@ -10,6 +10,8 @@ using HGICtrlUtilidades;
 using System.Configuration;
 using HGICtrlGeneral;
 using HGInetFeAPI.ServicioDocumento;
+using HGICtrlUtilidades.ManejoDatos;
+using System.Data;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -31,8 +33,8 @@ namespace HGICtrlAdministrativo.Movimientos
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
 				TblTransacciones transaccion = _transaccion.Consultar(idtransaccion);
 
-				
-				Ctrl_Documentos  Enviar_documentos = new Ctrl_Documentos(autenticacion);
+
+				Ctrl_Documentos Enviar_documentos = new Ctrl_Documentos(autenticacion);
 				Enviar_documentos.Fe_Enviar(list_id_documento, transaccion);
 
 				objeto_retorno = Consultar(list_id_documento);
@@ -157,7 +159,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					{
 						//Busco en la BD si el documento existe pero con otros criterios
 						Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
-						TblDocumentos doc_bd =_documento.ConsultarPorCodigo(transaccion.IntIdTransaccion, (int)item.Documento);
+						TblDocumentos doc_bd = _documento.ConsultarPorCodigo(transaccion.IntIdTransaccion, (int)item.Documento);
 						bool coincide = false;
 						if (doc_bd != null)
 						{
@@ -201,13 +203,13 @@ namespace HGICtrlAdministrativo.Movimientos
 								coincide = true;
 							}
 						}
-						
+
 						if (coincide == false)
 						{
 							throw new ApplicationException("No se encontraron datos para actualizar en FactuaE.");
 						}
 					}
-						
+
 
 					//Se valida si genero error el proceso antes de enviar para que solo actualice el mensaje que genero
 					if (!string.IsNullOrEmpty(error_mensaje))
@@ -331,7 +333,8 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto_bd != null)
 				{
 					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto_bd.IntTransaccion, objeto_bd.IntDocumento);
-				}else
+				}
+				else
 				{
 					mensaje_adicional = e.Message;
 				}
@@ -340,7 +343,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				throw excepcion;
 
-				
+
 			}
 		}
 
@@ -353,12 +356,12 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 			var datos = (from item in context.TblFacturaE.AsNoTracking()
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && item.IntTransaccion.Equals(codigo_transaccion)
-				      && (item.IntProceso == 0 || (item.IntProceso > 91 && item.IntProceso < 95))
+					  && item.IntTransaccion.Equals(codigo_transaccion)
+					  && (item.IntProceso == 0 || (item.IntProceso > 91 && item.IntProceso < 95))
 					  && (item.IntEstado == 0)
-					  //&& (item.TblDocumentos.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo)
-					  //&& (item.TblDocumentos.DatFecha.Month >)
-				select item).OrderBy(x => x.IntDocumento).ToList();
+						 //&& (item.TblDocumentos.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo)
+						 //&& (item.TblDocumentos.DatFecha.Month >)
+						 select item).OrderBy(x => x.IntDocumento).ToList();
 
 			return datos;
 		}
@@ -376,13 +379,13 @@ namespace HGICtrlAdministrativo.Movimientos
 			fecha_fin = new DateTime(fecha_fin.Year, fecha_fin.Month, fecha_fin.Day, 23, 59, 59, 999);
 
 			var datos = (from item in context.TblFacturaE.AsNoTracking()
-				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && item.IntTransaccion.Equals(codigo_transaccion)
-				      && (item.IntProceso > 0)
-				      && (item.IntEstado > 0)
-					//&& (item.TblDocumentos.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo)
-				    && (item.TblDocumentos.DatFecha >= fecha_ini && item.TblDocumentos.DatFecha <= fecha_fin)
-				select item).OrderByDescending(x => x.IntDocumento).ToList();
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IntTransaccion.Equals(codigo_transaccion)
+							   && (item.IntProceso > 0)
+							   && (item.IntEstado > 0)
+							 //&& (item.TblDocumentos.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo)
+							 && (item.TblDocumentos.DatFecha >= fecha_ini && item.TblDocumentos.DatFecha <= fecha_fin)
+						 select item).OrderByDescending(x => x.IntDocumento).ToList();
 
 			return datos;
 		}
@@ -394,7 +397,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		public List<TblFacturaE> Consultar()
 		{
 			var datos = (from item in context.TblFacturaE.AsNoTracking()
-				select item).ToList();
+						 select item).ToList();
 
 			return datos;
 		}
@@ -406,10 +409,10 @@ namespace HGICtrlAdministrativo.Movimientos
 		public TblFacturaE ConsultarPorCodigo(string codigo_transaccion, int documento)
 		{
 			var datos = (from item in context.TblFacturaE
-				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && item.IntTransaccion.Equals(codigo_transaccion)
-				      && item.IntDocumento == documento
-				select item).FirstOrDefault();
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IntTransaccion.Equals(codigo_transaccion)
+							   && item.IntDocumento == documento
+						 select item).FirstOrDefault();
 
 			return datos;
 		}
@@ -422,9 +425,9 @@ namespace HGICtrlAdministrativo.Movimientos
 		public TblFacturaE ConsultarPorCodigo(Guid id_seguridad)
 		{
 			var datos = (from item in context.TblFacturaE
-				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && item.IdSeguridad == id_seguridad
-				select item).FirstOrDefault();
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IdSeguridad == id_seguridad
+						 select item).FirstOrDefault();
 
 			return datos;
 		}
@@ -437,8 +440,8 @@ namespace HGICtrlAdministrativo.Movimientos
 		public List<TblFacturaE> Consultar(List<Guid> list_id_seguridad)
 		{
 			List<TblFacturaE> datos = (from item in context.TblFacturaE.AsNoTracking()
-						 where list_id_seguridad.Contains(item.IdSeguridad)
-				select item).ToList();
+									   where list_id_seguridad.Contains(item.IdSeguridad)
+									   select item).ToList();
 
 			return datos;
 		}
@@ -517,7 +520,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
 			TblTransacciones transaccion = _transaccion.Consultar(idtransaccion);
 
-			if(transaccion == null || transaccion.IntTipoDocumentoElectronico == 0 || transaccion.IntEstadoFacturaE == 0)
+			if (transaccion == null || transaccion.IntTipoDocumentoElectronico == 0 || transaccion.IntEstadoFacturaE == 0)
 				throw new ApplicationException("Transacción mal parametrizada");
 
 			//Obtengo el serial de FE de la empresa
@@ -548,8 +551,8 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			//Convierto el listado de guid a un string separado por comas
 			string list_doc_peticion = Cl_Coleccion.ConvertirListGuidToString(list_id_documento, ",");
-			
-			respuesta_Fe = HGInetFeAPI.Ctl_Documentos.ObtenerPorCodigoRegistro(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, list_doc_peticion,tipo_doc);
+
+			respuesta_Fe = HGInetFeAPI.Ctl_Documentos.ObtenerPorCodigoRegistro(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, list_doc_peticion, tipo_doc);
 			obeto_respuesta_Fe = respuesta_Fe;
 
 			//objeto_respuesta = Actualizar(obeto_respuesta_Fe, transaccion);
@@ -567,9 +570,9 @@ namespace HGICtrlAdministrativo.Movimientos
 		public string ConsultarPdf(Guid id_seguridad)
 		{
 			var datos = (from item in context.TblFacturaE
-				where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-				      && item.IdSeguridad == id_seguridad
-				select item).FirstOrDefault();
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IdSeguridad == id_seguridad
+						 select item).FirstOrDefault();
 
 			if (datos != null)
 			{
@@ -580,8 +583,118 @@ namespace HGICtrlAdministrativo.Movimientos
 				return null;
 			}
 
-			
+
 		}
+
+
+		#region Adquiriente
+
+		public DataTable Adquiriente(int tipo_documento, DateTime fecha_inicio, DateTime fecha_fin, int estado, string url_fe)
+		{
+			try
+			{
+				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+				proceso_admin.ConexionBD(1, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+				FworkHgi.Cl_VariablesGlobales.StrUrlProvFacturaE = url_fe;
+				FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
+
+				HGIFe.Ctrl_FacturaE.Adquiriente(tipo_documento, fecha_inicio, fecha_fin, estado);
+
+				//Consulta
+				Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(autenticacion);
+				DataTable dt = ctrl_documento.ConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin, 1);
+
+				return dt;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public DataTable ConsultaDocAdquiriente(int tipo_documento, DateTime fecha_inicio, DateTime fecha_fin, int estado)
+		{
+			try
+			{
+				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+				proceso_admin.ConexionBD(this.autenticacion.App_Codigo, this.autenticacion.Empresa_Identificacion, this.autenticacion.App_Parametros.UsuarioCodigoEmpresa, this.autenticacion.App_Parametros.UsuarioAnyo, this.autenticacion.App_Parametros.UsuarioPeriodo, this.autenticacion.App_Usuario, this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, "1");
+				FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
+
+				string sql_select = HGIFe.Ctrl_FacturaE.SqlConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin, estado);
+
+				DataTable dt = new DataTable();
+				var CMD = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+
+				dt = CMD.SelectSqlDataSet(sql_select, "TB1").Tables[0];
+
+				return dt;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public bool ProcesarDocumentosAdquiriente(DataTable datos, string codigo_transaccion)
+		{
+			try
+			{
+				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas datos_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+				if (datos_empresa != null)
+				{
+					if (string.IsNullOrWhiteSpace(datos_empresa.StrSerialFacturaE))
+						throw new ApplicationException("La empresa no tiene configurada facturación electrónica");
+				}
+
+				string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+				ruta_plataforma_servicios = "https://cloudservices.hginet.co/";
+				Cl_Configuraciones _configuraciones = new Cl_Configuraciones();
+
+				AmbientesUrl aenum_ambiente = Cl_Enumeracion.GetEnumObjectByValue<AmbientesUrl>(1);
+				string url_fe = _configuraciones.ObtenerUrl(ruta_plataforma_servicios, aenum_ambiente, 2);
+
+				if (string.IsNullOrWhiteSpace(url_fe))
+					throw new ApplicationException("La empresa no tiene configurada facturación electrónica");
+
+				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+				proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+				FworkHgi.Cl_VariablesGlobales.StrUrlProvFacturaE = url_fe;
+				FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
+
+				HGIFe.Ctrl_FacturaE.CrearDocumento(datos, codigo_transaccion);
+
+				return true;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public DataTable MarcarDocsProcesadosAdquiriente(DataTable datos, int tipo_documento, DateTime fecha_inicio, DateTime fecha_fin)
+		{
+			try
+			{
+				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+				proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+				HGIFe.Ctrl_FacturaE.MarcarDocumentosProcesados(datos);
+
+				//Consulta
+				Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(autenticacion);
+				DataTable dt = ctrl_documento.ConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin, 1);
+
+				return dt;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		#endregion
 
 
 	}

@@ -26,5 +26,8 @@ namespace HGICtrlUtilidades
 
 		[Description("Factura Exportación")]
 		FacturaExportacion = 5,
+
+		[Description("Compra Electrónica")]
+		CompraElectronica = 6,
 	}
 }

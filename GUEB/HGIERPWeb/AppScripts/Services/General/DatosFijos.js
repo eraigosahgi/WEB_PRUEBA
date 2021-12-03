@@ -424,5 +424,13 @@
     	});
     }
 
+    this.ConsultarEstadosProcesoPagosE = function () {
+    	return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarEstadosProcesoPagosE/').then(function (response) {
+    		return response.data;
+    	}, function (response) {
+    		ErrorGeneral(response.data);
+    		return $q.reject(response.data);
+    	});
+    }
 
 });

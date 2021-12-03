@@ -1,0 +1,179 @@
+﻿<div class="row">
+	<div class="col-md-12">
+
+		<div class="card" ng-app="app" ng-controller="DocumentosElectronicosAdquirienteController" id="DocumentosElectronicosAdquirienteController">
+
+			<div class="card-body">
+
+				<div class="menu dropdown-content wmin-xl- show">
+					<br />
+					<ul class="nav nav-tabs">
+						<li class="nav-item"><a href="!#tabs_documentos_adquiriente_content_gestionar" id="tabs_documentos_adquiriente_gestionar" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-paste2 mr-2"></i> Gestionar</a></li>
+						<li class="nav-item"><a href="!#tabs_documentos_adquiriente_content_procesados" id="tabs_documentos_adquiriente_procesados" class="nav-link border-right-0" data-toggle="tab"><i class="icon-folder-search mr-2"></i> Procesados</a></li>
+					</ul>
+
+					<div class="tab-content">
+						<!-- Pestaña Gestionar -->
+						<div class="tab-pane p-0 active" id="tabs_documentos_adquiriente_content_gestionar">
+
+							<div class="row">
+
+								<div class="col-md-6">
+
+									<div class="dx-field">
+										<div class="dx-field-label">Tipo Documento</div>
+										<div class="dx-field-value">
+											<div data-hgi-combo="Documentos_Adquiriente_Tipo_Documento"></div>
+										</div>
+									</div>
+
+									<div class="dx-field">
+										<div class="dx-field-label">Transacción</div>
+										<div class="dx-field-value">
+											<div data-hgi-combo="Documentos_Adquiriente_Transaccion"></div>
+										</div>
+									</div>
+
+								</div>
+
+								<div class="col-md-4">
+									<div class="dx-field">
+										<div class="dx-field-value">
+											<div data-dx-button="ButtonAdquirienteProcesarDocumentos" style="margin-right: 40px"></div>
+										</div>
+									</div>
+									<div class="dx-field">
+										<div class="dx-field-value">
+											<div data-dx-button="ButtonAdquirienteMarcarProcesados" style="margin-right: 40px"></div>
+										</div>
+									</div>
+									<div class="dx-field">
+										<div class="dx-field-value">
+											<div data-dx-button="ButtonAdquirienteConsultarDocFE" style="margin-right: 40px"></div>
+										</div>
+									</div>
+								</div>
+
+							</div>
+
+							<div id="GridDocumentosAdquiriente"></div>
+
+						</div>
+
+						<!-- Pestaña Consulta -->
+						<div class="tab-pane p-0" id="tabs_documentos_adquiriente_content_procesados">
+
+							<div class="row">
+
+								<div class="col-md-3">
+									<div class="dx-field">
+										<div class="dx-field-label">Fecha Inicial</div>
+										<div class="dx-field-value">
+											<div id="Date_Inicial_Procesados_Adquiriente"></div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-md-3">
+									<div class="dx-field">
+										<div class="dx-field-label">Fecha Final</div>
+										<div class="dx-field-value">
+											<div id="Date_Final_Procesados_Adquiriente"></div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-md-2">
+									<div class="dx-field">
+										<div class="dx-field-value">
+											<div id="BtnAdquirienteDocumentosProcesados" style="margin-right: 40px"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div id="summary_DocsProcesadosAdquirienteFE"></div>
+							<div id="GridDocumentosProcesadosAdquiriente"></div>
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+
+			<div id="modal_consultar_doc_fe" class="modal fade" style="display: none;">
+
+				<div class="modal-dialog">
+
+					<div class="modal-content">
+						<div id="EncabezadoModal" class="modal-header">
+							<h5 class="card-body text-center">Consulta Doc. Adquiriente</h5>
+							<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_consultar_doc_fe');">×</button>
+						</div>
+
+						<div class="col-md-12">
+							<div class="panel panel-white">
+
+								<div class="panel-body">
+
+									<div class="dx-field">
+										<div class="dx-field-label">Tipo Documento</div>
+										<div class="dx-field-value">
+											<div id="Documentos_Adquiriente_Tipo_Doc_modal"></div>
+										</div>
+									</div>
+
+									<div class="dx-field">
+										<div class="dx-field-label">Estado Proceso Pago</div>
+										<div class="dx-field-value">
+											<div id="Documentos_Adquiriente_Estado_Pago_modal"></div>
+										</div>
+									</div>
+
+									<div class="dx-field">
+										<div class="dx-field-label">Fecha Inicial</div>
+										<div class="dx-field-value">
+											<div id="Date_Inicial_Consulta_Adquiriente"></div>
+										</div>
+									</div>
+
+									<div class="dx-field">
+										<div class="dx-field-label">Fecha Final</div>
+										<div class="dx-field-value">
+											<div id="Date_Final_Consulta_Adquiriente"></div>
+										</div>
+									</div>
+
+									<div class="dx-field">
+										<div class="dx-field-label">Ruta Plataforma FE</div>
+										<div class="dx-field-value">
+											<label style="margin-top: 8px;" id="lbl_RutaFE_Adquiriente_FE"></label>
+										</div>
+									</div>
+
+									<div id="summary_DocsAdquirienteFE"></div>
+
+								</div>
+							</div>
+						</div>
+
+
+						<div class="modal-footer">
+							<div class="dx-field">
+								<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+									<div id="BtnCancelarConsultaDocAdquiriente" style="margin-right: 20px"></div>
+									<div id="BtnCargarDocsAdquiriente" style="margin-right: 20px"></div>
+								</div>
+							</div>
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+</div>

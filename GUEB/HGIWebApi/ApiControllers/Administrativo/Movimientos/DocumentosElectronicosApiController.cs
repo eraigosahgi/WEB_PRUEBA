@@ -18,6 +18,7 @@ using System.Drawing;
 using HGICtrlUtilidades.Objetos.Generales;
 using HGICtrlGeneral.Terceros;
 using HGICtrlGeneral;
+using System.Data;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 {
@@ -25,6 +26,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 	{
 
 		private string CodigoOpcion = CodigosPermisos.FacturaE;
+		private string CodigoOpcionAdquiriente = CodigosPermisos.AdquirienteFE;
 
 		// GET: api/DocumentosApi
 		[JwtAuthentication]
@@ -445,8 +447,114 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocumentosElectronicos/Adquiriente")]
+		public HttpResponseMessage Adquiriente(int tipo_documento, DateTime fecha_inicio, DateTime fecha_fin, int estado, string url_fe)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Consultar, User);
 
+				Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(auth);
+				DataTable dt = ctrl_documento.Adquiriente(tipo_documento, fecha_inicio, fecha_fin, estado, url_fe);
 
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, dt);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocumentosElectronicos/ConsultaDocAdquiriente")]
+		public HttpResponseMessage ConsultaDocAdquiriente(int tipo_documento, DateTime fecha_inicio, DateTime fecha_fin, int estado)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Consultar, User);
+
+				//Consulta
+				Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(auth);
+				DataTable dt = ctrl_documento.ConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin, estado);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, dt);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/DocumentosElectronicos/MarcarDocsProcesadosAdquiriente")]
+		public HttpResponseMessage MarcarDocsProcesadosAdquiriente(DataTable datos, int tipo_documento, DateTime fecha_inicio, DateTime fecha_fin)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Actualizar, User);
+
+				Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(auth);
+				DataTable dt = ctrl_documento.MarcarDocsProcesadosAdquiriente(datos, tipo_documento, fecha_inicio, fecha_fin);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, dt);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/DocumentosElectronicos/ProcesarDocumentosAdquiriente")]
+		public HttpResponseMessage ProcesarDocumentosAdquiriente(DataTable datos, string codigo_transaccion)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Insertar, User);
+
+				Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(auth);
+				bool respuesta = ctrl_documento.ProcesarDocumentosAdquiriente(datos, codigo_transaccion);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 
 	}
 }

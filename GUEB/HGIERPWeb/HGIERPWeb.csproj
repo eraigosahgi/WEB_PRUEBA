@@ -184,6 +184,7 @@
     <Content Include="AppScripts\Index.js" />
     <Content Include="AppScripts\Pages\Administracion\CambioPeriodo.js" />
     <Content Include="AppScripts\Pages\Administracion\FormatosNet.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocsElectronicosAdquiriente.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosElectronicos.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosPago.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Herramientas\TomaFisica.js" />
@@ -3244,6 +3245,7 @@
     <Content Include="Views\Pages\Administracion\FormatosGestion.html" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosGestion.html" />
+    <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosElectronicosAdquiriente.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosPago.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosPagoConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\Herramientas\TomaFisicaConsulta.html" />
@@ -3496,7 +3498,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52629/</IISUrl>
+          <IISUrl>http://localhost:56615/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

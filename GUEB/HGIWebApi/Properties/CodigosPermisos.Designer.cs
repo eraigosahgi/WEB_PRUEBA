@@ -97,6 +97,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 23102312.
+        /// </summary>
+        internal static string AdquirienteFE {
+            get {
+                return ResourceManager.GetString("AdquirienteFE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 23101.
         /// </summary>
         internal static string Archivos {
@@ -403,7 +412,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 2430542.
+        ///   Busca una cadena traducida similar a 2420512.
         /// </summary>
         internal static string ConPermisosXUsuario {
             get {

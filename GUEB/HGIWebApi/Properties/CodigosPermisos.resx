@@ -325,7 +325,7 @@
     <value>2420531</value>
   </data>
   <data name="ConPermisosXUsuario" xml:space="preserve">
-    <value>2430542</value>
+    <value>2420512</value>
   </data>
   <data name="ConTerceros" xml:space="preserve">
     <value>2420121</value>
@@ -548,5 +548,8 @@
   </data>
   <data name="ConActualizaMovimiento" xml:space="preserve">
     <value>2420311</value>
+  </data>
+  <data name="AdquirienteFE" xml:space="preserve">
+    <value>23102312</value>
   </data>
 </root>

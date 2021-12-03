@@ -106,7 +106,9 @@ app.config(function ($routeProvider) {
 	.when("/FacturaE", {
 	    templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html'
 	})
-
+	.when("/AdquirienteFE", {
+		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosElectronicosAdquiriente.html'
+	})
 	.when("/DocumentosPago", {
 	    templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosPagoConsulta.html'
 	})
