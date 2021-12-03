@@ -94,6 +94,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Correos _Correos = new Ctrl_Correos(auth);
@@ -148,6 +150,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
         {
             try
             {
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -197,6 +200,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
         {
             try
             {
+
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
