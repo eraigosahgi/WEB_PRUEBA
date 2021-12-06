@@ -2256,6 +2256,9 @@ namespace HGICtrlFormatos.Informes
 										try
 										{
 											EPHostEnvio = string.Format("{0}", Dt.Rows[0]["StrHostEnvio"]);
+
+											if (string.IsNullOrWhiteSpace(EPHostEnvio))
+												EPHostEnvio = Cl_FuncionesBD.GetParametroCiaCampoString("StrUrlPlataformaServicios", conexion_sql);
 										}
 										catch (Exception ex)
 										{

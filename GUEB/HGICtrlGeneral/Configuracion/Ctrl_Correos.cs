@@ -11,194 +11,193 @@ using System.Threading.Tasks;
 
 namespace HGICtrlGeneral.Configuracion
 {
-    public class Ctrl_Correos : BaseObject<TblParametrosCorreo>
-    {
+	public class Ctrl_Correos : BaseObject<TblParametrosCorreo>
+	{
 
-        #region Constructores
-        public Ctrl_Correos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
-        #endregion
+		#region Constructores
+		public Ctrl_Correos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+		#endregion
 
-        #region Consultar
-        /// <summary>
-        /// Obtiene todos los datos
-        /// </summary>
-        /// <returns>objetos</returns>
-        public List<TblParametrosCorreo> Consultar()
-        {
-            var datos = (from item in context.TblParametrosCorreo
+		#region Consultar
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public List<TblParametrosCorreo> Consultar()
+		{
+			var datos = (from item in context.TblParametrosCorreo
 						 where item.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                         select item).ToList();
+						 select item).ToList();
 
-            return datos;
-        }
+			return datos;
+		}
 
-        #region IdSeguridad
-        public TblParametrosCorreo Consultar(Guid IdSeguridad)
-        {
+		#region IdSeguridad
+		public TblParametrosCorreo Consultar(Guid IdSeguridad)
+		{
 
-            var datos = (from item in context.TblParametrosCorreo
-                         where item.IdSeguridad == IdSeguridad
-                         select item).FirstOrDefault();
+			var datos = (from item in context.TblParametrosCorreo
+						 where item.IdSeguridad == IdSeguridad
+						 select item).FirstOrDefault();
 
-            return datos;
-        }
-        #endregion
+			return datos;
+		}
+		#endregion
 
-        #endregion
+		#endregion
 
-        #region Insertar
-        /// <summary>
-        /// Crear
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblParametrosCorreo Insertar(TblParametrosCorreo objeto)
-        {
-            TblParametrosCorreo objeto_retorno = null;
-            objeto_retorno = Convertir(objeto);
+		#region Insertar
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblParametrosCorreo Insertar(TblParametrosCorreo objeto)
+		{
+			TblParametrosCorreo objeto_retorno = null;
+			objeto_retorno = Convertir(objeto);
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = this.Add(objeto);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrtipoCorreo);
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrtipoCorreo);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-            return objeto_retorno;
-        }
-        #endregion
+			return objeto_retorno;
+		}
+		#endregion
 
-        #region Actualizar
-        /// <summary>
-        /// Actualizar
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <param name="codigo">código actual</param>
-        /// <returns>objeto</returns>
-        public TblParametrosCorreo Actualizar(TblParametrosCorreo objeto, Guid IdSeguridad)
-        {
-            TblParametrosCorreo objeto_retorno = null;
+		#region Actualizar
+		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <param name="codigo">código actual</param>
+		/// <returns>objeto</returns>
+		public TblParametrosCorreo Actualizar(TblParametrosCorreo objeto, Guid IdSeguridad)
+		{
+			TblParametrosCorreo objeto_retorno = null;
 
-            objeto_retorno = Convertir(objeto);
+			objeto_retorno = Convertir(objeto);
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = Consultar(IdSeguridad);
+				objeto_retorno = Consultar(IdSeguridad);
 
-                if (objeto_retorno == null)
-                    throw new ApplicationException("Registro No encontrado.");
-
-
-                //Se actualiza el nuevo valor
-                objeto_retorno.StrMailEnvio = objeto.StrMailEnvio;
-                objeto_retorno.StrMailEnvioNombre = objeto.StrMailEnvioNombre;
-                objeto_retorno.StrCuentaEnvio = objeto.StrCuentaEnvio;
-                objeto_retorno.StrMailEnvioCCO = objeto.StrMailEnvioCCO;
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
 
 
-                objeto_retorno = this.Edit(objeto_retorno);
-
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrtipoCorreo);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
-
-            return objeto_retorno;
-        }
-
-        #endregion 
-
-        #region Eliminar
-        /// <summary>
-        /// Elimina un registro de TblParametrosCorreo
-        /// </summary>
-        /// <param name="objeto"></param>
-        /// <returns></returns>
-        public TblParametrosCorreo Eliminar(Guid IdSeguridad)
-        {
-            TblParametrosCorreo objeto_retorno = null;
-
-            try
-            {
-                if (IdSeguridad == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-                objeto_retorno = Consultar(IdSeguridad);
-
-                if (objeto_retorno == null)
-                    throw new ApplicationException("No se encontraron datos.");
+				//Se actualiza el nuevo valor
+				objeto_retorno.StrMailEnvio = objeto.StrMailEnvio;
+				objeto_retorno.StrMailEnvioNombre = objeto.StrMailEnvioNombre;
+				objeto_retorno.StrCuentaEnvio = objeto.StrCuentaEnvio;
+				objeto_retorno.StrMailEnvioCCO = objeto.StrMailEnvioCCO;
 
 
-                this.Delete(objeto_retorno);
+				objeto_retorno = this.Edit(objeto_retorno);
 
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-                if (IdSeguridad != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto_retorno);
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrtipoCorreo);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
-            }
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-            return objeto_retorno;
-        }
+			return objeto_retorno;
+		}
 
-        #endregion
+		#endregion
 
-        #region Convertir
-        public TblParametrosCorreo Convertir(TblParametrosCorreo objeto)
-        {
-            TblParametrosCorreo objeto_retorno = new TblParametrosCorreo();
+		#region Eliminar
+		/// <summary>
+		/// Elimina un registro de TblParametrosCorreo
+		/// </summary>
+		/// <param name="objeto"></param>
+		/// <returns></returns>
+		public TblParametrosCorreo Eliminar(Guid IdSeguridad)
+		{
+			TblParametrosCorreo objeto_retorno = null;
 
-            objeto_retorno = objeto;
+			try
+			{
+				if (IdSeguridad == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-            try
-            {
+				objeto_retorno = Consultar(IdSeguridad);
 
-                objeto_retorno.StrPwdMailEnvio = "0";
-                objeto_retorno.IntIdEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-                objeto_retorno.StrHostEnvio = "01";
-                objeto_retorno.IntPuertoEnvio = 0;
+				if (objeto_retorno == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-            }
 
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+				this.Delete(objeto_retorno);
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrtipoCorreo);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				if (IdSeguridad != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto_retorno);
 
-            return objeto_retorno;
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
+			}
 
-        }
-        #endregion
+			return objeto_retorno;
+		}
 
-    }
+		#endregion
+
+		#region Convertir
+		public TblParametrosCorreo Convertir(TblParametrosCorreo objeto)
+		{
+			TblParametrosCorreo objeto_retorno = new TblParametrosCorreo();
+
+			objeto_retorno = objeto;
+
+			try
+			{
+
+				//objeto_retorno.StrPwdMailEnvio = "0";
+				objeto_retorno.IntIdEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				//objeto_retorno.StrHostEnvio = "01";
+				// objeto_retorno.IntPuertoEnvio = 0;
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrtipoCorreo);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+
+		}
+		#endregion
+
+	}
 
 
 }

@@ -273,7 +273,7 @@ namespace HGICtrlUtilidades.Funciones
 			}
 		}
 
-		public static string GetParametroCiaCampoString(string Pcampo)
+		public static string GetParametroCiaCampoString(string Pcampo, string conexion_sql = "")
 		{
 			string Strsql;
 			Strsql = "SELECT isnull(" + Pcampo + ",0)" + Environment.NewLine;
@@ -281,7 +281,7 @@ namespace HGICtrlUtilidades.Funciones
 
 			try
 			{
-				return RetornaSql(Strsql).ToString();
+				return RetornaSql(Strsql, conexion_sql).ToString();
 			}
 			catch (Exception ex)
 			{
