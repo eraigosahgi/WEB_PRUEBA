@@ -194,6 +194,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntManSucursal = objeto.IntManSucursal;
                     objeto_retorno.IntManCCosto = objeto.IntManCCosto;
                     objeto_retorno.IntManSubCCosto = objeto.IntManSubCCosto;
+                    objeto_retorno.IntVendedor = objeto.IntVendedor;
                     objeto_retorno.IntBodega = objeto.IntBodega;
                     objeto_retorno.IntActualizaIvaIncluido = objeto.IntActualizaIvaIncluido;
                     objeto_retorno.IntMuestraExistencias = objeto.IntMuestraExistencias;
@@ -472,7 +473,7 @@ namespace HGICtrlGeneral.Configuracion
                     //objeto.IntManCCosto = 0;
                     //objeto.IntManSubCCosto = 0;
                     objeto.IntManClase = 0;
-                    objeto.IntVendedor = 0;
+                    //objeto.IntVendedor = 0;
                     objeto.IntVendedorUsuario = 0;
                     objeto.IntVinculado = 0;
                     objeto.IntImagenes = 0;

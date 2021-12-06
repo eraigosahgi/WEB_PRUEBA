@@ -3,6 +3,11 @@
 })
 .service('SrvNoLiquidables', function ($http, $location, $q) {
 
+
+
+
+
+
     //Obtener todo
     this.Obtener = function () {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/NoLiquidables/Consultar').then(function (response) {
