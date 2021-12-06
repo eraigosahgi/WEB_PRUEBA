@@ -350,52 +350,56 @@ namespace HGICtrlFormatos.Informes
 					case "Diferencias en Físico":
 						{
 							var switchExpr2 = Pnivel.CboNivel.Text;
-							if (switchExpr2.Equals("Linea"))
+
+							if (!string.IsNullOrWhiteSpace(switchExpr2))
 							{
-								Pnivel.Combo.Tabla = "TblLineas";
-								Pnivel.Combo.LblNombre.Text = "TblLineas.StrIdLinea";
-							}
-							else if (switchExpr2.Equals("Grupo"))
-							{
-								Pnivel.Combo.Tabla = "TblGrupos";
-								Pnivel.Combo.LblNombre.Text = "TblGrupos.StrIdGrupo";
-							}
-							else if (switchExpr2.Equals("Producto"))
-							{
-								Pnivel.Combo.Tabla = "TblProductos";
-								Pnivel.Combo.LblNombre.Text = "TblFisicoInf.StrProducto";
-								//Pnivel.CboOrdenC.Properties.Items.Add("Orden");
-							}
-							else if (switchExpr2.Equals("Imprimir"))
-							{
-								Pnivel.Combo.Tabla = "";
-								Pnivel.Combo.LblNombre.Text = "TblFisicoInf.IntImprimir";
-								//Pnivel.Combo.CboDatos.Visible = false;
-							}
-							else if (switchExpr2.Equals("Bodega"))
-							{
-								Pnivel.Combo.Tabla = "TblBodegas";
-								Pnivel.Combo.LblNombre.Text = "TblFisicoInf.IntBodega";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrNombreLote))
-							{
-								Pnivel.Combo.Tabla = "QryLotes";
-								Pnivel.Combo.LblNombre.Text = "TblFisicoInf.StrLote";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrInvDesTalla))
-							{
-								Pnivel.Combo.Tabla = "TblTallas";
-								Pnivel.Combo.LblNombre.Text = "TblFisicoInf.StrTalla";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrInvDesColor))
-							{
-								Pnivel.Combo.Tabla = "TblColores";
-								Pnivel.Combo.LblNombre.Text = "TblFisicoInf.StrColor";
-							}
-							else
-							{
-								//AMTR Cl_FuncionesForms.NoCampo();
-								break;
+								if (switchExpr2.Equals("Linea"))
+								{
+									Pnivel.Combo.Tabla = "TblLineas";
+									Pnivel.Combo.LblNombre.Text = "TblLineas.StrIdLinea";
+								}
+								else if (switchExpr2.Equals("Grupo"))
+								{
+									Pnivel.Combo.Tabla = "TblGrupos";
+									Pnivel.Combo.LblNombre.Text = "TblGrupos.StrIdGrupo";
+								}
+								else if (switchExpr2.Equals("Producto"))
+								{
+									Pnivel.Combo.Tabla = "TblProductos";
+									Pnivel.Combo.LblNombre.Text = "TblFisicoInf.StrProducto";
+									//Pnivel.CboOrdenC.Properties.Items.Add("Orden");
+								}
+								else if (switchExpr2.Equals("Imprimir"))
+								{
+									Pnivel.Combo.Tabla = "";
+									Pnivel.Combo.LblNombre.Text = "TblFisicoInf.IntImprimir";
+									//Pnivel.Combo.CboDatos.Visible = false;
+								}
+								else if (switchExpr2.Equals("Bodega"))
+								{
+									Pnivel.Combo.Tabla = "TblBodegas";
+									Pnivel.Combo.LblNombre.Text = "TblFisicoInf.IntBodega";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrNombreLote))
+								{
+									Pnivel.Combo.Tabla = "QryLotes";
+									Pnivel.Combo.LblNombre.Text = "TblFisicoInf.StrLote";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrInvDesTalla))
+								{
+									Pnivel.Combo.Tabla = "TblTallas";
+									Pnivel.Combo.LblNombre.Text = "TblFisicoInf.StrTalla";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrInvDesColor))
+								{
+									Pnivel.Combo.Tabla = "TblColores";
+									Pnivel.Combo.LblNombre.Text = "TblFisicoInf.StrColor";
+								}
+								else
+								{
+									//AMTR Cl_FuncionesForms.NoCampo();
+									break;
+								}
 							}
 							break;
 						}
@@ -404,86 +408,89 @@ namespace HGICtrlFormatos.Informes
 							//AMTR Pnivel.CboOrdenC.Properties.Items.Add("Fecha");
 							var switchExpr2 = Pnivel.CboNivel.Text;
 
-							if (switchExpr2.Equals("Transaccion"))
+							if (!string.IsNullOrWhiteSpace(switchExpr2))
 							{
-								Pnivel.Combo.Tabla = "TblTransacciones";
-								Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntTransaccion";
-							}
-							else if (switchExpr2.Equals("Terceros"))
-							{
-								Pnivel.Combo.Tabla = "TblTerceros";
-								Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrTercero";
-							}
-							else if (switchExpr2.Equals("Bodega"))
-							{
-								Pnivel.Combo.Tabla = "TblBodegas";
-								Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.IntBodega";
-							}
-							else if (switchExpr2.Equals("Linea"))
-							{
-								Pnivel.Combo.Tabla = "TblLineas";
-								Pnivel.Combo.LblNombre.Text = "TblLineas.StrIdLinea";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro1))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro1";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro1.StrIDPParametro1";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro2))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro2";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro2.StrIDPParametro";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro3))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro3";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro3.StrIDPParametro";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro4))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro4";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro4.StrIDPParametro";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro5))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro5";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro5.StrIDPParametro";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro6))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro6";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro6.StrIDPParametro";
-							}
-							else if (switchExpr2.Equals("Grupo"))
-							{
-								Pnivel.Combo.Tabla = "TblGrupos";
-								Pnivel.Combo.LblNombre.Text = "TblGrupos.StrIdGrupo";
-							}
-							else if (switchExpr2.Equals("Producto"))
-							{
-								Pnivel.Combo.Tabla = "TblProductos";
-								Pnivel.Combo.LblNombre.Text = "TblProductos.StrIdProducto";
-								//AMTR Pnivel.CboOrdenC.Properties.Items.Add("Orden");
-							}
-							else if (switchExpr2.Equals(tblempresa.StrNombreLote))
-							{
-								Pnivel.Combo.Tabla = "TblLotes";
-								Pnivel.Combo.LblNombre.Text = "TblLotes.StrLote";
-							}
-							else if (switchExpr2.Equals("Documento"))
-							{
-								Pnivel.Combo.Tabla = "";
-								Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.IntDocumento";
-								//AMTR Pnivel.Combo.CboDatos.Visible = false;
-							}
-							else
-							{
-								//AMTR Cl_FuncionesForms.NoCampo();
-								// Cl_FuncionesForms.MensajeCritico("Campo no definido para el informe " & Pnivel.CboNivel.Text)
-								Pnivel.CboNivel.Text = "";
-								Pnivel.ChkMuestra.Checked = false;
-								Pnivel.Combo.TxtClave.Text = "";
-								//AMTRbreak;
+								if (switchExpr2.Equals("Transaccion"))
+								{
+									Pnivel.Combo.Tabla = "TblTransacciones";
+									Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntTransaccion";
+								}
+								else if (switchExpr2.Equals("Terceros"))
+								{
+									Pnivel.Combo.Tabla = "TblTerceros";
+									Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrTercero";
+								}
+								else if (switchExpr2.Equals("Bodega"))
+								{
+									Pnivel.Combo.Tabla = "TblBodegas";
+									Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.IntBodega";
+								}
+								else if (switchExpr2.Equals("Linea"))
+								{
+									Pnivel.Combo.Tabla = "TblLineas";
+									Pnivel.Combo.LblNombre.Text = "TblLineas.StrIdLinea";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro1))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro1";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro1.StrIDPParametro1";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro2))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro2";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro2.StrIDPParametro";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro3))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro3";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro3.StrIDPParametro";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro4))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro4";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro4.StrIDPParametro";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro5))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro5";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro5.StrIDPParametro";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro6))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro6";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro6.StrIDPParametro";
+								}
+								else if (switchExpr2.Equals("Grupo"))
+								{
+									Pnivel.Combo.Tabla = "TblGrupos";
+									Pnivel.Combo.LblNombre.Text = "TblGrupos.StrIdGrupo";
+								}
+								else if (switchExpr2.Equals("Producto"))
+								{
+									Pnivel.Combo.Tabla = "TblProductos";
+									Pnivel.Combo.LblNombre.Text = "TblProductos.StrIdProducto";
+									//AMTR Pnivel.CboOrdenC.Properties.Items.Add("Orden");
+								}
+								else if (switchExpr2.Equals(tblempresa.StrNombreLote))
+								{
+									Pnivel.Combo.Tabla = "TblLotes";
+									Pnivel.Combo.LblNombre.Text = "TblLotes.StrLote";
+								}
+								else if (switchExpr2.Equals("Documento"))
+								{
+									Pnivel.Combo.Tabla = "";
+									Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.IntDocumento";
+									//AMTR Pnivel.Combo.CboDatos.Visible = false;
+								}
+								else
+								{
+									//AMTR Cl_FuncionesForms.NoCampo();
+									// Cl_FuncionesForms.MensajeCritico("Campo no definido para el informe " & Pnivel.CboNivel.Text)
+									Pnivel.CboNivel.Text = "";
+									Pnivel.ChkMuestra.Checked = false;
+									Pnivel.Combo.TxtClave.Text = "";
+									//AMTRbreak;
+								}
 							}
 							break;
 						}
@@ -493,99 +500,101 @@ namespace HGICtrlFormatos.Informes
 							//AMTR Pnivel.CboOrdenC.Properties.Items.Add("Fecha");
 							var switchExpr2 = Pnivel.CboNivel.Text;
 
-							if (switchExpr2.Equals("Transaccion"))
+							if (!string.IsNullOrWhiteSpace(switchExpr2))
 							{
-								Pnivel.Combo.Tabla = "TblTransacciones";
-								Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntTransaccion";
+								if (switchExpr2.Equals("Transaccion"))
+								{
+									Pnivel.Combo.Tabla = "TblTransacciones";
+									Pnivel.Combo.LblNombre.Text = "TblDocumentos.IntTransaccion";
+								}
+								else if (switchExpr2.Equals("Terceros"))
+								{
+									Pnivel.Combo.Tabla = "TblTerceros";
+									Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrTercero";
+								}
+								else if (switchExpr2.Equals("Bodega"))
+								{
+									Pnivel.Combo.Tabla = "TblBodegas";
+									Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.IntBodega";
+								}
+								else if (switchExpr2.Equals("Linea"))
+								{
+									Pnivel.Combo.Tabla = "TblLineas";
+									Pnivel.Combo.LblNombre.Text = "TblLineas.StrIdLinea";
+								}
+								else if (switchExpr2.Equals("Grupo"))
+								{
+									Pnivel.Combo.Tabla = "TblGrupos";
+									Pnivel.Combo.LblNombre.Text = "TblGrupos.StrIdGrupo";
+								}
+								else if (switchExpr2.Equals("Producto"))
+								{
+									Pnivel.Combo.Tabla = "TblProductos";
+									Pnivel.Combo.LblNombre.Text = "TblProductos.StrIdProducto";
+									//AMTR Pnivel.CboOrdenC.Properties.Items.Add("Orden");
+								}
+								else if (switchExpr2.Equals(tblempresa.StrNombreLote))
+								{
+									Pnivel.Combo.Tabla = "QryLotes";
+									Pnivel.Combo.LblNombre.Text = "TblLotes.StrLote";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrInvDesColor))
+								{
+									Pnivel.Combo.Tabla = "TblColores";
+									Pnivel.Combo.LblNombre.Text = "TblFisicoInf.StrColor";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrInvDesTalla))
+								{
+									Pnivel.Combo.Tabla = "TblTallas";
+									Pnivel.Combo.LblNombre.Text = "TblFisicoInf.StrTalla";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro1))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro1";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro1.StrIDPParametro1";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro2))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro2";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro2.StrIDPParametro";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro3))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro3";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro3.StrIDPParametro";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro4))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro4";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro4.StrIDPParametro";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro5))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro5";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro5.StrIDPParametro";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro6))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro6";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro6.StrIDPParametro";
+								}
+								if (switchExpr2.Equals("SKU"))
+								{
+									Pnivel.Combo.Tabla = "";
+									Pnivel.Combo.LblNombre.Text = "TblLotes.StrSKU";
+									//AMTR Pnivel.Combo.CboDatos.Visible = false;
+								}
+								if (switchExpr2.Equals("Documento"))
+								{
+									Pnivel.Combo.Tabla = "";
+									Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.IntDocumento";
+									//AMTR Pnivel.Combo.CboDatos.Visible = false;
+								}
+								else
+								{
+									//AMTR Cl_FuncionesForms.NoCampo();
+								}
 							}
-							else if (switchExpr2.Equals("Terceros"))
-							{
-								Pnivel.Combo.Tabla = "TblTerceros";
-								Pnivel.Combo.LblNombre.Text = "TblDocumentos.StrTercero";
-							}
-							else if (switchExpr2.Equals("Bodega"))
-							{
-								Pnivel.Combo.Tabla = "TblBodegas";
-								Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.IntBodega";
-							}
-							else if (switchExpr2.Equals("Linea"))
-							{
-								Pnivel.Combo.Tabla = "TblLineas";
-								Pnivel.Combo.LblNombre.Text = "TblLineas.StrIdLinea";
-							}
-							else if (switchExpr2.Equals("Grupo"))
-							{
-								Pnivel.Combo.Tabla = "TblGrupos";
-								Pnivel.Combo.LblNombre.Text = "TblGrupos.StrIdGrupo";
-							}
-							else if (switchExpr2.Equals("Producto"))
-							{
-								Pnivel.Combo.Tabla = "TblProductos";
-								Pnivel.Combo.LblNombre.Text = "TblProductos.StrIdProducto";
-								//AMTR Pnivel.CboOrdenC.Properties.Items.Add("Orden");
-							}
-							else if (switchExpr2.Equals(tblempresa.StrNombreLote))
-							{
-								Pnivel.Combo.Tabla = "QryLotes";
-								Pnivel.Combo.LblNombre.Text = "TblLotes.StrLote";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrInvDesColor))
-							{
-								Pnivel.Combo.Tabla = "TblColores";
-								Pnivel.Combo.LblNombre.Text = "TblFisicoInf.StrColor";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrInvDesTalla))
-							{
-								Pnivel.Combo.Tabla = "TblTallas";
-								Pnivel.Combo.LblNombre.Text = "TblFisicoInf.StrTalla";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro1))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro1";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro1.StrIDPParametro1";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro2))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro2";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro2.StrIDPParametro";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro3))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro3";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro3.StrIDPParametro";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro4))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro4";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro4.StrIDPParametro";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro5))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro5";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro5.StrIDPParametro";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro6))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro6";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro6.StrIDPParametro";
-							}
-							if (switchExpr2.Equals("SKU"))
-							{
-								Pnivel.Combo.Tabla = "";
-								Pnivel.Combo.LblNombre.Text = "TblLotes.StrSKU";
-								//AMTR Pnivel.Combo.CboDatos.Visible = false;
-							}
-							if (switchExpr2.Equals("Documento"))
-							{
-								Pnivel.Combo.Tabla = "";
-								Pnivel.Combo.LblNombre.Text = "TblDetalleDocumentos.IntDocumento";
-								//AMTR Pnivel.Combo.CboDatos.Visible = false;
-							}
-							else
-							{
-								//AMTR Cl_FuncionesForms.NoCampo();
-							}
-
 							break;
 						}
 					case "Máximos y Mínimos":
@@ -747,56 +756,59 @@ namespace HGICtrlFormatos.Informes
 										break;
 									}
 							}
-							if (switchExpr2.Equals(tblempresa.StrNombreLote))
+							if (!string.IsNullOrWhiteSpace(switchExpr2))
 							{
-								Pnivel.Combo.Tabla = "TblLotes";
-								Pnivel.Combo.Tabla = "QryLotes";
-								// Pnivel.Combo.LblNombre.Text = "QrySaldosInv.StrLote"
-								Pnivel.Combo.LblNombre.Text = "TblLotes.StrLote";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro1))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro1";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro1.StrIDPParametro1";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro2))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro2";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro2.StrIDPParametro";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro3))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro3";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro3.StrIDPParametro";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro4))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro4";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro4.StrIDPParametro";
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro5))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro5";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro5.StrIDPParametro";
-								break;
-							}
-							else if (switchExpr2.Equals(tblempresa.StrProductoParametro6))
-							{
-								Pnivel.Combo.Tabla = "TblProdParametro6";
-								Pnivel.Combo.LblNombre.Text = "TblProdParametro6.StrIDPParametro";
-								break;
-							}
-							else if (switchExpr2.Equals(tblempresa.StrInvDesTalla))
-							{
-								Pnivel.Combo.Tabla = "TblTallas";
-								Pnivel.Combo.LblNombre.Text = "TblTallas.StrIdTalla";
-								break;
-							}
-							else if (switchExpr2.Equals(tblempresa.StrInvDesColor))
-							{
-								Pnivel.Combo.Tabla = "TblColores";
-								Pnivel.Combo.LblNombre.Text = "TblColores.StrIdColor";
-								break;
+								if (switchExpr2.Equals(tblempresa.StrNombreLote))
+								{
+									Pnivel.Combo.Tabla = "TblLotes";
+									Pnivel.Combo.Tabla = "QryLotes";
+									// Pnivel.Combo.LblNombre.Text = "QrySaldosInv.StrLote"
+									Pnivel.Combo.LblNombre.Text = "TblLotes.StrLote";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro1))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro1";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro1.StrIDPParametro1";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro2))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro2";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro2.StrIDPParametro";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro3))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro3";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro3.StrIDPParametro";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro4))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro4";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro4.StrIDPParametro";
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro5))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro5";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro5.StrIDPParametro";
+									break;
+								}
+								else if (switchExpr2.Equals(tblempresa.StrProductoParametro6))
+								{
+									Pnivel.Combo.Tabla = "TblProdParametro6";
+									Pnivel.Combo.LblNombre.Text = "TblProdParametro6.StrIDPParametro";
+									break;
+								}
+								else if (switchExpr2.Equals(tblempresa.StrInvDesTalla))
+								{
+									Pnivel.Combo.Tabla = "TblTallas";
+									Pnivel.Combo.LblNombre.Text = "TblTallas.StrIdTalla";
+									break;
+								}
+								else if (switchExpr2.Equals(tblempresa.StrInvDesColor))
+								{
+									Pnivel.Combo.Tabla = "TblColores";
+									Pnivel.Combo.LblNombre.Text = "TblColores.StrIdColor";
+									break;
+								}
 							}
 							break;
 						}
@@ -2103,12 +2115,12 @@ namespace HGICtrlFormatos.Informes
 						result = new { ListaFiltros = ListaCamposSaldos(), ListaCamposDefecto = ListaCamposDefectoSaldos() };
 						break;
 					}
-					 //Kardex
-					case "23104131":
+				//Kardex
+				case "23104131":
 					{
 						result = new { ListaFiltros = ListaCamposKardex(), ListaCamposDefecto = ListaCamposDefectoKardex() };
 						break;
-						}
+					}
 					/*//Máximos y Mínimos
 					case "23104133":
 						{
