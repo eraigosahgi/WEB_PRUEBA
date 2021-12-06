@@ -43,4 +43,15 @@ app.service('SrvCorreos', function ($http, $location, $q) {
         });
     }
 
+
+    this.ObtenerTiposCorreo = function () {
+    	return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Correos/ConsultarTiposCorreo/').then(function (response) {
+    		return response.data;
+    	}, function (response) {
+    		ErrorGeneral(response.data);
+    		return $q.reject(response.data);
+    	});
+    }
+
+
 });

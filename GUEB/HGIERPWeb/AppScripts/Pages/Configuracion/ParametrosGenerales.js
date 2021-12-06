@@ -8,7 +8,7 @@ AlmacenCorreos = new DevExpress.data.ArrayStore({
 	data: Correos_Storage
 });
 
-var PlantillasCorreo_Storage = [], Tipos_Planilla_Correos = [];
+var PlantillasCorreo_Storage = [], Tipos_Planilla_Correos = [], Tipos_Correo = [];
 AlmacenPlantillasCorreo = new DevExpress.data.ArrayStore({
 	key: "IdSeguridad",
 	data: PlantillasCorreo_Storage
@@ -2137,7 +2137,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			data: Correos_Storage
 		});
 		SrvCorreos.ObtenerTodo().then(function (response) {
-			$rootScope.ConsultarCorreos(response, inhabilitar_grid);
+			SrvCorreos.ObtenerTiposCorreo().then(function (data) {
+				Tipos_Correo = data;
+				$rootScope.ConsultarCorreos(response, inhabilitar_grid);
+			});
 		});
 	}
 
@@ -2274,27 +2277,34 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					}
 				})
 			},
-			columns: [{
-				caption: "Tipo",
-				dataField: "StrtipoCorreo",
-				dataType: "string",
-			}, {
-				caption: "Email Remite",
-				dataField: "StrMailEnvio",
-				dataType: "string",
-			}, {
-				caption: "Nombre Remite",
-				dataField: "StrMailEnvioNombre",
-				dataType: "string",
-			}, {
-				caption: "Cuenta",
-				dataField: "StrCuentaEnvio",
-				dataType: "string",
-			}, {
-				caption: "Email CCO",
-				dataField: "StrMailEnvioCCO",
-				dataType: "string",
-			},
+			columns: [
+			 {
+			 	caption: "Tipo",
+			 	dataField: "StrtipoCorreo",
+			 	width: "10%",
+			 	validationRules: [{ type: "required", message: 'Dese seleccionar el tipo de correo', }],
+			 	lookup: {
+			 		dataSource: Tipos_Correo,
+			 		displayExpr: "StrDescripcion",
+			 		valueExpr: "StrIdTipoCorreo"
+			 	},
+			 }, {
+			 	caption: "Email Remite",
+			 	dataField: "StrMailEnvio",
+			 	dataType: "string",
+			 }, {
+			 	caption: "Nombre Remite",
+			 	dataField: "StrMailEnvioNombre",
+			 	dataType: "string",
+			 }, {
+			 	caption: "Cuenta",
+			 	dataField: "StrCuentaEnvio",
+			 	dataType: "string",
+			 }, {
+			 	caption: "Email CCO",
+			 	dataField: "StrMailEnvioCCO",
+			 	dataType: "string",
+			 },
 			]
 		});
 		$("#ParametrosGeneralesCorreos").dxDataGrid("instance").refresh();
