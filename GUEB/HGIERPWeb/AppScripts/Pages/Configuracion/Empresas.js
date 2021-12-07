@@ -574,64 +574,15 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
             var result = e.validationGroup.validate();
             if (result.isValid) {
 
+                GuardarEmpresa();
+
                 if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
-                    LimpiarTerceros(false);
-
-                    var ObjTerceros = ({
-
-                        StrIdTercero: Datos_Identificacion,
-                        IntDv: Datos_Dv,
-                        IntIdentificacion: Datos_Identificacion,
-                        StrTelefono: Datos_StrTelefono,
-                        StrDireccion: Datos_Direccion,
-                        IntTipoPersona: txt_hgi_TipoPersona,
-                        StrCiudad: txt_hgi_Ciudades,
-                        StrApellido1: txt_tercero_Apellido1,
-                        StrApellido2: txt_tercero_Apellido2,
-                        StrNombre1: txt_tercero_Nombre1,
-                        StrNombre2: txt_tercero_Nombre2,
-                        StrNombreComercial: txt_tercero_NombreComercial,
-                        StrMailFE: txt_tercero_EmailFE,
-                        ////////////////////////////
-                        StrTipoId: txt_hgi_TipoId,
-                        StrNombre: txt_tercero_Apellido1 + "   " + txt_tercero_Apellido2 + "   " + txt_tercero_Nombre1 + "   " + txt_tercero_Nombre2,
-                        IdSeguridad: txt_id_seguridad_tercero
-
-
-                    });
-
-                    SrvTerceros.Guardar(ObjTerceros).then(function (data) {
-
-                        var nuevoTerceros = [
-                    {
-                        StrIdTercero: Datos_Identificacion,
-                        IntDv: Datos_Dv,
-                        IntIdentificacion: Datos_Identificacion,
-                        StrTelefono: Datos_StrTelefono,
-                        StrDireccion: Datos_Direccion,
-                        IntTipoPersona: txt_hgi_TipoPersona,
-                        StrCiudad: txt_hgi_Ciudades,
-                        StrApellido1: txt_tercero_Apellido1,
-                        StrApellido2: txt_tercero_Apellido2,
-                        StrNombre1: txt_tercero_Nombre1,
-                        StrNombre2: txt_tercero_Nombre2,
-                        StrNombreComercial: txt_tercero_NombreComercial,
-                        StrMailFE: txt_tercero_EmailFE,
-                        ////////////////////////////
-                        StrTipoId: txt_hgi_TipoId,
-                        StrNombre: txt_tercero_Apellido1 + "   " + txt_tercero_Apellido2 + "   " + txt_tercero_Nombre1 + "   " + txt_tercero_Nombre2,
-                        IdSeguridad: txt_id_seguridad_tercero
-
-
-                    }];
-                        LoadSwalBasic('success', 'Notificación', 'Tercero almacenado correctamente.', 'btn btn-success', 'Aceptar');
-
-                    });
+                    GuardarTercero();
 
 
                 }
-                GuardarEmpresa();
+
             }
         }
 
@@ -866,6 +817,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         }
     }
 
+
     $rootScope.nuevaEmpresa = function () {
         limpiarEmpresa();
         Proceso = "Nuevo";
@@ -914,7 +866,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
             $("#tabs_empresas_Tercero").show();
 
-            LimpiarTerceros("");
+            ObtenerTerceros(data.StrNit);
         }
 
 
@@ -1102,77 +1054,8 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 
         //Grid Terceros
-        LimpiarTerceros(true);
+        ObtenerTerceros(true);
 
-        function LimpiarTerceros() {
-            Terceros_Storage = [];
-
-            AlmacenTerceros = new DevExpress.data.ArrayStore({
-                key: "IdSeguridad",
-                data: []
-            });
-
-            //Cargar Grid Terceros
-            $("#gridEmpresas_Terceros").dxDataGrid({
-                dataSource: {
-                    store: AlmacenTerceros,
-                    reshapeOnPush: true
-                },
-                onToolbarPreparing: function (e) {
-                    var dataGrid = e.component;
-
-                    e.toolbarOptions.items.unshift({
-
-                        location: "after",
-                        widget: "dxButton",
-                        options: {
-                            icon: "refresh", elementAttr: { title: "Actualizar" },
-                            onClick: function () {
-                                ObtenerTerceros(Datos_Identificacion);
-                            }
-                        }
-                    })
-                },
-
-
-                columns: [
-
-            {
-                dataField: "StrApellido1",
-                caption: "Apellido1",
-                dataType: "string",
-                validationRules: [{ type: "required", message: 'El primer apellido es obligatorio.', }]
-
-            }, {
-                caption: "Apellido2",
-                dataField: "StrApellido2",
-                dataType: "string"
-
-            }, {
-                caption: "Nombre1",
-                dataField: "StrNombre1",
-                dataType: "string",
-                validationRules: [{ type: "required", message: 'El primer nombre es obligatorio.', }]
-
-            }, {
-                caption: "Nombre2",
-                dataField: "StrNombre2",
-                dataType: "string"
-            }, {
-                caption: "Nombre Comercial",
-                dataField: "StrNombreComercial",
-                dataType: "string",
-
-            }, {
-                caption: "Email FE",
-                dataField: "StrMailFE",
-                dataType: "string",
-                validationRules: [{ type: "required", message: 'El Email FE es obligatorio.' }],
-
-            }]
-            });
-
-        }
 
         // Obtener información
         function ObtenerTerceros(Datos_Identificacion) {
@@ -1197,6 +1080,8 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                     txt_tercero_Nombre2 = response[0].StrNombre2;
                     txt_tercero_NombreComercial = response[0].StrNombreComercial;
                     txt_tercero_EmailFE = response[0].StrMailFE;
+
+
 
                 } catch (e) {
 
