@@ -33,6 +33,21 @@ app.service('SrvEmpleados', function ($http, $location, $q) {
 		});
 	}
 
+
+	this.ObtenerCodigo_Descripcion = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Empleados/ObtenerCodigo_Descripcion?valida_permiso=false').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+
+
+
+
+
 	//Guardar Empleado
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Empleados/Insertar/', data: datos, method: 'Post' }).then(function (response) {

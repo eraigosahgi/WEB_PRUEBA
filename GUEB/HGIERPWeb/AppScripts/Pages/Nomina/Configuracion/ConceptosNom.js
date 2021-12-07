@@ -47,7 +47,11 @@ var Datos_IntOperacion = 0;
 
 var lista_conceptos_destino = [], lista_conceptos_origen = [], lista_seleccion_destino = [], lista_seleccion_origen = [];
 
-app.controller('ConsultaConceptosNomController', function ConsultaConceptosNomController($scope, $rootScope, $location, SrvComboTabla, SrvConceptosNom) {
+
+
+
+
+app.controller('ConsultaConceptosNomController', function ConsultaConceptosNomController($scope, $rootScope, $location, SrvComboTabla, SrvConceptosNom, SrvEmpleados) {
 
     //Se definen titulos para la pagina y su ubicación
     $('#lbltituloPagina').text("Maestro de Conceptos");
@@ -254,7 +258,7 @@ app.controller('ConsultaConceptosNomController', function ConsultaConceptosNomCo
 
 });
 
-app.controller('GestionConceptosNomController', function GestionConceptosNomController($scope, $rootScope, $location, SrvComboTabla, SrvDatosFijos, SrvConceptosNom, SrvConceptosNomDIAN, SrvNoLiquidables) {
+app.controller('GestionConceptosNomController', function GestionConceptosNomController($scope, $rootScope, $location, SrvComboTabla, SrvDatosFijos, SrvConceptosNom, SrvConceptosNomDIAN, SrvNoLiquidables, SrvEmpleados) {
 
     $("#summary_ConceptosNom").dxValidationSummary({ validationGroup: GrupoValidarConceptoNomGestion });
 
@@ -1412,6 +1416,14 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
     //Grid No Liquidables.
 
+    var lista_empleados = [];
+
+    SrvEmpleados.ObtenerCodigo_Descripcion().then(function (empleados) {
+        lista_empleados = empleados;
+
+    });
+
+
     ObtenerNoLiquidables(true);
 
     function ObtenerNoLiquidables(codigo) {
@@ -1621,11 +1633,17 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                              caption: "Empleado",
                              dataField: "StrEmpleado",
                              dataType: "string",
-                             
+                             placeholder: "Seleccione un empleado",
+                             validationRules: [{ type: "required", message: 'Es requerido seleccionar el empleado.', }],
+
+                             lookup: {
+                                 dataSource: lista_empleados,
+                                 valueExpr: "Codigo",
+                                 displayExpr: "Descripcion",
+                             },
+
 
                          }
-
-
 
                 ]
 

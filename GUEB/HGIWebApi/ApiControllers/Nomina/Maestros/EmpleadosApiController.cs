@@ -196,6 +196,96 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
             }
             #endregion
         }
+
+        #region ObtenerCodigo_Descripcion
+        // GET: api/Empleados
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Empleados/ObtenerCodigo_Descripcion")]
+        public HttpResponseMessage ObtenerCodigo_Descripcion(bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Empleados _Empleado = new Ctrl_Empleados(auth);
+
+                List<TblEmpleados> Empleado = _Empleado.Consultar();
+
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        auth.App_Opcion_Usuario.Imprimir,
+                        Datos = Empleado.Select(Empleados => new
+                        {
+                            Empleados.IdSeguridad,
+                            Empleados.StrIdEmpleado,
+                            Empleados.StrNombre,
+                            Empleados.StrTipoId,
+                            StrPApellido = (string.IsNullOrEmpty(Empleados.StrPApellido)) ? string.Empty : Empleados.StrPApellido,
+                            StrSApellido = (string.IsNullOrEmpty(Empleados.StrSApellido)) ? string.Empty : Empleados.StrSApellido,
+                            StrPNombre = (string.IsNullOrEmpty(Empleados.StrPNombre)) ? string.Empty : Empleados.StrPNombre,
+                            StrSNombre = (string.IsNullOrEmpty(Empleados.StrSNombre)) ? string.Empty : Empleados.StrSNombre,
+                            Empleados.StrDireccion,
+                            Empleados.IntEstado,
+                            Empleados.StrMail,
+                            Empleados.IntTurno,
+                            Empleados.StrCiudadLab,
+                            Empleados.IntHorasDia,
+                            Empleados.StrTipoSalario,
+                            Empleados.IntContratoActual,
+                            Empleados.IntSubTipoCotizante,
+                            Empleados.IntSalarioIntegral,
+                            Empleados.IntPagaTransporte,
+                            Empleados.IntRiesgoAFP,
+                            Empleados.InTFormaPago,
+                            Empleados.StrCuentaBancaria,
+                            Empleados.IntTipoCuenta,
+                            Empleados.StrEntidadF,
+
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = Empleado.Select(d => new
+                    {
+
+
+                        Codigo = string.Format("{0} {1}", d.StrIdEmpleado, d.StrNombre),
+                        Descripcion = string.Format("{0} {1}", d.StrIdEmpleado, d.StrNombre),
+
+                    });
+
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+        #endregion
+
+
+
         #endregion
 
         #region Insertar
