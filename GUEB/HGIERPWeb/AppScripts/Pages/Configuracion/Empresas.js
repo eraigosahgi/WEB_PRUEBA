@@ -260,7 +260,8 @@ var Datos_Empresa_Codigo,
 	Datos_Apl1,
 	Datos_Apl2,
 	Datos_Apl3,
-	Datos_Apl4;
+	Datos_Apl4
+
 
 
 app.controller('GestionEmpresasController', function GestionEmpresasController($scope, $rootScope, $location, SrvComboTabla, SrvEmpresas, SrvTerceros) {
@@ -575,9 +576,9 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
                 if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
+                    LimpiarTerceros(false);
 
-                    var ObjTercerosUpdate = ({
-
+                    var ObjTerceros = ({
 
                         StrIdTercero: Datos_Identificacion,
                         IntDv: Datos_Dv,
@@ -585,51 +586,58 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                         StrTelefono: Datos_StrTelefono,
                         StrDireccion: Datos_Direccion,
                         IntTipoPersona: txt_hgi_TipoPersona,
-                        //StrApellido1: data.StrApellido1,
-                        //StrApellido2: data.StrApellido2,
-                        //StrNombre1: data.StrNombre1,
-                        //StrNombre2: data.StrNombre2,
-                        //StrNombre : "prueba",
                         StrCiudad: txt_hgi_Ciudades,
+                        StrApellido1: txt_tercero_Apellido1,
+                        StrApellido2: txt_tercero_Apellido2,
+                        StrNombre1: txt_tercero_Nombre1,
+                        StrNombre2: txt_tercero_Nombre2,
+                        StrNombreComercial: txt_tercero_NombreComercial,
+                        StrMailFE: txt_tercero_EmailFE,
+                        ////////////////////////////
                         StrTipoId: txt_hgi_TipoId,
-                        IdSeguridad: txt_id_seguridad_tercero,
+                        StrNombre: txt_tercero_Apellido1 + "   " + txt_tercero_Apellido2 + "   " + txt_tercero_Nombre1 + "   " + txt_tercero_Nombre2,
+                        IdSeguridad: txt_id_seguridad_tercero
 
 
-                    })
+                    });
 
-                    SrvTerceros.Editar(ObjTercerosUpdate).then(function (data) {
+                    SrvTerceros.Guardar(ObjTerceros).then(function (data) {
 
-                        var TercerosUpdate =
+                        var nuevoTerceros = [
+                    {
+                        StrIdTercero: Datos_Identificacion,
+                        IntDv: Datos_Dv,
+                        IntIdentificacion: Datos_Identificacion,
+                        StrTelefono: Datos_StrTelefono,
+                        StrDireccion: Datos_Direccion,
+                        IntTipoPersona: txt_hgi_TipoPersona,
+                        StrCiudad: txt_hgi_Ciudades,
+                        StrApellido1: txt_tercero_Apellido1,
+                        StrApellido2: txt_tercero_Apellido2,
+                        StrNombre1: txt_tercero_Nombre1,
+                        StrNombre2: txt_tercero_Nombre2,
+                        StrNombreComercial: txt_tercero_NombreComercial,
+                        StrMailFE: txt_tercero_EmailFE,
+                        ////////////////////////////
+                        StrTipoId: txt_hgi_TipoId,
+                        StrNombre: txt_tercero_Apellido1 + "   " + txt_tercero_Apellido2 + "   " + txt_tercero_Nombre1 + "   " + txt_tercero_Nombre2,
+                        IdSeguridad: txt_id_seguridad_tercero
 
-                               {
-                                   StrIdTercero: data.StrIdTercero,
-                                   IntDv: data.IntDv,
-                                   IntIdentificacion: data.IntIdentificacion,
-                                   StrApellido1: data.StrApellido1,
-                                   StrApellido2: data.StrApellido2,
-                                   StrNombre1: data.StrNombre1,
-                                   StrNombre2: data.StrNombre2,
-                                   StrNombreComercial: data.StrNombreComercial,
-                                   StrMailFE: data.StrMailFE,
-                                   StrTipoId: data.StrTipoId,
-                                   IntTipoTercero: data.IntTipoTercero,
-                                   StrNombre: data.StrNombre,
-                                   StrVendedor: data.StrVendedor,
-                                   StrDireccion: data.StrDireccion,
-                                   StrTelefono: data.StrTelefono,
-                                   StrCelular: data.StrCelular,
-                                   DatFechaIngreso: data.DatFechaIngreso,
-                                   IntTipoPersona: data.IntTipoPersona,
-                                   StrFax: data.StrFax,
-                                   IdSeguridad: data.IdSeguridad,
-                               }
-                    })
+
+                    }];
+                        LoadSwalBasic('success', 'Notificación', 'Tercero almacenado correctamente.', 'btn btn-success', 'Aceptar');
+
+                    });
+
+
                 }
                 GuardarEmpresa();
             }
         }
 
     });
+
+
 
 
     $("#BtnCancelarEmpresa").dxButton({
@@ -906,7 +914,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
             $("#tabs_empresas_Tercero").show();
 
-            ObtenerTerceros(data.StrNit);
+            LimpiarTerceros("");
         }
 
 
@@ -1075,31 +1083,125 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         }
     });
 
-    //Definir variable para guardar el id de seguridad del tercero
-    var txt_id_seguridad_tercero = "";
+
+
 
     //Grid Terceros para Nómina y Happgi Plus
     if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
-        //Grid Terceros
-        ObtenerTerceros(true);
+        //Definir variable para guardar el id de seguridad del tercero
 
-        // Obtener información
-        function ObtenerTerceros(Codigo_Tercero) {
+        var
+        txt_id_seguridad_tercero = "",
+        txt_tercero_Apellido1 = "",
+        txt_tercero_Apellido2 = "",
+        txt_tercero_Nombre1 = "",
+        txt_tercero_Nombre2 = "",
+        txt_tercero_NombreComercial = "",
+        txt_tercero_EmailFE = "";
+
+
+        //Grid Terceros
+        LimpiarTerceros(true);
+
+        function LimpiarTerceros() {
             Terceros_Storage = [];
 
-            SrvTerceros.ObtenerIdentificacion(Codigo_Tercero).then(function (response) {
+            AlmacenTerceros = new DevExpress.data.ArrayStore({
+                key: "IdSeguridad",
+                data: []
+            });
+
+            //Cargar Grid Terceros
+            $("#gridEmpresas_Terceros").dxDataGrid({
+                dataSource: {
+                    store: AlmacenTerceros,
+                    reshapeOnPush: true
+                },
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
+
+                    e.toolbarOptions.items.unshift({
+
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                ObtenerTerceros(Datos_Identificacion);
+                            }
+                        }
+                    })
+                },
+
+
+                columns: [
+
+            {
+                dataField: "StrApellido1",
+                caption: "Apellido1",
+                dataType: "string",
+                validationRules: [{ type: "required", message: 'El primer apellido es obligatorio.', }]
+
+            }, {
+                caption: "Apellido2",
+                dataField: "StrApellido2",
+                dataType: "string"
+
+            }, {
+                caption: "Nombre1",
+                dataField: "StrNombre1",
+                dataType: "string",
+                validationRules: [{ type: "required", message: 'El primer nombre es obligatorio.', }]
+
+            }, {
+                caption: "Nombre2",
+                dataField: "StrNombre2",
+                dataType: "string"
+            }, {
+                caption: "Nombre Comercial",
+                dataField: "StrNombreComercial",
+                dataType: "string",
+
+            }, {
+                caption: "Email FE",
+                dataField: "StrMailFE",
+                dataType: "string",
+                validationRules: [{ type: "required", message: 'El Email FE es obligatorio.' }],
+
+            }]
+            });
+
+        }
+
+        // Obtener información
+        function ObtenerTerceros(Datos_Identificacion) {
+
+            Terceros_Storage = [];
+
+            SrvTerceros.ObtenerIdentificacion(Datos_Identificacion).then(function (response) {
+
+                AlmacenTerceros = new DevExpress.data.ArrayStore({
+                    key: "IdSeguridad",
+                    data: response
+                });
+
 
                 try {
+
+
                     txt_id_seguridad_tercero = response[0].IdSeguridad;
+                    txt_tercero_Apellido1 = response[0].StrApellido1;
+                    txt_tercero_Apellido2 = response[0].StrApellido2;
+                    txt_tercero_Nombre1 = response[0].StrNombre1;
+                    txt_tercero_Nombre2 = response[0].StrNombre2;
+                    txt_tercero_NombreComercial = response[0].StrNombreComercial;
+                    txt_tercero_EmailFE = response[0].StrMailFE;
+
                 } catch (e) {
 
                 }
 
-                //AlmacenTerceros = new DevExpress.data.ArrayStore({
-                //    key: "IdSeguridad",
-                //    data: response
-                //});
 
                 //Cargar Grid Terceros
                 $("#gridEmpresas_Terceros").dxDataGrid({
@@ -1153,9 +1255,12 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                         showInfo: true
                     },
 
+
+
+
                     // Insertar
+
                     onRowInserting: function (e) {
-                        console.log("Insertando " + e.data.StrNombre1);
 
                         if (e.data.StrNombre2 == undefined) {
 
@@ -1254,14 +1359,11 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                             LoadSwalBasic('success', 'Notificación', 'Tercero almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
                         });
+
                     },
 
                     //Actualizar
                     onRowUpdating: function (e) {
-                        console.log("Actualizando " + e.newData.StrNombre1);
-
-
-
 
                         var ObjTercerosActualizar = ({
 
@@ -1282,10 +1384,6 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                             StrMailFE: (e.newData.StrMailFE == undefined) ? e.oldData.StrMailFE : e.newData.StrMailFE,
                             StrTipoId: (e.newData.StrTipoId == undefined) ? e.oldData.StrTipoId : e.newData.StrTipoId,
                             StrNombre: (e.newData.StrNombre == undefined) ? e.oldData.StrNombre : e.newData.StrNombre,
-
-                            //StrNombre: (e.newData.StrApellido1 == undefined + e.newData.StrApellido2 == undefined + e.newData.StrNombre1 == undefined + e.newData.StrNombre2 == undefined) 
-                            //    ? e.oldData.StrApellido1 : e.newData.StrApellido1,
-
                             ////////////////////////////////////////////////////////////////////////////////////////////
                             //IntTipoPersona: (e.newData.IntTipoPersona == undefined) ? e.oldData.IntTipoPersona : e.newData.IntTipoPersona,
                             StrVendedor: (e.newData.StrVendedor == undefined) ? e.oldData.StrVendedor : e.newData.StrVendedor,
@@ -1392,6 +1490,8 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
                     },
 
+
+
                     //Eliminar
                     onRowRemoved: function (e) {
                         SrvTerceros.Eliminar(e.data.IdSeguridad).then(function (Data) {
@@ -1416,7 +1516,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                             options: {
                                 icon: "refresh", elementAttr: { title: "Actualizar" },
                                 onClick: function () {
-                                    ObtenerTerceros(Codigo_Tercero);
+                                    ObtenerTerceros(Datos_Identificacion);
                                 }
                             }
                         })
@@ -1454,7 +1554,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                     caption: "Email FE",
                     dataField: "StrMailFE",
                     dataType: "string",
-                    validationRules: [{ type: "required", message: 'El Email FE es obligatorio.' }],
+                    validationRules: [{ type: "required", message: 'El Email FE es obligatorio.', type: "email", message: "El Email no tiene el formato correcto." }],
 
                 }]
                 });
@@ -1463,6 +1563,8 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
             });
 
         }
+
+
     }
 
 

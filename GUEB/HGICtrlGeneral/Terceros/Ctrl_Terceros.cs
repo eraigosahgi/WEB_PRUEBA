@@ -266,8 +266,19 @@ namespace HGICtrlGeneral.Terceros
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
+                if (this.autenticacion.App_Codigo == 25)
+                {
+                    objeto_retorno.StrNombre = objeto.StrApellido1 + " " + objeto.StrApellido2 + " " + objeto.StrNombre1 + " " + objeto.StrNombre2;
+
+                }
+                else if (this.autenticacion.App_Codigo == 23)
+                {
+                    objeto_retorno.StrNombre = objeto.StrNombre;
+                }
+
+
                 //Falta poner los campos que se actualizan
-                objeto_retorno.StrNombre = objeto.StrNombre;
+
                 objeto_retorno.StrApellido1 = (string.IsNullOrEmpty(objeto.StrApellido1)) ? string.Empty : objeto.StrApellido1;
                 objeto_retorno.StrApellido2 = (string.IsNullOrEmpty(objeto.StrApellido2)) ? string.Empty : objeto.StrApellido2;
                 objeto_retorno.StrNombre1 = (string.IsNullOrEmpty(objeto.StrNombre1)) ? string.Empty : objeto.StrNombre1;
