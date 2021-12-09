@@ -1396,7 +1396,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     $("#TxtTerceros_Observaciones").dxTextArea({
         tabIndex: 20,
-        placeholder: 'Observaciones',
         name: "control_Observaciones",
         onValueChanged: function (data) {
             Datos_Tercero_Observaciones = data.value;

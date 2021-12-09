@@ -574,15 +574,13 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
             var result = e.validationGroup.validate();
             if (result.isValid) {
 
-                GuardarEmpresa();
-
                 if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
-                    GuardarTercero();
-
+                    $("#gridEmpresas_Terceros").dxDataGrid("instance").saveEditData();
 
                 }
 
+                GuardarEmpresa();
             }
         }
 
@@ -1439,6 +1437,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                     caption: "Email FE",
                     dataField: "StrMailFE",
                     dataType: "string",
+                    placeholder: "correo@hgi.com.co",
                     validationRules: [{ type: "required", message: 'El Email FE es obligatorio.', type: "email", message: "El Email no tiene el formato correcto." }],
 
                 }]

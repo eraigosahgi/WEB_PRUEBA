@@ -1542,7 +1542,14 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				visible: false,
 				//validationGroup: GrupoValidarParametrosGenerales,
 				onClick: function (e) {
-					GuardarParametros();
+
+				    GuardarParametros();
+
+				    $("#ParametrosGeneralesCorreos").dxDataGrid("instance").saveEditData();
+
+				    $("#gridParametrosGeneralesPlantillas").dxDataGrid("instance").saveEditData();
+
+
 					/*var result = e.validationGroup.validate();
 					if (result.isValid) {
 						GuardarParametros();
@@ -2431,7 +2438,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			},
 			//Eliminar
 			onRowRemoved: function (e) {
-				SrvPlantillasCorreo.Eliminar(IdSeguridad).then(function (Data) {
+			    SrvPlantillasCorreo.Eliminar(e.data.IdSeguridad).then(function (Data) {
 					AlmacenCorreos.push([{
 						type: "remove",
 						key: Data.IdSeguridad
