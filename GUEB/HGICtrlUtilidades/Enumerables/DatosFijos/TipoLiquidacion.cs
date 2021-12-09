@@ -74,7 +74,7 @@ namespace HGICtrlUtilidades
 		PorcentajeHorasNovedadMayorIgualMinimo = 16,
 
 		[Description("Valor para salario inferior a Base x Hora")]
-		[AmbientValue("privado")]
+		[AmbientValue("publico")]
 		ValorParaSalarioInferiorBasexHora = 17,
 
 		[Description("Retención en la fuente Pr 2")]
