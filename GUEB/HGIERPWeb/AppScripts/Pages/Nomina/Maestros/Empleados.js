@@ -1007,6 +1007,12 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     }
 
+    SrvTiposCotizantes.ObtenerSinPermiso().then(function (cotizantes) {
+
+        Tipos_Cotizantes = cotizantes;
+
+
+    });
 
     /* TAB LABORAL*/
     //Cargar Grid Contratos
@@ -1024,9 +1030,6 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
             });
 
-            SrvTiposCotizantes.ObtenerSinPermiso().then(function (data) {
-
-            });
 
             //AlmacenEmpleadosContratos = new DevExpress.data.ArrayStore({
             //    key: "IdSeguridad",
@@ -1220,6 +1223,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                           dataField: "IntTipoContrato",
                           dataType: "int",
                           width: "10%",
+                          placeholder: "Seleccione un contrato",
                           validationRules: [{ type: "required", message: 'Es obligatorio selecconar el tipo de contrato', }],
                           lookup: {
                               dataSource: Tipos_Contratos,
@@ -1232,14 +1236,15 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                           dataField: "StrTipoCotizante",
                           dataType: "string",
                           width: "15%",
+                          validationRules: [{ type: "required", message: 'Es requerido seleccionar el tipo de contizante.', }],
+                          editCellTemplate: PlantillaEditorCuadroDesplegable,
                           lookup: {
                               dataSource: Tipos_Cotizantes,
                               valueExpr: "Codigo",
-                              displayExpr: "Descripcion"
-
+                              displayExpr: "Descripcion",
                           },
-                          validationRules: [{ type: "required", message: 'Es obligatorio selecconar el tipo de contizante.'}],
-                          editCellTemplate: PlantillaEditorCuadroDesplegable
+
+
 
                       }, {
 
@@ -1302,6 +1307,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     function PlantillaEditorCuadroDesplegable(cellElement, cellInfo) {
         return $("<div>").dxDropDownBox({
             dropDownOptions: { width: 500 },
+            placeholder: "Seleccione un cotizante",
             dataSource: Tipos_Cotizantes,
             value: cellInfo.value,
             displayExpr: "Descripcion",
@@ -1457,41 +1463,6 @@ var Tipos_Contratos = [
     { Codigo: 2, Descripcion: 'Fijo', },
     { Codigo: 3, Descripcion: 'Terminación de Obra', },
     { Codigo: 4, Descripcion: 'Convenio ejecución sindical', },
-];
-
-//Desplegable de Tipo cotizante.
-var Tipos_Cotizantes = [
-    { Codigo: "01", Descripcion: 'Dependiente', },
-    { Codigo: "02", Descripcion: 'Empleada Doméstica', },
-    { Codigo: "03", Descripcion: 'Independiente', },
-    { Codigo: "04", Descripcion: 'Madre Comunitaria', },
-    { Codigo: "12", Descripcion: 'Aprendices del Sena en étapa lectiva', },
-    { Codigo: "15", Descripcion: 'Desempleado con subsidio de caja de compensación', },
-    { Codigo: "16", Descripcion: 'Independiente agremiado o asociado', },
-    { Codigo: "17", Descripcion: 'Afiliado con requisitos cumplidos para pensión', },
-    { Codigo: "18", Descripcion: 'Funcionarios públicos sin tome máximo en el IBC', },
-    { Codigo: "19", Descripcion: 'Aprendices del Sena en étapa productiva', },
-    { Codigo: "20", Descripcion: 'Estudiantes (Régimen especial-Ley 789/2002)', },
-    { Codigo: "21", Descripcion: 'Estudiantes de prosgrado en salud', },
-    { Codigo: "22", Descripcion: 'Profesor', },
-    { Codigo: "23", Descripcion: 'Estudiante decreto 055/2015', },
-    { Codigo: "30", Descripcion: 'Dependiente entidades o universidades públicas con régimen  ', },
-    { Codigo: "31", Descripcion: 'Cooperados o precooperativas de trabajo asociado', },
-    { Codigo: "32", Descripcion: 'Cotizante miembro de la carrera diplomática ', },
-    { Codigo: "33", Descripcion: 'Beneficiario del fondo de solidaridad pensional', },
-    { Codigo: "34", Descripcion: 'Concejal amparado por póliza de salud', },
-    { Codigo: "40", Descripcion: 'Beneficiario UPC adicional', },
-    { Codigo: "41", Descripcion: 'Cotizante independiente sin ingresos con pago por un tercero', },
-    { Codigo: "42", Descripcion: 'Cotizante pago solo salud', },
-    { Codigo: "43", Descripcion: 'Cotizante independiente no obligado a cotizar a pensiones con pago por tercero', },
-    { Codigo: "44", Descripcion: 'Cotizante dependiente del empleado de emergencia mayor a un mes', },
-    { Codigo: "45", Descripcion: 'Cotizante dependiente del empleado de emergencia menor a un mes', },
-    { Codigo: "47", Descripcion: 'Trabajador dependiente de entidad beneficiaria del SGP', },
-    { Codigo: "51", Descripcion: 'Trabajador de tiempo Decreto 2616 de 2013 afiliado al régimen subsidiado en salud', },
-    { Codigo: "52", Descripcion: 'Beneficiario del mecanismo de protección al cesante', },
-    { Codigo: "53", Descripcion: 'Afiliado participe', },
-    { Codigo: "54", Descripcion: 'Prepensionado de entidad en liquidación', },
-    { Codigo: "55", Descripcion: 'Afiliado participe dependiente', },
 ];
 
 
