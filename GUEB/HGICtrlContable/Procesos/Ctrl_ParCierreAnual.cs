@@ -1,5 +1,6 @@
 ﻿using HGICtrlContable.Movimientos;
 using HGICtrlGeneral.Administracion;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
@@ -221,7 +222,9 @@ namespace HGICtrlContable.Procesos
 				}
 
 				//Valida que la fecha del documento este en el periodo del usuario
-				if (fecha.Month != this.autenticacion.App_Parametros.UsuarioPeriodo)
+				Ctrl_Calendario _calendario = new Ctrl_Calendario(autenticacion);
+				TblCalendarioAdm calendario = _calendario.Consultar(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo);
+				if (fecha.Month != Convert.ToDateTime(calendario.DatFechaFinal).Month)
 				{
 					throw new ApplicationException("Fecha del documento no pertenece al periodo");
 				}

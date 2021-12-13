@@ -245,8 +245,10 @@ namespace HGICtrlContable.Movimientos
 				if (documento == null)
 					throw new ApplicationException("No se encontraron datos");
 
-
-				if (documento.DatFecha.Month != this.autenticacion.App_Parametros.UsuarioPeriodo)
+				//Valida que la fecha del documento este en el periodo del usuario
+				Ctrl_Calendario _calendario = new Ctrl_Calendario(autenticacion);
+				TblCalendarioAdm calendario = _calendario.Consultar(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo);
+				if (documento.DatFecha.Month != Convert.ToDateTime(calendario.DatFechaFinal).Month)
 				{
 					throw new ApplicationException("Fecha del documento no pertenece al periodo");
 				}
