@@ -25,7 +25,8 @@
 
 					<ul class="nav nav-tabs ">
 						<li class="nav-item"><a id="Tab_Maestro_Productos_General_link" href="!#Tab_Maestro_Productos_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-						<li class="nav-item" ng-show="Edicion>=1"><a  id="Tab_Maestro_Productos_Movimientos_link"href="!#Tab_Maestro_Productos_Movimientos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Movimientos</a></li>
+						<li class="nav-item" ng-show="Edicion>=1"><a id="Tab_Maestro_Productos_Movimientos_link" href="!#Tab_Maestro_Productos_Movimientos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Movimientos</a></li>
+						<li class="nav-item" ng-show="Edicion>=1"><a id="Tab_Maestro_Productos_Proveedores_link" href="!#Tab_Maestro_Productos_Proveedores" class="nav-link border-right-0" data-toggle="tab"><i class="fas fa-people-carry mr-2"></i> Proveedores</a></li>
 						<!--<li class="nav-item"><a href="!#Control" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Control</a></li>-->
 					</ul>
 
@@ -232,11 +233,11 @@
 								<!--Panel 3-->
 								<div class="col-md-4" ng-show="Edicion>=1">
 
-									<div id="Panel_MaestroProductos_Saldos" >
+									<div id="Panel_MaestroProductos_Saldos">
 										<div style="text-align:center"><h5>Saldos</h5></div>
-										<div class="card-body" style="margin-top:-20px; " >
+										<div class="card-body" style="margin-top:-20px; ">
 
-											<div id="gridProductosSaldos" ></div>
+											<div id="gridProductosSaldos"></div>
 										</div>
 									</div>
 									<div class="row">
@@ -287,6 +288,7 @@
 
 							</div>
 						</div>
+						<!--/General-->
 
 						<div ng-show="Edicion>=1" class="tab-pane p-0" id="Tab_Maestro_Productos_Movimientos">
 							<div class="demo-container">
@@ -305,9 +307,23 @@
 								</div>
 							</div>
 						</div>
+
+						<!--Proveedores-->
+						<div ng-show="Edicion>=1" class="tab-pane p-0" id="Tab_Maestro_Productos_Proveedores">
+							<div class="row">
+								<div class="col-md-12">
+									<div id="Panel_ProductosProveedores">
+										<div id="card-body">
+											<div id="gridProductosProveedores"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--/Proveedores-->
+
 					</div>
 				</div>
-
 
 				<div id="summary_productos"></div>
 				<div class="dx-field">

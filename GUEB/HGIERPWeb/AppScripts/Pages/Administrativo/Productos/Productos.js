@@ -25,6 +25,7 @@ var Datos_StrIdProducto,
 		Datos_IntPorcentajeDscto1,
 		Proceso = "Nuevo";
 Datos_IntImpConsumo = 0;
+var ConsecutivoProductoProveedor = 0, Producto_Proveedor_Indice = 100;
 
 
 //Cotrolador de Consulta de Grid
@@ -325,13 +326,10 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 });
 
 //Controlador de gestión del Producto
-app.controller('GestionProductosController', function GestionProductosController($scope, $rootScope, $location, SrvProductos, SrvComboTabla, SrvLineas, SrvGrupos, SrvClases, SrvTipos, SrvUnidades, SrvMonedas, SrvTerceros) {
+app.controller('GestionProductosController', function GestionProductosController($scope, $rootScope, $location, SrvProductos, SrvComboTabla, SrvLineas, SrvGrupos, SrvClases, SrvTipos, SrvUnidades, SrvMonedas, SrvTerceros, SrvProductosTercero) {
 
 	var ValidarGestionProductos = "ValidarGestionProductos";
-	$("#summary_productos").dxValidationSummary(
-	{
-		validationGroup: ValidarGestionProductos
-	});
+	$("#summary_productos").dxValidationSummary({ validationGroup: ValidarGestionProductos });
 
 	$scope.Edicion;
 
@@ -520,11 +518,9 @@ app.controller('GestionProductosController', function GestionProductosController
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Grupo_Validacion: "ValidarGestionProductos"
-	}
-	).then(function (Datos) {
+	}).then(function (Datos) {
 		$scope.txtMaestroProductos_Linea = Datos;
 	});
-
 
 	//Grupo
 	SrvComboTabla.ObtenerFiltro({
@@ -535,8 +531,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Grupo_Validacion: "ValidarGestionProductos"
-	}
-	).then(function (Datos) {
+	}).then(function (Datos) {
 		$scope.txtMaestroProductos_Grupo = Datos;
 	});
 
@@ -549,8 +544,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Grupo_Validacion: "ValidarGestionProductos"
-	}
-	).then(function (Datos) {
+	}).then(function (Datos) {
 		$scope.txtMaestroProductos_Clase = Datos;
 	});
 
@@ -563,11 +557,9 @@ app.controller('GestionProductosController', function GestionProductosController
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		//Grupo_Validacion: "ValidarGestionProductos"
-	}
-	).then(function (Datos) {
+	}).then(function (Datos) {
 		$scope.txtMaestroProductos_Tipo = Datos;
 	});
-
 
 	//Unidades
 	SrvComboTabla.ObtenerFiltro({
@@ -581,7 +573,6 @@ app.controller('GestionProductosController', function GestionProductosController
 	}).then(function (Datos) {
 		$scope.txtUnidad = Datos;
 	});
-
 
 	//Unidades
 	SrvComboTabla.ObtenerFiltro({
@@ -605,10 +596,10 @@ app.controller('GestionProductosController', function GestionProductosController
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: "ValidarGestionProductos"
-	}
-	).then(function (Datos) {
+	}).then(function (Datos) {
 		$scope.txtTarifaIva = Datos;
 	});
+
 	//TarifasRteFte
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'TarifasRteFte',
@@ -618,8 +609,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: "ValidarGestionProductos"
-	}
-	).then(function (Datos) {
+	}).then(function (Datos) {
 		$scope.txtTarifasRteFte = Datos;
 	});
 
@@ -659,8 +649,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: "ValidarGestionProductos"
-	}
-	).then(function (Datos) {
+	}).then(function (Datos) {
 		$scope.txtTarifasImpuesto1 = Datos;
 	});
 
@@ -678,8 +667,6 @@ app.controller('GestionProductosController', function GestionProductosController
 	$("#txtMaestroProductos_Orden").dxTextBox({
 		tabIndex: 15,
 	});
-
-
 
 	//Prducto Principal
 	SrvComboTabla.ObtenerFiltro({
@@ -850,8 +837,6 @@ app.controller('GestionProductosController', function GestionProductosController
 		txt_hgi_AIU = "0";
 	});
 
-
-
 	$("#txtMaestroProductos_Kardex").dxCheckBox({
 		value: false,
 		text: "Kardex",
@@ -863,7 +848,6 @@ app.controller('GestionProductosController', function GestionProductosController
 		text: "Movil",
 		tabIndex: 30,
 	});
-
 
 	$("#txtMaestroProductos_Marcado").dxCheckBox({
 		value: false,
@@ -906,6 +890,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		text: "Actualiza Precio",
 		tabIndex: 37
 	});
+
 	$("#txtMaestroProductos_ListaChequeo").dxCheckBox({
 		value: false,
 		text: "Lista de Chequeo",
@@ -925,8 +910,6 @@ app.controller('GestionProductosController', function GestionProductosController
 			style: "text-align:right;",
 		},
 	});
-
-
 
 	//Botoón guardar
 	$("#BtnGuardarProducto").dxButton({
@@ -1001,7 +984,6 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	}
 
-
 	function FocoRegistro(registro) {
 		setTimeout(function () {
 			$("#gridProductos").dxDataGrid({ focusedRowKey: registro });
@@ -1017,6 +999,9 @@ app.controller('GestionProductosController', function GestionProductosController
 			$('#txtStrIdProducto').focus();
 		}, 500);
 
+		$("#Tab_Maestro_Productos_Proveedores_link").hide();
+		$("#Tab_Maestro_Productos_Proveedores_link").removeClass("active");
+
 		$("#Tab_Maestro_Productos_Movimientos_link").hide();
 		$("#Tab_Maestro_Productos_Movimientos_link").removeClass("active");
 		$("#Tab_Maestro_Productos_General_link").addClass("active");
@@ -1025,7 +1010,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	//Editar
 	$rootScope.editarProducto = function (data) {
-		CodigoProductoGlobal = data.Producto;
+		CodigoProductoGlobal = data.StrIdProducto;
 
 		$("#txtIdProducto").dxTextBox({ value: data.StrIdProducto });
 		$("#txtDescripcion").dxTextBox({ value: data.StrDescripcion });
@@ -1074,6 +1059,9 @@ app.controller('GestionProductosController', function GestionProductosController
 			$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({ value: data.IntActualizaPrecio });
 			$("#txtMaestroProductos_ListaChequeo").dxCheckBox({ value: data.IntListaChequeo });
 			$("#txtMaestroProductos_Descuento").dxNumberBox({ value: data.IntDescuento });
+
+			Maestro_ProductosTercero_Obtener();
+
 		}
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
@@ -1086,6 +1074,9 @@ app.controller('GestionProductosController', function GestionProductosController
 
 		$('#Panel_MaestroProductos_Saldos').show();
 
+		$("#Tab_Maestro_Productos_Proveedores_link").removeClass("active");
+		$("#Tab_Maestro_Productos_Proveedores_link").show();
+
 		$("#Tab_Maestro_Productos_Movimientos_link").show();
 		$("#Tab_Maestro_Productos_General_link").click();
 		$("#Tab_Maestro_Productos_Movimientos_link").removeClass("active");
@@ -1096,7 +1087,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	//Limpia la pantalla para crear nuevo registro
 	limpiarProducto = function () {
 
-	    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+		var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
 		$("#txtIdProducto").dxTextBox({ disabled: false });
 		$("#txtIdProducto").dxTextBox({ value: "" });
@@ -1111,8 +1102,8 @@ app.controller('GestionProductosController', function GestionProductosController
 		Set_AIU("");
 		//Si la Ediciòn es mayor a 1, entonces se toman en cuenta los siguientes campos
 		if ($rootScope.Edicion >= 1) {
-		    Set_Linea(Valores_Defecto.TblLineasDef);
-		    Set_Grupo(Valores_Defecto.TblGruposDef);
+			Set_Linea(Valores_Defecto.TblLineasDef);
+			Set_Grupo(Valores_Defecto.TblGruposDef);
 			Set_Clase("");
 			Set_Tipo("");
 			Set_Unidad_Compra(Valores_Defecto.TblUnidadesDef);
@@ -1181,9 +1172,6 @@ app.controller('GestionProductosController', function GestionProductosController
 		}
 
 	});
-
-
-
 
 	///Convertir a Formulario
 	$rootScope.convertir_producto_a_formulario = function (data) {
@@ -1283,7 +1271,6 @@ app.controller('GestionProductosController', function GestionProductosController
 
 		return ObjProducto;
 	}
-
 
 	//**********************Saldos, Entradas y Salidas
 	/// Saldos ///
@@ -1950,11 +1937,454 @@ app.controller('GestionProductosController', function GestionProductosController
 	}
 
 
-
 	//************************************************
 
+	/*PESTAÑA PROVEEDORES*/
+
+	var ProductosTercero_Storage = [], guardando_detalle_producto_tercero = false;
+	AlmacenProductosTercero = new DevExpress.data.ArrayStore({
+		key: "IdSeguridad",
+		data: ProductosTercero_Storage
+	});
+
+	function Maestro_ProductosTercero_Obtener() {
+		ProductosTercero_Storage = [];
+		AlmacenProductosTercero = new DevExpress.data.ArrayStore({
+			key: "IdSeguridad",
+			data: ProductosTercero_Storage
+		});
+
+		SrvProductosTercero.Obtener("*", CodigoProductoGlobal, 1).then(function (response) {
+			$rootScope.ConsultarProductosProveedor(response);
+			CargarItemBlanco();
+		});
+	}
+
+	function CargarItemBlanco() {
+		producto_proveedor_en_blanco.forEach(function (d) {
+			item = d;
+			AlmacenProductosTercero.push([{ type: "insert", data: item }]);
+		});
+	}
+
+	$rootScope.CargarProductosProveedor = function (data) {
+		if (data != "") {
+			data.forEach(function (d) {
+				ProductosTercero_Storage = d;
+				AlmacenProductosTercero.push([{ type: "insert", data: ProductosTercero_Storage }]);
+			});
+		}
+	}
+
+	$rootScope.ConsultarProductosProveedor = function (data) {
+		Agregar = data.Ingresar;
+		Editar = data.Editar;
+		Eliminar = data.Eliminar;
+		data = data.Datos;
+		ProductosTercero = data;
+		$rootScope.CargarProductosProveedor(ProductosTercero);
+
+		ConsecutivoProductoProveedor = 0, Producto_Proveedor_Indice = 100;
+
+		$("#gridProductosProveedores").dxDataGrid({
+			dataSource: {
+				store: AlmacenProductosTercero,
+				reshapeOnPush: true
+			},
+			columnFixing: {
+				enabled: true
+			},
+			focusedRowEnabled: true,
+			columnAutoWidth: true,
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			scrolling: {
+				mode: "virtual"
+			},
+			onFocusedCellChanging: function (e) {
+				var registro_anterior = e.prevRowIndex + 1;
+				var registro_actual = e.newRowIndex + 1;
+				if (registro_anterior != registro_actual) {
+					if (registro_anterior > 0) {
+						try {
+							var datos = $("#txtproducto_proveedor_Boton_" + registro_anterior);
+							if (datos[0].accessKey == "si") {
+								GestionarProductoProveedor(e.rows[e.prevRowIndex].data, registro_anterior);
+							}
+						} catch (e) {
+						}
+					}
+				}
+			},
+			onContentReady: function (e) {
+				$("input[type=text]").focus(function () {
+					this.select();
+				});
+				//Texto seleccionado al tener Foco
+				$("input[type=number]").focus(function () {
+					this.select();
+				});
+				$('#gridProductosProveedores tr td').keydown(function (data) {
+					if (data.keyCode == 13 || data.keyCode == 113) {
+						var dato = data.target;
+						var control = dato.querySelector('.form-control');
+
+						if (control != null) {
+							setTimeout(function () {
+								$('#' + control.id).focus();
+							}, 100);
+						} else {
+							control = dato.querySelector('input');
+							if (control != null) {
+								setTimeout(function () {
+									$("input[name=" + control.name + "]").parent().focus()
+								}, 100);
+							}
+						}
+					}
+				});
+			},
+			allowColumnResizing: true,
+			onToolbarPreparing: function (e) {
+				e.toolbarOptions.items.unshift({
+					location: "after",
+					widget: "dxButton",
+					options: {
+						icon: "refresh", elementAttr: { title: "Actualizar" },
+						onClick: function () {
+							Maestro_ProductosTercero_Obtener();
+						}
+					}
+				})
+			},
+			columns: [
+			//Id de Seguridad
+			{
+				caption: "",
+				dataField: "IdSeguridad",
+				width: "0px;",
+				visible: true,
+				allowColumnResizing: false,
+				cellTemplate: function (container, options) {
+					$('<hidden style="color:white;">')
+						.append($('<hidden  id="txtIdSeguridad_' + ConsecutivoProductoProveedor + '">' + options.data.IdSeguridad + '</hidden>'))
+						.appendTo(container);
+				},
+			},
+			//Tercero
+			{
+				caption: "Tercero",
+				dataField: "StrTercero",
+				width: "30%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					ConsecutivoProductoProveedor = (options.row.rowIndex + 1);
+					Producto_Proveedor_Indice++;
+					SrvComboTabla.ObtenerFiltro({
+						Titulo: "Tercero",
+						Nombre: 'Producto_Proveedor_Tercero_' + ConsecutivoProductoProveedor,
+						urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
+						urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
+						ValidarVacio: true,
+						index: Producto_Proveedor_Indice,
+						LargoCodigo: 12,
+						Ocultar_Lista: true,
+						Valor: options.data.StrTercero,
+						Contenedor: "gridProductosProveedores",
+						Grupo_Validacion: "ValidarGestionProductoProveedor_" + ConsecutivoProductoProveedor
+					}).then(function (Datos) {
+						$('<div>').append(Datos).appendTo(container);
+						var index = (options.row.rowIndex + 1);
+						$("#txt_filtro_Producto_Proveedor_Tercero_" + ConsecutivoProductoProveedor).change(function (data) {
+							options.value = $(this).val();
+							producto_proveedor_pendiente_Por_Actualizar(ConsecutivoProductoProveedor);
+						});
+					})
+				}
+			},
+			//Orden
+			{
+				caption: "Orden",
+				dataField: "IntOrden",
+				width: "10%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Producto_Proveedor_Indice++;
+					$('<div id="txtproducto_proveedor_' + ConsecutivoProductoProveedor + '"></div>').dxNumberBox({
+						value: options.data.IntOrden,
+						name: "txtproducto_proveedor_" + ConsecutivoProductoProveedor,
+						inputAttr: {
+							id: "txtproducto_proveedor_cursor_" + ConsecutivoProductoProveedor,
+							style: "width: 100%;",
+						},
+						tabIndex: Producto_Proveedor_Indice,
+						onValueChanged: function (data) {
+							indice = options.row.rowIndex + 1;
+							detalle = options.data;
+							detalle.IntOrden = data.value;
+							producto_proveedor_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+						},
+						onFocusIn: function (data) {
+							////Valida si el tercero cambio
+							var index = (options.row.rowIndex + 1);
+							var transaccion = $("#txt_filtro_Producto_Proveedor_Tercero_" + index).val();
+							//if (options.data.Tr != tercero) {
+							producto_proveedor_pendiente_Por_Actualizar(index);
+							//}
+						},
+					}).appendTo(container);
+				}
+			},
+			//Precio
+			{
+				caption: "Precio",
+				dataField: "IntPrecio",
+				width: "20%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Producto_Proveedor_Indice++;
+					$('<div id="txtproducto_proveedor_Valor_' + ConsecutivoProductoProveedor + '"></div>').dxNumberBox({
+						value: options.data.IntPrecio,
+						name: "txtproducto_proveedor_Valor_" + ConsecutivoProductoProveedor,
+						inputAttr: {
+							id: "txtproducto_proveedor_Valor_cursor_" + ConsecutivoProductoProveedor,
+							style: "width: 100%; text-align:right;",
+						},
+						tabIndex: Producto_Proveedor_Indice,
+						format: {
+							type: "fixedPoint",
+							precision: ptro_gen_cantidad_decimales
+						},
+						onValueChanged: function (data) {
+							indice = options.row.rowIndex + 1;
+							detalle = options.data;
+							detalle.IntPrecio = data.value;
+							producto_proveedor_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+						},
+						onFocusOut: function (data) {
+							if (options.value != data.component._parsedValue) {
+								detalle = options.data;
+								detalle.IntPrecio = data.component._parsedValue;
+								options.value = data.component._parsedValue;
+								producto_proveedor_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+							}
+						},
+						/*onFocusIn: function (data) {
+							//Valida si el tercero cambio
+							var tercero = $("#txt_filtro_Producto_Proveedor_Tercero_" + (options.row.rowIndex + 1)).val();
+							if (options.data.Tercero != tercero) {
+								producto_proveedor_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+							}
+						},*/
+						onKeyDown: function (data) {
+							if (data.event.key == "Enter") { }
+						}
+					}).dxValidator({
+						validationGroup: "ValidarGestionProductoProveedor_" + ConsecutivoProductoProveedor,
+						validationRules: [{
+							type: "required",
+							message: "Debe indicar el Precio"
+						}, {
+							type: "numeric",
+							message: "El campo debe ser numérico"
+						}]
+					}).appendTo(container);
+				},
+			},
+			//Moneda
+			{
+				caption: "Moneda",
+				dataField: "StrMoneda",
+				width: "20%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+					Producto_Proveedor_Indice++;
+					SrvComboTabla.ObtenerFiltro({
+						Titulo: "Moneda",
+						Nombre: 'Producto_Proveedor_Moneda_' + ConsecutivoProductoProveedor,
+						urlapi2: '/api/Monedas/Consultar?valida_permiso=false',
+						urlapi3: '/api/Monedas/ConsultarPorCodigo?codigo=',
+						ValidarVacio: true,
+						index: Producto_Proveedor_Indice,
+						LargoCodigo: 12,
+						Ocultar_Lista: true,
+						Valor: options.data.StrMoneda,
+						Contenedor: "gridProductosProveedores"
+					}).then(function (Datos) {
+						$('<div>').append(Datos).appendTo(container);
+						var index = (options.row.rowIndex + 1);
+						$("#txt_filtro_Producto_Proveedor_Moneda_" + index).change(function (data) {
+							options.value = $(this).val();
+							options.data.StrMoneda = options.value;
+							producto_proveedor_pendiente_Por_Actualizar(index);
+						});
+					})
+				}
+			},
+			//Ref.Tercero
+			{
+				caption: "Ref Tercero",
+				dataField: "StrRefTercero",
+				width: "30%",
+				allowFiltering: false,
+				allowSorting: false,
+				cellTemplate: function (container, options) {
+
+					Producto_Proveedor_Indice++;
+					$('<div id="txtproducto_proveedor_ref_tercero_' + ConsecutivoProductoProveedor + '"></div>').dxTextBox({
+						value: options.data.StrRefTercero,
+						name: "txtproducto_proveedor_ref_tercero_" + ConsecutivoProductoProveedor,
+						inputAttr: {
+							id: "txtproducto_proveedor_ref_tercero_cursor_" + ConsecutivoProductoProveedor,
+							style: "width: 100%;",
+						},
+						tabIndex: Producto_Proveedor_Indice,
+						onValueChanged: function (data) {
+							indice = options.row.rowIndex + 1;
+							detalle = options.data;
+							detalle.StrRefTercero = data.value;
+							setTimeout(function () { $('#txt_filtro_Producto_Proveedor_Tercero_' + options.row.rowIndex + 1).focus(); }, 200);
+						},
+						onKeyDown: function (data) {
+							if (data.event.key == "Enter") {
+								setTimeout(function () { $('#txt_filtro_Producto_Proveedor_Tercero_' + options.row.rowIndex + 1).focus(); }, 200);
+							}
+						}
+					}).appendTo(container);
+				}
+			},
+			//Botón Eliminar
+			{
+				caption: "",
+				width: '5%',
+				cellTemplate: function (container, options) {
+					$("<div>").append(
+							$('<a style="display: inline-block; margin-top:10px;" title="Eliminar" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
+								onClick: function () {
+									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el item ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarProductoProveedor, options.data.IdSeguridad);
+								}
+							}).removeClass("dx-button dx-button-normal dx-widget")).append($("")).appendTo(container);
+				}
+			},
+			//Botón
+			{
+				caption: "",
+				width: '5%',
+				cellTemplate: function (container, options) {
+					$("<div id='txtproducto_proveedor_Boton_" + ConsecutivoProductoProveedor + "' style='display:none;'></div>").dxButton({
+						icon: "check",
+						type: "success",
+						tabIndex: Producto_Proveedor_Indice + 1,
+						name: "txtproducto_proveedor_Boton" + ConsecutivoProductoProveedor,
+						id: "txtproducto_proveedor_Boton" + ConsecutivoProductoProveedor,
+						validationGroup: "ValidarGestionProductoProveedor_" + ConsecutivoProductoProveedor,
+						inputAttr: {
+							id: "txtproducto_proveedor_Boton" + ConsecutivoProductoProveedor,
+							style: "width: 100%; text-align:center;",
+						},
+						accessKey: "No",
+						onClick: function (e) {
+							var result = e.validationGroup.validate();
+							if (result.isValid) {
+								GestionarProductoProveedor(options.data, (options.row.rowIndex + 1));
+							} else {
+								DevExpress.ui.notify("Debe validar los campos que estan en color rojo para poder guardar", 'error', 3000);
+							}
+						},
+						onContentReady: function (e) {
+							setTimeout(function () {
+								$("#txtproducto_proveedor_Boton_" + (options.row.rowIndex + 1)).hide();
+							}, 200);
+						}
+					}).appendTo(container);
+				}
+			}
+			]
+		});
+		$("#gridProductosProveedores").dxDataGrid("instance").refresh();
+	}
+
+	function producto_proveedor_pendiente_Por_Actualizar(index) {
+		$("#txtproducto_proveedor_Boton_" + index).show();
+		$("#txtproducto_proveedor_Boton_" + index).dxButton({ accessKey: "si" });
+	}
+
+	function GestionarProductoProveedor(detalle, index) {
+		detalle = {
+			"IdSeguridad": detalle.IdSeguridad,
+			"StrProducto": CodigoProductoGlobal,
+			"StrTercero": $("#txt_filtro_Producto_Proveedor_Tercero_" + index).val(),
+			"IntOrden": detalle.IntOrden,
+			"IntPrecio": detalle.IntPrecio,
+			"StrMoneda": $("#txt_filtro_Producto_Proveedor_Moneda_" + index).val(),
+			"StrRefTercero": detalle.StrRefTercero,
+		}
+		$rootScope.GuardarProductoProveedorCtrl(detalle, index);
+	}
+
+	//Guardar Detalle del documento
+	$rootScope.GuardarProductoProveedorCtrl = function (detalle, index) {
+
+		if (detalle.IdSeguridad == undefined || detalle.IdSeguridad == "") {
+
+			//validación para que no guarde dos veces el mismo detalle
+			if (guardando_detalle_producto_tercero) {
+				DevExpress.ui.notify("El proceso anterior, aun no ha ternimado", 'error', 3000);
+				return false;
+			} else {
+				guardando_detalle_producto_tercero = true;
+			}
+
+			SrvProductosTercero.Guardar(detalle, 1, true).then(function (data) {
+				$("#txtproducto_proveedor_Boton_" + index).hide();
+				ConsecutivoProductoProveedor = 0;
+				Maestro_ProductosTercero_Obtener();
+				setTimeout(function () {
+					$('#txt_filtro_Producto_Proveedor_Tercero_' + (index + 1)).focus();
+					guardando_detalle_producto_tercero = false;
+				}, 1000);
+
+			}, function (response) { guardando_detalle_producto_tercero = false; });
+		} else {
+			SrvProductosTercero.Editar(detalle, 1, true).then(function (data) {
+				$("#txtproducto_proveedor_Boton_" + index).hide();
+				ConsecutivoProductoProveedor = 0;
+				Maestro_ProductosTercero_Obtener();
+				setTimeout(function () {
+					$('#txt_filtro_Producto_Proveedor_Tercero_' + (index + 1)).focus();
+					guardando_detalle_pago_en_proceso = false;
+				}, 1000);
+			});
+		}
+	}
+
+	function EliminarProductoProveedor(IdSeguridad) {
+		SrvProductosTercero.Eliminar(IdSeguridad, 1).then(function (data) {
+			AlmacenProductosTercero.push([{
+				type: "remove",
+				key: IdSeguridad
+			}]);
+
+			$("#gridProductosProveedores").dxDataGrid("instance").refresh();
+		});
+	}
 
 });
+
+var producto_proveedor_en_blanco = [{
+	"IdSeguridad": "",
+	"StrTercero": "",
+	"IntOrden": "",
+	"IntPrecio": "",
+	"StrMoneda": "",
+	"StrRefTercero": "",
+}];
 
 //Gestionar consulta y edición
 function ProductosIrAConsulta() {

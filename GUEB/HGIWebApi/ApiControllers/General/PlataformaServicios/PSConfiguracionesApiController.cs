@@ -78,7 +78,7 @@ namespace HGIWebApi.ApiControllers.General.PlataformaServicios
 
 				// obtiene el parámetro de configuración para consultar la URL de Plataforma
 				string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
-				ruta_plataforma_servicios = "https://cloudservices.hginet.co/";
+				
 				string url_retorno = _configuraciones.ObtenerUrl(ruta_plataforma_servicios, aenum_ambiente, version);
 
 				if (string.IsNullOrWhiteSpace(url_retorno))
