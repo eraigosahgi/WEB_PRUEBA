@@ -785,6 +785,9 @@ namespace HGIWebApi.ApiControllers
 					encabezado_maneja_ccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManCCosto == 1) ? true : false,
 					encabezado_maneja_Subccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSubCCosto == 1) ? true : false,
 
+					//habilita el vendedor en el documento
+					encabezado_maneja_Vendedor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntVendedor == 1) ? true : false,
+
 					//Si es una Nota habilita el campo para que ingrese la transaccion donde se hizo la Factura.
 					codigo_transaccion_aux = (transaccion.IntRevCartera == 1) || (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4) ? true : false, //(transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4) ? true : false,
 					//Permite ingresar la fecha del documento en el encabezado - por defecto siempre debe mostrar la fecha actual

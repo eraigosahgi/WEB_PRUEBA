@@ -33,6 +33,7 @@ var txt_hgi_Documento_fecha3 = new Date().toDateString();
 var txt_hgi_Documento_fecha4 = new Date().toDateString();
 var txt_hgi_documento_observaciones = "";
 var txt_hgi_documento_totales_manuales = 0;
+var txt_hgi_documento_Vendedor = "0";
 var configuracion_transaccion_documento = {
 	configuracion_transaccion_documento: 0,
 	fecha_inicial_periodo: txt_hgi_Documento_fecha,
@@ -61,6 +62,7 @@ var configuracion_transaccion_documento = {
 	encabezado_maneja_ccosto: false,
 	encabezado_maneja_Subccosto: false,
 	encabezado_totales_manuales: false,
+	encabezado_maneja_Vendedor: false,
 	//impuestos_incluidos: false,
 	defecto_doc_adicional: "",
 	defecto_tercero: "",
@@ -786,7 +788,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 var ValidarGestionDocumentoDetalle = "ValidarGestionDocumentoDetalle";
 
 //Controlador de gestión del documento(Crear, Editar)
-app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos) {
+app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros) {
 
 	var url_pdf = '';
 	var url_xml = '';
@@ -921,6 +923,24 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	).then(function (Datos) {
 		$scope.Documento_Tercero = Datos;
 	});
+
+	//Vendedor
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "Vendedor",
+		Nombre: 'Documento_Vendedor',
+		urlapi: '/api/Vendedores/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 1,
+		LargoCodigo: 4,
+		LargoTexto: 8,
+		//Campo_Seguridad: "IdSeguridad",
+		Nombre_Function: "TeclaEnterDocumentoVendedor();",
+		Grupo_Validacion: "ValidarGestionDocumento"
+	}
+	).then(function (Datos) {
+		$scope.Documento_Vendedor = Datos;
+	});
+
 	//Bodega
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Bodega",
@@ -2895,6 +2915,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 			//Se debe Validar si se va a colocar dentro del tecla enter del tercero
 			txt_hgi_Documento_Tercero = data.StrTercero
+			txt_hgi_Documento_Vendedor = data.StrDVendedor
 			txt_hgi_Documento_Bodega = data.IntBodega
 			txt_hgi_Documento_Bodega_D = data.IntBodegaDes
 			txt_hgi_Documento_idSeguridad = data.IdSeguridad
@@ -3063,6 +3084,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 
 		try {
+			Set_Documento_Vendedor(data.StrDVendedor);
+		} catch (e) {
+
+		}
+
+		try {
 			if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
 				if (data.IntPedido != "") {
 					Set_Documento_Pedido(data.IntPedido.toString());
@@ -3108,6 +3135,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			Bloquear_Documento_NotasDIAN();
 			Bloquear_Documento_Cpto_Doc_Adicional();
 			Bloquear_Documento_FormasPagoDIAN();
+			Bloquear_Documento_Vendedor();
 			Bloquear_Documento_Bodega();
 			Bloquear_Documento_Bodega_D();
 			Bloquear_Documento_Pedido();
@@ -3121,6 +3149,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 			if (configuracion_transaccion_documento.concepto_adicional) {
 				Desbloquear_Documento_Cpto_Doc_Adicional();
+			}
+
+			if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
+				Desbloquear_Documento_Vendedor();
 			}
 
 			if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
@@ -3391,6 +3423,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		txt_hgi_Documento_idSeguridad = "";
 		//General
 		Set_Documento_Tercero(configuracion_transaccion_documento.defecto_tercero);
+		Set_Documento_Vendedor("0");
 		Set_Documento_Bodega(configuracion_transaccion_documento.defecto_bodega);
 		Set_Documento_Bodega_D(configuracion_transaccion_documento.defecto_bodega_d);
 		Set_Documento_Pedido("");
@@ -3610,6 +3643,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			IntDocumento: txt_hgi_Documento,
 			IntTransaccion: txt_hgi_Documento_Transaccion,
 			StrTercero: txt_hgi_Documento_Tercero,
+			StrDVendedor: txt_hgi_documento_Vendedor,
 			IntTranAux: txt_hgi_Documento_transaccion_ref,
 			IntDocRef: txt_hgi_DocRef,
 			DatFecha: txt_hgi_Documento_fecha,
@@ -3918,6 +3952,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			Bloquear_Documento_Cpto_Doc_Adicional();
 		}
 
+		if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
+			Desbloquear_Documento_Vendedor();
+		} else {
+			Bloquear_Documento_Vendedor();
+			Set_Documento_Vendedor("0");
+		}
+
 		if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
 			Desbloquear_Documento_Bodega();
 		} else {
@@ -3992,6 +4033,62 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		var intervalo_cambio = 100;
 		switch (campo) {
 			case "txt_filtro_Documento_Tercero":
+				
+				if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
+					setTimeout(function () { $('#txt_filtro_Documento_Vendedor').focus(); }, intervalo_cambio);
+					break;
+				}
+
+				if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
+					setTimeout(function () { $('#txt_filtro_Documento_Bodega').focus(); }, intervalo_cambio);
+					break;
+				}
+				if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
+					setTimeout(function () { $('#txt_filtro_Documento_Bodega_D').focus(); }, intervalo_cambio);
+					break;
+				}
+				if (configuracion_transaccion_documento.encabezado_captura_cartera) {
+					setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
+					break;
+				}
+				if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
+					setTimeout(function () { $('#txt_filtro_Documento_Pedido').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a transaccion referencia
+				if (configuracion_transaccion_documento.codigo_transaccion_aux) {
+					setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a documento referencia
+				if (configuracion_transaccion_documento.documento_referencia) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a fecha documento
+				if (configuracion_transaccion_documento.fecha_doc) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a fecha vence
+				if (configuracion_transaccion_documento.fecha_vence) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a plazo
+				if (configuracion_transaccion_documento.plazo_doc) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+					break;
+				}
+				//Foco a Descuento
+				if (configuracion_transaccion_documento.descuento) {
+					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+					break;
+				}
+
+				break;
+			case "txt_filtro_Documento_Vendedor":
+
 				if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
 					setTimeout(function () { $('#txt_filtro_Documento_Bodega').focus(); }, intervalo_cambio);
 					break;
@@ -4668,6 +4765,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		index += 1;
 
+		if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
+			Actualiza_TabIndex_Documento_Vendedor(index);
+			index += 1;
+		}
 		if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
 			Actualiza_TabIndex_Documento_Bodega(index);
 			index += 1;
@@ -4782,6 +4883,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 	//Tecla Enter Terceros
 	$scope.TeclaEnterDocumentoTercerosCtrl = function (data) {
+
+		if (data != "0")
+		{			
+			SrvTerceros.ObtenerIdentificacion(txt_hgi_Documento_Tercero).then(function (datosv) {
+				Set_Documento_Vendedor( datosv[0].StrVendedor);
+			});
+		}
+		
 		TeclaEnterDocumento("txt_filtro_Documento_Tercero");
 
 		if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
@@ -4791,6 +4900,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				});
 			}
 		}
+
+	}
+
+	$scope.TeclaEnterDocumentoVendedorCtrl = function (data) {
+		TeclaEnterDocumento("txt_filtro_Documento_Vendedor");
 	}
 
 	$scope.TeclaEnterDocumentoBodegaCtrl = function (data) {
@@ -4875,6 +4989,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					txt_hgi_Documento = documento.IntDocumento;
 					//Se debe Validar si se va a colocar dentro del tecla enter del tercero
 					txt_hgi_Documento_Tercero = documento.StrTercero
+					txt_hgi_Documento_Vendedor = documento.StrDVendedor
 					txt_hgi_Documento_Bodega = documento.IntBodega
 					txt_hgi_Documento_Bodega_D = documento.IntBodegaDes
 					$rootScope.ConsultarProductos();
@@ -6105,6 +6220,11 @@ function TeclaEnterDocumentoTransaccionesCarga() {
 //Tecla Enter Tercero
 function TeclaEnterDocumentoTerceros() {
 	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoTercerosCtrl(txt_hgi_Documento_Tercero);
+}
+
+//Tecla Enter Bodega
+function TeclaEnterDocumentoVendedor() {
+	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoVendedorCtrl(txt_hgi_Documento_Vendedor);
 }
 
 //Tecla Enter Bodega
