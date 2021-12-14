@@ -234,6 +234,7 @@
     <Content Include="AppScripts\Pages\General\Informes\InformesInventarios.js" />
     <Content Include="AppScripts\Pages\General\Informes\InformesPedidos.js" />
     <Content Include="AppScripts\Pages\General\Informes\InformesTesoreria.js" />
+    <Content Include="AppScripts\Pages\General\Interfaz\Archivos.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Barrios.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Bodegas.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\CentrosCostos.js" />
@@ -300,6 +301,7 @@
     <Content Include="AppScripts\Services\General\DatosFijos.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvBancos.js" />
     <Content Include="AppScripts\Services\General\Informes\SrvPlantillas.js" />
+    <Content Include="AppScripts\Services\General\Interfaz\SrvArchivos.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvBodegas.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvConceptosPago.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvEntidadesFinancieras.js" />
@@ -3306,6 +3308,7 @@
     <Content Include="Views\Pages\General\Informes\InformesInventarios.html" />
     <Content Include="Views\Pages\General\Informes\InformesPedidos.html" />
     <Content Include="Views\Pages\General\Informes\InformesTesoreria.html" />
+    <Content Include="Views\Pages\General\Interfaz\Archivos.html" />
     <Content Include="Views\Pages\General\Localizacion\BodegasConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\BodegasGestion.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\ConceptosPagoConsulta.html" />
@@ -3499,7 +3502,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:56615/</IISUrl>
+          <IISUrl>http://localhost:55619/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

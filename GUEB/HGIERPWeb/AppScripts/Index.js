@@ -107,7 +107,7 @@ app.config(function ($routeProvider) {
 	    templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html'
 	})
 	.when("/AdquirienteFE", {
-		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosElectronicosAdquiriente.html'
+	    templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosElectronicosAdquiriente.html'
 	})
 	.when("/DocumentosPago", {
 	    templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosPagoConsulta.html'
@@ -176,6 +176,11 @@ app.config(function ($routeProvider) {
 	    templateUrl: '/Views/Pages/General/Perfiles/UsuariosPerfil.html'
 	})
 
+   /*INTERFAZ*/
+
+	.when("/Archivos", {
+	    templateUrl: '/Views/Pages/General/Interfaz/Archivos.html'
+	})
 
 	/*LOCALIZACIÓN*/
 	.when("/Ciudades", {
@@ -246,7 +251,7 @@ app.config(function ($routeProvider) {
 	    templateUrl: '/Views/Pages/Contable/Procesos/CierreAnualGestion.html'
 	})
 	.when("/ActualizaMovimiento", {
-		templateUrl: '/Views/Pages/Contable/Procesos/ActualizaMovimiento.html'
+	    templateUrl: '/Views/Pages/Contable/Procesos/ActualizaMovimiento.html'
 	})
 
 	/*INFORMES CONTABLES*/
@@ -692,8 +697,8 @@ app.controller('ProcesosPedidosController', function ProcesosCarteraController($
 app.controller('ActualizaMovimientoController', function ActualizaMovimientoController($scope, $location, $routeParams, SrvActualizaMovimiento) {
 
 
-	SrvActualizaMovimiento.Actualizar().then(function (data) {
+    SrvActualizaMovimiento.Actualizar().then(function (data) {
 
-	});
+    });
 
 });
