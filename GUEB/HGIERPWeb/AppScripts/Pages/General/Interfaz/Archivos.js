@@ -4,7 +4,9 @@ AlmacenArchivos = new DevExpress.data.ArrayStore({
     data: Archivos_Storage
 });
 
-app.controller('ArchivosController', function ArchivosController($scope, $rootScope, $location, SrvPerfiles) {
+var Lista_Datos_CarteraAsumeCantidad = [];
+
+app.controller('ArchivosController', function ArchivosController($scope, $rootScope, $location, SrvPerfiles, SrvDatosFijos) {
 
     //Se definen titulos para la pagina y su ubicación
     $('#lbltituloPagina').text("Interfaz");
@@ -13,44 +15,29 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
     //$("#summary_Archivos").dxValidationSummary({ validationGroup: GrupoArchivos });
 
-    ////SrvDatosFijos.AsumeCantidad().then(function (Datos) {
-    ////    Lista_Datos_CarteraAsumeCantidad = Datos;
-    ////$("#txtTabla").dxSelectBox({
-    //$("#txtTabla").dxTextBox({
-    //        tabIndex: 1038,
-    //        dataSource: Datos,
-    //        displayExpr: "Descripcion",
-    //        valueExpr: "Codigo",
-    //        value: 0,
-    //        searchEnabled: true,
-    //        //onValueChanged: function (data) {
-    //        //    Datos_CarteraAsumeCantidad = data.value;
-    //        //}
-    //    });
-    ////    $("#TxtTransaccion_Cartera_AsumeCantidad").dxSelectBox({ value: Lista_Datos_CarteraAsumeCantidad[SeleccionarItem(Lista_Datos_CarteraAsumeCantidad, 0)].Codigo });
-    ////});
-
-
-
-    $("#txtTabla").dxTextBox({
-        tabIndex: 0,
-        name: "Tabla",
-        //onValueChanged: function (data) {
-        //    Datos_Dian_NroResolucion = data.value;
-        //}
+    SrvDatosFijos.AsumeCantidad().then(function (Datos) {
+        $("#txtTabla").dxSelectBox({
+            placeholder: "Selecciona el maestro",
+            tabIndex: 0,
+            dataSource: Datos,
+            displayExpr: "Descripcion",
+            valueExpr: "Codigo",
+            value: 0,
+            searchEnabled: true,
+            //onValueChanged: function (data) {
+            //    Datos_CarteraAsumeCantidad = data.value;
+            //}
+        });
+        $("#txtTabla").dxSelectBox({ value: Lista_Datos_CarteraAsumeCantidad[SeleccionarItem(Lista_Datos_CarteraAsumeCantidad, 0)].Codigo });
     });
 
 
-
     $("#TxtArchivos_Operacion").dxRadioGroup({
-        tabIndex: 1,
         items: datos_operacion,
+        value: datos_operacion[0],
         layout: "vertical",
-        displayExpr: "Descripcion",
-        valueExpr: "Codigo",
-        //onValueChanged: function (data) {
-        //    Datos_Doc_Plazo = data.value;
-        //},
+        tabIndex: 1,
+
         onContentReady: function (e) {
             $('#TxtArchivos_Operacion').keydown(function (data) {
                 if (data.keyCode == 13 || data.keyCode == 113) {
@@ -58,26 +45,19 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
                 }
             });
         }
+
+
     });
+
 
 
     $("#TxtArchivos_Formato").dxRadioGroup({
-        tabIndex: 2,
         items: datos_formato,
+        value: datos_formato[0],
         layout: "vertical",
-        displayExpr: "Descripcion",
-        valueExpr: "Codigo",
-        //onValueChanged: function (data) {
-        //    Datos_Doc_Plazo = data.value;
-        //},
-        //onContentReady: function (e) {
-        //    $('#TxtTransaccion_Doc_Plazo').keydown(function (data) {
-        //        if (data.keyCode == 13 || data.keyCode == 113) {
-        //            $("#TxtTransaccion_Doc_Margen").focus();
-        //        }
-        //    });
-        //}
+        tabIndex: 2,
     });
+
 
     $("#TxtArchivos_Actualizar").dxCheckBox({
         //tabIndex: 1006,
@@ -101,9 +81,23 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
     })
 
 
-    setTimeout(function () {
-        $('#Tabla').focus();
-    }, 500);
+
+    $("#txtRuta").dxTextBox({
+        tabIndex: 0,
+        //onValueChanged: function (data) {
+        //    Datos_Dian_NroResolucion = data.value;
+        //}
+    });
+
+
+    $("#BtnRuta1").dxButton({
+        icon: "link",
+        onClick: function (e) {
+            $('#InputImportarRuta').trigger('click');
+        }
+    })
+
+
 
 
 
@@ -114,17 +108,14 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 });
 
 
+var datos_operacion = ["Exportar", "Importar"];
 
-var datos_operacion = [
-{ Codigo: 0, Descripcion: 'Exportar', },
-{ Codigo: 1, Descripcion: 'Importar', },
-];
+var datos_formato = ["Excel (.xls"];
 
-
-var datos_formato = [
-{ Codigo: 0, Descripcion: 'Excel (.xls)', },
-//{ Codigo: 1, Descripcion: 'Importar', },
-];
+//var datos_formato = [
+//{ Codigo: 0, Descripcion: 'Excel (.xls)', },
+////{ Codigo: 1, Descripcion: 'Importar', },
+//];
 
 
 
