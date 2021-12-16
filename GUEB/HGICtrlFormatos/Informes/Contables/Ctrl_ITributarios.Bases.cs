@@ -162,7 +162,16 @@ namespace HGICtrlFormatos.Informes
 			if (PGrupoReporte.Filtro1)
 				cantidad_numeros = 5;
 
-			Strsql += ",CONVERT(decimal(38," + cantidad_numeros + "), Sum(TblConDetalleDocumentos.IntDebito + TblConDetalleDocumentos.IntCredito) / Sum(TblConDetalleDocumentos.IntBase)) as Porcentaje" + Environment.NewLine;
+			//Strsql += ",CONVERT(decimal(38," + cantidad_numeros + "), Sum(TblConDetalleDocumentos.IntDebito + TblConDetalleDocumentos.IntCredito) / Sum(TblConDetalleDocumentos.IntBase)) as Porcentaje" + Environment.NewLine;
+
+
+			Strsql += ",case Sum(TblConDetalleDocumentos.IntBase)" + Environment.NewLine;
+			Strsql += "when  0 then 0" + Environment.NewLine;
+			Strsql += "else ";
+			Strsql += "CONVERT(decimal(38," + cantidad_numeros + "), Sum(TblConDetalleDocumentos.IntDebito + TblConDetalleDocumentos.IntCredito) / Sum(TblConDetalleDocumentos.IntBase))" + Environment.NewLine;
+			Strsql += "End";
+			Strsql += " as Porcentaje";
+
 
 			Strsql += Cl_Informes.SelectGNiveles(PGrupoReporte.GruposReporte, 1) + Environment.NewLine;
 
