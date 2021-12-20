@@ -15,21 +15,16 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
     //$("#summary_Archivos").dxValidationSummary({ validationGroup: GrupoArchivos });
 
-    SrvDatosFijos.AsumeCantidad().then(function (Datos) {
-        $("#txtTabla").dxSelectBox({
-            placeholder: "Selecciona el maestro",
-            tabIndex: 0,
-            dataSource: Datos,
-            displayExpr: "Descripcion",
-            valueExpr: "Codigo",
-            value: 0,
-            searchEnabled: true,
-            //onValueChanged: function (data) {
-            //    Datos_CarteraAsumeCantidad = data.value;
-            //}
-        });
-        $("#txtTabla").dxSelectBox({ value: Lista_Datos_CarteraAsumeCantidad[SeleccionarItem(Lista_Datos_CarteraAsumeCantidad, 0)].Codigo });
+    $("#txtTabla").dxSelectBox({
+        placeholder: "Seleccione el maestro",
+        tabIndex: 0,
+        items: Maestro_opciones,
+        searchEnabled: true,
+        //onValueChanged: function (data) {
+        //    Datos_CarteraAsumeCantidad = data.value;
+        //}
     });
+
 
 
     $("#TxtArchivos_Operacion").dxRadioGroup({
@@ -45,10 +40,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
                 }
             });
         }
-
-
     });
-
 
 
     $("#TxtArchivos_Formato").dxRadioGroup({
@@ -70,9 +62,6 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
             //Datos_ControlFecha = data.value;
         }
     });
-
-
-
 
     $("#BtnGenerar").dxButton({
         text: "Generar",
@@ -97,16 +86,21 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         }
     })
 
-
-
-
-
-
-
-
-
 });
 
+
+var Maestro_opciones = ["Terceros", "Productos", "Transacciones", "Comprobantes", "Plan contable"];
+
+ if (sessionStorage.getItem("AplicacionCodigo") == 25) {
+
+    var Maestro_opciones = ["Empleados", "Conceptos Nom", "Comprobantes", "Plan contable"];
+
+
+} else if (sessionStorage.getItem("AplicacionCodigo") == 24) {
+
+    var Maestro_opciones = ["Terceros", "Comprobantes", "Plan contable"];
+
+}
 
 var datos_operacion = ["Exportar", "Importar"];
 
