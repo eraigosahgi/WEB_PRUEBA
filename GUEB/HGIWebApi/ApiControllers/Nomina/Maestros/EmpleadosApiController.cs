@@ -259,7 +259,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                     {
 
 
-                        Codigo = string.Format("{0} {1}", d.StrIdEmpleado, d.StrNombre),
+                        Codigo =  d.StrIdEmpleado,
                         Descripcion = string.Format("{0} {1}", d.StrIdEmpleado, d.StrNombre),
 
                     });
