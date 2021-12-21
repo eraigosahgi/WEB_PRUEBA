@@ -200,7 +200,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrVinculado = "0";
 				objeto.IntTipo = 0;
 				objeto.IntImpresion = 0;
-				objeto.StrVendedor = "0";
+				objeto.StrVendedor = !string.IsNullOrWhiteSpace(documento.StrDVendedor) ? documento.StrDVendedor : "0";
 
 			}
 			catch (Exception e)
