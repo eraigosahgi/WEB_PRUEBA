@@ -193,7 +193,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.ProdParametro1
 					{
 						Codigo = d.StrIdPParametro1,
 						Descripcion = d.StrDescripcion
-					});
+					}).OrderBy(x => x.Descripcion);
 
 				}
 
@@ -270,12 +270,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.ProdParametro1
 				Ctrl_ProdParametro1 ctrl_prm1 = new Ctrl_ProdParametro1(auth);
 				List<TblProdParametro1> datos = ctrl_prm1.ConsultarPorProductos(lista_productos);
 
-				var resultado = datos.Select(prodparametro1 => new
+				var resultado = datos.Select(d => new
 				{
-					prodparametro1.IdSeguridad,
-					prodparametro1.StrIdPParametro1,
-					prodparametro1.StrDescripcion,
-				});
+					d.IdSeguridad,
+					Codigo = d.StrIdPParametro1,
+					Descripcion = d.StrDescripcion
+				}).OrderBy(x => x.Descripcion);
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

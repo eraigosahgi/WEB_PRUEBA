@@ -58,6 +58,16 @@ namespace HGICtrlAdministrativo.Productos
 			return datos;
 		}
 
+		public List<TblCategoriasProd> Consultar(bool estado, bool menu)
+		{
+			var datos = (from item in context.TblCategoriasProd
+						 where item.IntEstado == estado
+						 && item.IntMenu == menu
+						 select item).ToList();
+
+			return datos;
+		}
+
 		/// <summary>
 		/// Obtiene la lista de categorias asociadas a una especifica
 		/// </summary>

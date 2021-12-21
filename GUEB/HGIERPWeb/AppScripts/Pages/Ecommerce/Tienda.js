@@ -144,69 +144,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							}
 						});
 
-						SrvCategoriasProd.ObtenerSinPermiso(true, true).then(function (response) {
-							var lista_categorias = [];
-
-							var data_default = {
-								StrDescripcion: "Todos",
-								Estado: true,
-								StrIdCategoria: "*",
-								StrIdCategoriaPadre: -1,
-								IntMenu: true,
-							};
-
-							lista_categorias.push(data_default);
-
-							for (var i = 0; i < response.length; i++) {
-
-								var id_padre = 0;
-
-								if (response[i].StrIdCategoriaPadre == "0" || (response[i].StrIdCategoria == response[i].StrIdCategoriaPadre))
-									id_padre = -1;
-								else
-									id_padre = response[i].StrIdCategoriaPadre;
-
-								var data = {
-									StrDescripcion: response[i].StrDescripcion,
-									Estado: response[i].IntEstado,
-									StrIdCategoria: response[i].StrIdCategoria,
-									StrIdCategoriaPadre: id_padre,
-									IntMenu: response[i].IntMenu,
-								};
-
-								lista_categorias.push(data);
-							}
-
-							$("#ListCategorias").dxTreeList({
-								dataSource: lista_categorias,
-								keyExpr: "StrIdCategoria",
-								parentIdExpr: "StrIdCategoriaPadre",
-								autoExpandAll: false,
-								rootValue: -1,
-								showBorders: false,
-								showColumnHeaders: false,
-								showColumnLines: false,
-								showRowLines: false,
-								wordWrapEnabled: true,
-								selection: {
-									mode: "single",
-									recursive: false
-								},
-								columns: [{
-									dataField: "StrDescripcion", sortOrder: "asc"
-								}
-								],
-								onSelectionChanged: function (e) {
-									actualiza_prm1 = true;
-									codigo_parametro1 = "*";
-									codigo_categoria = e.selectedRowsData[0].StrIdCategoria;
-									tipo_filtro = 0;
-									texto_busqueda = "*";
-									$rootScope.CargarProductos(true);
-								}
-							});
-
-						});
+						CargarCategorias();
 
 					}
 
@@ -342,7 +280,8 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 						lista_productos = [];
 
 						$rootScope.CargarProductos(true);
-
+						CargarCategorias();
+						CargarPrm1("*");
 					}
 				});
 
@@ -454,17 +393,17 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 						else if (plantilla_ecommerce == 2)
 							$scope.ListaProductosPlantilla2 = lista_productos;
 
-						if (actualiza_prm1 == true) {
-							if (limpiar_lista == true) {
-								CargarPrm1(codigos_productos);
-							} else
-								CargarPrm1("*");
+						if (codigo_categoria == "*") {
+							CargarPrm1("*");
+						} else {
+							if (actualiza_prm1 == true) {
+								if (limpiar_lista == true) {
+									CargarPrm1(codigos_productos);
+								} else
+									CargarPrm1("*");
+							}
 						}
-
-
 					}
-
-
 
 				}, function errorCallback(response) {
 					$('#wait').hide();
@@ -482,11 +421,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			//else {
 			//	CargarMenu(JSON.parse(sessionStorage.getItem("Menu")));
 			//}
-
-
-
-
-
 
 			$rootScope.CargarControlesCantidad = function () {
 
@@ -565,12 +499,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				}
 			};
 
-			
-
 		});
-
-	
-
 	};
 
 	//*************************
@@ -1009,30 +938,44 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		});
 	}
 
-	function CargarPrm1(lista_productos) {
-		SrvProdParametro1.ObtenerPorProductos(lista_productos).then(function (response) {
-			var lista_parametros = [];
-			actualiza_prm1 = false;
-			var data_default = {
-				Codigo: "*",
-				IdCategoriaPadre: -1,
-				Descripcion: "Todos",
-			};
-			lista_parametros.push(data_default);
+	function CargarCategorias() {
+		SrvCategoriasProd.ObtenerEstadoSinPermiso(true, true).then(function (response) {
+			var lista_categorias = [];
 
 			for (var i = 0; i < response.length; i++) {
+
+				var id_padre = 0;
+
+				if (response[i].StrIdCategoriaPadre == "0" || (response[i].StrIdCategoria == response[i].StrIdCategoriaPadre))
+					id_padre = -1;
+				else
+					id_padre = response[i].StrIdCategoriaPadre;
+
 				var data = {
-					Codigo: response[i].StrIdPParametro1,
-					IdCategoriaPadre: -1,
-					Descripcion: response[i].StrDescripcion,
-				}
-				lista_parametros.push(data);
+					StrDescripcion: response[i].StrDescripcion,
+					Estado: response[i].IntEstado,
+					StrIdCategoria: response[i].StrIdCategoria,
+					StrIdCategoriaPadre: id_padre,
+					IntMenu: response[i].IntMenu,
+				};
+
+				lista_categorias.push(data);
 			}
 
-			$("#ListParametro1Producto").dxTreeList({
-				dataSource: lista_parametros,
-				keyExpr: "Codigo",
-				parentIdExpr: "IdCategoriaPadre",
+			var data_default = {
+				StrDescripcion: "Todos",
+				Estado: true,
+				StrIdCategoria: "*",
+				StrIdCategoriaPadre: -1,
+				IntMenu: true,
+			};
+
+			lista_categorias.push(data_default);
+
+			const treeList_Categorias = $("#ListCategorias").dxTreeList({
+				dataSource: lista_categorias,
+				keyExpr: "StrIdCategoria",
+				parentIdExpr: "StrIdCategoriaPadre",
 				autoExpandAll: false,
 				rootValue: -1,
 				showBorders: false,
@@ -1045,33 +988,116 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					recursive: false
 				},
 				columns: [{
-					dataField: "Descripcion", sortOrder: "asc"
-				},
+					dataField: "StrDescripcion"
+				}
 				],
 				onSelectionChanged: function (e) {
-					codigo_parametro1 = "";
+					codigo_categoria = "";
 					for (var i = 0; i < e.selectedRowsData.length; i++) {
 
-						if (e.selectedRowsData[i].Codigo == "*") {
-							codigo_parametro1 = "*";
+						if (e.selectedRowsData[i].StrIdCategoria == "*") {
+							codigo_categoria = "*";
 							break;
 						} else {
-							codigo_parametro1 += e.selectedRowsData[i].Codigo;
+							codigo_categoria += e.selectedRowsData[i].StrIdCategoria;
 							if (e.selectedRowsData.length != (i + 1))
-								codigo_parametro1 += ",";
+								codigo_categoria += ",";
 						}
 					}
 
 					if (e.selectedRowsData.length == 0)
-						codigo_parametro1 = "*";
+						codigo_categoria = "*";
 
+					actualiza_prm1 = true;
 					tipo_filtro = 0;
 					texto_busqueda = "*";
+
+					if (codigo_categoria == "*")
+						treeList_Categorias.clearSelection();
+
 					$rootScope.CargarProductos(true);
 				}
-			});
+			}).dxTreeList('instance');
 
+			treeList_Categorias.clearSelection();
 		});
+	}
+
+	function CargarPrm1(lista_productos) {
+		if (lista_productos == "*") {
+			SrvProdParametro1.ObtenerSinPermiso().then(function (response) {
+				ConsultarPrm1(response);
+			});
+		} else {
+			SrvProdParametro1.ObtenerPorProductos(lista_productos).then(function (response) {
+				ConsultarPrm1(response);
+			});
+		}
+	}
+
+	function ConsultarPrm1(response) {
+		var lista_parametros = [];
+		actualiza_prm1 = false;
+
+		for (var i = 0; i < response.length; i++) {
+			var data = {
+				Codigo: response[i].Codigo,
+				IdCategoriaPadre: -1,
+				Descripcion: response[i].Descripcion,
+			}
+			lista_parametros.push(data);
+		}
+
+		var data_default = {
+			Codigo: "*",
+			IdCategoriaPadre: -1,
+			Descripcion: "Todos",
+		};
+		lista_parametros.push(data_default);
+
+		const treeList_Prm1 = $("#ListParametro1Producto").dxTreeList({
+			dataSource: lista_parametros,
+			keyExpr: "Codigo",
+			parentIdExpr: "IdCategoriaPadre",
+			autoExpandAll: false,
+			rootValue: -1,
+			showBorders: false,
+			showColumnHeaders: false,
+			showColumnLines: false,
+			showRowLines: false,
+			wordWrapEnabled: true,
+			selection: {
+				mode: "multiple",
+				recursive: false
+			},
+			columns: [{
+				dataField: "Descripcion"
+			},
+			],
+			onSelectionChanged: function (e) {
+				codigo_parametro1 = "";
+				for (var i = 0; i < e.selectedRowsData.length; i++) {
+
+					if (e.selectedRowsData[i].Codigo == "*") {
+						codigo_parametro1 = "*";
+						break;
+					} else {
+						codigo_parametro1 += e.selectedRowsData[i].Codigo;
+						if (e.selectedRowsData.length != (i + 1))
+							codigo_parametro1 += ",";
+					}
+				}
+
+				if (e.selectedRowsData.length == 0)
+					codigo_parametro1 = "*";
+
+				tipo_filtro = 0;
+				texto_busqueda = "*";
+				$rootScope.CargarProductos(true);
+			}
+		}).dxTreeList('instance');
+
+		treeList_Prm1.clearSelection();
 	}
 
 	//PEDIDO EN CURSO
@@ -1185,7 +1211,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 	}
 
-
 	//DETALLE COMPRA
 	$rootScope.CargarDetalleCompra = function () {
 
@@ -1204,7 +1229,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			$rootScope.CargarInformacion(data);
 		});
 	}
-
 
 	$rootScope.CargarInformacion = function (data) {
 

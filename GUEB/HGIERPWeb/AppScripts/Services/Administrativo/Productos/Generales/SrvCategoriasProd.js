@@ -23,4 +23,23 @@ app.service('SrvCategoriasProd', function ($http, $location, $q) {
 		});
 	}
 
+	this.ObtenerEstado = function (estado, menu) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CategoriasProd/ConsultarEstado?estado=' + estado + '&menu=' + menu).then(function (response) {
+			return response.data;
+		}, function (response) {
+			rrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ObtenerEstadoSinPermiso = function (estado, menu) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CategoriasProd/ConsultarEstado?estado=' + estado + '&menu=' + menu + '&valida_permiso=false').then(function (response) {
+			return response.data;
+		}, function (response) {
+			rrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+
 });
