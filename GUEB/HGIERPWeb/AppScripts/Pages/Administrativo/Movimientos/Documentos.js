@@ -33,7 +33,7 @@ var txt_hgi_Documento_fecha3 = new Date().toDateString();
 var txt_hgi_Documento_fecha4 = new Date().toDateString();
 var txt_hgi_documento_observaciones = "";
 var txt_hgi_documento_totales_manuales = 0;
-var txt_hgi_documento_Vendedor = "0";
+var txt_hgi_Documento_Vendedor = "0";
 var configuracion_transaccion_documento = {
 	configuracion_transaccion_documento: 0,
 	fecha_inicial_periodo: txt_hgi_Documento_fecha,
@@ -3643,7 +3643,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			IntDocumento: txt_hgi_Documento,
 			IntTransaccion: txt_hgi_Documento_Transaccion,
 			StrTercero: txt_hgi_Documento_Tercero,
-			StrDVendedor: txt_hgi_documento_Vendedor,
+			StrDVendedor: txt_hgi_Documento_Vendedor,
 			IntTranAux: txt_hgi_Documento_transaccion_ref,
 			IntDocRef: txt_hgi_DocRef,
 			DatFecha: txt_hgi_Documento_fecha,
