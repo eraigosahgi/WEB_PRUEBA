@@ -4884,9 +4884,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//Tecla Enter Terceros
 	$scope.TeclaEnterDocumentoTercerosCtrl = function (data) {
 
-		if (data != "0")
-		{			
+		if (data != "0" && txt_hgi_Documento == "" || txt_hgi_Documento == undefined)
+		{	
 			SrvTerceros.ObtenerIdentificacion(txt_hgi_Documento_Tercero).then(function (datosv) {
+				txt_hgi_Documento_Vendedor = datosv[0].StrVendedor;
 				Set_Documento_Vendedor( datosv[0].StrVendedor);
 			});
 		}
