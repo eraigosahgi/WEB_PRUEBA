@@ -293,6 +293,7 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 						r.Pagos = Convert.ToDecimal(registro["Pagos"].ToString());
 						r.Deducciones = Convert.ToDecimal(registro["Deducciones"].ToString());
 						r.NetoPagado = Convert.ToDecimal(registro["NetoPagado"].ToString());
+						r.VariacionNomina = Convert.ToBoolean(registro["VariacionNomina"].ToString());
 						r.Mensaje = registro["Mensaje"].ToString();
 
 						Lista_RespuestaDocumentoNominaElectronica.Add(r);
@@ -334,6 +335,57 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 			public decimal Deducciones { get; set; }
 			public decimal NetoPagado { get; set; }
 			public string Mensaje { get; set; }
+			public bool VariacionNomina { get; set; }
+		}
+
+
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/DocumentosNominaElectronica/ActualizarAjuste")]
+		public HttpResponseMessage ActualizarAjuste(List<RespuestaDocumentoNominaElectronica> objeto)
+		{
+
+			try
+			{
+
+				if (objeto == null)
+				{
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron registros en la petición");
+				}
+
+				if (objeto.Count == 0)
+				{
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron registros en la petición");
+				}
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				string json = Newtonsoft.Json.JsonConvert.SerializeObject(objeto);
+				DataTable datos = JsonConvert.DeserializeObject<DataTable>(json);
+
+				Ctrl_NominaE controlador_nomina = new Ctrl_NominaE(auth);
+
+				//Enviar Ambiente y el set DIAN
+				DataTable tabla = new DataTable();
+
+				tabla = controlador_nomina.ActualizarAjuste(datos);
+
+				var resultado = ObtenerRespuesta(tabla);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
 		}
 
 	}

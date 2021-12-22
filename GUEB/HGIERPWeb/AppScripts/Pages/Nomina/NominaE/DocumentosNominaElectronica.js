@@ -155,6 +155,7 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 			if (tipo_ajuste == 0) {
 				$("#ListagridDocumentosNominaElectronicaEnviados").dxDataGrid({ selection: { mode: "single" } });
 				$("#btnEnviarConsulta").dxButton({ disabled: true });
+				$("#btnActualizaValores").dxButton({ disabled: true });
 				list_doc_consulta = [];
 			} else {
 				$("#ListagridDocumentosNominaElectronicaEnviados").dxDataGrid({ selection: { mode: "multiple" } });
@@ -341,8 +342,10 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 
 					if (list_doc_consulta.length > 0) {
 						$("#btnEnviarConsulta").dxButton({ disabled: false });
+						$("#btnActualizaValores").dxButton({ disabled: false });
 					} else {
 						$("#btnEnviarConsulta").dxButton({ disabled: true });
+						$("#btnActualizaValores").dxButton({ disabled: true });
 					}
 
 				},
@@ -452,6 +455,41 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 					alignment: "right",
 				},
 				{
+					caption: "Variacion Nomina",
+					dataField: "VariacionNomina",
+					dataType: "bool",
+					alignment: "center",
+					cellTemplate: function (container, options) {
+						consecutivo = (options.row.rowIndex + 1);
+						$('<div id="txtNomina_Variacion_' + consecutivo + '"></div>').dxCheckBox({
+							value: options.data.VariacionNomina,
+							name: "txtNomina_Variacion_cursor_" + consecutivo,
+							disabled: true,
+							inputAttr: {
+								style: "text-align:center;",
+								accessKey: "txtNomina_Variacion_" + consecutivo,
+								id: "txtNomina_Variacion_" + consecutivo,
+							},
+							//tabIndex: Documento_Indice,
+							//onValueChanged: function (data) {
+							//	detalle = options.data;
+							//	detalle.IntBienCubierto = (data.value) ? 1 : 0;
+							//	options.value = data.component._parsedValue;
+							//	Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
+							//},
+							//onContentReady: function (data) {
+							//	var indice = options.row.rowIndex + 1;
+							//	setTimeout(function () {
+							//		$("input[name='txtDocumento_Detalle_Producto_Cubierto_cursor_" + indice + "']").parent().keydown(function () {
+							//			setTimeout(function () { $("#txtDocumento_Detalle_Cantidad_cursor_" + indice).focus() }, 200);
+							//		});
+
+							//	}, 1000);
+							//}
+						}).appendTo(container);
+					}
+				},
+				{
 					caption: "Mensaje",
 					dataField: "Mensaje",
 					//dataType: "string",
@@ -489,6 +527,7 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 						SrvDocumentosNominaElectronica.Enviar_FE(lista_de_documentos, tipo_documento, txt_hgi_Documentos_Electronicos_Ambiente, $("#Documentos_NominaElectronica_IdSetDian").dxTextBox("instance").option().value).then(function (data) {
 							if (consulta_de_documentos) {
 								$("#ListagridDocumentosNominaElectronica").dxDataGrid({ dataSource: data });
+								ObtenerEnviados();
 							} else {
 								$("#ListagridDocumentosNominaElectronicaEnviados").dxDataGrid({ dataSource: data });
 							}
@@ -520,7 +559,7 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 
 
 	$("#btnEnviarConsulta").dxButton({
-		tabIndex: 23101112,
+		tabIndex: 23101113,
 		icon: 'fieldchooser',
 		text: "Enviar",
 		type: "success",
@@ -533,6 +572,54 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 			}
 		}
 	});
+
+	$("#btnActualizaValores").dxButton({
+		tabIndex: 23101112,
+		icon: 'refresh',
+		text: "Actualiza Valores",
+		type: "danger",
+		disabled: true,
+		onClick: function (e) {
+			if (txt_hgi_Documentos_Electronicos_TipoAjuste == "0") {
+				DevExpress.ui.notify("No se puede enviar documentos con tipo de ajuste cero(0)", 'error', 3000);
+			} else {
+				ActualizaAjuste(list_doc_consulta);
+			}
+		}
+	});
+
+
+	//Enviar documento a la Plataforma de FE
+	ActualizaAjuste = function (lista_de_documentos) {
+		if (txt_hgi_Documentos_Electronicos_Ambiente != "") {
+
+			if (txt_hgi_Documentos_Electronicos_Ambiente == "2" && $("#Documentos_NominaElectronica_IdSetDian").dxTextBox("instance").option().value == "") {
+				DevExpress.ui.notify("Debe indicar el IdSetDIAN", 'error', 6000);
+			} else {
+				if (lista_de_documentos.length > 0) {
+					if (permitir_enviar) {
+						SrvDocumentosNominaElectronica.ActualizaAjuste(lista_de_documentos).then(function (data) {
+
+							$("#ListagridDocumentosNominaElectronicaEnviados").dxDataGrid({ dataSource: data });
+
+							//if (consulta_de_documentos) {
+							//	$("#ListagridDocumentosNominaElectronica").dxDataGrid({ dataSource: data });
+							//} else {
+							//	$("#ListagridDocumentosNominaElectronicaEnviados").dxDataGrid({ dataSource: data });
+							//}
+						});
+					} else {
+						DevExpress.ui.notify("Favor revisar y realizar las correcciones de los conceptos antes indicados y después de esto retomar el proceso nuevamente", 'error', 3000);
+					}
+
+				} else {
+					DevExpress.ui.notify("Debe seleccionar los documentos que desea actualizar los datos", 'error', 3000);
+				}
+			}
+		} else {
+			DevExpress.ui.notify("Debe indicar el Ambiente", 'error', 3000);
+		}
+	}
 
 });
 

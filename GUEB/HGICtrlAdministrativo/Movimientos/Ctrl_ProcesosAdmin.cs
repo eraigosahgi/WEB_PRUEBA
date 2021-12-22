@@ -147,7 +147,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			HGIFe.Cl_FuncionesDoc.CreaDetalleDocumentos(PTransaccion, PDocumento, PProducto, PStrUnidad, PLote, PTalla, PColor, PstrDocRefD, PstrTercero1, PintCantidad, PintCantidadInv, PintPrecio1, PstrSerie, PstrSerie1, PstrSerie2, PstrSerie3, PintFactor, PDatFecha1, PDatFecha2, PstrBodega, PDescuentoTercero, PDescuentoU, PPorDescuento, PStrDependencia, PVendedor, PSucursal, PCCosto, PSubCCosto, PTipo, PintValorCosto, PDescripcion1, PActualizaPrecio0, PMensaje, ref PmensajeRet, PPedido, PGratis, PValorBaseImpuesto, IntValRteFuente, StrUbicacion);
+			HGIFe.Cl_FuncionesDoc.CreaDetalleDocumentos(PTransaccion, PDocumento, PProducto, PStrUnidad, PLote, PTalla, PColor, PstrDocRefD, PstrTercero1, PintCantidad, PintCantidadInv, PintPrecio1, PstrSerie, PstrSerie1, PstrSerie2, PstrSerie3, PintFactor, PDatFecha1, PDatFecha2, PstrBodega, PDescuentoTercero, PDescuentoU, PPorDescuento, PStrDependencia, PVendedor, PSucursal, PCCosto, PSubCCosto, PTipo, PintValorCosto, PDescripcion1, PActualizaPrecio0, PMensaje, ref PmensajeRet, PPedido, PGratis, PValorBaseImpuesto, IntValRteFuente, StrUbicacion.ToString());
 
 			return true;
 		}

@@ -83,5 +83,16 @@ app.service('SrvDocumentosNominaElectronica', function ($http, $location, $q) {
 		});
 	}
 
+	//Enviar Documento a Plataforma FE
+	this.ActualizaAjuste = function (list_doc_idSeguridad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + 'api/DocumentosNominaElectronica/ActualizarAjuste', data: list_doc_idSeguridad, method: 'Put' }).then(function (response) {
+			//return $http.get(sessionStorage.getItem("RutaServicios") + 'api/DocumentosNominaElectronica/Enviar_List_FE?list_doc_idSeguridad=' + list_doc_idSeguridad + '&id_transaccion=' + codigo_transaccion,data: datos, method: 'Put' ).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 
 });
