@@ -4,25 +4,38 @@ AlmacenArchivos = new DevExpress.data.ArrayStore({
     data: Archivos_Storage
 });
 
-var Lista_Datos_CarteraAsumeCantidad = [];
+var
+Datos_Archivos_tabla_afectar,
+Datos_Archivos_Actualizar,
+Datos_Archivos_Ruta,
+Datos_Archivos_Ruta1
 
-app.controller('ArchivosController', function ArchivosController($scope, $rootScope, $location, SrvPerfiles, SrvDatosFijos) {
+
+
+
+app.controller('ArchivosController', function ArchivosController($scope, $rootScope, $location, SrvArchivos) {
 
     //Se definen titulos para la pagina y su ubicación
     $('#lbltituloPagina').text("Interfaz");
     $('#lblRutaPagina').text("Interfaz");
 
+    //$rootScope.Edicion = response.Edicion;
 
-    //$("#summary_Archivos").dxValidationSummary({ validationGroup: GrupoArchivos });
+    //$rootScope.ValidaEdicionAplicativoArchivos($rootScope.Edicion)
+
+
+    //$("#summary_Archivos").dxValidationSummary({ validationGroup: Archivos });
 
     $("#txtTabla").dxSelectBox({
         placeholder: "Seleccione el maestro",
         tabIndex: 0,
         items: Maestro_opciones,
+        //displayExpr: "Descripcion",
+        //keyExpr: "Codigo",
         searchEnabled: true,
-        //onValueChanged: function (data) {
-        //    Datos_CarteraAsumeCantidad = data.value;
-        //}
+        onValueChanged: function (data) {
+            Datos_Archivos_tabla_afectar = data.value;
+        }
     });
 
 
@@ -32,7 +45,9 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         value: datos_operacion[0],
         layout: "vertical",
         tabIndex: 1,
-
+        onValueChanged: function (data) {
+            Datos_tabla_afectar = data.value;
+        },
         onContentReady: function (e) {
             $('#TxtArchivos_Operacion').keydown(function (data) {
                 if (data.keyCode == 13 || data.keyCode == 113) {
@@ -44,54 +59,67 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
 
     $("#TxtArchivos_Formato").dxRadioGroup({
+        visible: false,
         items: datos_formato,
         value: datos_formato[0],
         layout: "vertical",
-        tabIndex: 2,
+        //tabIndex: 2,
     });
 
 
     $("#TxtArchivos_Actualizar").dxCheckBox({
-        //tabIndex: 1006,
+        tabIndex: 2,
         text: 'Actualizar',
         onValueChanged: function (data) {
-            if (data.value == true)
-                data.value = 1;
-            else
-                data.value = 0;
-            //Datos_ControlFecha = data.value;
-        }
-    });
+            Datos_Archivos_Actualizar = (data.value) ? true : false;
 
-    $("#BtnGenerar").dxButton({
-        text: "Generar",
-        icon: "save",
-        type: "default",
-    })
+        },
+    });
 
 
 
     $("#txtRuta").dxTextBox({
-        tabIndex: 0,
-        //onValueChanged: function (data) {
-        //    Datos_Dian_NroResolucion = data.value;
-        //}
+        tabIndex: 3,
+        onValueChanged: function (data) {
+            Datos_Archivos_Ruta = data.value;
+        }
     });
 
-
-    $("#BtnRuta1").dxButton({
-        icon: "link",
+    $("#BtnRuta1").dxFileUploader({
+        selectButtonText: "Elija Archivo Excel",
+        tabIndex: 4,
+        allowedFileExtensions: [".xls"],
+        uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Archivos/RutaArchivo?ruta_archivo=" + Datos_Archivos_Ruta1,
+        uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
+        onValueChanged: function (data) {
+            Datos_Archivos_Ruta1 = data.value;
+        },
         onClick: function (e) {
             $('#InputImportarRuta').trigger('click');
         }
     })
+
+    $("#BtnGenerar").dxButton({
+        tabIndex: 5,
+        text: "Generar",
+        icon: "save",
+        type: "default",
+        onClick: function (e) {
+            if (Datos_Archivos_Actualizar == undefined) {
+                Datos_Archivos_Actualizar = false
+            }
+            SrvArchivos.Importar(Datos_Archivos_Actualizar, Datos_Archivos_tabla_afectar, Datos_Archivos_Ruta).then(function (data) { });
+
+        }
+    })
+
 
 });
 
 
 var Maestro_opciones = ["Terceros", "Productos", "Transacciones", "Comprobantes", "Plan contable"];
 
- if (sessionStorage.getItem("AplicacionCodigo") == 25) {
+if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
     var Maestro_opciones = ["Empleados", "Conceptos Nom", "Comprobantes", "Plan contable"];
 
@@ -102,7 +130,8 @@ var Maestro_opciones = ["Terceros", "Productos", "Transacciones", "Comprobantes"
 
 }
 
-var datos_operacion = ["Exportar", "Importar"];
+
+var datos_operacion = ["Importar"];
 
 var datos_formato = ["Excel (.xls"];
 

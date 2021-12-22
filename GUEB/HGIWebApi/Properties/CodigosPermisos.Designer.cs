@@ -88,6 +88,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310543.
+        /// </summary>
+        internal static string AdminArchivos {
+            get {
+                return ResourceManager.GetString("AdminArchivos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 231053.
         /// </summary>
         internal static string Administracion {
@@ -111,15 +120,6 @@ namespace HGIWebApi.Properties {
         internal static string Archivos {
             get {
                 return ResourceManager.GetString("Archivos", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a 2310543.
-        /// </summary>
-        internal static string Archivos1 {
-            get {
-                return ResourceManager.GetString("Archivos1", resourceCulture);
             }
         }
         
@@ -246,6 +246,15 @@ namespace HGIWebApi.Properties {
         internal static string ConActualizaMovimiento {
             get {
                 return ResourceManager.GetString("ConActualizaMovimiento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2420553.
+        /// </summary>
+        internal static string ConArchivos {
+            get {
+                return ResourceManager.GetString("ConArchivos", resourceCulture);
             }
         }
         
@@ -831,6 +840,15 @@ namespace HGIWebApi.Properties {
         internal static string NomAbrirPeriodo {
             get {
                 return ResourceManager.GetString("NomAbrirPeriodo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2530551.
+        /// </summary>
+        internal static string NomArchivos {
+            get {
+                return ResourceManager.GetString("NomArchivos", resourceCulture);
             }
         }
         

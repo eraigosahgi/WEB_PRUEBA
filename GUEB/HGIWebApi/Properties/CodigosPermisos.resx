@@ -129,7 +129,7 @@
   <data name="Archivos" xml:space="preserve">
     <value>23101</value>
   </data>
-  <data name="Archivos1" xml:space="preserve">
+  <data name="AdminArchivos" xml:space="preserve">
     <value>2310543</value>
   </data>
   <data name="Calendario" xml:space="preserve">
@@ -551,5 +551,11 @@
   </data>
   <data name="AdquirienteFE" xml:space="preserve">
     <value>23102312</value>
+  </data>
+  <data name="ConArchivos" xml:space="preserve">
+    <value>2420553</value>
+  </data>
+  <data name="NomArchivos" xml:space="preserve">
+    <value>2530551</value>
   </data>
 </root>
