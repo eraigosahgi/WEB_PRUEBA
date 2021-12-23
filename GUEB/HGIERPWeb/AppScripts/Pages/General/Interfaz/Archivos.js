@@ -81,7 +81,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
     $("#txtRuta").dxTextBox({
         tabIndex: 3,
         onValueChanged: function (data) {
-            Datos_Archivos_Ruta = data.value;
+            Datos_Archivos_Ruta = Datos_Archivos_Ruta1;
         }
     });
 
@@ -89,14 +89,18 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         selectButtonText: "Elija Archivo Excel",
         tabIndex: 4,
         allowedFileExtensions: [".xls"],
-        uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Archivos/RutaArchivo?ruta_archivo=" + Datos_Archivos_Ruta1,
+        uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Archivos/RutaArchivo?ruta=" +Datos_Archivos_Ruta1,
         uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
         onValueChanged: function (data) {
             Datos_Archivos_Ruta1 = data.value;
         },
         onClick: function (e) {
             $('#InputImportarRuta').trigger('click');
-        }
+        },
+        onFocusIn: function (data) {
+            $("#txtRuta").dxTextBox({
+                value: Datos_Archivos_Ruta1 });
+        },
     })
 
     $("#BtnGenerar").dxButton({
@@ -108,7 +112,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
             if (Datos_Archivos_Actualizar == undefined) {
                 Datos_Archivos_Actualizar = false
             }
-            SrvArchivos.Importar(Datos_Archivos_Actualizar, Datos_Archivos_tabla_afectar, Datos_Archivos_Ruta).then(function (data) { });
+            SrvArchivos.Importar(Datos_Archivos_Actualizar, Datos_Archivos_tabla_afectar, Datos_Archivos_Ruta1).then(function (data) { });
 
         }
     })

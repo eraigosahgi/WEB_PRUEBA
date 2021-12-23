@@ -49,7 +49,7 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
         [JwtAuthentication]
         [HttpPost]
         [Route("api/Archivos/RutaArchivo")]
-        public HttpResponseMessage RutaArchivo(string ruta_archivo)
+        public HttpResponseMessage RutaArchivo(string ruta)
         {
             try
             {
@@ -62,12 +62,18 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                 if (file != null && file.ContentLength > 0)
                 {
 
+                    HGICtrlGeneral.Interfaz.Ctrl_Archivos _archivos = new HGICtrlGeneral.Interfaz.Ctrl_Archivos(auth);
+
                     using (var stream = new MemoryStream())
                     {
 
                         file.InputStream.CopyTo(stream);
                         bytes = stream.ToArray();
                     }
+
+                    Guid IdSeguridad = Guid.NewGuid();
+
+                        var archivos = _archivos.GuardarArchivo(file, IdSeguridad);
 
                 }
                 else
@@ -114,6 +120,7 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, "Documento Activado");
+
             }
             catch (ExcepcionHgi e)
             {

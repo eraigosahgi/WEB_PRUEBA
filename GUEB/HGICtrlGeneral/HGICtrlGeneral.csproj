@@ -54,6 +54,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HGInetFeAPI.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -65,6 +66,7 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -99,6 +101,7 @@
     <Compile Include="Correos\Ctrl_Mail.cs" />
     <Compile Include="Ctrl_Imagenes.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_Bancos.cs" />
+    <Compile Include="Interfaz\Ctrl_Archivos.cs" />
     <Compile Include="Localizacion\Ctrl_Bodegas.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_ConceptosPago.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_EntidadesFinancieras.cs" />
