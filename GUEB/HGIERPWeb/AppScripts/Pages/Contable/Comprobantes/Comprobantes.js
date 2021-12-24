@@ -1603,7 +1603,12 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Set_txtMaestroGestionFormulario_DocRef(data.StrDocRef);
 		Set_txtMaestroGestionFormulario_Tercero(data.StrNit);
 		Set_txtMaestroGestionFormulario_Base(data.IntBase);
+
 		Set_txtMaestroGestionFormulario_Detalle(data.StrDetalle);
+		$("#txt_filtro_txtMaestroGestionFormulario_Detalle").val(data.StrDetalle);
+		$("#txt_Descripcion_txtMaestroGestionFormulario_Detalle").val(data.StrDetalle);
+		txt_hgi_txtMaestroGestionFormulario_Detalle = data.StrDetalle;
+
 		Set_txtMaestroGestionFormulario_Agrupar(data.StrAgrupar);
 		setTimeout(function (e) {
 			$("#txt_filtro_txtMaestroGestionFormulario_Valor").focus();
