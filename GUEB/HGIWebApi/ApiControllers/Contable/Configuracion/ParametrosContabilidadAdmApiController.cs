@@ -67,7 +67,8 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 						e.IntBase,
 						e.StrDetalle,
 						e.StrAgrupar,
-						e.IntCabeza
+						e.IntCabeza,
+						e.StrLinea
 					})
 				};
 
@@ -119,7 +120,8 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 					datos.IntBase,
 					datos.StrDetalle,
 					datos.StrAgrupar,
-					datos.IntCabeza
+					datos.IntCabeza,
+					datos.StrLinea
 					//e.grupo
 
 				};
@@ -175,7 +177,8 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 					datos.IntBase,
 					datos.StrDetalle,
 					datos.StrAgrupar,
-					datos.IntCabeza
+					datos.IntCabeza,
+					datos.StrLinea
 					//e.grupo
 				};
 
@@ -231,7 +234,8 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 					datos.IntBase,
 					datos.StrDetalle,
 					datos.StrAgrupar,
-					datos.IntCabeza
+					datos.IntCabeza,
+					datos.StrLinea
 					//e.grupo
 				};
 

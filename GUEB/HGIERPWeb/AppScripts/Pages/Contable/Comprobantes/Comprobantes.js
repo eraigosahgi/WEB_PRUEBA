@@ -68,7 +68,7 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 					enabled: true,
 					fileName: "Comprobantes",
 					id: "BtnExportar",
-					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
+					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 				},
 				dataSource: {
 					store: AlmacenComprobantesGestionEncabezadoGeneral,
@@ -1306,6 +1306,21 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		$scope.txtMaestroGestionFormulario_retfte = Datos;
 	});
 
+	//Clase
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "Clase",
+		Nombre: 'txtMaestroGestionFormulario_clase',
+		urlapi: "/api/Clases/Consultar?valida_permiso=false",
+		ValidarVacio: true,
+		TextoLibre: true,
+		index: opcion_permiso + 3005,
+		LargoCodigo: 4,
+		LargoTexto: 8,
+		EsFiltro: true
+	}).then(function (Datos) {
+		$scope.txtMaestroGestionFormulario_clase = Datos;
+	});
+
 	//Naturaleza
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Naturaleza",
@@ -1362,6 +1377,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Nombre: 'txtMaestroGestionFormulario_Cuenta',
 		urlapi: '/api/PlanContable/Consultar?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
+		TextoLibre: true,
 		index: opcion_permiso + 3008,
 		LargoCodigo: 4,
 		LargoTexto: 8,
@@ -1595,10 +1611,27 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Set_txtMaestroGestionFormulario_iva(data.StrIva);
 		Set_txtMaestroGestionFormulario_impuesto1(data.StrImpuesto1);
 		Set_txtMaestroGestionFormulario_retfte(data.StrIRetFte);
+
+
+		//**************** Clase Texto Libre
+		Set_txtMaestroGestionFormulario_clase(data.StrLinea);
+		$("#txt_filtro_txtMaestroGestionFormulario_clase").val(data.StrLinea);
+		$("#txt_Descripcion_txtMaestroGestionFormulario_clase").val(data.StrLinea);
+		txt_hgi_txtMaestroGestionFormulario_clase = data.StrLinea;
+		//****************
+
 		Set_txtMaestroGestionFormulario_Naturaleza(data.StrNaturaleza);
 		$("#txtMaestroGestionFormulario_Porcentaje").dxNumberBox({ value: data.IntPorcentaje });
 		Set_txtMaestroGestionFormulario_CuentaEQ((ModoContableUsuario == 0) ? data.StrCuentaNIIF : data.StrCuentaPCGA);
-		Set_txtMaestroGestionFormulario_Cuenta((ModoContableUsuario == 1) ? data.StrCuentaNIIF : data.StrCuentaPCGA);
+
+		//**************** Cuenta Texto Libre
+		var valor_cuenta = (ModoContableUsuario == 1) ? data.StrCuentaNIIF : data.StrCuentaPCGA;
+		Set_txtMaestroGestionFormulario_Cuenta(valor_cuenta);
+		$("#txt_filtro_txtMaestroGestionFormulario_Cuenta").val(valor_cuenta);
+		$("#txt_Descripcion_txtMaestroGestionFormulario_Cuenta").val(valor_cuenta);
+		txt_hgi_txtMaestroGestionFormulario_Cuenta = valor_cuenta;
+		//****************
+
 		Set_txtMaestroGestionFormulario_Documento(data.StrDocumento);
 		Set_txtMaestroGestionFormulario_DocRef(data.StrDocRef);
 		Set_txtMaestroGestionFormulario_Tercero(data.StrNit);
@@ -1610,6 +1643,8 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		txt_hgi_txtMaestroGestionFormulario_Detalle = data.StrDetalle;
 
 		Set_txtMaestroGestionFormulario_Agrupar(data.StrAgrupar);
+
+
 		setTimeout(function (e) {
 			$("#txt_filtro_txtMaestroGestionFormulario_Valor").focus();
 		}, 500);
@@ -1630,6 +1665,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Set_txtMaestroGestionFormulario_iva("");
 		Set_txtMaestroGestionFormulario_impuesto1("");
 		Set_txtMaestroGestionFormulario_retfte("");
+		Set_txtMaestroGestionFormulario_clase("");
 		Set_txtMaestroGestionFormulario_Naturaleza("");
 		$("#txtMaestroGestionFormulario_Porcentaje").dxNumberBox({ value: "" });
 		Set_txtMaestroGestionFormulario_Cuenta("");
@@ -1665,6 +1701,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 				StrIva: txt_hgi_txtMaestroGestionFormulario_iva,
 				StrImpuesto1: txt_hgi_txtMaestroGestionFormulario_impuesto1,
 				StrIRetFte: txt_hgi_txtMaestroGestionFormulario_retfte,
+				StrLinea: txt_hgi_txtMaestroGestionFormulario_clase,
 				IntResp05: Datos_Resp05,
 				IntValor: txt_hgi_txtMaestroGestionFormulario_Valor,
 				StrAgrupar: txt_hgi_txtMaestroGestionFormulario_Agrupar,
@@ -1699,7 +1736,8 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 									StrDocumento: data.StrDocumento,
 									StrNaturaleza: data.StrNaturaleza,
 									StrNit: data.StrNit,
-
+									StrLinea: data.StrLinea,
+									IntCabeza: data.IntCabeza
 								}
 
 				if (data.IntCabeza == 1) {
@@ -1722,7 +1760,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 					$("#gridParametrosComprobantesDetalle").dxDataGrid("instance").focus();
 					FocoRegistroDetalle(data.IdSeguridad);
 				}
-				
+
 				ComprobantesMaestroIrAGestion();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 				$rootScope.LimpiarDetalleComprobantes();
@@ -1742,6 +1780,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 				StrIva: txt_hgi_txtMaestroGestionFormulario_iva,
 				StrImpuesto1: txt_hgi_txtMaestroGestionFormulario_impuesto1,
 				StrIRetFte: txt_hgi_txtMaestroGestionFormulario_retfte,
+				StrLinea: txt_hgi_txtMaestroGestionFormulario_clase,
 				IntResp05: Datos_Resp05,
 				IntValor: txt_hgi_txtMaestroGestionFormulario_Valor,
 				StrAgrupar: txt_hgi_txtMaestroGestionFormulario_Agrupar,
@@ -1776,7 +1815,8 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 									StrDocumento: data.StrDocumento,
 									StrNaturaleza: data.StrNaturaleza,
 									StrNit: data.StrNit,
-
+									IntCabeza: data.IntCabeza,
+									StrLinea: data.StrLinea
 								}
 
 
@@ -1803,7 +1843,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 					$("#gridParametrosComprobantesDetalle").dxDataGrid("instance").focus();
 					FocoRegistroDetalle(data.IdSeguridad);
 				}
-				
+
 				ComprobantesMaestroIrAGestion();
 
 				LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
