@@ -232,6 +232,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.IntRetFte = (objeto.IntRetFte > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetFte : 0 ;
 					objeto_bd.IntRetIva = (objeto.IntRetIva > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetIva : 0 ;
 					objeto_bd.IntTotalesManual = objeto.IntTotalesManual;
+					objeto_bd.StrDVendedor = objeto.StrDVendedor;
 
 					RecalcularValores(objeto_bd);
 
