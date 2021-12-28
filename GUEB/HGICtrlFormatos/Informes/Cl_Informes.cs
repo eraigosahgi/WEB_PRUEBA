@@ -2359,12 +2359,12 @@ namespace HGICtrlFormatos.Informes
 										withBlock.Adjunto = new string[1];
 										withBlock.Adjunto[0] = RutaExp;
 
-										Cl_Mail.enviar(withBlock, true, true, EPCuenta, EPDeDir, EPDeNombre, ref EPPwd, EPSSL, EPHostEnvio, EPPuerto, EPCC, "0", auth.Empresa_Identificacion, auth.App_Usuario, auth.App_Codigo, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave);
+										Cl_Mail.enviar(withBlock, true, true, EPCuenta, EPDeDir, EPDeNombre, ref EPPwd, EPSSL, EPHostEnvio, EPPuerto, EPCC, "0", auth.Empresa_Identificacion, auth.App_Usuario, auth.App_Codigo, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, true, false);
 									}
 									else
 									{
 										withBlock.Cuerpo += CuerpoHtml;
-										Cl_Mail.enviar(withBlock, true, true, EPCuenta, EPDeDir, EPDeNombre, ref EPPwd, EPSSL, EPHostEnvio, EPPuerto, EPCC, "0", auth.Empresa_Identificacion, auth.App_Usuario, auth.App_Codigo, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave);
+										Cl_Mail.enviar(withBlock, true, true, EPCuenta, EPDeDir, EPDeNombre, ref EPPwd, EPSSL, EPHostEnvio, EPPuerto, EPCC, "0", auth.Empresa_Identificacion, auth.App_Usuario, auth.App_Codigo, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, true, false);
 									}
 								}
 							}

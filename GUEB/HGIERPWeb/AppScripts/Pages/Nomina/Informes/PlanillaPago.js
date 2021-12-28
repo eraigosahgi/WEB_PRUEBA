@@ -152,47 +152,49 @@ app.controller('InfoPlanillaPagoController', function InfoPlanillaPagoController
 		else if (opcion == 2) {
 			SrvInformes.EmailPlanillaPagoNomina(reporte).then(function (response) {
 				console.log(response);
-				$("#gridResultadoEnvio").dxDataGrid({
-					dataSource: response,
-					showRowLines: true,
-					showColumnLines: true,
-					showBorders: true,
-					allowColumnResizing: true,
-					headerFilter: {
-						visible: true
-					},
-					paging: {
-						pageSize: 10
-					},
-					pager: {
-						showPageSizeSelector: true,
-						allowedPageSizes: [10, 15, 20],
-						showInfo: true
-					},
-					columns: [
-					{
-						caption: "Fecha",
-						dataField: "Fecha",
-						dataType: "date",
-						format: "yyyy-MM-dd HH:mm",
-					}, {
-						caption: "Asunto",
-						dataField: "Asunto",
-						dataType: "string"
-					}, {
-						caption: "E-Mail",
-						dataField: "Mail",
-						dataType: "string"
-					},
-					{
-						caption: "Resultado",
-						dataField: "Resultado",
-						dataType: "string"
-					}]
-				});
 
+				if (response.lenght > 0) {
+					$("#gridResultadoEnvio").dxDataGrid({
+						dataSource: response,
+						showRowLines: true,
+						showColumnLines: true,
+						showBorders: true,
+						allowColumnResizing: true,
+						headerFilter: {
+							visible: true
+						},
+						paging: {
+							pageSize: 10
+						},
+						pager: {
+							showPageSizeSelector: true,
+							allowedPageSizes: [10, 15, 20],
+							showInfo: true
+						},
+						columns: [
+						{
+							caption: "Fecha",
+							dataField: "Fecha",
+							dataType: "date",
+							format: "yyyy-MM-dd HH:mm",
+						}, {
+							caption: "Asunto",
+							dataField: "Asunto",
+							dataType: "string"
+						}, {
+							caption: "E-Mail",
+							dataField: "Mail",
+							dataType: "string"
+						},
+						{
+							caption: "Resultado",
+							dataField: "Resultado",
+							dataType: "string"
+						}]
+					});
 
-				abrirModal('modal_info_nom_planilla_pago');
+					abrirModal('modal_info_nom_planilla_pago');
+				}				
 
 			}, function (response) {
 				$('#wait').hide();
