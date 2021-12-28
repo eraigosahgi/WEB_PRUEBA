@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace HGICtrlFormatos.Informes
@@ -390,6 +391,7 @@ namespace HGICtrlFormatos.Informes
 			try
 			{
 				usuario_vistas = usuario_vistas.Split('@').FirstOrDefault();
+				usuario_vistas = Regex.Replace(usuario_vistas, @"[^0-9a-zA-Z]+", "");
 			}
 			catch (Exception)
 			{
@@ -463,6 +465,7 @@ namespace HGICtrlFormatos.Informes
 			try
 			{
 				usuario_vistas = usuario_vistas.Split('@').FirstOrDefault();
+				usuario_vistas = Regex.Replace(usuario_vistas, @"[^0-9a-zA-Z]+", "");
 			}
 			catch (Exception)
 			{
