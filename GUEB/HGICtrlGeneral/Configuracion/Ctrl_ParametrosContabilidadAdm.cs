@@ -249,12 +249,23 @@ namespace HGICtrlGeneral.Configuracion
 				objeto.StrCCosto = "0";
 				objeto.StrSubCCosto = "0";
 				objeto.StrTercero2 = "0";
-				objeto.IntBase2 = "";
+				objeto.IntBase2 = string.Empty;
 				objeto.IntVigente = 1;
 				objeto.StrFPago = "*";
-				objeto.IntTipoTercero = "";
-				objeto.StrParametro1Tercero = "";
-				objeto.StrTarActividad = "";
+
+				objeto.StrParametro1Tercero = "*";
+				objeto.StrTarActividad = "*";
+
+				objeto.StrCCostoF = (string.IsNullOrEmpty(objeto.StrCCostoF)) ? "*" : objeto.StrCCostoF;
+				objeto.StrSucursalF = (string.IsNullOrEmpty(objeto.StrSucursalF)) ? "*" : objeto.StrSucursalF;
+				objeto.StrIRetFte = (string.IsNullOrEmpty(objeto.StrIRetFte)) ? "*" : objeto.StrIRetFte;
+				objeto.StrImpuesto1 = (string.IsNullOrEmpty(objeto.StrImpuesto1)) ? "*" : objeto.StrImpuesto1;
+				objeto.StrIva = (string.IsNullOrEmpty(objeto.StrIva)) ? "*" : objeto.StrIva;
+				objeto.StrLinea = (string.IsNullOrEmpty(objeto.StrLinea)) ? "*" : objeto.StrLinea;
+				objeto.StrVendedor = (string.IsNullOrEmpty(objeto.StrVendedor)) ? "*" : objeto.StrVendedor;
+				objeto.StrCartera = (string.IsNullOrEmpty(objeto.StrCartera)) ? "*" : objeto.StrCartera;
+				objeto.StrTarActividad = (string.IsNullOrEmpty(objeto.StrTarActividad)) ? "*" : objeto.StrTarActividad;
+				objeto.IntTipoTercero = (string.IsNullOrEmpty(objeto.IntTipoTercero)) ? "*" : objeto.IntTipoTercero;
 
 			}
 			catch (Exception e)
@@ -271,6 +282,7 @@ namespace HGICtrlGeneral.Configuracion
 
 			return objeto;
 		}
+
 
 		#endregion
 	}
