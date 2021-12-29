@@ -36,7 +36,7 @@ namespace HGICtrlContable.Procesos
 
 				objeto.IdSeguridad = Guid.NewGuid();
 				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-				objeto.IntModo = autenticacion.App_Parametros.UsuarioModulo;
+				objeto.IntModo = autenticacion.App_Parametros.UsuarioModoContable;
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
@@ -72,6 +72,7 @@ namespace HGICtrlContable.Procesos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				objeto.IntModo = autenticacion.App_Parametros.UsuarioModoContable;
 				objeto_retorno = this.Edit(objeto);
 
 			}

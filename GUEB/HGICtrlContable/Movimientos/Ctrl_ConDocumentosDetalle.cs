@@ -286,6 +286,7 @@ namespace HGICtrlContable.Movimientos
 				objeto.StrSubCCosto = "0";
 				objeto.StrActivo = "0";
 				objeto.IntBase2 = 0;
+				objeto.IntSaldoAnt = 0;
 
 			}
 			catch (Exception e)
@@ -351,6 +352,7 @@ namespace HGICtrlContable.Movimientos
 					objeto_bd.IntDebito = objeto.IntDebito;
 					objeto_bd.IntCredito = objeto.IntCredito;
 					objeto_bd.IntBase = objeto.IntBase;
+					objeto_bd.IntSaldoAnt = 0;
 
 					objeto_bd = this.Edit(objeto_bd);
 
