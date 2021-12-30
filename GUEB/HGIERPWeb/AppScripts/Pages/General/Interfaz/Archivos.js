@@ -87,7 +87,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
     $("#BtnRuta1").dxFileUploader({
         selectButtonText: "Elija Archivo Excel",
         tabIndex: 3,
-        allowedFileExtensions: [".xls"],
+        allowedFileExtensions: [".xls", ".xlsx"],
         uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Archivos/RutaArchivo?Archivo=" + Datos_Archivos_tabla_afectar,
         uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
 
