@@ -49,10 +49,12 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
         [JwtAuthentication]
         [HttpPost]
         [Route("api/Archivos/RutaArchivo")]
-        public HttpResponseMessage RutaArchivo(string ruta)
+        public HttpResponseMessage RutaArchivo(string Archivo)
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 byte[] bytes = null;
@@ -73,7 +75,14 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
                     Guid IdSeguridad = Guid.NewGuid();
 
-                        var archivos = _archivos.GuardarArchivo(file, IdSeguridad);
+
+                    var archivos = _archivos.GuardarArchivo(Archivo, file, IdSeguridad);
+
+                    string archivo = Convert.ToBase64String(bytes);
+
+
+                    //Respuesta correcta
+                    return Request.CreateResponse(archivos);
 
                 }
                 else
@@ -81,10 +90,7 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                     throw new ApplicationException("Debe seleccionar el archivo");
                 }
 
-                string Resultado = Convert.ToBase64String(bytes);
 
-                //Respuesta correcta
-                return Request.CreateResponse(HttpStatusCode.OK, Resultado);
             }
             catch (ExcepcionHgi e)
             {
@@ -97,17 +103,14 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
-
-
-
-
         #endregion
+
 
         #region ImportarArchivos
         [JwtAuthentication]
         [HttpPut]
         [Route("api/Archivos/Importar")]
-        public HttpResponseMessage Archivos(bool Actualiza, string tabla_afectar, string ruta_archivo, ref string Mensaje)
+        public HttpResponseMessage Importar(bool Actualiza, string tabla_afectar, string ruta_archivo)
         {
             try
             {
@@ -115,6 +118,7 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
                 Ctrl_Procesos proceso_admin = new Ctrl_Procesos(auth);
 
+                string Mensaje = string.Empty;
                 proceso_admin.ImportarMaestros(Actualiza, tabla_afectar,ruta_archivo, ref Mensaje);
 
 

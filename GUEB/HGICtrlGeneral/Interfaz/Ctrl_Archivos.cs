@@ -19,6 +19,7 @@ namespace HGICtrlGeneral.Interfaz
         #region Constructor
 
         private ModeloAutenticacion auth;
+
         public Ctrl_Archivos(ModeloAutenticacion auth)
 
         {
@@ -27,12 +28,15 @@ namespace HGICtrlGeneral.Interfaz
 
         #endregion
 
-        public string GuardarArchivo(HttpPostedFile File, System.Guid IdSeguridad)
+        public string GuardarArchivo(string Archivo, HttpPostedFile File, System.Guid IdSeguridad)
         {
             try
             {
+
                 //Ruta temporal para crear el archivo y validarlo
                 //RutaFisicaArchivosImportar = string.Format("{0}\\{1}\\Temp\\{2}.pfx", plataforma_dato.RutaDmsFisica, Constants.CarpetaCertificadosDigitales, IdSeguridad);
+
+
 
                 string url_archivos = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaArchivosImportar");
 
@@ -43,8 +47,20 @@ namespace HGICtrlGeneral.Interfaz
                 if (File != null && File.ContentLength > 0)
                 {
 
+                    string RutaDirectorio = RutaFisicaArchivosImportar.Replace(string.Format(@"\{0}.pfx", IdSeguridad), "");
 
-                    File.SaveAs(RutaFisicaArchivosImportar);
+
+                    if (Directorio.ValidarExistenciaArchivo(RutaDirectorio))
+                    {
+                        File.SaveAs(RutaFisicaArchivosImportar);
+                    }
+                    else
+                    {
+
+                        Directorio.CrearDirectorio(RutaDirectorio);
+                        File.SaveAs(RutaFisicaArchivosImportar);
+                    }
+
 
                 }
                 else
