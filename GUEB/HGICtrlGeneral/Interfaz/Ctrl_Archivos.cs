@@ -33,33 +33,30 @@ namespace HGICtrlGeneral.Interfaz
             try
             {
 
-                //Ruta temporal para crear el archivo y validarlo
-                //RutaFisicaArchivosImportar = string.Format("{0}\\{1}\\Temp\\{2}.pfx", plataforma_dato.RutaDmsFisica, Constants.CarpetaCertificadosDigitales, IdSeguridad);
-
-
-
                 string url_archivos = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaArchivosImportar");
 
-                var RutaFisicaArchivosImportar = string.Format("{0}\\{1}\\{2}", url_archivos,auth.Empresa_Identificacion,File.FileName);
+                var RutaFisicaArchivosImportar = string.Format("{0}\\{1}\\{2}", url_archivos, auth.Empresa_Identificacion, File.FileName);
 
                 //Validamos que 
 
                 if (File != null && File.ContentLength > 0)
                 {
 
-                    string RutaDirectorio = RutaFisicaArchivosImportar.Replace(string.Format(@"\{0}.pfx", IdSeguridad), "");
+                    string RutaDirectorio = RutaFisicaArchivosImportar.Replace(string.Format(@"\{0}", IdSeguridad), "");
+
+                    File.SaveAs(RutaFisicaArchivosImportar);
 
 
-                    if (Directorio.ValidarExistenciaArchivo(RutaDirectorio))
-                    {
-                        File.SaveAs(RutaFisicaArchivosImportar);
-                    }
-                    else
-                    {
+                    //if (Directorio.ValidarExistenciaArchivo(RutaDirectorio))
+                    //{
+                    //    File.SaveAs(RutaFisicaArchivosImportar);
+                    //}
+                    //else
+                    //{
 
-                        Directorio.CrearDirectorio(RutaDirectorio);
-                        File.SaveAs(RutaFisicaArchivosImportar);
-                    }
+                    //    Directorio.CrearDirectorio(RutaDirectorio);
+                    //    File.SaveAs(RutaFisicaArchivosImportar);
+                    //}
 
 
                 }
@@ -73,9 +70,9 @@ namespace HGICtrlGeneral.Interfaz
                 return RutaFisicaArchivosImportar;
 
             }
-            catch (Exception )
+            catch (Exception e)
             {
-
+                string error = e.Message;
                 //Generamos excepción si no tenemos datos en el archivo
                 throw new ApplicationException(string.Format("Error al guardar el certificado: {0}", "El archivo no contiene información"));
 

@@ -7,10 +7,7 @@ AlmacenArchivos = new DevExpress.data.ArrayStore({
 var
 Datos_Archivos_tabla_afectar,
 Datos_Archivos_Actualizar,
-Datos_Archivos_Ruta,
-Datos_Archivos_Ruta1
-
-
+Datos_Archivos_Ruta
 
 
 app.controller('ArchivosController', function ArchivosController($scope, $rootScope, $location, SrvArchivos) {
@@ -28,14 +25,36 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 	});
 
 
-
     $("#txtTabla").dxSelectBox({
-        placeholder: "Seleccione el maestro",
         tabIndex: 0,
+        placeholder: "Seleccione el maestro",
         items: Maestro_opciones,
-        searchEnabled: true,
         onValueChanged: function (data) {
             Datos_Archivos_tabla_afectar = data.value;
+        }, onKeyDown: function (data) {
+
+            if (sessionStorage.getItem("AplicacionCodigo") == 23) {
+
+                if (data.event.key == "Enter") {
+                    Maestros_Tablas(Datos_Archivos_tabla_afectar);
+
+                }
+
+            } else if (sessionStorage.getItem("AplicacionCodigo") == 25) {
+
+                if (data.event.key == "Enter") {
+                    Maestros_Tablas(Datos_Archivos_tabla_afectar);
+
+                }
+
+            } else if (sessionStorage.getItem("AplicacionCodigo") == 24) {
+
+                if (data.event.key == "Enter") {
+                    Maestros_Tablas(Datos_Archivos_tabla_afectar);
+
+                }
+
+            }
         }
     }).dxValidator({
         validationGroup: ValidarGestionArchivos,
@@ -91,25 +110,23 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Archivos/RutaArchivo?Archivo=" + Datos_Archivos_tabla_afectar,
         uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
 
+        onUploaded: function (data) {
+            Datos_Archivos_Ruta = data.request.response;
+        },
         onFocusOut: function (data) {
             $("#txtRuta").dxTextBox({
-                value: Datos_Archivos_Ruta1,
+                value: Datos_Archivos_Ruta,
             });
 
         },
-        onUploaded: function (data) {
 
-            Datos_Archivos_Ruta1 = data.request.response;
-        },
-
-
-    })
+    });
 
 
     $("#txtRuta").dxTextBox({
         tabIndex: 4,
         onValueChanged: function (data) {
-            Datos_Archivos_Ruta = Datos_Archivos_Ruta1;
+            Datos_Archivos_Ruta = data.value;
         },
     }).dxValidator({
         validationGroup: ValidarGestionArchivos,
@@ -131,32 +148,30 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         onClick: function (e) {
             var result = e.validationGroup.validate();
             if (result.isValid) {
-                if (Datos_Archivos_Actualizar == undefined) {
+                {
 
-                    Datos_Archivos_Actualizar = false
+                    if (Datos_Archivos_Actualizar == undefined) {
 
-                }
+                        Datos_Archivos_Actualizar = false
+                    }
 
-                if (Datos_Archivos_Ruta1 == undefined) {
-
-                    alert("Seleccione el archivo");
-
-                } else {
-
-                    SrvArchivos.ObtenerRutaArchivo(Datos_Archivos_tabla_afectar).then(function (data) { });
+                    SrvArchivos.Importar(Datos_Archivos_Actualizar, Datos_Archivos_tabla_afectar, Datos_Archivos_Ruta).then(function (data) {
+                    });
 
                 }
 
-
-
-                SrvArchivos.Importar(Datos_Archivos_Actualizar, Datos_Archivos_tabla_afectar, Datos_Archivos_Ruta1).then(function (data) { });
             }
 
         }
     })
 
-
 });
+
+
+
+var datos_operacion = ["Importar"];
+
+var datos_formato = ["Excel (.xls"];
 
 
 var Maestro_opciones = ["Terceros", "Productos", "Transacciones", "Comprobantes", "Plan contable"];
@@ -173,14 +188,156 @@ if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 }
 
 
-var datos_operacion = ["Importar"];
-
-var datos_formato = ["Excel (.xls"];
-
-//var datos_formato = [
-//{ Codigo: 0, Descripcion: 'Excel (.xls)', },
-////{ Codigo: 1, Descripcion: 'Importar', },
-//];
+function Maestros_Tablas(Maestro_opciones) {
 
 
+    if (sessionStorage.getItem("AplicacionCodigo") == 23) {
 
+        switch (Maestro_opciones) {
+
+            case "Terceros":
+
+                Datos_Archivos_tabla_afectar = "TblTerceros"
+
+
+                break;
+
+            case "Productos":
+
+                Datos_Archivos_tabla_afectar = "TblProductos"
+
+                break;
+
+            case "Transacciones":
+
+                Datos_Archivos_tabla_afectar = "TblTransacciones"
+
+                break;
+
+
+            case "Comprobantes":
+
+                Datos_Archivos_tabla_afectar = "TblComprobantes"
+
+                break;
+
+            case "Plan Contable":
+
+                Datos_Archivos_tabla_afectar = "TblPlanContableNIIF"
+
+                break;
+
+
+
+            default:
+
+                if (Datos_Archivos_tabla_afectar == undefined) {
+
+                    alert("Debe seleccionar el maestro y seguir con enter.");
+
+                }
+
+
+                break;
+
+        }
+
+
+    } else if (sessionStorage.getItem("AplicacionCodigo") == 25) {
+
+        switch (Maestro_opciones) {
+
+            case "Empleados":
+
+                Datos_Archivos_tabla_afectar = "TblEmpleados"
+
+
+                break;
+
+            case "Conceptos Nom":
+
+                Datos_Archivos_tabla_afectar = "TblConceptosNom"
+
+
+                break;
+
+
+            case "Comprobantes":
+
+                Datos_Archivos_tabla_afectar = "TblComprobantes"
+
+
+                break;
+
+            case "Plan Contable":
+
+                Datos_Archivos_tabla_afectar = "TblPlanContableNIIF"
+
+
+                break;
+
+
+            default:
+
+                if (Datos_Archivos_tabla_afectar == undefined) {
+
+                    alert("Debe seleccionar el maestro y seguir con enter.");
+
+                }
+
+                break;
+
+        }
+
+
+    } else if (sessionStorage.getItem("AplicacionCodigo") == 24) {
+
+        switch (Maestro_opciones) {
+
+            case "Terceros":
+
+
+                Datos_Archivos_tabla_afectar = "TblTerceros"
+
+
+                break;
+
+
+            case "Comprobantes":
+
+
+                Datos_Archivos_tabla_afectar = "TblComprobantes"
+
+
+                break;
+
+            case "Plan Contable":
+
+
+                Datos_Archivos_tabla_afectar = "TblPlanContableNIIF"
+
+
+                break;
+
+
+            default:
+
+
+                if (Datos_Archivos_tabla_afectar == undefined) {
+
+                    alert("Debe seleccionar el maestro y seguir con enter.");
+
+                }
+
+
+                break;
+
+        }
+
+
+
+    }
+
+
+
+}
