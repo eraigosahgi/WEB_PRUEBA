@@ -640,6 +640,10 @@ namespace HGICtrlAdministrativo.Movimientos
 
 					detalle_obj.Aiu = item.TblProductos.IntAIU;
 
+					if (item.TblProductos.IntAIU == 2)
+					{
+						detalle_obj.ProductoDescripcion = (!string.IsNullOrEmpty(item.StrDescripcion1)) ? string.Format("Contrato de AIU por concepto de : {0}", item.StrDescripcion1) : "Contrato de AIU por concepto de :";
+					}
 
 					if (transaccion.IntGratis != 0)
 					{
