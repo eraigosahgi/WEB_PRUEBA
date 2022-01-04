@@ -5066,37 +5066,39 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	$rootScope.ActualizarCantidadMaxima = function (index, cantidad) {
 		if (configuracion_transaccion_documento.control_existencias > 0 && configuracion_transaccion_documento.det_valida_cantidad) { //Bloquea y Alerta
-			$('#txtDocumento_Detalle_Cantidad_' + index).dxNumberBox().dxValidator({
-				validationGroup: "ValidarGestionDocumentoDetalle_" + index,
-				validationRules: [{
-					type: "numeric",
-					message: "El campo debe ser numerico"
-				}, {
-					type: "range",
-					min: configuracion_transaccion_documento.det_cantidad_minima,
-					message: "La cantidad minima es " + configuracion_transaccion_documento.det_cantidad_minima
-				},
-				{
-					type: "range",
-					min: 1,
-					message: "Debe indicar la cantidad del producto"
-				},
-				{
-					type: "range",
-					max: cantidad,
-					message: "Saldo Inexistente"
-				}
-				]
-			});
+			if (cantidad != undefined) {
+				$('#txtDocumento_Detalle_Cantidad_' + index).dxNumberBox().dxValidator({
+					validationGroup: "ValidarGestionDocumentoDetalle_" + index,
+					validationRules: [{
+						type: "numeric",
+						message: "El campo debe ser numerico"
+					}, {
+						type: "range",
+						min: configuracion_transaccion_documento.det_cantidad_minima,
+						message: "La cantidad minima es " + configuracion_transaccion_documento.det_cantidad_minima
+					},
+					{
+						type: "range",
+						min: 1,
+						message: "Debe indicar la cantidad del producto"
+					},
+					{
+						type: "range",
+						max: cantidad,
+						message: "Saldo Inexistente"
+					}
+					]
+				});
 
-			if (configuracion_transaccion_documento.control_existencias == 1) {//Alerta
-				if ($("#txtDocumento_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad) {
-					DevExpress.ui.notify("Cantidad Inexistente", 'warning', 3000);
+				if (configuracion_transaccion_documento.control_existencias == 1) {//Alerta
+					if ($("#txtDocumento_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad) {
+						DevExpress.ui.notify("Cantidad Inexistente", 'warning', 3000);
+					}
 				}
-			}
-			if (configuracion_transaccion_documento.control_existencias == 2) {//Bloqueo
-				if ($("#txtDocumento_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad) {
-					DevExpress.ui.notify("Cantidad Inexistente", 'error', 3000);
+				if (configuracion_transaccion_documento.control_existencias == 2) {//Bloqueo
+					if ($("#txtDocumento_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad) {
+						DevExpress.ui.notify("Cantidad Inexistente", 'error', 3000);
+					}
 				}
 			}
 		}
@@ -5109,7 +5111,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			if (Producto != "") {
 				imagen_de_carga = false;
 				SrvProductos.ConsultarExistencia(Producto, txt_hgi_Documento_Bodega).then(function (data) {
-					$("#lbldocumento_existencia").text("Existencia: " + data);
+					var existencia = (data == undefined) ? '' : data;
+					$("#lbldocumento_existencia").text("Existencia: " + existencia);
 					$rootScope.ActualizarCantidadMaxima(index, data);
 				});
 			} else {

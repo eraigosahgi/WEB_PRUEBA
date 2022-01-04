@@ -21,8 +21,10 @@
 			imagen_de_carga = true;
 		}, function (response) {
 			imagen_de_carga = true;
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
+			if (response.data != "Producto no maneja kardex") {
+				ErrorGeneral(response.data);
+				return $q.reject(response.data);
+			}
 		});
 	}
 	//

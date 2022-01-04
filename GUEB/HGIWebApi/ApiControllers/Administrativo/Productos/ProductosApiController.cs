@@ -371,16 +371,31 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		{
 			try
 			{
+				double inventario = 0;
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
-				Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
-				double inventario = 0;
-				try
+				Ctrl_Productos _productos = new Ctrl_Productos(auth);
+				TblProductos productos = new TblProductos();
+
+				productos = _productos.Consultar(codigo_producto);
+
+				if (productos.IntKardex == 1)
 				{
-					inventario = ctrl_inventarios.ConsultarInventario(codigo_producto, bodega, "*", "*", "*");
+
+					Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
+
+					try
+					{
+						inventario = ctrl_inventarios.ConsultarInventario(codigo_producto, bodega, "*", "*", "*");
+					}
+					catch (Exception)
+					{
+					}
 				}
-				catch (Exception)
-				{					
+				else
+				{
+					throw new ApplicationException("Producto no maneja kardex");
 				}
 
 
