@@ -137,16 +137,13 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
                 reader.readAsDataURL(files[0]);
             }
         },
-
         //onUploaded: function (data) {
         //    Datos_Archivos_Ruta = data.request.response;
         //},
 
 
         //onFocusOut: function (data) {
-        //    $("#txtRuta").dxTextBox({
-        //        value: Datos_Archivos_Ruta,
-        //    });
+
 
         //},
 
@@ -258,7 +255,7 @@ function Maestros_Tablas(Maestro_opciones) {
 
                 if (Datos_Archivos_tabla_afectar == undefined) {
 
-                    alert("Debe seleccionar el maestro y seguir con enter.");
+                    alert("Debe seleccionar el maestro.");
 
                 }
 
@@ -306,7 +303,7 @@ function Maestros_Tablas(Maestro_opciones) {
 
                 if (Datos_Archivos_tabla_afectar == undefined) {
 
-                    alert("Debe seleccionar el maestro y seguir con enter.");
+                    alert("Debe seleccionar el maestro.");
 
                 }
 
@@ -350,7 +347,7 @@ function Maestros_Tablas(Maestro_opciones) {
 
                 if (Datos_Archivos_tabla_afectar == undefined) {
 
-                    alert("Debe seleccionar el maestro y seguir con enter.");
+                    alert("Debe seleccionar el maestro.");
 
                 }
 
