@@ -31,31 +31,27 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         items: Maestro_opciones,
         onValueChanged: function (data) {
             Datos_Archivos_tabla_afectar = data.value;
-        }, onKeyDown: function (data) {
 
             if (sessionStorage.getItem("AplicacionCodigo") == 23) {
 
-                if (data.event.key == "Enter") {
-                    Maestros_Tablas(Datos_Archivos_tabla_afectar);
+                Maestros_Tablas(Datos_Archivos_tabla_afectar);
 
-                }
+
 
             } else if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
-                if (data.event.key == "Enter") {
-                    Maestros_Tablas(Datos_Archivos_tabla_afectar);
 
-                }
+                Maestros_Tablas(Datos_Archivos_tabla_afectar);
+
 
             } else if (sessionStorage.getItem("AplicacionCodigo") == 24) {
 
-                if (data.event.key == "Enter") {
-                    Maestros_Tablas(Datos_Archivos_tabla_afectar);
 
-                }
+                Maestros_Tablas(Datos_Archivos_tabla_afectar);
 
             }
-        }
+        },
+
     }).dxValidator({
         validationGroup: ValidarGestionArchivos,
         validationRules: [{
