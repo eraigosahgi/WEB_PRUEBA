@@ -1382,7 +1382,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Nombre_Function: "TeclaEnterComprobanteCuenta();",
-		Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
+		//Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
 	}).then(function (Datos) {
 		$scope.txtMaestroGestionFormulario_Cuenta = Datos;
 	});
@@ -1436,11 +1436,12 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Nombre: 'txtMaestroGestionFormulario_CuentaEQ',
 		urlapi: '/api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
+		TextoLibre: true,
 		index: opcion_permiso + 3009,
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Nombre_Function: "TeclaEnterComprobanteCuentaEQ();",
-		Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
+		//Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
 	}).then(function (Datos) {
 		$scope.txtMaestroGestionFormulario_CuentaEQ = Datos;
 	});
@@ -1620,7 +1621,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		txt_hgi_txtMaestroGestionFormulario_clase = data.StrLinea;
 		//****************
 
-		Set_txtMaestroGestionFormulario_Naturaleza(data.StrNaturaleza);
+		Set_txtMaestroGestionFormulario_Naturaleza(data.StrNaturaleza.toString());
 		$("#txtMaestroGestionFormulario_Porcentaje").dxNumberBox({ value: data.IntPorcentaje });
 		Set_txtMaestroGestionFormulario_CuentaEQ((ModoContableUsuario == 0) ? data.StrCuentaNIIF : data.StrCuentaPCGA);
 
@@ -1630,6 +1631,15 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		$("#txt_filtro_txtMaestroGestionFormulario_Cuenta").val(valor_cuenta);
 		$("#txt_Descripcion_txtMaestroGestionFormulario_Cuenta").val(valor_cuenta);
 		txt_hgi_txtMaestroGestionFormulario_Cuenta = valor_cuenta;
+
+
+		//Cuenta Equivalente
+		var valor_cuenta_eq = (ModoContableUsuario == 1) ? data.StrCuentaPCGA : data.StrCuentaNIIF;
+		Set_txtMaestroGestionFormulario_CuentaEQ(valor_cuenta_eq);
+		$("#txt_filtro_txtMaestroGestionFormulario_CuentaEQ").val(valor_cuenta_eq);
+		$("#txt_Descripcion_txtMaestroGestionFormulario_CuentaEQ").val(valor_cuenta_eq);
+		txt_hgi_txtMaestroGestionFormulario_CuentaEQ = valor_cuenta_eq;
+
 		//****************
 
 		Set_txtMaestroGestionFormulario_Documento(data.StrDocumento);
@@ -1641,6 +1651,8 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		$("#txt_filtro_txtMaestroGestionFormulario_Detalle").val(data.StrDetalle);
 		$("#txt_Descripcion_txtMaestroGestionFormulario_Detalle").val(data.StrDetalle);
 		txt_hgi_txtMaestroGestionFormulario_Detalle = data.StrDetalle;
+
+
 
 		Set_txtMaestroGestionFormulario_Agrupar(data.StrAgrupar);
 
@@ -1676,6 +1688,16 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Set_txtMaestroGestionFormulario_Base("");
 		Set_txtMaestroGestionFormulario_Detalle("");
 		Set_txtMaestroGestionFormulario_Agrupar("");
+
+		$("#txt_Descripcion_txtMaestroGestionFormulario_Cuenta").val("");
+		$("#txt_filtro_txtMaestroGestionFormulario_Cuenta").val("");
+
+
+		$("#txt_Descripcion_txtMaestroGestionFormulario_Detalle").val("");
+		$("#txt_filtro_txtMaestroGestionFormulario_Detalle").val("");
+		//****************	
+		$("#txt_Descripcion_txtMaestroGestionFormulario_CuentaEQ").val("");
+		$("#txt_filtro_txtMaestroGestionFormulario_CuentaEQ").val("");
 	}
 
 	//Agregar nuevo parametro de contabilidad
