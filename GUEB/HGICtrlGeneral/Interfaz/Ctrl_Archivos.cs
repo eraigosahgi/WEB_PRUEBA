@@ -28,36 +28,58 @@ namespace HGICtrlGeneral.Interfaz
 
         #endregion
 
-        public string GuardarArchivo(string Archivo, HttpPostedFile File, System.Guid IdSeguridad)
+        #region ValidarExistencia
+        public static bool ValidarExistencia(string ruta)
+        {
+            if (File.Exists(ruta))
+                return true;
+            else
+                return false;
+        }
+
+        #endregion
+
+
+
+        #region GuardarArchivo
+        public string GuardarArchivo(string tabla, string File, System.Guid IdSeguridad)
         {
             try
             {
 
                 string url_archivos = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaArchivosImportar");
 
-                var RutaFisicaArchivosImportar = string.Format("{0}\\{1}\\{2}", url_archivos, auth.Empresa_Identificacion, File.FileName);
 
+                string ruta = string.Format("{0}\\{1}\\{2}_{3}.xls", url_archivos, auth.Empresa_Identificacion, tabla, auth.App_Usuario);
                 //Validamos que 
 
-                if (File != null && File.ContentLength > 0)
+                if (!string.IsNullOrEmpty(File))
                 {
-
-                    string RutaDirectorio = RutaFisicaArchivosImportar.Replace(string.Format(@"\{0}", IdSeguridad), "");
-
-                    File.SaveAs(RutaFisicaArchivosImportar);
+                    var archivo_base64 = File.Split(',')[1];
+                    byte[] bytes = Convert.FromBase64String(archivo_base64);
 
 
-                    //if (Directorio.ValidarExistenciaArchivo(RutaDirectorio))
-                    //{
-                    //    File.SaveAs(RutaFisicaArchivosImportar);
-                    //}
-                    //else
-                    //{
+                    try
+                    {
+                        //Eliminar el archivo
+                        if (ValidarExistencia(ruta))
+                        {
+                            //borra el archivo indicado
+                            FileInfo file = new FileInfo(ruta);
+                            file.Delete();
+                        }
 
-                    //    Directorio.CrearDirectorio(RutaDirectorio);
-                    //    File.SaveAs(RutaFisicaArchivosImportar);
-                    //}
+                    }
+                    catch (Exception)
+                    {
+                        throw new ApplicationException("No se pudo eliminar el archivo");
 
+                    }
+
+                    System.IO.FileStream stream = new FileStream(ruta, FileMode.CreateNew);
+                    System.IO.BinaryWriter writer = new BinaryWriter(stream);
+                    writer.Write(bytes, 0, bytes.Length);
+                    writer.Close();
 
                 }
                 else
@@ -67,7 +89,7 @@ namespace HGICtrlGeneral.Interfaz
                 }
 
 
-                return RutaFisicaArchivosImportar;
+                return ruta;
 
             }
             catch (Exception e)
@@ -78,10 +100,10 @@ namespace HGICtrlGeneral.Interfaz
 
             }
 
-
-
-
         }
+
+        #endregion
+
 
 
 

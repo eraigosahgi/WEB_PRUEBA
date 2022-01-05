@@ -45,51 +45,52 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
         }
         #endregion
 
-        #region ObtenerRuta
-        [JwtAuthentication]
-        [HttpPost]
-        [Route("api/Archivos/RutaArchivo")]
-        public HttpResponseMessage RutaArchivo(string Archivo)
-        {
-            try
-            {
-                ActualizarPermisoAplicacion();
+        //#region ObtenerRuta
+        //[JwtAuthentication]
+        //[HttpPost]
+        //[Route("api/Archivos/RutaArchivo")]
+        //public HttpResponseMessage RutaArchivo(string Archivo)
+        //{
+        //    try
+        //    {
+        //        ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+        //        ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-                var file = HttpContext.Current.Request.Files.Count > 0 ? HttpContext.Current.Request.Files[0] : null;
+        //        var file = HttpContext.Current.Request.Files.Count > 0 ? HttpContext.Current.Request.Files[0] : null;
 
-                HGICtrlGeneral.Interfaz.Ctrl_Archivos _archivos = new HGICtrlGeneral.Interfaz.Ctrl_Archivos(auth);
+        //        HGICtrlGeneral.Interfaz.Ctrl_Archivos _archivos = new HGICtrlGeneral.Interfaz.Ctrl_Archivos(auth);
 
-                Guid IdSeguridad = Guid.NewGuid();
+        //        Guid IdSeguridad = Guid.NewGuid();
 
 
-                var archivos = _archivos.GuardarArchivo(Archivo, file, IdSeguridad);
 
-                //Respuesta correcta
-                return Request.CreateResponse(archivos);
+        //        var archivos = _archivos.GuardarArchivo(Archivo, file, IdSeguridad);
 
-            }
-            catch (ExcepcionHgi)
-            {
-                var MensajeResultado = "Debe seleccionar el archivo";
+        //        //Respuesta correcta
+        //        return Request.CreateResponse(archivos);
 
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-        }
-        #endregion
+        //    }
+        //    catch (ExcepcionHgi)
+        //    {
+        //        var MensajeResultado = "Debe seleccionar el archivo";
+
+        //        //Aqui debemos colocar el objeto con el que se va a responder
+        //        return Request.CreateResponse(HttpStatusCode.InternalServerError, MensajeResultado);
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        //Aqui debemos colocar el objeto con el que se va a responder
+        //        return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+        //    }
+        //}
+        //#endregion
 
         #region ImportarArchivos
         [JwtAuthentication]
-        [HttpPut]
+        [HttpPost]
         [Route("api/Archivos/Importar")]
-        public HttpResponseMessage Importar(bool Actualiza, string tabla_afectar, string ruta_archivo)
+        public HttpResponseMessage Importar(ObjGenerar obj_generar)
         {
             try
             {
@@ -98,9 +99,19 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                 Ctrl_Procesos proceso_admin = new Ctrl_Procesos(auth);
 
                 string Mensaje = string.Empty;
-                proceso_admin.ImportarMaestros(Actualiza, tabla_afectar, ruta_archivo, ref Mensaje);
+                HGICtrlGeneral.Interfaz.Ctrl_Archivos _archivos = new HGICtrlGeneral.Interfaz.Ctrl_Archivos(auth);
+                var archivos = _archivos.GuardarArchivo(obj_generar.tabla_afectar, obj_generar.ruta_archivo, Guid.NewGuid());
 
+                proceso_admin.ImportarMaestros(obj_generar.Actualiza, obj_generar.tabla_afectar, archivos, ref Mensaje);
 
+                //Eliminar Archivo
+                try
+                {
+
+                }
+                catch (Exception)
+                {
+                }
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, "Documento Activado");
 
@@ -116,6 +127,14 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
+
+        public class ObjGenerar
+        {
+            public bool Actualiza { get; set; }
+            public string tabla_afectar { get; set; }
+            public string ruta_archivo { get; set; }
+        }
+
 
         #endregion
 

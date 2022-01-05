@@ -103,24 +103,59 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
 
 
-    $("#BtnRuta1").dxFileUploader({
-        selectButtonText: "Elija Archivo Excel",
-        tabIndex: 3,
-        allowedFileExtensions: [".xls", ".xlsx"],
-        uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Archivos/RutaArchivo?Archivo=" + Datos_Archivos_tabla_afectar,
-        uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
+    //$("#BtnRuta1").dxFileUploader({
+    //    selectButtonText: "Elija Archivo Excel",
+    //    tabIndex: 3,
+    //    allowedFileExtensions: [".xls", ".xlsx"],
+    //    uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Archivos/RutaArchivo?Archivo=" + Datos_Archivos_tabla_afectar,
+    //    uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
 
-        onUploaded: function (data) {
-            Datos_Archivos_Ruta = data.request.response;
-        },
-        onFocusOut: function (data) {
-            $("#txtRuta").dxTextBox({
-                value: Datos_Archivos_Ruta,
-            });
+    //    onUploaded: function (data) {
+    //        Datos_Archivos_Ruta = data.request.response;
+    //    },
+    //    onFocusOut: function (data) {
+    //        $("#txtRuta").dxTextBox({
+    //            value: Datos_Archivos_Ruta,
+    //        });
 
+    //    },
+
+    //});
+
+    $('#BtnRuta1').dxFileUploader({
+        multiple: false,
+        accept: "[xls,xlsx]",
+        uploadMode: "form",
+        //disabled: cellInfo.item.disabled,
+        selectButtonText: "Elija archivo excel",
+        uploadedMessage: "Archivo actualizado con Exito",
+        onValueChanged: function (e) {
+            console.log(e);
+            var files = e.value;
+            var reader = new FileReader();
+            reader.onloadend = function () {
+                Datos_Archivos_Ruta = reader.result;
+            }
+
+            if (files) {
+                reader.readAsDataURL(files[0]);
+            }
         },
+
+        //onUploaded: function (data) {
+        //    Datos_Archivos_Ruta = data.request.response;
+        //},
+
+
+        //onFocusOut: function (data) {
+        //    $("#txtRuta").dxTextBox({
+        //        value: Datos_Archivos_Ruta,
+        //    });
+
+        //},
 
     });
+
 
 
     $("#txtRuta").dxTextBox({
@@ -128,12 +163,6 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         onValueChanged: function (data) {
             Datos_Archivos_Ruta = data.value;
         },
-    }).dxValidator({
-        validationGroup: ValidarGestionArchivos,
-        validationRules: [{
-            type: "required",
-            message: "Es obligatoria la ruta."
-        }]
     });
 
 
