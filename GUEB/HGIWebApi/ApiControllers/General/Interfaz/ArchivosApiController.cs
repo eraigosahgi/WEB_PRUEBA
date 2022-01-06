@@ -104,8 +104,26 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
                 proceso_admin.ImportarMaestros(obj_generar.Actualiza, obj_generar.tabla_afectar, archivos, ref Mensaje);
 
-                //Eliminar Archivo
-                try
+
+				//Recomendacion: eliminar el archivo excel que se guardo en el server para el proceso de importacion, para que el server no se llene de archivos
+				//Proceso realizado exitoso o no en la importacion, el archivo se elimina del servidor
+
+				//Se obtiene ruta del log con el resultado de los registros que se importaron
+				string directorio = Path.GetDirectoryName(archivos);
+				string archivo_log = string.Format(@"{0}log.txt", auth.App_Usuario);
+				string ruta_log = string.Format(@"{0}\{1}", directorio, archivo_log);
+
+				if (File.Exists(ruta_log))
+				{
+					 //Se debe pasar el archivo txt que esta en el server a la ruta que tiene el cliente el excel original
+					 //Ademas se debe mostrar el mensaje(Mensaje) que retorna el proceso
+					 //Luego de ese mensaje, debe salir otra ventana diciendo al usuario que si quiere ver el archivo log(que se descargo en la ruta donde esta el excel original)
+				}
+
+				
+
+				//Eliminar Archivo
+				try
                 {
 
                 }
