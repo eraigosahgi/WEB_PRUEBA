@@ -861,7 +861,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				Tercero_obj.SegundoNombre = tercero_bd.StrNombre2;
 
 
-				if (!tercero_bd.StrActividadEco.Equals("0") && !tercero_bd.StrActividadEco.Equals("01"))
+				if (tercero_bd.StrActividadEco != null && !tercero_bd.StrActividadEco.Equals("0") && !tercero_bd.StrActividadEco.Equals("01"))
 				{
 					Tercero_obj.ActividadEconomica = tercero_bd.StrActividadEco;
 				}
