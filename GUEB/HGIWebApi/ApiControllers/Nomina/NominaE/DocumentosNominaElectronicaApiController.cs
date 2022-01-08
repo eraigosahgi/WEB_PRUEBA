@@ -178,22 +178,27 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 				{
 					return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron registros en la petición");
 				}
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
 
+				Ctrl_NominaE controlador_nomina = new Ctrl_NominaE(auth);
 
+				DataTable tabla = new DataTable();
 
 				string json = Newtonsoft.Json.JsonConvert.SerializeObject(objeto);
 				DataTable datos = JsonConvert.DeserializeObject<DataTable>(json);
 
-				Ctrl_NominaE controlador_nomina = new Ctrl_NominaE(auth);
+				if (tipo_doc > 0)
+				{
+					tabla = controlador_nomina.ActualizarAjuste(datos);
+					datos = tabla;
+				}
 
 				//Enviar Ambiente y el set DIAN
 				controlador_nomina.EnviarNominaE(datos, tipo_doc, ambiente, IdsetDian);
 
-
-				DataTable tabla = new DataTable();
 				if (tipo_doc == 0)
 				{
 					tabla = controlador_nomina.QueryPendientes();
