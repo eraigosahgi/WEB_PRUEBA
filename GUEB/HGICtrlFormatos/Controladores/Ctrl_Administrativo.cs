@@ -11,6 +11,7 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace HGICtrlFormatos
@@ -701,6 +702,19 @@ namespace HGICtrlFormatos
 
 			try
 			{
+
+				//Usuario con el que se va a crear las vistas para que no genere error el .com 
+				//de los usuarios que manejan correos
+				string usuario_vistas = autenticacion.App_Usuario;
+				try
+				{
+					usuario_vistas = usuario_vistas.Split('@').FirstOrDefault();
+					usuario_vistas = Regex.Replace(usuario_vistas, @"[^0-9a-zA-Z]+", "");
+				}
+				catch (Exception)
+				{
+				}
+
 				Strsql = "Select TblDocumentos.StrTercero,Sum(TblCartera.IntSaldoF) As ValorS" + Environment.NewLine;
 				Strsql += "from QryCartera As TblCartera" + Environment.NewLine;
 				Strsql += "INNER JOIN TblDocumentos  On TblCartera.IntEmpresa = TblDocumentos.IntEmpresa And TblCartera.IntTransaccion = TblDocumentos.IntTransaccion And TblCartera.IntDocumento = TblDocumentos.IntDocumento" + Environment.NewLine;
@@ -724,7 +738,7 @@ namespace HGICtrlFormatos
 				}
 
 				Strsql += "Group by TblDocumentos.Strtercero" + Environment.NewLine;
-				Cl_FuncionesBD.ActualizaConsulta("QryCarteraTercero" + autenticacion.App_Usuario, Strsql, conexion_sql);
+				Cl_FuncionesBD.ActualizaConsulta("QryCarteraTercero" + usuario_vistas, Strsql, conexion_sql);
 
 				Strsql = "Select Origen" + Environment.NewLine;
 				Strsql += ",Id As Id" + Environment.NewLine;
@@ -831,7 +845,7 @@ namespace HGICtrlFormatos
 				Strsql += "FROM QryPagos " + Environment.NewLine;
 				Strsql += "INNER JOIN TblDocPagos On QryPagos.Empresa = TblDocPagos.IntEmpresa And QryPagos.TrPago = TblDocPagos.IntTipoRecibo And QryPagos.DocPago = TblDocPagos.IntRecibo" + Environment.NewLine;
 				Strsql += "INNER JOIN TblTerceros On TblDocPagos.StrTercero = TblTerceros.StrIdTercero " + Environment.NewLine;
-				Strsql += "LEFT JOIN QryCarteraTercero" + autenticacion.App_Usuario + " As QryCarteraTercero  On TblTerceros.StrIdTercero = QryCarteraTercero.StrTercero" + Environment.NewLine;
+				Strsql += "LEFT JOIN QryCarteraTercero" + usuario_vistas + " As QryCarteraTercero  On TblTerceros.StrIdTercero = QryCarteraTercero.StrTercero" + Environment.NewLine;
 				Strsql += "INNER JOIN TblEmpresas On QryPagos.Empresa = TblEmpresas.IntIdEmpresa" + Environment.NewLine;
 				Strsql += "INNER JOIN TblTransacciones On QryPagos.Empresa = TblTransacciones.IntEmpresa And QryPagos.TrPago = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
 				Strsql += "INNER JOIN TblTerceros As T1 On QryPagos.Tercero = T1.StrIdTercero " + Environment.NewLine;
