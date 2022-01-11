@@ -330,20 +330,24 @@ namespace HGICtrlAdministrativo.Movimientos
 				int decimales_cartera = transaccion.IntDecimalesCartera;
 
 				context.Configuration.LazyLoadingEnabled = true;
+
 				//Obtengo los detalles que se tienen del documento para generar los calculos de los totales
 				List<TblDetalleDocumentos> detalles = (from item in context.TblDetalleDocumentos where item.IntTransaccion.Equals(objeto.IntTransaccion) && item.IntEmpresa.Equals(objeto.IntEmpresa) && item.IntDocumento.Equals(objeto.IntDocumento) select item).ToList();
 
+				//Si no es una compra electronica no debe hacer ninguna modificacion a todos estos valores
+				if (transaccion.IntTipoDocumentoElectronico != 6)
+				{
+					documento.IntValor = decimal.Round(detalles.Sum(v => v.IntValorTotal), decimales_totales, MidpointRounding.AwayFromZero);
+					documento.IntDDescuento = decimal.Round(detalles.Sum(v => v.IntValorDescuento), decimales_totales, MidpointRounding.AwayFromZero);
+					documento.IntSubtotal = decimal.Round(detalles.Sum(v => v.IntVlrBaseImpto), decimales_totales, MidpointRounding.AwayFromZero);
+					if ((documento.IntValor - documento.IntDDescuento) != documento.IntSubtotal)
+						documento.IntSubtotal = documento.IntValor - documento.IntDDescuento;
 
-				documento.IntValor = decimal.Round(detalles.Sum(v => v.IntValorTotal), decimales_totales, MidpointRounding.AwayFromZero);
-				documento.IntDDescuento = decimal.Round(detalles.Sum(v => v.IntValorDescuento), decimales_totales, MidpointRounding.AwayFromZero);
-				documento.IntSubtotal = decimal.Round(detalles.Sum(v => v.IntVlrBaseImpto), decimales_totales, MidpointRounding.AwayFromZero);
-				if ((documento.IntValor - documento.IntDDescuento) != documento.IntSubtotal)
-					documento.IntSubtotal = documento.IntValor - documento.IntDDescuento;
-
-				documento.IntIva = decimal.Round(detalles.Sum(v => v.IntValorIva), decimales_totales, MidpointRounding.AwayFromZero);
-				documento.IntVrImpuesto1 = decimal.Round(detalles.Sum(v => v.IntVrImpuesto1), decimales_totales, MidpointRounding.AwayFromZero);
-				documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
-				documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
+					documento.IntIva = decimal.Round(detalles.Sum(v => v.IntValorIva), decimales_totales, MidpointRounding.AwayFromZero);
+					documento.IntVrImpuesto1 = decimal.Round(detalles.Sum(v => v.IntVrImpuesto1), decimales_totales, MidpointRounding.AwayFromZero);
+					documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
+					documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
+				}
 
 				if (transaccion.IntTotalesManual != 1 && documento.IntTotalesManual != 1)
 				{
@@ -727,6 +731,12 @@ namespace HGICtrlAdministrativo.Movimientos
 						throw new ApplicationException("Accion no permitida con el documento por el control del consecutivo");
 					}
 
+				}
+
+				//Si es una compra electronica y van a eliminar un detalle no se permite
+				if (transaccion.IntTipoDocumentoElectronico == 6 && seccion == 2 && operacion == 2)
+				{
+					throw new ApplicationException("Acción no permitida con el documento por integridad con el documento electrónico original");
 				}
 
 				//Si es punto de venta y va eliminar el documento se elimina el pago

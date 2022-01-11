@@ -239,59 +239,66 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				Eliminar(objeto_bd);
 
-				bool act_valores = false;
-
 				objeto_bd.StrProducto = objeto.StrProducto;
 
-				if (!objeto.IntCantidad.Equals(objeto_bd.IntCantidad))
+				Ctrl_Transacciones ctrl = new Ctrl_Transacciones(autenticacion);
+				TblTransacciones transaccion = ctrl.Consultar(objeto_bd.IntTransaccion);
+				
+				//Si no es una compra electronica no debe hacer ninguna modificacion a todos estos valores
+				if (transaccion.IntTipoDocumentoElectronico != 6)
 				{
-					objeto_bd.IntCantidad = objeto.IntCantidad;
-					act_valores = true;
-				}
-				if (!objeto.IntValorUnitario.Equals(objeto_bd.IntValorUnitario))
-				{
-					objeto_bd.IntValorUnitario = objeto.IntValorUnitario;
-					act_valores = true;
-				}
+					bool act_valores = false;
 
-				if (objeto.IntGratis == false)
-				{
-					if (objeto.IntPorDescuento != objeto_bd.IntPorDescuento && objeto.IntValorDescuento == objeto_bd.IntValorDescuento)
+					if (!objeto.IntCantidad.Equals(objeto_bd.IntCantidad))
 					{
-						objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
-						objeto_bd.IntValorDescuento = (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario) * objeto_bd.IntPorDescuento;
+						objeto_bd.IntCantidad = objeto.IntCantidad;
+						act_valores = true;
 					}
-					else if (objeto.IntPorDescuento == objeto_bd.IntPorDescuento && objeto.IntValorDescuento != objeto_bd.IntValorDescuento)
+					if (!objeto.IntValorUnitario.Equals(objeto_bd.IntValorUnitario))
 					{
-						objeto_bd.IntValorDescuento = objeto.IntValorDescuento;
-						objeto_bd.IntPorDescuento = objeto_bd.IntValorDescuento / (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario);
+						objeto_bd.IntValorUnitario = objeto.IntValorUnitario;
+						act_valores = true;
 					}
-					else if (act_valores == true)
+
+					if (objeto.IntGratis == false)
 					{
-						objeto_bd.IntValorDescuento = (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario) * objeto_bd.IntPorDescuento;
+						if (objeto.IntPorDescuento != objeto_bd.IntPorDescuento && objeto.IntValorDescuento == objeto_bd.IntValorDescuento)
+						{
+							objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
+							objeto_bd.IntValorDescuento = (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario) * objeto_bd.IntPorDescuento;
+						}
+						else if (objeto.IntPorDescuento == objeto_bd.IntPorDescuento && objeto.IntValorDescuento != objeto_bd.IntValorDescuento)
+						{
+							objeto_bd.IntValorDescuento = objeto.IntValorDescuento;
+							objeto_bd.IntPorDescuento = objeto_bd.IntValorDescuento / (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario);
+						}
+						else if (act_valores == true)
+						{
+							objeto_bd.IntValorDescuento = (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario) * objeto_bd.IntPorDescuento;
+						}
 					}
-				}
-				else
-				{
-					objeto_bd.IntPorDescuento = 0;
-					objeto_bd.IntValorDescuento = 0;
+					else
+					{
+						objeto_bd.IntPorDescuento = 0;
+						objeto_bd.IntValorDescuento = 0;
+
+					}
+
+					objeto_bd.IntGratis = objeto.IntGratis;
+					objeto_bd.StrSucursal = objeto.StrSucursal;
+					objeto_bd.StrCCosto = objeto.StrCCosto;
+					objeto_bd.StrSubCCosto = objeto.StrSubCCosto;
+
+					objeto_bd.IntBienCubierto = objeto.IntBienCubierto;
+
+					//Validar si el costo se debe colocar aqui sin validacion de ningun tipo
+					objeto_bd.IntValorCosto = objeto.IntValorCosto;
 
 				}
-
-				objeto_bd.IntGratis = objeto.IntGratis;
-				objeto_bd.StrSucursal = objeto.StrSucursal;
-				objeto_bd.StrCCosto = objeto.StrCCosto;
-				objeto_bd.StrSubCCosto = objeto.StrSubCCosto;
-
-				objeto_bd.IntBienCubierto = objeto.IntBienCubierto;
-
-
 
 				objeto_bd = Convertir(objeto_bd);
-				objeto_bd = CalcularValores(objeto_bd);
 
-				//Validar si el costo se debe colocar aqui sin validacion de ningun tipo
-				objeto_bd.IntValorCosto = objeto.IntValorCosto;
+				objeto_bd = CalcularValores(objeto_bd);
 
 				objeto_bd = this.Add(objeto_bd);
 
@@ -489,98 +496,120 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				int decimales_detalle = transaccion.IntDecimalesDet;
 
-				decimal iva_calculado = 0;
-
-
-				#region Calculo de Cantidad(Factor - Unidades)
-				//decimal cantidad_calculada = 0;
-				//Validar el calculo de la Cantidad
-				//if (transaccion.IntManFactor == 0)
-				//{
-
-				//} 
-				#endregion
-
-
-				#region Calculo Total
-				//Valida como se calcula el total del detalle
-				if (transaccion.IntIvaIncluido == 0)
+				if (!transaccion.IntTipoDocumentoElectronico.Equals(6))
 				{
-					objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
-				}
-				else
-				{
-					decimal resta_procentaje = 0;
-					decimal resta_valor = 0;
-					decimal val_unit_siniva = 0;
-					if (producto.TblIvas.intValor.Value > 0)
+					decimal iva_calculado = 0;
+
+
+					#region Calculo de Cantidad(Factor - Unidades)
+					//decimal cantidad_calculada = 0;
+					//Validar el calculo de la Cantidad
+					//if (transaccion.IntManFactor == 0)
+					//{
+
+					//} 
+					#endregion
+
+
+					#region Calculo Total
+					//Valida como se calcula el total del detalle
+					if (transaccion.IntIvaIncluido == 0)
 					{
-						resta_procentaje += producto.TblIvas.intValor.Value;
+						objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
+					}
+					else
+					{
+						decimal resta_procentaje = 0;
+						decimal resta_valor = 0;
+						decimal val_unit_siniva = 0;
+						if (producto.TblIvas.intValor.Value > 0)
+						{
+							resta_procentaje += producto.TblIvas.intValor.Value;
+						}
+
+						if (producto.TblImpuesto1.intValor.Value > 0 && transaccion.IntManImpuesto1 == 1)
+						{
+							resta_procentaje += producto.TblImpuesto1.intValor.Value;
+						}
+						else if (producto.IntImpConsumo > 0 && transaccion.IntManImpuesto1 == 1)
+						{
+							resta_valor = producto.IntImpConsumo * objeto.IntCantidad;
+						}
+						objeto.IntValorTotal = ((objeto.IntCantidad * objeto.IntValorUnitario) - resta_valor) / (1 + resta_procentaje);
+						val_unit_siniva = objeto.IntValorTotal / objeto.IntCantidad;
+						val_unit_siniva = decimal.Round(val_unit_siniva, decimales_detalle, MidpointRounding.AwayFromZero);
+						objeto.IntValorTotal = val_unit_siniva * objeto.IntCantidad;
+						objeto.IntValorTotal = decimal.Round(objeto.IntValorTotal, decimales_detalle, MidpointRounding.AwayFromZero);
+					}
+					#endregion
+
+					#region Calculo del Procentaje y valor del Descuento
+					objeto.IntPorDescuento = (objeto.IntPorDescuento == 0) && (objeto.IntValorDescuento > 0) ? decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal), 8, MidpointRounding.AwayFromZero) : objeto.IntPorDescuento;
+					objeto.IntValorDescuento = (objeto.IntPorDescuento > 0) && (objeto.IntValorDescuento == 0) ? decimal.Round((objeto.IntValorTotal * (objeto.IntPorDescuento)), decimales_detalle, MidpointRounding.AwayFromZero) : objeto.IntValorDescuento;
+
+					#endregion
+
+					//Validacion Calculo de IVA para happgi solo aplica 0 - 1
+					switch (transaccion.IntIva)
+					{
+						//No Aplica IVA
+						case 0:
+							objeto.IntValorIva = decimal.Round(0, decimales_detalle, MidpointRounding.AwayFromZero);
+							break;
+						//Iva es calculado del detalle
+						case 1:
+							iva_calculado = CalculaIva(transaccion, producto, objeto, documento.TblTerceros);
+							objeto.IntValorIva = decimal.Round(iva_calculado, decimales_detalle, MidpointRounding.AwayFromZero);
+							break;
+						//IVA es Calculado del Subtotal tomando la tarifa general
+						case 2:
+							objeto.IntValorIva = decimal.Round(0, decimales_detalle, MidpointRounding.AwayFromZero);
+							break;
+						//IVA es Calculado del Valor1 tomando la tarifa general
+						case 3:
+							objeto.IntValorIva = decimal.Round(0, decimales_detalle, MidpointRounding.AwayFromZero);
+							break;
+
 					}
 
-					if (producto.TblImpuesto1.intValor.Value > 0 && transaccion.IntManImpuesto1 == 1)
+
+					//este calculo tiene su proceso
+					//objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
+
+					#region Asignacion segun el manejo de unidad(Presentacion)
+					objeto.StrUnidad = producto.StrUnidad;
+					#endregion
+
+					#region Calcula Impuesto al consumo
+					if (transaccion.IntManImpuesto1 == 1)
 					{
-						resta_procentaje += producto.TblImpuesto1.intValor.Value;
+						if (producto.TblImpuesto1.intValor.Value > 0)
+							objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
+						else if (producto.IntImpConsumo > 0)
+							objeto.IntVrImpuesto1 = decimal.Round((objeto.IntCantidad * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
 					}
-					else if (producto.IntImpConsumo > 0 && transaccion.IntManImpuesto1 == 1)
+					#endregion
+
+					objeto.IntVlrBaseImpto = decimal.Round((objeto.IntValorTotal - objeto.IntValorDescuento), decimales_detalle, MidpointRounding.AwayFromZero);
+
+					if (objeto.IntGratis == true)
+						objeto.IntValorTotal = 0;
+
+					//Se valida que selecciono bien cubierto el documento tenga la fecha igual al dia de esta normatividad
+					if (objeto.IntBienCubierto == 1)
 					{
-						resta_valor = producto.IntImpConsumo * objeto.IntCantidad;
+						Ctrl_Calendario _calendario = new Ctrl_Calendario(autenticacion);
+						bool dias_siniva = _calendario.ConsultarDiasSinIvas(documento.DatFecha);
+						if (dias_siniva == true)
+						{
+							objeto.IntValorIva = 0;
+						}
+						else
+						{
+							objeto.IntBienCubierto = 0;
+						}
 					}
-					objeto.IntValorTotal = ((objeto.IntCantidad * objeto.IntValorUnitario) - resta_valor) / (1 + resta_procentaje);
-					val_unit_siniva = objeto.IntValorTotal / objeto.IntCantidad;
-					val_unit_siniva = decimal.Round(val_unit_siniva, decimales_detalle, MidpointRounding.AwayFromZero);
-					objeto.IntValorTotal = val_unit_siniva * objeto.IntCantidad;
-					objeto.IntValorTotal = decimal.Round(objeto.IntValorTotal, decimales_detalle, MidpointRounding.AwayFromZero);
 				}
-				#endregion
-
-
-				#region Calculo del Procentaje y valor del Descuento
-				objeto.IntPorDescuento = (objeto.IntPorDescuento == 0) && (objeto.IntValorDescuento > 0) ? decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal), 8, MidpointRounding.AwayFromZero) : objeto.IntPorDescuento;
-				objeto.IntValorDescuento = (objeto.IntPorDescuento > 0) && (objeto.IntValorDescuento == 0) ? decimal.Round((objeto.IntValorTotal * (objeto.IntPorDescuento)), decimales_detalle, MidpointRounding.AwayFromZero) : objeto.IntValorDescuento;
-
-				#endregion
-
-				//Validacion Calculo de IVA para happgi solo aplica 0 - 1
-				switch (transaccion.IntIva)
-				{
-					//No Aplica IVA
-					case 0:
-						objeto.IntValorIva = decimal.Round(0, decimales_detalle, MidpointRounding.AwayFromZero);
-						break;
-					//Iva es calculado del detalle
-					case 1:
-						iva_calculado = CalculaIva(transaccion, producto, objeto, documento.TblTerceros);
-						objeto.IntValorIva = decimal.Round(iva_calculado, decimales_detalle, MidpointRounding.AwayFromZero);
-						break;
-					//IVA es Calculado del Subtotal tomando la tarifa general
-					case 2:
-						objeto.IntValorIva = decimal.Round(0, decimales_detalle, MidpointRounding.AwayFromZero);
-						break;
-					//IVA es Calculado del Valor1 tomando la tarifa general
-					case 3:
-						objeto.IntValorIva = decimal.Round(0, decimales_detalle, MidpointRounding.AwayFromZero);
-						break;
-
-				}
-
-
-				//este calculo tiene su proceso
-				//objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
-
-				#region Asignacion segun el manejo de unidad(Presentacion)
-				objeto.StrUnidad = producto.StrUnidad;
-				#endregion
-
-				#region Calcula Impuesto al consumo
-				if (transaccion.IntManImpuesto1 == 1)
-				{
-					if (producto.TblImpuesto1.intValor.Value > 0)
-						objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
-					else if (producto.IntImpConsumo > 0)
-						objeto.IntVrImpuesto1 = decimal.Round((objeto.IntCantidad * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
-				}
-				#endregion
 
 				#region Calcula ReteFte
 
@@ -599,26 +628,6 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntReteFte = decimal.Round(rete_fte_det_calc, decimales_detalle, MidpointRounding.AwayFromZero);
 
 				#endregion
-
-				objeto.IntVlrBaseImpto = decimal.Round((objeto.IntValorTotal - objeto.IntValorDescuento), decimales_detalle, MidpointRounding.AwayFromZero);
-
-				if (objeto.IntGratis == true)
-					objeto.IntValorTotal = 0;
-
-				//Se valida que selecciono bien cubierto el documento tenga la fecha igual al dia de esta normatividad
-				if (objeto.IntBienCubierto == 1)
-				{
-					Ctrl_Calendario _calendario = new Ctrl_Calendario(autenticacion);
-					bool dias_siniva = _calendario.ConsultarDiasSinIvas(documento.DatFecha);
-					if (dias_siniva == true)
-					{
-						objeto.IntValorIva = 0;
-					}
-					else
-					{
-						objeto.IntBienCubierto = 0;
-					}
-				}
 
 
 			}
