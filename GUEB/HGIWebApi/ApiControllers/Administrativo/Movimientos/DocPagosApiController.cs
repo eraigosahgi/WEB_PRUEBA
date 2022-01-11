@@ -267,7 +267,26 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				if (pago == null)
 					throw new ApplicationException("Documento no encontrado");
 
-				var resultado = Convertir(pago, "", auth, true);
+				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+				
+				//guarda el mensaje de excepcion si genera la contabilidad
+				string msg_excep = string.Empty;
+
+				//Proceso de Contabilizacion en Linea
+				if (empresa.IntInterfazLinea == 1)
+				{
+					try
+					{
+						Cl_Contabilizacion.ProcesoHappgi_web(documento.IntRecibo, documento.IntTipoRecibo, auth, ref msg_excep);
+					}
+					catch (Exception e)
+					{
+						msg_excep = e.Message;
+					}
+				}
+
+				var resultado = Convertir(pago, msg_excep, auth, true);
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
