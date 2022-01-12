@@ -36,16 +36,11 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
                 Maestros_Tablas(Datos_Archivos_tabla_afectar);
 
-
-
             } else if (sessionStorage.getItem("AplicacionCodigo") == 25) {
-
 
                 Maestros_Tablas(Datos_Archivos_tabla_afectar);
 
-
             } else if (sessionStorage.getItem("AplicacionCodigo") == 24) {
-
 
                 Maestros_Tablas(Datos_Archivos_tabla_afectar);
 
@@ -107,6 +102,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
     //    uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
 
     //    onUploaded: function (data) {
+    //        console.log(data);
     //        Datos_Archivos_Ruta = data.request.response;
     //    },
     //    onFocusOut: function (data) {
@@ -120,7 +116,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
     $('#BtnRuta1').dxFileUploader({
         multiple: false,
-        accept: "[xls,xlsx]",
+        allowedFileExtensions: [".xls", ".xlsx"],
         uploadMode: "form",
         //disabled: cellInfo.item.disabled,
         selectButtonText: "Elija archivo excel",
@@ -137,15 +133,17 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
                 reader.readAsDataURL(files[0]);
             }
         },
-        //onUploaded: function (data) {
-        //    Datos_Archivos_Ruta = data.request.response;
-        //},
+        onUploaded: function (e) {
+            Datos_Archivos_Ruta = e.request.response;
+        },
 
 
-        //onFocusOut: function (data) {
+        onFocusOut: function (data) {
+            $("#txtRuta").dxTextBox({
+                value: Datos_Archivos_Ruta,
+            });
 
-
-        //},
+        },
 
     });
 

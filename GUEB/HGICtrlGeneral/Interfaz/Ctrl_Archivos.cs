@@ -39,8 +39,6 @@ namespace HGICtrlGeneral.Interfaz
 
         #endregion
 
-
-
         #region GuardarArchivo
         public string GuardarArchivo(string tabla, string File, System.Guid IdSeguridad)
         {
@@ -59,21 +57,13 @@ namespace HGICtrlGeneral.Interfaz
                     byte[] bytes = Convert.FromBase64String(archivo_base64);
 
 
-                    try
-                    {
-                        //Eliminar el archivo
-                        if (ValidarExistencia(ruta))
-                        {
-                            //borra el archivo indicado
-                            FileInfo file = new FileInfo(ruta);
-                            file.Delete();
-                        }
 
-                    }
-                    catch (Exception)
+                    //Eliminar el archivo
+                    if (ValidarExistencia(ruta))
                     {
-                        throw new ApplicationException("No se pudo eliminar el archivo");
-
+                        //borra el archivo indicado
+                        FileInfo file = new FileInfo(ruta);
+                        file.Delete();
                     }
 
                     System.IO.FileStream stream = new FileStream(ruta, FileMode.CreateNew);
@@ -96,7 +86,12 @@ namespace HGICtrlGeneral.Interfaz
             {
                 string error = e.Message;
                 //Generamos excepción si no tenemos datos en el archivo
-                throw new ApplicationException(string.Format("Error al guardar el certificado: {0}", "El archivo no contiene información"));
+                //throw new ApplicationException(string.Format("Error al guardar el certificado: {0}", "El archivo no contiene información"));
+
+                //throw new ApplicationException(string.Format("El proceso no puede obtener acceso al archivo {0} porque está siendo utilizado en otro proceso."));
+
+                throw new ApplicationException(e.Message);
+
 
             }
 
@@ -104,6 +99,63 @@ namespace HGICtrlGeneral.Interfaz
 
         #endregion
 
+        #region GuardarArchivoTXT
+
+        public string GuardarArchivoTXT(string tabla, string File, System.Guid IdSeguridad)
+        {
+            try
+            {
+
+                string url_archivos = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaArchivoImportar");
+
+
+                string ruta = string.Format("{0}\\{1}Log.txt", url_archivos, auth.App_Usuario);
+                //Validamos que 
+
+                if (!string.IsNullOrEmpty(File))
+                {
+                    var archivo_base64 = File.Split(',')[1];
+                    byte[] bytes = Convert.FromBase64String(archivo_base64);
+
+
+
+                    //Eliminar el archivo
+                    if (ValidarExistencia(ruta))
+                    {
+                        //borra el archivo indicado
+                        FileInfo file = new FileInfo(ruta);
+                        file.Delete();
+                    }
+
+                    System.IO.FileStream stream = new FileStream(ruta, FileMode.CreateNew);
+                    System.IO.BinaryWriter writer = new BinaryWriter(stream);
+                    writer.Write(bytes, 0, bytes.Length);
+                    writer.Close();
+
+                }
+                else
+                {
+                    //Generamos excepción si no tenemos datos en el archivo
+                    throw new ApplicationException(string.Format("Error al guardar el certificado: {0}", "El archivo no contiene información"));
+                }
+
+
+                return ruta;
+
+            }
+            catch (Exception e)
+            {
+                string error = e.Message;
+                //Generamos excepción si no tenemos datos en el archivo
+                //throw new ApplicationException(string.Format("Error al guardar el certificado: {0}", "El archivo no contiene información"));
+
+                throw new ApplicationException(string.Format("El proceso no puede obtener acceso al archivo {0} porque está siendo utilizado en otro proceso."));
+
+            }
+
+        }
+
+        #endregion
 
 
 

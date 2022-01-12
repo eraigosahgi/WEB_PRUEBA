@@ -100,38 +100,54 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
                 string Mensaje = string.Empty;
                 HGICtrlGeneral.Interfaz.Ctrl_Archivos _archivos = new HGICtrlGeneral.Interfaz.Ctrl_Archivos(auth);
+
                 var archivos = _archivos.GuardarArchivo(obj_generar.tabla_afectar, obj_generar.ruta_archivo, Guid.NewGuid());
 
                 proceso_admin.ImportarMaestros(obj_generar.Actualiza, obj_generar.tabla_afectar, archivos, ref Mensaje);
 
 
-				//Recomendacion: eliminar el archivo excel que se guardo en el server para el proceso de importacion, para que el server no se llene de archivos
-				//Proceso realizado exitoso o no en la importacion, el archivo se elimina del servidor
-
-				//Se obtiene ruta del log con el resultado de los registros que se importaron
-				string directorio = Path.GetDirectoryName(archivos);
-				string archivo_log = string.Format(@"{0}log.txt", auth.App_Usuario);
-				string ruta_log = string.Format(@"{0}\{1}", directorio, archivo_log);
-
-				if (File.Exists(ruta_log))
-				{
-					 //Se debe pasar el archivo txt que esta en el server a la ruta que tiene el cliente el excel original
-					 //Ademas se debe mostrar el mensaje(Mensaje) que retorna el proceso
-					 //Luego de ese mensaje, debe salir otra ventana diciendo al usuario que si quiere ver el archivo log(que se descargo en la ruta donde esta el excel original)
-				}
-
-				
-
-				//Eliminar Archivo
-				try
+                //Recomendacion: eliminar el archivo excel que se guardo en el server para el proceso de importacion, para que el server no se llene de archivos
+                //Proceso realizado exitoso o no en la importacion, el archivo se elimina del servidor
+                //Eliminar Archivo
+                try
                 {
-
+                    FileInfo file = new FileInfo(archivos);
+                    file.Delete();
                 }
                 catch (Exception)
                 {
+
+                    throw new ApplicationException("No se pudo eliminar el archivo");
+
                 }
-                //Respuesta correcta
-                return Request.CreateResponse(HttpStatusCode.OK, "Documento Activado");
+
+
+                //Se obtiene ruta del log con el resultado de los registros que se importaron
+                string directorio = Path.GetDirectoryName(archivos);
+                string archivo_log = string.Format(@"{0}log.txt", auth.App_Usuario);
+                string ruta_log = string.Format(@"{0}\{1}", directorio, archivo_log);
+
+                if (File.Exists(ruta_log))
+                {
+
+
+                    //Se debe pasar el archivo txt que esta en el server a la ruta que tiene el cliente el excel original
+
+                    var archivosTxt = _archivos.GuardarArchivoTXT(obj_generar.tabla_afectar, obj_generar.ruta_archivo, Guid.NewGuid());
+
+                    string directorios = Path.GetDirectoryName(archivosTxt);
+                    string archivo_logs = string.Format(@"{0}log.txt", auth.App_Usuario);
+                    string ruta_logs = string.Format(@"{0}\{1}", directorios, archivo_logs);
+
+
+                    //Luego de ese mensaje, debe salir otra ventana diciendo al usuario que si quiere ver el archivo log(que se descargo en la ruta donde esta el excel original)
+                }
+
+
+                //Ademas se debe mostrar el mensaje(Mensaje) que retorna el proceso
+
+                return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
+
 
             }
             catch (ExcepcionHgi e)
