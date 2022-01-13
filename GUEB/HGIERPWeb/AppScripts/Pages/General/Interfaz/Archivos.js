@@ -178,20 +178,14 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
                         //Respuesta de la importación del archivo
                         //LoadSwalConfirm('success', 'Notificación', data, 'btn btn-success', 'Aceptar');
-
                         alert(data)
-
-                        //LoadSwalConfirm('warning', 'Notificación', "¿Quiere ver la ruta del archivo de la respuesta a la importación?", 'btn btn-warning', 'Aceptar');
-
-
+                        LoadSwalBasic('success', 'Notificación', 'Si quiere ver el archivo con la respuesta a la importación se descargó en la ruta donde está el excel original  ', 'btn btn-success', 'Aceptar');
 
 
                     });
 
 
-
                 }
-
 
 
             }
