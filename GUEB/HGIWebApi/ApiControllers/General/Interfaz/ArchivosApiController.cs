@@ -94,6 +94,8 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_Procesos proceso_admin = new Ctrl_Procesos(auth);
@@ -133,21 +135,22 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
                     //Se debe pasar el archivo txt que esta en el server a la ruta que tiene el cliente el excel original
 
-                    var archivosTxt = _archivos.GuardarArchivoTXT(obj_generar.tabla_afectar, obj_generar.ruta_archivo, Guid.NewGuid());
+                    var archivosTxt = _archivos.GuardarArchivoTXT(archivo_log);
 
                     string directorios = Path.GetDirectoryName(archivosTxt);
                     string archivo_logs = string.Format(@"{0}log.txt", auth.App_Usuario);
                     string ruta_logs = string.Format(@"{0}\{1}", directorios, archivo_logs);
+
+                    //Ademas se debe mostrar el mensaje(Mensaje) que retorna el proceso
+                    return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
 
 
                     //Luego de ese mensaje, debe salir otra ventana diciendo al usuario que si quiere ver el archivo log(que se descargo en la ruta donde esta el excel original)
                 }
 
 
-                //Ademas se debe mostrar el mensaje(Mensaje) que retorna el proceso
 
-                return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
-
+                return Request.CreateResponse(HttpStatusCode.OK);
 
             }
             catch (ExcepcionHgi e)

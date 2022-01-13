@@ -120,7 +120,6 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         uploadMode: "form",
         //disabled: cellInfo.item.disabled,
         selectButtonText: "Elija archivo excel",
-        uploadedMessage: "Archivo actualizado con Exito",
         onValueChanged: function (e) {
             console.log(e);
             var files = e.value;
@@ -176,13 +175,34 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
                     }
 
                     SrvArchivos.Importar(Datos_Archivos_Actualizar, Datos_Archivos_tabla_afectar, Datos_Archivos_Ruta).then(function (data) {
+
+                        //Respuesta de la importación del archivo
+                        //LoadSwalConfirm('success', 'Notificación', data, 'btn btn-success', 'Aceptar');
+
+                        alert(data)
+
+                        //LoadSwalConfirm('warning', 'Notificación', "¿Quiere ver la ruta del archivo de la respuesta a la importación?", 'btn btn-warning', 'Aceptar');
+
+
+
+
                     });
+
+
 
                 }
 
+
+
             }
 
+
+
         }
+
+
+
+
     })
 
 });
@@ -194,16 +214,16 @@ var datos_operacion = ["Importar"];
 var datos_formato = ["Excel (.xls"];
 
 
-var Maestro_opciones = ["Terceros", "Productos", "Transacciones", "Comprobantes", "Plan contable"];
+var Maestro_opciones = ["Terceros", "Productos", "Transacciones", "Comprobantes", "PlanContable"];
 
 if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
-    var Maestro_opciones = ["Empleados", "Conceptos Nom", "Comprobantes", "Plan contable"];
+    var Maestro_opciones = ["Empleados", "Conceptos Nom", "Comprobantes", "PlanContable"];
 
 
 } else if (sessionStorage.getItem("AplicacionCodigo") == 24) {
 
-    var Maestro_opciones = ["Terceros", "Comprobantes", "Plan contable"];
+    var Maestro_opciones = ["Terceros", "Comprobantes", "PlanContable"];
 
 }
 
@@ -241,9 +261,9 @@ function Maestros_Tablas(Maestro_opciones) {
 
                 break;
 
-            case "Plan Contable":
+            case "PlanContable":
 
-                Datos_Archivos_tabla_afectar = "TblPlanContableNIIF"
+                Datos_Archivos_tabla_afectar = "TblPlanContablePCGA"
 
                 break;
 
@@ -289,9 +309,9 @@ function Maestros_Tablas(Maestro_opciones) {
 
                 break;
 
-            case "Plan Contable":
+            case "PlanContable":
 
-                Datos_Archivos_tabla_afectar = "TblPlanContableNIIF"
+                Datos_Archivos_tabla_afectar = "TblPlanContablePCGA"
 
 
                 break;
@@ -331,10 +351,10 @@ function Maestros_Tablas(Maestro_opciones) {
 
                 break;
 
-            case "Plan Contable":
+            case "PlanContable":
 
 
-                Datos_Archivos_tabla_afectar = "TblPlanContableNIIF"
+                Datos_Archivos_tabla_afectar = "TblPlanContablePCGA"
 
 
                 break;

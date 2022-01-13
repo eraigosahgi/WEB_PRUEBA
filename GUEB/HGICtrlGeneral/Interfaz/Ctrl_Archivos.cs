@@ -101,7 +101,7 @@ namespace HGICtrlGeneral.Interfaz
 
         #region GuardarArchivoTXT
 
-        public string GuardarArchivoTXT(string tabla, string File, System.Guid IdSeguridad)
+        public string GuardarArchivoTXT(string tabla)
         {
             try
             {
@@ -112,12 +112,8 @@ namespace HGICtrlGeneral.Interfaz
                 string ruta = string.Format("{0}\\{1}Log.txt", url_archivos, auth.App_Usuario);
                 //Validamos que 
 
-                if (!string.IsNullOrEmpty(File))
+                if (!string.IsNullOrEmpty(tabla))
                 {
-                    var archivo_base64 = File.Split(',')[1];
-                    byte[] bytes = Convert.FromBase64String(archivo_base64);
-
-
 
                     //Eliminar el archivo
                     if (ValidarExistencia(ruta))
@@ -129,7 +125,7 @@ namespace HGICtrlGeneral.Interfaz
 
                     System.IO.FileStream stream = new FileStream(ruta, FileMode.CreateNew);
                     System.IO.BinaryWriter writer = new BinaryWriter(stream);
-                    writer.Write(bytes, 0, bytes.Length);
+                    writer.Write(tabla.Length);
                     writer.Close();
 
                 }
