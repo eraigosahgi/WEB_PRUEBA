@@ -152,7 +152,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrLote = "0";
 				objeto.StrTalla = "0";
 				objeto.StrColor = "0";
-				objeto.IntBodega = !string.IsNullOrWhiteSpace(documento.IntBodega) ? documento.IntBodega : "0" ;
+				objeto.IntBodega = !string.IsNullOrWhiteSpace(documento.IntBodega) ? documento.IntBodega : "0";
 
 				//Se agrega logica para validar que la serie no se repita en algún producto
 				int numero_mas_alto = 0;
@@ -192,7 +192,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntSaldoI = 0;
 				objeto.IntSaldoF = 0;
 				objeto.IntVUSaldoI = 0;
-				objeto.IntVUSaldoF = 0;				
+				objeto.IntVUSaldoF = 0;
 				objeto.StrCCosto = detalle.StrCCosto;
 				objeto.StrSubCCosto = detalle.StrSubCCosto;
 				objeto.StrSucursal = detalle.StrSucursal;
@@ -237,6 +237,8 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto_bd == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				string codigo_sucursal = objeto_bd.StrSucursal, codigo_ccosto = objeto_bd.StrCCosto, codigo_subcosto = objeto_bd.StrSubCCosto;
+		
 				Eliminar(objeto_bd);
 
 				objeto_bd.StrProducto = objeto.StrProducto;
@@ -294,6 +296,11 @@ namespace HGICtrlAdministrativo.Movimientos
 					//Validar si el costo se debe colocar aqui sin validacion de ningun tipo
 					objeto_bd.IntValorCosto = objeto.IntValorCosto;
 
+				}
+				else {
+					objeto_bd.StrSucursal = codigo_sucursal;
+					objeto_bd.StrCCosto = codigo_ccosto;
+					objeto_bd.StrSubCCosto = codigo_subcosto;
 				}
 
 				objeto_bd = Convertir(objeto_bd);
@@ -575,11 +582,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 					//este calculo tiene su proceso
 					//objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
-
-					#region Asignacion segun el manejo de unidad(Presentacion)
-					objeto.StrUnidad = producto.StrUnidad;
-					#endregion
-
+									
 					#region Calcula Impuesto al consumo
 					if (transaccion.IntManImpuesto1 == 1)
 					{
@@ -611,6 +614,10 @@ namespace HGICtrlAdministrativo.Movimientos
 					}
 				}
 
+				#region Asignacion segun el manejo de unidad(Presentacion)
+				objeto.StrUnidad = producto.StrUnidad;
+				#endregion
+
 				#region Calcula ReteFte
 
 				decimal rete_fte_det_calc = 0;
@@ -626,10 +633,10 @@ namespace HGICtrlAdministrativo.Movimientos
 					}
 				}
 				objeto.IntReteFte = decimal.Round(rete_fte_det_calc, decimales_detalle, MidpointRounding.AwayFromZero);
-
+				
 				#endregion
 
-
+		   
 			}
 			catch (Exception e)
 			{
@@ -684,7 +691,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			return iva;
 		}
 
-		
+
 
 		public int ValidarCantidad(TblTransacciones transaccion, TblProductos producto, string cantidad_doc, string lote, string talla, string color, string bodega, string ubicacion, ref string Mensaje)
 		{

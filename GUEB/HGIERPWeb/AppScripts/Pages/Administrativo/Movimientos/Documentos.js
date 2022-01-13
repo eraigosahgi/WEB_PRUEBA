@@ -1640,11 +1640,22 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							var indice = options.row.rowIndex + 1;
 							setTimeout(function () {
 								$("input[name='txtDocumento_Detalle_Producto_Gratis_cursor_" + indice + "']").parent().keydown(function () {
-									setTimeout(function () { $("#txtDocumento_Detalle_Cantidad_cursor_" + indice).focus() }, 200);
+									if (configuracion_transaccion_documento.compra_electronica) {
+										//Valor Costo es el ultimo campo del grid
+										var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+										detalle = options.data;
+										detalle.IntGratis = data.component._parsedValue;
+										ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+									} else {
+										setTimeout(function () {
+											$("#txtDocumento_Detalle_Cantidad_cursor_" + indice).focus()
+										}, 200);
+									}
+
 								});
 
 							}, 1000);
-						}
+						},
 					}).appendTo(container);
 				}
 			},
@@ -1694,13 +1705,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				width: "9%",
 				allowFiltering: false,
 				allowSorting: false,
-				disabled: !data.habilitar_documento,
+				disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
 				cellTemplate: function (container, options) {
 					Documento_Indice++;
 					$('<div id="txtDocumento_Detalle_Cantidad_' + consecutivoProducto + '"></div>').dxNumberBox({
 						value: options.data.IntCantidad,
 						name: "txtDocumento_Detalle_Cantidad_" + consecutivoProducto,
-						disabled: !data.habilitar_documento,
+						disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
 						inputAttr: {
 							id: "txtDocumento_Detalle_Cantidad_cursor_" + consecutivoProducto,
 							style: "width: 100%; text-align:right;",
@@ -1781,7 +1792,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				width: "11%",
 				allowFiltering: false,
 				allowSorting: false,
-				disabled: !data.habilitar_documento,
+				disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
 				cellTemplate: function (container, options) {
 					if (!configuracion_transaccion_documento.det_capturar_valor_unitario) {
 						Documento_Indice++;
@@ -1789,7 +1800,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					$('<div id="txtDocumento_Detalle_ValorUnitario_' + consecutivoProducto + '"></div>').dxNumberBox({
 						value: options.data.IntValorUnitario,
 						name: "txtDocumento_Detalle_ValorUnitario_" + consecutivoProducto,
-						disabled: configuracion_transaccion_documento.det_capturar_valor_unitario,
+						disabled: (configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) ? true : false,
 						inputAttr: {
 							id: "txtDocumento_Detalle_ValorUnitario_cursor_" + consecutivoProducto,
 							style: "width: 100%; text-align:right;",
@@ -1891,7 +1902,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				width: "12%",
 				allowFiltering: false,
 				allowSorting: false,
-				disabled: !data.habilitar_documento,
+				disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
 				cellTemplate: function (container, options) {
 					var titulo = "title = '" + FormatoHgi.monto(options.data.IntValorTotal, ptro_gen_valor_decimales) + "'";
 					$('<div style=\"width: "100%"\">')
@@ -1908,7 +1919,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				width: "10%",
 				allowFiltering: false,
 				allowSorting: false,
-				disabled: !data.habilitar_documento,
+				disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
 				visible: configuracion_transaccion_documento.det_mostrar_pordesc,
 				cellTemplate: function (container, options) {
 					var titulo = "";
@@ -1923,7 +1934,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						readOnly: !configuracion_transaccion_documento.det_capturar_pordesc,
 						value: options.data.IntPorDescuento,
 						name: "txtDocumento_Detalle_Porcentaje_Des_" + consecutivoProducto,
-						disabled: !data.habilitar_documento,
+						disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
 						inputAttr: {
 							id: "txtDocumento_Detalle_Porcentaje_Des_cursor_" + consecutivoProducto,
 							style: "width: 100%; text-align:right;",
@@ -1982,7 +1993,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				width: "12%",
 				allowFiltering: false,
 				allowSorting: false,
-				disabled: !data.habilitar_documento,
+				disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
 				visible: configuracion_transaccion_documento.det_mostrar_valordesc,
 				cellTemplate: function (container, options) {
 					if (configuracion_transaccion_documento.det_mostrar_valordesc && configuracion_transaccion_documento.det_capturar_valordesc) {
@@ -1992,7 +2003,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						readOnly: !configuracion_transaccion_documento.det_capturar_valordesc,
 						value: options.data.IntValorDescuento,
 						name: "txtDocumento_Detalle_VrDes_" + consecutivoProducto,
-						disabled: !data.habilitar_documento,
+						disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
 						inputAttr: {
 							id: "txtDocumento_Detalle_VrDes_cursor_" + consecutivoProducto,
 							style: "width: 100%; text-align:right;",
@@ -2051,7 +2062,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				width: "10%",
 				allowFiltering: false,
 				allowSorting: false,
-				disabled: !data.habilitar_documento,
+				disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
 				cellTemplate: function (container, options) {
 					var titulo = "title = '" + FormatoHgi.monto(options.data.IntValorIva) + "'";
 					$('<div style=\"width: "100%"\">')
@@ -2068,7 +2079,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				width: "10%",
 				allowFiltering: false,
 				allowSorting: false,
-				disabled: !data.habilitar_documento,
+				disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
 				visible: configuracion_transaccion_documento.det_mostrar_vrimpuesto1,
 				cellTemplate: function (container, options) {
 					var titulo = "title = '" + FormatoHgi.monto(options.data.IntVrImpuesto1) + "'";
@@ -2273,7 +2284,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				width: "12%",
 				allowFiltering: false,
 				allowSorting: false,
-				disabled: !data.habilitar_documento,
+				disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
 				visible: configuracion_transaccion_documento.det_mostrar_costo,
 				cellTemplate: function (container, options) {
 					if (configuracion_transaccion_documento.det_mostrar_costo) {
@@ -2283,7 +2294,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 						readOnly: !configuracion_transaccion_documento.det_capturar_costo,
 						value: options.data.IntValorCosto,
 						name: "txtDocumento_Detalle_VrCosto_" + consecutivoProducto,
-						disabled: !data.habilitar_documento,
+						disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
 						inputAttr: {
 							id: "txtDocumento_Detalle_VrCosto_cursor_" + consecutivoProducto,
 							style: "width: 100%; text-align:right;",

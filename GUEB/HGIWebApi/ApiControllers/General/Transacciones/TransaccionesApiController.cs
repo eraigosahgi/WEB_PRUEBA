@@ -275,9 +275,9 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntBloqueaPagoNoTercero,
 							transaccion.IntMonedaPago,
 							transaccion.IntManCartera,
-                            //transaccion.IntParametro1,
-                            transaccion.IntAccion,
-                            transaccion.IntRevCartera,
+							//transaccion.IntParametro1,
+							transaccion.IntAccion,
+							transaccion.IntRevCartera,
 							transaccion.StrConceptoPago,
 							transaccion.StrTipoCarteraDiferencia,
 							transaccion.IntOrigenConceptoPago,
@@ -633,9 +633,9 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntBloqueaPagoNoTercero,
 						transaccion.IntMonedaPago,
 						transaccion.IntManCartera,
-                        //transaccion.IntParametro1,
-                        transaccion.IntAccion,
-                        transaccion.IntRevCartera,
+						//transaccion.IntParametro1,
+						transaccion.IntAccion,
+						transaccion.IntRevCartera,
 						transaccion.IntOrigenConceptoPago,
 						transaccion.IntDocRefF9,
 						transaccion.StrPagoAbr,
@@ -790,7 +790,7 @@ namespace HGIWebApi.ApiControllers
 
 					//Si es una Nota habilita el campo para que ingrese la transaccion donde se hizo la Factura.
 					codigo_transaccion_aux = (transaccion.IntRevCartera == 1) || (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4) ? true : false, //(transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4) ? true : false,
-					//Permite ingresar la fecha del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
+																																															  //Permite ingresar la fecha del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
 					fecha_doc = true,
 					//Permite ingresar la fecha de vencimiento del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
 					fecha_vence = true,
@@ -881,6 +881,7 @@ namespace HGIWebApi.ApiControllers
 					punto_venta = ((transaccion.IntPuntoVenta == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
 					//Permite Ajuste en Inventario(Proceso de toma Fisica)
 					permite_ajuste = ((transaccion.IntPermiteAjuste == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
+					compra_electronica = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.CompraElectronica.GetHashCode()) ? true : false
 				};
 
 				//Respuesta exitosa
@@ -1189,9 +1190,9 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntBloqueaPagoNoTercero,
 							transaccion.IntMonedaPago,
 							transaccion.IntManCartera,
-                            //transaccion.IntParametro1,
-                            transaccion.IntAccion,
-                            transaccion.IntRevCartera,
+							//transaccion.IntParametro1,
+							transaccion.IntAccion,
+							transaccion.IntRevCartera,
 							transaccion.IntOrigenConceptoPago,
 							transaccion.IntDocRefF9,
 							transaccion.StrPagoAbr,
@@ -1827,9 +1828,9 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntBloqueaPagoNoTercero,
 							transaccion.IntMonedaPago,
 							transaccion.IntManCartera,
-                            //transaccion.IntParametro1,
-                            transaccion.IntAccion,
-                            transaccion.IntRevCartera,
+							//transaccion.IntParametro1,
+							transaccion.IntAccion,
+							transaccion.IntRevCartera,
 							transaccion.IntOrigenConceptoPago,
 							transaccion.IntDocRefF9,
 							transaccion.StrPagoAbr,
