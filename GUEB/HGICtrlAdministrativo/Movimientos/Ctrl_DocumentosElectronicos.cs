@@ -680,7 +680,11 @@ namespace HGICtrlAdministrativo.Movimientos
 				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 				proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-				HGIFe.Ctrl_FacturaE.MarcarDocumentosProcesados(datos);
+				if (datos.Rows.Count > 0)
+				{
+					for (int i = 0; i <= datos.Rows.Count - 1; i++)
+						HGIFe.Ctrl_FacturaE.ActualizaDocAdquiernte(datos.Rows[i]["IdDocumento"].ToString(), "0", 0, string.Empty);
+				}
 
 				//Consulta
 				Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(autenticacion);
