@@ -856,7 +856,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 		 {
 		 	caption: "Seleccionar",
-		 	cssClass: "col-md-1 col-xs-2",
+		 	//cssClass: "col-md-1 col-xs-2",
+		 	width: 'auto',
 		 	cellTemplate: function (container, options) {
 		 		$('<div id="chkCartera_' + options.rowIndex + '"></div>').dxCheckBox({
 		 			name: "chkCartera_" + options.rowIndex,
@@ -1049,7 +1050,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		txt_hgi_DocumentosPago_Transaccion = transaccion;
 		$scope.TeclaEnterDocumentoPagosTransaccionesCtrl();
 
-		$rootScope.LimpiarDocumentoPago();		
+		$rootScope.LimpiarDocumentoPago();
 
 		if (transaccion == undefined || transaccion == "") {
 			DevExpress.ui.notify("Debe seleccionar la transaccion", 'error', 3000);
@@ -1310,8 +1311,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			{
 				caption: "",
 				dataField: "IdSeguridad",
-				width: "0px;",
-				visible: true,
+				width: "1px;",				
+				visible: false,
 				allowColumnResizing: false,
 				cellTemplate: function (container, options) {
 					$('<hidden style="color:white;">')
@@ -1597,10 +1598,10 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 							urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
 							ValidarVacio: true,
 							index: Documento_Pago_Indice,
-							LargoCodigo: 12,							
+							LargoCodigo: 12,
 							Ocultar_Lista: true,
 							Valor: options.data.Tercero,
-							Contenedor: "gridDocumentos_DetallePago"							
+							Contenedor: "gridDocumentos_DetallePago"
 						}).then(function (Datos) {
 							$('<div>').append(Datos).appendTo(container);
 
@@ -2020,7 +2021,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						//LargoTexto: 7,
 						Ocultar_Lista: true,
 						Valor: options.data.Banco,
-						Contenedor: "gridMovimiento_Bancario"						
+						Contenedor: "gridMovimiento_Bancario"
 					}).then(function (Datos) {
 						$('<div>').append(Datos).appendTo(container);
 						var index = (options.row.rowIndex + 1);
@@ -2117,16 +2118,16 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						urlapi3: '/api/DatosFijos/NaturalezaPorCodigo?codigo=',
 						ValidarVacio: true,
 						index: Documento_Banco_Pago_Indice,
-						LargoCodigo: 12,						
+						LargoCodigo: 12,
 						Ocultar_Lista: true,
 						Valor: options.data.N,
-						Contenedor: "gridMovimiento_Bancario"						
+						Contenedor: "gridMovimiento_Bancario"
 					}).then(function (Datos) {
 						$('<div>').append(Datos).appendTo(container);
 						var index = (options.row.rowIndex + 1);
 						$("#txt_filtro_DocumentosPago_Banco_Naturaleza_" + index).change(function (data) {
 							options.value = $(this).val();
-							options.data.N = options.value;							
+							options.data.N = options.value;
 							documento_banco_pago_pendiente_Por_Actualizar(index);
 						});
 					})
