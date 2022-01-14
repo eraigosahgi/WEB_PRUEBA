@@ -134,6 +134,7 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntCosto1 { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public short IntBienCubierto { get; set; }
+        public Nullable<System.Guid> IdSeguridadEnvio { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }
         public virtual TblCalendarioAdm TblCalendarioAdm { get; set; }

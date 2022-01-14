@@ -29,6 +29,7 @@ namespace HGIData.Modelo
         public Nullable<int> IntCupo { get; set; }
         public string StrMail { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public short IntEstado { get; set; }
     
         public virtual TblTerceros TblTerceros { get; set; }
         public virtual TblVendedores TblVendedores { get; set; }

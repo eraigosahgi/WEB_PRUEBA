@@ -126,6 +126,9 @@ namespace HGIData.Modelo
         public string StrParam8 { get; set; }
         public string StrParam9 { get; set; }
         public string StrDescripcionUrlEcomerce { get; set; }
+        public int IntAncho { get; set; }
+        public int IntAlto { get; set; }
+        public int IntLargo { get; set; }
     
         public virtual TblClases TblClases { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

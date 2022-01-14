@@ -22,6 +22,7 @@ namespace HGIData.Modelo
         public string StrLote { get; set; }
         public string StrTalla { get; set; }
         public string StrColor { get; set; }
+        public string StrUbicacion { get; set; }
         public decimal IntFisico { get; set; }
         public decimal IntEntradas { get; set; }
         public decimal IntSalidas { get; set; }
@@ -30,7 +31,6 @@ namespace HGIData.Modelo
         public bool IntImprimir { get; set; }
         public string StrObservaciones { get; set; }
         public System.Guid IdSeguridad { get; set; }
-        public string StrUbicacion { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }
         public virtual TblCalendarioAdm TblCalendarioAdm { get; set; }

@@ -126,6 +126,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblDetPedidosDocumento> TblDetPedidosDocumento { get; set; }
         public virtual DbSet<TblDiagnosticos> TblDiagnosticos { get; set; }
         public virtual DbSet<TblDiasSinIva> TblDiasSinIva { get; set; }
+        public virtual DbSet<TblDireccionesComprador> TblDireccionesComprador { get; set; }
         public virtual DbSet<TblDispositivos> TblDispositivos { get; set; }
         public virtual DbSet<TblDivipola> TblDivipola { get; set; }
         public virtual DbSet<TblDocPagos> TblDocPagos { get; set; }
@@ -169,6 +170,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblEstados> TblEstados { get; set; }
         public virtual DbSet<TblEstadosXTipoEvento> TblEstadosXTipoEvento { get; set; }
         public virtual DbSet<TblEvaluacion> TblEvaluacion { get; set; }
+        public virtual DbSet<TblEventoParametro4> TblEventoParametro4 { get; set; }
         public virtual DbSet<TblEventos> TblEventos { get; set; }
         public virtual DbSet<TblEventosAlerta> TblEventosAlerta { get; set; }
         public virtual DbSet<TblEventosLlamada> TblEventosLlamada { get; set; }
@@ -295,6 +297,8 @@ namespace HGIData.Modelo
         public virtual DbSet<TblPlu2> TblPlu2 { get; set; }
         public virtual DbSet<TblPlu4> TblPlu4 { get; set; }
         public virtual DbSet<TblPlu5> TblPlu5 { get; set; }
+        public virtual DbSet<TblPOSParametro1> TblPOSParametro1 { get; set; }
+        public virtual DbSet<TblPOSParametro2> TblPOSParametro2 { get; set; }
         public virtual DbSet<TblPreciosXBodegas> TblPreciosXBodegas { get; set; }
         public virtual DbSet<TblPrecioUnitario> TblPrecioUnitario { get; set; }
         public virtual DbSet<TblPresentacion> TblPresentacion { get; set; }
@@ -405,6 +409,8 @@ namespace HGIData.Modelo
         public virtual DbSet<TblTransaccionesPuntosColombia> TblTransaccionesPuntosColombia { get; set; }
         public virtual DbSet<TblTransaccionesRestriccion> TblTransaccionesRestriccion { get; set; }
         public virtual DbSet<TblTransaccionUsuario> TblTransaccionUsuario { get; set; }
+        public virtual DbSet<TblTransportadoras> TblTransportadoras { get; set; }
+        public virtual DbSet<TblTransportadorasXEmpresa> TblTransportadorasXEmpresa { get; set; }
         public virtual DbSet<TblTransportadores> TblTransportadores { get; set; }
         public virtual DbSet<TblTurnoLaborado> TblTurnoLaborado { get; set; }
         public virtual DbSet<TblTurnoLaboradoPeriodo> TblTurnoLaboradoPeriodo { get; set; }
@@ -444,7 +450,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TmpMovCaja> TmpMovCaja { get; set; }
         public virtual DbSet<TmpProductos> TmpProductos { get; set; }
         public virtual DbSet<cdr> cdr { get; set; }
-        public virtual DbSet<dtproperties> dtproperties { get; set; }
         public virtual DbSet<QryFactor> QryFactor { get; set; }
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }

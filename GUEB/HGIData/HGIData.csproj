@@ -94,9 +94,6 @@
     <Compile Include="Modelo\DTblIntereses.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
-    <Compile Include="Modelo\dtproperties.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
-    </Compile>
     <Compile Include="Modelo\ModeloAutenticacion.cs" />
     <Compile Include="Modelo\ModeloConexion.cs" />
     <Compile Include="Modelo\ModeloDatos.Context.cs">
@@ -435,6 +432,9 @@
     <Compile Include="Modelo\TblDiasSinIva.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblDireccionesComprador.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblDispositivos.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
@@ -562,6 +562,9 @@
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEvaluacion.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\TblEventoParametro4.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEventos.cs">
@@ -942,6 +945,12 @@
     <Compile Include="Modelo\TblPlu5.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblPOSParametro1.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\TblPOSParametro2.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblPreciosXBodegas.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
@@ -1270,6 +1279,12 @@
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTransaccionUsuario.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\TblTransportadoras.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\TblTransportadorasXEmpresa.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTransportadores.cs">

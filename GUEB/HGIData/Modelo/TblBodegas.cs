@@ -33,7 +33,9 @@ namespace HGIData.Modelo
         public Nullable<int> IntListaPrecio { get; set; }
         public Nullable<int> IntEcommerce { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrCiudad { get; set; }
     
+        public virtual TblCiudades TblCiudades { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDetalleDocumentos> TblDetalleDocumentos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

@@ -28,8 +28,8 @@ namespace HGIData.Modelo
         public Nullable<System.Guid> GuidDocumento { get; set; }
         public Nullable<System.DateTime> DatFechaDocumento { get; set; }
         public short IntEstadoPedido { get; set; }
+        public Nullable<System.Guid> IdSeguridadEnvio { get; set; }
     
         public virtual TblEcommerceComprador TblEcommerceComprador { get; set; }
-        public virtual TblEcommerceComprador TblEcommerceComprador1 { get; set; }
     }
 }

@@ -36,7 +36,10 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatFechaAct { get; set; }
         public Nullable<int> IntPerfil { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrDireccion { get; set; }
+        public string StrCiudad { get; set; }
     
+        public virtual TblCiudades TblCiudades { get; set; }
         public virtual TblParentesco TblParentesco { get; set; }
         public virtual TblProfesiones TblProfesiones { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }

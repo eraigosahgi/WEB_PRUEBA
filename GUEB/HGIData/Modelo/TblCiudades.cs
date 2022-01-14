@@ -17,6 +17,8 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TblCiudades()
         {
+            this.TblBodegas = new HashSet<TblBodegas>();
+            this.TblContactos = new HashSet<TblContactos>();
             this.TblEmpleados = new HashSet<TblEmpleados>();
             this.TblFletes = new HashSet<TblFletes>();
             this.TblTerceros = new HashSet<TblTerceros>();
@@ -31,8 +33,13 @@ namespace HGIData.Modelo
         public string StrPais { get; set; }
         public string StrCodigoPaisIso { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrCentroPoblado { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblBodegas> TblBodegas { get; set; }
         public virtual TblZonas TblZonas { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblContactos> TblContactos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblEmpleados> TblEmpleados { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

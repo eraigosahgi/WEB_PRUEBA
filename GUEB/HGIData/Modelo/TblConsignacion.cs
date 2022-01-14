@@ -27,5 +27,8 @@ namespace HGIData.Modelo
         public string StrTransaccion { get; set; }
         public Nullable<int> IntDocumento { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public short IntEmpresa { get; set; }
+        public short IntOrigen { get; set; }
+        public string StrArchivo { get; set; }
     }
 }

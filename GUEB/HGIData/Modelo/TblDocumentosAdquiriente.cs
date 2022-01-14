@@ -17,7 +17,7 @@ namespace HGIData.Modelo
         public string StrIdRegistro { get; set; }
         public string IntTransaccion { get; set; }
         public int IntDocumento { get; set; }
-        public int IntDocAdquiriente { get; set; }
+        public string IntDocAdquiriente { get; set; }
         public string StrTercero { get; set; }
         public System.DateTime DatFecha { get; set; }
         public short IntEmpresa { get; set; }
@@ -30,6 +30,7 @@ namespace HGIData.Modelo
         public bool IntGestion { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public string StrRutaXML { get; set; }
+        public bool IntAprobado { get; set; }
     
         public virtual TblDocumentos TblDocumentos { get; set; }
     }

@@ -15,16 +15,17 @@ namespace HGIData.Modelo
     public partial class TblEcommerceEntrega
     {
         public System.Guid Guid { get; set; }
-        public System.Guid GuidComprador { get; set; }
-        public string StrRecibe { get; set; }
         public string StrTelefono { get; set; }
-        public string StrMail { get; set; }
-        public string StrDireccion { get; set; }
-        public string StrDireccionObservaciones { get; set; }
-        public string StrCodPostal { get; set; }
-        public string StrCiudad { get; set; }
-        public System.DateTime DatFecha { get; set; }
+        public System.Guid IdEcommerceDoc { get; set; }
+        public System.Guid IdComprador { get; set; }
+        public System.Guid IdTransportadora { get; set; }
+        public System.Guid IdDireccionComprador { get; set; }
+        public System.DateTime DatEntregaEstimada { get; set; }
+        public System.DateTime DatFechaEntrega { get; set; }
+        public string StrNumeroGuia { get; set; }
+        public string StrGuiaTransportadora { get; set; }
     
+        public virtual TblDireccionesComprador TblDireccionesComprador { get; set; }
         public virtual TblEcommerceComprador TblEcommerceComprador { get; set; }
     }
 }

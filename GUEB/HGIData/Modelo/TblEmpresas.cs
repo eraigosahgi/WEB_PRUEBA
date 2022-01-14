@@ -22,6 +22,7 @@ namespace HGIData.Modelo
             this.TblPresupuesto = new HashSet<TblPresupuesto>();
             this.TblRetRegimen = new HashSet<TblRetRegimen>();
             this.TblSaldosBancos = new HashSet<TblSaldosBancos>();
+            this.TblTransportadorasXEmpresa = new HashSet<TblTransportadorasXEmpresa>();
             this.TblVariablesDetalle = new HashSet<TblVariablesDetalle>();
         }
     
@@ -587,8 +588,8 @@ namespace HGIData.Modelo
         public short IntF6ProdutosSinSaldo { get; set; }
         public string StrConceptoApoyoSostenimiento { get; set; }
         public int IntTiempoSincronizacion { get; set; }
-        public string StrTransaccionDocCRM { get; set; }
         public short IntInvUbicacion { get; set; }
+        public string StrTransaccionDocCRM { get; set; }
         public string StrParam4Producto { get; set; }
         public string StrParam5Producto { get; set; }
         public string StrParam6Producto { get; set; }
@@ -601,6 +602,18 @@ namespace HGIData.Modelo
         public short IntParam7ProductoAncho { get; set; }
         public short IntParam8ProductoAncho { get; set; }
         public short IntParam9ProductoAncho { get; set; }
+        public short IntSeparaCuenta { get; set; }
+        public short IntAmbienteFENomina { get; set; }
+        public string StrPOSParametro1 { get; set; }
+        public string StrPOSParametro2 { get; set; }
+        public short StrPOSParametro1Destino { get; set; }
+        public short StrPOSParametro2Destino { get; set; }
+        public string StrPerfilCrmUsuarioExterno { get; set; }
+        public string StrUrlCrm { get; set; }
+        public bool IntEnvioGratis { get; set; }
+        public bool IntPagoContraEntrega { get; set; }
+        public bool IntRecoleccionTienda { get; set; }
+        public bool IntPaqueteTienda { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }
@@ -612,6 +625,8 @@ namespace HGIData.Modelo
         public virtual ICollection<TblRetRegimen> TblRetRegimen { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblSaldosBancos> TblSaldosBancos { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblTransportadorasXEmpresa> TblTransportadorasXEmpresa { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblVariablesDetalle> TblVariablesDetalle { get; set; }
     }

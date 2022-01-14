@@ -24,5 +24,6 @@ namespace HGIData.Modelo
         public Nullable<bool> IntSubCCosto { get; set; }
         public Nullable<bool> IntVisible { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public int IntTipo { get; set; }
     }
 }

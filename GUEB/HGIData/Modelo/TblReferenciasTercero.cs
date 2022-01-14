@@ -18,6 +18,7 @@ namespace HGIData.Modelo
         public string StrReferencia { get; set; }
         public string StrTercero { get; set; }
         public System.DateTime DatFechaI { get; set; }
+        public string StrVendedor { get; set; }
         public string StrCodLic { get; set; }
         public string StrProducto { get; set; }
         public Nullable<System.DateTime> DatFechaF { get; set; }

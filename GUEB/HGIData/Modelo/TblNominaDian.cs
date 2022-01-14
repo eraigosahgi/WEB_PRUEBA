@@ -36,5 +36,7 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatFechaEnvio { get; set; }
         public Nullable<System.DateTime> DatFechaProceso { get; set; }
         public string StrNominaDianGuid { get; set; }
+        public bool IntVariacionNomina { get; set; }
+        public short IntReenvio { get; set; }
     }
 }
