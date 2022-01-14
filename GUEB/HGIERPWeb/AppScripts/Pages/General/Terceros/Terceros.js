@@ -561,7 +561,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         tabIndex: 0,
         name: "controltxtTercero_Id",
         onValueChanged: function (data) {
-            Datos_Tercero_Codigo = data.value;
+        	
+        	Datos_Tercero_Codigo = data.value.replace(/ /g, "");
+
+        	$("#txtTercero_Id").dxTextBox({ value: Datos_Tercero_Codigo });
+
             if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined) {
                 CalcularDV();
             }

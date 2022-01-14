@@ -467,7 +467,10 @@ app.controller('GestionProductosController', function GestionProductosController
 		tabIndex: 0,
 		accessKey: "StrIdProducto",
 		onValueChanged: function (data) {
-			Datos_StrIdProducto = data.value;
+			
+			Datos_StrIdProducto = data.value.replace(/ /g, "");
+			
+			$("#txtIdProducto").dxTextBox({ value: Datos_StrIdProducto });
 		}
 		, onFocusOut: function (data) {
 
