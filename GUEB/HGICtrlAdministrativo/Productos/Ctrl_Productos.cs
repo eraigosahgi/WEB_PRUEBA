@@ -768,25 +768,36 @@ namespace HGICtrlAdministrativo.Productos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto.StrUndCompra = "0";
-				objeto.StrProveedor = "0";
-				objeto.StrMoneda = "0";
-				objeto.StrLinea = "0";
-				objeto.StrGrupo = "0";
-				objeto.StrClase = "0";
-				objeto.StrTipo = "0";
+
+				#region Validar Edición 
+				//Si la edición es mayor a 1 entonces podemos actualizar ese campo, de lo contrario
+				//es mejor dejar el campo con su valor por defecto ya que la vista enviaria un null o undefined
+				if (autenticacion.App_Edicion_Codigo < 1)
+				{
+					objeto.StrUndCompra = "0";
+					objeto.StrProveedor = "0";
+					objeto.StrMoneda = "0";
+					objeto.StrLinea = "0";
+					objeto.StrGrupo = "0";
+					objeto.StrClase = "0";
+					objeto.StrTipo = "0";					
+					objeto.StrPParametro1 = "0";
+					objeto.StrPParametro2 = "0";
+					objeto.StrPParametro3 = "0";
+					objeto.StrPParametro4 = "0";
+					objeto.StrPParametro5 = "0";
+					objeto.StrPParametro6 = "0";
+					objeto.IntPuntos = 0;
+				}
+
 				objeto.IntVigente = 1;
 				objeto.StrCodAlterno = objeto.StrIdProducto;
 				objeto.StrProductoPpal = objeto.StrIdProducto;
 				objeto.StrUndCompra = objeto.StrUnidad;
 				objeto.StrOrden = objeto.StrIdProducto;
-				objeto.StrPParametro1 = "0";
-				objeto.StrPParametro2 = "0";
-				objeto.StrPParametro3 = "0";
-				objeto.StrPParametro4 = "0";
-				objeto.StrPParametro5 = "0";
-				objeto.StrPParametro6 = "0";
-				objeto.IntPuntos = 0;
+
+				#endregion
+
 				objeto.DatFechaAct = DateTime.Now;
 
 				if (string.IsNullOrWhiteSpace(objeto.StrConceptoPago))
