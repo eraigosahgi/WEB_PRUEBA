@@ -98,6 +98,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
     //    selectButtonText: "Elija Archivo Excel",
     //    tabIndex: 3,
     //    allowedFileExtensions: [".xls", ".xlsx"],
+    //   // uploadMode: "form",
     //    uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Archivos/RutaArchivo?Archivo=" + Datos_Archivos_tabla_afectar,
     //    uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
 
@@ -150,6 +151,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
     $("#txtRuta").dxTextBox({
         tabIndex: 4,
+        visible: false,
         onValueChanged: function (data) {
             Datos_Archivos_Ruta = data.value;
         },
@@ -178,7 +180,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
                         //Respuesta de la importación del archivo
                         //LoadSwalConfirm('success', 'Notificación', data, 'btn btn-success', 'Aceptar');
-                        alert(data)
+                        alert(data);
                         LoadSwalBasic('success', 'Notificación', 'Si quiere ver el archivo con la respuesta a la importación se descargó en la ruta donde está el excel original  ', 'btn btn-success', 'Aceptar');
 
 
