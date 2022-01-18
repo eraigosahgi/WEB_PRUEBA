@@ -403,7 +403,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 2420541.
+        ///   Busca una cadena traducida similar a 2420521.
         /// </summary>
         internal static string ConPerfiles {
             get {
@@ -943,7 +943,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 2530541.
+        ///   Busca una cadena traducida similar a 2530521.
         /// </summary>
         internal static string NomPerfiles {
             get {
