@@ -229,8 +229,8 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.StrSucursal = objeto.StrSucursal;
 					objeto_bd.StrCCosto = objeto.StrCCosto;
 					objeto_bd.StrSubCCosto = objeto.StrSubCCosto;
-					objeto_bd.IntRetFte = (objeto.IntRetFte > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetFte : 0 ;
-					objeto_bd.IntRetIva = (objeto.IntRetIva > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetIva : 0 ;
+					objeto_bd.IntRetFte = (objeto.IntRetFte > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetFte : 0;
+					objeto_bd.IntRetIva = (objeto.IntRetIva > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetIva : 0;
 					objeto_bd.IntTotalesManual = objeto.IntTotalesManual;
 					objeto_bd.StrDVendedor = objeto.StrDVendedor;
 
@@ -409,6 +409,18 @@ namespace HGICtrlAdministrativo.Movimientos
 				{
 					documento.IntBienCubierto = 0;
 				}
+
+
+				try
+				{
+					HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+					proceso_admin.ConexionBD(1, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+					documento.IntRetIca = Convert.ToDecimal(FworkHgi.Cl_FuncionesBD.GetRetenciondeIca(documento.IntTransaccion, documento.IntDocumento, Convert.ToDouble(documento.IntSubtotal), 0, documento.StrSucursal, documento.StrTercero));
+				}
+				catch (Exception)
+				{					
+				}
+								
 
 			}
 			catch (ExcepcionHgi e)
@@ -1236,7 +1248,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
 			TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
 
-			if (objeto.TblDetalleDocumentos != null && objeto.TblDetalleDocumentos.Count > 0 )
+			if (objeto.TblDetalleDocumentos != null && objeto.TblDetalleDocumentos.Count > 0)
 			{
 
 				Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(autenticacion);

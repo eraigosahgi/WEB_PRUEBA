@@ -2777,6 +2777,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	});
 
+	$("#BtnNuevoDocumento").dxButton({
+		icon: "add",
+		text: "Nuevo",
+		//type: "default",
+		onClick: function (e) {
+			window.location.assign("../Masters/Master.html#!/DocumentosGestion");
+		}
+	});
+
 
 	$("#BtnImprimirDocumento").dxButton({
 		icon: "print",

@@ -686,7 +686,19 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		onClick: function (e) {
 			DocumenetosPagoIrAConsulta();
 		}
-	})
+	});
+
+	$("#BtnNuevoDocumentosPago").dxButton({
+		icon: "add",
+		text: "Nuevo",
+		//type: "default",
+		onClick: function (e) {
+			//window.location.assign("../Masters/Master.html#!/DocumentosPago");
+			$rootScope.LimpiarDocumentoPago();
+			DocumenetosPagoIrAGestion();
+		}
+	});
+
 
 
 	$("#BtnAnularDocumentosPago").dxButton({

@@ -5795,30 +5795,30 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     }
                 },
                 //Ret Ica
-                //{
-                //	caption: "Ret Ica",
-                //	dataField: "IntRetIca",
-                //	width: "6%",
-                //	allowFiltering: false,
-                //	allowSorting: false,
-                //	cellTemplate: function (container, options) {
-                //		Impuestos_Indice++;
+                {
+                	caption: "Ret Ica",
+                	dataField: "IntRetIca",
+                	width: "6%",
+                	allowFiltering: false,
+                	allowSorting: false,
+                	cellTemplate: function (container, options) {
+                		//Impuestos_Indice++;
 
-                //		$('<div id="txtDocumento_Impuestos_RetIca_' + consecutivo_impuestos + '"></div>').dxCheckBox({
-                //			value: options.data.IntRetIca,
-                //			name: "txtDocumento_Impuestos_RetIca_" + consecutivo_impuestos,
-                //			inputAttr: {
-                //				accessKey: "txtDocumento_Impuestos_RetIca_" + consecutivo_impuestos,
-                //				id: "txtDocumento_Impuestos_RetIca_cursor_" + consecutivo_impuestos,
-                //			},
-                //			tabIndex: Impuestos_Indice,
-                //			onValueChanged: function (data) {
-                //				options.data.IntRetIca = data.value;
-                //				Cambio_Impuesto_Por_Actualizar((options.row.rowIndex + 1), options.data);
-                //			},
-                //		}).appendTo(container);
-                //	}
-                //},
+                		$('<div id="txtDocumento_Impuestos_RetIca_' + consecutivo_impuestos + '"></div>').dxCheckBox({
+                			value: options.data.IntRetIca,
+                			name: "txtDocumento_Impuestos_RetIca_" + consecutivo_impuestos,
+                			inputAttr: {
+                				accessKey: "txtDocumento_Impuestos_RetIca_" + consecutivo_impuestos,
+                				id: "txtDocumento_Impuestos_RetIca_cursor_" + consecutivo_impuestos,
+                			},
+                			//tabIndex: Impuestos_Indice,
+                			onValueChanged: function (data) {
+                				options.data.IntRetIca = data.value;
+                				Cambio_Impuesto_Por_Actualizar((options.row.rowIndex + 1), options.data);
+                			},
+                		}).appendTo(container);
+                	}
+                },
                 //R IVA S
                 {
                     caption: "R IVA S",
@@ -5898,30 +5898,30 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     }
                 },
                 //RR Ica
-                //{
-                //	caption: "RR Ica",
-                //	dataField: "IntRestaRetIca",
-                //	width: "6%",
-                //	allowFiltering: false,
-                //	allowSorting: false,
-                //	cellTemplate: function (container, options) {
-                //		Impuestos_Indice++;
+                {
+                	caption: "RR Ica",
+                	dataField: "IntRestaRetIca",
+                	width: "6%",
+                	allowFiltering: false,
+                	allowSorting: false,
+                	cellTemplate: function (container, options) {
+                		//Impuestos_Indice++;
 
-                //		$('<div id="txtDocumento_Impuestos_IntRestaRetIca_' + consecutivo_impuestos + '"></div>').dxCheckBox({
-                //			value: options.data.IntRestaRetIca,
-                //			name: "txtDocumento_Impuestos_IntRestaRetIca_" + consecutivo_impuestos,
-                //			inputAttr: {
-                //				accessKey: "txtDocumento_Impuestos_IntRestaRetIca_" + consecutivo_impuestos,
-                //				id: "txtDocumento_Impuestos_IntRestaRetIca_cursor_" + consecutivo_impuestos,
-                //			},
-                //			tabIndex: Impuestos_Indice,
-                //			onValueChanged: function (data) {
-                //				options.data.IntRestaRetIca = data.value;
-                //				Cambio_Impuesto_Por_Actualizar((options.row.rowIndex + 1), options.data);
-                //			},
-                //		}).appendTo(container);
-                //	}
-                //},
+                		$('<div id="txtDocumento_Impuestos_IntRestaRetIca_' + consecutivo_impuestos + '"></div>').dxCheckBox({
+                			value: options.data.IntRestaRetIca,
+                			name: "txtDocumento_Impuestos_IntRestaRetIca_" + consecutivo_impuestos,
+                			inputAttr: {
+                				accessKey: "txtDocumento_Impuestos_IntRestaRetIca_" + consecutivo_impuestos,
+                				id: "txtDocumento_Impuestos_IntRestaRetIca_cursor_" + consecutivo_impuestos,
+                			},
+                			//tabIndex: Impuestos_Indice,
+                			onValueChanged: function (data) {
+                				options.data.IntRestaRetIca = data.value;
+                				Cambio_Impuesto_Por_Actualizar((options.row.rowIndex + 1), options.data);
+                			},
+                		}).appendTo(container);
+                	}
+                },
                 //Botón Guardar
                 //{
                 //	width: "8%",
