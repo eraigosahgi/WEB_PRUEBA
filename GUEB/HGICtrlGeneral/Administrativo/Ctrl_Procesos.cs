@@ -95,17 +95,22 @@ namespace HGICtrlGeneral.Administrativo
         }
 
 
-        /// <summary>
-        /// Metodo que permite hacer la importacion de maestros para el maestro de Toma Fisica
-        /// </summary>
-        /// <param name = "ruta_archivo" > ruta donde esta el archivo a importar</param>
-        public void ImportarTomaFisica(string ruta_archivo)
+		/// <summary>
+		/// Metodo que permite hacer la importacion de archivos de excel para procesos como toma fisica, detalle de documentos, tiempo laborado, detalle de pago entre otros que se deben validar en proceso del erp
+		/// </summary>
+		/// <param name="tabla">tabla a afectar</param>
+		/// <param name="transaccion">si es un proceso de documento la transaccion correspondiente, para toma fisica se envia la bodega a importar</param>
+		/// <param name="documento">Si es un proceso de documento el consecutivo que se requiere de resto 0</param>
+		/// <param name="bodega">Si es un proceso de documento la bodega que se requiera de resto 0 incluyendo Toma Fisica</param>
+		/// <param name="ruta_archivo">Ruta donde se encuentra el archivo a importar y debe ser una ruta en el servidor</param>
+		/// <param name="Mensaje">Se retorna la respuesta del proceso y los mensajes de error si se presentan</param>
+		public void ImportarProcesoExcel(string  tabla, string transaccion, long documento, string bodega, string ruta_archivo, ref string Mensaje)
         {
 
             HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
             proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-            //proceso_admin.ImportarTomaFisicaHappgi(ruta_archivo);
+            proceso_admin.LeerDeExcel(tabla, transaccion, documento, bodega, true, ruta_archivo, ref Mensaje);
 
         }
 
