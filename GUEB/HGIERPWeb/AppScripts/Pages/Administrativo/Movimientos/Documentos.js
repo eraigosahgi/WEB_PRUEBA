@@ -2782,7 +2782,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		text: "Nuevo",
 		//type: "default",
 		onClick: function (e) {
-			window.location.assign("../Masters/Master.html#!/DocumentosGestion");
+			if (txt_hgi_Documento_idSeguridad != undefined && txt_hgi_Documento_idSeguridad != '') {
+				window.location.assign("../Masters/Master.html#!/DocumentosGestion");
+			} else {
+				location.reload();
+			}
 		}
 	});
 
