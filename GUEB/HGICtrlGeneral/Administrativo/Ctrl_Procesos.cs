@@ -92,9 +92,25 @@ namespace HGICtrlGeneral.Administrativo
 
 			proceso_admin.ImportarMaestrosHappgi(Actualiza, tabla_afectar, ruta_archivo, 0, ref Mensaje);
 
-		}
+        }
 
 
-	}
+        /// <summary>
+        /// Metodo que permite hacer la importacion de maestros para el maestro de Toma Fisica
+        /// </summary>
+        /// <param name = "ruta_archivo" > ruta donde esta el archivo a importar</param>
+        public void ImportarTomaFisica(string ruta_archivo)
+        {
+
+            HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+            proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+            //proceso_admin.ImportarTomaFisicaHappgi(ruta_archivo);
+
+        }
+
+
+
+    }
 
 }
