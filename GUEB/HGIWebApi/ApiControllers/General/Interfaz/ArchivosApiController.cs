@@ -45,46 +45,46 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
         }
         #endregion
 
-        //#region ObtenerRuta
-        //[JwtAuthentication]
-        //[HttpPost]
-        //[Route("api/Archivos/RutaArchivo")]
-        //public HttpResponseMessage RutaArchivo(string Archivo)
-        //{
-        //    try
-        //    {
-        //        ActualizarPermisoAplicacion();
+        #region ObtenerRuta
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/Archivos/RutaArchivo")]
+        public HttpResponseMessage RutaArchivo(string Archivo)
+        {
+            try
+            {
+                //ActualizarPermisoAplicacion();
 
-        //        ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                //ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-        //        var file = HttpContext.Current.Request.Files.Count > 0 ? HttpContext.Current.Request.Files[0] : null;
+                //var file = HttpContext.Current.Request.Files.Count > 0 ? HttpContext.Current.Request.Files[0] : null;
 
-        //        HGICtrlGeneral.Interfaz.Ctrl_Archivos _archivos = new HGICtrlGeneral.Interfaz.Ctrl_Archivos(auth);
+                //HGICtrlGeneral.Interfaz.Ctrl_Archivos _archivos = new HGICtrlGeneral.Interfaz.Ctrl_Archivos(auth);
 
-        //        Guid IdSeguridad = Guid.NewGuid();
+                //Guid IdSeguridad = Guid.NewGuid();
 
 
 
-        //        var archivos = _archivos.GuardarArchivo(Archivo, file, IdSeguridad);
+                //var archivos = _archivos.GuardarArchivo(Archivo, file, IdSeguridad);
 
-        //        //Respuesta correcta
-        //        return Request.CreateResponse(archivos);
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK);
 
-        //    }
-        //    catch (ExcepcionHgi)
-        //    {
-        //        var MensajeResultado = "Debe seleccionar el archivo";
+            }
+            catch (ExcepcionHgi)
+            {
+                var MensajeResultado = "Debe seleccionar el archivo";
 
-        //        //Aqui debemos colocar el objeto con el que se va a responder
-        //        return Request.CreateResponse(HttpStatusCode.InternalServerError, MensajeResultado);
-        //    }
-        //    catch (Exception e)
-        //    {
-        //        //Aqui debemos colocar el objeto con el que se va a responder
-        //        return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-        //    }
-        //}
-        //#endregion
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
 
         #region ImportarArchivos
         [JwtAuthentication]
@@ -141,6 +141,15 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                     string archivo_logs = string.Format(@"{0}log.txt", auth.App_Usuario);
                     string ruta_logs = string.Format(@"{0}\{1}", directorios, archivo_logs);
 
+                    //Retornar la ruta
+
+
+
+
+                    var  archivoss = _archivos.RutaPublica();
+
+
+
                     //Ademas se debe mostrar el mensaje(Mensaje) que retorna el proceso
                     return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
 
@@ -150,7 +159,7 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
 
 
-                return Request.CreateResponse(HttpStatusCode.OK);
+                return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
 
             }
             catch (ExcepcionHgi e)
@@ -173,8 +182,53 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
         }
 
 
+        public class ObjRespuesta
+        {
+            public string Archivoss { get; set; }
+            public string Mensaje { get; set; }
+
+        }
+
+
+
+
         #endregion
 
+        #region DescargarArchivo
+        [AllowAnonymous]
+        [Route("api/Archivos/getfile")]
+        [HttpGet]
+        public HttpResponseMessage getfile()
+        {
+            HttpResponseMessage result = null;
+            //var localFilePath = HttpContext.Current.Server.MapPath("~/nmarinLog.txt");
+             var localFilePath = @"E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIWebApi\Importar\1001244769\nmarinLog.txt";
+
+
+
+            if (!File.Exists(localFilePath))
+            {
+                result = Request.CreateResponse(HttpStatusCode.Gone);
+            }
+            else
+            {
+                // Serve the file to the client
+                result = Request.CreateResponse(HttpStatusCode.OK);
+                result.Content = new StreamContent(new FileStream(localFilePath, FileMode.Open, FileAccess.Read));
+                result.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment");
+                result.Content.Headers.ContentDisposition.FileName = "nmarinLog.txt";
+            }
+
+            return result;
+        }
+
+
+
+
+
+
+
+        #endregion
 
     }
 }

@@ -250,7 +250,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 2420553.
+        ///   Busca una cadena traducida similar a 2420551.
         /// </summary>
         internal static string ConArchivos {
             get {

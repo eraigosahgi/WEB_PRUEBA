@@ -12,6 +12,9 @@ Datos_Archivos_Ruta
 
 app.controller('ArchivosController', function ArchivosController($scope, $rootScope, $location, SrvArchivos) {
 
+    
+
+
     //Se definen titulos para la pagina y su ubicación
     $('#lbltituloPagina').text("Interfaz");
     $('#lblRutaPagina').text("Interfaz");
@@ -167,30 +170,39 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         type: "default",
         validationGroup: ValidarGestionArchivos,
         onClick: function (e) {
-            var result = e.validationGroup.validate();
-            if (result.isValid) {
-                {
+            SrvArchivos.getfile().then(function (data) {
 
-                    if (Datos_Archivos_Actualizar == undefined) {
+                console.log(data);
 
-                        Datos_Archivos_Actualizar = false
-                    }
-
-                    SrvArchivos.Importar(Datos_Archivos_Actualizar, Datos_Archivos_tabla_afectar, Datos_Archivos_Ruta).then(function (data) {
-
-                        //Respuesta de la importación del archivo
-                        //LoadSwalConfirm('success', 'Notificación', data, 'btn btn-success', 'Aceptar');
-                        alert(data);
-                        LoadSwalBasic('success', 'Notificación', 'Si quiere ver el archivo con la respuesta a la importación se descargó en la ruta donde está el excel original  ', 'btn btn-success', 'Aceptar');
+                var blob = new Blob([data]); var link=document.createElement('a'); link.href=window.URL.createObjectURL(blob); link.download="nmarinLog.txt"; link.click();
 
 
-                    });
+            });
+
+            //var result = e.validationGroup.validate();
+            //if (result.isValid) {
+            //    {
+
+            //        if (Datos_Archivos_Actualizar == undefined) {
+
+            //            Datos_Archivos_Actualizar = false
+            //        }
+
+            //        SrvArchivos.Importar(Datos_Archivos_Actualizar, Datos_Archivos_tabla_afectar, Datos_Archivos_Ruta).then(function (data) {
+
+            //            //Respuesta de la importación del archivo
+            //            //LoadSwalConfirm('success', 'Notificación', data, 'btn btn-success', 'Aceptar');
+            //            alert(data);
+            //            LoadSwalBasic('success', 'Notificación', 'Si quiere ver el archivo con la respuesta a la importación se descargó en la ruta donde está el excel original  ', 'btn btn-success', 'Aceptar');
 
 
-                }
+            //        });
 
 
-            }
+            //    }
+
+
+            //}
 
 
 

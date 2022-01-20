@@ -115,7 +115,7 @@ namespace HGICtrlGeneral.Interfaz
                 if (!string.IsNullOrEmpty(tabla))
                 {
 
-                    //Eliminar el archivo
+                    ////Eliminar el archivo
                     if (ValidarExistencia(ruta))
                     {
                         //borra el archivo indicado
@@ -150,6 +150,40 @@ namespace HGICtrlGeneral.Interfaz
             }
 
         }
+
+        #endregion
+
+        #region Ruta_Publica
+        public string RutaPublica()
+        {
+            try
+            {
+
+                string url_archivos = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublicaArchivosImportar");
+
+
+                string ruta = string.Format(@"{0}/{1}/{2}Log.txt", url_archivos, auth.Empresa_Identificacion, auth.App_Usuario);
+
+
+
+                return ruta;
+
+            }
+            catch (Exception e)
+            {
+                string error = e.Message;
+                //Generamos excepción si no tenemos datos en el archivo
+                //throw new ApplicationException(string.Format("Error al guardar el certificado: {0}", "El archivo no contiene información"));
+
+                //throw new ApplicationException(string.Format("El proceso no puede obtener acceso al archivo {0} porque está siendo utilizado en otro proceso."));
+
+                throw new ApplicationException(string.Format(e.Message));
+
+            }
+
+        }
+
+
 
         #endregion
 
