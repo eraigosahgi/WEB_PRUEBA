@@ -126,7 +126,7 @@ namespace HGICtrlGeneral.Usuarios
 						reader2.Close();
 					}
 
-									
+
 					if (autenticacion.App_Codigo == CodigosAplicativo.HappgiNomina.GetHashCode())
 					{
 						archivo_ayuda = string.Format(@"{0}\Diccionarios\Script_General.txt", raiz);
@@ -140,14 +140,14 @@ namespace HGICtrlGeneral.Usuarios
 						catch (Exception)
 						{
 							reader.Close();
-						}						
+						}
 					}
 
-					
+
 				}
 				catch (Exception)
 				{
-					
+
 				}
 
 				return lista_usuarios;
@@ -185,16 +185,41 @@ namespace HGICtrlGeneral.Usuarios
 
 
 
-		public List<TblUsuarios> NumUsuariosConectados(string StrIdUsuario)
+		public List<TblUsuarios> NumUsuariosConectados(string StrIdUsuario, int codigo_app)
 		{
 			try
 			{
+				List<TblUsuarios> lista_usuarios = new List<TblUsuarios>();
 
-
-				var lista_usuarios = (from item in context.TblUsuarios
-									  where !item.StrIdUsuario.Equals(StrIdUsuario)
-									  && (item.IntEstadoAd == 1 || item.IntEstadoCo == 1 || item.IntEstadoNo == 1 || item.IntEstadoPo == 1)
-									  select item).ToList();
+				switch (codigo_app)
+				{
+					case 23:
+						lista_usuarios = (from item in context.TblUsuarios
+										  where !item.StrIdUsuario.Equals(StrIdUsuario)
+										  && (item.IntEstadoAd == 1)
+										  select item).ToList();
+						break;
+					case 24:
+						lista_usuarios = (from item in context.TblUsuarios
+										  where !item.StrIdUsuario.Equals(StrIdUsuario)
+										  && (item.IntEstadoCo == 1)
+										  select item).ToList();
+						break;
+					case 25:
+						lista_usuarios = (from item in context.TblUsuarios
+										  where !item.StrIdUsuario.Equals(StrIdUsuario)
+										  && (item.IntEstadoNo == 1)
+										  select item).ToList();
+						break;
+					case 26:
+						lista_usuarios = (from item in context.TblUsuarios
+										  where !item.StrIdUsuario.Equals(StrIdUsuario)
+										  && (item.IntEstadoPo == 1)
+										  select item).ToList();
+						break;
+					default:
+						break;
+				}
 
 				return lista_usuarios;
 			}

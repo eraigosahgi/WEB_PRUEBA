@@ -436,11 +436,11 @@ function LoadNoty(tipo_alerta, mensaje_alerta) {
 }
 
 function sesionexpiro(mensaje) {
-	LoadSwalRedirect('warning', 'Alerta', mensaje, '', 'Aceptar', '/Index.html');
+	LoadSwalRedirect('warning', 'Alerta', mensaje, '', 'Aceptar', '../../Views/Pages/Login/Autenticacion.html');
 
 	setTimeout(function () {
 		LimpiarSessionStorage();
-		window.location.assign("/Index.html");
+		window.location.assign("../../Views/Pages/Login/Autenticacion.html");
 	}, 6000);
 
 }

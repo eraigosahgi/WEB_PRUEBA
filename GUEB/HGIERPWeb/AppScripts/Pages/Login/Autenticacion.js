@@ -341,9 +341,7 @@ app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http,
 					text: "Desconectar",
 					onClick: function (e) {
 						SrvUsuarios.DesconectarUsuario(data.Codigo).then(function (response) {
-							//cerrarModal("modal_No_hay_Conexiones_Disponibles");
 							swal.fire({ title: 'Notificación', text: "Usuario " + data.Usuario + " desconectado de manera correcta", type: 'sussess', buttonsStyling: false, confirmButtonClass: 'btn btn-success' });
-
 							AlmacenUsuariosConectados.push([{
 								type: "remove",
 								key: data.Codigo

@@ -119,13 +119,14 @@ namespace WebApi.Jwt
 					List<TblUsuarios> lista_usuario = new List<TblUsuarios>();
 					lista_usuario.Add(datos_usuarios);
 
+					short Modulo = Convert.ToInt16(licencia_autenticacion.AplicacionCodigo);
+
 					///*********************************
 					//obtenemos los usuarios conectados
-					var numero_usuarios_conectados = ctrl_usuario.NumUsuariosConectados(usuario_codigo);
+					var numero_usuarios_conectados = ctrl_usuario.NumUsuariosConectados(usuario_codigo, Modulo);
 					short periodo_actual_modulo = 0, anyo_actual_modulo = 0, empresa_actual_modulo = 0;
 
-					int total_usuarios_conectados = numero_usuarios_conectados.Count();
-					short Modulo = Convert.ToInt16(licencia_autenticacion.AplicacionCodigo);
+					int total_usuarios_conectados = numero_usuarios_conectados.Count();					
 
 					Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(authentication);
 
@@ -136,10 +137,10 @@ namespace WebApi.Jwt
 
 						//Creamos una lista para valida rcual fue el ultimo modulo usado
 						/*List<UltimoIngreso> Lista_UltimoIngreso = new List<UltimoIngreso>()  {
-							new UltimoIngreso { modulo= 1,  fecha=datos_usuarios.DatUaAd},
-							new UltimoIngreso { modulo= 2,  fecha=datos_usuarios.DatUaCo},
-							new UltimoIngreso { modulo= 3,  fecha=datos_usuarios.DatUaNo},
-							new UltimoIngreso { modulo= 4,  fecha=datos_usuarios.DatUaPo }
+							new UltimoIngreso { modulo= 23,  fecha=datos_usuarios.DatUaAd},
+							new UltimoIngreso { modulo= 24,  fecha=datos_usuarios.DatUaCo},
+							new UltimoIngreso { modulo= 25,  fecha=datos_usuarios.DatUaNo},
+							new UltimoIngreso { modulo= 26,  fecha=datos_usuarios.DatUaPo }
 						};
 
 						//Validamos cual fue el ultimo modulo al que ingreso el usuario
@@ -267,8 +268,8 @@ namespace WebApi.Jwt
 						item.EdicionDescripcion,
 						item.EstadoLicencia,
 						item.Notificacion,
-						AplicacionIcono = (item.AplicacionCodigo.Equals(CodigosAplicativo.Happgi.GetHashCode().ToString())) ? "icon-cogs" 
-						: (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiContable.GetHashCode().ToString())) ? "icon-stats-growth" 
+						AplicacionIcono = (item.AplicacionCodigo.Equals(CodigosAplicativo.Happgi.GetHashCode().ToString())) ? "icon-cogs"
+						: (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiContable.GetHashCode().ToString())) ? "icon-stats-growth"
 						: (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiNomina.GetHashCode().ToString())) ? "icon-coins" : "",
 					}));
 
@@ -391,7 +392,9 @@ namespace WebApi.Jwt
 
 									})
 								};
-								throw new ApplicationException(JsonConvert.SerializeObject(result));
+								//throw new ApplicationException(JsonConvert.SerializeObject(result));
+
+								respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.ERROR_ACCESSO_NO_DISPONIBLE, new ApplicationException(JsonConvert.SerializeObject(result)));
 							}
 						}
 						else
