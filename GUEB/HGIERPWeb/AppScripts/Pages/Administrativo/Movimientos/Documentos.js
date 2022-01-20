@@ -2782,7 +2782,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		text: "Nuevo",
 		//type: "default",
 		onClick: function (e) {
-			if (txt_hgi_Documento_idSeguridad != undefined && txt_hgi_Documento_idSeguridad != '') {
+			if ($routeParams.IdSeguridad != undefined && $routeParams.IdSeguridad != '') {				
 				window.location.assign("../Masters/Master.html#!/DocumentosGestion");
 			} else {
 				location.reload();
