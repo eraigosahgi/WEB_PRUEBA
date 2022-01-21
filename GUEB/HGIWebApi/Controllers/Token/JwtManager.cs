@@ -123,7 +123,7 @@ namespace WebApi.Jwt
 
 					///*********************************
 					//obtenemos los usuarios conectados
-					var numero_usuarios_conectados = ctrl_usuario.NumUsuariosConectados(usuario_codigo, Modulo);
+					var numero_usuarios_conectados = ctrl_usuario.NumUsuariosConectados(usuario_codigo);
 					short periodo_actual_modulo = 0, anyo_actual_modulo = 0, empresa_actual_modulo = 0;
 
 					int total_usuarios_conectados = numero_usuarios_conectados.Count();					

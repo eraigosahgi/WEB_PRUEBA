@@ -185,41 +185,14 @@ namespace HGICtrlGeneral.Usuarios
 
 
 
-		public List<TblUsuarios> NumUsuariosConectados(string StrIdUsuario, int codigo_app)
+		public List<TblUsuarios> NumUsuariosConectados(string StrIdUsuario)
 		{
 			try
 			{
-				List<TblUsuarios> lista_usuarios = new List<TblUsuarios>();
-
-				switch (codigo_app)
-				{
-					case 23:
-						lista_usuarios = (from item in context.TblUsuarios
-										  where !item.StrIdUsuario.Equals(StrIdUsuario)
-										  && (item.IntEstadoAd == 1)
-										  select item).ToList();
-						break;
-					case 24:
-						lista_usuarios = (from item in context.TblUsuarios
-										  where !item.StrIdUsuario.Equals(StrIdUsuario)
-										  && (item.IntEstadoCo == 1)
-										  select item).ToList();
-						break;
-					case 25:
-						lista_usuarios = (from item in context.TblUsuarios
-										  where !item.StrIdUsuario.Equals(StrIdUsuario)
-										  && (item.IntEstadoNo == 1)
-										  select item).ToList();
-						break;
-					case 26:
-						lista_usuarios = (from item in context.TblUsuarios
-										  where !item.StrIdUsuario.Equals(StrIdUsuario)
-										  && (item.IntEstadoPo == 1)
-										  select item).ToList();
-						break;
-					default:
-						break;
-				}
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where !item.StrIdUsuario.Equals(StrIdUsuario)
+									  && (item.IntEstadoAd == 1 || item.IntEstadoCo == 1 || item.IntEstadoNo == 1 || item.IntEstadoPo == 1)
+									  select item).ToList();
 
 				return lista_usuarios;
 			}
