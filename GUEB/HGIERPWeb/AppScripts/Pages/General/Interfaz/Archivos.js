@@ -186,7 +186,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
                         //LoadSwalConfirm('success', 'Notificación', data, 'btn btn-success', 'Aceptar');
                         alert(data);
 
-
+                        LoadSwalBasic('success', 'Notificación', 'El archivo que se descargó contiene los errores de la importación. ', 'btn btn-success', 'Aceptar');
 
                         SrvArchivos.getfile().then(function (data) {
 
