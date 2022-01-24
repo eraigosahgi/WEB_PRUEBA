@@ -588,8 +588,8 @@ namespace HGIData.Modelo
         public short IntF6ProdutosSinSaldo { get; set; }
         public string StrConceptoApoyoSostenimiento { get; set; }
         public int IntTiempoSincronizacion { get; set; }
-        public short IntInvUbicacion { get; set; }
         public string StrTransaccionDocCRM { get; set; }
+        public short IntInvUbicacion { get; set; }
         public string StrParam4Producto { get; set; }
         public string StrParam5Producto { get; set; }
         public string StrParam6Producto { get; set; }
@@ -614,6 +614,13 @@ namespace HGIData.Modelo
         public bool IntPagoContraEntrega { get; set; }
         public bool IntRecoleccionTienda { get; set; }
         public bool IntPaqueteTienda { get; set; }
+        public bool IntManejaEnvio { get; set; }
+        public string StrFacebook { get; set; }
+        public string StrTwitter { get; set; }
+        public string StrInstagram { get; set; }
+        public string StrLinkedIn { get; set; }
+        public string Strwhatsapp { get; set; }
+        public string StrTextowhatsapp { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }

@@ -20,7 +20,6 @@ namespace HGIData.Modelo
         public string StrLote { get; set; }
         public string StrTalla { get; set; }
         public string StrColor { get; set; }
-        public string StrUbicacion { get; set; }
         public decimal IntExistencia { get; set; }
         public decimal IntKardex { get; set; }
         public decimal IntDiferencia { get; set; }
@@ -28,5 +27,6 @@ namespace HGIData.Modelo
         public short IntImprimir { get; set; }
         public string StrObservaciones { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrUbicacion { get; set; }
     }
 }

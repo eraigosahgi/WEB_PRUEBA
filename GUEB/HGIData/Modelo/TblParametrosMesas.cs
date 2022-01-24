@@ -24,5 +24,6 @@ namespace HGIData.Modelo
         public int IntUnido { get; set; }
         public string StrMesaUnida { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrEstablecimiento { get; set; }
     }
 }

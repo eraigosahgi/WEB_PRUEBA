@@ -26,5 +26,7 @@ namespace HGIData.Modelo
         public System.DateTime DatFecha { get; set; }
         public string StrUsuarioGra { get; set; }
         public decimal IntFisico { get; set; }
+    
+        public virtual TblLotes TblLotes { get; set; }
     }
 }

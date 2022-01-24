@@ -17,7 +17,5 @@ namespace HGIData.Modelo
         public string StrUsuario { get; set; }
         public short IntTipoProceso { get; set; }
         public System.Guid IdSeguridad { get; set; }
-    
-        public virtual TblUsuarios TblUsuarios { get; set; }
     }
 }

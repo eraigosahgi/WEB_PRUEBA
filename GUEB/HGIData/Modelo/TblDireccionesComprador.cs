@@ -14,11 +14,11 @@ namespace HGIData.Modelo
     
     public partial class TblDireccionesComprador
     {
+        public System.Guid IdSeguridad { get; set; }
         public System.Guid IdComprador { get; set; }
         public string StrDireccion { get; set; }
         public string StrCiudad { get; set; }
         public string StrObservaciones { get; set; }
-        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblEcommerceEntrega TblEcommerceEntrega { get; set; }
     }

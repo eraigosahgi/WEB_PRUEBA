@@ -19,6 +19,7 @@ namespace HGIData.Modelo
         {
             this.TblDetalleDocumentos = new HashSet<TblDetalleDocumentos>();
             this.TblFisico = new HashSet<TblFisico>();
+            this.TblFisicoTmp = new HashSet<TblFisicoTmp>();
         }
     
         public string StrProducto { get; set; }
@@ -46,5 +47,7 @@ namespace HGIData.Modelo
         public virtual ICollection<TblDetalleDocumentos> TblDetalleDocumentos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblFisicoTmp> TblFisicoTmp { get; set; }
     }
 }
