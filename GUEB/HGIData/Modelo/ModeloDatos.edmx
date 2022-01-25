@@ -2887,12 +2887,16 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntRecoleccionTienda" Type="bit" Nullable="false" />
           <Property Name="IntPaqueteTienda" Type="bit" Nullable="false" />
           <Property Name="IntManejaEnvio" Type="bit" Nullable="false" />
-          <Property Name="StrFacebook" Type="varchar" MaxLength="200" Nullable="false" />
-          <Property Name="StrTwitter" Type="varchar" MaxLength="200" Nullable="false" />
-          <Property Name="StrInstagram" Type="varchar" MaxLength="200" Nullable="false" />
-          <Property Name="StrLinkedIn" Type="varchar" MaxLength="200" Nullable="false" />
-          <Property Name="Strwhatsapp" Type="varchar" MaxLength="15" Nullable="false" />
-          <Property Name="StrTextowhatsapp" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="StrFacebook" Type="varchar" MaxLength="200" />
+          <Property Name="StrTwitter" Type="varchar" MaxLength="200" />
+          <Property Name="StrInstagram" Type="varchar" MaxLength="200" />
+          <Property Name="StrLinkedIn" Type="varchar" MaxLength="200" />
+          <Property Name="Strwhatsapp" Type="varchar" MaxLength="15" />
+          <Property Name="StrTextowhatsapp" Type="varchar" MaxLength="200" />
+          <Property Name="StrYouTube" Type="varchar" MaxLength="200" />
+          <Property Name="StrAvisoPrivacidadEcommerce" Type="varchar" MaxLength="200" />
+          <Property Name="StrTerminosEcommerce" Type="varchar" MaxLength="200" />
+          <Property Name="StrGuiaUsoEcomerce" Type="varchar" MaxLength="200" />
         </EntityType>
         <EntityType Name="TblEmpresasXPerfil">
           <Key>
@@ -19705,12 +19709,12 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntRecoleccionTienda" Type="Boolean" Nullable="false" />
           <Property Name="IntPaqueteTienda" Type="Boolean" Nullable="false" />
           <Property Name="IntManejaEnvio" Type="Boolean" Nullable="false" />
-          <Property Name="StrFacebook" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="StrTwitter" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="StrInstagram" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="StrLinkedIn" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="Strwhatsapp" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
-          <Property Name="StrTextowhatsapp" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="StrFacebook" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="StrTwitter" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="StrInstagram" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="StrLinkedIn" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Strwhatsapp" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="StrTextowhatsapp" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TblFisico" Relationship="Modelo.FK_TblFisico_TblEmpresas" FromRole="TblEmpresas" ToRole="TblFisico" />
           <NavigationProperty Name="TblParametrosCorreo" Relationship="Modelo.FK_TblParametrosCorreo_TblEmpresas" FromRole="TblEmpresas" ToRole="TblParametrosCorreo" />
           <NavigationProperty Name="TblPresupuesto" Relationship="Modelo.FK_TblPresupuesto_TblEmpresas" FromRole="TblEmpresas" ToRole="TblPresupuesto" />
@@ -19718,6 +19722,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblSaldosBancos" Relationship="Modelo.FK_TblSaldosBancos_TblEmpresas" FromRole="TblEmpresas" ToRole="TblSaldosBancos" />
           <NavigationProperty Name="TblTransportadorasXEmpresa" Relationship="Modelo.FK_TblTransportadorasXEmpresa_TblEmpresas" FromRole="TblEmpresas" ToRole="TblTransportadorasXEmpresa" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="Modelo.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
+          <Property Name="StrYouTube" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="StrAvisoPrivacidadEcommerce" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="StrTerminosEcommerce" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="StrGuiaUsoEcomerce" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblEmpresasXPerfil">
           <Key>
@@ -32414,6 +32422,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
+                <ScalarProperty Name="StrGuiaUsoEcomerce" ColumnName="StrGuiaUsoEcomerce" />
+                <ScalarProperty Name="StrTerminosEcommerce" ColumnName="StrTerminosEcommerce" />
+                <ScalarProperty Name="StrAvisoPrivacidadEcommerce" ColumnName="StrAvisoPrivacidadEcommerce" />
+                <ScalarProperty Name="StrYouTube" ColumnName="StrYouTube" />
                 <ScalarProperty Name="StrTextowhatsapp" ColumnName="StrTextowhatsapp" />
                 <ScalarProperty Name="Strwhatsapp" ColumnName="Strwhatsapp" />
                 <ScalarProperty Name="StrLinkedIn" ColumnName="StrLinkedIn" />

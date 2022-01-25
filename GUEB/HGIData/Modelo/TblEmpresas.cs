@@ -621,6 +621,10 @@ namespace HGIData.Modelo
         public string StrLinkedIn { get; set; }
         public string Strwhatsapp { get; set; }
         public string StrTextowhatsapp { get; set; }
+        public string StrYouTube { get; set; }
+        public string StrAvisoPrivacidadEcommerce { get; set; }
+        public string StrTerminosEcommerce { get; set; }
+        public string StrGuiaUsoEcomerce { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }
