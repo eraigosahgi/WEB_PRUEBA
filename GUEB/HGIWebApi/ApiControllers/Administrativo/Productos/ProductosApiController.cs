@@ -40,11 +40,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
 
+				TblProducto.StrIdProducto = TblProducto.StrIdProducto.Replace(" ", "");
+
 				//Guardamos registro
 				TblProductos producto = _producto.Insertar(TblProducto);
-
-
-
 				#region Creacion Informacion Adicional
 				try
 				{

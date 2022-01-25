@@ -273,10 +273,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         tabIndex: 0,
         name: "controltxtEmpleado_Id",
         onValueChanged: function (data) {
-        	//Datos_Empleado_Codigo = data.value;
-        	Datos_Empleado_Codigo = data.value.replace(/ /g, "");
-
-        	$("#txtEmpleado_Id").dxTextBox({ value: Datos_Empleado_Codigo });
+        	Datos_Empleado_Codigo = data.value;        	
         }
     , onFocusOut: function (data) {
         if (Proceso == "Nuevo") {

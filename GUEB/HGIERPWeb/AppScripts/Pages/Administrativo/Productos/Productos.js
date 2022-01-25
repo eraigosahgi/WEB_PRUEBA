@@ -467,12 +467,10 @@ app.controller('GestionProductosController', function GestionProductosController
 		tabIndex: 0,
 		accessKey: "StrIdProducto",
 		onValueChanged: function (data) {
-			
-			Datos_StrIdProducto = data.value.replace(/ /g, "");
-			
-			$("#txtIdProducto").dxTextBox({ value: Datos_StrIdProducto });
-		}
-		, onFocusOut: function (data) {
+			Datos_StrIdProducto = data.value;// .replace(/ /g, "");
+			//$("#txtIdProducto").dxTextBox({ value: Datos_StrIdProducto });
+		},
+		onFocusOut: function (data) {
 
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenProductos, "StrIdProducto", "StrDescripcion", data.component._changedValue);
