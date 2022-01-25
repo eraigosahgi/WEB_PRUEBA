@@ -1035,7 +1035,20 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.StrProductoParametro1,
 					empresa.StrParam1Producto,
 					empresa.StrParam2Producto,
-					empresa.StrParam3Producto
+					empresa.StrParam3Producto,
+					empresa.Strwhatsapp,
+					empresa.StrTextowhatsapp,
+
+					empresa.StrFacebook,
+					empresa.StrYouTube,
+					empresa.StrTwitter,
+					empresa.StrInstagram,
+					empresa.StrLinkedIn,
+
+					empresa.StrAvisoPrivacidadEcommerce,
+					empresa.StrTerminosEcommerce,
+					empresa.StrGuiaUsoEcomerce
+
 				};
 
 				//Respuesta exitosa

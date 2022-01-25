@@ -164,7 +164,7 @@
 
 	//Carga el formulario de comprador y el detalle de la compra, no requiere autenticación.
 	$rootScope.ContinuarSinRegistro = function () {
-		var seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
+		var seleccion_session = localStorage.getItem("SeleccionEcommerce");
 		if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
 
 			LoadSwalBasic('info', 'Notificación', 'Debe seleccionar al menos un producto para continuar.', 'btn btn-info', 'Aceptar');

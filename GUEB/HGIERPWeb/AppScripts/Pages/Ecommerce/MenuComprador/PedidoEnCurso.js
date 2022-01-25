@@ -18,7 +18,7 @@
 
 			sessionStorage.setItem("IdCompra", data.Guid);
 
-			sessionStorage.setItem("SeleccionEcommerce", data.StrDataCarroCompras);
+			localStorage.setItem("SeleccionEcommerce", data.StrDataCarroCompras);
 
 			var lista_seleccion = [], total_compra = 0;
 
@@ -45,7 +45,7 @@
 			$('#wait').hide();
 			$("#PnlConfirmarCompra").hide();
 			$("#ListaProductosEcommerce").show();
-			sessionStorage.removeItem("SeleccionEcommerce");
+			localStorage.removeItem("SeleccionEcommerce");
 			$rootScope.CargarResumenCarrito();
 			swal.fire({
 				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',

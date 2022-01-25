@@ -209,7 +209,7 @@
 						visible: true,
 					});
 
-					sessionStorage.setItem("SeleccionEcommerce", data.StrDataCarroCompras);
+					localStorage.setItem("SeleccionEcommerce", data.StrDataCarroCompras);
 					$rootScope.CargarResumenCarrito();
 
 					lista_seleccion = JSON.parse(data.StrDataCarroCompras);
@@ -221,7 +221,7 @@
 					$('#wait').hide();
 					$("#PnlConfirmarCompra").hide();
 					$("#ListaProductosEcommerce").show();
-					sessionStorage.removeItem("SeleccionEcommerce");
+					localStorage.removeItem("SeleccionEcommerce");
 					$rootScope.CargarResumenCarrito();
 					swal.fire({
 						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
@@ -268,7 +268,7 @@
 
 		var seleccion_session = [];
 		var lista_seleccion;
-		seleccion_session = sessionStorage.getItem("SeleccionEcommerce");
+		seleccion_session = localStorage.getItem("SeleccionEcommerce");
 
 		if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
 			$scope.SeleccionProductos = [];
@@ -276,14 +276,14 @@
 
 			var datos_recalcular = {
 				id_comprador: sessionStorage.getItem("IdUser"),
-				seleccion_carrito: sessionStorage.getItem("SeleccionEcommerce"),
+				seleccion_carrito: localStorage.getItem("SeleccionEcommerce"),
 				precio_tercero: true,
 				ip_imagenes: sessionStorage.getItem("RutaServicios"),
 			};
 
 			SrvEcommerceDoc.RecalcularListaSeleccion(datos_recalcular).then(function (data) {
 
-				sessionStorage.setItem("SeleccionEcommerce", data);
+				localStorage.setItem("SeleccionEcommerce", data);
 				$rootScope.CargarResumenCarrito();
 
 				lista_seleccion = JSON.parse(data);
@@ -295,7 +295,7 @@
 				$('#wait').hide();
 				$("#PnlConfirmarCompra").hide();
 				$("#ListaProductosEcommerce").show();
-				sessionStorage.removeItem("SeleccionEcommerce");
+				localStorage.removeItem("SeleccionEcommerce");
 				$rootScope.CargarResumenCarrito();
 				swal.fire({
 					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',

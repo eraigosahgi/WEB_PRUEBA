@@ -77,6 +77,15 @@
 			});
 		}
 
+		this.ObtenerCiudadesEcommerce = function () {
+			return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CiudadesEcommerce/ConsultarCiudades').then(function (response) {
+				return response.data;
+			}, function (response) {
+				ErrorGeneral(response.data);
+				return $q.reject(response.data);
+			});
+		}
+
 		//Obtener departamentos
 		this.ObtenerDepartamentos = function () {
 			return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Ciudades/ConsultarDepartamentos/').then(function (response) {

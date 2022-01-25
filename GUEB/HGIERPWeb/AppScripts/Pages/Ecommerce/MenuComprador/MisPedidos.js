@@ -139,7 +139,7 @@
 						lista_seleccion_nueva.push(lista_productos[i]);
 					}
 
-					sessionStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion_nueva));
+					localStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion_nueva));
 
 					LoadSwalBasic('success', 'Notificación', 'Los productos han sido cargados con éxito al carrito de compras.', 'btn btn-info', 'Aceptar');
 
@@ -214,7 +214,7 @@
 		SrvEcommerceDoc.CancelarPedido(datos.Guid).then(function (data) {
 
 			if (datos.Guid == sessionStorage.getItem("IdCompra")) {
-				sessionStorage.removeItem("SeleccionEcommerce");
+				localStorage.removeItem("SeleccionEcommerce");
 				sessionStorage.removeItem("IdCompra");
 				$rootScope.CargarResumenCarrito();
 			}

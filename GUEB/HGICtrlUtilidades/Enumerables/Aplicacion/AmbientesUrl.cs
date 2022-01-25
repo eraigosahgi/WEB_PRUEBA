@@ -20,5 +20,8 @@ namespace HGICtrlUtilidades
 
 		[Description("HGInet Licencia")]
 		HGInetLicencia = 4,
+
+		[Description("MiPaquete")]
+		MiPaquete = 5,
 	}
 }

@@ -2,8 +2,8 @@
 app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope, $rootScope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvProdParametro1, SrvCategoriasProd, SrvProductos, SrvDatosFijos, SrvProcesosEcommerce, SrvEmpresas, SrvEcommerceComprador, SrvEcommerceDoc) {
 
 	//REVISAR ORDERBY EN CONSULTA DE PRODUCTOS.
-
-
+	$('#DivRedesSocialesFooter').hide();
+	$('#DivTerminosFooter').hide();
 
 	$rootScope.consultarDetalleProducto = function (codigo, plantilla_params, control_params) {
 		var plantilla = plantilla_params;
@@ -132,7 +132,123 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 								$('#DivWebEmpresa').hide();
 							}
 
+							var carga_aviso_privacidad = (response.StrAvisoPrivacidadEcommerce != null && response.StrAvisoPrivacidadEcommerce != "") ? true : false;
+							var carga_terminos = (response.StrTerminosEcommerce != null && response.StrTerminosEcommerce != "") ? true : false;
+							var carga_guia_uso = (response.StrGuiaUsoEcomerce != null && response.StrGuiaUsoEcomerce != "") ? true : false;
 
+							if (carga_aviso_privacidad || carga_terminos || carga_guia_uso)
+								$('#DivTerminosFooter').show();
+							else
+								$('#DivTerminosFooter').hide();
+
+							//Aviso Privacidad
+							if (carga_aviso_privacidad) {
+								$('#DivAvisoPrivacidad').show();
+								var link_aviso_privacidad = document.getElementById("LinkAvisoPrivacidad");
+								link_aviso_privacidad.href = response.StrAvisoPrivacidadEcommerce;
+							} else {
+								$('#DivAvisoPrivacidad').hide();
+							}
+
+							//Aviso Privacidad
+							if (carga_aviso_privacidad) {
+								$('#DivTerminosCondiciones').show();
+								var link_terminos_condiciones = document.getElementById("LinkTerminosCondiciones");
+								link_terminos_condiciones.href = response.StrTerminosEcommerce;
+							} else {
+								$('#DivTerminosCondiciones').hide();
+							}
+
+							//Guía de Uso
+							if (carga_guia_uso) {
+								$('#DivGuiaUso').show();
+								var link_terminos_condiciones = document.getElementById("LinkGuiaUso");
+								link_terminos_condiciones.href = response.StrGuiaUsoEcomerce;
+							} else {
+								$('#DivGuiaUso').hide();
+							}
+
+							var carga_whatsapp = (response.Strwhatsapp != null && response.Strwhatsapp != "") ? true : false;
+							var carga_facebook = (response.StrFacebook != null && response.StrFacebook != "") ? true : false;
+							var carga_youtube = (response.StrYoutube != null && response.StrYoutube != "") ? true : false;
+							var carga_twitter = (response.StrTwitter != null && response.StrTwitter != "") ? true : false;
+							var carga_instagram = (response.StrInstagram != null && response.StrInstagram != "") ? true : false;
+							var carga_linkedin = (response.StrLinkedIn != null && response.StrLinkedIn != "") ? true : false;
+
+							if (carga_whatsapp || carga_facebook || carga_twitter || carga_instagram || carga_linkedin)
+								$('#DivRedesSocialesFooter').show();
+							else
+								$('#DivRedesSocialesFooter').hide();
+
+							//WhatsApp
+							if (carga_whatsapp) {
+
+								var link_whatsapp = "https://api.whatsapp.com/send/?phone=" + response.Strwhatsapp;
+
+								if (response.StrTextowhatsapp != null && response.StrTextowhatsapp != "")
+									link_whatsapp = link_whatsapp + "&text=" + response.StrTextowhatsapp + "&app_absent=0";
+
+								$('#LiWhatsAppFlotante').show();
+
+								var link_whatsapp_flotante = document.getElementById("LinkWhatsAppFlotante");
+								link_whatsapp_flotante.href = link_whatsapp;
+
+
+								$('#DivWhatsAppFooter').show();
+								var link_whatsapp_footer = document.getElementById("LinkWhatsAppFooter");
+								link_whatsapp_footer.href = link_whatsapp;
+
+							} else {
+								$('#LiWhatsAppFlotante').hide();
+								$('#DivWhatsAppFooter').hide();
+							}
+
+							//Facebook
+							if (carga_facebook) {
+								$('#DivFacebookFooter').show();
+								var link_facebook_footer = document.getElementById("LinkFacebookFooter");
+								link_facebook_footer.href = response.StrFacebook;
+							} else {
+								$('#DivFacebookFooter').hide();
+							}
+
+							//YouTube
+							if (response.StrYoutube != null && response.StrYoutube != "") {
+								$('#DivYouTubeFooter').show();
+								var link_youtube_footer = document.getElementById("LinkYouTubeFooter");
+								link_youtube_footer.href = response.StrYoutube;
+							} else {
+								$('#DivYouTubeFooter').hide();
+							}
+
+							//Twitter
+							if (carga_twitter) {
+								$('#DivTwitterFooter').show();
+								var link_twitter_footer = document.getElementById("LinkInstagramFooter");
+								link_twitter_footer.href = response.StrTwitter;
+							} else {
+								$('#DivTwitterFooter').hide();
+							}
+
+							//Instagram
+							if (carga_instagram) {
+								$('#DivInstagramFooter').show();
+								var link_instagram_footer = document.getElementById("LinkTwitterFooter");
+								link_instagram_footer.href = response.StrInstagram;
+							} else {
+								$('#DivInstagramFooter').hide();
+							}
+
+							//LinkedIn
+							if (carga_linkedin) {
+								$('#DivLinkedInFooter').show();
+								var link_linkedinfooter = document.getElementById("LinkLinkedInFooter");
+								link_linkedinfooter.href = response.StrLinkedIn;
+							} else {
+								$('#DivLinkedInFooter').hide();
+							}
+
+							//Logo Empresa
 							if (response.Logo != undefined && response.Logo != "") {
 								$('#logo_empresa').attr("src", "data:image/png;base64, " + response.Logo);
 								$('#logo_empresa').show();
@@ -769,6 +885,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		$("#PnlMenuMicuenta").hide();
 		$("#PnlMenuMisPedidos").hide();
 		$("#PnlPedidoEnCurso").hide();
+		$("#PnlRegistroDirecciones").hide();
 	}
 
 	$rootScope.CerrarSesion = function () {
@@ -1195,14 +1312,18 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 						break;
 
 					case 3:
-						$rootScope.SolicitarCambioClave();
+						$rootScope.CargarFormRegistrarDireccion();
 						break;
 
 					case 4:
-						$rootScope.CargarPedidosComprador();
+						$rootScope.SolicitarCambioClave();
 						break;
 
 					case 5:
+						$rootScope.CargarPedidosComprador();
+						break;
+
+					case 6:
 						$rootScope.CerrarSesion();
 						break;
 				}
@@ -1332,10 +1453,11 @@ var TipoFiltro =
 var tabs = [
 { id: 0, text: "Tienda", icon: "cart", },
 { id: 1, text: "Pedido En Curso", icon: "tags", },
-{ id: 2, text: "Mis Datos", icon: "tags", },
-{ id: 3, text: "Seguridad", icon: "tags", },
-{ id: 4, text: "Mis Pedidos", icon: "tags", },
-{ id: 5, text: "Cerrar Sesión", icon: "tags", }
+{ id: 2, text: "Mis Datos", icon: "user", },
+{ id: 3, text: "Mis Direcciones", icon: "map", },
+{ id: 4, text: "Seguridad", icon: "mention", },
+{ id: 5, text: "Mis Pedidos", icon: "inactivefolder", },
+{ id: 6, text: "Cerrar Sesión", icon: "close", }
 ];
 
 function nobackbutton() {

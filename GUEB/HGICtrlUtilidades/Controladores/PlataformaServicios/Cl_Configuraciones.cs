@@ -78,5 +78,39 @@ namespace HGICtrlUtilidades
 			}
 		}
 
+		/// <summary>
+		/// Obtiene la información contenida en TblConfiguración desde plataforma intermedia
+		/// </summary>
+		/// <param name="url_plataforma"></param>
+		/// <param name="tipo">tipo de configuración (1:correos - 2:mensajes de texto - 3:envios)</param>
+		/// <returns></returns>
+		public ObjConfiguracion ObtenerConfig(string url_plataforma, int tipo)
+		{
+			try
+			{
+				ObjConfiguracion obj_retorno = new ObjConfiguracion();
+
+				Cl_ClienteRest<ObjConfiguracion> cliente_rest = new Cl_ClienteRest<ObjConfiguracion>(string.Format("{0}/api/ObtenerConfiguracion?tipo={1}", url_plataforma, tipo), 1, "");
+				try
+				{
+					obj_retorno = cliente_rest.GET();
+				}
+				catch (Exception ex)
+				{
+					var cod = cliente_rest.CodHttp;
+					throw new ApplicationException(ex.Message, ex.InnerException);
+				}
+
+				if (obj_retorno == null)
+					throw new ApplicationException("Parámetros de configuración inválidos");
+
+				return obj_retorno;
+			}
+			catch (Exception e)
+			{
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
+		}
+
 	}
 }

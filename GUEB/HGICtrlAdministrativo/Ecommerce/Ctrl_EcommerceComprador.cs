@@ -146,6 +146,21 @@ namespace HGICtrlAdministrativo.Ecommerce
 				objeto.DatFecha = Cl_Fecha.GetFecha();
 				objeto.Guid = Guid.NewGuid();
 				objeto_retorno = this.Add(objeto);
+
+				//Almacena la dirección del comprador en la tabla de direcciones
+				try
+				{
+					Ctrl_DireccionesComprador ctrl_direcciones = new Ctrl_DireccionesComprador(autenticacion);
+					TblDireccionesComprador direccion = new TblDireccionesComprador();
+					direccion.IdComprador = objeto_retorno.Guid;
+					direccion.StrCiudad = objeto_retorno.StrCiudad;
+					direccion.StrDireccion = objeto_retorno.StrDireccion;
+					ctrl_direcciones.Insertar(direccion);
+				}
+				catch (Exception)
+				{
+					throw;
+				}
 			}
 			catch (Exception e)
 			{

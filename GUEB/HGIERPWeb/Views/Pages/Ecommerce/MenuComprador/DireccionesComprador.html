@@ -1,0 +1,72 @@
+﻿<div ng-app="app" ng-controller="ControllerDireccionesComprador" id="ControllerDireccionesComprador">
+
+	<div class="row">
+		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+			<div data-ng-click="CerrarFormulario()" class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer">X</div>
+		</div>
+
+
+		<div class="col-md-5">
+			<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+				<h5 style="margin-bottom: 10px;" class="text-center">Mis Direcciones</h5>
+			</div>
+
+			<div class="col-md-12" data-ng-repeat="item in ListaDireccionesComprador">
+				<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
+					<div class="card-body">
+						<div class="row">
+							<div class="col-md-12">
+								<label class="font-weight-semibold">{{item.StrDireccion}}</label>
+								<div style="margin-top:-2%">
+									<label class="text-muted">{{item.StrObservaciones}}</label>
+								</div>
+								<div style="margin-top:-2%">
+									<label class="text-muted">{{item.StrDesCiudad}} / {{item.StrDesDepartamento}}</label>
+								</div>
+							</div>
+							<div class="col-md-12 text-right">
+								<a id="BtnEditarDireccionC" title="Editar Dirección" style="cursor:pointer; margin-right:3%" data-ng-click="EditarDireccion(item)"><i class="icon-pen6"></i></a>
+								<a id="BtnEliminarDireccionC" title="Eliminar Dirección" style="cursor:pointer;" data-ng-click="EliminarDireccion(item)"><i class="icon-trash"></i></a>
+							</div>
+						</div>
+						
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-md-7">
+			<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
+				<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+					<h5 style="margin-bottom: 10px;" class="text-center">Gestionar Dirección</h5>
+				</div>
+
+				<div class="card-body">
+					<div class="form-group">
+						<label for="billing-town-city">Ciudad </label>
+						<div data-hgi-combo="txtRegistroDCiudad"></div>
+					</div>
+
+					<div class="form-group">
+						<label for="billing-address">Dirección </label>
+						<div id="txtRegistroDDireccion"> </div>
+					</div>
+
+					<div class="form-group">
+						<label for="billing-address">Observaciones </label>
+						<div id="txtRegistroDObservaciones"> </div>
+					</div>
+
+					<div style="text-align: right;margin-bottom: 10px;">
+						<div id="summary_ValidarCamposDireccion"></div>
+						<br />
+						<div id="BtnRegistrarDireccion"></div>
+					</div>
+				</div>
+
+
+			</div>
+		</div>
+
+	</div>
+</div>

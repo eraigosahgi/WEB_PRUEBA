@@ -210,6 +210,7 @@
     <Content Include="AppScripts\Pages\Ecommerce\ConfirmarCompra.js" />
     <Content Include="AppScripts\Pages\Ecommerce\DetalleProducto.js" />
     <Content Include="AppScripts\Pages\Ecommerce\Inicio.js" />
+    <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\DireccionesComprador.js" />
     <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\MisPedidos.js" />
     <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\PedidoEnCurso.js" />
     <Content Include="AppScripts\Pages\Ecommerce\RegistroComprador.js" />
@@ -293,6 +294,7 @@
     <Content Include="AppScripts\Services\Contable\Procesos\SrvActualizaMovimiento.js" />
     <Content Include="AppScripts\Services\Contable\Procesos\SrvCierreAnual.js" />
     <Content Include="AppScripts\Services\Contable\Procesos\SrvGruposContables.js" />
+    <Content Include="AppScripts\Services\Ecommerce\SrvDireccionesComprador.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceComprador.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceDoc.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvProcesosEcommerce.js" />
@@ -3282,6 +3284,7 @@
     <Content Include="Views\Pages\Ecommerce\DetalleOrden.html" />
     <Content Include="Views\Pages\Ecommerce\DetalleProducto.html" />
     <Content Include="Views\Pages\Ecommerce\Inicio.html" />
+    <Content Include="Views\Pages\Ecommerce\MenuComprador\DireccionesComprador.html" />
     <Content Include="Views\Pages\Ecommerce\MenuComprador\MisPedidos.html" />
     <Content Include="Views\Pages\Ecommerce\MenuComprador\PedidoEnCurso.html" />
     <Content Include="Views\Pages\Ecommerce\Producto.html" />
@@ -3502,7 +3505,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55619/</IISUrl>
+          <IISUrl>http://localhost:56615/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -76,6 +76,7 @@
     <Compile Include="Controladores\Correos\Cl_MailPop.cs" />
     <Compile Include="Controladores\Correos\Cl_MailRest.cs" />
     <Compile Include="Controladores\Correos\Cl_MailSmtp.cs" />
+    <Compile Include="Controladores\Envios\Cl_MiPaquete.cs" />
     <Compile Include="Controladores\HGInet\Mensajeria\Cl_CloudMensajeria.cs" />
     <Compile Include="Controladores\HGInet\Registro\Cl_ValidacionesLicencia.cs" />
     <Compile Include="Controladores\Logs\Cl_JsonLog.cs" />
@@ -173,6 +174,14 @@
     <Compile Include="Objetos\Correos\MensajeSeguimiento.cs" />
     <Compile Include="Objetos\Correos\RespuestaError.cs" />
     <Compile Include="Objetos\Correos\TipoDestinatario.cs" />
+    <Compile Include="Objetos\Envios\MiPaquete\ApiKey.cs" />
+    <Compile Include="Objetos\Envios\MiPaquete\cancelSending.cs" />
+    <Compile Include="Objetos\Envios\MiPaquete\createSending.cs" />
+    <Compile Include="Objetos\Envios\MiPaquete\getDeliveryCompanies.cs" />
+    <Compile Include="Objetos\Envios\MiPaquete\getSendings.cs" />
+    <Compile Include="Objetos\Envios\MiPaquete\getSendingTracking.cs" />
+    <Compile Include="Objetos\Envios\MiPaquete\quoteShipping.cs" />
+    <Compile Include="Objetos\Envios\MiPaquete\Usuario.cs" />
     <Compile Include="Objetos\Generales\ExcepcionHgi.cs" />
     <Compile Include="Objetos\Generales\Notificacion.cs" />
     <Compile Include="Objetos\Correos\ArchivoUrl.cs" />
@@ -184,6 +193,7 @@
     <Compile Include="Objetos\Logs\LogDetalle.cs" />
     <Compile Include="Objetos\Logs\LogMensaje.cs" />
     <Compile Include="Objetos\PagosEnLinea\TblPasarelaPagosPI.cs" />
+    <Compile Include="Objetos\PlataformaServicios\ObjConfiguracion.cs" />
     <Compile Include="Objetos\PlataformaServicios\ObjParametrosAnyo.cs" />
     <Compile Include="Objetos\Registro\InformacionServidor.cs" />
     <Compile Include="Objetos\Registro\RespuestaLicenciamiento.cs" />
