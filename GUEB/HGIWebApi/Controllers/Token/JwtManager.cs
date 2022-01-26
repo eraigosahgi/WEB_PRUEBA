@@ -18,6 +18,7 @@ using System.Net;
 using System.IO;
 using HGICtrlUtilidades.Funciones;
 using HGICtrlNomina.Configuracion;
+using HGICtrlUtilidades.Objetos;
 
 namespace WebApi.Jwt
 {
@@ -126,7 +127,7 @@ namespace WebApi.Jwt
 					var numero_usuarios_conectados = ctrl_usuario.NumUsuariosConectados(usuario_codigo);
 					short periodo_actual_modulo = 0, anyo_actual_modulo = 0, empresa_actual_modulo = 0;
 
-					int total_usuarios_conectados = numero_usuarios_conectados.Count();					
+					int total_usuarios_conectados = numero_usuarios_conectados.Count();
 
 					Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(authentication);
 
@@ -375,7 +376,7 @@ namespace WebApi.Jwt
 						}
 
 						Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(authentication);
-						TblOpcXUsuario permiso = ctrl_permisos.Consultar(datos_usuarios.StrIdUsuario, opc_permisos_usuario);
+						PermisoUsuario permiso = ctrl_permisos.ConsultarPorUsuario(datos_usuarios.StrIdUsuario, opc_permisos_usuario).FirstOrDefault();
 						//var permiso = datos_usuarios.TblOpcXUsuario.Where(x => x.Opcion == opc_permisos_usuario && x.Activado == true).FirstOrDefault();
 						if (permiso != null)
 						{
