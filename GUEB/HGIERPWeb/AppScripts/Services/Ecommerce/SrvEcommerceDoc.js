@@ -12,6 +12,15 @@ app.service('SrvEcommerceDoc', function ($http, $location, $q) {
 		});
 	}
 
+	this.ObtenerDetallePedido = function (IdPedido) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/ObtenerDetallePedido?id_pedido=' + IdPedido, method: 'Get' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Guardar
 	this.Guardar = function (EcommerceDoc) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/Insertar/', data: EcommerceDoc, method: 'Post' }).then(function (response) {

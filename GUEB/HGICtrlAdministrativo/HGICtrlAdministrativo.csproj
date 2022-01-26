@@ -84,6 +84,7 @@
     <Compile Include="Ecommerce\Ctrl_EcommerceComprador.cs" />
     <Compile Include="Ecommerce\Ctrl_EcommerceDoc.cs" />
     <Compile Include="Ecommerce\Ctrl_EcommerceEntrega.cs" />
+    <Compile Include="Ecommerce\Ctrl_Transportadoras.cs" />
     <Compile Include="Informes\Cl_FuncionesInv.cs" />
     <Compile Include="Informes\Ctrl_Inventarios.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosDocAdicionalDIAN.cs" />

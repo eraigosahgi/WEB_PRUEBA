@@ -21,6 +21,32 @@ namespace HGICtrlAdministrativo.Ecommerce
 {
 	public class Ctrl_EcommerceDoc : BaseObject<TblEcommerceDoc>
 	{
+		public class DetallePedidoEcommerce
+		{
+			//Documento Generado
+			public string TransaccionDocumento { get; set; }
+			public int NumeroDocumento { get; set; }
+			public string FechaDocumento { get; set; }
+			public decimal ValorDocumento { get; set; }			
+
+			//Guia
+			public string NumeroGuia { get; set; }
+			public string GuiaTransportadora { get; set; }
+			public decimal ValorEnvio { get; set; }
+
+			//Transportadora
+			public string LogoTransportadora { get; set; }
+			public string DescripcionTransportadora { get; set; }
+
+			//Direccion Entrega
+			public string DireccionEntrega { get; set; }
+			public string CiudadEntrega { get; set; }
+			public string DepartamentoEntrega { get; set; }
+
+			//Fecha Entrega
+			public string FechaEntrega { get; set; }
+			public string MensajeFechaEntrega { get; set; }
+		}
 
 		#region Constructores		
 		public Ctrl_EcommerceDoc(ModeloAutenticacion autenticacion) : base(autenticacion) { }
@@ -90,6 +116,104 @@ namespace HGICtrlAdministrativo.Ecommerce
 						 select item).ToList();
 
 			return datos;
+		}
+
+		public DetallePedidoEcommerce ObtenerDetallePedido(Guid id_pedido)
+		{
+			try
+			{
+				DetallePedidoEcommerce datos_retorno = new DetallePedidoEcommerce();
+
+				var datos = (from item in context.TblEcommerceDoc
+							 where item.Guid == id_pedido
+							 select item).FirstOrDefault();
+
+				DateTime fecha_actual = Cl_Fecha.GetFecha();
+
+				Ctrl_Documentos ctrl_documentos = new Ctrl_Documentos(autenticacion);
+				Ctrl_EcommerceEntrega ctrl_entrega = new Ctrl_EcommerceEntrega(autenticacion);
+				Ctrl_Transportadoras ctrl_transportadora = new Ctrl_Transportadoras(autenticacion);
+				Ctrl_DireccionesComprador ctrl_direccion = new Ctrl_DireccionesComprador(autenticacion);
+				Ctrl_Ciudades ctrl_ciudades = new Ctrl_Ciudades(autenticacion);
+				Ctrl_Departamentos ctrl_deptos = new Ctrl_Departamentos(autenticacion);
+
+				TblDocumentos datos_documentos = null;
+				TblEcommerceEntrega datos_entrega = null;
+				TblTransportadoras datos_transportadora = null;
+				TblDireccionesComprador direccion_entrega = null;
+				TblCiudades ciudad_entrega = null;
+				TblDepartamento depto_entrega = null;
+
+				//Documento Generado		
+				if (!string.IsNullOrWhiteSpace(datos.IntTransaccion) && datos.IntDocumento.HasValue)
+				{
+					datos_retorno.TransaccionDocumento = datos.IntTransaccion;
+					datos_retorno.NumeroDocumento = datos.IntDocumento.Value;
+
+					datos_documentos = ctrl_documentos.ConsultarPorCodigo(datos.IntTransaccion, datos.IntDocumento.Value);
+
+					if (datos_documentos != null)
+					{
+						datos_retorno.ValorDocumento = datos_documentos.IntTotal;
+						datos_retorno.ValorEnvio = datos_documentos.IntFletes;
+						datos_retorno.FechaDocumento = datos_documentos.DatFecha.ToString(Cl_Fecha.formato_fecha_hginet);
+					}
+				}
+
+				if (datos.IdSeguridadEnvio.HasValue)
+				{
+					datos_entrega = ctrl_entrega.Consultar(datos.IdSeguridadEnvio.Value);
+
+					if (datos_entrega != null)
+					{
+						//Guia
+						datos_retorno.NumeroGuia = datos_entrega.StrNumeroGuia;
+						datos_retorno.GuiaTransportadora = datos_entrega.StrGuiaTransportadora;
+
+						//Fecha Entrega
+						datos_retorno.FechaEntrega = datos_entrega.DatFechaEntrega.ToString(Cl_Fecha.formato_fecha_hginet);
+						datos_retorno.MensajeFechaEntrega = (datos_entrega.DatFechaEntrega < fecha_actual) ? "Entregado" : (datos_entrega.DatFechaEntrega == fecha_actual) ? "En Proceso" : "Pendiente";
+
+						if (datos_entrega.IdTransportadora != null)
+							datos_transportadora = ctrl_transportadora.Consultar(datos_entrega.IdTransportadora);
+
+						if (datos_transportadora != null)
+						{
+							//Transportadora
+							datos_retorno.LogoTransportadora = datos_transportadora.StrLogo;
+							datos_retorno.DescripcionTransportadora = datos_transportadora.StrNombre;
+
+						}
+
+						direccion_entrega = ctrl_direccion.Consultar(datos_entrega.Guid);
+
+						if (direccion_entrega != null)
+						{
+							//Direccion Entrega
+							datos_retorno.DireccionEntrega = direccion_entrega.StrDireccion;
+
+							ciudad_entrega = ctrl_ciudades.Consultar(direccion_entrega.StrCiudad);
+
+							if (ciudad_entrega != null)
+							{
+								datos_retorno.CiudadEntrega = ciudad_entrega.StrDescripcion;
+								depto_entrega = ctrl_deptos.Consultar(ciudad_entrega.StrDepartamento);
+								if (depto_entrega != null)
+								{
+									datos_retorno.DepartamentoEntrega = depto_entrega.StrDescripcion;
+								}
+
+							}
+						}
+					}
+				}
+
+				return datos_retorno;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
 		}
 
 		public decimal ObtenerTotalPedido(string datos_compra)
@@ -583,7 +707,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				TblEcommerceDoc documento_ecommerce = _ecommerceDoc.Consultar(id_seguridad);
 				List<TblDetalleDocumentos> detalles_doc = _ecommerceDoc.ObtenerDocumentoEcommerceDoc(id_seguridad);
 				TblEcommerceComprador datos_comprador = _comprador.ConsultarCompradorEnDocumento(id_seguridad);
-			
+
 				datos_pago.StrIdSeguridadDoc = id_seguridad;
 				datos_pago.StrClienteTipoId = datos_comprador.StrTipoId;
 				datos_pago.StrClienteIdentificacion = datos_comprador.IntIdentificacion;
@@ -598,8 +722,8 @@ namespace HGICtrlAdministrativo.Ecommerce
 				datos_pago.StrAuthToken = identificacion_empresa;
 
 				datos_pago.IntIdAplicativo = AplicativosPlataforma.TiendaVirtual.GetHashCode();
-				
-				string url_publica_web = respuesta_licencia.DatosAdicionales.RutaPublicaEcommerce;							
+
+				string url_publica_web = respuesta_licencia.DatosAdicionales.RutaPublicaEcommerce;
 				//datos_pago.StrRutaDestino = string.Format("{0}/Views/Pages/Ecommerce/Tienda.html?ref_doc={1}", url_publica_web, id_seguridad);
 				datos_pago.StrRutaDestino = string.Format("{0}?ref_doc={1}", url_publica_web, id_seguridad);
 

@@ -501,7 +501,8 @@ namespace HGIWebApi.ApiControllers
 					ValorCompra = _ecommerceDoc.ObtenerTotalPedido(datos.StrDataCarroCompras),
 					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
 					datos.IntEstadoPedido,
-					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido))
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido)),
+					datos.IdSeguridadEnvio
 				}).OrderByDescending(x => x.DatFecha);
 
 				//Respuesta correcta
@@ -514,6 +515,29 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/EcommerceDoc/ObtenerDetallePedido")]
+		public HttpResponseMessage ObtenerDetallePedido(Guid id_pedido)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
+
+				DetallePedidoEcommerce result = _ecommerceDoc.ObtenerDetallePedido(id_pedido);				
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, result);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 
 		[JwtAuthentication]
 		[HttpPut]

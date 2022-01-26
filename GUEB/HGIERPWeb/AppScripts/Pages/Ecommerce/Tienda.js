@@ -170,7 +170,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 							var carga_whatsapp = (response.Strwhatsapp != null && response.Strwhatsapp != "") ? true : false;
 							var carga_facebook = (response.StrFacebook != null && response.StrFacebook != "") ? true : false;
-							var carga_youtube = (response.StrYoutube != null && response.StrYoutube != "") ? true : false;
+							var carga_youtube = (response.StrYouTube != null && response.StrYouTube != "") ? true : false;
 							var carga_twitter = (response.StrTwitter != null && response.StrTwitter != "") ? true : false;
 							var carga_instagram = (response.StrInstagram != null && response.StrInstagram != "") ? true : false;
 							var carga_linkedin = (response.StrLinkedIn != null && response.StrLinkedIn != "") ? true : false;
@@ -213,10 +213,10 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							}
 
 							//YouTube
-							if (response.StrYoutube != null && response.StrYoutube != "") {
+							if (carga_youtube) {
 								$('#DivYouTubeFooter').show();
 								var link_youtube_footer = document.getElementById("LinkYouTubeFooter");
-								link_youtube_footer.href = response.StrYoutube;
+								link_youtube_footer.href = response.StrYouTube;
 							} else {
 								$('#DivYouTubeFooter').hide();
 							}
@@ -224,7 +224,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							//Twitter
 							if (carga_twitter) {
 								$('#DivTwitterFooter').show();
-								var link_twitter_footer = document.getElementById("LinkInstagramFooter");
+								var link_twitter_footer = document.getElementById("LinkTwitterFooter");
 								link_twitter_footer.href = response.StrTwitter;
 							} else {
 								$('#DivTwitterFooter').hide();
@@ -233,7 +233,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							//Instagram
 							if (carga_instagram) {
 								$('#DivInstagramFooter').show();
-								var link_instagram_footer = document.getElementById("LinkTwitterFooter");
+								var link_instagram_footer = document.getElementById("LinkInstagramFooter");
 								link_instagram_footer.href = response.StrInstagram;
 							} else {
 								$('#DivInstagramFooter').hide();

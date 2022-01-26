@@ -151,6 +151,68 @@
 	}
 
 	$scope.VerDetalles = function (datos) {
+
+		SrvEcommerceDoc.ObtenerDetallePedido(datos.Guid).then(function (data) {
+			if (data != null || data != undefined) {
+				console.log(data);
+				if (datos.IntEstadoPedido == 3) {
+					$("#DivModalDetallesCompra").show();
+
+					if (data.TransaccionDocumento != "" && data.NumeroDocumento > 0) {
+						$('#LblDetDocNumeroDocumento').text(data.TransaccionDocumento + " - " + data.NumeroDocumento);
+						$('#LblDetDocFechaDocumento').text(data.FechaDocumento);
+					}
+
+					if (data.GuiaTransportadora != null) {
+						$('#LblDetDocGuia').removeClass('text-danger');
+						$('#LblDetDocGuia').text(data.GuiaTransportadora);
+						$('#LblDetDocTransportadora').text(data.DescripcionTransportadora);
+					} else {
+
+						$('#LblDetDocGuia').addClass('text-danger');
+						$('#LblDetDocGuia').text("No Programado");
+						$('#LblDetDocTransportadora').text("");
+					}
+
+					if (data.CiudadEntrega != null) {
+						$('#LblDetDocDireccionEntrega').removeClass('text-danger');
+						$('#LblDetDocDireccionEntrega').text(data.DireccionEntrega);
+
+						var ciudad = data.CiudadEntrega;
+
+						if (data.DepartamentoEntrega)
+							ciudad = ciudad + " / " + data.DepartamentoEntrega;
+
+						$('#LblDetDocCiudadEntrega').text(ciudad);
+					} else {
+						$('#LblDetDocDireccionEntrega').addClass('text-danger');
+						$('#LblDetDocDireccionEntrega').text("No Programado");
+						$('#LblDetDocCiudadEntrega').text("");
+					}
+
+					if (data.FechaEntrega != null) {
+						$('#LblDetDocFechaEntrega').removeClass('text-danger');
+						$('#LblDetDocFechaEntrega').text(data.FechaEntrega);
+						$('#LblDetDocFechaEntregaMsg').text(data.MensajeFechaEntrega);
+					} else {
+						$('#LblDetDocFechaEntrega').addClass('text-danger');
+						$('#LblDetDocFechaEntrega').text("No Programado");
+						$('#LblDetDocFechaEntregaMsg').text("");
+					}
+
+				} else {
+					$("#DivModalDetallesCompra").hide();
+				}
+
+
+				$('#LblDetDocValorDocumento').text(FormatoHgi.monto(datos.ValorCompra, ptro_gen_valor_decimales));
+				$('#LblDetDocValorEnvio').text(FormatoHgi.monto(data.ValorEnvio, ptro_gen_valor_decimales));
+
+				var valor_total = datos.ValorCompra + data.ValorEnvio;
+				$('#LblDetDocTotalCompra').text(FormatoHgi.monto(valor_total, ptro_gen_valor_decimales));
+			}
+		});
+
 		var lista_detalles_pedido = [];
 		lista_detalles_pedido = JSON.parse(datos.StrDataCarroCompras);
 		$scope.DetallesPedidoComprador = lista_detalles_pedido;
