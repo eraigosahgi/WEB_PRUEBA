@@ -330,7 +330,7 @@
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					var linkAcuse = (options.data.RutaAcuse != null && options.data.RutaAcuse != "") ? '<a style="margin-left:8px; display: inline-block;"   href="' + options.data.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver Acuse"></a>' : ""
+					var linkAcuse = (options.data.RutaAcuse != null && options.data.RutaAcuse != "") ? '<a style="margin-left:8px; display: inline-block;"   href="' + options.data.RutaAcuse + '" target="_blank"; class="icon-file-pdf" title="ver Acuse"></a>' : ""
 					var linkXML = (options.data.RutaXML != null && options.data.RutaXML != "") ? '<a style="margin-left:8px; display: inline-block;"   href="' + options.data.RutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
 
 					$("<div>").append(
@@ -423,13 +423,30 @@
 			  	caption: "Mensaje",
 			  	dataField: "Mensaje",
 			  }, {
-			  	caption: "Ruta Acuse",
-			  	dataField: "RutaAcuse",
-			  	dataType: "string"
-			  }, {
-			  	caption: "Ruta XML",
-			  	dataField: "RutaXML",
-			  	dataType: "string"
+			  	caption: "Archivos",
+			  	width: "auto",
+			  	cellTemplate: function (container, options) {
+
+			  		var linkAcuse = (options.data.RutaAcuse != null && options.data.RutaAcuse != "") ? '<a style="margin-left:8px; display: inline-block;"   href="' + options.data.RutaAcuse + '" target="_blank"; class="icon-file-pdf" title="ver Acuse"></a>' : ""
+			  		var linkXML = (options.data.RutaXML != null && options.data.RutaXML != "") ? '<a style="margin-left:8px; display: inline-block;"   href="' + options.data.RutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
+
+			  		$("<div>").append(
+							$(linkAcuse).dxButton({
+								elementAttr: { title: "Vista Previa" },
+								onClick: function () {
+
+									window.open(options.data.RutaAcuse);
+
+								}
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					).append(
+							$(linkXML).dxButton({
+								onClick: function () {
+									window.open(options.data.RutaXML);
+								}
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					).append($("")).appendTo(container);
+			  	}
 			  }
 			]
 		});
