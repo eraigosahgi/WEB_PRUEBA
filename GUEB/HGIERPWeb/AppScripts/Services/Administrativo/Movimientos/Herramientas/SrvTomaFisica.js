@@ -68,5 +68,21 @@
     }
 
 
+    //Importar
+    this.ImportarArchivos = function (tabla, transaccion, documento, bodega, ruta_archivo) {
+        var datos = {
+            tabla: tabla,
+            transaccion: transaccion,
+            documento: documento,
+            bodega: bodega,
+            ruta_archivo: ruta_archivo,
+        }
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/Importar', data: datos, method: 'Post' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
 });

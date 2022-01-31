@@ -1,13 +1,16 @@
 ﻿using HGICtrlAdministrativo.Movimientos.Herramientas;
+using HGICtrlGeneral.Administrativo;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 
@@ -144,7 +147,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
             }
         }
         #endregion
-
 
 
         #endregion
@@ -346,6 +348,70 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
         }
         #endregion
+
+        #region Importar
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/TomaFisica/Importar")]
+        public HttpResponseMessage Importar(ObjImportar obj_importar)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_Procesos proceso_admin = new Ctrl_Procesos(auth);
+
+                string Mensaje = string.Empty;
+
+
+                Ctrl_TomaFisica _archivos = new Ctrl_TomaFisica(auth);
+
+
+                var archivos = _archivos.GuardarArchivo(obj_importar.tabla, obj_importar.ruta_archivo, Guid.NewGuid());
+
+                proceso_admin.ImportarProcesoExcel(obj_importar.tabla, obj_importar.transaccion, obj_importar.documento, obj_importar.bodega, archivos, ref Mensaje);
+
+                return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
+
+            }
+
+
+
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+
+
+
+
+        #endregion
+
+        public class ObjImportar
+        {
+
+            public string tabla { get; set; }
+
+            public string transaccion { get; set; }
+
+            public long documento { get; set; }
+
+            public string bodega { get; set; }
+
+            public string ruta_archivo { get; set; }
+
+
+        }
 
 
     }
