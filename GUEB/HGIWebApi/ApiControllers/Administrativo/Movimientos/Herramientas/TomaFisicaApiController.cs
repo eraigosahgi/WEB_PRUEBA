@@ -371,10 +371,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
                 proceso_admin.ImportarProcesoExcel(obj_importar.tabla, obj_importar.transaccion, obj_importar.documento, obj_importar.bodega, archivos, ref Mensaje);
 
+
+                if (Mensaje == "")
+                {
+
+                    Mensaje = "Importación de archivo Excel exitosa.";
+
+                }
+
                 return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
 
-            }
 
+            }
 
 
             catch (ExcepcionHgi e)
