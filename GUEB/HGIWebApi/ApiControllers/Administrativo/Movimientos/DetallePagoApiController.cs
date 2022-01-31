@@ -1,5 +1,6 @@
 ﻿using HGICtrlAdministrativo.Movimientos;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.ImpuestosUnidades;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -163,6 +164,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				foreach (var detalle_pago in lista_detalle_pagos)
 				{
 					detalle_pago.IntRegistro = _DetallePago.ConsultarConsecutivo(detalle_pago.IntTipoRecibo, detalle_pago.IntRecibo) + 1;
+					
 					TblDetallePagos TblDetallePagos = _DetallePago.Insertar(detalle_pago, true);
 				}
 

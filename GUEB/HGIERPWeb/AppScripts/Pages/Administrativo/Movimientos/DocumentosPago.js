@@ -1208,11 +1208,37 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 	$scope.TeclaEnterDocumentoPagosTransaccionesCtrl = function () {
 		SrvTransacciones.ConsultarConfiguracion(txt_hgi_DocumentosPago_Transaccion).then(function (datos) {
+
 			$("#lbl_documento_pago_ultimo_documento").text(datos.ultimo_consecutivo);
 			consecutivo_transaccion = datos.ultimo_consecutivo;
 			configuracion_recibo_documento_pago = datos;
 		});
 	}
+
+	$scope.TeclaEnterDocumentoDocumentoConceptoCtrl = function (index, valor) {
+		SrvConceptosPago.ObtenerPorCodigo(valor).then(function (data) {
+			window["Set_DocumentosPago_Detalle_Cuenta_" + index](data.Cuenta);
+			window["Set_DocumentosPago_Detalle_CuentaEQ_" + index](data.CuentaEquivalente);
+
+		});
+	}
+
+	$scope.TeclaEnterDocumentoPagoFormaDePagoBancoCtrl = function (index, valor) {
+		var naturaleza = (configuracion_recibo_documento_pago.pagos_tipo_pago) ? "2" : "1";
+		window["Set_DocumentosPago_Banco_Naturaleza_" + index](naturaleza);
+	}
+
+	$scope.TeclaEnterDocumentoTransaccionMovimientoCtrl = function (index, valor) {
+		window["Set_DocumentosPago_Detalle_Concepto_" + index](configuracion_recibo_documento_pago.concepto_pago);
+		var naturaleza = (configuracion_recibo_documento_pago.pagos_tipo_pago) ? "1" : "2";
+		window["Set_DocumentosPago_Detalle_Naturaleza_" + index](naturaleza);
+		setTimeout(function () {
+			$("#txtdocumento_detalle_pago_cursor_" + index).focus();
+		}, 1000);
+		
+	}
+
+
 
 	$scope.AsignarUltimoDocumento = function () {
 		$("#TxtDocumentosPago_Documento").dxNumberBox({ value: consecutivo_transaccion });
@@ -1323,7 +1349,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			{
 				caption: "",
 				dataField: "IdSeguridad",
-				width: "1px;",				
+				width: "1px;",
 				visible: false,
 				allowColumnResizing: false,
 				cellTemplate: function (container, options) {
@@ -1354,18 +1380,28 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						LargoCodigo: 12,
 						//LargoTexto: 7,
 						Ocultar_Lista: true,
-						Valor: options.data.Tr,
-						Contenedor: "gridDocumentos_DetallePago"
-						//Nombre_Function: "TeclaEnterDocumentosPago_Detalle_Tercero();",
-						//Grupo_Validacion: "ValidarGestionDocumentoDetallePagos_" + consecutivoPago,
+						//Valor: options.data.Tr,
+						Contenedor: "gridDocumentos_DetallePago",
+						Nombre_Function: "TeclaEnterDocumentoTransaccionMovimiento();",
+						Parametro: (options.row.rowIndex + 1)
 					}).then(function (Datos) {
 						$('<div>').append(Datos).appendTo(container);
 						var index = (options.row.rowIndex + 1);
+						//Asignar Valor
+						try {
+							$("#txt_filtro_DocumentosPago_Detalle_Transaccion_" + index).val(options.data.Tr);
+						} catch (e) {
+
+						}
+
 						$("#txt_filtro_DocumentosPago_Detalle_Transaccion_" + index).change(function (data) {
 							options.value = $(this).val();
 							options.data.Tr = $(this).val();
 							documento_detalle_pago_pendiente_Por_Actualizar(index);
-
+							var naturaleza = (configuracion_recibo_documento_pago.pagos_tipo_pago) ? "1" : "2";
+							//console.log("onchenge ");
+							//window["Set_DocumentosPago_Detalle_Naturaleza_" + index](naturaleza);
+							$scope.TeclaEnterDocumentoTransaccionMovimientoCtrl(index, naturaleza);
 						});
 
 						//$("#txt_filtro_DocumentosPago_Detalle_Transaccion_" + index).focusout(function (data) {
@@ -1425,7 +1461,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 							////Valida si el tercero cambio
 							var index = (options.row.rowIndex + 1);
 							var transaccion = $("#txt_filtro_DocumentosPago_Detalle_Tercero_" + index).val();
-							if (options.data.Tr != tercero) {
+							if (options.data.Tr != transaccion) {
 								documento_detalle_pago_pendiente_Por_Actualizar(index);
 							}
 						},
@@ -1471,11 +1507,19 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						index: Documento_Pago_Indice,
 						LargoCodigo: 12,
 						Ocultar_Lista: true,
-						Valor: options.data.Cpto,
-						Contenedor: "gridDocumentos_DetallePago"
+						//Valor: options.data.Cpto,
+						Contenedor: "gridDocumentos_DetallePago",
+						Nombre_Function: "TeclaEnterDocumentoPagoDocumentoConcepto();",
+						Parametro: (options.row.rowIndex + 1)
 					}).then(function (Datos) {
 						$('<div>').append(Datos).appendTo(container);
 						var index = (options.row.rowIndex + 1);
+
+						//Asignar Valor
+						$("#txt_filtro_DocumentosPago_Detalle_Concepto_" + index).val(options.data.Cpto);
+						//setTimeout(function () {
+						//	window["Set_DocumentosPago_Detalle_Concepto_" + index](options.data.Cpto);
+						//}, 5000);
 						$("#txt_filtro_DocumentosPago_Detalle_Concepto_" + index).change(function (data) {
 							options.value = $(this).val();
 							options.data.Cpto = options.value;
@@ -1504,11 +1548,23 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						index: Documento_Pago_Indice,
 						LargoCodigo: 12,
 						Ocultar_Lista: true,
-						Valor: (configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF,
+						//Valor: (configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF,
 						Contenedor: "gridDocumentos_DetallePago"
 					}).then(function (Datos) {
 						$('<div>').append(Datos).appendTo(container);
 						var index = (options.row.rowIndex + 1);
+
+						//Asignar Valor
+						try {
+							$("#txt_filtro_DocumentosPago_Detalle_Cuenta_" + index).val((configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF);
+						} catch (e) {
+
+						}
+
+						//setTimeout(function () {
+						//	window["Set_DocumentosPago_Detalle_Cuenta_" + index]((configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF);
+						//}
+						//, 2000);
 						$("#txt_filtro_DocumentosPago_Detalle_Cuenta_" + index).change(function (data) {
 							options.value = $(this).val();
 							if (configuracion_recibo_documento_pago.modo_contable_usuario == "0") {
@@ -1541,11 +1597,23 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						index: Documento_Pago_Indice,
 						LargoCodigo: 12,
 						Ocultar_Lista: true,
-						Valor: (configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? options.data.StrCuentaNIIF : options.data.StrCuentaPCGA,
+						//Valor: (configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? options.data.StrCuentaNIIF : options.data.StrCuentaPCGA,
 						Contenedor: "gridDocumentos_DetallePago"
 					}).then(function (Datos) {
 						$('<div>').append(Datos).appendTo(container);
 						var index = (options.row.rowIndex + 1);
+
+						//Asignar Valor
+						try {
+							$("#txt_filtro_DocumentosPago_Detalle_CuentaEQ_" + index).val((configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? options.data.StrCuentaNIIF : options.data.StrCuentaPCGA);
+						} catch (e) {
+
+						}
+						//setTimeout(function () {
+						//	window["Set_DocumentosPago_Detalle_CuentaEQ_" + index]((configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? options.data.StrCuentaNIIF : options.data.StrCuentaPCGA);
+						//}
+						//, 2000);
+
 						$("#txt_filtro_DocumentosPago_Detalle_CuentaEQ_" + index).change(function (data) {
 							options.value = $(this).val();
 							if (configuracion_recibo_documento_pago.modo_contable_usuario == "0") {
@@ -1577,11 +1645,20 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						index: Documento_Pago_Indice,
 						LargoCodigo: 12,
 						Ocultar_Lista: true,
-						Valor: options.data.N,
-						Contenedor: "gridDocumentos_DetallePago"
+						//Valor: options.data.N,
+						Contenedor: "gridDocumentos_DetallePago",
 					}).then(function (Datos) {
 						$('<div>').append(Datos).appendTo(container);
 						var index = (options.row.rowIndex + 1);
+						//Asignar Valor
+						try {
+							$("#txt_filtro_DocumentosPago_Detalle_Naturaleza_" + index).val(options.data.N);
+						} catch (e) {
+
+						}
+						//setTimeout(function () {
+						//	window["Set_DocumentosPago_Detalle_Naturaleza_" + index](options.data.N);
+						//}, 2000);
 						$("#txt_filtro_DocumentosPago_Detalle_Naturaleza_" + index).change(function (data) {
 							options.value = $(this).val();
 							options.data.N = options.value;
@@ -1833,26 +1910,26 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 					displayFormat: " {0} Total ",
 					valueFormat: "currency"
 				}]
-		, totalItems: [{
-			name: "Suma",
-			displayFormat: "{0}",
-			valueFormat: "currency",
-			summaryType: "custom"
+, totalItems: [{
+	name: "Suma",
+	displayFormat: "{0}",
+	valueFormat: "currency",
+	summaryType: "custom"
 
-		},
-		]
-		, calculateCustomSummary: function (options) {
-			if (options.name === "Suma") {
-				if (options.summaryProcess === "start") {
-					options.totalValue = 0;
-					$('#TotalDetalle').text("");
-				}
-				if (options.summaryProcess === "calculate") {
-					options.totalValue = options.totalValue + options.value.Valor;
-					$('#TotalDetalle').text("Total:  " + FormatoHgi.monto(options.totalValue).replace("$-", "-$"));
-				}
-			}
+},
+]
+, calculateCustomSummary: function (options) {
+	if (options.name === "Suma") {
+		if (options.summaryProcess === "start") {
+			options.totalValue = 0;
+			$('#TotalDetalle').text("");
 		}
+		if (options.summaryProcess === "calculate") {
+			options.totalValue = options.totalValue + options.value.Valor;
+			$('#TotalDetalle').text("Total:  " + FormatoHgi.monto(options.totalValue).replace("$-", "-$"));
+		}
+	}
+}
 			}
 
 		});
@@ -1995,18 +2072,25 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						LargoCodigo: 12,
 						//LargoTexto: 7,
 						Ocultar_Lista: true,
-						Valor: options.data.FPago,
-						Contenedor: "gridMovimiento_Bancario"
-						//Nombre_Function: "TeclaEnterDocumentosPago_Detalle_Tercero();",
-						//Grupo_Validacion: "ValidarGestionDocumentoDetallePagos_" + consecutivoBancoPago,
+						//Valor: options.data.FPago,
+						Contenedor: "gridMovimiento_Bancario",
+						Nombre_Function: "TeclaEnterDocumentoPagoFormaDePagoBanco();",
+						Parametro: (options.row.rowIndex + 1)
 					}).then(function (Datos) {
 						$('<div>').append(Datos).appendTo(container);
 						var index = (options.row.rowIndex + 1);
+						//Asignar Valor
+						try {
+							$("#txt_filtro_DocumentosPago_Detalle_FPago_" + index).val(options.data.FPago);
+						} catch (e) {
+
+						}
 						$("#txt_filtro_DocumentosPago_Detalle_FPago_" + index).change(function (data) {
 							options.value = $(this).val();
 							options.data.FPago = options.value;
 							documento_banco_pago_pendiente_Por_Actualizar(index);
-
+							var naturaleza = (configuracion_recibo_documento_pago.pagos_tipo_pago) ? "2" : "1";
+							window["Set_DocumentosPago_Banco_Naturaleza_" + index](naturaleza);
 						});
 					})
 				}
@@ -2032,11 +2116,17 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						LargoCodigo: 12,
 						//LargoTexto: 7,
 						Ocultar_Lista: true,
-						Valor: options.data.Banco,
+						//Valor: options.data.Banco,
 						Contenedor: "gridMovimiento_Bancario"
 					}).then(function (Datos) {
 						$('<div>').append(Datos).appendTo(container);
 						var index = (options.row.rowIndex + 1);
+						//Asignar Valor
+						try {
+							$("#txt_filtro_DocumentosPago_Detalle_Banco_" + index).val(options.data.Banco);
+						} catch (e) {
+
+						}
 						$("#txt_filtro_DocumentosPago_Detalle_Banco_" + index).change(function (data) {
 							options.value = $(this).val();
 							options.data.Banco = options.value;
@@ -2132,11 +2222,19 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						index: Documento_Banco_Pago_Indice,
 						LargoCodigo: 12,
 						Ocultar_Lista: true,
-						Valor: options.data.N,
+						//Valor: options.data.N,
 						Contenedor: "gridMovimiento_Bancario"
 					}).then(function (Datos) {
 						$('<div>').append(Datos).appendTo(container);
 						var index = (options.row.rowIndex + 1);
+						//Asigna el valor que viene de base de datos
+						//Asignar Valor
+						try {
+							$("#txt_filtro_DocumentosPago_Banco_Naturaleza_" + index).val(options.data.N);
+						} catch (e) {
+
+						}
+						
 						$("#txt_filtro_DocumentosPago_Banco_Naturaleza_" + index).change(function (data) {
 							options.value = $(this).val();
 							options.data.N = options.value;
@@ -2668,6 +2766,22 @@ function DocumenetosPagoIrAGestion() {
 	$("#PnlGestionDocumentosPago").show();
 	$("#PnlConsultaDocumentosPago").hide();
 	$("#txt_filtro_DocumentosPago_Transaccion").focus();
+}
+
+
+//Tecla Enter Documento Pago Documento Concepto
+function TeclaEnterDocumentoPagoDocumentoConcepto(parametro, valor) {
+
+	angular.element('#DocumentosPagoController').scope().TeclaEnterDocumentoDocumentoConceptoCtrl(parametro, valor);
+}
+
+function TeclaEnterDocumentoPagoFormaDePagoBanco(parametro, valor) {
+	angular.element('#DocumentosPagoController').scope().TeclaEnterDocumentoPagoFormaDePagoBancoCtrl(parametro, valor);
+}
+
+
+function TeclaEnterDocumentoTransaccionMovimiento(parametro, valor) {
+	angular.element('#DocumentosPagoController').scope().TeclaEnterDocumentoTransaccionMovimientoCtrl(parametro, valor);
 }
 
 

@@ -378,7 +378,15 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento.IntNeto = documento.IntTotal;
 
 				Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
-				TblRetRegimen perfil_tributario = _perfil.ObtenerImptosTransacion(transaccion, documento.TblTerceros);
+
+				TblTerceros tercero_regimen = new TblTerceros();
+				if (documento.TblTerceros == null)
+				{
+					Ctrl_Terceros ctrl_tercero = new Ctrl_Terceros(autenticacion);
+					tercero_regimen = ctrl_tercero.Consultar(documento.StrTercero);					
+				}
+
+				TblRetRegimen perfil_tributario = _perfil.ObtenerImptosTransacion(transaccion, (documento.TblTerceros == null) ? tercero_regimen : documento.TblTerceros);
 
 				if (perfil_tributario != null)
 				{
@@ -418,9 +426,9 @@ namespace HGICtrlAdministrativo.Movimientos
 					documento.IntRetIca = Convert.ToDecimal(FworkHgi.Cl_FuncionesBD.GetRetenciondeIca(documento.IntTransaccion, documento.IntDocumento, Convert.ToDouble(documento.IntSubtotal), 0, documento.StrSucursal, documento.StrTercero));
 				}
 				catch (Exception)
-				{					
+				{
 				}
-								
+
 
 			}
 			catch (ExcepcionHgi e)

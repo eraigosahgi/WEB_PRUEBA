@@ -881,7 +881,8 @@ namespace HGIWebApi.ApiControllers
 					punto_venta = ((transaccion.IntPuntoVenta == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
 					//Permite Ajuste en Inventario(Proceso de toma Fisica)
 					permite_ajuste = ((transaccion.IntPermiteAjuste == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
-					compra_electronica = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.CompraElectronica.GetHashCode()) ? true : false
+					compra_electronica = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.CompraElectronica.GetHashCode()) ? true : false,
+					concepto_pago = transaccion.StrConceptoPago
 				};
 
 				//Respuesta exitosa

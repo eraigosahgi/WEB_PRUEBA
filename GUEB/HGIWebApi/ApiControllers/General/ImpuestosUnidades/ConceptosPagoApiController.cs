@@ -99,10 +99,14 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 				TblConceptosPago concepto = _concepto.Consultar(codigo);
 
+				var modo_contable = auth.App_Parametros.UsuarioModoContable;
+
 				var resultado = new
 				{
 					Codigo = concepto.StrIdConceptoPago,
 					Descripcion = concepto.StrDescripcion,
+					Cuenta = (modo_contable == 0) ? concepto.StrCuentaPCGA : concepto.StrCuentaNIIF,
+					CuentaEquivalente = (modo_contable == 0) ? concepto.StrCuentaNIIF : concepto.StrCuentaPCGA,					
 				};
 
 

@@ -18,7 +18,7 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 
 .service('SrvComboTabla', function ($location, $q) {
 	this.ObtenerFiltro = function (data) {
-		var Titulo, Nombre, Icono, Tecla, urlapi, urlapi2, urlapi3, Campo_Codigo, Campo_Descripcion, Campo_Seguridad, ValidarVacio, index, LargoCodigo, LargoTexto, Nombre_Function, Ocultar_Lista, Grupo_Validacion, TextoLibre, Valor, Contenedor;
+		var Titulo, Nombre, Icono, Tecla, urlapi, urlapi2, urlapi3, Campo_Codigo, Campo_Descripcion, Campo_Seguridad, ValidarVacio, index, LargoCodigo, LargoTexto, Nombre_Function, Ocultar_Lista, Grupo_Validacion, TextoLibre, Valor, Contenedor, Parametro;
 
 
 		Titulo = (data.Titulo == undefined || data.Titulo == "") ? data.Nombre : data.Titulo;
@@ -44,7 +44,7 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 		Valor_Campo = (data.Valor == undefined) ? "" : data.Valor;
 		Nombre_Function = Nombre_Function.replace('();', '');
 		Contenedor = (data.Contenedor == undefined) ? "r" : data.Contenedor;
-
+		Parametro = (data.Parametro == undefined) ? "" : data.Parametro;
 		//if(Datos_Control!=undefined){Actualiza_Maestro_' + Nombre + '(Datos_Control)} 
 		var Datos_hgi_full = {
 			Titulo: Titulo,
@@ -66,7 +66,8 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 			Campo_es_Filtro: Campo_es_Filtro,
 			Mensaje_Validacion: Mensaje_Validacion,
 			TextoLibre: TextoLibre,
-			Valor: Valor
+			Valor: Valor,
+			Parametro: Parametro
 		};
 
 		var datos_full = JSON.stringify(Datos_hgi_full);
@@ -389,7 +390,8 @@ function Campo_Valido(datos, valor, nombre_funcion) {
 		setTimeout(function () {
 			try {
 				if (datos.Nombre_Function != "" && datos.Nombre_Function != undefined) {
-					nombre_funcion();
+
+					nombre_funcion(datos.Parametro, valor);
 				}
 			} catch (e) {
 

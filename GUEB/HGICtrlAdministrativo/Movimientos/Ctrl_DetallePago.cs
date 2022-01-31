@@ -185,6 +185,8 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				}
 
+				objeto.StrConcepto = transaccion_pago.StrConceptoPago;
+
 
 				objeto_retorno = this.Add(objeto);
 			}
