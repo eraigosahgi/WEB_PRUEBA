@@ -567,15 +567,15 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntPrecioUnitario = 1;
 
                     //Defecto
-                    objeto.StrTerceroDef = "0";
-                    objeto.StrFPAnticiposDef = "0";
-                    objeto.StrBodegaDef = "0";
-                    objeto.StrBodegaDDef = "0";
-                    objeto.StrSucursalesDef = "0";
-                    objeto.StrCCostoDef = "0";
-                    objeto.StrSubCCostoDef = "0";
-                    objeto.StrTransaccionDef = "0";
-                    objeto.StrFormaDePagoDef = "0";
+                    //objeto.StrTerceroDef = "0";
+                    //objeto.StrFPAnticiposDef = "0";
+                    //objeto.StrBodegaDef = "0";
+                    //objeto.StrBodegaDDef = "0";
+                    //objeto.StrSucursalesDef = "0";
+                    //objeto.StrCCostoDef = "0";
+                    //objeto.StrSubCCostoDef = "0";
+                    //objeto.StrTransaccionDef = "0";
+                    //objeto.StrFormaDePagoDef = "0";
 
                 };
 
