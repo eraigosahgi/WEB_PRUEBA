@@ -1,0 +1,1 @@
+﻿app.controller('ContabilidadController', function ContabilidadControllers($scope, $rootScope, $location, SrvContabilidad) { });

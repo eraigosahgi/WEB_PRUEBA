@@ -178,6 +178,10 @@ app.config(function ($routeProvider) {
 
    /*INTERFAZ*/
 
+	.when("/Contabilidad", {
+	    templateUrl: '/Views/Pages/General/Interfaz/Contabilidad.html'
+	})
+
 	.when("/Archivos", {
 		templateUrl: '/Views/Pages/General/Interfaz/Archivos.html'
 	})

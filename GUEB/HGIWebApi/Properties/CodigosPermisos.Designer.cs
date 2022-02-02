@@ -97,6 +97,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310541.
+        /// </summary>
+        internal static string AdminContabilidad {
+            get {
+                return ResourceManager.GetString("AdminContabilidad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 231053.
         /// </summary>
         internal static string Administracion {
