@@ -115,7 +115,26 @@ namespace HGICtrlGeneral.Administrativo
         }
 
 
+		/// <summary>
+		/// Proceso para intefazar a contabilidad desde al admin
+		/// </summary>
+		/// <param name="transaccion">* todo o se indica la transaccion que se requiere</param>
+		/// <param name="grupo"></param>
+		public void InterfazContable(string transaccion, int grupo)
+		{
 
-    }
+			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+			if (string.IsNullOrWhiteSpace(transaccion))
+				transaccion = "*";
+
+			proceso_admin.ContabilizarHappgi(transaccion, grupo);
+
+		}
+
+
+
+	}
 
 }
