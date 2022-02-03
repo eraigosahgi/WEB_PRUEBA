@@ -129,7 +129,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				if (doc_cartera == null)
 				{
-					throw new ApplicationException(string.Format("Documento {0} no existe para la transacción {1}", objeto.IntDocumento, objeto.IntTransaccion));
+					throw new ApplicationException(string.Format("Documento {0} no existe para la transacción {1}, desea crearlo?", objeto.IntDocumento, objeto.IntTransaccion));
 				}
 				//Ubico el registro mas alto y le sumamos uno para que tenga orden				
 				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
@@ -144,48 +144,50 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrCuentaPCGA = (string.IsNullOrEmpty(objeto.StrCuentaPCGA)) ? "0" : objeto.StrCuentaPCGA;
 				objeto.StrCuentaNIIF = (string.IsNullOrEmpty(objeto.StrCuentaNIIF)) ? "0" : objeto.StrCuentaNIIF;
 
-				if (descarga == true)
-				{
+				//if (descarga == true)
+				//{
 
-					switch (transaccion_pago.IntOrigenConceptoPago)
-					{
-						case 0:
-							objeto.StrConcepto = (string.IsNullOrEmpty(doc_cartera.TblClases.StrConcepto) || doc_cartera.TblClases.StrConcepto.Equals("0")) ? transaccion_pago.StrConceptoPago : doc_cartera.TblClases.StrConcepto;
+				//	switch (transaccion_pago.IntOrigenConceptoPago)
+				//	{
+				//		case 0:
+				//			objeto.StrConcepto = (string.IsNullOrEmpty(doc_cartera.TblClases.StrConcepto) || doc_cartera.TblClases.StrConcepto.Equals("0")) ? transaccion_pago.StrConceptoPago : doc_cartera.TblClases.StrConcepto;
 
-							break;
+				//			break;
 
-						case 1:
-							//Cartera por Tipo 
+				//		case 1:
+				//			//Cartera por Tipo 
 
-							break;
+				//			break;
 
-						case 2:
-							//Cartera por Grupo
+				//		case 2:
+				//			//Cartera por Grupo
 
-							break;
+				//			break;
 
-						default:
-							break;
-					}
+				//		default:
+				//			break;
+				//	}
 
-					Ctrl_ConceptosPago _concepto = new Ctrl_ConceptosPago(autenticacion);
-					TblConceptosPago concepto = new TblConceptosPago();
-					concepto = _concepto.Consultar(objeto.StrConcepto);
+					
 
-					objeto.StrCuentaPCGA = concepto.StrCuentaPCGA;
-					objeto.StrCuentaNIIF = concepto.StrCuentaNIIF;
-
-					//si al descargar la cartera la transaccion aplica a cxc  toma naturaleza 2
-					if (transaccion_documento.IntCxC == 1)
-						objeto.IntNaturaleza = 2;
-
-					//si al descargar la cartera la transaccion aplica a cXP  toma naturaleza 1 
-					if (transaccion_documento.IntCxP == 1)
-						objeto.IntNaturaleza = 1;
-
-				}
+				//}
 
 				objeto.StrConcepto = transaccion_pago.StrConceptoPago;
+
+				Ctrl_ConceptosPago _concepto = new Ctrl_ConceptosPago(autenticacion);
+				TblConceptosPago concepto = new TblConceptosPago();
+				concepto = _concepto.Consultar(objeto.StrConcepto);
+
+				objeto.StrCuentaPCGA = concepto.StrCuentaPCGA;
+				objeto.StrCuentaNIIF = concepto.StrCuentaNIIF;
+
+				//si al descargar la cartera la transaccion aplica a cxc  toma naturaleza 2
+				if (transaccion_documento.IntCxC == 1)
+					objeto.IntNaturaleza = 2;
+
+				//si al descargar la cartera la transaccion aplica a cXP  toma naturaleza 1 
+				if (transaccion_documento.IntCxP == 1)
+					objeto.IntNaturaleza = 1;
 
 
 				objeto_retorno = this.Add(objeto);

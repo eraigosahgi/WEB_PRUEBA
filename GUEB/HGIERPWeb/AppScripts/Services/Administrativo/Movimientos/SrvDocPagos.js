@@ -70,7 +70,7 @@ app.service('SrvDocPagos', function ($http, $location, $q) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DetallePago/Insertar/', data: datos, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			ErrorGeneral(response.data);
+			
 			return $q.reject(response.data);
 		});
 	}

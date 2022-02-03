@@ -76,6 +76,18 @@
 		});
 	}
 
+	//Guardar Documento
+	this.GuardarDesdeDetallePago = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/InsertarDesdeDetallePago/', data: datos, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	
+
 	//Editar  Documento
 	this.Editar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Actualizar/', data: datos, method: 'Put' }).then(function (response) {

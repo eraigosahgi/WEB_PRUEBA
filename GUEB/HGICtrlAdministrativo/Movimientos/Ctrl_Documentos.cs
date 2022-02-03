@@ -179,6 +179,137 @@ namespace HGICtrlAdministrativo.Movimientos
 			return objeto;
 		}
 
+
+		public TblDocumentos GuardarDocumentoDesdePago(TblDocumentos objeto)
+		{
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				if (autenticacion.App_Parametros != null)
+					objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				else
+					objeto.IntEmpresa = 1;
+
+				if (string.IsNullOrWhiteSpace(objeto.IntBodega))
+					objeto.IntBodega = "0";
+
+				objeto.IntVinculado = "0";
+				objeto.StrTerceroAux = "0";
+				objeto.StrProductoP = "0";
+				objeto.StrLoteP = "0";
+				objeto.StrUsuarioGra = this.autenticacion.App_Usuario;
+				objeto.StrTipoCartera = "0";
+				objeto.DatFechaGra = Cl_Fecha.GetFecha();
+				objeto.DatFeclDescuentoFin = objeto.DatFecha;
+				objeto.StrOportunidad = "0";
+
+				if (string.IsNullOrWhiteSpace(objeto.StrDVendedor))
+					objeto.StrDVendedor = "0";
+
+				objeto.StrTransportador = "0";
+
+				if (string.IsNullOrWhiteSpace(objeto.IntBodegaDes))
+					objeto.IntBodegaDes = "0";
+				objeto.IntCaja = "0";
+				objeto.StrCCosto = "0";// (!string.IsNullOrWhiteSpace(objeto.StrCCosto) || !objeto.StrCCosto.Equals("0")) ? objeto.StrCCosto : "0";
+				objeto.StrSubCCosto = "0";//(!string.IsNullOrWhiteSpace(objeto.StrSubCCosto) || !objeto.StrSubCCosto.Equals("0")) ? objeto.StrSubCCosto : "0";
+				objeto.StrSucursal = "0";// (!string.IsNullOrWhiteSpace(objeto.StrSucursal) || !objeto.StrSucursal.Equals("0")) ? objeto.StrSucursal : "0";
+				objeto.StrCampo1 = "0";
+				objeto.StrClase = "0";
+				objeto.StrLocal = "0";
+				objeto.StrFacturaECufe = "0";
+				objeto.IntPasoCupo = 0;
+
+				objeto.StrFormaDePagoDian = (!string.IsNullOrWhiteSpace(objeto.StrFormaDePagoDian)) ? objeto.StrFormaDePagoDian
+					: (objeto.TblTransacciones != null) ? objeto.TblTransacciones.StrFormaDePagoDef : "0";
+
+				objeto.StrConceptoDocAdicional = (!string.IsNullOrWhiteSpace(objeto.StrConceptoDocAdicional)) ? objeto.StrConceptoDocAdicional
+					: (objeto.TblTransacciones != null) ? objeto.TblTransacciones.StrConceptoDocAdicionalDef : "0";
+
+				objeto.StrParametroDoc = "0";
+				objeto.StrTipoEvento = "0";
+				objeto.IntAno = this.autenticacion.App_Parametros.UsuarioAnyo;
+				objeto.IntPeriodo = this.autenticacion.App_Parametros.UsuarioPeriodo;
+				objeto.IntAnoCartera = objeto.IntAno;
+				objeto.IntPeriodoCartera = objeto.IntPeriodo;
+				objeto.IdSeguridad = Guid.NewGuid();
+
+				objeto.IntTranAux = "0";
+				//objeto.DatFecha = Cl_Fecha.GetFecha();
+				//objeto.DatVencimiento = objeto.DatFecha;
+				objeto.DatFecha1 = Cl_Fecha.GetFecha();
+				objeto.DatFecha2 = Cl_Fecha.GetFecha();
+				objeto.DatFecha3 = Cl_Fecha.GetFecha();
+				objeto.DatFecha4 = Cl_Fecha.GetFecha();
+				objeto.DatFechaGra = Cl_Fecha.GetFecha();
+				objeto.DatVencimientoPuntos = Cl_Fecha.GetFecha();
+				objeto.DatFeclDescuentoFin = Cl_Fecha.GetFecha();
+				//objeto.IntConceptoNotasDian = 0;
+				objeto.StrReferencia = "0";
+
+
+				Ctrl_Transacciones ctrl_T = new Ctrl_Transacciones(autenticacion);
+
+
+				//Se valida si debe mostrar las observaciones que tiene el tercero segun la parametrizacion de la transaccion.
+				int observacion_tercero = ctrl_T.Consultar(objeto.IntTransaccion).IntObservacionTercero;
+
+				if (observacion_tercero == 1)
+				{
+					Ctrl_Terceros ctrl_tercero = new Ctrl_Terceros(autenticacion);
+					objeto.StrObservaciones = ctrl_tercero.Consultar(objeto.StrTercero).StrOtrosDatos;
+				}
+
+				objeto.StrMoneda = "0";
+				objeto.StrReferencia1 = "0";
+				objeto.StrReferencia2 = "0";
+				objeto.StrReferencia3 = "0";
+				objeto.StrPlazo = "0";
+				objeto.IntCartera = 1;
+				objeto.IntCuotas = 1;
+				objeto.IntIntervaloCuotas = 1;
+				objeto.IntCaja = "1";
+
+
+
+				//Validaciones
+				//**Periodo
+				Ctrl_Calendario _calendario = new Ctrl_Calendario(autenticacion);
+				var datos_calendario = _calendario.Consultar(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo);
+				if (objeto.DatFecha < datos_calendario.DatFechaInicial || objeto.DatFecha > datos_calendario.DatFechaFinal)
+				{
+					throw new ApplicationException("Fecha no pertenece al Periodo");
+				}
+				//Consecutivo
+				int maneja_consecutivo = ctrl_T.Consultar(objeto.IntTransaccion).IntManConsecutivo;
+
+				//Si la transaccion maneja consecutivo
+				if (maneja_consecutivo == 1 )
+				{
+					//Numero del consecutivo
+					var numero_consecutivo = ConsultarDocumentoConsecutivo(objeto.IntTransaccion) + 1;
+					//Validamos si es diferente al que corresponde
+					if (objeto.IntDocumento != numero_consecutivo)
+					{
+						//Error indicando que el consecutivo no corresponde a la transacción
+						throw new ApplicationException(string.Format("El consecutivo: {0} de la Transacción: {1} es Invalido", objeto.IntDocumento, objeto.IntTransaccion));
+					}
+				}
+
+				///Guarda el documento
+				objeto = this.Add(objeto);
+
+			}
+			catch (Exception e)
+			{
+				throw e;
+			}
+
+			return objeto;
+		}
 		/// <summary>
 		/// Actualizar
 		/// </summary>
@@ -383,7 +514,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (documento.TblTerceros == null)
 				{
 					Ctrl_Terceros ctrl_tercero = new Ctrl_Terceros(autenticacion);
-					tercero_regimen = ctrl_tercero.Consultar(documento.StrTercero);					
+					tercero_regimen = ctrl_tercero.Consultar(documento.StrTercero);
 				}
 
 				TblRetRegimen perfil_tributario = _perfil.ObtenerImptosTransacion(transaccion, (documento.TblTerceros == null) ? tercero_regimen : documento.TblTerceros);

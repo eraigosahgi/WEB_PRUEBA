@@ -573,7 +573,7 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 	//Consulta Inicial de pagos
 	ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
 });
-app.controller('DocumentosPagoController', function DocumentosPagoController($scope, $rootScope, $location, SrvComboTabla, SrvDocPagos, SrvTerceros, SrvTransacciones, SrvConceptosPago, SrvPlanContable, SrvDocPagos, SrvDatosFijos, SrvFormasPago, SrvBancos) {
+app.controller('DocumentosPagoController', function DocumentosPagoController($scope, $rootScope, $location, SrvComboTabla, SrvDocPagos, SrvTerceros, SrvTransacciones, SrvConceptosPago, SrvPlanContable, SrvDocPagos, SrvDatosFijos, SrvFormasPago, SrvBancos, SrvDocumentos) {
 
 
 	var now = new Date().toDateString();
@@ -1235,7 +1235,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		setTimeout(function () {
 			$("#txtdocumento_detalle_pago_cursor_" + index).focus();
 		}, 1000);
-		
+
 	}
 
 
@@ -1289,7 +1289,9 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						try {
 							var datos = $("#txtdocumento_detalle_pago_Boton_" + registro_anterior);
 							if (datos[0].accessKey == "si") {
-								ActualizarDocumentoDetallePago(e.rows[e.prevRowIndex].data, registro_anterior);
+								if (e.rows[e.prevRowIndex].data.Doc > 0) {
+									ActualizarDocumentoDetallePago(e.rows[e.prevRowIndex].data, registro_anterior);
+								}
 							}
 						} catch (e) {
 						}
@@ -2234,7 +2236,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						} catch (e) {
 
 						}
-						
+
 						$("#txt_filtro_DocumentosPago_Banco_Naturaleza_" + index).change(function (data) {
 							options.value = $(this).val();
 							options.data.N = options.value;
@@ -2502,6 +2504,11 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 					, 1000);
 
 			}, function (response) {
+				if (response.indexOf("desea crearlo") > -1) {
+					LoadSwalConfirm('error', 'Proceso', 'Documento no existe, desea crearlo?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', CrearDocumentoNuevo, detalle);
+				} else {
+					ErrorGeneral(response);
+				}
 				guardando_detalle_pago_en_proceso = false;
 			});
 		} else {
@@ -2519,6 +2526,18 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			});
 		}
 
+	}
+
+	//Crear Documento
+	function CrearDocumentoNuevo(documento) {
+		console.log("Creando documento.....", documento);
+
+		documento.StrTercero = txt_hgi_DocumentosPago_Tercero;
+		documento.DatFecha = $("#TxtDocumentosPago_Fecha").dxDateBox("instance").option().value;
+		documento.DatVencimiento = $("#TxtDocumentosPago_Fecha").dxDateBox("instance").option().value;
+		SrvDocumentos.GuardarDesdeDetallePago(documento).then(function (data) {
+			console.log("Creo documento.....", documento);
+		});
 	}
 
 	//Actualizar Documento Banco Pago
