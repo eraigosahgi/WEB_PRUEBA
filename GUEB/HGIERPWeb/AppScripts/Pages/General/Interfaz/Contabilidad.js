@@ -89,7 +89,7 @@ app.controller('ContabilidadController', function ContabilidadControllers($scope
                     }
 
                     SrvContabilidad.Obtener(txt_hgi_Contabilidad_Transaccion, Datos_Contabilidad_Grupo).then(function (data) {
-                        LoadSwalBasic('info', 'Notificación', 'Proceso finalizado', 'btn btn-primary', 'Aceptar');
+                        LoadSwalBasic('warning', 'Notificación', 'Proceso finalizado.', 'btn btn-warning', 'Aceptar');
 
                     });
 
