@@ -450,14 +450,15 @@ namespace HGIData.Modelo
         public virtual DbSet<TmpMovCaja> TmpMovCaja { get; set; }
         public virtual DbSet<TmpProductos> TmpProductos { get; set; }
         public virtual DbSet<cdr> cdr { get; set; }
+        public virtual DbSet<dtproperties> dtproperties { get; set; }
         public virtual DbSet<QryFactor> QryFactor { get; set; }
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
-        public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
         public virtual DbSet<QryConDetalleDocumentosNIIF> QryConDetalleDocumentosNIIF { get; set; }
         public virtual DbSet<QryConDetalleDocumentosPCGA> QryConDetalleDocumentosPCGA { get; set; }
         public virtual DbSet<QryConDetalleDocumentosSalNIIF> QryConDetalleDocumentosSalNIIF { get; set; }
         public virtual DbSet<QryConDetalleDocumentosSalPCGA> QryConDetalleDocumentosSalPCGA { get; set; }
+        public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {
