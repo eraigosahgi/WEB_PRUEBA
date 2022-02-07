@@ -81,6 +81,14 @@ AppPagoElectronicoExterno.controller('ControllerPagoElectronicoExterno', functio
 		validationRules: [{
 			type: "required",
 			message: "El campo Teléfono/Celular es requerido."
+		}, {
+			type: 'stringLength',
+			min: 7,
+			message: 'Teléfono invalido, debe tener minimo 7 caracteres',
+		}, {
+			type: 'stringLength',
+			max: 10,
+			message: 'Teléfono invalido, debe tener maximo 10 caracteres',
 		}]
 	});
 
