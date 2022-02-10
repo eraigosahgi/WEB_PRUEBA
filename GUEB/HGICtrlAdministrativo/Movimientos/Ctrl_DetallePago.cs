@@ -144,51 +144,28 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrCuentaPCGA = (string.IsNullOrEmpty(objeto.StrCuentaPCGA)) ? "0" : objeto.StrCuentaPCGA;
 				objeto.StrCuentaNIIF = (string.IsNullOrEmpty(objeto.StrCuentaNIIF)) ? "0" : objeto.StrCuentaNIIF;
 
-				//if (descarga == true)
-				//{
+				//Si estan descargand un pago, debe colocar concepto y cuentas por defecto.
+				if (descarga == true)
+				{
 
-				//	switch (transaccion_pago.IntOrigenConceptoPago)
-				//	{
-				//		case 0:
-				//			objeto.StrConcepto = (string.IsNullOrEmpty(doc_cartera.TblClases.StrConcepto) || doc_cartera.TblClases.StrConcepto.Equals("0")) ? transaccion_pago.StrConceptoPago : doc_cartera.TblClases.StrConcepto;
+					objeto.StrConcepto = transaccion_pago.StrConceptoPago;
 
-				//			break;
+					Ctrl_ConceptosPago _concepto = new Ctrl_ConceptosPago(autenticacion);
+					TblConceptosPago concepto = new TblConceptosPago();
+					concepto = _concepto.Consultar(objeto.StrConcepto);
 
-				//		case 1:
-				//			//Cartera por Tipo 
+					objeto.StrCuentaPCGA = concepto.StrCuentaPCGA;
+					objeto.StrCuentaNIIF = concepto.StrCuentaNIIF;
 
-				//			break;
+					//si al descargar la cartera la transaccion aplica a cxc  toma naturaleza 2
+					if (transaccion_documento.IntCxC == 1)
+						objeto.IntNaturaleza = 2;
 
-				//		case 2:
-				//			//Cartera por Grupo
+					//si al descargar la cartera la transaccion aplica a cXP  toma naturaleza 1 
+					if (transaccion_documento.IntCxP == 1)
+						objeto.IntNaturaleza = 1;
 
-				//			break;
-
-				//		default:
-				//			break;
-				//	}
-
-					
-
-				//}
-
-				objeto.StrConcepto = transaccion_pago.StrConceptoPago;
-
-				Ctrl_ConceptosPago _concepto = new Ctrl_ConceptosPago(autenticacion);
-				TblConceptosPago concepto = new TblConceptosPago();
-				concepto = _concepto.Consultar(objeto.StrConcepto);
-
-				objeto.StrCuentaPCGA = concepto.StrCuentaPCGA;
-				objeto.StrCuentaNIIF = concepto.StrCuentaNIIF;
-
-				//si al descargar la cartera la transaccion aplica a cxc  toma naturaleza 2
-				if (transaccion_documento.IntCxC == 1)
-					objeto.IntNaturaleza = 2;
-
-				//si al descargar la cartera la transaccion aplica a cXP  toma naturaleza 1 
-				if (transaccion_documento.IntCxP == 1)
-					objeto.IntNaturaleza = 1;
-
+				}
 
 				objeto_retorno = this.Add(objeto);
 			}
