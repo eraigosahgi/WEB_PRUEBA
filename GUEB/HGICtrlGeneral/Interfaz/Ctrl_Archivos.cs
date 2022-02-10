@@ -47,8 +47,11 @@ namespace HGICtrlGeneral.Interfaz
 
                 string url_archivos = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaArchivosImportar");
 
+                string ruta_sin_archivo = string.Format("{0}\\{1}", url_archivos, auth.Empresa_Identificacion);
 
                 string ruta = string.Format("{0}\\{1}\\{2}_{3}.xls", url_archivos, auth.Empresa_Identificacion, tabla, auth.App_Usuario);
+
+
                 //Validamos que 
 
                 if (!string.IsNullOrEmpty(File))
@@ -56,6 +59,9 @@ namespace HGICtrlGeneral.Interfaz
                     var archivo_base64 = File.Split(',')[1];
                     byte[] bytes = Convert.FromBase64String(archivo_base64);
 
+
+                    //Crear carpeta
+                    Cl_Directorio.CrearDirectorio(ruta_sin_archivo);
 
 
                     //Eliminar el archivo
@@ -65,6 +71,7 @@ namespace HGICtrlGeneral.Interfaz
                         FileInfo file = new FileInfo(ruta);
                         file.Delete();
                     }
+
 
                     System.IO.FileStream stream = new FileStream(ruta, FileMode.CreateNew);
                     System.IO.BinaryWriter writer = new BinaryWriter(stream);
@@ -186,7 +193,6 @@ namespace HGICtrlGeneral.Interfaz
 
 
         #endregion
-
 
 
     }
