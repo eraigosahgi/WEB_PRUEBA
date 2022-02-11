@@ -1422,7 +1422,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                     caption: "Nombre1",
                     dataField: "StrNombre1",
                     dataType: "string",
-                    validationRules: [{ type: "required", message: 'El primer nombre es obligatorio.', }]
+                    //validationRules: [{ type: "required", message: 'El primer nombre es obligatorio.', }]
 
                 }, {
                     caption: "Nombre2",
