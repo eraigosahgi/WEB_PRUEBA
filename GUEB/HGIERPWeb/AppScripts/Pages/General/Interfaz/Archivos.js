@@ -12,7 +12,7 @@ Datos_Archivos_Ruta
 
 app.controller('ArchivosController', function ArchivosController($scope, $rootScope, $location, SrvArchivos) {
 
-
+    var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
 
     //Se definen titulos para la pagina y su ubicación
@@ -181,7 +181,6 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
                     SrvArchivos.Importar(Datos_Archivos_Actualizar, Datos_Archivos_tabla_afectar, Datos_Archivos_Ruta).then(function (data) {
 
-
                         //Respuesta de la importación del archivo
                         //LoadSwalConfirm('success', 'Notificación', data, 'btn btn-success', 'Aceptar');
                         alert(data);
@@ -192,7 +191,9 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
                             console.log(data);
 
-                            var blob = new Blob([data]); var link = document.createElement('a'); link.href = window.URL.createObjectURL(blob); link.download = "nmarinLog.txt"; link.click();
+                            var ArchivoDescargado = datos_usuario[0].StrIdUsuario;
+
+                            var blob = new Blob([data]); var link = document.createElement('a'); link.href = window.URL.createObjectURL(blob); link.download = ArchivoDescargado + "Log.txt"  ; link.click();
 
 
                         });

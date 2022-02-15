@@ -194,6 +194,36 @@ namespace HGICtrlGeneral.Interfaz
 
         #endregion
 
+        #region Ruta_Descarga_ArchivoExcel
+        public string Descarga_ArchivoExcel()
+        {
+            try
+            {
+
+                string url_archivos = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaArchivosImportar");
+
+                string ruta = string.Format("{0}\\{1}\\{2}Log.txt", url_archivos, auth.Empresa_Identificacion, auth.App_Usuario);
+
+
+                return ruta;
+
+            }
+            catch (Exception e)
+            {
+                string error = e.Message;
+
+                throw new ApplicationException(e.Message);
+
+
+            }
+
+        }
+
+
+        #endregion
+
+
+
 
     }
 }

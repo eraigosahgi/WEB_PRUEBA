@@ -195,15 +195,22 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
         #endregion
 
         #region DescargarArchivo
-        [AllowAnonymous]
-        [Route("api/Archivos/getfile")]
+        [JwtAuthentication]
         [HttpGet]
+        [Route("api/Archivos/getfile")]
         public HttpResponseMessage getfile()
         {
+            ActualizarPermisoAplicacion();
+
             HttpResponseMessage result = null;
             //var localFilePath = HttpContext.Current.Server.MapPath("~/nmarinLog.txt");
-             var localFilePath = @"E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIWebApi\Importar\1001244769\nmarinLog.txt";
+            //var localFilePath = @"E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIWebApi\Importar\1001244769\nmarinLog.txt";
 
+            ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+            HGICtrlGeneral.Interfaz.Ctrl_Archivos _archivos = new HGICtrlGeneral.Interfaz.Ctrl_Archivos(auth);
+
+            var localFilePath = _archivos.Descarga_ArchivoExcel();
 
 
             if (!File.Exists(localFilePath))
@@ -216,7 +223,10 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                 result = Request.CreateResponse(HttpStatusCode.OK);
                 result.Content = new StreamContent(new FileStream(localFilePath, FileMode.Open, FileAccess.Read));
                 result.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment");
-                result.Content.Headers.ContentDisposition.FileName = "nmarinLog.txt";
+
+                var Archivo = string.Format("{0}Log.txt", auth.App_Usuario);
+
+                result.Content.Headers.ContentDisposition.FileName = Archivo;
             }
 
             return result;
