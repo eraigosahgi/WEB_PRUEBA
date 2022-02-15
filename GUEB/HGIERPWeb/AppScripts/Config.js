@@ -474,7 +474,12 @@ function ColocarEstadoEmail(Estado, Descripcion, DescEstado, IdSeguridad) {
 
 
 function ErrorGeneral(response) {
-	LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
+	try {
+		LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
+	} catch (e) {
+		var mensaje = response.InnerException.ExceptionMessage;
+		LoadSwalBasic('warning', 'Notificación', mensaje, 'btn btn-warning', 'Aceptar');
+	}
 }
 
 

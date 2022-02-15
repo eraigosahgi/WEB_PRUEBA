@@ -1,4 +1,5 @@
 ﻿using HGICtrlAdministrativo.Movimientos;
+using HGICtrlAdministrativo.Productos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -519,6 +520,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				habilitar_btnajuste = true;
 			}
 
+			Ctrl_Productos _producto = new Ctrl_Productos(auth);
+
 			object resultado = new
 			{
 				habilitar_documento = habilitar_documento,
@@ -571,7 +574,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					det.IntTransaccion,
 					det.IntDocumento,
 					det.StrProducto,
-					det.TblProductos.StrDescripcion,
+					//det.TblProductos.StrDescripcion,
+					StrDescripcion = _producto.Consultar(det.StrProducto).StrDescripcion,
 					det.IntGratis,
 					det.IntBienCubierto,
 					det.IntCantidad,
