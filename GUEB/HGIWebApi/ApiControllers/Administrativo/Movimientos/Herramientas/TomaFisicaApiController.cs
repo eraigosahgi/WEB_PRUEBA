@@ -1,5 +1,6 @@
 ﻿using HGICtrlAdministrativo.Movimientos.Herramientas;
 using HGICtrlGeneral.Administrativo;
+using HGICtrlGeneral.Interfaz;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -364,10 +365,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
                 string Mensaje = string.Empty;
 
 
-                Ctrl_TomaFisica _archivos = new Ctrl_TomaFisica(auth);
+                Ctrl_Archivos _archivos = new Ctrl_Archivos(auth);
 
 
-                var archivos = _archivos.GuardarArchivo(obj_importar.tabla, obj_importar.ruta_archivo, Guid.NewGuid());
+                var archivos = _archivos.Ruta_Descarga_ArchivoTomaFisica(obj_importar.tabla, obj_importar.ruta_archivo, Guid.NewGuid());
 
                 proceso_admin.ImportarProcesoExcel(obj_importar.tabla, obj_importar.transaccion, obj_importar.documento, obj_importar.bodega, archivos, ref Mensaje);
 
