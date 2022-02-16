@@ -95,7 +95,10 @@ namespace HGICtrlFormatos.Controladores
 				Strsql += ",TblEmpresas.StrDireccion as EmpresaDireccion" + Environment.NewLine;
 				Strsql += ",TblEmpresas.StrEAN as EAN" + Environment.NewLine;
 				Strsql += ",TblEmpresas.StrTelefono as EmpresaTelefono" + Environment.NewLine;
-				Strsql += ",TblEmpresas.Logo as EmpresaLogo" + Environment.NewLine;
+				//Strsql += ",TblEmpresas.Logo as EmpresaLogo" + Environment.NewLine;
+				//Se quita el logo de la consulta ya que presenta system.outmemory segun caso 645726,
+				//y se coloca codigo aparte para mostrar el logo en el formato
+				Strsql += ",'' as EmpresaLogo" + Environment.NewLine;
 				Strsql += ",TblConceptosNom.StrIdConcepto as Concepto" + Environment.NewLine;
 				Strsql += ",TblConceptosNom.StrDescripcion as ConceptoDes" + Environment.NewLine;
 				Strsql += ",TblConceptosNom.IntTipoConcepto as TipoConcepto" + Environment.NewLine;
