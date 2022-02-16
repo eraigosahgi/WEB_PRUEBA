@@ -429,7 +429,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
     $("#txtConceptosPago_ValidaSaldoCartera").dxCheckBox({
         tabIndex: 23101448,
         index: 101431008,
-        text: 'Actualiza Saldo Cartera',
+        text: 'Valida Saldo Cartera',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
