@@ -1181,42 +1181,94 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 //Campos combo tabla de pestaña Defecto
                 Bloquear_TipoTercero();
                 Set_TipoTercero(datos.TblTiposDef);
+                setTimeout(function () {
+                    Bloquear_TipoTercero();
+                }, 1400);
+
 
                 Bloquear_Vendedor();
                 Set_Vendedor(datos.TblVendedoresDef);
+                setTimeout(function () {
+                    Bloquear_Vendedor();
+                }, 1400);
+
 
                 Bloquear_Ciudad();
                 Set_Ciudad(datos.TblCiudadesDef);
+                setTimeout(function () {
+                    Bloquear_Ciudad();
+                }, 1400);
+
 
                 Bloquear_Sector();
                 Set_Sector(datos.TblSectoresDef);
+                setTimeout(function () {
+                    Bloquear_Sector();
+                }, 1400);
+
 
                 Bloquear_Barrio();
                 Set_Barrio(datos.TblBarriosDef);
+                setTimeout(function () {
+                    Bloquear_Barrio();
+                }, 1400);
+
 
                 Bloquear_Entidad();
                 Set_Entidad(datos.TblEntidadesDef);
+                setTimeout(function () {
+                    Bloquear_Entidad();
+                }, 1400);
+
 
                 Bloquear_Sucursal();
                 Set_Sucursal(datos.TblSucursalesDef);
+                setTimeout(function () {
+                    Bloquear_Sucursal();
+                }, 1400);
+
 
                 Bloquear_CCosto();
                 Set_CCosto(datos.TblCCostoDef);
+                setTimeout(function () {
+                    Bloquear_CCosto();
+                }, 1400);
+
 
                 Bloquear_SubCCosto();
                 Set_SubCCosto(datos.TblSubCCostoDef);
+                setTimeout(function () {
+                    Bloquear_SubCCosto();
+                }, 1400);
+
 
                 Bloquear_Linea();
                 Set_Linea(datos.TblLineasDef);
+                setTimeout(function () {
+                    Bloquear_Linea();
+                }, 1400);
+
 
                 Bloquear_Grupo();
                 Set_Grupo(datos.TblGruposDef);
+                setTimeout(function () {
+                    Bloquear_Grupo();
+                }, 1400);
+
 
                 Bloquear_Unidad();
                 Set_Unidad(datos.TblUnidadesDef);
+                setTimeout(function () {
+                    Bloquear_Unidad();
+                }, 1400);
+
 
                 Bloquear_Tarifa();
                 Set_Tarifa(datos.TblIvasDef);
+                setTimeout(function () {
+                    Bloquear_Tarifa();
+                }, 1400);
+
 
             }
 
@@ -1334,48 +1386,103 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     Actualiza_Maestro_ContableIntFormatoDocumentoCon(data);
                     Bloquear_ContableIntFormatoDocumentoCon();
                     Set_ContableIntFormatoDocumentoCon(datos.IntFormatoDocumentoCon);
+
+                    setTimeout(function () {
+                        Bloquear_ContableIntFormatoDocumentoCon();
+                    }, 1400);
                 });
 
 
                 //Campos combo tabla de pestaña Defecto
                 Bloquear_TipoTercero();
                 Set_TipoTercero(datos.TblTiposDef);
+                setTimeout(function () {
+                    Bloquear_TipoTercero();
+                }, 1400);
+
 
                 Bloquear_Vendedor();
                 Set_Vendedor(datos.TblVendedoresDef);
+                setTimeout(function () {
+                    Bloquear_Vendedor();
+                }, 1400);
+
 
                 Bloquear_Ciudad();
                 Set_Ciudad(datos.TblCiudadesDef);
+                setTimeout(function () {
+                    Bloquear_Ciudad();
+                }, 1400);
+
 
                 Bloquear_Sector();
                 Set_Sector(datos.TblSectoresDef);
+                setTimeout(function () {
+                    Bloquear_Sector();
+                }, 1400);
+
 
                 Bloquear_Barrio();
                 Set_Barrio(datos.TblBarriosDef);
+                setTimeout(function () {
+                    Bloquear_Barrio();
+                }, 1400);
+
 
                 Bloquear_Entidad();
                 Set_Entidad(datos.TblEntidadesDef);
+                setTimeout(function () {
+                    Bloquear_Entidad();
+                }, 1400);
+
 
                 Bloquear_Sucursal();
                 Set_Sucursal(datos.TblSucursalesDef);
+                setTimeout(function () {
+                    Bloquear_Sucursal();
+                }, 1400);
+
 
                 Bloquear_CCosto();
                 Set_CCosto(datos.TblCCostoDef);
+                setTimeout(function () {
+                    Bloquear_CCosto();
+                }, 1400);
+
 
                 Bloquear_SubCCosto();
                 Set_SubCCosto(datos.TblSubCCostoDef);
+                setTimeout(function () {
+                    Bloquear_SubCCosto();
+                }, 1400);
+
 
                 Bloquear_Linea();
                 Set_Linea(datos.TblLineasDef);
+                setTimeout(function () {
+                    Bloquear_Linea();
+                }, 1400);
+
 
                 Bloquear_Grupo();
                 Set_Grupo(datos.TblGruposDef);
+                setTimeout(function () {
+                    Bloquear_Grupo();
+                }, 1400);
+
 
                 Bloquear_Unidad();
                 Set_Unidad(datos.TblUnidadesDef);
+                setTimeout(function () {
+                    Bloquear_Unidad();
+                }, 1400);
+
 
                 Bloquear_Tarifa();
                 Set_Tarifa(datos.TblIvasDef);
+                setTimeout(function () {
+                    Bloquear_Tarifa();
+                }, 1400);
 
 
 
@@ -1492,6 +1599,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     Actualiza_Maestro_NominaIntFormatoDocumentoNom(data);
                     Bloquear_NominaIntFormatoDocumentoNom();
                     Set_NominaIntFormatoDocumentoNom(datos.IntFormatoDocumentoNom);
+
+                    setTimeout(function () {
+                        Bloquear_NominaIntFormatoDocumentoNom();
+                    }, 1400);
                 });
 
                 //Campos Pestaña Nómina/Conceptos
@@ -1502,66 +1613,128 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     Actualiza_Maestro_NominaStrConceptoBasico(data);
                     Bloquear_NominaStrConceptoBasico();
                     Set_NominaStrConceptoBasico(datos.StrConceptoBasico);
+                    setTimeout(function () {
+                        Bloquear_NominaStrConceptoBasico();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrConceptoBasicoTurno(data);
                     Bloquear_NominaStrConceptoBasicoTurno();
                     Set_NominaStrConceptoBasicoTurno(datos.StrConceptoBasicoTurno);
+                    setTimeout(function () {
+                        Bloquear_NominaStrConceptoBasicoTurno();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrCHorasOD(data);
                     Bloquear_NominaStrCHorasOD();
                     Set_NominaStrCHorasOD(datos.StrCHorasOd);
+                    setTimeout(function () {
+                        Bloquear_NominaStrCHorasOD();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrCHorasON(data);
                     Bloquear_NominaStrCHorasON();
                     Set_NominaStrCHorasON(datos.StrCHorasON);
+                    setTimeout(function () {
+                        Bloquear_NominaStrCHorasON();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrCHorasFD(data);
                     Bloquear_NominaStrCHorasFD();
                     Set_NominaStrCHorasFD(datos.StrCHorasFD);
+                    setTimeout(function () {
+                        Bloquear_NominaStrCHorasFD();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrCHorasFN(data);
                     Bloquear_NominaStrCHorasFN();
                     Set_NominaStrCHorasFN(datos.StrCHorasFN);
+                    setTimeout(function () {
+                        Bloquear_NominaStrCHorasFN();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrCHorasED(data);
                     Bloquear_NominaStrCHorasED();
                     Set_NominaStrCHorasED(datos.StrCHorasED);
+                    setTimeout(function () {
+                        Bloquear_NominaStrCHorasED();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrCHorasEN(data);
                     Bloquear_NominaStrCHorasEN();
                     Set_NominaStrCHorasEN(datos.StrCHorasEN);
+                    setTimeout(function () {
+                        Bloquear_NominaStrCHorasEN();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrCHorasEFD(data);
                     Bloquear_NominaStrCHorasEFD();
                     Set_NominaStrCHorasEFD(datos.StrCHorasEFD);
+                    setTimeout(function () {
+                        Bloquear_NominaStrCHorasEFD();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrCHorasEFN(data);
                     Bloquear_NominaStrCHorasEFN();
                     Set_NominaStrCHorasEFN(datos.StrCHorasEFN);
+                    setTimeout(function () {
+                        Bloquear_NominaStrCHorasEFN();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrConceptoCesantias(data);
                     Bloquear_NominaStrConceptoCesantias();
                     Set_NominaStrConceptoCesantias(datos.StrConceptoCesantias);
+                    setTimeout(function () {
+                        Bloquear_NominaStrConceptoCesantias();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrConceptoIntCesantias(data);
                     Bloquear_NominaStrConceptoIntCesantias();
                     Set_NominaStrConceptoIntCesantias(datos.StrConceptoIntCesantias);
+                    setTimeout(function () {
+                        Bloquear_NominaStrConceptoIntCesantias();
+                    }, 1400);
 
                     Actualiza_Maestro_NominaStrConceptoPrima(data);
                     Bloquear_NominaStrConceptoPrima();
                     Set_NominaStrConceptoPrima(datos.StrConceptoPrima);
+                    setTimeout(function () {
+                        Bloquear_NominaStrConceptoPrima();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrConceptoVacaciones(data);
                     Bloquear_NominaStrConceptoVacaciones();
                     Set_NominaStrConceptoVacaciones(datos.StrConceptoVacaciones);
+                    setTimeout(function () {
+                        Bloquear_NominaStrConceptoVacaciones();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrConceptoVacacionesCom(data);
                     Bloquear_NominaStrConceptoVacacionesCom();
                     Set_NominaStrConceptoVacacionesCom(datos.StrConceptoVacacionesCom);
+                    setTimeout(function () {
+                        Bloquear_NominaStrConceptoVacacionesCom();
+                    }, 1400);
+
 
                     Actualiza_Maestro_NominaStrConceptoApoyoSostenimiento(data);
                     Bloquear_NominaStrConceptoApoyoSostenimiento();
                     Set_NominaStrConceptoApoyoSostenimiento(datos.StrConceptoApoyoSostenimiento);
+                    setTimeout(function () {
+                        Bloquear_NominaStrConceptoApoyoSostenimiento();
+                    }, 1400);
 
 
                 });
