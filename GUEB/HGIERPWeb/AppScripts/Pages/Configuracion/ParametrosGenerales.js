@@ -1396,23 +1396,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 //Campos combo tabla de pestaña Defecto
                 Bloquear_TipoTercero();
                 Set_TipoTercero(datos.TblTiposDef);
-                setTimeout(function () {
-                    Bloquear_TipoTercero();
-                }, 1400);
+
 
 
                 Bloquear_Vendedor();
                 Set_Vendedor(datos.TblVendedoresDef);
-                setTimeout(function () {
-                    Bloquear_Vendedor();
-                }, 1400);
+
 
 
                 Bloquear_Ciudad();
                 Set_Ciudad(datos.TblCiudadesDef);
-                setTimeout(function () {
-                    Bloquear_Ciudad();
-                }, 1400);
+
 
 
                 Bloquear_Sector();
@@ -1987,16 +1981,12 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
         function GuardarParametros() {
 
-            if (Datos_IntRedondear == undefined) {
+            if (sessionStorage.getItem("AplicacionCodigo") == 23) {
+                if (Datos_IntRedondear == undefined) {
 
+                    Redondear();
 
-                Redondear();
-
-
-
-
-
-
+                }
 
 
             }
