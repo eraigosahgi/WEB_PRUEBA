@@ -325,7 +325,7 @@
     <value>2420531</value>
   </data>
   <data name="ConPermisosXUsuario" xml:space="preserve">
-    <value>2420512</value>
+    <value>2420523</value>
   </data>
   <data name="ConTerceros" xml:space="preserve">
     <value>2420121</value>
@@ -541,10 +541,10 @@
     <value>2420543</value>
   </data>
   <data name="ConPermisosxPerfil" xml:space="preserve">
-    <value>2420544</value>
+    <value>2420522</value>
   </data>
   <data name="NomPermisosxPerfil" xml:space="preserve">
-    <value>2530544</value>
+    <value>2530522</value>
   </data>
   <data name="ConActualizaMovimiento" xml:space="preserve">
     <value>2420311</value>

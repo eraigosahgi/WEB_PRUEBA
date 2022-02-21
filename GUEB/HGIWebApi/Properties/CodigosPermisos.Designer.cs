@@ -421,7 +421,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 2420544.
+        ///   Busca una cadena traducida similar a 2420522.
         /// </summary>
         internal static string ConPermisosxPerfil {
             get {
@@ -430,7 +430,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 2420512.
+        ///   Busca una cadena traducida similar a 2420523.
         /// </summary>
         internal static string ConPermisosXUsuario {
             get {
@@ -961,7 +961,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 2530544.
+        ///   Busca una cadena traducida similar a 2530522.
         /// </summary>
         internal static string NomPermisosxPerfil {
             get {
