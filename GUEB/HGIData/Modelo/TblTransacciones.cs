@@ -344,6 +344,7 @@ namespace HGIData.Modelo
         public short IntExtensionDIAN { get; set; }
         public short IntCostoAValidar { get; set; }
         public short IntCostoXEtapas { get; set; }
+        public short IntOrigenPrecioUnitario { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

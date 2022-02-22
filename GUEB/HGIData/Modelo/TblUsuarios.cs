@@ -18,6 +18,7 @@ namespace HGIData.Modelo
         public TblUsuarios()
         {
             this.TblCitas = new HashSet<TblCitas>();
+            this.TblCorreosPos = new HashSet<TblCorreosPos>();
             this.TblEncCabeza = new HashSet<TblEncCabeza>();
             this.TblHistoricoClics = new HashSet<TblHistoricoClics>();
             this.TblOpcXUsuario = new HashSet<TblOpcXUsuario>();
@@ -86,6 +87,8 @@ namespace HGIData.Modelo
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblCitas> TblCitas { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblCorreosPos> TblCorreosPos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblEncCabeza> TblEncCabeza { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

@@ -30,5 +30,6 @@ namespace HGIData.Modelo
         public Nullable<int> IntDocumento { get; set; }
     
         public virtual TblEmpleados TblEmpleados { get; set; }
+        public virtual TblEventos TblEventos { get; set; }
     }
 }

@@ -588,8 +588,8 @@ namespace HGIData.Modelo
         public short IntF6ProdutosSinSaldo { get; set; }
         public string StrConceptoApoyoSostenimiento { get; set; }
         public int IntTiempoSincronizacion { get; set; }
-        public string StrTransaccionDocCRM { get; set; }
         public short IntInvUbicacion { get; set; }
+        public string StrTransaccionDocCRM { get; set; }
         public string StrParam4Producto { get; set; }
         public string StrParam5Producto { get; set; }
         public string StrParam6Producto { get; set; }
@@ -618,10 +618,10 @@ namespace HGIData.Modelo
         public string StrFacebook { get; set; }
         public string StrTwitter { get; set; }
         public string StrInstagram { get; set; }
-        public string StrLinkedIn { get; set; }
-        public string Strwhatsapp { get; set; }
-        public string StrTextowhatsapp { get; set; }
         public string StrYouTube { get; set; }
+        public string StrLinkedIn { get; set; }
+        public string StrWhatsapp { get; set; }
+        public string StrTextowhatsapp { get; set; }
         public string StrAvisoPrivacidadEcommerce { get; set; }
         public string StrTerminosEcommerce { get; set; }
         public string StrGuiaUsoEcomerce { get; set; }
