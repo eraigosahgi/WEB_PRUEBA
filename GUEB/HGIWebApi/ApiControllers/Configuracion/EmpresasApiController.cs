@@ -1036,7 +1036,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.StrParam1Producto,
 					empresa.StrParam2Producto,
 					empresa.StrParam3Producto,
-					empresa.Strwhatsapp,
+					empresa.StrWhatsapp,
 					empresa.StrTextowhatsapp,
 
 					empresa.StrFacebook,
@@ -1047,8 +1047,12 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 					empresa.StrAvisoPrivacidadEcommerce,
 					empresa.StrTerminosEcommerce,
-					empresa.StrGuiaUsoEcomerce
+					empresa.StrGuiaUsoEcomerce,
 
+					empresa.IntEnvioGratis,
+					empresa.IntManejaEnvio,
+					empresa.IntPagoContraEntrega,
+					empresa.IntRecoleccionTienda,
 				};
 
 				//Respuesta exitosa
