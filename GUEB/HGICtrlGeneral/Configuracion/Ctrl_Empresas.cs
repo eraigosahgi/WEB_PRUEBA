@@ -278,12 +278,12 @@ namespace HGICtrlGeneral
                 objeto.StrNovedadProducto = "0";
                 //objeto.StrConceptoBasico = "0";
                 //objeto.StrConceptoBasicoTurno = "0";
-                objeto.StrConceptoCesantias = "0";
-                objeto.StrConceptoIntCesantias = "0";
-                objeto.StrConceptoPrima = "0";
-                objeto.StrConceptoVacaciones = "0";
+                //objeto.StrConceptoCesantias = "0";
+                //objeto.StrConceptoIntCesantias = "0";
+                //objeto.StrConceptoPrima = "0";
+                //objeto.StrConceptoVacaciones = "0";
                 objeto.StrConceptoVacacionesDef = "0";
-                objeto.StrConceptoVacacionesCom = "0";
+                //objeto.StrConceptoVacacionesCom = "0";
                 objeto.StrConceptoVacacionesAnt = "0";
                 objeto.StrConceptoVacaAnticipada = "0";
                 objeto.StrConceptoIndemnizacion = "0";
