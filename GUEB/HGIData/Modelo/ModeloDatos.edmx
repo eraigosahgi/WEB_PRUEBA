@@ -4465,6 +4465,40 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryFactor' no tiene definida ninguna 
           <Property Name="IntVariacionNomina" Type="bit" Nullable="false" />
           <Property Name="IntReenvio" Type="smallint" Nullable="false" />
         </EntityType>
+        <EntityType Name="TblNominaDianAjuste">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntMes" />
+            <PropertyRef Name="StrEmpleado" />
+            <PropertyRef Name="IntContrato" />
+            <PropertyRef Name="StrDocumento" />
+          </Key>
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="IntAno" Type="smallint" Nullable="false" />
+          <Property Name="IntMes" Type="smallint" Nullable="false" />
+          <Property Name="StrEmpleado" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntContrato" Type="int" Nullable="false" />
+          <Property Name="StrDocumento" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrDocumentoPpal" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="intValorPagos" Type="numeric" Precision="17" Scale="5" />
+          <Property Name="intValorDeducciones" Type="numeric" Precision="17" Scale="5" />
+          <Property Name="intValorNetos" Type="numeric" Precision="17" Scale="5" />
+          <Property Name="IntProceso" Type="int" />
+          <Property Name="IntEstado" Type="smallint" />
+          <Property Name="IntEstadoNomniaE" Type="smallint" />
+          <Property Name="StrRutaPDF" Type="varchar" MaxLength="255" />
+          <Property Name="StrRutaXML" Type="varchar" MaxLength="255" />
+          <Property Name="StrUrlAuditoria" Type="varchar" MaxLength="255" />
+          <Property Name="IntEnviar" Type="bit" Nullable="false" />
+          <Property Name="StrNominaECude" Type="varchar" MaxLength="200" />
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="Strmensaje" Type="varchar" MaxLength="500" />
+          <Property Name="DatFechaEnvio" Type="datetime" />
+          <Property Name="DatFechaProceso" Type="datetime" />
+          <Property Name="StrNominaDianGuid" Type="varchar" MaxLength="50" />
+          <Property Name="IntReenvio" Type="smallint" Nullable="false" />
+        </EntityType>
         <EntityType Name="TblNoServicio">
           <Key>
             <PropertyRef Name="DatFecha" />
@@ -12990,6 +13024,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
           <EntitySet Name="TblNivelEvento" EntityType="Self.TblNivelEvento" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblNoLiquidables" EntityType="Self.TblNoLiquidables" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblNominaDian" EntityType="Self.TblNominaDian" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TblNominaDianAjuste" EntityType="Self.TblNominaDianAjuste" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblNoServicio" EntityType="Self.TblNoServicio" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblNotasEF" EntityType="Self.TblNotasEF" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblNotasUGPP" EntityType="Self.TblNotasUGPP" Schema="dbo" store:Type="Tables" />
@@ -16252,6 +16287,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
             <End Role="TblVinculados" EntitySet="TblVinculados" />
           </AssociationSet>
           <EntitySet Name="QrySaldoPedidos" EntityType="Modelo.QrySaldoPedidos" />
+          <EntitySet Name="TblNominaDianAjuste" EntityType="Modelo.TblNominaDianAjuste" />
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -29666,6 +29702,40 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
           <Property Name="IntCancelado" Type="Decimal" Precision="38" Scale="8" />
           <Property Name="IntSaldoFinal" Type="Decimal" Precision="38" Scale="5" />
         </EntityType>
+        <EntityType Name="TblNominaDianAjuste">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntMes" />
+            <PropertyRef Name="StrEmpleado" />
+            <PropertyRef Name="IntContrato" />
+            <PropertyRef Name="StrDocumento" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntMes" Type="Int16" Nullable="false" />
+          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntContrato" Type="Int32" Nullable="false" />
+          <Property Name="StrDocumento" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDocumentoPpal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="intValorPagos" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="intValorDeducciones" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="intValorNetos" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntProceso" Type="Int32" />
+          <Property Name="IntEstado" Type="Int16" />
+          <Property Name="IntEstadoNomniaE" Type="Int16" />
+          <Property Name="StrRutaPDF" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="StrRutaXML" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="StrUrlAuditoria" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="IntEnviar" Type="Boolean" Nullable="false" />
+          <Property Name="StrNominaECude" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="Strmensaje" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="DatFechaEnvio" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaProceso" Type="DateTime" Precision="3" />
+          <Property Name="StrNominaDianGuid" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntReenvio" Type="Int16" Nullable="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -38160,6 +38230,36 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="intEmpresa" ColumnName="intEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblNominaDianAjuste">
+            <EntityTypeMapping TypeName="Modelo.TblNominaDianAjuste">
+              <MappingFragment StoreEntitySet="TblNominaDianAjuste">
+                <ScalarProperty Name="IntReenvio" ColumnName="IntReenvio" />
+                <ScalarProperty Name="StrNominaDianGuid" ColumnName="StrNominaDianGuid" />
+                <ScalarProperty Name="DatFechaProceso" ColumnName="DatFechaProceso" />
+                <ScalarProperty Name="DatFechaEnvio" ColumnName="DatFechaEnvio" />
+                <ScalarProperty Name="Strmensaje" ColumnName="Strmensaje" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="StrNominaECude" ColumnName="StrNominaECude" />
+                <ScalarProperty Name="IntEnviar" ColumnName="IntEnviar" />
+                <ScalarProperty Name="StrUrlAuditoria" ColumnName="StrUrlAuditoria" />
+                <ScalarProperty Name="StrRutaXML" ColumnName="StrRutaXML" />
+                <ScalarProperty Name="StrRutaPDF" ColumnName="StrRutaPDF" />
+                <ScalarProperty Name="IntEstadoNomniaE" ColumnName="IntEstadoNomniaE" />
+                <ScalarProperty Name="IntEstado" ColumnName="IntEstado" />
+                <ScalarProperty Name="IntProceso" ColumnName="IntProceso" />
+                <ScalarProperty Name="intValorNetos" ColumnName="intValorNetos" />
+                <ScalarProperty Name="intValorDeducciones" ColumnName="intValorDeducciones" />
+                <ScalarProperty Name="intValorPagos" ColumnName="intValorPagos" />
+                <ScalarProperty Name="StrDocumentoPpal" ColumnName="StrDocumentoPpal" />
+                <ScalarProperty Name="StrDocumento" ColumnName="StrDocumento" />
+                <ScalarProperty Name="IntContrato" ColumnName="IntContrato" />
+                <ScalarProperty Name="StrEmpleado" ColumnName="StrEmpleado" />
+                <ScalarProperty Name="IntMes" ColumnName="IntMes" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
