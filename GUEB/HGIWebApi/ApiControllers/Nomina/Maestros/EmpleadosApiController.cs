@@ -325,7 +325,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 						TblEmpleados.StrDireccion,
 						TblEmpleados.IntEstado,
 						TblEmpleados.StrMail,
-						//TblEmpleados.IntTurno,
+						TblEmpleados.IntTurno,
 						TblEmpleados.StrCiudadLab,
 						TblEmpleados.IntHorasDia,
 						TblEmpleados.StrTipoSalario,

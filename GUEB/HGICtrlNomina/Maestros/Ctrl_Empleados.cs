@@ -126,7 +126,7 @@ namespace HGICtrlNomina.Maestros
 
                 /* LABORAL */
 
-                //objeto_retorno.IntTurno = objeto.IntTurno;
+                objeto_retorno.IntTurno = objeto.IntTurno;
                 objeto_retorno.StrCiudadLab = objeto.StrCiudadLab;
                 objeto_retorno.IntHorasDia = objeto.IntHorasDia;
                 objeto_retorno.StrTipoSalario = objeto.StrTipoSalario;
@@ -202,7 +202,7 @@ namespace HGICtrlNomina.Maestros
 
             try
             {
-                objeto.IntTurno = 0;
+                objeto.IntTurno = 1;
                 objeto.StrIdentificacion = "0";
                 objeto.StrCiudadDoc = "0";
                 objeto.IntDv = "0";
