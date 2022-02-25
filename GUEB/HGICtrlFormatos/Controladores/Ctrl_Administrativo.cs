@@ -321,8 +321,8 @@ namespace HGICtrlFormatos
 			Strsql += ",TblClases.StrIdClase as Clase" + Environment.NewLine;
 			Strsql += ",TblClases.StrDescripcion as ClaseDes" + Environment.NewLine;
 
-			Strsql += ",TblBodegas.IntIdBodega as Bodega" + Environment.NewLine;
-			Strsql += ",TblBodegas.StrBodega as BodegaDes" + Environment.NewLine;
+			Strsql += ",TblBodegas.IntIdBodega as Bodegas" + Environment.NewLine;
+			Strsql += ",TblBodegas.StrBodega as BodegaDess" + Environment.NewLine;
 
 			Strsql += ",TblBodegasAux.IntIdBodega as BodegaAux" + Environment.NewLine;
 			Strsql += ",TblBodegasAux.StrBodega as BodegaAuxDes" + Environment.NewLine;
