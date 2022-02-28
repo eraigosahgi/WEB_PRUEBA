@@ -127,13 +127,15 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         onValueChanged: function (e) {
             console.log(e);
             var files = e.value;
-            var reader = new FileReader();
-            reader.onloadend = function () {
-                Datos_Archivos_Ruta = reader.result;
-            }
+            if (files.length > 0) {
+                var reader = new FileReader();
+                reader.onloadend = function () {
+                    Datos_Archivos_Ruta = reader.result;
+                }
 
-            if (files) {
-                reader.readAsDataURL(files[0]);
+                if (files) {
+                    reader.readAsDataURL(files[0]);
+                }
             }
         },
         onUploaded: function (e) {
@@ -185,18 +187,30 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
                         //LoadSwalConfirm('success', 'Notificación', data, 'btn btn-success', 'Aceptar');
                         alert(data);
 
-                        LoadSwalBasic('success', 'Notificación', 'El archivo que se descargó contiene los errores de la importación. ', 'btn btn-success', 'Aceptar');
+                        if (data == "") {
 
-                        SrvArchivos.getfile().then(function (data) {
+                            LoadSwalBasic('success', 'Notificación', 'Importación exitosa. ', 'btn btn-success', 'Aceptar');
 
-                            console.log(data);
+                            $('#BtnRuta1').dxFileUploader({ value: [] });
 
-                            var ArchivoDescargado = datos_usuario[0].StrIdUsuario;
+                        } else {
 
-                            var blob = new Blob([data]); var link = document.createElement('a'); link.href = window.URL.createObjectURL(blob); link.download = ArchivoDescargado + "Log.txt"  ; link.click();
+                            LoadSwalBasic('success', 'Notificación', 'El archivo que se descargó contiene los errores de la importación. ', 'btn btn-success', 'Aceptar');
+
+                            SrvArchivos.getfile().then(function (data) {
+
+                                console.log(data);
+
+                                var ArchivoDescargado = datos_usuario[0].StrIdUsuario;
+
+                                var blob = new Blob([data]); var link = document.createElement('a'); link.href = window.URL.createObjectURL(blob); link.download = ArchivoDescargado + "Log.txt"; link.click();
+
+                                $('#BtnRuta1').dxFileUploader({ value: [] });
+                            });
+
+                        }
 
 
-                        });
 
 
 

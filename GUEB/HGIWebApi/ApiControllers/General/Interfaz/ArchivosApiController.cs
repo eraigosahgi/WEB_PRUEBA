@@ -132,29 +132,11 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                 if (File.Exists(ruta_log))
                 {
 
-
-                    //Se debe pasar el archivo txt que esta en el server a la ruta que tiene el cliente el excel original
-
-                    var archivosTxt = _archivos.GuardarArchivoTXT(archivo_log);
-
-                    string directorios = Path.GetDirectoryName(archivosTxt);
-                    string archivo_logs = string.Format(@"{0}log.txt", auth.App_Usuario);
-                    string ruta_logs = string.Format(@"{0}\{1}", directorios, archivo_logs);
-
-                    //Retornar la ruta
-
-
-
-
                     var  archivoss = _archivos.RutaPublica();
-
-
 
                     //Ademas se debe mostrar el mensaje(Mensaje) que retorna el proceso
                     return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
 
-
-                    //Luego de ese mensaje, debe salir otra ventana diciendo al usuario que si quiere ver el archivo log(que se descargo en la ruta donde esta el excel original)
                 }
 
 

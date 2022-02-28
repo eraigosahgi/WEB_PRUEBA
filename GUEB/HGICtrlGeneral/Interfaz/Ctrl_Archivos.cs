@@ -106,60 +106,6 @@ namespace HGICtrlGeneral.Interfaz
 
         #endregion
 
-        #region GuardarArchivoTXT
-
-        public string GuardarArchivoTXT(string tabla)
-        {
-            try
-            {
-
-                string url_archivos = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaArchivoImportar");
-
-
-                string ruta = string.Format("{0}\\{1}Log.txt", url_archivos, auth.App_Usuario);
-                //Validamos que 
-
-                if (!string.IsNullOrEmpty(tabla))
-                {
-
-                    ////Eliminar el archivo
-                    if (ValidarExistencia(ruta))
-                    {
-                        //borra el archivo indicado
-                        FileInfo file = new FileInfo(ruta);
-                        file.Delete();
-                    }
-
-                    System.IO.FileStream stream = new FileStream(ruta, FileMode.CreateNew);
-                    System.IO.BinaryWriter writer = new BinaryWriter(stream);
-                    writer.Write(tabla.Length);
-                    writer.Close();
-
-                }
-                else
-                {
-                    //Generamos excepción si no tenemos datos en el archivo
-                    throw new ApplicationException(string.Format("Error al guardar el certificado: {0}", "El archivo no contiene información"));
-                }
-
-
-                return ruta;
-
-            }
-            catch (Exception e)
-            {
-                string error = e.Message;
-                //Generamos excepción si no tenemos datos en el archivo
-                //throw new ApplicationException(string.Format("Error al guardar el certificado: {0}", "El archivo no contiene información"));
-
-                throw new ApplicationException(string.Format("El proceso no puede obtener acceso al archivo {0} porque está siendo utilizado en otro proceso."));
-
-            }
-
-        }
-
-        #endregion
-
         #region Ruta_Publica
         public string RutaPublica()
         {
@@ -289,6 +235,8 @@ namespace HGICtrlGeneral.Interfaz
 
 
         #endregion
+
+
 
     }
 }
