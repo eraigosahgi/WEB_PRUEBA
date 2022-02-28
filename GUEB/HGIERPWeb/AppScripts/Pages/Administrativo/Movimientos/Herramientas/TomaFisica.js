@@ -139,40 +139,63 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
             }
 
-            //Obtiene información mediante el botón Importar, lee un archivo Excel
-
         }
 
     });
 
 
-    $("#BtnImportar").dxFileUploader({
-        selectButtonText: "Importar",
-        tabIndex: 3,
+
+    //$("#BtnImportar").dxButton({
+    //    selectButtonText: "Importar",
+    //    tabIndex: 3,
+    //    uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
+    //    allowedFileExtensions: [".xls", ".xlsx"],
+    //    onClick: function (data) {
+    //        $('#InputImportarTomaFisica').trigger('click');
+
+    //        console.log(e);
+    //        var files = e.value;
+    //        var reader = new FileReader();
+    //        reader.onloadend = function () {
+    //            Datos_TomaFisica_Importar = reader.result;
+    //            ImportarArchivo();
+    //        }
+
+    //        if (files) {
+    //            reader.readAsDataURL(files[0]);
+    //        }
+
+    //    },
+
+
+
+    //});
+
+
+
+    $('#BtnImportar').dxFileUploader({
+        //multiple: true,
         allowedFileExtensions: [".xls", ".xlsx"],
-        uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
+        uploadMode: "form",
+        //disabled: cellInfo.item.disabled,
+        selectButtonText: "Importar",
+        onValueChanged: function (e) {
+            var files = e.value;
+            if (files.length>0) {
+                console.log(e);
+                var reader = new FileReader();
+                reader.onloadend = function () {
+                    Datos_TomaFisica_Importar = reader.result;
+                    ImportarArchivo();
+                }
 
-        onValueChanged: function (data) {
-            console.log(data);
-            var files = data.value;
-            var reader = new FileReader();
-
-            if (files) {
-                reader.readAsDataURL(files[0]);
+                if (files) {
+                    reader.readAsDataURL(files[0]);
+                }
             }
-
-            reader.onloadend = function () {
-                Datos_TomaFisica_Importar = reader.result;
-
-                ImportarArchivo();
-            }
-
-
         }
 
-
     });
-
 
 
     function ImportarArchivo() {
@@ -184,6 +207,8 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                 //LoadSwalBasic('success', 'Notificación', datos, 'btn btn-success', 'Aceptar');
 
                 alert(datos);
+
+                $('#BtnImportar').dxFileUploader({ value: [] });
 
                 SrvTomaFisica.ObtenerBodega(txt_hgi_TomaFisica_Bodega, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
                     ObtenerBodega(response.Datos);

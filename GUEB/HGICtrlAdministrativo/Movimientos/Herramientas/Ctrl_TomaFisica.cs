@@ -292,76 +292,7 @@ namespace HGICtrlAdministrativo.Movimientos.Herramientas
         }
         #endregion
 
-        #region ValidarExistencia
-        public static bool ValidarExistencia(string ruta)
-        {
-            if (File.Exists(ruta))
-                return true;
-            else
-                return false;
-        }
 
-        #endregion
-
-        #region GuardarArchivo
-        public string GuardarArchivo(string tabla, string File, System.Guid IdSeguridad)
-        {
-            try
-            {
-
-                string url_archivos = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaArchivosImportar");
-
-
-                string ruta = string.Format("{0}\\{1}.xlsx", url_archivos, tabla);
-               
-                //Validamos que 
-                if (!string.IsNullOrEmpty(tabla))
-                {
-                    var archivo_base64 = File.Split(',')[1];
-                    byte[] bytes = Convert.FromBase64String(archivo_base64);
-
-
-
-                    //Eliminar el archivo
-                    if (ValidarExistencia(ruta))
-                    {
-                        //borra el archivo indicado
-                        FileInfo file = new FileInfo(ruta);
-                        file.Delete();
-                    }
-
-                    System.IO.FileStream stream = new FileStream(ruta, FileMode.CreateNew);
-                    System.IO.BinaryWriter writer = new BinaryWriter(stream);
-                    writer.Write(bytes, 0, bytes.Length);
-                    writer.Close();
-
-                }
-                else
-                {
-                    //Generamos excepción si no tenemos datos en el archivo
-                    throw new ApplicationException(string.Format("Error al guardar el certificado: {0}", "El archivo no contiene información"));
-                }
-
-
-                return ruta;
-
-            }
-            catch (Exception e)
-            {
-                string error = e.Message;
-                //Generamos excepción si no tenemos datos en el archivo
-                //throw new ApplicationException(string.Format("Error al guardar el certificado: {0}", "El archivo no contiene información"));
-
-                //throw new ApplicationException(string.Format("El proceso no puede obtener acceso al archivo {0} porque está siendo utilizado en otro proceso."));
-
-                throw new ApplicationException(e.Message);
-
-
-            }
-
-        }
-
-        #endregion
 
 
 
