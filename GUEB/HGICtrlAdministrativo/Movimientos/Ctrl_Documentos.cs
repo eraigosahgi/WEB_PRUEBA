@@ -480,7 +480,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
 				}
 
-				if (transaccion.IntTotalesManual != 1 && documento.IntTotalesManual != 1)
+				if (documento.IntTotalesManual != 1)
 				{
 					#region Calculo Retención
 					//Falta por agregar las demas validaciones con respecto al calculo de la Rete Fte
