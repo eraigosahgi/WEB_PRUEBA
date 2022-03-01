@@ -87,4 +87,15 @@
 		});
 	}
 
+
+	this.NumUsuariosConectados = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/NumUsuariosConectados').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
+
 });

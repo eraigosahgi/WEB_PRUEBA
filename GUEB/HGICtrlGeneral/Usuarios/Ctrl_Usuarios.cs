@@ -202,13 +202,84 @@ namespace HGICtrlGeneral.Usuarios
 			}
 		}
 
+        #region UsuariosConectados
+        public List<TblUsuarios> UsuariosConectadosAd(string StrIdUsuario)
+        {
+            try
+            {
+                var lista_usuarios = (from item in context.TblUsuarios
+                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
+                                      && (item.IntEstadoAd == 1)
+                                      select item).ToList();
 
-		/// <summary>
-		/// Obtiene el modo contable segun la empresa contable en la que este el usuario
-		/// </summary>
-		/// <param name="usuario"></param>
-		/// <returns>entero que indica: 0-PCGA ó 1-NIIF</returns>
-		public int modo_contable(TblUsuarios usuario)
+                return lista_usuarios;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        public List<TblUsuarios> UsuariosConectadosCo(string StrIdUsuario)
+        {
+            try
+            {
+                var lista_usuarios = (from item in context.TblUsuarios
+                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
+                                      && (item.IntEstadoCo == 1)
+                                      select item).ToList();
+
+                return lista_usuarios;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        public List<TblUsuarios> UsuariosConectadosNo(string StrIdUsuario)
+        {
+            try
+            {
+                var lista_usuarios = (from item in context.TblUsuarios
+                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
+                                      && (item.IntEstadoNo == 1)
+                                      select item).ToList();
+
+                return lista_usuarios;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        public List<TblUsuarios> UsuariosConectadosPo(string StrIdUsuario)
+        {
+            try
+            {
+                var lista_usuarios = (from item in context.TblUsuarios
+                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
+                                      && (item.IntEstadoPo == 1)
+                                      select item).ToList();
+
+                return lista_usuarios;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+
+        #endregion
+
+        /// <summary>
+        /// Obtiene el modo contable segun la empresa contable en la que este el usuario
+        /// </summary>
+        /// <param name="usuario"></param>
+        /// <returns>entero que indica: 0-PCGA ó 1-NIIF</returns>
+        public int modo_contable(TblUsuarios usuario)
 		{
 
 			if (usuario == null)
