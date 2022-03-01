@@ -16630,18 +16630,21 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
           <Property Type="String" Name="StrIdVendedor" Nullable="false" MaxLength="50" />
         </ComplexType>
         <ComplexType Name="Sp_Inventario_Result">
-          <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
-          <Property Type="String" Name="StrIdProducto" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="IntBodega" Nullable="false" MaxLength="50" />
+          <Property Type="Int16" Name="IntEmpresa" Nullable="true" />
+          <Property Type="String" Name="StrIdProducto" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="IntBodega" Nullable="true" MaxLength="50" />
           <Property Type="String" Name="StrLote" Nullable="false" MaxLength="50" />
-          <Property Type="Int16" Name="IntAno" Nullable="false" />
-          <Property Type="Int16" Name="IntPeriodo" Nullable="false" />
+          <Property Type="Int16" Name="IntAno" Nullable="true" />
+          <Property Type="Int16" Name="IntPeriodo" Nullable="true" />
           <Property Type="String" Name="StrTalla" Nullable="false" MaxLength="50" />
           <Property Type="String" Name="StrColor" Nullable="false" MaxLength="50" />
           <Property Type="Decimal" Name="IntCantidadFinal" Nullable="true" Precision="38" Scale="8" />
           <Property Type="Decimal" Name="IntValorFinal" Nullable="true" Precision="38" Scale="5" />
           <Property Type="String" Name="StrSKU" Nullable="true" MaxLength="50" />
           <Property Type="String" Name="StrEAN" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="VencimientoLote" Nullable="true" Precision="23" />
+          <Property Type="String" Name="ColorDescripcion" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="TallaDescripcion" Nullable="true" MaxLength="50" />
         </ComplexType>
         <ComplexType Name="uspGetEmployeesTest2_Result">
           <Property Type="String" Name="strpapellido" Nullable="true" MaxLength="50" />
@@ -30289,6 +30292,9 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
                 <ScalarProperty Name="IntValorFinal" ColumnName="IntValorFinal" />
                 <ScalarProperty Name="StrSKU" ColumnName="StrSKU" />
                 <ScalarProperty Name="StrEAN" ColumnName="StrEAN" />
+                <ScalarProperty Name="VencimientoLote" ColumnName="VencimientoLote" />
+                <ScalarProperty Name="ColorDescripcion" ColumnName="ColorDescripcion" />
+                <ScalarProperty Name="TallaDescripcion" ColumnName="TallaDescripcion" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
