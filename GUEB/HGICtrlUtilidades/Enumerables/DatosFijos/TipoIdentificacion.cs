@@ -55,5 +55,11 @@ namespace HGICtrlUtilidades
 		[AmbientValue("PE")]
         PE = 92,
 
-	}
+        /*Permiso de extranjeros*/
+        [Description("PT - Permiso por Protección Temporal")]
+        [AmbientValue("PT")]
+        PT = 43,
+
+
+    }
 }
