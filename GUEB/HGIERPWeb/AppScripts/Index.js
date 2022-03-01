@@ -621,22 +621,20 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 		var link_manual = document.getElementById("LinkManualUsuarioApp");
 
 		switch (codigo_app) {
-			case 23:
-				link_manual.href = "/Manuales/ManualUsuarioHappgiNomina.pdf";
+			case "23":
+				link_manual.href = "https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf";
 				break;
-			case 24:
-				link_manual.href = "/Manuales/ManualUsuarioHappgiNomina.pdf";
+			case "24":
+				link_manual.href = "https://mi.happgi.com/Manuales/ManualUsuarioHappgiContable.pdf";
 				break;
-			case 25:
-				link_manual.href = "/Manuales/ManualUsuarioHappgiNomina.pdf";
+			case "25":
+				link_manual.href = "https://mi.happgi.com/Manuales/ManualUsuarioHappgiNomina.pdf";
 				break;
 			default:
-				link_manual.href = "/Manuales/ManualUsuarioHappgiNomina.pdf";
+				link_manual.href = "https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf";
 				break;
 
 		}
-
-
 	}
 
 	function CargarAlertaNofificacion() {
