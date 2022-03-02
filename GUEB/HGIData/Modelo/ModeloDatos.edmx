@@ -2898,6 +2898,14 @@ advertencia 6002: La tabla o vista 'QA.dbo.QryFactor' no tiene definida ninguna 
           <Property Name="StrTerminosEcommerce" Type="varchar" MaxLength="200" />
           <Property Name="StrGuiaUsoEcomerce" Type="varchar" MaxLength="200" />
         </EntityType>
+        <EntityType Name="TblEmpresasCamposFormato">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+          </Key>
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="StrCampo1" Type="varchar" MaxLength="1000" />
+          <Property Name="StrCampo2" Type="varchar" MaxLength="1000" />
+        </EntityType>
         <EntityType Name="TblEmpresasXPerfil">
           <Key>
             <PropertyRef Name="IntEmpresa" />
@@ -13124,6 +13132,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
           <EntitySet Name="TblEmpleadosContratos" EntityType="Self.TblEmpleadosContratos" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblEmpParametro1" EntityType="Self.TblEmpParametro1" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblEmpresas" EntityType="Self.TblEmpresas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TblEmpresasCamposFormato" EntityType="Self.TblEmpresasCamposFormato" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblEmpresasXPerfil" EntityType="Self.TblEmpresasXPerfil" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblEmpresasXUsuario" EntityType="Self.TblEmpresasXUsuario" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblEncabezadoPagosE" EntityType="Self.TblEncabezadoPagosE" Schema="dbo" store:Type="Tables" />
@@ -16602,6 +16611,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
           <EntitySet Name="QryConDetalleDocumentosPCGA" EntityType="Modelo.QryConDetalleDocumentosPCGA" />
           <EntitySet Name="QryConDetalleDocumentosSalNIIF" EntityType="Modelo.QryConDetalleDocumentosSalNIIF" />
           <EntitySet Name="QryConDetalleDocumentosSalPCGA" EntityType="Modelo.QryConDetalleDocumentosSalPCGA" />
+          <EntitySet Name="TblEmpresasCamposFormato" EntityType="Modelo.TblEmpresasCamposFormato" />
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -30241,6 +30251,14 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
           <Property Name="IntBase" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntBase2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
         </EntityType>
+        <EntityType Name="TblEmpresasCamposFormato">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="StrCampo1" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="StrCampo2" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -38889,6 +38907,15 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
                 <ScalarProperty Name="StrComprobante" ColumnName="StrComprobante" />
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblEmpresasCamposFormato">
+            <EntityTypeMapping TypeName="Modelo.TblEmpresasCamposFormato">
+              <MappingFragment StoreEntitySet="TblEmpresasCamposFormato">
+                <ScalarProperty Name="StrCampo2" ColumnName="StrCampo2" />
+                <ScalarProperty Name="StrCampo1" ColumnName="StrCampo1" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>

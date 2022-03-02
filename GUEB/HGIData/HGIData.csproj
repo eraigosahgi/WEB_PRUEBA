@@ -504,6 +504,9 @@
     <Compile Include="Modelo\TblEmpresas.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblEmpresasCamposFormato.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblEmpresasXPerfil.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
