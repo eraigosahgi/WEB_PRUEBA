@@ -10628,6 +10628,18 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TblEmpresasCamposFormato_TblEmpresas">
+          <End Role="TblEmpresas" Type="Self.TblEmpresas" Multiplicity="1" />
+          <End Role="TblEmpresasCamposFormato" Type="Self.TblEmpresasCamposFormato" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="TblEmpresas">
+              <PropertyRef Name="IntIdEmpresa" />
+            </Principal>
+            <Dependent Role="TblEmpresasCamposFormato">
+              <PropertyRef Name="IntEmpresa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TblEncCabeza_TblEncuestas">
           <End Role="TblEncuestas" Type="Self.TblEncuestas" Multiplicity="1" />
           <End Role="TblEncCabeza" Type="Self.TblEncCabeza" Multiplicity="*" />
@@ -14177,6 +14189,10 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
             <End Role="TblTiposCotizantes" EntitySet="TblTiposCotizantes" />
             <End Role="TblEmpleadosContratos" EntitySet="TblEmpleadosContratos" />
           </AssociationSet>
+          <AssociationSet Name="FK_TblEmpresasCamposFormato_TblEmpresas" Association="Self.FK_TblEmpresasCamposFormato_TblEmpresas">
+            <End Role="TblEmpresas" EntitySet="TblEmpresas" />
+            <End Role="TblEmpresasCamposFormato" EntitySet="TblEmpresasCamposFormato" />
+          </AssociationSet>
           <AssociationSet Name="FK_TblEncCabeza_TblEncuestas" Association="Self.FK_TblEncCabeza_TblEncuestas">
             <End Role="TblEncuestas" EntitySet="TblEncuestas" />
             <End Role="TblEncCabeza" EntitySet="TblEncCabeza" />
@@ -16612,6 +16628,10 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
           <EntitySet Name="QryConDetalleDocumentosSalNIIF" EntityType="Modelo.QryConDetalleDocumentosSalNIIF" />
           <EntitySet Name="QryConDetalleDocumentosSalPCGA" EntityType="Modelo.QryConDetalleDocumentosSalPCGA" />
           <EntitySet Name="TblEmpresasCamposFormato" EntityType="Modelo.TblEmpresasCamposFormato" />
+          <AssociationSet Name="FK_TblEmpresasCamposFormato_TblEmpresas" Association="Modelo.FK_TblEmpresasCamposFormato_TblEmpresas">
+            <End Role="TblEmpresas" EntitySet="TblEmpresas" />
+            <End Role="TblEmpresasCamposFormato" EntitySet="TblEmpresasCamposFormato" />
+          </AssociationSet>
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -19824,6 +19844,7 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
           <NavigationProperty Name="TblSaldosBancos" Relationship="Modelo.FK_TblSaldosBancos_TblEmpresas" FromRole="TblEmpresas" ToRole="TblSaldosBancos" />
           <NavigationProperty Name="TblTransportadorasXEmpresa" Relationship="Modelo.FK_TblTransportadorasXEmpresa_TblEmpresas" FromRole="TblEmpresas" ToRole="TblTransportadorasXEmpresa" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="Modelo.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
+          <NavigationProperty Name="TblEmpresasCamposFormato" Relationship="Modelo.FK_TblEmpresasCamposFormato_TblEmpresas" FromRole="TblEmpresas" ToRole="TblEmpresasCamposFormato" />
         </EntityType>
         <EntityType Name="TblEmpresasXPerfil">
           <Key>
@@ -30258,7 +30279,20 @@ advertencia 6002: La tabla o vista 'QA.dbo.QrySaldoPedidos' no tiene definida ni
           <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
           <Property Name="StrCampo1" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
           <Property Name="StrCampo2" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TblEmpresas" Relationship="Modelo.FK_TblEmpresasCamposFormato_TblEmpresas" FromRole="TblEmpresasCamposFormato" ToRole="TblEmpresas" />
         </EntityType>
+        <Association Name="FK_TblEmpresasCamposFormato_TblEmpresas">
+          <End Type="Modelo.TblEmpresas" Role="TblEmpresas" Multiplicity="1" />
+          <End Type="Modelo.TblEmpresasCamposFormato" Role="TblEmpresasCamposFormato" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="TblEmpresas">
+              <PropertyRef Name="IntIdEmpresa" />
+            </Principal>
+            <Dependent Role="TblEmpresasCamposFormato">
+              <PropertyRef Name="IntEmpresa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->

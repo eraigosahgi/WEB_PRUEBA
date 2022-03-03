@@ -17,5 +17,7 @@ namespace HGIData.Modelo
         public short IntEmpresa { get; set; }
         public string StrCampo1 { get; set; }
         public string StrCampo2 { get; set; }
+    
+        public virtual TblEmpresas TblEmpresas { get; set; }
     }
 }

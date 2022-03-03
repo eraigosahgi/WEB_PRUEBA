@@ -640,5 +640,6 @@ namespace HGIData.Modelo
         public virtual ICollection<TblTransportadorasXEmpresa> TblTransportadorasXEmpresa { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblVariablesDetalle> TblVariablesDetalle { get; set; }
+        public virtual TblEmpresasCamposFormato TblEmpresasCamposFormato { get; set; }
     }
 }
