@@ -140,6 +140,41 @@ namespace HGICtrlGeneral.Interfaz
 
         #endregion
 
+        #region ArchivoLog
+        public string ArchivoLog()
+        {
+            try
+            {
+
+                string url_archivos = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaArchivosImportar");
+
+                string ruta = string.Format("{0}\\{1}\\{2}Log.txt", url_archivos, auth.Empresa_Identificacion, auth.App_Usuario);
+
+                //Eliminar el archivo
+                if (ValidarExistencia(ruta))
+                {
+                    //borra el archivo indicado
+                    FileInfo file = new FileInfo(ruta);
+                    file.Delete();
+                }
+
+                return ruta;
+
+            }
+            catch (Exception e)
+            {
+                string error = e.Message;
+
+                throw new ApplicationException(e.Message);
+
+
+            }
+
+        }
+
+
+        #endregion
+
         #region Ruta_Descarga_ArchivoExcel
         public string Descarga_ArchivoExcel()
         {
@@ -149,7 +184,6 @@ namespace HGICtrlGeneral.Interfaz
                 string url_archivos = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaArchivosImportar");
 
                 string ruta = string.Format("{0}\\{1}\\{2}Log.txt", url_archivos, auth.Empresa_Identificacion, auth.App_Usuario);
-
 
                 return ruta;
 
@@ -192,7 +226,6 @@ namespace HGICtrlGeneral.Interfaz
                     //Crear carpeta
                     Cl_Directorio.CrearDirectorio(ruta_sin_archivo);
 
-
                     //Eliminar el archivo
                     if (ValidarExistencia(ruta))
                     {
@@ -200,7 +233,6 @@ namespace HGICtrlGeneral.Interfaz
                         FileInfo file = new FileInfo(ruta);
                         file.Delete();
                     }
-
 
                     System.IO.FileStream stream = new FileStream(ruta, FileMode.CreateNew);
                     System.IO.BinaryWriter writer = new BinaryWriter(stream);

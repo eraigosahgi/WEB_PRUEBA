@@ -105,12 +105,18 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
                 var archivos = _archivos.GuardarArchivo(obj_generar.tabla_afectar, obj_generar.ruta_archivo, Guid.NewGuid());
 
+                //Eliminar Archivo txt
+                var localFilePath = _archivos.ArchivoLog();
+
+
                 proceso_admin.ImportarMaestros(obj_generar.Actualiza, obj_generar.tabla_afectar, archivos, ref Mensaje);
 
 
                 //Recomendacion: eliminar el archivo excel que se guardo en el server para el proceso de importacion, para que el server no se llene de archivos
                 //Proceso realizado exitoso o no en la importacion, el archivo se elimina del servidor
-                //Eliminar Archivo
+
+
+                //Eliminar Archivo Excel
                 try
                 {
                     FileInfo file = new FileInfo(archivos);
@@ -162,16 +168,6 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
             public string tabla_afectar { get; set; }
             public string ruta_archivo { get; set; }
         }
-
-
-        public class ObjRespuesta
-        {
-            public string Archivoss { get; set; }
-            public string Mensaje { get; set; }
-
-        }
-
-
 
 
         #endregion

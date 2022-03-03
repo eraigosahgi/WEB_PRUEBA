@@ -120,7 +120,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
     $('#BtnRuta1').dxFileUploader({
         multiple: false,
-        allowedFileExtensions: [".xls", ".xlsx"],
+        allowedFileExtensions: [".xls"],
         uploadMode: "form",
         //disabled: cellInfo.item.disabled,
         selectButtonText: "Elija archivo excel",

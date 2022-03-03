@@ -175,7 +175,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
     $('#BtnImportar').dxFileUploader({
         //multiple: true,
-        allowedFileExtensions: [".xls", ".xlsx"],
+        allowedFileExtensions: [".xlsx"],
         uploadMode: "form",
         //disabled: cellInfo.item.disabled,
         selectButtonText: "Importar",
