@@ -226,6 +226,7 @@ namespace HGIWebApi.ApiControllers
 				ObjtToken.CodigoAplicativo = Convert.ToInt32(TokenClaims.FindFirst("CodigoAplicativo").Value);
 				ObjtToken.EdicionAplicativo = Convert.ToInt32(TokenClaims.FindFirst("EdicionAplicativo").Value);
 				ObjtToken.IpServicios = TokenClaims.FindFirst("IpServicios").Value;
+				ObjtToken.CodigoCia = TokenClaims.FindFirst("CodigoCia").Value;
 
 				ObjtToken.UsuarioCodigoEmpresa = Convert.ToInt16(TokenClaims.FindFirst("UsuarioCodigoEmpresa").Value);
 				ObjtToken.UsuarioAnyo = Convert.ToInt16(TokenClaims.FindFirst("UsuarioAnyo").Value);

@@ -52,5 +52,24 @@ namespace HGICtrlAdministrativo.Productos
 		}
 
 
+		#region Consultar
+		public List<TblLotes> Consultar()
+		{
+			var datos = (from item in context.TblLotes
+						 select item).ToList();
+
+			return datos;
+		}
+
+		public List<TblLotes> Consultar(string codigo_producto)
+		{
+			var datos = (from item in context.TblLotes
+						 where item.StrProducto.Equals(codigo_producto)
+						 select item).ToList();
+
+			return datos;
+		}
+		#endregion
+
 	}
 }

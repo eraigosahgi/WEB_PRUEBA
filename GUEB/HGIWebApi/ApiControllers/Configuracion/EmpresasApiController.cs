@@ -1053,6 +1053,15 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.IntManejaEnvio,
 					empresa.IntPagoContraEntrega,
 					empresa.IntRecoleccionTienda,
+
+					empresa.IntInventarioLote,
+					empresa.StrNombreLote,
+
+					empresa.IntInvTalla,
+					empresa.StrInvDesTalla,
+
+					empresa.IntInvColor,
+					empresa.StrInvDesColor,
 				};
 
 				//Respuesta exitosa

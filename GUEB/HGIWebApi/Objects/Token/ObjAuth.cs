@@ -20,6 +20,7 @@ namespace HGIWebApi.Objects
 		public int CodigoAplicativo { get; set; }
 		public int EdicionAplicativo { get; set; }
 		public string IpServicios { get; set; }
+		public string CodigoCia { get; set; }
 		public short UsuarioCodigoEmpresa { get; set; }
 		public short UsuarioAnyo { get; set; }
 		public short UsuarioPeriodo { get; set; }

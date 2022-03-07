@@ -145,6 +145,7 @@ namespace HGICtrlUtilidades
 
 	public class RespuestaLicenciaHappgi
 	{
+		public string CompaniaCodigo { get; set; }
 		public DateTime FechaContrato { get; set; }
 		public DateTime FechaVencimiento { get; set; }
 		public DateTime FechaProximaValidacion { get; set; }

@@ -312,6 +312,7 @@ namespace WebApi.Jwt
 							new Claim("CodigoAplicativo",licencia_autenticacion.AplicacionCodigo.ToString()),
 							new Claim("EdicionAplicativo",licencia_autenticacion.EdicionAplicativo.ToString()),
 							new Claim("IpServicios",respuesta_licenciamiento.IP),
+							new Claim("CodigoCia","-1"),
 
 							new Claim("UsuarioCodigoEmpresa",empresa_actual_modulo.ToString()),
 							new Claim("UsuarioAnyo",anyo_actual_modulo.ToString()),
@@ -461,7 +462,7 @@ namespace WebApi.Jwt
 					if (string.IsNullOrWhiteSpace(info_servidor.ClaveBaseDatos))
 						throw new ApplicationException("Clave de Base de Datos Requerida.");
 
-					ModeloAutenticacion authentication = new ModeloAutenticacion(respuesta_licenciamiento.IdentificacionEmpresa, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.CodigoAplicativo), respuesta_licenciamiento.EdicionAplicativo, string.Empty, MotorBd.Sql, true, respuesta_licenciamiento.DatosAdicionales.RutaServiciosWeb);
+					ModeloAutenticacion authentication = new ModeloAutenticacion(respuesta_licenciamiento.IdentificacionEmpresa, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.CodigoAplicativo), respuesta_licenciamiento.EdicionAplicativo, string.Empty, MotorBd.Sql, true, respuesta_licenciamiento.DatosAdicionales.RutaServiciosWeb, respuesta_licenciamiento.CompaniaCodigo);
 
 					Ctrl_Compania ctrl_cia = new Ctrl_Compania(authentication);
 					TblParametrosCia prm_cia = ctrl_cia.Consultar();
@@ -507,6 +508,7 @@ namespace WebApi.Jwt
 							new Claim("CodigoAplicativo",respuesta_licenciamiento.CodigoAplicativo.ToString()),
 							new Claim("EdicionAplicativo",respuesta_licenciamiento.EdicionAplicativo.ToString()),
 							new Claim("IpServicios",respuesta_licenciamiento.DatosAdicionales.RutaServiciosWeb),
+							new Claim("CodigoCia",respuesta_licenciamiento.CompaniaCodigo),
 
 							new Claim("UsuarioCodigoEmpresa",respuesta_licenciamiento.DatosAdicionales.InfoServidor.CodigoEmpresaEcommerce.ToString()),
 							new Claim("UsuarioAnyo",now.Year.ToString()),

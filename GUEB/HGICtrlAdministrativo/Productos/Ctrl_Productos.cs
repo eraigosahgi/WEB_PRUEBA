@@ -18,6 +18,7 @@ using Newtonsoft.Json;
 using System.Data.Entity.Core.Objects;
 using HGICtrlAdministrativo.Informes;
 using static HGICtrlAdministrativo.Ecommerce.Ctrl_EcommerceDoc;
+using System.Text.RegularExpressions;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -37,6 +38,9 @@ namespace HGICtrlAdministrativo.Productos
 			public string DescripcionProducto { get; set; }
 			public string ImagenPresentacion { get; set; }
 			public decimal PorcentajeIva { get; set; }
+			public decimal Precio { get; set; }
+			public decimal Precio2 { get; set; }
+			public decimal PrecioSeleccion { get; set; }
 			public decimal PrecioLista { get; set; }
 			public decimal PrecioConIva { get; set; }
 			public decimal PrecioSinIva { get; set; }
@@ -53,8 +57,15 @@ namespace HGICtrlAdministrativo.Productos
 			public bool ProductoAgotado { get; set; }
 			public bool CantidadNoDisponible { get; set; }
 			public string MensajeDisponibilidad { get; set; }
+			public short ManejaLote { get; set; }
 			public string StrDescripcionUrlEcomerce { get; set; }
-
+			public string CodigoLoteSeleccion { get; set; }
+			public string DescripcionLoteSeleccion { get; set; }
+			public string CodigoTallaSeleccion { get; set; }
+			public string DescripcionTallaSeleccion { get; set; }
+			public string CodigoColorSeleccion { get; set; }
+			public string DescripcionColorSeleccion { get; set; }
+			public List<Sp_Inventario_Result> InventarioProducto { get; set; }
 		}
 
 		public class Imagenes
@@ -62,6 +73,7 @@ namespace HGICtrlAdministrativo.Productos
 			public int IntOrden { get; set; }
 			public string imagen { get; set; }
 		}
+
 
 		#region Consultar
 
@@ -305,7 +317,7 @@ namespace HGICtrlAdministrativo.Productos
 				return codigo;
 			}
 
-			
+
 		}
 
 		/// <summary>
@@ -326,6 +338,289 @@ namespace HGICtrlAdministrativo.Productos
 		/// <param name="orden_datos">1: ordena por código - 2: ordena por descripción - 3: ordena por precio (no disponible)</param>
 		/// <param name="precio_tercero">indica si los precios serán cargados por tercero</param>
 		/// <returns></returns>
+		//public List<ProductoEcommerce> ConsultarEcommerce1(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false, int cantidad_seleccion = 0, string descripcion_url_ecomerce = "*")
+		//{
+		//	try
+		//	{
+
+		//		if (descripcion_url_ecomerce.Equals("undefined") || descripcion_url_ecomerce.Equals(""))
+		//		{
+		//			descripcion_url_ecomerce = "*";
+		//		}
+
+		//		List<TblProductos> datos_retorno = new List<TblProductos>();
+
+		//		TblTransacciones transaccion = new TblTransacciones();
+		//		//Obtiene la transacción configurada en los parametros cia para ecommerce, para obtener el valor del producto aplicando descuentos.
+
+		//		Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
+		//		TblEmpresas parametros_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+		//		Ctrl_Compania ctrl_param_cia = new Ctrl_Compania(autenticacion);
+		//		TblParametrosCia datos_cia = ctrl_param_cia.Consultar();
+
+		//		string codigo_transaccion = string.Empty;
+
+		//		if (!string.IsNullOrEmpty(parametros_empresa.StrTransaccionDocEcommerce))
+		//			codigo_transaccion = parametros_empresa.StrTransaccionDocEcommerce;
+		//		else
+		//			throw new ApplicationException("No se encontró una transacción configurada para el usuario en los parámetros de la compañía.");
+
+		//		Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
+		//		transaccion = ctrl_transaccion.Consultar(codigo_transaccion);
+
+		//		if (transaccion == null)
+		//			throw new ApplicationException(string.Format("No se encontró la transacción {0}.", codigo_transaccion));
+
+
+		//		List<string> codigos_categorias = Cl_Coleccion.ConvertirLista(codigo_categoria, ',');
+		//		List<string> codigos_productos = Cl_Coleccion.ConvertirLista(codigo_producto, ',');
+		//		List<string> codigos_parametros1 = Cl_Coleccion.ConvertirLista(codigo_parametro1, ',');
+
+		//		Ctrl_Productos ctrl_productos = new Ctrl_Productos(autenticacion);
+
+		//		string filtro = string.Empty;
+
+		//		if (orden_datos == 1)
+		//			filtro = "x => x.StrIdProducto";
+		//		else if (orden_datos == 2)
+		//			filtro = "x => x.StrDescripcion";
+		//		/*else if (orden_datos == 3)
+		//			filtro = "x => x.IntPrecio1";*/
+
+
+
+		//		//Construye la lista de categorias, incluyendo las dependencias
+		//		if (!codigo_categoria.Equals("*"))
+		//		{
+		//			Ctrl_Categorias clase_categorias = new Ctrl_Categorias(autenticacion);
+		//			List<string> categorias_adicionales = new List<string>();
+
+		//			foreach (var item in codigos_categorias)
+		//			{
+		//				IEnumerable<TblCategoriasProd> dependencias = clase_categorias.ConsultarDependencias(item);
+		//				categorias_adicionales.AddRange(dependencias.Select(x => x.StrIdCategoria));
+		//			}
+
+		//			codigos_categorias.AddRange(categorias_adicionales);
+		//			codigos_categorias = codigos_categorias.Distinct().ToList();
+		//		}
+
+		//		IEnumerable<TblProductos> productos = null;
+		//		if (descripcion_url_ecomerce.Equals("*"))
+		//		{
+
+		//			productos = (from producto in context.TblProductos
+		//						 join categoria in context.TblProductosXCategoria on producto.StrIdProducto equals categoria.StrProducto
+		//						 join categoria_prod in context.TblCategoriasProd on categoria.StrCategoria equals categoria_prod.StrIdCategoria
+		//						 join categoria_padre in context.TblCategoriasProd on categoria_prod.StrIdCategoriaPadre equals categoria_padre.StrIdCategoria
+		//						 join parametro1 in context.TblProdParametro1 on producto.StrPParametro1 equals parametro1.StrIdPParametro1
+		//						 where producto.IntHabilitarProd == 1 && producto.IntVigente == 1 && categoria.IntValor.Value == true
+		//						 && (codigos_productos.Contains(producto.StrIdProducto) || codigo_producto.Equals("*"))
+		//						 && (codigos_categorias.Contains(categoria.StrCategoria) || codigo_categoria.Equals("*"))
+		//						 && (codigos_parametros1.Contains(parametro1.StrIdPParametro1) || codigo_parametro1.Equals("*"))
+		//						 && ((texto_filtro != "*") ?
+		//						 producto.StrIdProducto.Contains(texto_filtro) ||
+		//						 producto.StrDescripcion.Contains(texto_filtro) ||
+		//						 categoria_prod.StrDescripcion.Contains(texto_filtro) ||
+		//						 categoria_padre.StrDescripcion.Contains(texto_filtro) ||
+		//						 parametro1.StrDescripcion.Contains(texto_filtro) :
+		//						 producto.StrIdProducto != null)
+		//						 select producto).Distinct().OrderBy(x => x.StrDescripcion
+		//												   ).Skip(cantidad_omision).Take(cantidad_registros).ToList();
+		//		}
+		//		else
+		//		{
+		//			productos = (from producto in context.TblProductos
+		//						 join categoria in context.TblProductosXCategoria on producto.StrIdProducto equals categoria.StrProducto
+		//						 join categoria_prod in context.TblCategoriasProd on categoria.StrCategoria equals categoria_prod.StrIdCategoria
+		//						 join categoria_padre in context.TblCategoriasProd on categoria_prod.StrIdCategoriaPadre equals categoria_padre.StrIdCategoria
+		//						 join parametro1 in context.TblProdParametro1 on producto.StrPParametro1 equals parametro1.StrIdPParametro1
+		//						 where producto.IntHabilitarProd == 1 && producto.IntVigente == 1 && categoria.IntValor.Value == true
+		//						 && (producto.StrDescripcionUrlEcomerce.Equals(descripcion_url_ecomerce))
+		//						 && (producto.StrIdProducto != null)
+		//						 select producto).ToList();
+		//		}
+
+		//		List<TblProductos> productos_filtro = new List<TblProductos>();
+
+		//		// validación para filtros del tipo  (1020&1021&999 donde el producto esté en todas las categorías indicadas
+		//		if (codigo_categoria.Contains("&") && codigo_categoria.Contains("("))
+		//		{
+		//			codigo_categoria = "(" + String.Join("&", codigos_categorias.OrderBy(x => x).Select(x => x));
+
+		//			foreach (TblProductos item in productos)
+		//			{
+		//				string categorias = "(" + String.Join("&", item.TblProductosXCategoria.Where(x => x.IntValor == true).OrderBy(x => x.StrCategoria).Select(x => x.StrCategoria));
+
+		//				if (codigo_categoria.Equals(categorias))
+		//					productos_filtro.Add(item);
+		//			}
+		//			//añade los productos filtrados por las categorías a la lista de productos principal.
+		//			productos = productos_filtro;
+		//		}
+
+
+		//		#region Imagenes
+		//		Ctrl_Imagenes _imagenes = new Ctrl_Imagenes(autenticacion);
+
+		//		List<TblImagenes> lista_imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", codigo_producto);
+
+		//		string ruta_publica = "";
+		//		if (lista_imagenes != null)
+		//		{
+		//			ruta_publica = Cl_Dms.ObtenerUrl(ip_imagenes, autenticacion.Empresa_Identificacion, "1", 1, Cl_Dms.DmsTipo.ProductoImagen);
+		//		}
+		//		#endregion
+
+		//		int lista_precio = 1;
+		//		bool lista_defecto = true;
+
+		//		if (precio_tercero)
+		//		{
+		//			if (id_comprador != Guid.Empty)
+		//			{
+		//				Ctrl_EcommerceComprador ctrl_comprador = new Ctrl_EcommerceComprador(autenticacion);
+		//				TblEcommerceComprador datos_comprador = ctrl_comprador.Consultar(id_comprador);
+
+		//				if (datos_comprador != null)
+		//				{
+		//					if (datos_comprador.BitValidadoTercero)
+		//					{
+		//						Ctrl_Terceros ctrl_tercero = new Ctrl_Terceros(autenticacion);
+		//						TblTerceros datos_tercero = ctrl_tercero.Consultar(datos_comprador.StrTipoId, datos_comprador.IntIdentificacion);
+
+		//						if (datos_tercero != null)
+		//						{
+		//							Ctrl_TiposTercero ctrl_tipo_tercero = new Ctrl_TiposTercero(autenticacion);
+		//							TblTiposTercero datos_tipo_tercero = ctrl_tipo_tercero.Consultar(datos_tercero.IntTipoTercero);
+
+		//							if (datos_tipo_tercero != null)
+		//							{
+		//								lista_precio = (datos_tipo_tercero.IntPrecio.HasValue) ? datos_tipo_tercero.IntPrecio.Value : 1;
+		//								lista_defecto = false;
+		//							}
+
+		//						}
+		//					}
+		//				}
+
+		//			}
+		//		}
+
+		//		if (lista_defecto)
+		//			lista_precio = (datos_cia.IntListaPreciosDef == 0) ? 1 : datos_cia.IntListaPreciosDef;
+
+		//		//Cantidad de decimales para el detalle del documento
+		//		int decimales_detalle = transaccion.IntDecimalesDet;
+
+
+		//		string codigo_bodega = "*";
+
+		//		if (parametros_empresa.IntF8SoloBodega == 1)
+		//			codigo_bodega = parametros_empresa.StrBodegaDocEcommerce;
+
+		//		Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(autenticacion);
+
+		//		List<ProductoEcommerce> respuesta = new List<ProductoEcommerce>();
+		//		foreach (var item in productos)
+		//		{
+		//			//Obtiene el precio del producto según la lista configurada en los parametros de la compañía
+		//			string col_precio = string.Format("IntPrecio{0}", lista_precio);
+		//			PropertyDescriptorCollection cols = TypeDescriptor.GetProperties((item));
+		//			PropertyDescriptor campo = cols.Find(col_precio, true);
+		//			decimal precio_lista = Convert.ToDecimal(campo.GetValue(item));
+		//			bool completa_proceso = true;
+
+		//			ProductoEcommerce item_producto = new ProductoEcommerce();
+
+		//			item_producto.ProductoAgotado = false;
+		//			item_producto.CantidadNoDisponible = false;
+		//			item_producto.MensajeDisponibilidad = string.Empty;
+		//			item_producto.SaldoInventario = 0;
+
+		//			if (transaccion.IntControlExistencias > 1)
+		//			{
+		//				//Proceso de inventario
+		//				List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(item.StrIdProducto, codigo_bodega, "*", "*", "*");
+
+		//				foreach (var item_saldo in saldos_producto)
+		//				{
+		//					if (item_saldo.IntCantidadFinal.Value > 0)
+		//						item_producto.SaldoInventario = item_producto.SaldoInventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
+		//				}
+
+		//				if (item_producto.SaldoInventario <= 0)
+		//				{
+		//					item_producto.MensajeDisponibilidad = "Agotado";
+		//					item_producto.ProductoAgotado = true;
+		//				}
+
+		//				if (cantidad_seleccion > 0)
+		//				{
+		//					if (cantidad_seleccion > item_producto.SaldoInventario)
+		//					{
+		//						item_producto.ProductoAgotado = false;
+		//						item_producto.MensajeDisponibilidad = "Cantidad no Disponible";
+		//						item_producto.CantidadNoDisponible = true;
+		//					}
+		//				}
+		//			}
+
+		//			item_producto.CodigoProducto = item.StrIdProducto;
+		//			item_producto.StrDescripcionUrlEcomerce = item.StrDescripcionUrlEcomerce;
+		//			item_producto.DescripcionProducto = item.StrDescripcion;
+		//			item_producto.CodigoUnidadPrincipal = item.StrUnidad;
+		//			item_producto.PorcentajeIva = (item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0;
+		//			item_producto.PrecioLista = decimal.Round(precio_lista, decimales_detalle, MidpointRounding.AwayFromZero);
+
+		//			// Los precios no incluyen IVA
+		//			if (transaccion.IntIvaIncluido == 0)
+		//			{
+		//				if (item_producto.PorcentajeIva != 0)
+		//				{
+		//					item_producto.PrecioConIva = decimal.Round((precio_lista + (precio_lista * item_producto.PorcentajeIva)), decimales_detalle, MidpointRounding.AwayFromZero);
+		//					item_producto.ValorIva = decimal.Round((precio_lista * item_producto.PorcentajeIva), decimales_detalle, MidpointRounding.AwayFromZero);
+		//				}
+		//			}
+		//			else
+
+		//			{
+		//				item_producto.PrecioConIva = decimal.Round(precio_lista, decimales_detalle, MidpointRounding.AwayFromZero);
+		//				item_producto.ValorIva = item_producto.PrecioConIva - decimal.Round((precio_lista / (1 + item_producto.PorcentajeIva)), decimales_detalle, MidpointRounding.AwayFromZero);
+		//			}
+
+		//			item_producto.PrecioSinIva = item_producto.PrecioConIva - item_producto.ValorIva;
+
+		//			item_producto.ValorDescuento = 0;
+		//			item_producto.ImagenPresentacion = string.Empty;
+		//			item_producto.IdSeguridad = item.IdSeguridad;
+		//			item_producto.DescrcipcionCorta = item.StrDescripcionCorta;
+
+		//			#region Imagenes
+		//			item_producto.Imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", item.StrIdProducto).Select(d => new Imagenes
+		//			{
+		//				IntOrden = d.IntOrden,
+		//				//imagen = Cl_Archivos.ValidarExistenciaArchivoUrl(string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)) ? string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad) : string.Empty
+		//				imagen = string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)
+		//			}).ToList();
+		//			#endregion
+
+		//			respuesta.Add(item_producto);
+
+		//		}
+
+		//		if (filtra_precios)
+		//			respuesta = respuesta.Where(x => x.PrecioConIva >= menor_precio && x.PrecioConIva <= mayor_precio).ToList();
+
+		//		return respuesta;
+		//	}
+		//	catch (Exception excepcion)
+		//	{
+		//		throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+		//	}
+		//}
+
 		public List<ProductoEcommerce> ConsultarEcommerce(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false, int cantidad_seleccion = 0, string descripcion_url_ecomerce = "*")
 		{
 			try
@@ -338,28 +633,11 @@ namespace HGICtrlAdministrativo.Productos
 
 				List<TblProductos> datos_retorno = new List<TblProductos>();
 
-				TblTransacciones transaccion = new TblTransacciones();
+				//TblTransacciones transaccion = new TblTransacciones();
 				//Obtiene la transacción configurada en los parametros cia para ecommerce, para obtener el valor del producto aplicando descuentos.
-
-				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
-				TblEmpresas parametros_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
 				Ctrl_Compania ctrl_param_cia = new Ctrl_Compania(autenticacion);
 				TblParametrosCia datos_cia = ctrl_param_cia.Consultar();
-
-				string codigo_transaccion = string.Empty;
-
-				if (!string.IsNullOrEmpty(parametros_empresa.StrTransaccionDocEcommerce))
-					codigo_transaccion = parametros_empresa.StrTransaccionDocEcommerce;
-				else
-					throw new ApplicationException("No se encontró una transacción configurada para el usuario en los parámetros de la compañía.");
-
-				Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
-				transaccion = ctrl_transaccion.Consultar(codigo_transaccion);
-
-				if (transaccion == null)
-					throw new ApplicationException(string.Format("No se encontró la transacción {0}.", codigo_transaccion));
-
 
 				List<string> codigos_categorias = Cl_Coleccion.ConvertirLista(codigo_categoria, ',');
 				List<string> codigos_productos = Cl_Coleccion.ConvertirLista(codigo_producto, ',');
@@ -375,8 +653,6 @@ namespace HGICtrlAdministrativo.Productos
 					filtro = "x => x.StrDescripcion";
 				/*else if (orden_datos == 3)
 					filtro = "x => x.IntPrecio1";*/
-
-
 
 				//Construye la lista de categorias, incluyendo las dependencias
 				if (!codigo_categoria.Equals("*"))
@@ -448,150 +724,157 @@ namespace HGICtrlAdministrativo.Productos
 					productos = productos_filtro;
 				}
 
+				Ctrl_ProductosLote ctrl_lote = new Ctrl_ProductosLote(autenticacion);
 
-				#region Imagenes
 				Ctrl_Imagenes _imagenes = new Ctrl_Imagenes(autenticacion);
-
-				List<TblImagenes> lista_imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", codigo_producto);
-
-				string ruta_publica = "";
-				if (lista_imagenes != null)
-				{
-					ruta_publica = Cl_Dms.ObtenerUrl(ip_imagenes, autenticacion.Empresa_Identificacion, "1", 1, Cl_Dms.DmsTipo.ProductoImagen);
-				}
-				#endregion
+				string ruta_publica = Cl_Dms.ObtenerUrl(ip_imagenes, autenticacion.Empresa_Identificacion, this.autenticacion.Codigo_Cia, 1, Cl_Dms.DmsTipo.ProductoImagen);
 
 				int lista_precio = 1;
 				bool lista_defecto = true;
-
-				if (precio_tercero)
-				{
-					if (id_comprador != Guid.Empty)
-					{
-						Ctrl_EcommerceComprador ctrl_comprador = new Ctrl_EcommerceComprador(autenticacion);
-						TblEcommerceComprador datos_comprador = ctrl_comprador.Consultar(id_comprador);
-
-						if (datos_comprador != null)
-						{
-							if (datos_comprador.BitValidadoTercero)
-							{
-								Ctrl_Terceros ctrl_tercero = new Ctrl_Terceros(autenticacion);
-								TblTerceros datos_tercero = ctrl_tercero.Consultar(datos_comprador.StrTipoId, datos_comprador.IntIdentificacion);
-
-								if (datos_tercero != null)
-								{
-									Ctrl_TiposTercero ctrl_tipo_tercero = new Ctrl_TiposTercero(autenticacion);
-									TblTiposTercero datos_tipo_tercero = ctrl_tipo_tercero.Consultar(datos_tercero.IntTipoTercero);
-
-									if (datos_tipo_tercero != null)
-									{
-										lista_precio = (datos_tipo_tercero.IntPrecio.HasValue) ? datos_tipo_tercero.IntPrecio.Value : 1;
-										lista_defecto = false;
-									}
-
-								}
-							}
-						}
-
-					}
-				}
 
 				if (lista_defecto)
 					lista_precio = (datos_cia.IntListaPreciosDef == 0) ? 1 : datos_cia.IntListaPreciosDef;
 
 				//Cantidad de decimales para el detalle del documento
-				int decimales_detalle = transaccion.IntDecimalesDet;
-
-
-				string codigo_bodega = "*";
-
-				if (parametros_empresa.IntF8SoloBodega == 1)
-					codigo_bodega = parametros_empresa.StrBodegaDocEcommerce;
+				//int decimales_detalle = transaccion.IntDecimalesDet;
 
 				Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(autenticacion);
 
 				List<ProductoEcommerce> respuesta = new List<ProductoEcommerce>();
 				foreach (var item in productos)
 				{
+					decimal precio_producto1 = 0, precio_producto2 = 0;
+					bool captura_precio_lista = true;
+					ProductoEcommerce item_producto = new ProductoEcommerce();
+
 					//Obtiene el precio del producto según la lista configurada en los parametros de la compañía
 					string col_precio = string.Format("IntPrecio{0}", lista_precio);
 					PropertyDescriptorCollection cols = TypeDescriptor.GetProperties((item));
 					PropertyDescriptor campo = cols.Find(col_precio, true);
 					decimal precio_lista = Convert.ToDecimal(campo.GetValue(item));
-					bool completa_proceso = true;
 
-					ProductoEcommerce item_producto = new ProductoEcommerce();
+					if (item.IntManLote == 1)
+					{
+						//menor y mayor precio
+						List<TblLotes> lista_lotes_producto = ctrl_lote.Consultar(item.StrIdProducto);
 
+						if (lista_lotes_producto != null)
+						{
+							List<TblLotes> lotes_producto = lista_lotes_producto.Where(x => x.IntPrecio > 0).OrderBy(x => x.IntPrecio).ToList();
+
+							if (lotes_producto.Count == 0)
+								captura_precio_lista = true;
+							else if (lotes_producto.Count == 1)
+							{
+								if (lotes_producto.FirstOrDefault().IntPrecio <= 0)
+									captura_precio_lista = true;
+								else
+								{
+									precio_producto1 = lotes_producto.FirstOrDefault().IntPrecio;
+									precio_producto2 = lotes_producto.FirstOrDefault().IntPrecio;
+								}
+							}
+							else
+							{
+								precio_producto1 = lotes_producto.FirstOrDefault().IntPrecio;
+								precio_producto2 = lotes_producto.LastOrDefault().IntPrecio;
+
+								item_producto.Precio = precio_producto1;
+								item_producto.Precio2 = precio_producto2;
+
+								captura_precio_lista = false;
+							}
+
+							if (!descripcion_url_ecomerce.Equals("*"))
+							{
+								Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
+								TblEmpresas parametros_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+								TblTransacciones transaccion = new TblTransacciones();
+								Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
+								transaccion = ctrl_transaccion.Consultar(parametros_empresa.StrTransaccionDocEcommerce);
+
+								item_producto.InventarioProducto = new List<Sp_Inventario_Result>();
+
+								//si la transacción maneja control de inventario obtiene los saldos, de lo contrario obtiene los lotes
+								if (transaccion.IntControlExistencias > 1)
+								{
+									item_producto.InventarioProducto = ctrl_inventarios.Consultar(item.StrIdProducto, parametros_empresa.StrBodegaDocEcommerce, "*", "*", "*");
+								}
+								else
+								{
+									Ctrl_Colores ctrl_colores = new Ctrl_Colores(autenticacion);
+									List<TblColores> lista_colores = ctrl_colores.Consultar();
+
+									Ctrl_Tallas ctrl_tallas = new Ctrl_Tallas(autenticacion);
+									List<TblTallas> lista_tallas = ctrl_tallas.Consultar();
+
+									foreach (var item_lote in lista_lotes_producto)
+									{
+										Sp_Inventario_Result item_saldo = new Sp_Inventario_Result();
+										item_saldo.StrLote = item_lote.StrLote;
+
+										item_saldo.StrTalla = item_lote.StrTalla;
+
+										TblTallas talla = lista_tallas.Where(x => x.StrIdTalla.Equals(item_lote.StrTalla)).FirstOrDefault();
+
+										if (talla != null)
+											item_saldo.TallaDescripcion = talla.StrDescripcion;
+
+										item_saldo.StrColor = item_lote.StrColor;
+
+										TblColores color = lista_colores.Where(x => x.StrIdColor.Equals(item_lote.StrColor)).FirstOrDefault();
+
+										if (color != null)
+											item_saldo.ColorDescripcion = color.StrDescripcion;
+
+										item_saldo.PrecioLote = (item_lote.IntPrecio > 0) ? item_lote.IntPrecio : precio_lista;
+
+										item_producto.InventarioProducto.Add(item_saldo);
+									}
+								}
+							}
+
+
+						}
+					}
+
+					if (captura_precio_lista)
+					{
+						item_producto.Precio = precio_lista;
+						item_producto.Precio2 = precio_lista;
+					}
+
+					item_producto.CodigoControl = Regex.Replace(item.StrIdProducto, "[^a-zA-Z0-9]", "").Replace(" ", "");
+					item_producto.ManejaLote = item.IntManLote;
 					item_producto.ProductoAgotado = false;
 					item_producto.CantidadNoDisponible = false;
 					item_producto.MensajeDisponibilidad = string.Empty;
 					item_producto.SaldoInventario = 0;
-
-					if (transaccion.IntControlExistencias > 1)
-					{
-						//Proceso de inventario
-						List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(item.StrIdProducto, codigo_bodega, "*", "*", "*");
-
-						foreach (var item_saldo in saldos_producto)
-						{
-							if (item_saldo.IntCantidadFinal.Value > 0)
-								item_producto.SaldoInventario = item_producto.SaldoInventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
-						}
-
-						if (item_producto.SaldoInventario <= 0)
-						{
-							item_producto.MensajeDisponibilidad = "Agotado";
-							item_producto.ProductoAgotado = true;
-						}
-
-						if (cantidad_seleccion > 0)
-						{
-							if (cantidad_seleccion > item_producto.SaldoInventario)
-							{
-								item_producto.ProductoAgotado = false;
-								item_producto.MensajeDisponibilidad = "Cantidad no Disponible";
-								item_producto.CantidadNoDisponible = true;
-							}
-						}
-					}
 
 					item_producto.CodigoProducto = item.StrIdProducto;
 					item_producto.StrDescripcionUrlEcomerce = item.StrDescripcionUrlEcomerce;
 					item_producto.DescripcionProducto = item.StrDescripcion;
 					item_producto.CodigoUnidadPrincipal = item.StrUnidad;
 					item_producto.PorcentajeIva = (item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0;
-					item_producto.PrecioLista = decimal.Round(precio_lista, decimales_detalle, MidpointRounding.AwayFromZero);
 
-					// Los precios no incluyen IVA
-					if (transaccion.IntIvaIncluido == 0)
-					{
-						if (item_producto.PorcentajeIva != 0)
-						{
-							item_producto.PrecioConIva = decimal.Round((precio_lista + (precio_lista * item_producto.PorcentajeIva)), decimales_detalle, MidpointRounding.AwayFromZero);
-							item_producto.ValorIva = decimal.Round((precio_lista * item_producto.PorcentajeIva), decimales_detalle, MidpointRounding.AwayFromZero);
-						}
-					}
-					else
-
-					{
-						item_producto.PrecioConIva = decimal.Round(precio_lista, decimales_detalle, MidpointRounding.AwayFromZero);
-						item_producto.ValorIva = item_producto.PrecioConIva - decimal.Round((precio_lista / (1 + item_producto.PorcentajeIva)), decimales_detalle, MidpointRounding.AwayFromZero);
-					}
-
-					item_producto.PrecioSinIva = item_producto.PrecioConIva - item_producto.ValorIva;
-
-					item_producto.ValorDescuento = 0;
 					item_producto.ImagenPresentacion = string.Empty;
 					item_producto.IdSeguridad = item.IdSeguridad;
 					item_producto.DescrcipcionCorta = item.StrDescripcionCorta;
 
 					#region Imagenes
-					item_producto.Imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", item.StrIdProducto).Select(d => new Imagenes
+
+					List<TblImagenes> imagenes_productos = _imagenes.ConsultarPorTablayCodigo("TblProductos", item.StrIdProducto);
+
+					if (imagenes_productos != null)
 					{
-						IntOrden = d.IntOrden,
-						//imagen = Cl_Archivos.ValidarExistenciaArchivoUrl(string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)) ? string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad) : string.Empty
-						imagen = string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)
-					}).ToList();
+						item_producto.Imagenes = imagenes_productos.Select(d => new Imagenes
+						{
+							IntOrden = d.IntOrden,
+							imagen = string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)
+						}).ToList();
+					}
+
 					#endregion
 
 					respuesta.Add(item_producto);
@@ -599,7 +882,7 @@ namespace HGICtrlAdministrativo.Productos
 				}
 
 				if (filtra_precios)
-					respuesta = respuesta.Where(x => x.PrecioConIva >= menor_precio && x.PrecioConIva <= mayor_precio).ToList();
+					respuesta = respuesta.Where(x => x.Precio >= menor_precio && x.Precio <= mayor_precio).ToList();
 
 				return respuesta;
 			}
@@ -621,41 +904,55 @@ namespace HGICtrlAdministrativo.Productos
 				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
 				TblEmpresas parametros_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
+				string codigo_bodega = "*";
+
+				if (parametros_empresa.IntF8SoloBodega == 1)
+					codigo_bodega = parametros_empresa.StrBodegaDocEcommerce;
+
 				TblTransacciones transaccion = new TblTransacciones();
 				Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
 				transaccion = ctrl_transaccion.Consultar(parametros_empresa.StrTransaccionDocEcommerce);
 
 				if (transaccion.IntControlExistencias > 1)
 				{
-					string codigo_bodega = "*";
-
-					if (parametros_empresa.IntF8SoloBodega == 1)
-						codigo_bodega = parametros_empresa.StrBodegaDocEcommerce;
 
 					Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(autenticacion);
-					//Proceso de inventario
-					List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(producto.CodigoProducto, codigo_bodega, "*", "*", "*");
-					producto.SaldoInventario = 0;
 
-					foreach (var item_saldo in saldos_producto)
-					{
-						if (item_saldo.IntCantidadFinal.Value > 0)
-							producto.SaldoInventario = producto.SaldoInventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
-					}
+					//Proceso de inventario
+					List<Sp_Inventario_Result> saldos_producto = ctrl_inventarios.Consultar(producto.CodigoProducto, codigo_bodega, producto.CodigoLoteSeleccion, producto.CodigoTallaSeleccion, producto.CodigoColorSeleccion);
+
+					producto.SaldoInventario = 0;
 
 					producto.ProductoAgotado = false;
 					producto.CantidadNoDisponible = false;
 					producto.MensajeDisponibilidad = string.Empty;
 
-					if (producto.SaldoInventario <= 0)
+					if (producto.ManejaLote == 0)
 					{
-						producto.MensajeDisponibilidad = "Agotado";
-						producto.ProductoAgotado = true;
+						foreach (var item_saldo in saldos_producto)
+						{
+							if (item_saldo.IntCantidadFinal.Value > 0)
+								producto.SaldoInventario = producto.SaldoInventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
+						}
+
+						if (producto.SaldoInventario <= 0)
+						{
+							producto.MensajeDisponibilidad = "Agotado";
+							producto.ProductoAgotado = true;
+						}
+						else if (producto.CantidadProducto > producto.SaldoInventario)
+						{
+							producto.MensajeDisponibilidad = "Cantidad no Disponible";
+							producto.CantidadNoDisponible = true;
+						}
 					}
-					else if (producto.CantidadProducto > producto.SaldoInventario)
+					else
 					{
-						producto.MensajeDisponibilidad = "Cantidad no Disponible";
-						producto.CantidadNoDisponible = true;
+						if (saldos_producto == null || saldos_producto.Count == 0)
+						{
+							producto.MensajeDisponibilidad = "Agotado";
+							producto.ProductoAgotado = true;
+						}
 					}
 				}
 				else
@@ -663,7 +960,6 @@ namespace HGICtrlAdministrativo.Productos
 					producto.ProductoAgotado = false;
 					producto.CantidadNoDisponible = false;
 				}
-
 
 				Ctrl_ValidacionesEcommerce ctrl_ecommerce = new Ctrl_ValidacionesEcommerce();
 				producto.ClaveSeguridad = ctrl_ecommerce.GenerarClave(producto);
@@ -780,7 +1076,7 @@ namespace HGICtrlAdministrativo.Productos
 					objeto.StrLinea = "0";
 					objeto.StrGrupo = "0";
 					objeto.StrClase = "0";
-					objeto.StrTipo = "0";					
+					objeto.StrTipo = "0";
 					objeto.StrPParametro1 = "0";
 					objeto.StrPParametro2 = "0";
 					objeto.StrPParametro3 = "0";

@@ -66,6 +66,7 @@ namespace HGIERPWeb.Controllers.Registro
 				RespuestaLicenciamiento respuesta_licencia = new RespuestaLicenciamiento();
 				respuesta_licencia.IdentificacionEmpresa = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_NitEmpresa");
 				respuesta_licencia.CodigoAplicativo = CodigosAplicativo.HGIEcommerce.GetHashCode().ToString();
+				respuesta_licencia.CompaniaCodigo = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_CodigoCia");
 
 				respuesta_licencia.DatosAdicionales = new InformacionAdicional();
 				respuesta_licencia.DatosAdicionales.RutaServiciosWeb = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_IpServicios");

@@ -27,7 +27,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 			public string TransaccionDocumento { get; set; }
 			public int NumeroDocumento { get; set; }
 			public string FechaDocumento { get; set; }
-			public decimal ValorDocumento { get; set; }			
+			public decimal ValorDocumento { get; set; }
 
 			//Guia
 			public string NumeroGuia { get; set; }
@@ -484,10 +484,10 @@ namespace HGICtrlAdministrativo.Ecommerce
 				TblDetalleDocumentos detalle = new TblDetalleDocumentos();
 				detalle.IdSeguridad = item_carro.IdSeguridad;
 				detalle.StrProducto = item_carro.CodigoProducto;
-				detalle.IntValorDescuento = item_carro.ValorDescuento;
+				//detalle.IntValorDescuento = item_carro.ValorDescuento;
 				detalle.IntCantidad = item_carro.CantidadProducto;
-				detalle.IntValorIva = item_carro.ValorIva;
-				detalle.IntValorUnitario = item_carro.PrecioLista;
+				//detalle.IntValorIva = item_carro.ValorIva;
+				detalle.IntValorUnitario = item_carro.PrecioSeleccion;
 				detalle.IntValorTotal = item_carro.PrecioTotal;
 
 				//Completar con el administrativo
@@ -518,7 +518,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 			{
 				try
 				{
-					string valor = Convert.ToDouble(producto.PrecioConIva).ToString();
+					string valor = Convert.ToDouble(producto.PrecioSeleccion).ToString();
 					string texto = string.Format("{0}{1}{2}{3}", producto.CodigoProducto, producto.CantidadProducto, valor, producto.IdSeguridad);
 					string clave = Cl_Seguridad.Encriptar_SHA512(texto);
 
@@ -606,10 +606,17 @@ namespace HGICtrlAdministrativo.Ecommerce
 						ProductoEcommerce datos_item = ctrl_productos.ConsultarEcommerce(objeto.id_comprador, ObjCarroCompras.CodigoProducto, "*", "*", objeto.ip_imagenes, 1, 0, false, 0, 0, 0, string.Empty, 0, objeto.precio_tercero, ObjCarroCompras.CantidadProducto).FirstOrDefault();
 
 						ObjCarroCompras.PorcentajeIva = datos_item.PorcentajeIva;
-						ObjCarroCompras.PrecioLista = datos_item.PrecioLista;
-						ObjCarroCompras.PrecioConIva = datos_item.PrecioConIva;
-						ObjCarroCompras.ValorDescuento = datos_item.ValorDescuento;
-						ObjCarroCompras.PrecioTotal = (datos_item.PrecioConIva * ObjCarroCompras.CantidadProducto);
+
+						if (datos_item.ManejaLote == 0)
+						{
+							datos_item.PrecioSeleccion = datos_item.Precio;
+						}
+						else
+						{
+							datos_item.PrecioSeleccion = ObjCarroCompras.PrecioSeleccion;
+						}
+
+						ObjCarroCompras.PrecioTotal = (datos_item.PrecioSeleccion * ObjCarroCompras.CantidadProducto);
 						ObjCarroCompras.ClaveSeguridad = ctrl_validaciones.GenerarClave(ObjCarroCompras);
 						ObjCarroCompras.SaldoInventario = datos_item.SaldoInventario;
 						ObjCarroCompras.CantidadNoDisponible = datos_item.CantidadNoDisponible;

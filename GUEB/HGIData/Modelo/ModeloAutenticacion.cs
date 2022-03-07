@@ -139,6 +139,21 @@ namespace HGIData.Modelo
 			set { empresa_identificacion = value; }
 		}
 
+
+		/// <summary>
+		/// Código de la compañía
+		/// </summary>
+		private string codigo_cia;
+
+		/// <summary>
+		/// Código de la compañía
+		/// </summary>
+		public string Codigo_Cia
+		{
+			get { return codigo_cia; }
+			set { codigo_cia = value; }
+		}
+
 		#endregion
 
 		#region Propiedades de Base de Datos 
@@ -273,7 +288,7 @@ namespace HGIData.Modelo
 		/// <param name="app_usuario">usuario de la aplicación (auditorías)</param>
 		/// <param name="bd_motor">motor de la base de datos</param>
 		public ModeloAutenticacion(string empresa_identificacion, string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario, MotorBd bd_motor = MotorBd.Sql, bool bd_entidad_relacion = true, 
-			string ip_servicios = "")
+			string ip_servicios = "", string codigo_cia = "-1")
 		{
 			try
 			{
@@ -291,6 +306,7 @@ namespace HGIData.Modelo
 				this.app_usuario = app_usuario;
 				this.app_edicion_codigo = app_edicion_codigo;
 				this.app_edicion_nombre = "";
+				this.Codigo_Cia = codigo_cia;
 
 				try
 				{

@@ -421,7 +421,7 @@ namespace HGIWebApi.ApiControllers
 				InformacionServidor data_servidor = respuesta_licencia.DatosAdicionales.InfoServidor;
 				AutenticacionRespuesta respuesta_token = JwtManager.GenerateTokenEcommerce(respuesta_licencia);
 
-				ModeloAutenticacion auth = new ModeloAutenticacion(respuesta_licencia.IdentificacionEmpresa, data_servidor.Servidor, data_servidor.BaseDatos, data_servidor.UsuarioBd, data_servidor.ClaveBaseDatos, CodigosAplicativo.Happgi.GetHashCode(), 99, string.Empty, MotorBd.Sql, true, respuesta_licencia.DatosAdicionales.RutaServiciosWeb);
+				ModeloAutenticacion auth = new ModeloAutenticacion(respuesta_licencia.IdentificacionEmpresa, data_servidor.Servidor, data_servidor.BaseDatos, data_servidor.UsuarioBd, data_servidor.ClaveBaseDatos, CodigosAplicativo.Happgi.GetHashCode(), 99, string.Empty, MotorBd.Sql, true, respuesta_licencia.DatosAdicionales.RutaServiciosWeb, respuesta_licencia.CompaniaCodigo);
 
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
 				TblEcommerceDoc doc_ecommerce = null;
@@ -527,7 +527,7 @@ namespace HGIWebApi.ApiControllers
 
 				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
 
-				DetallePedidoEcommerce result = _ecommerceDoc.ObtenerDetallePedido(id_pedido);				
+				DetallePedidoEcommerce result = _ecommerceDoc.ObtenerDetallePedido(id_pedido);
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, result);

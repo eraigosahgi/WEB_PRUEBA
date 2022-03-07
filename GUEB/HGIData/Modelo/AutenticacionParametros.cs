@@ -23,6 +23,7 @@ namespace HGIData.Modelo
 		public int NumeroCompaniasApp { get; set; }
 		public int UsuarioModoContable { get; set; }
 		public string UsuarioNombre { get; set; }
+		public string CodigoCia { get; set; }
 
 		public AutenticacionParametros(short UsuarioCodigoEmpresa, short UsuarioAnyo, short UsuarioPeriodo, short UsuarioEstado, string UsuarioEstacion, DateTime UsuarioFechaUa, string UsuarioToken, int UsuarioModulo, int NumeroAccesosApp, int NumeroEmpresasApp, int NumeroCompaniasApp, int UsuarioModoContable, string UsuarioNombre, string UsuarioMoneda)
 		{

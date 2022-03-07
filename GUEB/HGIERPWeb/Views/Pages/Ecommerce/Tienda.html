@@ -132,7 +132,7 @@
 </head>
 
 
-<body ng-app="app" ng-controller="ControllerCarroCompras" style="background-color:white" onload="nobackbutton();">
+<body ng-app="app" ng-controller="ControllerCarroCompras" data-ng-init="CargarMenu();" style="background-color:white" id="ControllerCarroCompras">
 
 
 	<div id="wait" style="display: none; z-index: 9999;">
@@ -173,7 +173,9 @@
 									<span id="LblNombreComprador"></span>
 								</li>
 
+
 								<li class="nav-item dropdown dropdown-user" id="ItemAutenticarComprador" title="Cuenta">
+
 									<a class="navbar-nav-link" data-toggle="dropdown" style="text-align:center">
 										<span class="icon-user" style="font-size:24px"></span><br />
 									</a>
@@ -234,7 +236,7 @@
 															</div>
 
 															<div class="font-size-sm text-muted">{{item.CantidadProducto}} - {{item.CodigoUnidadPrincipal}}</div>
-															<div class="font-size-sm text-muted">{{item.PrecioTotal | currency:"$"}}</div>
+															<div class="font-size-sm text-muted">{{item.PrecioSeleccion | currency:"$"}}</div>
 															<div class="font-size-sm text-muted">{{item.MensajeDisponibilidad}}</div>
 														</div>
 													</div>
@@ -256,25 +258,19 @@
 						</div>
 
 					</div>
+
+					<div id="PnlMenuComprador" class="card-box text-center" style="display:none;">
+						<div class="row">
+							<div id="MenuComprador"></div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
 
-		<div style="margin-top: 8%;">
-
-			<div id="PnlMenuComprador" class="card-box text-center" style="display:none;">
-				<div class="row">
-					<div id="MenuComprador"></div>
-				</div>
-			</div>
+		<div style="margin-top: 9%;">
 
 			<ul class="fab-menu fab-menu-fixed fab-menu-bottom-right" data-fab-toggle="click" style="cursor:pointer">
-
-				<!--<li>
-					<a class="fab-menu-btn btn bg-orange-400 btn-float btn-rounded btn-icon legitRipple" style="margin-bottom:10%" href="#" target="_blank" title="Escríbenos">
-						<i class="icon-bubble-notification"></i>
-					</a>
-				</li>-->
 
 				<li class="d-md-none">
 					<button type="button" class="btn btn-dark btn-float rounded-pill mx-2 scrollToTopMenu" title="Ocultar/Mostrar Filtros" style="margin-bottom:10%">
@@ -282,6 +278,11 @@
 					</button>
 				</li>
 
+				<li id="LiWhatsAppFlotante">
+					<a id="LinkWhatsAppFlotante" class="btn btn-float rounded-pill mx-2" style="margin-bottom:10%;background-color:#25d366; color:white" href="#" target="_blank" title="Escríbenos">
+						<i class="fab fa-whatsapp"></i>
+					</a>
+				</li>
 				<li>
 					<button type="button" class="btn btn-dark btn-float rounded-pill mx-2 scrollToTop" title="Ir Arriba"><i class="icon-arrow-up8"></i></button>
 				</li>
@@ -323,36 +324,52 @@
 										<img src="{{item.ImagenPresentacion}}" style="width: 90%; height: 150px; margin-top: 2%;" />
 									</div>
 
-									<div class="text-danger text-semibold" style="font-size: 15px; margin-top: 10%; margin-left: 2%;">
-										{{item.PrecioConIva | currency:"$"}}
-									</div>
-									<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">Código:</label>
-									<div style="margin-bottom: 4%; height: 30px;">
-										<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">{{item.CodigoProducto}}</label>
-									</div>
-
-									<div style="margin-bottom: 4%; height: 70px;">
-										<label style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">{{item.DescripcionProducto}}</label>
-									</div>
 
 									<div class="ProductoAdd" id="PanelAgregadoPlantilla1{{item.CodigoControl}}" style="visibility: hidden; height: 170px;">
 										<label class="TextProductoAdd">Producto Agregado</label>
 									</div>
 
-									<div class="ProductoAdd" style="height: 170px;" data-ng-class="ClassProductoAgotado(item.ProductoAgotado)">
-									</div>
-
 								</div>
 
-								<div class="row" style="margin: 2%" data-ng-class="ClassProductoDisponible(item.ProductoAgotado)">
-									<div class="col-md-5"><div id="CantPlantilla1{{item.CodigoControl}}"></div></div>
-									<div class="col-md-7">
-										<a style="cursor:pointer; padding: .2375rem .675rem !important; margin-top:8%; cursor:pointer; font-size:smaller !important; " id="BtnAgregarPlantilla1{{item.CodigoControl}}" class="btn bg-orange-400 btn-raised  btn-xs active legitRipple" data-ng-click="AgregarProducto(item)">Agregar</a>
+								<div class="text-center" style="margin:2%">
+									<div class="mb-2" style="height: 100px; font-size:12px">
+										<p class="font-weight-semibold mb-0 text-body mb-0">{{item.DescripcionProducto}}</p>
 									</div>
+
+									<h5 class="mb-0 font-weight-semibold" id="LblPrecioProd1{{item.CodigoControl}}"></h5>
+
+									<div>
+										<i class="icon-flickr font-size-base text-warning-400"></i>
+										<i class="icon-flickr font-size-base text-warning-400"></i>
+									</div>
+
+									<div class="text-muted mb-3">cód. {{item.CodigoProducto}}</div>
 								</div>
 
-								<div class="TextProductoAgotado img-responsive" style="cursor: not-allowed;" data-ng-class="ClassProductoAgotado(item.ProductoAgotado)">
-									Agotado
+								<div class="card border border-warning-400 text-white" style="margin-left: 3%; margin-right: 3%;">
+
+									<div class="row text-center" id="PnlBotonesCant1{{item.CodigoControl}}">
+
+										<div class="col-4 col-sm-4 col-md-4">
+											<a href="#" class="btn" data-ng-click="EliminarItemCarrito(item, false)">
+												<i class="icon-trash text-warning-400"></i>
+											</a>
+										</div>
+
+										<div class="col-4 col-sm-4 col-md-4">
+											<input type="number" id="CantPlantilla1{{item.CodigoControl}}" name="Cantidad" min="1" value="1" style="text-align:left !important; width: 100%; height:100%; border-right: 1px solid #ddd!important; border-left: 1px solid #ddd!important; border-bottom: none; border-top: none">
+										</div>
+
+										<div class="col-4 col-sm-4 col-md-4">
+											<a href="#" class="btn" data-ng-click="AgregarProducto(item)">
+												<i class="icon-cart-add text-warning-400"></i>
+											</a>
+										</div>
+									</div>
+
+									<button style="color: #3cbab2 !important;" type="button" class="btn" id="BtnAgregarPlantilla1{{item.CodigoControl}}" data-ng-click="AgregarProducto(item)">
+										<i class="icon-cart-add mr-2"></i>Añadir
+									</button>
 								</div>
 
 							</div>
@@ -372,19 +389,8 @@
 										<img src="{{item.ImagenPresentacion}}" style="width: 90%; height: 150px; margin-top: 2%;" />
 									</div>
 
-									<div class="text-danger text-semibold" style="font-size: 15px; margin-top: 10%; margin-left: 2%;">
-										{{item.PrecioConIva | currency:"$"}}
-									</div>
-									<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">Código:</label>
-									<div style="margin-bottom: 4%; height: 30px;">
-										<label class="text-muted" style="margin-bottom: -0.8%; margin-top: -8%; margin-left: 2%; font-size: 12px;">{{item.CodigoProducto}}</label>
-									</div>
-
 									<div class="ProductoAdd" id="PanelAgregadoPlantilla2{{item.CodigoControl}}" style="visibility: hidden; height: 170px;">
 										<label class="TextProductoAdd">Producto Agregado</label>
-									</div>
-
-									<div class="ProductoAdd" style="height: 170px;" data-ng-class="ClassProductoAgotado(item.ProductoAgotado)">
 									</div>
 
 									<div class="mask">
@@ -394,14 +400,41 @@
 									</div>
 								</div>
 
-								<div class="row" style="margin: 2%" data-ng-class="ClassProductoDisponible(item.ProductoAgotado)">
-									<div class="col-md-5"><div id="CantPlantilla2{{item.CodigoControl}}"></div></div>
-									<div class="col-md-7">
-										<a style="cursor:pointer; padding: .2375rem .675rem !important; margin-top:8%; cursor:pointer; font-size:smaller !important; " id="BtnAgregarPlantilla2{{item.CodigoControl}}" class="btn bg-orange-400 btn-raised  btn-xs active legitRipple" data-ng-click="AgregarProducto(item)">Agregar</a>
+								<div class="card-body text-center">
+									<h6 class="mb-0 font-weight-semibold" id="LblPrecioProd2{{item.CodigoControl}}"></h6>
+									<div>
+										<i class="icon-flickr font-size-base text-warning-400"></i>
+										<i class="icon-flickr font-size-base text-warning-400"></i>
 									</div>
+
+									<div class="text-muted mb-3">cód. {{item.CodigoProducto}}</div>
 								</div>
 
-								<div class="TextProductoAgotado" style="cursor: not-allowed;" data-ng-class="ClassProductoAgotado(item.ProductoAgotado)">Agotado</div>
+								<div class="card border border-warning-400 text-white" style="margin-left: 3%; margin-right: 3%;">
+
+									<div class="row text-center" id="PnlBotonesCant2{{item.CodigoControl}}">
+
+										<div class="col-4 col-sm-4 col-md-4">
+											<a href="#" class="btn" data-ng-click="EliminarItemCarrito(item, false)">
+												<i class="icon-trash text-warning-400"></i>
+											</a>
+										</div>
+
+										<div class="col-4 col-sm-4 col-md-4">
+											<input type="number" id="CantPlantilla2{{item.CodigoControl}}" name="Cantidad" min="1" value="1" style="text-align:left !important; width: 100%; height:100%; border-right: 1px solid #ddd!important; border-left: 1px solid #ddd!important; border-bottom: none; border-top: none">
+										</div>
+
+										<div class="col-4 col-sm-4 col-md-4">
+											<a href="#" class="btn" data-ng-click="AgregarProducto(item)">
+												<i class="icon-cart-add text-warning-400"></i>
+											</a>
+										</div>
+									</div>
+
+									<button style="color: #3cbab2 !important;" type="button" class="btn" id="BtnAgregarPlantilla2{{item.CodigoControl}}" data-ng-click="AgregarProducto(item)">
+										<i class="icon-cart-add mr-2"></i>Añadir
+									</button>
+								</div>
 
 							</div>
 							<div data-ng-if="$last" data-ng-init="CargarControlesCantidad()"></div>
@@ -421,7 +454,7 @@
 				<div data-ng-include="'/Views/Pages/Ecommerce/DetalleProducto.html'"></div>
 			</div>-->
 
-			<div id="PnlDetalleOrden" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%;  display:none;">
+			<div id="PnlDetalleOrden" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:10%;  display:none;">
 				<div data-ng-include="'/Views/Pages/Ecommerce/DetalleOrden.html'"></div>
 			</div>
 
@@ -459,6 +492,10 @@
 				<div data-ng-include="'/Views/Pages/Ecommerce/MenuComprador/PedidoEnCurso.html'"></div>
 			</div>
 
+			<div id="PnlRegistroDirecciones" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%; display:none;">
+				<div data-ng-include="'/Views/Pages/Ecommerce/MenuComprador/DireccionesComprador.html'"></div>
+			</div>
+
 			<!-- /Páginas Menú Comprador -->
 		</div>
 	</div>
@@ -493,63 +530,67 @@
 						<label id="LblWebEmpresa" style="margin-left:2%"></label>
 					</a>
 				</div>
-				<!--<div style="margin-bottom:2%" id="DivWhatsApp">
-					<a href="https://wa.link/srq9o2" class="effect-underline" target="_blank" style="text-decoration:none; color:white;" id="LinkWhatsAppEmpresa">
-						<label id="LblWhatsAppEmpresa">WhatsApp: 314 285 14 46</label>
-					</a>
-				</div>-->
 			</div>
 
-			<div class="col-md-4" style="border-right: double; border-color: white">
+			<div class="col-md-4" style="border-right: double; border-color: white" id="DivTerminosFooter">
 				<label style="font-size:25px">Acerca de</label><br />
-				<div style="margin-bottom:2%">
-					<a href="#" class="effect-underline" target="_blank" style="text-decoration:none; color:white;"><span class="icon-book3"></span>  Aviso de privacidad</a>
+				<div style="margin-bottom:2%" id="DivAvisoPrivacidad">
+					<a id="LinkAvisoPrivacidad" href="#" class="effect-underline" target="_blank" style="text-decoration:none; color:white;"><span class="icon-book3"></span>  Aviso de privacidad</a>
 				</div>
-				<div style="margin-bottom:2%">
-					<a href="#" class="effect-underline" target="_blank" style="text-decoration:none; color:white;"><span class="icon-certificate"></span>  Términos y Condiciones</a>
+				<div style="margin-bottom:2%" id="DivTerminosCondiciones">
+					<a id="LinkTerminosCondiciones" href="#" class="effect-underline" target="_blank" style="text-decoration:none; color:white;"><span class="icon-certificate"></span>  Términos y Condiciones</a>
 				</div>
-				<div style="margin-bottom:2%">
-					<a href="#" class="effect-underline" target="_blank" style="text-decoration:none; color:white;"><span class="icon-book"></span> Guía de Uso</a>
+				<div style="margin-bottom:2%" id="DivGuiaUso">
+					<a id="LinkGuiaUso" href="#" class="effect-underline" target="_blank" style="text-decoration:none; color:white;"><span class="icon-book"></span> Guía de Uso</a>
 				</div>
 			</div>
 
-			<div class="col-md-4 text-center">
-
+			<div class="col-md-4 text-center" id="DivRedesSocialesFooter">
 				<label style="font-size:25px">Síguenos en</label><br />
 				<div class="row text-center">
 					<div class="col-md-3"></div>
 					<div class="col-md-2">
-						<a href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
-							<i class="icon-facebook2 text-white" style="font-size:24px"></i>
-						</a>
+						<div id="DivFacebookFooter">
+							<a id="LinkFacebookFooter" href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
+								<i class="icon-facebook2 text-white" style="font-size:24px"></i>
+							</a>
+						</div>
 
-						<a href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
-							<i class="icon-youtube3 text-white" style="font-size:24px"></i>
-						</a>
+						<div id="DivYouTubeFooter">
+							<a id="LinkYouTubeFooter" href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
+								<i class="icon-youtube3 text-white" style="font-size:24px"></i>
+							</a>
+						</div>
 					</div>
 
 					<div class="col-md-2">
-						<a href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
-							<i class="icon-twitter2 text-white" style="font-size:24px"></i>
-						</a>
+						<div id="DivTwitterFooter">
+							<a id="LinkTwitterFooter" href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
+								<i class="icon-twitter2 text-white" style="font-size:24px"></i>
+							</a>
+						</div>
 
-						<a href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
-							<i class="icon-linkedin text-white" style="font-size:24px"></i>
-						</a>
+						<div id="DivLinkedInFooter">
+							<a id="LinkLinkedInFooter" href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
+								<i class="icon-linkedin text-white" style="font-size:24px"></i>
+							</a>
+						</div>
 					</div>
 
 					<div class="col-md-2">
-						<a href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
-							<i class="icon-instagram text-white" style="font-size:24px"></i>
-						</a>
-
-						<a href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
-							<i class="icon-flickr3 text-white" style="font-size:24px"></i>
-						</a>
+						<div id="DivInstagramFooter">
+							<a id="LinkInstagramFooter" href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
+								<i class="icon-instagram text-white" style="font-size:24px"></i>
+							</a>
+						</div>
+						<div id="DivWhatsAppFooter">
+							<a id="LinkWhatsAppFooter" href="#" target="_blank" style="text-decoration:none; color:white;" class="d-block text-body ripple-dark rounded p-3">
+								<i class="fab fa-whatsapp text-white" style="font-size:28px"></i>
+							</a>
+						</div>
 					</div>
 					<div class="col-md-3"></div>
 				</div>
-
 			</div>
 
 		</div>

@@ -2,12 +2,33 @@
 			background-color: #3cbab2;
 		}*/
 
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+	-moz-appearance: textfield;
+}
+
+
 .border-warning-400 {
-	border-color: #3cbab2;
+	border-color: #3cbab2 !important;
 }
 
 .text-warning-400 {
-	color: #3cbab2;
+	color: #3cbab2 !important;
+}
+
+.bg-warning-400 {
+    background-color: #3cbab2 !important;
+}
+
+.text-warning-400 :hover {
+	color: #3cbab2 !important;
 }
 
 .bg-orange-400 {
@@ -15,17 +36,30 @@
 }
 
 .border-bottom-orange-400 {
-	border-bottom-color: #3cbab2;
+	border-bottom-color: #3cbab2 !important;
 }
 
 .border-top-orange-400 {
-	border-top-color: #3cbab2;
+	border-top-color: #3cbab2 !important;
+}
+
+.border-orange-400 {
+	border-color: #3cbab2 !important;
+}
+
+.badge-warning {
+	background-color: #3cbab2 !important;
+}
+
+.badge {
+	font-size: 100% !important;
+	padding: 0.4125rem 0.475rem !important;
 }
 
 .producto {
 	/*width: 80%;
 			height: 220px;*/
-	margin: 0 auto;
+	/*margin: 0 auto;*/
 	/*border: 10px solid #fff;*/
 	overflow: hidden;
 	position: relative;

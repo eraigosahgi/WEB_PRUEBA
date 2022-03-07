@@ -1,5 +1,7 @@
 ﻿app.controller('ControllerConfirmarCompra', function ControllerConfirmarCompra($scope, $rootScope, $http, $location, SrvComboTabla, SrvEcommerceDoc, SrvCiudades, SrvDatosFijos, SrvProcesosEcommerce) {
 
+	var valor_envio = 0;
+
 	var ValidarConfirmarCompra = "ValidarConfirmarCompra";
 
 	SrvComboTabla.ObtenerFiltro({
@@ -148,7 +150,7 @@
 	$("#btnIniciarPago").dxButton({
 		tabIndex: 10012,
 		icon: 'money',
-		text: "Pagar",
+		text: "Generar Pago",
 		type: "default",
 		visible: false,
 		onClick: function () {
@@ -176,6 +178,8 @@
 					StrDireccion: $("#txtConfirmarCompraDireccion").dxTextArea("instance").option().value,
 					StrCiudad: txt_hgi_Ciudad,
 					StrCodPostal: $("#txtConfirmarCompraCodigoPostal").dxTextBox("instance").option().value,
+					StrDescripcionDepto: $("#txt_Descripcion_Departamento").val(),
+					StrDescripcionCiudad: $("#txt_Descripcion_Ciudad").val(),
 				});
 
 				var TblEcommerceDoc =
@@ -186,13 +190,18 @@
 				}
 
 				SrvEcommerceDoc.Guardar(TblEcommerceDoc).then(function (data) {
+
+					sessionStorage.setItem("DatosComprador", JSON.stringify(ObjEcommerceComprador));
+
 					//Ocultar panel de botones
 					$("#PnlConfirmarCompraBotonesContinuar").hide();
 					//Guardar Guid en Session
 					sessionStorage.setItem("IdCompra", data.Guid);
 
+					CargarDatosComprador(sessionStorage.getItem("DatosComprador"));
+
 					//BloquearCampos
-					Bloquear_Tipo_Identificacion();
+					/*Bloquear_Tipo_Identificacion();
 					$("#txtConfirmarCompraIdentificacion").dxNumberBox({ readOnly: true });
 					$("#txtConfirmarCompraNombres").dxTextBox({ readOnly: true });
 					$("#txtConfirmarCompraApellidos").dxTextBox({ readOnly: true });
@@ -203,7 +212,7 @@
 					Bloquear_Departamento()
 					$("#txtConfirmarCompraCodigoPostal").dxTextBox({ readOnly: true });
 					$("#txtConfirmarCompraObservaciones").dxTextArea({ readOnly: true });
-					$("#chkAceptoTerminosYCondiciones").dxCheckBox({ readOnly: true });
+					$("#chkAceptoTerminosYCondiciones").dxCheckBox({ readOnly: true });*/
 
 					$("#btnIniciarPago").dxButton({
 						visible: true,
@@ -230,6 +239,22 @@
 			}
 		}
 	});
+
+	function CargarDatosComprador(objeto) {
+		var ObjEcommerceComprador = JSON.parse(objeto);
+		$("#DivConfirmarCompra_DatosComprador").show();
+		$("#DivConfirmarCompra_DatosEntrega").show();
+		$("#DivConfirmarCompra_Formulario").hide();
+
+		$('#ConfirmarCompra_LblNombreComprador').text(ObjEcommerceComprador.StrNombres + " " + ObjEcommerceComprador.StrApellidos);
+		$('#ConfirmarCompra_LblIdComprador').text(ObjEcommerceComprador.StrTipoId + " " + ObjEcommerceComprador.IntIdentificacion);
+		$('#ConfirmarCompra_LblTelComprador').text(ObjEcommerceComprador.StrTelefono);
+		$('#ConfirmarCompra_LblEmailComprador').text(ObjEcommerceComprador.StrMail);
+
+		$('#ConfirmarCompra_LblDireccionComprador').text(ObjEcommerceComprador.StrDireccion);
+		$('#ConfirmarCompra_LblDeptoComprador').text(ObjEcommerceComprador.StrDescripcionDepto);
+		$('#ConfirmarCompra_LblCiudadComprador').text(ObjEcommerceComprador.StrDescripcionCiudad);
+	}
 
 	$("#btnConfirmarCompraVerDetalle").dxButton({
 		tabIndex: 10015,
@@ -269,6 +294,14 @@
 		var seleccion_session = [];
 		var lista_seleccion;
 		seleccion_session = localStorage.getItem("SeleccionEcommerce");
+
+		if (sessionStorage.getItem("IdCompra") == undefined || sessionStorage.getItem("IdCompra") == null) {
+			$("#DivConfirmarCompra_DatosComprador").hide();
+			$("#DivConfirmarCompra_DatosEntrega").hide();
+			$("#DivConfirmarCompra_Formulario").show();
+		} else {
+			CargarDatosComprador(sessionStorage.getItem("DatosComprador"));
+		}
 
 		if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
 			$scope.SeleccionProductos = [];
@@ -323,7 +356,26 @@
 				total_compra = total_compra + lista_seleccion[i].PrecioTotal;
 		}
 
-		$('#ConfirmarCompra_TotalCompra').text(FormatoHgi.monto(total_compra, 2));
+		if (sessionStorage.getItem("ManejaEnvio")) {
+			if (sessionStorage.getItem("EnvioGratis")) {
+				$('#ConfirmarCompra_ValorEnvio').addClass('text-danger');
+				$('#ConfirmarCompra_ValorEnvio').text("Envío Gratis");
+			} else {
+				$('#ConfirmarCompra_ValorEnvio').removeClass('text-danger');
+				$('#ConfirmarCompra_ValorEnvio').text(0);
+			}
+
+			$("#ConfirmarCompra_VlrEnvio").show();
+		} else {
+			$("#ConfirmarCompra_VlrEnvio").hide();
+		}
+
+
+
+		$('#ConfirmarCompra_TotalArticulos').text(FormatoHgi.monto(total_compra, 2));
+
+		var valor_total_compra = total_compra + valor_envio;
+		$('#ConfirmarCompra_TotalCompra').text(FormatoHgi.monto(valor_total_compra, 2));
 	}
 
 	$scope.CerrarConfirmacion = function () {

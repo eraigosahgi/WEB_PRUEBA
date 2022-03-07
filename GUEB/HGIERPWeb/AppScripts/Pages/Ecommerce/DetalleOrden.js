@@ -97,7 +97,7 @@
 				var fieldData = options.value,
 					fieldHtml = "";
 				try {
-					if (options.column.dataField == "PrecioTotal" || options.column.dataField == "PrecioConIva") {
+					if (options.column.dataField == "PrecioTotal" || options.column.dataField == "PrecioSeleccion") {
 						if (fieldData != undefined) {
 							var resultado = FormatoHgi.monto(fieldData, 2);
 							options.cellElement.html(resultado);
@@ -129,7 +129,7 @@
 				alignment: "right",
 				cellTemplate: function (container, options) {
 					$("<div>").append(
-					$("<label>" + FormatoHgi.monto(options.data.PrecioConIva, 2) + "</label>")
+					$("<label>" + FormatoHgi.monto(options.data.PrecioSeleccion, 2) + "</label>")
 					).appendTo(container);
 				}
 			},
@@ -173,7 +173,7 @@
 											var cantidad_anterior = lista_seleccion[i].CantidadProducto;
 
 											lista_seleccion[i].CantidadProducto = cantidad_item;
-											lista_seleccion[i].PrecioTotal = cantidad_item * lista_seleccion[i].PrecioConIva;
+											lista_seleccion[i].PrecioTotal = cantidad_item * lista_seleccion[i].PrecioSeleccion;
 
 											SrvProductos.ValidarCantProductoEcommerce(lista_seleccion[i]).then(function (data) {
 
@@ -181,7 +181,7 @@
 
 													lista_seleccion[i].ClaveSeguridad = data.ClaveSeguridad;
 													lista_seleccion[i].CantidadProducto = cantidad_anterior;
-													lista_seleccion[i].PrecioTotal = cantidad_anterior * lista_seleccion[i].PrecioConIva;
+													lista_seleccion[i].PrecioTotal = cantidad_anterior * lista_seleccion[i].PrecioSeleccion;
 													lista_seleccion[i].ProductoAgotado = data.ProductoAgotado;
 													lista_seleccion[i].CantidadNoDisponible = data.CantidadNoDisponible;
 													lista_seleccion[i].MensajeDisponibilidad = data.MensajeDisponibilidad;
@@ -197,7 +197,7 @@
 												} else if (data.CantidadNoDisponible) {
 
 													lista_seleccion[i].CantidadProducto = cantidad_anterior;
-													lista_seleccion[i].PrecioTotal = cantidad_anterior * lista_seleccion[i].PrecioConIva;
+													lista_seleccion[i].PrecioTotal = cantidad_anterior * lista_seleccion[i].PrecioSeleccion;
 
 													localStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
 													$rootScope.CargarResumenCarrito();
@@ -206,7 +206,7 @@
 
 												} else {
 
-													var valor_total = FormatoHgi.monto(options.data.PrecioConIva * cantidad_item, 2);
+													var valor_total = FormatoHgi.monto(options.data.PrecioSeleccion * cantidad_item, 2);
 													$('#ValorTotal' + options.data.CodigoControl).text(valor_total);
 
 													CargarValores();
@@ -239,7 +239,7 @@
 				caption: "Total",
 				alignment: "right",
 				cellTemplate: function (container, options) {
-					var valor_total = options.data.CantidadProducto * options.data.PrecioConIva;
+					var valor_total = options.data.CantidadProducto * options.data.PrecioSeleccion;
 					$("<div>").append(
 					$("<label id='ValorTotal" + options.data.CodigoControl + "'>" + FormatoHgi.monto(options.data.PrecioTotal, 2) + "</label>")
 					).appendTo(container);

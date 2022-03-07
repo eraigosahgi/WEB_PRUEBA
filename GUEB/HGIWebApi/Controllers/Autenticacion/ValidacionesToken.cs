@@ -34,7 +34,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 				ObjAuth datos_token = new ObjAuth();
 				datos_token = clase.ObtenerClaims(identity);
 
-				ModeloAutenticacion modelo_autenticacion = new ModeloAutenticacion(datos_token.IdentificacionEmpresa, datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, datos_token.CodigoAplicativo, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql, true, datos_token.IpServicios);
+				ModeloAutenticacion modelo_autenticacion = new ModeloAutenticacion(datos_token.IdentificacionEmpresa, datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, datos_token.CodigoAplicativo, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql, true, datos_token.IpServicios, datos_token.CodigoCia);
 
 				modelo_autenticacion.App_Parametros = LlenarParametros(datos_token);
 
@@ -146,6 +146,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 				auth_parametros.UsuarioEstado = datos_token.UsuarioEstado;
 				auth_parametros.UsuarioEstacion = datos_token.UsuarioEstacion;
 				auth_parametros.UsuarioFechaUa = datos_token.UsuarioFechaUa;
+				auth_parametros.CodigoCia = datos_token.CodigoCia;
 				// obtiene el parámetro de configuración para consultar la URL de Plataforma 
 				auth_parametros.RutaPlataformaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
 				auth_parametros.UsuarioToken = datos_token.UsuarioToken;
