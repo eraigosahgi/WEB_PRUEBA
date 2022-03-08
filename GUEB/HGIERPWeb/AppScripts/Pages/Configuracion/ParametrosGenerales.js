@@ -43,7 +43,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	Datos_IntUtilidadVenta,
 	Datos_IntPrecioCosto,
 	Datos_IntActualizacionAutomatica,
-    Datos_IntRedondear
+    Datos_IntRedondear,
+    Datos_StrCampo1,
+    Datos_StrCampo2
+
 
 
 
@@ -79,15 +82,15 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             case 1://Happgi Plus
                 setTimeout(function () {
 
-                    $('#TxtPrm_AdminGeneral_IntDecimalesPorcentaje').keydown(function (data) {
-                        if (data.keyCode == 13 || data.keyCode == 113) {
-                            CambiarTab("Inventarios");
-                            setTimeout(function (e) {
-                                $("#TxtParametrosGenerales_KardexPorDefecto").focus();
-                            }, 400);
+                    //$('#TxtPrm_AdminGeneral_IntDecimalesPorcentaje').keydown(function (data) {
+                    //    if (data.keyCode == 13 || data.keyCode == 113) {
+                    //        CambiarTab("Inventarios", $rootScope.Edicion);
+                    //        setTimeout(function (e) {
+                    //            $("#TxtParametrosGenerales_KardexPorDefecto").focus();
+                    //        }, 400);
 
-                        }
-                    });
+                    //    }
+                    //});
 
 
 
@@ -597,6 +600,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             }
 
+        }, onKeyDown: function (data) {
+            if (data.event.key == "Enter") {
+                TeclaEnterParametrosGenerales("TxtParametrosGenerales_Redondear");
+            }
         }
 
     });
@@ -614,6 +621,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 
             var datos = data.Datos;
+
 
             $rootScope.Edicion = data.Edicion;
 
@@ -639,8 +647,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                             TeclaEnterParametrosGenerales("TxtPrm_General_IntModoGral");
                         }
                     });
-                },
+                }
             });
+
 
             $("#TxtPrm_General_StrFormatoIValor").dxTextBox({
                 name: "TxtPrm_General_StrFormatoIValor",
@@ -1154,7 +1163,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         Datos_IntActualizacionAutomatica = datos.IntActualizaPrecioAuto;
                     }, onKeyDown: function (data) {
                         if (data.event.key == "Enter") {
-                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Redondear");
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_ActualizacionAutomatica");
                         }
                     }
 
@@ -1174,9 +1183,54 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     onValueChanged: function (data) {
                         Datos_IntRedondear = data.value;
 
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Redondear");
+                        }
                     }
 
                 });
+
+                //Campos de pestaña Formato
+
+                $("#TxtPrm_AdminFormato_StrCampo1").dxTextBox({
+                    name: "TxtPrm_AdminFormato_StrCampo1",
+                    accessKey: "TxtPrm_AdminFormato_StrCampo1",
+                    mode: "text",
+                    width: "70%",
+                    disabled: true,
+                    value: datos.StrCampo1,
+                    onValueChanged: function (data) {
+                        Datos_StrCampo1 = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_StrCampo1 = datos.StrCampo1;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_AdminFormato_StrCampo1");
+                        }
+                    }
+                });
+
+                $("#TxtPrm_AdminFormato_StrCampo2").dxTextBox({
+                    name: "TxtPrm_AdminFormato_StrCampo2",
+                    accessKey: "TxtPrm_AdminFormato_StrCampo2",
+                    mode: "text",
+                    width: "70%",
+                    disabled: true,
+                    value: datos.StrCampo2,
+                    onValueChanged: function (data) {
+                        Datos_StrCampo2 = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_StrCampo2 = datos.StrCampo2;
+                    }, onKeyDown: function (data) {
+                        if (data.event.key == "Enter") {
+                            TeclaEnterParametrosGenerales("TxtPrm_AdminFormato_StrCampo2");
+                        }
+                    }
+                });
+
 
                 //Campos combo tabla de pestaña Defecto
                 Bloquear_TipoTercero();
@@ -1802,6 +1856,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_AdminGeneral_IntDecimalesCan").dxNumberBox({ disabled: false });
             $("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({ disabled: false });
 
+            //Campos de Formato
+            $("#TxtPrm_AdminFormato_StrCampo1").dxTextBox({ disabled: false });
+            $("#TxtPrm_AdminFormato_StrCampo2").dxTextBox({ disabled: false });
 
             /// HAPPGI PLUS EDICIÓN 1
             // Campos pestaña Administrativo
@@ -2097,6 +2154,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_AdminGeneral_IntDecimalesCan").dxNumberBox({ disabled: true });
             $("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({ disabled: true });
 
+            //Campos de Formato
+            $("#TxtPrm_AdminFormato_StrCampo1").dxTextBox({ disabled: true });
+            $("#TxtPrm_AdminFormato_StrCampo2").dxTextBox({ disabled: true });
 
             if ($rootScope.Edicion >= 1) {
 
@@ -2199,6 +2259,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#BtnEditar").dxButton({ visible: (datos != null) ? datos.Editar : false });
         }
 
+
         function GuardarParametros() {
 
             if (sessionStorage.getItem("AplicacionCodigo") == 23) {
@@ -2208,11 +2269,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                 }
 
-
+                //ActualizarFormato();
             }
 
-
-            var datos = ({
+            var Datos = ({
                 //General
                 IntModoGral: Datos_IntModoGral,
                 StrFormatoIValor: Datos_StrFormatoIValor,
@@ -2296,11 +2356,14 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 StrConceptoApoyoSostenimiento: txt_hgi_NominaStrConceptoApoyoSostenimiento,
             });
 
-            SrvParametrosGenerales.Editar(datos).then(function (data) {
-                CargarCampos(data);
+            SrvParametrosGenerales.Editar(Datos).then(function (data) {
+                ActualizarFormato();
+                //CargarCampos(Datos);
+
                 InhabilitarCampos(data);
 
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+
                 try {
                     //Se actualizan los parametros generales configurados en la session del usuario.
 
@@ -2309,8 +2372,44 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 } catch (e) {
 
                 }
-            }, function (response) {
+
+            }), function (response) {
                 $('#txtIntIdTransaccion').focus();
+            };
+        }
+
+
+        function ActualizarFormato() {
+
+
+            var datoss = ({
+
+                //Campos de la pestaña Formato/Administrativo 
+                StrCampo1: Datos_StrCampo1,
+                StrCampo2: Datos_StrCampo2,
+
+            });
+
+            SrvParametrosGenerales.EditarFormato(datoss).then(function (data) {
+                //CargarCampos(datoss);
+                //GuardarParametros();
+
+                InhabilitarCampos(data);
+
+                //    LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+
+
+                //    try {
+                //        //Se actualizan los parametros generales configurados en la session del usuario.
+
+                //        $rootScope.ActualizarParametrosGeneralesConfig();
+
+                //    } catch (e) {
+
+                //    }
+
+                //}, function (response) {
+                //    $('#txtIntIdTransaccion').focus();
             });
         }
 
@@ -2339,6 +2438,27 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#tabs_parametros_" + Tab).addClass("active");
             $("#tabs_parametros_content_" + Tab).addClass("active");
             $("#tabs_parametros_" + Tab).click();
+
+        }
+
+        function CambiarTabAdmin(Tab) {
+
+            //if ($rootScope.Edicion >= 1) {
+
+            $("#tabs_parametrosAdmin_General").removeClass("active");
+            $("#tabs_parametrosAdmin_content_General").removeClass("active");
+
+            $("#tabs_parametrosAdmin_Inventarios").removeClass("active");
+            $("#tabs_parametrosAdmin_content_Inventarios").removeClass("active");
+
+            $("#tabs_parametrosAdmin_Formato").removeClass("active");
+            $("#tabs_parametrosAdmin_content_Formato").removeClass("active");
+
+            $("#tabs_parametrosAdmin_" + Tab).addClass("active");
+            $("#tabs_parametrosAdmin_content_" + Tab).addClass("active");
+            $("#tabs_parametrosAdmin_" + Tab).click()
+
+            //}
         }
 
         function CambiarTabNomina(Tab) {
@@ -2431,10 +2551,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtPrm_AdminGeneral_IntDecimalesPorcentaje":
-                    CambiarTab("Mensajes");
-                    //setTimeout(function () { $("#ParametrosGeneralesCorreos").dxDataGrid("instance").focus(); }, intervalo_cambio);
+                    CambiarTabAdmin("Inventarios");
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_KardexPorDefecto"]').focus(); }, intervalo_cambio);
                     break;
-
 
                     //Campos del tab Administrativo para Happgi plus edición 1
                 case "TxtParametrosGenerales_KardexPorDefecto":
@@ -2442,7 +2561,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
 
-                case "TxtParametrosGenerales_KardexPorDefecto":
+                case "TxtParametrosGenerales_PrimeroEntradas":
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Saldos"]').focus(); }, intervalo_cambio);
                     break;
 
@@ -2483,11 +2602,18 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtParametrosGenerales_Redondear":
-                    CambiarTab("Mensajes");
-                    //setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Redondear"]').focus(); }, intervalo_cambio);
+                    CambiarTabAdmin("Formato");
+                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminFormato_StrCampo1"]').focus(); }, intervalo_cambio);
                     break;
 
+                    //Campos pestaña Formato
+                case "TxtPrm_AdminFormato_StrCampo1":
+                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminFormato_StrCampo2"]').focus(); }, intervalo_cambio);
+                    break;
 
+                case "TxtPrm_AdminFormato_StrCampo2":
+                    CambiarTab("Mensajes", $rootScope.Edicion);
+                    break;
 
                     //Campos Pestaña Contable
                 case "TxtPrm_Contable_IntInterfazLinea":
@@ -2511,7 +2637,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "txt_filtro_ContableIntFormatoDocumentoCon":
-                    CambiarTab("Mensajes");
+                    CambiarTab("Mensajes", $rootScope.Edicion);
                     //setTimeout(function () { $("#ParametrosGeneralesCorreos").dxDataGrid("instance").focus(); }, intervalo_cambio);
                     break;
 
@@ -2547,11 +2673,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "txt_filtro_NominaStrConceptoApoyoSostenimiento":
-                    CambiarTab("Mensajes");
+                    CambiarTab("Mensajes", $rootScope.Edicion);
                     break;
 
                 default:
-                    CambiarTab("General");
+                    CambiarTab("General", $rootScope.Edicion);
                     setTimeout(function () { $('#TxtPrm_General_IntModoGral').focus(); }, intervalo_cambio);
                     break;
             }

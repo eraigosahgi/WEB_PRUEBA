@@ -24,4 +24,16 @@ app.service('SrvParametrosGenerales', function ($http, $location, $q) {
 		});
 	}
 
+    //Actualizar Empresas Formato
+	this.EditarFormato = function (datoss) {
+	    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ParametrosGenerales/Actualizar_EmpresasFormato', data: datoss, method: 'Put' }).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
+
+
 });

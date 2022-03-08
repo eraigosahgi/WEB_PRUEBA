@@ -43,22 +43,22 @@
                                     </div>
                                 </div>
 
-								<div class="col-md-3">
-									<label class="font-weight-semibold">Formatos</label>
-									<div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
-									<div>
-										<label style="color:#8899a8; margin-bottom:-1%">Valor</label>
-										<div id="TxtPrm_General_StrFormatoIValor"></div>
-									</div>
-									<div style="margin-top:6%">
-										<label style="color:#8899a8; margin-bottom:-1%">Cantidad</label>
-										<div id="TxtPrm_General_StrFormatoICantidad"></div>
-									</div>
-									<div style="margin-top:6%">
-										<label style="color:#8899a8; margin-bottom:-1%">Precio</label>
-										<div id="TxtPrm_General_StrFormatoIPrecio"></div>
-									</div>
-								</div>
+                                <div class="col-md-3">
+                                    <label class="font-weight-semibold">Formatos</label>
+                                    <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
+                                    <div>
+                                        <label style="color:#8899a8; margin-bottom:-1%">Valor</label>
+                                        <div id="TxtPrm_General_StrFormatoIValor"></div>
+                                    </div>
+                                    <div style="margin-top:6%">
+                                        <label style="color:#8899a8; margin-bottom:-1%">Cantidad</label>
+                                        <div id="TxtPrm_General_StrFormatoICantidad"></div>
+                                    </div>
+                                    <div style="margin-top:6%">
+                                        <label style="color:#8899a8; margin-bottom:-1%">Precio</label>
+                                        <div id="TxtPrm_General_StrFormatoIPrecio"></div>
+                                    </div>
+                                </div>
 
                             </div>
                         </div>
@@ -72,6 +72,17 @@
                                     <ul class="nav nav-tabs ">
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!--Pestaña Formato para las dos ediciones Happgi Plus y Happgi Lite-->
+                            <div style="margin-bottom: 10px;" ng-show="Edicion==-1">
+                                <div class="menu dropdown-content wmin-xl- show">
+                                    <ul class="nav nav-tabs ">
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -225,6 +236,35 @@
                                             <br />
 
                                         </div>
+                                    </div>
+
+                                </div>
+
+                                <!--Formato-->
+                                <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Formato">
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <!--<div class="dx-field">
+                                                <div class="dx-field-label">
+                                                    Tipo Tercero.
+                                                </div>
+                                                <div class="dx-field-value">
+                                                    <div data-hgi-combo="txtTercero_TipoTercero"></div>
+                                                </div>
+                                            </div>-->
+
+                                            <div>
+                                                <label style="color:#8899a8; margin-bottom:-1%">Campo 1</label>
+                                                <div id="TxtPrm_AdminFormato_StrCampo1"></div>
+                                            </div>
+                                            <br />
+
+                                            <div>
+                                                <label style="color:#8899a8; margin-bottom:-1%">Campo 2</label>
+                                                <div id="TxtPrm_AdminFormato_StrCampo2"></div>
+                                            </div>
+                                        </div>
+
                                     </div>
 
                                 </div>
