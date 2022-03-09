@@ -1,0 +1,210 @@
+﻿using HGICtrlAdministrativo.Productos;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+
+namespace HGIWebApi.ApiControllers.Administrativo.Productos
+{
+	public class LotesController : ApiController
+	{
+
+		#region Consultar
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Lotes/Consultar")]
+		public HttpResponseMessage Consultar()
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+
+				List<TblLotes> lotes = ctrl_producto_lote.Consultar();
+
+				var resultado = lotes.Select(item => new
+				{
+					item.DatProduccion,
+					item.DatVencimiento,
+					item.IdSeguridad,
+					item.IntCotizacion,
+					item.IntDescuentoMax,
+					item.IntDias,
+					item.IntFactor,
+					item.IntId,
+					item.IntPeso,
+					item.IntPrecio,
+					item.IntProceso,
+					item.StrColor,
+					item.StrDescripcion,
+					item.StrEAN,
+					item.StrLote,
+					item.StrProducto,
+					item.StrSKU,
+					item.StrTalla,
+					item.StrUbicacion,
+					item.StrUltUbicacion,
+					item.StrUsuarioUbico,
+				});
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Lotes/ConsultarPorProducto")]
+		public HttpResponseMessage ConsultarPorProducto(string codigo_producto)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+				List<TblLotes> lotes = ctrl_producto_lote.Consultar(codigo_producto);
+
+				var resultado = lotes.Select(item => new
+				{
+					item.DatProduccion,
+					item.DatVencimiento,
+					item.IdSeguridad,
+					item.IntCotizacion,
+					item.IntDescuentoMax,
+					item.IntDias,
+					item.IntFactor,
+					item.IntId,
+					item.IntPeso,
+					item.IntPrecio,
+					item.IntProceso,
+					item.StrColor,
+					item.StrDescripcion,
+					item.StrEAN,
+					item.StrLote,
+					item.StrProducto,
+					item.StrSKU,
+					item.StrTalla,
+					item.StrUbicacion,
+					item.StrUltUbicacion,
+					item.StrUsuarioUbico,
+				});
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+			//select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Lotes/ConsultarLote")]
+		public HttpResponseMessage ConsultarLote(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+				TblLotes datos = ctrl_producto_lote.Consultar(codigo_producto, codigo_lote, codigo_talla, codigo_color);
+
+				var resultado = new
+				{
+					datos.DatProduccion,
+					datos.DatVencimiento,
+					datos.IdSeguridad,
+					datos.IntCotizacion,
+					datos.IntDescuentoMax,
+					datos.IntDias,
+					datos.IntFactor,
+					datos.IntId,
+					datos.IntPeso,
+					datos.IntPrecio,
+					datos.IntProceso,
+					datos.StrColor,
+					datos.StrDescripcion,
+					datos.StrEAN,
+					datos.StrLote,
+					datos.StrProducto,
+					datos.StrSKU,
+					datos.StrTalla,
+					datos.StrUbicacion,
+					datos.StrUltUbicacion,
+					datos.StrUsuarioUbico,
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Lotes/PrecioLoteProducto")]
+		public HttpResponseMessage PrecioLoteProducto(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+				decimal resultado = ctrl_producto_lote.PrecioLoteProducto(codigo_producto, codigo_lote, codigo_talla, codigo_color);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		#endregion
+
+	}
+}

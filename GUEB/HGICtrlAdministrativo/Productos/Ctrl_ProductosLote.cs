@@ -69,6 +69,46 @@ namespace HGICtrlAdministrativo.Productos
 
 			return datos;
 		}
+
+		public TblLotes Consultar(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
+		{
+			var datos = (from item in context.TblLotes
+						 where (item.StrLote.Equals(codigo_lote) || codigo_lote.Equals("*"))
+						 && (item.StrTalla.Equals(codigo_talla) || codigo_talla.Equals("*"))
+						 && (item.StrColor.Equals(codigo_color) || codigo_color.Equals("*"))
+						 select item).OrderByDescending(x => x.IntPrecio).FirstOrDefault();
+
+			return datos;
+		}
+
+		public decimal PrecioLoteProducto(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
+		{
+			try
+			{
+				decimal precio = 0;
+
+				TblLotes lote = Consultar(codigo_producto, codigo_lote, codigo_talla, codigo_color);
+
+				if (lote.IntPrecio > 0)
+					precio = lote.IntPrecio;
+				else
+				{
+					Ctrl_Productos ctrl_producto = new Ctrl_Productos(autenticacion);
+					TblProductos producto = ctrl_producto.Consultar(codigo_producto);
+
+					if (producto != null)
+						precio = ctrl_producto.PrecioPorLista(producto);
+				}
+
+				return precio;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
 		#endregion
 
 	}

@@ -91,6 +91,7 @@
 	<script src="../../../AppScripts/Services/Configuracion/SrvEmpresas.js?vjs2020709"></script>
 	<script src="../../../AppScripts/Services/Ecommerce/SrvEcommerceComprador.js?vjs2020709"></script>
 	<script src="../../../AppScripts/Services/Ecommerce/SrvDireccionesComprador.js?vjs2020709"></script>
+	<script src="../../../AppScripts/Services/Administrativo/Productos/SrvLotes.js?vjs2020709"></script>
 
 	<style type="text/css">
 		#Navegacion #Menu #BarraSuperior {
@@ -237,9 +238,9 @@
 																<a class="text-muted icon-trash" style="cursor:pointer" data-ng-click="EliminarItemCarrito(item, false)"></a>
 															</div>
 
-															<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted" id="DivLoteCarrito">{{DescripcionLote}}: {{item.DescripcionLoteSeleccion}}</div>
-															<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted" id="DivTallaCarrito">{{DescripcionTalla}}: {{item.DescripcionTallaSeleccion}}</div>
-															<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted" id="DivColorCarrito">{{DescripcionColor}}: {{item.DescripcionColorSeleccion}}</div>
+															<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtLoteCarrito">{{DescripcionLote}}: {{item.DescripcionLoteSeleccion}}</div></div>
+															<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtTallaCarrito">{{DescripcionTalla}}: {{item.DescripcionTallaSeleccion}}</div></div>
+															<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtColorCarrito">{{DescripcionColor}}: {{item.DescripcionColorSeleccion}}</div></div>
 
 															<div class="font-size-sm text-muted">{{item.CantidadProducto}} - {{item.CodigoUnidadPrincipal}}</div>
 															<div class="font-size-sm text-muted">{{item.PrecioSeleccion | currency:"$"}}</div>

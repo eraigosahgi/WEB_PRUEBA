@@ -636,8 +636,10 @@ namespace HGICtrlAdministrativo.Productos
 				//TblTransacciones transaccion = new TblTransacciones();
 				//Obtiene la transacción configurada en los parametros cia para ecommerce, para obtener el valor del producto aplicando descuentos.
 
-				Ctrl_Compania ctrl_param_cia = new Ctrl_Compania(autenticacion);
-				TblParametrosCia datos_cia = ctrl_param_cia.Consultar();
+
+
+				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas parametros_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
 				List<string> codigos_categorias = Cl_Coleccion.ConvertirLista(codigo_categoria, ',');
 				List<string> codigos_productos = Cl_Coleccion.ConvertirLista(codigo_producto, ',');
@@ -729,11 +731,7 @@ namespace HGICtrlAdministrativo.Productos
 				Ctrl_Imagenes _imagenes = new Ctrl_Imagenes(autenticacion);
 				string ruta_publica = Cl_Dms.ObtenerUrl(ip_imagenes, autenticacion.Empresa_Identificacion, this.autenticacion.Codigo_Cia, 1, Cl_Dms.DmsTipo.ProductoImagen);
 
-				int lista_precio = 1;
-				bool lista_defecto = true;
 
-				if (lista_defecto)
-					lista_precio = (datos_cia.IntListaPreciosDef == 0) ? 1 : datos_cia.IntListaPreciosDef;
 
 				//Cantidad de decimales para el detalle del documento
 				//int decimales_detalle = transaccion.IntDecimalesDet;
@@ -743,15 +741,11 @@ namespace HGICtrlAdministrativo.Productos
 				List<ProductoEcommerce> respuesta = new List<ProductoEcommerce>();
 				foreach (var item in productos)
 				{
-					decimal precio_producto1 = 0, precio_producto2 = 0;
+					decimal precio_producto1 = 0, precio_producto2 = 0, precio_lista = 0;
 					bool captura_precio_lista = true;
 					ProductoEcommerce item_producto = new ProductoEcommerce();
 
-					//Obtiene el precio del producto según la lista configurada en los parametros de la compañía
-					string col_precio = string.Format("IntPrecio{0}", lista_precio);
-					PropertyDescriptorCollection cols = TypeDescriptor.GetProperties((item));
-					PropertyDescriptor campo = cols.Find(col_precio, true);
-					decimal precio_lista = Convert.ToDecimal(campo.GetValue(item));
+					precio_lista = PrecioPorLista(item);
 
 					if (item.IntManLote == 1)
 					{
@@ -760,36 +754,37 @@ namespace HGICtrlAdministrativo.Productos
 
 						if (lista_lotes_producto != null)
 						{
-							List<TblLotes> lotes_producto = lista_lotes_producto.Where(x => x.IntPrecio > 0).OrderBy(x => x.IntPrecio).ToList();
 
-							if (lotes_producto.Count == 0)
-								captura_precio_lista = true;
-							else if (lotes_producto.Count == 1)
+							if (parametros_empresa.IntInventarioLote == 1 || parametros_empresa.IntPedidosXTalla == 1 || parametros_empresa.IntInvColor == 1)
 							{
-								if (lotes_producto.FirstOrDefault().IntPrecio <= 0)
+								List<TblLotes> lotes_producto = lista_lotes_producto.Where(x => x.IntPrecio > 0).OrderBy(x => x.IntPrecio).ToList();
+
+								if (lotes_producto.Count == 0)
 									captura_precio_lista = true;
+								else if (lotes_producto.Count == 1)
+								{
+									if (lotes_producto.FirstOrDefault().IntPrecio <= 0)
+										captura_precio_lista = true;
+									else
+									{
+										precio_producto1 = lotes_producto.FirstOrDefault().IntPrecio;
+										precio_producto2 = lotes_producto.FirstOrDefault().IntPrecio;
+									}
+								}
 								else
 								{
 									precio_producto1 = lotes_producto.FirstOrDefault().IntPrecio;
-									precio_producto2 = lotes_producto.FirstOrDefault().IntPrecio;
+									precio_producto2 = lotes_producto.LastOrDefault().IntPrecio;
+
+									item_producto.Precio = precio_producto1;
+									item_producto.Precio2 = precio_producto2;
+
+									captura_precio_lista = false;
 								}
-							}
-							else
-							{
-								precio_producto1 = lotes_producto.FirstOrDefault().IntPrecio;
-								precio_producto2 = lotes_producto.LastOrDefault().IntPrecio;
-
-								item_producto.Precio = precio_producto1;
-								item_producto.Precio2 = precio_producto2;
-
-								captura_precio_lista = false;
 							}
 
 							if (!descripcion_url_ecomerce.Equals("*"))
 							{
-								Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
-								TblEmpresas parametros_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
-
 								TblTransacciones transaccion = new TblTransacciones();
 								Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
 								transaccion = ctrl_transaccion.Consultar(parametros_empresa.StrTransaccionDocEcommerce);
@@ -889,6 +884,44 @@ namespace HGICtrlAdministrativo.Productos
 			catch (Exception excepcion)
 			{
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene el precio según la lista indicada.
+		/// si el parametro lista_precio es igual a cero, obtiene la lista de la compañía
+		/// si esta se encuentra en cero, captura la 1 por defecto
+		/// </summary>
+		/// <param name="producto"></param>
+		/// <param name="lista_precio"></param>
+		/// <returns></returns>
+		public decimal PrecioPorLista(TblProductos producto, int lista_precio = 0)
+		{
+			try
+			{
+				decimal precio_lista = 0;
+				if (lista_precio == 0)
+				{
+					Ctrl_Compania ctrl_param_cia = new Ctrl_Compania(autenticacion);
+					TblParametrosCia datos_cia = ctrl_param_cia.Consultar();
+
+					lista_precio = (datos_cia.IntListaPreciosDef == 0) ? 1 : datos_cia.IntListaPreciosDef;
+				}
+
+				if (lista_precio == 0)
+					lista_precio = 1;
+
+				//Obtiene el precio del producto según la lista configurada en los parametros de la compañía
+				string col_precio = string.Format("IntPrecio{0}", lista_precio);
+				PropertyDescriptorCollection cols = TypeDescriptor.GetProperties((producto));
+				PropertyDescriptor campo = cols.Find(col_precio, true);
+				precio_lista = Convert.ToDecimal(campo.GetValue(producto));
+
+				return precio_lista;
+			}
+			catch (Exception Exception)
+			{
+				throw new ApplicationException(Exception.Message, Exception.InnerException);
 			}
 		}
 

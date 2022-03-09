@@ -216,6 +216,7 @@
     <Compile Include="ApiControllers\Administrativo\Productos\ProdParametro1ApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\LineasApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\LotesController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosTerceroApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\TiposApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CalendarioAdminApiController.cs" />
