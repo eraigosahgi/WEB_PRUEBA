@@ -141,6 +141,23 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                     var  archivoss = _archivos.RutaPublica();
 
                     //Ademas se debe mostrar el mensaje(Mensaje) que retorna el proceso
+
+
+                    var ArchivoTxt = File.ReadAllText(localFilePath);
+
+                    ArchivoTxt.ToString();
+
+                    var TextoArchivo = "Importación exitosa";
+
+                    if (ArchivoTxt == "")
+                    {
+
+                        TextWriter Escribir = new StreamWriter(localFilePath);
+                        Escribir.WriteLineAsync(TextoArchivo);
+                        Escribir.Close();
+
+                    }
+
                     return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
 
                 }
