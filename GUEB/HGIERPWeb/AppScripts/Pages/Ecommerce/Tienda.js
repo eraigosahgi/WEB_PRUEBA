@@ -286,6 +286,8 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 									descripcion_lote = response.StrNombreLote;
 									$scope.DescripcionLote = descripcion_lote;
 								}
+
+								localStorage.setItem("descripcion_lote", descripcion_lote);
 							} else
 								localStorage.setItem("carga_lote", false);
 
@@ -297,6 +299,8 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 									descripcion_talla = response.StrInvDesTalla;
 									$scope.DescripcionTalla = descripcion_talla;
 								}
+
+								localStorage.setItem("descripcion_talla", descripcion_talla);
 							}
 							else
 								localStorage.setItem("carga_talla", false);
@@ -309,6 +313,9 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 									descripcion_color = response.StrInvDesColor
 									$scope.DescripcionColor = descripcion_color;
 								}
+
+								localStorage.setItem("descripcion_color", descripcion_color);
+
 							} else
 								localStorage.setItem("carga_color", false);
 
@@ -638,12 +645,12 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					var nombre_control_precio = "#LblPrecioProd" + plantilla_ecommerce + lista_productos[i].CodigoControl;
 
 					if (lista_productos[i].ManejaLote == 0)
-						$(nombre_control_precio).text("$" + FormatoHgi.monto(lista_productos[i].Precio, 0));
+						$(nombre_control_precio).text("$" + FormatoHgi.monto(lista_productos[i].Precio, 2));
 					else {
 						if (lista_productos[i].Precio == lista_productos[i].Precio2)
-							$(nombre_control_precio).text("$" + FormatoHgi.monto(lista_productos[i].Precio, 0));
+							$(nombre_control_precio).text("$" + FormatoHgi.monto(lista_productos[i].Precio, 2));
 						else
-							$(nombre_control_precio).text("$" + FormatoHgi.monto(lista_productos[i].Precio, 0) + " - $" + FormatoHgi.monto(lista_productos[i].Precio2, 0));
+							$(nombre_control_precio).text("$" + FormatoHgi.monto(lista_productos[i].Precio, 2) + " - $" + FormatoHgi.monto(lista_productos[i].Precio2, 2));
 					}
 				}
 			}
@@ -909,9 +916,11 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							item_procesar.CantidadProducto = cantidad_anterior;
 							item_procesar.PrecioTotal = cantidad_anterior * item_procesar.PrecioSeleccion;
 
-							document.getElementById(id_dxNumber).value = cantidad_anterior;
-
-							$("#intcantidad").dxNumberBox({ value: cantidad_anterior });
+							try {
+								document.getElementById(id_dxNumber).value = cantidad_anterior;
+							} catch (e) {
+								$("#intcantidad").dxNumberBox({ value: cantidad_anterior });
+							}
 
 							localStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
 							$rootScope.CargarResumenCarrito();
@@ -987,12 +996,22 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 				if (continua_proceso) {
 					if (data.ProductoAgotado) {
-						document.getElementById(id_dxNumber).value = 1;
+						
+						try {
+							document.getElementById(id_dxNumber).value = 1;
+						} catch (e) {
+							$("#intcantidad").dxNumberBox({ value: 1 });
+						}
+
 						LoadNoty('danger', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " se encuentra AGOTADO.");
 					}
 					else if (data.CantidadNoDisponible) {
 
-						document.getElementById(id_dxNumber).value = 1;
+						try {
+							document.getElementById(id_dxNumber).value = 1;
+						} catch (e) {
+							$("#intcantidad").dxNumberBox({ value: 1 });
+						}
 
 						$rootScope.ProductoSeleccionado(datos_producto, true);
 						LoadNoty('warning', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " no se encuentra disponible en la cantidad ingresada.");
@@ -1315,6 +1334,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 	}
 
 	function CargarPrm1(lista_productos) {
+
 		if (lista_productos == "*") {
 			SrvProdParametro1.ObtenerSinPermiso().then(function (response) {
 				ConsultarPrm1(response);

@@ -959,9 +959,25 @@ namespace HGICtrlAdministrativo.Productos
 					producto.ProductoAgotado = false;
 					producto.CantidadNoDisponible = false;
 					producto.MensajeDisponibilidad = string.Empty;
-
+					bool valida_saldo = false;
 					if (producto.ManejaLote == 0)
 					{
+						valida_saldo = true;
+					}
+					else
+					{
+						if (saldos_producto == null || saldos_producto.Count == 0)
+						{
+							producto.MensajeDisponibilidad = "Agotado";
+							producto.ProductoAgotado = true;
+						}
+						else
+							valida_saldo = true;
+					}
+
+					if (valida_saldo)
+					{
+
 						foreach (var item_saldo in saldos_producto)
 						{
 							if (item_saldo.IntCantidadFinal.Value > 0)
@@ -979,14 +995,7 @@ namespace HGICtrlAdministrativo.Productos
 							producto.CantidadNoDisponible = true;
 						}
 					}
-					else
-					{
-						if (saldos_producto == null || saldos_producto.Count == 0)
-						{
-							producto.MensajeDisponibilidad = "Agotado";
-							producto.ProductoAgotado = true;
-						}
-					}
+
 				}
 				else
 				{
