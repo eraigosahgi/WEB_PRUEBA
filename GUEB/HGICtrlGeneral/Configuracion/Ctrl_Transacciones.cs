@@ -564,7 +564,7 @@ namespace HGICtrlGeneral.Configuracion
                 {
 
                     //General
-                    objeto.IntPrecioUnitario = 1;
+                    //objeto.IntPrecioUnitario = 1;
 
                     //Defecto
                     //objeto.StrTerceroDef = "0";
