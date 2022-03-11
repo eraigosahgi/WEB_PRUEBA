@@ -1,5 +1,8 @@
 ﻿app.controller('ControllerPedidoEnCurso', function ControllerPedidoEnCurso($scope, $rootScope, $http, $location, SrvEcommerceDoc) {
 
+	var carga_lote = false, carga_talla = false, carga_color = false;
+	var descripcion_lote = "Lote", descripcion_talla = "Talla", descripcion_color = "Color";
+
 	function BtnPagarDetalleAuth() {
 		SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra")).then(function (data) {
 			window.location.replace(data);
@@ -16,6 +19,11 @@
 
 		SrvEcommerceDoc.Guardar(TblEcommerceDoc).then(function (data) {
 
+			carga_lote = (localStorage.getItem("carga_lote") == "false") ? false : true;
+			carga_talla = (localStorage.getItem("carga_talla") == "false") ? false : true;
+			carga_color = (localStorage.getItem("carga_color") == "false") ? false : true;
+			descripcion_lote = localStorage.getItem("descripcion_lote"), descripcion_talla = localStorage.getItem("descripcion_talla"), descripcion_color = localStorage.getItem("descripcion_color");
+
 			sessionStorage.setItem("IdCompra", data.Guid);
 
 			localStorage.setItem("SeleccionEcommerce", data.StrDataCarroCompras);
@@ -23,6 +31,23 @@
 			var lista_seleccion = [], total_compra = 0;
 
 			lista_seleccion = lista_seleccion = JSON.parse(data.StrDataCarroCompras);
+
+			$scope.TxtLoteCarrito = carga_lote;
+			$scope.TxtTallaCarrito = carga_talla;
+			$scope.TxtColorCarrito = carga_color;
+
+			if (carga_lote) {
+				$scope.DescripcionLote = descripcion_lote;
+			}
+
+			if (carga_talla) {
+				$scope.DescripcionTalla = descripcion_talla;
+			}
+
+			if (carga_color) {
+				$scope.DescripcionColor = descripcion_color;
+			}
+
 			$scope.DetallePedidoCurso = lista_seleccion;
 
 			for (var i = 0; i < lista_seleccion.length; i++) {

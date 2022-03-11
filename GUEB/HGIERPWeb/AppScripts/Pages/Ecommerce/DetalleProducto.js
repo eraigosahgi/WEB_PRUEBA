@@ -21,6 +21,8 @@
 		document.location = '/';
 		//window.history.back();
 	}
+	$('#DivCaracteristicasProductos').hide();
+	$('#DivLoteSeleccionados').hide();
 
 	$(document).ready(function () {
 		//Check to see if the window is top if not then display button
@@ -360,18 +362,26 @@
 					InventarioProducto: data[0].InventarioProducto,
 				};
 
-				lista_inventario_producto = data[0].InventarioProducto;
 
-				if (data[0].ManejaLote == 1 && (carga_lote || carga_talla || carga_color)) {
-					$scope.CargarLotes(data[0].InventarioProducto);
-					$scope.CargarTallas(data[0].InventarioProducto);
-					$scope.CargarColores(data[0].InventarioProducto);
+				if (data[0].ManejaLote == 1 && (carga_lote || carga_talla || carga_color)) {			
 
-					$('#DivCaracteristicasProductos').show();
 					if (data[0].Precio == data[0].Precio2)
 						$("#LblPrecioProd").text("$" + FormatoHgi.monto(data[0].Precio, 2));
 					else
 						$("#LblPrecioProd").text("$" + FormatoHgi.monto(data[0].Precio, 2) + " - $" + FormatoHgi.monto(data[0].Precio2, 2));
+
+					if (data[0].InventarioProducto == null || data[0].InventarioProducto.length == 0) {
+						$('#DivCaracteristicasProductos').hide();
+					} else {
+						$scope.CargarLotes(data[0].InventarioProducto);
+						$scope.CargarTallas(data[0].InventarioProducto);
+						$scope.CargarColores(data[0].InventarioProducto);
+
+						lista_inventario_producto = data[0].InventarioProducto;
+						$('#DivCaracteristicasProductos').show();
+					}
+
+
 				} else {
 					$('#DivCaracteristicasProductos').hide();
 					$("#LblPrecioProd").text("$" + FormatoHgi.monto(data[0].Precio, 2));

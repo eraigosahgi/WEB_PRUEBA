@@ -747,6 +747,9 @@ namespace HGICtrlAdministrativo.Productos
 
 					precio_lista = PrecioPorLista(item);
 
+					item_producto.ProductoAgotado = false;
+					item_producto.MensajeDisponibilidad = string.Empty;
+
 					if (item.IntManLote == 1)
 					{
 						//menor y mayor precio
@@ -759,7 +762,7 @@ namespace HGICtrlAdministrativo.Productos
 							{
 								List<TblLotes> lotes_producto = lista_lotes_producto.Where(x => x.IntPrecio > 0).OrderBy(x => x.IntPrecio).ToList();
 
-								if (lotes_producto.Count == 0)
+								if (lotes_producto.Count == 0)							
 									captura_precio_lista = true;
 								else if (lotes_producto.Count == 1)
 								{
@@ -795,6 +798,12 @@ namespace HGICtrlAdministrativo.Productos
 								if (transaccion.IntControlExistencias > 1)
 								{
 									item_producto.InventarioProducto = ctrl_inventarios.Consultar(item.StrIdProducto, parametros_empresa.StrBodegaDocEcommerce, "*", "*", "*");
+
+									if (item_producto.InventarioProducto == null || item_producto.InventarioProducto.Count == 0)
+									{
+										item_producto.MensajeDisponibilidad = "Agotado";
+										item_producto.ProductoAgotado = true;
+									}
 								}
 								else
 								{
@@ -841,10 +850,8 @@ namespace HGICtrlAdministrativo.Productos
 					}
 
 					item_producto.CodigoControl = Regex.Replace(item.StrIdProducto, "[^a-zA-Z0-9]", "").Replace(" ", "");
-					item_producto.ManejaLote = item.IntManLote;
-					item_producto.ProductoAgotado = false;
+					item_producto.ManejaLote = item.IntManLote;					
 					item_producto.CantidadNoDisponible = false;
-					item_producto.MensajeDisponibilidad = string.Empty;
 					item_producto.SaldoInventario = 0;
 
 					item_producto.CodigoProducto = item.StrIdProducto;
@@ -959,41 +966,22 @@ namespace HGICtrlAdministrativo.Productos
 					producto.ProductoAgotado = false;
 					producto.CantidadNoDisponible = false;
 					producto.MensajeDisponibilidad = string.Empty;
-					bool valida_saldo = false;
-					if (producto.ManejaLote == 0)
+
+					foreach (var item_saldo in saldos_producto)
 					{
-						valida_saldo = true;
-					}
-					else
-					{
-						if (saldos_producto == null || saldos_producto.Count == 0)
-						{
-							producto.MensajeDisponibilidad = "Agotado";
-							producto.ProductoAgotado = true;
-						}
-						else
-							valida_saldo = true;
+						if (item_saldo.IntCantidadFinal.Value > 0)
+							producto.SaldoInventario = producto.SaldoInventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
 					}
 
-					if (valida_saldo)
+					if (producto.SaldoInventario <= 0)
 					{
-
-						foreach (var item_saldo in saldos_producto)
-						{
-							if (item_saldo.IntCantidadFinal.Value > 0)
-								producto.SaldoInventario = producto.SaldoInventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
-						}
-
-						if (producto.SaldoInventario <= 0)
-						{
-							producto.MensajeDisponibilidad = "Agotado";
-							producto.ProductoAgotado = true;
-						}
-						else if (producto.CantidadProducto > producto.SaldoInventario)
-						{
-							producto.MensajeDisponibilidad = "Cantidad no Disponible";
-							producto.CantidadNoDisponible = true;
-						}
+						producto.MensajeDisponibilidad = "Agotado";
+						producto.ProductoAgotado = true;
+					}
+					else if (producto.CantidadProducto > producto.SaldoInventario)
+					{
+						producto.MensajeDisponibilidad = "Cantidad no Disponible";
+						producto.CantidadNoDisponible = true;
 					}
 
 				}

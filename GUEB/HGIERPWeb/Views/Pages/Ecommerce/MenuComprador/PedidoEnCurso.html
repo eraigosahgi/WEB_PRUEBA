@@ -31,6 +31,11 @@
 							</td>
 							<td>
 								<a href="ecommerce-product-detail.html" class="text-body font-weight-light">{{item.DescripcionProducto}}</a>
+								<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtLoteCarrito">{{DescripcionLote}}: {{item.DescripcionLoteSeleccion}}</div></div>
+								<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtTallaCarrito">{{DescripcionTalla}}: {{item.DescripcionTallaSeleccion}}</div></div>
+								<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtColorCarrito">{{DescripcionColor}}: {{item.DescripcionColorSeleccion}}</div></div>
+
+
 								<div class="font-size-sm text-muted" style="margin-bottom: -3%; color: red !important; font-size:smaller">{{item.MensajeDisponibilidad}}</div>
 							</td>
 							<td class="text-right">
