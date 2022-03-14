@@ -171,13 +171,16 @@
 					<div class="table-responsive">
 						<table class="table table-centered table-nowrap mb-0">
 							<tbody>
-								<tr data-ng-repeat="item in SeleccionProductos">
+								<tr data-ng-repeat="item in SeleccionProductos track by $index">
 									<td style="width: 90px;">
 										<img src="{{item.ImagenPresentacion}}" alt="product-img" title="product-img" class="rounded" style="width:100%" height="48">
 									</td>
 									<td>
 										<a href="ecommerce-product-detail.html" class="text-body font-weight-semibold">{{item.DescripcionProducto}}</a>
-										<small class="d-block">{{item.CantidadProducto}} x {{item.PrecioProducto | currency:"$"}}</small>
+										<small class="d-block">{{item.CantidadProducto}} x {{item.PrecioSeleccion | currency:"$"}}</small>
+										<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtLoteCarrito">{{DescripcionLote}}: {{item.DescripcionLoteSeleccion}}</div></div>
+										<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtTallaCarrito">{{DescripcionTalla}}: {{item.DescripcionTallaSeleccion}}</div></div>
+										<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtColorCarrito">{{DescripcionColor}}: {{item.DescripcionColorSeleccion}}</div></div>
 										<div class="font-size-sm text-muted" style="margin-bottom: -3%; color: red !important; font-size:smaller">{{item.MensajeDisponibilidad}}</div>
 									</td>
 

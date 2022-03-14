@@ -154,7 +154,7 @@
 
 		SrvEcommerceDoc.ObtenerDetallePedido(datos.Guid).then(function (data) {
 			if (data != null || data != undefined) {
-				console.log(data);
+
 				if (datos.IntEstadoPedido == 3) {
 					$("#DivModalDetallesCompra").show();
 
