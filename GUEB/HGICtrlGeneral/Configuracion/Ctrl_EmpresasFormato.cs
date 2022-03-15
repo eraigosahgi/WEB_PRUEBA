@@ -18,15 +18,21 @@ namespace HGICtrlGeneral.Configuracion
         #endregion
 
         #region Consultar
+
+        /// <summary>
+        /// Obtiene los datos de la compañía por código
+        /// </summary>
+        /// <param name="IntEmpresa">identificación de la empresa</param>
+        /// <returns></returns>
         public TblEmpresasCamposFormato Consultar(int IntEmpresa)
         {
             try
             {
-                var datos = (from item in context.TblEmpresasCamposFormato
-                             where item.IntEmpresa == IntEmpresa
-                             select item).FirstOrDefault();
+                var datos_empresas = (from item in context.TblEmpresasCamposFormato
+                                      where item.IntEmpresa == IntEmpresa
+                                      select item).FirstOrDefault();
 
-                return datos;
+                return datos_empresas;
             }
             catch (Exception excepcion)
             {
