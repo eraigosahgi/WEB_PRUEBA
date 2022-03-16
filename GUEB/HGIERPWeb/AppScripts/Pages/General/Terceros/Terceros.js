@@ -2085,6 +2085,17 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				store: AlmacenMovimientos,
 				reshapeOnPush: true
 			},
+			selection: {
+				mode: 'single',
+			},
+			keyExpr: "IdSeguridad",
+			onSelectionChanged(selectedItems) {
+				const data = selectedItems.selectedRowsData[0];
+				if (data) {
+					console.log(data.Transaccion);
+					console.log(data.Documento);
+				}
+			},
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
 
@@ -2156,9 +2167,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		// Obtener información de la grid Movimientos
 		function ObtenerMovimientos(idTercero) {
 			Movimientos_Storage = [];
-
-			SrvTerceros.ObtenerMovimientos(idTercero).then(function (response) {
-
+			$("#tabs_tercero_content_Productos").addClass("active");
+			SrvTerceros.ObtenerMovimientos(idTercero).then(function (response) {				
 				AlmacenMovimientos = new DevExpress.data.ArrayStore({
 					key: "IdSeguridad",
 					data: response
@@ -2166,7 +2176,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 				//Cargar Grid gridTerceros
 				$("#gridTercerosMvto").dxDataGrid({
-					dataSource: {
+					selection: {
+						mode: 'single',
+					},
+					dataSource:
+					{
 						store: AlmacenMovimientos,
 						reshapeOnPush: true
 					},
@@ -2204,7 +2218,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         fieldHtml = "";
 						try {
 
-							if (options.column.dataField == "SaldoI" || options.column.dataField == "SaldoF") {
+							if (options.column.dataField == "Valor" || options.column.dataField == "Iva" || options.column.dataField == "Total") {
 								if (fieldData != undefined) {
 									var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 									options.cellElement.html(resultado);
@@ -2213,6 +2227,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 						} catch (error) {
 						}
 
+					},
+					onSelectionChanged(selectedItems) {
+						const data = selectedItems.selectedRowsData[0];
+						if (data) {
+							ObtenerProductos(data.Transaccion, data.Documento);
+							ObtenerPagos(data.Transaccion, data.Documento);
+						}
 					},
 					onToolbarPreparing: function (e) {
 						var dataGrid = e.component;
@@ -2267,19 +2288,22 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
                     	caption: "Valor",
                     	dataField: "Valor",
-                    	dataType: "decimal"
+                    	//dataType: "decimal",
+                    	alignment: 'right',
 
                     }, {
 
                     	caption: "Iva",
                     	dataField: "Iva",
-                    	dataType: "decimal"
+                    	//dataType: "decimal",
+                    	alignment: 'right',
 
                     }, {
 
                     	caption: "Total",
                     	dataField: "Total",
-                    	dataType: "decimal"
+                    	//dataType: "decimal",
+                    	alignment: 'right',
 
                     }]
 
@@ -2311,21 +2335,21 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				store: AlmacenProductos,
 				reshapeOnPush: true
 			},
-			onToolbarPreparing: function (e) {
-				var dataGrid = e.component;
+			//onToolbarPreparing: function (e) {
+			//	var dataGrid = e.component;
 
-				e.toolbarOptions.items.unshift({
+			//	e.toolbarOptions.items.unshift({
 
-					location: "after",
-					widget: "dxButton",
-					options: {
-						icon: "refresh", elementAttr: { title: "Actualizar" },
-						onClick: function () {
-							ObtenerProductos(idTercero);
-						}
-					}
-				})
-			},
+			//		location: "after",
+			//		widget: "dxButton",
+			//		options: {
+			//			icon: "refresh", elementAttr: { title: "Actualizar" },
+			//			onClick: function () {
+			//				ObtenerProductos(idTercero);
+			//			}
+			//		}
+			//	})
+			//},
 
 			columns: [
 
@@ -2361,10 +2385,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	}
 
 	// Obtener información de la grid Productos
-	function ObtenerProductos(idTercero) {
+	function ObtenerProductos(transaccion, documento) {
 		Productos_Storage = [];
 
-		SrvTerceros.ObtenerProductos(idTercero).then(function (response) {
+		SrvTerceros.ObtenerProductos(transaccion, documento).then(function (response) {
 
 			AlmacenProductos = new DevExpress.data.ArrayStore({
 				key: "IdSeguridad",
@@ -2411,7 +2435,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     fieldHtml = "";
 					try {
 
-						if (options.column.dataField == "SaldoI" || options.column.dataField == "SaldoF") {
+						if (options.column.dataField == "valor" || options.column.dataField == "cantidad" || options.column.dataField == "costo") {
 							if (fieldData != undefined) {
 								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 								options.cellElement.html(resultado);
@@ -2421,21 +2445,21 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					}
 
 				},
-				onToolbarPreparing: function (e) {
-					var dataGrid = e.component;
+				//onToolbarPreparing: function (e) {
+				//	var dataGrid = e.component;
 
-					e.toolbarOptions.items.unshift({
+				//	e.toolbarOptions.items.unshift({
 
-						location: "after",
-						widget: "dxButton",
-						options: {
-							icon: "refresh", elementAttr: { title: "Actualizar" },
-							onClick: function () {
-								ObtenerProductos(idTercero);
-							}
-						}
-					})
-				},
+				//		location: "after",
+				//		widget: "dxButton",
+				//		options: {
+				//			icon: "refresh", elementAttr: { title: "Actualizar" },
+				//			onClick: function () {
+				//				ObtenerProductos(transaccion, documento);
+				//			}
+				//		}
+				//	})
+				//},
 
 
 				columns: [
@@ -2453,18 +2477,21 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         }, {
                         	caption: "Cantidad",
                         	dataField: "cantidad",
-                        	dataType: "int"
+                        	//dataType: "int",
+                        	alignment: 'right',
 
                         }, {
                         	caption: "Valor",
                         	dataField: "valor",
-                        	dataType: "decimal"
+                        	//dataType: "decimal"
+                        	alignment: 'right',
 
                         }, {
 
                         	caption: "Costo",
                         	dataField: "costo",
-                        	dataType: "decimal"
+                        	//dataType: "decimal"
+                        	alignment: 'right',
 
                         }]
 
@@ -2496,21 +2523,21 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				store: AlmacenPagos,
 				reshapeOnPush: true
 			},
-			onToolbarPreparing: function (e) {
-				var dataGrid = e.component;
+			//onToolbarPreparing: function (e) {
+			//	var dataGrid = e.component;
 
-				e.toolbarOptions.items.unshift({
+			//	e.toolbarOptions.items.unshift({
 
-					location: "after",
-					widget: "dxButton",
-					options: {
-						icon: "refresh", elementAttr: { title: "Actualizar" },
-						onClick: function () {
-							ObtenerPagos(idTercero);
-						}
-					}
-				})
-			},
+			//		location: "after",
+			//		widget: "dxButton",
+			//		options: {
+			//			icon: "refresh", elementAttr: { title: "Actualizar" },
+			//			onClick: function () {
+			//				ObtenerPagos(idTercero);
+			//			}
+			//		}
+			//	})
+			//},
 
 			columns: [
 
@@ -2554,10 +2581,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	}
 
 	// Obtener información de la grid Pagos
-	function ObtenerPagos(idTercero) {
+	function ObtenerPagos(transaccion, documento) {
 		Pagos_Storage = [];
 
-		SrvTerceros.ObtenerPagos(idTercero).then(function (response) {
+		SrvTerceros.ObtenerPagos(transaccion, documento).then(function (response) {
 
 			AlmacenPagos = new DevExpress.data.ArrayStore({
 				key: "IdSeguridad",
@@ -2604,7 +2631,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     fieldHtml = "";
 					try {
 
-						if (options.column.dataField == "SaldoI" || options.column.dataField == "SaldoF") {
+						if (options.column.dataField == "valor" ) {
 							if (fieldData != undefined) {
 								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 								options.cellElement.html(resultado);
@@ -2614,21 +2641,21 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					}
 
 				},
-				onToolbarPreparing: function (e) {
-					var dataGrid = e.component;
+				//onToolbarPreparing: function (e) {
+				//	var dataGrid = e.component;
 
-					e.toolbarOptions.items.unshift({
+				//	e.toolbarOptions.items.unshift({
 
-						location: "after",
-						widget: "dxButton",
-						options: {
-							icon: "refresh", elementAttr: { title: "Actualizar" },
-							onClick: function () {
-								ObtenerPagos(idTercero);
-							}
-						}
-					})
-				},
+				//		location: "after",
+				//		widget: "dxButton",
+				//		options: {
+				//			icon: "refresh", elementAttr: { title: "Actualizar" },
+				//			onClick: function () {
+				//				ObtenerPagos(transaccion, documento);
+				//			}
+				//		}
+				//	})
+				//},
 
 
 				columns: [
@@ -2636,17 +2663,17 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                      {
                      	caption: "Transacción",
                      	dataField: "transaccion",
-                     	dataType: "int"
+                     	//dataType: "int"
 
                      }, {
 
                      	caption: "Descripción",
-                     	dataField: "descripcionn",
+                     	dataField: "descripcion",
                      	dataType: "string"
 
                      }, {
                      	caption: "Documento",
-                     	dataField: "documentoo",
+                     	dataField: "documento",
                      	dataType: "string"
 
                      }, {
@@ -2658,14 +2685,15 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                      }, {
 
                      	caption: "Concepto",
-                     	dataField: "conceptoo",
+                     	dataField: "concepto",
                      	dataType: "int"
 
                      }, {
 
                      	caption: "Valor",
-                     	dataField: "valorr",
-                     	dataType: "decimal"
+                     	dataField: "valor",
+                     	//dataType: "decimal"
+                     	alignment: 'right',
 
                      }]
 

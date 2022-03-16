@@ -48,8 +48,8 @@
 
 
     //Obtener Productos
-    this.ObtenerProductos = function (id_tercero) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ConsultarProductos?id_tercero=' + id_tercero).then(function (response) {
+    this.ObtenerProductos = function (transaccion, documento) {
+    	return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ConsultarProductos?transaccion=' + transaccion + '&documento=' + documento).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -59,8 +59,8 @@
 
 
     //Obtener Pagos
-    this.ObtenerPagos = function (id_tercero) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ConsultarPagos?id_tercero=' + id_tercero).then(function (response) {
+    this.ObtenerPagos = function (transaccion, documento) {
+    	return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ConsultarPagos?transaccion=' + transaccion + '&documento=' + documento).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

@@ -185,4 +185,14 @@
 		});
 	}
 
+
+	//GetProductoItem ERP
+	this.ConsultarProductoItem = function (item) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarProductoItem?item=' + item).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 });

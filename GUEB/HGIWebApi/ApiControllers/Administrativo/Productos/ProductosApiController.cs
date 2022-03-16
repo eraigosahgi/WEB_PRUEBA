@@ -778,6 +778,50 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 		#endregion
 
+
+		#region Consultar		
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarProductoItem")]
+		public HttpResponseMessage ConsultarProductoItem(string item)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+
+				List<TblProductos> productos = new List<TblProductos>();
+
+				string codigo_producto = FworkHgi.Cl_FuncionesBD.GetProductoItem(item);
+				
+				if (!string.IsNullOrEmpty(codigo_producto))
+				{
+					//Si el producto existe, entonces validamos que este vigente
+					TblProductos tabla_producto = _producto.ConsultarProductoVigente(codigo_producto);
+					if (tabla_producto == null)
+					{
+						codigo_producto = string.Empty;
+					}
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, codigo_producto);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
 		#region Ecommerce
 
 		// GET: api/ProductosApi
@@ -966,9 +1010,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 		#endregion
 
-
-
-
 		//Convertir
 		#region Convertir
 		/// <summary>
@@ -1087,9 +1128,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 		#endregion
 
-
-
-
 		/// <summary>
 		/// Crea el objeto de retorno para la API
 		/// </summary>
@@ -1107,13 +1145,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 			return resultado;
 		}
-
-
-
-
-
-
-
+		#endregion
 
 	}
+
 }

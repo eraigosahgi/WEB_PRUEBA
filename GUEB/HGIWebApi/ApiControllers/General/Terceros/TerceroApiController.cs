@@ -1,10 +1,13 @@
-﻿using HGICtrlGeneral.Terceros;
+﻿using FworkHgi;
+using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -179,43 +182,59 @@ namespace HGIWebApi.ApiControllers
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-
 				Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
+				HGIErp.Ctrl_Administrativo administrativo = new HGIErp.Ctrl_Administrativo();
 
-				// var datos = _objeto.ConsultarMovimientos(id_tercero);
+				try
+				{
+					//Se llena variables globales necesarias para los procesos del ERP
+					administrativo.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+				}
+				catch (Exception ex)
+				{
+					throw ex;
+				}
 
-				List<Sp_Movimiento_Tercero> lista_Movimientos = new List<Sp_Movimiento_Tercero>();
+				DataTable movimientos = new DataTable();
 
-				Sp_Movimiento_Tercero Movimiento = new Sp_Movimiento_Tercero();
+				movimientos = FworkHgi.Cl_FuncionesBD.GetMovimiento(id_tercero);
 
-				Movimiento.Transaccion = 0;
-				Movimiento.Descripcion = "Saldo Inicial";
-				Movimiento.Documento = "1";
-				Movimiento.DocRef = "2";
-				//Movimiento.Fecha = "yy-mm-dd";
-				Movimiento.Valor = 1000;
-				Movimiento.Iva = 2000;
-				Movimiento.Total = 3000;
-
-
-				lista_Movimientos.Add(Movimiento);
-				Movimiento = new Sp_Movimiento_Tercero();
-
-				Movimiento.Transaccion = 1;
-				Movimiento.Descripcion = "Saldo Final";
-				Movimiento.Documento = "2";
-				Movimiento.DocRef = "3";
-				//Movimiento.Fecha = "yy-mm-dd";
-				Movimiento.Valor = 4000;
-				Movimiento.Iva = 1000;
-				Movimiento.Total = 5000;
+				List<Sp_Movimiento_Tercero> Lista_Sp_Movimiento_Tercero = new List<Sp_Movimiento_Tercero>();
+				Sp_Movimiento_Tercero r = new Sp_Movimiento_Tercero();
 
 
-				lista_Movimientos.Add(Movimiento);
+				foreach (DataRow registro in movimientos.Rows)
+				{
 
-				var resultado = lista_Movimientos;
+
+					try
+					{
+
+						r = new Sp_Movimiento_Tercero();
+
+						r.IdSeguridad = Guid.NewGuid();
+						r.Transaccion = registro["Transaccion"].ToString();
+						r.Documento = registro["Documento"].ToString();
+						r.DocRef = registro["DocRef"].ToString();
+						r.Descripcion = registro["Descripcion"].ToString();
+						r.Fecha = Convert.ToDateTime(registro["Fecha"].ToString());
+						r.Valor = Convert.ToDecimal(registro["Valor"].ToString());
+						r.Iva = Convert.ToDecimal(registro["Iva"].ToString());
+						r.Total = Convert.ToDecimal(registro["Total"].ToString());
+
+
+						Lista_Sp_Movimiento_Tercero.Add(r);
+
+					}
+					catch (Exception ex)
+					{
+
+
+					}
+				}
+
 				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+				return Request.CreateResponse(HttpStatusCode.OK, Lista_Sp_Movimiento_Tercero);
 
 			}
 			catch (ExcepcionHgi e)
@@ -233,7 +252,7 @@ namespace HGIWebApi.ApiControllers
 		public class Sp_Movimiento_Tercero
 		{
 			public Guid IdSeguridad { get; set; }
-			public int Transaccion { get; set; }
+			public string Transaccion { get; set; }
 			public string Descripcion { get; set; }
 			public string Documento { get; set; }
 			public string DocRef { get; set; }
@@ -250,44 +269,55 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Terceros/ConsultarProductos")]
-		public HttpResponseMessage ConsultarProductos(string id_tercero, bool valida_permiso = true)
+		public HttpResponseMessage ConsultarProductos(string transaccion, long documento)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 				Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
+				HGIErp.Ctrl_Administrativo administrativo = new HGIErp.Ctrl_Administrativo();
 
-				// var datos = _objeto.ConsultarMovimientos(id_tercero);
+				try
+				{
+					//Se llena variables globales necesarias para los procesos del ERP
+					administrativo.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+				}
+				catch (Exception ex)
+				{
+					throw ex;
+				}
 
-				List<Sp_Producto_Tercero> lista_Productos = new List<Sp_Producto_Tercero>();
+				DataTable movimientos = new DataTable();
 
-				Sp_Producto_Tercero Producto = new Sp_Producto_Tercero();
+				string StrSql = Cl_FuncionesBD.GetSqlTblDetalleDocumentosXProductos(transaccion, documento);
 
-				Producto.producto = 0;
-				Producto.descripcion = "Paquete de papas";
-				Producto.cantidad = 1;
-				Producto.valor = 1000;
-				Producto.costo = 100;
+				movimientos = FworkHgi.Cl_FuncionesBD.GetDetalleDocumentosXProductos(StrSql);
 
+				List<Sp_Producto_Tercero> Lista_Sp_Producto_Tercero = new List<Sp_Producto_Tercero>();
+				Sp_Producto_Tercero r = new Sp_Producto_Tercero();
 
-				lista_Productos.Add(Producto);
-				Producto = new Sp_Producto_Tercero();
+				foreach (DataRow registro in movimientos.Rows)
+				{
+					try
+					{
+						r = new Sp_Producto_Tercero();
 
+						r.IdSeguridad = Guid.NewGuid();
+						r.producto = registro["producto"].ToString();
+						r.descripcion = registro["descripcion"].ToString();
+						r.cantidad = Convert.ToDecimal(registro["cantidad"].ToString());						
+						r.valor = Convert.ToDecimal(registro["valor"].ToString());
+						r.costo = Convert.ToDecimal(registro["costo"].ToString());						
+						Lista_Sp_Producto_Tercero.Add(r);
 
-				Producto.producto = 1;
-				Producto.descripcion = "Paquete de Doritos";
-				Producto.cantidad = 1;
-				Producto.valor = 2000;
-				Producto.costo = 2000;
+					}
+					catch (Exception ex)
+					{
+					}
+				}
 
-
-				lista_Productos.Add(Producto);
-
-				var resultado = lista_Productos;
 				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-
+				return Request.CreateResponse(HttpStatusCode.OK, Lista_Sp_Producto_Tercero);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -304,9 +334,9 @@ namespace HGIWebApi.ApiControllers
 		public class Sp_Producto_Tercero
 		{
 			public Guid IdSeguridad { get; set; }
-			public int producto { get; set; }
+			public string producto { get; set; }
 			public string descripcion { get; set; }
-			public int cantidad { get; set; }
+			public decimal cantidad { get; set; }
 			public decimal valor { get; set; }
 			public decimal costo { get; set; }
 
@@ -318,46 +348,56 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Terceros/ConsultarPagos")]
-		public HttpResponseMessage ConsultarPagos(string id_tercero, bool valida_permiso = true)
+		public HttpResponseMessage ConsultarPagos(string transaccion, long documento)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 				Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
+				HGIErp.Ctrl_Administrativo administrativo = new HGIErp.Ctrl_Administrativo();
 
-				// var datos = _objeto.ConsultarMovimientos(id_tercero);
+				try
+				{
+					//Se llena variables globales necesarias para los procesos del ERP
+					administrativo.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+				}
+				catch (Exception ex)
+				{
+					throw ex;
+				}
 
-				List<Sp_Pagos_Tercero> lista_Pagos = new List<Sp_Pagos_Tercero>();
+				DataTable movimientos = new DataTable();
 
-				Sp_Pagos_Tercero Pago = new Sp_Pagos_Tercero();
+				string StrSql = Cl_FuncionesBD.GetSqlTblDetallePagos(transaccion, documento);
 
-				Pago.transaccion = 2;
-				Pago.descripcionn = "Prueba";
-				Pago.documentoo = "Ojalá que funcione";
-				//Pago.fecha = "yy-mm-dd";
-				Pago.conceptoo = "No sé que escribir I";
-				Pago.valorr = 1000;
+				movimientos = FworkHgi.Cl_FuncionesBD.GetTblDetallePagos(StrSql);
 
+				List<Sp_Pagos_Tercero> Lista_Sp_Producto_Tercero = new List<Sp_Pagos_Tercero>();
+				Sp_Pagos_Tercero r = new Sp_Pagos_Tercero();
 
-				lista_Pagos.Add(Pago);
-				Pago = new Sp_Pagos_Tercero();
+				foreach (DataRow registro in movimientos.Rows)
+				{
+					try
+					{
+						r = new Sp_Pagos_Tercero();
 
+						r.IdSeguridad = Guid.NewGuid();
+						r.transaccion = registro["transaccion"].ToString();
+						r.descripcion = registro["descripcion"].ToString();
+						r.documento = registro["documento"].ToString();
+						r.fecha = Convert.ToDateTime(registro["fecha"].ToString());
+						r.concepto = registro["concepto"].ToString();
+						r.valor = Convert.ToDecimal(registro["valor"].ToString());
+						Lista_Sp_Producto_Tercero.Add(r);
 
-				Pago.transaccion = 3;
-				Pago.descripcionn = "Prueba I";
-				Pago.documentoo = "Ojalá que funcione II";
-				//Pago.fecha = "yy-mm-dd";
-				Pago.conceptoo = "No sé que escribir II";
-				Pago.valorr = 2000;
+					}
+					catch (Exception ex)
+					{
+					}
+				}
 
-
-				lista_Pagos.Add(Pago);
-
-				var resultado = lista_Pagos;
 				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-
+				return Request.CreateResponse(HttpStatusCode.OK, Lista_Sp_Producto_Tercero);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -374,12 +414,12 @@ namespace HGIWebApi.ApiControllers
 		public class Sp_Pagos_Tercero
 		{
 			public Guid IdSeguridad { get; set; }
-			public int transaccion { get; set; }
-			public string descripcionn { get; set; }
-			public string documentoo { get; set; }
+			public string transaccion { get; set; }
+			public string descripcion { get; set; }
+			public string documento { get; set; }
 			public DateTime fecha { get; set; }
-			public string conceptoo { get; set; }
-			public decimal valorr { get; set; }
+			public string concepto { get; set; }
+			public decimal valor { get; set; }
 
 		}
 

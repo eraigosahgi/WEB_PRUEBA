@@ -2782,7 +2782,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		text: "Nuevo",
 		//type: "default",
 		onClick: function (e) {
-			if ($routeParams.IdSeguridad != undefined && $routeParams.IdSeguridad != '') {				
+			if ($routeParams.IdSeguridad != undefined && $routeParams.IdSeguridad != '') {
 				window.location.assign("../Masters/Master.html#!/DocumentosGestion");
 			} else {
 				location.reload();
@@ -4057,7 +4057,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		var intervalo_cambio = 100;
 		switch (campo) {
 			case "txt_filtro_Documento_Tercero":
-				
+
 				if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
 					setTimeout(function () { $('#txt_filtro_Documento_Vendedor').focus(); }, intervalo_cambio);
 					break;
@@ -4908,14 +4908,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//Tecla Enter Terceros
 	$scope.TeclaEnterDocumentoTercerosCtrl = function (data) {
 
-		if (data != "0" && txt_hgi_Documento == "" || txt_hgi_Documento == undefined)
-		{	
+		if (data != "0" && txt_hgi_Documento == "" || txt_hgi_Documento == undefined) {
 			SrvTerceros.ObtenerIdentificacion(txt_hgi_Documento_Tercero).then(function (datosv) {
 				txt_hgi_Documento_Vendedor = datosv[0].StrVendedor;
-				Set_Documento_Vendedor( datosv[0].StrVendedor);
+				Set_Documento_Vendedor(datosv[0].StrVendedor);
 			});
 		}
-		
+
 		TeclaEnterDocumento("txt_filtro_Documento_Tercero");
 
 		if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
@@ -6091,6 +6090,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 	$rootScope.ConsultarProductos = function () {
 		SrvProductos.ObtenerPorLista(txt_hgi_Documento_Tercero, txt_hgi_Documento_Bodega, txt_hgi_Documento_Transaccion).then(function (data) {
 			Datos_F4_Producto = data;
+
 			$("#gridF4Productos").dxDataGrid({
 				dataSource: data,
 				rowAlternationEnabled: true,
@@ -6178,6 +6178,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 		return seleccionarProducto(Codigo);
 	};
 
+	var cant_busquedas = 0;
 	function seleccionarProducto(Codigo) {
 		fLen = Datos_F4_Producto.length;
 		var ProductoExiste = false;
@@ -6217,10 +6218,24 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 		}
 
 		if (ProductoExiste == false) {
-			$('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text("");
-			$('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).focus();
-			DevExpress.ui.notify("Producto No Existe", 'error', 3000);
-			return false;
+			//Si el codigo de producto, no existe, entonces se busca en todos los codigos relacionados(EAN,Equivalente)
+			SrvProductos.ConsultarProductoItem(Codigo).then(function (item) {
+				if (item == "") {
+					$('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text("");
+					$('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).focus();
+					DevExpress.ui.notify("Producto No Existe.", 'error', 3000);
+					return false;
+				} else {
+					cant_busquedas += 1;
+					//Se hace esta validación, ya que si el producto se modifica mientras la vista de documentos
+					//ya esta cargada, entonces no se podria ubicar el producto en la lista local del F4
+					if (cant_busquedas < 2) {
+						seleccionarProducto(item);
+					}
+				}
+			});
+		} else {
+			cant_busquedas = 0;
 		}
 		return true;
 	}

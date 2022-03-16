@@ -104,6 +104,7 @@ namespace HGICtrlAdministrativo.Productos
 			if (autenticacion.App_Edicion_Codigo.Equals(-1) || codigo_transaccion.Equals("0"))
 			{
 				datos = (from item in context.TblProductos.AsNoTracking()
+						 where item.IntVigente == 1
 						 select new ObjComboTabla
 						 {
 							 Codigo = item.StrIdProducto,
@@ -133,6 +134,7 @@ namespace HGICtrlAdministrativo.Productos
 				{
 					case 0:
 						datos = (from item in context.TblProductos.AsNoTracking()
+								 where item.IntVigente == 1
 								 select new ObjComboTabla
 								 {
 									 Codigo = item.StrIdProducto,
@@ -145,6 +147,7 @@ namespace HGICtrlAdministrativo.Productos
 
 					case 1:
 						datos = (from item in context.TblProductos.AsNoTracking()
+								 where item.IntVigente == 1
 								 select new ObjComboTabla
 								 {
 									 Codigo = item.StrIdProducto,
@@ -157,6 +160,7 @@ namespace HGICtrlAdministrativo.Productos
 
 					case 2:
 						datos = (from item in context.TblProductos.AsNoTracking()
+								 where item.IntVigente == 1
 								 select new ObjComboTabla
 								 {
 									 Codigo = item.StrIdProducto,
@@ -169,6 +173,7 @@ namespace HGICtrlAdministrativo.Productos
 
 					case 3:
 						datos = (from item in context.TblProductos.AsNoTracking()
+								 where item.IntVigente == 1
 								 select new ObjComboTabla
 								 {
 									 Codigo = item.StrIdProducto,
@@ -181,6 +186,7 @@ namespace HGICtrlAdministrativo.Productos
 
 					case 4:
 						datos = (from item in context.TblProductos.AsNoTracking()
+								 where item.IntVigente == 1
 								 select new ObjComboTabla
 								 {
 									 Codigo = item.StrIdProducto,
@@ -193,6 +199,7 @@ namespace HGICtrlAdministrativo.Productos
 
 					case 5:
 						datos = (from item in context.TblProductos.AsNoTracking()
+								 where item.IntVigente == 1
 								 select new ObjComboTabla
 								 {
 									 Codigo = item.StrIdProducto,
@@ -205,6 +212,7 @@ namespace HGICtrlAdministrativo.Productos
 
 					case 6:
 						datos = (from item in context.TblProductos.AsNoTracking()
+								 where item.IntVigente == 1
 								 select new ObjComboTabla
 								 {
 									 Codigo = item.StrIdProducto,
@@ -217,6 +225,7 @@ namespace HGICtrlAdministrativo.Productos
 
 					case 7:
 						datos = (from item in context.TblProductos.AsNoTracking()
+								 where item.IntVigente == 1
 								 select new ObjComboTabla
 								 {
 									 Codigo = item.StrIdProducto,
@@ -229,6 +238,7 @@ namespace HGICtrlAdministrativo.Productos
 
 					case 8:
 						datos = (from item in context.TblProductos.AsNoTracking()
+								 where item.IntVigente == 1
 								 select new ObjComboTabla
 								 {
 									 Codigo = item.StrIdProducto,
@@ -241,6 +251,7 @@ namespace HGICtrlAdministrativo.Productos
 
 					default:
 						datos = (from item in context.TblProductos.AsNoTracking()
+								 where item.IntVigente == 1
 								 select new ObjComboTabla
 								 {
 									 Codigo = item.StrIdProducto,
@@ -292,6 +303,25 @@ namespace HGICtrlAdministrativo.Productos
 			var datos = (from item in context.TblProductos
 						.Include("TblPresentacion")
 						 where item.StrIdProducto.Equals(codigo)
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Consultar producto vigente
+		/// </summary>
+		/// <param name="codigo">codigo del producto</param>
+		/// <returns>TblProductos</returns>
+		public TblProductos ConsultarProductoVigente(string codigo)
+		{
+			if (string.IsNullOrEmpty(codigo))
+				throw new ApplicationException("No se encontró el código.");
+
+			var datos = (from item in context.TblProductos
+						.Include("TblPresentacion")
+						 where item.StrIdProducto.Equals(codigo)
+						 && item.IntVigente == 1
 						 select item).FirstOrDefault();
 
 			return datos;
