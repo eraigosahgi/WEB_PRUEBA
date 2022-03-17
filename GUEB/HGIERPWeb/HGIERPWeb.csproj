@@ -265,6 +265,7 @@
     <Content Include="AppScripts\Pages\Nomina\Informes\PlanillaPago.js" />
     <Content Include="AppScripts\Pages\Nomina\Maestros\Empleados.js" />
     <Content Include="AppScripts\Pages\Nomina\Maestros\Turnos.js" />
+    <Content Include="AppScripts\Pages\Nomina\Movimientos\LiquidacionNom.js" />
     <Content Include="AppScripts\Pages\Nomina\NominaE\DocumentosNominaElectronica.js" />
     <Content Include="AppScripts\Pages\Nomina\Novedades\Novedades.js" />
     <Content Include="AppScripts\Pages\Nomina\Procesos\LiquidarPeriodo.js" />
@@ -360,6 +361,7 @@
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvNetos.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvTiposCotizantes.js" />
     <Content Include="AppScripts\Services\Nomina\Maestros\SrvTurnos.js" />
+    <Content Include="AppScripts\Services\Nomina\Movimientos\SrvLiquidacionNom.js" />
     <Content Include="AppScripts\Services\Nomina\NominaE\SrvDocumentosNominaElectronica.js" />
     <Content Include="AppScripts\Services\Nomina\Novedades\SrvNovedades.js" />
     <Content Include="AppScripts\Services\Nomina\Procesos\SrvLiquidarPeriodo.js" />
@@ -3386,6 +3388,7 @@
     <Content Include="Views\Pages\Nomina\Maestros\EmpleadosGestion.html" />
     <Content Include="Views\Pages\Nomina\Maestros\TurnosConsulta.html" />
     <Content Include="Views\Pages\Nomina\Maestros\TurnosGestion.html" />
+    <Content Include="Views\Pages\Nomina\Movimientos\LiquidacionNom.html" />
     <Content Include="Views\Pages\Nomina\NominaE\DocumentosNominaElectronicaConsulta.html" />
     <Content Include="Views\Pages\Nomina\Novedades\NovedadesConsulta.html" />
     <Content Include="Views\Pages\Nomina\Novedades\NovedadesGestion.html" />
@@ -3509,7 +3512,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:56625/</IISUrl>
+          <IISUrl>http://localhost:55619/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

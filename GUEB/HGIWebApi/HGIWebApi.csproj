@@ -294,6 +294,7 @@
     <Compile Include="ApiControllers\General\Usuarios\OpcionesPorUsuarioApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\UsuariosApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\NoLiquidablesApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Movimientos\LiquidacionNomApiController.cs" />
     <Compile Include="ApiControllers\Nomina\NominaE\DocumentosNominaElectronicaApiController.cs" />
     <Compile Include="Controllers\HGIServiciosWeb\Ctrl_ValidacionesAplicativo.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\CalendarioNomApiController.cs" />
@@ -453,7 +454,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52000/</IISUrl>
+          <IISUrl>http://localhost:54621/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
