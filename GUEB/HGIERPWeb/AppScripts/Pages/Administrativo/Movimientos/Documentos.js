@@ -817,7 +817,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Transacción",
 		Nombre: 'Documento_Transaccion',
-		urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+		urlapi: '/api/Transacciones/ConsultarDocumentos',
 		ValidarVacio: true,
 		index: 0,
 		LargoCodigo: 3,

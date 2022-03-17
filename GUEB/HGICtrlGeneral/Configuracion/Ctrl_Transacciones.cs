@@ -32,7 +32,35 @@ namespace HGICtrlGeneral.Configuracion
             return datos;
         }
 
-        public List<TblTransacciones> ConsultarMaestro()
+		/// <summary>
+		/// Consulta todas las transacciones de tipo documentos
+		/// </summary>
+		/// <returns></returns>
+		public List<TblTransacciones> ConsultarDocumentos()
+		{
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && item.IntCausacion.Equals(1)
+						 select item).ToList();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Consulta todas las transacciones de tipo Pagos
+		/// </summary>
+		/// <returns></returns>
+		public List<TblTransacciones> ConsultarPagos()
+		{
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && !item.IntCausacion.Equals(1)
+						 select item).ToList();
+
+			return datos;
+		}
+
+		public List<TblTransacciones> ConsultarMaestro()
         {
             var datos = (from item in context.TblTransacciones
                          where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa

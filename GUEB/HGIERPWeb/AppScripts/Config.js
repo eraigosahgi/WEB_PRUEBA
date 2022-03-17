@@ -325,7 +325,7 @@ function LoadSwalConfirm(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton
 	swal.fire({
 		type: tipo_alerta,
 		title: titulo_alerta,
-		text: mensaje_alerta,
+		html: mensaje_alerta,
 		buttonsStyling: false,
 		confirmButtonClass: clase_boton_confirm,
 		confirmButtonText: texto_boton_confirm,

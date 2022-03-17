@@ -122,8 +122,13 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         multiple: false,
         allowedFileExtensions: [".xls"],
         uploadMode: "form",
-        //disabled: cellInfo.item.disabled,
+    	//disabled: cellInfo.item.disabled,
+        readyToUploadMessage: "Listo para subir",
         selectButtonText: "Elija archivo excel",
+        uploadAbortedMessage: "Carga cancelada",
+        uploadButtonText: "Subir",        
+        uploadedMessage: "Subido",
+        uploadFailedMessage: "Subida fallida",
         onValueChanged: function (e) {
             console.log(e);
             var files = e.value;
@@ -183,32 +188,16 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
                     SrvArchivos.Importar(Datos_Archivos_Actualizar, Datos_Archivos_tabla_afectar, Datos_Archivos_Ruta).then(function (data) {
 
-                        //Respuesta de la importación del archivo
-                        //LoadSwalConfirm('success', 'Notificación', data, 'btn btn-success', 'Aceptar');
-                        alert(data);
 
-                        if (data == "") {
+                    	//Respuesta de la importación del archivo
+                    	var datos = data.replaceAll("Nro", "<br> Nro");
 
-                            LoadSwalBasic('success', 'Notificación', 'Importación exitosa. ', 'btn btn-success', 'Aceptar');
+                    	datos = datos.replaceAll("Resultado de la importación", "<br>");
+                    	//LoadSwalBasic('success', 'Resultado de la importación', datos, 'btn btn-success', 'Aceptar');
+                    	LoadSwalConfirm('succes', 'Resultado de la importación', datos + '<br> <br>  <b> ¿Desea descargar el archivo?  ', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Buscarerrores);
 
-                            $('#BtnRuta1').dxFileUploader({ value: [] });
-
-                        } else {
-
-                            LoadSwalBasic('success', 'Notificación', 'El archivo que se descargó contiene los errores de la importación. ', 'btn btn-success', 'Aceptar');
-
-                            SrvArchivos.getfile().then(function (data) {
-
-                                console.log(data);
-
-                                var ArchivoDescargado = datos_usuario[0].StrIdUsuario;
-
-                                var blob = new Blob([data]); var link = document.createElement('a'); link.href = window.URL.createObjectURL(blob); link.download = ArchivoDescargado + "Log.txt"; link.click();
-
-                                $('#BtnRuta1').dxFileUploader({ value: [] });
-                            });
-
-                        }
+                    	
+                       
 
 
 
@@ -231,6 +220,18 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
 
     })
+
+    $rootScope.Buscarerrores = function () {
+    	SrvArchivos.getfile().then(function (data) {
+    		LoadSwalBasic('success', 'Notificación', 'El archivo que se descargó contiene los errores de la importación. ', 'btn btn-success', 'Aceptar');
+    	
+    		var ArchivoDescargado = datos_usuario[0].StrIdUsuario;
+
+    		var blob = new Blob([data]); var link = document.createElement('a'); link.href = window.URL.createObjectURL(blob); link.download = ArchivoDescargado + "Log.txt"; link.click();
+
+    		$('#BtnRuta1').dxFileUploader({ value: [] });
+    	});
+    }
 
 });
 

@@ -599,7 +599,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Transacción",
 		Nombre: 'DocumentosPago_Transaccion',
-		urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+		urlapi: '/api/Transacciones/ConsultarPagos',
 		ValidarVacio: true,
 		index: 20000,
 		LargoCodigo: 3,
