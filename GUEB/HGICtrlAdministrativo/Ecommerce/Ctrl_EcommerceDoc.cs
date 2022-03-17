@@ -260,8 +260,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
 				TblTransacciones transaccion = ctrl_transaccion.Consultar(parametros_empresa.StrTransaccionDocEcommerce);
 
-
-				/*if (transaccion.IntControlExistencias > 1)
+				if (transaccion.IntControlExistencias > 1)
 				{
 					foreach (var item in carro_de_compras)
 					{
@@ -272,7 +271,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				else
 				{
 					lista_compra = carro_de_compras;
-				}*/
+				}
 
 				objeto.StrDataCarroCompras = JsonConvert.SerializeObject(carro_de_compras);
 
@@ -398,6 +397,10 @@ namespace HGICtrlAdministrativo.Ecommerce
 				documento.IntTranAux = "0";
 				documento.IntBodega = parametros_empresa.StrBodegaDocEcommerce;
 				documento.StrDVendedor = parametros_empresa.StrVendedorDocEcommerce;
+				documento.IntDocRef = "0";
+				documento.StrCCosto = parametros_empresa.TblCCostoDef;
+				documento.StrSubCCosto = parametros_empresa.TblSubCCostoDef;
+				documento.StrSucursal = parametros_empresa.TblSucursalesDef;
 
 				TblEcommerceDoc ecommercedoc = _ecommerceDoc.Consultar(id_seguridad);
 
@@ -447,6 +450,9 @@ namespace HGICtrlAdministrativo.Ecommerce
 						detalle.IntTransaccion = documento.IntTransaccion;
 						detalle.IntDocumento = documento.IntDocumento;
 						detalle.IntBodega = parametros_empresa.StrBodegaDocEcommerce;
+						detalle.StrCCosto = parametros_empresa.TblCCostoDef;
+						detalle.StrSubCCosto = parametros_empresa.TblSubCCostoDef;
+						detalle.StrSucursal = parametros_empresa.TblSucursalesDef;
 						_detalleDocumento.Insertar(detalle);
 					}
 
@@ -489,6 +495,24 @@ namespace HGICtrlAdministrativo.Ecommerce
 				//detalle.IntValorIva = item_carro.ValorIva;
 				detalle.IntValorUnitario = item_carro.PrecioSeleccion;
 				detalle.IntValorTotal = item_carro.PrecioTotal;
+
+				if (string.IsNullOrWhiteSpace(item_carro.CodigoLoteSeleccion) || item_carro.CodigoLoteSeleccion.Equals("*"))
+					detalle.StrLote = "0";
+				else
+					detalle.StrLote = item_carro.CodigoLoteSeleccion;
+
+
+				if (string.IsNullOrWhiteSpace(item_carro.CodigoTallaSeleccion) || item_carro.CodigoTallaSeleccion.Equals("*"))
+					detalle.StrTalla = "0";
+				else
+					detalle.StrTalla = item_carro.CodigoTallaSeleccion;
+
+
+				if (string.IsNullOrWhiteSpace(item_carro.CodigoColorSeleccion) || item_carro.CodigoColorSeleccion.Equals("*"))
+					detalle.StrColor = "0";
+				else
+					detalle.StrColor = item_carro.CodigoColorSeleccion;
+
 
 				//Completar con el administrativo
 
