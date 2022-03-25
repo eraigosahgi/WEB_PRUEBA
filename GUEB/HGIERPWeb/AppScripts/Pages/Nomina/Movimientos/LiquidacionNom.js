@@ -34,7 +34,7 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
         urlapi: '/api/Empleados/Consultar?valida_permiso=false',
         ValidarVacio: true,
         index: 4,
-        LargoCodigo: 4,
+        LargoCodigo: 3,
         LargoTexto: 8,
         //Grupo_Validacion: ValidarGestionLiquidacion,
     }).then(function (Datos) {
@@ -168,6 +168,7 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
                 rowAlternationEnabled: true,
                 showRowLines: true,
                 showColumnLines: true,
+                allowColumnResizing: true,
                 showBorders: true,
                 focusedRowEnabled: true,
                 keyExpr: "IdSeguridad",
@@ -369,6 +370,7 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
                 showColumnLines: true,
                 showBorders: true,
                 focusedRowEnabled: true,
+                allowColumnResizing: true,
                 keyExpr: "IdSeguridad",
                 filterRow: {
                     visible: true,
