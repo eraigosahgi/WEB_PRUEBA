@@ -45,6 +45,24 @@ namespace HGICtrlNomina.Maestros
             return datos;
         }
 
+        #region Empleado_Neto
+        /// <summary>
+        /// Obtener el neto de un empleado
+        /// </summary>
+        /// <param name="empleado">empleado</param>
+        /// <returns>List<TblNetos></returns>
+        public List<TblNetos> ConsultarEmpleado(string empleado)
+        {
+            var datos = (from item in context.TblNetos
+                         where item.StrEmpleado.Equals(empleado)
+                         && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         select item).ToList();
+
+            return datos;
+        }
+
+        #endregion
+
 
         /// <summary>
         /// Obtiene datos por código

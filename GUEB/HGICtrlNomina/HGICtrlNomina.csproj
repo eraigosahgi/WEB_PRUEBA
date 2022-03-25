@@ -71,7 +71,7 @@
     <Compile Include="Maestros\Ctrl_TiposCotizantes.cs" />
     <Compile Include="Maestros\Ctrl_Turnos.cs" />
     <Compile Include="Configuracion\Ctrl_ConceptosNomDIAN.cs" />
-    <Compile Include="Movimientos\LiquidacionNom.cs" />
+    <Compile Include="Movimientos\Ctrl_LiquidacionNom.cs" />
     <Compile Include="Novedades\Ctrl_NovedadesG.cs" />
     <Compile Include="Novedades\Ctrl_NovedadesP.cs" />
     <Compile Include="Procesos\Ctrl_LiquidarPeriodo.cs" />

@@ -772,6 +772,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2530221.
+        /// </summary>
+        internal static string LiquidacionNom {
+            get {
+                return ResourceManager.GetString("LiquidacionNom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2530311.
         /// </summary>
         internal static string LiquidarPeriodoNom {
