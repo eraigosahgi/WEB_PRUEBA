@@ -6224,6 +6224,9 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 					$('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text("");
 					$('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).focus();
 					DevExpress.ui.notify("Producto No Existe.", 'error', 3000);
+					$('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).val("")
+
+					//$('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).attr('placeholder', Codigo);
 					return false;
 				} else {
 					cant_busquedas += 1;
@@ -6235,6 +6238,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 				}
 			});
 		} else {
+			//$('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).attr('placeholder', '');
 			cant_busquedas = 0;
 		}
 		return true;
