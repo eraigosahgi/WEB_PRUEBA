@@ -269,7 +269,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
 				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
-				
+
 				//guarda el mensaje de excepcion si genera la contabilidad
 				string msg_excep = string.Empty;
 
@@ -434,6 +434,22 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 			{
 
 				throw;
+			}
+
+			try
+			{
+				//************ Se valida que no venga en null el concepto ya que genera error si viene de esa forma			
+				foreach (var item in documento.TblDetallePagos)
+				{
+					if (item.StrConcepto == null)
+					{
+						item.StrConcepto = "";
+					}
+				}
+				//************
+			}
+			catch (Exception)
+			{
 			}
 
 			object resultado = new
