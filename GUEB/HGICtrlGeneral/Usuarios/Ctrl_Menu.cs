@@ -1,9 +1,12 @@
 ﻿using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -19,6 +22,8 @@ namespace HGICtrlGeneral.Usuarios
 		List<ObjMenuGlobal> ListaGlobal = new List<ObjMenuGlobal>();
 		//Menu Dinamico
 
+		List<ObjetoAyuda> lista_objeto_ayuda = new List<ObjetoAyuda>();
+
 		public string ActivarMenu(ModeloAutenticacion authentication, string Usuario)
 		{
 
@@ -30,6 +35,34 @@ namespace HGICtrlGeneral.Usuarios
 
 				//Obtengo los datos de la tabla para crear el Menu            
 				var DatosMenu = _opiones.ConsultarPorUsuario(Usuario);
+
+
+
+				//objeto_ayuda
+				#region Ayuda
+				try
+				{
+					string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
+					string archivo_ayuda = string.Format(@"{0}\Diccionarios\DiccionarioAyuda_{1}.json", raiz, Usuario);
+
+					WebClient webClient = new WebClient();
+					string sitio_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
+					webClient.DownloadFile(string.Format("{0}/Diccionario/DiccionarioAyuda.json", sitio_web), archivo_ayuda);
+
+					StreamReader reader = new StreamReader(archivo_ayuda, Encoding.Default);
+					string sql_script = reader.ReadToEnd();
+					reader.Close();
+					File.Delete(archivo_ayuda);
+					lista_objeto_ayuda = JsonConvert.DeserializeObject<List<ObjetoAyuda>>(sql_script);
+
+				}
+				catch (Exception ex)
+				{
+					string s = ex.Message;
+				}
+				#endregion
+				//***************
+
 
 				List<ObjMenu> ListMenu = new List<ObjMenu>();
 				int i = 0;
@@ -89,7 +122,8 @@ namespace HGICtrlGeneral.Usuarios
 
 
 				//Se define cabecera del menú principal
-				string Menu = @"<ul class='navbar-nav' id='MenuPrincipal'>";
+				//string Menu = @"<ul class='navbar-nav' id='MenuPrincipal'>";
+				string Menu = @"<ul class='nav' id='MenuPrincipal'>";
 				string TipoItemAnt = ""; //Menu, SubMenu,Opcion
 										 //Se itero la lista de permisos para ir creado los tag del menú
 				foreach (var item in ListaGlobal)
@@ -162,9 +196,14 @@ namespace HGICtrlGeneral.Usuarios
 				}
 
 
-				var Resultado = Menu + CerrarTagSubMenu();
+				var Resultado = Menu + CerrarTagSubMenu() ;
 
-				Resultado = Menu + "</div></div></div></div></div></div></div></li></ul>";
+				//
+				//" <ul class='nav-item nav-item-levels mega-menu-full'><a class='navbar-nav-link dropdown-toggle' data-toggle='dropdown'><i class='font-size-icon icon-primitive-dot mr-2'></i>Ayuda</a>  <div class='dropdown-menu dropdown-content'> <div class='dropdown-content-body'><div class='row'><div class='col-md-3'><div class='font-size-menu line-height-sm font-weight-semibold text-uppercase mt-1'>Ayuda<div><div class='dropdown-divider mb-2'></div><div class='dropdown-item-group mb-3 mb-md-0'><ul class='list-unstyled'><li id='menu_2530421'><a id='link_2530421' class='dropdown-item rounded' href='https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw' target='_blank'><i class='font-size-icon icon-youtube'></i><span style='margin: -10px'>Canal YouTube</span></a></li><li id='menu_2530422'><a id='link_Manual_Usuario_Menu' class='dropdown-item rounded' href='https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf' target='_blank'><i class='font-size-icon icon-address-book2'></i><span style='margin: -10px'>Manual Usuario</span></a><li id='LinkManualUsuarioApp2'><a class='dropdown-item rounded' href='https://zoom.us/join?descargar=+Ingresar' target='_blank'><i class='font-size-icon icon-video-camera2'></i><span style='margin: -10px'>Soporte Remoto</span></a></li></ul></div></div></div></div></div></div></div></ul>"
+				string menu_ayuda = "</div></div></div></li><li class='nav-item nav-item-levels mega-menu-full'><a class='navbar-nav-link dropdown-toggle' data-toggle='dropdown'><i class='font-size-icon icon-primitive-dot mr-2'></i>Ayuda</a>  <div class='dropdown-menu dropdown-content'> <div class='dropdown-content-body'><div class='row'><div class='col-md-3'><div class='font-size-menu line-height-sm font-weight-semibold text-uppercase mt-1'>Ayuda<div><div class='dropdown-divider mb-2'></div><div class='dropdown-item-group mb-3 mb-md-0'><ul class='list-unstyled'><li id='menu_2530421'><a id='link_2530421' class='dropdown-item rounded' href='https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw' target='_blank'><i class='font-size-icon icon-youtube'></i><span style='margin: -10px'> Canal YouTube</span></a></li><li><a id='link_Manual_Usuario_Menu' class='dropdown-item rounded' href='https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf' target='_blank'><i class='font-size-icon icon-address-book2'></i><span style='margin: -10px'> Manual Usuario</span></a><li id='LinkManualUsuarioApp2'><a class='dropdown-item rounded' href='https://zoom.us/join?descargar=+Ingresar' target='_blank'><i class='font-size-icon icon-video-camera2'></i><span style='margin: -10px'> Soporte Remoto</span></a></li></ul></div></div></div></div></div></div></div></li>";
+
+				Resultado = Menu + menu_ayuda + "</div></div></div></div></div></div></div></li></ul>";
+				//Resultado = Menu + "</div></div></div></div></div></div></div></li></ul>";
 				////Guardo el Menu en un Cookies para no tener que crear nuevamente el Menu
 				//string NuevoCokkies = Menu + "</ul> </li> </ul>";
 				//NuevoCokkies = NuevoCokkies.Replace("<", "xxx").Replace(">", "zzz");
@@ -225,9 +264,48 @@ namespace HGICtrlGeneral.Usuarios
 		/// <returns></returns>
 		public string GenerarTagMenuopt(int IdMenu, string url, string Icono, string DescripcionMenu)
 		{
-			return @"<li  id='menu_" + IdMenu + "'>" +
-						"<a id='link_" + IdMenu + "' class='dropdown-item rounded' href='#!/" + url + "'><i class='font-size-icon " + Icono + "'></i><span style = 'margin: -10px'>" + DescripcionMenu + "</span></a>" +
+
+			string ayuda = "";
+
+			var datos = lista_objeto_ayuda.Where(x => x.IdMenu == IdMenu.ToString()).FirstOrDefault();
+
+			if (datos != null)
+			{
+
+				datos.Ayuda = datos.Ayuda.Replace("'", "");
+
+				string es_nuevo = (datos.Nuevo) ? "color:orange;" : "";
+				ayuda = "<div class='col-md-2'>" +
+								"<i class='icon-info22' style='cursor: pointer; width: 100%; text-align: left; " + es_nuevo + "  '  onclick =\"MostrarAyuda('" + Icono + "','" + DescripcionMenu + "','" + datos.Ayuda + "','" + datos.TextoLink + "','" + datos.Link + "');\" title='Haga click para ver la documentacion'></i>" +
+							"</div>";
+
+			}
+
+			return @"<li class='row'  id='menu_" + IdMenu + "'>" +
+						"<div class='col-md-10'>" +
+							"<a id='link_" + IdMenu + "' class='dropdown-item rounded' href='#!/" + url + "'><i class='font-size-icon " + Icono + "'></i><span style = 'margin: -10px'>" + DescripcionMenu + "</span></a>" +
+						"</div>" +
+							ayuda +
 					"</li>";
+
+			//return @"<li  id='menu_" + IdMenu + "'>" +
+			//			"<a id='link_" + IdMenu + "' class='dropdown-item rounded' href='#!/" + url + "'><i class='font-size-icon " + Icono + "'></i><span style = 'margin: -10px'>" + DescripcionMenu + "</span></a>" +
+			//		"</li>";
+		}
+
+
+		/// <summary>
+		/// Objeto de Ayuda de sobre el Menu de Happgi
+		/// </summary>
+		public class ObjetoAyuda
+		{
+			public string IdMenu { get; set; }
+			public string Descripcion { get; set; }
+			public string Ayuda { get; set; }
+			public string Link { get; set; }
+			public string TextoLink { get; set; }
+			public bool Nuevo { get; set; }
+
 		}
 
 

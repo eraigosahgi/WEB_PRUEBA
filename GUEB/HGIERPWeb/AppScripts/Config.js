@@ -1,4 +1,33 @@
 ﻿
+function MostrarAyuda(Icono, Titulo, Descripcion, TextoLink, Link) {
+	
+	$('#lblLinkAyuda').hide();
+
+	//Icono
+	$('#lblIconoAyuda').removeClass();
+	$('#lblIconoAyuda').addClass(Icono);
+
+	//Titulo
+	$('#lblTituloAyuda').text(Titulo);
+
+	//Descripcion
+	$('#lblTextoAyuda').text(Descripcion);
+
+	//Link
+	
+	if (Link != undefined && Link != "") {
+
+		if (TextoLink != undefined && Link != "") {
+			$('#lblLinkAyuda').attr('href', Link);
+			$('#lblLinkAyuda').text(TextoLink);
+			$('#lblLinkAyuda').show();
+		}
+	}
+
+	abrirModal('modal_ayuda_aplicacion');
+
+
+}
 
 Actualizar_Periodo_Master_Page = function (periodo, anyo, cerrado, modo) {
 	var Estado = (cerrado == 0) ? "Abierto" : "Cerrado";
@@ -81,6 +110,7 @@ function CrearAyuda(Etiqueta) {
 		showTitle: false,
 		contentTemplate: function (data) {
 			data.html(ObtenerAyuda(Etiqueta));
+			//MostrarAyuda('', Etiqueta, ObtenerAyuda(Etiqueta), '', '');
 		}
 	});
 }

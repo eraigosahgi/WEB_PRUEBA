@@ -52,6 +52,9 @@ app.config(function ($routeProvider) {
 	.when("/Demo", {
 	    templateUrl: "/Views/Pages/Demo/Demo.html"
 	})
+	.when("/Documentacion", {
+		templateUrl: "/Views/Pages/Documentacion/Documentacion.html"
+	})
 	.when("/", {
 	    template: '<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%; opacity: 0.1;" />',
 	    controller: 'homeController'
@@ -397,6 +400,14 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
                 pageSize: 10000
             });
 
+
+			
+        	try {
+        		CargarManualApp(sessionStorage.getItem("AplicacionCodigo"));
+        	} catch (e) {
+
+        	}
+
         });
     });
 
@@ -698,23 +709,31 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
     }
 
     function CargarManualApp(codigo_app) {
-        var link_manual = document.getElementById("LinkManualUsuarioApp");
+    	try {
+    		var link_manual = document.getElementById("LinkManualUsuarioApp");    		
 
-        switch (codigo_app) {
-            case "23":
-                link_manual.href = "https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf";
-                break;
-            case "24":
-                link_manual.href = "https://mi.happgi.com/Manuales/ManualUsuarioHappgiContable.pdf";
-                break;
-            case "25":
-                link_manual.href = "https://mi.happgi.com/Manuales/ManualUsuarioHappgiNomina.pdf";
-                break;
-            default:
-                link_manual.href = "https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf";
-                break;
+    		switch (codigo_app) {
+    			case "23":
+    				link_manual.href = "https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf";    				
+    				$('#link_Manual_Usuario_Menu').attr('href', 'https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf');
+    				break;
+    			case "24":
+    				link_manual.href = "https://mi.happgi.com/Manuales/ManualUsuarioHappgiContable.pdf";    				
+    				$('#link_Manual_Usuario_Menu').attr('href', 'https://mi.happgi.com/Manuales/ManualUsuarioHappgiContable.pdf');
+    				break;
+    			case "25":
+    				link_manual.href = "https://mi.happgi.com/Manuales/ManualUsuarioHappgiNomina.pdf";    				
+    				$('#link_Manual_Usuario_Menu').attr('href', 'https://mi.happgi.com/Manuales/ManualUsuarioHappgiNomina.pdf');
+    				break;
+    			default:
+    				link_manual.href = "https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf";
+    				$('#link_Manual_Usuario_Menu').attr('href', 'https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf');
+    				break;
 
-        }
+    		}
+    	} catch (e) {
+
+    	}
     }
 
     function CargarAlertaNofificacion() {

@@ -177,6 +177,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Productos\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About.aspx" />
@@ -204,6 +205,7 @@
     <Content Include="AppScripts\Pages\Contable\Procesos\CierreAnual.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\GruposContables.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
+    <Content Include="AppScripts\Pages\Documentacion\Documentacion.js" />
     <Content Include="AppScripts\Pages\Ecommerce\AutenticacionComprador.js" />
     <Content Include="AppScripts\Pages\Ecommerce\DetalleCompra.js" />
     <Content Include="AppScripts\Pages\Ecommerce\DetalleOrden.js" />
@@ -3283,6 +3285,7 @@
     <Content Include="Views\Pages\Contable\Procesos\CierreAnualGestion.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesConsulta.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesGestion.html" />
+    <Content Include="Views\Pages\Documentacion\Documentacion.html" />
     <Content Include="Views\Pages\Ecommerce\AutenticacionComprador.html" />
     <Content Include="Views\Pages\Ecommerce\ConfirmarCompra.html" />
     <Content Include="Views\Pages\Ecommerce\DetalleCompra.html" />
@@ -3437,6 +3440,7 @@
     <Compile Include="Contact.aspx.designer.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controllers\Documentacion\DocumentacionController.cs" />
     <Compile Include="Controllers\Ecommerce\ProcesosEcommerceController.cs" />
     <Compile Include="Controllers\Pagos\PagosElectronicosApiController.cs" />
     <Compile Include="Controllers\Registro\LicenciamientoApiController.cs" />
@@ -3512,7 +3516,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:56625/</IISUrl>
+          <IISUrl>http://localhost:56636/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

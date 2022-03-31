@@ -10,6 +10,16 @@ var IdSeleccionado;
 
 app.controller('DemoController', function DemoController($scope, $rootScope, $location, SrvComboTabla) {
 
+
+
+	$(() => {
+		$('#gridContainer').dxDataGrid({
+			dataSource: '/DiccionarioAyuda.json',
+			columns: ['CompanyName', 'City', 'State', 'Phone', 'Fax'],
+			showBorders: true,
+		});
+	});
+
 	var txt_hgi_Fecha_Desde_Informe_Documentos = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Documentos = new Date().toDateString();
 	var txt_hgi_Informe_Documentos;

@@ -1351,5 +1351,25 @@ namespace HGICtrlAdministrativo.Productos
 
 		//	return datos;
 		//}
+
+		public List<TblProductos> ConsultaProductos(List<string> productos)
+		{
+			try
+			{
+				List<TblProductos> lista_productos = (from p in context.TblProductos
+													  where productos.Contains(p.StrIdProducto)
+													  select p).ToList();
+
+				return lista_productos;
+			}
+			catch (Exception ex)
+			{
+				throw ex;
+			}
+
+		}
+
+
+
 	}
 }

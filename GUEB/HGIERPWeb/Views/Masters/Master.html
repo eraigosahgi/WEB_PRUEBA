@@ -61,6 +61,7 @@
 
     <script src="../../Scripts/dx.all.js"></script>
     <!--<script src="https://cdn3.devexpress.com/jslib/19.1.6/js/localization/dx.messages.es.js"></script>-->
+	<script src="https://unpkg.com/devextreme-aspnet-data@2.8.2/js/dx.aspnet.data.js"></script>
 
     <script src="../../AppScripts/Config.js?vjs20200515"></script>
 
@@ -254,7 +255,7 @@
     <script src="../../AppScripts/Services/General/ProcesosGenerales.js?vjs20211203"></script>
     <script src="../../AppScripts/Services/General/ProcesosCartera.js?vjs20211203"></script>
     <script src="../../AppScripts/Services/General/ProcesosPedidos.js?vjs20211203"></script>
-
+	<script src="../../AppScripts/Pages/Documentacion/Documentacion.js?vjs20211203"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
 
     <style>
@@ -363,8 +364,8 @@
     </div>
 
     <div class="navbar navbar-expand-md navbar-light">
-        <div>
-            <div class="text-center d-md-none w-100">
+        
+            <div class="text-center d-md-none w-100" style="text-align: left !important;">
                 <button type="button" class="navbar-toggler dropdown-toggle collapsed" data-toggle="collapse" data-target="#navbar-navigation" aria-expanded="false">
                     <i class="icon-menu2 mr-2"></i>
                     Menu
@@ -375,11 +376,11 @@
                 <div data-hgi-menu="Menu">
 
                 </div>
-                <uu class="nav-item nav-item-levels mega-menu-full"><a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown"><i class="font-size-icon icon-primitive-dot mr-2"></i>Ayuda</a>  <div class="dropdown-menu dropdown-content"> <div class="dropdown-content-body"><div class="row"><div class="col-md-3"><div class="font-size-menu line-height-sm font-weight-semibold text-uppercase mt-1"><div><div class="dropdown-divider mb-2"></div><div class="dropdown-item-group mb-3 mb-md-0"><ul class="list-unstyled"><li id="menu_2530421"><a id="link_2530421" class="dropdown-item rounded" href="https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw" target="_blank"><i class="font-size-icon icon-youtube"></i><span style="margin: -10px">Canal YouTube</span></a></li><li id="menu_2530422"><a id="link_2530422" class="dropdown-item rounded" href="https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf" target="_blank"><i class="font-size-icon icon-address-book2"></i><span style="margin: -10px">Manual Usuario</span></a><li id="LinkManualUsuarioApp"><a id="LinkManualUsuarioApp" class="dropdown-item rounded" href="https://zoom.us/join?descargar=+Ingresar" target="_blank"><i class="font-size-icon icon-video-camera2"></i><span style="margin: -10px">Soporte Remoto</span></a></li></ul></div></div></div></div></div></div></div></uu>
+                <!--<ul class="nav-item nav-item-levels mega-menu-full"><a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown"><i class="font-size-icon icon-primitive-dot mr-2"></i>Ayuda</a>  <div class="dropdown-menu dropdown-content"> <div class="dropdown-content-body"><div class="row"><div class="col-md-3"><div class="font-size-menu line-height-sm font-weight-semibold text-uppercase mt-1">Ayuda<div><div class="dropdown-divider mb-2"></div><div class="dropdown-item-group mb-3 mb-md-0"><ul class="list-unstyled"><li id="menu_2530421"><a id="link_2530421" class="dropdown-item rounded" href="https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw" target="_blank"><i class="font-size-icon icon-youtube"></i><span style="margin: -10px">Canal YouTube</span></a></li><li id="menu_2530422"><a id="link_Manual_Usuario_Menu" class="dropdown-item rounded" href="https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf" target="_blank"><i class="font-size-icon icon-address-book2"></i><span style="margin: -10px">Manual Usuario</span></a><li id="LinkManualUsuarioApp2"><a class="dropdown-item rounded" href="https://zoom.us/join?descargar=+Ingresar" target="_blank"><i class="font-size-icon icon-video-camera2"></i><span style="margin: -10px">Soporte Remoto</span></a></li></ul></div></div></div></div></div></div></div></ul>-->
 
             </div>
             <!-- Menu -->
-        </div>
+        
 
     </div>
 
@@ -598,4 +599,32 @@
     <div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
     <div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
     <div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
+
+	<div id="modal_ayuda_aplicacion" class="modal fade" aria-modal="true" style="padding-right: 17px;">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content">
+				<div class="modal-header bg-warning-600" style="background-color:#e35100 !important">
+					<div class="col-md-2">
+						<i id="lblIconoAyuda" class="font-size-icon icon-list3"></i>
+					</div>
+					<div class="col-md-8">
+						<span style="margin: -10px" id="lblTituloAyuda">Lineas</span>
+					</div>
+					<div class="col-md-2">
+						<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_ayuda_aplicacion');">×</button>
+					</div>
+				</div>
+
+				<div class="modal-body">
+
+					<div class="text-center mb-3">
+						<img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 60%; height: 60%; margin-left: 15%; margin-right: 15%;" />
+						<span class="d-block" style="margin-top: 5%;"><font style="vertical-align: inherit;"><p style="vertical-align: inherit;" id="lblTextoAyuda"></p></font></span>
+					</div>
+					<a id="lblLinkAyuda" style="display:none" href="" target="_blank" title="Ir al siguiente enlace"></a>
+				</div>
+
+			</div>
+		</div>
+	</div>
 </body>

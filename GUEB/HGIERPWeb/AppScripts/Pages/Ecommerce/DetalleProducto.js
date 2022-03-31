@@ -43,6 +43,11 @@
 
 	var id_producto = location.search.split('ID=')[1];
 
+	if (id_producto == undefined || id_producto == "") {
+		id_producto= $scope.producto;		
+	}
+
+
 	if (id_producto != undefined && id_producto != "") {
 		if (sessionStorage.getItem("RutaServicios") != "" && sessionStorage.getItem("RutaServicios") != undefined) {
 			ConsultarProducto(id_producto);
