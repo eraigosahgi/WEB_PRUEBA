@@ -34,7 +34,7 @@ namespace HGIERPWeb.Controllers.Documentacion
 			return Request.CreateResponse(HttpStatusCode.Created);
 		}
 
-		[HttpPut]
+		[HttpPost]
 		[Route("Api/Documentacion/Actualizar")]
 		public HttpResponseMessage Actualizar(FormDataCollection form)
 		{

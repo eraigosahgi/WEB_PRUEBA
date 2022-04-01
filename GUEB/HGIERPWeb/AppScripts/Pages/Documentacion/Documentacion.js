@@ -11,13 +11,21 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 		$('#gridContainer').dxDataGrid({
 			dataSource: DevExpress.data.AspNet.createStore({
 				key: 'IdMenu',
-				loadUrl: '/Diccionario/DiccionarioAyuda.json',
-				insertUrl: '/Api/Documentacion/Insertar',
-				updateUrl: '/Api/Documentacion/Actualizar',
-				//onBeforeSend(method, ajaxOptions) {
-				//	ajaxOptions.xhrFields = { withCredentials: true };
-				//},
+				loadUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentacionApi/Consultar',
+				insertUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentacionApi/Insertar',
+				updateUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentacionApi/Actualizar',
+				onBeforeSend(method, ajaxOptions) {
+					ajaxOptions.headers = { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") }
+
+				}
 			}),
+			//	loadUrl: '/Diccionario/DiccionarioAyuda.json',
+			//	insertUrl: '/Api/Documentacion/Insertar',
+			//	updateUrl: '/Api/Documentacion/Actualizar',
+			//	onBeforeSend(method, ajaxOptions) {
+			//		ajaxOptions.xhrFields = { withCredentials: true };
+			//	},
+			//}),		
 			rowAlternationEnabled: true,
 			showRowLines: true,
 			showColumnLines: true,

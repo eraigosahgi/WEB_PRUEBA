@@ -70,7 +70,7 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 
-		}
+		}		
 
 		[JwtAuthentication]
 		[HttpPost]
@@ -99,4 +99,6 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 
 		
 	}
+
+
 }

@@ -43,7 +43,7 @@ namespace HGICtrlGeneral.Usuarios
 				try
 				{
 					string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
-					string archivo_ayuda = string.Format(@"{0}\Diccionarios\DiccionarioAyuda_{1}.json", raiz, Usuario);
+					string archivo_ayuda = string.Format(@"{0}\Diccionarios\DiccionarioAyuda.json", raiz);
 
 					WebClient webClient = new WebClient();
 					string sitio_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
@@ -52,7 +52,7 @@ namespace HGICtrlGeneral.Usuarios
 					StreamReader reader = new StreamReader(archivo_ayuda, Encoding.Default);
 					string sql_script = reader.ReadToEnd();
 					reader.Close();
-					File.Delete(archivo_ayuda);
+					//File.Delete(archivo_ayuda);
 					lista_objeto_ayuda = JsonConvert.DeserializeObject<List<ObjetoAyuda>>(sql_script);
 
 				}
