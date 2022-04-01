@@ -363,7 +363,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 {
                     campo = new HGInetFeAPI.ServicioFactura.FormatoCampo();
                     campo.Valor = empresaFormato.StrCampo1;
-                    campo.Ubicacion = "campo30";
+                    campo.Ubicacion = "campo5";
                     documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
                 }
 
@@ -371,7 +371,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 {
                     campo = new HGInetFeAPI.ServicioFactura.FormatoCampo();
                     campo.Valor = empresaFormato.StrCampo2;
-                    campo.Ubicacion = "campo40";
+                    campo.Ubicacion = "campo6";
                     documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
                 }
                 //
@@ -421,7 +421,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     HGInetFeAPI.ServicioNotaCredito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
                     campo1_v = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
                     campo1_v.Valor = empresaFormato.StrCampo1;
-                    campo1_v.Ubicacion = "campo50";
+                    campo1_v.Ubicacion = "campo5";
                     documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
                 }
 
@@ -431,7 +431,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     HGInetFeAPI.ServicioNotaCredito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
                     campo1_v = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
                     campo1_v.Valor = empresaFormato.StrCampo2;
-                    campo1_v.Ubicacion = "campo60";
+                    campo1_v.Ubicacion = "campo6";
                     documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
                 }
 
@@ -464,7 +464,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     HGInetFeAPI.ServicioNotaDebito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaDebito.FormatoCampo();
                     campo1_v = new HGInetFeAPI.ServicioNotaDebito.FormatoCampo();
                     campo1_v.Valor = empresaFormato.StrCampo1;
-                    campo1_v.Ubicacion = "campo80";
+                    campo1_v.Ubicacion = "campo5";
                     documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
                 }
 
@@ -473,7 +473,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     HGInetFeAPI.ServicioNotaDebito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaDebito.FormatoCampo();
                     campo1_v = new HGInetFeAPI.ServicioNotaDebito.FormatoCampo();
                     campo1_v.Valor = empresaFormato.StrCampo2;
-                    campo1_v.Ubicacion = "campo90";
+                    campo1_v.Ubicacion = "campo6";
                     documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
                 }
 
