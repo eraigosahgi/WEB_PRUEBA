@@ -29,5 +29,9 @@ namespace HGIData.Modelo
         public string ColorDescripcion { get; set; }
         public string TallaDescripcion { get; set; }
         public decimal PrecioLote { get; set; }
+        public short Estado { get; set; }
+        public int OrdenLote { get; set; }
+        public int OrdenColor { get; set; }
+        public int OrdenTalla { get; set; }
     }
 }

@@ -574,7 +574,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 						else if (plantilla_ecommerce == 2)
 							$scope.ListaProductosPlantilla2 = lista_productos;
 
-						if (codigo_categoria == "*") {
+						if (codigo_categoria == "*" && actualiza_prm1 == false) {
 							CargarPrm1("*");
 						} else {
 							if (actualiza_prm1 == true) {
@@ -645,12 +645,12 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					var nombre_control_precio = "#LblPrecioProd" + plantilla_ecommerce + lista_productos[i].CodigoControl;
 
 					if (lista_productos[i].ManejaLote == 0)
-						$(nombre_control_precio).text("$" + FormatoHgi.monto(lista_productos[i].Precio, 2));
+						$(nombre_control_precio).text("$" + FormatoHgi.monto(lista_productos[i].Precio, 0));
 					else {
 						if (lista_productos[i].Precio == lista_productos[i].Precio2)
-							$(nombre_control_precio).text("$" + FormatoHgi.monto(lista_productos[i].Precio, 2));
+							$(nombre_control_precio).text("$" + FormatoHgi.monto(lista_productos[i].Precio, 0));
 						else
-							$(nombre_control_precio).text("$" + FormatoHgi.monto(lista_productos[i].Precio, 2) + " - $" + FormatoHgi.monto(lista_productos[i].Precio2, 2));
+							$(nombre_control_precio).text("$" + FormatoHgi.monto(lista_productos[i].Precio, 0) + " - $" + FormatoHgi.monto(lista_productos[i].Precio2, 0));
 					}
 				}
 			}
@@ -1366,7 +1366,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		};
 		lista_parametros.push(data_default);
 
-		const treeList_Prm1 = $("#ListParametro1Producto").dxTreeList({
+		$("#ListParametro1Producto").dxTreeList({
 			dataSource: lista_parametros,
 			keyExpr: "Codigo",
 			parentIdExpr: "IdCategoriaPadre",
@@ -1406,9 +1406,8 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				texto_busqueda = "*";
 				$rootScope.CargarProductos(true);
 			}
-		}).dxTreeList('instance');
+		});
 
-		treeList_Prm1.clearSelection();
 	}
 
 	//PEDIDO EN CURSO

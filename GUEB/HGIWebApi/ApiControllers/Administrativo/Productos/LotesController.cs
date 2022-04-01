@@ -53,6 +53,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					item.StrUbicacion,
 					item.StrUltUbicacion,
 					item.StrUsuarioUbico,
+					//item.IntOrden,
+					//item.IntEstado,
 				});
 
 				//Respuesta exitosa
@@ -106,6 +108,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					item.StrUbicacion,
 					item.StrUltUbicacion,
 					item.StrUsuarioUbico,
+					//item.IntOrden,
+					//item.IntEstado,
 				});
 
 				//Respuesta exitosa
@@ -160,6 +164,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					datos.StrUbicacion,
 					datos.StrUltUbicacion,
 					datos.StrUsuarioUbico,
+					//datos.IntOrden,
+					//datos.IntEstado,
 				};
 
 				//Respuesta exitosa

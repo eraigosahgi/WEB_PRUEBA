@@ -1064,6 +1064,11 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 					empresa.IntInvColor,
 					empresa.StrInvDesColor,
+
+					empresa.IntMostrarColor,
+					empresa.StrUrlEcomerce,
+					empresa.IntConcateniaLiena,
+					empresa.IntConcateniaGrupo,
 				};
 
 				//Respuesta exitosa

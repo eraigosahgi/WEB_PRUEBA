@@ -43,6 +43,8 @@ namespace HGIData.Modelo
         public Nullable<int> IntProceso { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public decimal IntPrecio { get; set; }
+        public int IntOrden { get; set; }
+        public short IntEstado { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDetalleDocumentos> TblDetalleDocumentos { get; set; }

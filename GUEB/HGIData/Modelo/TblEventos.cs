@@ -18,7 +18,6 @@ namespace HGIData.Modelo
         public TblEventos()
         {
             this.TblDetalleEventos = new HashSet<TblDetalleEventos>();
-            this.TblGestionDocumentos = new HashSet<TblGestionDocumentos>();
         }
     
         public int IntIdEvento { get; set; }
@@ -76,7 +75,5 @@ namespace HGIData.Modelo
         public virtual TblTerceros TblTerceros { get; set; }
         public virtual TblTiposEvento TblTiposEvento { get; set; }
         public virtual TblVersiones TblVersiones { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblGestionDocumentos> TblGestionDocumentos { get; set; }
     }
 }

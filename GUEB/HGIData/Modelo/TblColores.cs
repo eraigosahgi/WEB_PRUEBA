@@ -17,5 +17,7 @@ namespace HGIData.Modelo
         public string StrIdColor { get; set; }
         public string StrDescripcion { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public int Color { get; set; }
+        public int IntOrden { get; set; }
     }
 }

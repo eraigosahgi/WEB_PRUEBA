@@ -588,8 +588,8 @@ namespace HGIData.Modelo
         public short IntF6ProdutosSinSaldo { get; set; }
         public string StrConceptoApoyoSostenimiento { get; set; }
         public int IntTiempoSincronizacion { get; set; }
-        public short IntInvUbicacion { get; set; }
         public string StrTransaccionDocCRM { get; set; }
+        public short IntInvUbicacion { get; set; }
         public string StrParam4Producto { get; set; }
         public string StrParam5Producto { get; set; }
         public string StrParam6Producto { get; set; }
@@ -625,7 +625,12 @@ namespace HGIData.Modelo
         public string StrAvisoPrivacidadEcommerce { get; set; }
         public string StrTerminosEcommerce { get; set; }
         public string StrGuiaUsoEcomerce { get; set; }
+        public bool IntMostrarColor { get; set; }
+        public string StrUrlEcomerce { get; set; }
+        public bool IntConcateniaLiena { get; set; }
+        public bool IntConcateniaGrupo { get; set; }
     
+        public virtual TblEmpresasCamposFormato TblEmpresasCamposFormato { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -640,6 +645,5 @@ namespace HGIData.Modelo
         public virtual ICollection<TblTransportadorasXEmpresa> TblTransportadorasXEmpresa { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblVariablesDetalle> TblVariablesDetalle { get; set; }
-        public virtual TblEmpresasCamposFormato TblEmpresasCamposFormato { get; set; }
     }
 }

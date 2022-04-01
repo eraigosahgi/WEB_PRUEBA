@@ -323,7 +323,8 @@
 										<p class="font-weight-semibold">{{DescripcionLote}}</p>
 										<hr style="margin-top: -2%;" />
 										<div>
-											<a href="#" class="badge border-warning-400 border-2 text-dark" id="Lote{{itemLote.Codigo}}" data-ng-click="EventoItemLote(itemLote)" style="margin-right:1%; margin-bottom:1%" data-ng-repeat="itemLote in ListaLotes">
+											<a href="#" class="badge border-warning-400 border-2 text-dark" id="Lote{{itemLote.Codigo}}" data-ng-click="EventoItemLote(itemLote)" style="margin-right:1%; margin-bottom:1%"
+											   data-ng-repeat="itemLote in ListaLotes | orderBy:'Orden'">
 												{{itemLote.Descripcion}}
 											</a>
 										</div>
@@ -332,7 +333,8 @@
 									<div id="DivProductoTallas" style="margin-bottom:5%">
 										<p class="font-weight-semibold">{{DescripcionTalla}}</p>
 										<hr style="margin-top: -2%;" />
-										<a href="#" class="badge border-warning-400 border-2 text-dark" id="Talla{{itemTalla.Codigo}}" data-ng-click="EventoItemTalla(itemTalla)" style="margin-right:1%; margin-bottom:1%" data-ng-repeat="itemTalla in ListaTallas">
+										<a href="#" class="badge border-warning-400 border-2 text-dark" id="Talla{{itemTalla.Codigo}}" data-ng-click="EventoItemTalla(itemTalla)" style="margin-right:1%; margin-bottom:1%"
+										   data-ng-repeat="itemTalla in ListaTallas | orderBy:'Orden'">
 											{{itemTalla.Descripcion}}
 										</a>
 									</div>
@@ -340,7 +342,8 @@
 									<div id="DivProductoColores" style="margin-bottom:5%">
 										<p class="font-weight-semibold">{{DescripcionColor}}</p>
 										<hr style="margin-top: -2%;" />
-										<a href="#" class="badge border-warning-400 border-2 text-dark" id="Color{{itemColor.Codigo}}" data-ng-click="EventoItemColor(itemColor)" style="margin-right:1%; margin-bottom:1%" data-ng-repeat="itemColor in ListaColores">
+										<a href="#" class="badge border-warning-400 border-2 text-dark" id="Color{{itemColor.Codigo}}" data-ng-click="EventoItemColor(itemColor)" style="margin-right:1%; margin-bottom:1%"
+										   data-ng-repeat="itemColor in ListaColores | orderBy:'Orden'">
 											{{itemColor.Descripcion}}
 										</a>
 									</div>

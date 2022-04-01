@@ -14,9 +14,9 @@ namespace HGIData.Modelo
     
     public partial class TblEventoParametro4
     {
+        public int IntId { get; set; }
         public short IntEmpresa { get; set; }
         public int IntEvento { get; set; }
         public string StrParametro { get; set; }
-        public int IntId { get; set; }
     }
 }

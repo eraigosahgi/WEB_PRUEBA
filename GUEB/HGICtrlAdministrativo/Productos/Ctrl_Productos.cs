@@ -792,7 +792,7 @@ namespace HGICtrlAdministrativo.Productos
 							{
 								List<TblLotes> lotes_producto = lista_lotes_producto.Where(x => x.IntPrecio > 0).OrderBy(x => x.IntPrecio).ToList();
 
-								if (lotes_producto.Count == 0)							
+								if (lotes_producto.Count == 0)
 									captura_precio_lista = true;
 								else if (lotes_producto.Count == 1)
 								{
@@ -853,20 +853,30 @@ namespace HGICtrlAdministrativo.Productos
 										TblTallas talla = lista_tallas.Where(x => x.StrIdTalla.Equals(item_lote.StrTalla)).FirstOrDefault();
 
 										if (talla != null)
+										{
 											item_saldo.TallaDescripcion = talla.StrDescripcion;
+											item_saldo.OrdenTalla = talla.IntOrden;
+										}
 
 										item_saldo.StrColor = item_lote.StrColor;
 
 										TblColores color = lista_colores.Where(x => x.StrIdColor.Equals(item_lote.StrColor)).FirstOrDefault();
 
 										if (color != null)
+										{
 											item_saldo.ColorDescripcion = color.StrDescripcion;
+											item_saldo.OrdenColor = color.IntOrden;
+										}
 
 										item_saldo.PrecioLote = (item_lote.IntPrecio > 0) ? item_lote.IntPrecio : precio_lista;
+										item_saldo.Estado = item_lote.IntEstado;
+										item_saldo.OrdenLote = item_lote.IntOrden;
 
 										item_producto.InventarioProducto.Add(item_saldo);
 									}
 								}
+
+								item_producto.InventarioProducto = item_producto.InventarioProducto.Where(x => x.Estado == 1).ToList();
 							}
 
 
@@ -880,7 +890,7 @@ namespace HGICtrlAdministrativo.Productos
 					}
 
 					item_producto.CodigoControl = Regex.Replace(item.StrIdProducto, "[^a-zA-Z0-9]", "").Replace(" ", "");
-					item_producto.ManejaLote = item.IntManLote;					
+					item_producto.ManejaLote = item.IntManLote;
 					item_producto.CantidadNoDisponible = false;
 					item_producto.SaldoInventario = 0;
 

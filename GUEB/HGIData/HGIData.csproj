@@ -94,6 +94,9 @@
     <Compile Include="Modelo\DTblIntereses.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\dtproperties.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\ModeloAutenticacion.cs" />
     <Compile Include="Modelo\ModeloConexion.cs" />
     <Compile Include="Modelo\ModeloDatos.Context.cs">
@@ -110,18 +113,6 @@
       <DependentUpon>ModeloDatos.edmx</DependentUpon>
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-    </Compile>
-    <Compile Include="Modelo\QryConDetalleDocumentosNIIF.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Modelo\QryConDetalleDocumentosPCGA.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Modelo\QryConDetalleDocumentosSalNIIF.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Modelo\QryConDetalleDocumentosSalPCGA.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\QryFactor.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>

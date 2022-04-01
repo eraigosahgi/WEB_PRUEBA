@@ -17,5 +17,6 @@ namespace HGIData.Modelo
         public string StrIdTalla { get; set; }
         public string StrDescripcion { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public int IntOrden { get; set; }
     }
 }
