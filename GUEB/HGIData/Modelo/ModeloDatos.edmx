@@ -2917,8 +2917,12 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrGuiaUsoEcomerce" Type="varchar" MaxLength="200" />
           <Property Name="IntMostrarColor" Type="bit" Nullable="false" />
           <Property Name="StrUrlEcomerce" Type="varchar" MaxLength="200" />
-          <Property Name="IntConcateniaLiena" Type="bit" Nullable="false" />
-          <Property Name="IntConcateniaGrupo" Type="bit" Nullable="false" />
+          <Property Name="IntConcatenaLinea" Type="bit" Nullable="false" />
+          <Property Name="IntConcatenaGrupo" Type="bit" Nullable="false" />
+          <Property Name="IntAnchoImagenTactil" Type="int" Nullable="false" />
+          <Property Name="IntAltoImagenTactil" Type="int" Nullable="false" />
+          <Property Name="StrTextoFormatoMovil" Type="varchar" MaxLength="500" />
+          <Property Name="IntPosicionTextoFormatoMovil" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -6098,7 +6102,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrParam7" Type="varchar" MaxLength="50" />
           <Property Name="StrParam8" Type="varchar" MaxLength="50" />
           <Property Name="StrParam9" Type="varchar" MaxLength="50" />
-          <Property Name="StrDescripcionUrlEcomerce" Type="varchar" MaxLength="100" />
+          <Property Name="StrDescripcionUrlEcomerce" Type="varchar" MaxLength="355" />
           <Property Name="IntAncho" Type="int" Nullable="false" />
           <Property Name="IntAlto" Type="int" Nullable="false" />
           <Property Name="IntLargo" Type="int" Nullable="false" />
@@ -14593,7 +14597,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
         <EntityContainer Name="ModeloConexion" annotation:LazyLoadingEnabled="true">
           <FunctionImport Name="Sp_AcumularVariables" />
           <FunctionImport Name="Sp_Cartera" ReturnType="Collection(Modelo.Sp_Cartera_Result)">
-          <Parameter Name="periodo" Mode="In" Type="String" />
+            <Parameter Name="periodo" Mode="In" Type="String" />
             <Parameter Name="ano" Mode="In" Type="String" />
             <Parameter Name="codigo_empresa" Mode="In" Type="String" />
             <Parameter Name="codigo_tercero" Mode="In" Type="String" />
@@ -14611,7 +14615,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <Parameter Name="condicion" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="Sp_Inventario" ReturnType="Collection(Modelo.Sp_Inventario_Result)">
-          <Parameter Name="codigo_empresa" Mode="In" Type="String" />
+            <Parameter Name="codigo_empresa" Mode="In" Type="String" />
             <Parameter Name="Intano" Mode="In" Type="Int32" />
             <Parameter Name="Intperiodo" Mode="In" Type="Int32" />
             <Parameter Name="codigo_producto" Mode="In" Type="String" />
@@ -14631,17 +14635,17 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <Parameter Name="tablaSQL" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="Sp_EntradasProductos" ReturnType="Collection(Modelo.Sp_EntradasProductos_Result)">
-          <Parameter Name="StrProducto" Mode="In" Type="String" />
+            <Parameter Name="StrProducto" Mode="In" Type="String" />
             <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Sp_SaldosProductos" ReturnType="Collection(Modelo.Sp_SaldosProductos_Result)">
-          <Parameter Name="StrProducto" Mode="In" Type="String" />
+            <Parameter Name="StrProducto" Mode="In" Type="String" />
             <Parameter Name="IntAno" Mode="In" Type="Int32" />
             <Parameter Name="IntPeriodo" Mode="In" Type="Int32" />
             <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Sp_SalidasProductos" ReturnType="Collection(Modelo.Sp_SalidasProductos_Result)">
-          <Parameter Name="StrProducto" Mode="In" Type="String" />
+            <Parameter Name="StrProducto" Mode="In" Type="String" />
             <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Sp_SaldosBancos" ReturnType="Collection(Modelo.Sp_SaldosBancos_Result)">
@@ -15076,6 +15080,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="QryFactor" EntityType="Modelo.QryFactor" />
           <EntitySet Name="TmpSp_Cartera" EntityType="Modelo.TmpSp_Cartera" />
           <EntitySet Name="TmpTemporal" EntityType="Modelo.TmpTemporal" />
+          <EntitySet Name="QrySaldoPedidos" EntityType="Modelo.QrySaldoPedidos" />
           <AssociationSet Name="FK_TblActividadEco_TblTarifasCree" Association="Modelo.FK_TblActividadEco_TblTarifasCree">
             <End Role="TblTarifasCree" EntitySet="TblTarifasCree" />
             <End Role="TblActividadEco" EntitySet="TblActividadEco" />
@@ -16308,7 +16313,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblVendedores" EntitySet="TblVendedores" />
             <End Role="TblVinculados" EntitySet="TblVinculados" />
           </AssociationSet>
-          <EntitySet Name="QrySaldoPedidos" EntityType="Modelo.QrySaldoPedidos" />
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -19522,8 +19526,12 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrGuiaUsoEcomerce" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="IntMostrarColor" Type="Boolean" Nullable="false" />
           <Property Name="StrUrlEcomerce" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="IntConcateniaLiena" Type="Boolean" Nullable="false" />
-          <Property Name="IntConcateniaGrupo" Type="Boolean" Nullable="false" />
+          <Property Name="IntConcatenaLinea" Type="Boolean" Nullable="false" />
+          <Property Name="IntConcatenaGrupo" Type="Boolean" Nullable="false" />
+          <Property Name="IntAnchoImagenTactil" Type="Int32" Nullable="false" />
+          <Property Name="IntAltoImagenTactil" Type="Int32" Nullable="false" />
+          <Property Name="StrTextoFormatoMovil" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IntPosicionTextoFormatoMovil" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="TblEmpresasCamposFormato" Relationship="Modelo.FK_TblEmpresasCamposFormato_TblEmpresas" FromRole="TblEmpresas" ToRole="TblEmpresasCamposFormato" />
           <NavigationProperty Name="TblFisico" Relationship="Modelo.FK_TblFisico_TblEmpresas" FromRole="TblEmpresas" ToRole="TblFisico" />
           <NavigationProperty Name="TblParametrosCorreo" Relationship="Modelo.FK_TblParametrosCorreo_TblEmpresas" FromRole="TblEmpresas" ToRole="TblParametrosCorreo" />
@@ -22880,7 +22888,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrParam7" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrParam8" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrParam9" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDescripcionUrlEcomerce" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="StrDescripcionUrlEcomerce" Type="String" MaxLength="355" FixedLength="false" Unicode="false" />
           <Property Name="IntAncho" Type="Int32" Nullable="false" />
           <Property Name="IntAlto" Type="Int32" Nullable="false" />
           <Property Name="IntLargo" Type="Int32" Nullable="false" />
@@ -25632,6 +25640,53 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntHoras" Type="Decimal" Precision="17" Scale="5" />
           <Property Name="IntHorasDia" Type="Int16" />
           <Property Name="IntMarcado" Type="Int16" />
+        </EntityType>
+        <EntityType Name="QrySaldoPedidos">
+          <Key>
+            <PropertyRef Name="intEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="IntDocumento" />
+            <PropertyRef Name="StrProducto" />
+            <PropertyRef Name="StrTercero" />
+            <PropertyRef Name="StrDVendedor" />
+            <PropertyRef Name="DatFecha" />
+            <PropertyRef Name="DatVence" />
+            <PropertyRef Name="IntBodega" />
+            <PropertyRef Name="StrLote" />
+            <PropertyRef Name="StrTalla" />
+            <PropertyRef Name="StrColor" />
+            <PropertyRef Name="StrSerie" />
+            <PropertyRef Name="IntDocumentoRef" />
+            <PropertyRef Name="StrVinculado" />
+            <PropertyRef Name="IntPedidoInicial" />
+          </Key>
+          <Property Name="intEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="IntTransaccion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntDocumento" Type="Int32" Nullable="false" />
+          <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntId" Type="Int32" />
+          <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDVendedor" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatFecha" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DatVence" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IntBodega" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="StrLote" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTalla" Type="Int32" Nullable="false" />
+          <Property Name="StrColor" Type="Int32" Nullable="false" />
+          <Property Name="StrSerie" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IntDocumentoRef" Type="Int32" Nullable="false" />
+          <Property Name="StrVinculado" Type="Int32" Nullable="false" />
+          <Property Name="IntValor" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntPorDescuento" Type="Decimal" Precision="22" Scale="10" />
+          <Property Name="IntPedidoInicial" Type="Int32" Nullable="false" />
+          <Property Name="IntSaldoAnterior" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntPedido" Type="Decimal" Precision="38" Scale="8" />
+          <Property Name="IntDespachado" Type="Decimal" Precision="38" Scale="8" />
+          <Property Name="IntCancelado" Type="Decimal" Precision="38" Scale="8" />
+          <Property Name="IntSaldoFinal" Type="Decimal" Precision="38" Scale="5" />
         </EntityType>
         <Association Name="FK_TblActividadEco_TblTarifasCree">
           <End Type="Modelo.TblTarifasCree" Role="TblTarifasCree" Multiplicity="0..1" />
@@ -29729,53 +29784,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="QrySaldoPedidos">
-          <Key>
-            <PropertyRef Name="intEmpresa" />
-            <PropertyRef Name="IntAno" />
-            <PropertyRef Name="IntPeriodo" />
-            <PropertyRef Name="IntDocumento" />
-            <PropertyRef Name="StrProducto" />
-            <PropertyRef Name="StrTercero" />
-            <PropertyRef Name="StrDVendedor" />
-            <PropertyRef Name="DatFecha" />
-            <PropertyRef Name="DatVence" />
-            <PropertyRef Name="IntBodega" />
-            <PropertyRef Name="StrLote" />
-            <PropertyRef Name="StrTalla" />
-            <PropertyRef Name="StrColor" />
-            <PropertyRef Name="StrSerie" />
-            <PropertyRef Name="IntDocumentoRef" />
-            <PropertyRef Name="StrVinculado" />
-            <PropertyRef Name="IntPedidoInicial" />
-          </Key>
-          <Property Name="intEmpresa" Type="Int16" Nullable="false" />
-          <Property Name="IntAno" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
-          <Property Name="IntTransaccion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntDocumento" Type="Int32" Nullable="false" />
-          <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntId" Type="Int32" />
-          <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDVendedor" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DatFecha" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="DatVence" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="IntBodega" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="StrLote" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrTalla" Type="Int32" Nullable="false" />
-          <Property Name="StrColor" Type="Int32" Nullable="false" />
-          <Property Name="StrSerie" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="IntDocumentoRef" Type="Int32" Nullable="false" />
-          <Property Name="StrVinculado" Type="Int32" Nullable="false" />
-          <Property Name="IntValor" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntPorDescuento" Type="Decimal" Precision="22" Scale="10" />
-          <Property Name="IntPedidoInicial" Type="Int32" Nullable="false" />
-          <Property Name="IntSaldoAnterior" Type="Decimal" Precision="38" Scale="5" />
-          <Property Name="IntPedido" Type="Decimal" Precision="38" Scale="8" />
-          <Property Name="IntDespachado" Type="Decimal" Precision="38" Scale="8" />
-          <Property Name="IntCancelado" Type="Decimal" Precision="38" Scale="8" />
-          <Property Name="IntSaldoFinal" Type="Decimal" Precision="38" Scale="5" />
-        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -32124,8 +32132,12 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
-                <ScalarProperty Name="IntConcateniaGrupo" ColumnName="IntConcateniaGrupo" />
-                <ScalarProperty Name="IntConcateniaLiena" ColumnName="IntConcateniaLiena" />
+                <ScalarProperty Name="IntPosicionTextoFormatoMovil" ColumnName="IntPosicionTextoFormatoMovil" />
+                <ScalarProperty Name="StrTextoFormatoMovil" ColumnName="StrTextoFormatoMovil" />
+                <ScalarProperty Name="IntAltoImagenTactil" ColumnName="IntAltoImagenTactil" />
+                <ScalarProperty Name="IntAnchoImagenTactil" ColumnName="IntAnchoImagenTactil" />
+                <ScalarProperty Name="IntConcatenaGrupo" ColumnName="IntConcatenaGrupo" />
+                <ScalarProperty Name="IntConcatenaLinea" ColumnName="IntConcatenaLinea" />
                 <ScalarProperty Name="StrUrlEcomerce" ColumnName="StrUrlEcomerce" />
                 <ScalarProperty Name="IntMostrarColor" ColumnName="IntMostrarColor" />
                 <ScalarProperty Name="StrGuiaUsoEcomerce" ColumnName="StrGuiaUsoEcomerce" />

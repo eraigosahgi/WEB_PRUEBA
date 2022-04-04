@@ -73,7 +73,8 @@ namespace HGICtrlAdministrativo.Productos
 		public TblLotes Consultar(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
 		{
 			var datos = (from item in context.TblLotes
-						 where (item.StrLote.Equals(codigo_lote) || codigo_lote.Equals("*"))
+						 where (item.StrProducto.Equals(codigo_producto))
+						 && (item.StrLote.Equals(codigo_lote) || codigo_lote.Equals("*"))
 						 && (item.StrTalla.Equals(codigo_talla) || codigo_talla.Equals("*"))
 						 && (item.StrColor.Equals(codigo_color) || codigo_color.Equals("*"))
 						 select item).OrderByDescending(x => x.IntPrecio).FirstOrDefault();

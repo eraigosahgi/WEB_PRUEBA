@@ -44,7 +44,7 @@
 	var id_producto = location.search.split('ID=')[1];
 
 	if (id_producto == undefined || id_producto == "") {
-		id_producto= $scope.producto;		
+		id_producto = $scope.producto;
 	}
 
 
@@ -382,7 +382,7 @@
 						$scope.CargarTallas(data[0].InventarioProducto);
 						$scope.CargarColores(data[0].InventarioProducto);
 
-						
+
 
 						lista_inventario_producto = data[0].InventarioProducto;
 						$('#DivCaracteristicasProductos').show();
@@ -395,7 +395,10 @@
 				}
 
 				$scope.Datos = datos;
-				$scope.CargarPrecio();
+
+				if (data[0].ManejaLote == 1 && (carga_lote || carga_talla || carga_color))
+					$scope.CargarPrecio();
+
 				//$rootScope.OcultarPaneles();
 				$("#ListaProductosEcommerce").hide();
 				$("#PnlDetalleProducto").show();

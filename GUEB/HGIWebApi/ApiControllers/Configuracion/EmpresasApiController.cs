@@ -1067,8 +1067,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 					empresa.IntMostrarColor,
 					empresa.StrUrlEcomerce,
-					empresa.IntConcateniaLiena,
-					empresa.IntConcateniaGrupo,
+					empresa.IntConcatenaLinea,
+					empresa.IntConcatenaGrupo,
 				};
 
 				//Respuesta exitosa

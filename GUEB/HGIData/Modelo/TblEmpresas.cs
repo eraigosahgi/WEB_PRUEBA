@@ -627,8 +627,12 @@ namespace HGIData.Modelo
         public string StrGuiaUsoEcomerce { get; set; }
         public bool IntMostrarColor { get; set; }
         public string StrUrlEcomerce { get; set; }
-        public bool IntConcateniaLiena { get; set; }
-        public bool IntConcateniaGrupo { get; set; }
+        public bool IntConcatenaLinea { get; set; }
+        public bool IntConcatenaGrupo { get; set; }
+        public int IntAnchoImagenTactil { get; set; }
+        public int IntAltoImagenTactil { get; set; }
+        public string StrTextoFormatoMovil { get; set; }
+        public bool IntPosicionTextoFormatoMovil { get; set; }
     
         public virtual TblEmpresasCamposFormato TblEmpresasCamposFormato { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
