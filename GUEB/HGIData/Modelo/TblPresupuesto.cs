@@ -37,9 +37,9 @@ namespace HGIData.Modelo
         public System.Guid IdSeguridad { get; set; }
     
         public virtual TblCCosto TblCCosto { get; set; }
-        public virtual TblEmpresas TblEmpresas { get; set; }
         public virtual TblPlanContablePCGA TblPlanContablePCGA { get; set; }
         public virtual TblSubCCosto TblSubCCosto { get; set; }
         public virtual TblSucursales TblSucursales { get; set; }
+        public virtual TblEmpresas TblEmpresas { get; set; }
     }
 }

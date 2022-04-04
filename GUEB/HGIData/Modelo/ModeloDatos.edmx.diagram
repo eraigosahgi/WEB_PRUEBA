@@ -127,7 +127,6 @@
         <EntityTypeShape EntityType="Modelo.TblEmpleados" Width="1.5" PointX="25" PointY="112.75" />
         <EntityTypeShape EntityType="Modelo.TblEmpleadosContratos" Width="1.5" PointX="36.25" PointY="119.875" />
         <EntityTypeShape EntityType="Modelo.TblEmpParametro1" Width="1.5" PointX="30.75" PointY="66.375" />
-        <EntityTypeShape EntityType="Modelo.TblEmpresas" Width="1.5" PointX="20.25" PointY="0.75" />
         <EntityTypeShape EntityType="Modelo.TblEmpresasCamposFormato" Width="1.5" PointX="22.5" PointY="66.5" />
         <EntityTypeShape EntityType="Modelo.TblEmpresasXPerfil" Width="1.5" PointX="4.75" PointY="68.375" />
         <EntityTypeShape EntityType="Modelo.TblEmpresasXUsuario" Width="1.5" PointX="6.75" PointY="68.375" />
@@ -621,14 +620,6 @@
         <AssociationConnector Association="Modelo.FK_TblVacaciones_TblEmpleados" />
         <AssociationConnector Association="Modelo.FK_TblEmpleadosContratos_TblTipoContrato" />
         <AssociationConnector Association="Modelo.FK_TblEmpleadosContratos_TblTiposCotizantes" />
-        <AssociationConnector Association="Modelo.FK_TblEmpresasCamposFormato_TblEmpresas" />
-        <AssociationConnector Association="Modelo.FK_TblFisico_TblEmpresas" />
-        <AssociationConnector Association="Modelo.FK_TblParametrosCorreo_TblEmpresas" />
-        <AssociationConnector Association="Modelo.FK_TblPresupuesto_TblEmpresas" />
-        <AssociationConnector Association="Modelo.FK_TblRetRegimen_TblEmpresas" />
-        <AssociationConnector Association="Modelo.FK_TblSaldosBancos_TblEmpresas" />
-        <AssociationConnector Association="Modelo.FK_TblTransportadorasXEmpresa_TblEmpresas" />
-        <AssociationConnector Association="Modelo.FK_TblVariablesDetalle_TblEmpresas" />
         <AssociationConnector Association="Modelo.FK_TblEncCabeza_TblEncuestas" />
         <AssociationConnector Association="Modelo.FK_TblEncCabeza_TblReferencias" />
         <AssociationConnector Association="Modelo.FK_TblEncCabeza_TblTerceros" />

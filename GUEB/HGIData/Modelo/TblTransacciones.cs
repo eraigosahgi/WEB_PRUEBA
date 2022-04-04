@@ -345,6 +345,9 @@ namespace HGIData.Modelo
         public short IntCostoAValidar { get; set; }
         public short IntCostoXEtapas { get; set; }
         public short IntOrigenPrecioUnitario { get; set; }
+        public string StrTextoFormatoMovil { get; set; }
+        public bool IntPosicionTextoFormatoMovil { get; set; }
+        public short IntFormatoMovil { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

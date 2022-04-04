@@ -149,7 +149,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TblEmpleados> TblEmpleados { get; set; }
         public virtual DbSet<TblEmpleadosContratos> TblEmpleadosContratos { get; set; }
         public virtual DbSet<TblEmpParametro1> TblEmpParametro1 { get; set; }
-        public virtual DbSet<TblEmpresas> TblEmpresas { get; set; }
         public virtual DbSet<TblEmpresasCamposFormato> TblEmpresasCamposFormato { get; set; }
         public virtual DbSet<TblEmpresasXPerfil> TblEmpresasXPerfil { get; set; }
         public virtual DbSet<TblEmpresasXUsuario> TblEmpresasXUsuario { get; set; }
@@ -457,6 +456,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
         public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
+        public virtual DbSet<TblEmpresas> TblEmpresas { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {
