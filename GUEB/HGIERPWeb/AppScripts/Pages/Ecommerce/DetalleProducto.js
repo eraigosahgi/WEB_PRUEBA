@@ -483,6 +483,7 @@
 				$('#Lote' + lista_ordenada[0].Codigo).removeClass('border-warning-400 text-dark');
 				$('#Lote' + lista_ordenada[0].Codigo).addClass('badge-warning border-warning-400 text-white');
 			}
+			$scope.CargarPrecio();
 		}, 500);
 	}
 
@@ -523,6 +524,7 @@
 				$('#Talla' + lista_ordenada[0].Codigo).removeClass('border-warning-400 text-dark');
 				$('#Talla' + lista_ordenada[0].Codigo).addClass('badge-warning border-warning-400 text-white');
 			}
+			$scope.CargarPrecio();
 		}, 500);
 
 	}
@@ -547,6 +549,7 @@
 					lista_colores.push({ Codigo: inventario_producto[i].StrColor, Descripcion: inventario_producto[i].ColorDescripcion, Orden: inventario_producto[i].OrdenColor });
 			}
 		}
+
 		$scope.ListaColores = lista_colores;
 
 		setTimeout(function () {
@@ -563,6 +566,7 @@
 				$('#Color' + lista_ordenada[0].Codigo).removeClass('border-warning-400 text-dark');
 				$('#Color' + lista_ordenada[0].Codigo).addClass('badge-warning border-warning-400 text-white');
 			}
+			$scope.CargarPrecio();
 		}, 500);
 	}
 
