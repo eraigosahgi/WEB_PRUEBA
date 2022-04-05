@@ -877,8 +877,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 							d.StrValidaSerie2,
 							d.StrValidaSerie3,
 							d.StrWeb,
-                            d.TblEmpresasCamposFormato.StrCampo1,
-                            d.TblEmpresasCamposFormato.StrCampo2,
+                            //d.TblEmpresasCamposFormato.StrCampo1,
+                            //d.TblEmpresasCamposFormato.StrCampo2,
                             d.IdSeguridad
 
 						})
