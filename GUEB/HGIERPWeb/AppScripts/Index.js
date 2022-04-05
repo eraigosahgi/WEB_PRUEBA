@@ -362,7 +362,7 @@ app.config(function ($routeProvider) {
 	    templateUrl: '/Views/Pages/General/ProcesosPedidos.html'
 	})
 
-	.when("/LiquidacionNomina", {
+	.when("/LiquidacionNom", {
 	    templateUrl: '/Views/Pages/Nomina/Movimientos/LiquidacionNom.html'
 	})
 

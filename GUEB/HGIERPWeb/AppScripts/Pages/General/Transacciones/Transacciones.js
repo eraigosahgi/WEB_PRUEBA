@@ -4877,7 +4877,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 value: data.IntFormatoFactura
             });
 
-            Set_Formato(data.IntFormatoFactura);
+            Set_Formato((data.IntFormatoFactura == 0) ? "0" : data.IntFormatoFactura);
             $("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: data.IntPuntoVenta });
             //$("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: Lista_Datos_Validacion_F3[SeleccionarItem(Lista_Datos_Validacion_F3, data.IntPagoF3)].Codigo });
             try {
@@ -5061,14 +5061,14 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //Defecto
             Set_TerceroDef((data.StrTerceroDef == 0) ? "0" : data.StrTerceroDef);
             //Set_ClaseDef(data.StrClaseDef);
-            Set_FPAnticipos(data.StrFPAnticiposDef);
-            Set_BodegaDef(data.StrBodegaDef);
-            Set_BodegaAuxDef(data.StrBodegaDDef);
-            Set_SucursalDef(data.StrSucursalesDef);
-            Set_CentroCostoDef(data.StrCCostoDef);
-            Set_SubCentroCostoDef(data.StrSubCCostoDef);
-            Set_TransaccionDef(data.StrTransaccionDef);
-            Set_FPagoDef(data.StrFormaDePagoDef);
+            Set_FPAnticipos((data.StrFPAnticiposDef == 0) ? "0" : data.StrFPAnticiposDef);
+            Set_BodegaDef((data.StrBodegaDef == 0) ? "0" : data.StrBodegaDef);
+            Set_BodegaAuxDef((data.StrBodegaDDef == 0) ? "0" : data.StrBodegaDDef);
+            Set_SucursalDef((data.StrSucursalesDef == 0) ? "0" : data.StrSucursalesDef);
+            Set_CentroCostoDef((data.StrCCostoDef == 0) ? "0" : data.StrCCostoDef);
+            Set_SubCentroCostoDef((data.StrSubCCostoDef == 0) ? "0" : data.StrSubCCostoDef);
+            Set_TransaccionDef((data.StrTransaccionDef == 0) ? "0" : data.StrTransaccionDef);
+            Set_FPagoDef((data.StrFormaDePagoDef == 0) ? "0" : data.StrFormaDePagoDef);
 
 
         }
@@ -5086,7 +5086,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
         //$("#TxtTransaccion_Cuadre").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntCuadre)].Codigo });
         //$("#TxtTransaccion_OperacionDoc").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntOperacionDoc)].Codigo });
-        Set_Cuadre(data.IntCuadre);
+        Set_Cuadre((data.IntCuadre == 0) ? "0" : data.IntCuadre);
         Set_OperacionDoc((data.IntOperacionDoc == 0) ? "0" : data.IntOperacionDoc);
         Set_TipoDocElectronico((data.IntTipoDocumentoElectronico == 0) ? "0" : data.IntTipoDocumentoElectronico);
         $("#TxtTransaccion_Activa").dxCheckBox({ value: data.IntEstado });
@@ -5147,7 +5147,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Impto_ReteCreeProducto").dxCheckBox({ value: data.IntBaseReteCreeAIU });
 
         //Defecto
-        Set_TxtTransaccion_CboCptoDocAdicional(data.StrConceptoDocAdicionalDef);
+        Set_TxtTransaccion_CboCptoDocAdicional((data.StrConceptoDocAdicionalDef == 0) ? "0" : data.StrConceptoDocAdicionalDef);
 
 
         //Deshabilitamos el control de cogido

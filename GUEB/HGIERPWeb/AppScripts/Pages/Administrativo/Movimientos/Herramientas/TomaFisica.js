@@ -204,11 +204,13 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
             SrvTomaFisica.ImportarArchivos("TblFisico", txt_hgi_TomaFisica_Bodega, 0, txt_hgi_TomaFisica_Bodega, Datos_TomaFisica_Importar).then(function (datos) {
 
-                //LoadSwalBasic('success', 'Notificación', datos, 'btn btn-success', 'Aceptar');
-
-                alert(datos);
+                //Respuesta de la importación del archivo
 
                 $('#BtnImportar').dxFileUploader({ value: [] });
+
+
+                LoadSwalBasic('success', 'Resultado de la importación', datos, 'btn btn-success', 'Aceptar');
+
 
                 SrvTomaFisica.ObtenerBodega(txt_hgi_TomaFisica_Bodega, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
                     ObtenerBodega(response.Datos);

@@ -1154,7 +1154,8 @@ namespace HGICtrlAdministrativo.Productos
 					objeto.StrPParametro5 = "0";
 					objeto.StrPParametro6 = "0";
 					objeto.IntPuntos = 0;
-				}
+                    objeto.IntVigente = 1;
+                }
 
 				objeto.IntVigente = 1;
 				objeto.StrCodAlterno = objeto.StrIdProducto;
@@ -1279,10 +1280,10 @@ namespace HGICtrlAdministrativo.Productos
 					}
 				}
 
-				#endregion
+                #endregion
 
-
-				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+                objeto_retorno.IntVigente = objeto.IntVigente;
+                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
 				objeto_retorno.StrUnidad = objeto.StrUnidad;
 				objeto_retorno.IntIva = objeto.IntIva;
 				objeto_retorno.IntRetencion = objeto.IntRetencion;

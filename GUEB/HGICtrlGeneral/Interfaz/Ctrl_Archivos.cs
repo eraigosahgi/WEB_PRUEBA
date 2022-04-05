@@ -151,12 +151,12 @@ namespace HGICtrlGeneral.Interfaz
                 string ruta = string.Format("{0}\\{1}\\{2}Log.txt", url_archivos, auth.Empresa_Identificacion, auth.App_Usuario);
 
                 //Eliminar el archivo
-                if (ValidarExistencia(ruta))
-                {
-                    //borra el archivo indicado
-                    FileInfo file = new FileInfo(ruta);
-                    file.Delete();
-                }
+                //if (ValidarExistencia(ruta))
+                //{
+                //    //borra el archivo indicado
+                //    FileInfo file = new FileInfo(ruta);
+                //    file.Delete();
+                //}
 
                 return ruta;
 

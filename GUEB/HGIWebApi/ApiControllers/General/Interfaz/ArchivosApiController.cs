@@ -105,7 +105,7 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
                 var archivos = _archivos.GuardarArchivo(obj_generar.tabla_afectar, obj_generar.ruta_archivo, Guid.NewGuid());
 
-                //Eliminar Archivo txt
+                ////Eliminar Archivo txt
                 var localFilePath = _archivos.ArchivoLog();
 
 
@@ -138,7 +138,7 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                 if (File.Exists(ruta_log))
                 {
 
-                    var  archivoss = _archivos.RutaPublica();
+                    var archivoss = _archivos.RutaPublica();
 
                     //Ademas se debe mostrar el mensaje(Mensaje) que retorna el proceso
 

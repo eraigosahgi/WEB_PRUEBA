@@ -32,35 +32,35 @@ namespace HGICtrlGeneral.Configuracion
             return datos;
         }
 
-		/// <summary>
-		/// Consulta todas las transacciones de tipo documentos
-		/// </summary>
-		/// <returns></returns>
-		public List<TblTransacciones> ConsultarDocumentos()
-		{
-			var datos = (from item in context.TblTransacciones
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-						 && item.IntCausacion.Equals(1)
-						 select item).ToList();
+        /// <summary>
+        /// Consulta todas las transacciones de tipo documentos
+        /// </summary>
+        /// <returns></returns>
+        public List<TblTransacciones> ConsultarDocumentos()
+        {
+            var datos = (from item in context.TblTransacciones
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.IntCausacion.Equals(1)
+                         select item).ToList();
 
-			return datos;
-		}
+            return datos;
+        }
 
-		/// <summary>
-		/// Consulta todas las transacciones de tipo Pagos
-		/// </summary>
-		/// <returns></returns>
-		public List<TblTransacciones> ConsultarPagos()
-		{
-			var datos = (from item in context.TblTransacciones
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-						 && !item.IntCausacion.Equals(1)
-						 select item).ToList();
+        /// <summary>
+        /// Consulta todas las transacciones de tipo Pagos
+        /// </summary>
+        /// <returns></returns>
+        public List<TblTransacciones> ConsultarPagos()
+        {
+            var datos = (from item in context.TblTransacciones
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && !item.IntCausacion.Equals(1)
+                         select item).ToList();
 
-			return datos;
-		}
+            return datos;
+        }
 
-		public List<TblTransacciones> ConsultarMaestro()
+        public List<TblTransacciones> ConsultarMaestro()
         {
             var datos = (from item in context.TblTransacciones
                          where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
@@ -348,10 +348,9 @@ namespace HGICtrlGeneral.Configuracion
 
                 #region General
 
-                if (autenticacion.App_Edicion_Codigo == -1)
-                {
-                    objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
-                }
+                objeto_retorno.IntManConsecutivo = objeto.IntManConsecutivo;
+
+                objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
 
                 objeto_retorno.IntIdTransaccion = objeto.IntIdTransaccion;
                 objeto_retorno.StrDescripcion = objeto.StrDescripcion;
@@ -359,7 +358,7 @@ namespace HGICtrlGeneral.Configuracion
                 objeto_retorno.IntOperacionDoc = objeto.IntOperacionDoc;
                 objeto_retorno.IntTipoDocumentoElectronico = objeto.IntTipoDocumentoElectronico;
                 objeto_retorno.IntEstado = objeto.IntEstado;
-                objeto_retorno.IntManConsecutivo = objeto.IntManConsecutivo;
+
                 objeto_retorno.IntVisible = objeto.IntVisible;
                 #endregion
 
@@ -414,7 +413,6 @@ namespace HGICtrlGeneral.Configuracion
                 objeto_retorno.StrTextoReferencia1 = objeto.StrTextoReferencia1;
                 objeto_retorno.IntAlfaRef1 = objeto.IntAlfaRef1;
                 #endregion
-
 
                 #region Impuestos
                 objeto_retorno.IntBaseReteFteXTercero = objeto.IntBaseReteFteXTercero;
@@ -588,25 +586,6 @@ namespace HGICtrlGeneral.Configuracion
 
                 }
 
-                if (autenticacion.App_Edicion_Codigo >= -1)
-                {
-
-                    //General
-                    //objeto.IntPrecioUnitario = 1;
-
-                    //Defecto
-                    //objeto.StrTerceroDef = "0";
-                    //objeto.StrFPAnticiposDef = "0";
-                    //objeto.StrBodegaDef = "0";
-                    //objeto.StrBodegaDDef = "0";
-                    //objeto.StrSucursalesDef = "0";
-                    //objeto.StrCCostoDef = "0";
-                    //objeto.StrSubCCostoDef = "0";
-                    //objeto.StrTransaccionDef = "0";
-                    //objeto.StrFormaDePagoDef = "0";
-
-                };
-
                 //Documentos
                 objeto.IntOpControlReferencia = 0;
                 //objeto.IntGratis = 0;
@@ -614,9 +593,7 @@ namespace HGICtrlGeneral.Configuracion
                 objeto.IntTalla = 0;
                 objeto.IntColor = 0;
                 objeto.IntLote = 0;
-                //objeto.StrTerceroDef = "0";
                 objeto.StrClaseDef = "0";
-                //objeto.StrFPAnticiposDef = "0";
                 objeto.StrValParametro1 = "Valor 1";
                 objeto.StrValParametro2 = "Valor 2";
                 objeto.StrValParametro3 = "Valor 3";
@@ -638,18 +615,12 @@ namespace HGICtrlGeneral.Configuracion
                 //objeto.IntTipoCosteo = 1;
                 //objeto.IntIncrementaSerie = 1;
                 objeto.IntTrEnsamble = "0";
-                //objeto.StrBodegaDef = "0";
-                //objeto.StrBodegaDDef = "0";
-                //objeto.StrCCostoDef = "0";
-                //objeto.StrSubCCostoDef = "0";
-                //objeto.StrSucursalesDef = "0";
                 objeto.IntCambiaVrUnitario = 0;
                 //objeto.IntRegrabaDoc = 0;
 
                 //Pedidos
                 //objeto.IntTransaccionPedido = "0";
                 objeto.IntTipoComprobante = "0";
-                //objeto.IntTransaccionGenDocumento = "0";
 
                 //Dian
                 objeto.IntVersionFe = 1;
@@ -672,6 +643,23 @@ namespace HGICtrlGeneral.Configuracion
 
                 objeto.StrTipoCarteraDiferencia = "0";
                 objeto.IntTipoReciboAux = "0";
+
+                if (autenticacion.App_Edicion_Codigo == -1)
+                {
+
+                    //Defecto
+                    objeto.StrTerceroDef = "0";
+                    objeto.StrFPAnticiposDef = "0";
+                    objeto.StrBodegaDef = "0";
+                    objeto.StrBodegaDDef = "0";
+                    objeto.StrSucursalesDef = "0";
+                    objeto.StrCCostoDef = "0";
+                    objeto.StrSubCCostoDef = "0";
+                    objeto.StrTransaccionDef = "0";
+                    objeto.StrFormaDePagoDef = "0";
+
+                };
+
 
             }
             catch (Exception e)

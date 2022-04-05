@@ -122,20 +122,33 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         multiple: false,
         allowedFileExtensions: [".xls"],
         uploadMode: "form",
-    	//disabled: cellInfo.item.disabled,
+        //disabled: cellInfo.item.disabled,
         readyToUploadMessage: "Listo para subir",
         selectButtonText: "Elija archivo excel",
         uploadAbortedMessage: "Carga cancelada",
-        uploadButtonText: "Subir",        
+        uploadButtonText: "Subir",
         uploadedMessage: "Subido",
         uploadFailedMessage: "Subida fallida",
+        labelText: "",
+        invalidFileExtensionMessage: "El tipo de archivo no es permitido",
         onValueChanged: function (e) {
             console.log(e);
             var files = e.value;
             if (files.length > 0) {
                 var reader = new FileReader();
                 reader.onloadend = function () {
+                    //if (invalidFileExtensionMessage = "El tipo de archivo no es permitido") {
+
+                    //    Datos_Archivos_Ruta = "El tipo de archivo no es permitido"
+
+
+                    //} else {
+
+                    //    //Datos_Archivos_Ruta = reader.result;
+                    //}
+
                     Datos_Archivos_Ruta = reader.result;
+
                 }
 
                 if (files) {
@@ -186,51 +199,44 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
                         Datos_Archivos_Actualizar = false
                     }
 
-                    SrvArchivos.Importar(Datos_Archivos_Actualizar, Datos_Archivos_tabla_afectar, Datos_Archivos_Ruta).then(function (data) {
+                    if (Datos_Archivos_Ruta == "El tipo de archivo no es permitido") {
 
+                        LoadSwalBasic('error', 'Notificación', 'No se puede realizar la importación, elija el archivo excel con la extensión correcta. ', 'btn btn-error', 'Aceptar');
 
-                    	//Respuesta de la importación del archivo
-                    	var datos = data.replaceAll("Nro", "<br> Nro");
+                    } else {
 
-                    	datos = datos.replaceAll("Resultado de la importación", "<br>");
-                    	//LoadSwalBasic('success', 'Resultado de la importación', datos, 'btn btn-success', 'Aceptar');
-                    	LoadSwalConfirm('succes', 'Resultado de la importación', datos + '<br> <br>  <b> ¿Desea descargar el archivo?  ', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Buscarerrores);
+                        SrvArchivos.Importar(Datos_Archivos_Actualizar, Datos_Archivos_tabla_afectar, Datos_Archivos_Ruta).then(function (data) {
 
-                    	
-                       
+                            //Respuesta de la importación del archivo
+                            var datos = data.replaceAll("Nro", "<br> Nro");
 
+                            datos = datos.replaceAll("Resultado de la importación", "<br>");
+                            //LoadSwalBasic('success', 'Resultado de la importación', datos, 'btn btn-success', 'Aceptar');
+                            LoadSwalConfirm('succes', 'Resultado de la importación', datos + '<br> <br>  <b> ¿Desea descargar el archivo?  ', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Buscarerrores);
 
+                        });
 
-
-
-                    });
-
+                    }
 
                 }
 
-
-
             }
 
-
-
         }
-
-
 
 
     })
 
     $rootScope.Buscarerrores = function () {
-    	SrvArchivos.getfile().then(function (data) {
-    		LoadSwalBasic('success', 'Notificación', 'El archivo que se descargó contiene los errores de la importación. ', 'btn btn-success', 'Aceptar');
-    	
-    		var ArchivoDescargado = datos_usuario[0].StrIdUsuario;
+        SrvArchivos.getfile().then(function (data) {
+            LoadSwalBasic('success', 'Notificación', 'El archivo que se descargó contiene los errores de la importación. ', 'btn btn-success', 'Aceptar');
 
-    		var blob = new Blob([data]); var link = document.createElement('a'); link.href = window.URL.createObjectURL(blob); link.download = ArchivoDescargado + "Log.txt"; link.click();
+            var ArchivoDescargado = datos_usuario[0].StrIdUsuario;
 
-    		$('#BtnRuta1').dxFileUploader({ value: [] });
-    	});
+            var blob = new Blob([data]); var link = document.createElement('a'); link.href = window.URL.createObjectURL(blob); link.download = ArchivoDescargado + "Log.txt"; link.click();
+
+            $('#BtnRuta1').dxFileUploader({ value: [] });
+        });
     }
 
 });
@@ -258,6 +264,7 @@ if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
 function Maestros_Tablas(Maestro_opciones) {
 
+    var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
     if (sessionStorage.getItem("AplicacionCodigo") == 23) {
 
@@ -291,7 +298,16 @@ function Maestros_Tablas(Maestro_opciones) {
 
             case "PlanContable":
 
-                Datos_Archivos_tabla_afectar = "TblPlanContablePCGA"
+                if (datos_usuario[0].IntModoCo == 0) {
+
+                    Datos_Archivos_tabla_afectar = "TblPlanContablePCGA"
+
+                } else if (datos_usuario[0].IntModoCo == 1) {
+
+                    Datos_Archivos_tabla_afectar = "TblPlanContableNIIF"
+
+                }
+
 
                 break;
 
@@ -301,7 +317,7 @@ function Maestros_Tablas(Maestro_opciones) {
 
                 if (Datos_Archivos_tabla_afectar == undefined) {
 
-                    alert("Debe seleccionar el maestro.");
+                    LoadSwalBasic('error', 'Notificación', 'Debe seleccionar el maestro. ', 'btn btn-error', 'Aceptar');
 
                 }
 
@@ -339,7 +355,17 @@ function Maestros_Tablas(Maestro_opciones) {
 
             case "PlanContable":
 
-                Datos_Archivos_tabla_afectar = "TblPlanContablePCGA"
+                if (datos_usuario[0].IntModoCo == 0) {
+
+                    Datos_Archivos_tabla_afectar = "TblPlanContablePCGA"
+
+                } else if (datos_usuario[0].IntModoCo == 1) {
+
+                    Datos_Archivos_tabla_afectar = "TblPlanContableNIIF"
+
+                }
+
+
 
 
                 break;
@@ -349,7 +375,7 @@ function Maestros_Tablas(Maestro_opciones) {
 
                 if (Datos_Archivos_tabla_afectar == undefined) {
 
-                    alert("Debe seleccionar el maestro.");
+                    LoadSwalBasic('error', 'Notificación', 'Debe seleccionar el maestro. ', 'btn btn-error', 'Aceptar');
 
                 }
 
@@ -381,8 +407,15 @@ function Maestros_Tablas(Maestro_opciones) {
 
             case "PlanContable":
 
+                if (datos_usuario[0].IntModoCo == 0) {
 
-                Datos_Archivos_tabla_afectar = "TblPlanContablePCGA"
+                    Datos_Archivos_tabla_afectar = "TblPlanContablePCGA"
+
+                } else if (datos_usuario[0].IntModoCo == 1) {
+
+                    Datos_Archivos_tabla_afectar = "TblPlanContableNIIF"
+
+                }
 
 
                 break;
@@ -393,7 +426,7 @@ function Maestros_Tablas(Maestro_opciones) {
 
                 if (Datos_Archivos_tabla_afectar == undefined) {
 
-                    alert("Debe seleccionar el maestro.");
+                    LoadSwalBasic('error', 'Notificación', 'Debe seleccionar el maestro. ', 'btn btn-error', 'Aceptar');
 
                 }
 
