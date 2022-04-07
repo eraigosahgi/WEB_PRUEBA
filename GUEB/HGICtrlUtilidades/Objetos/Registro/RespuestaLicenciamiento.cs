@@ -149,6 +149,7 @@ namespace HGICtrlUtilidades
 		public DateTime FechaContrato { get; set; }
 		public DateTime FechaVencimiento { get; set; }
 		public DateTime FechaProximaValidacion { get; set; }
+		public DateTime FechaVencimientoGracia { get; set; }
 		public string TerceroTipoId { get; set; }
 		public string TerceroIdentificacion { get; set; }
 		public short TerceroDv { get; set; }
