@@ -55,6 +55,27 @@ namespace HGIERPWeb.Controllers.Registro
 			}
 		}
 
+		[AllowAnonymous]
+		[HttpGet]
+		[Route("Api/Licenciamiento/ELiminarJsonLicencias")]
+		public HttpResponseMessage ELiminarJsonLicencias()
+		{
+			try
+			{
+				// obtiene el parámetro de configuración para almacenar los archivos físicos
+				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+
+				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
+				bool respuesta_licencia = ctl_licencia.ELiminarJsonLicencias(ruta_fisica);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta_licencia);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Conflict, excepcion.Message);
+			}
+		}
+
 
 		[AllowAnonymous]
 		[HttpGet]
@@ -79,7 +100,7 @@ namespace HGIERPWeb.Controllers.Registro
 				respuesta_licencia.DatosAdicionales.InfoServidor.UsuarioBd = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_UserBD");
 				respuesta_licencia.DatosAdicionales.InfoServidor.ClaveBaseDatos = Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_PassBD");
 				respuesta_licencia.DatosAdicionales.InfoServidor.CodigoEmpresaEcommerce = Convert.ToInt16(Cl_InfoConfiguracionServer.ObtenerAppSettings("Ecommerce_CodigoEmpresa"));
-											
+
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_licencia);
 			}
 			catch (Exception excepcion)

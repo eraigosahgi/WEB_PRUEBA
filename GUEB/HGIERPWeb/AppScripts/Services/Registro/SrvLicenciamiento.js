@@ -13,6 +13,15 @@
 		});
 	};
 
+	this.ELiminarJsonLicencias = function (identificacion_empresa, eliminar_archivo) {
+		return $http.get('/Api/Licenciamiento/ELiminarJsonLicencias/').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	};
+
 	this.ValidacionLicenciaEcommerce = function (identificacion_empresa) {
 		return $http.get('/Api/Licenciamiento/ValidacionLicenciaEcommerce?identificacion_empresa=' + identificacion_empresa).then(function (response) {
 			return response.data;

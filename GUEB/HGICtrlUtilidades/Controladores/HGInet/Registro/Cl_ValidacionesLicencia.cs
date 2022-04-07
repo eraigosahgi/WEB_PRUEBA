@@ -451,5 +451,19 @@ namespace HGICtrlUtilidades
 			}
 		}
 
+		public bool ELiminarJsonLicencias(string ruta_fisica) {
+			try
+			{
+				string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
+				Cl_Directorio.BorrarArchivos(ruta_licencia);
+
+				return true;
+			}
+			catch (Exception)
+			{
+				throw;
+			}
+		}
+
 	}
 }

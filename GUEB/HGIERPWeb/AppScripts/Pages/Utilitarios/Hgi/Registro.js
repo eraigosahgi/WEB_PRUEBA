@@ -26,8 +26,8 @@ app.controller('RegistroHgiController', function RegistroHgiController($scope, $
 
 	$("#BtnActualizarLicencia").dxButton({
 		tabIndex: 2,
-		icon: 'download',
-		text: "Actualizar Licencia",
+		icon: 'user',
+		text: "Actualizar por Tercero",
 		type: "default",
 		validationGroup: GrupoValidarRegistroHgi,
 		onClick: function (e) {
@@ -38,11 +38,32 @@ app.controller('RegistroHgiController', function RegistroHgiController($scope, $
 		}
 	});
 
+	$("#BtnActualizarLicenciaTodos").dxButton({
+		tabIndex: 2,
+		icon: 'download',
+		text: "Actualizar Todos",
+		type: "default",
+		onClick: function (e) {
+			ActualizarLicenciaTodos();
+		}
+	});
+
 	function ActualizarLicencia() {
-		
+
 		SrvLicenciamiento.ValidacionLicencia(txt_hgi_Tercero, true).then(function (response) {
 			LoadSwalBasic('success', 'Notificación', 'Licencia actualizada correctamente.', 'btn btn-success', 'Aceptar');
-			Set_Tercero();
+		}, function errorCallback(response) {
+			$('#wait').hide();
+			swal.fire({
+				title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+			});
+		});
+
+	}
+
+	function ActualizarLicenciaTodos() {
+		SrvLicenciamiento.ELiminarJsonLicencias().then(function (response) {
+			LoadSwalBasic('success', 'Notificación', 'Licencias actualizadas correctamente.', 'btn btn-success', 'Aceptar');
 		}, function errorCallback(response) {
 			$('#wait').hide();
 			swal.fire({
