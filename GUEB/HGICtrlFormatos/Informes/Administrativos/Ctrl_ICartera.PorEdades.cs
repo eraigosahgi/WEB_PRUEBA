@@ -245,7 +245,7 @@ namespace HGICtrlFormatos.Informes
 			StrCondicion = "Where TblCartera.IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
 			StrCondicion += "And TblCartera.IntAno = " + autenticacion.App_Parametros.UsuarioAnyo + Environment.NewLine;
 			StrCondicion += "And TblCartera.IntPeriodo = " + autenticacion.App_Parametros.UsuarioPeriodo + Environment.NewLine;
-			StrCondicion += "And TblCartera.DatFecha <= '" + PGruponivel.Fecha_Desde.ToString(Cl_Fecha.formato_fecha_hginet) + "'" + Environment.NewLine;
+			//StrCondicion += "And TblCartera.DatFecha <= '" + PGruponivel.Fecha_Desde.ToString(Cl_Fecha.formato_fecha_hginet) + "'" + Environment.NewLine;
 
 			if (PGruponivel.DiasI != 0)
 				StrCondicion += "And TblCartera.IntEdadDoc >= " + System.Convert.ToString(PGruponivel.DiasI) + Environment.NewLine;
