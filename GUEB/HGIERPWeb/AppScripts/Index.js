@@ -192,6 +192,10 @@ app.config(function ($routeProvider) {
 	    templateUrl: '/Views/Pages/General/Interfaz/Archivos.html'
 	})
 
+	.when("/Movimiento", {
+	    templateUrl: '/Views/Pages/General/Interfaz/Movimiento.html'
+	})
+
 	/*LOCALIZACIÓN*/
 	.when("/Ciudades", {
 	    templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'

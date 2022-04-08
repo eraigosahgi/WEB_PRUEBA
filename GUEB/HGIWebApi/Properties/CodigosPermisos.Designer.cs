@@ -115,6 +115,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310542.
+        /// </summary>
+        internal static string AdminMovimiento {
+            get {
+                return ResourceManager.GetString("AdminMovimiento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 23102312.
         /// </summary>
         internal static string AdquirienteFE {

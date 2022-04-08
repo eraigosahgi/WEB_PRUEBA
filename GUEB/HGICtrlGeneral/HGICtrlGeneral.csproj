@@ -104,6 +104,7 @@
     <Compile Include="ImpuestosUnidades\Ctrl_Bancos.cs" />
     <Compile Include="Interfaz\Ctrl_Archivos.cs" />
     <Compile Include="Interfaz\Ctrl_Contabilidad.cs" />
+    <Compile Include="Interfaz\Ctrl_Movimiento.cs" />
     <Compile Include="Localizacion\Ctrl_Bodegas.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_ConceptosPago.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_EntidadesFinancieras.cs" />

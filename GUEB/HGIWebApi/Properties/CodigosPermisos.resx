@@ -564,4 +564,7 @@
   <data name="LiquidacionNom" xml:space="preserve">
     <value>2530221</value>
   </data>
+  <data name="AdminMovimiento" xml:space="preserve">
+    <value>2310542</value>
+  </data>
 </root>

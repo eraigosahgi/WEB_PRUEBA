@@ -249,6 +249,7 @@
     <Compile Include="ApiControllers\General\Informes\InformeCostoApiController.cs" />
     <Compile Include="ApiControllers\General\Interfaz\ArchivosApiController.cs" />
     <Compile Include="ApiControllers\General\Interfaz\ContabilidadApiController.cs" />
+    <Compile Include="ApiControllers\General\Interfaz\MovimientoApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\BodegasApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\CambioMonedasApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\ConceptosPagoApiController.cs" />
@@ -455,7 +456,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52000/</IISUrl>
+          <IISUrl>http://localhost:54621/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
