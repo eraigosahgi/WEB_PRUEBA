@@ -230,7 +230,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				var datos_Documento = (from Doc in context.TblDocPagos.Include("TblDetallePagos").Include("TblForPagos")
 									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 											 && Doc.IntRecibo == num_doc
-											 && Doc.TblDetallePagos.Count > 0
+											 && ((Doc.TblDetallePagos.Count > 0) || (Doc.TblForPagos.Count > 0))
 									   select Doc).ToList();
 
 				return datos_Documento;
@@ -259,11 +259,12 @@ namespace HGICtrlAdministrativo.Movimientos
 				contabilizado = 2;
 			}
 
-			var datos = (from Doc in context.TblDocPagos.Include("TblDetallePagos").Include("TblForPagos")
+			var datos = (from Doc in context.TblDocPagos.Include("TblDetallePagos").Include("TblForPagos").Include("TblTransacciones")
 						 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 							   && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
 							   && (Lstcodigo_transaccion.Contains(Doc.IntTipoRecibo.ToString()) || codigo_transaccion.Equals("*"))
 							   && ((Doc.TblDetallePagos.Count > 0) || (Doc.TblForPagos.Count > 0) )
+							   && Doc.TblTransacciones.IntCausacion == 2
 						 select Doc).ToList();
 
 			return datos;
