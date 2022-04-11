@@ -133,6 +133,22 @@ namespace HGICtrlGeneral.Administrativo
 
 		}
 
+		/// <summary>
+		/// Proceso para importar movimiento de documentos y causaciones
+		/// </summary>
+		/// <param name="ruta_archivo">ruta del archivo en extension csv y la estructura indicada</param>
+		/// <param name="tipo_archivo">tipo de doumento a procesar</param>
+		/// <param name="Mensaje">Respuesta del proceso</param>
+		public void ImportarMovimiento(string ruta_archivo, int tipo_archivo, ref string Mensaje)
+		{
+
+			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+			proceso_admin.ImportarMovimientoHappgi(ruta_archivo, tipo_archivo, ref Mensaje);
+
+		}
+
 
 
 	}
