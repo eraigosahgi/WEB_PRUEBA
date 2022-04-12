@@ -6,7 +6,7 @@ AlmacenMovimiento = new DevExpress.data.ArrayStore({
 
 var
 Datos_Movimiento_Ruta,
-Datos_Movimiento_opciones
+Datos_Movimiento_TipoArchivo
 
 
 app.controller('MovimientoController', function MovimientoController($scope, $rootScope, $location, SrvMovimiento) {
@@ -27,38 +27,40 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
 	});
 
 
-    $("#txtArchivo").dxTextBox({
-        tabIndex: 0,
-        onValueChanged: function (data) {
-            Datos_Movimiento_Ruta = data.value;
+    //$("#txtArchivo").dxTextBox({
+    //    tabIndex: 0,
+    //    visable: true, 
+    //    onValueChanged: function (data) {
+    //        Datos_Movimiento_Ruta = data.value;
 
-        },
+    //    },
 
-    }).dxValidator({
-        validationGroup: ValidarGestionMovimiento,
-        validationRules: [{
-            type: "required",
-            message: "Es obligatorio seleccionar el maestro."
-        }]
-    });
+    ////}).dxValidator({
+    ////    validationGroup: ValidarGestionMovimiento,
+    ////    validationRules: [{
+    ////        type: "required",
+    ////        message: "Es obligatorio seleccionar el maestro."
+    ////    }]
+    //});
 
 
     $("#TxtMovimiento_Operacion").dxRadioGroup({
+        tabIndex: 1,
         items: datos_operaciones,
         value: datos_operaciones[0],
         layout: "vertical",
-        tabIndex: 1,
+        displayExpr: "Descripcion",
+        valueExpr: "Codigo",
         onValueChanged: function (data) {
-            Datos_Movimiento_opciones = data.value;
+            Datos_Movimiento_TipoArchivo = data.value;
         },
     });
-
 
 
 
     $('#BtnRuta').dxFileUploader({
         multiple: false,
-        allowedFileExtensions: [".xls"],
+        //allowedFileExtensions: [".xls"],
         uploadMode: "form",
         //disabled: cellInfo.item.disabled,
         readyToUploadMessage: "Listo para subir",
@@ -77,15 +79,15 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
                 reader.onloadend = function () {
                     //if (invalidFileExtensionMessage = "El tipo de archivo no es permitido") {
 
-                    //    Datos_Archivos_Ruta = "El tipo de archivo no es permitido"
+                    //    Datos_Movimiento_Ruta = "El tipo de archivo no es permitido"
 
 
                     //} else {
 
-                    //    //Datos_Archivos_Ruta = reader.result;
+                    //    //Datos_Movimiento_Ruta = reader.result;
                     //}
 
-                    Datos_Archivos_Ruta = reader.result;
+                    Datos_Movimiento_Ruta = reader.result;
 
                 }
 
@@ -95,13 +97,13 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
             }
         },
         onUploaded: function (e) {
-            Datos_Archivos_Ruta = e.request.response;
+            Datos_Movimiento_Ruta = e.request.response;
         },
 
 
         onFocusOut: function (data) {
             $("#txtRuta").dxTextBox({
-                value: Datos_Archivos_Ruta,
+                value: Datos_Movimiento_Ruta,
             });
 
         },
@@ -121,13 +123,25 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
             if (result.isValid) {
                 {
 
-                    if (Datos_Movimiento_Ruta == "El tipo de archivo no es permitido") {
+                    if (Datos_Movimiento_TipoArchivo == "" || Datos_Movimiento_TipoArchivo == null) {
 
-                        LoadSwalBasic('error', 'Notificación', 'No se puede realizar la importación, elija el archivo excel con la extensión correcta. ', 'btn btn-error', 'Aceptar');
+                        Datos_Movimiento_TipoArchivo = 0;
+
+
+                        SrvMovimiento.Importar(Datos_Movimiento_Ruta, Datos_Movimiento_TipoArchivo).then(function (data) {
+
+                            //Respuesta de la importación del archivo
+                            var datos = data.replaceAll("Nro", "<br> Nro");
+
+                            datos = datos.replaceAll("Resultado de la importación", "<br>");
+                            //LoadSwalBasic('success', 'Resultado de la importación', datos, 'btn btn-success', 'Aceptar');
+                            LoadSwalConfirm('succes', 'Resultado de la importación', datos + '<br> <br>  <b> ¿Desea descargar el archivo?  ', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Buscarerrores);
+
+                        });
 
                     } else {
 
-                        SrvMovimiento.Importar(Datos_Movimiento_Ruta, Datos_Movimiento_opciones).then(function (data) {
+                        SrvMovimiento.Importar(Datos_Movimiento_Ruta, Datos_Movimiento_TipoArchivo).then(function (data) {
 
                             //Respuesta de la importación del archivo
                             var datos = data.replaceAll("Nro", "<br> Nro");
@@ -157,13 +171,15 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
 
             var blob = new Blob([data]); var link = document.createElement('a'); link.href = window.URL.createObjectURL(blob); link.download = ArchivoDescargado + "Log.txt"; link.click();
 
-            $('#BtnRuta1').dxFileUploader({ value: [] });
+            $('#BtnRuta').dxFileUploader({ value: [] });
         });
     }
 
 });
 
 
-
-var datos_operaciones = ["Causaciones", "Documentos formato nuevo", "Documentos formato anterior"];
-
+var datos_operaciones = [
+{ Codigo: 1, Descripcion: 'Causaciones', },
+{ Codigo: 2, Descripcion: 'Documentos formato nuevo', },
+{ Codigo: 3, Descripcion: 'Documentos formato anterior', },
+];

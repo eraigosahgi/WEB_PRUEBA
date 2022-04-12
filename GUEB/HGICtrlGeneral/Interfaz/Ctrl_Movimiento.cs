@@ -40,7 +40,20 @@ namespace HGICtrlGeneral.Interfaz
             try
             {
 
-                string url_Movimiento = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaMovimientoImportar");
+                string url_Movimiento = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaArchivosImportar");
+
+                if (opciones == "1")
+                {
+                    opciones = "Causaciones";
+                }
+                else if (opciones == "2")
+                {
+                    opciones = "Documentos formato nuevo";
+                }
+                else if (opciones == "3")
+                {
+                    opciones = "Documentos formato anterior";
+                }
 
                 string ruta_sin_archivo = string.Format("{0}\\{1}", url_Movimiento, auth.Empresa_Identificacion);
 
@@ -107,7 +120,7 @@ namespace HGICtrlGeneral.Interfaz
             try
             {
 
-                string url_Movimiento = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublicaMovimientoImportar");
+                string url_Movimiento = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublicaArchivosImportar");
 
 
                 string ruta = string.Format(@"{0}/{1}/{2}Log.txt", url_Movimiento, auth.Empresa_Identificacion, auth.App_Usuario);
@@ -141,7 +154,7 @@ namespace HGICtrlGeneral.Interfaz
             try
             {
 
-                string url_Movimiento = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaMovimientoImportar");
+                string url_Movimiento = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaArchivosImportar");
 
                 string ruta = string.Format("{0}\\{1}\\{2}Log.txt", url_Movimiento, auth.Empresa_Identificacion, auth.App_Usuario);
 
@@ -176,7 +189,7 @@ namespace HGICtrlGeneral.Interfaz
             try
             {
 
-                string url_Movimiento = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaMovimientoImportar");
+                string url_Movimiento = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaArchivosImportar");
 
                 string ruta = string.Format("{0}\\{1}\\{2}Log.txt", url_Movimiento, auth.Empresa_Identificacion, auth.App_Usuario);
 

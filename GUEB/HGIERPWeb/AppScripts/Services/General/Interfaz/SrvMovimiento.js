@@ -5,10 +5,10 @@
 app.service('SrvMovimiento', function ($http, $location, $q) {
 
 
-    this.Importar = function (Archivo, opciones) {
+    this.Importar = function (ruta_archivo, tipo_archivo) {
         var datos = {
-            Archivo: Archivo,
-            opciones: opciones
+            ruta_archivo: ruta_archivo,
+            tipo_archivo: tipo_archivo
         }
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Movimiento/Importar', data: datos, method: 'Post' }).then(function (response) {
             return response.data;

@@ -39,13 +39,13 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
                 HGICtrlGeneral.Interfaz.Ctrl_Movimiento _Movimiento = new HGICtrlGeneral.Interfaz.Ctrl_Movimiento(auth);
 
-                var Movimiento = _Movimiento.GuardarArchivo(obj_generar.archivo, obj_generar.opciones, Guid.NewGuid());
+                var Movimiento = _Movimiento.GuardarArchivo(obj_generar.ruta_archivo, obj_generar.tipo_archivo.ToString(), Guid.NewGuid());
 
                 ////Eliminar Archivo txt
-                //var localFilePath = _Movimiento.ArchivoLog();
+                var localFilePath = _Movimiento.ArchivoLog();
 
 
-                //proceso_admin.ImportarMaestros(obj_generar.Actualiza, obj_generar.tabla_afectar, Movimiento, ref Mensaje);
+                proceso_admin.ImportarMovimiento(obj_generar.ruta_archivo, obj_generar.tipo_archivo, ref Mensaje);
 
 
                 //Recomendacion: eliminar el archivo excel que se guardo en el server para el proceso de importacion, para que el server no se llene de Movimiento
@@ -53,50 +53,50 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
 
                 //Eliminar Archivo Excel
-                //try
-                //{
-                //    FileInfo file = new FileInfo(Movimiento);
-                //    file.Delete();
-                //}
-                //catch (Exception)
-                //{
+                try
+                {
+                    FileInfo file = new FileInfo(Movimiento);
+                    file.Delete();
+                }
+                catch (Exception)
+                {
 
-                //    throw new ApplicationException("No se pudo eliminar el archivo");
+                    throw new ApplicationException("No se pudo eliminar el archivo");
 
-                //}
+                }
 
 
                 ////Se obtiene ruta del log con el resultado de los registros que se importaron
-                //string directorio = Path.GetDirectoryName(Movimiento);
-                //string archivo_log = string.Format(@"{0}log.txt", auth.App_Usuario);
-                //string ruta_log = string.Format(@"{0}\{1}", directorio, archivo_log);
+                string directorio = Path.GetDirectoryName(Movimiento);
+                string archivo_log = string.Format(@"{0}log.txt", auth.App_Usuario);
+                string ruta_log = string.Format(@"{0}\{1}", directorio, archivo_log);
 
-                //if (File.Exists(ruta_log))
-                //{
+                if (File.Exists(ruta_log))
+                {
 
-                //    var Movimientos = _Movimiento.RutaPublica();
+                    var Movimientos = _Movimiento.RutaPublica();
 
-                //    //Ademas se debe mostrar el mensaje(Mensaje) que retorna el proceso
+                    //Ademas se debe mostrar el mensaje(Mensaje) que retorna el proceso
 
 
-                //    var ArchivoTxt = File.ReadAllText(localFilePath);
+                    var ArchivoTxt = File.ReadAllText(localFilePath);
 
-                //    ArchivoTxt.ToString();
+                    ArchivoTxt.ToString();
 
-                //    var TextoArchivo = "Importación exitosa";
+                    var TextoArchivo = "Importación exitosa";
 
-                //    if (ArchivoTxt == "")
-                //    {
+                    if (ArchivoTxt == "")
+                    {
 
-                //        TextWriter Escribir = new StreamWriter(localFilePath);
-                //        Escribir.WriteLineAsync(TextoArchivo);
-                //        Escribir.Close();
+                        TextWriter Escribir = new StreamWriter(localFilePath);
+                        Escribir.WriteLineAsync(TextoArchivo);
+                        Escribir.Close();
 
-                //    }
+                    }
 
-                //    return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
+                    return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
 
-                //}
+                }
 
 
 
@@ -115,60 +115,61 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
             }
         }
 
+
         public class ObjGenerar
         {
-            public string archivo { get; set; }
-            public string opciones { get; set; }
+            public string ruta_archivo { get; set; }
+            public int tipo_archivo { get; set; }
 
         }
 
 
         #endregion
 
-        //#region DescargarArchivo
-        //[JwtAuthentication]
-        //[HttpGet]
-        //[Route("api/Movimiento/getfile")]
-        //public HttpResponseMessage getfile()
-        //{
+        #region DescargarArchivo
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Movimiento/getfile")]
+        public HttpResponseMessage getfile()
+        {
 
-        //    HttpResponseMessage result = null;
-        //    //var localFilePath = HttpContext.Current.Server.MapPath("~/nmarinLog.txt");
-        //    //var localFilePath = @"E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIWebApi\Importar\1001244769\nmarinLog.txt";
+            HttpResponseMessage result = null;
+            //var localFilePath = HttpContext.Current.Server.MapPath("~/nmarinLog.txt");
+            //var localFilePath = @"E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIWebApi\Importar\1001244769\nmarinLog.txt";
 
-        //    ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+            ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-        //    //HGICtrlGeneral.Interfaz.Ctrl_Movimiento _Movimiento = new HGICtrlGeneral.Interfaz.Ctrl_Movimiento(auth);
+            HGICtrlGeneral.Interfaz.Ctrl_Movimiento _Movimiento = new HGICtrlGeneral.Interfaz.Ctrl_Movimiento(auth);
 
-        //    //var localFilePath = _Movimiento.Descarga_ArchivoExcel();
-
-
-        //    //if (!File.Exists(localFilePath))
-        //    //{
-        //    //    result = Request.CreateResponse(HttpStatusCode.Gone);
-        //    //}
-        //    //else
-        //    //{
-        //    //    // Serve the file to the client
-        //    //    result = Request.CreateResponse(HttpStatusCode.OK);
-        //    //    result.Content = new StreamContent(new FileStream(localFilePath, FileMode.Open, FileAccess.Read));
-        //    //    result.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment");
-
-        //    //    var Archivo = string.Format("{0}Log.txt", auth.App_Usuario);
-
-        //    //    result.Content.Headers.ContentDisposition.FileName = Archivo;
-        //    //}
-
-        //    //return result;
-        //}
+            var localFilePath = _Movimiento.Descarga_ArchivoExcel();
 
 
+            if (!File.Exists(localFilePath))
+            {
+                result = Request.CreateResponse(HttpStatusCode.Gone);
+            }
+            else
+            {
+                // Serve the file to the client
+                result = Request.CreateResponse(HttpStatusCode.OK);
+                result.Content = new StreamContent(new FileStream(localFilePath, FileMode.Open, FileAccess.Read));
+                result.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment");
+
+                var Archivo = string.Format("{0}Log.txt", auth.App_Usuario);
+
+                result.Content.Headers.ContentDisposition.FileName = Archivo;
+            }
+
+            return result;
+        }
 
 
 
 
 
-        //#endregion
+
+
+        #endregion
 
     }
 }
