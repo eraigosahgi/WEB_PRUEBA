@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace HGICtrlGeneral.Contable
 {
-	class Ctrl_PlanContable_NIIF : BaseObject<TblPlanContableNIIF>
+	public class Ctrl_PlanContable_NIIF : BaseObject<TblPlanContableNIIF>
 	{
 		#region Constructores 
 

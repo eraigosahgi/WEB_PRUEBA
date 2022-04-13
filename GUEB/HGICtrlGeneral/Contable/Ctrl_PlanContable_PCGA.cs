@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace HGICtrlGeneral.Contable
 {
-	class Ctrl_PlanContable_PCGA : BaseObject<TblPlanContablePCGA>
+	public class Ctrl_PlanContable_PCGA : BaseObject<TblPlanContablePCGA>
 	{
 		#region Constructores 
 

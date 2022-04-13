@@ -264,6 +264,99 @@ namespace HGIWebApi.ApiControllers.Herramientas.Interfaz
 		#endregion
 
 
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/InterfazContable/ImportarPlanContablePCGA")]
+		public HttpResponseMessage ImportarPlanContablePCGA(List<TblPlanContablePCGA> PlanContablePCGA)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				HGICtrlGeneral.Contable.Ctrl_PlanContable_PCGA _plancontable_PCGA = new HGICtrlGeneral.Contable.Ctrl_PlanContable_PCGA(auth);
+
+				List<TblPlanContablePCGA> pcga_local = _plancontable_PCGA.Consultar();
+
+				//Se busca que cuentas no existen en el plan local para solo insertar esas
+				var query = from l1 in PlanContablePCGA
+							join l2 in pcga_local on l1.StrIdCuenta equals l2.StrIdCuenta into gj
+							from l3 in gj.DefaultIfEmpty()
+							where l3 == null
+							select l1;
+
+				foreach (TblPlanContablePCGA item in query)
+				{
+					try
+					{
+						_plancontable_PCGA.Insertar(item);
+					}
+					catch (Exception)
+					{
+					}
+				}
+
+				return Request.CreateResponse(HttpStatusCode.OK);
+
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/InterfazContable/ImportarPlanContableNIIF")]
+		public HttpResponseMessage ImportarPlanContableNIIF(List<TblPlanContableNIIF> PlanContableNIIF)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+				HGICtrlGeneral.Contable.Ctrl_PlanContable_NIIF _plancontable_NIIF = new HGICtrlGeneral.Contable.Ctrl_PlanContable_NIIF(auth);
+
+				List<TblPlanContableNIIF> niif_local = _plancontable_NIIF.Consultar();
+
+				//Se busca que cuentas no existen en el plan local para solo insertar esas
+				var query = from l1 in PlanContableNIIF
+							join l2 in niif_local on l1.StrIdCuenta equals l2.StrIdCuenta into gj
+							from l3 in gj.DefaultIfEmpty()
+							where l3 == null
+							select l1;
+
+				foreach (TblPlanContableNIIF item in query)
+				{
+					try
+					{
+						_plancontable_NIIF.Insertar(item);
+					}
+					catch (Exception)
+					{
+					}
+				}
+
+				return Request.CreateResponse(HttpStatusCode.OK);
+
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
 
 
 	}
