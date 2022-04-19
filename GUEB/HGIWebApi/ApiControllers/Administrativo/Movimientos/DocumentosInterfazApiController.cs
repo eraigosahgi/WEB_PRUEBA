@@ -105,7 +105,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						IntIdImpuesto1 = det.TblProductos.IntImpuesto1,
 						IntIdRetencion = det.TblProductos.IntRetencion,
 					}),
-					/*pagos = d.TblDocumentosPago.Select(pag => new
+					pagos = d.TblDocumentosPago.Select(pag => new
 					{
 						pag.IntEmpresa,
 						pag.IntTransaccion,
@@ -114,7 +114,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						pag.StrDocref,
 						pag.IntValor,
 						pag.IdSeguridad
-					}),*/
+					}),
 				});
 
 
