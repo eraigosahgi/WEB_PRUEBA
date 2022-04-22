@@ -3,25 +3,17 @@
 })
 app.service('SrvDocumentosCausaciones', function ($http, $location, $q) {
 
-	//Obtener todos los Documentos
-	this.Obtener = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarCausaciones').then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+	////Obtener todos los Documentos
+	//this.Obtener = function () {
+	//	return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarCausaciones').then(function (response) {
+	//		return response.data;
+	//	}, function (response) {
+	//		ErrorGeneral(response.data);
+	//		return $q.reject(response.data);
+	//	});
+	//}
 
-	//ConsultarQrySaldoPedidos
-	this.ConsultarQrySaldoPedidos = function (bodega, tercero, transaccion) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarQrySaldoPedidos?bodega=' + bodega + '&tercero=' + tercero + '&transaccion=' + transaccion).then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+
 
 	//Obtener todos los Documentos
 	this.ObtenerGeneral = function (codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero) {
@@ -55,15 +47,15 @@ app.service('SrvDocumentosCausaciones', function ($http, $location, $q) {
 	}
 
 
-	//Ontener todos los Documentos sin permisos
-	this.ObtenerSinPermiso = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/Consultar?valida_permiso=false').then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+	////Ontener todos los Documentos sin permisos
+	//this.ObtenerSinPermiso = function () {
+	//	return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/Consultar?valida_permiso=false').then(function (response) {
+	//		return response.data;
+	//	}, function (response) {
+	//		ErrorGeneral(response.data);
+	//		return $q.reject(response.data);
+	//	});
+	//}
 
 	//Guardar Documento
 	this.Guardar = function (datos) {
@@ -150,11 +142,6 @@ app.service('SrvDocumentosCausaciones', function ($http, $location, $q) {
 		});
 	}
 
-
-	
-
-	
-
 	//Guardar Detalle del Causaciones del Documento
 	this.GuardarCausaciones = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosCausaciones/Insertar/', data: datos, method: 'Post' }).then(function (response) {
@@ -175,26 +162,15 @@ app.service('SrvDocumentosCausaciones', function ($http, $location, $q) {
 		});
 	}
 
-	//Eliminar Detalle del Documento
-	this.EliminarCausacionesPos = function (IdSeguridad) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosCausaciones/EliminarCausacionesPos?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
+
+
+	this.ObtenerValorBaseCuenta = function (cuenta, valor) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalleGastos/BaseCuenta?cuenta=' + cuenta + '&valor=' + valor).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
-
-	//Eliminar Detalle del Documento
-	this.AjusteDocumento = function (id_seguridad) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/AjusteDocumento?doc_idSeguridad=' + id_seguridad).then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
-
-
 
 });

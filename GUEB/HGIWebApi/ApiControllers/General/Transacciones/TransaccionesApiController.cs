@@ -1,4 +1,5 @@
-﻿using HGICtrlAdministrativo.Informes;
+﻿using FworkHgi;
+using HGICtrlAdministrativo.Informes;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
@@ -884,6 +885,10 @@ namespace HGIWebApi.ApiControllers
 					dias_siniva = false;
 				}
 
+				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+				proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
+
 				var resultado = new
 				{
 					//habilita la opcion en el encabezado para ingresar el codigo de la transaccion a usar - debe ser asi por defecto
@@ -1007,7 +1012,8 @@ namespace HGIWebApi.ApiControllers
 					//Permite Ajuste en Inventario(Proceso de toma Fisica)
 					permite_ajuste = ((transaccion.IntPermiteAjuste == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
 					compra_electronica = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.CompraElectronica.GetHashCode()) ? true : false,
-					concepto_pago = transaccion.StrConceptoPago
+					concepto_pago = transaccion.StrConceptoPago,
+					naturaleza = Cl_FuncionesBD.GetTransaccionNaturaleza(codigo_transaccion, true)
 				};
 
 				//Respuesta exitosa

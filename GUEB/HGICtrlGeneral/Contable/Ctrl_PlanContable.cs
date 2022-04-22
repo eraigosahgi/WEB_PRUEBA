@@ -68,6 +68,48 @@ namespace HGICtrlGeneral.Contable
 			return lista_respuesta;
 		}
 
+		public PlanContable ConsultarCuenta(string id_cuenta, int modo_contable, bool cuenta_movimiento)
+		{
+			PlanContable respuesta = new PlanContable();
+
+			if (modo_contable == 0)
+			{
+				// consultar el plan de cuentas PCGA
+				Ctrl_PlanContable_PCGA _pcga = new Ctrl_PlanContable_PCGA(this.autenticacion);
+				var datos = _pcga.Consultar();
+
+				var item = _pcga.Consultar(id_cuenta);
+
+				PlanContable cuenta = Convertir(item, modo_contable);
+
+				bool movimiento = ValidarCuenta(id_cuenta, modo_contable, datos, null, false);
+				cuenta.CuentaMovimiento = movimiento;
+				respuesta = cuenta;
+
+
+			}
+			else
+			{
+				// consultar el plan de cuentas NIIF
+				Ctrl_PlanContable_NIIF _niif = new Ctrl_PlanContable_NIIF(this.autenticacion);
+				var datos = _niif.Consultar();
+
+				var item = _niif.Consultar(id_cuenta);
+
+				PlanContable cuenta = Convertir(item, modo_contable);
+
+				bool movimiento = ValidarCuenta(id_cuenta, modo_contable, null, datos, false);
+				cuenta.CuentaMovimiento = movimiento;
+				respuesta = cuenta;
+
+
+			}
+
+			return respuesta;
+		}
+
+
+
 		/// <summary>
 		/// Obtiene todos los datos
 		/// </summary>
@@ -517,7 +559,7 @@ namespace HGICtrlGeneral.Contable
 					_pcga.Actualizar(tbl_pcga);
 
 				}
-				else
+                else if (objeto.Modo == 1)
 				{
 					TblPlanContableNIIF tbl_niif = ConvertirTbl(objeto_retorno);
 

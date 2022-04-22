@@ -34,6 +34,16 @@ app.service('SrvPlanContable', function ($http, $location, $q) {
 		});
 	}
 
+	//Obetener Plan contable por codigo
+	this.ObtenerPorCodigoCausacion = function (codigo, ModoActual) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlanContable/ConsultarPorCodigoCausacion?ModoActual=' + ModoActual + '&codigo=' + codigo).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Obtiene solo las cuentas de detalle
 	this.ObtenerCuentasDetalle = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlanContable/Consultar?cuenta_movimiento=true').then(function (response) {

@@ -20,6 +20,22 @@ namespace HGIWebApi.ApiControllers.General.Contable
 	{
 		private string CodigoOpcion = CodigosPermisos.ConPlandeCuentas;
 
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+			switch (aplicacion)
+			{
+
+				case 23:
+					CodigoOpcion = CodigosPermisos.AdminPlandeCuentas;// Permiso Administrativo
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.ConPlandeCuentas; //Permiso Contable
+					break;
+			}
+		}
+
 
 		#region Consultar
 
@@ -30,6 +46,9 @@ namespace HGIWebApi.ApiControllers.General.Contable
 		{
 			try
 			{
+
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
@@ -105,6 +124,8 @@ namespace HGIWebApi.ApiControllers.General.Contable
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
@@ -181,6 +202,8 @@ namespace HGIWebApi.ApiControllers.General.Contable
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
@@ -256,6 +279,8 @@ namespace HGIWebApi.ApiControllers.General.Contable
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				Ctrl_PlanContable _concepto = new Ctrl_PlanContable(auth);
@@ -296,6 +321,57 @@ namespace HGIWebApi.ApiControllers.General.Contable
 			}
 		}
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/PlanContable/ConsultarPorCodigoCausacion")]
+		public HttpResponseMessage ConsultarPorCodigoCausacion(bool ModoActual = true, string codigo = "0")
+		{
+			try
+			{
+				ActualizarPermisoAplicacion();
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_PlanContable _concepto = new Ctrl_PlanContable(auth);
+
+				PlanContable concepto = new PlanContable();
+				//if (ModoActual)
+				//{
+				//	concepto = _concepto.Consultar(codigo, auth.App_Parametros.UsuarioModoContable);
+				//}
+				//else
+				//{
+				//	concepto = _concepto.ConsultarEQ(codigo, auth.App_Parametros.UsuarioModoContable);
+				//}
+				concepto = _concepto.ConsultarCuenta(codigo, auth.App_Parametros.UsuarioModoContable, true);
+				
+				var resultado = new
+				{
+					Codigo = concepto.IdCuenta,
+					Descripcion = concepto.Descripcion,
+					concepto.Sucursal,
+					concepto.Base,
+					concepto.Base2,
+					concepto.CCosto,
+					concepto.SubCCosto,
+					concepto.CuentaEQ,
+					concepto.ActivoFijo,
+					concepto.Tercero,
+					concepto.Referencia,
+					concepto.CuentaMovimiento,					
+				};
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 		// GET: api/PlanContable
 		[JwtAuthentication]
 		[HttpGet]
@@ -304,6 +380,8 @@ namespace HGIWebApi.ApiControllers.General.Contable
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
@@ -360,6 +438,8 @@ namespace HGIWebApi.ApiControllers.General.Contable
 
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
@@ -422,6 +502,8 @@ namespace HGIWebApi.ApiControllers.General.Contable
 
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
@@ -484,6 +566,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
