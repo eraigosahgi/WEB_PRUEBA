@@ -185,6 +185,7 @@
     <Content Include="AppScripts\Index.js" />
     <Content Include="AppScripts\Pages\Administracion\CambioPeriodo.js" />
     <Content Include="AppScripts\Pages\Administracion\FormatosNet.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Movimientos\Causaciones.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocsElectronicosAdquiriente.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosElectronicos.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosPago.js" />
@@ -280,6 +281,7 @@
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosNotasDIAN.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocPagos.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentos.js" />
+    <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosCausaciones.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosElectronicos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\Generales\SrvCategoriasProd.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvClases.js" />
@@ -3259,9 +3261,11 @@
     <Content Include="Views\Pages\Administracion\FormatosGestion.html" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Documentos\DocumentosGestion.html" />
+    <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosCausacionesConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosElectronicosAdquiriente.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosPago.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosPagoConsulta.html" />
+    <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosCausacionesGestion.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\Herramientas\TomaFisicaConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosElectronicosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ClasesConsulta.html" />

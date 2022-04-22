@@ -1410,6 +1410,7 @@
     <Compile Include="Objetos\Administrativo\Movimientos\DocPago.cs" />
     <Compile Include="Objetos\Administrativo\Movimientos\Documento.cs" />
     <Compile Include="Objetos\Administrativo\Movimientos\DocumentoDetalle.cs" />
+    <Compile Include="Objetos\Administrativo\Movimientos\DocumentoDetalleGastos.cs" />
     <Compile Include="Objetos\Contable\ActivoContable.cs" />
     <Compile Include="Objetos\Contable\ComprobanteDoc.cs" />
     <Compile Include="Objetos\Contable\ConDetalleDocumento.cs" />

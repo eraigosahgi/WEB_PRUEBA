@@ -24,6 +24,15 @@
 		});
 	}
 
+	this.ObtenerCausacionesSinPermiso = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ConsultarCausaciones?valida_permiso=false').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Ontener Configuracion de la Transaccion
 	this.ConsultarPorCodigo = function (codigo_transaccion) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ConsultarPorCodigo?codigo_transaccion=' + codigo_transaccion).then(function (response) {

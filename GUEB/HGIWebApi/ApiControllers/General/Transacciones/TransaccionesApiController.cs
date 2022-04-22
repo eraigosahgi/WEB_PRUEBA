@@ -439,6 +439,47 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Transacciones/ConsultarCausaciones")]
+		public HttpResponseMessage ConsultarCausaciones()
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+
+				List<TblTransacciones> transacciones = _transaccion.ConsultarCausaciones();
+
+				object resultado;
+				//Resultado de validación con permisos
+
+				//Resultado de validación sin permisos
+				resultado = transacciones.Select(d => new
+				{
+					Codigo = d.IntIdTransaccion,
+					Descripcion = d.StrDescripcion
+				});
+
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 		// GET: api/TransaccionesApi
 		//Se crea nuevo metodo para consultar el maestro ya que desde algunos sitios se requieren algunas transacciones y desde otros sitios, se necesitan otras.
 		[JwtAuthentication]
@@ -798,6 +839,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			//Tipo = 1 Documentos
 			//Tpo =2 Pagos
+			//Tipo=3 Causaciones
 
 			try
 			{
@@ -817,8 +859,8 @@ namespace HGIWebApi.ApiControllers
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 				int consecutivo = 0;
 				//Indica si es un documento o pago(1 - 2) para el proceso de impresion si es de plataforma de FE o con reportes diseñados
-				//Si es documento, busca el ultimo documento de esa transacción en la tabla de documentos
-				if (transaccion.IntCausacion == 1)
+				//Si es documento o causacion, busca el ultimo documento de esa transacción en la tabla de documentos
+				if (transaccion.IntCausacion == 1 || transaccion.IntCausacion == 3)
 				{
 					consecutivo = _documento.ConsultarDocumentoConsecutivo(codigo_transaccion);
 				}

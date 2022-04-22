@@ -274,6 +274,15 @@ namespace HGIWebApi.ApiControllers.General.Contable
 				{
 					Codigo = concepto.IdCuenta,
 					Descripcion = concepto.Descripcion,
+					concepto.Sucursal,
+					concepto.Base,
+					concepto.Base2,
+					concepto.CCosto,
+					concepto.SubCCosto,
+					concepto.CuentaEQ,
+					concepto.ActivoFijo,
+					concepto.Tercero,
+					concepto.Referencia,
 				};
 
 

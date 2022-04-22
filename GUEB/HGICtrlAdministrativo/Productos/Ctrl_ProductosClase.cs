@@ -160,6 +160,24 @@ namespace HGICtrlAdministrativo.Productos
 		}
 
 		/// <summary>
+		/// Retorna lista de Clases comunes y causaciones
+		/// </summary>
+		/// <returns></returns>
+		public List<TblClases> ConsultarCausaciones()
+		{
+			List<int> tipos = new List<int>();
+
+			tipos.Add(0); //Comunes
+			tipos.Add(1);//Causaciones
+
+			var datos = (from item in context.TblClases
+						 where tipos.Contains(item.IntTipo)
+						 select item).ToList();
+
+			return datos;
+		}
+
+		/// <summary>
 		/// Obtiene datos por código
 		/// </summary>
 		/// <param name="codigo">código</param>

@@ -1,0 +1,69 @@
+﻿<div class="row">
+	<div class="col-md-12">
+
+
+		<div class="card" ng-app="app" ng-controller="DocumentosCausacionesConsultaController">
+
+			<div id="PnlConsultaDocumentosCausaciones">
+
+				<div class="card-header">
+
+					<div class="col-lg-12">
+
+						<div class="row">
+
+
+							<div class="col-md-3" style="margin-top: 1%">
+								<!--<i class="icon-file-text"></i>-->
+								<label>Transacción:</label>
+								<div id="filtros_Documento_Transaccion"></div>
+							</div>
+
+							<div class="col-md-2" style="margin-top: 1%">
+								<!--<i class="icon-file-text"></i>-->
+								<label>Fecha Inicial:</label>
+								<div id="Documento_Consulta_FechaInicial"></div>
+							</div>
+
+							<div class="col-md-2" style="margin-top: 1%">
+								<!--<i class=" icon-calendar"></i>-->
+								<label>Fecha Final:</label>
+								<div id="Documento_Consulta_FechaFinal"></div>
+							</div>
+
+
+							<div class="col-md-2" style="margin-top: 1%">
+								<!--<i class="icon-files-empty"></i>-->
+								<label>Número Documento:</label>
+								<div id="filtros_Documento_NumeroDocumento"></div>
+							</div>
+
+							<div class="col-md-3" style="margin-top: 1%">
+								<label>Tercero:</label>
+								<div data-hgi-combo="Filtro_Documento_Tercero"></div>
+							</div>
+
+
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-12 text-right">
+					<div data-dx-button="ButtonOptionsConsultar" style="margin-right: 20px"></div>					
+					<br />
+				</div>
+
+				<hr />
+				<div class="card-body">
+					<div id="ListagridDocumentosCausaciones"></div>
+				</div>
+
+
+			</div>
+			<div id="PnlGestionDocumentosCausaciones" style="display:none">
+				<div data-ng-include="'/Views/Pages/Administrativo/Movimientos/DocumentosCausacionesGestion.html'"></div>
+			</div>
+		</div>
+
+	</div>
+</div>
+

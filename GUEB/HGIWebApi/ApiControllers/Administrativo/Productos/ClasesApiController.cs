@@ -251,9 +251,77 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
         }
 
+		// GET: api/Clases
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Clases/ConsultarCausaciones")]
+		public HttpResponseMessage ConsultarCausaciones(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-        // GET: api/LineaApi
-        [JwtAuthentication]
+				Ctrl_ProductosClase _productoClase = new Ctrl_ProductosClase(auth);
+
+				List<TblClases> productoClase = _productoClase.ConsultarCausaciones();
+
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
+						Datos = productoClase.Select(productoClases => new
+
+						{
+
+							productoClases.StrIdClase,
+							productoClases.StrDescripcion,
+							productoClases.StrConcepto,
+							productoClases.StrCuentaNIIF,
+							productoClases.StrCuentaPCGA,
+							productoClases.IntTipo,
+							productoClases.StrIdBanco,
+							productoClases.StrIdBancoTCredito,
+							productoClases.IdSeguridad,
+						})
+					};
+				}
+				else
+				{
+					//Resultado de validación sin permisos
+					resultado = productoClase.Select(d => new
+					{
+						Codigo = d.StrIdClase,
+						Descripcion = d.StrDescripcion,
+
+					});
+
+				}
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+		// GET: api/LineaApi
+		[JwtAuthentication]
         [HttpGet]
         [Route("api/Clases/ConsultarPorCodigo")]
         public HttpResponseMessage ConsultarPorCodigo(string codigo_clase)

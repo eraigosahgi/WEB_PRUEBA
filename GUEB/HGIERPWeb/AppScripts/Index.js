@@ -118,7 +118,16 @@ app.config(function ($routeProvider) {
 	.when("/DocumentosPago", {
 	    templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosPagoConsulta.html'
 	})
-
+	.when("/Causaciones", {
+		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosCausacionesConsulta.html'
+	})
+	.when("/DocumentosCausacionesGestion/:IdSeguridad", {
+		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosCausacionesGestion.html'
+	})
+	.when("/DocumentosCausacionesGestion", {
+		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosCausacionesGestion.html'
+	})
+	
 
    /*MOVIMIENTOS*/
         /*HERRAMIENTAS*/

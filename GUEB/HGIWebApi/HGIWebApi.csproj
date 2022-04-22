@@ -70,9 +70,9 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="FworkHgi, Version=2021.4.1.5, Culture=neutral, processorArchitecture=x86">
+    <Reference Include="FworkHgi, Version=2022.1.1.3, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
+      <HintPath>..\..\..\..\HGInetERP\RamaV2022.1\HGInetFramework\bin\Debug\FworkHgi.dll</HintPath>
     </Reference>
     <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
@@ -204,6 +204,7 @@
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocPagosInterfazApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosDetalleApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosDetalleGastosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosElectronicosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosInterfazApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\Herramientas\TomaFisicaApiController.cs" />

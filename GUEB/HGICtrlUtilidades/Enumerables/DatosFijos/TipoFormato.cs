@@ -15,8 +15,8 @@ namespace HGICtrlUtilidades
 		[Description("Pagos")]
 		Pagos = 2,
 
-		/*[Description("Causaciones")]
-		Causaciones = 3,*/
+		[Description("Causaciones")]
+		Causaciones = 3,
 
 		[Description("Comprobante")]
 		Comprobante = 4,

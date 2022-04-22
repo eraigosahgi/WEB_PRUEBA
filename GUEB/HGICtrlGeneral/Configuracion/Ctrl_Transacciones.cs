@@ -60,7 +60,21 @@ namespace HGICtrlGeneral.Configuracion
             return datos;
         }
 
-        public List<TblTransacciones> ConsultarMaestro()
+		/// <summary>
+		/// Consulta todas las transacciones de tipo Causaciones
+		/// </summary>
+		/// <returns></returns>
+		public List<TblTransacciones> ConsultarCausaciones()
+		{
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && item.IntCausacion.Equals(3)
+						 select item).ToList();
+
+			return datos;
+		}
+
+		public List<TblTransacciones> ConsultarMaestro()
         {
             var datos = (from item in context.TblTransacciones
                          where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
