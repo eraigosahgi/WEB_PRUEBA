@@ -774,7 +774,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 		index: 0,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Nombre_Function: "TeclaEnterDocumentoTransacciones();",
+		Nombre_Function: "TeclaEnterDocumentoCausacionTransacciones();",
 		Grupo_Validacion: "ValidarGestionDocumento"
 	}
 		).then(function (Datos) {
@@ -3364,7 +3364,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 	}
 
 	//Tecla Enter Transacciones
-	$scope.TeclaEnterDocumentoTransaccionesCtrl = function (codigo_transaccion, documento) {
+	$scope.TeclaEnterDocumentoCausacionTransaccionesCtrl = function (codigo_transaccion, documento) {
 
 		if (Tecla_Enter_Transaccion) {
 			$('#txt_filtro_Documento_Tercero').focus();
@@ -3594,7 +3594,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
 
 
-	$scope.TeclaEnterDocumentoTransaccionesPedidosCtrl = function (codigo_transaccion) {
+	$scope.TeclaEnterDocumentoCausacionTransaccionesPedidosCtrl = function (codigo_transaccion) {
 
 		if ((codigo_transaccion != "" && codigo_transaccion != undefined) && configuracion_transaccion_documento_causacion.encabezado_maneja_pedido) {
 			imagen_de_carga = false;
@@ -3606,7 +3606,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 		}
 	}
 
-	$scope.TeclaEnterDocumentoTransaccionesCargaCtrl = function (codigo_transaccion) {
+	$scope.TeclaEnterDocumentoCausacionTransaccionesCargaCtrl = function (codigo_transaccion) {
 
 		if ((codigo_transaccion != "" && codigo_transaccion != undefined) && configuracion_transaccion_documento_causacion.encabezado_maneja_pedido) {
 			imagen_de_carga = false;
@@ -3625,7 +3625,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 		index: 2000,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Nombre_Function: "TeclaEnterDocumentoTransaccionesPedidos();",
+		Nombre_Function: "TeclaEnterDocumentoCausacionTransaccionesPedidos();",
 		Grupo_Validacion: "ValidarGestionDocumentoPedido"
 	}
 	).then(function (Datos) {
@@ -3732,7 +3732,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 		index: 2000,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Nombre_Function: "TeclaEnterDocumentoTransaccionesCarga();",
+		Nombre_Function: "TeclaEnterDocumentoCausacionTransaccionesCarga();",
 		//Grupo_Validacion: "ValidarGestionDocumento"
 	}
 	).then(function (Datos) {
@@ -4253,9 +4253,9 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
 
 //Tecla Enter Transacciones
-function TeclaEnterDocumentoTransacciones() {
+function TeclaEnterDocumentoCausacionTransacciones() {
 
-	angular.element('#DocumentosCausacionesGestionController').scope().TeclaEnterDocumentoTransaccionesCtrl(txt_hgi_Documento_Transaccion, txt_hgi_Documento);
+	angular.element('#DocumentosCausacionesGestionController').scope().TeclaEnterDocumentoCausacionTransaccionesCtrl(txt_hgi_Documento_Transaccion, txt_hgi_Documento);
 }
 
 //Tecla Enter Tercero

@@ -198,8 +198,15 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(auth);
 
-				documento.IdSeguridad = Guid.NewGuid();
-				documento.IntRecibo = _documento.ConsultarPagoConsecutivo(documento.IntTipoRecibo) + 1;
+				Ctrl_Transacciones ctrl_T = new Ctrl_Transacciones(auth);
+				int maneja_consecutivo = ctrl_T.Consultar(documento.IntTipoRecibo).IntManConsecutivo;
+
+				if (maneja_consecutivo == 1 || documento.IntRecibo == 0)
+				{
+					documento.IntRecibo = _documento.ConsultarPagoConsecutivo(documento.IntTipoRecibo) + 1;
+				}
+
+				documento.IdSeguridad = Guid.NewGuid();				
 				documento.IntVinculado = "0";
 				bool Guardo = _ProcesosAdmin.GuardarPago(documento);
 
