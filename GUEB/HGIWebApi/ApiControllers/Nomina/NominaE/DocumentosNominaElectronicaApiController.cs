@@ -193,7 +193,14 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 				if (tipo_doc > 0)
 				{
 					tabla = controlador_nomina.ActualizarAjuste(datos);
-					datos = tabla;
+					DataTable nueva_tabla = new DataTable(); //datos.Clone();
+					foreach (DataRow item in datos.Rows)
+					{
+						string condicion = string.Format("Empleado = '{0}' And Documento = {1}", item["Empleado"].ToString(), item["Documento"].ToString());
+
+						nueva_tabla = tabla.Select(condicion).CopyToDataTable();
+					}
+					datos = nueva_tabla;
 				}
 
 				//Enviar Ambiente y el set DIAN
