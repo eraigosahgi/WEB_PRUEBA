@@ -46,8 +46,8 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
 
     $("#TxtMovimiento_Operacion").dxRadioGroup({
         tabIndex: 1,
-        items: datos_operaciones,
-        value: datos_operaciones[0],
+        items: datos_Movimiento_operaciones,
+        value: 1,
         layout: "vertical",
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
@@ -60,11 +60,11 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
 
     $('#BtnRuta').dxFileUploader({
         multiple: false,
-        //allowedFileExtensions: [".xls"],
+        allowedFileExtensions: [".csv", ".txt"],
         uploadMode: "form",
         //disabled: cellInfo.item.disabled,
         readyToUploadMessage: "Listo para subir",
-        selectButtonText: "Elija archivo excel",
+        selectButtonText: "Elija archivo",
         uploadAbortedMessage: "Carga cancelada",
         uploadButtonText: "Subir",
         uploadedMessage: "Subido",
@@ -77,15 +77,6 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
             if (files.length > 0) {
                 var reader = new FileReader();
                 reader.onloadend = function () {
-                    //if (invalidFileExtensionMessage = "El tipo de archivo no es permitido") {
-
-                    //    Datos_Movimiento_Ruta = "El tipo de archivo no es permitido"
-
-
-                    //} else {
-
-                    //    //Datos_Movimiento_Ruta = reader.result;
-                    //}
 
                     Datos_Movimiento_Ruta = reader.result;
 
@@ -112,9 +103,9 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
 
 
 
-    $("#BtnGenerar").dxButton({
+    $("#BtnImportar").dxButton({
         tabIndex: 2,
-        text: "Generar",
+        text: "Importar",
         icon: "save",
         type: "default",
         validationGroup: ValidarGestionMovimiento,
@@ -125,7 +116,7 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
 
                     if (Datos_Movimiento_TipoArchivo == "" || Datos_Movimiento_TipoArchivo == null) {
 
-                        Datos_Movimiento_TipoArchivo = 0;
+                        Datos_Movimiento_TipoArchivo = 1;
 
 
                         SrvMovimiento.Importar(Datos_Movimiento_Ruta, Datos_Movimiento_TipoArchivo).then(function (data) {
@@ -135,7 +126,11 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
 
                             datos = datos.replaceAll("Resultado de la importación", "<br>");
                             //LoadSwalBasic('success', 'Resultado de la importación', datos, 'btn btn-success', 'Aceptar');
-                            LoadSwalConfirm('succes', 'Resultado de la importación', datos + '<br> <br>  <b> ¿Desea descargar el archivo?  ', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Buscarerrores);
+                            //LoadSwalConfirm('succes', 'Resultado de la importación', datos + '<br> <br>  <b> ¿Desea descargar el archivo?  ', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Buscarerrores);
+
+                            LoadSwalBasic('success', 'Resultado de la importación', datos, 'btn btn-success', 'Aceptar');
+
+                            //LoadSwalConfirm('succes', 'Resultado de la importación', datos,  'Aceptar', 'btn btn-light', 'Cancelar');
 
                         });
 
@@ -148,7 +143,11 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
 
                             datos = datos.replaceAll("Resultado de la importación", "<br>");
                             //LoadSwalBasic('success', 'Resultado de la importación', datos, 'btn btn-success', 'Aceptar');
-                            LoadSwalConfirm('succes', 'Resultado de la importación', datos + '<br> <br>  <b> ¿Desea descargar el archivo?  ', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Buscarerrores);
+                            //LoadSwalConfirm('succes', 'Resultado de la importación', datos + '<br> <br>  <b> ¿Desea descargar el archivo?  ', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Buscarerrores);
+
+                            LoadSwalBasic('success', 'Resultado de la importación', datos, 'btn btn-success', 'Aceptar');
+
+                            //LoadSwalConfirm('succes', 'Resultado de la importación', datos,  'Aceptar', 'btn btn-light', 'Cancelar');
 
                         });
 
@@ -178,7 +177,7 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
 });
 
 
-var datos_operaciones = [
+var datos_Movimiento_operaciones = [
 { Codigo: 1, Descripcion: 'Causaciones', },
 { Codigo: 2, Descripcion: 'Documentos formato nuevo', },
 { Codigo: 3, Descripcion: 'Documentos formato anterior', },

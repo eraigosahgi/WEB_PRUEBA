@@ -124,7 +124,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 2310542.
+        ///   Busca una cadena traducida similar a 23199101.
         /// </summary>
         internal static string AdminPlandeCuentas {
             get {
