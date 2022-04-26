@@ -143,6 +143,7 @@
     <Compile Include="Informes\Contables\Ctrl_IContable.cs" />
     <Compile Include="Informes\Contables\Ctrl_ITributarios.Bases.cs" />
     <Compile Include="Informes\Contables\Ctrl_ITributarios.cs" />
+    <Compile Include="Informes\Nomina\Ctrl_INomina.Liquidacion.cs" />
     <Compile Include="Informes\Nomina\Ctrl_IPlanillaPago.cs" />
     <Compile Include="Informes\Nomina\Ctrl_INomina.cs" />
     <Compile Include="Informes\Nomina\Ctrl_INomina.PlanillaPago.cs" />

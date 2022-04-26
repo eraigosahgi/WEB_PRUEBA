@@ -130,6 +130,11 @@ namespace WebApi.Jwt
 					int total_usuarios_conectados = numero_usuarios_conectados.Count();
 
 					Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(authentication);
+					Ctrl_Calendario ctrl_calendario_ad = new Ctrl_Calendario(authentication);
+					TblCalendarioAdm datos_calendario_ad = null;
+
+					Ctrl_CalendarioNom ctrl_calendario_nom = new Ctrl_CalendarioNom(authentication);
+					TblCalendarioNom datos_calendario_nom = null;
 
 					try
 					{
@@ -190,7 +195,8 @@ namespace WebApi.Jwt
 						ctrl_usuario.Actualizar(datos_usuarios);
 
 						//Proceso para validar la existencia de la empresa asociada al usuario según el modulo.
-						TblEmpresas empresa_usuario = ctrl_empresas.Consultar(empresa_actual_modulo);
+						TblEmpresas empresa_usuario = ctrl_empresas.Consultar(empresa_actual_modulo);					
+
 						if (empresa_usuario == null)
 							respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.ERROR_EMPRESA_INEXISTENTE, new Exception(string.Format("No se encontró registrada la empresa {0} asociada al usuario para {1}.", empresa_actual_modulo, licencia_autenticacion.AplicacionDescripcion)));
 						else
@@ -202,8 +208,7 @@ namespace WebApi.Jwt
 								case 24:
 								case 26:
 									{
-										Ctrl_Calendario ctrl_calendario_ad = new Ctrl_Calendario(authentication);
-										TblCalendarioAdm datos_calendario_ad = ctrl_calendario_ad.Consultar(anyo_actual_modulo, periodo_actual_modulo);
+										datos_calendario_ad = ctrl_calendario_ad.Consultar(anyo_actual_modulo, periodo_actual_modulo);
 
 										if (datos_calendario_ad == null)
 											respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.ERROR_CALENDARIO_INEXISTENTE, new Exception(string.Format("No se encontró registrado el periodo {0} para el año {1}.", periodo_actual_modulo, anyo_actual_modulo)));
@@ -215,8 +220,7 @@ namespace WebApi.Jwt
 										authentication.App_Parametros = new AutenticacionParametros();
 										authentication.App_Parametros.UsuarioCodigoEmpresa = empresa_actual_modulo;
 
-										Ctrl_CalendarioNom ctrl_calendario_nom = new Ctrl_CalendarioNom(authentication);
-										TblCalendarioNom datos_calendario_nom = ctrl_calendario_nom.Consultar(anyo_actual_modulo, periodo_actual_modulo);
+										datos_calendario_nom = ctrl_calendario_nom.Consultar(anyo_actual_modulo, periodo_actual_modulo);
 
 										if (datos_calendario_nom == null)
 											respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.ERROR_CALENDARIO_INEXISTENTE, new Exception(string.Format("No se encontró registrado el periodo {0} para el año {1}.", periodo_actual_modulo, anyo_actual_modulo)));
@@ -244,7 +248,9 @@ namespace WebApi.Jwt
 						item.IntModoCo,
 						item.StrMoneda,
 						Aplicacion = licencia_autenticacion.AplicacionCodigo,
-						DescripcionPeriodoNomia = (licencia_autenticacion.AplicacionCodigo == "25") ? Cl_Versiones.DetallesPeriodoNomina(empresa_actual_modulo, authentication.BD_Servidor, authentication.BD_Nombre, authentication.BD_Usuario, authentication.BD_Clave, authentication.App_Usuario, anyo_actual_modulo, periodo_actual_modulo) : string.Empty
+						DescripcionPeriodoNomia = (licencia_autenticacion.AplicacionCodigo == "25") ? Cl_Versiones.DetallesPeriodoNomina(empresa_actual_modulo, authentication.BD_Servidor, authentication.BD_Nombre, authentication.BD_Usuario, authentication.BD_Clave, authentication.App_Usuario, anyo_actual_modulo, periodo_actual_modulo) : string.Empty,
+						FechaIPeriodo = (Modulo == 25) ? datos_calendario_nom.DatFechaInicial : datos_calendario_ad.DatFechaInicial,
+						FechaFPeriodo = (Modulo == 25) ? datos_calendario_nom.DatFechaFinal : datos_calendario_ad.DatFechaFinal
 					}));
 
 					respuesta_token.DatosUsuario = json_usuario;

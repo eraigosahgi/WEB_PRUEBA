@@ -206,22 +206,7 @@
 
 				var fecha_base = new Date();
 
-				if (data.value == "Periodo") {
-
-					txt_hgi_Fecha_Desde_Informe_Liquidacion = new Date(anyo, periodo, 1).toDateString();
-					txt_hgi_Fecha_Hasta_Informe_Liquidacion = new Date(anyo, periodo + 1, 1).toDateString();
-
-					$("#FechaDesde").dxDateBox({ visible: false, value: txt_hgi_Fecha_Desde_Informe_Liquidacion });
-					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Liquidacion });
-				}
-
-				if (data.value == "Rango") {
-					txt_hgi_Fecha_Desde_Informe_Liquidacion = new Date(anyo, periodo - 1, 1).toDateString();
-					txt_hgi_Fecha_Hasta_Informe_Liquidacion = new Date(anyo, periodo - 1, fecha_base.getDate()).toDateString();
-
-					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Liquidacion });
-					$("#FechaHasta").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_Liquidacion });
-				}
+				var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
 				if (data.value == "Fecha") {
 					txt_hgi_Fecha_Desde_Informe_Liquidacion = new Date(fecha_base).toDateString();
@@ -229,6 +214,12 @@
 
 					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Liquidacion });
 					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Liquidacion });
+				} else {
+					txt_hgi_Fecha_Desde_Informe_Liquidacion = new Date(datos_usuario[0].FechaIPeriodo).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_Liquidacion = new Date(datos_usuario[0].FechaFPeriodo).toDateString();
+
+					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Liquidacion });
+					$("#FechaHasta").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_Liquidacion });
 				}
 
 			}

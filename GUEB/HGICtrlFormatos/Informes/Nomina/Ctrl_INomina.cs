@@ -59,7 +59,7 @@ namespace HGICtrlFormatos.Informes
 					case "25304215":
 					case "25304216":
 						{
-							//ImprimirLiquidacion(Forma.GrupoReporte, Fuente, Tamano);
+							ImprimirLiquidacion(ref Inf, condicion_grupo_reporte, Fuente, Tamano, auth);
 							break;
 						}
 					case "25304212":
@@ -116,7 +116,7 @@ namespace HGICtrlFormatos.Informes
 					case "25304215":
 					case "25304216":
 						{
-							GrupoReporte.ALista = new string[11];
+							GrupoReporte.ALista = new string[12];
 							GrupoReporte.ALista[0] = "Año";
 							GrupoReporte.ALista[1] = "Cargo";
 							GrupoReporte.ALista[2] = "CCosto";
@@ -133,7 +133,7 @@ namespace HGICtrlFormatos.Informes
 						}
 					case "25304212":
 						{
-							GrupoReporte.ALista = new string[5];
+							GrupoReporte.ALista = new string[6];
 							GrupoReporte.ALista[0] = "Empleado";
 							GrupoReporte.ALista[1] = "Sucursal";
 							GrupoReporte.ALista[2] = "CCosto";
@@ -144,7 +144,7 @@ namespace HGICtrlFormatos.Informes
 						}
 					case "25304217":
 						{
-							GrupoReporte.ALista = new string[6];
+							GrupoReporte.ALista = new string[7];
 							GrupoReporte.ALista[0] = "Empleado";
 							GrupoReporte.ALista[1] = "Sucursal";
 							GrupoReporte.ALista[2] = "CCosto";
@@ -157,7 +157,7 @@ namespace HGICtrlFormatos.Informes
 					//Prenomina
 					case "25304213":
 						{
-							GrupoReporte.ALista = new string[7];
+							GrupoReporte.ALista = new string[8];
 							GrupoReporte.ALista[0] = "Empleado";
 							GrupoReporte.ALista[1] = "Sucursal";
 							GrupoReporte.ALista[2] = "CCosto";
@@ -170,7 +170,7 @@ namespace HGICtrlFormatos.Informes
 						}
 					case "25304211":
 						{
-							GrupoReporte.ALista = new string[6];
+							GrupoReporte.ALista = new string[7];
 							GrupoReporte.ALista[0] = "Empleado";
 							GrupoReporte.ALista[1] = "Sucursal";
 							GrupoReporte.ALista[2] = "CCosto";
@@ -182,7 +182,7 @@ namespace HGICtrlFormatos.Informes
 						}
 					case "25304214":
 						{
-							GrupoReporte.ALista = new string[5];
+							GrupoReporte.ALista = new string[6];
 							GrupoReporte.ALista[0] = "Turno";
 							GrupoReporte.ALista[1] = "Sucursal";
 							GrupoReporte.ALista[2] = "CCosto";
@@ -193,7 +193,7 @@ namespace HGICtrlFormatos.Informes
 						}
 					case "25304218":
 						{
-							GrupoReporte.ALista = new string[1];
+							GrupoReporte.ALista = new string[2];
 							GrupoReporte.ALista[0] = "Empleado";
 							GrupoReporte.ALista[1] = "Puesto";
 							break;
@@ -222,7 +222,7 @@ namespace HGICtrlFormatos.Informes
 			{
 				case "Novedades":
 				case "NovedadesTurno":
-				case "Liquidacion":
+				case "Liquidación":
 				case "Ausentismo":
 				case "Empleados Turno":
 					{
@@ -534,7 +534,7 @@ namespace HGICtrlFormatos.Informes
 						switch (switchExpr)
 						{
 							case "Novedades":
-							case "Liquidacion":
+							case "Liquidación":
 							case "Ausentismo":
 							case "Novedades Turno":
 							case "Empleados Turno":
@@ -995,7 +995,7 @@ namespace HGICtrlFormatos.Informes
 			var switchExpr = nombre_informe;
 			switch (switchExpr)
 			{
-				case "Liquidacion":
+				case "Liquidación":
 				case "Ausentismo":
 					{
 						RelEmpleado.StrRelacion = "INNER JOIN TblEmpleados ON TblLiquidacion.StrEmpleado = TblEmpleados.StrIdEmpleado" + Environment.NewLine;
@@ -1098,7 +1098,7 @@ namespace HGICtrlFormatos.Informes
 			switch (Informe)
 			{
 				case "25304215":
-				case "25304216": { break; }
+				case "25304216": { result = new { ListaFiltros = ListaCamposLiquidacion(), ListaCamposDefecto = ListaCamposDefectoLiquidacion() }; break; }
 
 				case "25304212": { break; }
 
