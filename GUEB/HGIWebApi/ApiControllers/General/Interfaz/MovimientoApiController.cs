@@ -45,7 +45,7 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                 var localFilePath = _Movimiento.ArchivoLog();
 
 
-                proceso_admin.ImportarMovimiento(obj_generar.ruta_archivo, obj_generar.tipo_archivo, ref Mensaje);
+                proceso_admin.ImportarMovimiento(Movimiento, obj_generar.tipo_archivo, ref Mensaje);
 
 
                 //Recomendacion: eliminar el archivo excel que se guardo en el server para el proceso de importacion, para que el server no se llene de Movimiento
@@ -71,7 +71,7 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                 string archivo_log = string.Format(@"{0}log.txt", auth.App_Usuario);
                 string ruta_log = string.Format(@"{0}\{1}", directorio, archivo_log);
 
-                if (File.Exists(ruta_log))
+                if (File.Exists(ruta_log) && string.IsNullOrEmpty(FworkHgi.Cl_VariablesGlobales.MensajeHappgi))
                 {
 
                     var Movimientos = _Movimiento.RutaPublica();
@@ -97,7 +97,6 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                     return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
 
                 }
-
 
 
                 return Request.CreateResponse(HttpStatusCode.OK, Mensaje);

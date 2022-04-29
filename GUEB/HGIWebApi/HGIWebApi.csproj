@@ -76,7 +76,10 @@
     </Reference>
     <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
+      <HintPath>..\..\HGIErp.dll</HintPath>
+    </Reference>
+    <Reference Include="HgiNetAdministrativo">
+      <HintPath>..\..\HgiNetAdministrativo.exe</HintPath>
     </Reference>
     <Reference Include="HGInetFeAPI, Version=2021.1.1.1, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -458,7 +461,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:51125/</IISUrl>
+          <IISUrl>http://localhost:54621/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
