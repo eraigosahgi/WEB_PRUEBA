@@ -47,7 +47,7 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
     $("#TxtMovimiento_Operacion").dxRadioGroup({
         tabIndex: 1,
         items: datos_Movimiento_operaciones,
-        value: 1,
+        value: 2,
         layout: "vertical",
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
@@ -161,7 +161,7 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
 
 
 var datos_Movimiento_operaciones = [
-{ Codigo: 1, Descripcion: 'Causaciones', },
+//{ Codigo: 1, Descripcion: 'Causaciones', },
 { Codigo: 2, Descripcion: 'Documentos formato nuevo', },
 { Codigo: 3, Descripcion: 'Documentos formato anterior', },
 ];
