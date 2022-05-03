@@ -5155,7 +5155,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 						if (detalle_documento_actual.IdSeguridad == "" || detalle_documento_actual.IdSeguridad == undefined) {
 							$('#txtDocumento_Detalle_VrCosto_' + index).dxNumberBox({ value: (costo * cantidad_productos) });
-							$('#txtDocumento_Detalle_ValorUnitario_' + index).dxNumberBox({ value: costo });
+							if (configuracion_transaccion_documento.det_costo_precio_unitario) {
+								$('#txtDocumento_Detalle_ValorUnitario_' + index).dxNumberBox({ value: costo });
+							}
 						}
 					} catch (e) {
 						console.log("sendRequest: ", e);
