@@ -26,7 +26,7 @@ namespace HGIData.Modelo
         public string StrMailEnvioCCO { get; set; }
         public System.Guid IdSeguridad { get; set; }
     
-        public virtual TblTiposCorreo TblTiposCorreo { get; set; }
         public virtual TblEmpresas TblEmpresas { get; set; }
+        public virtual TblTiposCorreo TblTiposCorreo { get; set; }
     }
 }

@@ -82,6 +82,7 @@ namespace HGIData.Modelo
         public decimal IntPorBaseParaFiscales { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public string StrCodigoDian { get; set; }
+        public string StrProducto { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblConceptoEmpleado> TblConceptoEmpleado { get; set; }

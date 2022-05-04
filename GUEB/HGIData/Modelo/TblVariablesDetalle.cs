@@ -33,9 +33,9 @@ namespace HGIData.Modelo
     
         public virtual TblCalendarioAdm TblCalendarioAdm { get; set; }
         public virtual TblCCosto TblCCosto { get; set; }
+        public virtual TblEmpresas TblEmpresas { get; set; }
         public virtual TblSubCCosto TblSubCCosto { get; set; }
         public virtual TblSucursales TblSucursales { get; set; }
         public virtual TblVariables TblVariables { get; set; }
-        public virtual TblEmpresas TblEmpresas { get; set; }
     }
 }

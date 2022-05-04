@@ -27,6 +27,7 @@ namespace HGIData.Modelo
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<TblEmpresas> TblEmpresas { get; set; }
         public virtual DbSet<DblParametrosContabilidad> DblParametrosContabilidad { get; set; }
         public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
         public virtual DbSet<DblTransaccionTipoTercero> DblTransaccionTipoTercero { get; set; }
@@ -456,7 +457,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
         public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
-        public virtual DbSet<TblEmpresas> TblEmpresas { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {
