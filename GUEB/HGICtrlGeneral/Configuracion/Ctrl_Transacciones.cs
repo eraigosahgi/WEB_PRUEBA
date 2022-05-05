@@ -26,7 +26,7 @@ namespace HGICtrlGeneral.Configuracion
         {
             var datos = (from item in context.TblTransacciones
                          where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                         && !item.IntCausacion.Equals(3)
+                         // && !item.IntCausacion.Equals(3)
                          select item).ToList();
 
             return datos;
@@ -60,21 +60,21 @@ namespace HGICtrlGeneral.Configuracion
             return datos;
         }
 
-		/// <summary>
-		/// Consulta todas las transacciones de tipo Causaciones
-		/// </summary>
-		/// <returns></returns>
-		public List<TblTransacciones> ConsultarCausaciones()
-		{
-			var datos = (from item in context.TblTransacciones
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-						 && item.IntCausacion.Equals(3)
-						 select item).ToList();
+        /// <summary>
+        /// Consulta todas las transacciones de tipo Causaciones
+        /// </summary>
+        /// <returns></returns>
+        public List<TblTransacciones> ConsultarCausaciones()
+        {
+            var datos = (from item in context.TblTransacciones
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.IntCausacion.Equals(3)
+                         select item).ToList();
 
-			return datos;
-		}
+            return datos;
+        }
 
-		public List<TblTransacciones> ConsultarMaestro()
+        public List<TblTransacciones> ConsultarMaestro()
         {
             var datos = (from item in context.TblTransacciones
                          where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
@@ -236,6 +236,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntManSucursal = objeto.IntManSucursal;
                     objeto_retorno.IntManCCosto = objeto.IntManCCosto;
                     objeto_retorno.IntManSubCCosto = objeto.IntManSubCCosto;
+                    objeto_retorno.IntManClase = objeto.IntManClase;
                     objeto_retorno.IntVendedor = objeto.IntVendedor;
                     objeto_retorno.IntBodega = objeto.IntBodega;
                     objeto_retorno.IntActualizaIvaIncluido = objeto.IntActualizaIvaIncluido;
@@ -512,7 +513,7 @@ namespace HGICtrlGeneral.Configuracion
                     //objeto.IntManSucursal = 0;
                     //objeto.IntManCCosto = 0;
                     //objeto.IntManSubCCosto = 0;
-                    objeto.IntManClase = 0;
+                    //objeto.IntManClase = 0;
                     //objeto.IntVendedor = 0;
                     objeto.IntVendedorUsuario = 0;
                     objeto.IntVinculado = 0;
