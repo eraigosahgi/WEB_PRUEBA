@@ -59,29 +59,29 @@ namespace HGICtrlUtilidades
 				if (!string.IsNullOrEmpty(mensaje))
 				{
 					// validación de clave primaria en base de datos
-					if (mensaje.Contains("Violation of PRIMARY KEY constraint"))
-					{	this.MensajeResultado = "Registro ya existe";
-						this.Throw = true;
-					}
-					//"statement conflicted with the FOREIGN KEY constraint"
-					if (mensaje.Contains("statement conflicted with the FOREIGN KEY constraint"))
-					{
-						this.MensajeResultado = "Registro no existe en el maestro ";
-						this.Throw = true;
-					}
+					//if (mensaje.Contains("Violation of PRIMARY KEY constraint"))
+					//{	this.MensajeResultado = "Registro ya existe";
+					//	this.Throw = true;
+					//}
+					////"statement conflicted with the FOREIGN KEY constraint"
+					//if (mensaje.Contains("statement conflicted with the FOREIGN KEY constraint"))
+					//{
+					//	this.MensajeResultado = "Registro no existe en el maestro ";
+					//	this.Throw = true;
+					//}
 					
 					
-					// validación de clave primaria en base de datos
-					else if (mensaje.Contains("DELETE statement conflicted with the REFERENCE constraint"))
-					{
-						this.MensajeResultado = "No se puede eliminar el registro debido que se encuentra en uso";
-						this.Throw = true;
-					}
-					else
-					{
+					//// validación de clave primaria en base de datos
+					//else if (mensaje.Contains("DELETE statement conflicted with the REFERENCE constraint"))
+					//{
+					//	this.MensajeResultado = "No se puede eliminar el registro debido que se encuentra en uso";
+					//	this.Throw = true;
+					//}
+					//else
+					//{
 						this.MensajeResultado = mensaje;
 						this.Throw = true;
-					}
+					//}
 
 				}
 

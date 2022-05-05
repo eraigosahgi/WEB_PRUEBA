@@ -904,6 +904,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	});
 
+	//CboDocumentoClase
 
 
 	//Tercero
@@ -1053,6 +1054,22 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 		}
 	});
+
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "Clase",
+		Nombre: 'Documento_CboDocumentoClase',
+		urlapi: '/api/Clases/Consultar?valida_permiso=false',
+		ValidarVacio: true,
+		index: 10,
+		LargoCodigo: 4,
+		LargoTexto: 8,
+		Nombre_Function: "TeclaEnterCboDocumentoClase();",
+		Grupo_Validacion: "ValidarGestionDocumento"
+	}
+	).then(function (Datos) {
+		$scope.CboDocumentoClase = Datos;
+	});
+
 	//Fecha del documento
 	$("#txtDocumento_Fecha").dxDateBox({
 		value: txt_hgi_Documento_fecha,
@@ -3072,6 +3089,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 
 		try {
+			Set_Documento_CboDocumentoClase(data.StrClase);
+
+		} catch (e) {
+
+		}
+
+		try {
 			Set_Documento_Cpto_Doc_Adicional(data.StrConceptoDocAdicional);
 		} catch (e) {
 
@@ -3452,6 +3476,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		Set_Documento_Bodega_D(configuracion_transaccion_documento.defecto_bodega_d);
 		Set_Documento_Pedido("");
 		Set_Documento_transaccion_ref(configuracion_transaccion_documento.defecto_transaccion);
+		Set_Documento_CboDocumentoClase("");
+
 		//$('#txt_filtro_Documento_transaccion_ref').val(0);
 		//txt_hgi_Documento_transaccion_ref = 0;
 
@@ -3694,6 +3720,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			IntTotalesManual: txt_hgi_documento_totales_manuales,
 			IntRetFte: (txt_hgi_documento_totales_manuales == 1) ? $("#txtDocumento_RteFte").dxNumberBox("instance").option().value : 0,
 			IntRetIva: (txt_hgi_documento_totales_manuales == 1) ? $("#txtDocumento_RetIva").dxNumberBox("instance").option().value : 0,
+			StrClase: txt_hgi_Documento_CboDocumentoClase
 		});
 
 		if (txt_hgi_Documento_idSeguridad == "" || txt_hgi_Documento_idSeguridad == undefined) {
@@ -3881,6 +3908,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			disabled: !datos.documento_referencia
 		});
 
+		//Clase
+		if (datos.encabezado_maneja_clase) {
+			Desbloquear_Documento_CboDocumentoClase();
+			Set_Documento_CboDocumentoClase(datos.defecto_Clase);
+		} else {
+			Bloquear_Documento_CboDocumentoClase();
+			Set_Documento_CboDocumentoClase("0");
+			$("#txt_filtro_Documento_CboDocumentoClase").val("0");
+			txt_hgi_Documento_CboDocumentoClase = "0";
+		}
+
 		if (datos.codigo_transaccion_aux) {
 			//Por el momento, asigno la misma data de transacciones a transacción aux
 			Actualiza_Maestro_Documento_transaccion_ref(Datos_hgi_Documento_Transaccion);
@@ -4056,308 +4094,308 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	function TeclaEnterDocumento(campo) {
 		var intervalo_cambio = 100;
 		switch (campo) {
-			case "txt_filtro_Documento_Tercero":
+			//case "txt_filtro_Documento_Tercero":
 
-				if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
-					setTimeout(function () { $('#txt_filtro_Documento_Vendedor').focus(); }, intervalo_cambio);
-					break;
-				}
+			//	if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_Vendedor').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
 
-				if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
-					setTimeout(function () { $('#txt_filtro_Documento_Bodega').focus(); }, intervalo_cambio);
-					break;
-				}
-				if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
-					setTimeout(function () { $('#txt_filtro_Documento_Bodega_D').focus(); }, intervalo_cambio);
-					break;
-				}
-				if (configuracion_transaccion_documento.encabezado_captura_cartera) {
-					setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
-					break;
-				}
-				if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
-					setTimeout(function () { $('#txt_filtro_Documento_Pedido').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a transaccion referencia
-				if (configuracion_transaccion_documento.codigo_transaccion_aux) {
-					setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a documento referencia
-				if (configuracion_transaccion_documento.documento_referencia) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a fecha documento
-				if (configuracion_transaccion_documento.fecha_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a fecha vence
-				if (configuracion_transaccion_documento.fecha_vence) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a plazo
-				if (configuracion_transaccion_documento.plazo_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a Descuento
-				if (configuracion_transaccion_documento.descuento) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
-					break;
-				}
+			//	if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_Bodega').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_Bodega_D').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	if (configuracion_transaccion_documento.encabezado_captura_cartera) {
+			//		setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_Pedido').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a transaccion referencia
+			//	if (configuracion_transaccion_documento.codigo_transaccion_aux) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a documento referencia
+			//	if (configuracion_transaccion_documento.documento_referencia) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a fecha documento
+			//	if (configuracion_transaccion_documento.fecha_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a fecha vence
+			//	if (configuracion_transaccion_documento.fecha_vence) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a plazo
+			//	if (configuracion_transaccion_documento.plazo_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a Descuento
+			//	if (configuracion_transaccion_documento.descuento) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
 
-				break;
-			case "txt_filtro_Documento_Vendedor":
+			//	break;
+			//case "txt_filtro_Documento_Vendedor":
 
-				if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
-					setTimeout(function () { $('#txt_filtro_Documento_Bodega').focus(); }, intervalo_cambio);
-					break;
-				}
-				if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
-					setTimeout(function () { $('#txt_filtro_Documento_Bodega_D').focus(); }, intervalo_cambio);
-					break;
-				}
-				if (configuracion_transaccion_documento.encabezado_captura_cartera) {
-					setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
-					break;
-				}
-				if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
-					setTimeout(function () { $('#txt_filtro_Documento_Pedido').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a transaccion referencia
-				if (configuracion_transaccion_documento.codigo_transaccion_aux) {
-					setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a documento referencia
-				if (configuracion_transaccion_documento.documento_referencia) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a fecha documento
-				if (configuracion_transaccion_documento.fecha_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a fecha vence
-				if (configuracion_transaccion_documento.fecha_vence) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a plazo
-				if (configuracion_transaccion_documento.plazo_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a Descuento
-				if (configuracion_transaccion_documento.descuento) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
-					break;
-				}
+			//	if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_Bodega').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_Bodega_D').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	if (configuracion_transaccion_documento.encabezado_captura_cartera) {
+			//		setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_Pedido').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a transaccion referencia
+			//	if (configuracion_transaccion_documento.codigo_transaccion_aux) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a documento referencia
+			//	if (configuracion_transaccion_documento.documento_referencia) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a fecha documento
+			//	if (configuracion_transaccion_documento.fecha_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a fecha vence
+			//	if (configuracion_transaccion_documento.fecha_vence) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a plazo
+			//	if (configuracion_transaccion_documento.plazo_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a Descuento
+			//	if (configuracion_transaccion_documento.descuento) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
 
-				break;
-			case "txt_filtro_Documento_Bodega":
-				if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
-					setTimeout(function () { $('#txt_filtro_Documento_Bodega_D').focus(); }, intervalo_cambio);
-					break;
-				}
-				if (configuracion_transaccion_documento.encabezado_captura_cartera) {
-					setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
-					break;
-				}
-				if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
-					setTimeout(function () { $('#txt_filtro_Documento_Pedido').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a transaccion referencia
-				if (configuracion_transaccion_documento.codigo_transaccion_aux) {
-					setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a documento referencia
-				if (configuracion_transaccion_documento.documento_referencia) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a fecha documento
-				if (configuracion_transaccion_documento.fecha_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a fecha vence
-				if (configuracion_transaccion_documento.fecha_vence) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a plazo
-				if (configuracion_transaccion_documento.plazo_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a Descuento
-				if (configuracion_transaccion_documento.descuento) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
-					break;
-				}
+			//	break;
+			//case "txt_filtro_Documento_Bodega":
+			//	if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_Bodega_D').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	if (configuracion_transaccion_documento.encabezado_captura_cartera) {
+			//		setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_Pedido').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a transaccion referencia
+			//	if (configuracion_transaccion_documento.codigo_transaccion_aux) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a documento referencia
+			//	if (configuracion_transaccion_documento.documento_referencia) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a fecha documento
+			//	if (configuracion_transaccion_documento.fecha_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a fecha vence
+			//	if (configuracion_transaccion_documento.fecha_vence) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a plazo
+			//	if (configuracion_transaccion_documento.plazo_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a Descuento
+			//	if (configuracion_transaccion_documento.descuento) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
 
-				break;
-			case "txtDocumento_Cartera":
-				if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
-					setTimeout(function () { $('#txt_filtro_Documento_Pedido').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a transaccion referencia
-				if (configuracion_transaccion_documento.codigo_transaccion_aux) {
-					setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a documento referencia
-				if (configuracion_transaccion_documento.documento_referencia) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a fecha documento
-				if (configuracion_transaccion_documento.fecha_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a fecha vence
-				if (configuracion_transaccion_documento.fecha_vence) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a plazo
-				if (configuracion_transaccion_documento.plazo_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a Descuento
-				if (configuracion_transaccion_documento.descuento) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
-					break;
-				}
+			//	break;
+			//case "txtDocumento_Cartera":
+			//	if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_Pedido').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a transaccion referencia
+			//	if (configuracion_transaccion_documento.codigo_transaccion_aux) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a documento referencia
+			//	if (configuracion_transaccion_documento.documento_referencia) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a fecha documento
+			//	if (configuracion_transaccion_documento.fecha_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a fecha vence
+			//	if (configuracion_transaccion_documento.fecha_vence) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a plazo
+			//	if (configuracion_transaccion_documento.plazo_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a Descuento
+			//	if (configuracion_transaccion_documento.descuento) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
 
-				break;
-			case "txt_filtro_Documento_Pedido":
-				//Foco a transaccion referencia
-				if (configuracion_transaccion_documento.codigo_transaccion_aux) {
-					setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a documento referencia
-				if (configuracion_transaccion_documento.documento_referencia) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a fecha documento
-				if (configuracion_transaccion_documento.fecha_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a fecha vence
-				if (configuracion_transaccion_documento.fecha_vence) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a plazo
-				if (configuracion_transaccion_documento.plazo_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a Descuento
-				if (configuracion_transaccion_documento.descuento) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
-					break;
-				}
+			//	break;
+			//case "txt_filtro_Documento_Pedido":
+			//	//Foco a transaccion referencia
+			//	if (configuracion_transaccion_documento.codigo_transaccion_aux) {
+			//		setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a documento referencia
+			//	if (configuracion_transaccion_documento.documento_referencia) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a fecha documento
+			//	if (configuracion_transaccion_documento.fecha_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a fecha vence
+			//	if (configuracion_transaccion_documento.fecha_vence) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a plazo
+			//	if (configuracion_transaccion_documento.plazo_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a Descuento
+			//	if (configuracion_transaccion_documento.descuento) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
 
-				break;
-			case "txt_filtro_Documento_transaccion_ref":
-				//Foco a documento referencia
-				if (configuracion_transaccion_documento.documento_referencia) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a fecha documento
-				if (configuracion_transaccion_documento.fecha_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a fecha vence
-				if (configuracion_transaccion_documento.fecha_vence) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a plazo
-				if (configuracion_transaccion_documento.plazo_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a Descuento
-				if (configuracion_transaccion_documento.descuento) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
-					break;
-				}
+			//	break;
+			//case "txt_filtro_Documento_transaccion_ref":
+			//	//Foco a documento referencia
+			//	if (configuracion_transaccion_documento.documento_referencia) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a fecha documento
+			//	if (configuracion_transaccion_documento.fecha_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a fecha vence
+			//	if (configuracion_transaccion_documento.fecha_vence) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a plazo
+			//	if (configuracion_transaccion_documento.plazo_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a Descuento
+			//	if (configuracion_transaccion_documento.descuento) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
 
-				break;
-			case "txtDocumento_Referencia":
-				//Foco a fecha documento
-				if (configuracion_transaccion_documento.fecha_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a fecha vence
-				if (configuracion_transaccion_documento.fecha_vence) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a plazo
-				if (configuracion_transaccion_documento.plazo_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a Descuento
-				if (configuracion_transaccion_documento.descuento) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
-					break;
-				}
+			//	break;
+			//case "txtDocumento_Referencia":
+			//	//Foco a fecha documento
+			//	if (configuracion_transaccion_documento.fecha_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a fecha vence
+			//	if (configuracion_transaccion_documento.fecha_vence) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a plazo
+			//	if (configuracion_transaccion_documento.plazo_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a Descuento
+			//	if (configuracion_transaccion_documento.descuento) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
 
-				break;
-			case "txtDocumento_Fecha":
-				//Foco a fecha vence
-				if (configuracion_transaccion_documento.fecha_vence) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a plazo
-				if (configuracion_transaccion_documento.plazo_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a Descuento
-				if (configuracion_transaccion_documento.descuento) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
-					break;
-				}
+			//	break;
+			//case "txtDocumento_Fecha":
+			//	//Foco a fecha vence
+			//	if (configuracion_transaccion_documento.fecha_vence) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha_Vence"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a plazo
+			//	if (configuracion_transaccion_documento.plazo_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a Descuento
+			//	if (configuracion_transaccion_documento.descuento) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
 
-				break;
-			case "txtDocumento_Fecha_Vence":
-				//Foco a plazo
-				if (configuracion_transaccion_documento.plazo_doc) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
-					break;
-				}
-				//Foco a Descuento
-				if (configuracion_transaccion_documento.descuento) {
-					setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
-					break;
-				}
+			//	break;
+			//case "txtDocumento_Fecha_Vence":
+			//	//Foco a plazo
+			//	if (configuracion_transaccion_documento.plazo_doc) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Plazo"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
+			//	//Foco a Descuento
+			//	if (configuracion_transaccion_documento.descuento) {
+			//		setTimeout(function () { $('input[accesskey="txtDocumento_Descuento"]').focus(); }, intervalo_cambio);
+			//		break;
+			//	}
 
-				break;
+			//	break;
 			case "txtDocumento_Plazo":
 				//Foco a Descuento
 				if (configuracion_transaccion_documento.descuento) {
@@ -4466,7 +4504,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				setTimeout(function () { $('#BtnGuardarDocumento').focus(); }, intervalo_cambio);
 				break;
 			default:
-				setTimeout(function () { $('#BtnGuardarDocumento').focus(); }, intervalo_cambio);
+				//setTimeout(function () { $('#BtnGuardarDocumento').focus(); }, intervalo_cambio);
 		}
 	}
 
@@ -4819,6 +4857,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			$("#txtDocumento_Referencia").dxNumberBox({ tabIndex: index });
 			index += 1;
 		}
+		//Clase
+		if (configuracion_transaccion_documento.encabezado_maneja_clase) {
+			Actualiza_TabIndex_Documento_CboDocumentoClase(index);
+			index += 1;
+		}
+
 		//fecha documento
 		if (configuracion_transaccion_documento.fecha_doc) {
 			$("#txtDocumento_Fecha").dxDateBox({ tabIndex: index });
@@ -4976,6 +5020,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$scope.TeclaEnterDocumentoSucursalCtrl = function (data) {
 		TeclaEnterDocumento("txt_filtro_Documento_Sucursal");
 	}
+
+	$scope.TeclaEnterCboDocumentoClaseCtrl = function (data) {
+		TeclaEnterDocumento("txt_filtro_Documento_CboDocumentoClase");
+	}
+
 
 	$scope.TeclaEnterDocumentoCcostolCtrl = function (data) {
 		TeclaEnterDocumento("txt_filtro_Documento_Ccosto");
@@ -6302,6 +6351,12 @@ function TeclaEnterDocumentoMoneda() {
 function TeclaEnterDocumentoSucursal() {
 	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoSucursalCtrl(txt_hgi_Documento_Sucursal);
 }
+
+function TeclaEnterCboDocumentoClase() {
+	angular.element('#DocumentosGestionController').scope().TeclaEnterCboDocumentoClaseCtrl(txt_hgi_Documento_CboDocumentoClase);
+}
+
+
 
 function TeclaEnterDocumentoCcosto() {
 	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoCcostoCtrl(txt_hgi_Documento_Ccosto);

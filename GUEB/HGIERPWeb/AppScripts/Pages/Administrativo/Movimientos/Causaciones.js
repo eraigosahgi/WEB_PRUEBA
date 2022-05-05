@@ -850,8 +850,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 		}
 	});
 
-
-
 	//Tercero
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Tercero",
@@ -863,7 +861,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Seguridad: "IdSeguridad",
-		Nombre_Function: "TeclaEnterDocumentoTerceros();",
+		Nombre_Function: "TeclaEnterDocumentoCausacionesTerceros();",
 		Grupo_Validacion: "ValidarGestionDocumento"
 	}
 	).then(function (Datos) {
@@ -3472,7 +3470,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 		$("#txtDocumentoCausacion").focus();
 	}
 	//Tecla Enter Terceros
-	$scope.TeclaEnterDocumentoTercerosCtrl = function (data) {
+	$scope.TeclaEnterDocumentoCausacionesTercerosCtrl = function (data) {
 
 		if (data != "0" && txt_hgi_Documento == "" || txt_hgi_Documento == undefined) {
 			SrvTerceros.ObtenerIdentificacion(txt_hgi_Documento_Tercero).then(function (datosv) {
@@ -4259,8 +4257,8 @@ function TeclaEnterDocumentoCausacionTransacciones() {
 }
 
 //Tecla Enter Tercero
-function TeclaEnterDocumentoTerceros() {
-	angular.element('#DocumentosCausacionesGestionController').scope().TeclaEnterDocumentoTercerosCtrl(txt_hgi_Documento_Tercero);
+function TeclaEnterDocumentoCausacionesTerceros() {
+	angular.element('#DocumentosCausacionesGestionController').scope().TeclaEnterDocumentoCausacionesTercerosCtrl(txt_hgi_Documento_Tercero);
 }
 
 //TeclaEnterDocumentosCausacionesucursal

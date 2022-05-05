@@ -46,12 +46,12 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
     </Reference>
-    <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\HGIErp.dll</HintPath>
+    <Reference Include="HGIErp">
+      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
     </Reference>
-    <Reference Include="HgiNetAdministrativo">
-      <HintPath>..\..\HgiNetAdministrativo.exe</HintPath>
+    <Reference Include="HgiNetAdministrativo, Version=2022.1.2.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\HgiNetAdministrativo.exe</HintPath>
     </Reference>
     <Reference Include="HGInetFeAPI, Version=2020.3.0.1, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>

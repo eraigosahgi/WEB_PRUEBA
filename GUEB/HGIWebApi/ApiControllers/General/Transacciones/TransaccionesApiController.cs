@@ -914,7 +914,9 @@ namespace HGIWebApi.ApiControllers
 					encabezado_maneja_sucursal = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSucursal == 1) ? true : false,
 					encabezado_maneja_ccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManCCosto == 1) ? true : false,
 					encabezado_maneja_Subccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSubCCosto == 1) ? true : false,
-
+					//Clase
+					encabezado_maneja_clase = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManClase == 1) ? true : false,
+					
 					//habilita el vendedor en el documento
 					encabezado_maneja_Vendedor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntVendedor == 1) ? true : false,
 

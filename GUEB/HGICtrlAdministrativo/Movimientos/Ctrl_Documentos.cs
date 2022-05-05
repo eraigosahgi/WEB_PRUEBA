@@ -120,7 +120,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrSubCCosto = (!string.IsNullOrWhiteSpace(objeto.StrSubCCosto) || !objeto.StrSubCCosto.Equals("0")) ? objeto.StrSubCCosto : "0";
 				objeto.StrSucursal = (!string.IsNullOrWhiteSpace(objeto.StrSucursal) || !objeto.StrSucursal.Equals("0")) ? objeto.StrSucursal : "0";
 				objeto.StrCampo1 = "0";
-				objeto.StrClase = "0";
+				objeto.StrClase = (!string.IsNullOrWhiteSpace(objeto.StrClase) || !objeto.StrClase.Equals("0")) ? objeto.StrClase : "0";
 				objeto.StrLocal = "0";
 				objeto.StrFacturaECufe = "0";
 				objeto.IntPasoCupo = 0;
@@ -365,6 +365,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.IntRetIva = (objeto.IntRetIva > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetIva : 0;
 					objeto_bd.IntTotalesManual = objeto.IntTotalesManual;
 					objeto_bd.StrDVendedor = objeto.StrDVendedor;
+					objeto_bd.StrClase = (objeto.StrClase == "") ? "0" : objeto.StrClase;
 
 					RecalcularValores(objeto_bd);
 

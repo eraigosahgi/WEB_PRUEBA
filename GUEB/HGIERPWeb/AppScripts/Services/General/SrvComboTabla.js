@@ -18,7 +18,7 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 
 .service('SrvComboTabla', function ($location, $q) {
 	this.ObtenerFiltro = function (data) {
-		var Titulo, Nombre, Icono, Tecla, urlapi, urlapi2, urlapi3, Campo_Codigo, Campo_Descripcion, Campo_Seguridad, ValidarVacio, index, LargoCodigo, LargoTexto, Nombre_Function, Ocultar_Lista, Grupo_Validacion, TextoLibre, Valor, Contenedor, Parametro,Accesskey;
+		var Titulo, Nombre, Icono, Tecla, urlapi, urlapi2, urlapi3, Campo_Codigo, Campo_Descripcion, Campo_Seguridad, ValidarVacio, index, LargoCodigo, LargoTexto, Nombre_Function, Ocultar_Lista, Grupo_Validacion, TextoLibre, Valor, Contenedor, Parametro, Accesskey;
 
 
 		Titulo = (data.Titulo == undefined || data.Titulo == "") ? data.Nombre : data.Titulo;
@@ -45,8 +45,7 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 		Nombre_Function = Nombre_Function.replace('();', '');
 		Contenedor = (data.Contenedor == undefined) ? "r" : data.Contenedor;
 		Parametro = (data.Parametro == undefined) ? "" : data.Parametro;
-		Accesskey = (data.Accesskey == undefined) ? "" : data.Accesskey;
-		//if(Datos_Control!=undefined){Actualiza_Maestro_' + Nombre + '(Datos_Control)} 
+		Accesskey = (data.Accesskey == undefined) ? "" : data.Accesskey;		
 		var Datos_hgi_full = {
 			Titulo: Titulo,
 			Nombre: Nombre,
@@ -186,14 +185,7 @@ function Set_hgi_datos(Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguridad, t
 	if (datos.Valor !== "") {
 		if (Obtener_hgi((Valor == "") ? txt_hgi : Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos, nombre_funcion)) {
 
-			//console.log("Existe");
-			//$('#txt_filtro_Proveedor').val(Valor);
-			//txt_hgi_Proveedor = Valor;
-			//try {
-			//	$('#txt_lista_Proveedor').dxSelectBox({ value: Valor });
-			//} catch (e) {
-
-			//}
+			
 		} else {
 
 			var ruta_url = sessionStorage.getItem("RutaServicios") + datos.urlapi3 + Valor + "&valida_permiso=false";
@@ -290,8 +282,6 @@ function Obtener_hgi(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegurida
 	$("[aria-label='Filter cell']").attr('tabindex', 200);
 
 	//console.log("Obtener_hgi");
-
-
 	try {
 		datos.Valor = Codigo;
 
@@ -324,7 +314,7 @@ function Obtener_hgi(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegurida
 					try {
 						//$('#txt_lista_' + datos.Nombre).dxSelectBox({ value: txt_hgi });
 						var descripcion = datos.Campo_Descripcion;
-						$('#txt_Descripcion_' + datos.Nombre).val(Datos_hgi[i][descripcion]);
+						$('#txt_Descripcion_' + datos.Nombre).val(Datos_hgi[i][descripcion]);						
 						try {
 							$('#txt_lista_' + datos.Nombre).dxSelectBox({ placeholder: "" });
 						} catch (e) {
@@ -337,8 +327,7 @@ function Obtener_hgi(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegurida
 					valor_ubicado = true;
 					if (tecla_enter_hgi == false) {
 						tecla_enter_hgi = true;
-						//JF $('#txt_filtro_' + datos.Nombre).focus();
-						//console.log("index: ", datos.index);
+						
 						envia_foco_al_siguiente_campo(datos.index);
 
 					}
@@ -388,16 +377,21 @@ function Campo_Valido(datos, valor, nombre_funcion) {
 		$('#' + datos.Nombre).removeClass('dx-invalid');
 		$('#txt_filtro_' + datos.Nombre).attr('placeholder', '');
 		$('#txt_filtro_' + datos.Nombre).val(valor);
+		$('#txt_Descripcion_' + datos.Nombre).attr("title", $('#txt_Descripcion_' + datos.Nombre).val());		
+		$('#ComboTabla_' + datos.Nombre).attr("title", $('#txt_Descripcion_' + datos.Nombre).val());
 		setTimeout(function () {
 			try {
 				if (datos.Nombre_Function != "" && datos.Nombre_Function != undefined) {
 
 					nombre_funcion(datos.Parametro, valor);
+
 				}
 			} catch (e) {
 
 			}
-		}, 500);
+			$('#txt_Descripcion_' + datos.Nombre).attr("title", $('#txt_Descripcion_' + datos.Nombre).val());
+			$('#ComboTabla_' + datos.Nombre).attr("title", $('#txt_Descripcion_' + datos.Nombre).val());
+		}, 600);
 	} catch (e) {
 
 	}
@@ -412,6 +406,7 @@ function Campo_Invalido(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegur
 		$('#txt_lista_' + datos.Nombre).dxSelectBox({ placeholder: 'Debe indicar ' + datos.Titulo });
 		$('#txt_lista_' + datos.Nombre).dxSelectBox({ value: '' });
 		$('#txt_filtro_' + datos.Nombre).val("");
+		$('#txt_Descripcion_' + datos.Nombre).attr("title", "");
 		setTimeout(function () {
 			if (!datos.Campo_es_Filtro) {
 

@@ -299,14 +299,14 @@ var FormatoHgi = {
 
 
 
-//Texto seleccionado al tener Foco
-$("input[type=text]").focus(function () {
-	this.select();
-});
-//Texto seleccionado al tener Foco
-$("input[type=number]").focus(function () {
-	this.select();
-});
+////Texto seleccionado al tener Foco
+//$("input[type=text]").focus(function () {
+//	this.select();
+//});
+////Texto seleccionado al tener Foco
+//$("input[type=number]").focus(function () {
+//	this.select();
+//});
 
 
 function LoadSwalBasic(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton) {

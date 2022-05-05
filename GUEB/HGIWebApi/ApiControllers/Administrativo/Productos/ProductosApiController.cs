@@ -793,6 +793,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 				List<TblProductos> productos = new List<TblProductos>();
 
+				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+				proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
 				string codigo_producto = FworkHgi.Cl_FuncionesBD.GetProductoItem(item);
 				
 				if (!string.IsNullOrEmpty(codigo_producto))
@@ -802,6 +805,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					if (tabla_producto == null)
 					{
 						codigo_producto = string.Empty;
+					}else
+					{
+						codigo_producto = tabla_producto.StrIdProducto;
 					}
 				}
 
