@@ -302,11 +302,42 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 						{
 							r.FechaEnv = string.Empty;
 						}
-						r.Pagos = Convert.ToDecimal(registro["Pagos"].ToString());
-						r.Deducciones = Convert.ToDecimal(registro["Deducciones"].ToString());
-						r.NetoPagado = Convert.ToDecimal(registro["NetoPagado"].ToString());
+						
 						r.VariacionNomina = Convert.ToBoolean(registro["VariacionNomina"].ToString());
 						r.Mensaje = registro["Mensaje"].ToString();
+
+						try
+						{
+							r.Pagos = Convert.ToDecimal(registro["Pagos"].ToString());
+							r.Deducciones = Convert.ToDecimal(registro["Deducciones"].ToString());
+							r.NetoPagado = Convert.ToDecimal(registro["NetoPagado"].ToString());
+						}
+						catch (Exception)
+						{
+
+							ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+							string condicion = string.Format("Empleado = '{0}' And Documento = {1}", registro["Empleado"].ToString(), registro["Documento"].ToString());
+
+							DataTable datos = registros.Select(condicion).CopyToDataTable();
+
+							Ctrl_NominaE controlador_nomina = new Ctrl_NominaE(auth);
+
+							DataTable tabla = new DataTable();
+
+							tabla = controlador_nomina.ActualizarAjuste(datos);
+
+							DataTable nueva_tabla = tabla.Select(condicion).CopyToDataTable();
+
+							foreach (DataRow registro_act in nueva_tabla.Rows)
+							{
+								r.Pagos = Convert.ToDecimal(registro_act["Pagos"].ToString());
+								r.Deducciones = Convert.ToDecimal(registro_act["Deducciones"].ToString());
+								r.NetoPagado = Convert.ToDecimal(registro_act["NetoPagado"].ToString());
+							}
+
+							r.Mensaje = string.Format("Valores Actualizados - {0}", r.Mensaje);
+						}
 
 						Lista_RespuestaDocumentoNominaElectronica.Add(r);
 
