@@ -31,44 +31,42 @@
 
 
                         <div id="summary_Movimiento"></div>
-                        <div class="dx-field">
-                            <div class="col-md-12 text-right" style="z-index: 9; margin-right:50px; margin-top:50px;">
-                                <div id="BtnImportar"></div>
+                        <div class="col-md-5 text-right" style="z-index: 9; margin-top:20px;">
+                            <div class="col-md-8 text-right" style="z-index: 9; margin-right:50px; margin-top:50px;">
+                                <!--<div><a title="Descargar la estructura del archivo" class="navbar-nav-link" href="#" target="_blank"><i id="BtnDescargar_Estructura" style="margin-left:70px; float: left; margin-top:10px; font-weight: normal; font-size: 14px; font-family: 'Helvetica Neue', 'Segoe UI', 'Helvetica',"></i></a></div>-->
+                                <span class="d-inline-block" tabindex="0" data-toggle="tooltip" title="Descargar la estructura del archivo">
+                                    <!--<a href="#" target="_blank"  title="Descargar la estructura del archivo" id="BtnDescargarEstructura"></a>-->
+                                    <a id="BtnDescargarEstructura" class="navbar-nav-link" href="#" target="_blank"></a>
+                                </span>
+
+
+                                <style>
+                                    #BtnDescargarEstructura {
+                                        cursor: pointer;
+                                        margin-top: 80px;
+                                        margin-top: 20px;
+                                        margin-right: 120px;
+                                        margin-top: 25px;
+                                    }
+
+                                        #BtnDescargarEstructura :hover {
+                                            color: black;
+                                        }
+                                </style>
+
+                                <div id="BtnImportar" style="margin-top: -60px;"></div>
+
+
+
                             </div>
-                            <br />
                         </div>
 
                     </div>
-
-                    <!--<div class="row" style="margin-top:3%">
-                        <div class="col-md-10">
-                            <div class="dx-fieldset">
-                                <div class="dx-field">
-                                    <!--<div class="dx-field-label">Ruta</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtRuta"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-2">
-                            <input id="InputImportarRuta" type="file" accept="text/xls" name="InputImportarRuta" style="display: none;" />
-                            <div id="BtnRuta1"></div>
-                        </div>
-
-
-                    </div>-->
 
                 </div>
 
             </div>
 
-            <!--<div class="col-md-4">
-                <label class="font-weight-semibold">Fomato Destino/Origen</label>
-                <div class="dropdown-divider mb-2" style="margin-top:-2%; width:auto"></div>
-                <div id="TxtMovimiento_Formato"></div>
-            </div>-->
 
         </div>
 

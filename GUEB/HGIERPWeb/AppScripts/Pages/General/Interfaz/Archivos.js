@@ -168,6 +168,12 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
         },
 
+        //}).dxValidator({
+        //    validationGroup: ValidarGestionArchivos,
+        //    validationRules: [{
+        //        type: "required",
+        //        message: "Es obligatorio seleccionar el archivo para importar."
+        //    }]
     });
 
 
@@ -181,9 +187,65 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
     });
 
 
+    $("#BtnDescargar_Estructura").dxButton({
+        tabIndex: 5,
+        text: "Descargar",
+        icon: "arrowdown",
+        //type: "default",
+        validationGroup: ValidarGestionArchivos,
+        onClick: function (e) {
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                {
+
+                    var link_manual = document.getElementById("BtnDescargar_Estructura");
 
 
-    $("#BtnGenerar").dxButton({
+                    if (Datos_Archivos_tabla_afectar == "TblTerceros") {
+
+                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraTerceros.xls";
+
+
+                    } else if (Datos_Archivos_tabla_afectar == "TblProductos") {
+
+                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraArchivoPlanoProductos.xls";
+
+                    } else if (Datos_Archivos_tabla_afectar == "TblComprobantes") {
+
+                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/Comprobantes.xls";
+
+                    }
+                    else if (Datos_Archivos_tabla_afectar == "TblPlanContablePCGA") {
+
+                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraPlandeCuentas.xls";
+
+                    }
+                    else if (Datos_Archivos_tabla_afectar = "TblPlanContableNIIF") {
+
+
+                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraPlandeCuentas.xls";
+
+                    }
+
+                    else if (Datos_Archivos_tabla_afectar == "TblEmpleados") {
+
+                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraEmpleados.xls";
+
+                    } else if (Datos_Archivos_tabla_afectar == "TblConceptosNom") {
+
+                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/ConceptosNom.xls";
+                    }
+
+                }
+
+            }
+
+        }
+
+
+    });
+
+    $("#BtnArchivos_Generar").dxButton({
         tabIndex: 5,
         text: "Generar",
         icon: "save",
@@ -248,7 +310,7 @@ var datos_operacion = ["Importar"];
 var datos_formato = ["Excel (.xls"];
 
 
-var Maestro_opciones = ["Terceros", "Productos", "Transacciones", "Comprobantes", "PlanContable"];
+var Maestro_opciones = ["Terceros", "Productos", "Comprobantes", "PlanContable"];
 
 if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
@@ -282,13 +344,6 @@ function Maestros_Tablas(Maestro_opciones) {
                 Datos_Archivos_tabla_afectar = "TblProductos"
 
                 break;
-
-            case "Transacciones":
-
-                Datos_Archivos_tabla_afectar = "TblTransacciones"
-
-                break;
-
 
             case "Comprobantes":
 

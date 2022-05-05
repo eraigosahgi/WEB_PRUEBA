@@ -90,6 +90,41 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
     });
 
 
+    $("#BtnDescargarEstructura").dxButton({
+        tabIndex: 5,
+        text: "Descargar",
+        icon: 'arrowdown',
+        //type: "search",
+        validationGroup: ValidarGestionMovimiento,
+        onClick: function (e) {
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                {
+
+                    var link_manual = document.getElementById("BtnDescargarEstructura");
+
+                    if (Datos_Movimiento_TipoArchivo == undefined || Datos_Movimiento_TipoArchivo == 2) {
+
+                        Datos_Movimiento_TipoArchivo = 2;
+
+                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraImportacionDocumentosFormatoNuevo.pdf";
+
+
+                    } else if (Datos_Movimiento_TipoArchivo == 3) {
+
+                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraImportacionDocumentos.pdf";
+
+                    }
+
+                }
+
+            }
+
+        }
+
+
+    })
+
     $("#BtnImportar").dxButton({
         tabIndex: 5,
         text: "Importar",
@@ -104,7 +139,7 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
 
                     if (Datos_Movimiento_TipoArchivo == null || Datos_Movimiento_TipoArchivo == undefined) {
 
-                        Datos_Movimiento_TipoArchivo = 1;
+                        Datos_Movimiento_TipoArchivo = 2;
 
 
                         SrvMovimiento.Importar(Datos_Movimiento_Ruta, Datos_Movimiento_TipoArchivo).then(function (data) {
