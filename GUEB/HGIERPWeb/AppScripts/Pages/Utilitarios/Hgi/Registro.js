@@ -6,30 +6,33 @@ app.controller('RegistroHgiController', function RegistroHgiController($scope, $
 	$('#lbltituloPagina').text("Registro de Aplicativos");
 	$('#lblRutaPagina').text("Registro");
 
-	$("#summary_RegistroHgi").dxValidationSummary({ validationGroup: GrupoValidarTerceroGestion });
+	var ValidarUtilitariosRegistro = "ValidarGestionFormatos";
+	$("#summary_RegistroHgi").dxValidationSummary({ validationGroup: ValidarUtilitariosRegistro });
 
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Tercero",
-		Nombre: "Tercero",
-		urlapi: '/api/Terceros/Consultar?valida_permiso=false',
-		ValidarVacio: true,
-		index: 1,
-		LargoCodigo: 4,
-		LargoTexto: 8,
-		Campo_Seguridad: "IdSeguridad",
-		EsFiltro: true,
-		Grupo_Validacion: GrupoValidarRegistroHgi
-	}
-	).then(function (Datos) {
-		$scope.txtIdEmpresa_Registro = Datos;
+	var identificacion_tercero = "";
+
+
+	$('#txtIdEmpresa_Registro').dxTextBox({
+		placeholder: "Ingrese la identificación del Tercero",
+		showClearButton: true,
+		onValueChanged(data) {
+			identificacion_tercero = data.value;
+		}
+	}).dxValidator({
+		validationGroup: ValidarUtilitariosRegistro,
+		validationRules: [{
+			type: "required",
+			message: "El campo es requerido."
+		}]
 	});
+
 
 	$("#BtnActualizarLicencia").dxButton({
 		tabIndex: 2,
 		icon: 'user',
 		text: "Actualizar por Tercero",
 		type: "default",
-		validationGroup: GrupoValidarRegistroHgi,
+		validationGroup: ValidarUtilitariosRegistro,
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
@@ -50,7 +53,7 @@ app.controller('RegistroHgiController', function RegistroHgiController($scope, $
 
 	function ActualizarLicencia() {
 
-		SrvLicenciamiento.ValidacionLicencia(txt_hgi_Tercero, true).then(function (response) {
+		SrvLicenciamiento.ValidacionLicencia(identificacion_tercero, true).then(function (response) {
 			LoadSwalBasic('success', 'Notificación', 'Licencia actualizada correctamente.', 'btn btn-success', 'Aceptar');
 		}, function errorCallback(response) {
 			$('#wait').hide();
