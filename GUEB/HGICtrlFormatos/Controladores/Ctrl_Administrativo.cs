@@ -70,7 +70,7 @@ namespace HGICtrlFormatos
 					case TipoFormato.Documentos:
 
 						DataSet ds = new DataSet();
-						
+
 						//Obtiene los datos en BD
 						DataTable data_documentos = GetSqlDocumentos(codigo_transaccion, numero_documento, cod_formato);
 						DataTable data_detalles = GetSqlDetalleDocumento(codigo_transaccion, numero_documento, "", cod_formato, false);
@@ -89,7 +89,11 @@ namespace HGICtrlFormatos
 					case TipoFormato.Pagos:
 
 						dt = GetSqlPago(codigo_transaccion, numero_documento, cod_formato);
-						report.DataSource = dt;
+
+						if (dt.Rows.Count > 0)
+							report.DataSource = dt;
+						else
+							throw new ApplicationException("El documento no contiene datos.");
 
 						break;
 
