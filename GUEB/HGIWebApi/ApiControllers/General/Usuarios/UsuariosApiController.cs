@@ -331,6 +331,7 @@ namespace HGIWebApi.ApiControllers
                             Usuario.StrNombre,
                             Usuario.StrClave,
                             Usuario.StrMail,
+                            Usuario.StrVendedor,
                             Usuario.IntEstadoUsuario,
                         })
                     };
@@ -394,6 +395,7 @@ namespace HGIWebApi.ApiControllers
                         Usuario.StrNombre,
                         Usuario.StrClave,
                         Usuario.StrMail,
+                        Usuario.StrVendedor,
                         Usuario.IntEstadoUsuario,
                     }
                 });
@@ -448,6 +450,7 @@ namespace HGIWebApi.ApiControllers
                         Usuario.StrNombre,
                         Usuario.StrClave,
                         Usuario.StrMail,
+                        Usuario.StrVendedor,
                         Usuario.IntEstadoUsuario,
                     }
                 };
@@ -494,6 +497,7 @@ namespace HGIWebApi.ApiControllers
                         Usuario.StrNombre,
                         Usuario.StrClave,
                         Usuario.StrMail,
+                        Usuario.StrVendedor,
                         Usuario.IntEstadoUsuario,
                     }
                 };
@@ -546,6 +550,7 @@ namespace HGIWebApi.ApiControllers
                         Usuario.StrNombre,
                         Usuario.StrClave,
                         Usuario.StrMail,
+                        Usuario.StrVendedor,
                         Usuario.IntEstadoUsuario,
                     }
                 };
@@ -627,6 +632,8 @@ namespace HGIWebApi.ApiControllers
 
         }
 
+
+
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Usuarios/NumUsuariosConectados")]
@@ -674,7 +681,7 @@ namespace HGIWebApi.ApiControllers
 
                 //Administrativo
                 List<TblUsuarios> tabla_Usuario = _usuario.UsuariosConectadosAd(auth.App_Usuario);
-              
+
                 foreach (var item in tabla_Usuario)
                 {
                     Obj_UsuariosConectados = new UsuariosConectados();
