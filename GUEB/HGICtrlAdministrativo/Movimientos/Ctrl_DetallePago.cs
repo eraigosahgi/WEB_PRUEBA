@@ -143,6 +143,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrTercero = (string.IsNullOrEmpty(objeto.StrTercero)) ? "0" : objeto.StrTercero;
 				objeto.StrCuentaPCGA = (string.IsNullOrEmpty(objeto.StrCuentaPCGA)) ? "0" : objeto.StrCuentaPCGA;
 				objeto.StrCuentaNIIF = (string.IsNullOrEmpty(objeto.StrCuentaNIIF)) ? "0" : objeto.StrCuentaNIIF;
+				objeto.IntDocRef = (string.IsNullOrEmpty(objeto.IntDocRef)) ? "" : objeto.IntDocRef;
 
 				//Si estan descargand un pago, debe colocar concepto y cuentas por defecto.
 				if (descarga == true)

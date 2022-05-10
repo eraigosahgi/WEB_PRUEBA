@@ -44,7 +44,7 @@ namespace HGICtrlAdministrativo.Movimientos
 							 where qry.IntAno == autenticacion.App_Parametros.UsuarioAnyo
 							 && qry.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
 							 && qry.intEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							 && qry.IntBodega.Equals(bodega)
+							 //&& qry.IntBodega.Equals(bodega)
 							 && qry.StrTercero.Equals(tercero)
 							 && qry.IntTransaccion.Equals(transaccion)
 							 group qry by qry.IntDocumento into grp

@@ -277,9 +277,9 @@ namespace HGICtrlGeneral.Terceros
                 }
 
 
-                //Falta poner los campos que se actualizan
-
-                objeto_retorno.StrApellido1 = (string.IsNullOrEmpty(objeto.StrApellido1)) ? string.Empty : objeto.StrApellido1;
+				//Falta poner los campos que se actualizan
+				objeto_retorno.IntDv = objeto.IntDv;
+				objeto_retorno.StrApellido1 = (string.IsNullOrEmpty(objeto.StrApellido1)) ? string.Empty : objeto.StrApellido1;
                 objeto_retorno.StrApellido2 = (string.IsNullOrEmpty(objeto.StrApellido2)) ? string.Empty : objeto.StrApellido2;
                 objeto_retorno.StrNombre1 = (string.IsNullOrEmpty(objeto.StrNombre1)) ? string.Empty : objeto.StrNombre1;
                 objeto_retorno.StrNombre2 = (string.IsNullOrEmpty(objeto.StrNombre2)) ? string.Empty : objeto.StrNombre2;

@@ -1064,7 +1064,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
 						try {
 							var datos = $("#txtdocumento_detalle_causacion_Boton_" + registro_anterior);
-							if (datos[0].accessKey == "si") {
+							if (datos[0].accessKey == "si") {								
 								if (e.rows[e.prevRowIndex].data.Doc > 0) {
 									ActualizarDocumentoDetalleCausacion(e.rows[e.prevRowIndex].data, registro_anterior);
 								}
@@ -1181,8 +1181,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 						$("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).change(function (data) {
 
 							options.value = $(this).val();
-
-							console.log("Perdio el foco valor: " + $(this).val());
+							
 							if (configuracion_transaccion_documento_causacion.modo_contable_usuario == "0") {
 								options.data.StrCuentaPCGA = options.value;
 							} else {
@@ -3874,8 +3873,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 		SrvPlanContable.ObtenerPorCodigoCausacion(valor, true).then(function (data) {
 
 			if (data.CuentaMovimiento) {
-
-
 
 				window["Set_DocumentosCausacion_Detalle_Naturaleza_" + index](configuracion_transaccion_documento_causacion.naturaleza);
 

@@ -43,7 +43,12 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				TblDocumentos documento = ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 				if (documento != null)
-					throw new ApplicationException("Documento ya Existe.");
+				{
+					if (documento.IntDocumento > 0)
+					{
+						throw new ApplicationException("Documento ya Existe.");
+					}
+				}
 
 				objeto = Convertir(objeto);
 
@@ -1606,7 +1611,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					//objeto_bd.IntRetIva = (objeto.IntRetIva > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetIva : 0;
 					//objeto_bd.IntTotalesManual = objeto.IntTotalesManual;
 					//objeto_bd.StrDVendedor = objeto.StrDVendedor;
-					
+
 					objeto_bd = this.Edit(objeto_bd);
 
 				}
@@ -1645,7 +1650,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
-			
+
 			return objeto_bd;
 		}
 		#endregion

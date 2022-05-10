@@ -756,9 +756,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				{
 					var result_documento = _controlador.CargarDocumentoF8( transaccion, documento_nuevo.ToString(), transaccion_carga, documento_cargar, ref mensaje);
 				}
-				catch (Exception)
+				catch (Exception ex)
 				{
-
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
 				}
 
 				//Consultamos el documento

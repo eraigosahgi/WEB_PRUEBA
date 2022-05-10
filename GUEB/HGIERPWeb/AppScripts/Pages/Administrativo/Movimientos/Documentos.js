@@ -4961,13 +4961,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		TeclaEnterDocumento("txt_filtro_Documento_Tercero");
 
-		if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
+		//if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
 			if ((txt_hgi_Documento_Bodega != "" && txt_hgi_Documento_Bodega != undefined) && (txt_hgi_Documento_Tercero != "" && txt_hgi_Documento_Tercero != undefined) && (txt_hgi_Documento_Transaccion != "" && txt_hgi_Documento_Transaccion != undefined)) {
 				SrvDocumentos.ConsultarQrySaldoPedidos(txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, configuracion_transaccion_documento.encabezado_pedido_transaccion).then(function (data) {
 					Actualiza_Maestro_Documento_Pedido(data);
 				});
 			}
-		}
+		//}
 
 	}
 
@@ -4978,13 +4978,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$scope.TeclaEnterDocumentoBodegaCtrl = function (data) {
 		TeclaEnterDocumento("txt_filtro_Documento_Bodega");
 
-		if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
+		//if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
 			if ((txt_hgi_Documento_Bodega != "" && txt_hgi_Documento_Bodega != undefined) && (txt_hgi_Documento_Tercero != "" && txt_hgi_Documento_Tercero != undefined) && (txt_hgi_Documento_Transaccion != "" && txt_hgi_Documento_Transaccion != undefined)) {
 				SrvDocumentos.ConsultarQrySaldoPedidos(txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, configuracion_transaccion_documento.encabezado_pedido_transaccion).then(function (data) {
 					Actualiza_Maestro_Documento_Pedido(data);
 				});
 			}
-		}
+		//}
 	}
 
 	$scope.TeclaEnterDocumentoPedidoCtrl = function (data) {

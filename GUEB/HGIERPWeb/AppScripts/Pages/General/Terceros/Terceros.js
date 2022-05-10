@@ -15,7 +15,7 @@ AlmacenTerceros = new DevExpress.data.ArrayStore({
 
 var Desde = 0;
 var Hasta = 20;
-var TotalRegistros = 20000;
+var TotalRegistros = 20;
 var CantRegCargados = 0;
 
 var
@@ -1707,7 +1707,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				data = data.Datos;
 
 				var TerceroActualizada = {
-
+					IntDv: data.IntDv,
 					IdSeguridad: data.IdSeguridad,
 					Identificacion: data.Identificacion,
 					StrIdTercero: data.StrIdTercero,
@@ -1812,6 +1812,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	}
 
 	$rootScope.editarTercero = function (data) {
+
 
 
 		try {
@@ -1929,6 +1930,15 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			//Enviamos el foco a la descripción del registro
 			$("input[name=txt_filtro_TipoId]").focus();
 		}, 500);
+
+
+		//Validar Digito verificador
+		if (data.IntDv == null || data.IntDv == "" || data.IntDv == undefined) {
+			LoadSwalBasic('error', 'Notificación', 'El Tercero no tiene el digito verificador, por favor grabar para actualizar esta información', 'btn btn-danger', 'Aceptar');
+			if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined) {
+				CalcularDV();
+			}
+		}
 	}
 
 	limpiarTercero = function () {
@@ -2168,7 +2178,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		function ObtenerMovimientos(idTercero) {
 			Movimientos_Storage = [];
 			$("#tabs_tercero_content_Productos").addClass("active");
-			SrvTerceros.ObtenerMovimientos(idTercero).then(function (response) {				
+			SrvTerceros.ObtenerMovimientos(idTercero).then(function (response) {
 				AlmacenMovimientos = new DevExpress.data.ArrayStore({
 					key: "IdSeguridad",
 					data: response
@@ -2631,7 +2641,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     fieldHtml = "";
 					try {
 
-						if (options.column.dataField == "valor" ) {
+						if (options.column.dataField == "valor") {
 							if (fieldData != undefined) {
 								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 								options.cellElement.html(resultado);
