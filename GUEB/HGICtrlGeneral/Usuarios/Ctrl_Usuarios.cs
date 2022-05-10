@@ -534,7 +534,8 @@ namespace HGICtrlGeneral.Usuarios
 
 				//Luego asignamos los datos que deseamos actualizar
 				objeto_retorno.StrMail = objeto.StrMail;
-				objeto_retorno.StrNombre = objeto.StrNombre;
+                objeto_retorno.StrVendedor = objeto.StrVendedor;
+                objeto_retorno.StrNombre = objeto.StrNombre;
 				objeto_retorno.IntEstadoUsuario = objeto.IntEstadoUsuario;
 
 				//Si la clave cifrada es distinta a la clave actual, entonces tomamos la clave actual y la ciframos.
@@ -810,7 +811,7 @@ namespace HGICtrlGeneral.Usuarios
 				objeto.IdSeguridad = Guid.NewGuid();
 
 				objeto.StrArea = (string.IsNullOrEmpty(objeto.StrArea)) ? "0" : objeto.StrArea;
-				objeto.StrVendedor = (string.IsNullOrEmpty(objeto.StrVendedor)) ? "0" : objeto.StrVendedor;				
+				//objeto.StrVendedor = (string.IsNullOrEmpty(objeto.StrVendedor)) ? "0" : objeto.StrVendedor;				
 				objeto.DatUaAd = Cl_Fecha.GetFecha();
 				objeto.IntEstadoAd = 0;
 				objeto.StrEstacionAd = "0";
