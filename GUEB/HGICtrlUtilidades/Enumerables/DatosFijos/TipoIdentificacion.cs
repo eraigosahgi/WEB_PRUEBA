@@ -41,16 +41,18 @@ namespace HGICtrlUtilidades
 		[AmbientValue("DE")]
 		DE = 42,
 
-		[Description("NIO - NIT de otro país")]
-		[AmbientValue("NIO")]
-		NIO = 50,
+		//Se comenta ya que en la base de datos solo permite dos posiciones
+		//[659383]
+		//[Description("NIO - NIT de otro país")]
+		//[AmbientValue("NIO")]
+		//NIO = 50,
 
-		//* Deberá utilizarse solamente para el adquirente, debido a que este tipo de documento no pertenece a los tipos de documento en la base de datos del RUT
-		[Description("NUIP - documento no pertenece a la base de datos del RUT(utilizar solamente para el adquirente)")]
-		[AmbientValue("NUIP")]
-		NUIP = 91,
+		////* Deberá utilizarse solamente para el adquirente, debido a que este tipo de documento no pertenece a los tipos de documento en la base de datos del RUT
+		//[Description("NUIP - documento no pertenece a la base de datos del RUT(utilizar solamente para el adquirente)")]
+		//[AmbientValue("NUIP")]
+		//NUIP = 91,
 
-        /*Permiso de extranjeros*/
+		/*Permiso de extranjeros*/
 		[Description("PE - Permiso Especial de permanencia")]
 		[AmbientValue("PE")]
         PE = 92,
