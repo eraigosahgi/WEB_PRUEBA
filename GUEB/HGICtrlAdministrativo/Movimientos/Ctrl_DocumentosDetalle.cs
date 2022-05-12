@@ -664,7 +664,8 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 			decimal iva = 0;
 
-			if (transaccion.IntFactura == 0)
+			//Si tiene marcado Factura en la transaccion calcula IVA si tiene el perfil tributario asociado en la transaccion y si el producto tiene tarifa de IVA
+			if (transaccion.IntFactura == 1)
 			{
 				if (producto.TblIvas.intValor > 0)
 				{
@@ -679,8 +680,8 @@ namespace HGICtrlAdministrativo.Movimientos
 						}
 					}
 				}
-			}
-			else
+			}//Si tiene marcado Pruebas Dian en la transaccion siempre calcula el IVA respecto a la tarifa que tenga el producto
+			else if (transaccion.IntFactura == 2)
 			{
 				if (producto.TblIvas.intValor > 0)
 					iva = ((detalle.IntValorTotal - detalle.IntValorDescuento) * producto.TblIvas.intValor.Value);
