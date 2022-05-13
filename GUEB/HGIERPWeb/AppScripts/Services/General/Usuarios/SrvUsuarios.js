@@ -42,6 +42,18 @@
 	    });
 	}
 
+
+	this.ObtenerPorCodigo = function (codigo_usuario) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/ConsultarPorCodigo?codigo_usuario=' + codigo_usuario).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
+
+
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Insertar/', data: datos, method: 'Post' }).then(function (response) {
 			return response.data;
@@ -86,7 +98,6 @@
 			return $q.reject(response.data);
 		});
 	}
-
 
 	this.NumUsuariosConectados = function () {
 	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/NumUsuariosConectados').then(function (response) {

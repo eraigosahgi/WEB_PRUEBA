@@ -342,7 +342,8 @@ namespace HGIWebApi.ApiControllers
                     resultado = Usuarios.Select(d => new
                     {
                         Codigo = d.StrIdUsuario,
-                        Descripcion = d.StrNombre
+                        Descripcion = d.StrNombre,
+                        Usuario = d.StrVendedor,
                     });
 
                 }
@@ -404,7 +405,7 @@ namespace HGIWebApi.ApiControllers
 
 
                 //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, "");
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (ExcepcionHgi e)
             {
