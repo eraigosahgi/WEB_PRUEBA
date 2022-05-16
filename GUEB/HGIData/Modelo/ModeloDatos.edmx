@@ -2924,6 +2924,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntAltoImagenTactil" Type="int" Nullable="false" />
           <Property Name="StrProductoSeguridadSocial" Type="varchar" MaxLength="50" />
           <Property Name="StrProdutoPrestacionesSociales" Type="varchar" MaxLength="50" />
+          <Property Name="IntCodigoProductoEcommerce" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -17047,6 +17048,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblSaldosBancos" Relationship="Modelo.FK_TblSaldosBancos_TblEmpresas" FromRole="TblEmpresas" ToRole="TblSaldosBancos" />
           <NavigationProperty Name="TblTransportadorasXEmpresa" Relationship="Modelo.FK_TblTransportadorasXEmpresa_TblEmpresas" FromRole="TblEmpresas" ToRole="TblTransportadorasXEmpresa" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="Modelo.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
+          <Property Name="IntCodigoProductoEcommerce" Type="Int16" Nullable="false" />
           </EntityType>
         <EntityType Name="DblParametrosContabilidad">
           <Key>
@@ -29921,6 +29923,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
+                <ScalarProperty Name="IntCodigoProductoEcommerce" ColumnName="IntCodigoProductoEcommerce" />
                 <ScalarProperty Name="StrProdutoPrestacionesSociales" ColumnName="StrProdutoPrestacionesSociales" />
                 <ScalarProperty Name="StrProductoSeguridadSocial" ColumnName="StrProductoSeguridadSocial" />
                 <ScalarProperty Name="IntAltoImagenTactil" ColumnName="IntAltoImagenTactil" />

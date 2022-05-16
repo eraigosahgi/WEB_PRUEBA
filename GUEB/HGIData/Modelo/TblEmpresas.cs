@@ -633,6 +633,7 @@ namespace HGIData.Modelo
         public int IntAltoImagenTactil { get; set; }
         public string StrProductoSeguridadSocial { get; set; }
         public string StrProdutoPrestacionesSociales { get; set; }
+        public short IntCodigoProductoEcommerce { get; set; }
     
         public virtual TblEmpresasCamposFormato TblEmpresasCamposFormato { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
