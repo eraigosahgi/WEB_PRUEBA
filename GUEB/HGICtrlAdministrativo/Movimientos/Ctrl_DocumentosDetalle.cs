@@ -663,31 +663,43 @@ namespace HGICtrlAdministrativo.Movimientos
 		public decimal CalculaIva(TblTransacciones transaccion, TblProductos producto, TblDetalleDocumentos detalle, TblTerceros tercero)
 		{
 			decimal iva = 0;
+			bool calcula_iva = true;
 
-			//Si tiene marcado Factura en la transaccion calcula IVA si tiene el perfil tributario asociado en la transaccion y si el producto tiene tarifa de IVA
-			if (transaccion.IntFactura == 1)
+			Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
+			TblRetRegimen perfil_trib_iva = _perfil.ObtenerImptosTransacion(transaccion, tercero);
+
+			//Si tiene marcado Factura o pruebas en la transaccion calcula IVA, se valida si tiene el perfil tributario ninguno o especial para no calcular IVA
+			if (transaccion.IntFactura == 1 || transaccion.IntFactura == 2)
+			{
+				//Si el producto no tiene asignado una tarifa de IVA no calcula
+				if (producto.TblIvas.intValor > 0)
+				{
+					if (tercero.IntRegimen == 0 || tercero.IntRegimen == 3)
+						calcula_iva = false;
+				}
+				else
+				{
+					calcula_iva = false;
+				}
+			}
+			else
 			{
 				if (producto.TblIvas.intValor > 0)
 				{
-					Ctrl_RetRegimen _perfil = new Ctrl_RetRegimen(autenticacion);
-					TblRetRegimen perfil_trib_iva = _perfil.ObtenerImptosTransacion(transaccion, tercero);
-
-					if (perfil_trib_iva != null)
-					{
-						if (perfil_trib_iva.IntIva == true)
-						{
-							iva = ((detalle.IntValorTotal - detalle.IntValorDescuento) * producto.TblIvas.intValor.Value);
-						}
-					}
+					//Si no tiene opcion de factura o pruebas, valida que el perfil tributario del tercero tenga permitido calcular IVA
+					calcula_iva = (bool)perfil_trib_iva.IntIva;
 				}
-			}//Si tiene marcado Pruebas Dian en la transaccion siempre calcula el IVA respecto a la tarifa que tenga el producto
-			else if (transaccion.IntFactura == 2)
-			{
-				if (producto.TblIvas.intValor > 0)
-					iva = ((detalle.IntValorTotal - detalle.IntValorDescuento) * producto.TblIvas.intValor.Value);
+				else
+				{
+					calcula_iva = false;
+				}
+
 			}
 
-
+			if (calcula_iva == true)
+			{
+				iva = ((detalle.IntValorTotal - detalle.IntValorDescuento) * producto.TblIvas.intValor.Value);
+			}
 
 			return iva;
 		}
