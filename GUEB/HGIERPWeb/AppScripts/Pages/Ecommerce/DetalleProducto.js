@@ -344,6 +344,8 @@
 				var datos = {
 					CodigoControl: "CodigoControl" + data[0].CodigoControl, //contador,
 					CodigoProducto: data[0].CodigoProducto,
+					CodigoAlterno: data[0].CodigoAlterno,
+					TipoCodigoPrducto: data[0].TipoCodigoPrducto,
 					DescripcionProducto: data[0].DescripcionProducto,
 					ImagenPresentacion: $rootScope.GestionarImgPresentacion(data[0].Imagenes),
 					Precio: data[0].Precio,
@@ -393,8 +395,11 @@
 					$('#DivCaracteristicasProductos').hide();
 					$("#LblPrecioProd").text("$" + FormatoHgi.monto(data[0].Precio, 2));
 				}
-
+				console.log(datos);
 				$scope.Datos = datos;
+
+				$scope.TxtCodigoProducto = (data[0].TipoCodigoPrducto == 0 || data[0].TipoCodigoPrducto == 2) ? true : false;
+				$scope.TxtCodigoAlterno = (data[0].TipoCodigoPrducto == 1 || data[0].TipoCodigoPrducto == 2) ? true : false;
 
 				if (data[0].ManejaLote == 1 && (carga_lote || carga_talla || carga_color))
 					$scope.CargarPrecio();

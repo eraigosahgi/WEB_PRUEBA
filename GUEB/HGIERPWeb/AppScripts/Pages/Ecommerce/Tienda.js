@@ -379,6 +379,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				});
 
 				$("#txtBuscarProductos").dxTextBox({
+					name: "txtBuscarProductos",
 					placeholder: "Buscar en Tienda",
 					stylingMode: "filled",
 					width: '150%',
@@ -398,8 +399,20 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							}
 						}
 					}],
-					onValueChanged: function (data) {
+					onValueChanged: function (data) {						
 						texto_busqueda = data.value;
+					},
+					onKeyDown: function (data) {
+						//alert("hola 2");
+						if (data.event.key == "Enter") {
+							texto_busqueda = $('input:text[name=txtBuscarProductos]').val();;
+							numero_pagina = 0;
+							cantidad_omision = 0;
+							codigo_categoria = "*";
+							codigo_parametro1 = "*";
+							orden_datos = 0;
+							$rootScope.CargarProductos(true);
+						}
 					}
 				});
 
@@ -541,6 +554,8 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							var data = {
 								CodigoControl: "CodigoControl" + response[i].CodigoControl, //contador,
 								CodigoProducto: response[i].CodigoProducto,
+								CodigoAlterno: response[i].CodigoAlterno,
+								TipoCodigoPrducto: response[i].TipoCodigoPrducto,
 								DescripcionProducto: response[i].DescripcionProducto,
 								ImagenPresentacion: $rootScope.GestionarImgPresentacion(response[i].Imagenes),
 								Precio: response[i].Precio,
@@ -692,6 +707,11 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			};
 
 		});
+	};
+
+	$scope.VerTienda = function () {
+		$rootScope.OcultarPaneles();
+		$("#ListaProductosEcommerce").show();
 	};
 
 	//*************************
@@ -996,7 +1016,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 				if (continua_proceso) {
 					if (data.ProductoAgotado) {
-						
+
 						try {
 							document.getElementById(id_dxNumber).value = 1;
 						} catch (e) {
@@ -1652,6 +1672,8 @@ var tabs = [
 { id: 5, text: "Mis Pedidos", icon: "inactivefolder", },
 { id: 6, text: "Cerrar Sesión", icon: "close", }
 ];
+
+var imagenes_banner = ["../../../assets/img/banner-ecommerce-2.jpg", "../../../assets/img/banner-ecommerce-3.jpg", "../../../assets/img/banner-ecommerce-4.jpg"]
 
 function nobackbutton() {
 	//window.location.hash = "Ecommerce";

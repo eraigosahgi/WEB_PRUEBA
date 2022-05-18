@@ -130,7 +130,80 @@
 			-webkit-transform: scale(1);
 			transform: scale(1);
 		}
+
+		/*SLIDER*/
+
+		.mySlides {
+			display: none;
+		}
+
+		/* Slideshow container */
+		.slideshow-container {
+			max-width: 100%;
+			position: relative;
+			margin: auto;
+		}
+
+		/* Next & previous buttons */
+		.prev, .next {
+			cursor: pointer;
+			position: absolute;
+			top: 50%;
+			width: auto;
+			padding: 16px;
+			margin-top: -22px;
+			color: white;
+			font-weight: bold;
+			font-size: 18px;
+			transition: 0.6s ease;
+			border-radius: 0 3px 3px 0;
+			user-select: none;
+		}
+
+		/* Position the "next button" to the right */
+		.next {
+			right: 0;
+			border-radius: 3px 0 0 3px;
+		}
+
+			/* On hover, add a black background color with a little bit see-through */
+			.prev:hover, .next:hover {
+				background-color: rgba(0,0,0,0.8);
+			}
+
+		/* The dots/bullets/indicators */
+		.dot {
+			cursor: pointer;
+			height: 10px;
+			width: 10px;
+			margin: 0 2px;
+			background-color: #bbb;
+			border-radius: 50%;
+			display: inline-block;
+			transition: background-color 0.6s ease;
+		}
+
+		.active {
+			background-color: #3cbab2;
+		}
+
+		/* Fading animation */
+		.fade {
+			animation-name: fade;
+			animation-duration: 6s;
+		}
+
+		@keyframes fade {
+			from {
+				opacity: .7;
+			}
+
+			to {
+				opacity: 1;
+			}
+		}
 	</style>
+
 
 </head>
 
@@ -152,7 +225,7 @@
 				<div id="BarraSuperior" style="position: relative !important">
 					<div class="navbar navbar-expand-md navbar-default fixed" style="border-bottom-color:lightgray;">
 
-						<img class="img-responsive" style="width:130px !important; height:80px !important;" id="logo_empresa" />
+						<img data-ng-click="VerTienda()" class="img-responsive" style="width:130px !important; height:80px !important; cursor:pointer" id="logo_empresa" />
 
 						<div class="d-md-none text-center" id="navbar-search" style="margin-top:4%; margin-bottom:3%">
 							<div id="txtBuscarProductosMovil"></div>
@@ -236,6 +309,8 @@
 																<h6 class="m-0">{{item.DescripcionProducto}}</h6>
 																<a class="text-muted icon-trash" style="cursor:pointer" data-ng-click="EliminarItemCarrito(item, false)"></a>
 															</div>
+															<div class="font-size-sm text-muted" data-ng-show="{{item.TipoCodigoPrducto == 0 || item.TipoCodigoPrducto == 2}}">Cód. {{item.CodigoProducto}}</div>
+															<div class="font-size-sm text-muted" data-ng-show="{{item.TipoCodigoPrducto == 1 || item.TipoCodigoPrducto == 2}}">Cód.Alterno: {{item.CodigoAlterno}}</div>
 
 															<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtLoteCarrito">{{DescripcionLote}}: {{item.DescripcionLoteSeleccion}}</div></div>
 															<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtTallaCarrito">{{DescripcionTalla}}: {{item.DescripcionTallaSeleccion}}</div></div>
@@ -313,14 +388,103 @@
 
 			<div class="col-md-10">
 
-				<div class="col-lg-12 col-sm-12 col-xs-12">
-					<img src="../../../assets/img/banner-ecommerce-2.jpg" style="margin-bottom: 1%; margin-left: 0.2%; width: 100%" class="img-responsive" />
+				<div class="col-lg-12 col-sm-12 col-xs-12" style="margin-bottom:1% !important">
+
+					<div id="SliderBanner">
+						<div class="slideshow-container">
+							<div class="mySlides fade" id="ImgPrincipalBanner">
+								<img src="../../../assets/img/banner-ecommerce-2.jpg" style="width:100%">
+							</div>
+							<div class="mySlides fade" id="ImgPrincipalBanner">
+								<img src="../../../assets/img/banner-ecommerce-3.jpg" style="width:100%">
+							</div>
+							<div class="mySlides fade" id="ImgPrincipalBanner">
+								<img src="../../../assets/img/banner-ecommerce-4.jpg" style="width:100%">
+							</div>
+
+							<div id="DivSliderButtons">
+								<a class="prev" onclick="plusSlides(-1)">❮</a>
+								<a class="next" onclick="plusSlides(1)">❯</a>
+							</div>
+
+						</div>
+
+						<div style="text-align:center" id="DivSliderDots">
+							<span class="dot" onclick="currentSlide(1)"></span>
+							<span class="dot" onclick="currentSlide(2)"></span>
+							<span class="dot" onclick="currentSlide(3)"></span>
+						</div>
+
+					</div>
+
+					<script>
+						let slideIndex = 1;
+						showSlides();
+
+						function plusSlides(n) {
+							showSlidesButton(slideIndex += n);
+						}
+
+						function currentSlide(n) {
+							showSlidesButton(slideIndex = n);
+						}
+
+						function showSlidesButton(n) {
+							let i;
+							let slides = document.getElementsByClassName("mySlides");
+							let dots = document.getElementsByClassName("dot");
+							if (n > slides.length) { slideIndex = 1 }
+							if (n < 1) { slideIndex = slides.length }
+							for (i = 0; i < slides.length; i++) {
+								slides[i].style.display = "none";
+							}
+							for (i = 0; i < dots.length; i++) {
+								dots[i].className = dots[i].className.replace(" active", "");
+							}
+							slides[slideIndex - 1].style.display = "block";
+							dots[slideIndex - 1].className += " active";
+						}
+
+						function showSlides() {
+							let i;
+							let slides = document.getElementsByClassName("mySlides");
+
+							if (slides.length == 0)
+								$("#SliderBanner").hide();
+
+							let dots = document.getElementsByClassName("dot");
+							for (i = 0; i < slides.length; i++) {
+								slides[i].style.display = "none";
+							}
+							slideIndex++;
+							if (slideIndex > slides.length) { slideIndex = 1 }
+							for (i = 0; i < dots.length; i++) {
+								dots[i].className = dots[i].className.replace(" active", "");
+							}
+							slides[slideIndex - 1].style.display = "block";
+							dots[slideIndex - 1].className += " active";
+
+							if (slides.length > 1)
+								setTimeout(showSlides, 6000);
+							else {
+								$("#DivSliderButtons").hide();
+								$("#DivSliderDots").hide();
+								$('#ImgPrincipalBanner').removeClass('fade');
+							}
+						}
+					</script>
+
 				</div>
 
 				<div class="row">
 
 					<div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 col-6" data-ng-repeat="item in ListaProductosPlantilla1">
-						<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
+						<div class="card card-flat border-bottom-orange-400 box">
+
+							<div class="bg-warning-400 text-white text-center" style="border-radius:0px 0px 12px 12px; margin: 0% 3% 0% 3%">
+								<div style="font-weight:500;" data-ng-show="{{item.TipoCodigoPrducto == 0 || item.TipoCodigoPrducto == 2}}">Cód. {{item.CodigoProducto}}</div>
+								<div style="font-weight:500;" data-ng-show="{{item.TipoCodigoPrducto == 1 || item.TipoCodigoPrducto == 2}}">Cód.Alterno: {{item.CodigoProducto}}</div>
+							</div>		
 
 							<div class="producto prod-first" data-ng-click="consultarDetalleProducto(item.StrDescripcionUrlEcomerce, 'Plantilla1', item.CodigoControl)" style="cursor:pointer;">
 
@@ -346,7 +510,6 @@
 									<i class="icon-flickr font-size-base text-warning-400"></i>
 								</div>
 
-								<div class="text-muted mb-3">cód. {{item.CodigoProducto}}</div>
 							</div>
 
 							<div class="card border border-warning-400 text-white" style="margin-left:2%; margin-right:2%">
@@ -379,7 +542,12 @@
 				<div class="row">
 
 					<div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 col-6" data-ng-repeat="item in ListaProductosPlantilla2">
-						<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
+						<div class="card card-flat border-bottom-orange-400 box">
+
+							<div class="bg-warning-400 text-white text-center" style="border-radius:0px 0px 12px 12px; margin: 0% 3% 0% 3%">
+								<div style="font-weight:500;" data-ng-show="{{item.TipoCodigoPrducto == 0 || item.TipoCodigoPrducto == 2}}">Cód. {{item.CodigoProducto}}</div>
+								<div style="font-weight:500;" data-ng-show="{{item.TipoCodigoPrducto == 1 || item.TipoCodigoPrducto == 2}}">Cód.Alterno: {{item.CodigoProducto}}</div>
+							</div>
 
 							<div class="producto prod-first" data-ng-click="consultarDetalleProducto(item.StrDescripcionUrlEcomerce, 'Plantilla2', item.CodigoControl)" style="cursor:pointer;">
 
@@ -404,8 +572,6 @@
 									<i class="icon-flickr font-size-base text-warning-400"></i>
 									<i class="icon-flickr font-size-base text-warning-400"></i>
 								</div>
-
-								<div class="text-muted mb-3">cód. {{item.CodigoProducto}}</div>
 							</div>
 
 							<div class="card border border-warning-400 text-white" style="margin-left: 3%; margin-right: 3%;">

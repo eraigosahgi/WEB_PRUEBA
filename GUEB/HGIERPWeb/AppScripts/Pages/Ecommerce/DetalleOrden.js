@@ -133,6 +133,14 @@
 				cellTemplate: function (container, options) {
 					$("<div>").append($("<label>" + options.data.DescripcionProducto + "</label>")).appendTo(container);
 
+
+					if (options.data.TipoCodigoPrducto == 0 || options.data.TipoCodigoPrducto == 2) {
+						$("<div>").append($("<label class='font-size-sm text-muted'>Cód. " + options.data.CodigoProducto + "</label>")).appendTo(container);
+					}
+					if (options.data.TipoCodigoPrducto == 1 || options.data.TipoCodigoPrducto == 2) {
+						$("<div>").append($("<label class='font-size-sm text-muted'>Cód.Alterno: " + options.data.CodigoAlterno + "</label>")).appendTo(container);
+					}
+
 					if (options.data.ManejaLote == 1) {
 
 						//<div data-ng-show="1" class="font-size-sm text-muted"><div data-ng-show="TxtLoteCarrito" class="ng-binding">Lote L: 2</div></div>
@@ -263,7 +271,7 @@
 
 													if (carga_color)
 														codigo_control += options.data.CodigoColorSeleccion;
-												}												
+												}
 
 												$('#ValorTotal' + codigo_control).text(valor_total);
 

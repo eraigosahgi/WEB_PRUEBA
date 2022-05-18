@@ -35,6 +35,8 @@ namespace HGICtrlAdministrativo.Productos
 		{
 			public string CodigoControl { get; set; }
 			public string CodigoProducto { get; set; }
+			public string CodigoAlterno { get; set; }
+			public short TipoCodigoPrducto { get; set; }
 			public string DescripcionProducto { get; set; }
 			public string ImagenPresentacion { get; set; }
 			public decimal PorcentajeIva { get; set; }
@@ -722,8 +724,7 @@ namespace HGICtrlAdministrativo.Productos
 								 categoria_padre.StrDescripcion.Contains(texto_filtro) ||
 								 parametro1.StrDescripcion.Contains(texto_filtro) :
 								 producto.StrIdProducto != null)
-								 select producto).Distinct().OrderBy(x => x.StrDescripcion
-														   ).Skip(cantidad_omision).Take(cantidad_registros).ToList();
+								 select producto).Distinct().OrderBy(x => x.StrOrden).Skip(cantidad_omision).Take(cantidad_registros).ToList();
 				}
 				else
 				{
@@ -895,6 +896,8 @@ namespace HGICtrlAdministrativo.Productos
 					item_producto.SaldoInventario = 0;
 
 					item_producto.CodigoProducto = item.StrIdProducto;
+					item_producto.CodigoAlterno = (!string.IsNullOrWhiteSpace(item.StrCodAlterno)) ? item.StrCodAlterno : item.StrIdProducto;
+					item_producto.TipoCodigoPrducto = (!item_producto.CodigoProducto.Equals(item_producto.CodigoAlterno)) ? parametros_empresa.IntCodigoProductoEcommerce : (short)0;
 					item_producto.StrDescripcionUrlEcomerce = item.StrDescripcionUrlEcomerce;
 					item_producto.DescripcionProducto = item.StrDescripcion;
 					item_producto.CodigoUnidadPrincipal = item.StrUnidad;
@@ -1154,8 +1157,8 @@ namespace HGICtrlAdministrativo.Productos
 					objeto.StrPParametro5 = "0";
 					objeto.StrPParametro6 = "0";
 					objeto.IntPuntos = 0;
-                    objeto.IntVigente = 1;
-                }
+					objeto.IntVigente = 1;
+				}
 
 				objeto.IntVigente = 1;
 				objeto.StrCodAlterno = objeto.StrIdProducto;
@@ -1280,10 +1283,10 @@ namespace HGICtrlAdministrativo.Productos
 					}
 				}
 
-                #endregion
+				#endregion
 
-                objeto_retorno.IntVigente = objeto.IntVigente;
-                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+				objeto_retorno.IntVigente = objeto.IntVigente;
+				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
 				objeto_retorno.StrUnidad = objeto.StrUnidad;
 				objeto_retorno.IntIva = objeto.IntIva;
 				objeto_retorno.IntRetencion = objeto.IntRetencion;

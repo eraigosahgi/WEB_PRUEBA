@@ -178,6 +178,10 @@
 									<td>
 										<a href="ecommerce-product-detail.html" class="text-body font-weight-semibold">{{item.DescripcionProducto}}</a>
 										<small class="d-block">{{item.CantidadProducto}} x {{item.PrecioSeleccion | currency:"$"}}</small>
+
+										<small class="text-muted" data-ng-show="{{item.TipoCodigoPrducto == 0 || item.TipoCodigoPrducto == 2}}">Cód. {{item.CodigoProducto}}</small>
+										<small class="text-muted" data-ng-show="{{item.TipoCodigoPrducto == 1 || item.TipoCodigoPrducto == 2}}">Cód.Alterno: {{item.CodigoAlterno}}</small>
+									
 										<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtLoteCarrito">{{DescripcionLote}}: {{item.DescripcionLoteSeleccion}}</div></div>
 										<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtTallaCarrito">{{DescripcionTalla}}: {{item.DescripcionTallaSeleccion}}</div></div>
 										<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtColorCarrito">{{DescripcionColor}}: {{item.DescripcionColorSeleccion}}</div></div>

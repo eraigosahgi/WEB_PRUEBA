@@ -133,7 +133,7 @@
 </head>
 
 
-<body ng-app="app" ng-controller="ControllerCarroCompras" style="background-color:white" onload="nobackbutton();" ng-init='' >
+<body ng-app="app" ng-controller="ControllerCarroCompras" style="background-color:white" onload="nobackbutton();" ng-init=''>
 
 
 	<div id="wait" style="display: none; z-index: 9999;">
@@ -151,7 +151,7 @@
 				<div id="BarraSuperior" style="position: relative !important">
 					<div class="navbar navbar-expand-md navbar-default" style="border-bottom-color:lightgray;">
 
-						<img class="img-responsive" style="width:130px !important; height:80px !important;" id="logo_empresa" />
+						<img data-ng-click="IrAlaTienda()" class="img-responsive" style="width:130px !important; height:80px !important; cursor: pointer" id="logo_empresa" />
 
 						<div class="d-md-none">
 							<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-mobile">
@@ -301,8 +301,9 @@
 										<i class="icon-file-text2 text-warning-400 icon-2x mt-1"></i>
 									</div>
 									<div class="media-body">
-										<h6 class="media-title font-weight-semibold">{{Datos.DescripcionProducto}}</h6>
-										Cód. {{Datos.CodigoProducto}}
+										<h6 class="media-title font-weight-semibold" data-ng-show="TxtCodigoProducto">Cód. {{Datos.CodigoProducto}}</h6>
+										<h6 class="media-title font-weight-semibold" data-ng-show="TxtCodigoAlterno">Cód.Alterno: {{Datos.CodigoAlterno}}</h6>
+										{{Datos.DescripcionProducto}}
 									</div>
 								</div>
 
