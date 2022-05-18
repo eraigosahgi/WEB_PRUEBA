@@ -900,7 +900,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         /*Limpiar Grids*/
 
         ObtenerContratos(data.StrIdEmpleado);
-        ObtenerNetosPorEmpleado(data.StrIdEmpleado, data.IntContratoActual);
+        ObtenerNetosPorEmpleado(data.StrIdEmpleado);
 
 
         /*Campos*/
@@ -1343,10 +1343,10 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     /* TAB NOMINA*/
     //Cargar Grid Pagos
 
-    function ObtenerNetosPorEmpleado(empleado, contrato) {
+    function ObtenerNetosPorEmpleado(empleado) {
         Netos_Storage = [];
 
-        SrvNetos.ObtenerNetosPorEmpleado(empleado, contrato).then(function (response) {
+        SrvNetos.ObtenerNetosPorEmpleado(empleado).then(function (response) {
 
             AlmacenNetos = new DevExpress.data.ArrayStore({
                 key: "IdSeguridad",
@@ -1396,7 +1396,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                         options: {
                             icon: "refresh", elementAttr: { title: "Actualizar" },
                             onClick: function () {
-                                ObtenerNetosPorEmpleado(empleado, contrato);
+                                ObtenerNetosPorEmpleado(empleado);
                             }
                         }
                     })

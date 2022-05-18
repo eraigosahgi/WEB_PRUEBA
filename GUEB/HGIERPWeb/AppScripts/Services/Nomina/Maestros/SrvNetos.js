@@ -15,8 +15,8 @@
     }
 
     //ObtenerEmpleado
-    this.ObtenerNetosPorEmpleado = function (empleado, contrato) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Netos/ConsultarPorEmpleado?empleado=' + empleado + '&contrato=' + contrato).then(function (response) {
+    this.ObtenerNetosPorEmpleado = function (empleado) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Netos/ConsultarPorEmpleado?empleado=' + empleado).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

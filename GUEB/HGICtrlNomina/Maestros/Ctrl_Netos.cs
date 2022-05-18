@@ -34,12 +34,11 @@ namespace HGICtrlNomina.Maestros
         /// </summary>
         /// <param name="empleado">empleado</param>
         /// <returns>List<TblNetos></returns>
-        public List<TblNetos> ConsultarPorEmpleado(string empleado, int contrato)
+        public List<TblNetos> ConsultarPorEmpleado(string empleado)
         {
             var datos = (from item in context.TblNetos
                          where item.StrEmpleado.Equals(empleado)
                          && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa 
-                         && item.IntContrato == contrato
                          select item).ToList();
 
             return datos;

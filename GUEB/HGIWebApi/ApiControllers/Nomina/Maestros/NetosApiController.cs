@@ -89,7 +89,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Netos/ConsultarPorEmpleado")]
-        public HttpResponseMessage ConsultarPorEmpleado(string empleado, int contrato)
+        public HttpResponseMessage ConsultarPorEmpleado(string empleado)
         {
             try
             {
@@ -97,7 +97,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 
                 Ctrl_Netos _Neto = new Ctrl_Netos(auth);
 
-                List<TblNetos> Neto = _Neto.ConsultarPorEmpleado(empleado, contrato);
+                List<TblNetos> Neto = _Neto.ConsultarPorEmpleado(empleado);
 
                 object resultado;
                 //Resultado de validación con permisos
