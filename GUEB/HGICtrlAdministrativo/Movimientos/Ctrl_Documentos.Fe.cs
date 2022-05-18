@@ -761,11 +761,14 @@ namespace HGICtrlAdministrativo.Movimientos
                     detalle_obj.ProductoCodigoEAN = (!string.IsNullOrEmpty(item.TblProductos.Strauxiliar)) ? item.TblProductos.Strauxiliar : string.Empty;
                     detalle_obj.CalculaIVA = CalculoIva;
 
-                    //Falta agregar -'se valida si la transaccion tiene marcado que maneja mandatario
-                    //Falta agregar campos adicionales happgi no tiene esto
+					detalle_obj.AgrupacionCod = item.TblProductos.TblClases.StrIdClase;
+					detalle_obj.AgrupacionDesc = item.TblProductos.TblClases.StrDescripcion;
+
+					//Falta agregar -'se valida si la transaccion tiene marcado que maneja mandatario
+					//Falta agregar campos adicionales happgi no tiene esto
 
 
-                    lista_detalle.Add(detalle_obj);
+					lista_detalle.Add(detalle_obj);
 
 
                 }
