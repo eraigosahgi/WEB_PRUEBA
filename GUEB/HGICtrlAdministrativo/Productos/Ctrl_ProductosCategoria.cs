@@ -53,7 +53,19 @@ namespace HGICtrlAdministrativo.Productos
 
 
 
+		#region Consultar
 
+		public List<TblProductosXCategoria> Consultar(string StrProducto)
+		{
+			var datos = (from item in context.TblProductosXCategoria
+						 where item.StrProducto.Equals(StrProducto)
+						 && item.IntValor == true
+						 select item).ToList();
+
+			return datos;
+		}
+
+		#endregion
 
 
 

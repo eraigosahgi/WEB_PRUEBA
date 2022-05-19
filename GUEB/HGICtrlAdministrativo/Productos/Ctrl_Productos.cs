@@ -68,12 +68,22 @@ namespace HGICtrlAdministrativo.Productos
 			public string CodigoColorSeleccion { get; set; }
 			public string DescripcionColorSeleccion { get; set; }
 			public List<Sp_Inventario_Result> InventarioProducto { get; set; }
+			public string Prm1Codigo { get; set; }
+			public string Prm1Descripcion { get; set; }
+			public List<Categorias> ListaCategorias { get; set; }
 		}
 
 		public class Imagenes
 		{
 			public int IntOrden { get; set; }
 			public string imagen { get; set; }
+		}
+
+
+		public class Categorias
+		{
+			public string Codigo { get; set; }
+			public string Descripcion { get; set; }
 		}
 
 
@@ -762,12 +772,13 @@ namespace HGICtrlAdministrativo.Productos
 				Ctrl_Imagenes _imagenes = new Ctrl_Imagenes(autenticacion);
 				string ruta_publica = Cl_Dms.ObtenerUrl(ip_imagenes, autenticacion.Empresa_Identificacion, this.autenticacion.Codigo_Cia, 1, Cl_Dms.DmsTipo.ProductoImagen);
 
-
-
 				//Cantidad de decimales para el detalle del documento
 				//int decimales_detalle = transaccion.IntDecimalesDet;
 
 				Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(autenticacion);
+				Ctrl_ProdParametro1 ctrl_prm1 = new Ctrl_ProdParametro1(autenticacion);
+				Ctrl_ProductosCategoria ctrl_categorias_producto = new Ctrl_ProductosCategoria(autenticacion);
+				Ctrl_Categorias ctrl_categoria = new Ctrl_Categorias(autenticacion);
 
 				List<ProductoEcommerce> respuesta = new List<ProductoEcommerce>();
 				foreach (var item in productos)
@@ -921,6 +932,60 @@ namespace HGICtrlAdministrativo.Productos
 					}
 
 					#endregion
+
+					//Información Parametro1 del producto
+					if (item.TblProdParametro1 != null)
+					{
+						item_producto.Prm1Codigo = item.TblProdParametro1.StrIdPParametro1;
+						item_producto.Prm1Descripcion = item.TblProdParametro1.StrDescripcion;
+					}
+					else
+					{
+						TblProdParametro1 datos_prm1 = ctrl_prm1.Consultar(item.StrParam1);
+
+						if (datos_prm1 != null)
+						{
+							item_producto.Prm1Codigo = datos_prm1.StrIdPParametro1;
+							item_producto.Prm1Descripcion = datos_prm1.StrDescripcion;
+						}
+					}
+
+					List<TblProductosXCategoria> tbl_categorias = new List<TblProductosXCategoria>();
+					List<TblProductosXCategoria> categorias_productos = null;
+					//Información Categorias del producto
+					if (item.TblProductosXCategoria != null)
+					{
+						categorias_productos = item.TblProductosXCategoria.Where(x => x.IntValor == true).ToList();
+
+						if (categorias_productos != null)
+							tbl_categorias.AddRange(categorias_productos);
+					}
+					else
+					{
+						categorias_productos = ctrl_categorias_producto.Consultar(item.StrIdProducto);
+
+						if (categorias_productos != null)
+							tbl_categorias.AddRange(categorias_productos);
+					}
+
+					item_producto.ListaCategorias = new List<Categorias>();
+					foreach (var item_cat in tbl_categorias)
+					{
+						Categorias datos_categoria = new Categorias();
+
+						datos_categoria.Codigo = item_cat.StrCategoria;
+
+						if (item_cat.TblCategoriasProd != null)
+							datos_categoria.Descripcion = item_cat.TblCategoriasProd.StrDescripcion;
+						else
+						{
+							TblCategoriasProd datos_cat = ctrl_categoria.Consultar(item_cat.StrCategoria);
+
+							if (datos_cat != null)
+								datos_categoria.Descripcion = datos_cat.StrDescripcion;
+						}
+						item_producto.ListaCategorias.Add(datos_categoria);
+					}
 
 					respuesta.Add(item_producto);
 
