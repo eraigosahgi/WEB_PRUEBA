@@ -1,4 +1,5 @@
 ﻿using DevExpress.XtraReports.Native;
+using HGIData.Modelo;
 using HGIData.Objetos;
 using System;
 using System.Collections.Generic;
@@ -12,7 +13,7 @@ namespace HGICtrlFormatos
 {
 	public partial class SerializeReport : IDataSerializer
 	{
-		private void ColumnasPago(ref DataSet ds, ref DataColumn pago, string nombre_obj, DocPago datos = null)
+		private void ColumnasPago(ref DataSet ds, ref DataColumn pago, string nombre_obj, TblFormatosNet datos_formato, DocPago datos = null)
 		{
 			try
 			{

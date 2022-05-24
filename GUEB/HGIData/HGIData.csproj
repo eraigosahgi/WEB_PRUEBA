@@ -1416,6 +1416,7 @@
     <Compile Include="Objetos\Contable\ConDetalleDocumento.cs" />
     <Compile Include="Objetos\Contable\ConDocumento.cs" />
     <Compile Include="Objetos\Contable\PlanContable.cs" />
+    <Compile Include="Objetos\General\Anexos\AnexoPago.cs" />
     <Compile Include="Objetos\General\Configuracion\Empresa.cs" />
     <Compile Include="Objetos\General\Configuracion\EntidadFinanciera.cs" />
     <Compile Include="Objetos\General\Localizacion\CentroCosto.cs" />

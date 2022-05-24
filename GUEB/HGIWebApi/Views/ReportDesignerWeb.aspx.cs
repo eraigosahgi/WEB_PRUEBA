@@ -55,7 +55,7 @@ namespace HGIWebApi.Views
 					if (datos_formato != null)
 					{
 						TipoFormato tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoFormato>(Convert.ToInt32(datos_formato.IntTipo));
-						clase_serialize = new SerializeReport(tipo_doc);
+						clase_serialize = new SerializeReport(tipo_doc, datos_formato);
 						SerializationService.RegisterSerializer(SerializeReport.Name, clase_serialize);
 
 						if (datos_formato.ByteFormatoWeb != null)
@@ -66,7 +66,7 @@ namespace HGIWebApi.Views
 					}
 
 					report.Extensions[SerializationService.Guid] = SerializeReport.Name;
-					report.DataSource = clase_serialize.GenerarColumnas();
+					report.DataSource = clase_serialize.GenerarColumnas(datos_formato);
 					report.DataMember = clase_serialize.DataMember;
 					ASPxReportDesignerWeb.OpenReport(report);
 				}

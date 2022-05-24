@@ -1,4 +1,5 @@
 ﻿using DevExpress.XtraReports.Native;
+using HGIData.Modelo;
 using HGIData.Objetos;
 using System;
 using System.Collections.Generic;
@@ -12,14 +13,14 @@ namespace HGICtrlFormatos
 {
 	public partial class SerializeReport : IDataSerializer
 	{
-		private void ColumnasDocumento(ref DataSet ds, ref DataColumn documento, string nombre_obj, Documento datos = null)
+		private void ColumnasDocumento(ref DataSet ds, ref DataColumn documento, string nombre_obj, TblFormatosNet datos_formato, Documento datos = null)
 		{
 			try
 			{
 				DataTable DtPrincipal = new DataTable(nombre_obj);
 				DtPrincipal.TableName = nombre_obj;
 
-				List<string> lista_excepciones = new List<string>() { "Detalles" };
+				List<string> lista_excepciones = new List<string>() { "Detalles", "Anexo" };
 
 				foreach (PropertyInfo info in typeof(Documento).GetProperties())
 				{
@@ -52,6 +53,10 @@ namespace HGICtrlFormatos
 				ds.Tables["Detalles"].ParentRelations.Add(relation_detalles);
 				#endregion
 
+				#region Anexo
+				SerzGeneral clase_general = new SerzGeneral();
+				clase_general.AnexoFormato(ref ds, ref documento, datos_formato);
+				#endregion
 
 			}
 			catch (Exception excepcion)

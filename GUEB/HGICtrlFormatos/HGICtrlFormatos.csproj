@@ -156,6 +156,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Serialize\SerzConDocumentos.cs" />
     <Compile Include="Serialize\SerzDocumentos.cs" />
+    <Compile Include="Serialize\SerzGeneral.cs" />
     <Compile Include="Serialize\SerzNomPlanillaPago.cs" />
     <Compile Include="Serialize\SerzPagos.cs" />
     <Compile Include="XtraReportDesigner.cs">

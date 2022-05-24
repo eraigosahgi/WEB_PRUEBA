@@ -1,5 +1,6 @@
 ﻿using DevExpress.XtraReports.Native;
 using HGICtrlUtilidades;
+using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -14,14 +15,16 @@ namespace HGICtrlFormatos
 		public const string Name = "DataSerializer";
 		private TipoFormato TipoFormato { get; set; }
 		public string DataMember { get; set; }
+		public TblFormatosNet DatosFormato { get; set; }
 
 		public SerializeReport()
 		{
 		}
 
-		public SerializeReport(TipoFormato tipo_formato)
+		public SerializeReport(TipoFormato tipo_formato, TblFormatosNet datos_formato)
 		{
 			this.TipoFormato = tipo_formato;
+			this.DatosFormato = datos_formato;
 		}
 
 		public bool CanDeserialize(string value, string typeName, object extensionProvider)
@@ -38,7 +41,7 @@ namespace HGICtrlFormatos
 		{
 			if (value == "DataSetReport")
 			{
-				return GenerarColumnas();
+				return GenerarColumnas(DatosFormato);
 			}
 			return null;
 		}
@@ -49,7 +52,7 @@ namespace HGICtrlFormatos
 			return ds.DataSetName;
 		}
 
-		public DataSet GenerarColumnas()
+		public DataSet GenerarColumnas(TblFormatosNet datos_formato)
 		{
 			DataSet dataSet = new DataSet();
 			dataSet.DataSetName = "DataSetReport";
@@ -62,22 +65,22 @@ namespace HGICtrlFormatos
 			switch (this.TipoFormato)
 			{
 				case TipoFormato.Documentos:
-					this.ColumnasDocumento(ref dataSet, ref principal, nombre_tipo);
+					this.ColumnasDocumento(ref dataSet, ref principal, nombre_tipo, datos_formato);
 					break;
 
 				case TipoFormato.Pagos:
-					this.ColumnasPago(ref dataSet, ref principal, nombre_tipo);					
+					this.ColumnasPago(ref dataSet, ref principal, nombre_tipo, datos_formato);					
 					break;
 
 				/*case TipoFormato.Causaciones:
 					break;*/
 
 				case TipoFormato.Comprobante:
-					this.ColumnasConDocumento(ref dataSet, ref principal, nombre_tipo);
+					this.ColumnasConDocumento(ref dataSet, ref principal, nombre_tipo, datos_formato);
 					break;
 
 				case TipoFormato.Planilla:
-					this.ColumnasNomPlanillaPago(ref dataSet, ref principal, nombre_tipo);
+					this.ColumnasNomPlanillaPago(ref dataSet, ref principal, nombre_tipo, datos_formato);
 					break;
 
 				/*case TipoFormato.Caso:

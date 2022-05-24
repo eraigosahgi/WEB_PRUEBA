@@ -1,5 +1,6 @@
 ﻿using DevExpress.XtraReports.Native;
 using HGIData.ControllerSql;
+using HGIData.Modelo;
 using HGIData.Objetos;
 using System;
 using System.Collections.Generic;
@@ -13,14 +14,14 @@ namespace HGICtrlFormatos
 {
 	public partial class SerializeReport : IDataSerializer
 	{
-		private void ColumnasConDocumento(ref DataSet ds, ref DataColumn principal, string nombre_obj, ConDocumentos datos = null)
+		private void ColumnasConDocumento(ref DataSet ds, ref DataColumn principal, string nombre_obj, TblFormatosNet datos_formato, ConDocumentos datos = null)
 		{
 
-			datos = new ConDocumentos();
-			datos.CodigoEmpresa = 1;
-			datos.Comprobante = "11111";
-			datos.Documento = 1112;
-			datos.UsuarioNombre = "ana";
+			//datos = new ConDocumentos();
+			//datos.CodigoEmpresa = 1;
+			//datos.Comprobante = "11111";
+			//datos.Documento = 1112;
+			//datos.UsuarioNombre = "ana";
 
 			try
 			{
@@ -41,16 +42,14 @@ namespace HGICtrlFormatos
 					}
 				}
 
-				DataRow row = DtPrincipal.NewRow();
-				row["CodigoEmpresa"] = datos.CodigoEmpresa;
-				row["Comprobante"] = datos.Comprobante;
-				row["Documento"] = datos.Documento;
-				row["UsuarioNombre"] = datos.UsuarioNombre;
+				//DataRow row = DtPrincipal.NewRow();
+				//row["CodigoEmpresa"] = datos.CodigoEmpresa;
+				//row["Comprobante"] = datos.Comprobante;
+				//row["Documento"] = datos.Documento;
+				//row["UsuarioNombre"] = datos.UsuarioNombre;
 
-				DtPrincipal.Rows.Add(row);
-
-
-
+				//DtPrincipal.Rows.Add(row);
+				
 				//Agrega la tabla principal al dataset
 				ds.Tables.Add(DtPrincipal);
 				principal = ds.Tables[nombre_obj].Columns["Comprobante"];

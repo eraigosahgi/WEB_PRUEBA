@@ -238,7 +238,8 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 	var Datos_IntIdFormato,
 	Datos_StrNombre,
 	Datos_ByteFormatoWeb,
-	Datos_DocumentoPrueba;
+	Datos_DocumentoPrueba,
+	Datos_ImprimeAnexo;
 
 	var ValidarGestionFormatos = "ValidarGestionFormatos";
 	$("#summary_Formatos").dxValidationSummary({ validationGroup: ValidarGestionFormatos });
@@ -301,7 +302,39 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 		}]
 	});
 
+	$("#txtFormatosNet_ImprimeAnexo").dxCheckBox({
+		tabIndex: 4,
+		text: 'Imprime Anexo',
+		value: false,
+		visible: false,
+		onValueChanged: function (data) {
+			if (data.value == true) {
+				Set_TipoAnexoFormato(2);
+				$("#DivTipoAnexoFormato").show();
+			}
+			else {
+				$("#DivTipoAnexoFormato").hide();
+			}
+
+			Datos_ImprimeAnexo = data.value;
+		}
+	});
+
 	SrvComboTabla.ObtenerFiltro({
+		Titulo: 'Tipo Anexo',
+		Nombre: 'TipoAnexoFormato',
+		urlapi: '/api/DatosFijos/TipoAnexoFormato/',
+		ValidarVacio: true,
+		index: 5,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+	}).then(function (Datos) {
+		$scope.txtFormatosNet_TipoAnexo = Datos;
+		$("#DivTipoAnexoFormato").hide();
+	});
+
+	SrvComboTabla.ObtenerFiltro({
+		index: 6,
 		Nombre: 'DatoPrueba',
 		ValidarVacio: false,
 		LargoCodigo: 3,
@@ -422,7 +455,9 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 				IntIdFormato: Datos_IntIdFormato,
 				StrNombre: Datos_StrNombre,
 				IntTipo: txt_hgi_TipoFormato,
-				StrMarcaAgua: Datos_ByteFormatoWeb
+				StrMarcaAgua: Datos_ByteFormatoWeb,
+				BitImprimeCartera: Datos_ImprimeAnexo,
+				IntTipoCartera: txt_hgi_TipoAnexoFormato
 			});
 
 			SrvFormatosNet.Guardar(ObjFormatos).then(function (data) {
@@ -467,7 +502,9 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 				StrNombre: Datos_StrNombre,
 				IntTipo: txt_hgi_TipoFormato,
 				IdSeguridad: CodigoFormatoGlobal,
-				StrMarcaAgua: Datos_ByteFormatoWeb
+				StrMarcaAgua: Datos_ByteFormatoWeb,
+				BitImprimeCartera: Datos_ImprimeAnexo,
+				IntTipoCartera: txt_hgi_TipoAnexoFormato
 			});
 
 			SrvFormatosNet.Editar(ObjFormatos).then(function (data) {
@@ -476,7 +513,9 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 					IntIdFormato: data.IntIdFormato,
 					StrNombre: data.StrNombre,
 					IntTipo: data.IntTipo,
-					IdSeguridad: data.IdSeguridad
+					IdSeguridad: data.IdSeguridad,
+					BitImprimeCartera: data.BitImprimeCartera,
+					IntTipoCartera: data.IntTipoCartera
 				};
 
 				AlmacenFormatos.push([{
@@ -537,6 +576,16 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 		$("#txtFormato_Id").dxTextBox({ value: data.IntIdFormato, disabled: true });
 		$("#txtFormato_Descripcion").dxTextBox({ value: data.StrNombre });
 		Set_TipoFormato(data.IntTipo);
+		$("#txtFormatosNet_ImprimeAnexo").dxCheckBox({ value: data.BitImprimeCartera });
+
+		if (data.BitImprimeCartera == true) {
+			Set_TipoAnexoFormato(data.IntTipoCartera);
+			$("#DivTipoAnexoFormato").show();
+		}
+		else {
+			Set_TipoAnexoFormato(null);
+			$("#DivTipoAnexoFormato").hide();
+		}
 
 		Proceso = "Editar";
 		$('input[accesskey="IntIdFormato"]').attr('id', 'txtIntIdFormato');
@@ -550,6 +599,9 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 		$("#txtFormato_Id").dxTextBox({ value: "", disabled: false });
 		$("#txtFormato_Descripcion").dxTextBox({ value: "" });
 		Set_TipoFormato(null);
+		$("#txtFormatosNet_ImprimeAnexo").dxCheckBox({ value: false });
+		$("#DivTipoAnexoFormato").hide();
+		Set_TipoAnexoFormato(null);
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
@@ -577,6 +629,12 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 
 		$("#PnlFormato_TransaccionPrueba").hide();
 		$("#PnlFormato_DocumentoPrueba").hide();
+
+		if (Codigo == 1 || Codigo == 2) {
+			$("#txtFormatosNet_ImprimeAnexo").dxCheckBox({ visible: true });
+		} else {
+			$("#txtFormatosNet_ImprimeAnexo").dxCheckBox({ visible: false });
+		}
 
 		if (Codigo == 1 || Codigo == 2 || Codigo == 3 || Codigo == 18) {
 			$("#PnlFormato_TransaccionPrueba").show();

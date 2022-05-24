@@ -79,11 +79,11 @@ namespace HGICtrlFormatos
 				objeto.ByteFormato2 = null;
 				objeto.ByteFormatoWeb = null;
 				objeto.IntDestino = 0;
-				objeto.BitImprimeCartera = false;
+				//objeto.BitImprimeCartera = false;
 				objeto.BitSeparaDoc = false;
 				objeto.BitDetalleGrupo = false;
 				objeto.IntNroRegistros = 0;
-				objeto.IntTipoCartera = 0;
+				//objeto.IntTipoCartera = 0;
 				objeto.IntActualizaValores = 0;
 				objeto.IntStickers = 0;
 				objeto.IntImprimeImagenes = 0;
@@ -134,6 +134,8 @@ namespace HGICtrlFormatos
 
 				objeto_retorno.StrNombre = objeto.StrNombre;
 				objeto_retorno.IntTipo = objeto.IntTipo;
+				objeto_retorno.BitImprimeCartera = objeto.BitImprimeCartera;
+				objeto_retorno.IntTipoCartera = objeto.IntTipoCartera;
 
 				if (!string.IsNullOrWhiteSpace(objeto.StrMarcaAgua))
 				{
