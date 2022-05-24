@@ -914,7 +914,7 @@ namespace HGICtrlAdministrativo.Productos
 					item_producto.CodigoUnidadPrincipal = item.StrUnidad;
 					item_producto.PorcentajeIva = (item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0;
 
-					item_producto.ImagenPresentacion = string.Empty;
+					
 					item_producto.IdSeguridad = item.IdSeguridad;
 					item_producto.DescrcipcionCorta = item.StrDescripcionCorta;
 
@@ -922,9 +922,21 @@ namespace HGICtrlAdministrativo.Productos
 
 					List<TblImagenes> imagenes_productos = _imagenes.ConsultarPorTablayCodigo("TblProductos", item.StrIdProducto);
 
+
+					try
+					{
+						Guid img =  imagenes_productos.Where(x => x.IntOrden == 0).Select(x=>x.IdSeguridad).FirstOrDefault();
+						item_producto.ImagenPresentacion = string.Format("{0}/{1}.png", ruta_publica, img.ToString());
+					}
+					catch (Exception)
+					{
+						
+					}
+
+
 					if (imagenes_productos != null)
 					{
-						item_producto.Imagenes = imagenes_productos.Select(d => new Imagenes
+						item_producto.Imagenes = imagenes_productos.Where(x => x.IntOrden > 0).Select(d => new Imagenes
 						{
 							IntOrden = d.IntOrden,
 							imagen = string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)
