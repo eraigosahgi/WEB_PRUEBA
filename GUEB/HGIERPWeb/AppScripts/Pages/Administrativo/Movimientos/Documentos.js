@@ -5095,6 +5095,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     txt_hgi_Documento_Vendedor = datos.Datos.StrVendedor;
                     Set_Documento_Vendedor(datos.Datos.StrVendedor);
                     Bloquear_Documento_Vendedor();
+                    Documento();
 
                 });
 
@@ -5104,8 +5105,24 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 SrvTerceros.ObtenerIdentificacion(txt_hgi_Documento_Tercero).then(function (datosv) {
                     txt_hgi_Documento_Vendedor = datosv[0].StrVendedor;
                     Set_Documento_Vendedor(datosv[0].StrVendedor);
+                    Documento();
 
                 });
+
+            }
+
+
+            function Documento() {
+
+                if (!txt_hgi_Documento == "") {
+
+                    SrvDocumentos.ObtenerPorDocumento(txt_hgi_Documento_Transaccion, txt_hgi_Documento).then(function (datos) {
+
+                        txt_hgi_Documento_Vendedor = datos.StrDVendedor;
+                        Set_Documento_Vendedor(datos.StrDVendedor);
+                    });
+
+                }
 
             }
 
