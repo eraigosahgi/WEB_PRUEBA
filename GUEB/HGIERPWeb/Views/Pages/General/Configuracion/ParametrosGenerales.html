@@ -67,7 +67,7 @@
                         <div class="tab-pane p-0" id="tabs_parametros_content_Admin">
 
                             <!--Happgi Plus edición 1-->
-                            <div style="margin-bottom: 10px;" ng-show="Edicion>=1">
+                            <div style="margin-bottom: 10px;" ng-show="Edicion==1">
                                 <div class="menu dropdown-content wmin-xl- show">
                                     <ul class="nav nav-tabs ">
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
@@ -241,7 +241,7 @@
                                 </div>
 
                                 <!--Formato-->
-                                <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Formato">
+                               <!-- <div class="tab-pane p-0" ng-show="Edicion>=-1" id="tabs_parametrosAdmin_content_Formatos">
                                     <div class="row">
                                         <div class="col-md-5">
                                             <!--<div class="dx-field">
@@ -251,7 +251,28 @@
                                                 <div class="dx-field-value">
                                                     <div data-hgi-combo="txtTercero_TipoTercero"></div>
                                                 </div>
-                                            </div>-->
+                                            </div>-
+
+                                            <div>
+                                                <label style="color:#8899a8; margin-bottom:-1%">Campo 1</label>
+                                                <div id="TxtPrm_AdminFormato_StrCampo1"></div>
+                                            </div>
+                                            <br />
+
+                                            <div>
+                                                <label style="color:#8899a8; margin-bottom:-1%">Campo 2</label>
+                                                <div id="TxtPrm_AdminFormato_StrCampo2"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>-->
+
+
+                                <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Formato">
+                                    <div class="row">
+                                        <div class="col-md-5">
 
                                             <div>
                                                 <label style="color:#8899a8; margin-bottom:-1%">Campo 1</label>
