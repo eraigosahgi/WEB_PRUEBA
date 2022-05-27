@@ -359,7 +359,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
                 // Campos agregados en Parámetros Generales pestaña Formatos de la tabla TblEmpresasCamposFormato
-                if (!string.IsNullOrEmpty(empresaFormato.StrCampo1))
+                if (empresaFormato != null && !string.IsNullOrEmpty(empresaFormato.StrCampo1))
                 {
                     campo = new HGInetFeAPI.ServicioFactura.FormatoCampo();
                     campo.Valor = empresaFormato.StrCampo1;
@@ -367,7 +367,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
                 }
 
-                if (!string.IsNullOrEmpty(empresaFormato.StrCampo2))
+                if (empresaFormato != null && !string.IsNullOrEmpty(empresaFormato.StrCampo2))
                 {
                     campo = new HGInetFeAPI.ServicioFactura.FormatoCampo();
                     campo.Valor = empresaFormato.StrCampo2;
