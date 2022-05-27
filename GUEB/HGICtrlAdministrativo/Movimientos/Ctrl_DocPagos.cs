@@ -53,9 +53,10 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			if (num_doc > 0)
 			{
-				var datos_Documento = (from Doc in context.TblDocPagos.Include("TblDetallePagos")
+				var datos_Documento = (from Doc in context.TblDocPagos.Include("TblDetallePagos").Include("TblTransacciones")
 									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							 && Doc.IntRecibo == num_doc
+									   && Doc.TblTransacciones.IntCausacion == 2
+										&& Doc.IntRecibo == num_doc
 									   select Doc).ToList();
 
 				return datos_Documento;
@@ -81,8 +82,9 @@ namespace HGICtrlAdministrativo.Movimientos
 				tercero = "*";
 			}
 
-			var datos = (from Doc in context.TblDocPagos.Include("TblDetallePagos").Include("TblForPagos")
+			var datos = (from Doc in context.TblDocPagos.Include("TblDetallePagos").Include("TblForPagos").Include("TblTransacciones")
 						 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && Doc.TblTransacciones.IntCausacion == 2
 						 && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
 						 && (Lstcodigo_transaccion.Contains(Doc.IntTipoRecibo.ToString()) || codigo_transaccion.Equals("*"))
 						 && ((Doc.StrTercero.Equals(tercero)) || tercero.Equals("*"))
@@ -263,7 +265,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 							   && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
 							   && (Lstcodigo_transaccion.Contains(Doc.IntTipoRecibo.ToString()) || codigo_transaccion.Equals("*"))
-							   && ((Doc.TblDetallePagos.Count > 0) || (Doc.TblForPagos.Count > 0) )
+							   && ((Doc.TblDetallePagos.Count > 0) || (Doc.TblForPagos.Count > 0))
 							   && Doc.TblTransacciones.IntCausacion == 2
 						 select Doc).ToList();
 

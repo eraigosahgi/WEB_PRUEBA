@@ -42,16 +42,17 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="FworkHgi, Version=2021.4.1.0, Culture=neutral, processorArchitecture=x86">
+    <Reference Include="FworkHgi, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
+      <HintPath>..\..\..\HGInetERP\TroncoVariablesGlobales\HGIErp\bin\Debug\FworkHgi.dll</HintPath>
     </Reference>
-    <Reference Include="HGIErp">
-      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
-    </Reference>
-    <Reference Include="HgiNetAdministrativo, Version=2022.1.2.0, Culture=neutral, processorArchitecture=x86">
+    <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\HgiNetAdministrativo.exe</HintPath>
+      <HintPath>..\..\..\HGInetERP\TroncoVariablesGlobales\HGIErp\bin\Debug\HGIErp.dll</HintPath>
+    </Reference>
+    <Reference Include="HgiNetAdministrativo, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\HGInetERP\TroncoVariablesGlobales\HGIErp\bin\Debug\HgiNetAdministrativo.exe</HintPath>
     </Reference>
     <Reference Include="HGInetFeAPI, Version=2020.3.0.1, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>

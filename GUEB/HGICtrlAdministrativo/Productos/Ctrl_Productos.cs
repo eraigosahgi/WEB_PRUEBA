@@ -84,6 +84,7 @@ namespace HGICtrlAdministrativo.Productos
 		{
 			public string Codigo { get; set; }
 			public string Descripcion { get; set; }
+			public string StrIdCategoriaPadre { get; set; }
 		}
 
 
@@ -914,7 +915,7 @@ namespace HGICtrlAdministrativo.Productos
 					item_producto.CodigoUnidadPrincipal = item.StrUnidad;
 					item_producto.PorcentajeIva = (item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0;
 
-					
+
 					item_producto.IdSeguridad = item.IdSeguridad;
 					item_producto.DescrcipcionCorta = item.StrDescripcionCorta;
 
@@ -925,12 +926,12 @@ namespace HGICtrlAdministrativo.Productos
 
 					try
 					{
-						Guid img =  imagenes_productos.Where(x => x.IntOrden == 0).Select(x=>x.IdSeguridad).FirstOrDefault();
+						Guid img = imagenes_productos.Where(x => x.IntOrden == 0).Select(x => x.IdSeguridad).FirstOrDefault();
 						item_producto.ImagenPresentacion = string.Format("{0}/{1}.png", ruta_publica, img.ToString());
 					}
 					catch (Exception)
 					{
-						
+
 					}
 
 
@@ -987,14 +988,22 @@ namespace HGICtrlAdministrativo.Productos
 
 						datos_categoria.Codigo = item_cat.StrCategoria;
 
+
+
 						if (item_cat.TblCategoriasProd != null)
+						{
 							datos_categoria.Descripcion = item_cat.TblCategoriasProd.StrDescripcion;
+							datos_categoria.StrIdCategoriaPadre = item_cat.TblCategoriasProd.StrIdCategoriaPadre;
+						}
 						else
 						{
 							TblCategoriasProd datos_cat = ctrl_categoria.Consultar(item_cat.StrCategoria);
 
 							if (datos_cat != null)
+							{
 								datos_categoria.Descripcion = datos_cat.StrDescripcion;
+								datos_categoria.StrIdCategoriaPadre = datos_cat.StrIdCategoriaPadre;
+							}
 						}
 						item_producto.ListaCategorias.Add(datos_categoria);
 					}

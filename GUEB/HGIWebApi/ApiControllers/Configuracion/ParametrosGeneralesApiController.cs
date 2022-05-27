@@ -187,6 +187,12 @@ namespace HGIWebApi.ApiControllers.Configuracion
         private static object Convertir(TblEmpresas d)
         {
 
+			if (d.TblEmpresasCamposFormato == null)
+			{
+				TblEmpresasCamposFormato EmpresasCamposFormato = new TblEmpresasCamposFormato();
+				d.TblEmpresasCamposFormato = EmpresasCamposFormato;
+			}
+
             object resultado = new
             {
                 d.BitAgrupaSeccion,

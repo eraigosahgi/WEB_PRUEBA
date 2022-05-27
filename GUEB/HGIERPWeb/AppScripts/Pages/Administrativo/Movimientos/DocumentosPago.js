@@ -1090,8 +1090,10 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		$("#TxtDocumentosPago_Documento").dxNumberBox({ value: doc.IntRecibo });
 		$("#TxtDocumentosPago_Diferencia").dxNumberBox({ value: doc.IntDiferencia });
 		$("#TxtDocumentosPago_Pago").dxNumberBox({ value: doc.IntPago });
+		$('#TotalDetalle').text("Total:  " + FormatoHgi.monto(doc.IntPago).replace("$-", "-$"));
 		$("#TxtDocumentosPago_Observaciones").dxTextArea({ value: doc.StrObservaciones });
 		$("#TxtDocumentosPago_Banco").dxNumberBox({ value: doc.IntBanco });
+		$('#TotalBanco').text("Total:  " + FormatoHgi.monto(doc.IntBanco).replace("$-", "-$"));
 
 		LlenarCartera_Documento(doc.cartera);
 		LlenarDetalle_Documento(doc);
@@ -2029,16 +2031,16 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 },
 ]
 , calculateCustomSummary: function (options) {
-	if (options.name === "Suma") {
-		if (options.summaryProcess === "start") {
-			options.totalValue = 0;
-			$('#TotalDetalle').text("");
-		}
-		if (options.summaryProcess === "calculate") {
-			options.totalValue = options.totalValue + options.value.Valor;
-			$('#TotalDetalle').text("Total:  " + FormatoHgi.monto(options.totalValue).replace("$-", "-$"));
-		}
-	}
+	//if (options.name === "Suma") {
+	//	if (options.summaryProcess === "start") {
+	//		options.totalValue = 0;
+	//		$('#TotalDetalle').text("");
+	//	}
+	//	//if (options.summaryProcess === "calculate") {
+	//	//	options.totalValue = options.totalValue + options.value.Valor;
+			
+	//	//}
+	//}
 }
 			}
 
@@ -2528,16 +2530,16 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		},
 		]
 		, calculateCustomSummary: function (options) {
-			if (options.name === "Suma") {
-				if (options.summaryProcess === "start") {
-					options.totalValue = 0;
-					$('#TotalBanco').text("");
-				}
-				if (options.summaryProcess === "calculate") {
-					options.totalValue = options.totalValue + options.value.Valor;
-					$('#TotalBanco').text("Total:  " + FormatoHgi.monto(options.totalValue).replace("$-", "-$"));
-				}
-			}
+			//if (options.name === "Suma") {
+			//	if (options.summaryProcess === "start") {
+			//		options.totalValue = 0;
+			//		$('#TotalBanco').text("");
+			//	}
+			//	if (options.summaryProcess === "calculate") {
+			//		options.totalValue = options.totalValue + options.value.Valor;
+					
+			//	}
+			//}
 		}
 			}
 		});
