@@ -25,8 +25,8 @@ app.service('SrvLiquidacionNom', function ($http, $location, $q) {
     }
 
 
-    this.ObtenerEmpleado = function (empleado) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/LiquidacionNom/ConsultarEmpleado?empleado=' + empleado).then(function (response) {
+    this.ObtenerEmpleado = function (empleado, anyo, periodo) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/LiquidacionNom/ConsultarEmpleado?empleado=' + empleado + '&anyo=' + anyo + '&periodo=' + periodo).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -36,7 +36,7 @@ app.service('SrvLiquidacionNom', function ($http, $location, $q) {
 
     //ObtenerNeto
     this.ObtenerNeto = function (empleado) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/LiquidacionNom/ConsultarNeto?empleado=' + empleado).then(function (response) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/LiquidacionNom/ConsultarNeto?empleado=' + empleado ).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
