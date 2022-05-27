@@ -1,4 +1,5 @@
 ﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Enumerables.DatosFijos;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -50,12 +51,13 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			long num_doc = -1;
 			long.TryParse(numero_pago, out num_doc);
+			int tipo_pago = TipoTransaccion.Pagos.GetHashCode();
 
 			if (num_doc > 0)
 			{
 				var datos_Documento = (from Doc in context.TblDocPagos.Include("TblDetallePagos").Include("TblTransacciones")
 									   where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-									   && Doc.TblTransacciones.IntCausacion == 2
+									   && Doc.TblTransacciones.IntCausacion == tipo_pago
 										&& Doc.IntRecibo == num_doc
 									   select Doc).ToList();
 
@@ -84,7 +86,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			var datos = (from Doc in context.TblDocPagos.Include("TblDetallePagos").Include("TblForPagos").Include("TblTransacciones")
 						 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-						 && Doc.TblTransacciones.IntCausacion == 2
+						 && Doc.TblTransacciones.IntCausacion == tipo_pago
 						 && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
 						 && (Lstcodigo_transaccion.Contains(Doc.IntTipoRecibo.ToString()) || codigo_transaccion.Equals("*"))
 						 && ((Doc.StrTercero.Equals(tercero)) || tercero.Equals("*"))
