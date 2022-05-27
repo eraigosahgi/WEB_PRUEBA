@@ -397,32 +397,32 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 
 		function ConstruirFiltros() {
 
-			if (dataGrid._options.dataSource[0].TieneMaestro && txt_hgi_Lista_Filtro_1 == "" && dataGrid._options.dataSource[0].Texto != "") {
-				dataGrid._options.dataSource[0].Texto = "*";
+			if (dataGrid._options.dataSource[0].TieneMaestro) {
+				dataGrid._options.dataSource[0].Texto = $('input:text[name=txt_filtro_Lista_Filtro_1]').val();
 			}
 
-			if (dataGrid._options.dataSource[1].TieneMaestro && txt_hgi_Lista_Filtro_2 == "" && dataGrid._options.dataSource[1].Texto != "") {
-				dataGrid._options.dataSource[1].Texto = "*";
+			if (dataGrid._options.dataSource[1].TieneMaestro) {
+				dataGrid._options.dataSource[1].Texto = $('input:text[name=txt_filtro_Lista_Filtro_2]').val();
 			}
 
-			if (dataGrid._options.dataSource[2].TieneMaestro && txt_hgi_Lista_Filtro_3 == "" && dataGrid._options.dataSource[2].Texto != "") {
-				dataGrid._options.dataSource[2].Texto = "*";
+			if (dataGrid._options.dataSource[2].TieneMaestro) {
+				dataGrid._options.dataSource[2].Texto = $('input:text[name=txt_filtro_Lista_Filtro_3]').val();
 			}
 
-			if (dataGrid._options.dataSource[3].TieneMaestro && txt_hgi_Lista_Filtro_4 == "" && dataGrid._options.dataSource[3].Texto != "") {
-				dataGrid._options.dataSource[3].Texto = "*";
+			if (dataGrid._options.dataSource[3].TieneMaestro) {
+				dataGrid._options.dataSource[3].Texto = $('input:text[name=txt_filtro_Lista_Filtro_4]').val();
 			}
 
-			if (dataGrid._options.dataSource[4].TieneMaestro && txt_hgi_Lista_Filtro_5 == "" && dataGrid._options.dataSource[4].Texto != "") {
-				dataGrid._options.dataSource[4].Texto = "*";
+			if (dataGrid._options.dataSource[4].TieneMaestro) {
+				dataGrid._options.dataSource[4].Texto = $('input:text[name=txt_filtro_Lista_Filtro_5]').val();
 			}
 
-			if (dataGrid._options.dataSource[5].TieneMaestro && txt_hgi_Lista_Filtro_6 == "" && dataGrid._options.dataSource[5].Texto != "") {
-				dataGrid._options.dataSource[5].Texto = "*";
+			if (dataGrid._options.dataSource[5].TieneMaestro) {
+				dataGrid._options.dataSource[5].Texto = $('input:text[name=txt_filtro_Lista_Filtro_6]').val();
 			}
 
-			if (dataGrid._options.dataSource[6].TieneMaestro && txt_hgi_Lista_Filtro_7 == "" && dataGrid._options.dataSource[6].Texto != "") {
-				dataGrid._options.dataSource[6].Texto = "*";
+			if (dataGrid._options.dataSource[6].TieneMaestro) {
+				dataGrid._options.dataSource[6].Texto = $('input:text[name=txt_filtro_Lista_Filtro_7]').val();
 			}
 
 			if (txt_hgi_Tipo_Fecha_Informe_Pedidos == "Fecha")
