@@ -85,6 +85,7 @@ namespace HGICtrlAdministrativo.Productos
 			public string Codigo { get; set; }
 			public string Descripcion { get; set; }
 			public string StrIdCategoriaPadre { get; set; }
+			public string StrCategoriaPadre { get; set; }
 		}
 
 
@@ -993,7 +994,15 @@ namespace HGICtrlAdministrativo.Productos
 						if (item_cat.TblCategoriasProd != null)
 						{
 							datos_categoria.Descripcion = item_cat.TblCategoriasProd.StrDescripcion;
-							datos_categoria.StrIdCategoriaPadre = item_cat.TblCategoriasProd.StrIdCategoriaPadre;
+
+							try
+							{
+								datos_categoria.StrIdCategoriaPadre = item_cat.TblCategoriasProd.StrIdCategoriaPadre;
+								datos_categoria.StrCategoriaPadre = ctrl_categoria.Consultar(item_cat.TblCategoriasProd.StrIdCategoriaPadre).StrDescripcion;
+							}
+							catch (Exception)
+							{								
+							}
 						}
 						else
 						{
@@ -1002,7 +1011,14 @@ namespace HGICtrlAdministrativo.Productos
 							if (datos_cat != null)
 							{
 								datos_categoria.Descripcion = datos_cat.StrDescripcion;
-								datos_categoria.StrIdCategoriaPadre = datos_cat.StrIdCategoriaPadre;
+								try
+								{
+									datos_categoria.StrIdCategoriaPadre = datos_cat.StrIdCategoriaPadre;
+									datos_categoria.StrCategoriaPadre = ctrl_categoria.Consultar(datos_cat.StrIdCategoriaPadre).StrDescripcion;
+								}
+								catch (Exception)
+								{									
+								}
 							}
 						}
 						item_producto.ListaCategorias.Add(datos_categoria);

@@ -1512,7 +1512,12 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				TblDocumentos documento = ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 				if (documento != null)
-					throw new ApplicationException("Documento ya Existe.");
+				{
+					if (documento.IntDocumento > 0)
+					{
+						throw new ApplicationException("Documento ya Existe.");
+					}
+				}
 
 				objeto = Convertir(objeto);
 
