@@ -1207,12 +1207,12 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 						//Evento tecla enter o campo Valido del combo tabla
 						$("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).on("hgiComboTabla", function (event) {
 							//console.log("event : ", event);
-							//var valor = $(this).val();
+							var valor = $(this).val();
 							//console.log("valor : ", valor);
 							//var valor2 = options.value;
 							//console.log("valor2 : ", valor2);
 							//if (options.value != $(this).val()) {
-							$scope.TeclaEnterDocumentoCausacionCuentaCtrl(index, options.value, true);
+							$scope.TeclaEnterDocumentoCausacionCuentaCtrl(index, valor, true);
 							//}
 						});
 
