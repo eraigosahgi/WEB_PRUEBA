@@ -275,7 +275,8 @@ namespace HGICtrlAdministrativo.Movimientos
         public dynamic ConvertirFe(Guid id_documento, TblEmpresas empresa, TblTransacciones transaccion, TblTerceros obligado, bool vista_previa = false)
         {
 
-            Ctrl_EmpresasFormato _empresaFormato = new Ctrl_EmpresasFormato(autenticacion);
+			//Obtener los campos de la tabla TblEmpresasCamposFormato
+			Ctrl_EmpresasFormato _empresaFormato = new Ctrl_EmpresasFormato(autenticacion);
             TblEmpresasCamposFormato empresaFormato = _empresaFormato.Consultar(this.autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
             //Obtengo el documento
@@ -288,9 +289,6 @@ namespace HGICtrlAdministrativo.Movimientos
 
             autenticacion.BD_Entidad_Relacion = true;
             TblDocumentos documento = ConsultarPorCodigo(id_documento);
-
-            //Obtener los campos de la tabla TblEmpresasCamposFormato
-
 
             if (documento == null)
                 throw new ApplicationException("No se encontraron datos.");
@@ -309,7 +307,6 @@ namespace HGICtrlAdministrativo.Movimientos
 
         private dynamic ConvertirFeEncabezado(TblDocumentos documento, TblTransacciones transaccion, TblTerceros Obligado, TblEmpresas empresa, TblEmpresasCamposFormato empresaFormato)
         {
-
 
             //Proceso para validar que tipo de documento se va a convertir
             var documento_obj = (dynamic)null;
@@ -348,10 +345,11 @@ namespace HGICtrlAdministrativo.Movimientos
                     campo.Valor = Convert.ToBase64String(empresa.Logo);
                     campo.Ubicacion = "campo1";
                     documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
-                    campo = new HGInetFeAPI.ServicioFactura.FormatoCampo();
+                    
                 }
 
-                campo.Valor = string.Format("No. RESOLUCIÓN:{0}", transaccion.StrResolucion);
+				campo = new HGInetFeAPI.ServicioFactura.FormatoCampo();
+				campo.Valor = string.Format("No. RESOLUCIÓN:{0}", transaccion.StrResolucion);
 
                 campo.Ubicacion = "campo2";
                 documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
