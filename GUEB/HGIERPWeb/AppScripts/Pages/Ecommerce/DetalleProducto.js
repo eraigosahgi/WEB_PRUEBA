@@ -347,7 +347,7 @@
 					CodigoAlterno: data[0].CodigoAlterno,
 					TipoCodigoPrducto: data[0].TipoCodigoPrducto,
 					DescripcionProducto: data[0].DescripcionProducto,
-					ImagenPresentacion: $rootScope.GestionarImgPresentacion(data[0].Imagenes),
+					//ImagenPresentacion: $rootScope.GestionarImgPresentacion(data[0].Imagenes),
 					Precio: data[0].Precio,
 					Precio2: data[0].Precio2,
 					PrecioSeleccion: data[0].PrecioSeleccion,

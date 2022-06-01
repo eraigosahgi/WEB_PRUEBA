@@ -399,13 +399,13 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							}
 						}
 					}],
-					onValueChanged: function (data) {						
+					onValueChanged: function (data) {
 						texto_busqueda = data.value;
 					},
 					onKeyDown: function (data) {
 						//alert("hola 2");
 						if (data.event.key == "Enter") {
-							texto_busqueda = $('input:text[name=txtBuscarProductos]').val();;
+							texto_busqueda = $('input:text[name=txtBuscarProductos]').val();
 							numero_pagina = 0;
 							cantidad_omision = 0;
 							codigo_categoria = "*";
@@ -557,7 +557,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 								CodigoAlterno: response[i].CodigoAlterno,
 								TipoCodigoPrducto: response[i].TipoCodigoPrducto,
 								DescripcionProducto: response[i].DescripcionProducto,
-								ImagenPresentacion: $rootScope.GestionarImgPresentacion(response[i].Imagenes),
+								ImagenPresentacion: $rootScope.GestionarImgPresentacion(response[i].ImagenPresentacion),
 								Precio: response[i].Precio,
 								Precio2: response[i].Precio2,
 								PrecioSeleccion: response[i].PrecioSeleccion,
@@ -760,14 +760,12 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 	$rootScope.GestionarImgPresentacion = function (imagenes) {
 		var url_img = "../../../assets/img/producto-sin-imagen.png";
 
-		if (imagenes != null && imagenes.length > 0) {
-			if (imagenes[0].imagen != "") {
+		if (imagenes != null && imagenes != "") {
 
-				var estado = $rootScope.ValidarRutasWeb(imagenes[0].imagen);
+			var estado = $rootScope.ValidarRutasWeb(imagenes);
 
-				if (estado != 404)
-					url_img = imagenes[0].imagen
-			}
+			if (estado != 404)
+				url_img = imagenes;
 
 		}
 		return url_img;
