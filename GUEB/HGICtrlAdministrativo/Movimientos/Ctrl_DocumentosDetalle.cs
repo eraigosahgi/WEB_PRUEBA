@@ -238,14 +238,14 @@ namespace HGICtrlAdministrativo.Movimientos
 					throw new ApplicationException("No se encontraron datos.");
 
 				string codigo_sucursal = objeto_bd.StrSucursal, codigo_ccosto = objeto_bd.StrCCosto, codigo_subcosto = objeto_bd.StrSubCCosto;
-		
+
 				Eliminar(objeto_bd);
 
 				objeto_bd.StrProducto = objeto.StrProducto;
 
 				Ctrl_Transacciones ctrl = new Ctrl_Transacciones(autenticacion);
 				TblTransacciones transaccion = ctrl.Consultar(objeto_bd.IntTransaccion);
-				
+
 				//Si no es una compra electronica no debe hacer ninguna modificacion a todos estos valores
 				if (transaccion.IntTipoDocumentoElectronico != 6)
 				{
@@ -297,7 +297,8 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.IntValorCosto = objeto.IntValorCosto;
 
 				}
-				else {
+				else
+				{
 					objeto_bd.StrSucursal = codigo_sucursal;
 					objeto_bd.StrCCosto = codigo_ccosto;
 					objeto_bd.StrSubCCosto = codigo_subcosto;
@@ -582,7 +583,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 					//este calculo tiene su proceso
 					//objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
-									
+
 					#region Calcula Impuesto al consumo
 					if (transaccion.IntManImpuesto1 == 1)
 					{
@@ -633,10 +634,10 @@ namespace HGICtrlAdministrativo.Movimientos
 					}
 				}
 				objeto.IntReteFte = decimal.Round(rete_fte_det_calc, decimales_detalle, MidpointRounding.AwayFromZero);
-				
+
 				#endregion
 
-		   
+
 			}
 			catch (Exception e)
 			{
@@ -686,8 +687,14 @@ namespace HGICtrlAdministrativo.Movimientos
 			{
 				if (producto.TblIvas.intValor > 0)
 				{
-					//Si no tiene opcion de factura o pruebas, valida que el perfil tributario del tercero tenga permitido calcular IVA
-					calcula_iva = (bool)perfil_trib_iva.IntIva;
+					if (perfil_trib_iva != null)
+					{
+						//Si no tiene opcion de factura o pruebas, valida que el perfil tributario del tercero tenga permitido calcular IVA
+						calcula_iva = (bool)perfil_trib_iva.IntIva;
+					}else
+					{
+						calcula_iva = false;
+					}
 				}
 				else
 				{
