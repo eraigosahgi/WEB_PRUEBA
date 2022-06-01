@@ -1064,7 +1064,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
 						try {
 							var datos = $("#txtdocumento_detalle_causacion_Boton_" + registro_anterior);
-							if (datos[0].accessKey == "si") {								
+							if (datos[0].accessKey == "si") {
 								if (e.rows[e.prevRowIndex].data.Doc > 0) {
 									ActualizarDocumentoDetalleCausacion(e.rows[e.prevRowIndex].data, registro_anterior);
 								}
@@ -1158,18 +1158,22 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 						index: Documento_Causacion_Indice,
 						LargoCodigo: 12,
 						Ocultar_Lista: true,
-						Valor: (configuracion_transaccion_documento_causacion.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF,
+						//Valor: (configuracion_transaccion_documento_causacion.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF,
 						Contenedor: "gridDocumentos_DetalleCausacion",
 						Accesskey: "codigo_cuenta",
-						Nombre_Function: "TeclaEnterDocumentoCausacionCuenta();",
+						//Nombre_Function: "TeclaEnterDocumentoCausacionCuenta();",
 						Parametro: (options.row.rowIndex + 1)
 					}).then(function (Datos) {
 						$('<div>').append(Datos).appendTo(container);
 						var index = (options.row.rowIndex + 1);
 
+
+
 						//Asignar Valor
 						try {
-							$("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).val((configuracion_transaccion_documento_causacion.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF);
+							var valor = (configuracion_transaccion_documento_causacion.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF;
+							$("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).val(valor);
+							$scope.TeclaEnterDocumentoCausacionCuentaCtrl(index, valor, false);
 						} catch (e) {
 
 						}
@@ -1181,7 +1185,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 						$("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).change(function (data) {
 
 							options.value = $(this).val();
-							
+
 							if (configuracion_transaccion_documento_causacion.modo_contable_usuario == "0") {
 								options.data.StrCuentaPCGA = options.value;
 							} else {
@@ -1189,6 +1193,29 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 							}
 							documento_detalle_causacion_pendiente_por_actualizar(index);
 						});
+
+						///Shift + F8 para copiar
+						$("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).on("keydown", function (e) {
+							if (e.shiftKey && e.which == 119) {
+								if (options.row.rowIndex) {
+									window["Set_DocumentosCausacion_Detalle_Cuenta_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_Cuenta_' + options.row.rowIndex).val());
+								}
+							}
+						});
+
+						//Evento tecla enter o campo Valido del combo tabla
+						$("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).on("hgiComboTabla", function (event) {
+							//console.log("event : ", event);
+							//var valor = $(this).val();
+							//console.log("valor : ", valor);
+							//var valor2 = options.value;
+							//console.log("valor2 : ", valor2);
+							//if (options.value != $(this).val()) {
+							$scope.TeclaEnterDocumentoCausacionCuentaCtrl(index, options.value, true);
+							//}
+						});
+
+
 					})
 				}
 			},
@@ -1240,6 +1267,15 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 							}
 							documento_detalle_causacion_pendiente_por_actualizar(index);
 						});
+
+						///Shift + F8 para copiar
+						$("#txt_filtro_DocumentosCausacion_Detalle_CuentaEQ_" + index).on("keydown", function (e) {
+							if (e.shiftKey && e.which == 119) {
+								if (options.row.rowIndex) {
+									window["Set_DocumentosCausacion_Detalle_CuentaEQ_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_CuentaEQ_' + options.row.rowIndex).val());
+								}
+							}
+						});
 					})
 				}
 			},
@@ -1282,11 +1318,18 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 						//		documento_detalle_causacion_pendiente_por_actualizar(options.row.rowIndex + 1);
 						//	}
 						//},
-						//onKeyDown: function (data) {
-						//	if (data.event.key == "Enter") {
-						//		TeclaEnterDocumentoDetalleCausacion("Detalle", $("#txtdocumento_detalle_causacion_CuentaContable_cursor_" + (options.row.rowIndex + 1)).val(), (options.row.rowIndex + 1));
-						//	}
-						//}
+						onKeyDown: function (data) {
+							indice = options.row.rowIndex + 1;
+							///Shift + F8 para copiar
+							$("#txtdocumento_detalle_causacion_" + indice).on("keydown", function (e) {
+								if (e.shiftKey && e.which == 119) {
+									if (options.row.rowIndex) {
+										var valor = $("#txtdocumento_detalle_causacion_" + (options.row.rowIndex)).dxTextBox("instance").option().value;
+										$('#txtdocumento_detalle_causacion_' + indice).dxTextBox({ value: valor });
+									}
+								}
+							});
+						}
 
 
 					}).appendTo(container);
@@ -1328,9 +1371,16 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 							documento_detalle_causacion_pendiente_por_actualizar(index);
 						});
 
-						$("#txt_filtro_DocumentosCausacion_Detalle_Naturaleza_" + index).keydown(function (data) {
+						$("#txt_filtro_DocumentosCausacion_Detalle_Naturaleza_" + index).keydown(function (e) {
+							//Tecla Enter
 							if (event.which == 13) {
 								TeclaEnterDocumentoDetalleCausacion("txt_filtro_DocumentosCausacion_Detalle_Naturaleza", index);
+							}
+							///Shift + F8 para copiar
+							if (e.shiftKey && e.which == 119) {
+								if (options.row.rowIndex) {
+									window["Set_DocumentosCausacion_Detalle_Naturaleza_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_Naturaleza_' + options.row.rowIndex).val());
+								}
 							}
 						});
 					})
@@ -1370,9 +1420,16 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
 						});
 
-						$("#txt_filtro_DocumentosCausacion_Detalle_Tercero_" + index).keydown(function (data) {
+						$("#txt_filtro_DocumentosCausacion_Detalle_Tercero_" + index).keydown(function (e) {
 							if (event.which == 13) {
 								TeclaEnterDocumentoDetalleCausacion("txt_filtro_DocumentosCausacion_Detalle_Tercero", index);
+							}
+
+							///Shift + F8 para copiar
+							if (e.shiftKey && e.which == 119) {
+								if (options.row.rowIndex) {
+									window["Set_DocumentosCausacion_Detalle_Tercero_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_Tercero_' + options.row.rowIndex).val());
+								}
 							}
 						});
 					})
@@ -1408,8 +1465,18 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 						},
 
 						onKeyDown: function (data) {
+
 							if (data.event.key == "Enter") {
 								TeclaEnterDocumentoDetalleCausacion("txtdocumento_detalle_referencia", (options.row.rowIndex + 1));
+							}
+
+							indice = options.row.rowIndex + 1;
+							///Shift + F8 para copiar
+							if (data.event.shiftKey && data.event.which == 119) {
+								if (options.row.rowIndex) {
+									var valor = $("#txtdocumento_detalle_referencia_" + (options.row.rowIndex)).dxTextBox("instance").option().value;
+									$('#txtdocumento_detalle_referencia_' + indice).dxTextBox({ value: valor });
+								}
 							}
 						}
 
@@ -1457,7 +1524,16 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 							if (event.which == 13) {
 								TeclaEnterDocumentoDetalleCausacion("txt_filtro_DocumentosCausacion_Detalle_Sucursal", index);
 							}
+
+							///Shift + F8 para copiar
+							if (data.shiftKey && data.which == 119) {
+								if (options.row.rowIndex) {
+									window["Set_DocumentosCausacion_Detalle_Sucursal_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_Sucursal_' + options.row.rowIndex).val());
+								}
+							}
+
 						});
+
 					})
 				}
 			},
@@ -1500,6 +1576,13 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 						$("#txt_filtro_DocumentosCausacion_Detalle_Ccosto_" + index).keydown(function (data) {
 							if (event.which == 13) {
 								TeclaEnterDocumentoDetalleCausacion("txt_filtro_DocumentosCausacion_Detalle_Ccosto", index);
+							}
+
+							///Shift + F8 para copiar
+							if (data.shiftKey && data.which == 119) {
+								if (options.row.rowIndex) {
+									window["Set_DocumentosCausacion_Detalle_Ccosto_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_Ccosto_' + options.row.rowIndex).val());
+								}
 							}
 						});
 					})
@@ -1544,6 +1627,13 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 						$("#txt_filtro_DocumentosCausacion_Detalle_SubCcosto_" + index).keydown(function (data) {
 							if (event.which == 13) {
 								TeclaEnterDocumentoDetalleCausacion("txt_filtro_DocumentosCausacion_Detalle_SubCcosto", index);
+							}
+
+							///Shift + F8 para copiar
+							if (data.shiftKey && data.which == 119) {
+								if (options.row.rowIndex) {
+									window["Set_DocumentosCausacion_Detalle_SubCcosto_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_SubCcosto_' + options.row.rowIndex).val());
+								}
 							}
 						});
 					})
@@ -1602,6 +1692,14 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 						onKeyDown: function (data) {
 							if (data.event.key == "Enter") {
 								TeclaEnterDocumentoDetalleCausacion("txtdocumento_detalle_causacion_Valor", (options.row.rowIndex + 1));
+							}
+
+							///Shift + F8 para copiar
+							if (data.event.shiftKey && data.event.which == 119) {
+								if (options.row.rowIndex) {
+									var valor = $("#txtdocumento_detalle_causacion_Valor_" + (options.row.rowIndex)).dxNumberBox("instance").option().value;
+									$('#txtdocumento_detalle_causacion_Valor_' + (options.row.rowIndex + 1)).dxNumberBox({ value: valor });
+								}
 							}
 						}
 
@@ -1669,6 +1767,14 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 							if (data.event.key == "Enter") {
 								TeclaEnterDocumentoDetalleCausacion("txtdocumento_detalle_causacion_Base", (options.row.rowIndex + 1));
 							}
+
+							///Shift + F8 para copiar
+							if (data.event.shiftKey && data.event.which == 119) {
+								if (options.row.rowIndex) {
+									var valor = $("#txtdocumento_detalle_causacion_Base_" + (options.row.rowIndex)).dxNumberBox("instance").option().value;
+									$('#txtdocumento_detalle_causacion_Base_' + (options.row.rowIndex + 1)).dxNumberBox({ value: valor });
+								}
+							}
 						}
 
 
@@ -1734,6 +1840,14 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 						onKeyDown: function (data) {
 							if (data.event.key == "Enter") {
 								TeclaEnterDocumentoDetalleCausacion("txtdocumento_detalle_causacion_Base2", (options.row.rowIndex + 1));
+							}
+
+							///Shift + F8 para copiar
+							if (data.event.shiftKey && data.event.which == 119) {
+								if (options.row.rowIndex) {
+									var valor = $("#txtdocumento_detalle_causacion_Base2_" + (options.row.rowIndex)).dxNumberBox("instance").option().value;
+									$('#txtdocumento_detalle_causacion_Base2_' + (options.row.rowIndex + 1)).dxNumberBox({ value: valor });
+								}
 							}
 						}
 
@@ -3869,82 +3983,99 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 		TeclaEnterDocumentoDetalleCausacion("txt_filtro_DocumentosCausacion_Detalle_Naturaleza", index);
 	}
 
-	$scope.TeclaEnterDocumentoCausacionCuentaCtrl = function (index, valor) {
-		SrvPlanContable.ObtenerPorCodigoCausacion(valor, true).then(function (data) {
 
-			if (data.CuentaMovimiento) {
+	$scope.TeclaEnterDocumentoCausacionCuentaCtrl = function (index, valor, Asig_Valor) {
+		if (valor != "") {
+			SrvPlanContable.ObtenerPorCodigoCausacion(valor, true).then(function (data) {
 
-				window["Set_DocumentosCausacion_Detalle_Naturaleza_" + index](configuracion_transaccion_documento_causacion.naturaleza);
+				if (data.CuentaMovimiento) {
+					if (Asig_Valor) {
+						window["Set_DocumentosCausacion_Detalle_Naturaleza_" + index](configuracion_transaccion_documento_causacion.naturaleza);
+					}
+					//Validaciones
+					//Tercero
+					var Campo = "DocumentosCausacion_Detalle_Tercero_" + index;
+					if (data.Tercero == 0) {
+						window["Bloquear_" + Campo]();
+						//window["Set_" + Campo]("0");
+						if (Asig_Valor) {
+							window["Set_" + Campo](txt_hgi_Documento_Tercero);
+						}
+					} else {
+						window["Desbloquear_" + Campo]();
+						if (Asig_Valor) {
+							window["Set_" + Campo](txt_hgi_Documento_Tercero);
+						}
+					}
 
-				//Validaciones
-				//Tercero
-				var Campo = "DocumentosCausacion_Detalle_Tercero_" + index;
-				if (data.Tercero == 0) {
-					window["Bloquear_" + Campo]();
-					window["Set_" + Campo]("0");
+					//Documento Referencia
+					if (data.Referencia == 0) {
+						$("#txtdocumento_detalle_referencia_" + (index)).dxTextBox({ disabled: true });
+					} else {
+						$("#txtdocumento_detalle_referencia_" + (index)).dxTextBox({ disabled: false });
+					}
+
+					//Sucursal
+					Campo = "DocumentosCausacion_Detalle_Sucursal_" + index;
+					if (data.Sucursal == 0) {
+						window["Bloquear_" + Campo]();
+						if (Asig_Valor) {
+							window["Set_" + Campo]("0");
+						}
+					} else {
+						window["Desbloquear_" + Campo]();
+					}
+
+					//Centro de Costo
+					Campo = "DocumentosCausacion_Detalle_Ccosto_" + index;
+					if (data.CCosto == 0) {
+						window["Bloquear_" + Campo]();
+						if (Asig_Valor) {
+							window["Set_" + Campo]("0");
+						}
+					} else {
+						window["Desbloquear_" + Campo]();
+					}
+
+					//Sub Centro de Costo
+					Campo = "DocumentosCausacion_Detalle_SubCcosto_" + index;
+					if (data.SubCCosto == 0) {
+						window["Bloquear_" + Campo]();
+						if (Asig_Valor) {
+							window["Set_" + Campo]("0");
+						}
+					} else {
+						window["Desbloquear_" + Campo]();
+					}
+
+					//Base
+					if (data.Base == 0) {
+						$("#txtdocumento_detalle_causacion_Base_" + (index)).dxNumberBox({ disabled: true });
+					} else {
+						$("#txtdocumento_detalle_causacion_Base_" + (index)).dxNumberBox({ disabled: false });
+					}
+
+					//Base2
+					if (data.Base2 == 0) {
+						$("#txtdocumento_detalle_causacion_Base2_" + (index)).dxNumberBox({ disabled: true });
+					} else {
+						$("#txtdocumento_detalle_causacion_Base2_" + (index)).dxNumberBox({ disabled: false });
+					}
+					if (Asig_Valor) {
+						//Cuenta Equivalente
+						if ($("#txt_filtro_DocumentosCausacion_Detalle_CuentaEQ_" + index).val() == "" || $("#txt_filtro_DocumentosCausacion_Detalle_CuentaEQ_" + index).val() == undefined) {
+							window["Set_DocumentosCausacion_Detalle_CuentaEQ_" + index](data.CuentaEQ);
+						}
+						$("#txt_filtro_DocumentosCausacion_Detalle_CuentaEQ_" + index).focus();
+					}
 				} else {
-					window["Desbloquear_" + Campo]();
+					DevExpress.ui.notify("La cuenta no es de nivel de detalle", 'error', 3000);
+					window["Set_DocumentosCausacion_Detalle_Cuenta_" + index]('');
+					$("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).focus();
 				}
 
-				//Documento Referencia
-				if (data.Referencia == 0) {
-					$("#txtdocumento_detalle_referencia_" + (index)).dxTextBox({ disabled: true });
-				} else {
-					$("#txtdocumento_detalle_referencia_" + (index)).dxTextBox({ disabled: false });
-				}
-
-				//Sucursal
-				Campo = "DocumentosCausacion_Detalle_Sucursal_" + index;
-				if (data.Sucursal == 0) {
-					window["Bloquear_" + Campo]();
-					window["Set_" + Campo]("0");
-				} else {
-					window["Desbloquear_" + Campo]();
-				}
-
-				//Centro de Costo
-				Campo = "DocumentosCausacion_Detalle_Ccosto_" + index;
-				if (data.CCosto == 0) {
-					window["Bloquear_" + Campo]();
-					window["Set_" + Campo]("0");
-				} else {
-					window["Desbloquear_" + Campo]();
-				}
-
-				//Sub Centro de Costo
-				Campo = "DocumentosCausacion_Detalle_SubCcosto_" + index;
-				if (data.SubCCosto == 0) {
-					window["Bloquear_" + Campo]();
-					window["Set_" + Campo]("0");
-				} else {
-					window["Desbloquear_" + Campo]();
-				}
-
-				//Base
-				if (data.Base == 0) {
-					$("#txtdocumento_detalle_causacion_Base_" + (index)).dxNumberBox({ disabled: true });
-				} else {
-					$("#txtdocumento_detalle_causacion_Base_" + (index)).dxNumberBox({ disabled: false });
-				}
-
-				//Base2
-				if (data.Base2 == 0) {
-					$("#txtdocumento_detalle_causacion_Base2_" + (index)).dxNumberBox({ disabled: true });
-				} else {
-					$("#txtdocumento_detalle_causacion_Base2_" + (index)).dxNumberBox({ disabled: false });
-				}
-				//Cuenta Equivalente
-				if ($("#txt_filtro_DocumentosCausacion_Detalle_CuentaEQ_" + index).val() == "" || $("#txt_filtro_DocumentosCausacion_Detalle_CuentaEQ_" + index).val() == undefined) {
-					window["Set_DocumentosCausacion_Detalle_CuentaEQ_" + index](data.CuentaEQ);
-				}
-				$("#txt_filtro_DocumentosCausacion_Detalle_CuentaEQ_" + index).focus();
-			} else {
-				DevExpress.ui.notify("La cuenta no es de nivel de detalle", 'error', 3000);
-				window["Set_DocumentosCausacion_Detalle_Cuenta_" + index]('');
-				$("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).focus();
-			}
-
-		});
+			});
+		}
 	}
 
 	$scope.TeclaEnterDocumentoCausacionCuentaEQCtrl = function (index, valor) {
