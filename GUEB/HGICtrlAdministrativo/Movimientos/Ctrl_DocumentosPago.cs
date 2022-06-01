@@ -33,14 +33,6 @@ namespace HGICtrlAdministrativo.Movimientos
 				Ctrl_Documentos doc = new Ctrl_Documentos(autenticacion);
 				TblDocumentos documento = doc.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 
-				if (documento != null)
-				{
-					if (documento.IntDocumento > 0)
-					{
-						throw new ApplicationException("Documento ya Existe.");
-					}
-				}
-
 				if (doc.Validaciones_documento(documento, objeto.IntTransaccion, 0, 1) == true)
 				{
 					objeto.IdRegistro = ConsultarDocPagoConsecutivo(objeto.IntTransaccion, objeto.IntDocumento) + 1;
