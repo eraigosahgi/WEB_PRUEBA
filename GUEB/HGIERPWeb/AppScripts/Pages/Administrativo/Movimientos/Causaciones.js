@@ -1196,7 +1196,8 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
 						///Shift + F8 para copiar
 						$("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).on("keydown", function (e) {
-							if (e.shiftKey && e.which == 119) {
+						
+							if (e.shiftKey && e.which == 13) {
 								if (options.row.rowIndex) {
 									window["Set_DocumentosCausacion_Detalle_Cuenta_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_Cuenta_' + options.row.rowIndex).val());
 								}
@@ -1270,7 +1271,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
 						///Shift + F8 para copiar
 						$("#txt_filtro_DocumentosCausacion_Detalle_CuentaEQ_" + index).on("keydown", function (e) {
-							if (e.shiftKey && e.which == 119) {
+							if (e.shiftKey && e.which == 13) {
 								if (options.row.rowIndex) {
 									window["Set_DocumentosCausacion_Detalle_CuentaEQ_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_CuentaEQ_' + options.row.rowIndex).val());
 								}
@@ -1322,7 +1323,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 							indice = options.row.rowIndex + 1;
 							///Shift + F8 para copiar
 							$("#txtdocumento_detalle_causacion_" + indice).on("keydown", function (e) {
-								if (e.shiftKey && e.which == 119) {
+								if (e.shiftKey && e.which == 13) {
 									if (options.row.rowIndex) {
 										var valor = $("#txtdocumento_detalle_causacion_" + (options.row.rowIndex)).dxTextBox("instance").option().value;
 										$('#txtdocumento_detalle_causacion_' + indice).dxTextBox({ value: valor });
@@ -1377,7 +1378,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 								TeclaEnterDocumentoDetalleCausacion("txt_filtro_DocumentosCausacion_Detalle_Naturaleza", index);
 							}
 							///Shift + F8 para copiar
-							if (e.shiftKey && e.which == 119) {
+							if (e.shiftKey && e.which == 13) {
 								if (options.row.rowIndex) {
 									window["Set_DocumentosCausacion_Detalle_Naturaleza_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_Naturaleza_' + options.row.rowIndex).val());
 								}
@@ -1426,7 +1427,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 							}
 
 							///Shift + F8 para copiar
-							if (e.shiftKey && e.which == 119) {
+							if (e.shiftKey && e.which == 13) {
 								if (options.row.rowIndex) {
 									window["Set_DocumentosCausacion_Detalle_Tercero_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_Tercero_' + options.row.rowIndex).val());
 								}
@@ -1472,7 +1473,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
 							indice = options.row.rowIndex + 1;
 							///Shift + F8 para copiar
-							if (data.event.shiftKey && data.event.which == 119) {
+							if (data.event.shiftKey && data.event.which == 13) {
 								if (options.row.rowIndex) {
 									var valor = $("#txtdocumento_detalle_referencia_" + (options.row.rowIndex)).dxTextBox("instance").option().value;
 									$('#txtdocumento_detalle_referencia_' + indice).dxTextBox({ value: valor });
@@ -1526,7 +1527,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 							}
 
 							///Shift + F8 para copiar
-							if (data.shiftKey && data.which == 119) {
+							if (data.shiftKey && data.which == 13) {
 								if (options.row.rowIndex) {
 									window["Set_DocumentosCausacion_Detalle_Sucursal_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_Sucursal_' + options.row.rowIndex).val());
 								}
@@ -1579,7 +1580,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 							}
 
 							///Shift + F8 para copiar
-							if (data.shiftKey && data.which == 119) {
+							if (data.shiftKey && data.which == 13) {
 								if (options.row.rowIndex) {
 									window["Set_DocumentosCausacion_Detalle_Ccosto_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_Ccosto_' + options.row.rowIndex).val());
 								}
@@ -1630,7 +1631,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 							}
 
 							///Shift + F8 para copiar
-							if (data.shiftKey && data.which == 119) {
+							if (data.shiftKey && data.which == 13) {
 								if (options.row.rowIndex) {
 									window["Set_DocumentosCausacion_Detalle_SubCcosto_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_SubCcosto_' + options.row.rowIndex).val());
 								}
@@ -1695,7 +1696,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 							}
 
 							///Shift + F8 para copiar
-							if (data.event.shiftKey && data.event.which == 119) {
+							if (data.event.shiftKey && data.event.which == 13) {
 								if (options.row.rowIndex) {
 									var valor = $("#txtdocumento_detalle_causacion_Valor_" + (options.row.rowIndex)).dxNumberBox("instance").option().value;
 									$('#txtdocumento_detalle_causacion_Valor_' + (options.row.rowIndex + 1)).dxNumberBox({ value: valor });
@@ -1769,7 +1770,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 							}
 
 							///Shift + F8 para copiar
-							if (data.event.shiftKey && data.event.which == 119) {
+							if (data.event.shiftKey && data.event.which == 13) {
 								if (options.row.rowIndex) {
 									var valor = $("#txtdocumento_detalle_causacion_Base_" + (options.row.rowIndex)).dxNumberBox("instance").option().value;
 									$('#txtdocumento_detalle_causacion_Base_' + (options.row.rowIndex + 1)).dxNumberBox({ value: valor });
@@ -1843,7 +1844,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 							}
 
 							///Shift + F8 para copiar
-							if (data.event.shiftKey && data.event.which == 119) {
+							if (data.event.shiftKey && data.event.which == 13) {
 								if (options.row.rowIndex) {
 									var valor = $("#txtdocumento_detalle_causacion_Base2_" + (options.row.rowIndex)).dxNumberBox("instance").option().value;
 									$('#txtdocumento_detalle_causacion_Base2_' + (options.row.rowIndex + 1)).dxNumberBox({ value: valor });
