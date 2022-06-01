@@ -415,7 +415,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
                 }
 
-                if (!string.IsNullOrEmpty(empresaFormato.StrCampo1))
+                if (empresaFormato != null && !string.IsNullOrEmpty(empresaFormato.StrCampo1))
                 {
 
                     HGInetFeAPI.ServicioNotaCredito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
@@ -425,7 +425,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
                 }
 
-                if (!string.IsNullOrEmpty(empresaFormato.StrCampo2))
+                if (empresaFormato != null && !string.IsNullOrEmpty(empresaFormato.StrCampo2))
                 {
 
                     HGInetFeAPI.ServicioNotaCredito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
@@ -459,7 +459,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 }
 
 
-                if (!string.IsNullOrEmpty(empresaFormato.StrCampo1))
+                if (empresaFormato != null && !string.IsNullOrEmpty(empresaFormato.StrCampo1))
                 {
                     HGInetFeAPI.ServicioNotaDebito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaDebito.FormatoCampo();
                     campo1_v = new HGInetFeAPI.ServicioNotaDebito.FormatoCampo();
@@ -468,7 +468,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
                 }
 
-                if (!string.IsNullOrEmpty(empresaFormato.StrCampo2))
+                if (empresaFormato != null && !string.IsNullOrEmpty(empresaFormato.StrCampo2))
                 {
                     HGInetFeAPI.ServicioNotaDebito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaDebito.FormatoCampo();
                     campo1_v = new HGInetFeAPI.ServicioNotaDebito.FormatoCampo();
