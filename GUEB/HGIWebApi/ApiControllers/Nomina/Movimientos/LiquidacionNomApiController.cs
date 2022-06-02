@@ -107,7 +107,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Movimientos
 
                 Ctrl_LiquidacionNom _Liquidacion = new Ctrl_LiquidacionNom(auth);
 
-                List<TblLiquidacion> Liquidacion = _Liquidacion.ConsultarPorEmpleado(empleado);
+                List<TblLiquidacion> Liquidacion = _Liquidacion.ConsultarPorEmpleado(empleado, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
 
 
                 object resultado;
@@ -150,21 +150,18 @@ namespace HGIWebApi.ApiControllers.Nomina.Movimientos
         #endregion
 
 
-        #region ConsultarPorCodigo
-        // GET: api/ParametrosAnoApi
         [JwtAuthentication]
         [HttpGet]
         [Route("api/LiquidacionNom/ConsultarEmpleado")]
-        public HttpResponseMessage ConsultarEmpleado(string empleado)
+        public HttpResponseMessage ConsultarEmpleado(string codigo_empleado)
         {
             try
             {
-
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_LiquidacionNom _Liquidacion = new Ctrl_LiquidacionNom(auth);
 
-                TblLiquidacion Liquidacion = _Liquidacion.ConsultarEmpleado(empleado);
+                TblLiquidacion Liquidacion = _Liquidacion.ConsultarEmpleado(codigo_empleado, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
 
                 var resultado = new
                 {
@@ -174,18 +171,18 @@ namespace HGIWebApi.ApiControllers.Nomina.Movimientos
                     auth.App_Opcion_Usuario.Imprimir,
                     Datos = new
                     {
-                        Liquidacion.IdSeguridad,
-                        Liquidacion.StrConcepto,
-                        Liquidacion.IntContrato,
-                        Liquidacion.IntDocumento,
-                        Liquidacion.DatFecha,
-                        Liquidacion.StrSucursal,
-                        Liquidacion.StrCCosto,
-                        Liquidacion.StrSubCCosto,
-                        Liquidacion.intHoras,
-                        Liquidacion.intValor,
-                        Liquidacion.DatFechaInicial,
-                        Liquidacion.DatFechaFinal
+                       Liquidacion.IdSeguridad,
+                       Liquidacion.StrConcepto,
+                       Liquidacion.IntContrato,
+                       Liquidacion.IntDocumento,
+                       Liquidacion.DatFecha,
+                       Liquidacion.StrSucursal,
+                       Liquidacion.StrCCosto,
+                       Liquidacion.StrSubCCosto,
+                       Liquidacion.intHoras,
+                       Liquidacion.intValor,
+                       Liquidacion.DatFechaInicial,
+                       Liquidacion.DatFechaFinal
                     }
                 };
 
@@ -203,9 +200,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Movimientos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
-        #endregion
-
-
 
 
 
@@ -222,7 +216,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Movimientos
 
                 Ctrl_Netos _Netos = new Ctrl_Netos(auth);
 
-                List<TblNetos> Netos = _Netos.ConsultarEmpleado(empleado);
+                List<TblNetos> Netos = _Netos.ConsultarEmpleado(empleado, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
 
                 object resultado;
                 //Resultado de validación con permisos

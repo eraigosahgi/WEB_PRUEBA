@@ -18,6 +18,10 @@ AlmacenNetos = new DevExpress.data.ArrayStore({
 
 app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $rootScope, $location, SrvLiquidacionNom, SrvComboTabla) {
 
+
+    var Tecla_Enter_Empleado = true;
+    var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
     //Se definen titulos para la pagina y su ubicación
     $('#lbltituloPagina').text("Liquidación por empleado");
     $('#lblRutaPagina').text("LiquidacionEmpleado")
@@ -32,6 +36,7 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
         Titulo: "Empleado",
         Nombre: 'NominaEmpleado',
         urlapi: '/api/Empleados/Consultar?valida_permiso=false',
+        Nombre_Function: "TeclaEnterLiquidacionNomEmpleados();",
         ValidarVacio: true,
         index: 4,
         LargoCodigo: 3,
@@ -74,7 +79,7 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
                         icon: "refresh", elementAttr: { title: "Actualizar" },
                         onClick: function () {
                             ObtenerLiquidacion(empleado);
-                            ObtenerNeto(empleado);
+                            ObtenerNeto(empleado, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd);
                             CampoConcepto();
                         }
                     }
@@ -149,7 +154,7 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
     function ObtenerLiquidacion(empleado) {
         EmpleadosLiquidacion_Storage = [];
 
-        SrvLiquidacionNom.ObtenerPorEmpleado(txt_hgi_NominaEmpleado).then(function (response) {
+        SrvLiquidacionNom.ObtenerPorEmpleado(txt_hgi_NominaEmpleado, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
 
             //AlmacenEmpleadosLiquidacion = new DevExpress.data.ArrayStore({
             //    key: "IdSeguridad",
@@ -198,8 +203,8 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
                         options: {
                             icon: "refresh", elementAttr: { title: "Actualizar" },
                             onClick: function () {
-                                ObtenerLiquidacion(empleado);
-                                ObtenerNeto(empleado);
+                                ObtenerLiquidacion(txt_hgi_NominaEmpleado);
+                                ObtenerNeto(txt_hgi_NominaEmpleado, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd);
                                 CampoConcepto();
                             }
                         }
@@ -272,7 +277,6 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
         });
 
     }
-
 
 
 
@@ -349,7 +353,7 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
     function ObtenerNeto(empleado) {
         Netos_Storage = [];
 
-        SrvLiquidacionNom.ObtenerNeto(txt_hgi_NominaEmpleado).then(function (response) {
+        SrvLiquidacionNom.ObtenerNeto(txt_hgi_NominaEmpleado, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
 
             //AlmacenEmpleadosLiquidacion = new DevExpress.data.ArrayStore({
             //    key: "IdSeguridad",
@@ -398,7 +402,7 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
                         options: {
                             icon: "refresh", elementAttr: { title: "Actualizar" },
                             onClick: function () {
-                                ObtenerNeto(empleado);
+                                ObtenerNeto(empleado, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd);
                             }
                         }
                     })
@@ -435,16 +439,45 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
 
     function CampoConcepto() {
 
-            SrvLiquidacionNom.ObtenerEmpleado(txt_hgi_NominaEmpleado).then(function (data) {
+        SrvLiquidacionNom.ObtenerEmpleado(txt_hgi_NominaEmpleado, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (data) {
 
             Set_Concepto(data.Datos.StrConcepto);
 
-
         });
-
 
     }
 
 
+    //Tecla Enter Empleado
+
+
+
+    $scope.TeclaEnterLiquidacionNomEmpleadosCtrl = function (txt_hgi_NominaEmpleado) {
+
+        // Obtener la información de la grid Liquidación
+        SrvLiquidacionNom.ObtenerEmpleado(txt_hgi_NominaEmpleado, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
+            ObtenerEmpleado(response.Datos);
+
+        });
+
+        // Obtener la información de la grid Neto
+        SrvLiquidacionNom.ObtenerNeto(txt_hgi_NominaEmpleado, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
+            ObtenerNeto(response.Datos);
+
+        });
+
+    }
+
+
+
+
+
 });
+
+
+////Tecla Enter Empleado
+function TeclaEnterLiquidacionNomEmpleados() {
+
+    angular.element('#LiquidacionNomGestion').scope().TeclaEnterLiquidacionNomEmpleadosCtrl(txt_hgi_NominaEmpleado);
+}
 

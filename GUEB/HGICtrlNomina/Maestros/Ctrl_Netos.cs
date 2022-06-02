@@ -50,11 +50,19 @@ namespace HGICtrlNomina.Maestros
         /// </summary>
         /// <param name="empleado">empleado</param>
         /// <returns>List<TblNetos></returns>
-        public List<TblNetos> ConsultarEmpleado(string empleado)
+        public List<TblNetos> ConsultarEmpleado(string empleado, short anyo, short periodo)
         {
+
+            if (anyo == 0)
+                throw new ApplicationException("No se encontró el año.");
+            if (periodo == 0)
+                throw new ApplicationException("No se encontró el periodo.");
+
             var datos = (from item in context.TblNetos
                          where item.StrEmpleado.Equals(empleado)
                          && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.IntAno == anyo
+                         && item.IntPeriodo == periodo
                          select item).ToList();
 
             return datos;

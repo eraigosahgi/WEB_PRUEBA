@@ -36,27 +36,46 @@ namespace HGICtrlNomina.Movimientos
         /// </summary>
         /// <param name="empleado">Empleado</param>
         /// <returns>List<TblEmpleadosContratos></returns>
-        public List<TblLiquidacion> ConsultarPorEmpleado(string empleado)
+        public List<TblLiquidacion> ConsultarPorEmpleado(string empleado, short anyo, short periodo)
         {
+
+            if (anyo == 0)
+                throw new ApplicationException("No se encontró el año.");
+            if (periodo == 0)
+                throw new ApplicationException("No se encontró el periodo.");
+
+
             var datos = (from item in context.TblLiquidacion
                          where item.StrEmpleado.Equals(empleado)
+                         && item.IntAno == anyo
+                         && item.IntPeriodo == periodo
                          select item).ToList();
 
             return datos;
         }
         #endregion
 
-
-        public TblLiquidacion ConsultarEmpleado(string empleado)
+        #region EmpleadoLiquidacion
+        /// <summary>
+        /// Obtener contratos de un empleado
+        /// </summary>
+        /// <param name="empleado">Empleado</param>
+        /// <returns>List<TblEmpleadosContratos></returns>
+        public TblLiquidacion ConsultarEmpleado(string empleado, short anyo, short periodo)
         {
 
 
             var datos = (from item in context.TblLiquidacion
                          where item.StrEmpleado.Equals(empleado)
+                         && item.IntAno == anyo
+                         && item.IntPeriodo == periodo
                          select item).FirstOrDefault();
 
             return datos;
         }
+
+        #endregion
+
 
 
         #endregion
