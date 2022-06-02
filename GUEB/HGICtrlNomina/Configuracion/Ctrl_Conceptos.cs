@@ -288,6 +288,7 @@ namespace HGICtrlNomina.Configuracion
 			objeto.StrGrupoUGPP = "0";
 			objeto.StrUnidad = "Und";
 			objeto.StrConceptoDed = "0";
+			objeto.StrProducto = (string.IsNullOrEmpty(objeto.StrProducto)) ? "0" : objeto.StrProducto;
 
 			//Pestaña Base Acumulados
 			objeto.IntPorBaseParaFiscales = 100;
