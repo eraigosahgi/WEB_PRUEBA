@@ -39,10 +39,13 @@ namespace HGICtrlGeneral.Configuracion
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+
+
         #endregion
 
         #region Actualizar
-        public TblEmpresasCamposFormato Actualizar(TblEmpresasCamposFormato objeto)
+        public TblEmpresasCamposFormato Actualizar( TblEmpresasCamposFormato objeto)
         {
             TblEmpresasCamposFormato objeto_retorno = null;
 
@@ -51,20 +54,25 @@ namespace HGICtrlGeneral.Configuracion
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-
-
                 objeto_retorno = Consultar(objeto.IntEmpresa);
+
+
+                if (objeto_retorno == null)
+                {
+                    objeto_retorno = Insertar(objeto);
+                }
+
+
 
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
-
-                objeto_retorno.IntEmpresa = objeto.IntEmpresa;
+                //objeto_retorno.IntEmpresa = objeto.IntEmpresa;
                 objeto_retorno.StrCampo1 = objeto.StrCampo1;
                 objeto_retorno.StrCampo2 = objeto.StrCampo2;
 
 
-                objeto_retorno = this.Edit(objeto_retorno);
+                objeto = this.Edit(objeto_retorno);
             }
             catch (Exception e)
             {
@@ -79,6 +87,37 @@ namespace HGICtrlGeneral.Configuracion
             return objeto_retorno;
         }
         #endregion
+
+
+
+
+
+
+
+        public TblEmpresasCamposFormato Insertar(TblEmpresasCamposFormato objeto)
+        {
+            TblEmpresasCamposFormato objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}' '{1}'", objeto.StrCampo1, objeto.StrCampo2);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+
 
     }
 }

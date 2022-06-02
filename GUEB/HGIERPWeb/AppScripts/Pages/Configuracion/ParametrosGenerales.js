@@ -2273,6 +2273,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#BtnEditar").dxButton({ visible: (datos != null) ? datos.Editar : false });
         }
 
+        var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
         function GuardarParametros() {
 
@@ -2370,8 +2371,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 StrConceptoApoyoSostenimiento: txt_hgi_NominaStrConceptoApoyoSostenimiento,
             });
 
+
             SrvParametrosGenerales.Editar(Datos).then(function (data) {
-                ActualizarFormato();
+            ActualizarFormato();
                 //CargarCampos(Datos);
 
                 InhabilitarCampos(data);
@@ -2408,7 +2410,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 //CargarCampos(datoss);
                 //GuardarParametros();
 
+                //GuardarParametros();
+
                 InhabilitarCampos(data);
+
 
                 //    LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
