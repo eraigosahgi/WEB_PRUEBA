@@ -999,7 +999,14 @@ namespace HGICtrlAdministrativo.Movimientos
 						throw new ApplicationException("El documento se envio a la DIAN sin obtener respueta, por favor no modifique el documento y haga de nuevo el envio.");
 					else if (doc_facturae == null)
 					{
-						_facturae.Insertar(documento);
+						try
+						{
+							_facturae.Insertar(documento);
+						}
+						catch (Exception)
+						{
+							//Validar porque el error ocurre cuando el documento es nuevo ya que no existe el documento, porque aun no se ha creado
+						}
 					}
 
 					//Validacion de la Factura
