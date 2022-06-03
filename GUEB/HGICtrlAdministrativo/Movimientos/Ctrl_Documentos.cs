@@ -1521,6 +1521,9 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				objeto = Convertir(objeto);
 
+				//Si la transaccion maneja cartera, entonces el documento tiene que estar en 1
+				objeto.IntCartera = transaccion.IntDefaultCartera;
+
 				if (Validaciones_documento(objeto, objeto.IntTransaccion, 0, 1) == true)
 				{
 					objeto_retorno = this.Add(objeto);
@@ -1585,6 +1588,10 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				if (Validaciones_documento(objeto, objeto.IntTransaccion, 1, 1) == true)
 				{
+					HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(autenticacion);
+					TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
+					objeto_bd.IntCartera = transaccion.IntDefaultCartera;
+
 					objeto_bd.StrTercero = objeto.StrTercero;
 					//objeto_bd.IntTranAux = objeto.IntTranAux;
 					objeto_bd.IntDocRef = objeto.IntDocRef;
@@ -1606,7 +1613,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					//objeto_bd.IntBodega = objeto.IntBodega;
 					//objeto_bd.IntBodegaDes = objeto.IntBodegaDes;
 					//objeto_bd.IntPedido = objeto.IntPedido;
-					//objeto_bd.IntCartera = objeto.IntCartera;
+
 					//objeto_bd.IntAnoCartera = (objeto_bd.IntAnoCartera == 0 && objeto_bd.IntAno != 0) ? objeto_bd.IntAno : objeto_bd.IntAnoCartera;
 					//objeto_bd.IntPeriodoCartera = (objeto_bd.IntPeriodoCartera == 1 && objeto_bd.IntPeriodo != 0) ? objeto_bd.IntPeriodo : objeto_bd.IntPeriodoCartera;
 					objeto_bd.StrSucursal = objeto.StrSucursal;
