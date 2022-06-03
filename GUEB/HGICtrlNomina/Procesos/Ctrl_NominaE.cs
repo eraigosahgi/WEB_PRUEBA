@@ -28,22 +28,27 @@ namespace HGICtrlNomina.Procesos
 			{
 				HGIErp.CtrlNominaE nominaE = new HGIErp.CtrlNominaE();
 
-				try
-				{
-					//Se llena variables globales necesarias para los procesos del ERP
-					nominaE.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+				//try
+				//{
+				//	//Se llena variables globales necesarias para los procesos del ERP
+				//	nominaE.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-				}
-				catch (ExcepcionHgi e)
-				{
-					string mensaje_adicional = string.Format("No fue posible generar las variables globales. Detalle: {0}", e.Excepcion.Message);
+				//}
+				//catch (ExcepcionHgi e)
+				//{
+				//	string mensaje_adicional = string.Format("No fue posible generar las variables globales. Detalle: {0}", e.Excepcion.Message);
 
-					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioNombre), "Config-Nomina", e.MensajeAdicional, e.Excepcion.Message);
+				//	Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioNombre), "Config-Nomina", e.MensajeAdicional, e.Excepcion.Message);
 
-					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-				}
+				//	ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				//}
 
-				nominaE.ValidaConceptosNull();
+				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+
+				obj_variables_globales = nominaE.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+
+				nominaE.ValidaConceptosNull(obj_variables_globales);
 			}
 			catch (ExcepcionHgi e)
 			{
