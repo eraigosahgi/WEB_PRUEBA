@@ -130,7 +130,7 @@ namespace HGICtrlNomina.Procesos
 				obj_variables_globales = nominaE.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 
-				Query_Sql = nominaE.QueryDataTablePendientes();
+				Query_Sql = nominaE.QueryDataTablePendientes(obj_variables_globales);
 			}
 			catch (ExcepcionHgi e)
 			{
