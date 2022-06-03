@@ -208,18 +208,29 @@
 
 				var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
+				if (data.value == "Periodo") {
+
+					txt_hgi_Fecha_Desde_Informe_Liquidacion = new Date(datos_usuario[0].FechaIPeriodo).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_Liquidacion = new Date(datos_usuario[0].FechaFPeriodo).toDateString();
+
+					$("#FechaDesde").dxDateBox({ visible: false });
+					$("#FechaHasta").dxDateBox({ visible: false });
+				}
+
+				if (data.value == "Rango") {
+					txt_hgi_Fecha_Desde_Informe_Liquidacion = new Date(datos_usuario[0].FechaIPeriodo).toDateString();
+					txt_hgi_Fecha_Hasta_Informe_Liquidacion = new Date(datos_usuario[0].FechaFPeriodo).toDateString();
+
+					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Liquidacion });
+					$("#FechaHasta").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_Liquidacion });
+				}
+
 				if (data.value == "Fecha") {
 					txt_hgi_Fecha_Desde_Informe_Liquidacion = new Date(fecha_base).toDateString();
 					txt_hgi_Fecha_Hasta_Informe_Liquidacion = new Date(fecha_base).toDateString();
 
 					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Liquidacion });
 					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Liquidacion });
-				} else {
-					txt_hgi_Fecha_Desde_Informe_Liquidacion = new Date(datos_usuario[0].FechaIPeriodo).toDateString();
-					txt_hgi_Fecha_Hasta_Informe_Liquidacion = new Date(datos_usuario[0].FechaFPeriodo).toDateString();
-
-					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Liquidacion });
-					$("#FechaHasta").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_Liquidacion });
 				}
 
 			}
@@ -719,13 +730,17 @@
 			$("#ChkObservaciones").dxCheckBox({ visible: false });
 
 			if (txt_hgi_Informe_Liquidacion == "25304213") {
-				$("#RBFechas").dxRadioGroup({ disabled: true });
-
+				$("#RBFechas").dxRadioGroup({ disabled: true, value: data_fechas[0], });
+				
 				$("#ChkFiltro1").dxCheckBox({ visible: true, text: 'General', value: true });
 
 				$("#ChkFiltro3").dxCheckBox({ visible: true, text: 'Retirados', value: false });
 
 				$("#ChkObservaciones").dxCheckBox({ visible: true, text: 'Observaciones' });
+			}
+
+			if (txt_hgi_Informe_Liquidacion == "25304215") {
+				$("#RBFechas").dxRadioGroup({ disabled: false, value: data_fechas[0], });
 			}
 
 		}
