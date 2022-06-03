@@ -195,4 +195,14 @@
 			return $q.reject(response.data);
 		});
 	}
+
+	//Obtener Precio de lista
+	this.ObtenerPrecioLista = function (item, lista) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarPrecioLista?item=' + item + '&lista=' + lista).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 });

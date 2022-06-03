@@ -828,6 +828,67 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 		}
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarPrecioLista")]
+		public HttpResponseMessage ConsultarPrecioLista(string item, int lista)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+
+				TblProductos producto = new TblProductos();
+
+				producto = _producto.Consultar(item);
+
+				decimal precio = 0;
+
+				switch (lista)
+				{
+					case 1:
+						precio = producto.IntPrecio1;
+						break;
+					case 2:
+						precio = producto.IntPrecio2;
+						break;
+					case 3:
+						precio = producto.IntPrecio3;
+						break;
+					case 4:
+						precio = producto.IntPrecio4;
+						break;
+					case 5:
+						precio = producto.IntPrecio5;
+						break;
+					case 6:
+						precio = producto.IntPrecio6;
+						break;
+					case 7:
+						precio = producto.IntPrecio7;
+						break;
+					case 8:
+						precio = producto.IntPrecio8;
+						break;
+					default:
+						break;
+				}
+
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, precio);
+
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
 		#region Ecommerce
 
 		// GET: api/ProductosApi
