@@ -997,7 +997,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						throw new ApplicationException("El documento ya fue sincronizado a Facturación Electrónica.");
 					else if (doc_facturae != null && doc_facturae.IntProceso == 94)
 						throw new ApplicationException("El documento se envio a la DIAN sin obtener respueta, por favor no modifique el documento y haga de nuevo el envio.");
-					else if (doc_facturae == null)
+					else if (doc_facturae == null && operacion == 1 || seccion == 2)
 					{
 						try
 						{
