@@ -189,15 +189,15 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <param name="TransaccionFacturaE"></param>
 		/// <param name="Bodega"></param>
 		/// <returns></returns>
-		public bool CargarPedido_Encabezado(string TransaccionPedido, int Pedido, string KeyCode, short Transaccion_TipoPedido, string Transaccion, ref string Documento, string Tercero, bool TransaccionFacturaE, string Bodega, ref string Mensaje)
+		public string CargarPedido_Encabezado(string TransaccionPedido, int Pedido, string KeyCode, short Transaccion_TipoPedido, string Transaccion, ref string Documento, string Tercero, bool TransaccionFacturaE, string Bodega, ref string Mensaje)
 		{
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 
-			HGIErp.Ctrl_Administrativo.Pedido_Compartido(false, TransaccionPedido, Pedido.ToString(), KeyCode, Transaccion_TipoPedido, Transaccion, ref Documento, Tercero, TransaccionFacturaE, Bodega, ref Mensaje);
+			string documento_nuevo = HGIErp.Ctrl_Administrativo.Pedido_Compartido(false, TransaccionPedido, Pedido.ToString(), KeyCode, Transaccion_TipoPedido, Transaccion, ref Documento, Tercero, TransaccionFacturaE, Bodega, ref Mensaje);
 
-			return true;
+			return documento_nuevo;
 		}
 
 
@@ -218,7 +218,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				return false;
 			}
 
-			
+
 		}
 
 		/// <summary>
@@ -292,15 +292,15 @@ namespace HGICtrlAdministrativo.Movimientos
 					//Se consulta de nuevo para que no traiga relaciones de otras tablas y se permita la serializacion
 					TblDocumentos doc = new TblDocumentos();
 					Ctrl_Documentos _doc = new Ctrl_Documentos(autenticacion);
-					doc = _doc.ConsultarPorCodigoEcommerce(Documento.IntTransaccion, Documento.IntDocumento, false); 
+					doc = _doc.ConsultarPorCodigoEcommerce(Documento.IntTransaccion, Documento.IntDocumento, false);
 
 					var json_doc = JsonConvert.SerializeObject(doc);
 
 					HGIErp.Ctrl_Administrativo.ReversaCartera(json_doc, elimina_documento);
 
 				}
-					
-				
+
+
 			});
 		}
 
@@ -346,7 +346,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			double Respuesta = proceso_admin.ObtenerListaPrecioProducto(PBodega,tercero,PProducto, vinculado);
+			double Respuesta = proceso_admin.ObtenerListaPrecioProducto(PBodega, tercero, PProducto, vinculado);
 
 			return Respuesta;
 		}
@@ -359,7 +359,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 			bool respuesta = proceso_admin.CreaDetalleDocumentoAjuste(PTransaccion, PDocumento, PstrBodega, PIntTipoTransaccion);
-		   
+
 			return respuesta;
 		}
 

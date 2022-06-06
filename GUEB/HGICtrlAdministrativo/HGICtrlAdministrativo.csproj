@@ -47,7 +47,7 @@
     </Reference>
     <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
+      <HintPath>..\..\..\HGInetERP\TroncoVariablesGlobales\HGIErp\bin\Debug\HGIErp.dll</HintPath>
     </Reference>
     <Reference Include="HGIFe, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
@@ -56,9 +56,8 @@
     <Reference Include="HGInetFeAPI">
       <HintPath>..\Documentacion\Librerias\HGInetFeAPI.dll</HintPath>
     </Reference>
-    <Reference Include="HGInetFormularios, Version=0.0.0.0, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\HGInetERP\OtroTronco\HGInetFormularios\bin\Debug\HGInetFormularios.dll</HintPath>
+    <Reference Include="HGInetFormularios">
+      <HintPath>..\..\..\HGInetERP\TroncoVariablesGlobales\HGInetFormularios\bin\Debug\HGInetFormularios.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>

@@ -686,11 +686,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Cargamos el pedido usando las librerias del ERP
 				try
 				{
-					var result_pedido = _controlador.CargarPedido_Encabezado(transaccion_pedido, Convert.ToInt32(pedido), key_code, transaccion_tipo_pedido, transaccion, ref doc, tercero, transaccion_facturaE, bodega, ref mensaje);
+					doc = _controlador.CargarPedido_Encabezado(transaccion_pedido, Convert.ToInt32(pedido), key_code, transaccion_tipo_pedido, transaccion, ref doc, tercero, transaccion_facturaE, bodega, ref mensaje);
 				}
-				catch (Exception)
+				catch (Exception e)
 				{
-
+					mensaje = mensaje + " | " + e.Message;
 				}
 
 				//Consultamos el documento
