@@ -109,7 +109,18 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                 var localFilePath = _archivos.ArchivoLog();
 
 
-                proceso_admin.ImportarMaestros(obj_generar.Actualiza, obj_generar.tabla_afectar, archivos, ref Mensaje);
+				HGIErp.Ctrl_Administrativo administrativo = new HGIErp.Ctrl_Administrativo();
+
+				try
+				{
+					//Se llena variables globales necesarias para los procesos del ERP
+					administrativo.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+				}
+				catch (ExcepcionHgi e)
+				{					
+				}
+
+				proceso_admin.ImportarMaestros(obj_generar.Actualiza, obj_generar.tabla_afectar, archivos, ref Mensaje);
 
 
                 //Recomendacion: eliminar el archivo excel que se guardo en el server para el proceso de importacion, para que el server no se llene de archivos
