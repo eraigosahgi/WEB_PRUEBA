@@ -65,6 +65,11 @@ namespace HGICtrlNomina.Movimientos
         {
 
 
+            if (anyo == 0)
+                throw new ApplicationException("No se encontró el año.");
+            if (periodo == 0)
+                throw new ApplicationException("No se encontró el periodo.");
+
             var datos = (from item in context.TblLiquidacion
                          where item.StrEmpleado.Equals(empleado)
                          && item.IntAno == anyo

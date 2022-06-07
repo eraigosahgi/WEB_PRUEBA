@@ -196,8 +196,11 @@ namespace HGIWebApi.ApiControllers.Nomina.Movimientos
             }
             catch (Exception e)
             {
+
+                string resultado = "El empleado que seleccionó no tiene información.";
+
                 //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, resultado);
             }
         }
 

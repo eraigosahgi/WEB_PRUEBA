@@ -449,26 +449,23 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
 
 
     //Tecla Enter Empleado
-
-
-
     $scope.TeclaEnterLiquidacionNomEmpleadosCtrl = function (txt_hgi_NominaEmpleado) {
 
         // Obtener la información de la grid Liquidación
-        SrvLiquidacionNom.ObtenerEmpleado(txt_hgi_NominaEmpleado, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
-            ObtenerEmpleado(response.Datos);
+        SrvLiquidacionNom.ObtenerPorEmpleado(txt_hgi_NominaEmpleado, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
+            ObtenerLiquidacion(response.Datos);
 
+            CampoConcepto();
         });
+
 
         // Obtener la información de la grid Neto
         SrvLiquidacionNom.ObtenerNeto(txt_hgi_NominaEmpleado, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
             ObtenerNeto(response.Datos);
-
         });
 
+
     }
-
-
 
 
 

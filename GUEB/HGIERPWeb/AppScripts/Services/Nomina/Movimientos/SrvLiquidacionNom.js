@@ -30,6 +30,12 @@ app.service('SrvLiquidacionNom', function ($http, $location, $q) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
+
+            if (response.data == "El empleado que seleccionó no tiene información.") {
+
+                Set_Concepto("");
+            } 
+
             return $q.reject(response.data);
         });
     }
