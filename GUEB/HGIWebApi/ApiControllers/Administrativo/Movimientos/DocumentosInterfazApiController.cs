@@ -167,5 +167,97 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 		}
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocumentosInterfaz/ConsultaGastoInterfaz")]
+		public HttpResponseMessage ConsultaGastoInterfaz(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, bool incluye_sincronizado)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+				List<TblDocumentos> documentos = _documento.ConsultarCausacionesGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, string.Empty, incluye_sincronizado);
+
+				object resultado;
+				//Resultado de validación con permisos
+				resultado = documentos.Select(d => new
+				{
+					Contabilizar = true,
+					d.IdSeguridad,
+					d.IntEmpresa,
+					d.IntTransaccion,
+					IntDocumento = d.IntDocumento.ToString(),
+					d.IntAno,
+					d.IntPeriodo,
+					d.DatFecha,
+					d.StrTercero,
+					strNombre = d.TblTerceros.StrNombre,
+					StrCuentaPCGA = d.TblClases.StrCuentaPCGA,
+					StrCuentaNIIF = d.TblClases.StrCuentaNIIF,
+					d.StrClase,
+					d.StrSucursal,
+					d.StrCCosto,
+					d.StrSubCCosto,
+					d.IntDocRef,
+					d.IntValor,
+					d.IntSubtotal,
+					d.IntIva,
+					d.IntTotal,
+					d.IntRetFte,
+					d.IntRetCree,
+					d.IntRetIva,
+					d.IntRetIca,
+					d.IntNeto,
+					d.StrObservaciones,
+					//Pdf = _docfe.ConsultarPdf(d.IdSeguridad),
+					detalles = d.TblDetalleDocumentosGastos.Select(det => new
+					{
+						det.IntEmpresa,
+						det.IntTransaccion,
+						det.IntDocumento,
+						det.StrTercero,
+						strNombre = det.TblTerceros.StrNombre,
+						det.StrCuentaPCGA,
+						det.StrCuentaNIIF,
+						det.StrReferencia,
+						det.StrDetalle,
+						det.IntNaturaleza,
+						det.IntValor,
+						det.IntBase,
+						det.IntBase2,
+						det.IntRegistro,
+						det.IntVrIva,
+						det.IntTRet,
+						det.IntVrRet,
+						det.IntTRIva,
+						det.IntVrRIva,
+						det.StrActivo,
+						det.StrSucursal,
+						det.StrCcosto,
+						det.StrSubCcosto,
+						det.StrTercero2,
+						det.IdSeguridad,
+					})
+				});
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
 	}
 }
