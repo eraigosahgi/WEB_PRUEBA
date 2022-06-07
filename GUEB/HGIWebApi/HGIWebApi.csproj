@@ -76,7 +76,7 @@
     </Reference>
     <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\HGInetERP\TroncoVariablesGlobales\HGIErp\bin\Debug\HGIErp.dll</HintPath>
+      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
     </Reference>
     <Reference Include="HGInetControladores, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
@@ -86,8 +86,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HGInetFeAPI.dll</HintPath>
     </Reference>
-    <Reference Include="HGInetFormularios">
-      <HintPath>..\..\..\HGInetERP\TroncoVariablesGlobales\HGInetFormularios\bin\Debug\HGInetFormularios.dll</HintPath>
+    <Reference Include="HGInetFormularios, Version=0.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Documentacion\Librerias\HGInetFormularios.dll</HintPath>
     </Reference>
     <Reference Include="HgiNetNomina, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
