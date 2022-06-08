@@ -673,7 +673,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <param name="numero_documento"></param>
 		/// <param name="tercero"></param>
 		/// <returns></returns>
-		public List<TblDocumentos> ConsultarCausacionesGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
+		public List<TblDocumentos> ConsultarCausacionesGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero, bool incluye_sincronizado = true)
 		{
 
 			long num_doc = -1;
@@ -706,7 +706,12 @@ namespace HGICtrlAdministrativo.Movimientos
 			fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
 
 
+			int contabilizado = 0;
 
+			if (incluye_sincronizado == true)
+			{
+				contabilizado = 2;
+			}
 
 			if (string.IsNullOrEmpty(tercero))
 			{
@@ -718,7 +723,8 @@ namespace HGICtrlAdministrativo.Movimientos
 						 && (Doc.DatFecha >= fecha_inicial && Doc.DatFecha <= fecha_final)
 						 && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
 						 && ((Doc.StrTercero.Equals(tercero)) || tercero.Equals("*"))
-						&& Doc.TblTransacciones.IntCausacion == 3
+						 && (Doc.IntGestion <= contabilizado)
+						 && Doc.TblTransacciones.IntCausacion == 3
 						 select Doc).ToList();
 
 			return datos;
