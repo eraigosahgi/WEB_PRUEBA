@@ -172,7 +172,7 @@ a.effect-underline:hover:after {
 
 @keyframes fade {
 	from {
-		opacity: .7;
+		opacity: 1;
 	}
 
 	to {

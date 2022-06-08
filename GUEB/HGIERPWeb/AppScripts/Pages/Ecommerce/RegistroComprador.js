@@ -1,48 +1,12 @@
 ﻿app.controller('ControllerRegistroComprador', function ControllerRegistroComprador($scope, $rootScope, $http, $location, SrvComboTabla, SrvEcommerceComprador, SrvCiudades, SrvDatosFijos) {
 	var Proceso = "Nuevo";
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Tipo_Identificacion_Registro',
-		Titulo: 'Tipo Identificación',
-		ValidarVacio: true,
-		index: 10000,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Grupo_Validacion: summary_ValidarCamposRegistro,
-	}).then(function (Datos) {
-		$scope.txtRegistroCTipoId = Datos;
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Departamento_Registro',
-		Titulo: 'Dapartamento',
-		ValidarVacio: true,
-		index: 100009,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Nombre_Function: "TeclaEnterRegistroCDepartamento();",
-		Grupo_Validacion: summary_ValidarCamposRegistro,
-	}).then(function (Datos) {
-		$scope.txtRegistroCDepartamento = Datos;
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Ciudad_Registro',
-		Titulo: 'Ciudad',
-		ValidarVacio: true,
-		index: 1000010,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Grupo_Validacion: summary_ValidarCamposRegistro,
-	}).then(function (Datos) {
-		$scope.txtRegistroCCiudad = Datos;
-	});
 
 	function GestionarComprador() {
 
 		if (Proceso == "Nuevo") {
 
 			var ObjEcommerceComprador = ({
-				StrTipoId: txt_hgi_Tipo_Identificacion_Registro,
+				StrTipoId: $("#txtRegistroCTipoId").dxSelectBox("instance").option().value,
 				IntIdentificacion: $("#txtRegistroCIdentificacion").dxNumberBox("instance").option().value,
 				StrNombres: $("#txtRegistroCNombres").dxTextBox("instance").option().value,
 				StrApellidos: $("#txtRegistroCApellidos").dxTextBox("instance").option().value,
@@ -50,7 +14,7 @@
 				StrMail: $("#txtRegistroCCorreo").dxTextBox("instance").option().value,
 				StrDireccion: $("#txtRegistroCDireccion").dxTextArea("instance").option().value,
 				StrCodPostal: $("#txtRegistroCCodPostal").dxTextBox("instance").option().value,
-				StrCiudad: txt_hgi_Ciudad_Registro,
+				StrCiudad: $("#txtRegistroCCiudad").dxSelectBox("instance").option().value,
 				StrClave: $("#txtRegistroCConfirmacion").dxTextBox("instance").option().value,
 			});
 
@@ -72,7 +36,7 @@
 
 			var ObjEcommerceComprador = ({
 				Guid: sessionStorage.getItem("IdUser"),
-				StrTipoId: txt_hgi_Tipo_Identificacion_Registro,
+				StrTipoId: $("#txtRegistroCTipoId").dxSelectBox("instance").option().value,
 				IntIdentificacion: $("#txtRegistroCIdentificacion").dxNumberBox("instance").option().value,
 				StrNombres: $("#txtRegistroCNombres").dxTextBox("instance").option().value,
 				StrApellidos: $("#txtRegistroCApellidos").dxTextBox("instance").option().value,
@@ -80,7 +44,7 @@
 				StrMail: $("#txtRegistroCCorreo").dxTextBox("instance").option().value,
 				StrDireccion: $("#txtRegistroCDireccion").dxTextArea("instance").option().value,
 				StrCodPostal: $("#txtRegistroCCodPostal").dxTextBox("instance").option().value,
-				StrCiudad: txt_hgi_Ciudad_Registro,
+				StrCiudad: $("#txtRegistroCCiudad").dxSelectBox("instance").option().value,
 			});
 
 			SrvEcommerceComprador.Actualizar(ObjEcommerceComprador).then(function (data) {
@@ -101,8 +65,7 @@
 
 		SrvEcommerceComprador.Obtener(sessionStorage.getItem("IdUser")).then(function (data) {
 
-			Bloquear_Tipo_Identificacion_Registro();
-			Set_Tipo_Identificacion_Registro(data.StrTipoId);
+			$("#txtRegistroCTipoId").dxSelectBox({ value: data.StrTipoId, disabled: true });
 			$("#txtRegistroCIdentificacion").dxNumberBox({ value: data.IntIdentificacion, disabled: true });
 			$("#txtRegistroCNombres").dxTextBox({ value: data.StrNombres });
 			$("#txtRegistroCApellidos").dxTextBox({ value: data.StrApellidos });
@@ -110,9 +73,8 @@
 			$("#txtRegistroCCorreo").dxTextBox({ value: data.StrMail });
 			$("#txtRegistroCDireccion").dxTextArea({ value: data.StrDireccion });
 			$("#txtRegistroCCodPostal").dxTextBox({ value: data.StrCodPostal });
-			Set_Departamento_Registro(data.StrDepartamento);
-			Set_Ciudad_Registro(data.StrCiudad);
-
+			$("#txtRegistroCDepartamento").dxSelectBox({ value: data.StrDepartamento });
+			$("#txtRegistroCCiudad").dxSelectBox({ value: data.StrCiudad });
 		}, function errorCallback(response) {
 			$('#wait').hide();
 			swal.fire({
@@ -145,65 +107,85 @@
 
 		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined)
 			$rootScope.CrearMenu();
-					
+
+		SrvDatosFijos.ConsultarTipoId().then(function (data) {
+			$('#txtRegistroCTipoId').dxSelectBox({
+				name: "txtRegistroCTipoId",
+				tabIndex: 1000001,
+				dataSource: data,
+				displayExpr: 'Descripcion',
+				valueExpr: 'Codigo',
+				searchEnabled: true,
+				searchMode: "contains",
+				searchExpr: ['Codigo', 'Descripcion'],
+				placeholder: "Seleccione el Tipo de Identificación",
+			}).dxValidator({
+				validationGroup: summary_ValidarCamposRegistro,
+				validationRules: [{
+					type: "required",
+					message: "El Tipo de Identificación es requerido."
+				}]
+			});
+		});
+
 		$("#txtRegistroCIdentificacion").dxNumberBox({
-			tabIndex: 100001,
+			tabIndex: 1000002,
 			value: "",
 		}).dxValidator({
 			validationGroup: summary_ValidarCamposRegistro,
 			validationRules: [{
 				type: "required",
-				message: "La Identificación es requerida"
+				message: "El Número de Identificación es requerido."
 			},
 			]
 		});
 
 		$("#txtRegistroCNombres").dxTextBox({
-			tabIndex: 100002,
+			tabIndex: 1000003,
 		}).dxValidator({
 			validationGroup: summary_ValidarCamposRegistro,
 			validationRules: [{
 				type: "required",
-				message: "Debe Indicar el nombre"
+				message: "El Nombre es requerido."
 			}, {
 				type: "stringLength",
 				max: 50,
 				min: 1,
-				message: "El nombre no puede ser mayor a 50 caracteres"
+				message: "El Nombre no puede ser mayor a 50 caracteres"
 			}]
 		});
 
 		$("#txtRegistroCApellidos").dxTextBox({
-			tabIndex: 100003,
+			tabIndex: 1000004,
 		}).dxValidator({
 			validationGroup: summary_ValidarCamposRegistro,
 			validationRules: [{
 				type: "required",
-				message: "Debe Indicar el nombre"
+				message: "El Apellido es requerido."
 			}, {
 				type: "stringLength",
 				max: 50,
 				min: 1,
-				message: "El nombre no puede ser mayor a 50 caracteres"
+				message: "El Apellido no puede ser mayor a 50 caracteres"
 			}]
 		});
 
 		$("#txtRegistroCCorreo").dxTextBox({
-			tabIndex: 100004,
+			tabIndex: 1000005,
 		}).dxValidator({
 			validationGroup: summary_ValidarCamposRegistro,
 			validationRules: [{
 				type: "required",
-				message: "El Correo es requerido."
+				message: "El Correo Electrónico es requerido."
 			},
 			{
 				type: "email",
-				message: "Correo invalido"
+				message: "El Correo es inválido."
 			}]
 		});
 
 		$("#txtRegistroCTelefono").dxTextBox({
-			tabIndex: 100005,
+			tabIndex: 1000006,
 		}).dxValidator({
 			validationGroup: summary_ValidarCamposRegistro,
 			validationRules: [{
@@ -213,24 +195,73 @@
 		});
 
 		$("#txtRegistroCDireccion").dxTextArea({
-			tabIndex: 100008,
+			tabIndex: 1000009,
 		}).dxValidator({
 			validationGroup: summary_ValidarCamposRegistro,
 			validationRules: [{
 				type: "required",
-				message: "El Correo es requerido."
+				message: "La Dirección es requerida."
 			},
 			]
 		});
 
-		$("#txtRegistroCCodPostal").dxTextBox({
+		SrvCiudades.ObtenerDepartamentosEcommerce().then(function (data) {
+			$('#txtRegistroCDepartamento').dxSelectBox({
+				name: "txtRegistroCDepartamento",
+				tabIndex: 1000010,
+				dataSource: data,
+				displayExpr: 'Descripcion',
+				valueExpr: 'Codigo',
+				searchEnabled: true,
+				searchMode: "contains",
+				searchExpr: ['Codigo', 'Descripcion'],
+				placeholder: "Seleccione el Departamento",
+				onSelectionChanged: function (e) {
+					SrvCiudades.ObtenerPorDepartamentos(e.selectedItem.Codigo).then(function (data) {
+						$('#txtRegistroCCiudad').dxSelectBox({
+							dataSource: data,
+							disabled: false,
+						});
+					});
+				},
+			}).dxValidator({
+				validationGroup: summary_ValidarCamposRegistro,
+				validationRules: [{
+					type: "required",
+					message: "El Departamento es requerido."
+				}]
+			});
+		});
+
+		$('#txtRegistroCCiudad').dxSelectBox({
+			name: "txtRegistroCCiudad",
 			tabIndex: 1000011,
+			disabled: true,
+			displayExpr: 'Descripcion',
+			valueExpr: 'Codigo',
+			searchEnabled: true,
+			searchMode: "contains",
+			searchExpr: ['Codigo', 'Descripcion'],
+			placeholder: "Seleccione la Ciudad",
+			onSelectionChanged: function (e) {
+				$("#txtRegistroCCodPostal").dxTextBox({ value: e.selectedItem.Divipola });
+			},
+		}).dxValidator({
+			validationGroup: summary_ValidarCamposRegistro,
+			validationRules: [{
+				type: "required",
+				message: "La Ciudad es requerida."
+			}]
+		});
+
+		$("#txtRegistroCCodPostal").dxTextBox({
+			tabIndex: 1000012,
 			value: ""
 		}).dxValidator({
 			validationGroup: summary_ValidarCamposRegistro,
 			validationRules: [{
 				type: "required",
-				message: "El Codigo Postal es requerido."
+				message: "El Código Postal es requerido."
 			},
 			]
 		});
@@ -242,32 +273,10 @@
 			validationGroup: summary_ValidarCamposRegistro,
 			validationRules: [{
 				type: "required",
-				message: "Debe aceptar los terminos y condiciones"
+				message: "Debe aceptar los Términos y Condiciones para continuar."
 			},
 			]
 		});
-
-		//Actualizar lista de departamentos
-		SrvCiudades.ObtenerDepartamentosEcommerce().then(function (data) {
-			Actualiza_Maestro_Departamento_Registro(data);
-		});
-
-		//Actualizar tipo de identificación
-		SrvDatosFijos.ConsultarTipoId().then(function (data) {
-			Actualiza_Maestro_Tipo_Identificacion_Registro(data);
-		});
-
-		//Tecla enter Departamento
-		$scope.TeclaEnterRegistroC_DeparamentoCtrl = function (codigo_depto) {
-
-			if (txt_hgi_Departamento_Registro != "") {
-
-				SrvCiudades.ObtenerPorDepartamentos(codigo_depto).then(function (data) {
-					Actualiza_Maestro_Ciudad_Registro(data);
-				});
-
-			}
-		}
 
 		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {
 			$("#BtnRegistrarComprador").dxButton({
@@ -277,12 +286,12 @@
 				Proceso = "Editar";
 				$("#PanelClavesRegistro").hide();
 				CargarDatosComprador();
-			}, 300);
+			}, 600);
 		} else {
 			$("#PanelClavesRegistro").show();
 			$("#txtRegistroCClave").dxTextBox({
 				value: "",
-				tabIndex: 100006,
+				tabIndex: 1000007,
 				mode: "password",
 			}).dxValidator({
 				validationGroup: summary_ValidarCamposCambioClave,
@@ -294,7 +303,7 @@
 
 			$("#txtRegistroCConfirmacion").dxTextBox({
 				value: "",
-				tabIndex: 100007,
+				tabIndex: 1000008,
 				mode: "password",
 			}).dxValidator({
 				validationGroup: summary_ValidarCamposCambioClave,
@@ -320,12 +329,4 @@
 
 	}
 
-
 });
-
-
-
-function TeclaEnterRegistroCDepartamento() {
-
-	angular.element('#ControllerRegistroComprador').scope().TeclaEnterRegistroC_DeparamentoCtrl(txt_hgi_Departamento_Registro);
-}

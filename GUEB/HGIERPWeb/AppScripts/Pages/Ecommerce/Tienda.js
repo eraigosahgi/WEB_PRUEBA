@@ -566,7 +566,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 								PrecioTotal: 0,
 								CodigoUnidadPrincipal: response[i].CodigoUnidadPrincipal,
 								IdSeguridad: response[i].IdSeguridad,
-								Imagenes: $rootScope.GestionarListaImagenes(response[i].Imagenes),
+								Imagenes: $rootScope.GestionarListaImagenes(response[i].Imagenes, response[i].ImagenPresentacion),
 								ClaveSeguridad: "",
 								SaldoInventario: response[i].SaldoInventario,
 								ProductoAgotado: response[i].ProductoAgotado,
@@ -771,7 +771,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		return url_img;
 	}
 
-	$rootScope.GestionarListaImagenes = function (imagenes) {
+	$rootScope.GestionarListaImagenes = function (imagenes, imagen_presentacion) {
 
 		var lista_imagenes = [];
 
@@ -784,6 +784,9 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			}
 		}
 
+		if (lista_imagenes.length == []) {
+			lista_imagenes.push({ IntOrden: 1, imagen: $rootScope.GestionarImgPresentacion(imagen_presentacion) });
+		}
 		return lista_imagenes;
 	}
 

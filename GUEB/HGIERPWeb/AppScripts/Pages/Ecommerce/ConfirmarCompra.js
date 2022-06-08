@@ -1,80 +1,68 @@
 ﻿app.controller('ControllerConfirmarCompra', function ControllerConfirmarCompra($scope, $rootScope, $http, $location, SrvComboTabla, SrvEcommerceDoc, SrvCiudades, SrvDatosFijos, SrvProcesosEcommerce) {
 
-	var valor_envio = 0;
+	var valor_envio = 0, descripcion_depto = "", descripcion_ciudad = "";
 
 	var ValidarConfirmarCompra = "ValidarConfirmarCompra";
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Tipo_Identificacion',
-		//urlapi: '/api/Combotabla',
-		ValidarVacio: true,
-		index: 10000,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Grupo_Validacion: ValidarConfirmarCompra,
-	}).then(function (Datos) {
-		$scope.txtConfirmarCompraTipoIdentificacion = Datos;
-	});
-
 	$("#txtConfirmarCompraIdentificacion").dxNumberBox({
-		tabIndex: 10001,
+		tabIndex: 10002,
 		value: "",
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
 			type: "required",
-			message: "La Identificación es requerida"
+			message: "El Número de Identificación es requerido."
 		},
 		]
 	});
 
 	$("#txtConfirmarCompraNombres").dxTextBox({
-		tabIndex: 10002,
-	}).dxValidator({
-		validationGroup: ValidarConfirmarCompra,
-		validationRules: [{
-			type: "required",
-			message: "Debe Indicar el nombre"
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El nombre no puede ser mayor a 50 caracteres"
-		}]
-	});
-
-	$("#txtConfirmarCompraApellidos").dxTextBox({
 		tabIndex: 10003,
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el nombre"
+			message: "El Nombre es requerido."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 1,
-			message: "El nombre no puede ser mayor a 50 caracteres"
+			message: "El Nombre no puede ser mayor a 50 caracteres"
 		}]
 	});
 
-	$("#txtConfirmarCompraCorreo").dxTextBox({
+	$("#txtConfirmarCompraApellidos").dxTextBox({
 		tabIndex: 10004,
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
 			type: "required",
-			message: "El Correo es requerido."
+			message: "El Apellido es requerido."
+		}, {
+			type: "stringLength",
+			max: 50,
+			min: 1,
+			message: "El Apellido no puede ser mayor a 50 caracteres"
+		}]
+	});
+
+	$("#txtConfirmarCompraCorreo").dxTextBox({
+		tabIndex: 10005,
+	}).dxValidator({
+		validationGroup: ValidarConfirmarCompra,
+		validationRules: [{
+			type: "required",
+			message: "El Correo Electrónico es requerido."
 		},
 		{
 			type: "email",
-			message: "Correo invalido"
+			message: "El Correo es inválido."
 		}]
 	});
 
 	$("#txtConfirmarCompraTelefono").dxTextBox({
 
-		tabIndex: 10005,
+		tabIndex: 10006,
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
@@ -84,65 +72,62 @@
 	});
 
 	$("#txtConfirmarCompraDireccion").dxTextArea({
-		tabIndex: 10006,
+		tabIndex: 10007,
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
 			type: "required",
-			message: "El Correo es requerido."
+			message: "La Dirección es requerida."
 		},
 		]
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Departamento',
-		//urlapi: '/api/Departamentos/Consultar',
-		ValidarVacio: true,
-		index: 10007,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Nombre_Function: "TeclaEnterConfirmarCompra_Deparamento();",
-		Grupo_Validacion: ValidarConfirmarCompra,
-	}).then(function (Datos) {
-		$scope.txtConfirmarCompraDepartamento = Datos;
-	});
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Ciudad',
-
-		ValidarVacio: true,
-		index: 10008,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Grupo_Validacion: ValidarConfirmarCompra,
-	}).then(function (Datos) {
-		$scope.txtConfirmarCompraCiudades = Datos;
+	$('#txtConfirmarCompraCiudades').dxSelectBox({
+		name: "txtConfirmarCompraCiudades",
+		tabIndex: 10009,
+		disabled: true,
+		displayExpr: 'Descripcion',
+		valueExpr: 'Codigo',
+		searchEnabled: true,
+		searchMode: "contains",
+		searchExpr: ['Codigo', 'Descripcion'],
+		placeholder: "Seleccione la Ciudad",
+		onSelectionChanged: function (e) {
+			descripcion_ciudad = e.selectedItem.Descripcion;
+			$("#txtConfirmarCompraCodigoPostal").dxTextBox({ value: e.selectedItem.Divipola });
+		},
+	}).dxValidator({
+		validationGroup: ValidarConfirmarCompra,
+		validationRules: [{
+			type: "required",
+			message: "La Ciudad es requerida."
+		}]
 	});
 
 	$("#txtConfirmarCompraCodigoPostal").dxTextBox({
-		tabIndex: 10009,
+		tabIndex: 10010,
 		value: ""
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
 			type: "required",
-			message: "El Codigo Postal es requerido."
+			message: "El Código Postal es requerido."
 		},
 		]
 	});
 
 	$("#txtConfirmarCompraObservaciones").dxTextArea({
-		tabIndex: 10010,
+		tabIndex: 10011,
 	});
 
 	$("#chkAceptoTerminosYCondiciones").dxCheckBox({
-		tabIndex: 10011,
+		tabIndex: 10012,
 		text: "Acepto los terminos y condiciones"
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
 			type: "required",
-			message: "Debe aceptar los terminos y condiciones"
+			message: "Debe aceptar los Términos y Condiciones para continuar."
 		},
 		]
 	});
@@ -159,7 +144,7 @@
 	});
 
 	$("#btnConfirmarCompraContinuar").dxButton({
-		tabIndex: 10012,
+		tabIndex: 10013,
 		icon: 'todo',
 		text: "Confirmar Pedido",
 		type: "default",
@@ -169,17 +154,17 @@
 			if (result.isValid) {
 
 				var ObjEcommerceComprador = ({
-					StrTipoId: txt_hgi_Tipo_Identificacion,
+					StrTipoId: $("#txtConfirmarCompraTipoIdentificacion").dxSelectBox("instance").option().value,
 					IntIdentificacion: $("#txtConfirmarCompraIdentificacion").dxNumberBox("instance").option().value,
 					StrNombres: $("#txtConfirmarCompraNombres").dxTextBox("instance").option().value,
 					StrApellidos: $("#txtConfirmarCompraApellidos").dxTextBox("instance").option().value,
 					StrMail: $("#txtConfirmarCompraCorreo").dxTextBox("instance").option().value,
 					StrTelefono: $("#txtConfirmarCompraTelefono").dxTextBox("instance").option().value,
 					StrDireccion: $("#txtConfirmarCompraDireccion").dxTextArea("instance").option().value,
-					StrCiudad: txt_hgi_Ciudad,
+					StrCiudad: $("#txtConfirmarCompraCiudades").dxSelectBox("instance").option().value,
 					StrCodPostal: $("#txtConfirmarCompraCodigoPostal").dxTextBox("instance").option().value,
-					StrDescripcionDepto: $("#txt_Descripcion_Departamento").val(),
-					StrDescripcionCiudad: $("#txt_Descripcion_Ciudad").val(),
+					StrDescripcionDepto: descripcion_depto,
+					StrDescripcionCiudad: descripcion_ciudad,
 				});
 
 				var TblEcommerceDoc =
@@ -199,20 +184,6 @@
 					sessionStorage.setItem("IdCompra", data.Guid);
 
 					CargarDatosComprador(sessionStorage.getItem("DatosComprador"));
-
-					//BloquearCampos
-					/*Bloquear_Tipo_Identificacion();
-					$("#txtConfirmarCompraIdentificacion").dxNumberBox({ readOnly: true });
-					$("#txtConfirmarCompraNombres").dxTextBox({ readOnly: true });
-					$("#txtConfirmarCompraApellidos").dxTextBox({ readOnly: true });
-					$("#txtConfirmarCompraCorreo").dxTextBox({ readOnly: true });
-					$("#txtConfirmarCompraTelefono").dxTextBox({ readOnly: true });
-					$("#txtConfirmarCompraDireccion").dxTextArea({ readOnly: true });
-					Bloquear_Ciudad();
-					Bloquear_Departamento()
-					$("#txtConfirmarCompraCodigoPostal").dxTextBox({ readOnly: true });
-					$("#txtConfirmarCompraObservaciones").dxTextArea({ readOnly: true });
-					$("#chkAceptoTerminosYCondiciones").dxCheckBox({ readOnly: true });*/
 
 					$("#btnIniciarPago").dxButton({
 						visible: true,
@@ -336,14 +307,53 @@
 			});
 		}
 
-		//Actualizar lista de departamentos
-		SrvCiudades.ObtenerDepartamentosEcommerce().then(function (data) {
-			Actualiza_Maestro_Departamento(data);
+		SrvDatosFijos.ConsultarTipoId().then(function (data) {
+			$('#txtConfirmarCompraTipoIdentificacion').dxSelectBox({
+				name: "txtConfirmarCompraTipoIdentificacion",
+				tabIndex: 10001,
+				dataSource: data,
+				displayExpr: 'Descripcion',
+				valueExpr: 'Codigo',
+				searchEnabled: true,
+				searchMode: "contains",
+				searchExpr: ['Codigo', 'Descripcion'],
+				placeholder: "Seleccione el Tipo de Identificación",
+			}).dxValidator({
+				validationGroup: ValidarConfirmarCompra,
+				validationRules: [{
+					type: "required",
+					message: "El Tipo de Identificación es requerido."
+				}]
+			});
 		});
 
-		//Actualizar tipo de identificación
-		SrvDatosFijos.ConsultarTipoId().then(function (data) {
-			Actualiza_Maestro_Tipo_Identificacion(data);
+		SrvCiudades.ObtenerDepartamentosEcommerce().then(function (data) {
+			$('#txtConfirmarCompraDepartamento').dxSelectBox({
+				name: "txtConfirmarCompraDepartamento",
+				tabIndex: 10008,
+				dataSource: data,
+				displayExpr: 'Descripcion',
+				valueExpr: 'Codigo',
+				searchEnabled: true,
+				searchMode: "contains",
+				searchExpr: ['Codigo', 'Descripcion'],
+				placeholder: "Seleccione el Departamento",
+				onSelectionChanged: function (e) {
+					descripcion_depto = e.selectedItem.Descripcion;
+					SrvCiudades.ObtenerPorDepartamentos(e.selectedItem.Codigo).then(function (data) {
+						$('#txtConfirmarCompraCiudades').dxSelectBox({
+							dataSource: data,
+							disabled: false,
+						});
+					});
+				},
+			}).dxValidator({
+				validationGroup: ValidarConfirmarCompra,
+				validationRules: [{
+					type: "required",
+					message: "El Departamento es requerido."
+				}]
+			});
 		});
 	}
 
@@ -383,21 +393,4 @@
 		$("#ListaProductosEcommerce").show();
 	}
 
-	//Tecla enter Departamento
-	$scope.TeclaEnterConfirmarCompra_DeparamentoCtrl = function () {
-		if (txt_hgi_Departamento != "") {
-
-			SrvCiudades.ObtenerPorDepartamentos(txt_hgi_Departamento).then(function (data) {
-				Actualiza_Maestro_Ciudad(data);
-			});
-
-		}
-
-	}
-
 });
-
-function TeclaEnterConfirmarCompra_Deparamento() {
-
-	angular.element('#ControllerConfirmarCompra').scope().TeclaEnterConfirmarCompra_DeparamentoCtrl();
-}

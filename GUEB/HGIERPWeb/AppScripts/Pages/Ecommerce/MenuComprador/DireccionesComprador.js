@@ -5,18 +5,6 @@
 
 	var operacion = "Insertar", IdSeguridadRegistro = "00000000-0000-0000-0000-000000000000";
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'CiudadDireccion',
-		Titulo: 'Ciudad',
-		ValidarVacio: true,
-		index: 1000001,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Grupo_Validacion: summary_ValidarCamposDireccion,
-	}).then(function (Datos) {
-		$scope.txtRegistroDCiudad = Datos;
-	});
-
 	$rootScope.CargarFormRegistrarDireccion = function () {
 
 		$rootScope.OcultarPaneles();
@@ -24,6 +12,28 @@
 		$rootScope.CrearMenu();
 
 		CargarDirecciones();
+
+		SrvCiudades.ObtenerCiudadesEcommerce().then(function (data) {
+
+			$('#txtRegistroDCiudad').dxSelectBox({
+				name: "txtRegistroDCiudad",
+				tabIndex: 1000001,
+				dataSource: data,
+				displayExpr: 'Descripcion',
+				valueExpr: 'Codigo',
+				searchEnabled: true,
+				searchMode: "contains",
+				searchExpr: ['Codigo', 'Descripcion'],
+				placeholder: "Seleccione la Ciudad",
+			}).dxValidator({
+				validationGroup: summary_ValidarCamposDireccion,
+				validationRules: [{
+					type: "required",
+					message: "La Ciudad es requerida."
+				}]
+			});
+
+		});
 
 		$("#txtRegistroDDireccion").dxTextArea({
 			tabIndex: 1000002,
@@ -39,10 +49,6 @@
 		$("#txtRegistroDObservaciones").dxTextArea({
 			tabIndex: 1000003,
 			placeholder: "Ej: Torre 1, Apto 110"
-		});
-
-		SrvCiudades.ObtenerCiudadesEcommerce().then(function (data) {
-			Actualiza_Maestro_CiudadDireccion(data);
 		});
 
 		$("#BtnRegistrarDireccion").dxButton({
@@ -71,11 +77,11 @@
 		var datos_registro = {
 			IdSeguridad: IdSeguridadRegistro,
 			IdComprador: sessionStorage.getItem("IdUser"),
-			StrCiudad: txt_hgi_CiudadDireccion,
+			StrCiudad: $("#txtRegistroDCiudad").dxSelectBox("instance").option().value,
 			StrDireccion: $("#txtRegistroDDireccion").dxTextArea("instance").option().value,
 			StrObservaciones: $("#txtRegistroDObservaciones").dxTextArea("instance").option().value
 		};
-		console.log(datos_registro);
+		
 		if (operacion == "Insertar") {
 			SrvDireccionesComprador.Guardar(datos_registro).then(function (data) {
 				LimpiarFormulario();
@@ -92,7 +98,7 @@
 	function LimpiarFormulario() {
 		operacion = "Insertar";
 		IdSeguridadRegistro = "00000000-0000-0000-0000-000000000000";
-		Set_CiudadDireccion('');
+		$('#txtRegistroDCiudad').dxSelectBox({ value: null });
 		$("#txtRegistroDDireccion").dxTextArea({ value: '' });
 		$("#txtRegistroDObservaciones").dxTextArea({ value: '' });
 	}

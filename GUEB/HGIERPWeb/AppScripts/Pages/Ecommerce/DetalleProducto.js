@@ -347,7 +347,7 @@
 					CodigoAlterno: data[0].CodigoAlterno,
 					TipoCodigoPrducto: data[0].TipoCodigoPrducto,
 					DescripcionProducto: data[0].DescripcionProducto,
-					//ImagenPresentacion: $rootScope.GestionarImgPresentacion(data[0].Imagenes),
+					ImagenPresentacion: $rootScope.GestionarImgPresentacion(data[0].ImagenPresentacion),
 					Precio: data[0].Precio,
 					Precio2: data[0].Precio2,
 					PrecioSeleccion: data[0].PrecioSeleccion,
@@ -356,7 +356,7 @@
 					PrecioTotal: 0,
 					CodigoUnidadPrincipal: data[0].CodigoUnidadPrincipal,
 					IdSeguridad: data[0].IdSeguridad,
-					Imagenes: $rootScope.GestionarListaImagenes(data[0].Imagenes),
+					Imagenes: $rootScope.GestionarListaImagenes(data[0].Imagenes, data[0].ImagenPresentacion),
 					ClaveSeguridad: "",
 					SaldoInventario: data[0].SaldoInventario,
 					ProductoAgotado: data[0].ProductoAgotado,
@@ -395,7 +395,7 @@
 					$('#DivCaracteristicasProductos').hide();
 					$("#LblPrecioProd").text("$" + FormatoHgi.monto(data[0].Precio, 2));
 				}
-				console.log(datos);
+
 				$scope.Datos = datos;
 
 				$scope.TxtCodigoProducto = (data[0].TipoCodigoPrducto == 0 || data[0].TipoCodigoPrducto == 2) ? true : false;
@@ -410,7 +410,7 @@
 				ObtenerCantidaddelCarrito(data[0].CodigoProducto, data[0].ManejaLote);
 
 				var lista_imagenes = [];
-				var imagenes = $rootScope.GestionarListaImagenes(data[0].Imagenes);
+				var imagenes = $rootScope.GestionarListaImagenes(data[0].Imagenes, data[0].ImagenPresentacion);
 
 				if (imagenes.length == 0) {
 					lista_imagenes.push("../../../assets/img/producto-sin-imagen.png");

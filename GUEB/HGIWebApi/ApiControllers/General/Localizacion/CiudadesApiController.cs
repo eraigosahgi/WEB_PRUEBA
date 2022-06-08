@@ -19,49 +19,49 @@ namespace HGIWebApi.ApiControllers
 		private string CodigoOpcion = CodigosPermisos.Ciudades;
 
 
-        #region ActualizarPermisoAplicacion
-        /// <summary>
-        /// actualiza el permiso según la aplicación actual del Token
-        /// </summary>
-        private void ActualizarPermisoAplicacion()
-        {
-            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+		#region ActualizarPermisoAplicacion
+		/// <summary>
+		/// actualiza el permiso según la aplicación actual del Token
+		/// </summary>
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
-            switch (aplicacion)
-            {
+			switch (aplicacion)
+			{
 
-                case 25:
-                    CodigoOpcion = CodigosPermisos.NomCiudades;//Permiso Nomina
-                    break;
-                default:
-                    CodigoOpcion = CodigosPermisos.Ciudades; //Permiso administrativo
-                    break;
-                case 24:
-                    CodigoOpcion = CodigosPermisos.ConCiudades; //Permiso Contabilidad
-                    break;
-            }
-        }
-        #endregion
+				case 25:
+					CodigoOpcion = CodigosPermisos.NomCiudades;//Permiso Nomina
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.Ciudades; //Permiso administrativo
+					break;
+				case 24:
+					CodigoOpcion = CodigosPermisos.ConCiudades; //Permiso Contabilidad
+					break;
+			}
+		}
+		#endregion
 
-        #region Ecommerce
-        // GET: api/CiudadesApi
-        [JwtAuthentication]
+		#region Ecommerce
+		// GET: api/CiudadesApi
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/CiudadesEcommerce/ConsultarCiudades")]
 		public HttpResponseMessage ConsultarCiudades()
 		{
 			try
 			{
-                ActualizarPermisoAplicacion();
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
 				HGICtrlGeneral.Localizacion.Ctrl_Ciudades _ciudad = new HGICtrlGeneral.Localizacion.Ctrl_Ciudades(auth);
 
 				List<TblCiudades> ciudades = _ciudad.Consultar();
 
 				object resultado;
-				
+
 				resultado = ciudades.Select(d => new
 				{
 					Codigo = d.StrIdCiudad,
@@ -139,6 +139,7 @@ namespace HGIWebApi.ApiControllers
 				{
 					Codigo = d.StrIdCiudad,
 					Descripcion = d.StrDescripcion,
+					Divipola = d.StrDivipola,
 				});
 
 				//Respuesta exitosa
@@ -169,9 +170,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-                ActualizarPermisoAplicacion();
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				HGICtrlGeneral.Localizacion.Ctrl_Ciudades _ciudad = new HGICtrlGeneral.Localizacion.Ctrl_Ciudades(auth);
 
@@ -354,7 +355,7 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				
+
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
@@ -366,7 +367,7 @@ namespace HGIWebApi.ApiControllers
 					Codigo = datos.StrIdCodigo,
 					Descripcion = datos.StrDescripcion,
 					datos.StrDepartamento,
-                    datos.StrCiudad
+					datos.StrCiudad
 				};
 
 				//Respuesta exitosa
@@ -396,9 +397,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-                ActualizarPermisoAplicacion();
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_Ciudades _objeto = new Ctrl_Ciudades(auth);
 
@@ -451,9 +452,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-                ActualizarPermisoAplicacion();
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_Ciudades _objeto = new Ctrl_Ciudades(auth);
 
@@ -466,15 +467,15 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
-                        datos.StrIdCiudad,
-                        datos.StrDescripcion,
-                        datos.StrZona,
-                        datos.StrDivipola,
-                        datos.StrMunicipio,
-                        datos.StrDepartamento,
-                        datos.StrPais,
-                        datos.StrCodigoPaisIso,
-                    }
+						datos.StrIdCiudad,
+						datos.StrDescripcion,
+						datos.StrZona,
+						datos.StrDivipola,
+						datos.StrMunicipio,
+						datos.StrDepartamento,
+						datos.StrPais,
+						datos.StrCodigoPaisIso,
+					}
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -505,9 +506,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-                ActualizarPermisoAplicacion();
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				Ctrl_Ciudades _objeto = new Ctrl_Ciudades(auth);
 
@@ -522,15 +523,15 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
-                        datos.StrIdCiudad,
-                        datos.StrDescripcion,
-                        datos.StrZona,
-                        datos.StrDivipola,
-                        datos.StrMunicipio,
-                        datos.StrDepartamento,
-                        datos.StrPais,
-                        datos.StrCodigoPaisIso,
-                    }
+						datos.StrIdCiudad,
+						datos.StrDescripcion,
+						datos.StrZona,
+						datos.StrDivipola,
+						datos.StrMunicipio,
+						datos.StrDepartamento,
+						datos.StrPais,
+						datos.StrCodigoPaisIso,
+					}
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

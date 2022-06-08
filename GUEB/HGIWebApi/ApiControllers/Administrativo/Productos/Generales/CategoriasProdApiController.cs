@@ -110,7 +110,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 							item.StrDescripcion,
 							item.StrIdCategoria,
 							item.StrIdCategoriaPadre
-						}).OrderBy(x => x.StrDescripcion)
+						}).OrderBy(x => x.StrIdCategoria)
 					};
 				}
 				else
@@ -124,7 +124,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 						item.StrDescripcion,
 						item.StrIdCategoria,
 						item.StrIdCategoriaPadre
-					}).OrderBy(x => x.StrDescripcion);
+					}).OrderBy(x => x.StrIdCategoria);
 				}
 
 				//Respuesta exitosa
