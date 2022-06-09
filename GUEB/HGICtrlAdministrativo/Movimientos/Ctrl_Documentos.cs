@@ -334,10 +334,12 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				objeto_bd = ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 
+				objeto.IntEmpresa = objeto_bd.IntEmpresa;
+
 				if (objeto_bd == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				if (Validaciones_documento(objeto_bd, objeto.IntTransaccion, 1, 1) == true)
+				if (Validaciones_documento(objeto, objeto.IntTransaccion, 1, 1) == true)
 				{
 					objeto_bd.StrTercero = objeto.StrTercero;
 					objeto_bd.IntTranAux = objeto.IntTranAux;
