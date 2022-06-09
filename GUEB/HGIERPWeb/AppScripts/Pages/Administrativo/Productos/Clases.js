@@ -276,14 +276,14 @@ app.controller('ConsultaClasesController', function ConsultaClasesController($sc
 
 //Controlador de gestión del Clase
 app.controller('GestionClasesController', function GestionClasesController($scope, $rootScope, $location, SrvClases, SrvComboTabla, SrvDatosFijos) {
-    var Datos_StrIdClase = "";
-    var Datos_StrDescripcion = "";
-    var Datos_StrConcepto = "";
-    var Datos_StrCuentaPCGA = "";
-    var Datos_IntTipo = 0;
-    var Datos_StrIdBanco = "";
-    var Datos_StrIdBancoTCredito = "";
-    var Datos_IdSeguridad = "";
+    var Datos_Clase_StrIdClase = "";
+    var Datos_Clase_StrDescripcion = "";
+    var Datos_Clase_StrConcepto = "";
+    var Datos_Clase_StrCuentaPCGA = "";
+    var Datos_Clase_IntTipo = 0;
+    var Datos_Clase_StrIdBanco = "";
+    var Datos_Clase_StrIdBancoTCredito = "";
+    var Datos_Clase_IdSeguridad = "";
 
 
     var ValidarGestionClases = "ValidarGestionClases";
@@ -296,7 +296,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
         tabIndex: 23101130,
         accessKey: "StrIdClase",
         onValueChanged: function (data) {
-            Datos_StrIdClase = data.value;
+            Datos_Clase_StrIdClase = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -318,11 +318,11 @@ app.controller('GestionClasesController', function GestionClasesController($scop
     });
 
 
-    $("#txtDescripcion").dxTextBox({
+    $("#txtClase_Descripcion").dxTextBox({
         tabIndex: 23101131,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_Clase_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionClases,
@@ -396,8 +396,8 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
 
     SrvDatosFijos.ConsultarTipoClase().then(function (Datos) {
-       // Datos_IntTipo = Datos;
-        $("#txtTipo").dxSelectBox({
+       // Datos_Clase_IntTipo = Datos;
+        $("#txtClase_Tipo").dxSelectBox({
             tabIndex: 23101136,
             dataSource: Datos,
             displayExpr: "Descripcion",
@@ -405,7 +405,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
             value: 0,
             searchEnabled: true,
             onValueChanged: function (data) {
-                Datos_IntTipo = data.value;
+                Datos_Clase_IntTipo = data.value;
 
             }
         });
@@ -446,14 +446,14 @@ app.controller('GestionClasesController', function GestionClasesController($scop
         if (Proceso == "Nuevo") {
             var ObjClase = ({
 
-                StrIdClase: Datos_StrIdClase,
-                StrDescripcion: Datos_StrDescripcion,
+                StrIdClase: Datos_Clase_StrIdClase,
+                StrDescripcion: Datos_Clase_StrDescripcion,
                 StrConcepto: txt_hgi_txtMaestroClases_Concepto,
                 StrCuentaPCGA: txt_hgi_txtMaestroClases_Cuenta,
-                IntTipo: Datos_IntTipo,
+                IntTipo: Datos_Clase_IntTipo,
                 StrIdBanco: txt_hgi_txtMaestroClases_Banco,
                 StrIdBancoTCredito: txt_hgi_txtMaestroClases_BancoTCredito,
-                IdSeguridad: Datos_IdSeguridad
+                IdSeguridad: Datos_Clase_IdSeguridad
 
             });
 
@@ -463,14 +463,14 @@ app.controller('GestionClasesController', function GestionClasesController($scop
                 var nuevoClase = [
 								{
 
-								    StrIdClase: Datos_StrIdClase,
-								    StrDescripcion: Datos_StrDescripcion,
+								    StrIdClase: Datos_Clase_StrIdClase,
+								    StrDescripcion: Datos_Clase_StrDescripcion,
 								    StrConcepto: txt_hgi_txtMaestroClases_Concepto,
 								    StrCuentaPCGA: txt_hgi_txtMaestroClases_Cuenta,
-								    IntTipo: Datos_IntTipo,
+								    IntTipo: Datos_Clase_IntTipo,
 								    StrIdBanco: txt_hgi_txtMaestroClases_Banco,
 								    StrIdBancoTCredito: txt_hgi_txtMaestroClases_BancoTCredito,
-								    IdSeguridad: Datos_IdSeguridad
+								    IdSeguridad: Datos_Clase_IdSeguridad
 
 
 								}];
@@ -494,32 +494,32 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
             var ObjClase = ({
 
-                StrIdClase: Datos_StrIdClase,
-                StrDescripcion: Datos_StrDescripcion,
+                StrIdClase: Datos_Clase_StrIdClase,
+                StrDescripcion: Datos_Clase_StrDescripcion,
                 StrConcepto: txt_hgi_txtMaestroClases_Concepto,
                 StrCuentaPCGA: txt_hgi_txtMaestroClases_Cuenta,
-                IntTipo: Datos_IntTipo,
+                IntTipo: Datos_Clase_IntTipo,
                 StrIdBanco: txt_hgi_txtMaestroClases_Banco,
                 StrIdBancoTCredito: txt_hgi_txtMaestroClases_BancoTCredito,
-                IdSeguridad: Datos_IdSeguridad
+                IdSeguridad: Datos_Clase_IdSeguridad
 
             });
 
-            SrvClases.Editar(ObjClase, Datos_StrIdClase).then(function (data) {
+            SrvClases.Editar(ObjClase, Datos_Clase_StrIdClase).then(function (data) {
 
                 var ClaseActualizado =
 
 
 								{
 
-								    StrIdClase: Datos_StrIdClase,
-								    StrDescripcion: Datos_StrDescripcion,
+								    StrIdClase: Datos_Clase_StrIdClase,
+								    StrDescripcion: Datos_Clase_StrDescripcion,
 								    StrConcepto: txt_hgi_txtMaestroClases_Concepto,
 								    StrCuentaPCGA: txt_hgi_txtMaestroClases_Cuenta,
-								    IntTipo: Datos_IntTipo,
+								    IntTipo: Datos_Clase_IntTipo,
 								    StrIdBanco: txt_hgi_txtMaestroClases_Banco,
 								    StrIdBancoTCredito: txt_hgi_txtMaestroClases_BancoTCredito,
-								    IdSeguridad: Datos_IdSeguridad
+								    IdSeguridad: Datos_Clase_IdSeguridad
 
 								}
 
@@ -569,10 +569,10 @@ app.controller('GestionClasesController', function GestionClasesController($scop
     $rootScope.editarClase = function (data) {
         CodigoClaseGlobal = data.Clase;
         $("#txtStrIdClase").dxTextBox({ value: data.StrIdClase });
-        $("#txtDescripcion").dxTextBox({ value: data.StrDescripcion });
+        $("#txtClase_Descripcion").dxTextBox({ value: data.StrDescripcion });
         Set_txtMaestroClases_Concepto(data.StrConcepto);
         Set_txtMaestroClases_Cuenta(data.StrCuentaPCGA);
-        $("#txtTipo").dxSelectBox({ value: data.IntTipo });
+        $("#txtClase_Tipo").dxSelectBox({ value: data.IntTipo });
         Set_txtMaestroClases_Banco(data.StrIdBanco);
         Set_txtMaestroClases_BancoTCredito(data.StrIdBancoTCredito);
 
@@ -591,10 +591,10 @@ app.controller('GestionClasesController', function GestionClasesController($scop
     limpiarClase = function () {
         $("#txtStrIdClase").dxTextBox({ disabled: false });
         $("#txtStrIdClase").dxTextBox({ value: "" });
-        $("#txtDescripcion").dxTextBox({ value: "" });
+        $("#txtClase_Descripcion").dxTextBox({ value: "" });
         Set_txtMaestroClases_Concepto("");
         Set_txtMaestroClases_Cuenta("");
-        $("#txtTipo").dxSelectBox({ value: false });
+        $("#txtClase_Tipo").dxSelectBox({ value: false });
         Set_txtMaestroClases_Banco("");
         Set_txtMaestroClases_BancoTCredito("");
 
