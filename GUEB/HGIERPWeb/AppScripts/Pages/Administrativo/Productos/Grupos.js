@@ -250,8 +250,8 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
 
 //Controlador de gestión del Grupo
 app.controller('GestionGruposController', function GestionGruposController($scope, $rootScope, $location, SrvGrupos, SrvComboTabla) {
-    var Datos_StrIdGrupo;
-    var Datos_StrDescripcion;
+    var DatosGrupo_StrIdGrupo;
+    var DatosGrupo_StrDescripcion;
 
     var ValidarGestionGrupos = "ValidarGestionGrupos";
     $("#summary_Grupos").dxValidationSummary(
@@ -260,10 +260,10 @@ app.controller('GestionGruposController', function GestionGruposController($scop
 	});
 
     $("#txtIdGrupo").dxTextBox({
-        tabIndex: 23101110,
+        tabIndex: 23101120,
         accessKey: "StrIdGrupo",
         onValueChanged: function (data) {
-            Datos_StrIdGrupo = data.value;
+            DatosGrupo_StrIdGrupo = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -285,11 +285,11 @@ app.controller('GestionGruposController', function GestionGruposController($scop
     });
 
     $("#txtIdGrupo").focus();
-    $("#txtDescripcion").dxTextBox({
-        tabIndex: 23101111,
+    $("#txtGrupo_Descripcion").dxTextBox({
+        tabIndex: 23101121,
         name: "Descripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            DatosGrupo_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionGrupos,
@@ -308,7 +308,7 @@ app.controller('GestionGruposController', function GestionGruposController($scop
 
     //Botón guardar
     $("#BtnGuardarGrupos").dxButton({
-        tabIndex: 23101112,
+        tabIndex: 23101122,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -327,8 +327,8 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjGrupo = ({
-                StrIdGrupo: Datos_StrIdGrupo,
-                StrDescripcion: Datos_StrDescripcion
+                StrIdGrupo: DatosGrupo_StrIdGrupo,
+                StrDescripcion: DatosGrupo_StrDescripcion
             });
 
             SrvGrupos.Guardar(ObjGrupo).then(function (data) {
@@ -336,8 +336,8 @@ app.controller('GestionGruposController', function GestionGruposController($scop
 
                 var nuevoGrupo = [
 								{
-								    StrIdGrupo: Datos_StrIdGrupo,
-								    StrDescripcion: Datos_StrDescripcion,
+								    StrIdGrupo: DatosGrupo_StrIdGrupo,
+								    StrDescripcion: DatosGrupo_StrDescripcion,
 
 								}];
                 CodigoGrupoGlobal = data.Datos.StrIdGrupo;
@@ -359,8 +359,8 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         if (Proceso == "Editar") {
 
             var ObjGrupo = ({
-                StrIdGrupo: Datos_StrIdGrupo,
-                StrDescripcion: Datos_StrDescripcion
+                StrIdGrupo: DatosGrupo_StrIdGrupo,
+                StrDescripcion: DatosGrupo_StrDescripcion
             });
 
             SrvGrupos.Editar(ObjGrupo, CodigoGrupoGlobal).then(function (data) {
@@ -369,8 +369,8 @@ app.controller('GestionGruposController', function GestionGruposController($scop
 
 
 								{
-								    StrIdGrupo: Datos_StrIdGrupo,
-								    StrDescripcion: Datos_StrDescripcion,
+								    StrIdGrupo: DatosGrupo_StrIdGrupo,
+								    StrDescripcion: DatosGrupo_StrDescripcion,
 								}
 
 
@@ -419,13 +419,13 @@ app.controller('GestionGruposController', function GestionGruposController($scop
     $rootScope.editarGrupo = function (data) {
         CodigoGrupoGlobal = data.Grupo;
         $("#txtIdGrupo").dxTextBox({ value: data.StrIdGrupo });
-        $("#txtDescripcion").dxTextBox({ value: data.StrDescripcion });
+        $("#txtGrupo_Descripcion").dxTextBox({ value: data.StrDescripcion });
         Proceso = "Editar";
         //Deshabilitamos el control de cogido
         $("#txtIdGrupo").dxTextBox({ disabled: true });
         setTimeout(function () {
             //Enviamos el foco a la descripción del registro
-            $('input[name="controlDescripcion"]').focus();
+            $('input[name="Descripcion"]').focus();
         }, 500);
     }
 
@@ -433,7 +433,7 @@ app.controller('GestionGruposController', function GestionGruposController($scop
     limpiarGrupo = function () {
         $("#txtIdGrupo").dxTextBox({ disabled: false });
         $("#txtIdGrupo").dxTextBox({ value: "" });
-        $("#txtDescripcion").dxTextBox({ value: "" }); 
+        $("#txtGrupo_Descripcion").dxTextBox({ value: "" }); 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
     }
