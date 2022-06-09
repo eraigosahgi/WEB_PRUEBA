@@ -250,10 +250,10 @@ app.controller('ConsultaTiposController', function ConsultaTiposController($scop
 
 //Controlador de gestión del Tipo
 app.controller('GestionTiposController', function GestionTiposController($scope, $rootScope, $location, SrvTipos, SrvComboTabla) {
-    var Datos_StrIdTipo;
-    var Datos_StrDescripcion;
-    var Datos_StrConcepto;
-    var Datos_StrConceptoAux;
+    var Datos_Tipo_StrIdTipo;
+    var Datos_Tipo_StrDescripcion;
+    var Datos_Tipo_StrConcepto;
+    var Datos_Tipo_StrConceptoAux;
 
     var ValidarGestionTipos = "ValidarGestionTipos";
     $("#summary_Tipos").dxValidationSummary(
@@ -265,7 +265,7 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
         tabIndex: 23101140,
         accessKey: "StrIdTipo",
         onValueChanged: function (data) {
-            Datos_StrIdTipo = data.value;
+            Datos_Tipo_StrIdTipo = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -287,11 +287,11 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
     });
 
 
-    $("#txtDescripcion").dxTextBox({
+    $("#txtTipo_Descripcion").dxTextBox({
         tabIndex: 23101141,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_Tipo_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionTipos,
@@ -366,8 +366,8 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjTipo = ({
-                StrIdTipo: Datos_StrIdTipo,
-                StrDescripcion: Datos_StrDescripcion,
+                StrIdTipo: Datos_Tipo_StrIdTipo,
+                StrDescripcion: Datos_Tipo_StrDescripcion,
                 StrConcepto: txt_hgi_txtMaestroTipo_Concepto,
                 StrConceptoAux: txt_hgi_txtMaestroTipo_ConceptoAux
 
@@ -378,8 +378,8 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 
                 var NuevoTipo = [
 								{
-								    StrIdTipo: Datos_StrIdTipo,
-								    StrDescripcion: Datos_StrDescripcion,
+								    StrIdTipo: Datos_Tipo_StrIdTipo,
+								    StrDescripcion: Datos_Tipo_StrDescripcion,
 								    StrConcepto: txt_hgi_txtMaestroTipo_Concepto,
 								    StrConceptoAux: txt_hgi_txtMaestroTipo_ConceptoAux
 
@@ -403,8 +403,8 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
         if (Proceso == "Editar") {
 
             var ObjTipo = ({
-                StrIdTipo: Datos_StrIdTipo,
-                StrDescripcion: Datos_StrDescripcion,
+                StrIdTipo: Datos_Tipo_StrIdTipo,
+                StrDescripcion: Datos_Tipo_StrDescripcion,
                 StrConcepto: txt_hgi_txtMaestroTipo_Concepto,
                 StrConceptoAux: txt_hgi_txtMaestroTipo_ConceptoAux
             });
@@ -415,8 +415,8 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 
 
 								{
-								    StrIdTipo: Datos_StrIdTipo,
-								    StrDescripcion: Datos_StrDescripcion,
+								    StrIdTipo: Datos_Tipo_StrIdTipo,
+								    StrDescripcion: Datos_Tipo_StrDescripcion,
 								    StrConcepto: txt_hgi_txtMaestroTipo_Concepto,
 								    StrConceptoAux: txt_hgi_txtMaestroTipo_ConceptoAux
 								}
@@ -467,7 +467,7 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
     $rootScope.editarTipo = function (data) {
         CodigoTipoGlobal = data.Tipo;
         $("#txtIdTipo").dxTextBox({ value: data.StrIdTipo });
-        $("#txtDescripcion").dxTextBox({ value: data.StrDescripcion })
+        $("#txtTipo_Descripcion").dxTextBox({ value: data.StrDescripcion })
         Set_txtMaestroTipo_Concepto(data.StrConcepto);
         Set_txtMaestroTipo_ConceptoAux(data.StrConceptoAux);
         Proceso = "Editar";
@@ -483,7 +483,7 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
     limpiarTipo = function () {
         $("#txtIdTipo").dxTextBox({ disabled: false });
         $("#txtIdTipo").dxTextBox({ value: "" });
-        $("#txtDescripcion").dxTextBox({ value: "" });
+        $("#txtTipo_Descripcion").dxTextBox({ value: "" });
         Set_txtMaestroTipo_Concepto("");
         Set_txtMaestroTipo_ConceptoAux("");
         Proceso = "Nuevo";
