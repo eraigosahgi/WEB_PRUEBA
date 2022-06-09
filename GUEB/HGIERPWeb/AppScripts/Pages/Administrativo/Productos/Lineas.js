@@ -249,9 +249,9 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
 
 //Controlador de gestión del Linea
 app.controller('GestionLineasController', function GestionLineasController($scope, $rootScope, $location, SrvLineas, SrvComboTabla) {
-    var Datos_UVT;
-    var Datos_StrIdLinea;
-    var Datos_StrDescripcion;
+    var Datos_Lineas_UVT;
+    var Datos_Lineas_StrIdLinea;
+    var Datos_Lineas_StrDescripcion;
 
     var ValidarGestionLineas = "ValidarGestionLineas";
     $("#summary_Lineas").dxValidationSummary(
@@ -263,7 +263,7 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         tabIndex: 23101110,
         accessKey: "StrIdLinea",
         onValueChanged: function (data) {
-            Datos_StrIdLinea = data.value;
+            Datos_Lineas_StrIdLinea = data.value;
         }
 		, onFocusOut: function (data) {
 		    console.log(Proceso);
@@ -286,11 +286,11 @@ app.controller('GestionLineasController', function GestionLineasController($scop
     });
 
     $("#txtIdLinea").focus();
-    $("#txtDescripcion").dxTextBox({
+    $("#txtLineas_Descripcion").dxTextBox({
         tabIndex: 23101111,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_Lineas_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionLineas,
@@ -305,10 +305,10 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         }]
     });
 
-    $("#txtUVT").dxNumberBox({
+    $("#txtLineas_UVT").dxNumberBox({
         tabIndex: 23101112,
         onValueChanged: function (data) {
-            Datos_UVT = data.value;
+            Datos_Lineas_UVT = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionLineas,
@@ -339,9 +339,9 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjLinea = ({
-                StrIdLinea: Datos_StrIdLinea,
-                StrDescripcion: Datos_StrDescripcion,
-                IntUVT: Datos_UVT
+                StrIdLinea: Datos_Lineas_StrIdLinea,
+                StrDescripcion: Datos_Lineas_StrDescripcion,
+                IntUVT: Datos_Lineas_UVT
 
             });
 
@@ -350,9 +350,9 @@ app.controller('GestionLineasController', function GestionLineasController($scop
 
                 var NuevoLinea = [
 								{
-								    StrIdLinea: Datos_StrIdLinea,
-								    StrDescripcion: Datos_StrDescripcion,
-								    IntUVT: Datos_UVT,
+								    StrIdLinea: Datos_Lineas_StrIdLinea,
+								    StrDescripcion: Datos_Lineas_StrDescripcion,
+								    IntUVT: Datos_Lineas_UVT,
 
 								}];
                 CodigoLineaGlobal = data.Datos.StrIdLinea;
@@ -374,9 +374,9 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         if (Proceso == "Editar") {
 
             var ObjLinea = ({
-                StrIdLinea: Datos_StrIdLinea,
-                StrDescripcion: Datos_StrDescripcion,
-                IntUVT: Datos_UVT
+                StrIdLinea: Datos_Lineas_StrIdLinea,
+                StrDescripcion: Datos_Lineas_StrDescripcion,
+                IntUVT: Datos_Lineas_UVT
             });
 
             SrvLineas.Editar(ObjLinea, CodigoLineaGlobal).then(function (data) {
@@ -385,9 +385,9 @@ app.controller('GestionLineasController', function GestionLineasController($scop
 
 
 								{
-								    StrIdLinea: Datos_StrIdLinea,
-								    StrDescripcion: Datos_StrDescripcion,
-								    IntUVT: Datos_UVT,
+								    StrIdLinea: Datos_Lineas_StrIdLinea,
+								    StrDescripcion: Datos_Lineas_StrDescripcion,
+								    IntUVT: Datos_Lineas_UVT,
 								}
 
 
@@ -436,8 +436,8 @@ app.controller('GestionLineasController', function GestionLineasController($scop
     $rootScope.editarLinea = function (data) {
         CodigoLineaGlobal = data.Linea;
         $("#txtIdLinea").dxTextBox({ value: data.StrIdLinea });
-        $("#txtDescripcion").dxTextBox({ value: data.StrDescripcion })
-        $("#txtUVT").dxNumberBox({ value: data.IntUVT });
+        $("#txtLineas_Descripcion").dxTextBox({ value: data.StrDescripcion })
+        $("#txtLineas_UVT").dxNumberBox({ value: data.IntUVT });
         Proceso = "Editar";
         //Deshabilitamos el control de cogido
         $("#txtIdLinea").dxTextBox({ disabled: true });
@@ -451,8 +451,8 @@ app.controller('GestionLineasController', function GestionLineasController($scop
     limpiarLinea = function () {
         $("#txtIdLinea").dxTextBox({ disabled: false });
         $("#txtIdLinea").dxTextBox({ value: "" });
-        $("#txtDescripcion").dxTextBox({ value: "" });
-        $("#txtUVT").dxNumberBox({ value: "" });
+        $("#txtLineas_Descripcion").dxTextBox({ value: "" });
+        $("#txtLineas_UVT").dxNumberBox({ value: "" });
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
     }
