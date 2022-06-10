@@ -256,11 +256,11 @@ app.controller('ConsultaTiposTercerosController', function ConsultaTiposTerceros
 //Controlador de gestión del TiposTerceros
 app.controller('GestionTiposTercerosController', function GestionTiposTercerosController($scope, $rootScope, $location, SrvTiposTerceros, SrvComboTabla, SrvDatosFijos) {
     var
-        Datos_IntIdTipoTercero = 0,
-        Datos_StrDescripcion = "",
-        Datos_IntPrecio = 0,
-        Datos_IntDiasBloqueoCartera = 0,
-        Datos_IdSeguridad;
+        Datos_TipoTercero_IntIdTipoTercero = 0,
+        Datos_TipoTercero_StrDescripcion = "",
+        Datos_TipoTercero_IntPrecio = 0,
+        Datos_TipoTercero_IntDiasBloqueoCartera = 0,
+        Datos_TipoTercero_IdSeguridad;
 
 
     var ValidarGestionTiposTerceros = "ValidarGestionTiposTerceros";
@@ -273,10 +273,10 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
     /*Campos del maestro con sus validaciones*/
     $("#txtIntIdTipoTercero").dxTextBox({
         tabIndex: 23101210,
-        index: 101431000,
+        //index: 101431000,
         accessKey: "IntIdTipoTercero",
         onValueChanged: function (data) {
-            Datos_IntIdTipoTercero = data.value;
+            Datos_TipoTercero_IntIdTipoTercero = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -298,12 +298,12 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
     });
 
 
-    $("#txtDescripcion").dxTextBox({
+    $("#txtTipoTerceros_Descripcion").dxTextBox({
         tabIndex: 23101211,
-        index: 101431001,
+        //index: 101431001,
         name: "Descripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_TipoTercero_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionTiposTerceros,
@@ -320,17 +320,17 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 
 
     SrvDatosFijos.ConsultarTiposTerceros().then(function (Datos) {
-        Datos_IntPrecio = Datos;
+        Datos_TipoTercero_IntPrecio = Datos;
         $("#txtTipoTerceros_Tipo").dxSelectBox({
             tabIndex: 23101212,
-            index: 101431002,
+            //index: 101431002,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
             value: 0,
             searchEnabled: true,
             onValueChanged: function (data) {
-                Datos_IntPrecio = data.value;
+                Datos_TipoTercero_IntPrecio = data.value;
 
             }
         });
@@ -340,7 +340,7 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 
     $("#txtTipoTerceros_Dias").dxNumberBox({
         tabIndex: 23101213,
-        index: 101431003,
+        //index: 101431003,
         format: {
             name: "Valor",
             type: "decimal",
@@ -349,7 +349,7 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
             style: "text-align: right;",
         },
         onValueChanged: function (data) {
-            Datos_IntDiasBloqueoCartera = data.value;
+            Datos_TipoTercero_IntDiasBloqueoCartera = data.value;
         }
     });
 
@@ -357,8 +357,8 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 
     //Botón guardar
     $("#BtnActualizarTipoTerceros").dxButton({
-        tabIndex: 231012111,
-        index: 1014310011,
+        tabIndex: 23101214,
+        //index: 1014310014,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -372,8 +372,8 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
     });
 
     $("#BtnCancelarTipoTerceros").dxButton({
-        tabIndex: 231012112,
-        index: 1014310012,
+        tabIndex: 23101215,
+        //index: 1014310015,
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -389,11 +389,11 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
         if (Proceso == "Nuevo") {
             var ObjTiposTerceros = ({
 
-                IntIdTipoTercero: Datos_IntIdTipoTercero,
-                StrDescripcion: Datos_StrDescripcion,
-                IntPrecio: Datos_IntPrecio,
-                IntDiasBloqueoCartera: Datos_IntDiasBloqueoCartera,
-                IdSeguridad: Datos_IdSeguridad
+                IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
+                StrDescripcion: Datos_TipoTercero_StrDescripcion,
+                IntPrecio: Datos_TipoTercero_IntPrecio,
+                IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
+                IdSeguridad: Datos_TipoTercero_IdSeguridad
 
             });
 
@@ -402,11 +402,11 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 
                 var nuevoTiposTerceros = [
                                 {
-                                    IntIdTipoTercero: Datos_IntIdTipoTercero,
-                                    StrDescripcion: Datos_StrDescripcion,
-                                    IntPrecio: Datos_IntPrecio,
-                                    IntDiasBloqueoCartera: Datos_IntDiasBloqueoCartera,
-                                    IdSeguridad: Datos_IdSeguridad
+                                    IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
+                                    StrDescripcion: Datos_TipoTercero_StrDescripcion,
+                                    IntPrecio: Datos_TipoTercero_IntPrecio,
+                                    IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
+                                    IdSeguridad: Datos_TipoTercero_IdSeguridad
 
                                 }];
                 CodigoTiposTercerosGlobal = data.Datos.IntIdTipoTercero;
@@ -429,11 +429,11 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 
             var ObjTiposTerceros = ({
 
-                IntIdTipoTercero: Datos_IntIdTipoTercero,
-                StrDescripcion: Datos_StrDescripcion,
-                IntPrecio: Datos_IntPrecio,
-                IntDiasBloqueoCartera: Datos_IntDiasBloqueoCartera,
-                IdSeguridad: Datos_IdSeguridad
+                IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
+                StrDescripcion: Datos_TipoTercero_StrDescripcion,
+                IntPrecio: Datos_TipoTercero_IntPrecio,
+                IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
+                IdSeguridad: Datos_TipoTercero_IdSeguridad
 
             });
 
@@ -443,11 +443,11 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 
 
                                 {
-                                    IntIdTipoTercero: Datos_IntIdTipoTercero,
-                                    StrDescripcion: Datos_StrDescripcion,
-                                    IntPrecio: Datos_IntPrecio,
-                                    IntDiasBloqueoCartera: Datos_IntDiasBloqueoCartera,
-                                    IdSeguridad: Datos_IdSeguridad
+                                    IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
+                                    StrDescripcion: Datos_TipoTercero_StrDescripcion,
+                                    IntPrecio: Datos_TipoTercero_IntPrecio,
+                                    IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
+                                    IdSeguridad: Datos_TipoTercero_IdSeguridad
                                 }
 
 
@@ -496,7 +496,7 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
     $rootScope.editarTiposTerceros = function (data) {
         CodigoTiposTercerosGlobal = data.IntIdTipoTercero;
         $("#txtIntIdTipoTercero").dxTextBox({ value: data.IntIdTipoTercero });
-        $("#txtDescripcion").dxTextBox({ value: data.StrDescripcion });
+        $("#txtTipoTerceros_Descripcion").dxTextBox({ value: data.StrDescripcion });
         $("#txtTipoTerceros_Tipo").dxSelectBox({ value: data.IntPrecio });
         $("#txtTipoTerceros_Dias").dxNumberBox({ value: data.IntDiasBloqueoCartera });
 
@@ -517,7 +517,7 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
     LimpiarTiposTerceros = function () {
         $("#txtIntIdTipoTercero").dxTextBox({ value: "" });
         $("#txtIntIdTipoTercero").dxTextBox({ disabled: false });
-        $("#txtDescripcion").dxTextBox({ value: false });
+        $("#txtTipoTerceros_Descripcion").dxTextBox({ value: false });
         $("#txtTipoTerceros_Tipo").dxSelectBox({ value: "" });
         $("#txtTipoTerceros_Dias").dxNumberBox({ value: "" });
 
