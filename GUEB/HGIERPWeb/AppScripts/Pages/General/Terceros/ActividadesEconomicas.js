@@ -198,9 +198,9 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 //Controlador de gestión de la ActividadEconomica
 app.controller('GestionActividadesEconomicasController', function GestionActividadesEconomicasController($scope, $rootScope, $location, SrvComboTabla, SrvActividadesEconomicas) {
 
-	var Datos_IntTarifaCree,
-		Datos_StrIdActividadEco,
-		Datos_StrDescripcion,
+	var Datos_ActividadEconomica_IntTarifaCree,
+		Datos_ActividadEconomica_StrIdActividadEco,
+		Datos_ActividadEconomica_StrDescripcion,
 		Proceso = "Nuevo";
 
 	var ValidarGestionActividadesEconomicas = "ValidarGestionActividadesEconomicas";
@@ -210,10 +210,10 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 	});
 
 	$("#txtActividadEconomica_Id").dxTextBox({
-		tabIndex: 101271000,
+		tabIndex: 23101270,
 		accessKey: "StrIdActividadEco",
 		onValueChanged: function (data) {
-			Datos_StrIdActividadEco = data.value;
+			Datos_ActividadEconomica_StrIdActividadEco = data.value;
 		}
 		, onFocusOut: function (data) {
 
@@ -235,19 +235,19 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 	});
 
 	$("#txtActividadEconomica_Descripcion").dxTextBox({
-		tabIndex: 101271001,
+		tabIndex: 23101271,
 		name: "controltxtActividadEconomica_Descripcion",
 		onValueChanged: function (data) {
-			Datos_StrDescripcion = data.value;
+			Datos_ActividadEconomica_StrDescripcion = data.value;
 		}
 	});
 
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'ActividadEcoTarifaCree',
 		Titulo: 'Tarifa Cree',
-		urlapi: '/api/TarifasCree/Consultar/',
+		urlapi: '/api/TarifasCree/Consultar?valida_permiso=false',
 		ValidarVacio: true,
-		index: 101271002,
+		index: 23101272,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
@@ -256,7 +256,7 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 
 	//Botón guardar
 	$("#BtnGuardarActividadEconomica").dxButton({
-		tabIndex: 101271003,
+		tabIndex: 23101273,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -277,8 +277,8 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 
 			var ObjActividadesEconomicas = ({
 				IntTarifaCree: txt_hgi_ActividadEcoTarifaCree,
-				StrIdActividadEco: Datos_StrIdActividadEco,
-				StrDescripcion: Datos_StrDescripcion,
+				StrIdActividadEco: Datos_ActividadEconomica_StrIdActividadEco,
+				StrDescripcion: Datos_ActividadEconomica_StrDescripcion,
 			});
 
 			SrvActividadesEconomicas.Guardar(ObjActividadesEconomicas).then(function (data) {
@@ -305,8 +305,8 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 
 			var ObjActividadesEconomicas = ({
 				IntTarifaCree: txt_hgi_ActividadEcoTarifaCree,
-				StrIdActividadEco: Datos_StrIdActividadEco,
-				StrDescripcion: Datos_StrDescripcion,
+				StrIdActividadEco: Datos_ActividadEconomica_StrIdActividadEco,
+				StrDescripcion: Datos_ActividadEconomica_StrDescripcion,
 			});
 
 			SrvActividadesEconomicas.Editar(ObjActividadesEconomicas, CodigoActividadEconomicaGlobal).then(function (data) {
@@ -368,11 +368,11 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		Set_ActividadEcoTarifaCree(data.IntTarifaCree);
 
 		Proceso = "Editar";
-		$('input[accesskey="StrIdActividadEco"]').attr('id', 'txtStrIdActividadEco');
+		//$('input[accesskey="controltxtActividadEconomica_Descripcion"]').attr('id', 'txtStrIdActividadEco');
 
 		setTimeout(function () {
-			$('input[name="controltxtActividadEconomica_Descripcion"]').focus();
-		}, 100);
+		    $('input[name="controltxtActividadEconomica_Descripcion"]').focus();
+		}, 1000);
 	}
 
 	limpiarActividadEconomica = function () {
