@@ -288,6 +288,7 @@ namespace HGIWebApi.ApiControllers.Herramientas.Interfaz
 				{
 					try
 					{
+						item.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
 						_plancontable_PCGA.Insertar(item);
 					}
 					catch (Exception)
@@ -334,6 +335,7 @@ namespace HGIWebApi.ApiControllers.Herramientas.Interfaz
 				{
 					try
 					{
+						item.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
 						_plancontable_NIIF.Insertar(item);
 					}
 					catch (Exception)
