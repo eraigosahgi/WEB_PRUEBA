@@ -249,8 +249,8 @@ app.controller('ConsultaZonasController', function ConsultaZonasController($scop
 
 //Controlador de gestión de el Zona
 app.controller('GestionZonasController', function GestionZonasController($scope, $rootScope, $location, SrvZonas) {
-    var Datos_StrIdZona;
-    var Datos_StrDescripcion;
+    var Datos_Zona_StrIdZona;
+    var Datos_Zona_StrDescripcion;
 
     var ValidarGestionZonas = "ValidarGestionZonas";
     $("#summary_Zonas").dxValidationSummary(
@@ -262,7 +262,7 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
         tabIndex: 23101320,
         accessKey: "StrIdZona",
         onValueChanged: function (data) {
-            Datos_StrIdZona = data.value;
+            Datos_Zona_StrIdZona = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -288,7 +288,7 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
         tabIndex: 23101321,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_Zona_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionZonas,
@@ -337,8 +337,8 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjZona = ({
-                StrIdZona: Datos_StrIdZona,
-                StrDescripcion: Datos_StrDescripcion,
+                StrIdZona: Datos_Zona_StrIdZona,
+                StrDescripcion: Datos_Zona_StrDescripcion,
 
             });
 
@@ -347,8 +347,8 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 
                 var NuevoZona = [
 								{
-								    StrIdZona: Datos_StrIdZona,
-								    StrDescripcion: Datos_StrDescripcion,
+								    StrIdZona: Datos_Zona_StrIdZona,
+								    StrDescripcion: Datos_Zona_StrDescripcion,
 
 								}];
                 CodigoZonaGlobal = data.Datos.StrIdZona;
@@ -370,8 +370,8 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
         if (Proceso == "Editar") {
 
             var ObjZona = ({
-                StrIdZona: Datos_StrIdZona,
-                StrDescripcion: Datos_StrDescripcion,
+                StrIdZona: Datos_Zona_StrIdZona,
+                StrDescripcion: Datos_Zona_StrDescripcion,
 
             });
 
@@ -381,8 +381,8 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 
 
 								{
-								    StrIdZona: Datos_StrIdZona,
-								    StrDescripcion: Datos_StrDescripcion,
+								    StrIdZona: Datos_Zona_StrIdZona,
+								    StrDescripcion: Datos_Zona_StrDescripcion,
 
 								}
 
