@@ -135,7 +135,7 @@ namespace HGICtrlGeneral.Correos
 
 				if (!string.IsNullOrWhiteSpace(correo_defecto))
 				{
-					string nombre_app = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<CodigosAplicativo>(CodigosAplicativo.Happgi.GetHashCode()));
+					string nombre_app = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<CodigosAplicativo>(codigo_app.GetHashCode()));
 
 					remitente_nombre = nombre_app;
 					remitente_correo = correo_defecto;

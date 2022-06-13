@@ -212,6 +212,7 @@
     <Content Include="AppScripts\Pages\Ecommerce\DetalleOrden.js" />
     <Content Include="AppScripts\Pages\Ecommerce\ConfirmarCompra.js" />
     <Content Include="AppScripts\Pages\Ecommerce\DetalleProducto.js" />
+    <Content Include="AppScripts\Pages\Ecommerce\FormularioPQR.js" />
     <Content Include="AppScripts\Pages\Ecommerce\Inicio.js" />
     <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\DireccionesComprador.js" />
     <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\MisPedidos.js" />
@@ -3297,6 +3298,7 @@
     <Content Include="Views\Pages\Ecommerce\DetalleCompra.html" />
     <Content Include="Views\Pages\Ecommerce\DetalleOrden.html" />
     <Content Include="Views\Pages\Ecommerce\DetalleProducto.html" />
+    <Content Include="Views\Pages\Ecommerce\FormularioPQR.html" />
     <Content Include="Views\Pages\Ecommerce\Inicio.html" />
     <Content Include="Views\Pages\Ecommerce\MenuComprador\DireccionesComprador.html" />
     <Content Include="Views\Pages\Ecommerce\MenuComprador\MisPedidos.html" />
@@ -3523,7 +3525,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55638/</IISUrl>
+          <IISUrl>http://localhost:53325/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

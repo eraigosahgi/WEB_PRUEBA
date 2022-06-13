@@ -70,6 +70,10 @@ namespace HGICtrlAdministrativo.Productos
 			public List<Sp_Inventario_Result> InventarioProducto { get; set; }
 			public string Prm1Codigo { get; set; }
 			public string Prm1Descripcion { get; set; }
+			public double Alto { get; set; }
+			public double Ancho { get; set; }
+			public double Largo { get; set; }
+			public decimal Peso { get; set; }
 			public List<Categorias> ListaCategorias { get; set; }
 		}
 
@@ -677,13 +681,15 @@ namespace HGICtrlAdministrativo.Productos
 
 				List<TblProductos> datos_retorno = new List<TblProductos>();
 
-				//TblTransacciones transaccion = new TblTransacciones();
-				//Obtiene la transacción configurada en los parametros cia para ecommerce, para obtener el valor del producto aplicando descuentos.
-
-
-
 				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
 				TblEmpresas parametros_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+				TblTransacciones transaccion = new TblTransacciones();
+				Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
+				transaccion = ctrl_transaccion.Consultar(parametros_empresa.StrTransaccionDocEcommerce);
+
+				if (transaccion == null)
+					throw new ApplicationException(string.Format("No se encontró la transacción {0}.", parametros_empresa.StrTransaccionDocEcommerce));
 
 				List<string> codigos_categorias = Cl_Coleccion.ConvertirLista(codigo_categoria, ',');
 				List<string> codigos_productos = Cl_Coleccion.ConvertirLista(codigo_producto, ',');
@@ -793,6 +799,39 @@ namespace HGICtrlAdministrativo.Productos
 
 					item_producto.ProductoAgotado = false;
 					item_producto.MensajeDisponibilidad = string.Empty;
+					item_producto.MensajeDisponibilidad = string.Empty;
+					item_producto.SaldoInventario = 0;
+
+
+					//Proceso de inventario
+					List<Sp_Inventario_Result> saldos_producto = null;
+					if (item.IntManLote == 1 || transaccion.IntControlExistencias > 1)
+						saldos_producto = ctrl_inventarios.Consultar(item.StrIdProducto, parametros_empresa.StrBodegaDocEcommerce, "*", "*", "*");
+
+					if (transaccion.IntControlExistencias > 1)
+					{
+						foreach (var item_saldo in saldos_producto)
+						{
+							if (item_saldo.IntCantidadFinal.Value > 0)
+								item_producto.SaldoInventario = item_producto.SaldoInventario + ((item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0);
+						}
+
+						if (item_producto.SaldoInventario <= 0)
+						{
+							item_producto.MensajeDisponibilidad = "Agotado";
+							item_producto.ProductoAgotado = true;
+						}
+
+						if (cantidad_seleccion > 0)
+						{
+							if (cantidad_seleccion > item_producto.SaldoInventario)
+							{
+								item_producto.ProductoAgotado = false;
+								item_producto.MensajeDisponibilidad = "Cantidad no Disponible";
+								item_producto.CantidadNoDisponible = true;
+							}
+						}
+					}
 
 					if (item.IntManLote == 1)
 					{
@@ -832,16 +871,12 @@ namespace HGICtrlAdministrativo.Productos
 
 							if (!descripcion_url_ecomerce.Equals("*"))
 							{
-								TblTransacciones transaccion = new TblTransacciones();
-								Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
-								transaccion = ctrl_transaccion.Consultar(parametros_empresa.StrTransaccionDocEcommerce);
-
 								item_producto.InventarioProducto = new List<Sp_Inventario_Result>();
 
 								//si la transacción maneja control de inventario obtiene los saldos, de lo contrario obtiene los lotes
 								if (transaccion.IntControlExistencias > 1)
 								{
-									item_producto.InventarioProducto = ctrl_inventarios.Consultar(item.StrIdProducto, parametros_empresa.StrBodegaDocEcommerce, "*", "*", "*");
+									item_producto.InventarioProducto = saldos_producto;
 
 									if (item_producto.InventarioProducto == null || item_producto.InventarioProducto.Count == 0)
 									{
@@ -916,9 +951,13 @@ namespace HGICtrlAdministrativo.Productos
 					item_producto.CodigoUnidadPrincipal = item.StrUnidad;
 					item_producto.PorcentajeIva = (item.TblIvas.intValor.HasValue) ? item.TblIvas.intValor.Value : 0;
 
-
 					item_producto.IdSeguridad = item.IdSeguridad;
 					item_producto.DescrcipcionCorta = item.StrDescripcionCorta;
+
+					item_producto.Alto = item.IntAlto;
+					item_producto.Largo = item.IntLargo;
+					item_producto.Ancho = item.IntAncho;
+					item_producto.Peso = item.IntPeso;
 
 					#region Imagenes
 
@@ -1001,7 +1040,7 @@ namespace HGICtrlAdministrativo.Productos
 								datos_categoria.StrCategoriaPadre = ctrl_categoria.Consultar(item_cat.TblCategoriasProd.StrIdCategoriaPadre).StrDescripcion;
 							}
 							catch (Exception)
-							{								
+							{
 							}
 						}
 						else
@@ -1017,7 +1056,7 @@ namespace HGICtrlAdministrativo.Productos
 									datos_categoria.StrCategoriaPadre = ctrl_categoria.Consultar(datos_cat.StrIdCategoriaPadre).StrDescripcion;
 								}
 								catch (Exception)
-								{									
+								{
 								}
 							}
 						}

@@ -513,7 +513,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 						string destinatario_defecto = Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp");
 
 						Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
-						ctrl_mail.Enviar(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_empresas.StrNit, asunto_envio, contenido_html, string.Empty, lista_destinatario, null, true, string.Empty, CodigosAplicativo.Happgi);
+						ctrl_mail.Enviar(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_empresas.StrNit, asunto_envio, contenido_html, string.Empty, lista_destinatario, null, true, destinatario_defecto, CodigosAplicativo.HGIEcommerce);
 					}
 				}
 				else

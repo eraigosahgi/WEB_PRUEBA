@@ -389,7 +389,7 @@ a.effect-underline:hover:after {
 .TextProductoAgotado {
 	left: 0;
 	right: 0;
-	padding: 7%;
+	padding: 12%;
 	text-align: center;
 	color: red;
 	font-weight: 600;
