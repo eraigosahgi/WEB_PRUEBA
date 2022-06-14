@@ -250,9 +250,9 @@ app.controller('ConsultaSucursalesController', function ConsultaSucursalesContro
 
 //Controlador de gestión de la Sucursal
 app.controller('GestionSucursalesController', function GestionSucursalesController($scope, $rootScope, $location, SrvSucursales) {
-    var Datos_StrIdSucursal;
-    var Datos_StrDescripcion;
-    var Datos_IntEstado;
+    var Datos_Sucursal_StrIdSucursal;
+    var Datos_Sucursal_StrDescripcion;
+    var Datos_Sucursal_IntEstado;
 
     var ValidarGestionSucursales = "ValidarGestionSucursales";
     $("#summary_Sucursales").dxValidationSummary(
@@ -264,7 +264,7 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
         tabIndex: 23101360,
         accessKey: "StrIdSucursal",
         onValueChanged: function (data) {
-            Datos_StrIdSucursal = data.value;
+            Datos_Sucursal_StrIdSucursal = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -286,11 +286,11 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
     });
 
     $("#txtStrIdSucursal").focus();
-    $("#txtDescripcion").dxTextBox({
+    $("#txtSucursales_Descripcion").dxTextBox({
         tabIndex: 23101361,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_Sucursal_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionSucursales,
@@ -314,7 +314,7 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
                 data.value = 1;
             else
                 data.value = 0;
-            Datos_IntEstado = data.value;
+            Datos_Sucursal_IntEstado = data.value;
         }
     });
 
@@ -351,9 +351,9 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjSucursal = ({
-                StrIdSucursal: Datos_StrIdSucursal,
-                StrDescripcion: Datos_StrDescripcion,
-                IntEstado: Datos_IntEstado,
+                StrIdSucursal: Datos_Sucursal_StrIdSucursal,
+                StrDescripcion: Datos_Sucursal_StrDescripcion,
+                IntEstado: Datos_Sucursal_IntEstado,
 
             });
 
@@ -362,9 +362,9 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 
                 var NuevoSucursal = [
 								{
-								    StrIdSucursal: Datos_StrIdSucursal,
-								    StrDescripcion: Datos_StrDescripcion,
-								    IntEstado: Datos_IntEstado,
+								    StrIdSucursal: Datos_Sucursal_StrIdSucursal,
+								    StrDescripcion: Datos_Sucursal_StrDescripcion,
+								    IntEstado: Datos_Sucursal_IntEstado,
 
 								}];
                 CodigoSucursalGlobal = data.Datos.StrIdSucursal;
@@ -386,9 +386,9 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
         if (Proceso == "Editar") {
 
             var ObjSucursal = ({
-                StrIdSucursal: Datos_StrIdSucursal,
-                StrDescripcion: Datos_StrDescripcion,
-                IntEstado: Datos_IntEstado,
+                StrIdSucursal: Datos_Sucursal_StrIdSucursal,
+                StrDescripcion: Datos_Sucursal_StrDescripcion,
+                IntEstado: Datos_Sucursal_IntEstado,
 
             });
 
@@ -398,9 +398,9 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 
 
 								{
-								    StrIdSucursal: Datos_StrIdSucursal,
-								    StrDescripcion: Datos_StrDescripcion,
-								    IntEstado: Datos_IntEstado,
+								    StrIdSucursal: Datos_Sucursal_StrIdSucursal,
+								    StrDescripcion: Datos_Sucursal_StrDescripcion,
+								    IntEstado: Datos_Sucursal_IntEstado,
 
 								}
 
@@ -450,7 +450,7 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
     $rootScope.editarSucursal = function (data) {
         CodigoSucursalGlobal = data.StrIdSucursal;
         $("#txtStrIdSucursal").dxTextBox({ value: data.StrIdSucursal });
-        $("#txtDescripcion").dxTextBox({ value: data.StrDescripcion })
+        $("#txtSucursales_Descripcion").dxTextBox({ value: data.StrDescripcion })
         $("#txtSucursales_IntEstado").dxCheckBox({ value: data.IntEstado });
         Proceso = "Editar";
         //Deshabilitamos el control de cogido
@@ -465,7 +465,7 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
     limpiarSucursal = function () {
         $("#txtStrIdSucursal").dxTextBox({ disabled: false });
         $("#txtStrIdSucursal").dxTextBox({ value: "" });
-        $("#txtDescripcion").dxTextBox({ value: "" });
+        $("#txtSucursales_Descripcion").dxTextBox({ value: "" });
         $("#txtSucursales_IntEstado").dxCheckBox({ value: false });
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
