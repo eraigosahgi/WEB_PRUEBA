@@ -249,8 +249,8 @@ app.controller('ConsultaBarriosController', function ConsultaBarriosController($
 
 //Controlador de gestión de el Barrio
 app.controller('GestionBarriosController', function GestionBarriosController($scope, $rootScope, $location, SrvBarrios) {
-    var Datos_StrIdBarrio;
-    var Datos_StrDescripcion;
+    var Datos_Barrio_StrIdBarrio;
+    var Datos_Barrio_StrDescripcion;
 
     var ValidarGestionBarrios = "ValidarGestionBarrios";
     $("#summary_Barrios").dxValidationSummary(
@@ -262,7 +262,7 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
         tabIndex: 23101340,
         accessKey: "StrIdBarrio",
         onValueChanged: function (data) {
-            Datos_StrIdBarrio = data.value;
+            Datos_Barrio_StrIdBarrio = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -288,7 +288,7 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
         tabIndex: 23101341,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_Barrio_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionBarrios,
@@ -322,7 +322,7 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
 
     // Botón Cancelar
     $("#BtnCancelarBarrio").dxButton({
-        tabIndex: 4,
+        tabIndex: 23101343,
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -337,8 +337,8 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjBarrio = ({
-                StrIdBarrio: Datos_StrIdBarrio,
-                StrDescripcion: Datos_StrDescripcion,
+                StrIdBarrio: Datos_Barrio_StrIdBarrio,
+                StrDescripcion: Datos_Barrio_StrDescripcion,
 
             });
 
@@ -347,8 +347,8 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
 
                 var NuevoBarrio = [
 								{
-								    StrIdBarrio: Datos_StrIdBarrio,
-								    StrDescripcion: Datos_StrDescripcion,
+								    StrIdBarrio: Datos_Barrio_StrIdBarrio,
+								    StrDescripcion: Datos_Barrio_StrDescripcion,
 
 								}];
                 CodigoBarrioGlobal = data.Datos.StrIdBarrio;
@@ -370,8 +370,8 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
         if (Proceso == "Editar") {
 
             var ObjBarrio = ({
-                StrIdBarrio: Datos_StrIdBarrio,
-                StrDescripcion: Datos_StrDescripcion,
+                StrIdBarrio: Datos_Barrio_StrIdBarrio,
+                StrDescripcion: Datos_Barrio_StrDescripcion,
                 
             });
 
@@ -381,8 +381,8 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
 
 
 								{
-								    StrIdBarrio: Datos_StrIdBarrio,
-								    StrDescripcion: Datos_StrDescripcion,
+								    StrIdBarrio: Datos_Barrio_StrIdBarrio,
+								    StrDescripcion: Datos_Barrio_StrDescripcion,
 
 								}
 
