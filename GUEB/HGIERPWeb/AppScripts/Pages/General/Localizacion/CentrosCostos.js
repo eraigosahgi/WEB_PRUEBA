@@ -251,9 +251,9 @@ app.controller('ConsultaCentrosCostosController', function ConsultaCentrosCostos
 
 //Controlador de gestión de la CentroCosto
 app.controller('GestionCentrosCostosController', function GestionCentrosCostosController($scope, $rootScope, $location, SrvCentrosCostos) {
-    var Datos_StrIdCCosto;
-    var Datos_StrDescripcion;
-    var Datos_IntEstado;
+    var Datos_CentroCosto_StrIdCCosto;
+    var Datos_CentroCosto_StrDescripcion;
+    var Datos_CentroCosto_IntEstado;
 
     var ValidarGestionCentrosCostos = "ValidarGestionCentrosCostos";
     $("#summary_CentrosCostos").dxValidationSummary(
@@ -265,7 +265,7 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
         tabIndex: 23101380,
         accessKey: "StrIdCCosto",
         onValueChanged: function (data) {
-            Datos_StrIdCCosto = data.value;
+            Datos_CentroCosto_StrIdCCosto = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -291,7 +291,7 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
         tabIndex: 23101381,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_CentroCosto_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionCentrosCostos,
@@ -315,7 +315,7 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
                 data.value = 1;
             else
                 data.value = 0;
-            Datos_IntEstado = data.value;
+            Datos_CentroCosto_IntEstado = data.value;
         }
     });
 
@@ -352,9 +352,9 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjCentroCosto = ({
-                StrIdCCosto: Datos_StrIdCCosto,
-                StrDescripcion: Datos_StrDescripcion,
-                IntEstado: Datos_IntEstado,
+                StrIdCCosto: Datos_CentroCosto_StrIdCCosto,
+                StrDescripcion: Datos_CentroCosto_StrDescripcion,
+                IntEstado: Datos_CentroCosto_IntEstado,
 
             });
 
@@ -363,9 +363,9 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
 
                 var NuevoCentroCosto = [
 								{
-								    StrIdCCosto: Datos_StrIdCCosto,
-								    StrDescripcion: Datos_StrDescripcion,
-								    IntEstado: Datos_IntEstado,
+								    StrIdCCosto: Datos_CentroCosto_StrIdCCosto,
+								    StrDescripcion: Datos_CentroCosto_StrDescripcion,
+								    IntEstado: Datos_CentroCosto_IntEstado,
 
 								}];
                 CodigoCentroCostoGlobal = data.Datos.StrIdCCosto;
@@ -387,9 +387,9 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
         if (Proceso == "Editar") {
 
             var ObjCentroCosto = ({
-                StrIdCCosto: Datos_StrIdCCosto,
-                StrDescripcion: Datos_StrDescripcion,
-                IntEstado: Datos_IntEstado,
+                StrIdCCosto: Datos_CentroCosto_StrIdCCosto,
+                StrDescripcion: Datos_CentroCosto_StrDescripcion,
+                IntEstado: Datos_CentroCosto_IntEstado,
 
             });
 
@@ -399,9 +399,9 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
 
 
 								{
-								    StrIdCCosto: Datos_StrIdCCosto,
-								    StrDescripcion: Datos_StrDescripcion,
-								    IntEstado: Datos_IntEstado,
+								    StrIdCCosto: Datos_CentroCosto_StrIdCCosto,
+								    StrDescripcion: Datos_CentroCosto_StrDescripcion,
+								    IntEstado: Datos_CentroCosto_IntEstado,
 
 								}
 
