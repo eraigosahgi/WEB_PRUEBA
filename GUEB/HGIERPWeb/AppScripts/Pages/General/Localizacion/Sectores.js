@@ -249,8 +249,8 @@ app.controller('ConsultaSectoresController', function ConsultaSectoresController
 
 //Controlador de gestión de el Sector
 app.controller('GestionSectoresController', function GestionSectoresController($scope, $rootScope, $location, SrvSectores) {
-    var Datos_StrIdSector;
-    var Datos_StrDescripcion;
+    var Datos_Sector_StrIdSector;
+    var Datos_Sector_StrDescripcion;
 
     var ValidarGestionSectores = "ValidarGestionSectores";
     $("#summary_Sectores").dxValidationSummary(
@@ -262,7 +262,7 @@ app.controller('GestionSectoresController', function GestionSectoresController($
         tabIndex: 23101350,
         accessKey: "StrIdSector",
         onValueChanged: function (data) {
-            Datos_StrIdSector = data.value;
+            Datos_Sector_StrIdSector = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -288,7 +288,7 @@ app.controller('GestionSectoresController', function GestionSectoresController($
         tabIndex: 23101351,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_Sector_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionSectores,
@@ -337,8 +337,8 @@ app.controller('GestionSectoresController', function GestionSectoresController($
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjSector = ({
-                StrIdSector: Datos_StrIdSector,
-                StrDescripcion: Datos_StrDescripcion,
+                StrIdSector: Datos_Sector_StrIdSector,
+                StrDescripcion: Datos_Sector_StrDescripcion,
 
             });
 
@@ -347,8 +347,8 @@ app.controller('GestionSectoresController', function GestionSectoresController($
 
                 var NuevoSector = [
 								{
-								    StrIdSector: Datos_StrIdSector,
-								    StrDescripcion: Datos_StrDescripcion,
+								    StrIdSector: Datos_Sector_StrIdSector,
+								    StrDescripcion: Datos_Sector_StrDescripcion,
 
 								}];
                 CodigoSectorGlobal = data.Datos.StrIdSector;
@@ -370,8 +370,8 @@ app.controller('GestionSectoresController', function GestionSectoresController($
         if (Proceso == "Editar") {
 
             var ObjSector = ({
-                StrIdSector: Datos_StrIdSector,
-                StrDescripcion: Datos_StrDescripcion,
+                StrIdSector: Datos_Sector_StrIdSector,
+                StrDescripcion: Datos_Sector_StrDescripcion,
 
             });
 
@@ -381,8 +381,8 @@ app.controller('GestionSectoresController', function GestionSectoresController($
 
 
 								{
-								    StrIdSector: Datos_StrIdSector,
-								    StrDescripcion: Datos_StrDescripcion,
+								    StrIdSector: Datos_Sector_StrIdSector,
+								    StrDescripcion: Datos_Sector_StrDescripcion,
 
 								}
 
