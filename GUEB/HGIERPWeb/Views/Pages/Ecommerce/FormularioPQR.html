@@ -1,1 +1,108 @@
 ﻿
+<div ng-app="app" ng-controller="ControllerFormularioPQR">
+
+	<div class="row" id="PanelFormularioPQR">
+		<div class="col-md-12" style="text-align: right;margin-bottom: 10px;" id="BtnCerrarPQR">
+			<div data-ng-click="CerrarFormulario();" class="btn bg-orange-400 btn-raised btn-xs active legitRipple" style="cursor:pointer">X</div>
+		</div>
+
+		<div class="col-md-12 text-center">
+			<h1>!Ayúdanos a mejorar!</h1>
+			<h4 text-muted">Diligencia tus peticiones, quejas, reclamos y felicitaciones.</h4>
+		</div>
+
+		<div class="col-md-6">
+			<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
+				<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+					<h5 style="margin-bottom: 10px;" class="text-center">Solicitud</h5>
+				</div>
+				<div class="card-body">
+
+					<div class="form-group">
+						<label for="billing-last-name">Tipo de Solicitud<span class="text-danger">*</span></label>
+						<div id="txtTipoSolicitudPQR"> </div>
+					</div>
+
+					<div class="form-group" id="DivNumPedidoPQR">
+						<label for="billing-last-name">Número de Pedido</label>
+						<div id="txtNumeroPedidoPQR"> </div>
+					</div>
+
+					<div class="form-group">
+						<label for="billing-last-name">Motivo<span class="text-danger">*</span></label>
+						<div id="txtMotivoPQR"> </div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="col-md-6">
+			<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
+				<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+					<h5 style="margin-bottom: 10px;" class="text-center">Información Personal</h5>
+				</div>
+				<div class="card-body">
+
+					<div class="form-group">
+						<div id="txtNombrePQR"> </div>
+					</div>
+
+					<div class="form-group">
+						<div id="txtApellidoPQR"> </div>
+					</div>
+
+					<div class="row" id="DivIdentificacionPQR">
+						<div class="col-md-6">
+							<div class="form-group">
+								<div id="txtTipoIdentificacionPQR"> </div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-group">
+								<div id="txtNumeroIdentificacionPQR"> </div>
+							</div>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<div id="txtTelefonoPQR"></div>
+					</div>
+
+					<div class="form-group">
+						<div id="txtEmailPQR"></div>
+					</div>
+
+					<div class="form-group">
+						<div id="txtDepartamentoPQR"> </div>
+					</div>
+
+					<div class="form-group">
+						<div id="txtCiudadPQR"> </div>
+					</div>
+
+					<div class="form-group">
+						<div id="txtDireccionPQR"> </div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="col-md-12 text-center">
+			<div id="summary_ValidarCamposPQR"></div>
+			<div class="form-group">
+				<label for="billing-last-name">Autorizo los siguientes términos y condiciones<span class="text-danger">*</span></label>
+				<div id="txtTerminosCondicionesPQR"> </div>
+			</div>
+			<div class="form-group">
+				<label for="billing-last-name">Autorizo el tratamiento de mis datos personales conforme a la siguiente autorización<span class="text-danger">*</span></label>
+				<div id="txtTratamientoDatosPQR"> </div>
+			</div>
+
+			<div id="BtnEnviarSolicitudPQR"></div>
+		</div>
+
+	</div>
+
+</div>

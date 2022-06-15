@@ -327,6 +327,28 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			}
 		}
 
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/EcommerceComprador/EnvioFormularioPRQ")]
+		public HttpResponseMessage EnvioFormularioPRQ(Ctrl_EcommerceComprador.FormularioPRQ datos_pqr, string correo_receptor)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Insertar, User);
+
+				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
+				ctrl_ecommerce_doc.EnvioFormularioPRQ(datos_pqr, correo_receptor);
+
+				return Request.CreateResponse(HttpStatusCode.OK, true);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 
 	}
 

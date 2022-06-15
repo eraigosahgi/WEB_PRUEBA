@@ -15,6 +15,22 @@ namespace HGICtrlAdministrativo.Ecommerce
 {
 	public class Ctrl_EcommerceComprador : BaseObject<TblEcommerceComprador>
 	{
+		public class FormularioPRQ
+		{
+			public string TipoSolicitud { get; set; }
+			public string NumeroPedido { get; set; }
+			public string MotivoSolicitud { get; set; }
+			public string Nombre { get; set; }
+			public string Apellido { get; set; }
+			public string TipoIdentificacion { get; set; }
+			public string NumeroIdentificacion { get; set; }
+			public string NumeroTelefono { get; set; }
+			public string Email { get; set; }
+			public string Departamento { get; set; }
+			public string Ciudad { get; set; }
+			public string Direccion { get; set; }
+		}
+
 		#region Constructores 
 
 		public Ctrl_EcommerceComprador(ModeloAutenticacion autenticacion) : base(autenticacion) { }
@@ -531,6 +547,54 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 		#endregion
 
+		#region PRQ
+
+		public void EnvioFormularioPRQ(FormularioPRQ datos_pqr, string correo_receptor)
+		{
+			try
+			{
+				string contenido_html = "<!DOCTYPE html><html><head><style>#tabla_prq {border-collapse: collapse;width: 70%;}#tabla_prq td, #tabla_prq th {border: 1px solid #ddd;padding: 8px;}.columna_principal {width: 30%;font-weight: bolder;}#tabla_prq tr:nth-child(even){background-color: #f2f2f2;}#tabla_prq tr:hover {background-color: #ddd;}</style></head><body><h2 style=\"text-align:center\">Formulario PQR</h2><h4 style=\"text-align:center\">peticiones, quejas, reclamos y felicitaciones.</h4><table id=\"tabla_prq\" style=\"margin: 0 auto;\"><caption style=\"padding-top: 12px; padding-bottom: 12px; text-align: center; background-color: #003057;color: white;\">Datos Solicitud</caption><tr><td class=\"columna_principal\">Tipo Solicitud</td><td>{TxtPQRTipoSolicitud}</td></tr><tr><td class=\"columna_principal\">Número de Pedido</td> <td>{TxtPQRNumeroPedido}</td></tr><tr><td class=\"columna_principal\">Motivo</td><td>{TxtPQRMotivo}</td></tr></table><table id=\"tabla_prq\" style=\"margin: 0 auto; margin-top:4%\"><caption style=\"padding-top: 12px; padding-bottom: 12px; text-align: center; background-color: #003057;color: white;\">Información Personal</caption><tr><td class=\"columna_principal\">Nombre</td><td>{TxtPQRNombre}</td></tr><tr><td class=\"columna_principal\">Apellido</td> <td>{TxtPQRApellido}</td></tr><tr><td class=\"columna_principal\">Tipo Identificación</td><td>{TxtPQRTipoID}</td></tr><tr><td class=\"columna_principal\">Número Identificación</td><td>{TxtPQRNumeroID}</td></tr><tr><td class=\"columna_principal\">Número Télefono</td><td>{TxtPQRNumTelefono}</td></tr> <tr><td class=\"columna_principal\">E-mail</td><td>{TxtPQREmail}</td></tr><tr><td class=\"columna_principal\">Departamento</td><td>{TxtPQRDepartamento}</td></tr> <tr><td class=\"columna_principal\">Ciudad</td><td>{TxtPQRCiudad}</td></tr><tr><td class=\"columna_principal\">Dirección</td><td>{TxtPQRDireccion}</td></tr></table></body></html>";
+
+				contenido_html = contenido_html.Replace("{TxtPQRTipoSolicitud}", datos_pqr.TipoSolicitud);
+				contenido_html = contenido_html.Replace("{TxtPQRNumeroPedido}", datos_pqr.NumeroPedido);
+				contenido_html = contenido_html.Replace("{TxtPQRMotivo}", datos_pqr.MotivoSolicitud);
+
+
+				contenido_html = contenido_html.Replace("{TxtPQRNombre}", datos_pqr.Nombre);
+				contenido_html = contenido_html.Replace("{TxtPQRApellido}", datos_pqr.Apellido);
+				contenido_html = contenido_html.Replace("{TxtPQRTipoID}", datos_pqr.TipoIdentificacion);
+				contenido_html = contenido_html.Replace("{TxtPQRNumeroID}", datos_pqr.NumeroIdentificacion);
+				contenido_html = contenido_html.Replace("{TxtPQRNumTelefono}", datos_pqr.NumeroTelefono);
+				contenido_html = contenido_html.Replace("{TxtPQREmail}", datos_pqr.Email);
+				contenido_html = contenido_html.Replace("{TxtPQRDepartamento}", datos_pqr.Departamento);
+				contenido_html = contenido_html.Replace("{TxtPQRCiudad}", datos_pqr.Ciudad);
+				contenido_html = contenido_html.Replace("{TxtPQRDireccion}", datos_pqr.Direccion);
+
+
+				//Obtiene Datos empresa
+				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas tbl_empresas = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+				string destinatario_defecto = Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp");
+
+				List<DestinatarioEmail> lista_destinatario = new List<DestinatarioEmail>();
+				DestinatarioEmail destinatario = new DestinatarioEmail();
+				destinatario.Email = correo_receptor;
+				destinatario.Nombre = tbl_empresas.StrNombreComercial;
+				destinatario.Tipo = TipoDestinatario.Para;
+				lista_destinatario.Add(destinatario);
+
+				Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
+				ctrl_mail.Enviar(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_empresas.StrNit, "PQR", contenido_html, string.Empty, lista_destinatario, null, true, destinatario_defecto, CodigosAplicativo.HGIEcommerce);
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+		#endregion
 
 	}
 }

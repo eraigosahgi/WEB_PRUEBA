@@ -737,6 +737,7 @@ namespace HGICtrlAdministrativo.Productos
 								 && (codigos_parametros1.Contains(parametro1.StrIdPParametro1) || codigo_parametro1.Equals("*"))
 								 && ((texto_filtro != "*") ?
 								 producto.StrIdProducto.Contains(texto_filtro) ||
+								 producto.StrCodAlterno.Contains(texto_filtro) ||
 								 producto.StrDescripcion.Contains(texto_filtro) ||
 								 categoria_prod.StrDescripcion.Contains(texto_filtro) ||
 								 categoria_padre.StrDescripcion.Contains(texto_filtro) ||

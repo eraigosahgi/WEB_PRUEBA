@@ -75,6 +75,7 @@
 	<script src="../../../AppScripts/Pages/Ecommerce/RegistroComprador.js?vjs2020709"></script>
 	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/MisPedidos.js?vjs2020709"></script>
 	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/DireccionesComprador.js?vjs2020709"></script>
+	<script src="../../../AppScripts/Pages/Ecommerce/FormularioPQR.js?vjs2020709"></script>
 
 
 	<script src="../../../AppScripts/Services/Interceptor.js?vjs2020709"></script>
@@ -401,7 +402,7 @@
 
 							</div>
 
-							<div class="card border border-warning-400 text-white" style="margin-left:2%; margin-right:2%"data-ng-class="ClassProductoDisponible(item.ProductoAgotado)">
+							<div class="card border border-warning-400 text-white" style="margin-left:2%; margin-right:2%" data-ng-class="ClassProductoDisponible(item.ProductoAgotado)">
 
 								<div class="row" id="PnlBotonesCant1{{item.CodigoControl}}">
 									<div class="col-3 col-sm-3 col-md-3" data-ng-click="EliminarItemCarrito(item, false)" style="cursor:pointer; padding: 5% 0px 4% 12% !important;">
@@ -550,6 +551,13 @@
 		</div>
 
 		<!-- /Páginas Menú Comprador -->
+		<!-- Páginas Adicionales -->
+
+		<div id="PnlFormularioPQR" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%; display:none;">
+			<div data-ng-include="'/Views/Pages/Ecommerce/FormularioPQR.html'"></div>
+		</div>
+
+		<!-- /Páginas Adicionales -->
 
 	</div>
 
@@ -586,7 +594,9 @@
 					<br />
 					<a href="#" target="_blank" style="color:white; font-size:14px; font-weight:400;"><img src="assets/img/E-commerce/icon_medios_pago.png" class="img-responsive" /></a>
 					<br />
-					<a href="#" target="_blank" style="color:white; font-size:14px; font-weight:400;">CONDICIONES DE USO / PQR</a>
+					<a href="#" target="_blank" style="color:white; font-size:14px; font-weight:400;">CONDICIONES DE USO</a>
+					<br />
+					<a href="#" style="color:white; font-size:14px; font-weight:400;" data-ng-click="CargarFormularioPQR(false);">PQR</a>
 
 				</div>
 
@@ -601,7 +611,7 @@
 					<br />
 					<a href="https://api.whatsapp.com/send/?phone=573208769321" target="_blank" style="color:white; font-size:14px; font-weight:400;">WhatsApp (57) 320 876 9321</a>
 					<br />
-					<label style="font-size:14px; font-weight:400; margin-top:1%">comercial1@premiumfilters.com.co</label>
+					<label style="font-size:14px; font-weight:400; margin-top:1%" id="LblMailFooter">comercial1@premiumfilters.com.co</label>
 					<br />
 					<a href="https://premiumfilters.co/" target="_blank" style="color:white; font-size:14px; font-weight:400;">www.premiumfilters.co/</a>
 

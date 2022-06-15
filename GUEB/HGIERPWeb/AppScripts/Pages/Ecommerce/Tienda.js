@@ -1061,6 +1061,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 	}
 
+
 	$rootScope.OcultarPaneles = function () {
 
 		$("#ListaProductosEcommerce").hide();
@@ -1077,6 +1078,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		$("#PnlMenuMisPedidos").hide();
 		$("#PnlPedidoEnCurso").hide();
 		$("#PnlRegistroDirecciones").hide();
+		$("#PnlFormularioPQR").hide();
 	}
 
 	$rootScope.CerrarSesion = function () {

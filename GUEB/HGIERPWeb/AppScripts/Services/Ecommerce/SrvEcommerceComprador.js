@@ -75,4 +75,13 @@ app.service('SrvEcommerceComprador', function ($http, $location, $q) {
 		});
 	}
 
+	this.EnvioFormularioPRQ = function (datos, correo_receptor) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceComprador/EnvioFormularioPRQ?correo_receptor=' + correo_receptor, data: datos, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 });
