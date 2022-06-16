@@ -252,11 +252,11 @@ app.controller('ConsultaEntidadesFinancierasController', function ConsultaEntida
 //Controlador de gestión del EntidadesFinancieras
 app.controller('GestionEntidadesFinancierasController', function GestionEntidadesFinancierasController($scope, $rootScope, $location, SrvEntidadesFinancieras) {
     var
-        Datos_StrIdEntidad = "",
-        Datos_StrDescripcion = "",
-        Datos_StrCodigoAch = "",
-        Datos_StrCodigoAch1 = "",
-        Datos_IdSeguridad = "";
+        Datos_EntidadFinanciera_StrIdEntidad = "",
+        Datos_EntidadFinanciera_StrDescripcion = "",
+        Datos_EntidadFinanciera_StrCodigoAch = "",
+        Datos_EntidadFinanciera_StrCodigoAch1 = "",
+        Datos_EntidadFinanciera_IdSeguridad = "";
 
 
     var ValidarGestionEntidadesFinancieras = "ValidarGestionEntidadesFinancieras";
@@ -270,7 +270,7 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
         tabIndex: 23101480,
         accessKey: "StrIdEntidad",
         onValueChanged: function (data) {
-            Datos_StrIdEntidad = data.value;
+            Datos_EntidadFinanciera_StrIdEntidad = data.value;
         }
       , onFocusOut: function (data) {
           console.log(Proceso);
@@ -293,11 +293,11 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
     });
 
 
-    $("#txtDescripcion").dxTextBox({
+    $("#txtEntidadFinanciera_Descripcion").dxTextBox({
         tabIndex: 23101481,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_EntidadFinanciera_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionEntidadesFinancieras,
@@ -312,11 +312,11 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
         }]
     });
 
-    $("#txtCodigoAch").dxTextBox({
+    $("#txtEntidadFinanciera_CodigoAch").dxTextBox({
         tabIndex: 23101482,
         name: "Ach Cenit",
         onValueChanged: function (data) {
-            Datos_StrCodigoAch = data.value;
+            Datos_EntidadFinanciera_StrCodigoAch = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionEntidadesFinancieras,
@@ -328,11 +328,11 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
         }]
     });
 
-    $("#txtCodigoAch1").dxTextBox({
+    $("#txtEntidadFinanciera_CodigoAch1").dxTextBox({
         tabIndex: 23101483,
         name: "Ach Colombia",
         onValueChanged: function (data) {
-            Datos_StrCodigoAch1 = data.value;
+            Datos_EntidadFinanciera_StrCodigoAch1 = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionEntidadesFinancieras,
@@ -378,11 +378,11 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
         if (Proceso == "Nuevo") {
             var ObjEntidadesFinancieras = ({
 
-                StrIdEntidad: Datos_StrIdEntidad,
-                StrDescripcion: Datos_StrDescripcion,
-                StrCodigoAch: Datos_StrCodigoAch,
-                StrCodigoAch1: Datos_StrCodigoAch1,
-                IdSeguridad: Datos_IdSeguridad
+                StrIdEntidad: Datos_EntidadFinanciera_StrIdEntidad,
+                StrDescripcion: Datos_EntidadFinanciera_StrDescripcion,
+                StrCodigoAch: Datos_EntidadFinanciera_StrCodigoAch,
+                StrCodigoAch1: Datos_EntidadFinanciera_StrCodigoAch1,
+                IdSeguridad: Datos_EntidadFinanciera_IdSeguridad
 
             });
 
@@ -391,11 +391,11 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 
                 var nuevoEntidadFinanciera = [
                                 {
-                                    StrIdEntidad: Datos_StrIdEntidad,
-                                    StrDescripcion: Datos_StrDescripcion,
-                                    StrCodigoAch: Datos_StrCodigoAch,
-                                    StrCodigoAch1: Datos_StrCodigoAch1,
-                                    IdSeguridad: Datos_IdSeguridad
+                                    StrIdEntidad: Datos_EntidadFinanciera_StrIdEntidad,
+                                    StrDescripcion: Datos_EntidadFinanciera_StrDescripcion,
+                                    StrCodigoAch: Datos_EntidadFinanciera_StrCodigoAch,
+                                    StrCodigoAch1: Datos_EntidadFinanciera_StrCodigoAch1,
+                                    IdSeguridad: Datos_EntidadFinanciera_IdSeguridad
 
                                 }];
                 CodigoEntidadesFinancierasGlobal = data.Datos.StrIdEntidad;
@@ -418,11 +418,11 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 
             var ObjEntidadesFinancieras = ({
 
-                StrIdEntidad: Datos_StrIdEntidad,
-                StrDescripcion: Datos_StrDescripcion,
-                StrCodigoAch: Datos_StrCodigoAch,
-                StrCodigoAch1: Datos_StrCodigoAch1,
-                IdSeguridad: Datos_IdSeguridad
+                StrIdEntidad: Datos_EntidadFinanciera_StrIdEntidad,
+                StrDescripcion: Datos_EntidadFinanciera_StrDescripcion,
+                StrCodigoAch: Datos_EntidadFinanciera_StrCodigoAch,
+                StrCodigoAch1: Datos_EntidadFinanciera_StrCodigoAch1,
+                IdSeguridad: Datos_EntidadFinanciera_IdSeguridad
 
             });
 
@@ -432,11 +432,11 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 
 
                                 {
-                                    StrIdEntidad: Datos_StrIdEntidad,
-                                    StrDescripcion: Datos_StrDescripcion,
-                                    StrCodigoAch: Datos_StrCodigoAch,
-                                    StrCodigoAch1: Datos_StrCodigoAch1,
-                                    IdSeguridad: Datos_IdSeguridad
+                                    StrIdEntidad: Datos_EntidadFinanciera_StrIdEntidad,
+                                    StrDescripcion: Datos_EntidadFinanciera_StrDescripcion,
+                                    StrCodigoAch: Datos_EntidadFinanciera_StrCodigoAch,
+                                    StrCodigoAch1: Datos_EntidadFinanciera_StrCodigoAch1,
+                                    IdSeguridad: Datos_EntidadFinanciera_IdSeguridad
                                 }
 
 
@@ -485,9 +485,9 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
     $rootScope.editarEntidadesFinancieras = function (data) {
         CodigoEntidadesFinancierasGlobal = data.StrIdEntidad;
         $("#txtIdEntidad").dxTextBox({ value: data.StrIdEntidad });
-        $("#txtDescripcion").dxTextBox({ value: data.StrDescripcion });
-        $("#txtCodigoAch").dxTextBox({ value: data.StrCodigoAch });
-        $("#txtCodigoAch1").dxTextBox({ value: data.StrCodigoAch1 });
+        $("#txtEntidadFinanciera_Descripcion").dxTextBox({ value: data.StrDescripcion });
+        $("#txtEntidadFinanciera_CodigoAch").dxTextBox({ value: data.StrCodigoAch });
+        $("#txtEntidadFinanciera_CodigoAch1").dxTextBox({ value: data.StrCodigoAch1 });
 
 
         Proceso = "Editar";
@@ -505,9 +505,9 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
     LimpiarEntidadesFinancieras = function () {
         $("#txtIdEntidad").dxTextBox({ value: "" });
         $("#txtIdEntidad").dxTextBox({ disabled: false });
-        $("#txtDescripcion").dxTextBox({ value: "" });
-        $("#txtCodigoAch").dxTextBox({ value: "" });
-        $("#txtCodigoAch1").dxTextBox({ value: "" });
+        $("#txtEntidadFinanciera_Descripcion").dxTextBox({ value: "" });
+        $("#txtEntidadFinanciera_CodigoAch").dxTextBox({ value: "" });
+        $("#txtEntidadFinanciera_CodigoAch1").dxTextBox({ value: "" });
 
 
         Proceso = "Nuevo";

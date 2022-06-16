@@ -197,9 +197,9 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Controller($scope, $rootScope, $location, SrvTarifasImpto1) {
 
 
-	var Datos_IntIdCodigo,
-		Datos_StrDescripcion,
-		Datos_intValor,
+	var Datos_TarifaImpuesto_IntIdCodigo,
+		Datos_TarifaImpuesto_StrDescripcion,
+		Datos_TarifaImpuesto_intValor,
 		Proceso = "Nuevo";
 
 	var ValidarGestionTarifasImpto1 = "ValidarGestionTarifasImpto1";
@@ -209,10 +209,10 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 	});
 
 	$("#txtTarifaImpto1_Id").dxTextBox({
-		tabIndex: 0,
+	    tabIndex: 231014910,
 		accessKey: "IntIdCodigo",
 		onValueChanged: function (data) {
-			Datos_IntIdCodigo = data.value;
+			Datos_TarifaImpuesto_IntIdCodigo = data.value;
 		}
 		, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
@@ -233,10 +233,10 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 	});
 
 	$("#txtTarifaImpto1_Descripcion").dxTextBox({
-		tabIndex: 1,
+	    tabIndex: 231014911,
 		
 		onValueChanged: function (data) {
-			Datos_StrDescripcion = data.value;
+			Datos_TarifaImpuesto_StrDescripcion = data.value;
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasImpto1,
@@ -252,7 +252,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 	});
 
 	$("#txtTarifaImpto1_Porcentaje").dxNumberBox({
-		tabIndex: 2,
+	    tabIndex: 231014912,
 		value: 0,
 		max: 100,
 		min: 0,
@@ -261,13 +261,13 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 			precision: ptro_gen_porcentaje_decimales,
 		},
 		onValueChanged: function (data) {
-			Datos_intValor = data.value;
+			Datos_TarifaImpuesto_intValor = data.value;
 		}
 	});
 
 	//Botoón guardar
 	$("#BtnGuardarTarifaImpto1").dxButton({
-		tabIndex: 3,
+	    tabIndex: 231014913,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -287,9 +287,9 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		if (Proceso == "Nuevo") {
 
 			var ObjTarifasImpto1 = ({
-				IntIdCodigo: Datos_IntIdCodigo,
-				StrDescripcion: Datos_StrDescripcion,
-				intValor: Datos_intValor
+				IntIdCodigo: Datos_TarifaImpuesto_IntIdCodigo,
+				StrDescripcion: Datos_TarifaImpuesto_StrDescripcion,
+				intValor: Datos_TarifaImpuesto_intValor
 			});
 
 			SrvTarifasImpto1.Guardar(ObjTarifasImpto1).then(function (data) {
@@ -317,9 +317,9 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		if (Proceso == "Editar") {
 
 			var ObjTarifasImpto1 = ({
-				IntIdCodigo: Datos_IntIdCodigo,
-				StrDescripcion: Datos_StrDescripcion,
-				intValor: Datos_intValor
+				IntIdCodigo: Datos_TarifaImpuesto_IntIdCodigo,
+				StrDescripcion: Datos_TarifaImpuesto_StrDescripcion,
+				intValor: Datos_TarifaImpuesto_intValor
 			});
 
 			SrvTarifasImpto1.Editar(ObjTarifasImpto1, CodigoTarifaImpto1Global).then(function (data) {

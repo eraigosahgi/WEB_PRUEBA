@@ -204,9 +204,9 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 app.controller('GestionUnidadesController', function GestionUnidadesController($scope, $rootScope, $location, SrvComboTabla, SrvUnidades) {
 
 
-	var Datos_StrIdUnidad,
-		Datos_StrDescripcion,
-		Datos_StrCodigoDIAN,
+	var Datos_Unidad_StrIdUnidad,
+		Datos_Unidad_StrDescripcion,
+		Datos_Unidad_StrCodigoDIAN,
 		Proceso = "Nuevo";
 
 	var ValidarGestionUnidades = "ValidarGestionUnidades";
@@ -216,10 +216,11 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	});
 
 	$("#txtUnidad_Id").dxTextBox({
-		tabIndex: 0,
+	    tabIndex: 23101470,
+        name: "controlCodigo",
 		accessKey: "StrIdUnidad",
 		onValueChanged: function (data) {
-			Datos_StrIdUnidad = data.value;
+			Datos_Unidad_StrIdUnidad = data.value;
 		}
 		, onFocusOut: function (data) {
 
@@ -248,9 +249,9 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 
 
 	$("#txtUnidad_Descripcion").dxTextBox({
-		tabIndex: 1,
+	    tabIndex: 23101471,
 		onValueChanged: function (data) {
-			Datos_StrDescripcion = data.value;
+			Datos_Unidad_StrDescripcion = data.value;
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionUnidades,
@@ -272,7 +273,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		Nombre: 'UnidadCodigoDIAN',
 		urlapi: '/api/FEListasApi/Consultar?codigo_lista=8',
 		ValidarVacio: true,
-		index: 2,
+		index: 23101472,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: ValidarGestionUnidades
@@ -283,7 +284,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 
 	//Botón guardar
 	$("#BtnGuardarUnidad").dxButton({
-		tabIndex: 3,
+	    tabIndex: 23101473,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -303,8 +304,8 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		if (Proceso == "Nuevo") {
 
 			var ObjUnidades = ({
-				StrIdUnidad: Datos_StrIdUnidad,
-				StrDescripcion: Datos_StrDescripcion,
+				StrIdUnidad: Datos_Unidad_StrIdUnidad,
+				StrDescripcion: Datos_Unidad_StrDescripcion,
 				StrCodigoDIAN: txt_hgi_UnidadCodigoDIAN
 			});
 
@@ -331,8 +332,8 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		if (Proceso == "Editar") {
 
 			var ObjUnidades = ({
-				StrIdUnidad: Datos_StrIdUnidad,
-				StrDescripcion: Datos_StrDescripcion,
+				StrIdUnidad: Datos_Unidad_StrIdUnidad,
+				StrDescripcion: Datos_Unidad_StrDescripcion,
 				StrCodigoDIAN: txt_hgi_UnidadCodigoDIAN
 			});
 
@@ -420,9 +421,16 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 
 		Proceso = "Editar";
 		$('input[accesskey="StrIdUnidad"]').attr('id', 'txtStrIdUnidad');
+
+
 		setTimeout(function () {
-			$('#txtStrIdUnidad').focus();
-		}, 100);
+		    //Enviamos el foco a la descripción del registro
+		    $('input[name="controlCodigo"]').focus();
+		}, 500);
+
+		//setTimeout(function () {
+		//	$('#txtStrIdUnidad').focus();
+		//}, 100);
 	}
 
 	limpiarUnidad = function () {
