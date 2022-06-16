@@ -13,13 +13,13 @@ AlmacenTarifasRetenciones = new DevExpress.data.ArrayStore({
 });
 
 var
-Datos_IntIdRetencion,
-Datos_StrDescripcion,
-Datos_IntBase=0,
-Datos_IntPorcentaje=0,
-Datos_IntPorcentajePn=0,
-Datos_IntBaseIca=0,
-Datos_IntPorcentajeIca=0,
+Datos_TarifaRetencion_IntIdRetencion,
+Datos_TarifaRetencion_StrDescripcion,
+Datos_TarifaRetencion_IntBase=0,
+Datos_TarifaRetencion_IntPorcentaje=0,
+Datos_TarifaRetencion_IntPorcentajePn=0,
+Datos_TarifaRetencion_IntBaseIca=0,
+Datos_TarifaRetencion_IntPorcentajeIca=0,
 Proceso = "Nuevo";
 
 app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasRetencionesController($scope, $rootScope, $location, SrvTarifasRetenciones) {
@@ -260,11 +260,12 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 	var ValidarGestionTarifasRetenciones = "ValidarGestionTarifasRetenciones";
 	$("#summary_TarifasRetenciones").dxValidationSummary({ validationGroup: ValidarGestionTarifasRetenciones });
 
-	$("#txtTarifasRetencion_Id").dxTextBox({
-		tabIndex: 101421000,
+    $("#txtTarifasRetencion_Id").dxTextBox({
+        name: "controlCodigo",
+		tabIndex: 23101420,
 		accessKey: "IntIdRetencion",
 		onValueChanged: function (data) {
-			Datos_IntIdRetencion = data.value;
+			Datos_TarifaRetencion_IntIdRetencion = data.value;
 		}
 		, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
@@ -284,10 +285,11 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		}]
 	});
 
-	$("#txtTarifasRetencion_Descripcion").dxTextBox({
-		tabIndex: 101421001,
+    $("#txtTarifasRetencion_Descripcion").dxTextBox({
+        name: "controlDescripcion",
+		tabIndex: 23101421,
 		onValueChanged: function (data) {
-			Datos_StrDescripcion = data.value;
+			Datos_TarifaRetencion_StrDescripcion = data.value;
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasRetenciones,
@@ -303,18 +305,18 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 	});
 
 	$("#txtTarifasRetencion_BaseRteFte").dxNumberBox({
-		tabIndex: 101421002,
+		tabIndex: 23101422,
 		format: {
 			type: "fixedPoint",
 			precision: ptro_gen_valor_decimales
 		},
 		onValueChanged: function (data) {
-			Datos_IntBase = data.value;
+			Datos_TarifaRetencion_IntBase = data.value;
 		}
 	});
 
 	$("#txtTarifasRetencion_PorcentajeND").dxNumberBox({
-		tabIndex: 101421003,
+		tabIndex: 23101423,
 		format: "#0.##%",
 		value: 0,
 		max: 1,
@@ -324,12 +326,12 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 			precision: ptro_gen_porcentaje_decimales,
 		},
 		onValueChanged: function (data) {
-			Datos_IntPorcentajePn = data.value;
+			Datos_TarifaRetencion_IntPorcentajePn = data.value;
 		}
 	});
 
 	$("#txtTarifasRetencion_PorcentajeDecl").dxNumberBox({
-		tabIndex: 101421004,
+		tabIndex: 23101424,
 		format: "#0.##%",
 		value: 0,
 		max: 1,
@@ -339,23 +341,23 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 			precision: ptro_gen_porcentaje_decimales,
 		},
 		onValueChanged: function (data) {
-			Datos_IntPorcentaje = data.value;
+			Datos_TarifaRetencion_IntPorcentaje = data.value;
 		}
 	});
 
 	$("#txtTarifasRetencion_BaseRteIca").dxNumberBox({
-		tabIndex: 101421005,
+		tabIndex: 23101425,
 		format: {
 			type: "fixedPoint",
 			precision: ptro_gen_valor_decimales
 		},
 		onValueChanged: function (data) {
-			Datos_IntBaseIca = data.value;
+			Datos_TarifaRetencion_IntBaseIca = data.value;
 		}
 	});
 
 	$("#txtTarifasRetencion_Porcentaje").dxNumberBox({
-		tabIndex: 101421006,
+		tabIndex: 23101426,
 		format: "#0.##%",
 		value: 0,
 		max: 1,
@@ -365,13 +367,13 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 			precision: ptro_gen_porcentaje_decimales,
 		},
 		onValueChanged: function (data) {
-			Datos_IntPorcentajeIca = data.value;
+			Datos_TarifaRetencion_IntPorcentajeIca = data.value;
 		}
 	});
 
 	//Botoón guardar
 	$("#BtnGuardarTarifasRetencion").dxButton({
-		tabIndex: 101421005,
+		tabIndex: 23101427,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -387,7 +389,7 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 
 	//Botoón cancelar
 	$("#BtnCancelarTarifasRetencion").dxButton({
-		tabIndex: 4,
+	    tabIndex: 23101428,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
@@ -401,13 +403,13 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		if (Proceso == "Nuevo") {
 
 			var ObjTarifasRetenciones = ({
-				IntIdRetencion: Datos_IntIdRetencion,
-				StrDescripcion: Datos_StrDescripcion,
-				IntBase: Datos_IntBase,
-				IntPorcentajePn: Datos_IntPorcentajePn,
-				IntPorcentaje: Datos_IntPorcentaje,
-				IntBaseIca: Datos_IntBaseIca,
-				IntPorcentajeIca: Datos_IntPorcentajeIca,
+				IntIdRetencion: Datos_TarifaRetencion_IntIdRetencion,
+				StrDescripcion: Datos_TarifaRetencion_StrDescripcion,
+				IntBase: Datos_TarifaRetencion_IntBase,
+				IntPorcentajePn: Datos_TarifaRetencion_IntPorcentajePn,
+				IntPorcentaje: Datos_TarifaRetencion_IntPorcentaje,
+				IntBaseIca: Datos_TarifaRetencion_IntBaseIca,
+				IntPorcentajeIca: Datos_TarifaRetencion_IntPorcentajeIca,
 			});
 
 			SrvTarifasRetenciones.Guardar(ObjTarifasRetenciones).then(function (data) {
@@ -440,13 +442,13 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		if (Proceso == "Editar") {
 
 			var ObjTarifasRetenciones = ({
-				IntIdRetencion: Datos_IntIdRetencion,
-				StrDescripcion: Datos_StrDescripcion,
-				IntBase: Datos_IntBase,
-				IntPorcentajePn: Datos_IntPorcentajePn,
-				IntPorcentaje: Datos_IntPorcentaje,
-				IntBaseIca: Datos_IntBaseIca,
-				IntPorcentajeIca: Datos_IntPorcentajeIca,
+				IntIdRetencion: Datos_TarifaRetencion_IntIdRetencion,
+				StrDescripcion: Datos_TarifaRetencion_StrDescripcion,
+				IntBase: Datos_TarifaRetencion_IntBase,
+				IntPorcentajePn: Datos_TarifaRetencion_IntPorcentajePn,
+				IntPorcentaje: Datos_TarifaRetencion_IntPorcentaje,
+				IntBaseIca: Datos_TarifaRetencion_IntBaseIca,
+				IntPorcentajeIca: Datos_TarifaRetencion_IntPorcentajeIca,
 			});
 
 			SrvTarifasRetenciones.Editar(ObjTarifasRetenciones, CodigoTarifasRetencionGlobal).then(function (data) {
@@ -524,22 +526,35 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		$("#txtTarifasRetencion_Porcentaje").dxNumberBox({ value: data.IntPorcentajeIca });
 
 		Proceso = "Editar";
+
 		$('input[accesskey="IntIdRetencion"]').attr('id', 'txtIntIdRetencion');
+
+		//setTimeout(function () {
+		//	$('#txtIntIdRetencion').focus();
+	    //}, 100);
+
 		setTimeout(function () {
-			$('#txtIntIdRetencion').focus();
-		}, 100);
+		    //Enviamos el foco a la descripción del registro
+		    $('input[name="controlCodigo"]').focus();
+		}, 500);
+
 	}
 
 	//Limpiar formulario
 	limpiarTarifasRetencion = function () {
 
-		$("#txtTarifasRetencion_Id").dxTextBox({ value: "" });
+	    $("#txtTarifasRetencion_Id").dxTextBox({ value: "" });
 		$("#txtTarifasRetencion_Descripcion").dxTextBox({ value: "" });
 		$("#txtTarifasRetencion_BaseRteFte").dxNumberBox({ value: 0 });
 		$("#txtTarifasRetencion_PorcentajeND").dxNumberBox({ value: 0 });
 		$("#txtTarifasRetencion_PorcentajeDecl").dxNumberBox({ value: 0 });
 		$("#txtTarifasRetencion_BaseRteIca").dxNumberBox({ value: 0 });
 		$("#txtTarifasRetencion_Porcentaje").dxNumberBox({ value: 0 });
+
+		setTimeout(function () {
+		    //Enviamos el foco a la descripción del registro
+		    $('input[name="controlCodigo"]').focus();
+		}, 500);
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();

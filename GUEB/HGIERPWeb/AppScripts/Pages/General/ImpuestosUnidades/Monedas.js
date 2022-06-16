@@ -262,9 +262,9 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 app.controller('GestionMonedasController', function GestionMonedasController($scope, $rootScope, $location, SrvComboTabla, SrvMonedas) {
 
 
-	var Datos_StrIdMoneda,
-		Datos_StrDescripcion,
-		Datos_StrCodigoMonedaIso,
+	var Datos_Moneda_StrIdMoneda,
+		Datos_Moneda_StrDescripcion,
+		Datos_Moneda_StrCodigoMonedaIso,
 		Proceso = "Nuevo";
 
 	var ValidarGestionMonedas = "ValidarGestionMonedas";
@@ -274,10 +274,11 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 	});
 
 	$("#txtMoneda_Id").dxTextBox({
-		tabIndex: 0,
+	    tabIndex: 23101450,
+        name: "controlCodigo",
 		accessKey: "StrIdMoneda",
 		onValueChanged: function (data) {
-			Datos_StrIdMoneda = data.value;
+			Datos_Moneda_StrIdMoneda = data.value;
 		}
 		, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
@@ -298,9 +299,9 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 	});
 
 	$("#txtMoneda_Descripcion").dxTextBox({
-		tabIndex: 1,
+	    tabIndex: 23101451,
 		onValueChanged: function (data) {
-			Datos_StrDescripcion = data.value;
+			Datos_Moneda_StrDescripcion = data.value;
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionMonedas,
@@ -320,7 +321,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 		Nombre: 'MonedasISO',
 		urlapi: '/api/FEListasApi/Consultar?codigo_lista=7',
 		ValidarVacio: true,
-		index: 2,
+		index: 23101452,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: "ValidarGestionMonedas"
@@ -331,7 +332,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 
 	//Botón guardar
 	$("#BtnGuardarMoneda").dxButton({
-		tabIndex: 3,
+	    tabIndex: 23101453,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -351,8 +352,8 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 		if (Proceso == "Nuevo") {
 
 			var ObjMonedas = ({
-				StrIdMoneda: Datos_StrIdMoneda,
-				StrDescripcion: Datos_StrDescripcion,
+				StrIdMoneda: Datos_Moneda_StrIdMoneda,
+				StrDescripcion: Datos_Moneda_StrDescripcion,
 				StrCodigoMonedaIso: txt_hgi_MonedasISO
 			});
 
@@ -379,8 +380,8 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 		if (Proceso == "Editar") {
 
 			var ObjMonedas = ({
-				StrIdMoneda: Datos_StrIdMoneda,
-				StrDescripcion: Datos_StrDescripcion,
+				StrIdMoneda: Datos_Moneda_StrIdMoneda,
+				StrDescripcion: Datos_Moneda_StrDescripcion,
 				StrCodigoMonedaIso: txt_hgi_MonedasISO
 			});
 
@@ -453,9 +454,15 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 		Set_MonedasISO(data.StrCodigoMonedaIso);
 		Proceso = "Editar";
 		$('input[accesskey="StrIdMoneda"]').attr('id', 'txtStrIdMoneda');
+		//setTimeout(function () {
+		//	$('#txtStrIdMoneda').focus();
+	    //}, 100);
+
 		setTimeout(function () {
-			$('#txtStrIdMoneda').focus();
-		}, 100);
+		    //Enviamos el foco a la descripción del registro
+		    $('input[name="controlCodigo"]').focus();
+		}, 500);
+
 	}
 
 	limpiarMoneda = function () {

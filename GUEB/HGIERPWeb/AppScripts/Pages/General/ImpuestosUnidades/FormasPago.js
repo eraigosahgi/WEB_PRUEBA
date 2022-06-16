@@ -214,26 +214,27 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 //Controlador de gestión de la FormaPago
 app.controller('GestionFormasPagoController', function GestionFormasPagoController($scope, $rootScope, $location, SrvComboTabla, SrvFormasPago) {
 
-	var Datos_IntComision = 0,
-		Datos_IntConsulta = 0,
-		Datos_IntDescuento = 0,
-		Datos_IntFpGrupo = 0,
-		Datos_IntFpPuntosColombia,
-		Datos_IntIdFormaPago = 0,
-		Datos_IntPos = 0,
-		Datos_IntRetencion = 0,
-		Datos_StrCodigoDIAN = null,
-		Datos_StrDescripcion = "",
+	var Datos_FormaPago_IntComision = 0,
+		Datos_FormaPago_IntConsulta = 0,
+		Datos_FormaPago_IntDescuento = 0,
+		Datos_FormaPago_IntFpGrupo = 0,
+		Datos_FormaPago_IntFpPuntosColombia,
+		Datos_FormaPago_IntIdFormaPago = 0,
+		Datos_FormaPago_IntPos = 0,
+		Datos_FormaPago_IntRetencion = 0,
+		Datos_FormaPago_StrCodigoDIAN = null,
+		Datos_FormaPago_StrDescripcion = "",
 		Proceso = "Nuevo";
 
 	var ValidarGestionFormasPago = "ValidarGestionFormasPago";
 	$("#summary_FormasPago").dxValidationSummary({ validationGroup: ValidarGestionFormasPago });
 
-	$("#txtFormaPago_Id").dxTextBox({
-		tabIndex: 101431000,
+    $("#txtFormaPago_Id").dxTextBox({
+        name: "controlCodigo",
+		tabIndex: 23101430,
 		accessKey: "IntIdFormaPago",
 		onValueChanged: function (data) {
-			Datos_IntIdFormaPago = parseInt(data.value);
+			Datos_FormaPago_IntIdFormaPago = parseInt(data.value);
 		}
 		, onFocusOut: function (data) {
 
@@ -254,9 +255,9 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 	});
 
 	$("#txtFormaPago_Descripcion").dxTextBox({
-		tabIndex: 101431001,
+		tabIndex: 23101431,
 		onValueChanged: function (data) {
-			Datos_StrDescripcion = data.value;
+			Datos_FormaPago_StrDescripcion = data.value;
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionFormasPago,
@@ -276,7 +277,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		Nombre: 'FormaPagoGrupo',
 		urlapi: '/api/DatosFijos/ConsultarFormaPago/',
 		ValidarVacio: true,
-		index: 101431002,
+		index: 23101432,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
@@ -288,7 +289,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		Nombre: 'FormaPagoPuntosC',
 		urlapi: '/api/DatosFijos/ConsultarFormaPagoPColombia/',
 		ValidarVacio: true,
-		//index: 101431003,
+		//index: 23101433,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
@@ -296,50 +297,50 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 	});
 
 	$("#txtFormaPago_ComBanco").dxNumberBox({
-		//tabIndex: 101431004,
+		//tabIndex: 23101434,
 		format: "#0,##%",
 		format: {
 			type: "percent",
 			precision: ptro_gen_porcentaje_decimales
 		},
 		onValueChanged: function (data) {
-			Datos_IntComision = data.value;
+			Datos_FormaPago_IntComision = data.value;
 		}
 	});
 
 	$("#txtFormaPago_RetBanco").dxNumberBox({
-		//tabIndex: 101431005,
+		//tabIndex: 23101435,
 		format: {
 			type: "percent",
 			precision: ptro_gen_porcentaje_decimales
 		},
 		onValueChanged: function (data) {
-			Datos_IntRetencion = data.value;
+			Datos_FormaPago_IntRetencion = data.value;
 		}
 	});
 
 	$("#txtFormaPago_Consulta").dxCheckBox({
-		//tabIndex: 101431006,
-		tabIndex: 101431003,
+		//tabIndex: 23101436,
+		tabIndex: 23101433,
 		text: 'Consulta',
 		onValueChanged: function (data) {
 			if (data.value == true)
 				data.value = 1;
 			else
 				data.value = 0;
-			Datos_IntConsulta = data.value;
+			Datos_FormaPago_IntConsulta = data.value;
 		}
 	});
 
 	$("#txtFormaPago_PosTactil").dxCheckBox({
-		//tabIndex: 101431007,
+		//tabIndex: 23101437,
 		text: 'POS táctil',
 		onValueChanged: function (data) {
 			if (data.value == true)
 				data.value = 1;
 			else
 				data.value = 0;
-			Datos_IntPos = data.value;
+			Datos_FormaPago_IntPos = data.value;
 		}
 	});
 
@@ -348,7 +349,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		Nombre: 'FormaPagoFPagoDian',
 		urlapi: '/api/FEListasApi/Consultar?codigo_lista=2',
 		ValidarVacio: true,
-		//index: 101431008,
+		index: 23101434,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Grupo_Validacion: ValidarGestionFormasPago
@@ -358,8 +359,8 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 
 	//Botoón guardar
 	$("#BtnGuardarFormaPago").dxButton({
-		//Index: 101431009,
-		tabIndex: 101431004,
+		//Index: 23101439,
+		tabIndex: 23101435,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -379,16 +380,16 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		if (Proceso == "Nuevo") {
 
 			var ObjFormasPago = ({
-				IntComision: Datos_IntComision,
-				IntConsulta: Datos_IntConsulta,
-				IntDescuento: Datos_IntDescuento,
+				IntComision: Datos_FormaPago_IntComision,
+				IntConsulta: Datos_FormaPago_IntConsulta,
+				IntDescuento: Datos_FormaPago_IntDescuento,
 				IntFpGrupo: txt_hgi_FormaPagoGrupo,
 				IntFpPuntosColombia: txt_hgi_FormaPagoPuntosC,
-				IntIdFormaPago: Datos_IntIdFormaPago,
-				IntPos: Datos_IntPos,
-				IntRetencion: Datos_IntRetencion,
+				IntIdFormaPago: Datos_FormaPago_IntIdFormaPago,
+				IntPos: Datos_FormaPago_IntPos,
+				IntRetencion: Datos_FormaPago_IntRetencion,
 				StrCodigoDIAN: txt_hgi_FormaPagoFPagoDian,
-				StrDescripcion: Datos_StrDescripcion,
+				StrDescripcion: Datos_FormaPago_StrDescripcion,
 			});
 
 			SrvFormasPago.Guardar(ObjFormasPago).then(function (data) {
@@ -424,16 +425,16 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		if (Proceso == "Editar") {
 
 			var ObjFormasPago = ({
-				IntComision: Datos_IntComision,
-				IntConsulta: Datos_IntConsulta,
-				IntDescuento: Datos_IntDescuento,
+				IntComision: Datos_FormaPago_IntComision,
+				IntConsulta: Datos_FormaPago_IntConsulta,
+				IntDescuento: Datos_FormaPago_IntDescuento,
 				IntFpGrupo: txt_hgi_FormaPagoGrupo,
 				IntFpPuntosColombia: txt_hgi_FormaPagoPuntosC,
-				IntIdFormaPago: Datos_IntIdFormaPago,
-				IntPos: Datos_IntPos,
-				IntRetencion: Datos_IntRetencion,
+				IntIdFormaPago: Datos_FormaPago_IntIdFormaPago,
+				IntPos: Datos_FormaPago_IntPos,
+				IntRetencion: Datos_FormaPago_IntRetencion,
 				StrCodigoDIAN: txt_hgi_FormaPagoFPagoDian,
-				StrDescripcion: Datos_StrDescripcion,
+				StrDescripcion: Datos_FormaPago_StrDescripcion,
 			});
 
 			SrvFormasPago.Editar(ObjFormasPago, CodigoFormaPagoGlobal).then(function (data) {
@@ -533,9 +534,15 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 
 		Proceso = "Editar";
 		$('input[accesskey="IntIdFormaPago"]').attr('id', 'txtIntIdFormaPago');
+		//setTimeout(function () {
+		//	$('#txtIntIdFormaPago').focus();
+		//}, 100);
+
 		setTimeout(function () {
-			$('#txtIntIdFormaPago').focus();
-		}, 100);
+		    //Enviamos el foco a la descripción del registro
+		    $('input[name="controlCodigo"]').focus();
+		}, 500);
+
 	}
 
 	limpiarFormaPago = function () {
