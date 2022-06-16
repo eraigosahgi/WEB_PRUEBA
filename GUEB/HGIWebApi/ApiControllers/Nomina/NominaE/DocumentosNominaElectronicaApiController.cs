@@ -21,6 +21,7 @@ using HGICtrlGeneral;
 using System.Data.SqlClient;
 using System.Data;
 using HGICtrlNomina.Procesos;
+using System.IO;
 
 namespace HGIWebApi.ApiControllers.Nomina.NominaE
 {
@@ -35,9 +36,10 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 		[Route("api/DocumentosNominaElectronica/ConsultarPendientes")]
 		public HttpResponseMessage ConsultarPendientes(string codigo_transaccion)
 		{
+			ModeloAutenticacion auth = null;
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_NominaE ctrl_nom = new Ctrl_NominaE(auth);
 
@@ -47,13 +49,13 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, ObtenerRespuesta(tabla));
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
+				if (e.Message.Contains("El parámetro no es válido"))
+				{
+					ReiniciarPool(auth.Empresa_Identificacion, e.StackTrace);
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, "El proceso no se ejecuto con exito, por favor intente nuevamente.");
+				}
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
@@ -65,9 +67,10 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 		[Route("api/DocumentosNominaElectronica/ConsultarEnviados")]
 		public HttpResponseMessage ConsultarEnviados()
 		{
+			ModeloAutenticacion auth = null;
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				 auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_NominaE ctrl_nom = new Ctrl_NominaE(auth);
 
@@ -76,14 +79,15 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, ObtenerRespuesta(tabla));
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			
 			}
 			catch (Exception e)
 			{
+				if (e.Message.Contains("El parámetro no es válido"))
+				{
+					ReiniciarPool(auth.Empresa_Identificacion, e.StackTrace);
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, "El proceso no se ejecuto con exito, por favor intente nuevamente.");
+				}
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
@@ -95,9 +99,12 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 		[Route("api/DocumentosNominaElectronica/MensajedeInconsistencia")]
 		public HttpResponseMessage MensajedeInconsistencia()
 		{
+
+			ModeloAutenticacion auth = null;
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_NominaE controlador_nomina = new Ctrl_NominaE(auth);
 
@@ -105,11 +112,7 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, "");
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			
 			}
 			catch (Exception e)
 			{
@@ -154,6 +157,12 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 					return Request.CreateResponse(HttpStatusCode.InternalServerError, datos);
 				}
 
+				if (e.Message.Contains("El parámetro no es válido"))
+				{
+					ReiniciarPool(auth.Empresa_Identificacion, e.StackTrace);
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, "El proceso no se ejecuto con exito, por favor intente nuevamente.");
+				}
+
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
@@ -165,7 +174,7 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 		[Route("api/DocumentosNominaElectronica/Enviar_List_FE")]
 		public HttpResponseMessage Enviar_List_FE(List<RespuestaDocumentoNominaElectronica> objeto, int tipo_doc = 0, int ambiente = 1, string IdsetDian = "")
 		{
-
+			ModeloAutenticacion auth = null;
 			try
 			{
 
@@ -179,7 +188,7 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 					return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron registros en la petición");
 				}
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				 auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
 
@@ -218,14 +227,15 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			
 			}
 			catch (Exception e)
 			{
+				if (e.Message.Contains("El parámetro no es válido"))
+				{
+					ReiniciarPool(auth.Empresa_Identificacion, e.StackTrace);
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, "El proceso no se ejecuto con exito, por favor intente nuevamente.");
+				}
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
@@ -265,10 +275,10 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 				foreach (DataRow registro in registros.Rows)
 				{
 
-				
 
-				//while (registro.Read())
-				//{
+
+					//while (registro.Read())
+					//{
 
 					//Nombre = myField["ColumnName"].ToString();
 					try
@@ -302,7 +312,7 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 						{
 							r.FechaEnv = string.Empty;
 						}
-						
+
 						r.VariacionNomina = Convert.ToBoolean(registro["VariacionNomina"].ToString());
 						r.Mensaje = registro["Mensaje"].ToString();
 
@@ -388,7 +398,7 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 		[Route("api/DocumentosNominaElectronica/ActualizarAjuste")]
 		public HttpResponseMessage ActualizarAjuste(List<RespuestaDocumentoNominaElectronica> objeto)
 		{
-
+			ModeloAutenticacion auth = null;
 			try
 			{
 
@@ -401,7 +411,7 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 				{
 					return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron registros en la petición");
 				}
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				 auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				string json = Newtonsoft.Json.JsonConvert.SerializeObject(objeto);
 				DataTable datos = JsonConvert.DeserializeObject<DataTable>(json);
@@ -417,19 +427,90 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			
 			}
 			catch (Exception e)
 			{
+				if (e.Message.Contains("El parámetro no es válido"))
+				{
+					ReiniciarPool(auth.Empresa_Identificacion, e.StackTrace);
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, "El proceso no se ejecuto con exito, por favor intente nuevamente.");
+				}
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 
 		}
 
+
+		/// <summary>
+		/// Reinicia el pool de aplicaciones del servicio
+		/// </summary>
+		/// <param name="tercero">Tercero</param>
+		/// <param name="error">Error</param>
+		public void ReiniciarPool(string tercero, string error)
+		{
+			try
+			{
+
+				Almacenar(string.Format("{0} : {1}", tercero, error));
+
+				string url_pool = Cl_InfoConfiguracionServer.ObtenerAppSettings("url_pool");
+				string url_retorno = string.Empty;
+
+				Cl_ClienteRest<string> cliente_rest = new Cl_ClienteRest<string>(string.Format("{0}", url_pool), 1, "");
+				try
+				{
+					url_retorno = cliente_rest.GET();
+				}
+				catch (Exception)
+				{
+					var cod = cliente_rest.CodHttp;
+				}
+			}
+			catch (Exception e)
+			{
+
+			}
+
+
+		}
+
+		public static void Almacenar(object mensaje)
+		{
+			StreamWriter sw = null;
+
+			try
+			{
+				// obtiene la ruta del archivo de auditoria
+				string ruta_log = string.Format(@"{0}\logs\", Cl_Directorio.ObtenerDirectorioRaiz());
+
+				// asegura la existencia del archivo
+				Cl_Directorio.CrearDirectorio(ruta_log);
+
+				// ruta completa del archivo de auditoria
+				ruta_log = string.Format("{0}{1}_{2}.txt", ruta_log, "Happgi", Cl_Fecha.GetFecha().ToString(Cl_Fecha.formato_fecha_hginet));
+
+				// asegura la creación del archivo de auditoría
+				Cl_Archivo.Crear(ruta_log);
+
+				// valida la existencia del archivo
+				if (!Cl_Archivo.ValidarExistencia(ruta_log))
+					throw new ApplicationException("Error al obtener la ruta del archivo de auditoria.");
+
+				sw = new StreamWriter(ruta_log, true);
+
+				sw.WriteLine(string.Format("{0}", mensaje));
+				// sw.Flush(); para borrar lo que ya esta escrito
+				sw.Close();
+
+			}
+			catch (Exception excepcion)
+			{
+				Almacenar(string.Concat(mensaje, excepcion.Message));
+				//throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+
+		}
 	}
 }
