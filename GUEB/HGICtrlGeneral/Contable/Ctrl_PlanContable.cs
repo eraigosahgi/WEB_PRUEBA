@@ -257,10 +257,10 @@ namespace HGICtrlGeneral.Contable
 						if (pcga.Where(x => x.StrIdCuenta.Equals(codigo_cuenta)).Count() == 0)
 							throw new ApplicationException("La cuenta no es valida");
 
-						if (pcga.Where(x => x.StrIdCuenta.Contains(codigo_cuenta)).Count() > 1)
+						if (pcga.Where(x => x.StrIdCuenta.StartsWith(codigo_cuenta)).Count() > 1)
 							throw new ApplicationException("La cuenta no está en el nivel de detalle");
 
-						if (pcga.Where(x => x.StrIdCuenta.Contains(codigo_cuenta) && x.IntEstado == 1).Count() > 1)
+						if (pcga.Where(x => x.StrIdCuenta.StartsWith(codigo_cuenta) && x.IntEstado == 1).Count() > 1)
 							throw new ApplicationException("La cuenta no está en el nivel de detalle");
 
 						string cuenta_superior = codigo_cuenta.Substring(0, (longitud - 2));
@@ -273,10 +273,10 @@ namespace HGICtrlGeneral.Contable
 						if (niif.Where(x => x.StrIdCuenta.Equals(codigo_cuenta)).Count() == 0)
 							throw new ApplicationException("La cuenta no es valida");
 
-						if (niif.Where(x => x.StrIdCuenta.Contains(codigo_cuenta)).Count() > 1)
+						if (niif.Where(x => x.StrIdCuenta.StartsWith(codigo_cuenta)).Count() > 1)
 							throw new ApplicationException("La cuenta no está en el nivel de detalle");
 
-						if (niif.Where(x => x.StrIdCuenta.Contains(codigo_cuenta) && x.IntEstado == 1).Count() > 1)
+						if (niif.Where(x => x.StrIdCuenta.StartsWith(codigo_cuenta) && x.IntEstado == 1).Count() > 1)
 							throw new ApplicationException("La cuenta no está en el nivel de detalle");
 
 						string cuenta_superior = codigo_cuenta.Substring(0, (longitud - 2));

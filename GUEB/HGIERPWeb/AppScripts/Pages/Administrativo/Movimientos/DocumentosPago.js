@@ -2887,9 +2887,10 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 				}				
 			} else {
 				try {
+					
 					DevExpress.ui.notify("La cuenta no es de nivel de detalle", 'error', 3000);
-					window["Set_DocumentosCausacion_Detalle_Cuenta_" + index]('');
-					$("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).focus();
+					window["Set_DocumentosPago_Detalle_Cuenta_" + index]('');
+					$("#txt_filtro_DocumentosPago_Detalle_Cuenta_" + index).focus();
 				} catch (e) {
 
 				}
