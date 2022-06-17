@@ -238,10 +238,10 @@ namespace HGICtrlGeneral.Contable
 					if (plan_contable.Where(x => x.IdCuenta.Equals(codigo_cuenta)).Count() == 0)
 						throw new ApplicationException("La cuenta no es valida");
 
-					if (plan_contable.Where(x => x.IdCuenta.Contains(codigo_cuenta)).Count() > 1)
+					if (plan_contable.Where(x => x.IdCuenta.StartsWith(codigo_cuenta)).Count() > 1)
 						throw new ApplicationException("La cuenta no está en el nivel de detalle");
 
-					if (plan_contable.Where(x => x.IdCuenta.Contains(codigo_cuenta) && x.Estado == 1).Count() > 1)
+					if (plan_contable.Where(x => x.IdCuenta.StartsWith(codigo_cuenta) && x.Estado == 1).Count() > 1)
 						throw new ApplicationException("La cuenta no está en el nivel de detalle");
 
 					string cuenta_superior = codigo_cuenta.Substring(0, (longitud - 2));
