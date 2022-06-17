@@ -14,10 +14,10 @@ AlmacenCalendario = new DevExpress.data.ArrayStore({
 
 app.controller('ConsultaCalendarioController', function ConsultaCalendarioController($scope, $rootScope, $location, SrvCalendario) {
 
-	var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+	var Datos_Calendario_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
 	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Calendario " + datos_usuario[0].IntAnoAd);
+	$('#lbltituloPagina').text("Calendario " + Datos_Calendario_usuario[0].IntAnoAd);
 	$('#lblRutaPagina').text("Calendario");
 
 	Maestro_Calendario_Obtener();
@@ -28,7 +28,7 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 			key: "IdCalendario",
 			data: Calendario_Storage
 		});
-		SrvCalendario.Consultar(datos_usuario[0].IntAnoAd).then(function (response) {
+		SrvCalendario.Consultar(Datos_Calendario_usuario[0].IntAnoAd).then(function (response) {
 			$rootScope.consultarCalendario(response);
 		});
 	}
@@ -218,13 +218,13 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 });
 
 
-var Datos_DatFechaFinal,
-	Datos_DatFechaInicial,
-	Datos_IntAno,
-	Datos_IntDias,
-	Datos_IntFestivos,
-	Datos_IntPeriodo,
-	Datos_IntTasa;
+var Datos_Calendario_DatFechaFinal,
+	Datos_Calendario_DatFechaInicial,
+	Datos_Calendario_IntAno,
+	Datos_Calendario_IntDias,
+	Datos_Calendario_IntFestivos,
+	Datos_Calendario_IntPeriodo,
+	Datos_Calendario_IntTasa;
 
 app.controller('GestionCalendarioController', function GestionCalendarioController($scope, $rootScope, $location, SrvCalendario) {
 
@@ -232,10 +232,10 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 	$("#summary_Calendario").dxValidationSummary({ validationGroup: ValidarGestionCalendario });
 
 	$("#txtCalendario_Periodo").dxTextBox({
-		tabIndex: 101521000,
+		tabIndex: 23101520,
 		accessKey: "IdCalendario",
 		onValueChanged: function (data) {
-			Datos_IntPeriodo = data.value;
+			Datos_Calendario_IntPeriodo = data.value;
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionCalendario,
@@ -246,14 +246,14 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 	});
 
 	$("#txtCalendario_FechaInicial").dxDateBox({
-		tabIndex: 101521001,
+		tabIndex: 23101521,
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
 		onValueChanged: function (data) {
 			if (data.value != "") {
-				Datos_DatFechaInicial = new Date(data.value).toDateString();
+				Datos_Calendario_DatFechaInicial = new Date(data.value).toDateString();
 			}
-			$("#txtCalendario_FechaFinal").dxDateBox({ min: Datos_DatFechaInicial });
+			$("#txtCalendario_FechaFinal").dxDateBox({ min: Datos_Calendario_DatFechaInicial });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionCalendario,
@@ -264,14 +264,14 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 	});
 
 	$("#txtCalendario_FechaFinal").dxDateBox({
-		tabIndex: 101521002,
+		tabIndex: 23101522,
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
 		onValueChanged: function (data) {
 			if (data.value != "") {
-				Datos_DatFechaFinal = new Date(data.value).toDateString();
+				Datos_Calendario_DatFechaFinal = new Date(data.value).toDateString();
 			}
-			$("#txtCalendario_FechaInicial").dxDateBox({ max: Datos_DatFechaFinal });
+			$("#txtCalendario_FechaInicial").dxDateBox({ max: Datos_Calendario_DatFechaFinal });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionCalendario,
@@ -282,31 +282,31 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 	});
 
 	$("#txtCalendario_Tasa").dxNumberBox({
-		tabIndex: 101521003,
+		tabIndex: 23101523,
 		format: "#0,##%",
 		onValueChanged: function (data) {
-			Datos_IntTasa = data.value;
+			Datos_Calendario_IntTasa = data.value;
 		}
 	});
 
 	$("#txtCalendario_Dias").dxNumberBox({
-		//tabIndex: 101521004,
+		//tabIndex: 23101524,
 		onValueChanged: function (data) {
-			Datos_IntDias = data.value;
+			Datos_Calendario_IntDias = data.value;
 		}
 	});
 
 	$("#txtCalendario_Festivos").dxNumberBox({
-		//tabIndex: 101521005,
+		//tabIndex: 23101525,
 		onValueChanged: function (data) {
-			Datos_IntFestivos = data.value;
+			Datos_Calendario_IntFestivos = data.value;
 		}
 	});
 
 	$("#txtCalendario_Anyo").dxNumberBox({
-		tabIndex: 101521004,
+		tabIndex: 23101524,
 		onValueChanged: function (data) {
-			Datos_IntAno = data.value;
+			Datos_Calendario_IntAno = data.value;
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionCalendario,
@@ -318,7 +318,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 
 	//Botoón guardar
 	$("#BtnGuardarCalendario").dxButton({
-		tabIndex: 101521005,
+		tabIndex: 23101525,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -334,7 +334,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 
 	//Botoón cancelar
 	$("#BtnCancelarCalendario").dxButton({
-		tabIndex: 4,
+	    tabIndex: 23101526,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
@@ -348,13 +348,13 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		if (Proceso == "Nuevo") {
 
 			var ObjCalendario = ({
-				DatFechaFinal: Datos_DatFechaFinal,
-				DatFechaInicial: Datos_DatFechaInicial,
-				IntAno: Datos_IntAno,
-				IntDias: Datos_IntDias,
-				IntFestivos: Datos_IntFestivos,
-				IntPeriodo: Datos_IntPeriodo,
-				IntTasa: Datos_IntTasa,
+				DatFechaFinal: Datos_Calendario_DatFechaFinal,
+				DatFechaInicial: Datos_Calendario_DatFechaInicial,
+				IntAno: Datos_Calendario_IntAno,
+				IntDias: Datos_Calendario_IntDias,
+				IntFestivos: Datos_Calendario_IntFestivos,
+				IntPeriodo: Datos_Calendario_IntPeriodo,
+				IntTasa: Datos_Calendario_IntTasa,
 			});
 
 			SrvCalendario.Guardar(ObjCalendario).then(function (data) {
@@ -389,16 +389,16 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		if (Proceso == "Editar") {
 
 			var ObjCalendario = ({
-				DatFechaFinal: Datos_DatFechaFinal,
-				DatFechaInicial: Datos_DatFechaInicial,
-				IntAno: Datos_IntAno,
-				IntDias: Datos_IntDias,
-				IntFestivos: Datos_IntFestivos,
-				IntPeriodo: Datos_IntPeriodo,
-				IntTasa: Datos_IntTasa,
+				DatFechaFinal: Datos_Calendario_DatFechaFinal,
+				DatFechaInicial: Datos_Calendario_DatFechaInicial,
+				IntAno: Datos_Calendario_IntAno,
+				IntDias: Datos_Calendario_IntDias,
+				IntFestivos: Datos_Calendario_IntFestivos,
+				IntPeriodo: Datos_Calendario_IntPeriodo,
+				IntTasa: Datos_Calendario_IntTasa,
 			});
 
-			SrvCalendario.Editar(ObjCalendario, Datos_IntAno, Datos_IntPeriodo).then(function (data) {
+			SrvCalendario.Editar(ObjCalendario, Datos_Calendario_IntAno, Datos_Calendario_IntPeriodo).then(function (data) {
 				data = data.Datos;
 				var CalendarioActualizada = {
 					IdCalendario: data.IdCalendario,
@@ -473,7 +473,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 
 	//Limpiar formulario
 	limpiarCalendario = function () {
-		var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+		var Datos_Calendario_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
 		$("#txtCalendario_Periodo").dxTextBox({ value: "", disabled: false });
 		$("#txtCalendario_FechaInicial").dxDateBox({ value: "" });
@@ -481,7 +481,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		$("#txtCalendario_Tasa").dxNumberBox({ value: 0 });
 		$("#txtCalendario_Dias").dxNumberBox({ value: 0, disabled: true });
 		$("#txtCalendario_Festivos").dxNumberBox({ value: 0, disabled: true });
-		$("#txtCalendario_Anyo").dxNumberBox({ value: datos_usuario[0].IntAnoAd });
+		$("#txtCalendario_Anyo").dxNumberBox({ value: Datos_Calendario_usuario[0].IntAnoAd });
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();

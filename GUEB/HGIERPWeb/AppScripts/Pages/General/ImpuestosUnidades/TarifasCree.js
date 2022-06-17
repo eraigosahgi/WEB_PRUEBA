@@ -258,10 +258,10 @@ app.controller('ConsultaTarifasCreeController', function ConsultaTarifasCreeCont
 //Controlador de gestión del TarifasCree
 app.controller('GestionTarifasCreeController', function GestionTarifasCreeController($scope, $rootScope, $location, SrvTarifasCree) {
     var
-        Datos_IntIdTarifaCree = 0,
-        Datos_StrDescripcion = "",
-        Datos_IntPorTar = 0,
-        Datos_IdSeguridad = "";
+        Datos_TarifaCree_IntIdTarifaCree = 0,
+        Datos_TarifaCree_StrDescripcion = "",
+        Datos_TarifaCree_IntPorTar = 0,
+        Datos_TarifaCree_IdSeguridad = "";
 
 
     var ValidarGestionTarifasCree = "ValidarGestionTarifasCree";
@@ -274,7 +274,7 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
         tabIndex: 231014930,
         accessKey: "IntIdTarifaCree",
         onValueChanged: function (data) {
-            Datos_IntIdTarifaCree = data.value;
+            Datos_TarifaCree_IntIdTarifaCree = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -299,7 +299,7 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
         tabIndex: 231014931,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_TarifaCree_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionTarifasCree,
@@ -324,7 +324,7 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
             precision: ptro_gen_porcentaje_decimales,
         },
         onValueChanged: function (data) {
-            Datos_IntPorTar = data.value;
+            Datos_TarifaCree_IntPorTar = data.value;
         }
     });
 
@@ -362,10 +362,10 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
         if (Proceso == "Nuevo") {
             var ObjTarifasCree = ({
 
-                IntIdTarifaCree: Datos_IntIdTarifaCree,
-                StrDescripcion: Datos_StrDescripcion,
-                IntPorTar: Datos_IntPorTar,
-                IdSeguridad: Datos_IdSeguridad
+                IntIdTarifaCree: Datos_TarifaCree_IntIdTarifaCree,
+                StrDescripcion: Datos_TarifaCree_StrDescripcion,
+                IntPorTar: Datos_TarifaCree_IntPorTar,
+                IdSeguridad: Datos_TarifaCree_IdSeguridad
 
             });
 
@@ -374,10 +374,10 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 
                 var nuevoTarifaCree = [
                                 {
-                                    IntIdTarifaCree: Datos_IntIdTarifaCree,
-                                    StrDescripcion: Datos_StrDescripcion,
-                                    IntPorTar: Datos_IntPorTar,
-                                    IdSeguridad: Datos_IdSeguridad
+                                    IntIdTarifaCree: Datos_TarifaCree_IntIdTarifaCree,
+                                    StrDescripcion: Datos_TarifaCree_StrDescripcion,
+                                    IntPorTar: Datos_TarifaCree_IntPorTar,
+                                    IdSeguridad: Datos_TarifaCree_IdSeguridad
 
                                 }];
                 CodigoTarifasCreeGlobal = data.Datos.IntIdTarifaCree;
@@ -400,10 +400,10 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 
             var ObjTarifasCree = ({
 
-                IntIdTarifaCree: Datos_IntIdTarifaCree,
-                StrDescripcion: Datos_StrDescripcion,
-                IntPorTar: Datos_IntPorTar,
-                IdSeguridad: Datos_IdSeguridad
+                IntIdTarifaCree: Datos_TarifaCree_IntIdTarifaCree,
+                StrDescripcion: Datos_TarifaCree_StrDescripcion,
+                IntPorTar: Datos_TarifaCree_IntPorTar,
+                IdSeguridad: Datos_TarifaCree_IdSeguridad
 
             });
 
@@ -413,10 +413,10 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 
 
                                 {
-                                    IntIdTarifaCree: Datos_IntIdTarifaCree,
-                                    StrDescripcion: Datos_StrDescripcion,
-                                    IntPorTar: Datos_IntPorTar,
-                                    IdSeguridad: Datos_IdSeguridad
+                                    IntIdTarifaCree: Datos_TarifaCree_IntIdTarifaCree,
+                                    StrDescripcion: Datos_TarifaCree_StrDescripcion,
+                                    IntPorTar: Datos_TarifaCree_IntPorTar,
+                                    IdSeguridad: Datos_TarifaCree_IdSeguridad
                                 }
 
 
