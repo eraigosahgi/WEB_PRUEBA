@@ -2,16 +2,19 @@
 using HGICtrlAdministrativo.Productos;
 using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.Correos;
 using HGICtrlGeneral.Localizacion;
 using HGICtrlGeneral.PagosElectronicos;
 using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Enumerables.PagosElectronicos;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Web;
@@ -401,6 +404,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				documento.StrCCosto = parametros_empresa.TblCCostoDef;
 				documento.StrSubCCosto = parametros_empresa.TblSubCCostoDef;
 				documento.StrSucursal = parametros_empresa.TblSucursalesDef;
+				documento.StrClase = parametros_empresa.TblClasesDef;
 
 				TblEcommerceDoc ecommercedoc = _ecommerceDoc.Consultar(id_seguridad);
 
@@ -909,6 +913,11 @@ namespace HGICtrlAdministrativo.Ecommerce
 						documento_ecommerce.StrDataPagoE = JsonConvert.SerializeObject(ObjetoPago);
 						documento_ecommerce.IntEstadoPagoE = (short)ObjetoPago.IntPagoEstado;
 						documento_ecommerce = _ecommerceDoc.Actualizar(documento_ecommerce);
+
+						if (ObjetoPago.IntPagoEstado == EstadoPago.Aprobado.GetHashCode())
+						{
+							NotificacionCompra(documento_ecommerce, "");
+						}
 					}
 				}
 
@@ -920,6 +929,172 @@ namespace HGICtrlAdministrativo.Ecommerce
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
+
+
+		public void NotificacionCompra(TblEcommerceDoc documento_ecommerce, string ruta_tienda)
+		{
+			try
+			{
+				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas tbl_empresas = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+				Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
+				string destinatario_defecto = Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp");
+
+				TblEcommerceComprador datos_comprador = null;
+				if (!string.IsNullOrWhiteSpace(documento_ecommerce.StrDataComprador))
+					datos_comprador = JsonConvert.DeserializeObject<TblEcommerceComprador>(documento_ecommerce.StrDataComprador);
+
+				TblPasarelaPagosPI datos_pago = null;
+				if (!string.IsNullOrWhiteSpace(documento_ecommerce.StrDataPagoE))
+					datos_pago = JsonConvert.DeserializeObject<TblPasarelaPagosPI>(documento_ecommerce.StrDataPagoE);
+
+				List<ProductoEcommerce> carro_de_compras = null;
+				if (!string.IsNullOrWhiteSpace(documento_ecommerce.StrDataCarroCompras))
+					carro_de_compras = JsonConvert.DeserializeObject<List<ProductoEcommerce>>(documento_ecommerce.StrDataCarroCompras);
+
+				string tabla_detalles_html = string.Empty;
+
+				if (carro_de_compras != null)
+				{
+					tabla_detalles_html = "<table id=\"tabla_prq\" style=\"margin: 0 auto;\"> <caption style=\"padding-top: 12px; padding-bottom: 12px; text-align: center; background-color: #003057; color: white;\">Detalles del Pedido</caption> <tr> <th>Producto</th> <th>Referencia</th> <th>Talla</th> <th>Color</th> <th>Cantidad</th> </tr>";
+
+					foreach (var item in carro_de_compras)
+					{
+						string item_detalle_html = "<tr>";
+						item_detalle_html = item_detalle_html + "<td style=\"text-align:left\">" + item.CodigoProducto + "</td>";
+						item_detalle_html = item_detalle_html + "<td style=\"text-align:left\">" + item.DescripcionProducto + "</td>";
+						item_detalle_html = item_detalle_html + "<td style=\"text-align:left\">" + item.DescripcionTallaSeleccion + "</td>";
+						item_detalle_html = item_detalle_html + "<td style=\"text-align:left\">" + item.DescripcionColorSeleccion + "</td>";
+						item_detalle_html = item_detalle_html + "<td style=\"text-align:left\">" + string.Format("{0} {1}", item.CantidadProducto, item.CodigoUnidadPrincipal) + "</td>";
+						item_detalle_html = item_detalle_html + "</tr>";
+
+						tabla_detalles_html = tabla_detalles_html + item_detalle_html;
+					}
+
+					tabla_detalles_html = tabla_detalles_html + "</table>";
+
+				}
+
+				/*NOTIFICACIÓN CLIENTE*/
+				string ruta_plantilla_html_cliente = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_notificacion_cliente_hgi_store.html");
+				ruta_plantilla_html_cliente = string.Format("{0}", ruta_plantilla_html_cliente);
+
+				if (!string.IsNullOrWhiteSpace(ruta_plantilla_html_cliente))
+				{
+					FileInfo file = new FileInfo(ruta_plantilla_html_cliente);
+
+					string contenido_html = file.OpenText().ReadToEnd();
+
+					if (file != null)
+					{
+						List<DestinatarioEmail> lista_destinatario = new List<DestinatarioEmail>();
+
+						if (datos_comprador != null)
+						{
+							string nombre_cliente = string.Format("{0} {1}", datos_comprador.StrNombres, datos_comprador.StrApellidos);
+							contenido_html = contenido_html.Replace("{NombreCompletoCliente}", nombre_cliente);
+
+							DestinatarioEmail destinatario = new DestinatarioEmail();
+							destinatario.Email = datos_comprador.StrMail;
+							destinatario.Nombre = nombre_cliente;
+							destinatario.Tipo = TipoDestinatario.Para;
+							lista_destinatario.Add(destinatario);
+						}
+						else
+							contenido_html = contenido_html.Replace("{NombreCompletoCliente}", string.Empty);
+
+						if (documento_ecommerce.GuidDocumento.HasValue)
+							contenido_html = contenido_html.Replace("{NumeroPedido}", documento_ecommerce.IntDocumento.ToString());
+						else
+							contenido_html = contenido_html.Replace("{NumeroPedido}", "-");
+
+						if (datos_pago != null)
+						{
+							contenido_html = contenido_html.Replace("{ValorPedido}", datos_pago.IntValor.ToString("#,##0"));
+							contenido_html = contenido_html.Replace("{FechaPagoPedido}", datos_pago.DatFechaRegistro.ToString("yyyy-MM-dd"));
+							contenido_html = contenido_html.Replace("{FormaPagoPedido}", Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FormasPago>(datos_pago.IntPagoFormaPago)));
+						}
+						else
+						{
+							contenido_html = contenido_html.Replace("{ValorPedido}", "-");
+							contenido_html = contenido_html.Replace("{FechaPagoPedido}", "-");
+							contenido_html = contenido_html.Replace("{FormaPagoPedido}", "-");
+						}
+
+						if (!string.IsNullOrWhiteSpace(tabla_detalles_html))
+							contenido_html = contenido_html.Replace("{DetallesPedido}", tabla_detalles_html);
+						else
+							contenido_html = contenido_html.Replace("{DetallesPedido}", string.Empty);
+
+						contenido_html = contenido_html.Replace("{NombreEmpresa}", tbl_empresas.StrEmpresa);
+						contenido_html = contenido_html.Replace("{UrlTienda}", ruta_tienda);
+
+						if (lista_destinatario.Count > 0)
+							ctrl_mail.Enviar(tbl_empresas.IntIdEmpresa, tbl_empresas.StrNit, "Confirmación Pedido", contenido_html, string.Empty, lista_destinatario, null, true, destinatario_defecto, CodigosAplicativo.HGIEcommerce);
+					}
+				}
+
+				/*NOTIFICACIÓN VENDEDOR*/
+				string ruta_plantilla_html_vendedor = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_notificacion_vendedor_hgi_store.html");
+				ruta_plantilla_html_vendedor = string.Format("{0}", ruta_plantilla_html_vendedor);
+
+				if (!string.IsNullOrWhiteSpace(ruta_plantilla_html_vendedor))
+				{
+					FileInfo file = new FileInfo(ruta_plantilla_html_vendedor);
+
+					string contenido_html_vendedor = file.OpenText().ReadToEnd();
+
+					if (file != null)
+					{
+						List<DestinatarioEmail> lista_destinatario = new List<DestinatarioEmail>();
+
+						if (documento_ecommerce.GuidDocumento.HasValue)
+							contenido_html_vendedor = contenido_html_vendedor.Replace("{NumeroPedido}", documento_ecommerce.IntDocumento.ToString());
+
+						else
+							contenido_html_vendedor = contenido_html_vendedor.Replace("{NumeroPedido}", "-");
+
+						if (datos_pago != null)
+						{
+							contenido_html_vendedor = contenido_html_vendedor.Replace("{ValorPedido}", datos_pago.IntValor.ToString("#,##0"));
+							contenido_html_vendedor = contenido_html_vendedor.Replace("{FechaPagoPedido}", datos_pago.DatFechaRegistro.ToString("yyyy-MM-dd"));
+							contenido_html_vendedor = contenido_html_vendedor.Replace("{FormaPagoPedido}", Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FormasPago>(datos_pago.IntPagoFormaPago)));
+						}
+						else
+						{
+							contenido_html_vendedor = contenido_html_vendedor.Replace("{ValorPedido}", "-");
+							contenido_html_vendedor = contenido_html_vendedor.Replace("{FechaPagoPedido}", "-");
+							contenido_html_vendedor = contenido_html_vendedor.Replace("{FormaPagoPedido}", "-");
+						}
+
+						if (!string.IsNullOrWhiteSpace(tabla_detalles_html))
+							contenido_html_vendedor = contenido_html_vendedor.Replace("{DetallesPedido}", tabla_detalles_html);
+						else
+							contenido_html_vendedor = contenido_html_vendedor.Replace("{DetallesPedido}", string.Empty);
+
+						contenido_html_vendedor = contenido_html_vendedor.Replace("{NombreEmpresa}", tbl_empresas.StrEmpresa);
+						contenido_html_vendedor = contenido_html_vendedor.Replace("{UrlTienda}", ruta_tienda);
+
+						DestinatarioEmail destinatario = new DestinatarioEmail();
+						destinatario.Email = tbl_empresas.StrMail;
+						destinatario.Nombre = tbl_empresas.StrEmpresa;
+						destinatario.Tipo = TipoDestinatario.Para;
+						lista_destinatario.Add(destinatario);
+
+						if (lista_destinatario.Count > 0)
+							ctrl_mail.Enviar(tbl_empresas.IntIdEmpresa, tbl_empresas.StrNit, "Has Recibido un Pedido", contenido_html_vendedor, string.Empty, lista_destinatario, null, true, destinatario_defecto, CodigosAplicativo.HGIEcommerce);
+					}
+				}
+
+
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
 
 		#endregion
 

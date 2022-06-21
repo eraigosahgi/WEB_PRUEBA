@@ -122,7 +122,7 @@
 				allowSorting: false,
 				cellTemplate: function (container, options) {
 
-					var imagen_producto = $rootScope.GestionarImgPresentacion(options.data.Imagenes);
+					var imagen_producto = $rootScope.GestionarImgPresentacion(options.data.ImagenPresentacion);
 					$("<div>").append($("<img height='80px' width='100%' src='" + imagen_producto + "'>")).appendTo(container);
 				}
 			},
@@ -138,7 +138,7 @@
 						$("<div>").append($("<label class='font-size-sm text-muted'>Cód. " + options.data.CodigoProducto + "</label>")).appendTo(container);
 					}
 					if (options.data.TipoCodigoPrducto == 1 || options.data.TipoCodigoPrducto == 2) {
-						$("<div>").append($("<label class='font-size-sm text-muted'>Cód.Alterno: " + options.data.CodigoAlterno + "</label>")).appendTo(container);
+						$("<div>").append($("<label class='font-size-sm text-muted'>Cód. " + options.data.CodigoAlterno + "</label>")).appendTo(container);
 					}
 
 					if (options.data.ManejaLote == 1) {
