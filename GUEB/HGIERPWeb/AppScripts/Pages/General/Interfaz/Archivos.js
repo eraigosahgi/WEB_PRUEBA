@@ -223,7 +223,8 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
                     else if (Datos_Archivos_tabla_afectar = "TblPlanContableNIIF") {
 
 
-                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraPlandeCuentas.xls";
+                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraPlandeCuenta.xls";
+
 
                     }
 
@@ -274,7 +275,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
                             datos = datos.replaceAll("Resultado de la importación", "<br>");
                             //LoadSwalBasic('success', 'Resultado de la importación', datos, 'btn btn-success', 'Aceptar');
-                            LoadSwalConfirm('succes', 'Resultado de la importación', datos + '<br> <br>  <b> ¿Desea descargar el archivo?  ', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Buscarerrores);
+                            LoadSwalConfirm('success', 'Resultado de la importación', datos + '<br> <br>  <b> ¿Desea descargar el archivo?  ', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Buscarerrores);
 
                         });
 
