@@ -5,6 +5,7 @@ using HGICtrlUtilidades.Funciones;
 using HGICtrlUtilidades.ManejoDatos;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
+using HGIFe;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -13,6 +14,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+
 
 namespace HGICtrlFormatos
 {
@@ -96,7 +98,18 @@ namespace HGICtrlFormatos
 							throw new ApplicationException("El documento no contiene datos.");
 
 						break;
+					case TipoFormato.Causaciones:
 
+						ds = new DataSet();
+
+						//Obtiene los datos en BD						
+						data_documentos = GetSqlDetalleCausaciones(codigo_transaccion, numero_documento, "", cod_formato, false);
+						//Copia los datatable para insertar en el dataset
+						copy_documentos = data_documentos.Copy();
+						//inserta los DT en el DataSet
+						ds.Tables.Add(copy_documentos);
+						report.DataSource = ds;
+						break;
 					default:
 						break;
 				}
@@ -901,6 +914,39 @@ namespace HGICtrlFormatos
 			}
 		}
 
+		#endregion
+
+		#region Causaciones
+		public DataTable GetSqlDetalleCausaciones(string PTransaccion, long PDocumento, string PCondicion, int PFormato, bool PAgrupaDetalle)
+		{
+			string StrSql = "";
+			byte ImprimeCantidad0;
+			int GbytManejaInteres;
+			int ImprimeImagnes;
+
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			DataTable Lector = new DataTable();
+			Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+			GbytManejaInteres = Cl_FuncionesBD.GetTransaccionCampoInteger(PTransaccion, "IntManInteres", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
+			ImprimeCantidad0 = Cl_FuncionesBD.GetTransaccionCampoByte(PTransaccion, "IntImprimeCant0", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
+			ImprimeImagnes = Cl_FuncionesBD.GetFormatoCampoInteger(PFormato, "IntImprimeImagenes", conexion_sql);
+
+			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+			StrSql = Cl_FuncionesFormatos.GetSqlCausacion(PTransaccion, PDocumento, PFormato);
+
+			StrSql += PCondicion + Environment.NewLine;
+			// StrSql += " Order By cast(TblDetalleDocumentos.StrSerie as Integer)"
+			// StrSql += " Order By TblDetalleDocumentos.IntId"
+
+			DataTable dt = new DataTable();
+			var CMD = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+			dt = CMD.SelectSqlDataSet(StrSql, "Detalles").Tables["Detalles"];
+
+			return dt;
+		}
 		#endregion
 	}
 }
