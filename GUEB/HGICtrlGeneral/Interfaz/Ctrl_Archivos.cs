@@ -33,8 +33,11 @@ namespace HGICtrlGeneral.Interfaz
         {
             if (File.Exists(ruta))
                 return true;
+
             else
                 return false;
+
+
         }
 
         #endregion
@@ -151,12 +154,14 @@ namespace HGICtrlGeneral.Interfaz
                 string ruta = string.Format("{0}\\{1}\\{2}Log.txt", url_archivos, auth.Empresa_Identificacion, auth.App_Usuario);
 
                 //Eliminar el archivo
-                //if (ValidarExistencia(ruta))
-                //{
-                //    //borra el archivo indicado
-                //    FileInfo file = new FileInfo(ruta);
-                //    file.Delete();
-                //}
+
+                if (ValidarExistencia(ruta))
+                {
+                    //borra el archivo indicado
+                    FileInfo file = new FileInfo(ruta);
+                    file.Delete();
+                }
+
 
                 return ruta;
 
@@ -165,8 +170,10 @@ namespace HGICtrlGeneral.Interfaz
             {
                 string error = e.Message;
 
-                throw new ApplicationException(e.Message);
+                string prueba = "Reiniciar la página porque no se pudo eliminar el archivo txt.";
 
+                throw new ApplicationException(prueba);
+                //throw new ApplicationException(e.Message);
 
             }
 

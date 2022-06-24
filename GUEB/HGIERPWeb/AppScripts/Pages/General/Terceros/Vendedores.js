@@ -264,18 +264,18 @@ app.controller('ConsultaVendedoresController', function ConsultaVendedoresContro
 app.controller('GestionVendedoresController', function GestionVendedoresController($scope, $rootScope, $location, SrvVendedores, SrvComboTabla) {
     var
 
-    Datos_StrIdVendedor = "",
-    Datos_StrNombre = "",
-    Datos_StrCargo = "",
-    Datos_StrCedula = "",
-    Datos_StrSupervisor = "",
-    Datos_IntListaPrecios = "",
-    Datos_StrReferencia = "",
-    Datos_StrPwd = "",
-    Datos_IntEstado = 0;
-    Datos_StrVendDato1 = "",
-    Datos_StrSucursal = "",
-    Datos_IdSeguridad = "";
+    Datos_Vendedor_StrIdVendedor = "",
+    Datos_Vendedor_StrNombre = "",
+    Datos_Vendedor_StrCargo = "",
+    Datos_Vendedor_StrCedula = "",
+    Datos_Vendedor_StrSupervisor = "",
+    Datos_Vendedor_IntListaPrecios = "",
+    Datos_Vendedor_StrReferencia = "",
+    Datos_Vendedor_StrPwd = "",
+    Datos_Vendedor_IntEstado = 0;
+    Datos_Vendedor_StrVendDato1 = "",
+    Datos_Vendedor_StrSucursal = "",
+    Datos_Vendedor_IdSeguridad = "";
 
 
     var ValidarGestionVendedores = "ValidarGestionVendedores";
@@ -290,7 +290,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         tabIndex: 23101230,
         accessKey: "StrIdVendedor",
         onValueChanged: function (data) {
-            Datos_StrIdVendedor = data.value;
+            Datos_Vendedor_StrIdVendedor = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -316,7 +316,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         tabIndex: 23101231,
         name: "controlNombre",
         onValueChanged: function (data) {
-            Datos_StrNombre = data.value;
+            Datos_Vendedor_StrNombre = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionVendedores,
@@ -366,7 +366,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         tabIndex: 23101234,
         name: "Lista Precios",
         onValueChanged: function (data) {
-            Datos_IntListaPrecios = data.value;
+            Datos_Vendedor_IntListaPrecios = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionVendedores,
@@ -396,7 +396,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         tabIndex: 23101236,
         name: "Dato",
         onValueChanged: function (data) {
-            Datos_StrVendDato1 = data.value;
+            Datos_Vendedor_StrVendDato1 = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionVendedores,
@@ -427,7 +427,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         tabIndex: 23101238,
         name: "Clave",
         onValueChanged: function (data) {
-            Datos_StrPwd = data.value;
+            Datos_Vendedor_StrPwd = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionVendedores,
@@ -446,7 +446,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         text: 'Activo',
         onValueChanged: function (data) {
 
-            Datos_IntEstado = (data.value) ? 1 : 0;
+            Datos_Vendedor_IntEstado = (data.value) ? 1 : 0;
 
         }
     });
@@ -454,7 +454,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 
     //Botón guardar
     $("#BtnActualizarVendedor").dxButton({
-        tabIndex: 23101240,
+        tabIndex: 231012310,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -468,7 +468,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
     });
 
     $("#BtnCancelarVendedor").dxButton({
-        tabIndex: 23101241,
+        //tabIndex: 23101241,
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -485,14 +485,14 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         //Nuevo
         if (Proceso == "Nuevo") {
 
-            if (Datos_IntListaPrecios ==  "") {
+            if (Datos_Vendedor_IntListaPrecios ==  "") {
 
-                Datos_IntListaPrecios = 0
+                Datos_Vendedor_IntListaPrecios = 0
 
 
             } else {
 
-                $("#txtVendedores_ListaPr").dxNumberBox({ value: Datos_IntListaPrecios });
+                $("#txtVendedores_ListaPr").dxNumberBox({ value: Datos_Vendedor_IntListaPrecios });
 
             }
 
@@ -500,17 +500,17 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
             var ObjVendedores = ({
 
 
-                StrIdVendedor: Datos_StrIdVendedor,
-                StrNombre: Datos_StrNombre,
+                StrIdVendedor: Datos_Vendedor_StrIdVendedor,
+                StrNombre: Datos_Vendedor_StrNombre,
                 StrCargo: txt_hgi_txtMaestroVendedores_Cargo,
                 StrSupervisor: txt_hgi_txtMaestroVendedores_ReporteA,
-                IntListaPrecios: Datos_IntListaPrecios,
+                IntListaPrecios: Datos_Vendedor_IntListaPrecios,
                 StrReferencia: txt_hgi_txtMaestroVendedores_Referencia,
-                StrVendDato1: Datos_StrVendDato1,
+                StrVendDato1: Datos_Vendedor_StrVendDato1,
                 StrSucursal: txt_hgi_txtMaestroVendedores_Sucursal,
-                StrPwd: Datos_StrPwd,
-                IntEstado: Datos_IntEstado,
-                IdSeguridad: Datos_IdSeguridad
+                StrPwd: Datos_Vendedor_StrPwd,
+                IntEstado: Datos_Vendedor_IntEstado,
+                IdSeguridad: Datos_Vendedor_IdSeguridad
 
 
             });
@@ -552,30 +552,30 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         //Editar
         if (Proceso == "Editar") {
 
-            if (Datos_IntListaPrecios == "" || Datos_IntListaPrecios == undefined || Datos_IntListaPrecios == null) {
+            if (Datos_Vendedor_IntListaPrecios == "" || Datos_Vendedor_IntListaPrecios == undefined || Datos_Vendedor_IntListaPrecios == null) {
 
-                Datos_IntListaPrecios = 0
+                Datos_Vendedor_IntListaPrecios = 0
 
 
             } else {
 
-                $("#txtVendedores_ListaPr").dxNumberBox({ value: Datos_IntListaPrecios });
+                $("#txtVendedores_ListaPr").dxNumberBox({ value: Datos_Vendedor_IntListaPrecios });
 
             }
 
             var ObjVendedores = ({
 
-                StrIdVendedor: Datos_StrIdVendedor,
-                StrNombre: Datos_StrNombre,
+                StrIdVendedor: Datos_Vendedor_StrIdVendedor,
+                StrNombre: Datos_Vendedor_StrNombre,
                 StrCargo: txt_hgi_txtMaestroVendedores_Cargo,
                 StrSupervisor: txt_hgi_txtMaestroVendedores_ReporteA,
-                IntListaPrecios: Datos_IntListaPrecios,
+                IntListaPrecios: Datos_Vendedor_IntListaPrecios,
                 StrReferencia: txt_hgi_txtMaestroVendedores_Referencia,
-                StrVendDato1: Datos_StrVendDato1,
+                StrVendDato1: Datos_Vendedor_StrVendDato1,
                 StrSucursal: txt_hgi_txtMaestroVendedores_Sucursal,
-                StrPwd: Datos_StrPwd,
-                IntEstado: Datos_IntEstado,
-                IdSeguridad: Datos_IdSeguridad
+                StrPwd: Datos_Vendedor_StrPwd,
+                IntEstado: Datos_Vendedor_IntEstado,
+                IdSeguridad: Datos_Vendedor_IdSeguridad
 
             });
 

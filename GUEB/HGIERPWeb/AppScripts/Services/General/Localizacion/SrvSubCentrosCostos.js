@@ -24,6 +24,18 @@ app.service('SrvSubCentrosCostos', function ($http, $location, $q) {
         });
     }
 
+    //Consultar por código
+    this.ObtenerPorCodigo = function (codigo_objeto) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/SubCentrosCostos/ConsultarPorCodigo?codigo_objeto=' + codigo_objeto).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+
+
     //Guardar Clase
     this.Guardar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/SubCentrosCostos/Insertar/', data: datos, method: 'Post' }).then(function (response) {

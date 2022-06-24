@@ -105,22 +105,24 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
                 var archivos = _archivos.GuardarArchivo(obj_generar.tabla_afectar, obj_generar.ruta_archivo, Guid.NewGuid());
 
-                ////Eliminar Archivo txt
+
+                HGIErp.Ctrl_Administrativo administrativo = new HGIErp.Ctrl_Administrativo();
+
+                try
+                {
+                    //Se llena variables globales necesarias para los procesos del ERP
+                    administrativo.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                }
+                catch (ExcepcionHgi e)
+                {
+                }
+
+                //Eliminar Archivo txt
                 var localFilePath = _archivos.ArchivoLog();
 
 
-				HGIErp.Ctrl_Administrativo administrativo = new HGIErp.Ctrl_Administrativo();
 
-				try
-				{
-					//Se llena variables globales necesarias para los procesos del ERP
-					administrativo.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-				}
-				catch (ExcepcionHgi e)
-				{					
-				}
-
-				proceso_admin.ImportarMaestros(obj_generar.Actualiza, obj_generar.tabla_afectar, archivos, ref Mensaje);
+                proceso_admin.ImportarMaestros(obj_generar.Actualiza, obj_generar.tabla_afectar, archivos, ref Mensaje);
 
 
                 //Recomendacion: eliminar el archivo excel que se guardo en el server para el proceso de importacion, para que el server no se llene de archivos
@@ -146,8 +148,10 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                 string archivo_log = string.Format(@"{0}log.txt", auth.App_Usuario);
                 string ruta_log = string.Format(@"{0}\{1}", directorio, archivo_log);
 
+
                 if (File.Exists(ruta_log))
                 {
+
 
                     var archivoss = _archivos.RutaPublica();
 
@@ -172,8 +176,6 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                     return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
 
                 }
-
-
 
                 return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
 
@@ -233,9 +235,14 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                 var Archivo = string.Format("{0}Log.txt", auth.App_Usuario);
 
                 result.Content.Headers.ContentDisposition.FileName = Archivo;
+
             }
 
+            //localFilePath = _archivos.ArchivoLog();
+
             return result;
+
+
         }
 
 

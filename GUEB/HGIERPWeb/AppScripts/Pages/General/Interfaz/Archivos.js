@@ -223,7 +223,9 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
                     else if (Datos_Archivos_tabla_afectar = "TblPlanContableNIIF") {
 
 
-                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraPlandeCuenta.xls";
+                        //link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraPlandeCuenta.xls";
+
+                        link_manual.href = "../../EstructuraArchivos/EstructuraPlandeCuenta.xls";
 
 
                     }

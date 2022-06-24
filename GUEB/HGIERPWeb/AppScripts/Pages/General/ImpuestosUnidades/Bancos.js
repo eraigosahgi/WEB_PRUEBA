@@ -334,7 +334,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     /*Campos del maestro con sus validaciones*/
     $("#txtBancos_Codigo").dxTextBox({
-        tabIndex: 0,
+        tabIndex: 23101490,
         accessKey: "StrIdBanco",
         onValueChanged: function (data) {
             Datos_Bancos_StrIdBanco = data.value;
@@ -360,7 +360,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
 
     $("#txtBancos_Descripcion").dxTextBox({
-        tabIndex: 1,
+        tabIndex: 23101491,
         name: "controlDescripcion",
         onValueChanged: function (data) {
             Datos_Bancos_StrDescripcion = data.value;
@@ -378,7 +378,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
     /////////////// Bancos //////////////////
 
     $("#txtBancos_Consecutivo").dxNumberBox({
-        tabIndex: 2,
+        tabIndex: 23101492,
         name: "Consecutivo",
         onValueChanged: function (data) {
             Datos_Bancos_IntConsecutivo = data.value;
@@ -395,7 +395,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
 
     $("#txtBancos_AutoIncremento").dxCheckBox({
-        tabIndex: 3,
+        tabIndex: 23101493,
         text: 'AutoIncremento',
         onValueChanged: function (data) {
             if (data.value == true)
@@ -411,7 +411,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         Nombre: 'CuentaPCGA',
         urlapi: '/api/PlanContable/ConsultarPCGA?cuenta_movimiento=true&valida_permiso=false',
         ValidarVacio: true,
-        index: 4,
+        index: 23101494,
         LargoCodigo: 4,
         LargoTexto: 8,
         Grupo_Validacion: ValidarGestionBancos,
@@ -423,7 +423,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         Nombre: 'CuentaNIIF',
         urlapi: '/api/PlanContable/ConsultarNIIF?cuenta_movimiento=true&valida_permiso=false',
         ValidarVacio: true,
-        index: 5,
+        index: 23101495,
         LargoCodigo: 4,
         LargoTexto: 8,
         Grupo_Validacion: ValidarGestionBancos,
@@ -436,7 +436,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     SrvDatosFijos.ConsultarTipoBancos().then(function (Datos) {
         $("#txtBancos_Tipo").dxSelectBox({
-            tabIndex: 6,
+            tabIndex: 23101496,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
@@ -452,7 +452,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
 
     $("#txtBancos_NroCuenta").dxNumberBox({
-        tabIndex: 7,
+        tabIndex: 23101497,
         name: "Número Cuenta",
         onValueChanged: function (data) {
             Datos_Bancos_StrNumCuenta = data.value;
@@ -473,7 +473,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         Nombre: 'txtMaestroBancos_EntidadFin',
         urlapi: 'api/EntidadesFinancieras/Consultar?cuenta_movimiento=true&valida_permiso=false',
         ValidarVacio: true,
-        index: 8,
+        index: 23101498,
         LargoCodigo: 4,
         LargoTexto: 8,
         Grupo_Validacion: "ValidarGestionBancos"
@@ -486,8 +486,9 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         Titulo: "Tercero",
         Nombre: 'txtMaestroBancos_Tercero',
         urlapi: 'api/Terceros/Consultar?cuenta_movimiento=true&valida_permiso=false',
+        Nombre_Function: "TeclaEnterBancos_Tercero();",
         ValidarVacio: true,
-        index: 9,
+        index: 23101499,
         LargoCodigo: 4,
         LargoTexto: 8,
         Grupo_Validacion: "ValidarGestionBancos"
@@ -499,7 +500,8 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     SrvDatosFijos.ConsultarTiposBancos().then(function (Datos) {
         $("#txtBancos_Formato").dxSelectBox({
-            tabIndex: 10,
+            tabIndex: 231014910,
+            name: "controlFormato",
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
@@ -519,7 +521,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         Nombre: 'txtMaestroBancos_CCosto',
         urlapi: 'api/CentrosCostos/Consultar?cuenta_movimiento=true&valida_permiso=false',
         ValidarVacio: true,
-        index: 11,
+        index: 231014911,
         LargoCodigo: 4,
         LargoTexto: 8,
         Grupo_Validacion: "ValidarGestionBancos"
@@ -530,8 +532,8 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     //// RED
 
-    $("#txtRed").dxRadioGroup({
-        tabIndex: 12,
+    $("#txtBancos_Red").dxRadioGroup({
+        tabIndex: 231014912,
         items: datos_bancos_IntAch,
         layout: "vertical",
         displayExpr: "Descripcion",
@@ -540,7 +542,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             Datos_Bancos_IntAch = data.value;
         },
         onContentReady: function (e) {
-            $('#txtRed').keydown(function (data) {
+            $('#txtBancos_Red').keydown(function (data) {
                 if (data.keyCode == 13 || data.keyCode == 113) {
                     $("#BtnActualizarBanco").focus();
                 }
@@ -552,7 +554,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     //Botón guardar
     $("#BtnActualizarBanco").dxButton({
-        tabIndex: 13,
+        tabIndex: 231014913,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -566,7 +568,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
     });
 
     $("#BtnCancelarBanco").dxButton({
-        tabIndex: 14,
+        tabIndex: 231014914,
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -779,8 +781,8 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         Set_txtMaestroBancos_Tercero(data.StrTercero);
         $("#txtBancos_Formato").dxSelectBox({ value: data.IntFormatoEgreso });
         Set_txtMaestroBancos_CCosto(data.StrCCosto);
-        $("#txtRed").dxRadioGroup({ value: data.IntAch });
-        //$("#txtRed").dxRadioGroup({ value: Datos_Bancos_IntAch[SeleccionarItem(Datos_Bancos_IntAch, data.IntAch)].Codigo });
+        $("#txtBancos_Red").dxRadioGroup({ value: data.IntAch });
+        //$("#txtBancos_Red").dxRadioGroup({ value: Datos_Bancos_IntAch[SeleccionarItem(Datos_Bancos_IntAch, data.IntAch)].Codigo });
 
 
 
@@ -819,7 +821,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         Set_txtMaestroBancos_Tercero("");
         $("#txtBancos_Formato").dxSelectBox({ value: "" });
         Set_txtMaestroBancos_CCosto("");
-        $("#txtRed").dxRadioGroup({ value: "" });
+        $("#txtBancos_Red").dxRadioGroup({ value: "" });
 
 
         Proceso = "Nuevo";
@@ -1029,7 +1031,26 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
 
 
+    $scope.TeclaEnterBancos_TerceroCtrl = function (data) {
+        setTimeout(function () {
+            //Enviamos el foco a la descripción del registro
+            $('input[name="controlFormato"]').focus();
+        }, 500);
+    }
+
+
+
+
+
 });
+
+//Tecla Enter Bodegas
+function TeclaEnterBancos_Tercero() {
+    angular.element('#GestionBancosController').scope().TeclaEnterBancos_TerceroCtrl();
+}
+
+
+
 
 
 

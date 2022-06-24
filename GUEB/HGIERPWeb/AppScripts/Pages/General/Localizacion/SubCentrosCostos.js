@@ -250,9 +250,10 @@ app.controller('ConsultaSubCentrosCostosController', function ConsultaSubCentros
 
 //Controlador de gestión del SubCentro de Costo
 app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCostosController($scope, $rootScope, $location, SrvSubCentrosCostos) {
-    var Datos_StrIdSubCCosto;
-    var Datos_StrDescripcion;
-    var Datos_IntEstado;
+    var Datos_SubCentroCosto_StrIdSubCCosto;
+    var Datos_SubCentroCosto_StrDescripcion;
+    var Datos_SubCentroCosto_IntEstado,
+        Datos_SubCentroCosto_IdSeguridad = "";
 
     var ValidarGestionSubCentrosCostos = "ValidarGestionSubCentrosCostos";
     $("#summary_SubCentrosCostos").dxValidationSummary(
@@ -264,7 +265,7 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
         tabIndex: 23101390,
         accessKey: "StrIdSubCCosto",
         onValueChanged: function (data) {
-            Datos_StrIdSubCCosto = data.value;
+            Datos_SubCentroCosto_StrIdSubCCosto = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -290,7 +291,7 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
         tabIndex: 23101391,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_SubCentroCosto_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionSubCentrosCostos,
@@ -314,7 +315,7 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
                 data.value = 1;
             else
                 data.value = 0;
-            Datos_IntEstado = data.value;
+            Datos_SubCentroCosto_IntEstado = data.value;
         }
     });
 
@@ -347,86 +348,94 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
     });
 
     //Guardar SubCentroCosto
+
+
     function GuardarSubCentroCosto() {
-        //Nuevo
-        if (Proceso == "Nuevo") {
-            var ObjSubCentroCosto = ({
-                StrIdSubCCosto: Datos_StrIdSubCCosto,
-                StrDescripcion: Datos_StrDescripcion,
-                IntEstado: Datos_IntEstado,
+        SrvSubCentrosCostos.Obtener(CodigoSubCentroCostoGlobal).then(function (data) {
 
-            });
+            //Nuevo
+            if (Proceso == "Nuevo") {
+                var ObjSubCentroCosto = ({
+                    StrIdSubCCosto: Datos_SubCentroCosto_StrIdSubCCosto,
+                    StrDescripcion: Datos_SubCentroCosto_StrDescripcion,
+                    IntEstado: Datos_SubCentroCosto_IntEstado,
+                    IdSeguridad: data.Datos.IdSeguridad
 
-            SrvSubCentrosCostos.Guardar(ObjSubCentroCosto).then(function (data) {
+                });
 
-
-                var NuevoSubCentroCosto = [
-								{
-								    StrIdSubCCosto: Datos_StrIdSubCCosto,
-								    StrDescripcion: Datos_StrDescripcion,
-								    IntEstado: Datos_IntEstado,
-
-								}];
-                CodigoSubCentroCostoGlobal = data.Datos.StrIdSubCCosto;
-                $rootScope.cargarSubCentrosCostos(NuevoSubCentroCosto);
-                FocoRegistro(data.Datos.StrIdSubCCosto);
-                $("#gridSubCentrosCostos").dxDataGrid("instance").refresh();
-                $("#gridSubCentrosCostos").dxDataGrid("instance").focus();
-
-                //Cierro la vista modal
-                //cerrarModal('modal_SubCentrosCostos');
-                $("#PnlGridSubCentrosCostos").show();
-                $("#PnlGestionSubCentrosCostos").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-            }, function (response) {
-                $('#txtSubCentroCosto_Codigo').focus();
-            });
-        }
-        //Editar
-        if (Proceso == "Editar") {
-
-            var ObjSubCentroCosto = ({
-                StrIdSubCCosto: Datos_StrIdSubCCosto,
-                StrDescripcion: Datos_StrDescripcion,
-                IntEstado: Datos_IntEstado,
-
-            });
-
-            SrvSubCentrosCostos.Editar(ObjSubCentroCosto, CodigoSubCentroCostoGlobal).then(function (data) {
-
-                var SubCentroCostoActualizado =
+                SrvSubCentrosCostos.Guardar(ObjSubCentroCosto).then(function (data) {
 
 
-								{
-								    StrIdSubCCosto: Datos_StrIdSubCCosto,
-								    StrDescripcion: Datos_StrDescripcion,
-								    IntEstado: Datos_IntEstado,
+                    var NuevoSubCentroCosto = [
+                                    {
+                                        StrIdSubCCosto: Datos_SubCentroCosto_StrIdSubCCosto,
+                                        StrDescripcion: Datos_SubCentroCosto_StrDescripcion,
+                                        IntEstado: Datos_SubCentroCosto_IntEstado,
+                                        IdSeguridad: data.Datos.IdSeguridad
 
-								}
+                                    }];
+                    CodigoSubCentroCostoGlobal = data.Datos.StrIdSubCCosto;
+                    $rootScope.cargarSubCentrosCostos(NuevoSubCentroCosto);
+                    FocoRegistro(data.Datos.StrIdSubCCosto);
+                    $("#gridSubCentrosCostos").dxDataGrid("instance").refresh();
+                    $("#gridSubCentrosCostos").dxDataGrid("instance").focus();
+
+                    //Cierro la vista modal
+                    //cerrarModal('modal_SubCentrosCostos');
+                    $("#PnlGridSubCentrosCostos").show();
+                    $("#PnlGestionSubCentrosCostos").hide();
+                    LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                }, function (response) {
+                    $('#txtSubCentroCosto_Codigo').focus();
+                });
+            }
+            //Editar
+            if (Proceso == "Editar") {
+
+                var ObjSubCentroCosto = ({
+                    StrIdSubCCosto: Datos_SubCentroCosto_StrIdSubCCosto,
+                    StrDescripcion: Datos_SubCentroCosto_StrDescripcion,
+                    IntEstado: Datos_SubCentroCosto_IntEstado,
+                    IdSeguridad: data.Datos.IdSeguridad
+
+                });
+
+                SrvSubCentrosCostos.Editar(ObjSubCentroCosto, CodigoSubCentroCostoGlobal).then(function (data) {
+
+                    var SubCentroCostoActualizado =
+
+
+                                    {
+                                        StrIdSubCCosto: Datos_SubCentroCosto_StrIdSubCCosto,
+                                        StrDescripcion: Datos_SubCentroCosto_StrDescripcion,
+                                        IntEstado: Datos_SubCentroCosto_IntEstado,
+                                        IdSeguridad: data.Datos.IdSeguridad
+
+                                    }
 
 
 
-                //Si solo cambio datos del SubCentro de Costo, entonces solo hacemos update
-                AlmacenSubCentrosCostos.push([{
-                    type: "update",
-                    key: data.Datos.StrIdSubCCosto,
-                    data: SubCentroCostoActualizado
-                }]);
+                    //Si solo cambio datos del SubCentro de Costo, entonces solo hacemos update
+                    AlmacenSubCentrosCostos.push([{
+                        type: "update",
+                        key: data.Datos.StrIdSubCCosto,
+                        data: SubCentroCostoActualizado
+                    }]);
 
-                limpiarSubCentroCosto();
-                FocoRegistro(data.Datos.StrIdSubCCosto);
-                $("#gridSubCentrosCostos").dxDataGrid("instance").refresh();
-                $("#gridSubCentrosCostos").dxDataGrid("instance").focus();
-                //Cierro la vista modal				
-                //cerrarModal('modal_SubCentrosCostos');
-                $("#PnlGridSubCentrosCostos").show();
-                $("#PnlGestionSubCentrosCostos").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-            }, function (response) {
-                $('#txtSubCentroCosto_Codigo').focus();
-            });
-        }
-
+                    limpiarSubCentroCosto();
+                    FocoRegistro(data.Datos.StrIdSubCCosto);
+                    $("#gridSubCentrosCostos").dxDataGrid("instance").refresh();
+                    $("#gridSubCentrosCostos").dxDataGrid("instance").focus();
+                    //Cierro la vista modal				
+                    //cerrarModal('modal_SubCentrosCostos');
+                    $("#PnlGridSubCentrosCostos").show();
+                    $("#PnlGestionSubCentrosCostos").hide();
+                    LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                }, function (response) {
+                    $('#txtSubCentroCosto_Codigo').focus();
+                });
+            }
+        })
     }
 
 

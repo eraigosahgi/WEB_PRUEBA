@@ -1260,6 +1260,7 @@
     <Content Include="global_assets\scss\_bootstrap\_variables.scss" />
     <Content Include="global_assets\scss\_config.scss" />
     <Content Include="Manuales\ManualUsuarioHappgiNomina.pdf" />
+    <Content Include="EstructuraArchivos\EstructuraPlandeCuenta.xls" />
     <None Include="Properties\PublishProfiles\Happgi.pubxml" />
     <Content Include="Producto.html" />
     <Content Include="RutasEcommerce.json" />
@@ -3525,7 +3526,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53325/</IISUrl>
+          <IISUrl>http://localhost:55619/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

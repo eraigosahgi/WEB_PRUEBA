@@ -22,16 +22,16 @@ AlmacenTerceros = new DevExpress.data.ArrayStore({
 });
 
 
-var Datos_IntIdEmpresa,
-	Datos_StrEmpresa,
-	Datos_StrEAN,
-	Datos_StrFax,
-	Datos_StrMail,
-	Datos_StrNit,
-	Datos_StrSerialCloudServices,
-	Datos_StrSerialFacturaE,
-	Datos_StrTelefono,
-	Datos_StrWeb,
+var Datos_Empresa_IntIdEmpresa,
+	Datos_Empresa_StrEmpresa,
+	Datos_Empresa_StrEAN,
+	Datos_Empresa_StrFax,
+	Datos_Empresa_StrMail,
+	Datos_Empresa_StrNit,
+	Datos_Empresa_StrSerialCloudServices,
+	Datos_Empresa_StrSerialFacturaE,
+	Datos_Empresa_StrTelefono,
+	Datos_Empresa_StrWeb,
 	Proceso = "Nuevo";
 
 
@@ -240,27 +240,27 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 
 
 var Datos_Empresa_Codigo,
-	Datos_Descripcion,
-	Datos_Identificacion,
-	Datos_Dv,
-	Datos_Direccion,
-	Datos_StrTelefono,
-	Datos_Fax,
-	Datos_Web,
-	Datos_Email,
-	Datos_Ean,
-	Datos_SerialFE,
-	Datos_SerialCloud,
-	Datos_Resp05,
-	Datos_Resp07,
-	Datos_Resp09,
-	Datos_Resp13,
-	Datos_Resp15,
-	Datos_Resp35,
-	Datos_Apl1,
-	Datos_Apl2,
-	Datos_Apl3,
-	Datos_Apl4
+	Datos_Empresa_Descripcion,
+	Datos_Empresa_Identificacion,
+	Datos_Empresa_Dv,
+	Datos_Empresa_Direccion,
+	Datos_Empresa_StrTelefono,
+	Datos_Empresa_Fax,
+	Datos_Empresa_Web,
+	Datos_Empresa_Email,
+	Datos_Empresa_Ean,
+	Datos_Empresa_SerialFE,
+	Datos_Empresa_SerialCloud,
+	Datos_Empresa_Resp05,
+	Datos_Empresa_Resp07,
+	Datos_Empresa_Resp09,
+	Datos_Empresa_Resp13,
+	Datos_Empresa_Resp15,
+	Datos_Empresa_Resp35,
+	Datos_Empresa_Apl1,
+	Datos_Empresa_Apl2,
+	Datos_Empresa_Apl3,
+	Datos_Empresa_Apl4
 
 
 
@@ -296,7 +296,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
                     if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
-                        $("#txtEmpresa_Resp35").dxCheckBox({ tabIndex: 101511022 });
+                        $("#txtEmpresa_Resp35").dxCheckBox({ tabIndex: 23101512 });
 
                         $('#txtEmpresa_Resp35').keydown(function (data) {
                             if (data.keyCode == 13 || data.keyCode == 113) {
@@ -306,7 +306,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                         });
 
 
-                        $("#BtnGuardarEmpresa").dxButton({ tabIndex: 101511023 });
+                        $("#BtnGuardarEmpresa").dxButton({ tabIndex: 23101513 });
                     }
 
 
@@ -323,7 +323,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 
     $("#txtEmpresa_Id").dxTextBox({
-        tabIndex: 101511001,
+        tabIndex: 23101511,
         name: "controlTxtEmpresa_Codigo",
         onValueChanged: function (data) {
             Datos_Empresa_Codigo = data.value;
@@ -343,10 +343,10 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
     });
 
     $("#txtEmpresa_Descripcion").dxTextBox({
-        tabIndex: 101511002,
-        name: "controltxtEmpresa_Descripcion",
+        tabIndex: 23101512,
+        name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_Descripcion = data.value;
+            Datos_Empresa_Descripcion = data.value;
         }
     });
 
@@ -354,7 +354,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         Nombre: 'TipoId',
         urlapi: 'api/DatosFijos/TipoIdentificacion/',
         ValidarVacio: true,
-        index: 101511003,
+        index: 23101513,
         LargoCodigo: 3,
         LargoTexto: 9,
     }).then(function (Datos) {
@@ -364,39 +364,39 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 
     $("#txtEmpresa_Identificacion").dxTextBox({
-        tabIndex: 101511004,
+        tabIndex: 23101514,
         name: "controltxtEmpresa_Identificacion",
         onValueChanged: function (data) {
-            Datos_Identificacion = data.value;
-            if (Datos_Identificacion != "" && Datos_Identificacion != undefined) {
+            Datos_Empresa_Identificacion = data.value;
+            if (Datos_Empresa_Identificacion != "" && Datos_Empresa_Identificacion != undefined) {
                 CalcularDV();
             }
         }
     });
 
     $("#txtEmpresa_Dv").dxTextBox({
-        //tabIndex: 101511005,
+        //tabIndex: 23101515,
         disabled: true,
         name: "controltxtEmpresa_Dv",
         onValueChanged: function (data) {
-            Datos_Dv = data.value;
+            Datos_Empresa_Dv = data.value;
         }
     });
 
     $("#txtEmpresa_Direccion").dxTextBox({
-        tabIndex: 101511005,
+        tabIndex: 23101515,
         name: "controltxtEmpresa_Direccion",
         onValueChanged: function (data) {
-            Datos_Direccion = data.value;
+            Datos_Empresa_Direccion = data.value;
         }
     });
 
 
     $("#txtEmpresa_Telefono").dxTextBox({
-        tabIndex: 101511006,
+        tabIndex: 23101516,
         name: "controltxtEmpresa_Telefono",
         onValueChanged: function (data) {
-            Datos_StrTelefono = data.value;
+            Datos_Empresa_StrTelefono = data.value;
         }
     });
 
@@ -405,7 +405,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         Nombre: 'TipoPersona',
         urlapi: '/api/DatosFijos/TipoPersona/',
         ValidarVacio: true,
-        index: 101511007,
+        index: 23101517,
         LargoCodigo: 3,
         LargoTexto: 9,
     }).then(function (Datos) {
@@ -413,20 +413,20 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
     });
 
     $("#txtEmpresa_Fax").dxTextBox({
-        tabIndex: 101511008,
+        tabIndex: 23101518,
         name: "controltxtEmpresa_Fax",
         onValueChanged: function (data) {
-            Datos_Fax = data.value;
+            Datos_Empresa_Fax = data.value;
         }
     });
 
 
 
     $("#txtEmpresa_Web").dxTextBox({
-        tabIndex: 101511009,
+        tabIndex: 23101519,
         name: "controltxtEmpresa_Web",
         onValueChanged: function (data) {
-            Datos_StrWeb = data.value;
+            Datos_Empresa_StrWeb = data.value;
         }
     });
 
@@ -434,7 +434,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         Nombre: 'Ciudades',
         urlapi: '/api/Ciudades/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        index: 101511010,
+        index: 231015120,
         LargoCodigo: 3,
         LargoTexto: 9,
         Grupo_Validacion: GrupoValidarEmpresaGestion
@@ -443,10 +443,10 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
     });
 
     $("#txtEmpresa_Email").dxTextBox({
-        tabIndex: 101511011,
+        tabIndex: 231015121,
         name: "controltxtEmpresa_Email",
         onValueChanged: function (data) {
-            Datos_Email = data.value;
+            Datos_Empresa_Email = data.value;
         }
     }).dxValidator({
         validationGroup: GrupoValidarEmpresaGestion,
@@ -457,10 +457,10 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
     });
 
     $("#txtEmpresa_Ean").dxTextBox({
-        tabIndex: 101511012,
+        tabIndex: 231015112,
         name: "controltxtEmpresa_Ean",
         onValueChanged: function (data) {
-            Datos_Ean = data.value;
+            Datos_Empresa_Ean = data.value;
         }
     });
 
@@ -469,7 +469,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         Nombre: 'ActividadEconomica',
         urlapi: '/api/ActividadesEconomicas/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        index: 101511013,
+        index: 231015113,
         LargoCodigo: 3,
         LargoTexto: 9,
         Grupo_Validacion: GrupoValidarEmpresaGestion
@@ -480,18 +480,18 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 
     $("#txtEmpresa_Serial").dxTextBox({
-        tabIndex: 101511014,
+        tabIndex: 231015114,
         name: "controltxtEmpresa_Serial",
         onValueChanged: function (data) {
-            Datos_SerialFE = data.value;
+            Datos_Empresa_SerialFE = data.value;
         }
     });
 
     $("#txtEmpresa_Serial_Cloud").dxTextBox({
-        tabIndex: 101511015,
+        tabIndex: 231015115,
         name: "controltxtEmpresa_Serial_Cloud",
         onValueChanged: function (data) {
-            Datos_SerialCloud = data.value;
+            Datos_Empresa_SerialCloud = data.value;
         }
     });
 
@@ -500,7 +500,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         Nombre: 'RegimenVentas',
         urlapi: 'api/RegimenVentas/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        index: 101511016,
+        index: 231015116,
         LargoCodigo: 3,
         LargoTexto: 9,
     }).then(function (Datos) {
@@ -508,64 +508,64 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
     });
 
     $("#txtEmpresa_Resp05").dxCheckBox({
-        tabIndex: 101511017,
+        tabIndex: 231015117,
         value: false,
         text: '05 - Impto. renta y compl. régimen ordinario',
         onValueChanged: function (data) {
 
-            Datos_Resp05 = (data.value) ? 1 : 0;
+            Datos_Empresa_Resp05 = (data.value) ? 1 : 0;
 
         }
     });
 
     $("#txtEmpresa_Resp07").dxCheckBox({
-        tabIndex: 101511018,
+        tabIndex: 231015118,
         value: false,
         text: '07 - Retención en la fuente a título de renta',
         onValueChanged: function (data) {
-            Datos_Resp07 = (data.value) ? 1 : 0;
+            Datos_Empresa_Resp07 = (data.value) ? 1 : 0;
         }
     });
 
     $("#txtEmpresa_Resp09").dxCheckBox({
-        tabIndex: 101511019,
+        tabIndex: 231015119,
         value: false,
         text: '09 - Retención en la fuente en el IVA',
         onValueChanged: function (data) {
-            Datos_Resp09 = (data.value) ? 1 : 0;
+            Datos_Empresa_Resp09 = (data.value) ? 1 : 0;
         }
     });
 
     $("#txtEmpresa_Resp13").dxCheckBox({
-        tabIndex: 101511020,
+        //tabIndex: 23101520,
         value: false,
         text: '13 - Gran Contribuyente',
         onValueChanged: function (data) {
-            Datos_Resp13 = (data.value) ? 1 : 0;
+            Datos_Empresa_Resp13 = (data.value) ? 1 : 0;
         }
     });
 
     $("#txtEmpresa_Resp15").dxCheckBox({
-        tabIndex: 101511021,
+        tabIndex: 23101521,
         value: false,
         text: '15 - Auto Retenedor',
         onValueChanged: function (data) {
-            Datos_Resp15 = (data.value) ? 1 : 0;
+            Datos_Empresa_Resp15 = (data.value) ? 1 : 0;
         }
     });
 
     $("#txtEmpresa_Resp35").dxCheckBox({
-        tabIndex: 101511022,
+        tabIndex: 23101522,
         value: false,
         text: '35 - Impuesto sobre la renta para la equidad CREE',
         onValueChanged: function (data) {
-            Datos_Resp35 = (data.value) ? 1 : 0;
+            Datos_Empresa_Resp35 = (data.value) ? 1 : 0;
         }
     });
 
     //Botoón guardar
     $("#BtnGuardarEmpresa").dxButton({
-        tabIndex: 101511023,
+        tabIndex: 23101523,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -623,7 +623,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 
     function CalcularDV() {
-        SrvTerceros.ObtenerDv(Datos_Identificacion).then(function (response) {
+        SrvTerceros.ObtenerDv(Datos_Empresa_Identificacion).then(function (response) {
             $("#txtEmpresa_Dv").dxTextBox({
                 value: response.dv
             });
@@ -639,29 +639,29 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                 IntApl2: 0,
                 IntApl3: 0,
                 IntApl4: 0,
-                IntAutoRetenedor: Datos_Resp15,
+                IntAutoRetenedor: Datos_Empresa_Resp15,
                 IntIdEmpresa: Datos_Empresa_Codigo,
-                IntGranContribuyente: Datos_Resp13,
+                IntGranContribuyente: Datos_Empresa_Resp13,
                 IntRegimen: txt_hgi_RegimenVentas,
-                IntResp05: Datos_Resp05,
-                IntResp07: Datos_Resp07,
-                IntResp09: Datos_Resp09,
-                IntResp35: Datos_Resp35,
+                IntResp05: Datos_Empresa_Resp05,
+                IntResp07: Datos_Empresa_Resp07,
+                IntResp09: Datos_Empresa_Resp09,
+                IntResp35: Datos_Empresa_Resp35,
                 IntTipoPersona: txt_hgi_TipoPersona,
                 StrActividad: txt_hgi_ActividadEconomica,
                 StrCiudad: txt_hgi_Ciudades,
-                StrDireccion: Datos_Direccion,
-                StrDV: Datos_Dv,
-                StrEan: Datos_Ean,
-                StrEmpresa: Datos_Descripcion,
-                StrFax: Datos_Fax,
-                StrMail: Datos_Email,
-                StrNit: Datos_Identificacion,
-                StrSerialCloudServices: Datos_SerialCloud,
-                StrSerialFacturaE: Datos_SerialFE,
-                StrTelefono: Datos_StrTelefono,
+                StrDireccion: Datos_Empresa_Direccion,
+                StrDV: Datos_Empresa_Dv,
+                StrEan: Datos_Empresa_Ean,
+                StrEmpresa: Datos_Empresa_Descripcion,
+                StrFax: Datos_Empresa_Fax,
+                StrMail: Datos_Empresa_Email,
+                StrNit: Datos_Empresa_Identificacion,
+                StrSerialCloudServices: Datos_Empresa_SerialCloud,
+                StrSerialFacturaE: Datos_Empresa_SerialFE,
+                StrTelefono: Datos_Empresa_StrTelefono,
                 StrTipoId: txt_hgi_TipoId,
-                StrWeb: Datos_Web,
+                StrWeb: Datos_Empresa_Web,
             });
 
             SrvEmpresas.Guardar(ObjEmpresa).then(function (data) {
@@ -718,33 +718,33 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         if (Proceso == "Editar") {
 
             var ObjEmpresa = ({
-                IntApl1: Datos_Apl1,
-                IntApl2: Datos_Apl2,
-                IntApl3: Datos_Apl3,
-                IntApl4: Datos_Apl4,
-                IntAutoRetenedor: Datos_Resp15,
+                IntApl1: Datos_Empresa_Apl1,
+                IntApl2: Datos_Empresa_Apl2,
+                IntApl3: Datos_Empresa_Apl3,
+                IntApl4: Datos_Empresa_Apl4,
+                IntAutoRetenedor: Datos_Empresa_Resp15,
                 IntIdEmpresa: Datos_Empresa_Codigo,
-                IntGranContribuyente: Datos_Resp13,
+                IntGranContribuyente: Datos_Empresa_Resp13,
                 IntRegimen: txt_hgi_RegimenVentas,
-                IntResp05: Datos_Resp05,
-                IntResp07: Datos_Resp07,
-                IntResp09: Datos_Resp09,
-                IntResp35: Datos_Resp35,
+                IntResp05: Datos_Empresa_Resp05,
+                IntResp07: Datos_Empresa_Resp07,
+                IntResp09: Datos_Empresa_Resp09,
+                IntResp35: Datos_Empresa_Resp35,
                 IntTipoPersona: txt_hgi_TipoPersona,
                 StrActividad: txt_hgi_ActividadEconomica,
                 StrCiudad: txt_hgi_Ciudades,
-                StrDireccion: Datos_Direccion,
-                StrDV: Datos_Dv,
-                StrEan: Datos_Ean,
-                StrEmpresa: Datos_Descripcion,
-                StrFax: Datos_Fax,
-                StrMail: Datos_Email,
-                StrNit: Datos_Identificacion,
-                StrSerialCloudServices: Datos_SerialCloud,
-                StrSerialFacturaE: Datos_SerialFE,
-                StrTelefono: Datos_StrTelefono,
+                StrDireccion: Datos_Empresa_Direccion,
+                StrDV: Datos_Empresa_Dv,
+                StrEan: Datos_Empresa_Ean,
+                StrEmpresa: Datos_Empresa_Descripcion,
+                StrFax: Datos_Empresa_Fax,
+                StrMail: Datos_Empresa_Email,
+                StrNit: Datos_Empresa_Identificacion,
+                StrSerialCloudServices: Datos_Empresa_SerialCloud,
+                StrSerialFacturaE: Datos_Empresa_SerialFE,
+                StrTelefono: Datos_Empresa_StrTelefono,
                 StrTipoId: txt_hgi_TipoId,
-                StrWeb: Datos_Web,
+                StrWeb: Datos_Empresa_Web,
             });
 
             SrvEmpresas.Editar(ObjEmpresa).then(function (data) {
@@ -838,20 +838,27 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         }
 
 
-        setTimeout(function () {
-            $("input[name=controlTxtEmpresa_Codigo]").parent().focus()
-        }, 1000);
+        //setTimeout(function () {
+        //    $("input[name=controlTxtEmpresa_Codigo]").parent().focus()
+        //}, 1000);
 
     }
 
     $rootScope.editarEmpresa = function (data) {
         CodigoEmpresaGlobal = data.IntIdEmpresa;
-        Datos_Apl1 = data.IntApl1;
-        Datos_Apl2 = data.IntApl2;
-        Datos_Apl3 = data.IntApl3;
-        Datos_Apl4 = data.IntApl4;
+        Datos_Empresa_Apl1 = data.IntApl1;
+        Datos_Empresa_Apl2 = data.IntApl2;
+        Datos_Empresa_Apl3 = data.IntApl3;
+        Datos_Empresa_Apl4 = data.IntApl4;
 
         Proceso = "Editar";
+
+        setTimeout(function () {
+            //Enviamos el foco a la descripción del registro
+            $('input[name="controlDescripcion"]').focus();
+        }, 5000);
+
+
         if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
             $("#tabs_empresas_General").removeClass("active");
@@ -865,7 +872,9 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
             $("#tabs_empresas_Tercero").show();
 
             ObtenerTerceros(data.StrNit);
+
         }
+
 
 
         //Deshabilitamos el control de cogido
@@ -968,10 +977,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         //}
 
 
-        setTimeout(function () {
-            //Enviamos el foco a la descripción del registro
-            $('input[name="controltxtEmpresa_Descripcion"]').focus();
-        }, 500);
+
     }
 
     limpiarEmpresa = function () {
@@ -1056,11 +1062,11 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 
         // Obtener información
-        function ObtenerTerceros(Datos_Identificacion) {
+        function ObtenerTerceros(Datos_Empresa_Identificacion) {
 
             Terceros_Storage = [];
 
-            SrvTerceros.ObtenerIdentificacion(Datos_Identificacion).then(function (response) {
+            SrvTerceros.ObtenerIdentificacion(Datos_Empresa_Identificacion).then(function (response) {
 
                 AlmacenTerceros = new DevExpress.data.ArrayStore({
                     key: "IdSeguridad",
@@ -1159,11 +1165,11 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                         var ObjTerceros = ({
 
 
-                            StrIdTercero: Datos_Identificacion,
-                            IntDv: Datos_Dv,
-                            IntIdentificacion: Datos_Identificacion,
-                            StrTelefono: Datos_StrTelefono,
-                            StrDireccion: Datos_Direccion,
+                            StrIdTercero: Datos_Empresa_Identificacion,
+                            IntDv: Datos_Empresa_Dv,
+                            IntIdentificacion: Datos_Empresa_Identificacion,
+                            StrTelefono: Datos_Empresa_StrTelefono,
+                            StrDireccion: Datos_Empresa_Direccion,
                             IntTipoPersona: txt_hgi_TipoPersona,
                             StrCiudad: txt_hgi_Ciudades,
                             StrApellido1: e.data.StrApellido1,
@@ -1250,11 +1256,11 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
                         var ObjTercerosActualizar = ({
 
-                            StrIdTercero: Datos_Identificacion,
-                            IntDv: Datos_Dv,
-                            IntIdentificacion: Datos_Identificacion,
-                            StrTelefono: Datos_StrTelefono,
-                            StrDireccion: Datos_Direccion,
+                            StrIdTercero: Datos_Empresa_Identificacion,
+                            IntDv: Datos_Empresa_Dv,
+                            IntIdentificacion: Datos_Empresa_Identificacion,
+                            StrTelefono: Datos_Empresa_StrTelefono,
+                            StrDireccion: Datos_Empresa_Direccion,
                             IntTipoPersona: txt_hgi_TipoPersona,
                             StrCiudad: txt_hgi_Ciudades,
                             /////////////////////////////////////////////////////
@@ -1399,7 +1405,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
                             options: {
                                 icon: "refresh", elementAttr: { title: "Actualizar" },
                                 onClick: function () {
-                                    ObtenerTerceros(Datos_Identificacion);
+                                    ObtenerTerceros(Datos_Empresa_Identificacion);
                                 }
                             }
                         })

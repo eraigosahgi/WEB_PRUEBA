@@ -225,14 +225,14 @@ app.controller('ConsultaCiudadesController', function ConsultaCiudadesController
 //Controlador de gestión de la Ciudad
 app.controller('GestionCiudadesController', function GestionCiudadesController($scope, $rootScope, $location, SrvComboTabla, SrvCiudades) {
 
-    var Datos_StrIdCiudad = "",
-		Datos_StrDescripcion = "",
-		Datos_StrCodigoPaisIso = "",
-		Datos_StrDepartamento = "",
-		Datos_StrDivipola = "",
-		Datos_StrMunicipio = "",
-		Datos_StrPais = "",
-		Datos_StrZona = "";
+    var Datos_Ciudad_StrIdCiudad = "",
+		Datos_Ciudad_StrDescripcion = "",
+		Datos_Ciudad_StrCodigoPaisIso = "",
+		Datos_Ciudad_StrDepartamento = "",
+		Datos_Ciudad_StrDivipola = "",
+		Datos_Ciudad_StrMunicipio = "",
+		Datos_Ciudad_StrPais = "",
+		Datos_Ciudad_StrZona = "";
 		
 
     var ValidarGestionCiudades = "ValidarGestionCiudades";
@@ -242,7 +242,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
         tabIndex: 23101330,
         accessKey: "StrIdCiudad",
         onValueChanged: function (data) {
-            Datos_StrIdCiudad = data.value;
+            Datos_Ciudad_StrIdCiudad = data.value;
         }
 		, onFocusOut: function (data) {
 
@@ -267,7 +267,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
         tabIndex: 23101331,
         name: "controltxtCiudad_Descripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_Ciudad_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionCiudades,
@@ -309,9 +309,9 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
     });
 
     $("#txtCiudad_Dane_Codigo").dxTextBox({
-        tabIndex: 1,
+        tabIndex: 23101334,
         onValueChanged: function (data) {
-            Datos_StrMunicipio = data.value;
+            Datos_Ciudad_StrMunicipio = data.value;
         }
     });
 
@@ -328,9 +328,9 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
     });
 
     $("#txtCiudad_Dane_Pais").dxTextBox({
-        tabIndex: 23101334,
+        tabIndex: 23101335,
         onValueChanged: function (data) {
-            Datos_StrPais = data.value;
+            Datos_Ciudad_StrPais = data.value;
         }
     });
 
@@ -340,7 +340,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
         Titulo: 'País Dane',
         urlapi: '/api/FEListasApi/Consultar?codigo_lista=3',
         ValidarVacio: true,
-        index: 23101335,
+        index: 23101336,
         LargoCodigo: 3,
         LargoTexto: 9,
     }).then(function (Datos) {
@@ -350,7 +350,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 
     //Botón guardar
     $("#BtnGuardarCiudad").dxButton({
-        tabIndex: 23101336,
+        tabIndex: 23101337,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -369,13 +369,13 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjCiudades = ({
-                StrIdCiudad: Datos_StrIdCiudad,
-                StrDescripcion: Datos_StrDescripcion,
+                StrIdCiudad: Datos_Ciudad_StrIdCiudad,
+                StrDescripcion: Datos_Ciudad_StrDescripcion,
                 StrDivipola: txt_hgi_CiudadDane,
                 StrCodigoPaisIso: txt_hgi_PaisIsoDane,
                 StrDepartamento: txt_hgi_DepartamentoDane,
-                StrMunicipio: Datos_StrMunicipio,
-                StrPais: Datos_StrPais,
+                StrMunicipio: Datos_Ciudad_StrMunicipio,
+                StrPais: Datos_Ciudad_StrPais,
                 StrZona: txt_hgi_Zonas,
             });
 
@@ -407,13 +407,13 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
         if (Proceso == "Editar") {
 
             var ObjCiudades = ({
-                StrIdCiudad: Datos_StrIdCiudad,
-                StrDescripcion: Datos_StrDescripcion,
+                StrIdCiudad: Datos_Ciudad_StrIdCiudad,
+                StrDescripcion: Datos_Ciudad_StrDescripcion,
                 StrDivipola: txt_hgi_CiudadDane,
                 StrCodigoPaisIso: txt_hgi_PaisIsoDane,
                 StrDepartamento: txt_hgi_DepartamentoDane,
-                StrMunicipio: Datos_StrMunicipio,
-                StrPais: Datos_StrPais,
+                StrMunicipio: Datos_Ciudad_StrMunicipio,
+                StrPais: Datos_Ciudad_StrPais,
                 StrZona: txt_hgi_Zonas,
             });
 

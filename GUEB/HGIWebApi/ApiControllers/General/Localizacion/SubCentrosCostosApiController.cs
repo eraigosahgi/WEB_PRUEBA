@@ -15,7 +15,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 {
     public class SubCentrosCostosApiController : ApiController
     {
-		private string CodigoOpcion = CodigosPermisos.SubCentrosCosto;
+        private string CodigoOpcion = CodigosPermisos.SubCentrosCosto;
 
         #region ActualizarPermisoAplicacion
         /// <summary>
@@ -40,273 +40,262 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
         #region Consultar
         [JwtAuthentication]
-		[HttpGet]
-		[Route("api/SubCentrosCostos/Consultar")]
-		public HttpResponseMessage Consultar(bool valida_permiso = true)
-		{
-			try
-			{
+        [HttpGet]
+        [Route("api/SubCentrosCostos/Consultar")]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-				Ctrl_SubcentrosCostos _ciudad = new Ctrl_SubcentrosCostos(auth);
+                Ctrl_SubcentrosCostos _ciudad = new Ctrl_SubcentrosCostos(auth);
 
-				List<TblSubCCosto> datos = _ciudad.Consultar();
+                List<TblSubCCosto> datos = _ciudad.Consultar();
 
-				object resultado;
-				//Resultado de validación con permisos
-				if (valida_permiso)
-				{
-					resultado = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						Datos = datos.Select(d => new
-						{
-							d.IdSeguridad,
-							d.StrIdSubCCosto,
-							d.StrDescripcion,
-							d.IntEstado,							
-						})
-					};
-				}
-				else
-				{
-					//Resultado de validación sin permisos
-					resultado = datos.Select(d => new
-					{
-						Codigo = d.StrIdSubCCosto,
-						Descripcion = d.StrDescripcion,
-					});
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        Datos = datos.Select(d => new
+                        {
+                            d.IdSeguridad,
+                            d.StrIdSubCCosto,
+                            d.StrDescripcion,
+                            d.IntEstado,
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = datos.Select(d => new
+                    {
+                        Codigo = d.StrIdSubCCosto,
+                        Descripcion = d.StrDescripcion,
+                    });
 
-				}
+                }
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
 
-		}
+        }
 
-		// GET: api/SubCentrosCostosApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/SubCentrosCostos/ConsultarPorCodigo")]
-		public HttpResponseMessage ConsultarPorCodigo( bool valida_permiso , string codigo_objeto)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+        // GET: api/SubCentrosCostosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/SubCentrosCostos/ConsultarPorCodigo")]
+        public HttpResponseMessage ConsultarPorCodigo(string codigo_objeto)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				Ctrl_SubcentrosCostos _consulta = new Ctrl_SubcentrosCostos(auth);
+                Ctrl_SubcentrosCostos _consulta = new Ctrl_SubcentrosCostos(auth);
 
-				TblSubCCosto objeto = _consulta.Consultar(codigo_objeto);
+                TblSubCCosto objeto = _consulta.Consultar(codigo_objeto);
 
-				object resultado;
+                object resultado;
 
-				if (valida_permiso)
-				{
 
-					resultado = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						Datos = new
-						{
-							objeto.IdSeguridad,
-							objeto.StrIdSubCCosto,
-							objeto.StrDescripcion,
-							objeto.IntEstado,
-						}
-					};
-				}
-				else
-				{
-					//Resultado de validación sin permisos
-					resultado = new
-					{
-						Codigo = objeto.StrIdSubCCosto,
-						Descripcion = objeto.StrDescripcion,
-					};
-				}
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        objeto.IdSeguridad,
+                        objeto.StrIdSubCCosto,
+                        objeto.StrDescripcion,
+                        objeto.IntEstado,
+                    }
+                };
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
 
-		#endregion
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
 
-		#region Insertar
+        #endregion
 
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/SubCentrosCostos/Insertar")]
-		public HttpResponseMessage Insertar(TblSubCCosto TblSubCCosto)
-		{
-			try
-			{
+        #region Insertar
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/SubCentrosCostos/Insertar")]
+        public HttpResponseMessage Insertar(TblSubCCosto TblSubCCosto)
+        {
+            try
+            {
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-				Ctrl_SubcentrosCostos _objeto = new Ctrl_SubcentrosCostos(auth);
+                Ctrl_SubcentrosCostos _objeto = new Ctrl_SubcentrosCostos(auth);
 
-				//Guardamos registro
-				TblSubCCosto datos = _objeto.Insertar(TblSubCCosto);
+                //Guardamos registro
+                TblSubCCosto datos = _objeto.Insertar(TblSubCCosto);
 
-				//Generamos respuesta de la petición
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						datos.IdSeguridad,
-						datos.StrIdSubCCosto,
-						datos.StrDescripcion,
-						datos.IntEstado,
-					}
-				};
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        datos.IdSeguridad,
+                        datos.StrIdSubCCosto,
+                        datos.StrDescripcion,
+                        datos.IntEstado,
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-		}
+        }
 
-		#endregion
+        #endregion
 
-		#region Actualizar
+        #region Actualizar
 
-		[JwtAuthentication]
-		[HttpPut]
-		[Route("api/SubCentrosCostos/Actualizar")]
-		public HttpResponseMessage Actualizar(TblSubCCosto TblSubCCosto, string codigo)
-		{
-			try
-			{
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/SubCentrosCostos/Actualizar")]
+        public HttpResponseMessage Actualizar(TblSubCCosto TblSubCCosto, string codigo)
+        {
+            try
+            {
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-				Ctrl_SubcentrosCostos _objeto = new Ctrl_SubcentrosCostos(auth);
+                Ctrl_SubcentrosCostos _objeto = new Ctrl_SubcentrosCostos(auth);
 
-				TblSubCCosto datos = _objeto.Actualizar(TblSubCCosto, codigo);
+                TblSubCCosto datos = _objeto.Actualizar(TblSubCCosto, codigo);
 
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						datos.IdSeguridad,
-						datos.StrIdSubCCosto,
-						datos.StrDescripcion,
-						datos.IntEstado,
-					}
-				};
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        datos.IdSeguridad,
+                        datos.StrIdSubCCosto,
+                        datos.StrDescripcion,
+                        datos.IntEstado,
+                    }
+                };
 
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-		}
+        }
 
 
-		#endregion
+        #endregion
 
-		#region Eliminar
+        #region Eliminar
 
-		[JwtAuthentication]
-		[HttpDelete]
-		[Route("api/SubCentrosCostos/Eliminar")]
-		public HttpResponseMessage Eliminar(string codigo)
-		{
-			try
-			{
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/SubCentrosCostos/Eliminar")]
+        public HttpResponseMessage Eliminar(string codigo)
+        {
+            try
+            {
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
-				Ctrl_SubcentrosCostos _objeto = new Ctrl_SubcentrosCostos(auth);
+                Ctrl_SubcentrosCostos _objeto = new Ctrl_SubcentrosCostos(auth);
 
-				TblSubCCosto datos = _objeto.Consultar(codigo);
+                TblSubCCosto datos = _objeto.Consultar(codigo);
 
-				datos = _objeto.Eliminar(datos);
+                datos = _objeto.Eliminar(datos);
 
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						datos.IdSeguridad,
-						datos.StrIdSubCCosto,
-						datos.StrDescripcion,
-						datos.IntEstado,
-					}
-				};
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        datos.IdSeguridad,
+                        datos.StrIdSubCCosto,
+                        datos.StrDescripcion,
+                        datos.IntEstado,
+                    }
+                };
 
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-		}
+        }
 
-		#endregion
-	}
+        #endregion
+    }
 }

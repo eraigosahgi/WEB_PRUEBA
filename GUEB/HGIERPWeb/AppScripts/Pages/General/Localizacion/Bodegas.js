@@ -101,6 +101,8 @@ app.controller('ConsultaBodegasController', function ConsultaBodegasController($
 				        onClick: function () {
 				            BodegaIrAGestion();
 				            $rootScope.nuevaBodega();
+
+
 				        }
 				    }
 				})
@@ -197,14 +199,14 @@ app.controller('ConsultaBodegasController', function ConsultaBodegasController($
 //Controlador de gestión de la Bodega
 app.controller('GestionBodegasController', function GestionBodegasController($scope, $rootScope, $location, SrvBodegas, SrvDatosFijos, SrvComboTabla) {
 
-    var Datos_IntIdBodega = 0,
-		Datos_StrBodega = "",
-		Datos_StrDireccion = "",
-		Datos_StrTelefono = "",
-		Datos_StrResponsable = "",
-		Datos_IntEstado = 0,
-		Datos_IntListaPrecio = 0;
-        Datos_StrTercero = "";
+    var Datos_Bodega_IntIdBodega = 0,
+		Datos_Bodega_StrBodega = "",
+		Datos_Bodega_StrDireccion = "",
+		Datos_Bodega_StrTelefono = "",
+		Datos_Bodega_StrResponsable = "",
+		Datos_Bodega_IntEstado = 0,
+		Datos_Bodega_IntListaPrecio = 0;
+    Datos_Bodega_StrTercero = "";
 
 
     var ValidarGestionBodegas = "ValidarGestionBodegas";
@@ -214,32 +216,67 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
         tabIndex: 23101310,
         accessKey: "IntIdBodega",
         onValueChanged: function (data) {
-            Datos_IntIdBodega = data.value;
+            Datos_Bodega_IntIdBodega = data.value;
         }
 		, onFocusOut: function (data) {
 
 		    if (Proceso == "Nuevo") {
 		        MaestroExiste(AlmacenBodegas, "IntIdBodega", "StrBodega", data.component._changedValue);
+
 		    }
-		}
-    }).dxValidator({
-        validationGroup: ValidarGestionBodegas,
-        validationRules: [{
-            type: "required",
-            message: "Ingrese el campo código"
-        }, {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "El código de la Bodega no puede ser mayor a 50 caracteres"
-        }]
+		    CampoRequerido();
+
+		},
+
     });
 
-    $("#txtBodega").dxTextBox({
+
+    function CampoRequerido() {
+
+        if (Proceso == "Editar") {
+
+            $("#txtIdBodega").dxTextBox({
+            }).dxValidator({
+                validationGroup: ValidarGestionBodegas,
+                validationRules: [
+                    {
+                        type: "required",
+                        message: "prueba"
+                    },
+                  {
+                      type: "stringLength",
+                      max: 50,
+                      min: 1,
+                      message: "El código de la Bodega no puede ser mayor a 50 caracteres"
+                  }]
+            });
+
+        } else if (Proceso == "Nuevo") {
+
+            $("#txtIdBodega").dxTextBox({
+            }).dxValidator({
+                validationGroup: ValidarGestionBodegas,
+                validationRules: [{
+                    type: "required",
+                    message: "Ingrese el campo código"
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "El código de la Bodega no puede ser mayor a 50 caracteres"
+                }]
+            });
+
+        }
+
+    }
+
+
+    $("#txtBodega_Descripcion").dxTextBox({
         tabIndex: 23101311,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrBodega = data.value;
+            Datos_Bodega_StrBodega = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionBodegas,
@@ -254,11 +291,11 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
         }]
     });
 
-    $("#txtDireccion").dxTextBox({
+    $("#txtBodega_Direccion").dxTextBox({
         tabIndex: 23101312,
         name: "Dirección",
         onValueChanged: function (data) {
-            Datos_StrDireccion = data.value;
+            Datos_Bodega_StrDireccion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionBodegas,
@@ -270,11 +307,11 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
         }]
     });
 
-    $("#txtTelefono").dxTextBox({
+    $("#txtBodega_Telefono").dxTextBox({
         tabIndex: 23101313,
         name: "Teléfono",
         onValueChanged: function (data) {
-            Datos_StrTelefono = data.value;
+            Datos_Bodega_StrTelefono = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionBodegas,
@@ -286,11 +323,11 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
         }]
     });
 
-    $("#txtResponsable").dxTextBox({
+    $("#txtBodega_Responsable").dxTextBox({
         tabIndex: 23101314,
         name: "Responsable",
         onValueChanged: function (data) {
-            Datos_StrResponsable = data.value;
+            Datos_Bodega_StrResponsable = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionBodegas,
@@ -303,7 +340,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
     });
 
     SrvDatosFijos.ConsultarTiposBodegas().then(function (Datos) {
-        $("#txtListaPrecios").dxSelectBox({
+        $("#txtBodega_ListaPrecios").dxSelectBox({
             tabIndex: 23101315,
             dataSource: Datos,
             displayExpr: "Descripcion",
@@ -311,7 +348,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
             value: 0,
             searchEnabled: true,
             onValueChanged: function (data) {
-                Datos_IntListaPrecio = data.value;
+                Datos_Bodega_IntListaPrecio = data.value;
 
             }
         });
@@ -319,17 +356,17 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
     });
 
 
-    $("#txtEstado").dxRadioGroup({
+    $("#txtBodega_Estado").dxRadioGroup({
         tabIndex: 23101316,
         items: datos_IntEstado,
         layout: "vertical",
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
         onValueChanged: function (data) {
-            Datos_IntEstado = data.value;
+            Datos_Bodega_IntEstado = data.value;
         },
         onContentReady: function (e) {
-            $('#txtEstado').keydown(function (data) {
+            $('#txtBodega_Estado').keydown(function (data) {
                 if (data.keyCode == 13 || data.keyCode == 113) {
                     $("#BtnActualizarBodega").focus();
                 }
@@ -369,25 +406,25 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjBodegas = ({
-                IntIdBodega: Datos_IntIdBodega,
-                StrBodega: Datos_StrBodega,
-                StrResponsable: Datos_StrResponsable,
-                StrDireccion: Datos_StrDireccion,
-                StrTelefono: Datos_StrTelefono,
-                IntEstado: Datos_IntEstado,
-                IntListaPrecio: Datos_IntListaPrecio,
+                IntIdBodega: Datos_Bodega_IntIdBodega,
+                StrBodega: Datos_Bodega_StrBodega,
+                StrResponsable: Datos_Bodega_StrResponsable,
+                StrDireccion: Datos_Bodega_StrDireccion,
+                StrTelefono: Datos_Bodega_StrTelefono,
+                IntEstado: Datos_Bodega_IntEstado,
+                IntListaPrecio: Datos_Bodega_IntListaPrecio,
             });
 
             SrvBodegas.Guardar(ObjBodegas).then(function (data) {
                 data = data.Datos;
                 var NuevaBodega = [{
-                    IntIdBodega: Datos_IntIdBodega,
-                    StrBodega: Datos_StrBodega,
-                    StrResponsable: Datos_StrResponsable,
-                    StrDireccion: Datos_StrDireccion,
-                    StrTelefono: Datos_StrTelefono,
-                    IntEstado: Datos_IntEstado,
-                    IntListaPrecio: Datos_IntListaPrecio,
+                    IntIdBodega: Datos_Bodega_IntIdBodega,
+                    StrBodega: Datos_Bodega_StrBodega,
+                    StrResponsable: Datos_Bodega_StrResponsable,
+                    StrDireccion: Datos_Bodega_StrDireccion,
+                    StrTelefono: Datos_Bodega_StrTelefono,
+                    IntEstado: Datos_Bodega_IntEstado,
+                    IntListaPrecio: Datos_Bodega_IntListaPrecio,
                 }];
                 CodigoBodegaGlobal = data.IntIdBodega;
                 $rootScope.cargarBodegas(NuevaBodega);
@@ -405,25 +442,25 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
         if (Proceso == "Editar") {
 
             var ObjBodegas = ({
-                IntIdBodega: Datos_IntIdBodega,
-                StrBodega: Datos_StrBodega,
-                StrResponsable: Datos_StrResponsable,
-                StrDireccion: Datos_StrDireccion,
-                StrTelefono: Datos_StrTelefono,
-                IntEstado: Datos_IntEstado,
-                IntListaPrecio: Datos_IntListaPrecio,
+                IntIdBodega: Datos_Bodega_IntIdBodega,
+                StrBodega: Datos_Bodega_StrBodega,
+                StrResponsable: Datos_Bodega_StrResponsable,
+                StrDireccion: Datos_Bodega_StrDireccion,
+                StrTelefono: Datos_Bodega_StrTelefono,
+                IntEstado: Datos_Bodega_IntEstado,
+                IntListaPrecio: Datos_Bodega_IntListaPrecio,
             });
 
             SrvBodegas.Editar(ObjBodegas, CodigoBodegaGlobal).then(function (data) {
                 data = data.Datos;
                 var BodegaActualizada = {
-                    IntIdBodega: Datos_IntIdBodega,
-                    StrBodega: Datos_StrBodega,
-                    StrResponsable: Datos_StrResponsable,
-                    StrDireccion: Datos_StrDireccion,
-                    StrTelefono: Datos_StrTelefono,
-                    IntEstado: Datos_IntEstado,
-                    IntListaPrecio: Datos_IntListaPrecio,
+                    IntIdBodega: Datos_Bodega_IntIdBodega,
+                    StrBodega: Datos_Bodega_StrBodega,
+                    StrResponsable: Datos_Bodega_StrResponsable,
+                    StrDireccion: Datos_Bodega_StrDireccion,
+                    StrTelefono: Datos_Bodega_StrTelefono,
+                    IntEstado: Datos_Bodega_IntEstado,
+                    IntListaPrecio: Datos_Bodega_IntListaPrecio,
                 };
 
                 //Si solo cambio datos de la Bodega, entonces solo hacemos update
@@ -442,7 +479,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
                 $("#PnlGestionBodegas").hide();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }, function (response) {
-                $('#txtBodega').focus();
+                $('#txtBodega_Descripcion').focus();
             });
         }
 
@@ -467,22 +504,23 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
     //Editar
     $rootScope.editarBodega = function (data) {
 
-
         CodigoBodegaGlobal = data.IntIdBodega;
         $("#txtIdBodega").dxTextBox({ disabled: true });
         $("#txtIdBodega").dxTextBox({ value: data.IntIdBodega });
-        $("#txtBodega").dxTextBox({ value: data.StrBodega });
-        $("#txtDireccion").dxTextBox({ value: data.StrDireccion });
-        $("#txtTelefono").dxTextBox({ value: data.StrTelefono });
-        $("#txtResponsable").dxTextBox({ value: data.StrResponsable });
-        $("#txtListaPrecios").dxSelectBox({ value: data.IntListaPrecio });
+        $("#txtBodega_Descripcion").dxTextBox({ value: data.StrBodega });
+        $("#txtBodega_Direccion").dxTextBox({ value: data.StrDireccion });
+        $("#txtBodega_Telefono").dxTextBox({ value: data.StrTelefono });
+        $("#txtBodega_Responsable").dxTextBox({ value: data.StrResponsable });
+        $("#txtBodega_ListaPrecios").dxSelectBox({ value: data.IntListaPrecio });
         try {
-            $("#txtEstado").dxRadioGroup({ value: datos_IntEstado[SeleccionarItem(datos_IntEstado, data.IntEstado)].Codigo });
+            $("#txtBodega_Estado").dxRadioGroup({ value: datos_IntEstado[SeleccionarItem(datos_IntEstado, data.IntEstado)].Codigo });
         } catch (e) {
 
         }
 
         Proceso = "Editar";
+
+        CampoRequerido();
         //Deshabilitamos el control de cógido
         $("#txtIdBodega").dxTextBox({ disabled: true });
         setTimeout(function () {
@@ -490,17 +528,19 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
             $('input[name="controlDescripcion"]').focus();
         }, 500);
 
+
+
     }
 
     limpiarBodega = function () {
         $("#txtIdBodega").dxTextBox({ disabled: false });
         $("#txtIdBodega").dxTextBox({ value: "" });
-        $("#txtBodega").dxTextBox({ value: "" });
-        $("#txtDireccion").dxTextBox({ value: "" });
-        $("#txtTelefono").dxTextBox({ value: "" });
-        $("#txtResponsable").dxTextBox({ value: "" });
-        $("#txtListaPrecios").dxSelectBox({ value: "" });
-        $("#txtEstado").dxRadioGroup({ value: "" });
+        $("#txtBodega_Descripcion").dxTextBox({ value: "" });
+        $("#txtBodega_Direccion").dxTextBox({ value: "" });
+        $("#txtBodega_Telefono").dxTextBox({ value: "" });
+        $("#txtBodega_Responsable").dxTextBox({ value: "" });
+        $("#txtBodega_ListaPrecios").dxSelectBox({ value: "" });
+        $("#txtBodega_Estado").dxRadioGroup({ value: "" });
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();

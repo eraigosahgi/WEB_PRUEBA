@@ -18,13 +18,13 @@ AlmacenProductos = new DevExpress.data.ArrayStore({
     data: Productos_Storage
 });
 
-var Datos_StrIdProducto,
-		Datos_StrDescripcion,
-		Datos_StrEAN,
-		Datos_IntPrecioVenta,
-		Datos_IntPorcentajeDscto1,
+var Datos_Producto_StrIdProducto,
+		Datos_Producto_StrDescripcion,
+		Datos_Producto_StrEAN,
+		Datos_Producto_IntPrecioVenta,
+		Datos_Producto_IntPorcentajeDscto1,
 		Proceso = "Nuevo";
-Datos_IntImpConsumo = 0;
+Datos_Producto_IntImpConsumo = 0;
 var ConsecutivoProductoProveedor = 0, Producto_Proveedor_Indice = 100;
 
 
@@ -339,35 +339,42 @@ app.controller('GestionProductosController', function GestionProductosController
         $scope.Edicion = edicion;
         //Controlar Tab según la edición del aplicativo		
         switch (edicion) {
-            case -1: //Happgi Factura			
+            case -1: //Happgi Lite
+
+                $("#txtMaestroProductos_EAN").dxTextBox({ tabIndex: 23101156 });
+                $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 23101157 });
+                $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ tabIndex: 23101158 });
+                Actualiza_TabIndex_AIU(23101159);
+                $("#txtMaestroProductos_Vigentes").dxCheckBox({ tabIndex: 231011510 });
+                $("#BtnGuardarProducto").dxButton({ tabIndex: 231011511 });
+
                 break;
             case 1://Happgi Plus
                 setTimeout(function () {
-                    CargarLineas(2);
-                    CargarGrupos(3);
-                    CargarClases(4);
-                    CargarTipos(5);
-                    CargarUnidades(7);
+                    CargarLineas(23101152);
+                    CargarGrupos(23101153);
+                    CargarClases(23101154);
+                    CargarTipos(23101155);
+                    Actualiza_TabIndex_Unidad(23101156);
+                    CargarUnidades(23101157);
+                    Actualiza_TabIndex_TarifaIva(23101158);
+                    Actualiza_TabIndex_TarifasRteFte(23101159);
+                    CargarMonedas(231011510);
+                    CargarProveedor(231011511);
+                    Actualiza_TabIndex_TarifaImpto1(231011512);
+                    $("#txtMaestroProductos_EAN").dxTextBox({ tabIndex: 231011513 });
+                    CargarProductoPrincipal(231011516);
+                    $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 231011517 });
+                    $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ tabIndex: 231011525 });
+                    Actualiza_TabIndex_AIU(231011528);
+                    $("#BtnGuardarProducto").dxButton({ tabIndex: 231011540 });
 
 
-                    Actualiza_TabIndex_Unidad(6);
-                    Actualiza_TabIndex_TarifaIva(8);
-                    Actualiza_TabIndex_TarifasRteFte(9);
 
-                    $("#txtEAN").dxTextBox({ tabIndex: 13 });
-                    $("#txtPrecioVenta").dxNumberBox({ tabIndex: 17 });
-                    $("#txtImpConsumo").dxNumberBox({ tabIndex: 25 });
-                    Actualiza_TabIndex_AIU(28);
-                    $("#BtnGuardarProducto").dxButton({ tabIndex: 40 });
-
-                    CargarProveedor(11);
-                    CargarMonedas(10);
-                    CargarProductoPrincipal(16);
-                    Actualiza_TabIndex_TarifaImpto1(12);
                 }, 500);
                 break;
             case 3:
-                CargarLineas(8);
+                CargarLineas(23101152);
             default:
         }
 
@@ -454,7 +461,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
         ////Si la edición es menor o igual a 1, entonces el campo precio de venta, estara presente pero desabilitado
         ////Con esto, se habilitaria la edición a partir de la edición 2
-        //$("#txtPrecioVenta").dxNumberBox({
+        //$("#txtMaestroProductos_PrecioVenta").dxNumberBox({
         //	disabled: (edicion <= 1) ? false : true,
         //});
 
@@ -464,11 +471,11 @@ app.controller('GestionProductosController', function GestionProductosController
     /////Campos nuevos edición Plus
 
     $("#txtIdProducto").dxTextBox({
-        tabIndex: 0,
+        tabIndex: 23101150,
         accessKey: "StrIdProducto",
         onValueChanged: function (data) {
-            Datos_StrIdProducto = data.value;// .replace(/ /g, "");
-            //$("#txtIdProducto").dxTextBox({ value: Datos_StrIdProducto });
+            Datos_Producto_StrIdProducto = data.value;// .replace(/ /g, "");
+            //$("#txtIdProducto").dxTextBox({ value: Datos_Producto_StrIdProducto });
         },
         onFocusOut: function (data) {
 
@@ -491,11 +498,11 @@ app.controller('GestionProductosController', function GestionProductosController
     });
 
     $("#txtIdProducto").focus();
-    $("#txtDescripcion").dxTextBox({
-        tabIndex: 1,
+    $("#txtProducto_Descripcion").dxTextBox({
+        tabIndex: 23101151,
         name: "controlDescripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_Producto_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
@@ -567,12 +574,12 @@ app.controller('GestionProductosController', function GestionProductosController
         Nombre: 'Unidad',
         urlapi: '/api/Unidades/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        index: 2,
+        index: 23101152,
         LargoCodigo: 3,
         LargoTexto: 9,
         Grupo_Validacion: "ValidarGestionProductos"
     }).then(function (Datos) {
-        $scope.txtUnidad = Datos;
+        $scope.txtMaestroProductos_Unidad = Datos;
     });
 
     //Unidades
@@ -593,25 +600,26 @@ app.controller('GestionProductosController', function GestionProductosController
         Nombre: 'TarifaIva',
         urlapi: '/api/TarifasIva/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        index: 3,
+        index: 23101153,
         LargoCodigo: 3,
         LargoTexto: 9,
         Grupo_Validacion: "ValidarGestionProductos"
     }).then(function (Datos) {
-        $scope.txtTarifaIva = Datos;
+        $scope.txtMaestroProductos_TarifaIva = Datos;
     });
 
     //TarifasRteFte
     SrvComboTabla.ObtenerFiltro({
         Nombre: 'TarifasRteFte',
         urlapi: '/api/TarifasRetencion/Consultar?valida_permiso=false',
+        Nombre_Function: "TeclaEnterProductos_TarifasRteFte();",
         ValidarVacio: true,
-        index: 4,
+        index: 23101154,
         LargoCodigo: 3,
         LargoTexto: 9,
         Grupo_Validacion: "ValidarGestionProductos"
     }).then(function (Datos) {
-        $scope.txtTarifasRteFte = Datos;
+        $scope.txtMaestroProductos_TarifasRteFte = Datos;
     });
 
     //Moneda
@@ -619,7 +627,7 @@ app.controller('GestionProductosController', function GestionProductosController
         Nombre: 'Moneda',
         urlapi: '/api/Monedas/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        index: 12,
+        index: 100,
         LargoCodigo: 3,
         LargoTexto: 9,
         //Grupo_Validacion: "ValidarGestionProductos"
@@ -633,7 +641,7 @@ app.controller('GestionProductosController', function GestionProductosController
         urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
         urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
         ValidarVacio: true,
-        index: 11,
+        index: 100,
         LargoCodigo: 3,
         LargoTexto: 9,
         //Grupo_Validacion: "ValidarGestionProductos"
@@ -646,27 +654,27 @@ app.controller('GestionProductosController', function GestionProductosController
         Nombre: 'TarifaImpto1',
         urlapi: '/api/TarifasImpto1/Consultar?valida_permiso=false',
         ValidarVacio: true,
-        index: 5,
+        index: 23101155,
         LargoCodigo: 3,
         LargoTexto: 9,
         Grupo_Validacion: "ValidarGestionProductos"
     }).then(function (Datos) {
-        $scope.txtTarifasImpuesto1 = Datos;
+        $scope.txtMaestroProductos_TarifasImpuesto1 = Datos;
     });
 
-    $("#txtEAN").dxTextBox({
-        tabIndex: 6,
+    $("#txtMaestroProductos_EAN").dxTextBox({
+        tabIndex: 23101156,
         onValueChanged: function (data) {
-            Datos_StrEAN = data.value;
+            Datos_Producto_StrEAN = data.value;
         }
     });
 
     $("#txtMaestroProductos_CodigoAlterno").dxTextBox({
-        tabIndex: 14,
+        tabIndex: 231011514,
     });
 
     $("#txtMaestroProductos_Orden").dxTextBox({
-        tabIndex: 15,
+        tabIndex: 231011515,
     });
 
     //Prducto Principal
@@ -675,7 +683,7 @@ app.controller('GestionProductosController', function GestionProductosController
         urlapi2: '/api/Productos/Consultar?valida_permiso=false',
         urlapi3: '/api/Productos/ConsultarPorCodigo?codigo_producto=',
         ValidarVacio: true,
-        index: 16,
+        index: 100,
         LargoCodigo: 3,
         LargoTexto: 9,
         //Grupo_Validacion: "ValidarGestionProductos"
@@ -683,9 +691,9 @@ app.controller('GestionProductosController', function GestionProductosController
         $scope.txtMaestroProductos_ProductoPrincipal = Datos;
     });
 
-    $("#txtPrecioVenta").dxNumberBox({
+    $("#txtMaestroProductos_PrecioVenta").dxNumberBox({
         value: 0,
-        tabIndex: 7,
+        tabIndex: 100,
         format: {
             type: "fixedPoint",
             precision: ptro_gen_valor_decimales
@@ -694,7 +702,7 @@ app.controller('GestionProductosController', function GestionProductosController
             style: "text-align:right;",
         },
         onValueChanged: function (data) {
-            Datos_IntPrecioVenta = data.value;
+            Datos_Producto_IntPrecioVenta = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
@@ -707,7 +715,7 @@ app.controller('GestionProductosController', function GestionProductosController
     //Edición plus
     $("#txtMaestroProductos_PrecioVenta2").dxNumberBox({
         value: 0,
-        tabIndex: 18,
+        tabIndex: 231011518,
         format: {
             type: "fixedPoint",
             precision: ptro_gen_valor_decimales
@@ -719,7 +727,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
     $("#txtMaestroProductos_PrecioVenta3").dxNumberBox({
         value: 0,
-        tabIndex: 19,
+        tabIndex: 231011519,
         format: {
             type: "fixedPoint",
             precision: ptro_gen_valor_decimales
@@ -731,7 +739,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
     $("#txtMaestroProductos_PrecioVenta4").dxNumberBox({
         value: 0,
-        tabIndex: 20,
+        tabIndex: 231011520,
         format: {
             type: "fixedPoint",
             precision: ptro_gen_valor_decimales
@@ -743,7 +751,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
     $("#txtMaestroProductos_PrecioVenta5").dxNumberBox({
         value: 0,
-        tabIndex: 21,
+        tabIndex: 231011521,
         format: {
             type: "fixedPoint",
             precision: ptro_gen_valor_decimales
@@ -755,7 +763,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
     $("#txtMaestroProductos_PrecioVenta6").dxNumberBox({
         value: 0,
-        tabIndex: 22,
+        tabIndex: 231011522,
         format: {
             type: "fixedPoint",
             precision: ptro_gen_valor_decimales
@@ -767,7 +775,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
     $("#txtMaestroProductos_PrecioVenta7").dxNumberBox({
         value: 0,
-        tabIndex: 23,
+        tabIndex: 231011523,
         format: {
             type: "fixedPoint",
             precision: ptro_gen_valor_decimales
@@ -779,7 +787,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
     $("#txtMaestroProductos_PrecioVenta8").dxNumberBox({
         value: 0,
-        tabIndex: 24,
+        tabIndex: 231011524,
         format: {
             type: "fixedPoint",
             precision: ptro_gen_valor_decimales
@@ -789,7 +797,7 @@ app.controller('GestionProductosController', function GestionProductosController
         },
     });
 
-    $("#txtImpConsumo").dxNumberBox({
+    $("#txtMaestroProductos_ImpConsumo").dxNumberBox({
         value: 0,
         tabIndex: 8,
         format: {
@@ -800,13 +808,13 @@ app.controller('GestionProductosController', function GestionProductosController
             style: "text-align:right;",
         },
         onValueChanged: function (data) {
-            Datos_IntImpConsumo = data.value;
+            Datos_Producto_IntImpConsumo = data.value;
         },
     });
 
     $("#txtMaestroProductos_PrecioCompra").dxNumberBox({
         value: 0,
-        tabIndex: 26,
+        tabIndex: 231011526,
         format: {
             type: "fixedPoint",
             precision: ptro_gen_valor_decimales
@@ -817,7 +825,7 @@ app.controller('GestionProductosController', function GestionProductosController
     });
 
     $("#txtMaestroProductos_Captura").dxSelectBox({
-        tabIndex: 27,
+        tabIndex: 231011527,
         dataSource: new DevExpress.data.ArrayStore({
             data: _captura_productos,
             key: "ID"
@@ -830,49 +838,51 @@ app.controller('GestionProductosController', function GestionProductosController
         Nombre: 'AIU',
         urlapi: 'api/DatosFijos/AIU/',
         ValidarVacio: true,
-        index: 9,
+        index: 231011528,
         LargoCodigo: 3,
         LargoTexto: 9,
     }).then(function (Datos) {
-        $scope.txtAIU = Datos;
+        $scope.txtMaestroProductos_AIU = Datos;
         txt_hgi_AIU = "0";
     });
 
     $("#txtMaestroProductos_Kardex").dxCheckBox({
         value: false,
         text: "Kardex",
-        tabIndex: 29,
+        tabIndex: 231011529,
     });
 
     $("#txtMaestroProductos_Movil").dxCheckBox({
         value: false,
         text: "Movil",
-        tabIndex: 30,
+        tabIndex: 231011530,
     });
 
     $("#txtMaestroProductos_Marcado").dxCheckBox({
         value: false,
         text: "Marcado",
-        tabIndex: 31,
+        tabIndex: 231011531,
     });
 
     $("#txtMaestroProductos_AcumulaPuntos").dxCheckBox({
         value: false,
         text: "Acumula Puntos",
-        tabIndex: 32
+        tabIndex: 231011532
     });
 
     $("#txtMaestroProductos_ReteIca").dxCheckBox({
         value: false,
         text: "ReteIca",
-        tabIndex: 33
+        tabIndex: 231011533
     });
 
 
+    /////txtMaestroProductos_Vigentes es para Happgi Lite.
 
     $("#txtMaestroProductos_Vigentes").dxCheckBox({
         value: false,
         text: "Vigente",
+        tabIndex: 231011510,
         //tabIndex: 34
     });
 
@@ -881,35 +891,35 @@ app.controller('GestionProductosController', function GestionProductosController
     $("#txtMaestroProductos_Vigente").dxCheckBox({
         value: false,
         text: "Vigente",
-        tabIndex: 34
+        tabIndex: 231011534
     });
 
     $("#txtMaestroProductos_ManejaLote").dxCheckBox({
         value: false,
         text: "Maneja Lote",
-        tabIndex: 35
+        tabIndex: 231011535
     });
 
     $("#txtMaestroProductos_IvaMonofasico").dxCheckBox({
         value: false,
         text: "Iva Monofásico",
-        tabIndex: 36
+        tabIndex: 231011536
     });
 
     $("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({
         value: false,
         text: "Actualiza Precio",
-        tabIndex: 37
+        tabIndex: 231011537
     });
 
     $("#txtMaestroProductos_ListaChequeo").dxCheckBox({
         value: false,
         text: "Lista de Chequeo",
-        tabIndex: 38
+        tabIndex: 231011538
     });
 
     $("#txtMaestroProductos_Descuento").dxNumberBox({
-        tabIndex: 39,
+        tabIndex: 231011539,
         value: 0,
         max: 100,
         min: 0,
@@ -924,7 +934,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
     //Botoón guardar
     $("#BtnGuardarProducto").dxButton({
-        tabIndex: 10,
+        tabIndex: 231011540,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -1023,15 +1033,15 @@ app.controller('GestionProductosController', function GestionProductosController
     $rootScope.editarProducto = function (data) {
         CodigoProductoGlobal = data.StrIdProducto;
 
-        $("#txtIdProducto").dxTextBox({ value: data.StrIdProducto });
-        $("#txtDescripcion").dxTextBox({ value: data.StrDescripcion });
+        $("#txtIdProducto").dxTextBox({ value: data.StrIdProducto, disabled: true });
+        $("#txtProducto_Descripcion").dxTextBox({ value: data.StrDescripcion });
         Set_Unidad(data.StrUnidad);
         Set_TarifaIva(data.IntIva);
         Set_TarifasRteFte(data.IntRetencion);
         Set_TarifaImpto1(data.IntImpuesto1)
-        $("#txtEAN").dxTextBox({ value: data.Strauxiliar });
-        $("#txtPrecioVenta").dxNumberBox({ value: data.IntPrecio1 });
-        $("#txtImpConsumo").dxNumberBox({ value: data.IntImpConsumo });
+        $("#txtMaestroProductos_EAN").dxTextBox({ value: data.Strauxiliar });
+        $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ value: data.IntPrecio1 });
+        $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ value: data.IntImpConsumo });
         Set_AIU(String(data.IntAIU));
         Proceso = "Editar";
         //Deshabilitamos el control de cogido
@@ -1104,14 +1114,14 @@ app.controller('GestionProductosController', function GestionProductosController
 
         $("#txtIdProducto").dxTextBox({ disabled: false });
         $("#txtIdProducto").dxTextBox({ value: "" });
-        $("#txtDescripcion").dxTextBox({ value: "" });
+        $("#txtProducto_Descripcion").dxTextBox({ value: "" });
         Set_Unidad(Valores_Defecto.TblUnidadesDef);
         Set_TarifaIva("");
         Set_TarifasRteFte("");
         Set_TarifaImpto1("");
-        $("#txtEAN").dxTextBox({ value: "" });
-        $("#txtPrecioVenta").dxNumberBox({ value: "" });
-        $("#txtImpConsumo").dxNumberBox({ value: "" });
+        $("#txtMaestroProductos_EAN").dxTextBox({ value: "" });
+        $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ value: "" });
+        $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ value: "" });
         Set_AIU("");
         $("#txtMaestroProductos_Vigentes").dxCheckBox({ value: "" });
 
@@ -1241,13 +1251,13 @@ app.controller('GestionProductosController', function GestionProductosController
     $rootScope.convertir_producto_a_Servicio = function (data) {
 
         var ObjProducto = ({
-            StrIdProducto: Datos_StrIdProducto,
-            StrDescripcion: Datos_StrDescripcion,
+            StrIdProducto: Datos_Producto_StrIdProducto,
+            StrDescripcion: Datos_Producto_StrDescripcion,
             StrUnidad: txt_hgi_Unidad,
             IntIva: txt_hgi_TarifaIva,
             IntRetencion: txt_hgi_TarifasRteFte,
             IntImpuesto1: txt_hgi_TarifaImpto1,
-            Strauxiliar: $("#txtEAN").dxTextBox("instance").option().value,
+            Strauxiliar: $("#txtMaestroProductos_EAN").dxTextBox("instance").option().value,
             StrLinea: txt_hgi_Linea,
             StrGrupo: txt_hgi_Grupo,
             StrClase: txt_hgi_Clase,
@@ -1258,7 +1268,7 @@ app.controller('GestionProductosController', function GestionProductosController
             StrCodAlterno: $("#txtMaestroProductos_CodigoAlterno").dxTextBox("instance").option().value,
             StrOrden: $("#txtMaestroProductos_Orden").dxTextBox("instance").option().value,
             StrProductoPpal: txt_hgi_Producto_Principal,
-            IntPrecio1: Datos_IntPrecioVenta,
+            IntPrecio1: Datos_Producto_IntPrecioVenta,
             IntPrecio2: $("#txtMaestroProductos_PrecioVenta2").dxNumberBox("instance").option().value,
             IntPrecio3: $("#txtMaestroProductos_PrecioVenta3").dxNumberBox("instance").option().value,
             IntPrecio4: $("#txtMaestroProductos_PrecioVenta4").dxNumberBox("instance").option().value,
@@ -1266,7 +1276,7 @@ app.controller('GestionProductosController', function GestionProductosController
             IntPrecio6: $("#txtMaestroProductos_PrecioVenta6").dxNumberBox("instance").option().value,
             IntPrecio7: $("#txtMaestroProductos_PrecioVenta7").dxNumberBox("instance").option().value,
             IntPrecio8: $("#txtMaestroProductos_PrecioVenta8").dxNumberBox("instance").option().value,
-            IntImpConsumo: Datos_IntImpConsumo,
+            IntImpConsumo: Datos_Producto_IntImpConsumo,
             IntPrecioCompra: $("#txtMaestroProductos_PrecioCompra").dxNumberBox("instance").option().value,
             IntCapturaCantidad: $("#txtMaestroProductos_Captura").dxSelectBox("instance").option().value,
             IntAIU: txt_hgi_AIU,
@@ -1290,13 +1300,13 @@ app.controller('GestionProductosController', function GestionProductosController
         if ($rootScope.Edicion == -1) {
 
             var ObjProductos = ({
-                StrIdProducto: Datos_StrIdProducto,
-                StrDescripcion: Datos_StrDescripcion,
+                StrIdProducto: Datos_Producto_StrIdProducto,
+                StrDescripcion: Datos_Producto_StrDescripcion,
                 StrUnidad: txt_hgi_Unidad,
                 IntIva: txt_hgi_TarifaIva,
                 IntRetencion: txt_hgi_TarifasRteFte,
                 IntImpuesto1: txt_hgi_TarifaImpto1,
-                Strauxiliar: $("#txtEAN").dxTextBox("instance").option().value,
+                Strauxiliar: $("#txtMaestroProductos_EAN").dxTextBox("instance").option().value,
                 StrLinea: txt_hgi_Linea,
                 StrGrupo: txt_hgi_Grupo,
                 StrClase: txt_hgi_Clase,
@@ -1307,7 +1317,7 @@ app.controller('GestionProductosController', function GestionProductosController
                 StrCodAlterno: $("#txtMaestroProductos_CodigoAlterno").dxTextBox("instance").option().value,
                 StrOrden: $("#txtMaestroProductos_Orden").dxTextBox("instance").option().value,
                 StrProductoPpal: txt_hgi_Producto_Principal,
-                IntPrecio1: Datos_IntPrecioVenta,
+                IntPrecio1: Datos_Producto_IntPrecioVenta,
                 IntPrecio2: $("#txtMaestroProductos_PrecioVenta2").dxNumberBox("instance").option().value,
                 IntPrecio3: $("#txtMaestroProductos_PrecioVenta3").dxNumberBox("instance").option().value,
                 IntPrecio4: $("#txtMaestroProductos_PrecioVenta4").dxNumberBox("instance").option().value,
@@ -1315,7 +1325,7 @@ app.controller('GestionProductosController', function GestionProductosController
                 IntPrecio6: $("#txtMaestroProductos_PrecioVenta6").dxNumberBox("instance").option().value,
                 IntPrecio7: $("#txtMaestroProductos_PrecioVenta7").dxNumberBox("instance").option().value,
                 IntPrecio8: $("#txtMaestroProductos_PrecioVenta8").dxNumberBox("instance").option().value,
-                IntImpConsumo: Datos_IntImpConsumo,
+                IntImpConsumo: Datos_Producto_IntImpConsumo,
                 IntPrecioCompra: $("#txtMaestroProductos_PrecioCompra").dxNumberBox("instance").option().value,
                 IntCapturaCantidad: $("#txtMaestroProductos_Captura").dxSelectBox("instance").option().value,
                 IntAIU: txt_hgi_AIU,
@@ -2446,7 +2456,27 @@ app.controller('GestionProductosController', function GestionProductosController
         });
     }
 
+
+    //Tecla Enter TarifasRteFte
+    $scope.TeclaEnterProductos_TarifasRteFteCtrl = function (data) {
+        TeclaEnterProductos_TarifasRteFte("txt_hgi_TarifasRteFte");
+        console.log("prueba");
+
+    }
+
+
+
+
 });
+
+
+
+//Tecla Enter TarifasRteFte
+function TeclaEnterProductos_TarifasRteFte() {
+    angular.element('#GestionProductosController').scope().TeclaEnterProductos_TarifasRteFteCtrl();
+}
+
+
 
 var producto_proveedor_en_blanco = [{
     "IdSeguridad": "",

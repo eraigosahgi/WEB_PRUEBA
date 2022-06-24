@@ -193,7 +193,7 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
                     caption: "Tipo",
                     dataType: "int",
                     width: "20%",
-                 
+
                 }, {
                     caption: "Valor",
                     dataField: "IntValor",
@@ -270,18 +270,18 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
 //Controlador de gestión del ConceptosPago
 app.controller('GestionConceptosPagoController', function GestionConceptosPagoController($scope, $rootScope, $location, SrvConceptosPago, SrvComboTabla, SrvDatosFijos) {
     var
-        Datos_StrIdConceptoPago = "",
-        Datos_StrDescripcion = "",
-        Datos_IntTipoConcepto = 0,
-        Datos_StrCuentaNIIF = "",
-        Datos_StrCuentaPCGA = "";
-        Datos_IntValor = 0;
-        Datos_IntCartera = 0;
-        Datos_IntActualizaValor = 0;
-        Datos_IntValidasaldocartera = 0;
-        Datos_IntComision = 0;
-        Datos_IntOperacion = 0;
-        Datos_IdSeguridad = "";
+        Datos_ConceptoPago_StrIdConceptoPago = "",
+        Datos_ConceptoPago_StrDescripcion = "",
+        Datos_ConceptoPago_IntTipoConcepto = 0,
+        Datos_ConceptoPago_StrCuentaNIIF = "",
+        Datos_ConceptoPago_StrCuentaPCGA = "";
+    Datos_ConceptoPago_IntValor = 0;
+    Datos_ConceptoPago_IntCartera = 0;
+    Datos_ConceptoPago_IntActualizaValor = 0;
+    Datos_ConceptoPago_IntValidasaldocartera = 0;
+    Datos_ConceptoPago_IntComision = 0;
+    Datos_ConceptoPago_IntOperacion = 0;
+    Datos_ConceptoPago_IdSeguridad = "";
 
 
     var ValidarGestionConceptosPago = "ValidarGestionConceptosPago";
@@ -294,10 +294,10 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
     /*Campos del maestro con sus validaciones*/
     $("#txtStrIdConceptoPago").dxTextBox({
         tabIndex: 23101440,
-        index: 101431000,
+        //index: 101431000,
         accessKey: "StrIdConceptoPago",
         onValueChanged: function (data) {
-            Datos_StrIdConceptoPago = data.value;
+            Datos_ConceptoPago_StrIdConceptoPago = data.value;
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -319,12 +319,12 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
     });
 
 
-    $("#txtDescripcion").dxTextBox({
+    $("#txtConceptoPago_Descripcion").dxTextBox({
         tabIndex: 23101441,
-        index: 101431001,
+        //index: 101431001,
         name: "Descripcion",
         onValueChanged: function (data) {
-            Datos_StrDescripcion = data.value;
+            Datos_ConceptoPago_StrDescripcion = data.value;
         }
     }).dxValidator({
         validationGroup: ValidarGestionConceptosPago,
@@ -341,40 +341,40 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
 
     SrvDatosFijos.ConsultarTipoConceptoPago().then(function (Datos) {
-        Datos_IntTipoConcepto = Datos;
+        Datos_ConceptoPago_IntTipoConcepto = Datos;
         $("#txtConceptoPago_Tipo").dxSelectBox({
             tabIndex: 23101442,
-            index: 101431002,
+            //index: 101431002,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
             value: 0,
             searchEnabled: true,
             onValueChanged: function (data) {
-                Datos_IntTipoConcepto = data.value;
-                
+                Datos_ConceptoPago_IntTipoConcepto = data.value;
+
             }
         });
-       
+
     });
 
 
-    $("#txtValor").dxNumberBox({
+    $("#txtConceptoPago_Valor").dxNumberBox({
         tabIndex: 23101443,
-        index: 101431003,
+        //index: 101431003,
         format: {
             name: "Valor",
-            type: "decimal",           
+            type: "decimal",
         },
         inputAttr: {
-        	style: "text-align: right;",        	
+            style: "text-align: right;",
         },
         onValueChanged: function (data) {
-            Datos_IntValor = data.value;
+            Datos_ConceptoPago_IntValor = data.value;
         }
     });
 
-    SrvComboTabla.ObtenerFiltro({ 
+    SrvComboTabla.ObtenerFiltro({
         Titulo: "Cuenta PCGA",
         Nombre: 'txtMaestroConceptosPago_CuentaPCGA',
         urlapi: '/api/PlanContable/ConsultarPCGA?cuenta_movimiento=true&valida_permiso=false',
@@ -402,77 +402,77 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
     $("#txtConceptosPago_IntCartera").dxCheckBox({
         tabIndex: 23101446,
-        index: 101431006,
+        //index: 101431006,
         text: 'Actualiza Cartera',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
             else
                 data.value = 0;
-            Datos_IntCartera = data.value;
+            Datos_ConceptoPago_IntCartera = data.value;
         }
     });
 
     $("#txtConceptosPago_ActualizaValor").dxCheckBox({
         tabIndex: 23101447,
-        index: 101431007,
+        //index: 101431007,
         text: 'Actualiza Valor',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
             else
                 data.value = 0;
-            Datos_IntActualizaValor = data.value;
+            Datos_ConceptoPago_IntActualizaValor = data.value;
         }
     });
 
     $("#txtConceptosPago_ValidaSaldoCartera").dxCheckBox({
         tabIndex: 23101448,
-        index: 101431008,
+        //index: 101431008,
         text: 'Valida Saldo Cartera',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
             else
                 data.value = 0;
-            Datos_IntValidasaldocartera = data.value;
+            Datos_ConceptoPago_IntValidasaldocartera = data.value;
         }
     });
 
 
 
 
-    $("#txtComision").dxRadioGroup({
+    $("#txtConceptoPago_Comision").dxRadioGroup({
         tabIndex: 23101449,
-        index: 101431009,
+        //index: 101431009,
         items: datos_IntComision,
         layout: "vertical",
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
         onValueChanged: function (data) {
-            Datos_IntComision = data.value;
+            Datos_ConceptoPago_IntComision = data.value;
         },
         onContentReady: function (e) {
-            $('#txtComision').keydown(function (data) {
+            $('#txtConceptoPago_Comision').keydown(function (data) {
                 if (data.keyCode == 13 || data.keyCode == 113) {
-                    $("#txtOperacion").focus();
+                    $("#txtConceptoPago_Operacion").focus();
                 }
             });
         }
     });
 
-    $("#txtOperacion").dxRadioGroup({
+    $("#txtConceptoPago_Operacion").dxRadioGroup({
         tabIndex: 231014410,
-        index: 1014310010,
+        //index: 1014310010,
         items: datos_IntOperacion,
         layout: "vertical",
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
         onValueChanged: function (data) {
-            Datos_IntOperacion = data.value;
+            Datos_ConceptoPago_IntOperacion = data.value;
         },
         onContentReady: function (e) {
-            $('#txtOperacion').keydown(function (data) {
+            $('#txtConceptoPago_Operacion').keydown(function (data) {
                 if (data.keyCode == 13 || data.keyCode == 113) {
                     $('textarea[name="controlTxtTransaccion_Observaciones"]').focus();
                 }
@@ -484,7 +484,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
     //Botón guardar
     $("#BtnActualizarConceptosPago").dxButton({
         tabIndex: 231014411,
-        index: 1014310011,
+        //index: 1014310011,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -499,7 +499,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
     $("#BtnCancelarConceptosPago").dxButton({
         tabIndex: 231014412,
-        index: 1014310012,
+        //index: 1014310012,
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -515,18 +515,18 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
         if (Proceso == "Nuevo") {
             var ObjConceptosPago = ({
 
-                StrIdConceptoPago: Datos_StrIdConceptoPago,
-                StrDescripcion: Datos_StrDescripcion,
-                IntTipoConcepto: Datos_IntTipoConcepto,
+                StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
+                StrDescripcion: Datos_ConceptoPago_StrDescripcion,
+                IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
                 StrCuentaNIIF: txt_hgi_txtMaestroConceptosPago_CuentaNIIF,
                 StrCuentaPCGA: txt_hgi_txtMaestroConceptosPago_CuentaPCGA,
-                IntValor: Datos_IntValor,
-                IntCartera: Datos_IntCartera,
-                IntActualizaValor: Datos_IntActualizaValor,
-                IntValidasaldocartera: Datos_IntValidasaldocartera,
-                IntOperacion: Datos_IntOperacion,
-                IntComision: Datos_IntComision,
-                IdSeguridad: Datos_IdSeguridad
+                IntValor: Datos_ConceptoPago_IntValor,
+                IntCartera: Datos_ConceptoPago_IntCartera,
+                IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
+                IntValidasaldocartera: Datos_ConceptoPago_IntValidasaldocartera,
+                IntOperacion: Datos_ConceptoPago_IntOperacion,
+                IntComision: Datos_ConceptoPago_IntComision,
+                IdSeguridad: Datos_ConceptoPago_IdSeguridad
 
             });
 
@@ -535,18 +535,18 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
                 var nuevoConceptosPago = [
                                 {
-                                    StrIdConceptoPago: Datos_StrIdConceptoPago,
-                                    StrDescripcion: Datos_StrDescripcion,
-                                    IntTipoConcepto: Datos_IntTipoConcepto,
+                                    StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
+                                    StrDescripcion: Datos_ConceptoPago_StrDescripcion,
+                                    IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
                                     StrCuentaNIIF: txt_hgi_txtMaestroConceptosPago_CuentaNIIF,
                                     StrCuentaPCGA: txt_hgi_txtMaestroConceptosPago_CuentaPCGA,
-                                    IntValor: Datos_IntValor,
-                                    IntCartera: Datos_IntCartera,
-                                    IntActualizaValor: Datos_IntActualizaValor,
-                                    IntValidasaldocartera: Datos_IntValidasaldocartera,
-                                    IntOperacion: Datos_IntOperacion,
-                                    IntComision: Datos_IntComision,
-                                    IdSeguridad: Datos_IdSeguridad
+                                    IntValor: Datos_ConceptoPago_IntValor,
+                                    IntCartera: Datos_ConceptoPago_IntCartera,
+                                    IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
+                                    IntValidasaldocartera: Datos_ConceptoPago_IntValidasaldocartera,
+                                    IntOperacion: Datos_ConceptoPago_IntOperacion,
+                                    IntComision: Datos_ConceptoPago_IntComision,
+                                    IdSeguridad: Datos_ConceptoPago_IdSeguridad
 
                                 }];
                 CodigoConceptosPagoGlobal = data.Datos.StrIdConceptoPago;
@@ -569,18 +569,18 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
             var ObjConceptosPago = ({
 
-                StrIdConceptoPago: Datos_StrIdConceptoPago,
-                StrDescripcion: Datos_StrDescripcion,
-                IntTipoConcepto: Datos_IntTipoConcepto,
+                StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
+                StrDescripcion: Datos_ConceptoPago_StrDescripcion,
+                IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
                 StrCuentaNIIF: txt_hgi_txtMaestroConceptosPago_CuentaNIIF,
                 StrCuentaPCGA: txt_hgi_txtMaestroConceptosPago_CuentaPCGA,
-                IntValor: Datos_IntValor,
-                IntCartera: Datos_IntCartera,
-                IntActualizaValor: Datos_IntActualizaValor,
-                IntValidasaldocartera: Datos_IntValidasaldocartera,
-                IntOperacion: Datos_IntOperacion,
-                IntComision: Datos_IntComision,
-                IdSeguridad: Datos_IdSeguridad
+                IntValor: Datos_ConceptoPago_IntValor,
+                IntCartera: Datos_ConceptoPago_IntCartera,
+                IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
+                IntValidasaldocartera: Datos_ConceptoPago_IntValidasaldocartera,
+                IntOperacion: Datos_ConceptoPago_IntOperacion,
+                IntComision: Datos_ConceptoPago_IntComision,
+                IdSeguridad: Datos_ConceptoPago_IdSeguridad
 
             });
 
@@ -590,18 +590,18 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
 
                                 {
-                                    StrIdConceptoPago: Datos_StrIdConceptoPago,
-                                    StrDescripcion: Datos_StrDescripcion,
-                                    IntTipoConcepto: Datos_IntTipoConcepto,
+                                    StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
+                                    StrDescripcion: Datos_ConceptoPago_StrDescripcion,
+                                    IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
                                     StrCuentaNIIF: txt_hgi_txtMaestroConceptosPago_CuentaNIIF,
                                     StrCuentaPCGA: txt_hgi_txtMaestroConceptosPago_CuentaPCGA,
-                                    IntValor: Datos_IntValor,
-                                    IntCartera: Datos_IntCartera,
-                                    IntActualizaValor: Datos_IntActualizaValor,
-                                    IntValidasaldocartera: Datos_IntValidasaldocartera,
-                                    IntOperacion: Datos_IntOperacion,
-                                    IntComision: Datos_IntComision,
-                                    IdSeguridad: Datos_IdSeguridad
+                                    IntValor: Datos_ConceptoPago_IntValor,
+                                    IntCartera: Datos_ConceptoPago_IntCartera,
+                                    IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
+                                    IntValidasaldocartera: Datos_ConceptoPago_IntValidasaldocartera,
+                                    IntOperacion: Datos_ConceptoPago_IntOperacion,
+                                    IntComision: Datos_ConceptoPago_IntComision,
+                                    IdSeguridad: Datos_ConceptoPago_IdSeguridad
                                 }
 
 
@@ -650,16 +650,23 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
     $rootScope.editarConceptosPago = function (data) {
         CodigoConceptosPagoGlobal = data.StrIdConceptoPago;
         $("#txtStrIdConceptoPago").dxTextBox({ value: data.StrIdConceptoPago });
-        $("#txtDescripcion").dxTextBox({ value: data.StrDescripcion });
+        $("#txtConceptoPago_Descripcion").dxTextBox({ value: data.StrDescripcion });
         $("#txtConceptoPago_Tipo").dxSelectBox({ value: data.IntTipoConcepto });
-        $("#txtValor").dxNumberBox({ value: data.IntValor });
+        $("#txtConceptoPago_Valor").dxNumberBox({ value: data.IntValor });
         Set_txtMaestroConceptosPago_CuentaNIIF(data.StrCuentaNIIF);
         Set_txtMaestroConceptosPago_CuentaPCGA(data.StrCuentaPCGA);
         $("#txtConceptosPago_IntCartera").dxCheckBox({ value: data.IntCartera });
         $("#txtConceptosPago_ActualizaValor").dxCheckBox({ value: data.IntActualizaValor });
         $("#txtConceptosPago_ValidaSaldoCartera").dxCheckBox({ value: data.IntValidasaldocartera });
-        $("#txtComision").dxRadioGroup({ value: datos_IntComision[SeleccionarItem(datos_IntComision, data.IntComision)].Codigo });
-        $("#txtOperacion").dxRadioGroup({ value: datos_IntOperacion[SeleccionarItem(datos_IntOperacion, data.IntOperacion)].Codigo });
+
+        try {
+
+            $("#txtConceptoPago_Comision").dxRadioGroup({ value: Datos_ConceptoPago_IntComision[SeleccionarItem(Datos_ConceptoPago_IntComision, data.IntComision)].Codigo });
+            $("#txtConceptoPago_Operacion").dxRadioGroup({ value: Datos_ConceptoPago_IntOperacion[SeleccionarItem(Datos_ConceptoPago_IntOperacion, data.IntOperacion)].Codigo });
+        } catch (e) {
+
+        }
+
 
 
 
@@ -678,16 +685,16 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
     LimpiarConceptosPago = function () {
         $("#txtStrIdConceptoPago").dxTextBox({ value: "" });
         $("#txtStrIdConceptoPago").dxTextBox({ disabled: false });
-        $("#txtConceptoPago_Tipo").dxSelectBox({ value: false});
-        $("#txtDescripcion").dxTextBox({ value: "" });
-        $("#txtValor").dxNumberBox({ value: "" });
+        $("#txtConceptoPago_Tipo").dxSelectBox({ value: false });
+        $("#txtConceptoPago_Descripcion").dxTextBox({ value: "" });
+        $("#txtConceptoPago_Valor").dxNumberBox({ value: "" });
         Set_txtMaestroConceptosPago_CuentaNIIF("");
         Set_txtMaestroConceptosPago_CuentaPCGA("");
         $("#txtConceptosPago_IntCartera").dxCheckBox({ value: false });
         $("#txtConceptosPago_ActualizaValor").dxCheckBox({ value: false });
         $("#txtConceptosPago_ValidaSaldoCartera").dxCheckBox({ value: false });
-        $("#txtComision").dxRadioGroup({ value: false });
-        $("#txtOperacion").dxRadioGroup({ value: false });
+        $("#txtConceptoPago_Comision").dxRadioGroup({ value: false });
+        $("#txtConceptoPago_Operacion").dxRadioGroup({ value: false });
 
 
         Proceso = "Nuevo";
