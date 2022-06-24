@@ -374,10 +374,24 @@ namespace HGICtrlFormatos
 						}
 
 						return report;
+						
+					case TipoFormato.Causaciones:
+						Ctrl_Administrativo ctrl_administrativo_causacion = new Ctrl_Administrativo(autenticacion);
+						report = ctrl_administrativo_causacion.Formato(tipo_doc, codigo_transaccion, numero_documento);
 
-						break;
-					/*case TipoFormato.Causaciones:
-						break;*/
+						//Se incrementa la cantidad de impresion para bloquear el documento si no tiene permiso de gestion
+						try
+						{
+							HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _doc = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(autenticacion);
+							TblDocumentos documento = _doc.ConsultarPorCodigo(IdSeguridad);
+							documento.Impresiones += 1;
+							//_doc.Actualizar(documento);
+						}
+						catch (Exception)
+						{
+						}
+
+						return report;
 					case TipoFormato.Comprobante:
 
 						Ctrl_Contable ctrl_contable = new Ctrl_Contable(autenticacion);
