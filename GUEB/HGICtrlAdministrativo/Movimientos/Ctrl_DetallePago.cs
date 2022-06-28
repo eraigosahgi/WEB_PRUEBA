@@ -145,6 +145,8 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrCuentaNIIF = (string.IsNullOrEmpty(objeto.StrCuentaNIIF)) ? "0" : objeto.StrCuentaNIIF;
 				objeto.IntDocRef = (string.IsNullOrEmpty(objeto.IntDocRef)) ? "" : objeto.IntDocRef;
 
+				objeto.IntCuota = (objeto.IntCuota == 0) ? 1 : objeto.IntCuota;
+
 				//Si estan descargand un pago, debe colocar concepto y cuentas por defecto.
 				if (descarga == true)
 				{
