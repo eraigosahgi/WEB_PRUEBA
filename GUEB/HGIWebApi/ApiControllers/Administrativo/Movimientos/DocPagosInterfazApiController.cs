@@ -90,7 +90,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						pag.IntNaturaleza,
 						pag.IntValor,
 						pag.IntSaldo,
-						pag.IdSeguridad
+						pag.IdSeguridad,
+						StrTercero = pag.TblBancos.StrTercero,
+						StrCCosto = pag.TblBancos.StrCCosto
 					}),
 				});
 
