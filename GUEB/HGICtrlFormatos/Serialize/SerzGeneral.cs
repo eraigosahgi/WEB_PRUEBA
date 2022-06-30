@@ -25,8 +25,8 @@ namespace HGICtrlFormatos
 						switch (tipo_doc)
 						{
 							case TipoAnexoFormato.Pago:
-								DataTable DatosAnexo = new DataTable("Anexo");
-								DatosAnexo.TableName = "Anexo";
+								DataTable DatosAnexo = new DataTable("AnexoPago");
+								DatosAnexo.TableName = "AnexoPago";
 								foreach (PropertyInfo info in typeof(AnexoPago).GetProperties())
 								{
 									DatosAnexo.Columns.Add(info.Name.ToString());
@@ -34,10 +34,10 @@ namespace HGICtrlFormatos
 
 								ds.Tables.Add(DatosAnexo);
 
-								DataColumn anexo = ds.Tables["Anexo"].Columns["ForPagoCod"];
-								DataRelation relation_anexo = new DataRelation("Anexo", principal, anexo);
+								DataColumn anexo = ds.Tables["AnexoPago"].Columns["ForPagoCod"];
+								DataRelation relation_anexo = new DataRelation("AnexoPago", principal, anexo);
 								relation_anexo.Nested = true;
-								ds.Tables["Anexo"].ParentRelations.Add(relation_anexo);
+								ds.Tables["AnexoPago"].ParentRelations.Add(relation_anexo);
 								break;
 						}
 					}

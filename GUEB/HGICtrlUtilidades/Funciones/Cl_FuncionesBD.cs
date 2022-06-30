@@ -401,6 +401,43 @@ namespace HGICtrlUtilidades.Funciones
 			}
 		}
 
+		public static string GetDocumentoCampoString(string PTransaccion, long PDocumento, string PCampo, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "select LTRIM(RTRIM(" + PCampo + "))" + Environment.NewLine;
+			Strsql += "From tblDocumentos" + Environment.NewLine;
+			Strsql += "Where intempresa = " + EmpresaActual + Environment.NewLine;
+			Strsql += "And inttransaccion = '" + PTransaccion + "'" + Environment.NewLine;
+			Strsql += "And intdocumento = " + PDocumento + Environment.NewLine;
+
+			try
+			{
+				return RetornaSql(Strsql, conexion_sql).ToString();
+			}
+			catch (Exception ex)
+			{
+				return string.Empty;
+			}
+		}
+
+		public static string GetDocPagosCampoString(string PTransaccion, long PDocumento, string PCampo, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "select " + PCampo;
+			Strsql = Strsql + " From TblDocPagos";
+			Strsql = Strsql + " WHERE IntEmpresa = " + EmpresaActual;
+			Strsql = Strsql + " AND IntTipoRecibo = '" + PTransaccion + "'";
+			Strsql = Strsql + " AND IntRecibo = " + PDocumento;
+
+			try
+			{
+				return RetornaSql(Strsql, conexion_sql).ToString();
+			}
+			catch (Exception ex)
+			{
+				return string.Empty;
+			}
+		}
 
 		#endregion
 
@@ -701,7 +738,7 @@ namespace HGICtrlUtilidades.Funciones
 
 		#endregion
 
-		#region GET DatETime
+		#region GET DateTime
 
 		public static DateTime GetCalendarioAdmCampoDate(int PIntAno, int PIntPeriodo, string PCampo, string conexion_sql = "")
 		{
@@ -720,6 +757,27 @@ namespace HGICtrlUtilidades.Funciones
 				return new DateTime();
 			}
 		}
+
+		public static DateTime GetDocumentoCampoFecha(string PTransaccion, long PDocumento, string PCampo, int EmpresaActual, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "select " + PCampo;
+			Strsql = Strsql + " from tblDocumentos ";
+			Strsql = Strsql + " Where intempresa = " + EmpresaActual;
+			Strsql = Strsql + " And inttransaccion = '" + PTransaccion + "'";
+			Strsql = Strsql + " And intdocumento = " + PDocumento;
+
+			try
+			{
+				return Convert.ToDateTime(RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception ex)
+			{
+				// Cl_Funciones.DesplegarError(ex)
+				return new DateTime();
+			}
+		}
+
 
 		#endregion
 

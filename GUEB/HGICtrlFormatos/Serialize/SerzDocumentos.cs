@@ -20,7 +20,7 @@ namespace HGICtrlFormatos
 				DataTable DtPrincipal = new DataTable(nombre_obj);
 				DtPrincipal.TableName = nombre_obj;
 
-				List<string> lista_excepciones = new List<string>() { "Detalles", "Anexo" };
+				List<string> lista_excepciones = new List<string>() { "Detalles", "AnexoPago" };
 
 				foreach (PropertyInfo info in typeof(Documento).GetProperties())
 				{
