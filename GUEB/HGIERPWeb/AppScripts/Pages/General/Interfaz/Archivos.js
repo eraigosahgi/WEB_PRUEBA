@@ -203,40 +203,37 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
                     if (Datos_Archivos_tabla_afectar == "TblTerceros") {
 
-                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraTerceros.xls";
+                    	link_manual.href = "../../EstructuraArchivos/EstructuraTerceros.xls";
 
 
                     } else if (Datos_Archivos_tabla_afectar == "TblProductos") {
 
-                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraArchivoPlanoProductos.xls";
+                    	link_manual.href = "../../EstructuraArchivos/EstructuraArchivoPlanoProductos.xls";
 
                     } else if (Datos_Archivos_tabla_afectar == "TblComprobantes") {
 
-                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/Comprobantes.xls";
+                    	link_manual.href = "../../EstructuraArchivos/Comprobantes.xls";
 
                     }
                     else if (Datos_Archivos_tabla_afectar == "TblPlanContablePCGA") {
 
-                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraPlandeCuentas.xls";
+                    	link_manual.href = "../../EstructuraArchivos/EstructuraPlandeCuentasPCGA.xls";
 
                     }
                     else if (Datos_Archivos_tabla_afectar = "TblPlanContableNIIF") {
-
-
-                        //link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraPlandeCuenta.xls";
-
-                        link_manual.href = "../../EstructuraArchivos/EstructuraPlandeCuenta.xls";
+                        
+                    	link_manual.href = "../../EstructuraArchivos/EstructuraPlandeCuentasNIIF.xls";
 
 
                     }
 
                     else if (Datos_Archivos_tabla_afectar == "TblEmpleados") {
 
-                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/EstructuraEmpleados.xls";
+                    	link_manual.href = "../../EstructuraArchivos/EstructuraEmpleados.xls";
 
                     } else if (Datos_Archivos_tabla_afectar == "TblConceptosNom") {
 
-                        link_manual.href = "https://mi.happgi.com/EstructuraArchivos/ConceptosNom.xls";
+                    	link_manual.href = "../../EstructuraArchivos/ConceptosNom.xls";
                     }
 
                 }
