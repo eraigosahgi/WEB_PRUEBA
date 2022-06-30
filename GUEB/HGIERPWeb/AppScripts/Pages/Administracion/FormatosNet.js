@@ -600,8 +600,8 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 		$("#txtFormato_Descripcion").dxTextBox({ value: "" });
 		Set_TipoFormato(null);
 		$("#txtFormatosNet_ImprimeAnexo").dxCheckBox({ value: false });
-		$("#DivTipoAnexoFormato").hide();
 		Set_TipoAnexoFormato(null);
+		$("#DivTipoAnexoFormato").hide();
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
@@ -632,10 +632,8 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 
 		if (Codigo == 1) {
 			$("#txtFormatosNet_ImprimeAnexo").dxCheckBox({ visible: true });
-			$("#DivTipoAnexoFormato").show();
 		} else {
 			$("#txtFormatosNet_ImprimeAnexo").dxCheckBox({ visible: false });
-			$("#DivTipoAnexoFormato").hide();
 		}
 
 		if (Codigo == 1 || Codigo == 2 || Codigo == 3 || Codigo == 18) {
