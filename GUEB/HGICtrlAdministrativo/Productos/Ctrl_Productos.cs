@@ -68,7 +68,7 @@ namespace HGICtrlAdministrativo.Productos
 			public string DescripcionTallaSeleccion { get; set; }
 			public string CodigoColorSeleccion { get; set; }
 			public string DescripcionColorSeleccion { get; set; }
-			public List<Sp_Inventario_Result> InventarioProducto { get; set; }
+			public List<Inventario> InventarioProducto { get; set; }
 			public string Prm1Codigo { get; set; }
 			public string Prm1Descripcion { get; set; }
 			public double Alto { get; set; }
@@ -91,6 +91,31 @@ namespace HGICtrlAdministrativo.Productos
 			public string Descripcion { get; set; }
 			public string StrIdCategoriaPadre { get; set; }
 			public string StrCategoriaPadre { get; set; }
+		}
+
+		public class Inventario
+		{
+			public short IntEmpresa { get; set; }
+			public string StrIdProducto { get; set; }
+			public string IntBodega { get; set; }
+			public string StrLote { get; set; }
+			public short IntAno { get; set; }
+			public short IntPeriodo { get; set; }
+			public string StrTalla { get; set; }
+			public string StrColor { get; set; }
+			public Nullable<decimal> IntCantidadFinal { get; set; }
+			public Nullable<decimal> IntValorFinal { get; set; }
+			public string StrSKU { get; set; }
+			public string StrEAN { get; set; }
+			public Nullable<System.DateTime> VencimientoLote { get; set; }
+			public string ColorDescripcion { get; set; }
+			public string TallaDescripcion { get; set; }
+			public decimal PrecioLote { get; set; }
+			public short Estado { get; set; }
+			public int OrdenLote { get; set; }
+			public int OrdenColor { get; set; }
+			public int OrdenTalla { get; set; }
+			public dynamic AtributosProducto { get; set; }
 		}
 
 
@@ -790,6 +815,10 @@ namespace HGICtrlAdministrativo.Productos
 				Ctrl_ProductosCategoria ctrl_categorias_producto = new Ctrl_ProductosCategoria(autenticacion);
 				Ctrl_Categorias ctrl_categoria = new Ctrl_Categorias(autenticacion);
 
+				string descripcion_lote = (!string.IsNullOrWhiteSpace(parametros_empresa.StrNombreLote)) ? parametros_empresa.StrNombreLote : "Lote";
+				string descripcion_talla = (!string.IsNullOrWhiteSpace(parametros_empresa.StrInvDesTalla)) ? parametros_empresa.StrInvDesTalla : "Talla";
+				string descripcion_color = (!string.IsNullOrWhiteSpace(parametros_empresa.StrInvDesColor)) ? parametros_empresa.StrInvDesColor : "Color";
+
 				List<ProductoEcommerce> respuesta = new List<ProductoEcommerce>();
 				foreach (var item in productos)
 				{
@@ -823,6 +852,43 @@ namespace HGICtrlAdministrativo.Productos
 							item_producto.MensajeDisponibilidad = "Agotado";
 							item_producto.ProductoAgotado = true;
 						}
+						else
+						{
+							item_producto.InventarioProducto = new List<Inventario>();
+
+							foreach (var item_inv in saldos_producto)
+							{
+								Inventario item_saldo = new Inventario();
+								item_saldo.IntEmpresa = item_inv.IntEmpresa;
+								item_saldo.StrIdProducto = item_inv.StrIdProducto;
+								item_saldo.IntBodega = item_inv.IntBodega;
+								item_saldo.StrLote = (!string.IsNullOrWhiteSpace(item_inv.StrLote)) ? item_inv.StrLote : "0";
+								item_saldo.IntAno = item_inv.IntAno;
+								item_saldo.IntPeriodo = item_inv.IntPeriodo;
+								item_saldo.StrTalla = (!string.IsNullOrWhiteSpace(item_inv.StrTalla)) ? item_inv.StrTalla : "0";
+								item_saldo.StrColor = (!string.IsNullOrWhiteSpace(item_inv.StrColor)) ? item_inv.StrColor : "0";
+								item_saldo.IntCantidadFinal = item_inv.IntCantidadFinal;
+								item_saldo.IntValorFinal = item_inv.IntValorFinal;
+								item_saldo.StrSKU = item_inv.StrSKU;
+								item_saldo.StrEAN = item_inv.StrEAN;
+								item_saldo.VencimientoLote = item_inv.VencimientoLote;
+								item_saldo.ColorDescripcion = item_inv.ColorDescripcion;
+								item_saldo.TallaDescripcion = item_inv.TallaDescripcion;
+								item_saldo.PrecioLote = item_inv.PrecioLote;
+								item_saldo.Estado = item_inv.Estado;
+								item_saldo.OrdenLote = item_inv.OrdenLote;
+								item_saldo.OrdenColor = item_inv.OrdenColor;
+								item_saldo.OrdenTalla = item_inv.OrdenTalla;
+
+								string atributos = "{" + string.Format("'{0}':'{1}', '{2}':'{3}', '{4}':'{5}'", descripcion_lote, item_saldo.StrLote, descripcion_talla, item_saldo.TallaDescripcion, descripcion_color, item_saldo.ColorDescripcion) + "}";							
+								dynamic obj_atributos = JsonConvert.DeserializeObject<dynamic>(atributos);
+								item_saldo.AtributosProducto = obj_atributos;
+
+								item_producto.InventarioProducto.Add(item_saldo);
+							}
+
+							//item_producto.InventarioProducto = saldos_producto;
+						}
 
 						if (cantidad_seleccion > 0)
 						{
@@ -834,58 +900,46 @@ namespace HGICtrlAdministrativo.Productos
 							}
 						}
 					}
-
-					if (item.IntManLote == 1)
+					else
 					{
-						//menor y mayor precio
-						List<TblLotes> lista_lotes_producto = ctrl_lote.Consultar(item.StrIdProducto);
-
-						if (lista_lotes_producto != null)
+						if (item.IntManLote == 1)
 						{
+							//menor y mayor precio
+							List<TblLotes> lista_lotes_producto = ctrl_lote.Consultar(item.StrIdProducto);
 
-							if (parametros_empresa.IntInventarioLote == 1 || parametros_empresa.IntPedidosXTalla == 1 || parametros_empresa.IntInvColor == 1)
+							if (lista_lotes_producto != null)
 							{
-								List<TblLotes> lotes_producto = lista_lotes_producto.Where(x => x.IntPrecio > 0).OrderBy(x => x.IntPrecio).ToList();
 
-								if (lotes_producto.Count == 0)
-									captura_precio_lista = true;
-								else if (lotes_producto.Count == 1)
+								if (parametros_empresa.IntInventarioLote == 1 || parametros_empresa.IntPedidosXTalla == 1 || parametros_empresa.IntInvColor == 1)
 								{
-									if (lotes_producto.FirstOrDefault().IntPrecio <= 0)
+									List<TblLotes> lotes_producto = lista_lotes_producto.Where(x => x.IntPrecio > 0).OrderBy(x => x.IntPrecio).ToList();
+
+									if (lotes_producto.Count == 0)
 										captura_precio_lista = true;
+									else if (lotes_producto.Count == 1)
+									{
+										if (lotes_producto.FirstOrDefault().IntPrecio <= 0)
+											captura_precio_lista = true;
+										else
+										{
+											precio_producto1 = lotes_producto.FirstOrDefault().IntPrecio;
+											precio_producto2 = lotes_producto.FirstOrDefault().IntPrecio;
+										}
+									}
 									else
 									{
 										precio_producto1 = lotes_producto.FirstOrDefault().IntPrecio;
-										precio_producto2 = lotes_producto.FirstOrDefault().IntPrecio;
+										precio_producto2 = lotes_producto.LastOrDefault().IntPrecio;
+
+										item_producto.Precio = precio_producto1;
+										item_producto.Precio2 = precio_producto2;
+
+										captura_precio_lista = false;
 									}
 								}
-								else
-								{
-									precio_producto1 = lotes_producto.FirstOrDefault().IntPrecio;
-									precio_producto2 = lotes_producto.LastOrDefault().IntPrecio;
 
-									item_producto.Precio = precio_producto1;
-									item_producto.Precio2 = precio_producto2;
+								item_producto.InventarioProducto = new List<Inventario>();
 
-									captura_precio_lista = false;
-								}
-							}
-
-							item_producto.InventarioProducto = new List<Sp_Inventario_Result>();
-
-							//si la transacción maneja control de inventario obtiene los saldos, de lo contrario obtiene los lotes
-							if (transaccion.IntControlExistencias > 1)
-							{
-								item_producto.InventarioProducto = saldos_producto;
-
-								if (item_producto.InventarioProducto == null || item_producto.InventarioProducto.Count == 0)
-								{
-									item_producto.MensajeDisponibilidad = "Agotado";
-									item_producto.ProductoAgotado = true;
-								}
-							}
-							else
-							{
 								Ctrl_Colores ctrl_colores = new Ctrl_Colores(autenticacion);
 								List<TblColores> lista_colores = ctrl_colores.Consultar();
 
@@ -894,7 +948,7 @@ namespace HGICtrlAdministrativo.Productos
 
 								foreach (var item_lote in lista_lotes_producto)
 								{
-									Sp_Inventario_Result item_saldo = new Sp_Inventario_Result();
+									Inventario item_saldo = new Inventario();
 									item_saldo.StrLote = item_lote.StrLote;
 
 									item_saldo.StrTalla = item_lote.StrTalla;
@@ -921,14 +975,14 @@ namespace HGICtrlAdministrativo.Productos
 									item_saldo.Estado = item_lote.IntEstado;
 									item_saldo.OrdenLote = item_lote.IntOrden;
 
+									string atributos = "{" + string.Format("'{0}':'{1}', '{2}':'{3}', '{4}':'{5}'", descripcion_lote, item_saldo.StrLote, descripcion_talla, item_saldo.TallaDescripcion, descripcion_color, item_saldo.ColorDescripcion) + "}";
+									dynamic obj_atributos = JsonConvert.DeserializeObject<dynamic>(atributos);
+									item_saldo.AtributosProducto = obj_atributos;
+
 									item_producto.InventarioProducto.Add(item_saldo);
 								}
+								item_producto.InventarioProducto = item_producto.InventarioProducto.Where(x => x.Estado == 1).ToList();
 							}
-
-							item_producto.InventarioProducto = item_producto.InventarioProducto.Where(x => x.Estado == 1).ToList();
-
-
-
 						}
 					}
 
