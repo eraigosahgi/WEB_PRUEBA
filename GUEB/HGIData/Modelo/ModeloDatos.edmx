@@ -5598,6 +5598,21 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="ValorCampo" Type="varchar(max)" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
+        <EntityType Name="TblPlantillasReportes">
+          <Key>
+            <PropertyRef Name="StrIdReporte" />
+            <PropertyRef Name="StrUsuario" />
+            <PropertyRef Name="Aplicacion" />
+            <PropertyRef Name="StrPlantilla" />
+          </Key>
+          <Property Name="StrIdReporte" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="StrUsuario" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Aplicacion" Type="int" Nullable="false" />
+          <Property Name="StrPlantilla" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrPlantillaFiltros" Type="varchar(max)" />
+          <Property Name="StrPlantillaCampos" Type="varchar(max)" />
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+        </EntityType>
         <EntityType Name="TblPlu2">
           <Key>
             <PropertyRef Name="IntEmpresa" />
@@ -6481,6 +6496,16 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntVersionBd" Type="varchar" MaxLength="50" />
           <Property Name="IntValAud" Type="smallint" Nullable="false" />
           <Property Name="StrNit" Type="varchar" MaxLength="50" />
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TblReportes">
+          <Key>
+            <PropertyRef Name="StrIdReporte" />
+          </Key>
+          <Property Name="StrIdReporte" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="StrDescripcion" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrReporte" Type="nvarchar(max)" />
+          <Property Name="Activado" Type="smallint" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblResponsabilidadesDIAN">
@@ -13098,6 +13123,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="TblPlantillaCorreo" EntityType="Self.TblPlantillaCorreo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblPlantillas" EntityType="Self.TblPlantillas" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblPlantillasGr" EntityType="Self.TblPlantillasGr" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TblPlantillasReportes" EntityType="Self.TblPlantillasReportes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblPlu2" EntityType="Self.TblPlu2" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblPlu4" EntityType="Self.TblPlu4" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblPlu5" EntityType="Self.TblPlu5" Schema="dbo" store:Type="Tables" />
@@ -13146,6 +13172,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="TblRegimenLab" EntityType="Self.TblRegimenLab" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblRegimenTrib" EntityType="Self.TblRegimenTrib" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblRegistro" EntityType="Self.TblRegistro" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TblReportes" EntityType="Self.TblReportes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblResponsabilidadesDIAN" EntityType="Self.TblResponsabilidadesDIAN" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblResponsabilidadesTerceros" EntityType="Self.TblResponsabilidadesTerceros" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblResultados" EntityType="Self.TblResultados" Schema="dbo" store:Type="Tables" />
@@ -16318,6 +16345,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblVinculados" EntitySet="TblVinculados" />
           </AssociationSet>
           <EntitySet Name="QrySaldoPedidos" EntityType="Modelo.QrySaldoPedidos" />
+          <EntitySet Name="TblPlantillasReportes" EntityType="Modelo.TblPlantillasReportes" />
+          <EntitySet Name="TblReportes" EntityType="Modelo.TblReportes" />
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -29794,6 +29823,31 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntCancelado" Type="Decimal" Precision="38" Scale="8" />
           <Property Name="IntSaldoFinal" Type="Decimal" Precision="38" Scale="5" />
         </EntityType>
+        <EntityType Name="TblPlantillasReportes">
+          <Key>
+            <PropertyRef Name="StrIdReporte" />
+            <PropertyRef Name="StrUsuario" />
+            <PropertyRef Name="Aplicacion" />
+            <PropertyRef Name="StrPlantilla" />
+          </Key>
+          <Property Name="StrIdReporte" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="StrUsuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Aplicacion" Type="Int32" Nullable="false" />
+          <Property Name="StrPlantilla" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPlantillaFiltros" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="StrPlantillaCampos" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TblReportes">
+          <Key>
+            <PropertyRef Name="StrIdReporte" />
+          </Key>
+          <Property Name="StrIdReporte" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="StrDescripcion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrReporte" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Activado" Type="Int16" Nullable="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -38366,6 +38420,30 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="intEmpresa" ColumnName="intEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblPlantillasReportes">
+            <EntityTypeMapping TypeName="Modelo.TblPlantillasReportes">
+              <MappingFragment StoreEntitySet="TblPlantillasReportes">
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="StrPlantillaCampos" ColumnName="StrPlantillaCampos" />
+                <ScalarProperty Name="StrPlantillaFiltros" ColumnName="StrPlantillaFiltros" />
+                <ScalarProperty Name="StrPlantilla" ColumnName="StrPlantilla" />
+                <ScalarProperty Name="Aplicacion" ColumnName="Aplicacion" />
+                <ScalarProperty Name="StrUsuario" ColumnName="StrUsuario" />
+                <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblReportes">
+            <EntityTypeMapping TypeName="Modelo.TblReportes">
+              <MappingFragment StoreEntitySet="TblReportes">
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="Activado" ColumnName="Activado" />
+                <ScalarProperty Name="StrReporte" ColumnName="StrReporte" />
+                <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
+                <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
