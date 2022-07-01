@@ -73,6 +73,12 @@ namespace HGICtrlGeneral.Usuarios
 
 						int opcion_item = Convert.ToInt32(item.Opcion);//.Replace("-", ""));
 
+
+						if(opcion_item== 23104201)
+						{
+							string o = "";
+
+						}
 						int opcion_item_padre = Convert.ToInt32(item.OpcionPadre);//.Replace("-", ""));
 
 						if (i > 0)

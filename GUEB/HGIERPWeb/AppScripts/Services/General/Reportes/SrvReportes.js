@@ -1,0 +1,71 @@
+﻿app.config(function ($httpProvider) {
+	$httpProvider.interceptors.push(myInterceptorToken);
+})
+app.service('SrvReportes', function ($http, $location, $q) {
+
+	//Obtener todos los Reportes
+	//Solo activos
+	this.ObtenerReportes = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarReportes').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Obtener todos los Reportes
+	this.ObtenerReportesTodos = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarReportesTodos').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Ontener todos los Reportes sin permisos
+	this.ObtenerSinPermiso = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?valida_permiso=false').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Guardar Clase
+	this.Guardar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+			//DevExpress.ui.notify("Producto Creado con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Editar  Reportes
+	this.Editar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
+			//DevExpress.ui.notify("Producto Actualizado con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	//Eliminar Reportes
+	this.Eliminar = function (reporte) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Eliminar?reporte=' + reporte, method: 'DELETE' }).then(function (response) {
+			//DevExpress.ui.notify("Producto Eliminado con exito", 'success', 3000);
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+});
+

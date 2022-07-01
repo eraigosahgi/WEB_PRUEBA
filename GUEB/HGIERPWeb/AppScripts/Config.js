@@ -1,6 +1,6 @@
 ﻿
 function MostrarAyuda(Icono, Titulo, Descripcion, TextoLink, Link) {
-	
+
 	$('#lblLinkAyuda').hide();
 
 	//Icono
@@ -14,7 +14,7 @@ function MostrarAyuda(Icono, Titulo, Descripcion, TextoLink, Link) {
 	$('#lblTextoAyuda').text(Descripcion);
 
 	//Link
-	
+
 	if (Link != undefined && Link != "") {
 
 		if (TextoLink != undefined && Link != "") {
@@ -162,6 +162,7 @@ function abrirModal(ventana) {
 }
 
 function abrirModalComboTabla(ventana) {
+	document.body.style.zoom = "100%";
 	$('#' + ventana + '').removeAttr('style');
 	$('#' + ventana + '').attr("style", "display:block; padding-right: 17px;");
 	$('#' + ventana + '').addClass("modal fade in show");

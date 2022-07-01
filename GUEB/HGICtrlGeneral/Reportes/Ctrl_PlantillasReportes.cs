@@ -1,0 +1,159 @@
+﻿using HGIData.ControllerSql;
+using HGIData.Modelo;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HGICtrlGeneral.Reportes
+{
+	public class Ctrl_PlantillasReportes : BaseObject<TblPlantillasReportes>
+	{
+		#region Constructores 
+
+		public Ctrl_PlantillasReportes(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+		#endregion
+
+		#region Consultar
+
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public List<TblPlantillasReportes> Consultar(string reporte, string usuario)
+		{
+			var datos = (from item in context.TblPlantillasReportes
+						 where item.StrIdReporte == reporte
+						 && item.StrUsuario.Equals(usuario)
+						 && item.Aplicacion == autenticacion.App_Codigo
+						 select item).ToList();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Obtiene datos por código
+		/// </summary>
+		/// <param name="codigo">código</param>
+		/// <returns>objeto</returns>
+		public TblPlantillasReportes Consultar(string codigo, string plantilla, string usuario, int aplicacion)
+		{
+
+			var datos = (from item in context.TblPlantillasReportes
+						 where item.StrIdReporte.Equals(codigo)
+						 && item.StrPlantilla.Equals(plantilla)
+						 && item.StrUsuario.Equals(usuario)
+						 && item.Aplicacion == aplicacion
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+		#endregion Consular
+
+		#region Insertar
+
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblPlantillasReportes Insertar(TblPlantillasReportes objeto)
+		{
+			TblPlantillasReportes objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+				throw e;
+			}
+
+			return objeto_retorno;
+		}
+
+		#endregion Insertar
+
+		#region Actualizar
+		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <param name="codigo">código actual</param>
+		/// <returns>objeto</returns>
+		public TblPlantillasReportes Actualizar(TblPlantillasReportes objeto)
+		{
+			TblPlantillasReportes objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = Consultar(objeto.StrIdReporte, objeto.StrPlantilla, objeto.StrUsuario, objeto.Aplicacion);
+
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
+
+				//objeto_retorno.StrPlantilla = objeto.StrPlantilla;
+				//objeto_retorno.StrTitulo = objeto.StrPlantilla;
+				//objeto_retorno.StrPlantillaCampos = objeto.StrPlantillaCampos;
+				//objeto_retorno.StrPlantillaFiltros = objeto.StrPlantillaFiltros;
+				objeto_retorno.IdSeguridad = Guid.NewGuid();
+				//objeto_retorno.StrUsuario = objeto.StrUsuario;
+				//objeto_retorno.Aplicacion = objeto.Aplicacion;
+
+
+				objeto_retorno = this.Edit(objeto_retorno);
+
+			}
+			catch (Exception e)
+			{
+				throw e;
+
+			}
+
+			return objeto_retorno;
+		}
+
+		#endregion Actualizar
+
+		#region Eliminar
+		/// <summary>
+		/// Eliminar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblPlantillasReportes Eliminar(TblPlantillasReportes objeto)
+		{
+			TblPlantillasReportes objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				this.Delete(objeto);
+				objeto_retorno = objeto;
+			}
+			catch (Exception e)
+			{
+				throw e;
+			}
+
+			return objeto_retorno;
+		}
+
+		#endregion Eliminar
+
+
+	}
+}

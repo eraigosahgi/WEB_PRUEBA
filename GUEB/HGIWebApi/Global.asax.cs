@@ -1,5 +1,6 @@
 ﻿using DevExpress.XtraReports.Security;
 using DevExpress.XtraReports.Web;
+using DevExpress.XtraReports.Web.ReportDesigner;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -26,6 +27,8 @@ namespace HGIWebApi
 				DevExpress.XtraReports.Web.ReportDesigner.Native.ReportDesignerBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default;
 
 				ScriptPermissionManager.GlobalInstance = new ScriptPermissionManager(ExecutionMode.Unrestricted);
+
+				DefaultReportDesignerContainer.EnableCustomSql();
 
 			}
 			catch (Exception exc)

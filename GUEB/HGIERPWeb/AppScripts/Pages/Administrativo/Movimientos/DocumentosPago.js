@@ -888,14 +888,14 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         	caption: "Doc",
         	dataField: "Doc",
         },
-		{
-			caption: "Tipo",
-			dataField: "Cuota",
-		},
-        {
-        	caption: "Grupo",
-        	dataField: "Grupo",
-        },
+		//{
+		//	caption: "Tipo",
+		//	dataField: "Cuota",
+		//},
+        //{
+        //	caption: "Grupo",
+        //	dataField: "Grupo",
+        //},
         //{
         //	dataField: "Tc",
         //	caption: "Tc",
@@ -913,10 +913,12 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			caption: "DocRef",
 			dataField: "DocRef",
 
-		}, {
-			caption: "Referencia",
-			dataField: "Referencia",
-		}, {
+		},
+		//{
+		//	caption: "Referencia",
+		//	dataField: "Referencia",
+		//},
+		{
 			caption: "Fecha",
 			dataField: "Fecha",
 			dataType: "date",

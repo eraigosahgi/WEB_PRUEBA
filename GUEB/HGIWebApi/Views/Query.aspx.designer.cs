@@ -49,6 +49,15 @@ namespace HGIWebApi.Views {
         protected global::System.Web.UI.WebControls.HiddenField HiddenFieldUrl;
         
         /// <summary>
+        /// Control HiddenFieldIdSeguridad.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField HiddenFieldIdSeguridad;
+        
+        /// <summary>
         /// Control ASPxQueryBuilder1.
         /// </summary>
         /// <remarks>
