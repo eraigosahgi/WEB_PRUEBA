@@ -257,6 +257,7 @@
     <Content Include="AppScripts\Pages\General\Reportes\ReportesGestion.js" />
     <Content Include="AppScripts\Pages\General\Terceros\ActividadesEconomicas.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Terceros.js" />
+    <Content Include="AppScripts\Pages\General\Terceros\Terceros2.js" />
     <Content Include="AppScripts\Pages\General\Terceros\TiposTerceros.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Vendedores.js" />
     <Content Include="AppScripts\Pages\General\Transacciones\Transacciones.js" />
@@ -1264,7 +1265,15 @@
     <Content Include="global_assets\scss\_bootstrap\_variables.scss" />
     <Content Include="global_assets\scss\_config.scss" />
     <Content Include="Manuales\ManualUsuarioHappgiNomina.pdf" />
-    <Content Include="EstructuraArchivos\EstructuraPlandeCuenta.xls" />
+    <Content Include="EstructuraArchivos\Comprobantes.xls" />
+    <Content Include="EstructuraArchivos\ConceptosNom.xls" />
+    <Content Include="EstructuraArchivos\EstructuraArchivoPlanoProductos.xls" />
+    <Content Include="EstructuraArchivos\EstructuraEmpleados.xls" />
+    <Content Include="EstructuraArchivos\EstructuraImportacionDocumentos.pdf" />
+    <Content Include="EstructuraArchivos\EstructuraImportacionDocumentosFormatoNuevo.pdf" />
+    <Content Include="EstructuraArchivos\EstructuraPlandeCuentasNIIF.xls" />
+    <Content Include="EstructuraArchivos\EstructuraPlandeCuentasPCGA.xls" />
+    <Content Include="EstructuraArchivos\EstructuraTerceros.xls" />
     <None Include="Properties\PublishProfiles\Happgi.pubxml" />
     <Content Include="Producto.html" />
     <Content Include="RutasEcommerce.json" />

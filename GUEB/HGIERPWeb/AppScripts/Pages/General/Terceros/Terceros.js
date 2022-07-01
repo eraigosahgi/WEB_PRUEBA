@@ -66,6 +66,7 @@ Proceso = "Nuevo";
 
 app.controller('ConsultaTercerosController', function ConsultaTercerosController($scope, $rootScope, $location, SrvComboTabla, SrvTerceros, SrvCiudades) {
 
+	TotalRegistros = 10000;
 	$('#lbltituloPagina').text("Maestro de Terceros");
 	$('#lblRutaPagina').text("Terceros");
 
@@ -190,7 +191,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 					options: {
 						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
-							TercerosIrAGestion();
+							TercerosIrAGestion();							
 							$rootScope.NuevoTercero();
 						}
 					}
@@ -220,6 +221,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 								elementAttr: { title: "Editar" },
 								onClick: function () {
 									TercerosIrAGestion();
+									console.log(options.data);
 									$rootScope.editarTercero(options.data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
@@ -2022,6 +2024,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				AlmacenTerceros.byKey(CodigoTerceroGlobal)
                     .done(function (data) {
                     	TercerosIrAGestion();
+                    	
                     	$rootScope.editarTercero(data);
                     })
                     .fail(function (error) {

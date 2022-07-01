@@ -1,4 +1,5 @@
-﻿using FworkHgi;
+﻿using DevExtreme.AspNet.Mvc;
+using FworkHgi;
 using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
@@ -47,6 +48,56 @@ namespace HGIWebApi.ApiControllers
 		}
 
 		#region Consultar
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Terceros/Obtener")]
+		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+		{
+			try
+			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
+
+				var resultado = _tercero.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Terceros/Obtener")]
+		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+		{
+			try
+			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
+
+				var resultado = _tercero.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+
 		// GET: api/TercerosApi
 		[JwtAuthentication]
 		[HttpGet]
@@ -305,9 +356,9 @@ namespace HGIWebApi.ApiControllers
 						r.IdSeguridad = Guid.NewGuid();
 						r.producto = registro["producto"].ToString();
 						r.descripcion = registro["descripcion"].ToString();
-						r.cantidad = Convert.ToDecimal(registro["cantidad"].ToString());						
+						r.cantidad = Convert.ToDecimal(registro["cantidad"].ToString());
 						r.valor = Convert.ToDecimal(registro["valor"].ToString());
-						r.costo = Convert.ToDecimal(registro["costo"].ToString());						
+						r.costo = Convert.ToDecimal(registro["costo"].ToString());
 						Lista_Sp_Producto_Tercero.Add(r);
 
 					}
