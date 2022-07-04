@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using FworkHgi;
 using HGICtrlGeneral.Terceros;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -48,6 +49,35 @@ namespace HGIWebApi.ApiControllers
 		}
 
 		#region Consultar
+
+		/// <summary>
+		/// Metodos para obtener permisos del usuario autenticado
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Terceros/ObtenerPermisos")]
+		public HttpResponseMessage ObtenerPermisos()
+		{
+			try
+			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_Permisos ctrl = new Ctrl_Permisos(auth);
+
+				var resultado = ctrl.ConsultarPorUsuario(auth.App_Usuario, CodigoOpcion);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
 
 		[JwtAuthentication]
 		[HttpGet]

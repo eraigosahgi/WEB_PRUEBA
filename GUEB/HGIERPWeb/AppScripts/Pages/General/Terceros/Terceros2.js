@@ -66,34 +66,34 @@ Proceso = "Nuevo";
 
 app.controller('ConsultaTercerosController', function ConsultaTercerosController($scope, $rootScope, $location, SrvComboTabla, SrvTerceros, SrvCiudades) {
 
-	var registroNuevo = false;
-	var IndexActual;
-	var IdActual;
-	var GestionarRegistro;
-	var guardar = false;
-	$rootScope.NuevoRegistro2 = false;
-	var soloConsulta = false;
-	var permite_gestion = true;
 
-	if (1 == 1) {
-		SrvCiudades.Obtener(false).then(function (ciudades) {
-			Lista_Ciudades = ciudades;
+	var Permisos_Usuario;
 
-			var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
-			if (lista_modulos != undefined || lista_modulos != null) {
-				$rootScope.Edicion = lista_modulos[0].EdicionAplicativo
-			}
 
-			$rootScope.ValidaEdicionAplicativoTercero($rootScope.Edicion);
 
-			ConsultarTerceros();
-			
-		});
 
-	} else {
-		NotificaError('Acceso Denegado');
-	}
+	SrvTerceros.ObtenerPermisos().then(function (permisos) {
+		console.log(permisos);
+		Permisos_Usuario = permisos[0];
+		if (Permisos_Usuario.Activado) {
+			SrvCiudades.Obtener(false).then(function (ciudades) {
+				Lista_Ciudades = ciudades;
 
+				var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+				if (lista_modulos != undefined || lista_modulos != null) {
+					$rootScope.Edicion = lista_modulos[0].EdicionAplicativo
+				}
+
+				$rootScope.ValidaEdicionAplicativoTercero($rootScope.Edicion);
+
+				ConsultarTerceros();
+
+			});
+
+		} else {
+			LoadSwalBasic('error', 'Notificación', " Acceso Denegado", 'btn btn-danger', 'Aceptar');
+		}
+	});
 
 	function ConsultarTerceros() {
 		$('#gridTerceros').dxDataGrid({
@@ -102,50 +102,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 			rowAlternationEnabled: true,
 			allowColumnResizing: true,
 			showBorders: true,
-			//onContentReady: function (item) {
-			//	if ($rootScope.NuevoRegistro) {
-			//		$rootScope.NuevoRegistro2 = true;//Validacion de ventana modal o no modal
-			//		$rootScope.NuevoRegistro = false;
-			//		datagrid_Clientes.addRow();
-			//		$rootScope.EliminarTabs('71dabf46-2bbe-4f93-8b85-ad17cdf45bb1');
-			//	}
-			//},
-			//onInitNewRow: function (e) {
-			//	registroNuevo = true;
-			//	IndexActual = 0;
-			//	GestionarRegistro = true;
-			//	setTimeout(function () { datagrid_Clientes.option('focusedRowIndex', 0); }, 500);
-			//	//Validacion de ventana modal o no modal
-			//	if (!$rootScope.NuevoRegistro2 && !$rootScope.NuevoRegistro) {
-			//		$('#GridGestion_Clientes').dxDataGrid({ editing: { popup: { container: '.FrmGestion_Clientes' } } });
-			//	}
-			//},
-			//onRowInserting: function (e) { },
-			//onRowInserted: function (e) {
-			//	Notifica('Registro guardado con exito');
-			//	guardar = false;
-			//},
-			//onRowUpdated: function (e) {
-			//	Notifica('Registro actualizado con exito');
-			//},
-			//onRowRemoving: function (e) { },
-			//onRowRemoved: function (e) {
-			//	Notifica('Registro eliminado de manera exitosa');
-			//},
-			//onEditingStart: function (e) {
-			//	if (soloConsulta) {
-			//		GestionarRegistro = false;
-			//	} else {
-			//		GestionarRegistro = true;
-			//	}
-			//	setTimeout(function () { datagrid_Clientes.option('focusedRowIndex', 0); }, 500);
-			//	//Validacion de ventana modal o no modal
-			//	if (!$rootScope.NuevoRegistro2 && !$rootScope.NuevoRegistro) {
-			//		$('#GridGestion_Clientes').dxDataGrid({ editing: { popup: { container: '.FrmGestion_Clientes' } } });
-			//	}
 
-
-			//},
 			"export": {
 				enabled: true,
 				fileName: "Terceros",
@@ -173,7 +130,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 				visible: true
 			},
 			pager: {
-				allowedPageSizes: [20, 50, 100],
+				allowedPageSizes: [10, 15, 20],
 				infoText: 'Pagina {0} de {1} ({2} registros)',
 				showInfo: true,
 				showNavigationButtons: true,
@@ -182,7 +139,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 			},
 			paging: {
 				enabled: true,
-				pageSize: 20
+				pageSize: 10
 			},
 			filterRow: {
 				visible: true,
@@ -206,8 +163,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 					options:
 						{
 							icon: 'add',
-							//accessKey: (permite_gestion == true) ? (GetAccess(220, 3) == true) ? '+' : '' : '',
-							//visible: (permite_gestion == true) ? GetAccess(220, 3) : false,
+							visible: Permisos_Usuario.Ingresar,
 							onClick: function () {
 								TercerosIrAGestion();
 								$rootScope.NuevoTercero();
@@ -230,10 +186,11 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 			width: "auto",
 			cellTemplate: function (container, options) {
 
+				Editar = Permisos_Usuario.Editar;
+				Eliminar = Permisos_Usuario.Eliminar;
 
-
-				Editar = true;// (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-				Eliminar = true;// (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+				Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+				Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 				$("<div>")
 					.append(
@@ -241,7 +198,6 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 							elementAttr: { title: "Editar" },
 							onClick: function () {
 								TercerosIrAGestion();
-								console.log(options.data);
 								$rootScope.editarTercero(options.data);
 							}
 						}).removeClass("dx-button dx-button-normal dx-widget")
@@ -263,7 +219,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 			caption: "Tipo Id.",
 			dataField: "StrTipoId",
 			dataType: "string",
-			visible: false
+			//visible: false
 		}, {
 			dataField: "StrIdTercero",
 			caption: "Número Identificación",

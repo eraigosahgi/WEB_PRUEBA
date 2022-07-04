@@ -4,6 +4,17 @@
 })
 .service('SrvTerceros', function ($http, $location, $q) {
 
+
+	//Metodos para obtener permisos del usuario autenticado
+	this.ObtenerPermisos = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ObtenerPermisos').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
     //Ontener todos los Terceros
     this.Obtener = function () {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/Consultar').then(function (response) {
