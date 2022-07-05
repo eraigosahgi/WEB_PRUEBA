@@ -89,7 +89,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\HGICtrlGeneral\HGICtrlGeneral.csproj">
-      <Project>{A5413CED-8E8E-4032-A59E-38304DCD1723}</Project>
+      <Project>{a5413ced-8e8e-4032-a59e-38304dcd1723}</Project>
       <Name>HGICtrlGeneral</Name>
     </ProjectReference>
     <ProjectReference Include="..\HGICtrlUtilidades\HGICtrlUtilidades.csproj">

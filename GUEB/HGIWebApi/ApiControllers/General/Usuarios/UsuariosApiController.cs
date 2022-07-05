@@ -645,7 +645,7 @@ namespace HGIWebApi.ApiControllers
 
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
 

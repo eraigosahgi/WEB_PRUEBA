@@ -203,7 +203,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
 
