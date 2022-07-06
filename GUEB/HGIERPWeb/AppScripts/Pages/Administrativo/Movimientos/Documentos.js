@@ -52,6 +52,7 @@ var configuracion_transaccion_documento = {
 	det_mostrar_sucursal: false,
 	det_mostrar_ccosto: false,
 	det_mostrar_subccosto: false,
+	banco_en_pos: false,
 	encabezado_maneja_bodega: false,
 	encabezado_maneja_bodega_d: false,
 	encabezado_maneja_pedido: false,
@@ -5915,48 +5916,49 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             	}
             },
             //Banco
-            //{
-            //	dataField: "Banco",
-            //	caption: "Banco",
-            //	//fixed: true,
-            //	//width: "160px",
-            //	allowFiltering: false,
-            //	allowSorting: false,
-            //	disabled: !data.habilitar_documento,
-            //	cellTemplate: function (container, options) {
-            //		Documento_Banco_Pago_Indice++;
-            //		SrvComboTabla.ObtenerFiltro({
-            //			Titulo: "Banco",
-            //			Nombre: 'DocumentosPagoPos_Detalle_Banco_' + consecutivoPagoPos,
-            //			urlapi2: '/api/Bancos/Consultar?valida_permiso=false',
-            //			urlapi3: '/api/Bancos/ConsultarPorCodigo?codigo=',
-            //			ValidarVacio: true,
-            //			index: Documento_Banco_Pago_Indice,
-            //			LargoCodigo: 12,
-            //			//LargoTexto: 7,
-            //			Ocultar_Lista: true,
-            //			Valor: options.data.Banco,
-            //			Contenedor: "gridMovimiento_Pagos"
-            //		}).then(function (Datos) {
-            //			$('<div>').append(Datos).appendTo(container);
-            //			var index = (options.row.rowIndex + 1);
-            //			$("#txt_filtro_DocumentosPagoPos_Detalle_Banco_" + index).change(function (data) {
-            //				options.value = $(this).val();
-            //				options.data.Banco = options.value;
-            //				documento_banco_pago_pendiente_Por_Actualizar(index);
+            {
+            	dataField: "StrBanco",
+            	caption: "Banco",
+            	//fixed: true,
+            	//width: "160px",
+            	allowFiltering: false,
+            	allowSorting: false,
+            	disabled: !data.habilitar_documento,
+            	visible: configuracion_transaccion_documento.banco_en_pos,
+            	cellTemplate: function (container, options) {
+            		Documento_Banco_Pago_Indice++;
+            		SrvComboTabla.ObtenerFiltro({
+            			Titulo: "Banco",
+            			Nombre: 'DocumentosPagoPos_Detalle_Banco_' + consecutivoPagoPos,
+            			urlapi2: '/api/Bancos/Consultar?valida_permiso=false',
+            			urlapi3: '/api/Bancos/ConsultarPorCodigo?codigo=',
+            			ValidarVacio: true,
+            			index: Documento_Banco_Pago_Indice,
+            			LargoCodigo: 12,
+            			//LargoTexto: 7,
+            			Ocultar_Lista: true,
+            			Valor: options.data.StrBanco,
+            			Contenedor: "gridMovimiento_Pagos"
+            		}).then(function (Datos) {
+            			$('<div>').append(Datos).appendTo(container);
+            			var index = (options.row.rowIndex + 1);
+            			$("#txt_filtro_DocumentosPagoPos_Detalle_Banco_" + index).change(function (data) {
+            				options.value = $(this).val();
+            				options.data.StrBanco = options.value;
+            				documento_banco_pago_pendiente_Por_Actualizar(index);
 
-            //			});
+            			});
 
-            //			$("#txt_filtro_DocumentosPagoPos_Detalle_Banco_" + index).focus(function (data) {
-            //				var valor = $("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + (index)).val();
-            //				if (options.data.FPago != valor) {
-            //					documento_banco_pago_pendiente_Por_Actualizar(index);
-            //				}
-            //			});
+            			$("#txt_filtro_DocumentosPagoPos_Detalle_Banco_" + index).focus(function (data) {
+            				var valor = $("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + (index)).val();
+            				if (options.data.FPago != valor) {
+            					documento_banco_pago_pendiente_Por_Actualizar(index);
+            				}
+            			});
 
-            //		})
-            //	}
-            //},
+            		})
+            	}
+            },
             //Documento Referencia
             {
             	caption: "Doc Referencia",
@@ -6277,7 +6279,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			"IdRegistro": index,
 			"IntForPago": $("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + index).val(),//detalle.FPago,
 			"StrDocRef": (detalle.DocRef == undefined || detalle.DocRef == "") ? "0" : detalle.DocRef,
-			"StrBanco": "0",//detalle.Banco,
+			"StrBanco": $("#txt_filtro_DocumentosPagoPos_Detalle_Banco_" + index).val(),//detalle.StrBanco,
 			"IntValor": $('#txtdocumento_banco_pagoPos_Valor_' + index).dxNumberBox("instance").option().value,//detalle.Valor,
 			"StrObservaciones": ($("#txtdocumento_observacion_pagoPos_cursor_" + index).val() == undefined || $("#txtdocumento_observacion_pagoPos_cursor_" + index).val() == "") ? "" : $("#txtdocumento_observacion_pagoPos_cursor_" + index).val(),//detalle.StrObservaciones//detalle.N
 			"StrTransref": "0",
