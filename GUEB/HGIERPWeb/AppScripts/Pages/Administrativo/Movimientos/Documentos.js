@@ -3233,6 +3233,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 
 		if (data.IntConceptoNotasDian > 0) {
+			Set_Documento_NotasDIAN(data.IntConceptoNotasDian);
 			setTimeout(function () {				
 				Set_Documento_NotasDIAN(data.IntConceptoNotasDian);				
 			}, 1000);
