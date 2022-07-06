@@ -59,6 +59,7 @@
     <Content Include="Librerias\FworkHgi.dll" />
     <Content Include="Librerias\HGIErp.dll" />
     <Content Include="Librerias\HGIFe.dll" />
+    <Content Include="Librerias\HgiNetAdministrativo.exe" />
     <Content Include="Librerias\HgiNetContable.exe" />
     <Content Include="Librerias\HGInetControladores.dll" />
     <Content Include="Librerias\HGInetFeAPI.dll" />
