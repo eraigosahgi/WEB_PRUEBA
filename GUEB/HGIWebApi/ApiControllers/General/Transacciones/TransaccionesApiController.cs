@@ -1013,6 +1013,7 @@ namespace HGIWebApi.ApiControllers
                     modo_contable_empresa = datos_empresa.IntModoGral,
                     //Documento Tipo POS(Punto de Venta)
                     punto_venta = ((transaccion.IntPuntoVenta == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
+					banco_en_pos = (datos_empresa.IntMostrarBanco == 1) ? true : false,
                     //Permite Ajuste en Inventario(Proceso de toma Fisica)
                     permite_ajuste = ((transaccion.IntPermiteAjuste == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
                     compra_electronica = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.CompraElectronica.GetHashCode()) ? true : false,

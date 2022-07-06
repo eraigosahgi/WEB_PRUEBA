@@ -510,6 +510,7 @@ namespace HGICtrlGeneral
                         objeto_retorno.IntActualizaConPrecio1 = objeto.IntActualizaConPrecio1;
                         objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
                         objeto_retorno.IntReordenar = objeto.IntReordenar;
+						objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
                     }
 
                     #endregion

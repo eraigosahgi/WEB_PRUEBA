@@ -39,6 +39,19 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_retorno = this.Add(objeto);
 				}
 
+				//Se valida si tiene habilitado el banco en la forma de pago del documento punto de venta
+				Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas datos_empresa = controlador_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+				//Si tiene habilitado crea el movimiento bancario y puede ser visible en el informe de tesoreria
+				if (datos_empresa.IntMostrarBanco == 1)
+				{
+					Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(autenticacion);
+
+					_ProcesosAdmin.CrearPagoxFormaPago(documento);
+
+				}	 
+
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -175,12 +188,25 @@ namespace HGICtrlAdministrativo.Movimientos
 
 					this.Add(objeto);
 
+					//Se valida si tiene habilitado el banco en la forma de pago del documento punto de venta
+					Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
+					TblEmpresas datos_empresa = controlador_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+					//Si tiene habilitado crea el movimiento bancario y puede ser visible en el informe de tesoreria
+					if (datos_empresa.IntMostrarBanco == 1)
+					{
+						Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(autenticacion);
+
+						_ProcesosAdmin.CrearPagoxFormaPago(documento);
+
+					}
+
 					//objeto_bd.IntForPago = objeto.IntForPago;
 					//objeto_bd.StrBanco = objeto.StrBanco;
 					//objeto_bd.StrDocref = objeto.StrDocref;
 					//objeto_bd.IntValor = objeto.IntValor;
 					//objeto_bd.StrObservaciones = objeto.StrObservaciones;
-					
+
 					//objeto_bd = this.Edit(objeto_bd);
 
 				}
@@ -226,6 +252,19 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (doc.Validaciones_documento(documento, objeto.IntTransaccion, 2, 1) == true)
 				{
 					this.Delete(objeto);
+
+					//Se valida si tiene habilitado el banco en la forma de pago del documento punto de venta
+					Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
+					TblEmpresas datos_empresa = controlador_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+					//Si tiene habilitado crea el movimiento bancario y puede ser visible en el informe de tesoreria
+					if (datos_empresa.IntMostrarBanco == 1)
+					{
+						Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(autenticacion);
+
+						_ProcesosAdmin.CrearPagoxFormaPago(documento);
+
+					}
 				}
 
 			}

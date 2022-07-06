@@ -45,7 +45,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	Datos_IntActualizacionAutomatica,
     Datos_IntRedondear,
     Datos_StrCampo1,
-    Datos_StrCampo2
+    Datos_StrCampo2,
+	Datos_IntMostrarBanco
 
 
 
@@ -1242,6 +1243,30 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     }
                 });
 
+            	//Campos de pestaña POS
+
+                $("#TxtPrm_AdminPos_Banco").dxCheckBox({
+                	text: 'Bancos en Forma de Pago',
+                	value: datos.IntMostrarBanco,
+                	tabIndex: 11,
+                	disabled: true,
+                	onValueChanged: function (data) {
+                		if (data.value == true)
+                			data.value = 1;
+                		else
+                			data.value = 0;
+                		Datos_IntMostrarBanco = data.value;
+                	},
+                	onContentReady: function (data) {
+                		Datos_IntMostrarBanco = datos.IntMostrarBanco;
+                		$('#TxtPrm_AdminPos_Banco').keydown(function (data) {
+                			if (data.keyCode == 13 || data.keyCode == 113) {
+                				TeclaEnterParametrosGenerales("TxtPrm_AdminPos_Banco");
+                			}
+                		});
+                	}
+                });
+
 
                 //Campos combo tabla de pestaña Defecto
                 Bloquear_TipoTercero();
@@ -1887,6 +1912,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_ActualizacionAutomatica").dxCheckBox({ disabled: false });
             $("#TxtParametrosGenerales_Redondear").dxSelectBox({ disabled: false });
 
+        	// Campos pestaña Administrativo - POS
+
+            $("#TxtPrm_AdminPos_Banco").dxCheckBox({ disabled: false });
 
 
             //Campos Pestaña Contable
@@ -2190,6 +2218,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 $("#TxtParametrosGenerales_ActualizacionAutomatica").dxCheckBox({ disabled: true });
                 $("#TxtParametrosGenerales_Redondear").dxSelectBox({ disabled: true });
 
+            	// Campos pestaña Administrativo - POS
+
+                $("#TxtPrm_AdminPos_Banco").dxCheckBox({ disabled: true });
+
             }
 
             //Campos Pestaña Contable
@@ -2319,6 +2351,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 IntActualizaConPrecio1: Datos_IntPrecioCosto,
                 IntActualizaPrecioAuto: Datos_IntActualizacionAutomatica,
                 IntReordenar: Datos_IntRedondear,
+                IntMostrarBanco: Datos_IntMostrarBanco,
 
 
                 //Campos Defecto
@@ -2472,6 +2505,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                 $("#tabs_parametrosAdmin_Formato").removeClass("active");
                 $("#tabs_parametrosAdmin_content_Formato").removeClass("active");
+
+                $("#tabs_parametrosAdmin_Pos").removeClass("active");
+                $("#tabs_parametrosAdmin_content_Pos").removeClass("active");
 
                 $("#tabs_parametrosAdmin_" + Tab).addClass("active");
                 $("#tabs_parametrosAdmin_content_" + Tab).addClass("active");
@@ -2674,6 +2710,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 case "TxtPrm_AdminFormato_StrCampo2":
                     CambiarTab("Mensajes", $rootScope.Edicion);
                     break;
+
+                	//Campos pestaña POS
+            	case "TxtPrm_AdminPos_Banco":
+            		setTimeout(function () { $('input[accesskey="TxtPrm_AdminPos_Banco"]').focus(); }, intervalo_cambio);
+					break;
 
                     //Campos Pestaña Contable
                 case "TxtPrm_Contable_IntInterfazLinea":
