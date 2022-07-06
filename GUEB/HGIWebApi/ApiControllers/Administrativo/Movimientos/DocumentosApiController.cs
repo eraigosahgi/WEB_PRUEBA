@@ -192,7 +192,16 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
 				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
 
-				
+				try
+				{
+					//Proceso Cartera Notas
+					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(auth);
+					Task cartera_nota = proceso_admin.ProcesoReversaCartera(documento, false);
+				}
+				catch (Exception)
+				{
+
+				}
 
 				var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
 
@@ -214,11 +223,43 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 
 
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Documentos/RecalcularValores")]
+		public HttpResponseMessage RecalcularValores(Guid id_seguridad)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+				TblDocumentos documento = _documento.ConsultarPorCodigo(id_seguridad);
+
+				if (documento == null)
+					throw new ApplicationException("Documento no encontrado");
 
 
+				Ctrl_Documentos Ctrl = new Ctrl_Documentos(auth);
+				Ctrl.RecalcularValores(documento);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, "RecalcularValores con Exito");
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 
 
-
+		}
 
 
 
@@ -245,7 +286,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
 				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
 
-			
+
 
 				var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
 
@@ -266,7 +307,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 		}
 
-		
+
 
 		[JwtAuthentication]
 		[HttpPost]
@@ -417,7 +458,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				}
 
-			
+
 				var resultado = Convertir(documento, msg_excep, auth, true);
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -624,7 +665,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 			return resultado;
 		}
 
-		
+
 
 		[JwtAuthentication]
 		[HttpGet]
@@ -695,7 +736,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				//Consultamos el documento
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-				TblDocumentos tdocumento = _documento.ConsultarPorCodigo(transaccion, Convert.ToInt32(doc));				
+				TblDocumentos tdocumento = _documento.ConsultarPorCodigo(transaccion, Convert.ToInt32(doc));
 
 				//Proceso que hace ERP
 				_documento.RecalcularValores(tdocumento);
@@ -721,7 +762,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					}
 					catch (Exception e)
 					{
-						mensaje = mensaje + " | "+e.Message;
+						mensaje = mensaje + " | " + e.Message;
 					}
 				}
 
@@ -756,11 +797,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
 
 				string mensaje = string.Empty;
-	
+
 				//Cargamos el pedido usando las librerias del ERP
 				try
 				{
-					var result_documento = _controlador.CargarDocumentoF8( transaccion, documento_nuevo.ToString(), transaccion_carga, documento_cargar, ref mensaje);
+					var result_documento = _controlador.CargarDocumentoF8(transaccion, documento_nuevo.ToString(), transaccion_carga, documento_cargar, ref mensaje);
 				}
 				catch (Exception ex)
 				{
@@ -854,7 +895,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//		DocRef = pago.StrDocref,
 				//		Valor = pago.IntValor,
 				//		StrObservaciones = pago.StrObservaciones
-						
+
 				//	})
 				//};
 

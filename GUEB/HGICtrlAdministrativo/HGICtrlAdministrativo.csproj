@@ -58,10 +58,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HGIFe.dll</HintPath>
     </Reference>
-    <Reference Include="HgiNetAdministrativo, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HgiNetAdministrativo.exe</HintPath>
-    </Reference>
     <Reference Include="HgiNetContable, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HgiNetContable.exe</HintPath>

@@ -55,6 +55,16 @@
 		});
 	}
 
+	
+	//RecalcularValores
+	this.RecalcularValores = function (id_seguridad) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/RecalcularValores?id_seguridad=' + id_seguridad).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 
 	//Ontener todos los Documentos sin permisos
 	this.ObtenerSinPermiso = function () {

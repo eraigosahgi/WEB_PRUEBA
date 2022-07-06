@@ -2953,7 +2953,16 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		visible: false,
 		onClick: function (e) {
 			Documento_impreso = true;
+			//Actualizar Documento antes de enviar a la DIAN
+			try {
+				SrvDocumentos.RecalcularValores(txt_hgi_Documento_idSeguridad).then(function (data) {
+
+				});
+			} catch (e) {
+				console.log(" Error en proceso RecalcularValores : ", e);
+			}
 			if (configuracion_transaccion_documento.tipo_documento > 0) {
+			
 				if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
 					window.open(url_pdf);
 				} else {
@@ -4011,6 +4020,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			var list_doc_idSeguridad = [];
 			list_doc_idSeguridad.push(datos);
 
+			//Actualizar Documento antes de enviar a la DIAN
+			try {
+				SrvDocumentos.RecalcularValores(txt_hgi_Documento_idSeguridad).then(function (data) {
+
+				});
+			} catch (e) {
+				console.log(" Error en proceso RecalcularValores : ", e);
+			}
+			
 			SrvDocumentosElectronicos.Enviar_FE(list_doc_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
 				if (data[0].Enviado == true) {
 					DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
@@ -4019,6 +4037,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				}
 
 			});
+
+
 		} else {
 			DevExpress.ui.notify("Documento invalido", 'error', 3000);
 		}

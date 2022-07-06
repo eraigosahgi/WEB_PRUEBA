@@ -2101,7 +2101,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						try {
 							var datos = $("#txtdocumento_banco_pago_Boton_" + registro_anterior);
 							if (datos[0].accessKey == "si") {
-								ActualizarDocumentoBancoPago(e.rows[e.prevRowIndex].data, registro_anterior);
+								//ActualizarDocumentoBancoPago(e.rows[e.prevRowIndex].data, registro_anterior);
 							}
 						} catch (e) {
 						}

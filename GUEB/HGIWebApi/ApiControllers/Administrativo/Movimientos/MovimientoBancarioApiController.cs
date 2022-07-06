@@ -1,4 +1,5 @@
-﻿using HGICtrlAdministrativo.Movimientos;
+﻿using FworkHgi;
+using HGICtrlAdministrativo.Movimientos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -125,6 +126,21 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
 				TblDocPagos pago = _Pago.ConsultarPorCodigo(TblForPagos.IntTipoRecibo, TblForPagos.IntRecibo);
 
+				try
+				{
+					HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+					proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
+					pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo));
+
+				}
+				catch (Exception ex)
+				{
+					throw ex;
+				}
+
+				pago = _Pago.Actualizar(pago);
+
 				//Generamos respuesta de la petición
 				var resultado = DocPagosApiController.Convertir(pago, "", auth, true);
 				//Respuesta correcta
@@ -181,6 +197,22 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
 				TblDocPagos pago = _Pago.ConsultarPorCodigo(detalle.IntTipoRecibo, detalle.IntRecibo);
+
+				try
+				{
+					HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+					proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
+
+					pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo));
+
+				}
+				catch (Exception ex)
+				{
+					throw ex;
+				}
+
+				pago = _Pago.Actualizar(pago);
 
 				var resultado = DocPagosApiController.Convertir(pago, "", auth, true);
 				//Respuesta correcta
