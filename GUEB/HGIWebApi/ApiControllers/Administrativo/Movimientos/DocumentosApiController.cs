@@ -190,18 +190,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
 				//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
 				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
-				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
-
-				try
-				{
-					//Proceso Cartera Notas
-					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(auth);
-					Task cartera_nota = proceso_admin.ProcesoReversaCartera(documento, false);
-				}
-				catch (Exception)
-				{
-
-				}
+				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;				
 
 				var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
 

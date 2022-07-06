@@ -288,18 +288,7 @@ namespace HGICtrlAdministrativo.Movimientos
 									   select doc).FirstOrDefault();*/
 
 			autenticacion.BD_Entidad_Relacion = true;
-			TblDocumentos documento = ConsultarPorCodigo(id_documento);
-
-			try
-			{
-				//Proceso Cartera Notas
-				Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
-				Task cartera_nota = proceso_admin.ProcesoReversaCartera(documento, false);
-			}
-			catch (Exception)
-			{				
-			}
-
+			TblDocumentos documento = ConsultarPorCodigo(id_documento);		
 
 			if (documento == null)
 				throw new ApplicationException("No se encontraron datos.");
