@@ -288,7 +288,7 @@ namespace HGICtrlAdministrativo.Movimientos
 									   select doc).FirstOrDefault();*/
 
 			autenticacion.BD_Entidad_Relacion = true;
-			TblDocumentos documento = ConsultarPorCodigo(id_documento);		
+			TblDocumentos documento = ConsultarPorCodigo(id_documento);
 
 			if (documento == null)
 				throw new ApplicationException("No se encontraron datos.");
@@ -1008,6 +1008,17 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
 				TblDocumentos documento = _documento.ConsultarPorCodigo(id_documento);
+
+				try
+				{
+					//Si se vizualiza el documento, debe marcar el documento como impreso
+					documento.Impresiones += 1;
+					this.Edit(documento);
+				}
+				catch (Exception)
+				{
+
+				}
 
 				//Obtengo el serial de FE de la empresa
 				Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
