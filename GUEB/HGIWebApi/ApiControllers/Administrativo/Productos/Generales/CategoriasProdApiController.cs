@@ -148,12 +148,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/CategoriasProd/Insertar")]
-		public HttpResponseMessage Insertar(TblCategoriasProd TblCategoriasProd)
+		public HttpResponseMessage Insertar(TblCategoriasProd TblCategoriasProd, bool valida_permiso = true)
 		{
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Categorias _Cateroria = new Ctrl_Categorias(auth);
 
@@ -161,23 +161,43 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 				TblCategoriasProd item = _Cateroria.Insertar(TblCategoriasProd);
 
 				//Generamos respuesta de la petición
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					auth.App_Opcion_Usuario.Imprimir,
-					Datos = new
-					{
 
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
+				{
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
+						Datos = new
+						{
+
+							item.IdSeguridad,
+							item.IntEstado,
+							item.IntMenu,
+							item.StrDescripcion,
+							item.StrIdCategoria,
+							item.StrIdCategoriaPadre
+						}
+					};
+				}
+				else
+				{
+
+					//Resultado de validación sin permisos
+					resultado = new
+					{
 						item.IdSeguridad,
 						item.IntEstado,
 						item.IntMenu,
 						item.StrDescripcion,
 						item.StrIdCategoria,
 						item.StrIdCategoriaPadre
-					}
-				};
+					};
+				}
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -199,36 +219,54 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/CategoriasProd/Actualizar")]
-		public HttpResponseMessage Actualizar(TblCategoriasProd TblCategoriasProd)
+		public HttpResponseMessage Actualizar(TblCategoriasProd TblCategoriasProd, bool valida_permiso = true)
 		{
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Categorias _Cateroria = new Ctrl_Categorias(auth);
 
 				//Guardamos registro
 				TblCategoriasProd item = _Cateroria.Actualizar(TblCategoriasProd);
 
-				//Generamos respuesta de la petición
-				var resultado = new
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
 				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					auth.App_Opcion_Usuario.Imprimir,
-					Datos = new
+					resultado = new
 					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
+						Datos = new
+						{
 
+							item.IdSeguridad,
+							item.IntEstado,
+							item.IntMenu,
+							item.StrDescripcion,
+							item.StrIdCategoria,
+							item.StrIdCategoriaPadre
+						}
+					};
+				}
+				else
+				{
+
+					//Resultado de validación sin permisos
+					resultado = new
+					{
 						item.IdSeguridad,
 						item.IntEstado,
 						item.IntMenu,
 						item.StrDescripcion,
 						item.StrIdCategoria,
 						item.StrIdCategoriaPadre
-					}
-				};
+					};
+				}
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -250,12 +288,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 		[JwtAuthentication]
 		[HttpDelete]
 		[Route("api/CategoriasProd/Eliminar")]
-		public HttpResponseMessage Eliminar(string StrIdCategoria)
+		public HttpResponseMessage Eliminar(string StrIdCategoria, bool valida_permiso = true)
 		{
 			try
 			{
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Categorias _TblCategoriasProd = new Ctrl_Categorias(auth);
 
@@ -263,23 +301,42 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 
 				item = _TblCategoriasProd.Eliminar(item);
 
-				var resultado = new
+				object resultado;
+				//Resultado de validación con permisos
+				if (valida_permiso)
 				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					auth.App_Opcion_Usuario.Imprimir,
-					Datos = new
+					resultado = new
 					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						auth.App_Opcion_Usuario.Imprimir,
+						Datos = new
+						{
 
+							item.IdSeguridad,
+							item.IntEstado,
+							item.IntMenu,
+							item.StrDescripcion,
+							item.StrIdCategoria,
+							item.StrIdCategoriaPadre
+						}
+					};
+				}
+				else
+				{
+
+					//Resultado de validación sin permisos
+					resultado = new
+					{
 						item.IdSeguridad,
 						item.IntEstado,
 						item.IntMenu,
 						item.StrDescripcion,
 						item.StrIdCategoria,
 						item.StrIdCategoriaPadre
-					}
-				};
+					};
+				}
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}

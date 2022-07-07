@@ -543,7 +543,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				habilitar_btnpago = true;
 			}
 
-			if (auth.App_Opcion_Usuario.Gestion == false && habilitar_documento == true && documento.Impresiones > 0 && auth.App_Opcion_Usuario.Gestion == true)
+			if (auth.App_Opcion_Usuario.Gestion == false && habilitar_documento == true && documento.Impresiones > 0 )
 			{
 				habilitar_documento = false;
 				habilitar_btnpago = false;
