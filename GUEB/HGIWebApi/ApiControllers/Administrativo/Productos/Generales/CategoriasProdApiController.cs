@@ -144,6 +144,158 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 
 		#endregion
 
+		#region Insertar
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/CategoriasProd/Insertar")]
+		public HttpResponseMessage Insertar(TblCategoriasProd TblCategoriasProd)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_Categorias _Cateroria = new Ctrl_Categorias(auth);
+
+				//Guardamos registro
+				TblCategoriasProd item = _Cateroria.Insertar(TblCategoriasProd);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
+					Datos = new
+					{
+
+						item.IdSeguridad,
+						item.IntEstado,
+						item.IntMenu,
+						item.StrDescripcion,
+						item.StrIdCategoria,
+						item.StrIdCategoriaPadre
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+		#endregion
+
+		#region Actualizar
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/CategoriasProd/Actualizar")]
+		public HttpResponseMessage Actualizar(TblCategoriasProd TblCategoriasProd)
+		{
+
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_Categorias _Cateroria = new Ctrl_Categorias(auth);
+
+				//Guardamos registro
+				TblCategoriasProd item = _Cateroria.Actualizar(TblCategoriasProd);
+
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
+					Datos = new
+					{
+
+						item.IdSeguridad,
+						item.IntEstado,
+						item.IntMenu,
+						item.StrDescripcion,
+						item.StrIdCategoria,
+						item.StrIdCategoriaPadre
+					}
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+		#endregion
+
+		#region Eliminar
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("api/CategoriasProd/Eliminar")]
+		public HttpResponseMessage Eliminar(string StrIdCategoria)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_Categorias _TblCategoriasProd = new Ctrl_Categorias(auth);
+
+				TblCategoriasProd item = _TblCategoriasProd.Consultar(StrIdCategoria);
+
+				item = _TblCategoriasProd.Eliminar(item);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
+					Datos = new
+					{
+
+						item.IdSeguridad,
+						item.IntEstado,
+						item.IntMenu,
+						item.StrDescripcion,
+						item.StrIdCategoria,
+						item.StrIdCategoriaPadre
+					}
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+		#endregion
 
 	}
 }
