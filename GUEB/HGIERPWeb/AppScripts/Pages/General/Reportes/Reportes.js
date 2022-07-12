@@ -84,7 +84,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 	$("#txtReporteTitulo").dxTextBox({
 		value: "",
 		showClearButton: true,
-		placeholder: "Título del Reporte",
+		placeholder: "Nombre para guardar la plantilla",
 		onValueChanged: function (data) {
 			txt_hgi_Titulo_Reporte = data.value;
 		}
@@ -107,9 +107,9 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				Editar = datos_item.Editar;
 				Eliminar = datos_item.Eliminar;
 				titulo_Reporte_defecto = datos_item.StrDescripcion;
-				$("#txtReporteTitulo").dxTextBox({
-					value: titulo_Reporte_defecto,
-				});
+				//$("#txtReporteTitulo").dxTextBox({
+				//	value: titulo_Reporte_defecto,
+				//});
 				//*******************
 				Evento_Lista_Reportes();
 				//*******************
@@ -136,6 +136,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				} catch (e) {
 
 				}
+			
 
 				var plantilla_usuario =
 							  {
@@ -148,6 +149,8 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
 				SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
 					CargarPlantillasReporte();
+					//$('#Lista_Plantillas').dxSelectBox({ value: txt_hgi_Titulo_Reporte });
+
 				});
 			}
 		}
@@ -318,7 +321,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 			//$("#BtnEliminarPlantillaReporte").dxButton({ disabled: !Eliminar});
 			//$("#BtnCopiarPlantillaReporte").dxButton({ disabled: !Editar });
 
-			$('#Lista_Plantillas').dxSelectBox({ value: '' });
+			//$('#Lista_Plantillas').dxSelectBox({ value: '' });
 
 			$('#Lista_Plantillas').dxSelectBox({
 				placeholder: "Seleccione una Plantilla",

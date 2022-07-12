@@ -200,6 +200,43 @@ namespace HGIWebApi.ApiControllers.Reportes
 			try
 			{
 
+				string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+
+				object obj_retorno;
+
+				Cl_ClienteRest<object> cliente_rest = new Cl_ClienteRest<object>(string.Format("{0}/api/Reportes/ConsultarListaReportes", reporte_url), 1, "");
+				try
+				{
+					obj_retorno = cliente_rest.GET();
+				}
+				catch (Exception ex)
+				{
+					var cod = cliente_rest.CodHttp;
+					throw new ApplicationException(ex.Message, ex.InnerException);
+				}
+
+				if (obj_retorno == null)
+					throw new ApplicationException("Error en la respuesta de ");
+
+				return Request.CreateResponse(HttpStatusCode.OK, obj_retorno);
+
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[AllowAnonymous]
+		[HttpGet]
+		[Route("api/Reportes/ConsultarListaReportes")]
+		public HttpResponseMessage ConsultarListaReportes()
+		{
+
+			try
+			{
+
 				//ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 				ModeloAutenticacion auth = ObtenerModeloReportes();
 
@@ -231,8 +268,8 @@ namespace HGIWebApi.ApiControllers.Reportes
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-
 		}
+
 
 		[JwtAuthentication]
 		[HttpGet]
@@ -277,7 +314,31 @@ namespace HGIWebApi.ApiControllers.Reportes
 		}
 
 
+		[AllowAnonymous]
+		[HttpGet]
+		[Route("api/Reportes/ConsultarStrReporte")]
+		public HttpResponseMessage ConsultarStrReporte(string reporte)
+		{
 
+			try
+			{
+
+				ModeloAutenticacion auth = ObtenerModeloReportes();
+
+				var resultado = string.Empty;
+
+				Ctrl_Reportes _ctrl = new Ctrl_Reportes(auth);
+				string script_sql = _ctrl.Consultar(reporte).StrReporte;
+
+				return Request.CreateResponse(HttpStatusCode.OK, script_sql);
+
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 
 
 
@@ -288,27 +349,49 @@ namespace HGIWebApi.ApiControllers.Reportes
 		{
 			try
 			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				//ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-				ModeloAutenticacion auth = ObtenerModeloReportes();
+				////ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				//ModeloAutenticacion auth = ObtenerModeloReportes();
 
-				var resultado = string.Empty;
+				//var resultado = string.Empty;
 
-				Ctrl_Reportes _ctrl = new Ctrl_Reportes(auth);
-				string script_sql = _ctrl.Consultar(reporte).StrReporte;
+				//Ctrl_Reportes _ctrl = new Ctrl_Reportes(auth);
+				//string script_sql = _ctrl.Consultar(reporte).StrReporte;
+
+
+				string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+
+				string script_sql;
+
+				Cl_ClienteRest<string> cliente_rest = new Cl_ClienteRest<string>(string.Format("{0}/api/Reportes/ConsultarStrReporte?reporte={1}", reporte_url, reporte), 1, "");
+				try
+				{
+					script_sql = cliente_rest.GET();
+				}
+				catch (Exception ex)
+				{
+					var cod = cliente_rest.CodHttp;
+					throw new ApplicationException(ex.Message, ex.InnerException);
+				}
+
+				if (script_sql == null)
+					throw new ApplicationException("Este reporte aún no tiene origen de datos configurados");
+
 
 				if (string.IsNullOrEmpty(script_sql))
 				{
 					return Request.CreateResponse(HttpStatusCode.InternalServerError, "Este reporte aún no tiene origen de datos configurados");
 				}
 
-				string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
-				string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
-				string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
-				string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
-				string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
+				//string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+				//string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
+				//string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
+				//string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
+				//string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
 
-				MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, MsSqlAuthorizationType.SqlServer);
+				//MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, MsSqlAuthorizationType.SqlServer);
+				MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
 
 				//MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
 				DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
@@ -346,8 +429,8 @@ namespace HGIWebApi.ApiControllers.Reportes
 
 					}
 
-					ModeloAutenticacion auth2 = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-					sql = RetornarScriptSinParametros(sql, query.Parameters, auth2, tipo_fecha, fecha_desde, fecha_hasta);
+					
+					sql = RetornarScriptSinParametros(sql, query.Parameters, auth, tipo_fecha, fecha_desde, fecha_hasta);
 
 					ds.Connection.Close();
 
@@ -356,7 +439,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 					try
 					{
 						//Se llena variables globales necesarias para los procesos del ERP
-						admin.ConexionBD(auth2.App_Codigo, auth2.Empresa_Identificacion, auth2.App_Parametros.UsuarioCodigoEmpresa, auth2.App_Parametros.UsuarioAnyo, auth2.App_Parametros.UsuarioPeriodo, auth2.App_Usuario, auth2.BD_Servidor, auth2.BD_Nombre, auth2.BD_Usuario, auth2.BD_Clave, "1");
+						admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
 					}
 					catch (ExcepcionHgi e)
@@ -375,10 +458,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 					//Respuesta exitosa
 					return Request.CreateResponse(HttpStatusCode.OK, result);
 				}
-
-
-
-
 
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron los datos para la consulta");
 
@@ -518,34 +597,60 @@ namespace HGIWebApi.ApiControllers.Reportes
 			try
 			{
 
-				//ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
-				ModeloAutenticacion auth = ObtenerModeloReportes();
+				//ModeloAutenticacion auth = ObtenerModeloReportes();
 
-				var resultado = string.Empty;
+				//var resultado = string.Empty;
 
-				Ctrl_Reportes _ctrl = new Ctrl_Reportes(auth);
+				//Ctrl_Reportes _ctrl = new Ctrl_Reportes(auth);
 
-				string script_sql = _ctrl.Consultar(reporte).StrReporte;
+				//string script_sql = _ctrl.Consultar(reporte).StrReporte;
 
-				if (string.IsNullOrEmpty(script_sql))
+				//if (string.IsNullOrEmpty(script_sql))
+				//{
+				//	return Request.CreateResponse(HttpStatusCode.OK, "");
+				//}
+
+				string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+
+				string sql_query;
+
+				Cl_ClienteRest<string> cliente_rest = new Cl_ClienteRest<string>(string.Format("{0}/api/Reportes/ConsultarStrReporte?reporte={1}", reporte_url, reporte), 1, "");
+				try
 				{
-					return Request.CreateResponse(HttpStatusCode.OK, "");
+					sql_query = cliente_rest.GET();
+				}
+				catch (Exception ex)
+				{
+					var cod = cliente_rest.CodHttp;
+					throw new ApplicationException(ex.Message, ex.InnerException);
 				}
 
-				string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
-				string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
-				string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
-				string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
-				string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
+				if (sql_query == null)
+					throw new ApplicationException("Este reporte aún no tiene origen de datos configurados");
 
-				MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, MsSqlAuthorizationType.SqlServer);
+
+				if (string.IsNullOrEmpty(sql_query))
+				{
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, "Este reporte aún no tiene origen de datos configurados");
+				}
+
+
+				//string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+				//string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
+				//string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
+				//string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
+				//string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
+
+				//MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, MsSqlAuthorizationType.SqlServer);
+				MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
 
 				//MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
 				DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
 
 				///***************************************************************
-				string sql_query = _ctrl.Consultar(reporte).StrReporte;
+				//string sql_query = _ctrl.Consultar(reporte).StrReporte;
 				if (!string.IsNullOrEmpty(sql_query))
 				{
 					//ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
