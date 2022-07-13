@@ -206,6 +206,7 @@
     <Content Include="AppScripts\Pages\Contable\Procesos\CierreAnual.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\GruposContables.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
+    <Content Include="AppScripts\Pages\Documentacion\DocAyuda.js" />
     <Content Include="AppScripts\Pages\Documentacion\Documentacion.js" />
     <Content Include="AppScripts\Pages\Ecommerce\AutenticacionComprador.js" />
     <Content Include="AppScripts\Pages\Ecommerce\DetalleCompra.js" />
@@ -3306,6 +3307,7 @@
     <Content Include="Views\Pages\Contable\Procesos\CierreAnualGestion.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesConsulta.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesGestion.html" />
+    <Content Include="Views\Pages\Documentacion\DocAyuda.html" />
     <Content Include="Views\Pages\Documentacion\Documentacion.html" />
     <Content Include="Views\Pages\Ecommerce\AutenticacionComprador.html" />
     <Content Include="Views\Pages\Ecommerce\ConfirmarCompra.html" />

@@ -1,4 +1,6 @@
-﻿/// <reference path="E:\Desarrollo\jzea\Proyectos\HGIERPWeb\Codigo\HGIERPWeb\Views/Pages/Contable/Procesos/ActualizaMovimiento.html" />
+﻿/// <reference path="E:\Desarrollo\jflores\Proyectos\HGIERPWeb\Tronco3\HGIERPWeb\Views/Pages/Documentacion/DocAyuda.html" />
+/// <reference path="E:\Desarrollo\jflores\Proyectos\HGIERPWeb\Tronco3\HGIERPWeb\Views/Pages/Documentacion/DocAyuda.html" />
+/// <reference path="E:\Desarrollo\jzea\Proyectos\HGIERPWeb\Codigo\HGIERPWeb\Views/Pages/Contable/Procesos/ActualizaMovimiento.html" />
 /// <reference path="E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIERPWeb\Views/Pages/General/Perfiles/PerfilesConsulta.html" />
 /// <reference path="E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIERPWeb\Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html" />
 /// <reference path="E:\Desarrollo\nmarin\Proyectos\Rama Happgi\HGIERPWeb\Views/Pages/General/Terceros/VendedoresConsulta.html" />
@@ -383,6 +385,11 @@ app.config(function ($routeProvider) {
 		templateUrl: '/Views/Pages/General/Reportes/ReportesConsulta.html'
 	})
 
+	//DocAyuda
+	
+	.when("/DocAyuda", {
+		templateUrl: '/Views/Pages/Documentacion/DocAyuda.html'
+	})
 	.when("/LiquidacionNom", {
 	    templateUrl: '/Views/Pages/Nomina/Movimientos/LiquidacionNom.html'
 	})
