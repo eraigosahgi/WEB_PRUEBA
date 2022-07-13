@@ -136,7 +136,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				} catch (e) {
 
 				}
-			
+
 
 				var plantilla_usuario =
 							  {
@@ -507,6 +507,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 					options: {
 						icon: 'exportpdf',
 						//text: 'Exportar a PDF',
+						visible: false,
 						onClick() {
 							const doc = new jsPDF();
 							DevExpress.pdfExporter.exportDataGrid({
