@@ -8,13 +8,13 @@ var IdSeleccionado;
 var gridDatos;
 
 var txt_hgi_Plantilla_Filtros;
-
+var reporte_guardar_cambios = false;
 app.controller('ReportesController', function ReportesController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
 
 	function LimpiarConsultaReportes() {
 
-		ActivaroInactivarGuardarGrid(false);
+
 		//try {
 		//	$('#filterBuilder').dxFilterBuilder('instance').option('value', null);
 		//} catch (e) {
@@ -122,8 +122,12 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 		onClick: function (e) {
 			if (!txt_hgi_Reporte_Documentos)
 				LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
-			else if (!$('#SlbListaPlantillas').val())
-				LoadSwalBasic('error', 'Notificación', "Debe seleccionar o digitar el nombre de plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+			else if (!$('#SlbListaPlantillas').val()) {
+
+				LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#SlbListaPlantillas').focus(), '');
+				//LoadSwalBasic('error', 'Notificación', "Debe seleccionar o digitar el nombre de plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+
+			}
 			else {
 
 
@@ -148,7 +152,11 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
 					CargarPlantillasReporte();
 					$('#Lista_Plantillas').dxSelectBox({ value: $('#SlbListaPlantillas').val() });
-					ActivaroInactivarGuardarGrid(true);
+
+					$('#dataGridReporte').dxDataGrid({ paging: { pageSize: 11 } });
+					reporte_guardar_cambios = true;
+					$('#dataGridReporte').dxDataGrid({ paging: { pageSize: 10 } });
+
 				});
 			}
 		}
@@ -164,6 +172,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 			else {
 				SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (result) {
 					Evento_Lista_Reportes();
+					$('#dataGridReporte').dxDataGrid({ dataSource: null });
 					$('#Lista_Plantillas').dxSelectBox({ value: '' });
 				});
 			}
@@ -248,7 +257,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 	});
 
 	function Evento_Lista_Reportes() {
-		ActivaroInactivarGuardarGrid(false);
+
 		LimpiarConsultaReportes();
 
 		if (txt_hgi_Reporte_Documentos) {
@@ -428,34 +437,6 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 		}
 	});
 
-	function ActivaroInactivarGuardarGrid(valor) {
-		$('#dataGridReporte').dxDataGrid({
-			stateStoring: {
-				enabled: valor,
-				type: "custom",
-				customLoad: function () {
-					$('#dataGridReporte').dxDataGrid({ stateStoring: { enabled: false } });
-					try {
-						if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
-							return JSON.parse(filtros_columnas);
-						}
-					} catch (e) {
-
-					}
-				},
-				customSave: function (state) {
-					if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
-						try {
-							sendStorageRequest(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros, "text", "PUT", state);
-							$('#dataGridReporte').dxDataGrid({ stateStoring: { enabled: false } });
-						} catch (e) {
-
-						}
-					}
-				}
-			},
-		});
-	}
 
 
 	function consultadatos(datos, filtros_columnas) {
@@ -464,12 +445,11 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 			onInitialized(e) {
 				e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
 			},
-
 			stateStoring: {
 				enabled: true,
 				type: "custom",
 				customLoad: function () {
-					$('#dataGridReporte').dxDataGrid({ stateStoring: { enabled: false } });
+					//$('#dataGridReporte').dxDataGrid({ stateStoring: { enabled: false } });
 					try {
 						if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
 							return JSON.parse(filtros_columnas);
@@ -481,8 +461,14 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				customSave: function (state) {
 					if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
 						try {
-							sendStorageRequest(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros, "text", "PUT", state);
-							$('#dataGridReporte').dxDataGrid({ stateStoring: { enabled: false } });
+							if (reporte_guardar_cambios) {
+								sendStorageRequest(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros, "text", "PUT", state);
+								console.log("Se guardan cambios ");
+								reporte_guardar_cambios = false;
+							} else {
+								console.log("No debe permitir guardar");
+							}
+							//$('#dataGridReporte').dxDataGrid({ stateStoring: { enabled: false } });
 						} catch (e) {
 
 						}
