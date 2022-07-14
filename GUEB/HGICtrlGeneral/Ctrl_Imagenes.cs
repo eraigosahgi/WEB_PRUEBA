@@ -68,58 +68,59 @@ namespace HGICtrlAdministrativo.Productos
 			return datos;
 		}
 
+		#region Eliminar
 
-		///// <summary>
-		///// Crear
-		///// </summary>
-		///// <param name="objeto">datos del objeto</param>
-		///// <returns>objeto</returns>
-		//public TblImagenes Insertar(TblImagenes objeto)
-		//{
-		//	TblImagenes objeto_retorno = null;
+		/// <summary>
+		/// Elimina las imagenes asociadas a un producto
+		/// </summary>
+		/// <param name="codigo_producto">código del producto</param>
+		/// <returns></returns>
+		public bool EliminarPorProducto(string codigo_producto)
+		{
+			try
+			{
+				List<TblImagenes> imagenes_producto = ConsultarPorTablayCodigo("TblProductos", codigo_producto);
 
-		//	try
-		//	{
-		//		if (objeto == null)
-		//			throw new ApplicationException("No se encontraron datos.");
+				foreach (var item in imagenes_producto)
+				{
+					this.Delete(item);
+				}
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+			return true;
+		}
 
-		//		objeto.StrUndCompra = "0";
-		//		objeto.StrProveedor = "0";
-		//		objeto.StrMoneda = "0";
-		//		objeto.StrLinea = "0";
-		//		objeto.StrGrupo = "0";
-		//		objeto.StrClase = "0";
-		//		objeto.StrTipo = "0";
-		//		objeto.IntVigente = 1;
-		//		objeto.StrCodAlterno = objeto.StrIdProducto;
-		//		objeto.StrProductoPpal = objeto.StrIdProducto;
-		//		objeto.StrUndCompra = objeto.StrUnidad;
-		//		objeto.StrOrden = objeto.StrIdProducto;
-		//		objeto.StrPParametro1 = "0";
-		//		objeto.StrPParametro2 = "0";
-		//		objeto.StrPParametro3 = "0";
-		//		objeto.StrPParametro4 = "0";
-		//		objeto.StrPParametro5 = "0";
-		//		objeto.StrPParametro6 = "0";
-		//		objeto.IntPuntos = 0;
-		//		objeto.DatFechaAct = DateTime.Now;
+		#endregion
 
+		#region Insertar
 
+		public TblImagenes Insertar(TblImagenes objeto)
+		{
+			TblImagenes objeto_retorno = null;
 
-		//		objeto_retorno = this.Add(objeto);
-		//	}
-		//	catch (Exception e)
-		//	{
-		//		string mensaje_adicional = string.Empty;
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-		//		if (objeto != null)
-		//			mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdProducto);
+				objeto.IdSeguridad = Guid.NewGuid();
+				objeto.DatFechaAct = DateTime.Now;
 
-		//		ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-		//	}
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
 
-		//	return objeto_retorno;
-		//}
+			return objeto_retorno;
+		}
+
+		#endregion
+
 
 		///// <summary>
 		///// Actualizar
