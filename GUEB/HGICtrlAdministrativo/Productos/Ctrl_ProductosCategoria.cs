@@ -51,8 +51,6 @@ namespace HGICtrlAdministrativo.Productos
 			return objeto_retorno;
 		}
 
-
-
 		#region Consultar
 
 		public List<TblProductosXCategoria> Consultar(string StrProducto)
@@ -67,7 +65,32 @@ namespace HGICtrlAdministrativo.Productos
 
 		#endregion
 
+		#region Eliminar
 
+		/// <summary>
+		/// Elimina las categorias asociadas a un producto
+		/// </summary>
+		/// <param name="codigo_producto">código del producto</param>
+		/// <returns></returns>
+		public bool EliminarPorProducto(string codigo_producto)
+		{
+			try
+			{
+				List<TblProductosXCategoria> categorias_producto = Consultar(codigo_producto);
+
+				foreach (var item in categorias_producto)
+				{
+					this.Delete(item);
+				}
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+			return true;
+		}
+
+		#endregion
 
 	}
 }

@@ -19,6 +19,8 @@ using System.Data.Entity.Core.Objects;
 using HGICtrlAdministrativo.Informes;
 using static HGICtrlAdministrativo.Ecommerce.Ctrl_EcommerceDoc;
 using System.Text.RegularExpressions;
+using HGICtrlGeneral.ImpuestosUnidades;
+using System.Net;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -132,6 +134,23 @@ namespace HGICtrlAdministrativo.Productos
 						 select item).ToList();
 
 			return datos;
+		}
+
+		public List<TblProductos> ConsultaProductos(List<string> productos)
+		{
+			try
+			{
+				List<TblProductos> lista_productos = (from p in context.TblProductos
+													  where productos.Contains(p.StrIdProducto)
+													  select p).ToList();
+
+				return lista_productos;
+			}
+			catch (Exception ex)
+			{
+				throw ex;
+			}
+
 		}
 
 		#region Consulta Control Generico
@@ -880,7 +899,7 @@ namespace HGICtrlAdministrativo.Productos
 								item_saldo.OrdenColor = item_inv.OrdenColor;
 								item_saldo.OrdenTalla = item_inv.OrdenTalla;
 
-								string atributos = "{" + string.Format("'{0}':'{1}', '{2}':'{3}', '{4}':'{5}'", descripcion_lote, item_saldo.StrLote, descripcion_talla, item_saldo.TallaDescripcion, descripcion_color, item_saldo.ColorDescripcion) + "}";							
+								string atributos = "{" + string.Format("'{0}':'{1}', '{2}':'{3}', '{4}':'{5}'", descripcion_lote, item_saldo.StrLote, descripcion_talla, item_saldo.TallaDescripcion, descripcion_color, item_saldo.ColorDescripcion) + "}";
 								dynamic obj_atributos = JsonConvert.DeserializeObject<dynamic>(atributos);
 								item_saldo.AtributosProducto = obj_atributos;
 
@@ -1317,6 +1336,8 @@ namespace HGICtrlAdministrativo.Productos
 
 		#endregion
 
+		#region Insertar
+
 		/// <summary>
 		/// Crear
 		/// </summary>
@@ -1381,6 +1402,238 @@ namespace HGICtrlAdministrativo.Productos
 
 			return objeto_retorno;
 		}
+
+		public bool InsertarDesdeEcommerce(List<ProductoEcommerce> lista_items)
+		{
+			try
+			{
+				List<string> lista_excepciones = new List<string>();
+
+				Ctrl_Unidades ctrl_unidades = new Ctrl_Unidades(autenticacion);
+				Ctrl_TarifasIva ctrl_ivas = new Ctrl_TarifasIva(autenticacion);
+				Ctrl_ProdParametro1 ctrl_prm1 = new Ctrl_ProdParametro1(autenticacion);
+
+				Ctrl_Categorias ctrl_categorias = new Ctrl_Categorias(autenticacion);
+				Ctrl_ProductosCategoria ctrl_categorias_prod = new Ctrl_ProductosCategoria(autenticacion);
+				Ctrl_Imagenes ctrl_imagenes = new Ctrl_Imagenes(autenticacion);
+				Ctrl_ProductosLote ctrl_lote = new Ctrl_ProductosLote(autenticacion);
+				Ctrl_Tallas ctrl_tallas = new Ctrl_Tallas(autenticacion);
+				Ctrl_Colores ctrl_colores = new Ctrl_Colores(autenticacion);
+
+				foreach (ProductoEcommerce item in lista_items)
+				{
+					try
+					{
+						TblProductos producto_existe = Consultar(item.CodigoProducto);
+
+						TblProductos nuevo_producto = new TblProductos();
+
+						if (producto_existe != null)
+							nuevo_producto = producto_existe;
+						else
+						{
+							//completa la información del producto
+						}
+
+						nuevo_producto.StrIdProducto = item.CodigoProducto;
+						nuevo_producto.StrCodAlterno = item.CodigoAlterno;
+						nuevo_producto.StrDescripcion = item.DescripcionProducto;
+						nuevo_producto.StrDescripcionCorta = item.DescrcipcionCorta;
+						nuevo_producto.IntPrecio1 = item.Precio;
+						nuevo_producto.IntAlto = Convert.ToInt32(item.Alto);
+						nuevo_producto.IntAncho = Convert.ToInt32(item.Ancho);
+						nuevo_producto.IntLargo = Convert.ToInt32(item.Largo);
+						nuevo_producto.IntPeso = item.Peso;
+						nuevo_producto.IntKardex = item.ManejaKardex;
+						nuevo_producto.IntManLote = item.ManejaLote;
+						nuevo_producto.StrDescripcionUrlEcomerce = item.StrDescripcionUrlEcomerce;
+						nuevo_producto.IntDescuento = item.ValorDescuento;
+						nuevo_producto.IntVigente = 1;
+						nuevo_producto.IntHabilitarProd = 1;
+
+						TblUnidades unidad_producto = ctrl_unidades.Consultar(item.CodigoUnidadPrincipal);
+						if (unidad_producto != null)
+							nuevo_producto.StrUnidad = item.CodigoUnidadPrincipal;
+						else
+							throw new ApplicationException(string.Format("No se encontró la unidad con código {0} para el producto {1}.", item.CodigoUnidadPrincipal, item.CodigoProducto));
+
+						TblIvas iva_producto = ctrl_ivas.ConsultarPorValor(item.PorcentajeIva).FirstOrDefault();
+						if (iva_producto != null)
+							nuevo_producto.IntIva = iva_producto.IntIdIva;
+						else
+							throw new ApplicationException(string.Format("No se encontró el IVA con valor {0} para el producto {1}.", item.CodigoUnidadPrincipal, item.CodigoProducto));
+
+						TblProdParametro1 prm1_producto = ctrl_prm1.Consultar(item.Prm1Codigo);
+						if (prm1_producto != null)
+							nuevo_producto.StrParam1 = item.Prm1Codigo;
+						else
+							throw new ApplicationException(string.Format("No se encontró el Parámetro con código {0} para el producto {1}.", item.CodigoUnidadPrincipal, item.CodigoProducto));
+
+						//Almacena o actualiza el producto.
+						if (producto_existe == null)
+							nuevo_producto = Insertar(nuevo_producto);
+						else
+						{
+							nuevo_producto = Actualizar(nuevo_producto);							
+						}
+
+						ctrl_categorias_prod.EliminarPorProducto(nuevo_producto.StrIdProducto);
+						ctrl_imagenes.EliminarPorProducto(nuevo_producto.StrIdProducto);
+
+						//Procesa las categorias asociadas al producto.
+						foreach (Categorias item_categorias in item.ListaCategorias)
+						{
+							try
+							{
+								TblCategoriasProd cat_prod = ctrl_categorias.Consultar(item_categorias.Codigo);
+								if (unidad_producto != null)
+								{
+									TblProductosXCategoria nueva_categoria = new TblProductosXCategoria();
+									nueva_categoria.IdSeguridad = Guid.NewGuid();
+									nueva_categoria.StrProducto = item.CodigoProducto;
+									nueva_categoria.StrCategoria = item_categorias.Codigo;
+									nueva_categoria.IntValor = true;
+
+									ctrl_categorias_prod.Insertar(nueva_categoria);
+								}
+								else
+									throw new ApplicationException(string.Format("No se encontró la categoría con código {0}.", item_categorias.Codigo, item.CodigoProducto));
+
+							}
+							catch (Exception exception)
+							{
+								lista_excepciones.Add(exception.Message);
+							}
+						}
+
+						//Inserta imagen de presentación del producto
+						if (!string.IsNullOrWhiteSpace(item.ImagenPresentacion))
+						{
+							TblImagenes imagen_presentacion = new TblImagenes();
+							imagen_presentacion.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+							imagen_presentacion.StrTabla = "TblProductos";
+							imagen_presentacion.StrIdCodigo = item.CodigoProducto;
+							imagen_presentacion.IntOrden = 0;
+							imagen_presentacion.StrArchivo = string.Empty;
+
+							byte[] imageBytes = null;
+							try
+							{
+								using (var webClient = new WebClient())
+								{
+									imageBytes = webClient.DownloadData(item.ImagenPresentacion);
+								}
+							}
+							catch (Exception) { }
+
+							if (imageBytes != null)
+							{
+								ctrl_imagenes.Insertar(imagen_presentacion);
+							}
+						}
+
+						//Inserta imagenes del producto
+						if (item.InventarioProducto != null)
+						{
+							int orden = 1;
+							foreach (Imagenes item_imagenes in item.Imagenes)
+							{
+								TblImagenes imagen_producto = new TblImagenes();
+								imagen_producto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+								imagen_producto.StrTabla = "TblProductos";
+								imagen_producto.StrIdCodigo = item.CodigoProducto;
+								imagen_producto.IntOrden = orden;
+								imagen_producto.StrArchivo = string.Empty;
+
+								byte[] imageBytes = null;
+
+								try
+								{
+									using (var webClient = new WebClient())
+									{
+										imageBytes = webClient.DownloadData(item_imagenes.imagen);
+									}
+								}
+								catch (Exception) { }
+
+								if (imageBytes != null)
+								{
+									ctrl_imagenes.Insertar(imagen_producto);
+									orden++;
+								}
+							}
+						}
+
+
+						//Inserta los lotes del producto
+						if (item.InventarioProducto != null)
+						{
+							foreach (var item_lotes in item.InventarioProducto)
+							{
+								try
+								{
+									TblLotes lote_producto = ctrl_lote.Consultar(item.CodigoProducto, item_lotes.StrLote, item_lotes.StrTalla, item_lotes.StrColor);
+
+									if (lote_producto == null)
+									{
+										TblTallas talla_lote = ctrl_tallas.Consultar(item_lotes.StrTalla);
+										if (talla_lote == null)
+											throw new ApplicationException(string.Format("No se encontró la talla con código {0} para el producto {1}.", item_lotes.StrTalla, item.CodigoProducto));
+
+										TblColores color_lote = ctrl_colores.Consultar(item_lotes.StrColor);
+										if (color_lote == null)
+											throw new ApplicationException(string.Format("No se encontró la color con código {0} para el producto {1}.", item_lotes.StrColor, item.CodigoProducto));
+
+										TblLotes nuevo_lote = new TblLotes();
+										nuevo_lote.StrProducto = item.CodigoProducto;
+										nuevo_lote.StrLote = item_lotes.StrLote;
+										nuevo_lote.StrTalla = item_lotes.StrTalla;
+										nuevo_lote.StrColor = item_lotes.StrColor;
+										nuevo_lote.IntEstado = 1;
+										nuevo_lote.IntPrecio = item_lotes.PrecioLote;
+										nuevo_lote.StrUbicacion = "0";
+										nuevo_lote.StrUltUbicacion = "0";
+										nuevo_lote.StrUsuarioUbico = "0";
+
+										ctrl_lote.Insertar(nuevo_lote);
+									}
+								}
+								catch (Exception exception)
+								{
+									lista_excepciones.Add(exception.Message);
+								}
+
+							}
+						}
+					}
+					catch (Exception exception)
+					{
+						lista_excepciones.Add(exception.Message);
+					}
+				}
+
+				if (lista_excepciones.Count == 0)
+					return true;
+				else
+				{
+					string mensajes = string.Empty;
+					foreach (var item in lista_excepciones)
+					{
+						mensajes = string.Format("{0} - {1}", mensajes, item);
+					}
+					throw new ApplicationException(mensajes);
+				}
+
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		#endregion
+
+		#region Actualizar
 
 		/// <summary>
 		/// Actualizar
@@ -1512,6 +1765,10 @@ namespace HGICtrlAdministrativo.Productos
 			return objeto_retorno;
 		}
 
+		#endregion
+
+		#region Eliminar
+
 		/// <summary>
 		/// Eliminar
 		/// </summary>
@@ -1560,24 +1817,7 @@ namespace HGICtrlAdministrativo.Productos
 		//	return datos;
 		//}
 
-		public List<TblProductos> ConsultaProductos(List<string> productos)
-		{
-			try
-			{
-				List<TblProductos> lista_productos = (from p in context.TblProductos
-													  where productos.Contains(p.StrIdProducto)
-													  select p).ToList();
-
-				return lista_productos;
-			}
-			catch (Exception ex)
-			{
-				throw ex;
-			}
-
-		}
-
-
+		#endregion
 
 	}
 }

@@ -160,7 +160,14 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 			return datos;
 		}
 
+		public List<TblIvas> ConsultarPorValor(decimal valor_iva)
+		{
+			var datos = (from item in context.TblIvas
+						 where item.intValor == valor_iva
+						 select item).ToList();
 
+			return datos;
+		}
 
 	}
 }

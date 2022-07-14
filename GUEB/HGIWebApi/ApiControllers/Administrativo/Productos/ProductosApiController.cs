@@ -262,6 +262,75 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 		}
 
+		// GET: api/ProductosApi
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarPorId")]
+		public HttpResponseMessage ConsultarPorId(string codigo_producto)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+
+				TblProductos producto = _producto.Consultar(codigo_producto);
+
+				Ctrl_Imagenes _imagenes = new Ctrl_Imagenes(auth);
+
+				List<TblImagenes> lista_imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", codigo_producto);
+
+				string ruta_publica = "";
+				if (lista_imagenes != null)
+				{
+					//Esta ruta se debe agregar en la licencia
+					ruta_publica = Cl_Dms.ObtenerUrl("http://localhost:51000/", auth.Empresa_Identificacion, "1", 1, Cl_Dms.DmsTipo.ProductoImagen);
+				}
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = new
+					{
+						producto.StrIdProducto,
+						producto.StrDescripcion,
+						producto.StrUnidad,
+						producto.IntIva,
+						producto.IntRetencion,
+						producto.IntImpuesto1,
+						producto.Strauxiliar,
+						producto.IntPrecio1,
+						producto.IntImpConsumo,
+						producto.IntAIU,
+						producto.IdSeguridad,
+						producto.StrDescripcionCorta,
+						imagenes = lista_imagenes.Select(d => new
+						{
+							d.IntOrden,
+							imagen = string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)
+						}
+						)
+					}
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+			//select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
+		}
 
 		// GET: api/ProductosApi
 		[JwtAuthentication]
@@ -779,6 +848,150 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		#endregion
 
 
+		#region Ecommerce
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarEcommerce")]
+		public HttpResponseMessage ConsultarEcommerce(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false, string descripcion_url_ecomerce = "*")
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+
+				var resultado = _producto.ConsultarEcommerce(id_comprador, codigo_producto, codigo_categoria, codigo_parametro1, ip_imagenes, cantidad_registros, cantidad_omision, filtra_precios, menor_precio, mayor_precio, tipo_filtro, texto_filtro, orden_datos, precio_tercero, 0, descripcion_url_ecomerce);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarEcommerceURL")]
+		public HttpResponseMessage ConsultarEcommerceURL(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+
+				var resultado = _producto.ConsultarEcommerce(id_comprador, codigo_producto, codigo_categoria, codigo_parametro1, ip_imagenes, cantidad_registros, cantidad_omision, filtra_precios, menor_precio, mayor_precio, tipo_filtro, texto_filtro, orden_datos, precio_tercero);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/Productos/ValidarCantProductoEcommerce")]
+		public HttpResponseMessage ProcesarProductoEcommerce(ProductoEcommerce producto)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_Productos _producto = new Ctrl_Productos(auth);
+
+				var resultado = _producto.ValidarCantProductoEcommerce(producto);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/Productos/ValidarListaEcommerce")]
+		public HttpResponseMessage ValidarListaEcommerce(List<ProductoEcommerce> lista_ecommerce)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_Productos _producto = new Ctrl_Productos(auth);
+
+				var resultado = _producto.ValidarListaEcommerce(lista_ecommerce);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/Productos/InsertarDesdeEcommerce")]
+		public HttpResponseMessage InsertarDesdeEcommerce(List<ProductoEcommerce> lista_ecommerce)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Insertar, User);
+
+				Ctrl_Productos _producto = new Ctrl_Productos(auth);
+
+				var resultado = _producto.InsertarDesdeEcommerce(lista_ecommerce);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		#endregion
+
 		#region Consultar		
 		[JwtAuthentication]
 		[HttpGet]
@@ -889,196 +1102,28 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 		}
 
-		#region Ecommerce
-
-		// GET: api/ProductosApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Productos/ConsultarPorId")]
-		public HttpResponseMessage ConsultarPorId(string codigo_producto)
+		/// <summary>
+		/// Crea el objeto de retorno para la API
+		/// </summary>
+		/// <param name="fisico">TblProductos</param>
+		/// <returns>Objeto de retorno de API</returns>
+		private static object ConvertirTomaFisico(TblFisico fisico)
 		{
-			try
+
+			object resultado = new
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				fisico.IntImprimir,
+				fisico.StrObservaciones,
 
-				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+			};
 
-				TblProductos producto = _producto.Consultar(codigo_producto);
-
-				Ctrl_Imagenes _imagenes = new Ctrl_Imagenes(auth);
-
-				List<TblImagenes> lista_imagenes = _imagenes.ConsultarPorTablayCodigo("TblProductos", codigo_producto);
-
-				string ruta_publica = "";
-				if (lista_imagenes != null)
-				{
-					//Esta ruta se debe agregar en la licencia
-					ruta_publica = Cl_Dms.ObtenerUrl("http://localhost:51000/", auth.Empresa_Identificacion, "1", 1, Cl_Dms.DmsTipo.ProductoImagen);
-				}
-
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						producto.StrIdProducto,
-						producto.StrDescripcion,
-						producto.StrUnidad,
-						producto.IntIva,
-						producto.IntRetencion,
-						producto.IntImpuesto1,
-						producto.Strauxiliar,
-						producto.IntPrecio1,
-						producto.IntImpConsumo,
-						producto.IntAIU,
-						producto.IdSeguridad,
-						producto.StrDescripcionCorta,
-						imagenes = lista_imagenes.Select(d => new
-						{
-							d.IntOrden,
-							imagen = string.Format("{0}/{1}.png", ruta_publica, d.IdSeguridad)
-						}
-						)
-					}
-				};
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-			//select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
+			return resultado;
 		}
-
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Productos/ConsultarEcommerce")]
-		public HttpResponseMessage ConsultarEcommerce(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false, string descripcion_url_ecomerce = "*")
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
-
-				var resultado = _producto.ConsultarEcommerce(id_comprador, codigo_producto, codigo_categoria, codigo_parametro1, ip_imagenes, cantidad_registros, cantidad_omision, filtra_precios, menor_precio, mayor_precio, tipo_filtro, texto_filtro, orden_datos, precio_tercero, 0, descripcion_url_ecomerce);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
-
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Productos/ConsultarEcommerceURL")]
-		public HttpResponseMessage ConsultarEcommerceURL(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
-
-				var resultado = _producto.ConsultarEcommerce(id_comprador, codigo_producto, codigo_categoria, codigo_parametro1, ip_imagenes, cantidad_registros, cantidad_omision, filtra_precios, menor_precio, mayor_precio, tipo_filtro, texto_filtro, orden_datos, precio_tercero);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
-
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/Productos/ValidarCantProductoEcommerce")]
-		public HttpResponseMessage ProcesarProductoEcommerce(ProductoEcommerce producto)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
-
-				Ctrl_Productos _producto = new Ctrl_Productos(auth);
-
-				var resultado = _producto.ValidarCantProductoEcommerce(producto);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
-
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/Productos/ValidarListaEcommerce")]
-		public HttpResponseMessage ValidarListaEcommerce(List<ProductoEcommerce> lista_ecommerce)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
-
-				Ctrl_Productos _producto = new Ctrl_Productos(auth);
-
-				var resultado = _producto.ValidarListaEcommerce(lista_ecommerce);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
-
 		#endregion
 
 		//Convertir
 		#region Convertir
+
 		/// <summary>
 		/// Crea el objeto de retorno para la API
 		/// </summary>
@@ -1191,27 +1236,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 			return resultado;
 		}
 
-
-
-		#endregion
-
-		/// <summary>
-		/// Crea el objeto de retorno para la API
-		/// </summary>
-		/// <param name="fisico">TblProductos</param>
-		/// <returns>Objeto de retorno de API</returns>
-		private static object ConvertirTomaFisico(TblFisico fisico)
-		{
-
-			object resultado = new
-			{
-				fisico.IntImprimir,
-				fisico.StrObservaciones,
-
-			};
-
-			return resultado;
-		}
 		#endregion
 
 	}
