@@ -220,7 +220,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
                     	link_manual.href = "../../EstructuraArchivos/EstructuraPlandeCuentasPCGA.xls";
 
                     }
-                    else if (Datos_Archivos_tabla_afectar = "TblPlanContableNIIF") {
+                    else if (Datos_Archivos_tabla_afectar == "TblPlanContableNIIF") {
                         
                     	link_manual.href = "../../EstructuraArchivos/EstructuraPlandeCuentasNIIF.xls";
 
