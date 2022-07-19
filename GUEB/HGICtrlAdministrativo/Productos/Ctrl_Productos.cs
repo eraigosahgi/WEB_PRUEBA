@@ -1440,7 +1440,7 @@ namespace HGICtrlAdministrativo.Productos
 																  select p).ToList();
 
 							if (lista_productos.Count > 0)
-								throw new ApplicationException(string.Format("La URL Ecommerce asociada al producto {0}, ya se encuentra asignada.", item.CodigoProducto));
+								throw new ApplicationException(string.Format("La URL Ecommerce del producto {0}, ya se encuentra asignada.", item.CodigoProducto));
 							else
 								nuevo_producto.StrDescripcionUrlEcomerce = item.StrDescripcionUrlEcomerce;
 						}
@@ -1547,6 +1547,7 @@ namespace HGICtrlAdministrativo.Productos
 							{
 								if (imageBytes != null)
 								{
+									imagen_presentacion.Imagen = imageBytes;
 									ctrl_imagenes.Insertar(imagen_presentacion);
 								}
 							}
@@ -1557,7 +1558,7 @@ namespace HGICtrlAdministrativo.Productos
 						}
 
 						//Inserta imagenes del producto
-						if (item.InventarioProducto != null)
+						if (item.Imagenes != null)
 						{
 							int orden = 1;
 							foreach (Imagenes item_imagenes in item.Imagenes)
@@ -1584,6 +1585,7 @@ namespace HGICtrlAdministrativo.Productos
 								{
 									try
 									{
+										imagen_producto.Imagen = imageBytes;
 										ctrl_imagenes.Insertar(imagen_producto);
 										orden++;
 									}
