@@ -1420,6 +1420,9 @@ namespace HGICtrlAdministrativo.Productos
 				Ctrl_Tallas ctrl_tallas = new Ctrl_Tallas(autenticacion);
 				Ctrl_Colores ctrl_colores = new Ctrl_Colores(autenticacion);
 
+				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas parametros_empresa = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
 				foreach (ProductoEcommerce item in lista_items)
 				{
 					try
@@ -1459,12 +1462,19 @@ namespace HGICtrlAdministrativo.Productos
 						nuevo_producto.IntDescuento = item.ValorDescuento;
 						nuevo_producto.IntVigente = 1;
 						nuevo_producto.IntHabilitarProd = 1;
+						nuevo_producto.IntImpuesto1 = (!string.IsNullOrWhiteSpace(parametros_empresa.TblImpuesto1Def) ? parametros_empresa.TblImpuesto1Def : "0");
+						nuevo_producto.IntRetencion = (!string.IsNullOrWhiteSpace(parametros_empresa.TblRetencionFteDef) ? parametros_empresa.TblRetencionFteDef : "0");
 
 						TblUnidades unidad_producto = ctrl_unidades.Consultar(item.CodigoUnidadPrincipal);
 						if (unidad_producto != null)
 							nuevo_producto.StrUnidad = item.CodigoUnidadPrincipal;
 						else
-							throw new ApplicationException(string.Format("No se encontró la unidad con código {0} para el producto {1}.", item.CodigoUnidadPrincipal, item.CodigoProducto));
+						{
+							if (!string.IsNullOrWhiteSpace(parametros_empresa.TblUnidadesDef))
+								nuevo_producto.StrUnidad = parametros_empresa.TblUnidadesDef;
+							else
+								throw new ApplicationException(string.Format("No se encontró la unidad con código {0} para el producto {1}.", item.CodigoUnidadPrincipal, item.CodigoProducto));
+						}
 
 						TblIvas iva_producto = ctrl_ivas.ConsultarPorValor(item.PorcentajeIva).FirstOrDefault();
 						if (iva_producto != null)
@@ -1480,7 +1490,26 @@ namespace HGICtrlAdministrativo.Productos
 
 						//Almacena o actualiza el producto.
 						if (producto_existe == null)
+						{
 							nuevo_producto = Insertar(nuevo_producto);
+
+							item.InventarioProducto = new List<Inventario>();
+							Inventario lote_Defecto = new Inventario();
+							lote_Defecto.StrIdProducto = item.CodigoProducto;
+							lote_Defecto.StrLote = "0";
+							lote_Defecto.StrTalla = "0";
+							lote_Defecto.StrColor = "0";
+							lote_Defecto.PrecioLote = 0;
+							item.InventarioProducto.Add(lote_Defecto);
+
+							Ctrl_ProductosPresentacion ctrl_presentacion = new Ctrl_ProductosPresentacion(autenticacion);
+							TblPresentacion presentacion_producto = new TblPresentacion();
+							presentacion_producto.StrProducto = item.CodigoProducto;
+							presentacion_producto.StrUnidad = nuevo_producto.StrUnidad;
+							presentacion_producto.IntCantidad = 1;
+							ctrl_presentacion.Insertar(presentacion_producto);
+
+						}
 						else
 						{
 							nuevo_producto = Actualizar(nuevo_producto);
@@ -1624,9 +1653,9 @@ namespace HGICtrlAdministrativo.Productos
 										nuevo_lote.StrColor = item_lotes.StrColor;
 										nuevo_lote.IntEstado = 1;
 										nuevo_lote.IntPrecio = item_lotes.PrecioLote;
-										nuevo_lote.StrUbicacion = "0";
-										nuevo_lote.StrUltUbicacion = "0";
-										nuevo_lote.StrUsuarioUbico = "0";
+										nuevo_lote.StrUbicacion = parametros_empresa.IntUbicacionLote.ToString();
+										nuevo_lote.StrUltUbicacion = parametros_empresa.IntUltUbicacionLote.ToString();
+										nuevo_lote.StrUsuarioUbico = parametros_empresa.IntUsuarioLote.ToString();
 
 										try
 										{
