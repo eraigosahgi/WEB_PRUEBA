@@ -1051,10 +1051,11 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.StrTerminosEcommerce,
 					empresa.StrGuiaUsoEcomerce,
 
-					empresa.IntEnvioGratis,
+					/*empresa.IntEnvioGratis,
 					empresa.IntManejaEnvio,
 					empresa.IntPagoContraEntrega,
 					empresa.IntRecoleccionTienda,
+					empresa.IntPaqueteTienda,*/
 
 					empresa.IntInventarioLote,
 					empresa.StrNombreLote,

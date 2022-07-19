@@ -35,7 +35,6 @@ namespace HGICtrlAdministrativo
 				foreach (var item in lista_transportadoras)
 				{
 					TblTransportadoras transportadora = new TblTransportadoras();
-					transportadora.IdSeguridad = Guid.NewGuid();
 					transportadora.StrCodigo = item._id;
 					transportadora.StrNombre = item.name;
 					transportadora.StrLogo = item.image;
@@ -128,10 +127,10 @@ namespace HGICtrlAdministrativo
 			return datos;
 		}
 
-		public TblTransportadoras Consultar(Guid id_seguridad)
+		public TblTransportadoras Consultar(string codigo_transportadora)
 		{
 			var datos = (from item in context.TblTransportadoras
-						 where item.IdSeguridad == id_seguridad
+						 where item.StrCodigo == codigo_transportadora
 						 select item).FirstOrDefault();
 
 			return datos;
