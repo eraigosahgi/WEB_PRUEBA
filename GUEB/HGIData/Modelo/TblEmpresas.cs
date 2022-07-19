@@ -610,11 +610,6 @@ namespace HGIData.Modelo
         public short StrPOSParametro2Destino { get; set; }
         public string StrPerfilCrmUsuarioExterno { get; set; }
         public string StrUrlCrm { get; set; }
-        public bool IntEnvioGratis { get; set; }
-        public bool IntPagoContraEntrega { get; set; }
-        public bool IntRecoleccionTienda { get; set; }
-        public bool IntPaqueteTienda { get; set; }
-        public bool IntManejaEnvio { get; set; }
         public string StrFacebook { get; set; }
         public string StrTwitter { get; set; }
         public string StrInstagram { get; set; }
@@ -634,6 +629,7 @@ namespace HGIData.Modelo
         public string StrProductoSeguridadSocial { get; set; }
         public string StrProdutoPrestacionesSociales { get; set; }
         public short IntCodigoProductoEcommerce { get; set; }
+        public short IntPreferenciaTransportadora { get; set; }
     
         public virtual TblEmpresasCamposFormato TblEmpresasCamposFormato { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

@@ -27,7 +27,6 @@ namespace HGIData.Modelo
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<TblEmpresas> TblEmpresas { get; set; }
         public virtual DbSet<DblParametrosContabilidad> DblParametrosContabilidad { get; set; }
         public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
         public virtual DbSet<DblTransaccionTipoTercero> DblTransaccionTipoTercero { get; set; }
@@ -296,6 +295,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblPlantillaCorreo> TblPlantillaCorreo { get; set; }
         public virtual DbSet<TblPlantillas> TblPlantillas { get; set; }
         public virtual DbSet<TblPlantillasGr> TblPlantillasGr { get; set; }
+        public virtual DbSet<TblPlantillasReportes> TblPlantillasReportes { get; set; }
         public virtual DbSet<TblPlu2> TblPlu2 { get; set; }
         public virtual DbSet<TblPlu4> TblPlu4 { get; set; }
         public virtual DbSet<TblPlu5> TblPlu5 { get; set; }
@@ -344,6 +344,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblRegimenLab> TblRegimenLab { get; set; }
         public virtual DbSet<TblRegimenTrib> TblRegimenTrib { get; set; }
         public virtual DbSet<TblRegistro> TblRegistro { get; set; }
+        public virtual DbSet<TblReportes> TblReportes { get; set; }
         public virtual DbSet<TblResponsabilidadesDIAN> TblResponsabilidadesDIAN { get; set; }
         public virtual DbSet<TblResponsabilidadesTerceros> TblResponsabilidadesTerceros { get; set; }
         public virtual DbSet<TblResultados> TblResultados { get; set; }
@@ -457,8 +458,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
         public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
-        public virtual DbSet<TblPlantillasReportes> TblPlantillasReportes { get; set; }
-        public virtual DbSet<TblReportes> TblReportes { get; set; }
+        public virtual DbSet<TblEmpresas> TblEmpresas { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {

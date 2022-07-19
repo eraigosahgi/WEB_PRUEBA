@@ -31,6 +31,7 @@ namespace HGIData.Modelo
         public System.Guid IdSeguridad { get; set; }
         public string StrRutaXML { get; set; }
         public bool IntAprobado { get; set; }
+        public Nullable<short> IntEstadoEvento { get; set; }
     
         public virtual TblDocumentos TblDocumentos { get; set; }
     }

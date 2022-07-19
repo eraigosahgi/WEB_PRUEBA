@@ -15,10 +15,10 @@ namespace HGIData.Modelo
     public partial class TblTransportadorasXEmpresa
     {
         public short IntEmpresa { get; set; }
-        public System.Guid IdTransportadora { get; set; }
+        public string IdTransportadora { get; set; }
         public System.Guid IdSeguridad { get; set; }
     
-        public virtual TblEmpresas TblEmpresas { get; set; }
         public virtual TblTransportadoras TblTransportadoras { get; set; }
+        public virtual TblEmpresas TblEmpresas { get; set; }
     }
 }

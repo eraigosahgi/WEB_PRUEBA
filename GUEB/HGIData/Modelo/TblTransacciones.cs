@@ -348,6 +348,11 @@ namespace HGIData.Modelo
         public string StrTextoFormatoMovil { get; set; }
         public bool IntPosicionTextoFormatoMovil { get; set; }
         public short IntFormatoMovil { get; set; }
+        public bool IntEnvioGratis { get; set; }
+        public bool IntPagoContraEntrega { get; set; }
+        public bool IntRecoleccionTienda { get; set; }
+        public bool IntPaqueteTienda { get; set; }
+        public bool IntManejaEnvio { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

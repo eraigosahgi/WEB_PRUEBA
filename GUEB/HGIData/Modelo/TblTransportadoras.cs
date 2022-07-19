@@ -20,7 +20,6 @@ namespace HGIData.Modelo
             this.TblTransportadorasXEmpresa = new HashSet<TblTransportadorasXEmpresa>();
         }
     
-        public System.Guid IdSeguridad { get; set; }
         public string StrCodigo { get; set; }
         public string StrNombre { get; set; }
         public string StrLogo { get; set; }
