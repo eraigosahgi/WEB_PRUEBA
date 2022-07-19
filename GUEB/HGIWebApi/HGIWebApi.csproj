@@ -355,6 +355,7 @@
     <Compile Include="ApiControllers\Administrativo\Procesos\InventariosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Procesos\PedidosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ClasesApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\ColoresApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\Generales\CategoriasProdApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\GruposApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProdParametro1ApiController.cs" />
@@ -362,6 +363,7 @@
     <Compile Include="ApiControllers\Administrativo\Productos\LineasApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\LotesController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosTerceroApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\TallasApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\TiposApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CalendarioAdminApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CorreosApiController.cs" />
