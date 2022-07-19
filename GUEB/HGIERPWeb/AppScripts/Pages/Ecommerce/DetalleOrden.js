@@ -7,32 +7,37 @@
 
 	$rootScope.ConsultarDetalleOrden = function () {
 
-		var seleccion_session = localStorage.getItem("SeleccionEcommerce");
 
-		if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
+		if (sessionStorage.getItem("IdCompra") == undefined || sessionStorage.getItem("IdCompra") == null) {
+			var seleccion_session = localStorage.getItem("SeleccionEcommerce");
 
-			LoadSwalBasic('info', 'Notificación', 'Debe seleccionar al menos un producto para continuar.', 'btn btn-info', 'Aceptar');
-			$rootScope.OcultarPaneles();
-			$("#ListaProductosEcommerce").show();
-			$("#PnlDetalleOrden").hide();
+			if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
+
+				LoadSwalBasic('info', 'Notificación', 'Debe seleccionar al menos un producto para continuar.', 'btn btn-info', 'Aceptar');
+				$rootScope.OcultarPaneles();
+				$("#ListaProductosEcommerce").show();
+				$("#PnlDetalleOrden").hide();
+			} else {
+				$rootScope.OcultarPaneles();
+				$("#PnlConfirmarCompra").hide();
+				$("#ListaProductosEcommerce").hide();
+				$("#PnlDetalleOrden").show();
+
+				$("#PanelFinalizarOrden").show();
+				$("#PanelValidarExistenciaComprador").hide();
+
+				lista_seleccion = JSON.parse(seleccion_session);
+
+				SrvProductos.ValidarListaEcommerce(lista_seleccion).then(function (data) {
+					lista_seleccion = data;
+					localStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
+					$rootScope.CargarDatos();
+					$rootScope.CargarResumenCarrito();
+				});
+
+			}
 		} else {
-			$rootScope.OcultarPaneles();
-			$("#PnlConfirmarCompra").hide();
-			$("#ListaProductosEcommerce").hide();
-			$("#PnlDetalleOrden").show();
-
-			$("#PanelFinalizarOrden").show();
-			$("#PanelValidarExistenciaComprador").hide();
-
-			lista_seleccion = JSON.parse(seleccion_session);
-
-			SrvProductos.ValidarListaEcommerce(lista_seleccion).then(function (data) {
-				lista_seleccion = data;
-				localStorage.setItem("SeleccionEcommerce", JSON.stringify(lista_seleccion));
-				$rootScope.CargarDatos();
-				$rootScope.CargarResumenCarrito();
-			});
-
+			$rootScope.ContinuarSinRegistro();
 		}
 
 	}

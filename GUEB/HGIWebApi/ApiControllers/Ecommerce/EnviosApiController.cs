@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlAdministrativo;
+using HGICtrlUtilidades;
 using HGICtrlUtilidades.Objetos.Envios;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -9,6 +10,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using static HGICtrlAdministrativo.Productos.Ctrl_Productos;
 
 namespace HGIWebApi.ApiControllers.Ecommerce
 {
@@ -32,16 +34,17 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 		#region Cotizar Envío (quoteShipping)
 
 		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Envios/quoteShipping")]
-		public HttpResponseMessage quoteShipping(quoteShipping datos_peticion)
+		[HttpPost]
+		[Route("api/Envios/CotizarEnvio")]
+		public HttpResponseMessage CotizarEnvio(List<ProductoEcommerce> carro_de_compras, Guid id_asociado, int tipo_dependencia)
 		{
 			try
 			{
-				Cl_MiPaquete cl_envio = new Cl_MiPaquete();
-				ApiKeyResponse api_key = cl_envio.GenerarApiKey(Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios"));
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
 
-				List<quoteShippingResponse> response = cl_envio.quoteShipping(api_key, datos_peticion);
+				Ctrl_Envios ctrl_envios = new Ctrl_Envios(auth);
+				quoteShippingResponse response = ctrl_envios.CotizarEnvio(carro_de_compras, id_asociado, tipo_dependencia);
 
 				return Request.CreateResponse(HttpStatusCode.OK, response);
 			}

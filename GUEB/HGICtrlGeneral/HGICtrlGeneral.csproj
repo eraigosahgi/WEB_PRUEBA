@@ -39,7 +39,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="DevExtreme.AspNet.Mvc">
-      <HintPath>bin\DevExtreme.AspNet.Mvc.dll</HintPath>
+      <HintPath>..\HGIWebApi\bin\DevExtreme.AspNet.Mvc.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.dll</HintPath>
@@ -52,8 +52,9 @@
     <Reference Include="FworkHgi">
       <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
     </Reference>
-    <Reference Include="HGIErp">
-      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
+    <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Codigo\Documentacion\Librerias\HGIErp.dll</HintPath>
     </Reference>
     <Reference Include="HGInetFeAPI, Version=2020.3.0.1, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>

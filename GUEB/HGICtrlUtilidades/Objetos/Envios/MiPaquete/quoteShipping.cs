@@ -103,6 +103,11 @@ namespace HGICtrlUtilidades.Objetos.Envios
 		/// </summary>
 		public decimal score { get; set; }
 
+		/// <summary>
+		/// Fecha estimada para realizar la entrega
+		/// </summary>
+		public string EntregaEstimada { get; set; }
+
 	}
 
 }

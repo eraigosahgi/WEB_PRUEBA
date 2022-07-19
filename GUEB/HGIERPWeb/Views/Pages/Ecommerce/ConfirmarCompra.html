@@ -126,13 +126,14 @@
 			</div>
 
 			<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" id="DivConfirmarCompra_DatosComprador">
-				<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
-					<h5 style="margin-bottom: 10px;" class="text-center">Datos Comprador</h5>
-				</div>
 				<div class="card-body">
-					<label class="font-weight-semibold">Nombre:&nbsp;&nbsp;</label><label id="ConfirmarCompra_LblNombreComprador"></label>
-					<br />
+					<div class="text-center">
+						<h5>Datos Comprador</h5>
+					</div>
+
 					<label class="font-weight-semibold">Identificación:&nbsp;&nbsp;</label><label id="ConfirmarCompra_LblIdComprador"></label>
+					<br />
+					<label class="font-weight-semibold">Nombre:&nbsp;&nbsp;</label><label id="ConfirmarCompra_LblNombreComprador"></label>
 					<br />
 					<label class="font-weight-semibold">Teléfono:&nbsp;&nbsp;</label><label id="ConfirmarCompra_LblTelComprador"></label>
 					<br />
@@ -141,10 +142,10 @@
 			</div>
 
 			<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" id="DivConfirmarCompra_DatosEntrega">
-				<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
-					<h5 style="margin-bottom: 10px;" class="text-center">Datos Entrega</h5>
-				</div>
 				<div class="card-body">
+					<div class="text-center">
+						<h5>Dirección Entrega</h5>
+					</div>
 					<label class="font-weight-semibold">Dirección:&nbsp;&nbsp;</label><label id="ConfirmarCompra_LblDireccionComprador"></label>
 					<br />
 					<label class="font-weight-semibold">Departamento:&nbsp;&nbsp;</label><label id="ConfirmarCompra_LblDeptoComprador"></label>
@@ -153,20 +154,48 @@
 				</div>
 			</div>
 
-			<div class="col-md-12 text-center">
-				<div class="text-sm-right mt-2 mt-sm-0">
-					<div id="btnIniciarPago"></div>
-				</div>
+			<div id="DivConfirmarCompra_SeleccionarEnvio">
+				
+					<div class="text-center">
+						<h5>Método de Entrega</h5>
+					</div>
+
+					<div class="row">
+						<div class="col-md-6"  id="DivConfirmarCompra_RecogerTienda">
+							<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" data-ng-click="SeleccionEnvio(0)" style="cursor:pointer; padding:2% !important; height:70px !important">
+								<div class="d-flex align-items-center mb-3 mb-sm-0">
+									<i class="icon-store2 mr-3 icon-2x"></i>
+									<div>
+										<h5 class="font-weight-semibold mb-0">Recoger en Tienda</h5>
+										<span class="text-muted">(Sin Costo)</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						<div class="col-md-6"  id="DivConfirmarCompra_EnvioDomicilio">
+							<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" data-ng-click="SeleccionEnvio(1)" style="cursor:pointer; padding:2% !important; height:70px !important">
+								<div class="d-flex align-items-center mb-3 mb-sm-0">
+									<i class="icon-truck mr-3 icon-2x"></i>
+									<div>
+										<h5 class="font-weight-semibold mb-0">Envío a Domicilio</h5>
+										<span class="text-muted">(Costo de envío al finalizar la compra)</span>
+									</div>
+								</div>
+							</div>
+						</div>				
+					</div>
+		
 			</div>
 
 		</div>
 
 		<div class="col-md-5">
-			<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
-				<h5 style="margin-bottom: 10px;" class="text-center">Resumen Compra</h5>
-			</div>
 
 			<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box">
+				<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
+					<h5 style="margin-bottom: 10px;" class="text-center">Resumen Compra</h5>
+				</div>
 				<div class="card-body">
 					<div class="table-responsive">
 						<table class="table table-centered table-nowrap mb-0">
@@ -181,7 +210,7 @@
 
 										<small class="text-muted" data-ng-show="{{item.TipoCodigoPrducto == 0 || item.TipoCodigoPrducto == 2}}">Cód. {{item.CodigoProducto}}</small>
 										<small class="text-muted" data-ng-show="{{item.TipoCodigoPrducto == 1 || item.TipoCodigoPrducto == 2}}">Cód. {{item.CodigoAlterno}}</small>
-									
+
 										<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtLoteCarrito">{{DescripcionLote}}: {{item.DescripcionLoteSeleccion}}</div></div>
 										<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtTallaCarrito">{{DescripcionTalla}}: {{item.DescripcionTallaSeleccion}}</div></div>
 										<div data-ng-show="{{item.ManejaLote}}" class="font-size-sm text-muted"><div data-ng-show="TxtColorCarrito">{{DescripcionColor}}: {{item.DescripcionColorSeleccion}}</div></div>
@@ -205,7 +234,7 @@
 									<td class="text-right"><label id="ConfirmarCompra_TotalArticulos"></label></td>
 								</tr>
 								<tr id="ConfirmarCompra_VlrEnvio">
-									<th>Envío:</th>
+									<th>Envío <small class="text-muted">{{DescripcionTipoEnvio}}</small>: </th>
 									<td class="text-right"><label id="ConfirmarCompra_ValorEnvio"></label></td>
 								</tr>
 								<tr>
@@ -218,6 +247,24 @@
 
 				</div>
 			</div>
+
+			<div class="row">
+
+				<div class="col-md-6 text-center">
+					<div class="text-sm-right mt-2 mt-sm-0">
+						<div id="BtnCancelarPago"></div>
+					</div>
+				</div>
+
+				<div class="col-md-6 text-center">
+					<div class="text-sm-right mt-2 mt-sm-0">
+						<div id="btnIniciarPago"></div>
+					</div>
+				</div>
+			</div>
+
+
+
 		</div>
 
 	</div>
