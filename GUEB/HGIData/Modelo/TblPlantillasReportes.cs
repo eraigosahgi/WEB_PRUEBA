@@ -20,6 +20,7 @@ namespace HGIData.Modelo
         public string StrPlantilla { get; set; }
         public string StrPlantillaFiltros { get; set; }
         public string StrPlantillaCampos { get; set; }
+        public string StrPlantillaCampoTotaliza { get; set; }
         public System.Guid IdSeguridad { get; set; }
     }
 }
