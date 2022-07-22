@@ -1493,7 +1493,9 @@ namespace HGICtrlAdministrativo.Productos
 						{
 							nuevo_producto = Insertar(nuevo_producto);
 
-							item.InventarioProducto = new List<Inventario>();
+							if (item.InventarioProducto == null)
+								item.InventarioProducto = new List<Inventario>();
+
 							Inventario lote_Defecto = new Inventario();
 							lote_Defecto.StrIdProducto = item.CodigoProducto;
 							lote_Defecto.StrLote = "0";
