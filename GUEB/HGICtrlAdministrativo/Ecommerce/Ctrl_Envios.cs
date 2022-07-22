@@ -16,16 +16,47 @@ using static HGICtrlAdministrativo.Productos.Ctrl_Productos;
 
 namespace HGICtrlAdministrativo
 {
-	public class Ctrl_Envios : BaseObject<TblProductos>
+	public class Ctrl_Envios : BaseObject<TblEcommerceEntrega>
 	{
 		#region Constructores
 		public Ctrl_Envios(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 		#endregion
 
+		#region Consultar
+		#endregion
+
+		#region Insertar
+
+		public TblEcommerceEntrega Insertar(TblEcommerceEntrega objeto)
+		{
+			TblEcommerceEntrega objeto_retorno = null;
+
+			try
+			{
+				objeto.Guid = Guid.NewGuid();
+
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+
+			return objeto_retorno;
+		}
+
+		#endregion
 
 		#region Cotizar Envío
 
-		public quoteShippingResponse CotizarEnvio(List<ProductoEcommerce> carro_de_compras, Guid id_asociado, int tipo_dependencia)
+		/// <summary>
+		/// lista de productos seleccionados
+		/// </summary>
+		/// <param name="carro_de_compras"></param>
+		/// <param name="id_asociado"></param>
+		/// <param name="tipo_dependencia"></param>
+		/// <returns></returns>
+		public quoteShippingResponse CotizarEnvio(List<ProductoEcommerce> carro_de_compras, Guid id_asociado, short tipo_dependencia)
 		{
 			try
 			{
@@ -41,11 +72,11 @@ namespace HGICtrlAdministrativo
 				decimal min_vlr_declarado = Convert.ToDecimal(Cl_InfoConfiguracionServer.ObtenerAppSettings("EnviosMinVlrDeclarado")), max_vlr_declarado = Convert.ToDecimal(Cl_InfoConfiguracionServer.ObtenerAppSettings("EnviosMaxVlrDeclarado"));
 
 				List<TblProductos> productos = new List<TblProductos>();
+				List<List<TblProductos>> productos_asociados = new List<List<TblProductos>>();
 
 				foreach (ProductoEcommerce item in carro_de_compras)
 				{
 					TblProductos datos_producto = ctrl_productos.Consultar(item.CodigoProducto);
-
 
 					if (datos_producto.IntAlto <= 0)
 						throw new ApplicationException(string.Format("El producto {0}-{1} debe tener configurado el Alto.", datos_producto.StrIdProducto, datos_producto.StrDescripcion));
@@ -100,6 +131,10 @@ namespace HGICtrlAdministrativo
 						datos_cotizacion.declaredValue = Convert.ToDouble(valor_comercial_item);
 						datos_cotizacion.saleValue = Convert.ToDouble(valor_comercial_item);
 
+						List<TblProductos> productos_relacionados = new List<TblProductos>();
+						productos_relacionados.Add(datos_producto);
+						productos_asociados.Add(productos_relacionados);
+
 						lista_paquetes.Add(datos_cotizacion);
 
 						datos_producto = null;
@@ -135,6 +170,7 @@ namespace HGICtrlAdministrativo
 				datos_cotizacion.declaredValue = Convert.ToDouble(valor_comercial);
 				datos_cotizacion.saleValue = Convert.ToDouble(valor_comercial);
 
+				productos_asociados.Add(productos);
 				lista_paquetes.Add(datos_cotizacion);
 
 				//Obtiene el código postal de origen
@@ -153,19 +189,21 @@ namespace HGICtrlAdministrativo
 					datos_ciudad_envio = ctrl_ciudades.Consultar(datos_bodega.StrCiudad);
 
 				if (datos_ciudad_envio == null)
-					throw new ApplicationException("Ciudad Origen no encontrada.");
+					throw new ApplicationException("Ciudad de origen no encontrada.");
 
 				string originLocationCode = string.Format("{0}{1}", datos_ciudad_envio.StrDivipola, datos_ciudad_envio.StrCentroPoblado);
 				string codigo_ciudad = string.Empty;
 				//Obtiene el código postal de destino.
 
+				TblEcommerceComprador datos_comprador = null;
+				TblEcommerceComprador datos_tercero = null;
 				if (tipo_dependencia == 1)
 				{
 					//Obtiene el comprador.
 					Ctrl_EcommerceDoc ctrl_ecommercedoc = new Ctrl_EcommerceDoc(autenticacion);
 					TblEcommerceDoc datos_compra = ctrl_ecommercedoc.Consultar(id_asociado);
 
-					TblEcommerceComprador datos_comprador = null;
+					
 					if (!string.IsNullOrWhiteSpace(datos_compra.StrDataComprador))
 					{
 						datos_comprador = JsonConvert.DeserializeObject<TblEcommerceComprador>(datos_compra.StrDataComprador);
@@ -179,9 +217,6 @@ namespace HGICtrlAdministrativo
 					//Obtiene el documento.
 
 				}
-
-
-
 
 
 				TblCiudades datos_ciudad_destino = ctrl_ciudades.Consultar(codigo_ciudad);
@@ -198,12 +233,12 @@ namespace HGICtrlAdministrativo
 				List<quoteShippingResponse> lista_cotizaciones = new List<quoteShippingResponse>();
 				int prioridad_envio = datos_empresa.IntPreferenciaTransportadora;
 
-				foreach (quoteShipping item in lista_paquetes)
+				for (int i = 0; i < lista_paquetes.Count; i++)
 				{
-					item.originLocationCode = originLocationCode;
-					item.destinyLocationCode = destinyLocationCode;
+					lista_paquetes[i].originLocationCode = originLocationCode;
+					lista_paquetes[i].destinyLocationCode = destinyLocationCode;
 
-					List<quoteShippingResponse> response = cl_envio.quoteShipping(api_key, item);
+					List<quoteShippingResponse> response = cl_envio.quoteShipping(api_key, lista_paquetes[i]);
 
 					if (response != null)
 					{
@@ -226,6 +261,15 @@ namespace HGICtrlAdministrativo
 								lista_cotizaciones.Add(item_filtro);
 								break;
 						}
+
+						TblEcommerceEntrega datos_entrega = new TblEcommerceEntrega();						
+						//datos_entrega.IdComprador = null;
+						//datos_entrega.IdDireccionComprador = null;
+						datos_entrega.IdEcommerceDoc = id_asociado;
+						datos_entrega.IdTransportadora = item_filtro.deliveryCompanyId;
+						datos_entrega.IntTipoDependencia = tipo_dependencia;
+						datos_entrega.StrItemsAsociados = JsonConvert.SerializeObject(productos_asociados[i]);
+						datos_entrega.StrTelefono = "";
 					}
 					else
 					{

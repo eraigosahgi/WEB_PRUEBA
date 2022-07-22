@@ -1083,9 +1083,6 @@
     <Compile Include="Modelo\TblReportes.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
-    <Compile Include="Modelo\TblReportesCampos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
-    </Compile>
     <Compile Include="Modelo\TblResponsabilidadesDIAN.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
@@ -1288,9 +1285,6 @@
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTransportadoras.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Modelo\TblTransportadorasXEmpresa.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTransportadores.cs">

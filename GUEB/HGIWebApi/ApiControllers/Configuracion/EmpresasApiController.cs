@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.Configuracion;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -30,9 +31,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				case 24:
 					CodigoOpcion = CodigosPermisos.ConEmpresas;//Permiso Contable
 					break;
-                case 25:
-                    CodigoOpcion = CodigosPermisos.NomEmpresas;// Permiso Nómina
-                    break;
+				case 25:
+					CodigoOpcion = CodigosPermisos.NomEmpresas;// Permiso Nómina
+					break;
 				default:
 					CodigoOpcion = CodigosPermisos.Empresas; //Permiso administrativo
 					break;
@@ -96,9 +97,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-                    Edicion = auth.App_Edicion_Codigo,
+					Edicion = auth.App_Edicion_Codigo,
 
-                    Datos = new
+					Datos = new
 					{
 						empresa.IntApl1,
 						empresa.IntApl2,
@@ -171,8 +172,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-                    Edicion = auth.App_Edicion_Codigo,
-                    Datos = new
+					Edicion = auth.App_Edicion_Codigo,
+					Datos = new
 					{
 						empresa.IntApl1,
 						empresa.IntApl2,
@@ -301,8 +302,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-                    Edicion = auth.App_Edicion_Codigo,
-                    Datos = new
+					Edicion = auth.App_Edicion_Codigo,
+					Datos = new
 					{
 						empresa.IntApl1,
 						empresa.IntApl2,
@@ -331,7 +332,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						empresa.StrTelefono,
 						TipoId = empresa.StrTipoId.ToString(),
 						empresa.StrWeb,
-                        empresa.IdSeguridad,
+						empresa.IdSeguridad,
 						empresa.strResolContri,
 					}
 				};
@@ -379,8 +380,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						auth.App_Opcion_Usuario.Ingresar,
 						auth.App_Opcion_Usuario.Editar,
 						auth.App_Opcion_Usuario.Eliminar,
-                        Edicion = auth.App_Edicion_Codigo,
-                        Datos = empresas.Select(d => new
+						Edicion = auth.App_Edicion_Codigo,
+						Datos = empresas.Select(d => new
 						{
 							d.BitAgrupaSeccion,
 							d.BitAutoGuardar,
@@ -877,9 +878,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 							d.StrValidaSerie2,
 							d.StrValidaSerie3,
 							d.StrWeb,
-                            //d.TblEmpresasCamposFormato.StrCampo1,
-                            //d.TblEmpresasCamposFormato.StrCampo2,
-                            d.IdSeguridad
+							//d.TblEmpresasCamposFormato.StrCampo1,
+							//d.TblEmpresasCamposFormato.StrCampo2,
+							d.IdSeguridad
 
 						})
 					};
@@ -932,8 +933,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-                    Edicion = auth.App_Edicion_Codigo,
-                    Datos = new
+					Edicion = auth.App_Edicion_Codigo,
+					Datos = new
 					{
 						empresa.IntApl1,
 						empresa.IntApl2,
@@ -962,8 +963,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 						empresa.StrTelefono,
 						empresa.StrTipoId,
 						empresa.StrWeb,
-                        empresa.IdSeguridad,
-                        empresa.strResolContri,
+						empresa.IdSeguridad,
+						empresa.strResolContri,
 						Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : "",
 						empresa.IntPlantillaEcomerce,
 						empresa.StrProductoParametro1
@@ -1001,6 +1002,14 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
 
+				TblTransacciones trx_ecommerce = null;
+
+				if (!string.IsNullOrWhiteSpace(empresa.StrTransaccionDocEcommerce))
+				{
+					Ctrl_Transacciones ctrl_transacciones = new Ctrl_Transacciones(auth);
+					trx_ecommerce = ctrl_transacciones.Consultar(empresa.StrTransaccionDocEcommerce);
+				}
+
 				var resultado = new
 				{
 					empresa.IntApl1,
@@ -1030,7 +1039,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.StrTelefono,
 					empresa.StrTipoId,
 					empresa.StrWeb,
-                    empresa.IdSeguridad,
+					empresa.IdSeguridad,
 					empresa.strResolContri,
 					Logo = (empresa.Logo != null) ? Convert.ToBase64String(empresa.Logo) : "",
 					empresa.IntPlantillaEcomerce,
@@ -1051,11 +1060,11 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.StrTerminosEcommerce,
 					empresa.StrGuiaUsoEcomerce,
 
-					/*empresa.IntEnvioGratis,
-					empresa.IntManejaEnvio,
-					empresa.IntPagoContraEntrega,
-					empresa.IntRecoleccionTienda,
-					empresa.IntPaqueteTienda,*/
+					IntEnvioGratis = (trx_ecommerce != null) ? trx_ecommerce.IntEnvioGratis : false,
+					IntManejaEnvio = (trx_ecommerce != null) ? trx_ecommerce.IntManejaEnvio : false,
+					IntPagoContraEntrega = (trx_ecommerce != null) ? trx_ecommerce.IntPagoContraEntrega : false,
+					IntRecoleccionTienda = (trx_ecommerce != null) ? trx_ecommerce.IntRecoleccionTienda : false,
+					IntPaqueteTienda = (trx_ecommerce != null) ? trx_ecommerce.IntPaqueteTienda : false,
 
 					empresa.IntInventarioLote,
 					empresa.StrNombreLote,

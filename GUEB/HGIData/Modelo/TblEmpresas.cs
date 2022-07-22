@@ -22,7 +22,6 @@ namespace HGIData.Modelo
             this.TblPresupuesto = new HashSet<TblPresupuesto>();
             this.TblRetRegimen = new HashSet<TblRetRegimen>();
             this.TblSaldosBancos = new HashSet<TblSaldosBancos>();
-            this.TblTransportadorasXEmpresa = new HashSet<TblTransportadorasXEmpresa>();
             this.TblVariablesDetalle = new HashSet<TblVariablesDetalle>();
         }
     
@@ -642,8 +641,6 @@ namespace HGIData.Modelo
         public virtual ICollection<TblRetRegimen> TblRetRegimen { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblSaldosBancos> TblSaldosBancos { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblTransportadorasXEmpresa> TblTransportadorasXEmpresa { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblVariablesDetalle> TblVariablesDetalle { get; set; }
     }

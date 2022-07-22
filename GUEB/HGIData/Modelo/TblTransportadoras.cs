@@ -14,17 +14,8 @@ namespace HGIData.Modelo
     
     public partial class TblTransportadoras
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public TblTransportadoras()
-        {
-            this.TblTransportadorasXEmpresa = new HashSet<TblTransportadorasXEmpresa>();
-        }
-    
         public string StrCodigo { get; set; }
         public string StrNombre { get; set; }
         public string StrLogo { get; set; }
-    
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblTransportadorasXEmpresa> TblTransportadorasXEmpresa { get; set; }
     }
 }

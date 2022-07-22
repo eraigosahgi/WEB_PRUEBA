@@ -502,7 +502,6 @@ namespace HGIWebApi.ApiControllers
 					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
 					datos.IntEstadoPedido,
 					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido)),
-					datos.IdSeguridadEnvio
 				}).OrderByDescending(x => x.DatFecha);
 
 				//Respuesta correcta

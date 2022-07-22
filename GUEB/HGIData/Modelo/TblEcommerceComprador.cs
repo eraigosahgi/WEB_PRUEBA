@@ -18,7 +18,6 @@ namespace HGIData.Modelo
         public TblEcommerceComprador()
         {
             this.TblEcommerceDoc = new HashSet<TblEcommerceDoc>();
-            this.TblEcommerceEntrega = new HashSet<TblEcommerceEntrega>();
         }
     
         public System.Guid Guid { get; set; }
@@ -39,7 +38,5 @@ namespace HGIData.Modelo
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblEcommerceDoc> TblEcommerceDoc { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblEcommerceEntrega> TblEcommerceEntrega { get; set; }
     }
 }

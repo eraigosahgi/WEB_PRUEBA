@@ -2086,7 +2086,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="GuidDocumento" Type="uniqueidentifier" />
           <Property Name="DatFechaDocumento" Type="datetime" />
           <Property Name="IntEstadoPedido" Type="smallint" Nullable="false" />
-          <Property Name="IdSeguridadEnvio" Type="uniqueidentifier" />
         </EntityType>
         <EntityType Name="TblEcommerceEntrega">
           <Key>
@@ -2097,13 +2096,14 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IdEcommerceDoc" Type="uniqueidentifier" Nullable="false" />
           <Property Name="IdComprador" Type="uniqueidentifier" Nullable="false" />
           <Property Name="IdTransportadora" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="IdDireccionComprador" Type="uniqueidentifier" Nullable="false" />
           <Property Name="DatEntregaEstimada" Type="datetime" Nullable="false" />
           <Property Name="DatFechaEntrega" Type="datetime" Nullable="false" />
           <Property Name="StrNumeroGuia" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="StrGuiaTransportadora" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="StrItemsAsociados" Type="varchar(max)" />
           <Property Name="IntTipoDependencia" Type="smallint" Nullable="false" />
+          <Property Name="StrDireccionComprador" Type="varchar" MaxLength="80" Nullable="false" />
+          <Property Name="IntValorFlete" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEdiOc">
           <Key>
@@ -5610,7 +5610,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrPlantilla" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrPlantillaFiltros" Type="varchar(max)" />
           <Property Name="StrPlantillaCampos" Type="varchar(max)" />
-          <Property Name="StrPlantillaCampoTotaliza" Type="varchar(max)" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPlu2">
@@ -6509,16 +6508,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrReporte" Type="nvarchar(max)" />
           <Property Name="Activado" Type="smallint" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
-        </EntityType>
-        <EntityType Name="TblReportesCampos">
-          <Key>
-            <PropertyRef Name="StrIdReporte" />
-            <PropertyRef Name="StrColumna" />
-          </Key>
-          <Property Name="StrIdReporte" Type="nvarchar" MaxLength="3" Nullable="false" />
-          <Property Name="StrColumna" Type="nvarchar" MaxLength="100" Nullable="false" />
-          <Property Name="StrTipo" Type="nvarchar" MaxLength="100" Nullable="false" />
-          <Property Name="IntTotaliza" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="TblResponsabilidadesDIAN">
           <Key>
@@ -7823,15 +7812,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrCodigo" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrNombre" Type="varchar" MaxLength="100" />
           <Property Name="StrLogo" Type="varchar" MaxLength="100" />
-        </EntityType>
-        <EntityType Name="TblTransportadorasXEmpresa">
-          <Key>
-            <PropertyRef Name="IntEmpresa" />
-            <PropertyRef Name="IdTransportadora" />
-          </Key>
-          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
-          <Property Name="IdTransportadora" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransportadores">
           <Key>
@@ -10231,30 +10211,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblEcommerceEntrega_TblDireccionesComprador">
-          <End Role="TblDireccionesComprador" Type="Self.TblDireccionesComprador" Multiplicity="1" />
-          <End Role="TblEcommerceEntrega" Type="Self.TblEcommerceEntrega" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblDireccionesComprador">
-              <PropertyRef Name="IdSeguridad" />
-            </Principal>
-            <Dependent Role="TblEcommerceEntrega">
-              <PropertyRef Name="IdDireccionComprador" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblEcommerceEntrega_TblEcommerceComprador">
-          <End Role="TblEcommerceComprador" Type="Self.TblEcommerceComprador" Multiplicity="1" />
-          <End Role="TblEcommerceEntrega" Type="Self.TblEcommerceEntrega" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblEcommerceComprador">
-              <PropertyRef Name="Guid" />
-            </Principal>
-            <Dependent Role="TblEcommerceEntrega">
-              <PropertyRef Name="IdComprador" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblEmpleadoEvaluacion_TblEmpleados">
           <End Role="TblEmpleados" Type="Self.TblEmpleados" Multiplicity="1" />
           <End Role="TblEmpleadoEvaluacion" Type="Self.TblEmpleadoEvaluacion" Multiplicity="*" />
@@ -12609,32 +12565,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblTransportadorasXEmpresa_TblEmpresas">
-          <End Role="TblEmpresas" Type="Self.TblEmpresas" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Role="TblTransportadorasXEmpresa" Type="Self.TblTransportadorasXEmpresa" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblEmpresas">
-              <PropertyRef Name="IntIdEmpresa" />
-            </Principal>
-            <Dependent Role="TblTransportadorasXEmpresa">
-              <PropertyRef Name="IntEmpresa" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblTransportadorasXEmpresa_TblTransportadoras">
-          <End Role="TblTransportadoras" Type="Self.TblTransportadoras" Multiplicity="1" />
-          <End Role="TblTransportadorasXEmpresa" Type="Self.TblTransportadorasXEmpresa" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTransportadoras">
-              <PropertyRef Name="StrCodigo" />
-            </Principal>
-            <Dependent Role="TblTransportadorasXEmpresa">
-              <PropertyRef Name="IdTransportadora" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblTurnoLaborado_TblEmpleados">
           <End Role="TblEmpleados" Type="Self.TblEmpleados" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -13189,7 +13119,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="TblRegimenTrib" EntityType="Self.TblRegimenTrib" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblRegistro" EntityType="Self.TblRegistro" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblReportes" EntityType="Self.TblReportes" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="TblReportesCampos" EntityType="Self.TblReportesCampos" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblResponsabilidadesDIAN" EntityType="Self.TblResponsabilidadesDIAN" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblResponsabilidadesTerceros" EntityType="Self.TblResponsabilidadesTerceros" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblResultados" EntityType="Self.TblResultados" Schema="dbo" store:Type="Tables" />
@@ -13258,7 +13187,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="TblTransaccionesRestriccion" EntityType="Self.TblTransaccionesRestriccion" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblTransaccionUsuario" EntityType="Self.TblTransaccionUsuario" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblTransportadoras" EntityType="Self.TblTransportadoras" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="TblTransportadorasXEmpresa" EntityType="Self.TblTransportadorasXEmpresa" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblTransportadores" EntityType="Self.TblTransportadores" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblTurnoLaborado" EntityType="Self.TblTurnoLaborado" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblTurnoLaboradoPeriodo" EntityType="Self.TblTurnoLaboradoPeriodo" Schema="dbo" store:Type="Tables" />
@@ -13849,14 +13777,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <AssociationSet Name="FK_TblEcommerceDoc_TblEcommerceComprador" Association="Self.FK_TblEcommerceDoc_TblEcommerceComprador">
             <End Role="TblEcommerceComprador" EntitySet="TblEcommerceComprador" />
             <End Role="TblEcommerceDoc" EntitySet="TblEcommerceDoc" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblEcommerceEntrega_TblDireccionesComprador" Association="Self.FK_TblEcommerceEntrega_TblDireccionesComprador">
-            <End Role="TblDireccionesComprador" EntitySet="TblDireccionesComprador" />
-            <End Role="TblEcommerceEntrega" EntitySet="TblEcommerceEntrega" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblEcommerceEntrega_TblEcommerceComprador" Association="Self.FK_TblEcommerceEntrega_TblEcommerceComprador">
-            <End Role="TblEcommerceComprador" EntitySet="TblEcommerceComprador" />
-            <End Role="TblEcommerceEntrega" EntitySet="TblEcommerceEntrega" />
           </AssociationSet>
           <AssociationSet Name="FK_TblEmpleadoEvaluacion_TblEmpleados" Association="Self.FK_TblEmpleadoEvaluacion_TblEmpleados">
             <End Role="TblEmpleados" EntitySet="TblEmpleados" />
@@ -14578,14 +14498,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblTransacciones" EntitySet="TblTransacciones" />
             <End Role="TblTransaccionUsuario" EntitySet="TblTransaccionUsuario" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblTransportadorasXEmpresa_TblEmpresas" Association="Self.FK_TblTransportadorasXEmpresa_TblEmpresas">
-            <End Role="TblEmpresas" EntitySet="TblEmpresas" />
-            <End Role="TblTransportadorasXEmpresa" EntitySet="TblTransportadorasXEmpresa" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblTransportadorasXEmpresa_TblTransportadoras" Association="Self.FK_TblTransportadorasXEmpresa_TblTransportadoras">
-            <End Role="TblTransportadoras" EntitySet="TblTransportadoras" />
-            <End Role="TblTransportadorasXEmpresa" EntitySet="TblTransportadorasXEmpresa" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblTurnoLaborado_TblEmpleados" Association="Self.FK_TblTurnoLaborado_TblEmpleados">
             <End Role="TblEmpleados" EntitySet="TblEmpleados" />
             <End Role="TblTurnoLaborado" EntitySet="TblTurnoLaborado" />
@@ -15019,7 +14931,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="TblRegimenTrib" EntityType="Modelo.TblRegimenTrib" />
           <EntitySet Name="TblRegistro" EntityType="Modelo.TblRegistro" />
           <EntitySet Name="TblReportes" EntityType="Modelo.TblReportes" />
-          <EntitySet Name="TblReportesCampos" EntityType="Modelo.TblReportesCampos" />
           <EntitySet Name="TblResponsabilidadesDIAN" EntityType="Modelo.TblResponsabilidadesDIAN" />
           <EntitySet Name="TblResponsabilidadesTerceros" EntityType="Modelo.TblResponsabilidadesTerceros" />
           <EntitySet Name="TblResultados" EntityType="Modelo.TblResultados" />
@@ -15088,7 +14999,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="TblTransaccionesRestriccion" EntityType="Modelo.TblTransaccionesRestriccion" />
           <EntitySet Name="TblTransaccionUsuario" EntityType="Modelo.TblTransaccionUsuario" />
           <EntitySet Name="TblTransportadoras" EntityType="Modelo.TblTransportadoras" />
-          <EntitySet Name="TblTransportadorasXEmpresa" EntityType="Modelo.TblTransportadorasXEmpresa" />
           <EntitySet Name="TblTransportadores" EntityType="Modelo.TblTransportadores" />
           <EntitySet Name="TblTurnoLaborado" EntityType="Modelo.TblTurnoLaborado" />
           <EntitySet Name="TblTurnoLaboradoPeriodo" EntityType="Modelo.TblTurnoLaboradoPeriodo" />
@@ -15644,10 +15554,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblTerceros" EntitySet="TblTerceros" />
             <End Role="TblDetallePagos" EntitySet="TblDetallePagos" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblEcommerceEntrega_TblDireccionesComprador" Association="Modelo.FK_TblEcommerceEntrega_TblDireccionesComprador">
-            <End Role="TblDireccionesComprador" EntitySet="TblDireccionesComprador" />
-            <End Role="TblEcommerceEntrega" EntitySet="TblEcommerceEntrega" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblDocPagos_TblDocParametro1" Association="Modelo.FK_TblDocPagos_TblDocParametro1">
             <End Role="TblDocParametro1" EntitySet="TblDocParametro1" />
             <End Role="TblDocPagos" EntitySet="TblDocPagos" />
@@ -15755,10 +15661,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <AssociationSet Name="FK_TblEcommerceDoc_TblEcommerceComprador" Association="Modelo.FK_TblEcommerceDoc_TblEcommerceComprador">
             <End Role="TblEcommerceComprador" EntitySet="TblEcommerceComprador" />
             <End Role="TblEcommerceDoc" EntitySet="TblEcommerceDoc" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblEcommerceEntrega_TblEcommerceComprador" Association="Modelo.FK_TblEcommerceEntrega_TblEcommerceComprador">
-            <End Role="TblEcommerceComprador" EntitySet="TblEcommerceComprador" />
-            <End Role="TblEcommerceEntrega" EntitySet="TblEcommerceEntrega" />
           </AssociationSet>
           <AssociationSet Name="FK_TblProfesiones_TblEducacion" Association="Modelo.FK_TblProfesiones_TblEducacion">
             <End Role="TblEducacion" EntitySet="TblEducacion" />
@@ -15899,10 +15801,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <AssociationSet Name="FK_TblSaldosBancos_TblEmpresas" Association="Modelo.FK_TblSaldosBancos_TblEmpresas">
             <End Role="TblEmpresas" EntitySet="TblEmpresas" />
             <End Role="TblSaldosBancos" EntitySet="TblSaldosBancos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblTransportadorasXEmpresa_TblEmpresas" Association="Modelo.FK_TblTransportadorasXEmpresa_TblEmpresas">
-            <End Role="TblEmpresas" EntitySet="TblEmpresas" />
-            <End Role="TblTransportadorasXEmpresa" EntitySet="TblTransportadorasXEmpresa" />
           </AssociationSet>
           <AssociationSet Name="FK_TblVariablesDetalle_TblEmpresas" Association="Modelo.FK_TblVariablesDetalle_TblEmpresas">
             <End Role="TblEmpresas" EntitySet="TblEmpresas" />
@@ -16343,10 +16241,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <AssociationSet Name="FK_TblTransaccionUsuario_TblTransacciones" Association="Modelo.FK_TblTransaccionUsuario_TblTransacciones">
             <End Role="TblTransacciones" EntitySet="TblTransacciones" />
             <End Role="TblTransaccionUsuario" EntitySet="TblTransaccionUsuario" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblTransportadorasXEmpresa_TblTransportadoras" Association="Modelo.FK_TblTransportadorasXEmpresa_TblTransportadoras">
-            <End Role="TblTransportadoras" EntitySet="TblTransportadoras" />
-            <End Role="TblTransportadorasXEmpresa" EntitySet="TblTransportadorasXEmpresa" />
           </AssociationSet>
           <AssociationSet Name="FK_TblUsuariosCaja_TblUsuarios" Association="Modelo.FK_TblUsuariosCaja_TblUsuarios">
             <End Role="TblUsuarios" EntitySet="TblUsuarios" />
@@ -18327,7 +18221,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrDireccion" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
           <Property Name="StrCiudad" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrObservaciones" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="TblEcommerceEntrega" Relationship="Modelo.FK_TblEcommerceEntrega_TblDireccionesComprador" FromRole="TblDireccionesComprador" ToRole="TblEcommerceEntrega" />
         </EntityType>
         <EntityType Name="TblDispositivos">
           <Key>
@@ -18686,7 +18579,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="BitValidadoMail" Type="Boolean" Nullable="false" />
           <Property Name="BitValidadoTercero" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="TblEcommerceDoc" Relationship="Modelo.FK_TblEcommerceDoc_TblEcommerceComprador" FromRole="TblEcommerceComprador" ToRole="TblEcommerceDoc" />
-          <NavigationProperty Name="TblEcommerceEntrega" Relationship="Modelo.FK_TblEcommerceEntrega_TblEcommerceComprador" FromRole="TblEcommerceComprador" ToRole="TblEcommerceEntrega" />
         </EntityType>
         <EntityType Name="TblEcommerceDoc">
           <Key>
@@ -18706,7 +18598,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="GuidDocumento" Type="Guid" />
           <Property Name="DatFechaDocumento" Type="DateTime" Precision="3" />
           <Property Name="IntEstadoPedido" Type="Int16" Nullable="false" />
-          <Property Name="IdSeguridadEnvio" Type="Guid" />
           <NavigationProperty Name="TblEcommerceComprador" Relationship="Modelo.FK_TblEcommerceDoc_TblEcommerceComprador" FromRole="TblEcommerceDoc" ToRole="TblEcommerceComprador" />
         </EntityType>
         <EntityType Name="TblEcommerceEntrega">
@@ -18718,15 +18609,14 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IdEcommerceDoc" Type="Guid" Nullable="false" />
           <Property Name="IdComprador" Type="Guid" Nullable="false" />
           <Property Name="IdTransportadora" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IdDireccionComprador" Type="Guid" Nullable="false" />
           <Property Name="DatEntregaEstimada" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="DatFechaEntrega" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="StrNumeroGuia" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="StrGuiaTransportadora" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="StrItemsAsociados" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="IntTipoDependencia" Type="Int16" Nullable="false" />
-          <NavigationProperty Name="TblDireccionesComprador" Relationship="Modelo.FK_TblEcommerceEntrega_TblDireccionesComprador" FromRole="TblEcommerceEntrega" ToRole="TblDireccionesComprador" />
-          <NavigationProperty Name="TblEcommerceComprador" Relationship="Modelo.FK_TblEcommerceEntrega_TblEcommerceComprador" FromRole="TblEcommerceEntrega" ToRole="TblEcommerceComprador" />
+          <Property Name="StrDireccionComprador" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="IntValorFlete" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
         </EntityType>
         <EntityType Name="TblEdiOc">
           <Key>
@@ -19591,7 +19481,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblPresupuesto" Relationship="Modelo.FK_TblPresupuesto_TblEmpresas" FromRole="TblEmpresas" ToRole="TblPresupuesto" />
           <NavigationProperty Name="TblRetRegimen" Relationship="Modelo.FK_TblRetRegimen_TblEmpresas" FromRole="TblEmpresas" ToRole="TblRetRegimen" />
           <NavigationProperty Name="TblSaldosBancos" Relationship="Modelo.FK_TblSaldosBancos_TblEmpresas" FromRole="TblEmpresas" ToRole="TblSaldosBancos" />
-          <NavigationProperty Name="TblTransportadorasXEmpresa" Relationship="Modelo.FK_TblTransportadorasXEmpresa_TblEmpresas" FromRole="TblEmpresas" ToRole="TblTransportadorasXEmpresa" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="Modelo.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
@@ -22431,7 +22320,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrPlantilla" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrPlantillaFiltros" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="StrPlantillaCampos" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="StrPlantillaCampoTotaliza" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPlu2">
@@ -23401,16 +23289,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrReporte" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="Activado" Type="Int16" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-        </EntityType>
-        <EntityType Name="TblReportesCampos">
-          <Key>
-            <PropertyRef Name="StrIdReporte" />
-            <PropertyRef Name="StrColumna" />
-          </Key>
-          <Property Name="StrIdReporte" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
-          <Property Name="StrColumna" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="StrTipo" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="IntTotaliza" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="TblResponsabilidadesDIAN">
           <Key>
@@ -24817,18 +24695,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrCodigo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrNombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="StrLogo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="TblTransportadorasXEmpresa" Relationship="Modelo.FK_TblTransportadorasXEmpresa_TblTransportadoras" FromRole="TblTransportadoras" ToRole="TblTransportadorasXEmpresa" />
-        </EntityType>
-        <EntityType Name="TblTransportadorasXEmpresa">
-          <Key>
-            <PropertyRef Name="IntEmpresa" />
-            <PropertyRef Name="IdTransportadora" />
-          </Key>
-          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
-          <Property Name="IdTransportadora" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-          <NavigationProperty Name="TblEmpresas" Relationship="Modelo.FK_TblTransportadorasXEmpresa_TblEmpresas" FromRole="TblTransportadorasXEmpresa" ToRole="TblEmpresas" />
-          <NavigationProperty Name="TblTransportadoras" Relationship="Modelo.FK_TblTransportadorasXEmpresa_TblTransportadoras" FromRole="TblTransportadorasXEmpresa" ToRole="TblTransportadoras" />
         </EntityType>
         <EntityType Name="TblTransportadores">
           <Key>
@@ -27477,18 +27343,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblEcommerceEntrega_TblDireccionesComprador">
-          <End Type="Modelo.TblDireccionesComprador" Role="TblDireccionesComprador" Multiplicity="1" />
-          <End Type="Modelo.TblEcommerceEntrega" Role="TblEcommerceEntrega" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblDireccionesComprador">
-              <PropertyRef Name="IdSeguridad" />
-            </Principal>
-            <Dependent Role="TblEcommerceEntrega">
-              <PropertyRef Name="IdDireccionComprador" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblDocPagos_TblDocParametro1">
           <End Type="Modelo.TblDocParametro1" Role="TblDocParametro1" Multiplicity="1" />
           <End Type="Modelo.TblDocPagos" Role="TblDocPagos" Multiplicity="*" />
@@ -27860,18 +27714,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Principal>
             <Dependent Role="TblEcommerceDoc">
               <PropertyRef Name="GuidComprador" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblEcommerceEntrega_TblEcommerceComprador">
-          <End Type="Modelo.TblEcommerceComprador" Role="TblEcommerceComprador" Multiplicity="1" />
-          <End Type="Modelo.TblEcommerceEntrega" Role="TblEcommerceEntrega" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblEcommerceComprador">
-              <PropertyRef Name="Guid" />
-            </Principal>
-            <Dependent Role="TblEcommerceEntrega">
-              <PropertyRef Name="IdComprador" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -28301,20 +28143,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
               <PropertyRef Name="IntIdEmpresa" />
             </Principal>
             <Dependent Role="TblSaldosBancos">
-              <PropertyRef Name="IntEmpresa" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblTransportadorasXEmpresa_TblEmpresas">
-          <End Type="Modelo.TblEmpresas" Role="TblEmpresas" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblTransportadorasXEmpresa" Role="TblTransportadorasXEmpresa" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblEmpresas">
-              <PropertyRef Name="IntIdEmpresa" />
-            </Principal>
-            <Dependent Role="TblTransportadorasXEmpresa">
               <PropertyRef Name="IntEmpresa" />
             </Dependent>
           </ReferentialConstraint>
@@ -29768,18 +29596,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <Dependent Role="TblTransaccionUsuario">
               <PropertyRef Name="IntEmpresa" />
               <PropertyRef Name="IntTransaccion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblTransportadorasXEmpresa_TblTransportadoras">
-          <End Type="Modelo.TblTransportadoras" Role="TblTransportadoras" Multiplicity="1" />
-          <End Type="Modelo.TblTransportadorasXEmpresa" Role="TblTransportadorasXEmpresa" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTransportadoras">
-              <PropertyRef Name="StrCodigo" />
-            </Principal>
-            <Dependent Role="TblTransportadorasXEmpresa">
-              <PropertyRef Name="IdTransportadora" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -31982,7 +31798,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblEcommerceDoc">
             <EntityTypeMapping TypeName="Modelo.TblEcommerceDoc">
               <MappingFragment StoreEntitySet="TblEcommerceDoc">
-                <ScalarProperty Name="IdSeguridadEnvio" ColumnName="IdSeguridadEnvio" />
                 <ScalarProperty Name="IntEstadoPedido" ColumnName="IntEstadoPedido" />
                 <ScalarProperty Name="DatFechaDocumento" ColumnName="DatFechaDocumento" />
                 <ScalarProperty Name="GuidDocumento" ColumnName="GuidDocumento" />
@@ -32003,13 +31818,14 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblEcommerceEntrega">
             <EntityTypeMapping TypeName="Modelo.TblEcommerceEntrega">
               <MappingFragment StoreEntitySet="TblEcommerceEntrega">
+                <ScalarProperty Name="IntValorFlete" ColumnName="IntValorFlete" />
+                <ScalarProperty Name="StrDireccionComprador" ColumnName="StrDireccionComprador" />
                 <ScalarProperty Name="IntTipoDependencia" ColumnName="IntTipoDependencia" />
                 <ScalarProperty Name="StrItemsAsociados" ColumnName="StrItemsAsociados" />
                 <ScalarProperty Name="StrGuiaTransportadora" ColumnName="StrGuiaTransportadora" />
                 <ScalarProperty Name="StrNumeroGuia" ColumnName="StrNumeroGuia" />
                 <ScalarProperty Name="DatFechaEntrega" ColumnName="DatFechaEntrega" />
                 <ScalarProperty Name="DatEntregaEstimada" ColumnName="DatEntregaEstimada" />
-                <ScalarProperty Name="IdDireccionComprador" ColumnName="IdDireccionComprador" />
                 <ScalarProperty Name="IdTransportadora" ColumnName="IdTransportadora" />
                 <ScalarProperty Name="IdComprador" ColumnName="IdComprador" />
                 <ScalarProperty Name="IdEcommerceDoc" ColumnName="IdEcommerceDoc" />
@@ -35452,7 +35268,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <EntityTypeMapping TypeName="Modelo.TblPlantillasReportes">
               <MappingFragment StoreEntitySet="TblPlantillasReportes">
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="StrPlantillaCampoTotaliza" ColumnName="StrPlantillaCampoTotaliza" />
                 <ScalarProperty Name="StrPlantillaCampos" ColumnName="StrPlantillaCampos" />
                 <ScalarProperty Name="StrPlantillaFiltros" ColumnName="StrPlantillaFiltros" />
                 <ScalarProperty Name="StrPlantilla" ColumnName="StrPlantilla" />
@@ -36329,16 +36144,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
                 <ScalarProperty Name="Activado" ColumnName="Activado" />
                 <ScalarProperty Name="StrReporte" ColumnName="StrReporte" />
                 <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
-                <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TblReportesCampos">
-            <EntityTypeMapping TypeName="Modelo.TblReportesCampos">
-              <MappingFragment StoreEntitySet="TblReportesCampos">
-                <ScalarProperty Name="IntTotaliza" ColumnName="IntTotaliza" />
-                <ScalarProperty Name="StrTipo" ColumnName="StrTipo" />
-                <ScalarProperty Name="StrColumna" ColumnName="StrColumna" />
                 <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -37633,15 +37438,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
                 <ScalarProperty Name="StrLogo" ColumnName="StrLogo" />
                 <ScalarProperty Name="StrNombre" ColumnName="StrNombre" />
                 <ScalarProperty Name="StrCodigo" ColumnName="StrCodigo" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TblTransportadorasXEmpresa">
-            <EntityTypeMapping TypeName="Modelo.TblTransportadorasXEmpresa">
-              <MappingFragment StoreEntitySet="TblTransportadorasXEmpresa">
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="IdTransportadora" ColumnName="IdTransportadora" />
-                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

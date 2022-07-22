@@ -243,7 +243,7 @@
 		$("#BtnCancelarPago").dxButton({
 			visible: true,
 		});
-		
+
 	}
 
 	$("#btnConfirmarCompraVerDetalle").dxButton({
@@ -455,7 +455,7 @@
 			CargarValores(lista_seleccion, false);
 
 		} else {
-			SrvEnvios.CotizarEnvio(localStorage.getItem("SeleccionEcommerce"), sessionStorage.getItem("IdCompra")).then(function (data) {
+			SrvEnvios.CotizarEnvio(localStorage.getItem("SeleccionEcommerce"), sessionStorage.getItem("IdCompra"), 1).then(function (data) {
 				valor_envio = data.shippingCost;
 
 				$scope.DescripcionTipoEnvio = "(Envío a Domicilio)";

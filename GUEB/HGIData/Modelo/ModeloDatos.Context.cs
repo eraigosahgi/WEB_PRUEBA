@@ -346,7 +346,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TblRegimenTrib> TblRegimenTrib { get; set; }
         public virtual DbSet<TblRegistro> TblRegistro { get; set; }
         public virtual DbSet<TblReportes> TblReportes { get; set; }
-        public virtual DbSet<TblReportesCampos> TblReportesCampos { get; set; }
         public virtual DbSet<TblResponsabilidadesDIAN> TblResponsabilidadesDIAN { get; set; }
         public virtual DbSet<TblResponsabilidadesTerceros> TblResponsabilidadesTerceros { get; set; }
         public virtual DbSet<TblResultados> TblResultados { get; set; }
@@ -415,7 +414,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TblTransaccionesRestriccion> TblTransaccionesRestriccion { get; set; }
         public virtual DbSet<TblTransaccionUsuario> TblTransaccionUsuario { get; set; }
         public virtual DbSet<TblTransportadoras> TblTransportadoras { get; set; }
-        public virtual DbSet<TblTransportadorasXEmpresa> TblTransportadorasXEmpresa { get; set; }
         public virtual DbSet<TblTransportadores> TblTransportadores { get; set; }
         public virtual DbSet<TblTurnoLaborado> TblTurnoLaborado { get; set; }
         public virtual DbSet<TblTurnoLaboradoPeriodo> TblTurnoLaboradoPeriodo { get; set; }

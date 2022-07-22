@@ -36,7 +36,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/Envios/CotizarEnvio")]
-		public HttpResponseMessage CotizarEnvio(List<ProductoEcommerce> carro_de_compras, Guid id_asociado, int tipo_dependencia)
+		public HttpResponseMessage CotizarEnvio(List<ProductoEcommerce> carro_de_compras, Guid id_asociado, short tipo_dependencia)
 		{
 			try
 			{
