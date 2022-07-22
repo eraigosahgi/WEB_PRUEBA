@@ -163,7 +163,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 					}
 				}
 
-				if (datos.IdSeguridadEnvio.HasValue)
+				/*if (datos.IdSeguridadEnvio.HasValue)
 				{
 					datos_entrega = ctrl_entrega.Consultar(datos.IdSeguridadEnvio.Value);
 
@@ -209,7 +209,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 							}
 						}
 					}
-				}
+				}*/
 
 				return datos_retorno;
 			}
