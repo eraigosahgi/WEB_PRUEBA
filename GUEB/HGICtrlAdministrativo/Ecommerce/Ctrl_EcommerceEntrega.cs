@@ -122,6 +122,15 @@ namespace HGICtrlAdministrativo.Ecommerce
 			return datos;
 		}
 
+		public List<TblEcommerceEntrega> ConsultarPorCompra(Guid id_seguridad)
+		{
+			var datos = (from item in context.TblEcommerceEntrega
+						 where item.IdEcommerceDoc == id_seguridad
+						 select item).ToList();
+
+			return datos;
+		}
+
 		public List<TblEcommerceEntrega> ConsultarPorComprador(Guid id_comprador)
 		{
 			var datos = (from item in context.TblEcommerceEntrega

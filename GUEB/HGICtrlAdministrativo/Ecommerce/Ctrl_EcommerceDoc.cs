@@ -768,6 +768,15 @@ namespace HGICtrlAdministrativo.Ecommerce
 					valor_pago += item.IntValorTotal;
 				}
 
+				Ctrl_Envios ctrl_envios = new Ctrl_Envios(autenticacion);
+				List<TblEcommerceEntrega> datos_envio = ctrl_envios.Consultar(id_seguridad, 1);
+
+				if (datos_envio != null && datos_envio.Count > 0)
+				{
+					decimal valor_flete = datos_envio.Sum(x => x.IntValorFlete);
+					valor_pago += valor_flete;
+				}
+
 				datos_pago.IntValor = valor_pago;
 
 				Ctrl_Pagos ctrl_pagos = new Ctrl_Pagos();
