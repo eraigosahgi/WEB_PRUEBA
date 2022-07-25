@@ -2962,7 +2962,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				console.log(" Error en proceso RecalcularValores : ", e);
 			}
 			if (configuracion_transaccion_documento.tipo_documento > 0) {
-			
+
 				if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
 					window.open(url_pdf);
 				} else {
@@ -3234,8 +3234,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		if (data.IntConceptoNotasDian > 0) {
 			Set_Documento_NotasDIAN(data.IntConceptoNotasDian);
-			setTimeout(function () {				
-				Set_Documento_NotasDIAN(data.IntConceptoNotasDian);				
+			setTimeout(function () {
+				Set_Documento_NotasDIAN(data.IntConceptoNotasDian);
 			}, 1000);
 		}
 
@@ -3663,9 +3663,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		Set_Documento_Vendedor("0");
 		Set_Documento_Bodega(configuracion_transaccion_documento.defecto_bodega);
 		Set_Documento_Bodega_D(configuracion_transaccion_documento.defecto_bodega_d);
+		Set_Documento_CboDocumentoClase(configuracion_transaccion_documento.defecto_Clase);
 		Set_Documento_Pedido("");
 		Set_Documento_transaccion_ref(configuracion_transaccion_documento.defecto_transaccion);
-		Set_Documento_CboDocumentoClase("");
+		
 
 		//$('#txt_filtro_Documento_transaccion_ref').val(0);
 		//txt_hgi_Documento_transaccion_ref = 0;
@@ -4031,7 +4032,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			} catch (e) {
 				console.log(" Error en proceso RecalcularValores : ", e);
 			}
-			
+
 			SrvDocumentosElectronicos.Enviar_FE(list_doc_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
 				if (data[0].Enviado == true) {
 					DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
