@@ -68,10 +68,23 @@ namespace HGICtrlAdministrativo.Movimientos
 			{
 				try
 				{
+					//Validacion de nuevos documentos de la DIAN (DocumentoSoporte,NotaDocumetoSoporte)
+					if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode())
+					{
+						transaccion.IntTipoDocumentoElectronico = Convert.ToInt16(TipoDocumentoElectronico.Factura.GetHashCode());
+					}
+
+					if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode())
+					{
+						transaccion.IntTipoDocumentoElectronico = Convert.ToInt16(TipoDocumentoElectronico.NotaCredito.GetHashCode());
+					}
+
+
 					//se valida si hay que resetear por que ya se sincronizo segun la CantidadEnvioDoc 
 					if (instanciar == true)
 					{
 
+					
 						//Proceso para validar que tipo de documento se va a enviar
 						if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
 						{

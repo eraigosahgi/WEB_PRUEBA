@@ -29,6 +29,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_ConceptosNotasDIAN _conceptos = new HGICtrlAdministrativo.Movimientos.Ctrl_ConceptosNotasDIAN(auth);
 
+
+				//Validacion para Nota Soporte
+				if (tipo_documento == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode())
+				{
+					tipo_documento = TipoDocumentoElectronico.NotaCredito.GetHashCode();
+				}
+
 				List<TblConceptosNotasDIAN> conceptos = _conceptos.Consultar(tipo_documento);
 
 				if (conceptos == null)
@@ -41,7 +48,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				resultado = conceptos.Select(d => new
 				{
 					Codigo = d.IntIdCodigo.ToString(),
-					Descripcion =d.StrDescripcion
+					Descripcion = d.StrDescripcion
 				});
 
 				//Respuesta exitosa

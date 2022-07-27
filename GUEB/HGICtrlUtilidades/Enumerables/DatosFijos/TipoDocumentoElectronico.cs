@@ -29,5 +29,12 @@ namespace HGICtrlUtilidades
 
 		[Description("Compra Electrónica")]
 		CompraElectronica = 6,
+
+		[Description("Documento Soporte")]
+		DocumentoSoporte = 7,
+
+		[Description("Nota Documento Soporte")]
+		NotaDocumetoSoporte = 8,
+
 	}
 }
