@@ -68,25 +68,15 @@ namespace HGICtrlAdministrativo.Movimientos
 			{
 				try
 				{
-					//Validacion de nuevos documentos de la DIAN (DocumentoSoporte,NotaDocumetoSoporte)
-					if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode())
-					{
-						transaccion.IntTipoDocumentoElectronico = Convert.ToInt16(TipoDocumentoElectronico.Factura.GetHashCode());
-					}
-
-					if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode())
-					{
-						transaccion.IntTipoDocumentoElectronico = Convert.ToInt16(TipoDocumentoElectronico.NotaCredito.GetHashCode());
-					}
 
 
 					//se valida si hay que resetear por que ya se sincronizo segun la CantidadEnvioDoc 
 					if (instanciar == true)
 					{
 
-					
+
 						//Proceso para validar que tipo de documento se va a enviar
-						if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+						if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode())
 						{
 							Lista_documentos = new List<HGInetFeAPI.ServicioFactura.Factura>();
 							respuesta_Fe = new List<HGInetFeAPI.ServicioFactura.DocumentoRespuesta>();
@@ -95,7 +85,7 @@ namespace HGICtrlAdministrativo.Movimientos
 							respuesta_error.CodigoRegistro = item.ToString();
 							respuesta_Fe.Add(respuesta_error);
 						}
-						else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
+						else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode())
 						{
 							Lista_documentos = new List<HGInetFeAPI.ServicioNotaCredito.NotaCredito>();
 							respuesta_Fe = new List<HGInetFeAPI.ServicioNotaCredito.DocumentoRespuesta>();
@@ -134,11 +124,11 @@ namespace HGICtrlAdministrativo.Movimientos
 						{
 							if (LotePeticion == CantidadEnvioDoc)
 							{
-								if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+								if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode())
 								{
 									respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 								}
-								else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
+								else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode())
 								{
 									respuesta_Fe = HGInetFeAPI.Ctl_NotaCredito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 								}
@@ -156,11 +146,11 @@ namespace HGICtrlAdministrativo.Movimientos
 							}
 							else if (LotePeticion == id_documentos.Count)
 							{
-								if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+								if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode())
 								{
 									respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 								}
-								else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
+								else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode())
 								{
 									respuesta_Fe = HGInetFeAPI.Ctl_NotaCredito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 								}
@@ -174,11 +164,11 @@ namespace HGICtrlAdministrativo.Movimientos
 						}
 						else if (LotePeticion == id_documentos.Count)
 						{
-							if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+							if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode())
 							{
 								respuesta_Fe = HGInetFeAPI.Ctl_Factura.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 							}
-							else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
+							else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode())
 							{
 								respuesta_Fe = HGInetFeAPI.Ctl_NotaCredito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 							}
@@ -201,7 +191,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						foreach (var item_resp in Lista_documentos)
 						{
 
-							if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+							if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode())
 							{
 								respuesta_Fe = new List<HGInetFeAPI.ServicioFactura.DocumentoRespuesta>();
 								respuesta = new HGInetFeAPI.ServicioFactura.DocumentoRespuesta();
@@ -212,7 +202,7 @@ namespace HGICtrlAdministrativo.Movimientos
 								error_msg = "No fue posible enviar el Documento. Por favor no hacer modificación de este y enviar de nuevo";
 
 							}
-							else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
+							else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode())
 							{
 								respuesta_Fe = new List<HGInetFeAPI.ServicioNotaCredito.DocumentoRespuesta>();
 								respuesta = new HGInetFeAPI.ServicioNotaCredito.DocumentoRespuesta();
@@ -325,7 +315,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			var documento_obj = (dynamic)null;
 			var monto_escrito = (dynamic)null;
 
-			if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
+			if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode())
 			{
 				documento_obj = new Factura();
 				documento_obj.FechaVence = documento.DatVencimiento;
@@ -405,7 +395,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				}
 
 			}
-			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode())
+			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode())
 			{
 				documento_obj = new NotaCredito();
 
@@ -543,6 +533,21 @@ namespace HGICtrlAdministrativo.Movimientos
 					}
 
 				}
+				else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode())
+				{
+					tipo_doc = TipoDocumentoElectronico.Factura;
+
+					documento_obj.TipoOperacion = 3;
+
+				}
+				else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode())
+				{
+					tipo_doc = TipoDocumentoElectronico.NotaCredito;
+
+					documento_obj.TipoOperacion = 3;
+
+				}
+
 
 				documento_obj.CodigoRegistro = documento.IdSeguridad.ToString();
 				documento_obj.Documento = documento.IntDocumento;
