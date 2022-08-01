@@ -34,6 +34,12 @@ namespace HGIWebApi.Controllers.Autenticacion
 				ObjAuth datos_token = new ObjAuth();
 				datos_token = clase.ObtenerClaims(identity);
 
+				//Se valida, si es la tienda, entonces no validamos permisos
+				if (datos_token.CodigoAplicativo == 30)
+				{
+					valida_permiso = false;
+				}
+
 				ModeloAutenticacion modelo_autenticacion = new ModeloAutenticacion(datos_token.IdentificacionEmpresa, datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, datos_token.CodigoAplicativo, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql, true, datos_token.IpServicios, datos_token.CodigoCia);
 
 				modelo_autenticacion.App_Parametros = LlenarParametros(datos_token);
@@ -44,7 +50,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 
 				//Se hace con validación de permisos para no enviar todas las peticiones a este metodo que es muy pesado
 				PermisoUsuario opcion_usuario = new PermisoUsuario();
-				if (valida_permiso)
+				if (valida_permiso && datos_token.CodigoAplicativo != 30)
 				{
 					opcion_usuario = clase_permisos.ConsultarPorUsuario(datos_token.CodigoUsuario, codigo_opcion).FirstOrDefault();
 				}
