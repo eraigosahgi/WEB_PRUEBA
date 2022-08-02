@@ -45,7 +45,7 @@ namespace HGICtrlGeneral.ApiFE
 					throw new ApplicationException("La empresa no tiene configurada facturación electrónica.");
 
 				// se valida si el documento es de tipo factura , exportacion o contingencia para consultar resolucion de factura.
-				List<int> lista_tipo_doc_e = new List<int> { 1, 4, 5 };
+				List<int> lista_tipo_doc_e = new List<int> { 1, 4, 5, 7 };
 
 				if (!lista_tipo_doc_e.Contains(datos_transaccion.IntTipoDocumentoElectronico))
 					throw new Exception("La Transacción no requiere proceso de Resolución.");
