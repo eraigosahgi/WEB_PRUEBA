@@ -8,7 +8,10 @@
 	$rootScope.ConsultarDetalleOrden = function () {
 
 
-		if (sessionStorage.getItem("IdCompra") == undefined || sessionStorage.getItem("IdCompra") == null) {
+		if (sessionStorage.getItem("IdUser") != undefined || sessionStorage.getItem("IdUser") != null) {
+			$rootScope.PedidoEnCurso();
+		}
+		else if (sessionStorage.getItem("IdCompra") == undefined || sessionStorage.getItem("IdCompra") == null) {
 			var seleccion_session = localStorage.getItem("SeleccionEcommerce");
 
 			if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {

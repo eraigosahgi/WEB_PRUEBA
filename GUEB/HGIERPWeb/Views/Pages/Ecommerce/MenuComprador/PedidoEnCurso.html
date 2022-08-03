@@ -63,18 +63,58 @@
 
 		<div class="col-md-3" style="margin-bottom: 10px;">
 
-			<table class="table table-centered table-nowrap mb-0">
-				<tbody>
-					<tr class="text-right">
-						<td colspan="2">
-							<h5 class="m-0">Total:</h5>
-						</td>
-						<td class="text-right font-weight-semibold">
-							<label id="PedidoCurso_TotalCompra"></label>
-						</td>
-					</tr>
-				</tbody>
-			</table>
+			<div id="DivPedidoCurso_SeleccionarEnvio">
+
+				<div class="text-center">
+					<h5>Método de Entrega</h5>
+				</div>
+
+				<div class="row">
+					<div class="col-md-12" id="DivPedidoCurso_RecogerTienda">
+						<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" data-ng-click="SeleccionEnvioPedidoCurso(0)" style="cursor:pointer; padding:2% !important; height:70px !important">
+							<div class="d-flex align-items-center mb-3 mb-sm-0">
+								<i class="icon-store2 mr-3 icon-2x"></i>
+								<div>
+									<h5 class="font-weight-semibold mb-0">Recoger en Tienda</h5>
+									<span class="text-muted">(Sin Costo)</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-md-12" id="DivPedidoCurso_EnvioDomicilio">
+						<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" data-ng-click="SeleccionEnvioPedidoCurso(1)" style="cursor:pointer; padding:2% !important; height:70px !important">
+							<div class="d-flex align-items-center mb-3 mb-sm-0">
+								<i class="icon-truck mr-3 icon-2x"></i>
+								<div>
+									<h5 class="font-weight-semibold mb-0">Envío a Domicilio</h5>
+									<span class="text-muted">(Costo de envío al finalizar la compra)</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+			<div class="table-responsive">
+				<table class="table">
+					<tbody>
+						<tr>
+							<th>Artículos:</th>
+							<td class="text-right"><label id="PedidoCurso_TotalArticulos" name="PedidoCurso_TotalArticulos"></label></td>
+						</tr>
+						<tr id="PedidoCurso_VlrEnvio">
+							<th>Envío <small class="text-muted">{{DescripcionTipoEnvio}}</small>: </th>
+							<td class="text-right"><label id="PedidoCurso_ValorEnvio"></label></td>
+						</tr>
+						<tr>
+							<th>Total:</th>
+							<td class="text-right text-primary"><h5 class="font-weight-semibold"><label id="PedidoCurso_TotalCompra"></label></h5></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
 
 			<div class="form-group">
 				<label for="billing-email-address">Observaciones</label>

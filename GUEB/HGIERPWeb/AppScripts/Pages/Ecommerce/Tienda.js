@@ -1443,18 +1443,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 		var seleccion_session = localStorage.getItem("SeleccionEcommerce");
 
-		var idCompra = sessionStorage.getItem("IdCompra");
-
-		if (idCompra == null) {
-			$("#BtnPagarDetalleAuth").dxButton({
-				visible: false,
-			});
-
-			$("#BtnConfirmarDetalleAuth").dxButton({
-				visible: true,
-			});
-		}
-
 		if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
 			LoadSwalBasic('info', 'Notificación', 'Debe seleccionar al menos un producto para continuar.', 'btn btn-info', 'Aceptar');
 			$rootScope.CerrarFormulario();
@@ -1462,6 +1450,14 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 			$rootScope.OcultarPaneles();
 			$("#PnlPedidoEnCurso").show();
 			$rootScope.CrearMenu();
+
+			var idCompra = sessionStorage.getItem("IdCompra");
+
+			if (idCompra == null || idCompra == undefined) {
+				$("#DivPedidoCurso_SeleccionarEnvio").hide();
+			} else {
+				$("#DivPedidoCurso_SeleccionarEnvio").show();
+			}
 
 			var datos_recalcular = {
 				id_comprador: sessionStorage.getItem("IdUser"),
@@ -1485,12 +1481,12 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							total_compra = total_compra + lista_seleccion[i].PrecioTotal;
 					}
 
+					$('#PedidoCurso_TotalArticulos').text("$ " + FormatoHgi.monto(total_compra, 2));
 					$('#PedidoCurso_TotalCompra').text("$ " + FormatoHgi.monto(total_compra, 2));
 
 					$("#txtObservacionesCompraAuth").dxTextArea({
 						value: "",
 					});
-
 				}
 
 			}, function errorCallback(response) {
@@ -1557,6 +1553,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 	$rootScope.CargarDetalleCompra = function () {
 
 		sessionStorage.removeItem("IdCompra");
+		sessionStorage.removeItem("TipoEntrega");
 		localStorage.removeItem("SeleccionEcommerce");
 
 		$rootScope.OcultarPaneles();

@@ -271,10 +271,24 @@
 	});
 
 	function IniciarPagoElectronico() {
-		SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra")).then(function (data) {
-			//window.location.assign(data);
-			window.location.replace(data);
-		});
+
+		var inicia_pago = true;
+
+		if (sessionStorage.getItem("ManejaEnvio") == "true" && sessionStorage.getItem("EnvioGratis") == "false") {
+			var tipo_entrega = sessionStorage.getItem("TipoEntrega");
+
+			if (tipo_entrega == undefined) {
+				inicia_pago = false;
+				LoadSwalBasic('warning', 'Notificación', 'Debe seleccionar el Método de Entrega', 'btn btn-warning', 'Aceptar');
+			}
+		}
+
+		if (inicia_pago) {
+			SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra")).then(function (data) {
+				//window.location.assign(data);
+				window.location.replace(data);
+			});
+		}
 	}
 
 	function CancelarPagoElectronico() {
@@ -418,7 +432,6 @@
 
 				var tipo_entrega = sessionStorage.getItem("TipoEntrega");
 
-				console.log("tipo_entrega " + tipo_entrega);
 				if (tipo_entrega != undefined) {
 					$scope.SeleccionEnvio(tipo_entrega);
 				} else {

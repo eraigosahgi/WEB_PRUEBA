@@ -870,6 +870,17 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 								Ctrl_Documentos ctrl_documentos = new Ctrl_Documentos(autenticacion);
 
+								Ctrl_Envios ctrl_envios = new Ctrl_Envios(autenticacion);
+								List<TblEcommerceEntrega> datos_envio = ctrl_envios.Consultar(StrIdSeguridadDoc, 1);
+
+								decimal valor_flete = 0;
+
+								if (datos_envio != null && datos_envio.Count > 0)
+								{
+									valor_flete = datos_envio.Sum(x => x.IntValorFlete);
+									documento.IntFletes = valor_flete;
+								}
+
 								decimal valordiferencia = ObjetoPago.IntValor - documento.IntTotal;
 
 								documento.IntTotal = documento.IntTotal + valordiferencia;

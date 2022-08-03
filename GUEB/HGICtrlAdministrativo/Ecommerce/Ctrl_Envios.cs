@@ -116,6 +116,7 @@ namespace HGICtrlAdministrativo
 				{
 					TblProductos datos_producto = ctrl_productos.Consultar(item.CodigoProducto);
 
+					//VALIDA QUE EL PRODUCTO TENGA DIMENSIONES CONFIGURADAS
 					if (datos_producto.IntAlto <= 0)
 						throw new ApplicationException(string.Format("El producto {0}-{1} debe tener configurado el Alto.", datos_producto.StrIdProducto, datos_producto.StrDescripcion));
 
@@ -127,6 +128,42 @@ namespace HGICtrlAdministrativo
 
 					if (datos_producto.IntPeso <= 0)
 						throw new ApplicationException(string.Format("El producto {0}-{1} debe tener configurado el Peso.", datos_producto.StrIdProducto, datos_producto.StrDescripcion));
+
+					if (item.PrecioSeleccion <= 0)
+						throw new ApplicationException(string.Format("El producto {0}-{1} debe tener configurado el Precio.", datos_producto.StrIdProducto, datos_producto.StrDescripcion));
+
+
+					//VALIDA QUE LAS DIMENSIONES SE ENCUENTREN EN EL RANGO PERMITIDO
+					if (datos_producto.IntAlto > max_dimensiones)
+						throw new ApplicationException(string.Format("El producto {0}-{1} no cumple con el Alto permitido.", datos_producto.StrIdProducto, datos_producto.StrDescripcion));
+
+					if (datos_producto.IntLargo > max_dimensiones)
+						throw new ApplicationException(string.Format("El producto {0}-{1} no cumple con el Largo permitido.", datos_producto.StrIdProducto, datos_producto.StrDescripcion));
+
+					if (datos_producto.IntAncho > max_dimensiones)
+						throw new ApplicationException(string.Format("El producto {0}-{1} no cumple con el Ancho permitido.", datos_producto.StrIdProducto, datos_producto.StrDescripcion));
+
+					if (datos_producto.IntPeso > max_peso)
+						throw new ApplicationException(string.Format("El producto {0}-{1} no cumple con el Peso permitido.", datos_producto.StrIdProducto, datos_producto.StrDescripcion));
+
+					if (item.PrecioSeleccion > max_vlr_declarado)
+						throw new ApplicationException(string.Format("El producto {0}-{1} no cumple con el Valor permitido.", datos_producto.StrIdProducto, datos_producto.StrDescripcion));
+
+					//APROXIMA LAS MEDIDAS AL VALOR MINIMO PERMITIDO, CUANDO NO SE CUMPLE LA CONDICIÓN
+					if (datos_producto.IntAlto < min_dimensiones)
+						datos_producto.IntAlto = Convert.ToInt32(min_dimensiones);
+
+					if (datos_producto.IntLargo < min_dimensiones)
+						datos_producto.IntLargo = Convert.ToInt32(min_dimensiones);
+
+					if (datos_producto.IntAncho < min_dimensiones)
+						datos_producto.IntAncho = Convert.ToInt32(min_dimensiones);
+
+					if (datos_producto.IntPeso < min_peso)
+						datos_producto.IntPeso = Convert.ToDecimal(min_dimensiones);
+
+					if (item.PrecioSeleccion < min_vlr_declarado)
+						item.PrecioSeleccion = min_vlr_declarado;
 
 					double height_item = (datos_producto.IntAlto * item.CantidadProducto), width_item = (datos_producto.IntAncho * item.CantidadProducto), length_item = (datos_producto.IntLargo * item.CantidadProducto);
 					decimal weight_item = (datos_producto.IntPeso * item.CantidadProducto), valor_comercial_item = (item.PrecioSeleccion * item.CantidadProducto);
@@ -236,8 +273,11 @@ namespace HGICtrlAdministrativo
 				if (datos_ciudad_envio == null)
 					throw new ApplicationException("Ciudad de origen no encontrada.");
 
+				if (datos_ciudad_envio.StrDivipola.Equals("0"))
+					throw new ApplicationException(string.Format("La ciudad de origen {0} no tiene un código Dane configurado.", datos_ciudad_envio.StrDescripcion));
+
 				string originLocationCode = string.Format("{0}{1}", datos_ciudad_envio.StrDivipola, datos_ciudad_envio.StrCentroPoblado);
-				string codigo_ciudad = string.Empty;
+				string codigo_ciudad_destino = string.Empty;
 				//Obtiene el código postal de destino.
 
 				TblEcommerceComprador datos_comprador = null;
@@ -252,7 +292,7 @@ namespace HGICtrlAdministrativo
 					if (!string.IsNullOrWhiteSpace(datos_compra.StrDataComprador))
 					{
 						datos_comprador = JsonConvert.DeserializeObject<TblEcommerceComprador>(datos_compra.StrDataComprador);
-						codigo_ciudad = datos_comprador.StrCiudad;
+						codigo_ciudad_destino = datos_comprador.StrCiudad;
 					}
 					else
 						throw new ApplicationException("No se encontró un comprador asociado.");
@@ -263,12 +303,15 @@ namespace HGICtrlAdministrativo
 
 				}
 
-				TblCiudades datos_ciudad_destino = ctrl_ciudades.Consultar(codigo_ciudad);
+				TblCiudades datos_ciudad_destino = ctrl_ciudades.Consultar(codigo_ciudad_destino);
 
 				if (datos_ciudad_destino == null)
 					throw new ApplicationException("Ciudad Destino no encontrada o sin cobertura.");
 
-				string destinyLocationCode = string.Format("{0}{1}", datos_ciudad_envio.StrDivipola, datos_ciudad_envio.StrCentroPoblado);
+				if (datos_ciudad_destino.StrDivipola.Equals("0"))
+					throw new ApplicationException(string.Format("La ciudad de destino {0} no tiene un código Dane configurado.", datos_ciudad_destino.StrDescripcion));
+
+				string destinyLocationCode = string.Format("{0}{1}", datos_ciudad_destino.StrDivipola, datos_ciudad_destino.StrCentroPoblado);
 
 				//Obtiene la api key de la plataforma y cotiza el envio.
 				Cl_MiPaquete cl_envio = new Cl_MiPaquete();
@@ -284,7 +327,7 @@ namespace HGICtrlAdministrativo
 
 					List<quoteShippingResponse> response = cl_envio.quoteShipping(api_key, lista_paquetes[i]);
 
-					if (response != null)
+					if (response != null && response.Count > 0)
 					{
 						quoteShippingResponse item_filtro = new quoteShippingResponse();
 						/*precio: 0 - tiempo: 1  - calificacion: 2 */

@@ -1,15 +1,78 @@
-﻿app.controller('ControllerPedidoEnCurso', function ControllerPedidoEnCurso($scope, $rootScope, $http, $location, SrvEcommerceDoc) {
+﻿app.controller('ControllerPedidoEnCurso', function ControllerPedidoEnCurso($scope, $rootScope, $http, $location, SrvEcommerceDoc, SrvEnvios) {
 
 	var carga_lote = false, carga_talla = false, carga_color = false;
 	var descripcion_lote = "Lote", descripcion_talla = "Talla", descripcion_color = "Color";
 
+	$scope.SeleccionEnvioPedidoCurso = function (tipo_seleccion) {
+
+		var valor_envio = 0, total_compra = 0;
+		$scope.DescripcionTipoEnvio = "";
+		sessionStorage.setItem("TipoEntrega", tipo_seleccion);
+
+		if (tipo_seleccion == 0) {
+			valor_envio = 0;
+
+			$scope.DescripcionTipoEnvio = "(Recoger en Tienda)";
+			$('#PedidoCurso_ValorEnvio').removeClass('text-danger');
+			$('#PedidoCurso_ValorEnvio').text(FormatoHgi.monto(valor_envio, 2));
+
+		} else {
+			SrvEnvios.CotizarEnvio(localStorage.getItem("SeleccionEcommerce"), sessionStorage.getItem("IdCompra"), 1).then(function (data) {
+				valor_envio = data.shippingCost;
+
+				$scope.DescripcionTipoEnvio = "(Envío a Domicilio)";
+				$('#PedidoCurso_ValorEnvio').removeClass('text-danger');
+				$('#PedidoCurso_ValorEnvio').text(FormatoHgi.monto(valor_envio, 2));
+
+				var lista_seleccion = JSON.parse(localStorage.getItem("SeleccionEcommerce"));
+
+				if (lista_seleccion != null) {
+					for (var i = 0; i < lista_seleccion.length; i++) {
+						if (lista_seleccion[i].ProductoAgotado == false && lista_seleccion[i].CantidadNoDisponible == false)
+							total_compra = total_compra + lista_seleccion[i].PrecioTotal;
+					}
+				}				
+
+				$('#PedidoCurso_ValorEnvio').removeClass('text-danger');
+				$('#PedidoCurso_ValorEnvio').text(FormatoHgi.monto(valor_envio, 2));
+
+				var valor_total_compra = total_compra + valor_envio;
+
+				$('#PedidoCurso_TotalCompra').text(FormatoHgi.monto(valor_total_compra, 2));
+
+			}, function errorCallback(response) {
+				$('#wait').hide();
+				swal.fire({
+					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
+			});
+		}
+	}
+
+	DatosEnvioPedidoCurso();
+
 	function BtnPagarDetalleAuth() {
-		SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra")).then(function (data) {
-			window.location.replace(data);
-		});
+
+		var inicia_pago = true;
+
+		if (sessionStorage.getItem("ManejaEnvio") == "true" && sessionStorage.getItem("EnvioGratis") == "false") {
+			var tipo_entrega = sessionStorage.getItem("TipoEntrega");
+
+			if (tipo_entrega == undefined) {
+				inicia_pago = false;
+				LoadSwalBasic('warning', 'Notificación', 'Debe seleccionar el Método de Entrega', 'btn btn-warning', 'Aceptar');
+			}
+		}
+
+		if (inicia_pago) {
+			SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra")).then(function (data) {
+				window.location.replace(data);
+			});
+		}
 	}
 
 	function BtnConfirmarDetalleAuth() {
+
 		var TblEcommerceDoc =
 				{
 					StrDataCarroCompras: JSON.stringify($scope.SeleccionProductos),
@@ -65,6 +128,8 @@
 				visible: false,
 			});
 
+			DatosEnvioPedidoCurso();
+
 		}, function errorCallback(response) {
 			$rootScope.OcultarPaneles();
 			$('#wait').hide();
@@ -83,6 +148,7 @@
 		type: 'default',
 		icon: 'cart',
 		text: 'Seguir Comprando',
+		visible: (sessionStorage.getItem("IdCompra") == undefined || sessionStorage.getItem("IdCompra") == null) ? true : false,
 		onClick: function () {
 			$rootScope.CerrarFormulario();
 		}
@@ -91,9 +157,9 @@
 	$("#BtnPagarDetalleAuth").dxButton({
 		tabIndex: 10012,
 		icon: 'money',
-		text: "Pagar",
+		text: "Generar Pago",
 		type: "default",
-		visible: false,
+		visible: (sessionStorage.getItem("IdCompra") == undefined || sessionStorage.getItem("IdCompra") == null) ? false : true,
 		onClick: function () {
 			BtnPagarDetalleAuth();
 		}
@@ -105,9 +171,62 @@
 		text: "Confirmar Pedido",
 		type: "default",
 		visible: true,
+		visible: (sessionStorage.getItem("IdCompra") == undefined || sessionStorage.getItem("IdCompra") == null) ? true : false,
 		onClick: function (e) {
 			BtnConfirmarDetalleAuth();
 		}
 	});
+
+	function DatosEnvioPedidoCurso() {
+
+		var idCompra = sessionStorage.getItem("IdCompra");
+
+		if (idCompra == null || idCompra == undefined) {
+			$("#DivPedidoCurso_SeleccionarEnvio").hide();
+		} else {
+			$("#DivPedidoCurso_SeleccionarEnvio").show();
+		}
+
+		var total_compra = 0;
+
+		lista_seleccion = lista_seleccion = JSON.parse(localStorage.getItem("SeleccionEcommerce"));
+		$scope.DetallePedidoCurso = lista_seleccion;
+
+		if (lista_seleccion != null) {
+			for (var i = 0; i < lista_seleccion.length; i++) {
+				if (lista_seleccion[i].ProductoAgotado == false && lista_seleccion[i].CantidadNoDisponible == false)
+					total_compra = total_compra + lista_seleccion[i].PrecioTotal;
+			}
+		}
+
+		if (sessionStorage.getItem("ManejaEnvio") == "true") {
+
+			if (sessionStorage.getItem("EnvioGratis") == "true") {
+				$('#PedidoCurso_ValorEnvio').addClass('text-danger');
+				$('#PedidoCurso_ValorEnvio').text("Envío Gratis");
+			} else {
+
+				var tipo_entrega = sessionStorage.getItem("TipoEntrega");
+
+				if (tipo_entrega != undefined) {
+					$scope.SeleccionEnvioPedidoCurso(tipo_entrega);
+				} else {
+					if (sessionStorage.getItem("RecoleccionTienda") == "true")
+						$("#DivPedidoCurso_RecogerTienda").show();
+					else
+						$("#DivPedidoCurso_RecogerTienda").hide();
+
+					$('#PedidoCurso_ValorEnvio').addClass('text-danger');
+					$('#PedidoCurso_ValorEnvio').text("A Calcular");
+				}
+			}
+
+			$("#PedidoCurso_VlrEnvio").show();
+		} else {
+			$("#PedidoCurso_VlrEnvio").hide();
+		}
+	}
+
+
 
 });
