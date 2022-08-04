@@ -429,7 +429,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
 					}
 
-					
+
 					sql = RetornarScriptSinParametros(sql, query.Parameters, auth, tipo_fecha, fecha_desde, fecha_hasta);
 
 					ds.Connection.Close();
@@ -695,6 +695,11 @@ namespace HGIWebApi.ApiControllers.Reportes
 		}
 
 
+		/// <summary>
+		/// Obtiene el tipo de dato de los paremtros de los reportes
+		/// </summary>
+		/// <param name="tipo"></param>
+		/// <returns></returns>
 		public string ObtenerTipoDato(string tipo)
 		{
 
@@ -720,19 +725,69 @@ namespace HGIWebApi.ApiControllers.Reportes
 			return "string";
 		}
 
+
+
+		#region Objetos
+
+
+		public class Columnas
+		{
+			public List<Campo> Lista_Columna { get; set; }
+			public summary summary { get; set; }
+		}
+
 		public class Campo
 		{
 			public string caption { get; set; }
 			public string dataField { get; set; }
 			public string dataType { get; set; }
+			public dynamic format { get; set; }
+			public string alignment { get; set; }
 			public string[] filterOperations { get; set; }
 			//public lookup lookup { get; set; }
 		}
+
+		public class formato
+		{
+			public string type { get; set; }
+			public int precision { get; set; }
+		}
+
 
 		public class lookup
 		{
 			public string dataSource { get; set; }
 		}
+
+
+		public class summary
+		{
+			public List<groupItems> groupItems { get; set; }
+			public List<totalItems> totalItems { get; set; }
+		}
+
+		public class groupItems
+		{
+			public string column { get; set; }
+			public string summaryType { get; set; }
+			public formato valueFormat { get; set; }
+			public bool showInGroupFooter { get; set; }
+			public bool alignByColumn { get; set; }
+		}
+
+		public class totalItems
+		{
+			public string column { get; set; }
+			public string summaryType { get; set; }
+			public formato valueFormat { get; set; }
+			public bool showInGroupFooter { get; set; }
+			public bool alignByColumn { get; set; }
+		}
+
+
+
+		#endregion
+
 
 		private DataSet ToDataSet(SqlDataSource sds)
 		{
@@ -1143,6 +1198,319 @@ namespace HGIWebApi.ApiControllers.Reportes
 			return auth;
 
 		}
+
+
+
+
+
+
+
+
+		#region Campos Reportes
+
+		/// <summary>
+		/// Obtiene los campos del Origen de datos (Aqui aun no se han cargado en la tabla TblReportesCampos)
+		/// </summary>
+		/// <param name="reporte"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/ReportesCampos/ObtenerCamposdelReporte")]
+		public HttpResponseMessage ObtenerCamposdelReporte(string reporte)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+
+				Columnas campos = null;
+
+				Cl_ClienteRest<Columnas> cliente_rest = new Cl_ClienteRest<Columnas>(string.Format("{0}/api/srvReportesCampos/srvObtenerCamposDelReporte?reporte={1}", reporte_url, reporte), 1, "");
+				try
+				{
+					campos = cliente_rest.GET();
+				}
+				catch (Exception ex)
+				{
+					var cod = cliente_rest.CodHttp;
+					throw new ApplicationException(ex.Message, ex.InnerException);
+				}
+
+				return Request.CreateResponse(HttpStatusCode.OK, campos);
+
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+	
+
+
+		/// <summary>
+		/// Retorna el tipo de dato segun el formato
+		/// </summary>
+		/// <param name="tipo"></param>
+		/// <returns></returns>
+		public dynamic ObtenerFormatoSegunTipo(string tipo)
+		{
+			formato f = new formato();
+			switch (tipo)
+			{
+
+				case "number":
+					return "";
+				case "price":
+				case "currency":
+					f = new formato();
+					f.type = "fixedPoint";
+					f.precision = 0;
+					return f;
+				case "percent":
+					f = new formato();
+					f.type = "percent";
+					f.precision = 0;
+					return f;
+				case "date":
+					return "yyyy-MM-dd";
+				case "string":
+					return "";
+				default:
+					return "";
+			}
+
+		}
+
+
+		public string ObtenerTipoDatoSegunTipo(string tipo)
+		{
+			switch (tipo)
+			{
+				case "currency":
+				case "percent":
+				case "number":
+				case "price":
+					return "number";
+				case "date":
+					return "date";
+				case "string":
+					return "string";
+				default:
+					return "string";
+			}
+
+		}
+
+
+		public string ObtenerAlineacionSegunTipoDato(string tipo)
+		{
+			switch (tipo)
+			{
+				case "price":
+				case "number":
+				case "currency":
+				case "percent":
+					return "right";
+				case "date":
+				case "string":
+					return "left";
+				default:
+					return "left";
+			}
+
+		}
+
+
+
+		//Se debe quitar el comentario, una vez se agregue la tabla tblreportescampos
+
+		///// <summary>
+		///// Obtiene las columnas del reporte, directamente directamente desde el origen de datos (QA)
+		///// </summary>
+		///// <param name="reporte"></param>
+		///// <returns></returns>
+		//[AllowAnonymous]
+		//[HttpGet]
+		//[Route("api/srvReportesCampos/srvObtenerColumnasdelReporte")]
+		//public HttpResponseMessage srvObtenerColumnasdelReporte(string reporte)
+		//{
+		//	try
+		//	{
+
+		//		//Conexion Datos QA
+		//		ModeloAutenticacion auth = ObtenerModeloReportes();
+
+
+		//		Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+
+		//		List<TblReportesCampos> tabla_reporte = ctrl.Consultar(reporte);
+
+
+		//		//Respuesta exitosa
+		//		return Request.CreateResponse(HttpStatusCode.OK, tabla_reporte);
+
+		//	}
+		//	catch (ExcepcionHgi e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+		//	}
+		//	catch (Exception e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+		//	}
+
+		//}
+
+		//[JwtAuthentication]
+		//[HttpPut]
+		//[Route("api/srvReportesCampos/srvActualizarColumnadelReporte")]
+		//public HttpResponseMessage srvActualizarColumnadelReporte(FormDataCollection form, string reporte)
+		//{
+		//	try
+		//	{
+
+		//		//Conexion Datos QA
+		//		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+		//		Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+
+		//		var key = form.Get("key");
+		//		var values = form.Get("values");
+
+		//		var campo = ctrl.ConsultarColumnaReporte(reporte, key);
+
+		//		JsonConvert.PopulateObject(values, campo);
+
+		//		campo = ctrl.Actualizar(campo);
+
+		//		//Respuesta exitosa
+		//		return Request.CreateResponse(HttpStatusCode.OK, campo);
+
+		//	}
+		//	catch (ExcepcionHgi e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+		//	}
+		//	catch (Exception e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+		//	}
+
+		//}
+
+
+
+		//[AllowAnonymous]
+		//[HttpGet]
+		//[Route("api/srvReportesCampos/srvObtenerCamposDelReporte")]
+		//public HttpResponseMessage srvObtenerCamposDelReporte(string reporte)
+		//{
+		//	try
+		//	{
+
+		//		//Conexion Datos QA
+		//		ModeloAutenticacion auth = ObtenerModeloReportes();
+
+
+		//		Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+
+		//		List<TblReportesCampos> tabla_reporte = ctrl.Consultar(reporte);
+
+
+		//		Columnas lista_columna = new Columnas();
+
+
+		//		summary summary = new summary();
+		//		List<groupItems> lista_groupItems = new List<groupItems>();
+		//		groupItems groupItems = new groupItems();
+
+		//		List<totalItems> lista_totalItems = new List<totalItems>();
+		//		totalItems totalItems = new totalItems();
+
+		//		List<Campo> campos = new List<Campo>();
+
+		//		foreach (TblReportesCampos item in tabla_reporte)
+		//		{
+		//			//Campos
+		//			//*******************
+		//			Campo campo = new Campo();
+		//			campo.dataField = item.StrColumna;
+		//			campo.caption = item.StrColumna;
+		//			campo.dataType = ObtenerTipoDatoSegunTipo(item.StrTipo);
+		//			campo.alignment = ObtenerAlineacionSegunTipoDato(item.StrTipo);
+		//			campo.format = ObtenerFormatoSegunTipo(item.StrTipo);
+
+		//			campos.Add(campo);
+
+		//			//Summary
+		//			//*******************
+
+		//			if (item.IntTotaliza)
+		//			{
+		//				groupItems = new groupItems();
+		//				groupItems.column = item.StrColumna;
+		//				groupItems.summaryType = "sum";
+		//				groupItems.valueFormat = ObtenerFormatoSegunTipo("currency");
+		//				groupItems.showInGroupFooter = false;
+		//				groupItems.alignByColumn = true;
+		//				lista_groupItems.Add(groupItems);
+
+		//				totalItems = new totalItems();
+		//				totalItems.column = item.StrColumna;
+		//				totalItems.summaryType = "sum";
+		//				totalItems.valueFormat = ObtenerFormatoSegunTipo("currency");
+		//				totalItems.showInGroupFooter = false;
+		//				totalItems.alignByColumn = true;
+		//				lista_totalItems.Add(totalItems);
+		//			}
+
+		//		}
+
+		//		summary.groupItems = lista_groupItems;
+		//		summary.totalItems = lista_totalItems;
+
+		//		lista_columna.Lista_Columna = campos;
+		//		lista_columna.summary = summary;
+
+
+
+
+		//		//Respuesta exitosa
+		//		return Request.CreateResponse(HttpStatusCode.OK, lista_columna);
+
+
+
+		//	}
+		//	catch (ExcepcionHgi e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+		//	}
+		//	catch (Exception e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+		//	}
+
+		//}
+
+
+		#endregion
+
+
+
 
 	}
 }

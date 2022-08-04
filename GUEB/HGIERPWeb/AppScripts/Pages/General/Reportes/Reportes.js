@@ -9,12 +9,14 @@ var gridDatos;
 
 var txt_hgi_Plantilla_Filtros;
 var reporte_guardar_cambios = false;
+var reporte_cambios_pendientes = false;
 app.controller('ReportesController', function ReportesController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
+	reporte_guardar_cambios = false;
 
 	function LimpiarConsultaReportes() {
 
-
+		$('#dataGridReporte').dxDataGrid({ dataSource: null });
 		//try {
 		//	$('#filterBuilder').dxFilterBuilder('instance').option('value', null);
 		//} catch (e) {
@@ -150,13 +152,18 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
 
 				SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
+					$('#wait2').show();
 					CargarPlantillasReporte();
+
 					$('#Lista_Plantillas').dxSelectBox({ value: $('#SlbListaPlantillas').val() });
 
-					$('#dataGridReporte').dxDataGrid({ paging: { pageSize: 11 } });
 					reporte_guardar_cambios = true;
-					$('#dataGridReporte').dxDataGrid({ paging: { pageSize: 10 } });
+					//Se envia el cambio de paging para hacer que el grid detecte un cambio y sepa que tiene que ir a actualizar las columnas
+					$('#dataGridReporte').dxDataGrid({ paging: { pageSize: Math.floor(Math.random() * 3000) } });
 
+					if (!reporte_cambios_pendientes) {
+						$('#wait2').hide();
+					}
 				});
 			}
 		}
@@ -258,6 +265,8 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
 	function Evento_Lista_Reportes() {
 
+		$('#panelGenerar').show();
+
 		LimpiarConsultaReportes();
 
 		if (txt_hgi_Reporte_Documentos) {
@@ -291,29 +300,38 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 						filterOperationDescriptions: {
 							equal: "=",
 						},
-						//customOperations: [{
-						//	name: "anyof",
-						//	caption: "Is any of",
-						//	icon: "check",
-						//	editorTemplate: function (conditionInfo) {
-						//		return $("<div>").dxTagBox({
-						//			value: conditionInfo.value,
-						//			items: categories,
-						//			onValueChanged: function (e) {
-						//				conditionInfo.setValue(e.value && e.value.length ? e.value : null);
-						//			},
-						//			width: "auto"
-						//		});
-						//	},
-						//	calculateFilterExpression: function (filterValue, field) {
-						//		return filterValue && filterValue.length
-						//			&& Array.prototype.concat.apply([], filterValue.map(function (value) {
-						//				return [[field.dataField, "=", value], "or"];
-						//			})).slice(0, -1);
-						//	}
-						//}]
+						maxGroupLevel: 0,
+						groupOperations: ['and'],
 					});
 
+				}, error: function (error) {
+					LoadSwalBasic("error", "Error en el proceso de consulta", error);
+				}
+			});
+
+
+			//Consultar los campos del reporte
+			//Consultar Los filtros
+			$.ajax({
+				url: sessionStorage.getItem("RutaServicios") + '/api/ReportesCampos/ObtenerCamposdelReporte?reporte=' + txt_hgi_Reporte_Documentos, type: 'GET',
+				headers:
+				{
+					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+				},
+				success: function (datos) {
+					try {
+						//Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
+
+
+						$('#dataGridReporte').dxDataGrid({
+							columns: datos.Lista_Columna,
+							summary: datos.summary
+						});
+
+
+					} catch (e) {
+
+					}
 				}, error: function (error) {
 					LoadSwalBasic("error", "Error en el proceso de consulta", error);
 				}
@@ -335,10 +353,10 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				placeholder: "Seleccione una Plantilla",
 				dataSource: new DevExpress.data.ArrayStore({
 					data: result,
-					key: "IdSeguridad"
+					key: "Plantilla"
 				}),
 				displayExpr: "Plantilla",
-				valueExpr: "IdSeguridad",
+				valueExpr: "Plantilla",
 				acceptCustomValue: true,
 				searchEnabled: true,
 				inputAttr: {
@@ -382,7 +400,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
 		$('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
-
+		$('#dataGridReporte').dxDataGrid({ dataSource: '' });
 
 
 	}
@@ -449,7 +467,6 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				enabled: true,
 				type: "custom",
 				customLoad: function () {
-					//$('#dataGridReporte').dxDataGrid({ stateStoring: { enabled: false } });
 					try {
 						if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
 							return JSON.parse(filtros_columnas);
@@ -463,12 +480,10 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 						try {
 							if (reporte_guardar_cambios) {
 								sendStorageRequest(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros, "text", "PUT", state);
-								console.log("Se guardan cambios ");
-								reporte_guardar_cambios = false;
 							} else {
 								console.log("No debe permitir guardar");
+								reporte_cambios_pendientes = true;
 							}
-							//$('#dataGridReporte').dxDataGrid({ stateStoring: { enabled: false } });
 						} catch (e) {
 
 						}
@@ -515,11 +530,11 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				visible: true,
 			},
 			paging: {
-				pageSize: 10,
+				pageSize: 20,
 			},
 			pager: {
 				showPageSizeSelector: true,
-				allowedPageSizes: [5, 10, 20],
+				allowedPageSizes: [100, 200, 1000],
 				showInfo: true
 			},
 
@@ -544,6 +559,8 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 					}
 				})
 			},
+
+			//*************************************
 		}).dxDataGrid('instance');
 	}
 
@@ -563,9 +580,19 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 			dataType: dataType,
 			success: function (data) {
 				deferred.resolve(data);
+				console.log("Se guardan cambios ");
+				reporte_guardar_cambios = false;
+				$('#dataGridReporte').dxDataGrid({ paging: { pageSize: 10 } });
+				$('#wait2').hide();
+				reporte_cambios_pendientes = false;
 			},
 			fail: function (error) {
 				deferred.reject();
+				console.log("Error al guardar cambios ");
+				reporte_guardar_cambios = false;
+				reporte_cambios_pendientes = false;
+				$('#dataGridReporte').dxDataGrid({ paging: { pageSize: 10 } });
+				$('#wait2').hide();
 			}
 		};
 		$.ajax(storageRequestSettings);

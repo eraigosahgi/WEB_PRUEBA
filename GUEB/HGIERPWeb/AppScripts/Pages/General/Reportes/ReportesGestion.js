@@ -1,8 +1,15 @@
 ﻿Reportes_Storage = [];
 AlmacenReportes = new DevExpress.data.ArrayStore({
-	key: "StrIdUnidad",
+	key: "StrIdReporte",
 
 	data: Reportes_Storage
+});
+
+Reportes_Columnas_Storage = [];
+AlmacenReportesColumnas = new DevExpress.data.ArrayStore({
+	key: "StrColumna",
+
+	data: Reportes_Columnas_Storage
 });
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaReportesController', function ConsultaReportesController($scope, $rootScope, $location, SrvReportes) {
@@ -457,7 +464,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 	//Editar
 	$rootScope.editarReporte = function (data) {
 		IdSeguridad_Reporte = data.IdSeguridad;
-		CodigoReporteGlobal = data.Reporte;
+		CodigoReporteGlobal = data.StrIdReporte;
 		$("#btnreporte_disenio").dxButton({ disabled: false });
 		$("#txtIdReporte").dxTextBox({ value: data.StrIdReporte });
 		$("#txtReporte_Descripcion").dxTextBox({ value: data.StrDescripcion });
@@ -468,6 +475,8 @@ app.controller('GestionReportesController', function GestionReportesController($
 			//Enviamos el foco a la descripción del registro
 			$('input[name="Descripcion"]').focus();
 		}, 500);
+
+		ObtenerCamposdelReporte(data.StrIdReporte);
 	}
 
 	//Limpia la pantalla para crear nuevo registro
@@ -510,6 +519,131 @@ app.controller('GestionReportesController', function GestionReportesController($
 
 	});
 
+
+	/////////////Gestion de los campos del reporte
+
+
+	function ObtenerCamposdelReporte(reporte) {
+
+
+
+
+
+
+		//Cargar Grid
+		$("#dataGridColumnas").dxDataGrid({
+			editing: {
+				mode: 'batch',
+				allowUpdating: true,
+				allowDeleting: false,
+			},
+			dataSource: DevExpress.data.AspNet.createStore({
+				key: 'StrColumna',
+				loadUrl: sessionStorage.getItem("RutaServicios") + "/api/srvReportesCampos/srvObtenerColumnasdelReporte?reporte=" + reporte,
+				updateUrl: sessionStorage.getItem("RutaServicios") + "api/srvReportesCampos/srvActualizarColumnadelReporte?reporte=" + reporte,
+				onBeforeSend(method, ajaxOptions) {
+					ajaxOptions.headers = {
+						'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+					}
+				},
+			}),
+
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			focusedRowEnabled: true,
+			keyExpr: "StrColumna",
+			filterRow: {
+				visible: true,
+				applyFilter: "auto"
+			},
+			headerFilter: {
+				visible: true
+			},
+			paging: {
+				pageSize: 10
+			},
+			pager: {
+				showPageSizeSelector: true,
+				allowedPageSizes: [10, 15, 20],
+				showInfo: true
+			},
+			columns: [
+
+
+			{
+				dataField: "StrColumna",
+				caption: "Columna",
+				dataType: "string",
+				width: "20%",
+				disabled: true
+			},
+			{
+				caption: "Tipo",
+				dataField: "StrTipo",
+				dataType: "string",
+				lookup: {
+					dataSource: Tipos_de_Datos,
+					displayExpr: 'Name',
+					valueExpr: 'ID',
+				},
+
+			},
+			{
+				caption: "Suma?",
+				dataField: "IntTotaliza",
+
+			},
+			{
+				caption: "Orden",
+				dataField: "IntOrden",
+				dataType: "number"
+			}
+			]
+
+
+
+		});
+
+
+
+
+
+
+	}
+
+	//***********************
+	Tipos_de_Datos = [
+	{
+		ID: "string",
+		Name: 'Texto',
+	},
+	{
+		ID: "currency",
+		Name: 'Valor',
+	},
+	{
+		ID: "number",
+		Name: 'Cantidad',
+	},
+	{
+		ID: "price",
+		Name: 'Precio',
+	},
+	{
+		ID: "date",
+		Name: 'Fecha',
+	}
+	,
+	{
+		ID: "percent",
+		Name: 'Porcentaje',
+	}
+
+
+	]
+	//***********************
 
 
 });

@@ -78,14 +78,12 @@ namespace HGIWebApi.Views
 				{
 					Page.ClientScript.RegisterStartupScript(this.GetType(), "CallMyFunction", "CargarAlerta('" + excepcion.Message + "')", true);
 				}
-			} 
+			}
 		}
 
 		protected void ASPxQueryBuilder1_SaveQuery(object sender, DevExpress.XtraReports.Web.SaveQueryEventArgs e)
 		{
-			//ObjConexion au = new ObjConexion();
-			//auth = new ModeloAutenticacion("811021438", @"DESAQA-PC\SQL2014", "QA_Hgi", "Hgi", "Hgi", 1, 1, "1", motor);
-
+			
 
 			MotorBd motor = new MotorBd();
 
@@ -107,36 +105,12 @@ namespace HGIWebApi.Views
 
 			ActualizarQuery(serializedQuery, HiddenFieldIdSeguridad.Value);
 
-			//reporte.query_sql = serializedQuery;
-
-			//ctrl_informes.Actualizar(reporte);
-
-
 
 		}
 
 
 
-		//public string ObtenerScript()
-		//{
-		//	//objeto_ayuda
-
-		//	try
-		//	{
-		//		string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
-		//		string archivo_ayuda = string.Format(@"{0}\Diccionarios\Scripts\Query.txt", raiz);
-
-		//		StreamReader reader = new StreamReader(archivo_ayuda, Encoding.Default);
-		//		string sql_script = reader.ReadToEnd();
-		//		reader.Close();
-
-		//		return sql_script;
-		//	}
-		//	catch (Exception ex)
-		//	{
-		//		return "";
-		//	}
-		//}
+		
 
 		public bool ActualizarQuery(string query, string reporte)
 		{
@@ -157,19 +131,13 @@ namespace HGIWebApi.Views
 				tabla_reporte.StrReporte = query;
 				_reporte.Actualizar(tabla_reporte);
 
-				string mensaje = string.Format("El reporte {0} - {1} ha sido actualizado correctamente.",tabla_reporte.StrIdReporte, tabla_reporte.StrDescripcion);
+				string mensaje = string.Format("El reporte {0} - {1} ha sido actualizado correctamente.", tabla_reporte.StrIdReporte, tabla_reporte.StrDescripcion);
 
 				ASPxQueryBuilder1.JSProperties["cpTextoBtnNotificacion"] = "Salir";
 				ASPxQueryBuilder1.JSProperties["cpMensajeNotificacion"] = mensaje;
 				ASPxQueryBuilder1.JSProperties["cpTituloNotificacion"] = "Proceso éxitoso";
 
-				//string ruta_origen = string.Format(@"{0}\Diccionarios\Scripts\Query" + reporte + ".txt", raiz);
-
-
-				//sw = new StreamWriter(ruta_origen, false, Encoding.ASCII);
-				//sw.Write(query);
-
-				//sw.Close();
+				ActualizarCamposReportes(tabla_reporte.StrIdReporte, query);
 				return true;
 			}
 			catch (Exception ex)
@@ -177,6 +145,106 @@ namespace HGIWebApi.Views
 				sw.Close();
 				return false;
 			}
+		}
+
+
+		/// <summary>
+		/// Metodo para incluir o eliminar campos del reporte actual
+		/// </summary>
+		/// <param name="reporte"></param>
+		/// <param name="sql_query"></param>
+		/// <returns></returns>
+		public bool ActualizarCamposReportes(string reporte, string sql_query)
+		{
+
+			//Se debe quitar el comentario, una vez se agregue la tabla tblreportescampos
+			//ReportesController _ctrl = new ReportesController();
+			//ModeloAutenticacion auth = _ctrl.ObtenerModeloReportes();
+
+			//Ctrl_ReportesCampos ctrl_RC = new Ctrl_ReportesCampos(auth);
+
+			////MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, MsSqlAuthorizationType.SqlServer);
+			//MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
+
+			////MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
+			//DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
+
+
+			//List<ColumnasReporte> lista_columnas_manejador_reporte = new List<ColumnasReporte>();
+			/////***************************************************************			
+			//if (!string.IsNullOrEmpty(sql_query))
+			//{
+			//	ds.LoadFromXml(XElement.Parse(sql_query));
+			//	SelectQuery query = ds.Queries[0] as SelectQuery;
+
+
+			//	//Agregar las columnas nuevas al reporte
+			//	foreach (DevExpress.DataAccess.Sql.Column item in query.Columns)
+			//	{
+			//		///Agregamos la columna a este objeto para luego consultar las columnas 
+			//		///que no estan en el manejador de reporte y si estan en la tabla
+			//		ColumnasReporte columna_manejador_reporte = new ColumnasReporte();
+			//		columna_manejador_reporte.nombre_columna = item.ActualName;
+			//		lista_columnas_manejador_reporte.Add(columna_manejador_reporte);
+
+			//		try
+			//		{
+			//			var columna = ctrl_RC.ConsultarColumnaReporte(reporte, item.ActualName);
+
+			//			if (columna == null)
+			//			{
+			//				TblReportesCampos campo = new TblReportesCampos();
+
+			//				campo.StrIdReporte = reporte;
+			//				campo.StrColumna = item.ActualName;
+			//				campo.StrTipo = "";
+			//				campo.IntTotaliza = false;
+			//				campo.IntOrden = 0;
+			//				ctrl_RC.Insertar(campo);
+			//			}
+			//		}
+			//		catch (Exception)
+			//		{
+
+			//		}
+			//	}
+
+			//	//Eliminar las columnas de la tabla que ya no estan en base de datos
+			//	List<TblReportesCampos> campos = new List<TblReportesCampos>();
+
+			//	campos = ctrl_RC.Consultar(reporte);
+
+			//	foreach (TblReportesCampos campo in campos)
+			//	{
+			//		try
+			//		{
+			//			var columna = lista_columnas_manejador_reporte.Where(x => x.nombre_columna.Equals(campo.StrColumna)).FirstOrDefault();
+
+			//			if (columna == null)
+			//			{
+			//				ctrl_RC.Eliminar(campo);
+			//			}
+			//		}
+			//		catch (Exception)
+			//		{
+
+			//		}
+			//	}
+
+			//}
+
+			return true;
+
+		}
+
+
+		/// <summary>
+		/// Objeto para cargar la lista de columnas de manejador de reportes
+		/// para poder usarlo para conciliar con la lista de columnas de la tabla
+		/// </summary>
+		public class ColumnasReporte
+		{
+			public string nombre_columna { get; set; }
 		}
 
 

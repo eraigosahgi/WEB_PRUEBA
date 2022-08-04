@@ -67,5 +67,20 @@ app.service('SrvReportes', function ($http, $location, $q) {
 		});
 	}
 
+
+
+
+	////////Campos
+
+	//Obtener todos los campos del Reportes desde el origen de datos
+	this.ObtenerCamposdelReporte = function (reporte) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/srvReportesCampos/srvObtenerColumnasdelReporte?reporte=' + reporte).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 });
 
