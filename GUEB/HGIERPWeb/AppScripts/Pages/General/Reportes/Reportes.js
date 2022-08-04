@@ -494,6 +494,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				allowColumnDragging: true,
 				visible: true
 			},
+			columnResizingMode: "widget",
 			columnAutoWidth: true,
 			rowAlternationEnabled: true,
 			showRowLines: true,
