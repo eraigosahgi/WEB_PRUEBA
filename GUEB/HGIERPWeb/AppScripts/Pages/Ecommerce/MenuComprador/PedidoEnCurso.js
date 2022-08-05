@@ -31,7 +31,7 @@
 						if (lista_seleccion[i].ProductoAgotado == false && lista_seleccion[i].CantidadNoDisponible == false)
 							total_compra = total_compra + lista_seleccion[i].PrecioTotal;
 					}
-				}				
+				}
 
 				$('#PedidoCurso_ValorEnvio').removeClass('text-danger');
 				$('#PedidoCurso_ValorEnvio').text(FormatoHgi.monto(valor_envio, 2));
@@ -128,6 +128,10 @@
 				visible: false,
 			});
 
+			$("#BtnContinuarDetalleAuth").dxButton({
+				visible: false,
+			});
+
 			DatosEnvioPedidoCurso();
 
 		}, function errorCallback(response) {
@@ -204,26 +208,29 @@
 			if (sessionStorage.getItem("EnvioGratis") == "true") {
 				$('#PedidoCurso_ValorEnvio').addClass('text-danger');
 				$('#PedidoCurso_ValorEnvio').text("Envío Gratis");
+
+				$("#DivPedidoCurso_SeleccionarEnvio").hide();
 			} else {
+
+				if (sessionStorage.getItem("RecoleccionTienda") == "true")
+					$("#DivPedidoCurso_RecogerTienda").show();
+				else
+					$("#DivPedidoCurso_RecogerTienda").hide();
+
+				$('#PedidoCurso_ValorEnvio').addClass('text-danger');
+				$('#PedidoCurso_ValorEnvio').text("A Calcular");
 
 				var tipo_entrega = sessionStorage.getItem("TipoEntrega");
 
 				if (tipo_entrega != undefined) {
 					$scope.SeleccionEnvioPedidoCurso(tipo_entrega);
-				} else {
-					if (sessionStorage.getItem("RecoleccionTienda") == "true")
-						$("#DivPedidoCurso_RecogerTienda").show();
-					else
-						$("#DivPedidoCurso_RecogerTienda").hide();
-
-					$('#PedidoCurso_ValorEnvio').addClass('text-danger');
-					$('#PedidoCurso_ValorEnvio').text("A Calcular");
 				}
 			}
 
 			$("#PedidoCurso_VlrEnvio").show();
 		} else {
 			$("#PedidoCurso_VlrEnvio").hide();
+			$("#DivPedidoCurso_SeleccionarEnvio").hide();			
 		}
 	}
 

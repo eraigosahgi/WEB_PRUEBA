@@ -428,26 +428,29 @@
 			if (sessionStorage.getItem("EnvioGratis") == "true") {
 				$('#ConfirmarCompra_ValorEnvio').addClass('text-danger');
 				$('#ConfirmarCompra_ValorEnvio').text("Envío Gratis");
+
+				$("#DivConfirmarCompra_SeleccionarEnvio").hide();
 			} else {
+
+				if (sessionStorage.getItem("RecoleccionTienda") == "true")
+					$("#DivConfirmarCompra_RecogerTienda").show();
+				else
+					$("#DivConfirmarCompra_RecogerTienda").hide();
+
+				$('#ConfirmarCompra_ValorEnvio').addClass('text-danger');
+				$('#ConfirmarCompra_ValorEnvio').text("A Calcular");
 
 				var tipo_entrega = sessionStorage.getItem("TipoEntrega");
 
 				if (tipo_entrega != undefined) {
 					$scope.SeleccionEnvio(tipo_entrega);
-				} else {
-					if (sessionStorage.getItem("RecoleccionTienda") == "true")
-						$("#DivConfirmarCompra_RecogerTienda").show();
-					else
-						$("#DivConfirmarCompra_RecogerTienda").hide();
-
-					$('#ConfirmarCompra_ValorEnvio').addClass('text-danger');
-					$('#ConfirmarCompra_ValorEnvio').text("A Calcular");
 				}
 			}
 
 			$("#ConfirmarCompra_VlrEnvio").show();
 		} else {
 			$("#ConfirmarCompra_VlrEnvio").hide();
+			$("#DivConfirmarCompra_SeleccionarEnvio").hide();			
 		}
 	}
 

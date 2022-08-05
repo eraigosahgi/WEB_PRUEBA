@@ -1062,7 +1062,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				localStorage.removeItem("SeleccionEcommerce");
 
 		} else {
-			LoadNoty('info', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " NO ha sido agregado a su bolsa. \n\n La compra ya se encuentra en proceso.");
+			LoadNoty('warning', "El producto " + datos_producto.CodigoProducto + " - " + datos_producto.DescripcionProducto + " NO ha sido agregado a su bolsa. \n\n La compra ya se encuentra en proceso.");
 		}
 	}
 
