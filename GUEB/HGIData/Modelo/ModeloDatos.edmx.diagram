@@ -740,6 +740,7 @@
         <AssociationConnector Association="Modelo.FK_TblVariablesDetalle_TblVariables" />
         <AssociationConnector Association="Modelo.FK_TblVinculados_TblVendedores" />
         <EntityTypeShape EntityType="Modelo.QrySaldoPedidos" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblReportesCampos" Width="1.5" PointX="3.375" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
