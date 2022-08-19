@@ -880,8 +880,11 @@ namespace HGIWebApi.ApiControllers.Configuracion
 							d.StrWeb,
 							//d.TblEmpresasCamposFormato.StrCampo1,
 							//d.TblEmpresasCamposFormato.StrCampo2,
-							d.IdSeguridad
-
+							d.IdSeguridad,
+							d.StrTransaccionDocEcommerce,
+							d.StrTerceroDocEcommerce,
+							d.StrBodegaDocEcommerce,
+							d.StrVendedorDocEcommerce,						
 						})
 					};
 
@@ -1079,6 +1082,11 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.StrUrlEcomerce,
 					empresa.IntConcatenaLinea,
 					empresa.IntConcatenaGrupo,
+
+					empresa.StrTransaccionDocEcommerce,
+					empresa.StrTerceroDocEcommerce,
+					empresa.StrBodegaDocEcommerce,
+					empresa.StrVendedorDocEcommerce,
 				};
 
 				//Respuesta exitosa
