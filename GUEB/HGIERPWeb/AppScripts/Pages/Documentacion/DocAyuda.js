@@ -21,7 +21,12 @@
 		ID: 3,
 		Descripcion: 'Guía de implementación Radian',
 		Archivo: 'https://mi.happgi.com/Manuales/Guía_implementación_Radian.pdf',
-	},	
+	},
+	{
+		ID: 4,
+		Descripcion: 'Guía Resolución Facturación Electrónica Happgi',
+		Archivo: 'https://mi.happgi.com/Manuales/Guía_Resolución_Facturación_Electrónica_Happgi.pdf',
+	},
 	];
 
 
