@@ -3145,6 +3145,159 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 
 	}
+
+
+	function llenarSoloTotales(data) {
+		$("#txtDocumento_Observaciones").dxTextArea({ value: data.StrObservaciones });
+
+		$("#txtDocumento_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, data.IntTotalesManual)].Codigo });
+
+		$("#txtDocumento_RteFte").dxNumberBox(
+		{
+			readOnly: true,
+			value: data.IntRetFte,
+			format: {
+				type: "fixedPoint",
+				precision: ptro_gen_valor_decimales
+			},
+			inputAttr: {
+				style: "width: 100%; text-align:right;",
+			},
+		});
+
+		$("#txtDocumento_RetIva").dxNumberBox(
+		{
+			readOnly: true,
+			value: data.IntRetIva,
+			format: {
+				type: "fixedPoint",
+				precision: ptro_gen_valor_decimales
+			},
+			inputAttr: {
+				style: "width: 100%; text-align:right;",
+			},
+		});
+
+		$("#txtDocumento_AutReteF").dxNumberBox(
+		{
+			readOnly: true,
+			value: data.IntRetCree,
+			format: {
+				type: "fixedPoint",
+				precision: ptro_gen_valor_decimales
+			},
+			inputAttr: {
+				style: "width: 100%; text-align:right;",
+			},
+		});
+
+		$("#txtDocumento_RetIca").dxNumberBox(
+		{
+			readOnly: true,
+			value: data.IntRetIca,
+			format: {
+				type: "fixedPoint",
+				precision: ptro_gen_valor_decimales
+			},
+			inputAttr: {
+				style: "width: 100%; text-align:right;",
+			},
+		});
+
+		$("#txtDocumento_Neto").dxNumberBox(
+		{
+			readOnly: true,
+			value: data.IntNeto,
+			format: {
+				type: "fixedPoint",
+				precision: ptro_gen_valor_decimales
+			},
+			inputAttr: {
+				style: "width: 100%; text-align:right;",
+			},
+		});
+
+		$("#txtDocumento_Valor").dxNumberBox(
+		{
+			readOnly: true,
+			value: data.IntValor,
+			format: {
+				type: "fixedPoint",
+				precision: ptro_gen_valor_decimales
+			},
+			inputAttr: {
+				style: "width: 100%; text-align:right;",
+			},
+		});
+
+		$("#txt_documento_totales_Descuento").dxNumberBox(
+		{
+			readOnly: true,
+			value: data.IntDDescuento,
+			format: {
+				type: "fixedPoint",
+				precision: ptro_gen_valor_decimales
+			},
+			inputAttr: {
+				style: "width: 100%; text-align:right;",
+			},
+		});
+
+		$("#txtDocumento_SubTotal").dxNumberBox(
+		{
+			readOnly: true,
+			value: data.IntSubtotal,
+			format: {
+				type: "fixedPoint",
+				precision: ptro_gen_valor_decimales
+			},
+			inputAttr: {
+				style: "width: 100%; text-align:right;",
+			},
+		});
+
+		$("#txtDocumento_Iva").dxNumberBox(
+		{
+			readOnly: true,
+			value: data.IntIva,
+			format: {
+				type: "fixedPoint",
+				precision: ptro_gen_valor_decimales
+			},
+			inputAttr: {
+				style: "width: 100%; text-align:right;",
+			},
+		});
+
+		$("#txtDocumento_ImpCon").dxNumberBox(
+		{
+			readOnly: true,
+			value: data.IntVrImpuesto1,
+			format: {
+				type: "fixedPoint",
+				precision: ptro_gen_valor_decimales
+			},
+			inputAttr: {
+				style: "width: 100%; text-align:right;",
+			},
+		});
+
+		$("#txtDocumento_Total").dxNumberBox(
+		{
+			readOnly: true,
+			value: data.IntTotal,
+			format: {
+				type: "fixedPoint",
+				precision: ptro_gen_valor_decimales
+			},
+			inputAttr: {
+				style: "width: 100%; text-align:right;",
+			},
+		});
+	}
+
+
+
 	//LLenar Encabezado
 	function LlenarEncabezado_Documento(data) {
 
@@ -3666,7 +3819,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		Set_Documento_CboDocumentoClase(configuracion_transaccion_documento.defecto_Clase);
 		Set_Documento_Pedido("");
 		Set_Documento_transaccion_ref(configuracion_transaccion_documento.defecto_transaccion);
-		
+
 
 		//$('#txt_filtro_Documento_transaccion_ref').val(0);
 		//txt_hgi_Documento_transaccion_ref = 0;
@@ -3983,7 +4136,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			SrvDocumentos.GuardarDetalle(detalle).then(function (data) {
 				consecutivoProducto = 0;
 				ConsultarDetalleProductos(data);
-				LlenarEncabezado_Documento(data);
+				//665347
+				//LlenarEncabezado_Documento(data);
+				llenarSoloTotales(data);
 
 				setTimeout(function () {
 					$('input[accesskey="codigo_producto"]:last').focus();
@@ -3997,7 +4152,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			SrvDocumentos.EditarDetalle(detalle).then(function (data) {
 				var lista_detalles_actualizados = data.detalles;
 				consecutivoProducto = 0;
-				LlenarEncabezado_Documento(data)
+				//665347
+				//LlenarEncabezado_Documento(data)
+				llenarSoloTotales(data);
+
 				documento_detalle_modificado = true;
 				documento_detalle_pendiente = data.detalles;
 				ActualizarGrid(index);
