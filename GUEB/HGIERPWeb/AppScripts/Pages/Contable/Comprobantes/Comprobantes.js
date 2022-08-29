@@ -627,6 +627,14 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 				allowFiltering: false,
 				allowSorting: false,
 			},
+			{
+				caption: "Clase",
+				dataField: "StrLinea",
+				visible: true,
+				width: "150px",
+				allowFiltering: false,
+				allowSorting: false,
+			},
 			//Naturaleza			
 			{
 				caption: "Naturaleza",
@@ -900,6 +908,14 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 			{
 				caption: "RegimenTercero",
 				dataField: "IntRegimenTercero",
+				visible: true,
+				width: "150px",
+				allowFiltering: false,
+				allowSorting: false,
+			},
+			{
+				caption: "Clase",
+				dataField: "StrLinea",
 				visible: true,
 				width: "150px",
 				allowFiltering: false,
@@ -1674,10 +1690,13 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		Set_txtMaestroGestionFormulario_Valor("");
 		$("#txtMaestroGestionFormulario_Resp05").dxTextBox({ value: "" });
 		Set_txtMaestroGestionFormulario_RegimenTercero("");
+		$("#txt_filtro_txtMaestroGestionFormulario_RegimenTercero").val("");
 		Set_txtMaestroGestionFormulario_iva("");
 		Set_txtMaestroGestionFormulario_impuesto1("");
 		Set_txtMaestroGestionFormulario_retfte("");
 		Set_txtMaestroGestionFormulario_clase("");
+		$("#txt_filtro_txtMaestroGestionFormulario_clase").val("");
+		$("#txt_Descripcion_txtMaestroGestionFormulario_clase").val("");
 		Set_txtMaestroGestionFormulario_Naturaleza("");
 		$("#txtMaestroGestionFormulario_Porcentaje").dxNumberBox({ value: "" });
 		Set_txtMaestroGestionFormulario_Cuenta("");

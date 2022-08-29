@@ -382,7 +382,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					documento_obj.Trm = new HGInetFeAPI.ServicioFactura.TasaCambio();
 
 				//***Esta validacion cambia de lugar cuando se habilite los demas campos referencia
-				if ((transaccion.IntDctoRef == 1 || transaccion.IntDocRefDian.Value == 1) && (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode()))
+				if ((transaccion.IntDctoRef == 1 || transaccion.IntDocRefDian.Value == 1) && (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode()))
 				{
 					//valida que tenga un concepto asociado
 					if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() && (string.IsNullOrEmpty(documento.StrConceptoDocAdicional) || documento.StrConceptoDocAdicional.Equals("0")))
