@@ -1,0 +1,123 @@
+﻿<div ng-app="app" ng-controller="ControllerCotizadorEnvios" id="ControllerDireccionesComprador">
+
+	<div class="row">
+
+		<div class="col-md-8">
+
+			<div class="card border border-top-orange-400">
+				<div class="card-header bg-warning-400 text-white header-elements-inline">
+					<h6 class="card-title text-center">Realiza tu Cotización</h6>
+				</div>
+
+				<div class="card-body">
+					<div class="row">
+
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="billing-first-name">Ciudad de Origen</label>
+								<div id="txtCotizacionEnvio_Origen"></div>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="billing-first-name">Ciudad de  Destino</label>
+								<div id="txtCotizacionEnvio_Destino"></div>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="billing-first-name">Alto</label>
+								<div id="txtCotizacionEnvio_Alto"></div>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="billing-first-name">Ancho</label>
+								<div id="txtCotizacionEnvio_Ancho"></div>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="billing-first-name">Largo</label>
+								<div id="txtCotizacionEnvio_Largo"></div>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="billing-first-name">Peso</label>
+								<div id="txtCotizacionEnvio_Peso"></div>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="billing-first-name">Cantidad de Paquetes</label>
+								<div id="txtCotizacionEnvio_CantPaquetes"></div>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="billing-first-name">Valor Declarado por Paquete</label>
+								<div id="txtCotizacionEnvio_VlrDeclarado"></div>
+							</div>
+						</div>
+
+						<div class="col-md-12">
+							<div id="summary_ValidarCotizadorEnvios"></div>
+							<div id="btnCotizarPaquete"></div>
+						</div>
+
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+
+		<div class="col-md-4">
+
+			<div class="card border border-top-orange-400">
+				<div class="card-header bg-warning-400 text-white header-elements-inline">
+					<h6 class="card-title text-center">Cotizaciones</h6>
+				</div>
+
+				<div class="card-body">
+
+					<div ng-repeat="item in CotizacionesAdmin">
+						<div class="media flex-column flex-sm-row mt-0 mb-3">
+							<div class="mr-sm-3 mb-2 mb-sm-0">
+								<div class="card-img-actions">
+									<a href="#">
+										<img src="{{item.deliveryCompanyImgUrl}}" class="img-fluid img-preview rounded" alt="">
+										<span class="card-img-actions-overlay card-img"><i class="icon-play3 icon-2x"></i></span>
+									</a>
+								</div>
+							</div>
+							<div class="media-body">
+								<h6 class="media-title"><a href="#">{{item.deliveryCompanyName}}</a></h6>
+								<ul class="list-inline list-inline-dotted text-muted mb-2">
+									<li class="list-inline-item"><i class="icon-stars"></i> {{item.score}}</li>
+								</ul>
+								{{item.shippingCost | currency:"$"}} - Entrega Estimada: {{item.score}}
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+
+
+
+			</div>
+
+		</div>
+
+	</div>
+
+</div>

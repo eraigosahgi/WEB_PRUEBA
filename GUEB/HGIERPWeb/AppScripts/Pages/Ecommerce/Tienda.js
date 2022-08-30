@@ -1066,7 +1066,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		}
 	}
 
-
 	$rootScope.OcultarPaneles = function () {
 
 		$("#ListaProductosEcommerce").hide();
@@ -1079,10 +1078,12 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		$("#PnlRestablecerClaveComprador").hide();
 		$("#PnlRegistroComprador").hide();
 		$("#PnlMenuComprador").hide();
+		$("#PnlMenuAdmin").hide();
 		$("#PnlMenuMicuenta").hide();
 		$("#PnlMenuMisPedidos").hide();
 		$("#PnlPedidoEnCurso").hide();
 		$("#PnlRegistroDirecciones").hide();
+		$("#PnlCotizadorPaquetes").hide();
 		$("#PnlFormularioPQR").hide();
 	}
 
@@ -1108,11 +1109,32 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		seleccion_session = localStorage.getItem("SeleccionEcommerce");
 
 		if (sessionStorage.getItem("ref_doc") == null && sessionStorage.getItem("ref_doc") == undefined) {
-			if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
-				$("#ListaProductosEcommerce").show();
-			} else {
-				$rootScope.PedidoEnCurso();
-			}
+
+			SrvEcommerceComprador.Obtener(sessionStorage.getItem("IdUser")).then(function (response) {
+				tipo_usuario = response.IntPerfil;
+
+				switch (tipo_usuario) {
+					case 0:
+
+						$('#OpcMenuAdmin').hide();
+						$('#OpcMenuMisPedidos').show();
+
+						if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '') {
+							$("#ListaProductosEcommerce").show();
+						} else {
+							$rootScope.PedidoEnCurso();
+						}
+						break;
+
+					case 1:
+						$('#OpcMenuAdmin').show();
+						$('#OpcMenuMisPedidos').hide();
+						$("#ListaProductosEcommerce").show();
+						break;
+				}
+
+			});
+
 		}
 	}
 
@@ -1504,49 +1526,83 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 	//MENÚ TIENDA
 	$rootScope.CrearMenu = function () {
 
-		$("#PnlMenuComprador").show();
+		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {
+			var tipo_usuario = 0;
 
-		$("#MenuComprador").dxTabs({
-			dataSource: tabs,
-			selectedIndex: 0,
-			onItemClick: function (e) {
+			SrvEcommerceComprador.Obtener(sessionStorage.getItem("IdUser")).then(function (response) {
+				tipo_usuario = response.IntPerfil;
 
-				switch (e.itemData.id) {
+				switch (tipo_usuario) {
 					case 0:
-						$rootScope.CerrarFormulario();
+						$("#PnlMenuComprador").show();
+						$("#MenuComprador").dxTabs({
+							dataSource: tabsMenuComprador,
+							selectedIndex: 0,
+							onItemClick: function (e) {
+								OperacionesMenu(e.itemData.id);
+							}
+						});
 						break;
 
 					case 1:
-						var seleccion_session = localStorage.getItem("SeleccionEcommerce");
-						if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '')
-							LoadSwalBasic('info', 'Notificación', 'Debes seleccionar al menos un producto para continuar.', 'btn btn-info', 'Aceptar');
-						else
-							$rootScope.PedidoEnCurso();
-						break;
-
-					case 2:
-						$rootScope.CargarFormRegistrarComprador();
-						break;
-
-					case 3:
-						$rootScope.CargarFormRegistrarDireccion();
-						break;
-
-					case 4:
-						$rootScope.SolicitarCambioClave();
-						break;
-
-					case 5:
-						$rootScope.CargarPedidosComprador();
-						break;
-
-					case 6:
-						$rootScope.CerrarSesion();
+						$("#PnlMenuAdmin").show();
+						$("#MenuAdmin").dxTabs({
+							dataSource: tabsMenuAdmin,
+							selectedIndex: 0,
+							onItemClick: function (e) {
+								OperacionesMenu(e.itemData.id);
+							}
+						});
 						break;
 				}
-			}
-		});
 
+			});
+		}
+
+	}
+
+	function OperacionesMenu(opcion) {
+		switch (opcion) {
+			case 0:
+				$rootScope.CerrarFormulario();
+				break;
+
+			case 1:
+				var seleccion_session = localStorage.getItem("SeleccionEcommerce");
+				if (seleccion_session == null || seleccion_session == undefined || seleccion_session == '')
+					LoadSwalBasic('info', 'Notificación', 'Debes seleccionar al menos un producto para continuar.', 'btn btn-info', 'Aceptar');
+				else
+					$rootScope.PedidoEnCurso();
+				break;
+
+			case 2:
+				$rootScope.CargarFormRegistrarComprador();
+				break;
+
+			case 3:
+				$rootScope.CargarFormRegistrarDireccion();
+				break;
+
+			case 4:
+				$rootScope.SolicitarCambioClave();
+				break;
+
+			case 5:
+				$rootScope.CargarPedidosComprador();
+				break;
+
+			case 6:
+				$rootScope.CerrarSesion();
+				break;
+
+			case 100:
+				$rootScope.CargarFormCotizador();
+				break;
+
+			case 101:
+
+				break;
+		}
 	}
 
 	//DETALLE COMPRA
@@ -1668,7 +1724,7 @@ var TipoFiltro =
 { Codigo: "2", Texto: 'Descripción' }
 ];
 
-var tabs = [
+var tabsMenuComprador = [
 { id: 0, text: "Tienda", icon: "cart", },
 { id: 1, text: "Pedido En Curso", icon: "tags", },
 { id: 2, text: "Mis Datos", icon: "user", },
@@ -1676,6 +1732,15 @@ var tabs = [
 { id: 4, text: "Seguridad", icon: "mention", },
 { id: 5, text: "Mis Pedidos", icon: "inactivefolder", },
 { id: 6, text: "Cerrar Sesión", icon: "close", }
+];
+
+var tabsMenuAdmin = [
+{ id: 100, text: "Cotizar Envío", icon: "money", },
+{ id: 101, text: "Programar Envío", icon: "exportselected", },
+{ id: 2, text: "Historial de Compras", icon: "inactivefolder", },
+{ id: 2, text: "Mis Datos", icon: "user", },
+{ id: 4, text: "Seguridad", icon: "mention", },
+{ id: 5, text: "Cerrar Sesión", icon: "close", }
 ];
 
 var imagenes_banner = ["../../../assets/img/banner-ecommerce-2.jpg", "../../../assets/img/banner-ecommerce-3.jpg", "../../../assets/img/banner-ecommerce-4.jpg"]

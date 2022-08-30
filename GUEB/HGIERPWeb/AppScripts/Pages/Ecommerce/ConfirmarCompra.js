@@ -6,7 +6,9 @@
 
 	$("#txtConfirmarCompraIdentificacion").dxNumberBox({
 		tabIndex: 10002,
+		disabled: false,
 		value: "",
+		disabled: false,
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
@@ -18,6 +20,7 @@
 
 	$("#txtConfirmarCompraNombres").dxTextBox({
 		tabIndex: 10003,
+		disabled: false,
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
@@ -33,6 +36,7 @@
 
 	$("#txtConfirmarCompraApellidos").dxTextBox({
 		tabIndex: 10004,
+		disabled: false,
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
@@ -48,6 +52,7 @@
 
 	$("#txtConfirmarCompraCorreo").dxTextBox({
 		tabIndex: 10005,
+		disabled: false,
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
@@ -61,8 +66,8 @@
 	});
 
 	$("#txtConfirmarCompraTelefono").dxTextBox({
-
 		tabIndex: 10006,
+		disabled: false,
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
@@ -95,6 +100,11 @@
 		onSelectionChanged: function (e) {
 			descripcion_ciudad = e.selectedItem.Descripcion;
 			$("#txtConfirmarCompraCodigoPostal").dxTextBox({ value: e.selectedItem.Divipola });
+
+			if (sessionStorage.getItem("IdCompra") != undefined || sessionStorage.getItem("IdCompra") != null)
+				GestionarCompra(1);
+
+			$scope.SeleccionEnvio(1, e.selectedItem.Codigo);
 		},
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
@@ -163,75 +173,37 @@
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
-
-				var ObjEcommerceComprador = ({
-					StrTipoId: $("#txtConfirmarCompraTipoIdentificacion").dxSelectBox("instance").option().value,
-					IntIdentificacion: $("#txtConfirmarCompraIdentificacion").dxNumberBox("instance").option().value,
-					StrNombres: $("#txtConfirmarCompraNombres").dxTextBox("instance").option().value,
-					StrApellidos: $("#txtConfirmarCompraApellidos").dxTextBox("instance").option().value,
-					StrMail: $("#txtConfirmarCompraCorreo").dxTextBox("instance").option().value,
-					StrTelefono: $("#txtConfirmarCompraTelefono").dxTextBox("instance").option().value,
-					StrDireccion: $("#txtConfirmarCompraDireccion").dxTextArea("instance").option().value,
-					StrCiudad: $("#txtConfirmarCompraCiudades").dxSelectBox("instance").option().value,
-					StrCodPostal: $("#txtConfirmarCompraCodigoPostal").dxTextBox("instance").option().value,
-					StrDescripcionDepto: descripcion_depto,
-					StrDescripcionCiudad: descripcion_ciudad,
-				});
-
-				var TblEcommerceDoc =
-				{
-					StrDataComprador: JSON.stringify(ObjEcommerceComprador),
-					StrDataCarroCompras: JSON.stringify($scope.SeleccionProductos),
-					StrObservaciones: $("#txtConfirmarCompraObservaciones").dxTextArea("instance").option().value
-				}
-
-				SrvEcommerceDoc.Guardar(TblEcommerceDoc).then(function (data) {
-
-					sessionStorage.setItem("DatosComprador", JSON.stringify(ObjEcommerceComprador));
-
-					//Ocultar panel de botones
-					$("#PnlConfirmarCompraBotonesContinuar").hide();
-					//Guardar Guid en Session
-					sessionStorage.setItem("IdCompra", data.Guid);
-
-					CargarDatosComprador(sessionStorage.getItem("DatosComprador"));
-
-					localStorage.setItem("SeleccionEcommerce", data.StrDataCarroCompras);
-					$rootScope.CargarResumenCarrito();
-
-					lista_seleccion = JSON.parse(data.StrDataCarroCompras);
-					$scope.SeleccionProductos = lista_seleccion;
-					CargarValores(lista_seleccion, true);
-
-				}, function errorCallback(response) {
-					$rootScope.OcultarPaneles();
-					$('#wait').hide();
-					$("#PnlConfirmarCompra").hide();
-					$("#ListaProductosEcommerce").show();
-					localStorage.removeItem("SeleccionEcommerce");
-					$rootScope.CargarResumenCarrito();
-					swal.fire({
-						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-					});
-				});
+				GestionarCompra(0);
 			}
 		}
 	});
 
 	function CargarDatosComprador(objeto) {
 		var ObjEcommerceComprador = JSON.parse(objeto);
-		$("#DivConfirmarCompra_DatosComprador").show();
-		$("#DivConfirmarCompra_DatosEntrega").show();
-		$("#DivConfirmarCompra_Formulario").hide();
+		//$("#DivConfirmarCompra_DatosComprador").show();
+		//$("#DivConfirmarCompra_DatosEntrega").show();
+		//$("#DivConfirmarCompra_Formulario").hide();
 
-		$('#ConfirmarCompra_LblNombreComprador').text(ObjEcommerceComprador.StrNombres + " " + ObjEcommerceComprador.StrApellidos);
+		/*$('#ConfirmarCompra_LblNombreComprador').text(ObjEcommerceComprador.StrNombres + " " + ObjEcommerceComprador.StrApellidos);
 		$('#ConfirmarCompra_LblIdComprador').text(ObjEcommerceComprador.StrTipoId + " " + ObjEcommerceComprador.IntIdentificacion);
 		$('#ConfirmarCompra_LblTelComprador').text(ObjEcommerceComprador.StrTelefono);
 		$('#ConfirmarCompra_LblEmailComprador').text(ObjEcommerceComprador.StrMail);
 
 		$('#ConfirmarCompra_LblDireccionComprador').text(ObjEcommerceComprador.StrDireccion);
 		$('#ConfirmarCompra_LblDeptoComprador').text(ObjEcommerceComprador.StrDescripcionDepto);
-		$('#ConfirmarCompra_LblCiudadComprador').text(ObjEcommerceComprador.StrDescripcionCiudad);
+		$('#ConfirmarCompra_LblCiudadComprador').text(ObjEcommerceComprador.StrDescripcionCiudad);*/
+
+		$("#PnlConfirmarCompraBotonesContinuar").hide();
+		$("#txtConfirmarCompraTipoIdentificacion").dxSelectBox({ value: ObjEcommerceComprador.StrTipoId, disabled: true }),
+		$("#txtConfirmarCompraIdentificacion").dxNumberBox({ value: ObjEcommerceComprador.IntIdentificacion, disabled: true }),
+		$("#txtConfirmarCompraNombres").dxTextBox({ value: ObjEcommerceComprador.StrNombres, disabled: true }),
+		$("#txtConfirmarCompraApellidos").dxTextBox({ value: ObjEcommerceComprador.StrApellidos, disabled: true }),
+		$("#txtConfirmarCompraCorreo").dxTextBox({ value: ObjEcommerceComprador.StrMail, disabled: true }),
+		$("#txtConfirmarCompraTelefono").dxTextBox({ value: ObjEcommerceComprador.StrTelefono, disabled: true }),
+		$("#txtConfirmarCompraDireccion").dxTextArea({ value: ObjEcommerceComprador.StrDireccion }),
+		$("#txtConfirmarCompraDepartamento").dxSelectBox({ value: ObjEcommerceComprador.IntCodDepartamento }),
+		$("#txtConfirmarCompraCiudades").dxSelectBox({ value: ObjEcommerceComprador.StrCiudad }),
+		$("#txtConfirmarCompraCodigoPostal").dxTextBox({ value: ObjEcommerceComprador.StrCodPostal }),
 
 		$("#DivConfirmarCompra_SeleccionarEnvio").show();
 		CargarDatosEnvio();
@@ -312,8 +284,6 @@
 		seleccion_session = localStorage.getItem("SeleccionEcommerce");
 
 		if (sessionStorage.getItem("IdCompra") == undefined || sessionStorage.getItem("IdCompra") == null) {
-			$("#DivConfirmarCompra_DatosComprador").hide();
-			$("#DivConfirmarCompra_DatosEntrega").hide();
 			$("#DivConfirmarCompra_SeleccionarEnvio").hide();
 			$("#DivConfirmarCompra_Formulario").show();
 		} else {
@@ -450,15 +420,20 @@
 			$("#ConfirmarCompra_VlrEnvio").show();
 		} else {
 			$("#ConfirmarCompra_VlrEnvio").hide();
-			$("#DivConfirmarCompra_SeleccionarEnvio").hide();			
+			$("#DivConfirmarCompra_SeleccionarEnvio").hide();
 		}
 	}
 
-	$scope.SeleccionEnvio = function (tipo_seleccion) {
+	$scope.SeleccionEnvio = function (tipo_seleccion, ciudad_destino) {
+
+		if (ciudad_destino == undefined)
+			ciudad_destino = "";
 
 		valor_envio = 0;
 		$scope.DescripcionTipoEnvio = "";
-		sessionStorage.setItem("TipoEntrega", tipo_seleccion)
+
+		if (ciudad_destino == null)
+			sessionStorage.setItem("TipoEntrega", tipo_seleccion)
 
 		if (tipo_seleccion == 0) {
 			valor_envio = 0;
@@ -471,7 +446,10 @@
 			CargarValores(lista_seleccion, false);
 
 		} else {
-			SrvEnvios.CotizarEnvio(localStorage.getItem("SeleccionEcommerce"), sessionStorage.getItem("IdCompra"), 1).then(function (data) {
+
+			var id_compra = (sessionStorage.getItem("IdCompra") == undefined || sessionStorage.getItem("IdCompra") == null) ? "00000000-0000-0000-0000-000000000000" : sessionStorage.getItem("IdCompra");
+
+			SrvEnvios.CotizarEnvio(localStorage.getItem("SeleccionEcommerce"), id_compra, 1, ciudad_destino).then(function (data) {
 				valor_envio = data.shippingCost;
 
 				$scope.DescripcionTipoEnvio = "(Envío a Domicilio)";
@@ -482,8 +460,9 @@
 				CargarValores(lista_seleccion, false);
 
 			}, function errorCallback(response) {
-				$("#btnIniciarPago").dxButton({ visible: false });
-				$("#BtnCancelarPago").dxButton({ visible: false });
+				sessionStorage.removeItem("TipoEntrega");
+				//$("#btnIniciarPago").dxButton({ visible: false });
+				//$("#BtnCancelarPago").dxButton({ visible: false });
 			});
 		}
 
@@ -498,6 +477,87 @@
 	$scope.CerrarConfirmacion = function () {
 		$rootScope.OcultarPaneles();
 		$("#ListaProductosEcommerce").show();
+	}
+
+	function GestionarCompra(tipo_operacion) {
+		var ObjEcommerceComprador = ({
+			StrTipoId: $("#txtConfirmarCompraTipoIdentificacion").dxSelectBox("instance").option().value,
+			IntIdentificacion: $("#txtConfirmarCompraIdentificacion").dxNumberBox("instance").option().value,
+			StrNombres: $("#txtConfirmarCompraNombres").dxTextBox("instance").option().value,
+			StrApellidos: $("#txtConfirmarCompraApellidos").dxTextBox("instance").option().value,
+			StrMail: $("#txtConfirmarCompraCorreo").dxTextBox("instance").option().value,
+			StrTelefono: $("#txtConfirmarCompraTelefono").dxTextBox("instance").option().value,
+			StrDireccion: $("#txtConfirmarCompraDireccion").dxTextArea("instance").option().value,
+			StrCiudad: $("#txtConfirmarCompraCiudades").dxSelectBox("instance").option().value,
+			StrCodPostal: $("#txtConfirmarCompraCodigoPostal").dxTextBox("instance").option().value,
+			StrDescripcionDepto: descripcion_depto,
+			StrDescripcionCiudad: descripcion_ciudad,
+			IntCodDepartamento: $("#txtConfirmarCompraDepartamento").dxSelectBox("instance").option().value,
+		});
+
+		var TblEcommerceDoc =
+		{
+			Guid: (sessionStorage.getItem("IdCompra") == undefined || sessionStorage.getItem("IdCompra") == null) ? "00000000-0000-0000-0000-000000000000" : sessionStorage.getItem("IdCompra"),
+			StrDataComprador: JSON.stringify(ObjEcommerceComprador),
+			StrDataCarroCompras: JSON.stringify($scope.SeleccionProductos),
+			StrObservaciones: $("#txtConfirmarCompraObservaciones").dxTextArea("instance").option().value
+		}
+
+		//INSERTAR
+		if (tipo_operacion == 0) {
+			SrvEcommerceDoc.Guardar(TblEcommerceDoc).then(function (data) {
+
+				sessionStorage.setItem("DatosComprador", JSON.stringify(ObjEcommerceComprador));
+
+				//Ocultar panel de botones
+				$("#PnlConfirmarCompraBotonesContinuar").hide();
+				//Guardar Guid en Session
+				sessionStorage.setItem("IdCompra", data.Guid);
+
+				if (sessionStorage.getItem("ManejaEnvio") == "true" && sessionStorage.getItem("EnvioGratis") == "false") {
+					sessionStorage.setItem("TipoEntrega", 1);
+				}
+
+				$scope.SeleccionEnvio(1, $("#txtConfirmarCompraCiudades").dxSelectBox("instance").option().value);
+
+				CargarDatosComprador(sessionStorage.getItem("DatosComprador"));
+
+				localStorage.setItem("SeleccionEcommerce", data.StrDataCarroCompras);
+				$rootScope.CargarResumenCarrito();
+
+				lista_seleccion = JSON.parse(data.StrDataCarroCompras);
+				$scope.SeleccionProductos = lista_seleccion;
+				CargarValores(lista_seleccion, true);
+
+			}, function errorCallback(response) {
+				$rootScope.OcultarPaneles();
+				$('#wait').hide();
+				$("#PnlConfirmarCompra").hide();
+				$("#ListaProductosEcommerce").show();
+				localStorage.removeItem("SeleccionEcommerce");
+				$rootScope.CargarResumenCarrito();
+				swal.fire({
+					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
+			});
+		}
+			//ACTUALIZAR
+		else if (tipo_operacion == 1) {
+			SrvEcommerceDoc.Actualizar(TblEcommerceDoc).then(function (data) {
+
+			}, function errorCallback(response) {
+				$rootScope.OcultarPaneles();
+				$('#wait').hide();
+				$("#PnlConfirmarCompra").hide();
+				$("#ListaProductosEcommerce").show();
+				localStorage.removeItem("SeleccionEcommerce");
+				$rootScope.CargarResumenCarrito();
+				swal.fire({
+					title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+				});
+			});
+		}
+
 	}
 
 });

@@ -325,6 +325,7 @@
     <Content Include="scripts\vectormap-utils\dx.vectormaputils.js" />
     <Content Include="scripts\vectormap-utils\dx.vectormaputils.node.js" />
     <Content Include="Views\HGIServiciosWeb\Default.aspx" />
+    <Content Include="Views\HGIStore\Account.aspx" />
     <Content Include="Views\Informes.aspx" />
     <Content Include="Views\Query.aspx" />
     <Content Include="Views\ReportDesignerWeb.aspx" />
@@ -492,6 +493,13 @@
     </Compile>
     <Compile Include="Views\HGIServiciosWeb\Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\HGIStore\Account.aspx.cs">
+      <DependentUpon>Account.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Views\HGIStore\Account.aspx.designer.cs">
+      <DependentUpon>Account.aspx</DependentUpon>
     </Compile>
     <Compile Include="Views\Informes.aspx.cs">
       <DependentUpon>Informes.aspx</DependentUpon>

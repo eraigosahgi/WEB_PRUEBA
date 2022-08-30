@@ -91,7 +91,7 @@ namespace HGICtrlAdministrativo
 		/// <param name="id_asociado"></param>
 		/// <param name="tipo_dependencia"></param>
 		/// <returns></returns>
-		public quoteShippingResponse CotizarEnvio(List<ProductoEcommerce> carro_de_compras, Guid id_asociado, short tipo_dependencia)
+		public quoteShippingResponse CotizarEnvio(List<ProductoEcommerce> carro_de_compras, Guid id_asociado, short tipo_dependencia, string ciudad_destino)
 		{
 			try
 			{
@@ -283,19 +283,27 @@ namespace HGICtrlAdministrativo
 				TblEcommerceComprador datos_comprador = null;
 				TblEcommerceComprador datos_tercero = null;
 				TblEcommerceDoc datos_compra = null;
+
 				if (tipo_dependencia == 1)
 				{
 					//Obtiene el comprador.
 					Ctrl_EcommerceDoc ctrl_ecommercedoc = new Ctrl_EcommerceDoc(autenticacion);
 					datos_compra = ctrl_ecommercedoc.Consultar(id_asociado);
 
-					if (!string.IsNullOrWhiteSpace(datos_compra.StrDataComprador))
+					if (string.IsNullOrWhiteSpace(ciudad_destino))
 					{
-						datos_comprador = JsonConvert.DeserializeObject<TblEcommerceComprador>(datos_compra.StrDataComprador);
-						codigo_ciudad_destino = datos_comprador.StrCiudad;
+						if (!string.IsNullOrWhiteSpace(datos_compra.StrDataComprador))
+						{
+							datos_comprador = JsonConvert.DeserializeObject<TblEcommerceComprador>(datos_compra.StrDataComprador);
+							codigo_ciudad_destino = datos_comprador.StrCiudad;
+						}
+						else
+							throw new ApplicationException("No se encontró un comprador asociado.");
 					}
 					else
-						throw new ApplicationException("No se encontró un comprador asociado.");
+					{
+						codigo_ciudad_destino = ciudad_destino;
+					}
 				}
 				else
 				{
@@ -315,7 +323,6 @@ namespace HGICtrlAdministrativo
 
 				//Obtiene la api key de la plataforma y cotiza el envio.
 				Cl_MiPaquete cl_envio = new Cl_MiPaquete();
-				ApiKeyResponse api_key = cl_envio.GenerarApiKey(Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios"));
 
 				List<quoteShippingResponse> lista_cotizaciones = new List<quoteShippingResponse>();
 				int prioridad_envio = datos_empresa.IntPreferenciaTransportadora;
@@ -325,7 +332,7 @@ namespace HGICtrlAdministrativo
 					lista_paquetes[i].originLocationCode = originLocationCode;
 					lista_paquetes[i].destinyLocationCode = destinyLocationCode;
 
-					List<quoteShippingResponse> response = cl_envio.quoteShipping(api_key, lista_paquetes[i]);
+					List<quoteShippingResponse> response = cl_envio.quoteShipping(Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios"), lista_paquetes[i]);
 
 					if (response != null && response.Count > 0)
 					{
@@ -349,21 +356,25 @@ namespace HGICtrlAdministrativo
 								break;
 						}
 
-						TblEcommerceEntrega datos_entrega = new TblEcommerceEntrega();
-						datos_entrega.IdComprador = (tipo_dependencia == 1) ? datos_compra.GuidComprador.Value : datos_tercero.Guid;
-						datos_entrega.StrDireccionComprador = null;
-						datos_entrega.IdEcommerceDoc = id_asociado;
-						datos_entrega.IdTransportadora = item_filtro.deliveryCompanyId;
-						datos_entrega.IntTipoDependencia = tipo_dependencia;
-						datos_entrega.StrItemsAsociados = JsonConvert.SerializeObject(productos_asociados[i]);
-						datos_entrega.StrTelefono = (tipo_dependencia == 1) ? datos_comprador.StrTelefono : datos_tercero.StrTelefono;
-						datos_entrega.StrDireccionComprador = (tipo_dependencia == 1) ? datos_comprador.StrDireccion : datos_tercero.StrDireccion;
-						datos_entrega.IntValorFlete = item_filtro.shippingCost;
-						datos_entrega.StrGuiaTransportadora = string.Empty;
-						datos_entrega.StrNumeroGuia = string.Empty;
-						datos_entrega.DatFechaEntrega = DateTime.Now;
-						datos_entrega.DatEntregaEstimada = DateTime.Now;
-						Insertar(datos_entrega);
+						if (string.IsNullOrWhiteSpace(ciudad_destino))
+						{
+							TblEcommerceEntrega datos_entrega = new TblEcommerceEntrega();
+							datos_entrega.IdComprador = (tipo_dependencia == 1) ? ((datos_compra.GuidComprador.HasValue) ? datos_compra.GuidComprador.Value : Guid.Empty) : datos_tercero.Guid;
+							datos_entrega.StrDireccionComprador = null;
+							datos_entrega.IdEcommerceDoc = id_asociado;
+							datos_entrega.IdTransportadora = item_filtro.deliveryCompanyId;
+							datos_entrega.IntTipoDependencia = tipo_dependencia;
+							datos_entrega.StrItemsAsociados = JsonConvert.SerializeObject(productos_asociados[i]);
+							datos_entrega.StrTelefono = (tipo_dependencia == 1) ? datos_comprador.StrTelefono : datos_tercero.StrTelefono;
+							datos_entrega.StrDireccionComprador = (tipo_dependencia == 1) ? datos_comprador.StrDireccion : datos_tercero.StrDireccion;
+							datos_entrega.IntValorFlete = item_filtro.shippingCost;
+							datos_entrega.StrGuiaTransportadora = string.Empty;
+							datos_entrega.StrNumeroGuia = string.Empty;
+							datos_entrega.DatFechaEntrega = DateTime.Now;
+							datos_entrega.DatEntregaEstimada = DateTime.Now;
+							Insertar(datos_entrega);
+						}
+
 					}
 					else
 					{
@@ -394,6 +405,72 @@ namespace HGICtrlAdministrativo
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
+
+		public List<quoteShippingResponse> CotizadorPaquetes(quoteShipping datos_cotizacion)
+		{
+			try
+			{
+				double min_dimensiones = Convert.ToDouble(Cl_InfoConfiguracionServer.ObtenerAppSettings("EnviosMinDimensiones")), max_dimensiones = Convert.ToDouble(Cl_InfoConfiguracionServer.ObtenerAppSettings("EnviosMaxDimensiones"));
+				double min_peso = Convert.ToDouble(Cl_InfoConfiguracionServer.ObtenerAppSettings("EnviosMinPeso")), max_peso = Convert.ToDouble(Cl_InfoConfiguracionServer.ObtenerAppSettings("EnviosMaxPeso"));
+				double min_vlr_declarado = Convert.ToDouble(Cl_InfoConfiguracionServer.ObtenerAppSettings("EnviosMinVlrDeclarado")), max_vlr_declarado = Convert.ToDouble(Cl_InfoConfiguracionServer.ObtenerAppSettings("EnviosMaxVlrDeclarado"));
+
+				if (datos_cotizacion.height > max_dimensiones)
+					throw new ApplicationException(string.Format("Alto máximo permitido {0}", max_dimensiones));
+
+				if (datos_cotizacion.length > max_dimensiones)
+					throw new ApplicationException(string.Format("Largo máximo permitido {0}", max_dimensiones));
+
+				if (datos_cotizacion.width > max_dimensiones)
+					throw new ApplicationException(string.Format("Ancho máximo permitido {0}", max_dimensiones));
+
+				if (datos_cotizacion.weight > max_peso)
+					throw new ApplicationException(string.Format("Peso máximo permitido {0}", max_peso));
+
+				if (datos_cotizacion.declaredValue > max_vlr_declarado)
+					throw new ApplicationException(string.Format("Valor Declarado máximo permitido {0}", max_vlr_declarado));
+
+				//APROXIMA LAS MEDIDAS AL VALOR MINIMO PERMITIDO, CUANDO NO SE CUMPLE LA CONDICIÓN
+				if (datos_cotizacion.height < min_dimensiones)
+					datos_cotizacion.height = Convert.ToInt32(min_dimensiones);
+
+				if (datos_cotizacion.length < min_dimensiones)
+					datos_cotizacion.length = Convert.ToInt32(min_dimensiones);
+
+				if (datos_cotizacion.width < min_dimensiones)
+					datos_cotizacion.width = Convert.ToInt32(min_dimensiones);
+
+				if (datos_cotizacion.weight < min_peso)
+					datos_cotizacion.weight = min_dimensiones;
+
+				if (datos_cotizacion.declaredValue < min_vlr_declarado)
+					datos_cotizacion.declaredValue = min_vlr_declarado;
+
+				datos_cotizacion.saleValue = datos_cotizacion.declaredValue;
+
+				Ctrl_Ciudades ctrl_ciudades = new Ctrl_Ciudades(autenticacion);
+				TblCiudades datos_ciudad_origen = ctrl_ciudades.Consultar(datos_cotizacion.originLocationCode);
+				datos_cotizacion.originLocationCode = string.Format("{0}{1}", datos_ciudad_origen.StrDivipola, datos_ciudad_origen.StrCentroPoblado);
+
+				TblCiudades datos_ciudad_destino = ctrl_ciudades.Consultar(datos_cotizacion.destinyLocationCode);
+				datos_cotizacion.destinyLocationCode = string.Format("{0}{1}", datos_ciudad_destino.StrDivipola, datos_ciudad_destino.StrCentroPoblado);
+
+
+				Cl_MiPaquete cl_envio = new Cl_MiPaquete();
+				List<quoteShippingResponse> response = cl_envio.quoteShipping(Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios"), datos_cotizacion);
+
+				return response;
+
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		#endregion
+
+
+		#region Programar Envío
 
 		#endregion
 

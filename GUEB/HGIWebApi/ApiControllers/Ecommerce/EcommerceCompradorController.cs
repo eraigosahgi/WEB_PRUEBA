@@ -50,8 +50,56 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 					respuesta.StrNombres,
 					respuesta.StrTelefono,
 					respuesta.StrTipoId,
+					respuesta.IntPerfil,
 					StrDepartamento = (datos_divipola != null) ? datos_divipola.StrDepartamento : string.Empty
 				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/EcommerceComprador/Obtener")]
+		public HttpResponseMessage Obtener(string tipo_identificacion, string identificacion)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
+				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.Consultar(tipo_identificacion, identificacion);
+
+				object response = null;
+
+				if (respuesta != null)
+				{
+					response = new
+					{
+						respuesta.BitValidadoMail,
+						respuesta.BitValidadoTercero,
+						respuesta.DatFecha,
+						respuesta.Guid,
+						respuesta.IntIdentificacion,
+						respuesta.StrApellidos,
+						respuesta.StrCiudad,
+						respuesta.StrClave,
+						respuesta.StrCodClave,
+						respuesta.StrCodPostal,
+						respuesta.StrDireccion,
+						respuesta.StrMail,
+						respuesta.StrNombres,
+						respuesta.StrTelefono,
+						respuesta.StrTipoId,
+						respuesta.IntPerfil,
+					};
+				}
 
 				return Request.CreateResponse(HttpStatusCode.OK, response);
 			}
@@ -97,6 +145,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 					respuesta.StrNombres,
 					respuesta.StrTelefono,
 					respuesta.StrTipoId,
+					respuesta.IntPerfil,
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, response);
@@ -144,6 +193,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 					respuesta.StrNombres,
 					respuesta.StrTelefono,
 					respuesta.StrTipoId,
+					respuesta.IntPerfil,
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, response);
@@ -234,6 +284,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 					respuesta.StrNombres,
 					respuesta.StrTelefono,
 					respuesta.StrTipoId,
+					respuesta.IntPerfil,
 				};
 
 
@@ -276,6 +327,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 					respuesta.StrNombres,
 					respuesta.StrTelefono,
 					respuesta.StrTipoId,
+					respuesta.IntPerfil,
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, response);
@@ -317,6 +369,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 					respuesta.StrNombres,
 					respuesta.StrTelefono,
 					respuesta.StrTipoId,
+					respuesta.IntPerfil,
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, response);
@@ -349,7 +402,43 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			}
 		}
 
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/EcommerceComprador/ValidarComoTercero")]
+		public HttpResponseMessage ValidarComoTercero(string tipo_identificacion, string identificacion)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
 
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
+				TblTerceros datos_tercero = ctrl_ecommerce_doc.ValidarComoTercero(tipo_identificacion, identificacion);
+
+				var response = new
+				{
+					datos_tercero.StrTipoId,
+					datos_tercero.IntIdentificacion,
+					datos_tercero.IntDv,
+					datos_tercero.StrNombre,
+					datos_tercero.StrApellido1,
+					datos_tercero.StrTelefono,
+					datos_tercero.StrMail,
+					datos_tercero.StrDireccion,
+					datos_tercero.StrCodPostal,
+					datos_tercero.StrCiudad,
+					datos_tercero.DatFechaAct,
+					datos_tercero.DatFechaActEstado,
+				};
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 	}
 
 	public class ObjetoAuthComprador

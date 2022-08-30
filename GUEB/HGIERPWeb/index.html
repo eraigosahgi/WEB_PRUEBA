@@ -76,7 +76,7 @@
 	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/MisPedidos.js?vjs2020709"></script>
 	<script src="../../../AppScripts/Pages/Ecommerce/MenuComprador/DireccionesComprador.js?vjs2020709"></script>
 	<script src="../../../AppScripts/Pages/Ecommerce/FormularioPQR.js?vjs2020709"></script>
-
+	<script src="../../../AppScripts/Pages/Ecommerce/MenuAdmin/CotizarEnvios.js?vjs2020709"></script>
 
 	<script src="../../../AppScripts/Services/Interceptor.js?vjs2020709"></script>
 	<script src="../../../AppScripts/Services/General/SrvComboTabla.js?vjs2020709"></script>
@@ -158,7 +158,8 @@
 
 									<div class="dropdown-menu dropdown-menu-right">
 										<a href="#" class="dropdown-item" data-ng-click="CargarFormRegistrarComprador();"><i class="icon-vcard"></i>Mis Datos</a>
-										<a href="#" class="dropdown-item" data-ng-click="CargarPedidosComprador();"><i class="icon-paste2"></i>Mis Pedidos</a>
+										<a id="OpcMenuMisPedidos" href="#" class="dropdown-item" data-ng-click="CargarPedidosComprador();"><i class="icon-paste2"></i>Mis Pedidos</a>
+										<a id="OpcMenuAdmin" href="#" class="dropdown-item" data-ng-click="CargarFormCotizador()"><i class="icon-paste2"></i>Administración</a>
 										<div class="dropdown-divider"></div>
 										<a href="#" class="dropdown-item" data-ng-click="CerrarSesion();"><i class="icon-switch"></i>Cerrar Sesión</a>
 									</div>
@@ -235,6 +236,13 @@
 							<div id="MenuComprador"></div>
 						</div>
 					</div>
+
+					<div id="PnlMenuAdmin" class="card-box text-center" style="display:none;">
+						<div class="row">
+							<div id="MenuAdmin"></div>
+						</div>
+					</div>
+
 				</div>
 			</div>
 		</div>
@@ -555,6 +563,13 @@
 		</div>
 
 		<!-- /Páginas Menú Comprador -->
+
+		<!-- Páginas Menú Admin -->
+		<div id="PnlCotizadorPaquetes" class="card-box" style="margin-left: 8%;margin-right: 8%; display:none;">
+			<div data-ng-include="'/Views/Pages/Ecommerce/MenuAdmin/CotizadorPaquetes.html'"></div>
+		</div>
+		<!-- /Páginas Menú Admin -->
+
 		<!-- Páginas Adicionales -->
 
 		<div id="PnlFormularioPQR" class="card-box" style="margin-left: 8%;margin-right: 8%; margin-top:1%; display:none;">

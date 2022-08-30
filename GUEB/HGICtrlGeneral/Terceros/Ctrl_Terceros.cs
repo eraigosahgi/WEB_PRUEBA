@@ -197,7 +197,7 @@ namespace HGICtrlGeneral.Terceros
 
 				objeto = Convertir(objeto);
 
-				if (this.autenticacion.App_Codigo == 25)
+				if (this.autenticacion.App_Codigo == 25 || this.autenticacion.App_Codigo == 30)
 				{
 
 
@@ -206,7 +206,7 @@ namespace HGICtrlGeneral.Terceros
 					objeto.IntTEstado = 1;
 					objeto.StrActividadEco = "01";
 
-					if (autenticacion.App_Edicion_Codigo == 1)
+					if (autenticacion.App_Edicion_Codigo == 1 || this.autenticacion.App_Codigo == 30)
 					{
 
 						objeto.StrSucursal = "0";

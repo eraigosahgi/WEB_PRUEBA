@@ -598,6 +598,26 @@ namespace HGICtrlAdministrativo.Ecommerce
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+				Ctrl_EcommerceComprador ctrl_comprador = new Ctrl_EcommerceComprador(autenticacion);
+
+				TblEcommerceComprador datos_comprador_json = JsonConvert.DeserializeObject<TblEcommerceComprador>(objeto.StrDataComprador);
+				TblEcommerceComprador datos_comprador = ctrl_comprador.Consultar(datos_comprador_json.StrTipoId, datos_comprador_json.IntIdentificacion);
+
+				if (datos_comprador != null)
+				{
+					objeto.GuidComprador = (datos_comprador != null) ? datos_comprador.Guid : Guid.NewGuid();
+					datos_comprador.StrDireccion = datos_comprador_json.StrDireccion;
+					datos_comprador.StrTelefono = datos_comprador_json.StrTelefono;
+					datos_comprador.StrCiudad = datos_comprador_json.StrCiudad;
+					datos_comprador.StrCodPostal = datos_comprador_json.StrCodPostal;
+					ctrl_comprador.Actualizar(datos_comprador);
+				}				
+
+				TblEcommerceDoc datos_compra = Consultar(objeto.Guid);
+				datos_compra.StrDataCarroCompras = objeto.StrDataCarroCompras;
+				datos_compra.GuidComprador = objeto.GuidComprador;
+				datos_compra.StrDataCarroCompras = objeto.StrDataCarroCompras;
+
 				objeto_retorno = this.Edit(objeto);
 
 				return objeto_retorno;

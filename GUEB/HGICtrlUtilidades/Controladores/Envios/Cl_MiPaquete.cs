@@ -337,10 +337,12 @@ namespace HGICtrlUtilidades
 		/// Cotización de envío
 		/// </summary>
 		/// <returns></returns>
-		public List<quoteShippingResponse> quoteShipping(ApiKeyResponse datos_acceso, quoteShipping datos_peticion)
+		public List<quoteShippingResponse> quoteShipping(string ruta_plataforma_servicios, quoteShipping datos_peticion)
 		{
 			try
 			{
+				ApiKeyResponse datos_acceso = GenerarApiKey(ruta_plataforma_servicios);
+
 				List<quoteShippingResponse> datos_respuesta = new List<quoteShippingResponse>();
 
 				string url_peticion = string.Format("{0}/quoteShipping", datos_acceso.URL).Replace("//quoteShipping", "/quoteShipping");

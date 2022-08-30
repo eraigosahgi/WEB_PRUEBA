@@ -1,5 +1,6 @@
 ﻿using HGICtrlGeneral;
 using HGICtrlGeneral.Correos;
+using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
@@ -8,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.Serialization.Formatters.Binary;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -29,6 +31,12 @@ namespace HGICtrlAdministrativo.Ecommerce
 			public string Departamento { get; set; }
 			public string Ciudad { get; set; }
 			public string Direccion { get; set; }
+		}
+
+		public class Validarcuenta {
+			public string IdEmpresa { get; set; }
+			public string CorreoComprador { get; set; }
+			public string CodValidacion { get; set; }
 		}
 
 		#region Constructores 
@@ -157,10 +165,10 @@ namespace HGICtrlAdministrativo.Ecommerce
 				if (tbl_comprador_correo != null)
 					throw new ApplicationException(string.Format("El Correo Electrónico {0} ya se encuentra registrado en nuestra plataforma.", objeto.StrMail));
 
-
 				objeto.StrClave = Cl_Seguridad.Encripta(objeto.StrClave);
 				objeto.DatFecha = Cl_Fecha.GetFecha();
 				objeto.Guid = Guid.NewGuid();
+				objeto.IntPerfil = 0;
 				objeto_retorno = this.Add(objeto);
 
 				//Almacena la dirección del comprador en la tabla de direcciones
@@ -374,6 +382,9 @@ namespace HGICtrlAdministrativo.Ecommerce
 				if (datos == null)
 					throw new ApplicationException("El código de verificación no existe o ha caducado.");
 
+				if (datos.BitValidadoMail)
+					throw new ApplicationException("Tu cuenta ya ha sido validada.");
+
 				datos.BitValidadoMail = true;
 				datos.StrCodClave = string.Empty;
 
@@ -456,6 +467,60 @@ namespace HGICtrlAdministrativo.Ecommerce
 			}
 		}
 
+
+		public TblTerceros ValidarComoTercero(string tipo_identificacion, string identificacion)
+		{
+			try
+			{
+				//Valida la existencia del comprador.
+				TblEcommerceComprador datos_comprador = Consultar(tipo_identificacion, identificacion);
+
+				if (datos_comprador == null)
+					throw new ApplicationException(string.Format("El comprador con identificación {0}-{1} no se encuentra registrado.", tipo_identificacion, identificacion));
+
+				datos_comprador.BitValidadoTercero = true;
+
+				//Valida si el tercero ya se encuentra registrado.
+				Ctrl_Terceros ctrl_terceros = new Ctrl_Terceros(autenticacion);
+				TblTerceros datos_tercero = ctrl_terceros.Consultar(tipo_identificacion, identificacion);
+
+				if (datos_tercero != null)
+				{
+					Actualizar(datos_comprador);
+					throw new ApplicationException(string.Format("El Tercero con identificación {0}-{1} ya se encuentra registrado.", tipo_identificacion, identificacion));
+				}
+
+				//Construye el objeto del tercero
+				datos_tercero = new TblTerceros();
+				datos_tercero.IntTipoPersona = 1;
+				datos_tercero.StrTipoId = datos_comprador.StrTipoId;
+				datos_tercero.StrIdTercero = datos_comprador.IntIdentificacion;
+				datos_tercero.IntIdentificacion = datos_comprador.IntIdentificacion;
+				datos_tercero.StrNombre = datos_comprador.StrNombres;
+				datos_tercero.StrApellido1 = datos_comprador.StrApellidos;
+				datos_tercero.StrTelefono = datos_comprador.StrTelefono;
+				datos_tercero.StrMail = datos_comprador.StrMail;
+				datos_tercero.StrDireccion = datos_comprador.StrDireccion;
+				datos_tercero.StrCodPostal = datos_comprador.StrCodPostal;
+				datos_tercero.StrCiudad = datos_comprador.StrCiudad;
+				datos_tercero.DatFechaAct = Cl_Fecha.GetFecha();
+				datos_tercero.DatFechaActEstado = Cl_Fecha.GetFecha();
+
+				//Inserta el tercero en base de datos.
+				ctrl_terceros.Insertar(datos_tercero);
+
+				//Actualiza el comprador indicando que ya fue validado como tercero.
+
+				Actualizar(datos_comprador);
+
+				return datos_tercero;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
 		#endregion
 
 		#region Correos
@@ -469,6 +534,9 @@ namespace HGICtrlAdministrativo.Ecommerce
 			try
 			{
 				TblEcommerceComprador datos = ConsultarPorCorreo(correo_comprador);
+				if (datos.BitValidadoMail)
+					throw new ApplicationException("Tu cuenta ya ha sido validada.");
+
 				NotificacionCodigoVerificacion(datos);
 
 				return true;
@@ -515,6 +583,19 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 						contenido_html = contenido_html.Replace("{CompradorNombre}", tbl_comprador.StrNombres);
 						contenido_html = contenido_html.Replace("{CodigoVerificacion}", codigo_verificacion);
+
+						Validarcuenta datos_validar_cuenta = new Validarcuenta();
+						datos_validar_cuenta.IdEmpresa = autenticacion.Empresa_Identificacion;
+						datos_validar_cuenta.CorreoComprador = tbl_comprador.StrMail;
+						datos_validar_cuenta.CodValidacion = codigo_verificacion;
+
+						string json_validar_cuenta = JsonConvert.SerializeObject(datos_validar_cuenta);
+						byte[] bytes_validar_cuenta = Encoding.Default.GetBytes(json_validar_cuenta);
+
+						string ruta_validacion = string.Format("{0}/Views/HGIStore/Account.aspx?account={1}", autenticacion.Ip_Servicios, Convert.ToBase64String(bytes_validar_cuenta));
+
+						contenido_html = contenido_html.Replace("{UrlValidarCuentaStore}", ruta_validacion);
+
 						contenido_html = contenido_html.Replace("{EmpresaRazonSocial}", tbl_empresas.StrEmpresa);
 
 						string asunto_envio = "Verifica tu cuenta";

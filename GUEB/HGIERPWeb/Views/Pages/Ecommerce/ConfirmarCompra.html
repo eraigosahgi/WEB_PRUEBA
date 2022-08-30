@@ -8,6 +8,40 @@
 
 		<div class="col-md-7">
 
+			<div id="DivConfirmarCompra_SeleccionarEnvio">
+
+				<div class="text-center">
+					<h5>Método de Entrega</h5>
+				</div>
+
+				<div class="row">
+					<div class="col-md-6" id="DivConfirmarCompra_RecogerTienda">
+						<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" data-ng-click="SeleccionEnvio(0)" style="cursor:pointer; padding:2% !important; height:70px !important">
+							<div class="d-flex align-items-center mb-3 mb-sm-0">
+								<i class="icon-store2 mr-3 icon-2x"></i>
+								<div>
+									<h5 class="font-weight-semibold mb-0">Recoger en Tienda</h5>
+									<span class="text-muted">(Sin Costo)</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-md-6" id="DivConfirmarCompra_EnvioDomicilio">
+						<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" data-ng-click="SeleccionEnvio(1)" style="cursor:pointer; padding:2% !important; height:70px !important">
+							<div class="d-flex align-items-center mb-3 mb-sm-0">
+								<i class="icon-truck mr-3 icon-2x"></i>
+								<div>
+									<h5 class="font-weight-semibold mb-0">Envío a Domicilio</h5>
+									<span class="text-muted">(Costo de envío al finalizar la compra)</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
 			<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" id="DivConfirmarCompra_Formulario">
 				<div class="col-md-12" style="text-align: right;margin-bottom: 10px;">
 					<h5 style="margin-bottom: 10px;" class="text-center">Datos Comprador</h5>
@@ -125,69 +159,6 @@
 				</div>
 			</div>
 
-			<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" id="DivConfirmarCompra_DatosComprador">
-				<div class="card-body">
-					<div class="text-center">
-						<h5>Datos Comprador</h5>
-					</div>
-
-					<label class="font-weight-semibold">Identificación:&nbsp;&nbsp;</label><label id="ConfirmarCompra_LblIdComprador"></label>
-					<br />
-					<label class="font-weight-semibold">Nombre:&nbsp;&nbsp;</label><label id="ConfirmarCompra_LblNombreComprador"></label>
-					<br />
-					<label class="font-weight-semibold">Teléfono:&nbsp;&nbsp;</label><label id="ConfirmarCompra_LblTelComprador"></label>
-					<br />
-					<label class="font-weight-semibold">Correo Electrónico:&nbsp;&nbsp;</label><label id="ConfirmarCompra_LblEmailComprador">o</label>
-				</div>
-			</div>
-
-			<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" id="DivConfirmarCompra_DatosEntrega">
-				<div class="card-body">
-					<div class="text-center">
-						<h5>Dirección Entrega</h5>
-					</div>
-					<label class="font-weight-semibold">Dirección:&nbsp;&nbsp;</label><label id="ConfirmarCompra_LblDireccionComprador"></label>
-					<br />
-					<label class="font-weight-semibold">Departamento:&nbsp;&nbsp;</label><label id="ConfirmarCompra_LblDeptoComprador"></label>
-					<br />
-					<label class="font-weight-semibold">Ciudad:&nbsp;&nbsp;</label><label id="ConfirmarCompra_LblCiudadComprador"></label>
-				</div>
-			</div>
-
-			<div id="DivConfirmarCompra_SeleccionarEnvio">
-				
-					<div class="text-center">
-						<h5>Método de Entrega</h5>
-					</div>
-
-					<div class="row">
-						<div class="col-md-6"  id="DivConfirmarCompra_RecogerTienda">
-							<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" data-ng-click="SeleccionEnvio(0)" style="cursor:pointer; padding:2% !important; height:70px !important">
-								<div class="d-flex align-items-center mb-3 mb-sm-0">
-									<i class="icon-store2 mr-3 icon-2x"></i>
-									<div>
-										<h5 class="font-weight-semibold mb-0">Recoger en Tienda</h5>
-										<span class="text-muted">(Sin Costo)</span>
-									</div>
-								</div>
-							</div>
-						</div>
-						
-						<div class="col-md-6"  id="DivConfirmarCompra_EnvioDomicilio">
-							<div class="card card-flat border-top-orange-400 border-bottom-orange-400 box" data-ng-click="SeleccionEnvio(1)" style="cursor:pointer; padding:2% !important; height:70px !important">
-								<div class="d-flex align-items-center mb-3 mb-sm-0">
-									<i class="icon-truck mr-3 icon-2x"></i>
-									<div>
-										<h5 class="font-weight-semibold mb-0">Envío a Domicilio</h5>
-										<span class="text-muted">(Costo de envío al finalizar la compra)</span>
-									</div>
-								</div>
-							</div>
-						</div>				
-					</div>
-		
-			</div>
-
 		</div>
 
 		<div class="col-md-5">
@@ -245,25 +216,23 @@
 						</table>
 					</div>
 
+					<div class="row">
+
+						<div class="col-md-6 text-center">
+							<div class="text-sm-right mt-2 mt-sm-0">
+								<div id="BtnCancelarPago"></div>
+							</div>
+						</div>
+
+						<div class="col-md-6 text-center">
+							<div class="text-sm-right mt-2 mt-sm-0">
+								<div id="btnIniciarPago"></div>
+							</div>
+						</div>
+					</div>
+
 				</div>
 			</div>
-
-			<div class="row">
-
-				<div class="col-md-6 text-center">
-					<div class="text-sm-right mt-2 mt-sm-0">
-						<div id="BtnCancelarPago"></div>
-					</div>
-				</div>
-
-				<div class="col-md-6 text-center">
-					<div class="text-sm-right mt-2 mt-sm-0">
-						<div id="btnIniciarPago"></div>
-					</div>
-				</div>
-			</div>
-
-
 
 		</div>
 
