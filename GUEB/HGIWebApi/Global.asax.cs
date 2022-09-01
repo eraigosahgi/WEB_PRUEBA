@@ -1,6 +1,7 @@
 ﻿using DevExpress.XtraReports.Security;
 using DevExpress.XtraReports.Web;
 using DevExpress.XtraReports.Web.ReportDesigner;
+using DevExpress.XtraReports.Web.WebDocumentViewer.Native.Services;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -25,6 +26,9 @@ namespace HGIWebApi
 				DevExpress.XtraReports.Web.WebDocumentViewer.Native.WebDocumentViewerBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default;
 				DevExpress.XtraReports.Web.QueryBuilder.Native.QueryBuilderBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default;
 				DevExpress.XtraReports.Web.ReportDesigner.Native.ReportDesignerBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default;
+
+				DevExpress.XtraReports.Web.WebDocumentViewer.DefaultWebDocumentViewerContainer.UseFileDocumentStorage(Server.MapPath("~/App_Data/PreviewCache"));
+				
 
 				ScriptPermissionManager.GlobalInstance = new ScriptPermissionManager(ExecutionMode.Unrestricted);
 
@@ -104,6 +108,15 @@ namespace HGIWebApi
 
 		protected void Application_PreRequestHandlerExecute(Object sender, EventArgs e)
 		{
+		}
+
+
+		public class CustomStoragesCleanerSettings : StoragesCleanerSettings
+		{
+			static StoragesCleanerSettings DefaultSettings = StoragesCleanerSettings.CreateDefault();
+			public CustomStoragesCleanerSettings() : base(DefaultSettings.DueTime, DefaultSettings.Period, TimeSpan.FromMinutes(20))
+			{
+			}
 		}
 	}
 }
