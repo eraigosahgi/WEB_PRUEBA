@@ -500,7 +500,15 @@ namespace HGICtrlAdministrativo.Movimientos
 				//if (objeto_retorno != null)
 				//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto_retorno.IntTransaccion, objeto_retorno.IntDocumento);
 
-				Cl_RegistroLog.Guardar(idtransaccion, "documentos_electronicos", e.Message, e.InnerException.Message);
+				try
+				{
+					Cl_RegistroLog.Guardar(idtransaccion, "documentos_electronicos", e.Message, e.InnerException.Message);
+				}
+				catch (Exception)
+				{
+
+					Cl_RegistroLog.Guardar(idtransaccion, "documentos_electronicos", e.Message, e.Message);
+				}
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
