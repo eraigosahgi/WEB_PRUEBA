@@ -673,7 +673,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.StrSubCCostoDef = "0";
                     objeto.StrTransaccionDef = "0";
                     objeto.StrFormaDePagoDef = "0";
-					objeto.IntCambiaVrUnitario = 1;
+					objeto.IntPrecioUnitario = 1;
 
 				};
 
