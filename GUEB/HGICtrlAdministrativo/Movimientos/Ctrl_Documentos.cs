@@ -542,6 +542,12 @@ namespace HGICtrlAdministrativo.Movimientos
 						documento.IntNeto = documento.IntNeto - documento.IntRetIva;
 					}
 
+					//Valida si resta la reteica al total
+					if (perfil_tributario.IntRestaRetIca == true)
+					{
+						documento.IntNeto = documento.IntNeto - documento.IntRetIca;
+					}
+
 				}
 				documento.IntNeto = decimal.Round(documento.IntNeto, decimales_cartera, MidpointRounding.AwayFromZero);
 
