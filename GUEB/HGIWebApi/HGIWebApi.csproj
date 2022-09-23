@@ -227,6 +227,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="AppEmails\plantilla_notificacion_cliente_hgi_store.html" />
+    <Content Include="AppEmails\plantilla_notificacion_estado_pedido_hgi_store.html" />
     <Content Include="AppEmails\plantilla_notificacion_vendedor_hgi_store.html" />
     <Content Include="AppEmails\plantilla_restablecer_clave.html" />
     <Content Include="AppEmails\plantilla_verificar_correo_ecommerce.html" />
@@ -386,6 +387,7 @@
     <Compile Include="ApiControllers\Ecommerce\DireccionesCompradorApiController.cs" />
     <Compile Include="ApiControllers\Ecommerce\EcommerceCompradorController.cs" />
     <Compile Include="ApiControllers\Ecommerce\EcommerceDocApiController.cs" />
+    <Compile Include="ApiControllers\Ecommerce\EcommerceEntregaApiController.cs" />
     <Compile Include="ApiControllers\Ecommerce\EnviosApiController.cs" />
     <Compile Include="ApiControllers\General\ApiFE\FEListasApiController.cs" />
     <Compile Include="ApiControllers\General\ApiFE\FEResolucionApiController.cs" />

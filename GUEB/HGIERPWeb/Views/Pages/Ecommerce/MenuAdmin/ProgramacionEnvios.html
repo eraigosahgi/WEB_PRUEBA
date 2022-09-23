@@ -1,0 +1,86 @@
+﻿
+<div ng-app="app" ng-controller="ControllerProgramacionEnvios" id="ControllerProgramacionEnvios">
+
+	<div class="row">
+
+		<div class="col-md-12">
+			<div class="card border border-top-orange-400">
+				<div class="card-header bg-warning-400 text-white header-elements-inline">
+					<h6 class="card-title text-center">Programación de Envíos</h6>
+				</div>
+
+				<div class="card-body">
+
+					<div class="row">
+
+						<div class="col-md-4">
+							<div class="form-group">
+								<label>Fecha Inicial</label>
+								<div id="txtProgramarEnvio_FechaI"></div>
+							</div>
+						</div>
+
+						<div class="col-md-4">
+							<div class="form-group">
+								<label>Fecha Final</label>
+								<div id="txtProgramarEnvio_FechaF"></div>
+							</div>
+						</div>
+
+						<div class="col-md-4">
+							<div class="form-group">
+								<label>Tipo Entrega</label>
+								<div id="txtProgramarEnvio_TipoEntrega"></div>
+							</div>
+						</div>
+
+						<div class="col-md-4">
+							<div class="form-group">
+								<label>Número Documento</label>
+								<div id="txtProgramarEnvio_Documento"></div>
+							</div>
+						</div>
+
+						<div class="col-md-4">
+							<div class="form-group">
+								<label>Comprador</label>
+								<div id="txtProgramarEnvio_Comprador"></div>
+							</div>
+						</div>
+
+						<div class="col-md-4">
+							<div class="form-group">
+								<div id="btnProgramarEnvio_Consultar"></div>
+							</div>
+
+						</div>
+
+					</div>
+
+					<br />
+					<div id="GridComprasParaEnvio"></div>
+				</div>
+
+			</div>
+		</div>
+
+	</div>
+
+	<div id="modal_items_envio_admin" class="modal" style="display: none;">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header bg-warning-400">
+					<h6 class="modal-title">Productos Envío</h6>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_items_envio_admin');">×</button>
+				</div>
+
+				<div class="modal-body">
+					<div id="GridItemsEnvioAdmin"></div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+
+</div>

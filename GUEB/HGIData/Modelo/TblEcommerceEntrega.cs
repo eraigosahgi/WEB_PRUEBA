@@ -27,5 +27,9 @@ namespace HGIData.Modelo
         public short IntTipoDependencia { get; set; }
         public string StrDireccionComprador { get; set; }
         public decimal IntValorFlete { get; set; }
+        public string StrPdfRotulo { get; set; }
+        public string StrPdfGuia { get; set; }
+        public Nullable<System.Guid> StrUsuarioDespacho { get; set; }
+        public string StrEstadoEnvio { get; set; }
     }
 }

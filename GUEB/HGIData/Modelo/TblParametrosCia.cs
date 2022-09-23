@@ -29,5 +29,8 @@ namespace HGIData.Modelo
         public string StrUrlPlataformaServicios { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public string StrUsuarioHgi { get; set; }
+        public string StrUsuarioEnvios { get; set; }
+        public string StrClaveEnvios { get; set; }
+        public string StrApiKey { get; set; }
     }
 }

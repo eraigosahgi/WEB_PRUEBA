@@ -150,29 +150,34 @@ namespace HGICtrlUtilidades.Objetos.Envios
 
 	public class CreateUser
 	{
-		/*{
-    "name": "prueba api 2 register",
-    "surname": "V2",
-    "businessName": "tienda jesus",
-    "documentType": "CC",
-    "documentNumber": "10000001010",
-    "salesChannel": "facebook",
-    "productType": "otros",
-    "personType": "Natural",
-    "cellPhone": "3007782877",
-    "address": "carrera 18 #10-104",
-    "locationCode": "100101010",
-    "email": "pruebav2@yopmail.com",
-    "password": "123456789",
-    "accountBank": {
-        "bank": "bancolombia",
-        "beneficiaryName": "pruebav2@yopmail.com",
-        "accountType": "ahorros",
-        "accountNumber": 20102112001,
-        "typeId": "NIT",
-        "numberId": "1037663886"
-    }
-} */
+		/*
+				 {
+			"name": "prueba api 2 register", // required
+			"surname": "V2", // required
+			"businessName": "tienda jesus", // required
+			"documentType": "CC", // required
+			"documentNumber": "10000001010", // required
+			"salesChannel": "facebook", // required
+			"productType": "otros", // required
+			"personType": "Natural", // required
+			"cellPhone": "3007782877", // required
+			"address": "carrera 18 #10-104", // required
+			"locationCode": "100101010", // required
+			"email": "pruebav8@yopmail.com", // required
+			"password": "123456789*Aa", // required
+			"averageShipments": "30 a 200", // required
+			"prefix": "+57", // required
+			"tyc": true, // required
+			"accountBank": {
+				"bank": "bancolombia",// required
+				"beneficiaryName": "pruebav2@yopmail.com",// required
+				"accountType": "ahorros",// required
+				"accountNumber": 20102112001,// required
+				"typeId": "NIT",// required
+				"numberId": "1037663886"// required
+			}
+		}	 
+		*/
 
 		/// <summary>
 		/// nombre de usuario
@@ -242,6 +247,16 @@ namespace HGICtrlUtilidades.Objetos.Envios
 		/// Contraseña
 		/// </summary>
 		public string password { get; set; }
+
+		/// <summary>
+		/// Prefijo
+		/// </summary>
+		public string prefix { get; set; }
+
+		/// <summary>
+		/// Aceptó términos y condiciones
+		/// </summary>
+		public bool tyc { get; set; }
 
 		/// <summary>
 		/// Cuenta bancaria
@@ -366,6 +381,11 @@ namespace HGICtrlUtilidades.Objetos.Envios
 		/// Número de cuenta
 		/// </summary>
 		public string accountNumber { get; set; }
+
+		/// <summary>
+		/// Beneficiario de la cuenta , correo
+		/// </summary>
+		public string beneficiaryName { get; set; }
 
 		/// <summary>
 		/// Tipo de documento titular cuenta (CC - TI - PA - CE - NIT)

@@ -81,14 +81,14 @@
 			StrDireccion: $("#txtRegistroDDireccion").dxTextArea("instance").option().value,
 			StrObservaciones: $("#txtRegistroDObservaciones").dxTextArea("instance").option().value
 		};
-		
+
 		if (operacion == "Insertar") {
 			SrvDireccionesComprador.Guardar(datos_registro).then(function (data) {
 				LimpiarFormulario();
 				CargarDirecciones();
 			});
 		} else {
-			SrvDireccionesComprador.Actualizar(datos_registro).then(function (data) {				
+			SrvDireccionesComprador.Actualizar(datos_registro).then(function (data) {
 				LimpiarFormulario();
 				CargarDirecciones();
 			});
@@ -112,7 +112,7 @@
 	$scope.EditarDireccion = function (item) {
 		operacion = "Editar";
 		IdSeguridadRegistro = item.IdSeguridad;
-		Set_CiudadDireccion(item.StrCiudad);
+		$('#txtRegistroDCiudad').dxSelectBox({ value: item.StrCiudad });
 		$("#txtRegistroDDireccion").dxTextArea({ value: item.StrDireccion });
 		$("#txtRegistroDObservaciones").dxTextArea({ value: item.StrObservaciones });
 	}

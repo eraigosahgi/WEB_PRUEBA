@@ -7,6 +7,7 @@
 	$rootScope.CargarFormCotizador = function () {
 		$rootScope.OcultarPaneles();
 		$("#PnlCotizadorPaquetes").show();
+		$rootScope.CrearMenu();
 
 		SrvCiudades.ObtenerCiudadesEcommerce().then(function (data) {
 			$('#txtCotizacionEnvio_Origen').dxSelectBox({

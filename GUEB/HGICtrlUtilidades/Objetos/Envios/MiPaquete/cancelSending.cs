@@ -9,7 +9,7 @@ namespace HGICtrlUtilidades.Objetos.Envios
 	public class cancelSending
 	{
 		/* {"mpCode": 1086244} */
-		public double mpCode { get; set; }
+		public int mpCode { get; set; }
 	}
 
 	public class cancelSendingResponse
@@ -55,7 +55,7 @@ namespace HGICtrlUtilidades.Objetos.Envios
 	public class cashMovement
 	{
 		public userInfo userInfo { get; set; }
-		public transactions transactions { get; set; }
+		public List<transactions> transactions { get; set; }
 		public string message { get; set; }
 	}
 
@@ -72,11 +72,11 @@ namespace HGICtrlUtilidades.Objetos.Envios
 	public class transactions
 	{
 		public decimal productCode { get; set; }
-		public decimal paymentType { get; set; }
+		public int paymentType { get; set; }
 		public string user { get; set; }
-		public string paymentPrice { get; set; }
-		public string cash { get; set; }
-		public string newCash { get; set; }
+		public decimal paymentPrice { get; set; }
+		public decimal cash { get; set; }
+		public decimal newCash { get; set; }
 		public string transactionType { get; set; }
 		public string description { get; set; }
 		public DateTime createdAt { get; set; }

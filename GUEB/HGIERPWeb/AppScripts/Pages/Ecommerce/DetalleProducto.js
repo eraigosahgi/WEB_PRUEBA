@@ -367,6 +367,10 @@
 					CodigoTallaSeleccion: data[0].CodigoTallaSeleccion,
 					CodigoColorSeleccion: data[0].CodigoColorSeleccion,
 					InventarioProducto: data[0].InventarioProducto,
+					Alto: data[0].Alto,
+					Largo: data[0].Largo,
+					Ancho: data[0].Ancho,
+					Peso: data[0].Peso,
 				};
 
 

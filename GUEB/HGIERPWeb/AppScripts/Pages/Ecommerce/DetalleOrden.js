@@ -143,10 +143,10 @@
 
 
 					if (options.data.TipoCodigoPrducto == 0 || options.data.TipoCodigoPrducto == 2) {
-						$("<div>").append($("<label class='font-size-sm text-muted'>Cód. " + options.data.CodigoProducto + "</label>")).appendTo(container);
+						$("<div style='margin-bottom: -5%'>").append($("<label class='font-size-sm text-muted'>Cód. " + options.data.CodigoProducto + "</label>")).appendTo(container);
 					}
 					if (options.data.TipoCodigoPrducto == 1 || options.data.TipoCodigoPrducto == 2) {
-						$("<div>").append($("<label class='font-size-sm text-muted'>Cód. " + options.data.CodigoAlterno + "</label>")).appendTo(container);
+						$("<div style='margin-bottom: -5%'>").append($("<label class='font-size-sm text-muted'>Cód. " + options.data.CodigoAlterno + "</label>")).appendTo(container);
 					}
 
 					if (options.data.ManejaLote == 1) {
@@ -154,13 +154,13 @@
 						//<div data-ng-show="1" class="font-size-sm text-muted"><div data-ng-show="TxtLoteCarrito" class="ng-binding">Lote L: 2</div></div>
 
 						if (carga_lote)
-							$("<div>").append($("<label class='font-size-sm text-muted'>" + descripcion_lote + ": " + options.data.DescripcionLoteSeleccion + "</label>")).appendTo(container);
+							$("<div style='margin-bottom: -5%'>").append($("<label class='font-size-sm text-muted'>" + descripcion_lote + ": " + options.data.DescripcionLoteSeleccion + "</label>")).appendTo(container);
 
 						if (carga_talla)
-							$("<div>").append($("<label class='font-size-sm text-muted'>" + descripcion_talla + ": " + options.data.DescripcionTallaSeleccion + "</label>")).appendTo(container);
+							$("<div style='margin-bottom: -5%'>").append($("<label class='font-size-sm text-muted'>" + descripcion_talla + ": " + options.data.DescripcionTallaSeleccion + "</label>")).appendTo(container);
 
 						if (carga_color)
-							$("<div>").append($("<label class='font-size-sm text-muted'>" + descripcion_color + ": " + options.data.DescripcionColorSeleccion + "</label>")).appendTo(container);
+							$("<div style='margin-bottom: -5%'>").append($("<label class='font-size-sm text-muted'>" + descripcion_color + ": " + options.data.DescripcionColorSeleccion + "</label>")).appendTo(container);
 					}
 
 				}
@@ -326,7 +326,7 @@
 
 
 					$("<div>").append(
-					$("<label id='ValorTotal" + codigo_control + "'>" + FormatoHgi.monto(options.data.PrecioTotal, 2) + "</label>")
+					$("<label id='ValorTotal" + codigo_control + "'>" + FormatoHgi.monto(options.data.PrecioTotal, 0) + "</label>")
 					).appendTo(container);
 				}
 			},
@@ -336,13 +336,14 @@
 				cellTemplate: function (container, options) {
 
 					$("<div>").append(
-					$("<label id=Eliminar" + options.data.CodigoControl + "' style='margin-left:5%; display: inline-block; font-size: 20px' class='dx-link dx-link-delete dx-icon-trash'></label>").dxButton({
+					$("<a id=Eliminar" + options.data.CodigoControl + "' style='display: inline-block; margin-right:10px; text-decoration: none; font-size: 20px;' title='Eliminar' class='dx-link dx-link-edit dx-icon-trash' ></a>&nbsp;&nbsp;").dxButton({
+						elementAttr: { title: "Eliminar" },
 						value: options.data.CantidadProducto,
-						onClick: function (data) {
+						onClick: function () {
 							$rootScope.EliminarItemCarrito(options.data, true);
 						}
-					}).removeClass("dx-button dx-button-normal dx-widget")
-					).appendTo(container);
+					}).removeClass("dx-button dx-button-normal dx-widget")).append($("")).appendTo(container);
+
 				}
 			}
 			]

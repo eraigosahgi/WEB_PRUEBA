@@ -1,6 +1,6 @@
 ﻿app.controller('ControllerPedidoEnCurso', function ControllerPedidoEnCurso($scope, $rootScope, $http, $location, SrvEcommerceDoc, SrvEnvios) {
 
-	var carga_lote = false, carga_talla = false, carga_color = false;
+	var carga_lote = false, carga_talla = false, carga_color = false, lista_seleccion = [];
 	var descripcion_lote = "Lote", descripcion_talla = "Talla", descripcion_color = "Color";
 
 	$scope.SeleccionEnvioPedidoCurso = function (tipo_seleccion) {
@@ -9,7 +9,7 @@
 		$scope.DescripcionTipoEnvio = "";
 		sessionStorage.setItem("TipoEntrega", tipo_seleccion);
 
-		if (tipo_seleccion == 0) {
+		if (tipo_seleccion == 1) {
 			valor_envio = 0;
 
 			$scope.DescripcionTipoEnvio = "(Recoger en Tienda)";
@@ -17,7 +17,7 @@
 			$('#PedidoCurso_ValorEnvio').text(FormatoHgi.monto(valor_envio, 2));
 
 		} else {
-			SrvEnvios.CotizarEnvio(localStorage.getItem("SeleccionEcommerce"), sessionStorage.getItem("IdCompra"), 1).then(function (data) {
+			SrvEnvios.CotizarEnvio(localStorage.getItem("SeleccionEcommerce"), sessionStorage.getItem("IdCompra"), 1, "").then(function (data) {
 				valor_envio = data.shippingCost;
 
 				$scope.DescripcionTipoEnvio = "(Envío a Domicilio)";
@@ -65,7 +65,7 @@
 		}
 
 		if (inicia_pago) {
-			SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra")).then(function (data) {
+			SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra"), sessionStorage.getItem("TipoEntrega")).then(function (data) {
 				window.location.replace(data);
 			});
 		}
@@ -230,7 +230,7 @@
 			$("#PedidoCurso_VlrEnvio").show();
 		} else {
 			$("#PedidoCurso_VlrEnvio").hide();
-			$("#DivPedidoCurso_SeleccionarEnvio").hide();			
+			$("#DivPedidoCurso_SeleccionarEnvio").hide();
 		}
 	}
 

@@ -77,9 +77,9 @@ namespace HGICtrlAdministrativo.Productos
 						 && (item.StrLote.Equals(codigo_lote) || codigo_lote.Equals("*"))
 						 && (item.StrTalla.Equals(codigo_talla) || codigo_talla.Equals("*"))
 						 && (item.StrColor.Equals(codigo_color) || codigo_color.Equals("*"))
-						 select item).OrderByDescending(x => x.IntPrecio).FirstOrDefault();
+						 select item).OrderByDescending(x => x.IntPrecio);
 
-			return datos;
+			return datos.FirstOrDefault();
 		}
 
 		public decimal PrecioLoteProducto(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
@@ -90,8 +90,11 @@ namespace HGICtrlAdministrativo.Productos
 
 				TblLotes lote = Consultar(codigo_producto, codigo_lote, codigo_talla, codigo_color);
 
-				if (lote.IntPrecio > 0)
-					precio = lote.IntPrecio;
+				if (lote != null)
+				{
+					if (lote.IntPrecio > 0)
+						precio = lote.IntPrecio;
+				}
 				else
 				{
 					Ctrl_Productos ctrl_producto = new Ctrl_Productos(autenticacion);

@@ -21,6 +21,18 @@ app.service('SrvEcommerceDoc', function ($http, $location, $q) {
 		});
 	}
 
+	this.ConsultarConEntrega = function (fecha_inicial, fecha_final, tipo_entrega, estado_compra, numero_documento, id_comprador, contiene_entrega) {
+		return $http({
+			url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/ConsultarConEntrega?fecha_inicial=' + fecha_inicial + '&fecha_final=' + fecha_final + '&tipo_entrega=' + tipo_entrega
+				+ '&estado_compra=' + estado_compra + '&numero_documento=' + numero_documento + '&id_comprador=' + id_comprador + '&contiene_entrega=' + contiene_entrega, method: 'Get'
+		}).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Guardar
 	this.Guardar = function (EcommerceDoc) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/Insertar/', data: EcommerceDoc, method: 'Post' }).then(function (response) {
@@ -30,7 +42,7 @@ app.service('SrvEcommerceDoc', function ($http, $location, $q) {
 			return $q.reject(response.data);
 		});
 	}
-	
+
 	//Actualizar
 	this.Actualizar = function (EcommerceDoc) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/Actualizar/', data: EcommerceDoc, method: 'Put' }).then(function (response) {
@@ -59,8 +71,8 @@ app.service('SrvEcommerceDoc', function ($http, $location, $q) {
 		});
 	}
 
-	this.IniciarPago = function (id_seguridad) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/IniciarPago?id_seguridad=' + id_seguridad, method: 'Put' }).then(function (response) {
+	this.IniciarPago = function (id_seguridad, tipo_entrega) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceDoc/IniciarPago?id_seguridad=' + id_seguridad + '&tipo_entrega=' + tipo_entrega, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

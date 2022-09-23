@@ -104,7 +104,7 @@
 			if (sessionStorage.getItem("IdCompra") != undefined || sessionStorage.getItem("IdCompra") != null)
 				GestionarCompra(1);
 
-			$scope.SeleccionEnvio(1, e.selectedItem.Codigo);
+			$scope.SeleccionEnvio(2, e.selectedItem.Codigo);
 		},
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
@@ -256,7 +256,7 @@
 		}
 
 		if (inicia_pago) {
-			SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra")).then(function (data) {
+			SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra"), sessionStorage.getItem("TipoEntrega")).then(function (data) {
 				//window.location.assign(data);
 				window.location.replace(data);
 			});
@@ -435,7 +435,7 @@
 		if (ciudad_destino == null)
 			sessionStorage.setItem("TipoEntrega", tipo_seleccion)
 
-		if (tipo_seleccion == 0) {
+		if (tipo_seleccion == 1) {
 			valor_envio = 0;
 
 			$scope.DescripcionTipoEnvio = "(Recoger en Tienda)";
@@ -445,7 +445,7 @@
 			var lista_seleccion = JSON.parse(localStorage.getItem("SeleccionEcommerce"));
 			CargarValores(lista_seleccion, false);
 
-		} else {
+		} else if (tipo_seleccion == 2) {
 
 			var id_compra = (sessionStorage.getItem("IdCompra") == undefined || sessionStorage.getItem("IdCompra") == null) ? "00000000-0000-0000-0000-000000000000" : sessionStorage.getItem("IdCompra");
 
@@ -515,10 +515,10 @@
 				sessionStorage.setItem("IdCompra", data.Guid);
 
 				if (sessionStorage.getItem("ManejaEnvio") == "true" && sessionStorage.getItem("EnvioGratis") == "false") {
-					sessionStorage.setItem("TipoEntrega", 1);
+					sessionStorage.setItem("TipoEntrega", 2);
 				}
 
-				$scope.SeleccionEnvio(1, $("#txtConfirmarCompraCiudades").dxSelectBox("instance").option().value);
+				$scope.SeleccionEnvio(2, $("#txtConfirmarCompraCiudades").dxSelectBox("instance").option().value);
 
 				CargarDatosComprador(sessionStorage.getItem("DatosComprador"));
 

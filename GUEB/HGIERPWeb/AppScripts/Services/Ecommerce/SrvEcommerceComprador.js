@@ -3,6 +3,15 @@
 })
 app.service('SrvEcommerceComprador', function ($http, $location, $q) {
 
+	this.ObtenerTodos = function () {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceComprador/Obtener', method: 'Get' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	this.Obtener = function (id_comprador) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceComprador/Obtener?id_comprador=' + id_comprador, method: 'Get' }).then(function (response) {
 			return response.data;

@@ -215,7 +215,10 @@
     <Content Include="AppScripts\Pages\Ecommerce\DetalleProducto.js" />
     <Content Include="AppScripts\Pages\Ecommerce\FormularioPQR.js" />
     <Content Include="AppScripts\Pages\Ecommerce\Inicio.js" />
+    <Content Include="AppScripts\Pages\Ecommerce\MenuAdmin\ConfigurarEnvios.js" />
     <Content Include="AppScripts\Pages\Ecommerce\MenuAdmin\CotizarEnvios.js" />
+    <Content Include="AppScripts\Pages\Ecommerce\MenuAdmin\HistorialCompras.js" />
+    <Content Include="AppScripts\Pages\Ecommerce\MenuAdmin\ProgramacionEnvios.js" />
     <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\DireccionesComprador.js" />
     <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\MisPedidos.js" />
     <Content Include="AppScripts\Pages\Ecommerce\MenuComprador\PedidoEnCurso.js" />
@@ -311,6 +314,7 @@
     <Content Include="AppScripts\Services\Ecommerce\SrvDireccionesComprador.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceComprador.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceDoc.js" />
+    <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceEntrega.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEnvios.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvProcesosEcommerce.js" />
     <Content Include="AppScripts\Services\General\ApiFE\SrvFEResolucion.js" />
@@ -3319,7 +3323,10 @@
     <Content Include="Views\Pages\Ecommerce\DetalleProducto.html" />
     <Content Include="Views\Pages\Ecommerce\FormularioPQR.html" />
     <Content Include="Views\Pages\Ecommerce\Inicio.html" />
+    <Content Include="Views\Pages\Ecommerce\MenuAdmin\ConfigurarEnvios.html" />
     <Content Include="Views\Pages\Ecommerce\MenuAdmin\CotizadorPaquetes.html" />
+    <Content Include="Views\Pages\Ecommerce\MenuAdmin\HistorialCompras.html" />
+    <Content Include="Views\Pages\Ecommerce\MenuAdmin\ProgramacionEnvios.html" />
     <Content Include="Views\Pages\Ecommerce\MenuComprador\DireccionesComprador.html" />
     <Content Include="Views\Pages\Ecommerce\MenuComprador\MisPedidos.html" />
     <Content Include="Views\Pages\Ecommerce\MenuComprador\PedidoEnCurso.html" />

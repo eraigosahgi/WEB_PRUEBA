@@ -23,5 +23,18 @@ namespace HGICtrlUtilidades
 
 		[Description("Pago Rechazado")]
 		PagoRechazado = 4,
+
+		[Description("Disponible Para Recoger en Tienda")]
+		DisponibleParaRecoger = 5,
+
+		[Description("Procesando Envío")]
+		ProcesandoEnvio = 6,
+
+		[Description("Envío Programado")]
+		EnvioProgramado = 7,
+
+		[Description("Pedido Entregado")]
+		PedidoEntregado = 8,
+
 	}
 }

@@ -9,16 +9,18 @@ namespace HGICtrlUtilidades.Objetos.Envios
 	public class getSendings
 	{
 		/*		 
-		{
-			"confirmationDate": {
-				"init": "2022-01-04",
-				"end": "2022-01-04"
-			},
-			"pageSize": 10
-		}
+			{
+			  "confirmationDate": {
+				"init": "2021-07-08",
+				"end": "2022-02-17"
+			  },
+			  "pageSize": 10,
+			  "mpCode": 1193851
+			}
 		 */
 		public confirmationDate confirmationDate { get; set; }
 		public int pageSize { get; set; }
+		public int mpCode { get; set; }		
 	}
 
 	public class confirmationDate

@@ -96,6 +96,26 @@ namespace HGICtrlAdministrativo.Ecommerce
 			return objeto_retorno;
 		}
 
+		public bool EliminarPorCompra(Guid id_asociado, short tipo_dependencia)
+		{
+			TblTransportadoras objeto_retorno = null;
+			try
+			{
+				List<TblEcommerceEntrega> datos = Consultar(id_asociado, tipo_dependencia);
+
+				foreach (var item in datos)
+				{
+					this.Delete(item);
+				}
+			}
+			catch (Exception e)
+			{
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
+
+			return true;
+		}
+
 		#endregion
 
 		#region Consultar
@@ -122,15 +142,6 @@ namespace HGICtrlAdministrativo.Ecommerce
 			return datos;
 		}
 
-		public List<TblEcommerceEntrega> ConsultarPorCompra(Guid id_seguridad)
-		{
-			var datos = (from item in context.TblEcommerceEntrega
-						 where item.IdEcommerceDoc == id_seguridad
-						 select item).ToList();
-
-			return datos;
-		}
-
 		public List<TblEcommerceEntrega> ConsultarPorComprador(Guid id_comprador)
 		{
 			var datos = (from item in context.TblEcommerceEntrega
@@ -153,6 +164,40 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 			var datos = (from item in context.TblEcommerceEntrega
 						 where (item.DatFechaEntrega >= fecha_inicial && item.DatFechaEntrega <= fecha_final)
+						 select item).ToList();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// obtiene las entregas de una compra
+		/// </summary>
+		/// <param name="id_asociado"></param>
+		/// <param name="tipo_dependencia"></param>
+		/// <returns></returns>
+		public List<TblEcommerceEntrega> Consultar(Guid id_asociado, short tipo_dependencia)
+		{
+			var datos = (from item in context.TblEcommerceEntrega
+						 where item.IdEcommerceDoc == id_asociado
+						 && item.IntTipoDependencia == tipo_dependencia
+						 select item).ToList();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// OBtiene las entregas pendientes por programar
+		/// </summary>
+		/// <param name="id_asociado"></param>
+		/// <param name="tipo_dependencia"></param>
+		/// <returns></returns>
+		public List<TblEcommerceEntrega> ConsultarPendientes(Guid id_asociado, short tipo_dependencia)
+		{
+			var datos = (from item in context.TblEcommerceEntrega
+						 where item.IdEcommerceDoc == id_asociado
+						 && item.IntTipoDependencia == tipo_dependencia
+						 //&& (item.StrNumeroGuia == null || item.StrNumeroGuia == "")
+						 && (item.StrGuiaTransportadora == null || item.StrGuiaTransportadora == "")
 						 select item).ToList();
 
 			return datos;

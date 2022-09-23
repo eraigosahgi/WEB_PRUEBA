@@ -2087,6 +2087,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="GuidDocumento" Type="uniqueidentifier" />
           <Property Name="DatFechaDocumento" Type="datetime" />
           <Property Name="IntEstadoPedido" Type="smallint" Nullable="false" />
+          <Property Name="IntTipoEntrega" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEcommerceEntrega">
           <Key>
@@ -2105,6 +2106,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntTipoDependencia" Type="smallint" Nullable="false" />
           <Property Name="StrDireccionComprador" Type="varchar" MaxLength="80" Nullable="false" />
           <Property Name="IntValorFlete" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="StrPdfRotulo" Type="varchar" MaxLength="300" />
+          <Property Name="StrPdfGuia" Type="varchar" MaxLength="300" />
+          <Property Name="StrUsuarioDespacho" Type="uniqueidentifier" />
+          <Property Name="StrEstadoEnvio" Type="varchar" MaxLength="100" />
         </EntityType>
         <EntityType Name="TblEdiOc">
           <Key>
@@ -3379,7 +3384,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrRutaXML" Type="varchar" MaxLength="255" />
           <Property Name="StrUrlAnexos" Type="varchar" MaxLength="255" />
           <Property Name="StrUrlAuditoria" Type="varchar" MaxLength="255" />
-          <Property Name="Strmensaje" Type="varchar" MaxLength="500" />
+          <Property Name="Strmensaje" Type="varchar(max)" />
           <Property Name="IntEnviar" Type="bit" Nullable="false" />
           <Property Name="IntVersionFe" Type="smallint" Nullable="false" />
           <Property Name="IntEstadoFacturaE" Type="smallint" />
@@ -5023,6 +5028,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrUrlPlataformaServicios" Type="varchar" MaxLength="200" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="StrUsuarioHgi" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrUsuarioEnvios" Type="varchar" MaxLength="50" />
+          <Property Name="StrClaveEnvios" Type="varchar" MaxLength="50" />
+          <Property Name="StrApiKey" Type="varchar(max)" />
         </EntityType>
         <EntityType Name="TblParametrosComisiones">
           <Key>
@@ -18614,6 +18622,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="DatFechaDocumento" Type="DateTime" Precision="3" />
           <Property Name="IntEstadoPedido" Type="Int16" Nullable="false" />
           <NavigationProperty Name="TblEcommerceComprador" Relationship="Modelo.FK_TblEcommerceDoc_TblEcommerceComprador" FromRole="TblEcommerceDoc" ToRole="TblEcommerceComprador" />
+          <Property Name="IntTipoEntrega" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEcommerceEntrega">
           <Key>
@@ -18632,6 +18641,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntTipoDependencia" Type="Int16" Nullable="false" />
           <Property Name="StrDireccionComprador" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="false" />
           <Property Name="IntValorFlete" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="StrPdfRotulo" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <Property Name="StrPdfGuia" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <Property Name="StrUsuarioDespacho" Type="Guid" />
+          <Property Name="StrEstadoEnvio" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblEdiOc">
           <Key>
@@ -19985,7 +19998,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrRutaXML" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="StrUrlAnexos" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="StrUrlAuditoria" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Strmensaje" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Strmensaje" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="IntEnviar" Type="Boolean" Nullable="false" />
           <Property Name="IntVersionFe" Type="Int16" Nullable="false" />
           <Property Name="IntEstadoFacturaE" Type="Int16" />
@@ -21734,6 +21747,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrUrlPlataformaServicios" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="StrUsuarioHgi" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrUsuarioEnvios" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrClaveEnvios" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrApiKey" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblParametrosComisiones">
           <Key>
@@ -31825,6 +31841,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblEcommerceDoc">
             <EntityTypeMapping TypeName="Modelo.TblEcommerceDoc">
               <MappingFragment StoreEntitySet="TblEcommerceDoc">
+                <ScalarProperty Name="IntTipoEntrega" ColumnName="IntTipoEntrega" />
                 <ScalarProperty Name="IntEstadoPedido" ColumnName="IntEstadoPedido" />
                 <ScalarProperty Name="DatFechaDocumento" ColumnName="DatFechaDocumento" />
                 <ScalarProperty Name="GuidDocumento" ColumnName="GuidDocumento" />
@@ -31845,6 +31862,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblEcommerceEntrega">
             <EntityTypeMapping TypeName="Modelo.TblEcommerceEntrega">
               <MappingFragment StoreEntitySet="TblEcommerceEntrega">
+                <ScalarProperty Name="StrEstadoEnvio" ColumnName="StrEstadoEnvio" />
+                <ScalarProperty Name="StrUsuarioDespacho" ColumnName="StrUsuarioDespacho" />
+                <ScalarProperty Name="StrPdfGuia" ColumnName="StrPdfGuia" />
+                <ScalarProperty Name="StrPdfRotulo" ColumnName="StrPdfRotulo" />
                 <ScalarProperty Name="IntValorFlete" ColumnName="IntValorFlete" />
                 <ScalarProperty Name="StrDireccionComprador" ColumnName="StrDireccionComprador" />
                 <ScalarProperty Name="IntTipoDependencia" ColumnName="IntTipoDependencia" />
@@ -34711,6 +34732,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblParametrosCia">
             <EntityTypeMapping TypeName="Modelo.TblParametrosCia">
               <MappingFragment StoreEntitySet="TblParametrosCia">
+                <ScalarProperty Name="StrApiKey" ColumnName="StrApiKey" />
+                <ScalarProperty Name="StrClaveEnvios" ColumnName="StrClaveEnvios" />
+                <ScalarProperty Name="StrUsuarioEnvios" ColumnName="StrUsuarioEnvios" />
                 <ScalarProperty Name="StrUsuarioHgi" ColumnName="StrUsuarioHgi" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrUrlPlataformaServicios" ColumnName="StrUrlPlataformaServicios" />

@@ -18,13 +18,55 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/EcommerceComprador/Obtener")]
+		public HttpResponseMessage Obtener()
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
+				List<TblEcommerceComprador> datos = ctrl_ecommerce_doc.Consultar();
+
+				var response = datos.Select(item => new
+				{
+					item.BitValidadoMail,
+					item.BitValidadoTercero,
+					item.DatFecha,
+					item.Guid,
+					item.IntIdentificacion,
+					item.StrApellidos,
+					item.StrCiudad,
+					item.StrClave,
+					item.StrCodClave,
+					item.StrCodPostal,
+					item.StrDireccion,
+					item.StrMail,
+					item.StrNombres,
+					item.StrTelefono,
+					item.StrTipoId,
+					item.IntPerfil,
+					NombreCompleto = string.Format("{0} {1}", item.StrNombres, item.StrApellidos)
+				});
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/EcommerceComprador/Obtener")]
 		public HttpResponseMessage Obtener(Guid id_comprador)
 		{
 			try
 			{
 				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
 				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
 				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.Consultar(id_comprador);
@@ -71,7 +113,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			{
 				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
 				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
 				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.Consultar(tipo_identificacion, identificacion);
@@ -122,8 +164,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			try
 			{
 				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
-
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Insertar, User);
 
 				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
 				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.Insertar(datos);
@@ -170,8 +211,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			try
 			{
 				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
-
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
 				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.ActualizarComprador(datos);
@@ -217,8 +257,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			try
 			{
 				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
-
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
 				int respuesta = ctrl_ecommerce_doc.ValidarExistencia(correo_comprador);
@@ -240,7 +279,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			{
 				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
 				bool respuesta = ctrl_ecommerce_doc.EnviarCodigoVerificacion(correo_comprador);
@@ -262,7 +301,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			{
 				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
 				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.ValidarCorreo(datos.correo_comprador, datos.codigo_verificacion);
@@ -305,7 +344,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			{
 				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
 				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.Autenticar(datos.correo_comprador, datos.clave_comprador);
@@ -347,7 +386,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			{
 				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
 				TblEcommerceComprador respuesta = ctrl_ecommerce_doc.CambiarClave(datos.correo_comprador, datos.clave_comprador, datos.codigo_verificacion);
@@ -389,7 +428,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			{
 				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
 				ctrl_ecommerce_doc.EnvioFormularioPRQ(datos_pqr, correo_receptor);
@@ -411,7 +450,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			{
 				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
 				TblTerceros datos_tercero = ctrl_ecommerce_doc.ValidarComoTercero(tipo_identificacion, identificacion);

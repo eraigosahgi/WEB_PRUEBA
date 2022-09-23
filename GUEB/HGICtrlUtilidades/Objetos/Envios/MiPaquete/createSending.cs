@@ -7,50 +7,51 @@ using System.Threading.Tasks;
 namespace HGICtrlUtilidades.Objetos.Envios
 {
 	/*
-	 {
-    "sender": {
-    "name": "HGI",
-    "surname": "S.A.S",
-    "cellPhone": "3216836060",
+	{
+    "sender": { // información básica del remitente
+    "name": "Jesus",
+    "surname": "Ramirez",
+    "cellPhone": "3013528220",
     "prefix": "+57",
-    "email": "tic@hgi.com.co",
-    "pickupAddress": "calle 48 #77c-06",
-    "nit": "811021438",
-    "nitType": "NIT"
-  },
-  "receiver": {
-    "name": "Ana",
-    "surname": "Tamayo",
-    "email": "atamayo@hgi.com.co",
-    "prefix": "+57",
-    "cellPhone": "3216836060",
-    "destinationAddress": "calle 102 #76-47",
-    "nit": "1152708377",
+    "email": "alejandraruizsoto51@gmail.com",
+    "pickupAddress": "Calle 20 #32b 143", // dirección de recogida
+    "nit": "1152456886",
     "nitType": "CC"
   },
-  "productInformation": {
-    "quantity": 1,
-    "width": 25,
-    "large": 30,
-    "height": 40,
-    "weight": 3,
-    "forbiddenProduct": true,
-    "productReference": "JEAN A17",
-    "declaredValue": 50000
+  "receiver": {  // información básica del destinatario
+    "name": "Maria",
+    "surname": "Ruiz",
+    "email": "alejandraruizsoto51@gmail.com",
+    "prefix": "+57",
+    "cellPhone": "3013528220",
+    "destinationAddress": "Carrera 70 #32N 143", // dirección destino 
+    "nit": "1152456886", // Si el destinatario recoge en punto u oficina de la transportadora, este campo es necesario
+    "nitType": "CC" // Si el destinatario recoge en punto u oficina de la transportadora, este campo es necesario
+  },
+  "productInformation": { // información del producto
+    "quantity": 1, // cantidad de unidades con las mismas dimensiones y peso
+    "width": 20, // ancho del paquete en cm (número entero)
+    "large": 20, // largo del paquete  en cm (número entero)
+    "height": 10, // alto del paquete  en cm (número entero)
+    "weight": 1, // peso del paquete  en kg (número entero)
+    "forbiddenProduct": true, // si no se envían articulos prohibidos el parametro se configura como true
+    "productReference": "JEAN A17", //referencia del producto, si tiene
+    "declaredValue": 10000 // valor al cuál se quiere asegurar el paquete o producto a enviar
   },
   "locate": {
-    "originDaneCode": "05001000",
-    "destinyDaneCode": "05001000"
+    "originDaneCode": "11001000", // código DANE de ciudad o municipio origen
+    "destinyDaneCode": "11001000" // código DANE de ciudad o municipio destino
   },
-  "channel": "POSTMAN",
-  "deliveryCompany": "5ca22d9587981510092322f6",
-  "description": "JEANS",
-  "comments": "comentarios adicionales",
-  "paymentType": 101,
-  "valueCollection": 0,
-  "requestPickup": false,
+  "channel": "Tienda de don pacho", // nombre de la tienda que está consumiendo este servicio 
+  "user": "601d508940c88f51340eb765", // id del usuario (no es obligatorio)
+  "deliveryCompany": "5ca22d9587981510092322f6", // id de la transportadora
+  "description": "JEANS", // descripción del producto 
+  "comments": "comentarios adicionales", // comentarios adicionales
+  "paymentType": 101, // tipo de pago 101- pago con saldo de mipaquete o 102 - Descontando el envío del recaudo realizado(aplica para pagocontraentrega)
+  "valueCollection": 0, // valor a recaudar si el envío es con modalidad de pago contraentrega, si no, se coloca 0
+  "requestPickup": false, // si desea solicitar servicio de recolección del paquete en dirección origen
   "adminTransactionData": {
-    "saleValue": 200000
+    "saleValue": 110000 //valor de la venta del producto a enviar (aplica para servicio de pago contraentrega, si no se coloca 0)
   }
 }*/
 	public class createSending
@@ -159,7 +160,7 @@ namespace HGICtrlUtilidades.Objetos.Envios
 		/// <summary>
 		/// Código de envio
 		/// </summary>
-		public string mpCode { get; set; }
+		public int mpCode { get; set; }
 
 		/// <summary>
 		/// Mensaje respuesta de envío

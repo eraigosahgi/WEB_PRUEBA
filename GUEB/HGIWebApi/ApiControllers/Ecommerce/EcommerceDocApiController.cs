@@ -1,4 +1,5 @@
-﻿using HGICtrlAdministrativo.Ecommerce;
+﻿using HGICtrlAdministrativo;
+using HGICtrlAdministrativo.Ecommerce;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlGeneral;
 using HGICtrlGeneral.PagosElectronicos;
@@ -21,11 +22,14 @@ using System.Web.Script.Serialization;
 using WebApi.Jwt;
 using WebApi.Jwt.Filters;
 using static HGICtrlAdministrativo.Ecommerce.Ctrl_EcommerceDoc;
+using static HGICtrlAdministrativo.Productos.Ctrl_Productos;
 
 namespace HGIWebApi.ApiControllers
 {
 	public class EcommerceDocApiController : ApiController
 	{
+		#region Consultar
+
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/EcommerceDoc/Obtener")]
@@ -71,6 +75,7 @@ namespace HGIWebApi.ApiControllers
 						datos_documento.IntTotal,
 						datos_documento.IntNeto
 					},
+					datos.IntTipoEntrega,
 				};
 
 				//Respuesta correcta
@@ -83,6 +88,146 @@ namespace HGIWebApi.ApiControllers
 			}
 
 		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/EcommerceDoc/ObtenerDocumentoComprador")]
+		public HttpResponseMessage ObtenerDocumentoComprador(Guid id_comprador, short estado)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
+
+				var resultado = _ecommerceDoc.ConsultarDocumentoComprador(id_comprador, estado);
+
+				var result = resultado.Select(datos => new
+				{
+					datos.DatFecha,
+					datos.DatFechaDocumento,
+					datos.Guid,
+					datos.GuidComprador,
+					datos.GuidDocumento,
+					datos.IntDocumento,
+					datos.IntEmpresa,
+					datos.IntEstadoPagoE,
+					datos.IntTransaccion,
+					datos.StrDataCarroCompras,
+					datos.StrDataComprador,
+					StrObservaciones = (!string.IsNullOrWhiteSpace(datos.StrObservaciones)) ? datos.StrObservaciones : "N/A",
+					ValorCompra = _ecommerceDoc.ObtenerTotalPedido(datos.StrDataCarroCompras),
+					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
+					datos.IntEstadoPedido,
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido)),
+					datos.IntTipoEntrega,
+				}).OrderByDescending(x => x.DatFecha);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, result);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/EcommerceDoc/ObtenerDetallePedido")]
+		public HttpResponseMessage ObtenerDetallePedido(Guid id_pedido)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
+
+				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
+
+				DetallePedidoEcommerce result = _ecommerceDoc.ObtenerDetallePedido(id_pedido);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, result);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/EcommerceDoc/ConsultarConEntrega")]
+		public HttpResponseMessage ConsultarConEntrega(DateTime fecha_inicial, DateTime fecha_final, string tipo_entrega, string estado_compra, string numero_documento, string id_comprador, bool contiene_entrega)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Consultar, User);
+
+				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
+				List<TblEcommerceDoc> datos = ctrl_ecommerce_doc.ConsultarConEntrega(fecha_inicial, fecha_final, tipo_entrega, estado_compra, numero_documento, id_comprador, contiene_entrega);
+
+				Ctrl_EcommerceEntrega ctrl_entrega = new Ctrl_EcommerceEntrega(auth);
+				Ctrl_Transportadoras ctrl_transportadoras = new Ctrl_Transportadoras(auth);
+
+				var response = datos.Select(item => new
+				{
+					item.DatFecha,
+					item.DatFechaDocumento,
+					item.Guid,
+					item.GuidComprador,
+					item.GuidDocumento,
+					item.IntDocumento,
+					item.IntEmpresa,
+					item.IntEstadoPagoE,
+					item.IntTransaccion,
+					item.StrDataCarroCompras,
+					item.StrDataComprador,
+					StrObservaciones = (!string.IsNullOrWhiteSpace(item.StrObservaciones)) ? item.StrObservaciones : "N/A",
+					ValorCompra = ctrl_ecommerce_doc.ObtenerTotalPedido(item.StrDataCarroCompras),
+					item.IntEstadoPedido,
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(item.IntEstadoPedido)),
+					item.IntTipoEntrega,
+					DesTipoEntrega = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TiposEntrega>(item.IntTipoEntrega)),
+					DatosPago = (!string.IsNullOrWhiteSpace(item.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(item.StrDataPagoE) : null,
+					DatosComprador = (!string.IsNullOrWhiteSpace(item.StrDataComprador)) ? JsonConvert.DeserializeObject<TblEcommerceComprador>(item.StrDataComprador) : null,
+					DatosEntrega = ctrl_entrega.Consultar(item.Guid, 1).Select(item_entrega => new
+					{
+						item_entrega.Guid,
+						item_entrega.StrTelefono,
+						item_entrega.IdEcommerceDoc,
+						item_entrega.IdComprador,
+						item_entrega.IdTransportadora,
+						item_entrega.DatEntregaEstimada,
+						item_entrega.DatFechaEntrega,
+						item_entrega.StrNumeroGuia,
+						item_entrega.StrGuiaTransportadora,
+						item_entrega.StrItemsAsociados,
+						item_entrega.IntTipoDependencia,
+						item_entrega.StrDireccionComprador,
+						item_entrega.IntValorFlete,
+						item_entrega.StrPdfRotulo,
+						item_entrega.StrPdfGuia,
+						item_entrega.StrEstadoEnvio,
+
+						Transportadora = ctrl_transportadoras.Consultar(item_entrega.IdTransportadora),
+						ItemsAsociados = (!string.IsNullOrWhiteSpace(item_entrega.StrItemsAsociados)) ? JsonConvert.DeserializeObject<List<ProductoEcommerce>>(item_entrega.StrItemsAsociados) : null,
+					}),
+				}).OrderByDescending(x => x.DatFecha);
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		#endregion
 
 		[JwtAuthentication]
 		[HttpPost]
@@ -114,7 +259,8 @@ namespace HGIWebApi.ApiControllers
 					ValorCompra = _ecommerceDoc.ObtenerTotalPedido(datos.StrDataCarroCompras),
 					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
 					datos.IntEstadoPedido,
-					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido))
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido)),
+					datos.IntTipoEntrega,
 				};
 
 				//Respuesta correcta
@@ -126,7 +272,6 @@ namespace HGIWebApi.ApiControllers
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
 
 		[JwtAuthentication]
 		[HttpPut]
@@ -158,7 +303,8 @@ namespace HGIWebApi.ApiControllers
 					ValorCompra = _ecommerceDoc.ObtenerTotalPedido(datos.StrDataCarroCompras),
 					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
 					datos.IntEstadoPedido,
-					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido))
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido)),
+					datos.IntTipoEntrega,
 				};
 
 				//Respuesta correcta
@@ -170,7 +316,6 @@ namespace HGIWebApi.ApiControllers
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
 
 		[JwtAuthentication]
 		[HttpPost]
@@ -203,7 +348,8 @@ namespace HGIWebApi.ApiControllers
 					ValorCompra = ctrl_ecommerce_doc.ObtenerTotalPedido(datos.StrDataCarroCompras),
 					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
 					datos.IntEstadoPedido,
-					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido))
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido)),
+					datos.IntTipoEntrega,
 				};
 
 				//Respuesta correcta
@@ -271,6 +417,7 @@ namespace HGIWebApi.ApiControllers
 							datos_documento.IntTotal,
 							datos_documento.IntNeto
 						},
+						datos.IntTipoEntrega,
 					};
 
 					return Request.CreateResponse(HttpStatusCode.OK, response);
@@ -289,14 +436,14 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/EcommerceDoc/IniciarPago")]
-		public HttpResponseMessage IniciarPago(Guid id_seguridad)
+		public HttpResponseMessage IniciarPago(Guid id_seguridad, short tipo_entrega = 0)
 		{
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
 
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(auth);
-				string ruta_completa = ctrl_ecommerce_doc.IniciarPago(id_seguridad);
+				string ruta_completa = ctrl_ecommerce_doc.IniciarPago(id_seguridad, tipo_entrega);
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, ruta_completa);
@@ -446,7 +593,6 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/EcommerceDoc/RecalcularListaSeleccion")]
@@ -459,74 +605,6 @@ namespace HGIWebApi.ApiControllers
 				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
 
 				string result = _ecommerceDoc.RecalcularListaSeleccion(objeto);
-
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
-
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/EcommerceDoc/ObtenerDocumentoComprador")]
-		public HttpResponseMessage ObtenerDocumentoComprador(Guid id_comprador, short estado)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
-
-				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
-
-				var resultado = _ecommerceDoc.ObtenerDocumentoComprador(id_comprador, estado);
-
-				var result = resultado.Select(datos => new
-				{
-					datos.DatFecha,
-					datos.DatFechaDocumento,
-					datos.Guid,
-					datos.GuidComprador,
-					datos.GuidDocumento,
-					datos.IntDocumento,
-					datos.IntEmpresa,
-					datos.IntEstadoPagoE,
-					datos.IntTransaccion,
-					datos.StrDataCarroCompras,
-					datos.StrDataComprador,
-					StrObservaciones = (!string.IsNullOrWhiteSpace(datos.StrObservaciones)) ? datos.StrObservaciones : "N/A",
-					ValorCompra = _ecommerceDoc.ObtenerTotalPedido(datos.StrDataCarroCompras),
-					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
-					datos.IntEstadoPedido,
-					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido)),
-				}).OrderByDescending(x => x.DatFecha);
-
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
-
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/EcommerceDoc/ObtenerDetallePedido")]
-		public HttpResponseMessage ObtenerDetallePedido(Guid id_pedido)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, true, Crud.Insertar, User);
-
-				Ctrl_EcommerceDoc _ecommerceDoc = new Ctrl_EcommerceDoc(auth);
-
-				DetallePedidoEcommerce result = _ecommerceDoc.ObtenerDetallePedido(id_pedido);
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, result);
@@ -569,7 +647,8 @@ namespace HGIWebApi.ApiControllers
 					ValorCompra = ctrl_ecommerce_doc.ObtenerTotalPedido(datos.StrDataCarroCompras),
 					DatosPago = (!string.IsNullOrWhiteSpace(datos.StrDataPagoE)) ? JsonConvert.DeserializeObject<TblPasarelaPagosPI>(datos.StrDataPagoE) : null,
 					datos.IntEstadoPedido,
-					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido))
+					DesEstadoPedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadosCompra>(datos.IntEstadoPedido)),
+					datos.IntTipoEntrega,
 				};
 
 				//Respuesta correcta

@@ -1,5 +1,5 @@
 ﻿var app = angular.module('app', ['dx', "ngRoute", "AppSrvComboTabla", 'AppSrvLicenciamiento', 'AppSrvAutenticacion', "AppSrvProductos", "AppSrvCiudades", "AppSrvDatosFijos", "AppSrvEmpresas"]);
-app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope, $rootScope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvProdParametro1, SrvCategoriasProd, SrvProductos, SrvDatosFijos, SrvProcesosEcommerce, SrvEmpresas, SrvEcommerceComprador, SrvEcommerceDoc) {
+app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope, $rootScope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvProdParametro1, SrvCategoriasProd, SrvProductos, SrvDatosFijos, SrvProcesosEcommerce, SrvEmpresas, SrvEcommerceComprador, SrvEcommerceDoc, SrvEcommerceEntrega) {
 
 	//REVISAR ORDERBY EN CONSULTA DE PRODUCTOS.
 	$('#DivRedesSocialesFooter').hide();
@@ -403,7 +403,6 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 						texto_busqueda = data.value;
 					},
 					onKeyDown: function (data) {
-						//alert("hola 2");
 						if (data.event.key == "Enter") {
 							texto_busqueda = $('input:text[name=txtBuscarProductos]').val();
 							numero_pagina = 0;
@@ -487,6 +486,10 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 			//Carga la lista de productos, según los filtros.
 			$rootScope.CargarProductos = function (limpiar_lista) {
+
+				$rootScope.OcultarPaneles();
+				$("#FiltrosEcommerce").show();
+				$("#ListaProductosEcommerce").show();
 
 				if (limpiar_lista == true) {
 					lista_productos = [];
@@ -579,6 +582,10 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 								DescripcionTallaSeleccion: response[i].DescripcionTallaSeleccion,
 								CodigoColorSeleccion: response[i].CodigoColorSeleccion,
 								DescripcionColorSeleccion: response[i].DescripcionColorSeleccion,
+								Alto: response[i].Alto,
+								Largo: response[i].Largo,
+								Ancho: response[i].Ancho,
+								Peso: response[i].Peso,
 							};
 
 							lista_productos.push(data);
@@ -1084,17 +1091,25 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		$("#PnlPedidoEnCurso").hide();
 		$("#PnlRegistroDirecciones").hide();
 		$("#PnlCotizadorPaquetes").hide();
+		$("#PnlProgramacionEnvios").hide();
+		$("#PnlConfigurarEnvios").hide();
+		$("#PnlHistorialCompras").hide();
 		$("#PnlFormularioPQR").hide();
 	}
 
 	$rootScope.CerrarSesion = function () {
 
 		sessionStorage.removeItem("IdUser");
+		sessionStorage.removeItem("IdCompra");
 		sessionStorage.removeItem("NameUser");
 		sessionStorage.removeItem("CorreoComprador");
 		sessionStorage.removeItem("ref_doc");
 
 		window.location.reload();
+
+		$rootScope.OcultarPaneles();
+		$("#ListaProductosEcommerce").show();
+
 	}
 
 	$rootScope.RecargarCarrito = function () {
@@ -1547,7 +1562,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					case 1:
 						$("#PnlMenuAdmin").show();
 						$("#MenuAdmin").dxTabs({
-							dataSource: tabsMenuAdmin,
+							dataSource: ListaMenuAdmin(),
 							selectedIndex: 0,
 							onItemClick: function (e) {
 								OperacionesMenu(e.itemData.id);
@@ -1595,14 +1610,44 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 				$rootScope.CerrarSesion();
 				break;
 
+				//Cotizador
 			case 100:
 				$rootScope.CargarFormCotizador();
 				break;
 
+				//Programar Envío
 			case 101:
+				$rootScope.ProgramacionEnvios();
+				break;
 
+				//Configuración Envios
+			case 102:
+				$rootScope.ConfigurarEnvios();
+				break;
+
+				//Historial
+			case 103:
+				$rootScope.HistorialCompras();
 				break;
 		}
+	}
+
+	function ListaMenuAdmin() {
+		var opciones_menu = [];
+		var tabsMenuAdmin = [{ id: 103, text: "Historial", icon: "inactivefolder", }, { id: 2, text: "Mis Datos", icon: "user", }, { id: 4, text: "Seguridad", icon: "mention", }, { id: 6, text: "Cerrar Sesión", icon: "close", }];
+		var tabsMenuAdminFletes = [{ id: 100, text: "Cotizar Envío", icon: "money", }, { id: 101, text: "Programar Envío", icon: "exportselected", }, { id: 102, text: "Configurar Envíos", icon: "preferences", }];
+
+		for (var i = 0; i < tabsMenuAdminFletes.length; i++) {
+			if (sessionStorage.getItem("ManejaEnvio") == "true") {
+				opciones_menu.push(tabsMenuAdminFletes[i]);
+			}
+		}
+
+		for (var i = 0; i < tabsMenuAdmin.length; i++) {
+			opciones_menu.push(tabsMenuAdmin[i]);
+		}
+
+		return opciones_menu;
 	}
 
 	//DETALLE COMPRA
@@ -1734,14 +1779,9 @@ var tabsMenuComprador = [
 { id: 6, text: "Cerrar Sesión", icon: "close", }
 ];
 
-var tabsMenuAdmin = [
-{ id: 100, text: "Cotizar Envío", icon: "money", },
-{ id: 101, text: "Programar Envío", icon: "exportselected", },
-{ id: 2, text: "Historial de Compras", icon: "inactivefolder", },
-{ id: 2, text: "Mis Datos", icon: "user", },
-{ id: 4, text: "Seguridad", icon: "mention", },
-{ id: 5, text: "Cerrar Sesión", icon: "close", }
-];
+
+
+
 
 var imagenes_banner = ["../../../assets/img/banner-ecommerce-2.jpg", "../../../assets/img/banner-ecommerce-3.jpg", "../../../assets/img/banner-ecommerce-4.jpg"]
 

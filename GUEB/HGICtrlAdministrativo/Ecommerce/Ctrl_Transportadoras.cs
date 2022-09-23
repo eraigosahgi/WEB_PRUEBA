@@ -28,7 +28,9 @@ namespace HGICtrlAdministrativo
 			try
 			{
 				Cl_MiPaquete cl_envio = new Cl_MiPaquete();
-				ApiKeyResponse api_key = cl_envio.GenerarApiKey(Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios"));
+
+				Ctrl_Envios ctrl_envios = new Ctrl_Envios(autenticacion);
+				ApiKeyResponse api_key = cl_envio.GenerarApiKey("", null);
 
 				List<getDeliveryCompanies> lista_transportadoras = cl_envio.getDeliveryCompanies(api_key);
 

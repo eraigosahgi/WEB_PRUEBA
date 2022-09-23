@@ -54,5 +54,28 @@ namespace HGICtrlGeneral
 
 		#endregion
 
+
+		#region Actualizar
+
+		/// <summary>
+		/// Actualiza los datos en TblParametrosCia
+		/// </summary>
+		/// <param name="objeto"></param>
+		/// <returns></returns>
+		public TblParametrosCia Actualizar(TblParametrosCia objeto)
+		{
+			try
+			{
+				objeto = this.Edit(objeto);
+				return objeto;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		#endregion
+
 	}
 }
