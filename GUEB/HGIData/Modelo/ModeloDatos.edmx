@@ -7536,7 +7536,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntControlCambios" Type="smallint" Nullable="false" />
           <Property Name="IntManLista" Type="smallint" Nullable="false" />
           <Property Name="IntCantidadUno" Type="smallint" Nullable="false" />
-          <Property Name="IntCantidadMinima" Type="smallint" Nullable="false" />
+          <Property Name="IntCantidadMinima" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntMuestraCantidad" Type="smallint" Nullable="false" />
           <Property Name="IntManFactor" Type="smallint" Nullable="false" />
           <Property Name="IntCalculoFactor" Type="smallint" Nullable="false" />
