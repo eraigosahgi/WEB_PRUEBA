@@ -37,7 +37,7 @@ Datos_ValidaDocRef = 0,
 Datos_Visible = 1,
 //Datos_ImprimeCantidad = 0,
 //Datos_EmailAutomatico = 0,
-//Datos_ImpresionLote = 0,
+Datos_ImpresionLote = 0,
 //Datos_ValidaEstado = 0,
 
 //Documentos
@@ -898,9 +898,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_BloqueoFecha").dxCheckBox({ tabIndex: 12 });
                     //$("#TxtTransaccion_NoControlPeriodo").dxCheckBox({ tabIndex: 12 });
                     $("#TxtTransaccion_ValidaDocRef").dxCheckBox({ tabIndex: 13 });
-                    //$("#TxtTransaccion_ControlCambios").dxCheckBox({ tabIndex: 14 });
-                    //$("#TxtTransaccion_Visible").dxCheckBox({ tabIndex: 10 });
-
                     $('#TxtTransaccion_ValidaDocRef').keydown(function (data) {
                         if (data.keyCode == 13 || data.keyCode == 113) {
                             CambiarTab("Documentos", $rootScope.Edicion);
@@ -910,6 +907,18 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
                         }
                     });
+                    //$("#TxtTransaccion_ControlCambios").dxCheckBox({ tabIndex: 14 });
+                    //$("#TxtTransaccion_Visible").dxCheckBox({ tabIndex: 10 });                    
+                    $("#TxtTransaccion_ImpresionLote").dxCheckBox({ tabIndex: 14 });
+                    //$('#TxtTransaccion_ImpresionLote').keydown(function (data) {
+                    //    if (data.keyCode == 13 || data.keyCode == 113) {
+                    //        CambiarTab("Documentos", $rootScope.Edicion);
+                    //        setTimeout(function (e) {
+                    //            $("#TxtTransaccion_Sucursal").focus();
+                    //        }, 400);
+
+                    //    }
+                    //});
 
                     //$("#TxtTransaccion_ImprimeCantidad").dxCheckBox({ tabIndex: 16 });
                     //$("#TxtTransaccion_EmailAutomatico").dxCheckBox({ tabIndex: 17 });
@@ -1700,8 +1709,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $scope.TxtTransaccion_TipoDocElectronico = Datos;
     });
 
-
-
     $("#TxtTransaccion_ControlConsecutivo").dxCheckBox({
         tabIndex: 6,
         text: 'Control Consecutivo',
@@ -1763,6 +1770,37 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             else
                 data.value = 0;
             Datos_ValidaDocRef = data.value;
+        }
+    });
+
+    // Cargar campo Impresión en Lote valiando primero el tipo del documento
+    $("#TxtTransaccion_ImpresionLote").dxCheckBox({
+        //tabIndex: 1006,
+        text: 'Impresión en lote',
+        visible: true,
+        elementAttr: {
+            title: "Habilita la impresión en lote de documentos",
+        },
+        onValueChanged: function (data) {
+
+            if (data.value == true) {
+                if (txt_hgi_TipoDocElectronico == '0' || txt_hgi_TipoDocElectronico == '') {
+                    data.value = 1;
+                    Datos_ImpresionLote = data.value;
+                } else {
+
+                    Datos_ImpresionLote = 0;
+
+                    // Mostrar notificación
+                    LoadSwalBasic('error', 'Notificación', 'No se puede habilitar la impresion por lote para documentos electrónicos.', 'btn btn-danger', 'Aceptar');
+
+                    // Deshabilitar valor del campo
+                    $("#TxtTransaccion_ImpresionLote").dxCheckBox({ value: false });
+                }
+            } else {
+                data.value = 0;
+                Datos_ImpresionLote = data.value;
+            }
         }
     });
 
@@ -1837,19 +1875,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    $("#TxtTransaccion_ImpresionLote").dxCheckBox({
-        //tabIndex: 1006,
-        text: 'Impresión Lote',
-        visible: false,
-        onValueChanged: function (data) {
-            if (data.value == true)
-                data.value = 1;
-            else
-                data.value = 0;
-            Datos_ImpresionLote = data.value;
-        }
-    });
-
     $("#TxtTransaccion_ValidaEstado").dxCheckBox({
         //tabIndex: 1006,
         text: 'Valida Estado',
@@ -1862,11 +1887,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_ValidaEstado = data.value;
         }
     });
-
-
-
-
-
 
     /*PESTAÑA DOCUMENTOS*/
 
@@ -2239,9 +2259,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
-
-
     SrvComboTabla.ObtenerFiltro({
         Titulo: 'Iva',
         Nombre: 'TributariosIva',
@@ -2427,7 +2444,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Observacion_Tercero").dxCheckBox({
         tabIndex: 1015,
         text: 'Observación Tercero',
@@ -2460,8 +2476,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     /*PESTAÑA CARTERA*/
 
     //Happgi  Plus
-
-
     $("#TxtTransaccion_Cartera_CuentaCobrar").dxCheckBox({
         //tabIndex: 1015,
         text: 'Cuenta por cobrar',
@@ -2514,8 +2528,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Cartera_CapturaCarteraOtroPeriodo = data.value;
         }
     });
-
-
 
     $("#TxtTransaccion_Cartera_CarteraPredeterm").dxCheckBox({
         //  tabIndex: 1015,
@@ -4179,8 +4191,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
 
-    }
-
+    }    
 
     /*BOTONES FORMULARIO*/
     $("#BtnGuardarTransaccion").dxButton({
@@ -4205,8 +4216,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         onClick: function (e) {
             TransaccionesIrAConsulta();
         }
-    });
-
+    });    
 
     function GuardarTransaccion() {
 
@@ -4274,7 +4284,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntVisible: Datos_Visible,
                 //IntImprimeCant0: Datos_ImprimeCantidad,
                 //IntEmailAuto: Datos_EmailAutomatico,
-                //IntImpresionLote: Datos_ImpresionLote,
+                IntImpresionLote: Datos_ImpresionLote,
                 //IntValidaEstado: Datos_ValidaEstado,
 
                 //Documentos
@@ -4536,7 +4546,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntVisible: Datos_Visible,
                 //IntImprimeCant0: Datos_ImprimeCantidad,
                 //IntEmailAuto: Datos_EmailAutomatico,
-                //IntImpresionLote: Datos_ImpresionLote,
+                IntImpresionLote: Datos_ImpresionLote,
                 //IntValidaEstado: Datos_ValidaEstado,
 
                 //Documentos
@@ -4895,7 +4905,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_ControlCambios").dxCheckBox({ value: data.IntControlCambios });
             //$("#TxtTransaccion_ImprimeCantidad").dxCheckBox({ value: data.IntImprimeCant0 });
             //$("#TxtTransaccion_EmailAutomatico").dxCheckBox({ value: data.IntEmailAuto });
-            //$("#TxtTransaccion_ImpresionLote").dxCheckBox({ value: data.IntImpresionLote });
             //$("#TxtTransaccion_ValidaEstado").dxCheckBox({ value: data.IntValidaEstado });
 
             //Documentos
@@ -5088,6 +5097,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         Set_Cuadre((data.IntCuadre == 0) ? "0" : data.IntCuadre);
         Set_OperacionDoc((data.IntOperacionDoc == 0) ? "0" : data.IntOperacionDoc);
         Set_TipoDocElectronico((data.IntTipoDocumentoElectronico == 0) ? "0" : data.IntTipoDocumentoElectronico);
+        txt_hgi_TipoDocElectronico = (data.IntTipoDocumentoElectronico == 0) ? "0" : data.IntTipoDocumentoElectronico;
         $("#TxtTransaccion_Activa").dxCheckBox({ value: data.IntEstado });
         $("#TxtTransaccion_ControlConsecutivo").dxCheckBox({ value: data.IntManConsecutivo });
         $("#TxtTransaccion_Visible").dxCheckBox({ value: data.IntVisible });
@@ -5148,6 +5158,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         //Defecto
         Set_TxtTransaccion_CboCptoDocAdicional((data.StrConceptoDocAdicionalDef == 0) ? "0" : data.StrConceptoDocAdicionalDef);
 
+        $("#TxtTransaccion_ImpresionLote").dxCheckBox({ value: data.IntImpresionLote });
 
         //Deshabilitamos el control de cogido
         AlmacenImpuestos.clear();

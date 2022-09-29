@@ -787,6 +787,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 });
 
 var ValidarGestionDocumentoDetalle = "ValidarGestionDocumentoDetalle";
+var formImprimirDocsLote = "formImprimirDocsLote";
 
 //Controlador de gestión del documento(Crear, Editar)
 app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros) {
@@ -2946,7 +2947,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	});
 
-
 	$("#BtnImprimirDocumento").dxButton({
 		icon: "print",
 		text: "Imprimir",
@@ -3001,12 +3001,211 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					}
 				});
 			}
-
-
 		}
-
 	});
 
+    // Imprimir documentos en lote
+	$("#BtnImprimirDocumentoLote").dxButton({
+	    icon: "print",
+	    text: "Imprimir en lote",
+	    visible: false,
+	    onClick: function (e) {
+
+	        if (txt_hgi_Documento_Transaccion != "") {
+	            abrirModal('modal_Impresion_Lote');
+
+	            // Cargar impresión en lote por defecto con el último documento
+	            var id_Documento = $('#txtDocumento').val();
+	            $("#imprimir_lote_hasta").dxNumberBox({
+	                value: id_Documento,
+	                min: 1,
+	                max: id_Documento,
+	            });
+
+                $("#imprimir_lote_desde").dxNumberBox({
+	                value: id_Documento,
+	                min: 1,
+	                max: id_Documento,
+	            });
+	        }	        
+	    }
+	});
+
+    // Cargar campo Imprimir lote desde
+    $("#imprimir_lote_desde").dxNumberBox({
+	    placeholder: "Imprimir desde...",
+	    displayExpr: "Texto",
+	    value: null,
+	    min: 1,
+	    showSpinButtons: true,
+	    invalidValueMessage: "El valor debe de ser un número",
+	    dataSource: imprimir_lote_desde,
+	    onValueChanged: function (data) {
+	        imprimir_lote_desde = data.value;
+
+	        // Validar que el documento inicial no esté vacío
+	        if (!imprimir_lote_desde) {
+	            $("#imprimir_lote_desde").dxNumberBox({
+	                value: 1,
+	            });
+	        }
+
+	        // Validar que el documento inicial sea menor al último
+	        if (imprimir_lote_desde > imprimir_lote_hasta) {
+	            $("#imprimir_lote_desde").dxNumberBox({
+	                value: imprimir_lote_hasta,
+	                min: 1,
+	                max: imprimir_lote_hasta,
+	            });
+	        }
+	    },
+	    elementAttr: {
+	        id: "imprimir_lote_desde",
+	        title: "Número del documento desde donde se hará la impresión en lote",
+	        style: "text-align: right; margin-bottom: 10px;",
+	        //  class: "class-name"
+	    }
+    }).dxValidator({
+        validationGroup: formImprimirDocsLote,
+        validationRules: [{
+            type: 'required',
+            message: 'Documento requerido',
+        }, {
+            type: "range",
+            min: 1,
+            message: "Documento no válido"
+        }]
+    });
+
+    // Cargar campo Imprimir lote hasta
+    $("#imprimir_lote_hasta").dxNumberBox({
+        placeholder: "Imprimir hasta...",
+        displayExpr: "Texto",
+        value: null,
+        min: 1,
+        showSpinButtons: true,
+        invalidValueMessage: "El valor debe de ser un número",
+        dataSource: imprimir_lote_hasta,
+        onValueChanged: function (data) {
+            imprimir_lote_hasta = data.value;
+
+            // Validar que el documento inicial no esté vacío
+            if (!imprimir_lote_hasta) {
+                $("#imprimir_lote_hasta").dxNumberBox({
+                    value: 1,
+                });
+            }
+
+            // Validar que el documento inicial sea menor al último
+            if (imprimir_lote_desde > imprimir_lote_hasta) {
+                $("#imprimir_lote_desde").dxNumberBox({
+                    value: imprimir_lote_hasta,
+                    min: 1,
+                    max: imprimir_lote_hasta,
+                });
+            }
+
+            // Actualizar nuevo máximo hasta donde Imprimir en lote
+            $("#imprimir_lote_desde").dxNumberBox({ max: imprimir_lote_hasta });
+        },
+        elementAttr: {
+            id: "imprimir_lote_hasta",
+            title: "Número del documento hasta donde se hará la impresión en lote",
+            style: "text-align: right; margin-bottom: 10px;",
+            //  class: "class-name"
+        }
+    }).dxValidator({
+        validationGroup: formImprimirDocsLote,
+        validationRules: [{
+            type: 'required',
+            message: 'Documento requerido',
+        }, {
+            type: "range",
+            min: 1,
+            message: "Documento no válido"
+        }]
+    });
+
+    // Cargar campo Formato de impresión
+    SrvComboTabla.ObtenerFiltro({
+        Titulo: "Formatos de impresión",
+        Nombre: 'formato_impresion_lote',
+        urlapi: '/api/FormatosNet/ConsultarTodo?valida_permiso=false',
+        ValidarVacio: true,
+        //index: 2000,
+        //LargoCodigo: 3,
+        //LargoTexto: 9,
+        //Nombre_Function: "TeclaEnterFormatosImpresionCarga();",
+        elementAttr: {
+            id: "formato_impresion_lote",
+            title: "Elige el formato de impresión",
+            style: "margin-bottom: 10px;",
+            //  class: "class-name"
+        },
+        Grupo_Validacion: "formImprimirDocsLote"
+    }).then(function (Datos) {
+        $scope.formato_impresion_lote = Datos;
+    });
+
+    $("#summaryImpresionLote").dxValidationSummary({
+        validationGroup: formImprimirDocsLote
+    });
+
+    // Botón Aceptar para confirmar la impresión en lote
+    $("#Btn_Imprimir_Lote_Aceptar").dxButton({
+        text: "Aceptar",
+        type: "success",
+        //tabIndex: 2002,
+        //ValidarVacio: true,
+        validationGroup: formImprimirDocsLote,
+        onClick: function (e) {
+
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+
+                // Validar que el documento inicial sea menor al último
+                if (imprimir_lote_desde > imprimir_lote_hasta) {
+                    $("#imprimir_lote_desde").dxNumberBox({
+                        value: imprimir_lote_hasta,
+                        min: 1,
+                        max: imprimir_lote_hasta,
+                    });
+                }
+
+                if (imprimir_lote_desde && imprimir_lote_hasta && txt_hgi_formato_impresion_lote) {
+
+                    $.ajax({
+                        url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+                        headers:
+                        {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        },
+                        success: function (datos) {
+                            OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
+                                auth: JSON.stringify(datos),
+                                impresionLote: true,
+                                codigo_transaccion: txt_hgi_Documento_Transaccion,
+                                imprimir_lote_desde: imprimir_lote_desde,
+                                imprimir_lote_hasta: imprimir_lote_hasta,
+                                formato_impresion_lote: txt_hgi_formato_impresion_lote,
+                            });
+                        }
+                    });
+                }
+            }
+        },
+    });
+
+    // Botón Cancelar para cancelar la impresión en lote
+    $("#Btn_Imprimir_Lote_Cancelar").dxButton({
+        text: "Cancelar",
+        type: "danger",
+        //tabIndex: 2003,
+        //validationGroup: ValidarGestionDocumentoPedido,
+        onClick: function (e) {
+            cerrarModal('modal_Impresion_Lote');
+        },
+    });
 
 	$("#BtnDian").dxDropDownButton({
 		items: opciones_btndian,
@@ -3311,6 +3510,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 
 		$("#BtnImprimirDocumento").dxButton({ visible: data.Permiso.Imprimir });
+
+	    // Validar estado opción Impresión en Lote para de-habilitar botón en consecuencia
+		$("#BtnImprimirDocumentoLote").dxButton({
+		    visible: configuracion_transaccion_documento.permite_impresion_lote
+		});
 
 		url_pdf = data.facturae.StrRutaPDF;
 		url_xml = data.facturae.StrRutaXML;
@@ -3787,6 +3991,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		$("#BtnGuardarDocumento").dxButton({
 			disabled: false
+		});
+
+		$("#BtnImprimirDocumentoLote").dxButton({
+		    visible: false
 		});
 
 		$("#BtnDian").dxDropDownButton({
@@ -5137,7 +5345,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					//if (datos.maneja_consecutivo) {
 					//$("#txtDocumento").val(datos.ultimo_consecutivo + 1); //datos.ultimo_consecutivo
 					//txt_hgi_Documento = datos.ultimo_consecutivo + 1;
-					//}
+				    //}					
 
 					configuracion_transaccion_documento = datos;
 

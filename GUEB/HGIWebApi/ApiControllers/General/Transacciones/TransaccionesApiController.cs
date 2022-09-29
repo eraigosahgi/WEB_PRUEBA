@@ -1018,7 +1018,10 @@ namespace HGIWebApi.ApiControllers
                     permite_ajuste = ((transaccion.IntPermiteAjuste == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
                     compra_electronica = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.CompraElectronica.GetHashCode()) ? true : false,
                     concepto_pago = transaccion.StrConceptoPago,
-                    naturaleza = Cl_FuncionesBD.GetTransaccionNaturaleza(codigo_transaccion, true)
+                    naturaleza = Cl_FuncionesBD.GetTransaccionNaturaleza(codigo_transaccion, true),
+
+                    // Validar estado Impresión en lote de documentos
+                    permite_impresion_lote = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NoAplica.GetHashCode()) ? (transaccion.IntImpresionLote == 1) ? true : false : false,
                 };
 
                 //Respuesta exitosa

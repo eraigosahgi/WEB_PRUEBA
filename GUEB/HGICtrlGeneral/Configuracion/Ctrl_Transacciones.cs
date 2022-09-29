@@ -231,6 +231,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntContFecha = objeto.IntContFecha;
                     objeto_retorno.IntBloqueoFecha = objeto.IntBloqueoFecha;
                     objeto_retorno.IntValidaDocRef = objeto.IntValidaDocRef;
+                    objeto_retorno.IntImpresionLote = objeto.IntImpresionLote;
 
                     //Documentos
                     objeto_retorno.IntManSucursal = objeto.IntManSucursal;
@@ -506,7 +507,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntControlCambios = 0;
                     objeto.IntImprimeCant0 = 0;
                     objeto.IntEmailAuto = 0;
-                    objeto.IntImpresionLote = 0;
+                    //objeto.IntImpresionLote = 0;
                     objeto.IntValidaEstado = 0;
 
                     //Documentos

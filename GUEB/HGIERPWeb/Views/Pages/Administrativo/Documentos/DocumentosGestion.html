@@ -33,714 +33,758 @@
 
 <div class="card" ng-app="app" ng-controller="DocumentosGestionController" id="DocumentosGestionController">
 
-	<form id="frmDocumento">
-		<div>
-			<div data-ng-include="'/Views/Pages/General/F4_Productos.html'"></div>
-		</div>
-		<div class="card-body">
-			<!--Panel de selección de transacción-->
-			<div class="row">
-				<div class="col-md-6">
-					<div class="dx-field">
-						<div class="dx-field-label">Transacciones</div>
-						<div class="dx-field-value">
-							<div data-hgi-combo="Documento_Transaccion"></div>
-						</div>
-					</div>
-
-				</div>
-				<div class="col-md-2 offset-1">
-					<div class="dx-field">
-						<div class="dx-field-label">Ult. Doc</div>
-						<div class="dx-field-value">
-							<!--<div id="txtDocumento"></div>-->
-							<label style="cursor: pointer; margin-top: 8px;" title="copiar documento " ng-click="AsignarUltimoDocumento()" id="lbl_documento_ultimo_documento"></label>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-3 ">
-					<div class="dx-field">
-						<div class="dx-field-label">Documento</div>
-						<div class="dx-field-value">
-							<!--<div id="txtDocumento"></div>-->
-							<input id="txtDocumento" type="number" class="form-control" style="font-weight: bold;font-size: 14Px;" />
-						</div>
-					</div>
-				</div>
-
-			</div>
-			<hr />
-			<div class="row">
-
-				<!--id="BtnPDF" class='icon-file-pdf' title="ver PDF"-->
-				<!--Panel de botones-->
-				<div class="col-md-12">
-					<div class="row">
-						<div class="col-md-3">
-							<div class="dx-field">
-								<div class="dx-field-label">Estado DIAN</div>
-								<div class="dx-field-value">
-									<label style="margin-top: 8px;" id="lbl_documento_estado_Dian"></label>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-9 text-right">
-							<div style="margin-bottom:-10px; z-index:9999 ">
-
-								<div id="BtnXML"></div>
-								<div id="BtnPDF"></div>
-								<div id="BtnAtrasDocumento"></div>
-								<div id="BtnNuevoDocumento"></div>
-								<div id="BtnEliminarDocumento"></div>
-								<div id="BtnImprimirDocumento"></div>
-								<div id="BtnGuardarDocumento"></div>
-								<div id="BtnDian"></div>
-								<div id="BtnPago"></div>
-								<div id="BtnAjuste"></div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-
-
-			<div class="row">
-
-				<div class="col-md-12">
-
-					<!--Panel Encabezado del documento-->
-					<div class="menu dropdown-content wmin-xl- show">
-
-						<ul class="nav nav-tabs">
-							<li class="nav-item"><a href="!#tabs_documento_content_General" id="tabs_documento_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-							<li class="nav-item"><a href="!#tabs_documento_content_Ubicacion" id="tabs_documento_Ubicacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Ubicación</a></li>
-							<!--<li class="nav-item"><a href="!#Produccion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Producción</a></li>-->
-						</ul>
-
-						<div class="tab-content">
-							<!--General-->
-							<div class="tab-pane p-0 active" id="tabs_documento_content_General">
-								<div class="row">
-									<div class="col-md-4">
-										<div class="dx-field">
-											<div class="dx-field-label">Tercero</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="Documento_Tercero"></div>
-											</div>
-										</div>
-									</div>
-									<div class="col-md-2">
-										<div class="dx-field">
-											<div class="dx-field-label">Bodega</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="Documento_Bodega"></div>
-											</div>
-										</div>
-									</div>
-									<div class="col-md-1">
-										<div class="dx-field">
-										</div>
-									</div>
-
-									<div class="col-md-2">
-										<div class="dx-field">
-											<div class="dx-field-label">Pedido</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="Documento_Pedido"></div>
-											</div>
-										</div>
-
-									</div>
-
-									<div class="col-md-1">
-										<div class="dx-field">
-										</div>
-									</div>
-
-									<div class="col-md-2">
-										<div class="dx-field">
-											<div class="dx-field-label">Fecha</div>
-											<div class="dx-field-value">
-												<div id="txtDocumento_Fecha"></div>
-											</div>
-										</div>
-									</div>
-
-								</div>
-
-								<div class="row">
-
-									<div class="col-md-4">
-										<div class="dx-field">
-											<div class="dx-field-label">Vendedor</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="Documento_Vendedor"></div>
-											</div>
-										</div>
-									</div>
-
-									<div class="col-md-2">
-										<div class="dx-field">
-											<div class="dx-field-label">Bodega D</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="Documento_Bodega_D"></div>
-											</div>
-										</div>
-									</div>
-
-									<div class="col-md-2">
-										<div class="dx-field">
-											<div class="dx-field-label">Doc Ref.</div>
-											<div class="dx-field-value">
-												<div id="txtDocumento_Referencia"></div>
-											</div>
-										</div>
-									</div>
-
-									<div class="col-md-2">
-										<div class="dx-field">
-											<div class="dx-field-label">Trans. Ref.</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="Documento_transaccion_ref"></div>
-											</div>
-										</div>
-									</div>
-
-
-									<div class="col-md-2">
-										<div class="dx-field">
-											<div class="dx-field-label">Vence</div>
-											<div class="dx-field-value">
-												<div id="txtDocumento_Fecha_Vence"></div>
-											</div>
-										</div>
-									</div>
-
-								</div>
-								<!--//*-->
-								<div class="row">
-									<div class="col-md-4">
-										<div class="dx-field">
-
-										</div>
-									</div>
-
-									<div class="col-md-2">
-										<div class="dx-field">
-											<div class="dx-field-label">Clase</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="CboDocumentoClase"></div>
-											</div>
-										</div>
-
-										
-									</div>
-
-									<div class="col-md-4">
-										<div class="dx-field">
-											<div class="dx-field-label">F. Pago</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="CboFormasPagoDIAN"></div>
-											</div>
-										</div>
-									</div>
-
-
-									<div class="col-md-2">
-										<div class="dx-field">
-											<div class="dx-field-label">Plazo</div>
-											<div class="dx-field-value">
-												<div id="txtDocumento_Plazo"></div>
-											</div>
-										</div>
-									</div>
-
-								</div>
-								<!--//*-->
-								<div class="row">
-									<div class="col-md-4">
-										<div class="dx-field">
-										</div>
-									</div>
-
-									<div class="col-md-2">
-										<div class="dx-field">
-											<div class="dx-field-label">Cartera</div>
-											<div class="dx-field-value">
-												<div id="txtDocumento_Cartera"></div>
-											</div>
-										</div>
-									</div>
-
-									<div class="col-md-4">
-										<div class="dx-field">
-										</div>
-									</div>
-
-
-									<div class="col-md-2">
-										<div class="dx-field">
-											<div class="dx-field-label">Desc.</div>
-											<div class="dx-field-value">
-												<div id="txtDocumento_Descuento"></div>
-											</div>
-										</div>
-									</div>
-
-								</div>
-
-							</div>
-
-							<!--Ubicación-->
-							<div class="tab-pane p-0" id="tabs_documento_content_Ubicacion">
-								<div class="row" style="margin-bottom:0.2% !important">
-									<div class="col-md-4">
-										<div class="dx-field">
-											<div class="dx-field-label">Sucursal</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="CboDocumento_Sucursal"></div>
-											</div>
-										</div>
-									</div>
-
-									<div class="col-md-3">
-										
-									</div>
-
-									<div class="col-md-2">
-
-									</div>
-
-
-									<div class="col-md-3">
-										<div class="dx-field">
-											<div class="dx-field-label">Fecha 1</div>
-											<div class="dx-field-value">
-												<div id="txtDocumento_Fecha1"></div>
-											</div>
-										</div>
-									</div>
-
-								</div>
-
-								<div class="row" style="margin-bottom:0.2% !important">
-									<div class="col-md-4">
-										<div class="dx-field">
-											<div class="dx-field-label">C. Costo</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="CboDocumento_Ccosto"></div>
-											</div>
-										</div>
-
-									</div>
-
-									<div class="col-md-5">
-
-
-										<div class="dx-field">
-											<div class="dx-field-label">Notas DIAN</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="CboNotasDIAN"></div>
-											</div>
-										</div>
-
-
-
-									</div>
-
-
-									<div class="col-md-3">
-										<div class="dx-field">
-											<div class="dx-field-label">Fecha 2</div>
-											<div class="dx-field-value">
-												<div id="txtDocumento_Fecha2"></div>
-											</div>
-										</div>
-									</div>
-
-								</div>
-
-								<div class="row" style="margin-bottom:0.2% !important">
-									<div class="col-md-4">
-										<div class="dx-field">
-											<div class="dx-field-label">Sub CCosto</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="CboDocumento_SubCcosto"></div>
-											</div>
-										</div>
-									</div>
-
-									<div class="col-md-5">
-										<div class="dx-field">
-											<div class="dx-field-label" id="lblDocumento_Referencia1_texto"></div>
-											<div class="dx-field-value">
-												<div id="txtDocumento_Referencia1"></div>
-											</div>
-										</div>
-									</div>
-
-									<div class="col-md-3">
-										<div class="dx-field">
-											<div class="dx-field-label">Fecha 3</div>
-											<div class="dx-field-value">
-												<div id="txtDocumento_Fecha3"></div>
-											</div>
-										</div>
-									</div>
-
-								</div>
-
-								<div class="row" style="margin-bottom:0.2% !important">
-									<div class="col-md-4">
-										<div class="dx-field">
-											<div class="dx-field-label">Moneda</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="CboDocumento_Moneda"></div>
-											</div>
-										</div>
-									</div>
-
-									<div class="col-md-5">
-										<div class="dx-field">
-											<div class="dx-field-label">Cpto.Doc.Adicional</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="CboCptoDocAdicional"></div>
-											</div>
-										</div>
-									</div>
-
-
-									<div class="col-md-3">
-										<div class="dx-field">
-											<div class="dx-field-label">Fecha 4</div>
-											<div class="dx-field-value">
-												<div id="txtDocumento_Fecha4"></div>
-											</div>
-										</div>
-									</div>
-
-								</div>
-
-							</div>
-						</div>
-
-
-					</div>
-
-					<hr />
-					<!--Panel detalle del documento-->
-					<div class="card">
-						<div class="card-body">
-							<div class="row">
-								<div id="panel_Documento_Detalle"></div>
-								<div id="gridDocumentos" style="padding-top:10px; padding-left:0px; padding-right:0px "></div>
-
-							</div>
-						</div>
-					</div>
-					<div id="lista_precio"></div>
-					<!--Panel de Totales-->
-					<hr />
-					<div>
-						<div class="row">
-
-
-
-							<div class="col-md-4">
-								<div>
-									<div class="dx-field">
-
-										<div>
-											<label id="lbldocumento_existencia" style="display:none">Existencia</label>
-
-											<div id="txtDocumento_Observaciones"></div>
-										</div>
-									</div>
-								</div>
-
-							</div>
-
-							<div class="col-md-4" style="margin-bottom: -35px;">
-								<div>
-									<div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
-									<div>
-										<div id="txtDocumento_Totales_Manuales"></div>
-									</div>
-								</div>
-								<div>
-									<div class="dx-field">
-										<div class="dx-field-label">Rte Fte</div>
-										<div class="dx-field-value">
-											<div id="txtDocumento_RteFte"></div>
-										</div>
-									</div>
-								</div>
-								<div>
-									<div class="dx-field">
-										<div class="dx-field-label">Ret Iva</div>
-										<div class="dx-field-value">
-											<div id="txtDocumento_RetIva"></div>
-										</div>
-									</div>
-								</div>
-								<div>
-									<div class="dx-field">
-										<div class="dx-field-label">Aut. Rete F.</div>
-										<div class="dx-field-value">
-											<div id="txtDocumento_AutReteF"></div>
-										</div>
-									</div>
-								</div>
-								<div>
-									<div class="dx-field">
-										<div class="dx-field-label">Ret Ica</div>
-										<div class="dx-field-value">
-											<div id="txtDocumento_RetIca"></div>
-										</div>
-									</div>
-								</div>
-								<!--<div>
-									<div class="dx-field">
-										<div class="dx-field-label"></div>
-										<div class="dx-field-value">
-
-										</div>
-									</div>
-								</div>-->
-								<div>
-									<div class="dx-field">
-										<div class="dx-field-label">Neto</div>
-										<div class="dx-field-value">
-											<div id="txtDocumento_Neto"></div>
-										</div>
-									</div>
-								</div>
-							</div>
-
-							<div class="col-md-4 ">
-								<div>
-									<div class="dx-field">
-										<div class="dx-field-label">Valor</div>
-										<div class="dx-field-value">
-											<div id="txtDocumento_Valor"></div>
-										</div>
-									</div>
-								</div>
-								<div>
-									<div class="dx-field">
-										<div class="dx-field-label">Descuento</div>
-										<div class="dx-field-value">
-											<div id="txt_documento_totales_Descuento"></div>
-										</div>
-									</div>
-								</div>
-								<div>
-									<div class="dx-field">
-										<div class="dx-field-label">Sub Total</div>
-										<div class="dx-field-value">
-											<div id="txtDocumento_SubTotal"></div>
-										</div>
-									</div>
-								</div>
-								<div>
-									<div class="dx-field">
-										<div class="dx-field-label">Iva</div>
-										<div class="dx-field-value">
-											<div id="txtDocumento_Iva"></div>
-										</div>
-									</div>
-								</div>
-								<div>
-									<div class="dx-field">
-										<div class="dx-field-label">Imp Con</div>
-										<div class="dx-field-value">
-											<div id="txtDocumento_ImpCon"></div>
-										</div>
-									</div>
-								</div>
-								<div>
-									<div class="dx-field">
-										<div class="dx-field-label">Total</div>
-										<div class="dx-field-value">
-											<div id="txtDocumento_Total"></div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-
-				</div>
-
-			</div>
-		</div>
-	</form>
-
-	<div id="modal_Documento_validacion" class="modal fade" style="display: none;">
-
-		<div class="modal-dialog">
-			<div class="modal-content">
-				<div id="EncabezadoModal" class="modal-header">
-					<h5 style="margin-bottom: 10px;">Observaciones del Documento</h5>
-					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_validacion');">×</button>
-
-				</div>
-
-				<div>
-					<hr />
-					<div class="card-body">
-						<div id="summary_documento"></div>
-						<hr />
-						<div id="summary_documento_detalle"></div>
-					</div>
-
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<div id="modal_Documento_Pedidos" class="modal fade" style="display: none;">
-
-		<div class="modal-dialog">
-			<div class="modal-content">
-				<div id="EncabezadoModal" class="modal-header">
-					<h5 style="margin-bottom: 10px;">CARGAR PEDIDO</h5>
-					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Pedidos');">x</button>
-
-				</div>
-
-				<div>
-					<hr />
-					<div class="card-body">
-						<div class="dx-field">
-							<div class="dx-field-label">Transacción</div>
-							<div class="dx-field-value">
-								<div data-hgi-combo="Documento_Transaccion_Pedido"></div>
-							</div>
-						</div>
-						<div class="dx-field">
-							<div class="dx-field-label">Documento Inicial</div>
-							<div class="dx-field-value">
-								<div id="Documento_Inicial_Pedido"></div>
-							</div>
-						</div>
-						<div id="summary_documento_pedido"></div>
-						<div class="col-md-12 text-right">
-							<div style="margin-bottom:-10px; z-index:9999 ">
-								<div id="Btn_Documento_Pedido_Aceptar"></div>
-								<div id="Btn_Documento_Pedido_Cancelar"></div>
-							</div>
-						</div>
-					</div>
-
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<div id="modal_Documento_Pagos" class="modal fade" style="display: none;">
-
-		<div class="modal-dialog">
-			<div class="modal-content" style="min-width:800px">
-				<div id="EncabezadoModal" class="modal-header">
-					<h5 style="margin-bottom: 10px;">PAGO DOCUMENTO</h5>
-					<!--<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Pagos');">x</button>-->
-
-				</div>
-
-				<div class="card-body">
-					<div class="row">
-						<div class="col-md-1" style="margin-top: 10px; FONT-SIZE: medium;">
-							<label>TOTAL</label>
-						</div>
-						<div class="col-md-4">
-							<div id="txtdocumento_banco_pago_Total_doc" style="font-size: medium;"></div>
-						</div>
-					</div>
-				</div>
-
-				<div>
-					<hr style="margin-top: -10px;"/>
-					<div class="card-body" style="margin-top: -50px;">
-						<div class="row">
-							<div class="col-md-12">
-								<div class="card-body">
-									<center><p style="font-size: large;">Detalle de Pagos</p></center>
-									<div id="gridMovimiento_Pagos" style="max-height:350px"></div>
-									<div class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important">
-										<!--<div id="CambioPos" class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important"></div>-->
-										<!--<label id="TotalBanco" class="text-semibold text-right" style="font-size: medium;"></label>-->
-										<div class="card-body" style="margin-top: -30px;">
-											<div class="row">
-												<div class="col-md-2 offset-5" style="margin-top: 10px; FONT-SIZE: medium;">
-													<label>PAGO</label>
-												</div>
-												<div class="col-md-4" style="text-align:right;">
-													<div id="TotalBanco" style="font-size: medium;"></div>
-												</div>
-												<div class="col-md-2 offset-5" style="margin-top: 10px; FONT-SIZE: medium;">
-													<label>CAMBIO</label>
-												</div>
-												<div class="col-md-4" style="text-align:right;">
-													<div id="CambioPos" style="font-size: medium;"></div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="col-md-12 text-right">
-										<div style="margin-bottom:-10px; z-index:9999 ">
-											<div id="Btn_Documento_Pos_Aceptar"></div>
-											<div id="Btn_Documento_Pos_Cancelar"></div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<div id="modal_Documento_Carga" class="modal fade" style="display: none;">
-
-		<div class="modal-dialog">
-			<div class="modal-content">
-				<div id="EncabezadoModal" class="modal-header">
-					<h5 style="margin-bottom: 10px;">CARGAR DOCUMENTO</h5>
-					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Carga');">x</button>
-
-				</div>
-
-				<div>
-					<hr />
-					<div class="card-body">
-						<div class="dx-field">
-							<div class="dx-field-label">Transacción</div>
-							<div class="dx-field-value">
-								<div data-hgi-combo="Documento_Transaccion_Carga"></div>
-							</div>
-						</div>
-						<div class="dx-field">
-							<div class="dx-field-label">Documento</div>
-							<div class="dx-field-value">
-								<div id="Documento_Carga"></div>
-							</div>
-						</div>
-						<div id="summary_documento_carga"></div>
-						<div class="col-md-12 text-right">
-							<div style="margin-bottom:-10px; z-index:9999 ">
-								<div id="Btn_Documento_Carga_Aceptar"></div>
-								<div id="Btn_Documento_Carga_Cancelar"></div>
-							</div>
-						</div>
-					</div>
-
-				</div>
-			</div>
-		</div>
-	</div>
-
+    <form id="frmDocumento">
+        <div>
+            <div data-ng-include="'/Views/Pages/General/F4_Productos.html'"></div>
+        </div>
+        <div class="card-body">
+            <!--Panel de selección de transacción-->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="dx-field">
+                        <div class="dx-field-label">Transacciones</div>
+                        <div class="dx-field-value">
+                            <div data-hgi-combo="Documento_Transaccion"></div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-2 offset-1">
+                    <div class="dx-field">
+                        <div class="dx-field-label">Ult. Doc</div>
+                        <div class="dx-field-value">
+                            <!--<div id="txtDocumento"></div>-->
+                            <label style="cursor: pointer; margin-top: 8px;" title="copiar documento " ng-click="AsignarUltimoDocumento()" id="lbl_documento_ultimo_documento"></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 ">
+                    <div class="dx-field">
+                        <div class="dx-field-label">Documento</div>
+                        <div class="dx-field-value">
+                            <!--<div id="txtDocumento"></div>-->
+                            <input id="txtDocumento" type="number" class="form-control" style="font-weight: bold;font-size: 14Px;" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <hr />
+            <div class="row">
+
+                <!--id="BtnPDF" class='icon-file-pdf' title="ver PDF"-->
+                <!--Panel de botones-->
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="dx-field">
+                                <div class="dx-field-label">Estado DIAN</div>
+                                <div class="dx-field-value">
+                                    <label style="margin-top: 8px;" id="lbl_documento_estado_Dian"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-9 text-right">
+                            <div style="margin-bottom:-10px; z-index:9999 ">
+
+                                <div id="BtnXML"></div>
+                                <div id="BtnPDF"></div>
+                                <div id="BtnAtrasDocumento"></div>
+                                <div id="BtnNuevoDocumento"></div>
+                                <div id="BtnEliminarDocumento"></div>
+                                <div id="BtnImprimirDocumento"></div>
+                                <div id="BtnImprimirDocumentoLote"></div>
+                                <div id="BtnGuardarDocumento"></div>
+                                <div id="BtnDian"></div>
+                                <div id="BtnPago"></div>
+                                <div id="BtnAjuste"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row">
+
+                <div class="col-md-12">
+
+                    <!--Panel Encabezado del documento-->
+                    <div class="menu dropdown-content wmin-xl- show">
+
+                        <ul class="nav nav-tabs">
+                            <li class="nav-item"><a href="!#tabs_documento_content_General" id="tabs_documento_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                            <li class="nav-item"><a href="!#tabs_documento_content_Ubicacion" id="tabs_documento_Ubicacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Ubicación</a></li>
+                            <!--<li class="nav-item"><a href="!#Produccion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Producción</a></li>-->
+                        </ul>
+
+                        <div class="tab-content">
+                            <!--General-->
+                            <div class="tab-pane p-0 active" id="tabs_documento_content_General">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Tercero</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="Documento_Tercero"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Bodega</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="Documento_Bodega"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1">
+                                        <div class="dx-field">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Pedido</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="Documento_Pedido"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-1">
+                                        <div class="dx-field">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Fecha</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtDocumento_Fecha"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Vendedor</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="Documento_Vendedor"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Bodega D</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="Documento_Bodega_D"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Doc Ref.</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtDocumento_Referencia"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Trans. Ref.</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="Documento_transaccion_ref"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-2">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Vence</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtDocumento_Fecha_Vence"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!--//*-->
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Clase</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="CboDocumentoClase"></div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">F. Pago</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="CboFormasPagoDIAN"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-2">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Plazo</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtDocumento_Plazo"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!--//*-->
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Cartera</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtDocumento_Cartera"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-2">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Desc.</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtDocumento_Descuento"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!--Ubicación-->
+                            <div class="tab-pane p-0" id="tabs_documento_content_Ubicacion">
+                                <div class="row" style="margin-bottom:0.2% !important">
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Sucursal</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="CboDocumento_Sucursal"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+
+                                    </div>
+
+                                    <div class="col-md-2">
+
+                                    </div>
+
+
+                                    <div class="col-md-3">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Fecha 1</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtDocumento_Fecha1"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row" style="margin-bottom:0.2% !important">
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">C. Costo</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="CboDocumento_Ccosto"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-5">
+
+
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Notas DIAN</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="CboNotasDIAN"></div>
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+
+
+                                    <div class="col-md-3">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Fecha 2</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtDocumento_Fecha2"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row" style="margin-bottom:0.2% !important">
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Sub CCosto</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="CboDocumento_SubCcosto"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-5">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label" id="lblDocumento_Referencia1_texto"></div>
+                                            <div class="dx-field-value">
+                                                <div id="txtDocumento_Referencia1"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Fecha 3</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtDocumento_Fecha3"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row" style="margin-bottom:0.2% !important">
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Moneda</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="CboDocumento_Moneda"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-5">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Cpto.Doc.Adicional</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="CboCptoDocAdicional"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-3">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Fecha 4</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtDocumento_Fecha4"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <hr />
+                    <!--Panel detalle del documento-->
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div id="panel_Documento_Detalle"></div>
+                                <div id="gridDocumentos" style="padding-top:10px; padding-left:0px; padding-right:0px "></div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div id="lista_precio"></div>
+                    <!--Panel de Totales-->
+                    <hr />
+                    <div>
+                        <div class="row">
+
+
+
+                            <div class="col-md-4">
+                                <div>
+                                    <div class="dx-field">
+
+                                        <div>
+                                            <label id="lbldocumento_existencia" style="display:none">Existencia</label>
+
+                                            <div id="txtDocumento_Observaciones"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom: -35px;">
+                                <div>
+                                    <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
+                                    <div>
+                                        <div id="txtDocumento_Totales_Manuales"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Rte Fte</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtDocumento_RteFte"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Ret Iva</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtDocumento_RetIva"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Aut. Rete F.</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtDocumento_AutReteF"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Ret Ica</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtDocumento_RetIca"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--<div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label"></div>
+                                        <div class="dx-field-value">
+
+                                        </div>
+                                    </div>
+                                </div>-->
+                                <div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Neto</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtDocumento_Neto"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 ">
+                                <div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Valor</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtDocumento_Valor"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Descuento</div>
+                                        <div class="dx-field-value">
+                                            <div id="txt_documento_totales_Descuento"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Sub Total</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtDocumento_SubTotal"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Iva</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtDocumento_Iva"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Imp Con</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtDocumento_ImpCon"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Total</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtDocumento_Total"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </form>
+
+    <div id="modal_Documento_validacion" class="modal fade" style="display: none;">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id="EncabezadoModal" class="modal-header">
+                    <h5 style="margin-bottom: 10px;">Observaciones del Documento</h5>
+                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_validacion');">×</button>
+
+                </div>
+
+                <div>
+                    <hr />
+                    <div class="card-body">
+                        <div id="summary_documento"></div>
+                        <hr />
+                        <div id="summary_documento_detalle"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal_Documento_Pedidos" class="modal fade" style="display: none;">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id="EncabezadoModal" class="modal-header">
+                    <h5 style="margin-bottom: 10px;">CARGAR PEDIDO</h5>
+                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Pedidos');">x</button>
+
+                </div>
+
+                <div>
+                    <hr />
+                    <div class="card-body">
+                        <div class="dx-field">
+                            <div class="dx-field-label">Transacción</div>
+                            <div class="dx-field-value">
+                                <div data-hgi-combo="Documento_Transaccion_Pedido"></div>
+                            </div>
+                        </div>
+                        <div class="dx-field">
+                            <div class="dx-field-label">Documento Inicial</div>
+                            <div class="dx-field-value">
+                                <div id="Documento_Inicial_Pedido"></div>
+                            </div>
+                        </div>
+                        <div id="summary_documento_pedido"></div>
+                        <div class="col-md-12 text-right">
+                            <div style="margin-bottom:-10px; z-index:9999 ">
+                                <div id="Btn_Documento_Pedido_Aceptar"></div>
+                                <div id="Btn_Documento_Pedido_Cancelar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal_Documento_Pagos" class="modal fade" style="display: none;">
+
+        <div class="modal-dialog">
+            <div class="modal-content" style="min-width:800px">
+                <div id="EncabezadoModal" class="modal-header">
+                    <h5 style="margin-bottom: 10px;">PAGO DOCUMENTO</h5>
+                    <!--<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Pagos');">x</button>-->
+
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-1" style="margin-top: 10px; FONT-SIZE: medium;">
+                            <label>TOTAL</label>
+                        </div>
+                        <div class="col-md-4">
+                            <div id="txtdocumento_banco_pago_Total_doc" style="font-size: medium;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <hr style="margin-top: -10px;" />
+                    <div class="card-body" style="margin-top: -50px;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card-body">
+                                    <center><p style="font-size: large;">Detalle de Pagos</p></center>
+                                    <div id="gridMovimiento_Pagos" style="max-height:350px"></div>
+                                    <div class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important">
+                                        <!--<div id="CambioPos" class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important"></div>-->
+                                        <!--<label id="TotalBanco" class="text-semibold text-right" style="font-size: medium;"></label>-->
+                                        <div class="card-body" style="margin-top: -30px;">
+                                            <div class="row">
+                                                <div class="col-md-2 offset-5" style="margin-top: 10px; FONT-SIZE: medium;">
+                                                    <label>PAGO</label>
+                                                </div>
+                                                <div class="col-md-4" style="text-align:right;">
+                                                    <div id="TotalBanco" style="font-size: medium;"></div>
+                                                </div>
+                                                <div class="col-md-2 offset-5" style="margin-top: 10px; FONT-SIZE: medium;">
+                                                    <label>CAMBIO</label>
+                                                </div>
+                                                <div class="col-md-4" style="text-align:right;">
+                                                    <div id="CambioPos" style="font-size: medium;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 text-right">
+                                        <div style="margin-bottom:-10px; z-index:9999 ">
+                                            <div id="Btn_Documento_Pos_Aceptar"></div>
+                                            <div id="Btn_Documento_Pos_Cancelar"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal_Documento_Carga" class="modal fade" style="display: none;">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id="EncabezadoModal" class="modal-header">
+                    <h5 style="margin-bottom: 10px;">CARGAR DOCUMENTO</h5>
+                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Carga');">x</button>
+
+                </div>
+
+                <div>
+                    <hr />
+                    <div class="card-body">
+                        <div class="dx-field">
+                            <div class="dx-field-label">Transacción</div>
+                            <div class="dx-field-value">
+                                <div data-hgi-combo="Documento_Transaccion_Carga"></div>
+                            </div>
+                        </div>
+                        <div class="dx-field">
+                            <div class="dx-field-label">Documento</div>
+                            <div class="dx-field-value">
+                                <div id="Documento_Carga"></div>
+                            </div>
+                        </div>
+                        <div id="summary_documento_carga"></div>
+                        <div class="col-md-12 text-right">
+                            <div style="margin-bottom:-10px; z-index:9999 ">
+                                <div id="Btn_Documento_Carga_Aceptar"></div>
+                                <div id="Btn_Documento_Carga_Cancelar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ventana modal Impresión en Lote -->
+    <div id="modal_Impresion_Lote" class="modal fade" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id="EncabezadoModal" class="modal-header">
+                    <h5 style="margin-bottom: 10px;">IMPRIMIR DOCUMENTOS POR LOTE</h5>
+                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Impresion_Lote');">x</button>
+                </div>
+                <div>
+                    <hr />
+                    <div class="card-body" style="padding-top: 0;">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="dx-field-label">Desde</div>
+                                <div class="dx-field-value">
+                                    <div id="imprimir_lote_desde"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="dx-field-label">Hasta</div>
+                                <div class="dx-field-value">
+                                    <div id="imprimir_lote_hasta"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-12" style="margin-bottom: 10px;">
+                                <div class="dx-field-label">Formato de impresión</div>
+                                <div class="dx-field-value">
+                                    <div data-hgi-combo="formato_impresion_lote"></div>
+                                </div>
+                            </div>
+                            <div id="summaryImpresionLote"></div>
+                            <div class="col-md-12 text-right">
+                                <div style="margin-bottom:-10px; z-index:9999;">
+                                    <div id="Btn_Imprimir_Lote_Aceptar"></div>
+                                    <div id="Btn_Imprimir_Lote_Cancelar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- // Ventana modal Impresión en Lote -->
+    </div>
 </div>
-
