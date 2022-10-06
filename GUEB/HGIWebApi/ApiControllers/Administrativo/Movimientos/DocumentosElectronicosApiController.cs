@@ -288,19 +288,23 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(auth);
 				TblTransacciones transaccion = _transaccion.Consultar(id_transaccion);
 
-				string ruta_plataforma = string.Empty;
+				string ruta_plataforma = string.Empty;				
 
-				int tipo_documento = (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode()) ? TipoDocumentoElectronico.Factura.GetHashCode() : transaccion.IntTipoDocumentoElectronico;
+				int tipo_documento = transaccion.IntTipoDocumentoElectronico;
 
 				switch (tipo_documento)
 				{
 					case 1:
+					case 4:
+					case 5:
+					case 7:
 						HGInetFeAPI.ServicioFactura.Factura factura = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
 						return Request.CreateResponse(HttpStatusCode.OK, factura);
 					case 2:
 						HGInetFeAPI.ServicioNotaDebito.NotaDebito nota_debito = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
 						return Request.CreateResponse(HttpStatusCode.OK, nota_debito);
 					case 3:
+					case 8:
 						HGInetFeAPI.ServicioNotaCredito.NotaCredito nota_credito = _documento.ObtenerDocumentoVistaPrevia(id_documento, transaccion, out ruta_plataforma);
 						return Request.CreateResponse(HttpStatusCode.OK, nota_credito);
 
