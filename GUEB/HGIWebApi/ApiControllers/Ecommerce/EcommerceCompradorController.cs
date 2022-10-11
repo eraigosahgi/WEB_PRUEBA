@@ -252,7 +252,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/EcommerceComprador/ValidarExistencia")]
-		public HttpResponseMessage ValidarExistencia(string correo_comprador)
+		public HttpResponseMessage ValidarExistencia(string correo_comprador, bool envia_mail)
 		{
 			try
 			{
@@ -260,7 +260,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
-				int respuesta = ctrl_ecommerce_doc.ValidarExistencia(correo_comprador);
+				int respuesta = ctrl_ecommerce_doc.ValidarExistencia(correo_comprador, envia_mail);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 			}

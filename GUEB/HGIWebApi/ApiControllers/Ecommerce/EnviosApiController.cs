@@ -4,6 +4,7 @@ using HGICtrlUtilidades;
 using HGICtrlUtilidades.Objetos.Envios;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,7 +21,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 		#region ApiKey
 		#endregion
 
-		#region Crear Usuario
+		#region Usuario
 
 		[JwtAuthentication]
 		[HttpPost]
@@ -43,6 +44,48 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 			}
 		}
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Envios/CuentaEnvios")]
+		public HttpResponseMessage CuentaEnvios()
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Insertar, User);
+
+				Ctrl_Envios ctrl_envios = new Ctrl_Envios(auth);
+				ApiKey response = ctrl_envios.CuentaEnvios();
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Envios/ActualizarClaveEnvios")]
+		public HttpResponseMessage ActualizarClaveEnvios(string clave)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Insertar, User);
+
+				Ctrl_Envios ctrl_envios = new Ctrl_Envios(auth);
+				ApiKey response = ctrl_envios.ActualizarClaveEnvios(clave);
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 		#endregion
 
 		#region Obtener Transportadoras (getDeliveryCompanies)
@@ -52,6 +95,55 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 		#endregion
 
 		#region Obtener Seguimiento de Envío (getSendingTracking)
+		#endregion
+
+		#region Actualizar Entregas
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Envios/ActualizarEntregas")]
+		public HttpResponseMessage ActualizarEntregas(Guid id_asociado, short tipo_dependencia)
+		{
+			try
+			{
+				System.Net.Http.Headers.HttpRequestHeaders headers = this.Request.Headers;
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
+
+				Ctrl_Envios ctrl_envios = new Ctrl_Envios(auth);
+				List<TblEcommerceEntrega> datos = ctrl_envios.ActualizarEntregas(id_asociado, tipo_dependencia);
+
+				Ctrl_Transportadoras ctrl_transportadoras = new Ctrl_Transportadoras(auth);
+
+				var response = datos.Select(item => new
+				{
+					item.Guid,
+					item.StrTelefono,
+					item.IdEcommerceDoc,
+					item.IdComprador,
+					item.IdTransportadora,
+					item.DatEntregaEstimada,
+					item.DatFechaEntrega,
+					item.StrNumeroGuia,
+					item.StrGuiaTransportadora,
+					item.StrItemsAsociados,
+					item.IntTipoDependencia,
+					item.StrDireccionComprador,
+					item.IntValorFlete,
+					item.StrPdfRotulo,
+					item.StrPdfGuia,
+					item.StrEstadoEnvio,
+					Transportadora = ctrl_transportadoras.Consultar(item.IdTransportadora),
+					ItemsAsociados = (!string.IsNullOrWhiteSpace(item.StrItemsAsociados)) ? JsonConvert.DeserializeObject<List<ProductoEcommerce>>(item.StrItemsAsociados) : null,
+				});
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 		#endregion
 
 		#region Cotizar Envío (quoteShipping)
@@ -113,7 +205,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_Envios ctrl_envios = new Ctrl_Envios(auth);
-				List<TblEcommerceEntrega> datos = ctrl_envios.ProgramarEnvio(lista_entregas, tipo_dependencia);
+				List<TblEcommerceEntrega> datos = ctrl_envios.ProgramarEnvio(lista_entregas, tipo_dependencia, Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp"));
 
 				Ctrl_Transportadoras ctrl_transportadoras = new Ctrl_Transportadoras(auth);
 
@@ -209,7 +301,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_Envios ctrl_envios = new Ctrl_Envios(auth);
-				List<TblEcommerceEntrega> datos = ctrl_envios.ReprogramarEnvio(id_entrega, tipo_dependencia, id_usuario);
+				List<TblEcommerceEntrega> datos = ctrl_envios.ReprogramarEnvio(id_entrega, tipo_dependencia, id_usuario, Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp"));
 
 				Ctrl_Transportadoras ctrl_transportadoras = new Ctrl_Transportadoras(auth);
 
@@ -306,7 +398,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_Envios ctrl_envios = new Ctrl_Envios(auth);
-				TblEcommerceEntrega item = ctrl_envios.ValidarProgramacionEnvio(id_entrega, tipo_dependencia, id_usuario);
+				TblEcommerceEntrega item = ctrl_envios.ValidarProgramacionEnvio(id_entrega, tipo_dependencia, id_usuario, Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp"));
 
 				Ctrl_Transportadoras ctrl_transportadoras = new Ctrl_Transportadoras(auth);
 

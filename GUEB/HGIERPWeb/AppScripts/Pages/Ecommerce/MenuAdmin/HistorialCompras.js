@@ -1,4 +1,4 @@
-﻿app.controller('ControllerHistorialCompras', function ControllerHistorialCompras($scope, $rootScope, $http, $location, SrvEcommerceDoc, SrvEcommerceComprador, SrvDatosFijos) {
+﻿app.controller('ControllerHistorialCompras', function ControllerHistorialCompras($scope, $rootScope, $http, $location, SrvEcommerceDoc, SrvEcommerceComprador, SrvEnvios, SrvDatosFijos) {
 
 	var fecha_inicial = new Date().toDateString(), fecha_final = new Date().toDateString();
 	var tipo_entrega = 0, estado_compra = "*", numero_documento = "*", id_comprador = "*";
@@ -140,7 +140,7 @@
 	function ConsultarInformacion() {
 		//fecha_inicial, fecha_final, tipo_entrega, estado_compra, numero_documento, id_comprador
 		SrvEcommerceDoc.ConsultarConEntrega(fecha_inicial, fecha_final, tipo_entrega, estado_compra, numero_documento, id_comprador, false).then(function (response) {
-			console.log(response);
+			
 			$("#GridHistorialCompras").dxDataGrid({
 				dataSource: response,
 				visible: true,
@@ -225,36 +225,82 @@
 					template: function (container, options) {
 						var datos_detalle = options.data.DatosEntrega;
 						var tipo_entrega = options.data.IntTipoEntrega;
+						
+						SrvEnvios.ActualizarEntregas(options.data.Guid, 1).then(function (response) {
 
-						if (options.data.IntTipoEntrega == 2) {
 							$("<div id='#Grid" + options.data.Guid + "'>").dxDataGrid({
-								dataSource: datos_detalle,
+								dataSource: response,
 								showBorders: true,
 								columnAutoWidth: true,
 								columns: [
 								{
+									visible: (options.data.IntTipoEntrega == 1) ? true : false,
+									caption: "Número Contacto",
+									dataField: "StrTelefono",
+								},
+								{
+									visible: (options.data.IntTipoEntrega == 1) ? false : true,
 									caption: "Transportadora",
 									cellTemplate: function (container, options) {
-										$("<div>").append(
-										$("<label>" + options.data.Transportadora.StrNombre + "</label>")
-										).appendTo(container);
+										if (options.data.Transportadora != null)
+											$("<div>").append($("<label>" + options.data.Transportadora.StrNombre + "</label>")).appendTo(container);
 									}
 								},
 								{
-									caption: "Costo de Envío",
+									visible: (options.data.IntTipoEntrega == 1) ? false : true,
+									caption: "Valor Envío",
 									cellTemplate: function (container, options) {
-										$("<div>").append(
-										$("<label>" + "$ " + FormatoHgi.monto(options.data.IntValorFlete, 0) + "</label>")
-										).appendTo(container);
+										$("<div>").append($("<label>" + "$ " + FormatoHgi.monto(options.data.IntValorFlete, 0) + "</label>")).appendTo(container);
 									}
 								},
 								{
-									caption: "Número Guía",
-									dataField: "StrNumeroGuia",
+									visible: (options.data.IntTipoEntrega == 1) ? false : true,
+									caption: "N.Guía",
+									cellTemplate: function (container, options) {
+										$("<div>").append($("<label id=LblNumeroGuia" + options.data.Guid + ">" + options.data.StrNumeroGuia + "</label>")).appendTo(container);
+									}
 								},
 								{
+									visible: (options.data.IntTipoEntrega == 1) ? false : true,
 									caption: "Guía Transportadora",
-									dataField: "StrGuiaTransportadora",
+									cellTemplate: function (container, options) {
+										$("<div>").append($("<label id=LblGuiaTransportadora" + options.data.Guid + ">" + options.data.StrGuiaTransportadora + "</label>")).appendTo(container);
+									}
+								},
+								{
+									caption: "Detalles",
+									cellTemplate: function (container, options) {
+										if (options.data.StrEstadoEnvio != null)
+											$("<div>").append($("<label id=LblEstado" + options.data.Guid + ">" + options.data.StrEstadoEnvio + "</label>")).appendTo(container);
+										else
+											$("<div>").append($("<label id=LblEstado" + options.data.Guid + "></label>")).appendTo(container);
+									}
+								},
+								{
+									visible: (options.data.IntTipoEntrega == 1) ? false : true,
+									caption: "Rótulo",
+									cellTemplate: function (container, options) {
+
+										var visibilidad_guia = "visible";
+
+										if (options.data.StrPdfRotulo == null || options.data.StrPdfRotulo == "")
+											visibilidad_guia = "hidden";
+
+										$("<div>").append($("<a id=VerPdfRotulo" + options.data.Guid + " href='" + options.data.StrPdfRotulo + "' target='_blank' style='visibility:" + visibilidad_guia + "; display: inline-block; text-decoration: none; font-size: 20px;' class='dx-link dx-link-edit icon-file-pdf' ></a>")).append($("")).appendTo(container);
+									}
+								},
+								{
+									visible: (options.data.IntTipoEntrega == 1) ? false : true,
+									caption: "Guía",
+									cellTemplate: function (container, options) {
+
+										var visibilidad_guia = "visible";
+
+										if (options.data.StrPdfGuia == null || options.data.StrPdfGuia == "")
+											visibilidad_guia = "hidden";
+
+										$("<div>").append($("<a id=VerPdfGuia" + options.data.Guid + " href='" + options.data.StrPdfGuia + "' target='_blank' style='visibility:" + visibilidad_guia + "; display: inline-block; text-decoration: none; font-size: 20px;' class='dx-link dx-link-edit icon-file-pdf' ></a>")).append($("")).appendTo(container);
+									}
 								},
 								{
 									cellTemplate: function (container, options) {
@@ -271,7 +317,8 @@
 								},
 								],
 							}).appendTo(container);
-						}
+
+						});						
 
 					}
 				},

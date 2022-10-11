@@ -33,7 +33,8 @@ namespace HGICtrlAdministrativo.Ecommerce
 			public string Direccion { get; set; }
 		}
 
-		public class Validarcuenta {
+		public class Validarcuenta
+		{
 			public string IdEmpresa { get; set; }
 			public string CorreoComprador { get; set; }
 			public string CodValidacion { get; set; }
@@ -340,7 +341,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 		/// </summary>
 		/// <param name="correo_comprador"></param>
 		/// <returns></returns>
-		public int ValidarExistencia(string correo_comprador)
+		public int ValidarExistencia(string correo_comprador, bool envia_mail)
 		{
 			try
 			{
@@ -351,7 +352,9 @@ namespace HGICtrlAdministrativo.Ecommerce
 
 				if (!datos.BitValidadoMail)
 				{
-					NotificacionCodigoVerificacion(datos);
+					if (envia_mail)
+						NotificacionCodigoVerificacion(datos);
+
 					return 2;
 				}
 

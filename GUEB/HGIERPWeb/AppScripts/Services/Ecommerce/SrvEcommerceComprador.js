@@ -40,7 +40,7 @@ app.service('SrvEcommerceComprador', function ($http, $location, $q) {
 	}
 
 	this.ValidarExistencia = function (correo_comprador) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceComprador/ValidarExistencia?correo_comprador=' + correo_comprador, method: 'Put' }).then(function (response) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceComprador/ValidarExistencia?correo_comprador=' + correo_comprador + '&envia_mail=true', method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

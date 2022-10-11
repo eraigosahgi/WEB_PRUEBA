@@ -27,14 +27,16 @@ namespace HGICtrlAdministrativo
 		public Ctrl_Envios(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 		#endregion
 
-		private string url_mipaquete = "https://api-v2.dev.mpr.mipaquete.com/";
-
 		#region ApiKey
 
 		public ApiKeyResponse ObtenerAuth()
 		{
 			try
 			{
+				//Obtiene la URL de mipaquete.com
+				Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
+				string url_mipaquete = clase_configuraciones.ObtenerUrl(autenticacion.App_Parametros.RutaPlataformaServicios, AmbientesUrl.MiPaquete, 1);
+
 				ApiKeyResponse datos_acceso = new ApiKeyResponse();
 				datos_acceso.URL = url_mipaquete;
 
@@ -71,7 +73,7 @@ namespace HGICtrlAdministrativo
 
 		#endregion
 
-		#region registrar cliente mipaquete
+		#region Cliente mipaquete
 
 		public CreateUser CrearCuenta(CreateUser datos_peticion)
 		{
@@ -107,6 +109,10 @@ namespace HGICtrlAdministrativo
 				TblCiudades datos_ciudad = ctrl_ciudades.Consultar(datos_empresa.StrCiudad);
 				datos_peticion.locationCode = string.Format("{0}{1}", datos_ciudad.StrDivipola, datos_ciudad.StrCentroPoblado);
 
+				//Obtiene la URL de mipaquete.com
+				Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
+				string url_mipaquete = clase_configuraciones.ObtenerUrl(autenticacion.App_Parametros.RutaPlataformaServicios, AmbientesUrl.MiPaquete, 1);
+
 				//Genera el registro de usuario en mipaquete.com
 				Cl_MiPaquete cl_envio = new Cl_MiPaquete();
 				CreateUser response = cl_envio.createUser(url_mipaquete, datos_peticion);
@@ -132,6 +138,116 @@ namespace HGICtrlAdministrativo
 			catch (Exception exception)
 			{
 				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public ApiKey CuentaEnvios()
+		{
+			try
+			{
+				//Obtiene los datos de la compañía
+				Ctrl_Compania ctrl_cia = new Ctrl_Compania(autenticacion);
+				TblParametrosCia datos_cia = ctrl_cia.Consultar(Convert.ToInt32(autenticacion.Codigo_Cia));
+
+				ApiKey datos_api_key = new ApiKey();
+				datos_api_key.email = datos_cia.StrUsuarioEnvios;
+				datos_api_key.password = datos_cia.StrClaveEnvios;			
+
+				return datos_api_key;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public ApiKey ActualizarClaveEnvios(string clave) {
+			try
+			{
+				//Obtiene los datos de la compañía
+				Ctrl_Compania ctrl_cia = new Ctrl_Compania(autenticacion);
+				TblParametrosCia datos_cia = ctrl_cia.Consultar(Convert.ToInt32(autenticacion.Codigo_Cia));
+
+				ApiKey datos_api_key = new ApiKey();
+				datos_api_key.email = datos_cia.StrUsuarioEnvios;
+				datos_api_key.password = clave;
+
+				//Obtiene la URL de mipaquete.com
+				Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
+				string url_mipaquete = clase_configuraciones.ObtenerUrl(autenticacion.App_Parametros.RutaPlataformaServicios, AmbientesUrl.MiPaquete, 1);
+
+				Cl_MiPaquete cl_envio = new Cl_MiPaquete();
+				ApiKeyResponse response_api_key = cl_envio.GenerarApiKey(url_mipaquete, datos_api_key);
+
+				datos_cia.StrApiKey = response_api_key.APIKey;
+				datos_cia.StrClaveEnvios = clave;
+				ctrl_cia.Actualizar(datos_cia);
+
+				return datos_api_key;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		#endregion
+
+		#region Actualizar Entregas
+
+		public List<TblEcommerceEntrega> ActualizarEntregas(Guid id_asociado, short tipo_dependencia)
+		{
+			try
+			{
+				Ctrl_EcommerceEntrega ctrl_entrega = new Ctrl_EcommerceEntrega(autenticacion);
+				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(autenticacion);
+				Cl_MiPaquete cl_envio = new Cl_MiPaquete();
+
+				List<TblEcommerceEntrega> response = new List<TblEcommerceEntrega>();
+				List<TblEcommerceEntrega> datos_entregas = ctrl_entrega.Consultar(id_asociado, tipo_dependencia);
+
+				foreach (var item in datos_entregas)
+				{
+					if (!string.IsNullOrWhiteSpace(item.StrNumeroGuia))
+					{
+						getSendingTracking response_detalle = cl_envio.getSendingTracking(ObtenerAuth(), Convert.ToInt32(item.StrNumeroGuia));
+						item.StrEstadoEnvio = response_detalle.tracking.OrderByDescending(x => x.date).FirstOrDefault().updateState;
+
+						if (!string.IsNullOrWhiteSpace(response_detalle.guideNumber))
+						{
+							getSendings obj_detalle_programacion = new getSendings();
+							obj_detalle_programacion.pageSize = 1;
+							obj_detalle_programacion.mpCode = Convert.ToInt32(item.StrNumeroGuia);
+
+							DateTime fecha_actual = Convert.ToDateTime(Cl_Fecha.GetFecha().ToString(Cl_Fecha.formato_fecha_hginet));
+							obj_detalle_programacion.confirmationDate = new confirmationDate();
+							obj_detalle_programacion.confirmationDate.init = response_detalle.tracking.OrderBy(x => x.date).FirstOrDefault().date;
+							obj_detalle_programacion.confirmationDate.end = response_detalle.tracking.OrderByDescending(x => x.date).FirstOrDefault().date;
+
+							getSendingsResponse response_detalle_completo = cl_envio.getSendings(ObtenerAuth(), obj_detalle_programacion);
+							sendings detalle_programacion = response_detalle_completo.sendings.FirstOrDefault();
+
+							item.StrGuiaTransportadora = response_detalle.guideNumber;
+							item.StrPdfGuia = detalle_programacion.pdfGuide[0];
+							item.StrPdfRotulo = detalle_programacion.pdfGuide[1];						
+						}
+
+						TblEcommerceEntrega item_actualizado = ctrl_entrega.Actualizar(item, item.Guid);
+						response.Add(item_actualizado);
+					}
+					else
+						response.Add(item);
+
+				}
+
+				if (response.Count == 0)
+					response = datos_entregas;
+
+				return response;
+			}
+			catch (Exception)
+			{
+				throw;
 			}
 		}
 
@@ -544,7 +660,7 @@ namespace HGICtrlAdministrativo
 
 		#region Programar Envío
 
-		public List<TblEcommerceEntrega> ProgramarEnvio(List<TblEcommerceEntrega> lista_entregas, short tipo_dependencia)
+		public List<TblEcommerceEntrega> ProgramarEnvio(List<TblEcommerceEntrega> lista_entregas, short tipo_dependencia, string destinatario_defecto)
 		{
 			try
 			{
@@ -721,10 +837,13 @@ namespace HGICtrlAdministrativo
 
 							item_entrega.StrPdfGuia = detalle_programacion.pdfGuide[0];
 							item_entrega.StrPdfRotulo = detalle_programacion.pdfGuide[1];
-							//envia notificacion
 						}
 
 						item_entrega = ctrl_entrega.Actualizar(item_entrega, item_entrega.Guid);
+
+						if (!string.IsNullOrWhiteSpace(item_entrega.StrGuiaTransportadora))
+							NotificarEnvio(item_entrega, destinatario_defecto);
+
 						lista_programacion.Add(item_entrega);
 
 						if (tipo_dependencia == 1)
@@ -948,7 +1067,7 @@ namespace HGICtrlAdministrativo
 
 		#region Reprogramar Envío
 
-		public List<TblEcommerceEntrega> ReprogramarEnvio(Guid id_entrega, short tipo_dependencia, Guid id_usuario)
+		public List<TblEcommerceEntrega> ReprogramarEnvio(Guid id_entrega, short tipo_dependencia, Guid id_usuario, string destinatario_defecto)
 		{
 			try
 			{
@@ -958,7 +1077,7 @@ namespace HGICtrlAdministrativo
 				datos_entrega.StrUsuarioDespacho = id_usuario;
 				lista_entregas.Add(datos_entrega);
 
-				List<TblEcommerceEntrega> datos_retorno = ProgramarEnvio(lista_entregas, tipo_dependencia);
+				List<TblEcommerceEntrega> datos_retorno = ProgramarEnvio(lista_entregas, tipo_dependencia, destinatario_defecto);
 
 				return datos_retorno;
 			}
@@ -979,7 +1098,7 @@ namespace HGICtrlAdministrativo
 		/// <param name="tipo_dependencia"></param>
 		/// <param name="id_usuario"></param>
 		/// <returns></returns>
-		public TblEcommerceEntrega ValidarProgramacionEnvio(Guid id_entrega, short tipo_dependencia, Guid id_usuario)
+		public TblEcommerceEntrega ValidarProgramacionEnvio(Guid id_entrega, short tipo_dependencia, Guid id_usuario, string destinatario_defecto)
 		{
 			try
 			{
@@ -1014,13 +1133,19 @@ namespace HGICtrlAdministrativo
 					datos_entrega.StrGuiaTransportadora = response_detalle.guideNumber;
 					datos_entrega.StrPdfGuia = detalle_programacion.pdfGuide[0];
 					datos_entrega.StrPdfRotulo = detalle_programacion.pdfGuide[1];
-					//envia notificacion
 				}
 
 				if (id_usuario != Guid.Empty)
 					datos_entrega.StrUsuarioDespacho = id_usuario;
 
 				datos_entrega = ctrl_entrega.Actualizar(datos_entrega, datos_entrega.Guid);
+
+				if (!string.IsNullOrWhiteSpace(datos_entrega.StrGuiaTransportadora))
+				{
+					if (!string.IsNullOrWhiteSpace(destinatario_defecto))
+						NotificarEnvio(datos_entrega, destinatario_defecto);
+				}
+
 
 				if (tipo_dependencia == 1)
 				{
@@ -1050,11 +1175,119 @@ namespace HGICtrlAdministrativo
 
 		#region Notificaciones
 
-		public TblEcommerceEntrega NotificarEnvio(Guid id_entrega, Guid id_usuario)
+		public TblEcommerceEntrega NotificarEnvio(TblEcommerceEntrega datos_entrega, string destinatario_defecto)
 		{
 			try
 			{
-				TblEcommerceEntrega datos_entrega = null;
+				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(autenticacion);
+				Ctrl_EcommerceEntrega ctrl_entrega = new Ctrl_EcommerceEntrega(autenticacion);
+
+				Ctrl_Empresas ctrl_empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas tbl_empresas = ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+				List<ProductoEcommerce> carro_de_compras = null;
+				if (!string.IsNullOrWhiteSpace(datos_entrega.StrItemsAsociados))
+					carro_de_compras = JsonConvert.DeserializeObject<List<ProductoEcommerce>>(datos_entrega.StrItemsAsociados);
+
+				string tabla_detalles_html = string.Empty;
+
+				if (carro_de_compras != null)
+					tabla_detalles_html = ctrl_ecommerce_doc.TablaDetallesPedido(carro_de_compras);
+
+				string ruta_plantilla_html_cliente = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_notificacion_estado_pedido_hgi_store.html");
+				ruta_plantilla_html_cliente = string.Format("{0}", ruta_plantilla_html_cliente);
+
+				if (!string.IsNullOrWhiteSpace(ruta_plantilla_html_cliente))
+				{
+					FileInfo file = new FileInfo(ruta_plantilla_html_cliente);
+
+					string contenido_html = file.OpenText().ReadToEnd();
+
+					string email_cliente = string.Empty, nombre_cliente = string.Empty, numero_pedido = string.Empty, fecha_pago_pedido = string.Empty, forma_pago_pedido = string.Empty;
+
+					if (file != null)
+					{
+						//Entrega asociada a una compra.
+						if (datos_entrega.IntTipoDependencia == 1)
+						{
+							TblEcommerceDoc documento_ecommerce = ctrl_ecommerce_doc.Consultar(datos_entrega.IdEcommerceDoc);
+							numero_pedido = (documento_ecommerce.GuidDocumento.HasValue) ? documento_ecommerce.IntDocumento.ToString() : "-";
+
+							TblEcommerceComprador datos_comprador = null;
+							if (!string.IsNullOrWhiteSpace(documento_ecommerce.StrDataComprador))
+								datos_comprador = JsonConvert.DeserializeObject<TblEcommerceComprador>(documento_ecommerce.StrDataComprador);
+
+							if (datos_comprador != null)
+							{
+								nombre_cliente = string.Format("{0} {1}", datos_comprador.StrNombres, datos_comprador.StrApellidos);
+								email_cliente = datos_comprador.StrMail;
+							}
+
+							TblPasarelaPagosPI datos_pago = null;
+							if (!string.IsNullOrWhiteSpace(documento_ecommerce.StrDataPagoE))
+								datos_pago = JsonConvert.DeserializeObject<TblPasarelaPagosPI>(documento_ecommerce.StrDataPagoE);
+
+							if (datos_pago != null)
+							{
+								fecha_pago_pedido = datos_pago.DatFechaRegistro.ToString("yyyy-MM-dd");
+								forma_pago_pedido = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FormasPago>(datos_pago.IntPagoFormaPago));
+							}
+							else
+							{
+								fecha_pago_pedido = "-";
+								forma_pago_pedido = "-";
+							}
+						}
+
+						decimal valor_entrega = datos_entrega.IntValorFlete;
+						foreach (var item in carro_de_compras)
+						{
+							valor_entrega += (item.CantidadProducto * item.PrecioSeleccion);
+						}
+
+						List<DestinatarioEmail> lista_destinatario = new List<DestinatarioEmail>();
+						DestinatarioEmail destinatario = new DestinatarioEmail();
+						destinatario.Email = email_cliente;
+						destinatario.Nombre = nombre_cliente;
+						destinatario.Tipo = TipoDestinatario.Para;
+						lista_destinatario.Add(destinatario);
+
+						contenido_html = contenido_html.Replace("{NombreCompletoCliente}", nombre_cliente);
+						contenido_html = contenido_html.Replace("{NumeroPedido}", numero_pedido);
+						contenido_html = contenido_html.Replace("{ValorPedido}", valor_entrega.ToString("#,##0"));
+						contenido_html = contenido_html.Replace("{FechaPagoPedido}", fecha_pago_pedido);
+						contenido_html = contenido_html.Replace("{FormaPagoPedido}", forma_pago_pedido);
+						contenido_html = contenido_html.Replace("{EstadoPedido}", datos_entrega.StrEstadoEnvio);
+						contenido_html = contenido_html.Replace("{NombreEmpresa}", tbl_empresas.StrEmpresa);
+						contenido_html = contenido_html.Replace("{LineaAtencionCliente}", (!string.IsNullOrWhiteSpace(tbl_empresas.StrWhatsapp)) ? tbl_empresas.StrWhatsapp : tbl_empresas.StrTelefono);
+
+						if (!string.IsNullOrWhiteSpace(tabla_detalles_html))
+							contenido_html = contenido_html.Replace("{DetallesPedido}", tabla_detalles_html);
+						else
+							contenido_html = contenido_html.Replace("{DetallesPedido}", string.Empty);
+
+						string html_detalle_estado = string.Empty;
+						Ctrl_Transportadoras ctrl_transportadoras = new Ctrl_Transportadoras(autenticacion);
+						TblTransportadoras datos_transportadoras = ctrl_transportadoras.Consultar(datos_entrega.IdTransportadora);
+
+						if (datos_transportadoras != null)
+						{
+							html_detalle_estado += "<label style=\"font-weight:bolder;\">Detalles de Envío:</label><br />";
+							html_detalle_estado += "<label style=\"font-weight:bolder;\">Transportadora: </label>" + datos_transportadoras.StrNombre + "<br />";
+							html_detalle_estado += "<label style=\"font-weight:bolder;\">Número Envío: </label>" + datos_entrega.StrNumeroGuia + "<br />";
+							html_detalle_estado += "<label style=\"font-weight:bolder;\">Número Guía: </label>" + datos_entrega.StrGuiaTransportadora + "<br />";
+						}
+
+						contenido_html = contenido_html.Replace("{DetallesEstadoPedido}", html_detalle_estado);
+
+						if (lista_destinatario.Count > 0)
+						{
+							Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
+							ctrl_mail.Enviar(tbl_empresas.IntIdEmpresa, tbl_empresas.StrNit, "Detalles envío de tu pedido", contenido_html, string.Empty, lista_destinatario, null, true, destinatario_defecto, CodigosAplicativo.HGIEcommerce);
+						}
+
+					}
+				}
 
 				return datos_entrega;
 			}
