@@ -1,32 +1,70 @@
 ﻿
-function MostrarAyuda(Icono, Titulo, Descripcion, TextoLink, Link) {
+//function MostrarAyuda(Icono, Titulo, Descripcion, TextoLink, Link) {
+function MostrarAyuda(Icono, IdMenu) {
 
-	$('#lblLinkAyuda').hide();
+    // Obtener iten menú por medio del ID
+	$.ajax({
+	    url: sessionStorage.getItem("RutaServicios") + 'Api/DocumentacionApi/ConsultarXId?IdMenu=' + IdMenu,
+	    type: 'GET',
+	    headers:
+        {
+            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+        },
+	    success: function (resp) {
 
-	//Icono
-	$('#lblIconoAyuda').removeClass();
-	$('#lblIconoAyuda').addClass(Icono);
+            if (resp) {
+                $('#lblLinkAyuda').hide();
 
-	//Titulo
-	$('#lblTituloAyuda').text(Titulo);
+	            //Icono
+	            $('#lblIconoAyuda').removeClass();
+	            $('#lblIconoAyuda').addClass(Icono);
+	        
+	            //Titulo
+	            $('#lblTituloAyuda').text(resp.Descripcion);
 
-	//Descripcion
-	$('#lblTextoAyuda').text(Descripcion);
+                //Descripcion
+	            $('#lblTextoAyuda').dxHtmlEditor({
+	                value: resp.Ayuda,
+	                readOnly: true,
+	                //imageUpload: {
+	                //    tabs: ['file', 'url'],
+	                //    fileUploadMode: 'base64',
+	                //},
+	                //toolbar: {
+	                //    items: [
+                    //      'undo', 'redo', 'separator',
+                    //      {
+                    //          name: 'size',
+                    //          acceptedValues: ['8pt', '10pt', '12pt', '14pt', '18pt', '24pt', '36pt'],
+                    //      },
+                    //      {
+                    //          name: 'font',
+                    //          acceptedValues: ['Arial', 'Courier New', 'Georgia', 'Impact', 'Lucida Console', 'Tahoma', 'Times New Roman', 'Verdana'],
+                    //      },
+                    //      'separator', 'bold', 'italic', 'strike', 'underline', 'separator',
+                    //      'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', 'separator',
+                    //      'orderedList', 'bulletList', 'separator',
+                    //      {
+                    //          name: 'header',
+                    //          acceptedValues: [false, 1, 2, 3, 4, 5],
+                    //      }, 'separator',
+                    //      'color', 'background', 'separator',
+                    //      'link', 'image', 'separator',
+                    //      'clear', 'codeBlock', 'blockquote', 'separator',
+                    //      'insertTable', 'deleteTable',
+                    //      'insertRowAbove', 'insertRowBelow', 'deleteRow',
+                    //      'insertColumnLeft', 'insertColumnRight', 'deleteColumn',
+	                //    ],
+	                //},
+	                //mediaResizing: {
+	                //    enabled: true,
+	                //},
+	            });
 
-	//Link
-
-	if (Link != undefined && Link != "") {
-
-		if (TextoLink != undefined && Link != "") {
-			$('#lblLinkAyuda').attr('href', Link);
-			$('#lblLinkAyuda').text(TextoLink);
-			$('#lblLinkAyuda').show();
-		}
-	}
-
-	abrirModal('modal_ayuda_aplicacion');
-
-
+	            abrirModal('modal_ayuda_aplicacion');
+            }
+	    }
+	});
 }
 
 Actualizar_Periodo_Master_Page = function (periodo, anyo, cerrado, modo) {

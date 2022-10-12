@@ -29,7 +29,7 @@ namespace HGIWebApi.ApiControllers.Documentacion
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				var resultado = ObtenerDocumentacion();
 
@@ -42,8 +42,55 @@ namespace HGIWebApi.ApiControllers.Documentacion
 			}
 		}
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/DocumentacionApi/ConsultarXId")]
+        public HttpResponseMessage ConsultarXId(string IdMenu)
+        {
 
-		[JwtAuthentication]
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                //objeto_ayuda
+                List<ObjetoAyuda> lista_objeto_ayuda = new List<ObjetoAyuda>();
+                #region Ayuda
+                try
+                {
+                    string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
+                    string archivo_ayuda = string.Format(@"{0}\Diccionarios\DiccionarioAyuda.json", raiz);
+
+                    WebClient webClient = new WebClient();
+                    string sitio_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
+                    webClient.DownloadFile(string.Format("{0}/Diccionario/DiccionarioAyuda.json", sitio_web), archivo_ayuda);
+
+                    StreamReader reader = new StreamReader(archivo_ayuda, Encoding.Default);
+                    string sql_script = reader.ReadToEnd();
+                    reader.Close();
+                    //File.Delete(archivo_ayuda);
+                    lista_objeto_ayuda = JsonConvert.DeserializeObject<List<ObjetoAyuda>>(sql_script);
+
+                }
+                catch (Exception ex)
+                {
+                    string s = ex.Message;
+                }
+                #endregion
+                //***************
+
+                var datos = lista_objeto_ayuda.Where(x => x.IdMenu == IdMenu.ToString()).FirstOrDefault();
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("Api/DocumentacionApi/Insertar")]
 		public HttpResponseMessage Insertar(FormDataCollection form)
@@ -51,7 +98,7 @@ namespace HGIWebApi.ApiControllers.Documentacion
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Insertar, User);
 
 				string ruta_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
 				Cl_ClienteRest<HttpResponseMessage> cliente = new Cl_ClienteRest<HttpResponseMessage>(string.Format("{0}/api/Documentacion/Insertar", ruta_web), TipoContenido.Applicationjson.GetHashCode(), "");
@@ -80,7 +127,7 @@ namespace HGIWebApi.ApiControllers.Documentacion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);				
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);				
 
 				string ruta_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
 				Cl_ClienteRest<HttpResponseMessage> cliente = new Cl_ClienteRest<HttpResponseMessage>(string.Format("{0}/api/Documentacion/Actualizar", ruta_web), TipoContenido.Applicationjson.GetHashCode(), "");

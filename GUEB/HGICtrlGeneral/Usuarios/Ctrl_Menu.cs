@@ -283,10 +283,14 @@ namespace HGICtrlGeneral.Usuarios
 
 				string es_nuevo = (datos.Nuevo) ? "color:orange;" : "";
 				ayuda = "<div class='col-md-2'>" +
-								"<i class='icon-info22' style='cursor: pointer; width: 100%; text-align: left; " + es_nuevo + "  '  onclick =\"MostrarAyuda('" + Icono + "','" + DescripcionMenu + "','" + datos.Ayuda + "','" + datos.TextoLink + "','" + datos.Link + "');\" title='Haga click para ver la documentacion'></i>" +
+								"<i class='icon-info22' style='cursor: pointer; width: 100%; text-align: left; " + es_nuevo + "  '  onclick =\"MostrarAyuda('" + Icono + "', '" + IdMenu + "');\" title='Ver documentación'></i>" +
 							"</div>";
 
-			}
+                //ayuda = "<div class='col-md-2'>" +
+                            //    "<i class='icon-info22' style='cursor: pointer; width: 100%; text-align: left; " + es_nuevo + "  '  onclick =\"MostrarAyuda('" + Icono + "','" + DescripcionMenu + "','" + datos.Ayuda + "','" + datos.TextoLink + "','" + datos.Link + "');\" title='Haga click para ver la documentacion'></i>" +
+                            //"</div>";
+
+            }
 
 			return @"<li class='row'  id='menu_" + IdMenu + "'>" +
 						"<div class='col-md-10'>" +

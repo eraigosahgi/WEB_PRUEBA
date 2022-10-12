@@ -69,8 +69,9 @@
 	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.14/jspdf.plugin.autotable.min.js"></script>
 
 
-	<script src="../../Scripts/dx.all.js"></script>	
-	<!--<script src="https://cdn3.devexpress.com/jslib/21.2.7/js/dx.all.js"></script>-->
+	<!--<script src="../../Scripts/dx.all.js"></script>-->
+    <script src="https://unpkg.com/devextreme-quill@1.5.16/dist/dx-quill.min.js"></script>	    
+    <script src="https://cdn3.devexpress.com/jslib/22.1.5/js/dx.all.js"></script>
 	<script src="https://cdn3.devexpress.com/jslib/21.2.7/js/localization/dx.messages.es.js"></script>
 	<script src="../../Scripts/dx.aspnet.data.js"></script>
 
@@ -276,6 +277,9 @@
 	<script src="../../AppScripts/Services/General/Reportes/SrvPlantillaReportes.js?vjs20220714"></script>
 	<script src="../../AppScripts/Pages/General/Reportes/ReportesGestion.js?vjs20220714"></script>
 	<script src="../../AppScripts/Pages/Documentacion/DocAyuda.js?vjs20220714"></script>
+
+    <!-- /Documentación -->
+    <script src="../../AppScripts/Pages/Documentacion/Documentacion.js?vjs20220714"></script>
 
 	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
 
@@ -628,31 +632,30 @@
     <div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
     <div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
 
-	<div id="modal_ayuda_aplicacion" class="modal fade" aria-modal="true" style="padding-right: 17px;">
-		<div class="modal-dialog modal-sm">
-			<div class="modal-content">
-				<div class="modal-header bg-warning-600" style="background-color:#e35100 !important">
-					<div class="col-md-2">
-						<i id="lblIconoAyuda" class="font-size-icon icon-list3"></i>
-					</div>
-					<div class="col-md-8">
-						<span style="margin: -10px" id="lblTituloAyuda">Lineas</span>
-					</div>
-					<div class="col-md-2">
-						<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_ayuda_aplicacion');">×</button>
-					</div>
-				</div>
+    <div id="modal_ayuda_aplicacion" class="modal fade" aria-modal="true" tabindex="-1" role="dialog" aria-labelledby="modal_ayuda_aplicacion" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-warning-600" style="background-color:#e35100 !important">
+                    <div class="col-md-2">
+                        <i id="lblIconoAyuda" class="font-size-icon icon-list3"></i>
+                    </div>
+                    <div class="col-md-8">
+                        <span style="margin: -10px" id="lblTituloAyuda">Lineas</span>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_ayuda_aplicacion');">×</button>
+                    </div>
+                </div>
 
-				<div class="modal-body">
+                <div class="modal-body">
+                    <div id="lblTextoAyuda">
+                        <!-- <img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 60%; height: 60%; margin-left: 15%; margin-right: 15%;" />
+                        <span class="d-block" style="margin-top: 5%;"><font style="vertical-align: inherit;"><p style="vertical-align: inherit;" id="lblTextoAyuda"></p></font></span>  -->
+                    </div>
+                    <!--<a id="lblLinkAyuda" style="display:none" href="" target="_blank" title="Ir al siguiente enlace"></a>-->
+                </div>
 
-					<div class="text-center mb-3">
-						<img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 60%; height: 60%; margin-left: 15%; margin-right: 15%;" />
-						<span class="d-block" style="margin-top: 5%;"><font style="vertical-align: inherit;"><p style="vertical-align: inherit;" id="lblTextoAyuda"></p></font></span>
-					</div>
-					<a id="lblLinkAyuda" style="display:none" href="" target="_blank" title="Ir al siguiente enlace"></a>
-				</div>
-
-			</div>
-		</div>
-	</div>
+            </div>
+        </div>
+    </div>
 </body>
