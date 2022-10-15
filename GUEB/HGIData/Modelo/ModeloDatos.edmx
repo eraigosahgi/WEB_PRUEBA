@@ -4805,6 +4805,29 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntTipo" Type="smallint" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
+        <EntityType Name="TblOpcionesAyuda">
+          <Key>
+            <PropertyRef Name="IdOpcion" />
+          </Key>
+          <Property Name="IdOpcion" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="StrAyuda" Type="nvarchar(max)" />
+          <Property Name="IntNuevo" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TblOpcionesAyudaGuiada">
+          <Key>
+            <PropertyRef Name="Aplicacion" />
+            <PropertyRef Name="IdOpcion" />
+          </Key>
+          <Property Name="Aplicacion" Type="int" Nullable="false" />
+          <Property Name="IdOpcion" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="Edicion" Type="int" Nullable="false" />
+          <Property Name="StrElement" Type="varchar" MaxLength="50" />
+          <Property Name="StrPath" Type="varchar" MaxLength="255" />
+          <Property Name="StrPlacement" Type="varchar" MaxLength="255" />
+          <Property Name="StrContent" Type="nvarchar(max)" />
+        </EntityType>
         <EntityType Name="TblOpcRapXUsuario">
           <Key>
             <PropertyRef Name="Opcion" />
@@ -7745,6 +7768,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntRecoleccionTienda" Type="bit" Nullable="false" />
           <Property Name="IntPaqueteTienda" Type="bit" Nullable="false" />
           <Property Name="IntManejaEnvio" Type="bit" Nullable="false" />
+          <Property Name="IntPlazoDesFinanciero" Type="smallint" Nullable="false" />
+          <Property Name="IntFormaPagoDian" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -13052,6 +13077,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="TblOpcExtrasXPerfil" EntityType="Self.TblOpcExtrasXPerfil" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblOpcExtrasXUsuario" EntityType="Self.TblOpcExtrasXUsuario" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblOpciones" EntityType="Self.TblOpciones" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TblOpcionesAyuda" EntityType="Self.TblOpcionesAyuda" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TblOpcionesAyudaGuiada" EntityType="Self.TblOpcionesAyudaGuiada" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblOpcRapXUsuario" EntityType="Self.TblOpcRapXUsuario" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblOpcXPerfil" EntityType="Self.TblOpcXPerfil" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblOpcXUsuario" EntityType="Self.TblOpcXUsuario" Schema="dbo" store:Type="Tables" />
@@ -16281,6 +16308,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           </AssociationSet>
           <EntitySet Name="QrySaldoPedidos" EntityType="Modelo.QrySaldoPedidos" />
           <EntitySet Name="TblReportesCampos" EntityType="Modelo.TblReportesCampos" />
+          <EntitySet Name="TblOpcionesAyuda" EntityType="Modelo.TblOpcionesAyuda" />
+          <EntitySet Name="TblOpcionesAyudaGuiada" EntityType="Modelo.TblOpcionesAyudaGuiada" />
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -24636,6 +24665,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblTransaccionesCaja" Relationship="Modelo.FK_TblTransaccionesCaja_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesCaja" />
           <NavigationProperty Name="TblTransaccionesRestriccion" Relationship="Modelo.FK_TblTransaccionesRestriccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesRestriccion" />
           <NavigationProperty Name="TblTransaccionUsuario" Relationship="Modelo.FK_TblTransaccionUsuario_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionUsuario" />
+          <Property Name="IntPlazoDesFinanciero" Type="Int16" Nullable="false" />
+          <Property Name="IntFormaPagoDian" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -29739,6 +29770,29 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrTipo" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="IntTotaliza" Type="Boolean" Nullable="false" />
           <Property Name="IntOrden" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TblOpcionesAyuda">
+          <Key>
+            <PropertyRef Name="IdOpcion" />
+          </Key>
+          <Property Name="IdOpcion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Descripcion" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="StrAyuda" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IntNuevo" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TblOpcionesAyudaGuiada">
+          <Key>
+            <PropertyRef Name="Aplicacion" />
+            <PropertyRef Name="IdOpcion" />
+          </Key>
+          <Property Name="Aplicacion" Type="Int32" Nullable="false" />
+          <Property Name="IdOpcion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Descripcion" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Edicion" Type="Int32" Nullable="false" />
+          <Property Name="StrElement" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPath" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="StrPlacement" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="StrContent" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>
@@ -37082,6 +37136,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblTransacciones">
             <EntityTypeMapping TypeName="Modelo.TblTransacciones">
               <MappingFragment StoreEntitySet="TblTransacciones">
+                <ScalarProperty Name="IntFormaPagoDian" ColumnName="IntFormaPagoDian" />
+                <ScalarProperty Name="IntPlazoDesFinanciero" ColumnName="IntPlazoDesFinanciero" />
                 <ScalarProperty Name="IntManejaEnvio" ColumnName="IntManejaEnvio" />
                 <ScalarProperty Name="IntPaqueteTienda" ColumnName="IntPaqueteTienda" />
                 <ScalarProperty Name="IntRecoleccionTienda" ColumnName="IntRecoleccionTienda" />
@@ -38352,6 +38408,30 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
                 <ScalarProperty Name="StrTipo" ColumnName="StrTipo" />
                 <ScalarProperty Name="StrColumna" ColumnName="StrColumna" />
                 <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblOpcionesAyuda">
+            <EntityTypeMapping TypeName="Modelo.TblOpcionesAyuda">
+              <MappingFragment StoreEntitySet="TblOpcionesAyuda">
+                <ScalarProperty Name="IntNuevo" ColumnName="IntNuevo" />
+                <ScalarProperty Name="StrAyuda" ColumnName="StrAyuda" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="IdOpcion" ColumnName="IdOpcion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblOpcionesAyudaGuiada">
+            <EntityTypeMapping TypeName="Modelo.TblOpcionesAyudaGuiada">
+              <MappingFragment StoreEntitySet="TblOpcionesAyudaGuiada">
+                <ScalarProperty Name="StrContent" ColumnName="StrContent" />
+                <ScalarProperty Name="StrPlacement" ColumnName="StrPlacement" />
+                <ScalarProperty Name="StrPath" ColumnName="StrPath" />
+                <ScalarProperty Name="StrElement" ColumnName="StrElement" />
+                <ScalarProperty Name="Edicion" ColumnName="Edicion" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="IdOpcion" ColumnName="IdOpcion" />
+                <ScalarProperty Name="Aplicacion" ColumnName="Aplicacion" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

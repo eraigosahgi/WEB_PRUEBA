@@ -353,6 +353,8 @@ namespace HGIData.Modelo
         public bool IntRecoleccionTienda { get; set; }
         public bool IntPaqueteTienda { get; set; }
         public bool IntManejaEnvio { get; set; }
+        public short IntPlazoDesFinanciero { get; set; }
+        public short IntFormaPagoDian { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

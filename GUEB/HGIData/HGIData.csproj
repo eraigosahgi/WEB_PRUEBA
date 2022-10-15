@@ -822,6 +822,12 @@
     <Compile Include="Modelo\TblOpciones.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblOpcionesAyuda.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\TblOpcionesAyudaGuiada.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblOpcRapXUsuario.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
