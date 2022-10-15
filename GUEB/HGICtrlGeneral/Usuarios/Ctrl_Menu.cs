@@ -22,7 +22,7 @@ namespace HGICtrlGeneral.Usuarios
 		List<ObjMenuGlobal> ListaGlobal = new List<ObjMenuGlobal>();
 		//Menu Dinamico
 
-		List<ObjetoAyuda> lista_objeto_ayuda = new List<ObjetoAyuda>();
+		List<TblOpcionesAyuda> lista_objeto_ayuda = new List<TblOpcionesAyuda>();
 
 		public string ActivarMenu(ModeloAutenticacion authentication, string Usuario)
 		{
@@ -42,19 +42,11 @@ namespace HGICtrlGeneral.Usuarios
 				#region Ayuda
 				try
 				{
-					string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
-					string archivo_ayuda = string.Format(@"{0}\Diccionarios\DiccionarioAyuda.json", raiz);
-
-					WebClient webClient = new WebClient();
-					string sitio_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
-					webClient.DownloadFile(string.Format("{0}/Diccionario/DiccionarioAyuda.json", sitio_web), archivo_ayuda);
-
-					StreamReader reader = new StreamReader(archivo_ayuda, Encoding.Default);
-					string sql_script = reader.ReadToEnd();
-					reader.Close();
-					//File.Delete(archivo_ayuda);
-					lista_objeto_ayuda = JsonConvert.DeserializeObject<List<ObjetoAyuda>>(sql_script);
-
+				
+					ModeloAutenticacion auth = ObtenerModeloAyuda();
+					Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
+					lista_objeto_ayuda = ctrl_ayuda.Consultar();
+					
 				}
 				catch (Exception ex)
 				{
@@ -74,7 +66,7 @@ namespace HGICtrlGeneral.Usuarios
 						int opcion_item = Convert.ToInt32(item.Opcion);//.Replace("-", ""));
 
 
-						if(opcion_item== 23104201)
+						if (opcion_item == 23104201)
 						{
 							string o = "";
 
@@ -202,7 +194,7 @@ namespace HGICtrlGeneral.Usuarios
 				}
 
 
-				var Resultado = Menu + CerrarTagSubMenu() ;
+				var Resultado = Menu + CerrarTagSubMenu();
 
 				//
 				//" <ul class='nav-item nav-item-levels mega-menu-full'><a class='navbar-nav-link dropdown-toggle' data-toggle='dropdown'><i class='font-size-icon icon-primitive-dot mr-2'></i>Ayuda</a>  <div class='dropdown-menu dropdown-content'> <div class='dropdown-content-body'><div class='row'><div class='col-md-3'><div class='font-size-menu line-height-sm font-weight-semibold text-uppercase mt-1'>Ayuda<div><div class='dropdown-divider mb-2'></div><div class='dropdown-item-group mb-3 mb-md-0'><ul class='list-unstyled'><li id='menu_2530421'><a id='link_2530421' class='dropdown-item rounded' href='https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw' target='_blank'><i class='font-size-icon icon-youtube'></i><span style='margin: -10px'>Canal YouTube</span></a></li><li id='menu_2530422'><a id='link_Manual_Usuario_Menu' class='dropdown-item rounded' href='https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf' target='_blank'><i class='font-size-icon icon-address-book2'></i><span style='margin: -10px'>Manual Usuario</span></a><li id='LinkManualUsuarioApp2'><a class='dropdown-item rounded' href='https://zoom.us/join?descargar=+Ingresar' target='_blank'><i class='font-size-icon icon-video-camera2'></i><span style='margin: -10px'>Soporte Remoto</span></a></li></ul></div></div></div></div></div></div></div></ul>"
@@ -274,23 +266,26 @@ namespace HGICtrlGeneral.Usuarios
 
 			string ayuda = "";
 
-			var datos = lista_objeto_ayuda.Where(x => x.IdMenu == IdMenu.ToString()).FirstOrDefault();
+			var datos = lista_objeto_ayuda.Where(x => x.IdOpcion == IdMenu.ToString()).FirstOrDefault();
 
 			if (datos != null)
 			{
 
-				datos.Ayuda = datos.Ayuda.Replace("'", "");
+				try
+				{
+					datos.StrAyuda = datos.StrAyuda.Replace("'", "");
 
-				string es_nuevo = (datos.Nuevo) ? "color:orange;" : "";
-				ayuda = "<div class='col-md-2'>" +
-								"<i class='icon-info22' style='cursor: pointer; width: 100%; text-align: left; " + es_nuevo + "  '  onclick =\"MostrarAyuda('" + Icono + "', '" + IdMenu + "');\" title='Ver documentación'></i>" +
-							"</div>";
+					string es_nuevo = (datos.IntNuevo) ? "color:orange;" : "";
+					ayuda = "<div class='col-md-2'>" +
+									"<i class='icon-info22' style='cursor: pointer; width: 100%; text-align: left; " + es_nuevo + "  '  onclick =\"MostrarAyuda('" + Icono + "', '" + IdMenu + "');\" title='Ver documentación'></i>" +
+								"</div>";
+				}
+				catch (Exception)
+				{
+					
+				}			
 
-                //ayuda = "<div class='col-md-2'>" +
-                            //    "<i class='icon-info22' style='cursor: pointer; width: 100%; text-align: left; " + es_nuevo + "  '  onclick =\"MostrarAyuda('" + Icono + "','" + DescripcionMenu + "','" + datos.Ayuda + "','" + datos.TextoLink + "','" + datos.Link + "');\" title='Haga click para ver la documentacion'></i>" +
-                            //"</div>";
-
-            }
+			}
 
 			return @"<li class='row'  id='menu_" + IdMenu + "'>" +
 						"<div class='col-md-10'>" +
@@ -310,13 +305,10 @@ namespace HGICtrlGeneral.Usuarios
 		/// </summary>
 		public class ObjetoAyuda
 		{
-			public string IdMenu { get; set; }
+			public string IdOpcion { get; set; }
 			public string Descripcion { get; set; }
-			public string Ayuda { get; set; }
-			public string Link { get; set; }
-			public string TextoLink { get; set; }
-			public bool Nuevo { get; set; }
-
+			public string StrAyuda { get; set; }
+			public bool IntNuevo { get; set; }
 		}
 
 
@@ -361,6 +353,28 @@ namespace HGICtrlGeneral.Usuarios
 				NodoInterno += 1;
 
 			}
+
+		}
+
+
+		/// <summary>
+		/// Retorna el modelo de autenticacion para el manejo de la Ayuda
+		/// </summary>
+		/// <returns>ModeloAutenticacion</returns>
+		public ModeloAutenticacion ObtenerModeloAyuda()
+		{
+
+			string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+			string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
+			string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
+			string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
+			string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
+
+			ModeloAutenticacion auth;
+			MotorBd motor = new MotorBd();
+			auth = new ModeloAutenticacion(reporte_empresa_identificacion, reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, 1, 1, "1", motor);
+
+			return auth;
 
 		}
 
@@ -415,5 +429,7 @@ namespace HGICtrlGeneral.Usuarios
 
 
 	#endregion
+
+
 }
 

@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.Usuarios;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using Newtonsoft.Json;
@@ -19,7 +20,6 @@ namespace HGIWebApi.ApiControllers.Documentacion
 	{
 
 		string CodigoOpcion = "239999911";
-		List<ObjetoAyuda> lista_objeto_ayuda = new List<ObjetoAyuda>();
 
 		[JwtAuthentication]
 		[HttpGet]
@@ -31,7 +31,7 @@ namespace HGIWebApi.ApiControllers.Documentacion
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
-				var resultado = ObtenerDocumentacion();
+				var resultado = ObtenerDocumentacion(auth);
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -42,73 +42,70 @@ namespace HGIWebApi.ApiControllers.Documentacion
 			}
 		}
 
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("Api/DocumentacionApi/ConsultarXId")]
-        public HttpResponseMessage ConsultarXId(string IdMenu)
-        {
 
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+		//Metodo Clientes
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("Api/DocumentacionApi/ConsultarXId")]
+		public HttpResponseMessage ConsultarXId(string IdMenu)
+		{
 
-                //objeto_ayuda
-                List<ObjetoAyuda> lista_objeto_ayuda = new List<ObjetoAyuda>();
-                #region Ayuda
-                try
-                {
-                    string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
-                    string archivo_ayuda = string.Format(@"{0}\Diccionarios\DiccionarioAyuda.json", raiz);
+			try
+			{
+				//ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
-                    WebClient webClient = new WebClient();
-                    string sitio_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
-                    webClient.DownloadFile(string.Format("{0}/Diccionario/DiccionarioAyuda.json", sitio_web), archivo_ayuda);
+				TblOpcionesAyuda ayuda = new TblOpcionesAyuda();
+				//objeto_ayuda
+				#region Ayuda
+				try
+				{
 
-                    StreamReader reader = new StreamReader(archivo_ayuda, Encoding.Default);
-                    string sql_script = reader.ReadToEnd();
-                    reader.Close();
-                    //File.Delete(archivo_ayuda);
-                    lista_objeto_ayuda = JsonConvert.DeserializeObject<List<ObjetoAyuda>>(sql_script);
+					ModeloAutenticacion auth = ObtenerModeloAyuda();
+					Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
+					ayuda = ctrl_ayuda.ConsultarPorId(IdMenu);
 
-                }
-                catch (Exception ex)
-                {
-                    string s = ex.Message;
-                }
-                #endregion
-                //***************
-
-                var datos = lista_objeto_ayuda.Where(x => x.IdMenu == IdMenu.ToString()).FirstOrDefault();
-
-                return Request.CreateResponse(HttpStatusCode.OK, datos);
-            }
-            catch (Exception excepcion)
-            {
-
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
-            }
-        }
+				}
+				catch (Exception ex)
+				{
+					string s = ex.Message;
+				}
+				#endregion
+				//***************
 
 
-        [JwtAuthentication]
+				return Request.CreateResponse(HttpStatusCode.OK, ayuda);
+			}
+			catch (Exception excepcion)
+			{
+
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+			}
+		}
+
+
+		[JwtAuthentication]
 		[HttpPost]
 		[Route("Api/DocumentacionApi/Insertar")]
 		public HttpResponseMessage Insertar(FormDataCollection form)
-		{			
+		{
 
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Insertar, User);
 
-				string ruta_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
-				Cl_ClienteRest<HttpResponseMessage> cliente = new Cl_ClienteRest<HttpResponseMessage>(string.Format("{0}/api/Documentacion/Insertar", ruta_web), TipoContenido.Applicationjson.GetHashCode(), "");
 
-				var crear = cliente.POST(form);
+				Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
 
-				//Actualiza la documentacion en la Api
-				ObtenerDocumentacion();
+				TblOpcionesAyuda ayuda = new TblOpcionesAyuda();
 
-				return Request.CreateResponse(HttpStatusCode.Created, crear);
+				var key = Convert.ToInt32(form.Get("key"));
+				var values = form.Get("values");
+
+				JsonConvert.PopulateObject(values, ayuda);
+
+				ctrl_ayuda.Insertar(ayuda);
+
+				return Request.CreateResponse(HttpStatusCode.Created, ayuda);
 
 			}
 			catch (Exception e)
@@ -127,17 +124,56 @@ namespace HGIWebApi.ApiControllers.Documentacion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);				
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
 
-				string ruta_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
-				Cl_ClienteRest<HttpResponseMessage> cliente = new Cl_ClienteRest<HttpResponseMessage>(string.Format("{0}/api/Documentacion/Actualizar", ruta_web), TipoContenido.Applicationjson.GetHashCode(), "");
-			
-				var actualiza = cliente.POST(form);
+				Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
 
-				//Actualiza la documentacion en la Api
-				ObtenerDocumentacion();
+				TblOpcionesAyuda ayuda = ctrl_ayuda.ConsultarPorId(form.Get("key"));
 
-				return Request.CreateResponse(HttpStatusCode.Created, actualiza);
+				var key = Convert.ToInt32(form.Get("key"));
+				var values = form.Get("values");
+
+				if (ayuda == null)
+				{
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, "Opcion de menu no encontrada");
+				}
+
+				JsonConvert.PopulateObject(values, ayuda);
+
+				ctrl_ayuda.Actualizar(ayuda);
+
+				return Request.CreateResponse(HttpStatusCode.OK, ayuda);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		[JwtAuthentication]
+		[HttpDelete]
+		[Route("Api/DocumentacionApi/Eliminar")]
+		public HttpResponseMessage Eliminar(FormDataCollection form)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
+
+				Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
+
+				TblOpcionesAyuda ayuda = ctrl_ayuda.ConsultarPorId(form.Get("key"));
+					
+				if (ayuda == null)
+				{
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, "Opcion de menu no encontrada");
+				}
+
+				
+
+				ctrl_ayuda.Eliminar(ayuda);
+
+				return Request.CreateResponse(HttpStatusCode.OK, ayuda);
 			}
 			catch (Exception e)
 			{
@@ -153,83 +189,48 @@ namespace HGIWebApi.ApiControllers.Documentacion
 
 		}
 
-
-
-		public List<ObjetoAyuda> ObtenerDocumentacion()
+		public List<TblOpcionesAyuda> ObtenerDocumentacion(ModeloAutenticacion auth)
 		{
 			//objeto_ayuda
 			#region Ayuda
 			try
 			{
-				string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
-				string archivo_ayuda = string.Format(@"{0}\Diccionarios\DiccionarioAyuda.json", raiz);
-
-				WebClient webClient = new WebClient();
-				string sitio_web = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
-				webClient.DownloadFile(string.Format("{0}/Diccionario/DiccionarioAyuda.json", sitio_web), archivo_ayuda);
-
-				StreamReader reader = new StreamReader(archivo_ayuda, Encoding.Default);
-				string sql_script = reader.ReadToEnd();
-				reader.Close();
-				//File.Delete(archivo_ayuda);
-				lista_objeto_ayuda = JsonConvert.DeserializeObject<List<ObjetoAyuda>>(sql_script);
-
-				return lista_objeto_ayuda;
+				Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
+				return ctrl_ayuda.Consultar();
 
 			}
 			catch (Exception ex)
 			{
-				string s = ex.Message;
 				throw;
 			}
 			#endregion
 			//***************
 		}
 
-		/// <summary>
-		/// Actualiza o inserta un nuevo registro de documentación para el menu
-		/// </summary>
-		/// <param name="documentacion"></param>
-		/// <returns></returns>
-		public bool ActualizarDocumentacion(string documentacion)
-		{
-			StreamWriter sw = null;
-			try
-			{
-				string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
 
-				string ruta_origen = string.Format(@"{0}\Diccionario\DiccionarioAyuda.json", raiz);
-
-				string ruta_destino = string.Format(@"{0}\Diccionario\Respaldo\DiccionarioAyuda_respaldo_{1}.json", raiz, Cl_Fecha.GetFecha().ToString(Cl_Fecha.formato_fecha_hora_archivo));
-
-				System.IO.File.Copy(ruta_origen, ruta_destino, true);
-
-				sw = new StreamWriter(ruta_origen, false, Encoding.ASCII);
-				sw.Write(documentacion);
-
-				sw.Close();
-				return true;
-			}
-			catch (Exception)
-			{
-				sw.Close();
-				return false;
-			}
-		}
 
 		/// <summary>
-		/// Objeto de Ayuda de sobre el Menu de Happgi
+		/// Retorna el modelo de autenticacion para el manejo de la Ayuda
 		/// </summary>
-		public class ObjetoAyuda
+		/// <returns>ModeloAutenticacion</returns>
+		public ModeloAutenticacion ObtenerModeloAyuda()
 		{
-			public string IdMenu { get; set; }
-			public string Descripcion { get; set; }
-			public string Ayuda { get; set; }
-			public string Link { get; set; }
-			public string TextoLink { get; set; }
-			public bool Nuevo { get; set; }
+
+			string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+			string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
+			string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
+			string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
+			string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
+
+			ModeloAutenticacion auth;
+			MotorBd motor = new MotorBd();
+			auth = new ModeloAutenticacion(reporte_empresa_identificacion, reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, 1, 1, "1", motor);
+
+			return auth;
 
 		}
+
+
 
 	}
 }

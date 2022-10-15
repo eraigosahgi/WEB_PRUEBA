@@ -156,6 +156,7 @@
     <Compile Include="Terceros\Ctrl_Vendedores.cs" />
     <Compile Include="Usuarios\Ctrl_Menu.cs" />
     <Compile Include="Usuarios\Ctrl_Opciones.cs" />
+    <Compile Include="Usuarios\Ctrl_OpcionesAyuda.cs" />
     <Compile Include="Usuarios\Ctrl_Permisos.cs" />
     <Compile Include="Usuarios\Ctrl_Usuarios.cs" />
     <Compile Include="Utilitarios\Ctrl_Registro.cs" />
