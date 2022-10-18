@@ -67,7 +67,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 
 
 				//Validamos que el token del usuario(token id usuario), si es diferente es porque entraron a otra sesión con el mismo usuario
-				if (!string.IsNullOrEmpty(codigo_opcion))
+				if (!string.IsNullOrEmpty(codigo_opcion) && datos_token.CodigoAplicativo != 30)
 				{
 
 					if (opcion_usuario == null)
