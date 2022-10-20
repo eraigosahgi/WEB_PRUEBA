@@ -899,7 +899,25 @@ namespace HGICtrlAdministrativo.Productos
 								item_saldo.OrdenColor = item_inv.OrdenColor;
 								item_saldo.OrdenTalla = item_inv.OrdenTalla;
 
-								string atributos = "{" + string.Format("'{0}':'{1}', '{2}':'{3}', '{4}':'{5}'", descripcion_lote, item_saldo.StrLote, descripcion_talla, item_saldo.TallaDescripcion, descripcion_color, item_saldo.ColorDescripcion) + "}";
+								string atributos = "{";
+
+								if (parametros_empresa.IntInventarioLote == 1)
+								{
+									atributos = string.Format("{0}'{1}':'{2}',", atributos, descripcion_lote, item_saldo.StrLote);
+								}
+
+								if (parametros_empresa.IntInvTalla == 1)
+								{
+									atributos = string.Format("{0}'{1}':'{2}',", atributos, descripcion_talla, item_saldo.TallaDescripcion);
+								}
+
+								if (parametros_empresa.IntInvColor == 1)
+								{
+									atributos = string.Format("{0}'{1}':'{2}',", atributos, descripcion_color, item_saldo.ColorDescripcion);
+								}
+
+								atributos = atributos + "}";
+
 								dynamic obj_atributos = JsonConvert.DeserializeObject<dynamic>(atributos);
 								item_saldo.AtributosProducto = obj_atributos;
 
@@ -993,7 +1011,6 @@ namespace HGICtrlAdministrativo.Productos
 									item_saldo.PrecioLote = (item_lote.IntPrecio > 0) ? item_lote.IntPrecio : precio_lista;
 									item_saldo.Estado = item_lote.IntEstado;
 									item_saldo.OrdenLote = item_lote.IntOrden;
-
 
 									string atributos = "{";
 
