@@ -186,7 +186,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				//tiene Validacion no para happgi
 				objeto.IntFactor = 1;
 
-				objeto.IntValorCosto = 0;
+				//objeto.IntValorCosto = 0;
 				objeto.IntValorUnitarioW = 0;
 				objeto.IntCostoAgregado = 0;
 				objeto.IntSaldoI = 0;

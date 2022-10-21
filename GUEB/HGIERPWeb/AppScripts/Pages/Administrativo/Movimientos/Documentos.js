@@ -2345,14 +2345,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							type: "fixedPoint",
 							precision: ptro_gen_valor_decimales_d
 						},
-						//onValueChanged: function (data) {
-						//	if (options.value != data.component._parsedValue) {
-						//		detalle = options.data;
-						//		detalle.IntValorCosto = data.component._parsedValue;
-						//		options.value = data.component._parsedValue;
-						//		Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
-						//	}
-						//},
+						onValueChanged: function (data) {
+							if (options.value != data.component._parsedValue) {
+								detalle = options.data;
+								detalle.IntValorCosto = data.component._parsedValue;
+								options.value = data.component._parsedValue;
+								Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
+							}
+						},
 						onFocusOut: function (data) {
 							if (options.value != data.component._parsedValue) {
 								detalle = options.data;
