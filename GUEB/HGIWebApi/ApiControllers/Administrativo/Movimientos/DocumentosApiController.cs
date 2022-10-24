@@ -190,7 +190,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
 				//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
 				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
-				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;				
+				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
 
 				var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
 
@@ -526,6 +526,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					habilitar_documento = false;
 				}
 			}
+			else if (documento_fe.IntEstado == 300)
+			{
+				habilitar_documento = false;
+				habilitar_btndian = false;
+			}
 			else
 			{
 				if (habilitar_documento == false)
@@ -543,7 +548,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				habilitar_btnpago = true;
 			}
 
-			if (auth.App_Opcion_Usuario.Gestion == false && habilitar_documento == true && documento.Impresiones > 0 )
+			if (auth.App_Opcion_Usuario.Gestion == false && habilitar_documento == true && documento.Impresiones > 0)
 			{
 				habilitar_documento = false;
 				habilitar_btnpago = false;
