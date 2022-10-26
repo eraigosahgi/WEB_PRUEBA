@@ -526,7 +526,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					habilitar_documento = false;
 				}
 			}
-			else if (documento_fe.IntEstado == 300)
+			else if (documento_fe != null && documento_fe.IntEstado == 300)
 			{
 				habilitar_documento = false;
 				habilitar_btndian = false;
