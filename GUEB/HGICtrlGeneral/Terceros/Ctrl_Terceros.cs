@@ -220,7 +220,7 @@ namespace HGICtrlGeneral.Terceros
 						objeto.StrEntidad = "0";
 						objeto.StrCiudadBanco = "0";
 						objeto.StrCodigoBanco = "0";
-						objeto.IntRetenedorIca = 0;
+						objeto.IntRetenedorIca = (objeto.IntRetenedorIca == null) ? 0 : objeto.IntRetenedorIca;
 						objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");
 						objeto.StrCausaRetiro = "0";
 
@@ -292,7 +292,7 @@ namespace HGICtrlGeneral.Terceros
 			{
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
-				
+
 
 				objeto_retorno = Consultar(objeto.IdSeguridad.ToString());
 
@@ -343,7 +343,8 @@ namespace HGICtrlGeneral.Terceros
 				objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
 				objeto_retorno.IntTEstado = objeto.IntTEstado;
 				objeto_retorno.StrLineaNegocio = objeto.StrLineaNegocio;
-
+				//Otros
+				objeto_retorno.IntRetenedorIca = objeto.IntRetenedorIca;
 
 				#region Validar Edición 1 Happgi Plus 
 				//Si la edición es mayor a 1 entonces podemos actualizar ese campo, de lo contrario
@@ -381,8 +382,7 @@ namespace HGICtrlGeneral.Terceros
 					//objeto_retorno.IntTelefono = objeto.IntTelefono;
 					//objeto_retorno.IntDireccion = objeto.IntDireccion;
 
-					//Otros
-					objeto_retorno.IntRetenedorIca = objeto.IntRetenedorIca;
+					//Otros					
 					objeto_retorno.IntNoManejaBasesReteIva = objeto.IntNoManejaBasesReteIva;
 					objeto_retorno.IntNoManejaBases = objeto.IntNoManejaBases;
 					objeto_retorno.IntContratoEstabilidad = objeto.IntContratoEstabilidad;
@@ -393,8 +393,8 @@ namespace HGICtrlGeneral.Terceros
 
 				}
 
-				#endregion				
-				
+				#endregion
+
 
 				objeto_retorno = this.Edit(objeto_retorno);
 			}
