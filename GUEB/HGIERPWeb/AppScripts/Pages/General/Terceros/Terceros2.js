@@ -1829,7 +1829,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			$("#txtTercero_DocumentoAuxiliar").dxNumberBox({ value: data.IntPorGenDocAux });
 			$("#txtTercero_Direccion2").dxTextBox({ value: data.StrDireccion2 });
 			$("#txtTercero_FechaRetiro").dxDateBox({ value: data.DatFechaRetiro });
-			$("#txtTercero_RetenedorIca").dxCheckBox({ value: data.IntRetenedorIca });
+			
 			$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: data.IntNoManejaBasesReteIva });
 			$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: data.IntNoManejaBases });
 			$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: data.IntContratoEstabilidad });
@@ -1848,6 +1848,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}
 
 		//Deshabilitamos el control de cogido
+		$("#txtTercero_RetenedorIca").dxCheckBox({ value: data.IntRetenedorIca });
 		$("#txtTercero_Id").dxTextBox({ disabled: true, value: data.StrIdTercero });
 		$("#txtTercero_Nombre").dxTextBox({ value: data.StrNombre });
 		$("#txtTercero_PApellido").dxTextBox({ value: data.StrApellido1 });
@@ -1919,13 +1920,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			$("#txtTercero_DocumentoAuxiliar").dxNumberBox({ value: "0" });
 			$("#txtTercero_Direccion2").dxTextBox({ value: "" });
 			$("#txtTercero_FechaRetiro").dxDateBox({ value: "" });
-			$("#txtTercero_RetenedorIca").dxCheckBox({ value: 0 });
+			
 			$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: 0 });
 			$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: 0 });
 			$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: 0 });
 			$("#TxtTerceros_Observaciones").dxTextArea({ value: "" });
 		}
 
+		$("#txtTercero_RetenedorIca").dxCheckBox({ value: 0 });
 		$("#txtTercero_Id").dxTextBox({ disabled: false, value: "" });
 		$("#txtTercero_Nombre").dxTextBox({ value: "" });
 		$("#txtTercero_PApellido").dxTextBox({ value: "" });
