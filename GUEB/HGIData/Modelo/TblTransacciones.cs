@@ -144,7 +144,7 @@ namespace HGIData.Modelo
         public short IntControlCambios { get; set; }
         public short IntManLista { get; set; }
         public short IntCantidadUno { get; set; }
-        public short IntCantidadMinima { get; set; }
+        public decimal IntCantidadMinima { get; set; }
         public short IntMuestraCantidad { get; set; }
         public short IntManFactor { get; set; }
         public short IntCalculoFactor { get; set; }
@@ -355,6 +355,7 @@ namespace HGIData.Modelo
         public bool IntManejaEnvio { get; set; }
         public short IntPlazoDesFinanciero { get; set; }
         public short IntFormaPagoDian { get; set; }
+        public bool IntSincronizaWS { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

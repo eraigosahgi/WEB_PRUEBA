@@ -691,7 +691,8 @@ namespace HGICtrlAdministrativo.Movimientos
 					{
 						//Si no tiene opcion de factura o pruebas, valida que el perfil tributario del tercero tenga permitido calcular IVA
 						calcula_iva = (bool)perfil_trib_iva.IntIva;
-					}else
+					}
+					else
 					{
 						calcula_iva = false;
 					}
@@ -723,7 +724,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			//Proceso Inventario
 			Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
-			cantidad = proceso_admin.ValidaCantidad(transaccion.IntIdTransaccion, (byte)transaccion.IntMensajeMAx, (byte)transaccion.IntMensajeMin, (byte)transaccion.IntTipoTransaccion, (byte)transaccion.IntControlExistencias, (byte)transaccion.IntManEnsamble, producto.StrIdProducto, producto.StrUnidad, lote, talla, color, bodega, cantidad_doc, transaccion.IntCantidadMinima, ubicacion, ref Mensaje);
+			cantidad = proceso_admin.ValidaCantidad(transaccion.IntIdTransaccion, (byte)transaccion.IntMensajeMAx, (byte)transaccion.IntMensajeMin, (byte)transaccion.IntTipoTransaccion, (byte)transaccion.IntControlExistencias, (byte)transaccion.IntManEnsamble, producto.StrIdProducto, producto.StrUnidad, lote, talla, color, bodega, cantidad_doc, Convert.ToInt32(transaccion.IntCantidadMinima), ubicacion, ref Mensaje);
 
 			return cantidad;
 

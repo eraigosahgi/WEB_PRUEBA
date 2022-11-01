@@ -629,6 +629,7 @@ namespace HGIData.Modelo
         public string StrProdutoPrestacionesSociales { get; set; }
         public short IntCodigoProductoEcommerce { get; set; }
         public short IntPreferenciaTransportadora { get; set; }
+        public short IntVacacionesIBCParafiscales { get; set; }
     
         public virtual TblEmpresasCamposFormato TblEmpresasCamposFormato { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

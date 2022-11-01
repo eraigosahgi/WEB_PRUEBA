@@ -1323,6 +1323,9 @@
     <Compile Include="Modelo\TblUsuariosCaja.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblUsuariosMesas.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblUsuariosXPerfil.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
@@ -1410,10 +1413,16 @@
     <Compile Include="Modelo\TmpProductos.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TmpRotacionInventario.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TmpSp_Cartera.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpTemporal.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\TmpVacacionesMasiva.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\uspGetEmployeesTest2_Result.cs">

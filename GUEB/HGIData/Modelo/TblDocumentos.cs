@@ -23,7 +23,6 @@ namespace HGIData.Modelo
             this.TblDetalleDocumentosGastos = new HashSet<TblDetalleDocumentosGastos>();
             this.TblDetallePagos = new HashSet<TblDetallePagos>();
             this.TblDocumentosAdquiriente = new HashSet<TblDocumentosAdquiriente>();
-            this.TblDocumentosAnexos = new HashSet<TblDocumentosAnexos>();
             this.TblDocumentosCuotas = new HashSet<TblDocumentosCuotas>();
             this.TblDocumentosPago = new HashSet<TblDocumentosPago>();
             this.TblExtensionesDian = new HashSet<TblExtensionesDian>();
@@ -135,6 +134,8 @@ namespace HGIData.Modelo
         public System.Guid IdSeguridad { get; set; }
         public short IntBienCubierto { get; set; }
         public Nullable<System.Guid> IdSeguridadEnvio { get; set; }
+        public short IntSincronizado { get; set; }
+        public string StrMsjSincronizado { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }
         public virtual TblCalendarioAdm TblCalendarioAdm { get; set; }
@@ -166,8 +167,6 @@ namespace HGIData.Modelo
         public virtual TblVendedores TblVendedores { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocumentosAdquiriente> TblDocumentosAdquiriente { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblDocumentosAnexos> TblDocumentosAnexos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocumentosCuotas> TblDocumentosCuotas { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

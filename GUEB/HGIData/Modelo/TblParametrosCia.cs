@@ -32,5 +32,7 @@ namespace HGIData.Modelo
         public string StrUsuarioEnvios { get; set; }
         public string StrClaveEnvios { get; set; }
         public string StrApiKey { get; set; }
+        public string StrUrlServiciosWeb { get; set; }
+        public Nullable<int> IntCiaSyncServicios { get; set; }
     }
 }

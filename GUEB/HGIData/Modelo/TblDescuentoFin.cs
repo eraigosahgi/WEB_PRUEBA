@@ -23,6 +23,7 @@ namespace HGIData.Modelo
         public decimal IntValDescuentoFin { get; set; }
         public decimal IntBase { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public short IntDias { get; set; }
     
         public virtual TblDocumentos TblDocumentos { get; set; }
     }

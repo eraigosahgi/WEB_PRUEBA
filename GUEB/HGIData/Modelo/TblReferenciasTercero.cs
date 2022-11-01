@@ -30,6 +30,8 @@ namespace HGIData.Modelo
         public Nullable<bool> IntRenovacion { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public string StrVendedor { get; set; }
+        public string IntVinculado { get; set; }
+        public decimal IntValorContrato { get; set; }
     
         public virtual TblReferencias TblReferencias { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }
