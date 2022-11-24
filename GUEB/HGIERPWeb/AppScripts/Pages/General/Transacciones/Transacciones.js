@@ -6056,25 +6056,27 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
     //Tecla Enter Tipo Doc Electrónico
+	//Tecla Enter Tipo Doc Electrónico
     $scope.TeclaEnterTransacciones_TipoDocElectronicoCtrl = function (data) {
-        if (txt_hgi_TipoDocElectronico > 0) {
+    	if (txt_hgi_TipoDocElectronico > 0) {
 
-            $("#PnlFormatos").hide();
+    		$("#PnlFormatos").hide();
 
-            $("#TxtTransaccion_Formato").dxNumberBox({
-                visible: true,
-            });
+    		$("#TxtTransaccion_Formato").dxNumberBox({
+    			visible: true,
+    		});
+    		$("#PnlFormatosTXT").show();
+    	}
+    	else {
 
-        }
-        else {
+    		$("#TxtTransaccion_Formato").dxNumberBox({
+    			visible: false,
+    		});
 
-            $("#TxtTransaccion_Formato").dxNumberBox({
-                visible: false,
-            });
+    		$("#PnlFormatosTXT").hide();
+    		$("#PnlFormatos").show();
 
-            $("#PnlFormatos").show();
-
-        }
+    	}
 
     }
 

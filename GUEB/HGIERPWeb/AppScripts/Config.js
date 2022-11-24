@@ -513,8 +513,20 @@ function ErrorGeneral(response) {
 	try {
 		LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
 	} catch (e) {
-		var mensaje = response.InnerException.ExceptionMessage;
-		LoadSwalBasic('warning', 'Notificación', mensaje, 'btn btn-warning', 'Aceptar');
+		if (response.InnerException != undefined && response.InnerException != '') {
+			var mensaje = response.InnerException.ExceptionMessage;
+			LoadSwalBasic('warning', 'Notificación', mensaje, 'btn btn-warning', 'Aceptar');
+		} else {
+			if (response.MessageDetail != undefined && response.MessageDetail != '') {
+				var mensaje = response.MessageDetail;
+				LoadSwalBasic('warning', 'Notificación', mensaje, 'btn btn-warning', 'Aceptar');
+			} else {
+				LoadSwalBasic('warning', 'Notificación', 'Error no controlado', 'btn btn-warning', 'Aceptar');
+			}
+		}
+
+
+
 	}
 }
 
@@ -666,4 +678,13 @@ function CargarPlantillaFiltros(datos_plantilla) {
 		keyExpr: "ID",
 	}).dxDataGrid("instance");
 
+}
+
+//Para validar caracteres espeaciales
+function EsCaracterEspecial(key) {
+
+	if (key.includes('#') || key.includes('&') || key.includes('%') || key.includes('^') || key.includes('$') || key.includes('@') || key.includes(',') || key.includes('.') || key.includes(')') || key.includes('(') || key.includes('!') || key.includes('~') || key.includes('/') || key.includes('?') || key.includes(':') || key.includes(';') || key.includes('<') || key.includes('>') || key.includes('[') || key.includes(']') || key.includes('{') || key.includes('}') || key.includes('=') || key.includes('+') || key.includes('-') || key.includes('*') || key.includes('_')) {
+		return true;
+	}
+	return false;
 }

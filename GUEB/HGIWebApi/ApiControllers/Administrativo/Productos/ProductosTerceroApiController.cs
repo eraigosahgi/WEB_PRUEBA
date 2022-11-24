@@ -244,6 +244,63 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/ProductosTercero/Consultar")]
+		public HttpResponseMessage Consultar(ObjProductosTercero productos_tercero)
+		{
+			try
+			{
+				ActualizarPermisoMaestro(productos_tercero.maestro);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_ProductosTercero ctrl_productos_tercero = new Ctrl_ProductosTercero(auth);
+				List<TblProductosTercero> datos = ctrl_productos_tercero.Consultar(productos_tercero.codigo_tercero, productos_tercero.codigo_producto);
+
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = datos.Select(item => new
+					{
+						item.IdSeguridad,
+						item.IntDescuento,
+						item.IntLista,
+						item.IntOrden,
+						item.IntPrecio,
+						item.StrGrupo,
+						item.StrLinea,
+						item.StrMoneda,
+						item.StrProducto,
+						item.StrRefTercero,
+						item.StrTercero,
+						item.StrVinculado
+					})
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		public class ObjProductosTercero
+		{
+
+			public string codigo_tercero { get; set; }
+			public string codigo_producto { get; set; }
+			public int maestro { get; set; }
+		}
 		#endregion
 
 	}

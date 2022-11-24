@@ -1889,7 +1889,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 
 		//Validar Digito verificador
-		if (data.IntDv == null || data.IntDv == "" || data.IntDv == undefined) {
+		if (data.IntDv === null || data.IntDv === "" || data.IntDv === undefined) {
 			LoadSwalBasic('error', 'Notificación', 'El Tercero no tiene el digito verificador, por favor grabar para actualizar esta información', 'btn btn-danger', 'Aceptar');
 			if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined) {
 				CalcularDV();
