@@ -4026,6 +4026,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		Set_Documento_Bodega_D(configuracion_transaccion_documento.defecto_bodega_d);
 		Set_Documento_CboDocumentoClase(configuracion_transaccion_documento.defecto_Clase);
 		Set_Documento_Pedido("");
+		txt_hgi_DocRef = '0';
 		Set_Documento_transaccion_ref(configuracion_transaccion_documento.defecto_transaccion);
 
 
