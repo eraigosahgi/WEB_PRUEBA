@@ -85,8 +85,6 @@ namespace HGIWebApi.Controllers.Autenticacion
 
 					if (opcion_usuario != null)
 					{
-						modelo_autenticacion.App_Opcion_Usuario = opcion_usuario;
-
 						if (valida_permiso)
 						{
 
@@ -130,6 +128,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 					}
 				}
 
+				modelo_autenticacion.App_Opcion_Usuario = opcion_usuario;
 
 				return modelo_autenticacion;
 			}
