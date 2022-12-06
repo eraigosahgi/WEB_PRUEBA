@@ -1573,7 +1573,12 @@ namespace HGICtrlAdministrativo.Productos
 
 									try
 									{
-										ctrl_categorias_prod.Insertar(nueva_categoria);
+										TblProductosXCategoria categoria_asociada = ctrl_categorias_prod.Consultar(item.CodigoProducto, item_categorias.Codigo);
+
+										if (categoria_asociada == null)
+											ctrl_categorias_prod.Insertar(nueva_categoria);
+										else
+											ctrl_categorias_prod.Actualizar(nueva_categoria);
 									}
 									catch (Exception)
 									{

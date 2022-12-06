@@ -51,6 +51,45 @@ namespace HGICtrlAdministrativo.Productos
 			return objeto_retorno;
 		}
 
+
+		#region Actualizar
+
+
+		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <param name="codigo">código actual</param>
+		/// <returns>objeto</returns>
+		public TblProductosXCategoria Actualizar(TblProductosXCategoria objeto)
+		{
+			TblProductosXCategoria objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = Consultar(objeto.StrProducto, objeto.StrCategoria);
+
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
+
+				objeto_retorno.IntValor = objeto.IntValor;
+
+				objeto_retorno = this.Edit(objeto_retorno);
+
+			}
+			catch (Exception e)
+			{
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
+
+			return objeto_retorno;
+		}
+
+		#endregion Actualizar
+
 		#region Consultar
 
 		public List<TblProductosXCategoria> Consultar(string StrProducto)
@@ -59,6 +98,16 @@ namespace HGICtrlAdministrativo.Productos
 						 where item.StrProducto.Equals(StrProducto)
 						 && item.IntValor == true
 						 select item).ToList();
+
+			return datos;
+		}
+
+		public TblProductosXCategoria Consultar(string StrProducto, string StrCategoria)
+		{
+			var datos = (from item in context.TblProductosXCategoria
+						 where item.StrProducto.Equals(StrProducto)
+						 && item.StrCategoria.Equals(StrCategoria)
+						 select item).FirstOrDefault();
 
 			return datos;
 		}
