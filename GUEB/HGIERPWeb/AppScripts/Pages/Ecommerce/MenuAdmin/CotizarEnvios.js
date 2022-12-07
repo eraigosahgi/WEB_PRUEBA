@@ -107,7 +107,7 @@
 		$("#txtCotizacionEnvio_Peso").dxNumberBox({
 			tabIndex: 200006,
 			format: '## kg',
-			value: "0 cm",
+			value: "0 Kg",
 		}).dxValidator({
 			validationGroup: summary_ValidarCotizadorEnvios,
 			validationRules: [{
