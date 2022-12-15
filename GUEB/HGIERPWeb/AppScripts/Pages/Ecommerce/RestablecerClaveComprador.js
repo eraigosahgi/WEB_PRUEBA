@@ -35,12 +35,12 @@
 	}
 
 	function BtnSolicitarCambioClaveComprador() {
-		SrvEcommerceComprador.EnviarCodigoVerificacion(correo_comprador).then(function (data) {
+		SrvEcommerceComprador.EnviarCodigoVerificacion(correo_comprador, false).then(function (data) {
 
 			sessionStorage.setItem("CorreoComprador", correo_comprador);
 
 			LoadSwalBasic('info', 'Notificación', 'Se ha enviado el código de verificación a ' + correo_comprador + ".", 'btn btn-info', 'Aceptar');
-			$rootScope.CargarFormRestablecerClave();
+			$rootScope.CargarFormRestablecerClave(1);
 
 		}, function errorCallback(response) {
 			$('#wait').hide();
@@ -82,7 +82,18 @@
 	});
 
 	//Carga el formulario para el cambio de contraseña
-	$rootScope.CargarFormRestablecerClave = function () {
+	//1: restablecer contraseña - 2: validar cuenta
+	$rootScope.CargarFormRestablecerClave = function (tipo_proceso) {
+
+		correo_comprador = sessionStorage.getItem("CorreoComprador");
+
+		if (tipo_proceso == 1) {
+			$('#LblTituloRestablecerClave').text("Restablecer Mi Contraseña");
+			$('#LblTxtRestablecerClave').text("");
+		} else if (tipo_proceso == 2) {
+			$('#LblTituloRestablecerClave').text("Valida tu Cuenta");
+			$('#LblTxtRestablecerClave').text("Verifica tu identidad para mantener la seguridad de la cuenta. Hemos enviado el código de Verificación a " + correo_comprador);
+		}
 
 		$rootScope.OcultarPaneles();
 		$("#PnlRestablecerClaveComprador").show();
@@ -96,7 +107,7 @@
 		$("#TxtCorreoCambioClave").dxTextBox({
 			value: null,
 			tabIndex: 0,
-			value: correo_comprador,
+			value: (correo_comprador != undefined) ? correo_comprador : "",
 			placeholder: 'Correo Electrónico',
 			onValueChanged: function (data) {
 				correo_comprador = data.value;

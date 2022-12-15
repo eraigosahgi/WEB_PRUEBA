@@ -273,7 +273,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/EcommerceComprador/EnviarCodigoVerificacion")]
-		public HttpResponseMessage EnviarCodigoVerificacion(string correo_comprador)
+		public HttpResponseMessage EnviarCodigoVerificacion(string correo_comprador, bool valida_cuenta = true)
 		{
 			try
 			{
@@ -282,7 +282,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_EcommerceComprador ctrl_ecommerce_doc = new Ctrl_EcommerceComprador(auth);
-				bool respuesta = ctrl_ecommerce_doc.EnviarCodigoVerificacion(correo_comprador);
+				bool respuesta = ctrl_ecommerce_doc.EnviarCodigoVerificacion(correo_comprador, valida_cuenta);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 			}

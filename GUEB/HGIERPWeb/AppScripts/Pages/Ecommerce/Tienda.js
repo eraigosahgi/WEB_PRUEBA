@@ -115,88 +115,88 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 							else
 								$scope.TextoPrm1 = "Parámetro 1";
 
-							////Dirección Empresa - FOOTER
-							//if (response.StrDireccion != null && response.StrDireccion != "") {
-							//	$('#DivDireccionEmpresa').show();
-							//	$('#LblDireccionEmpresa').text(response.StrDireccion);
-							//} else {
-							//	$('#DivDireccionEmpresa').hide();
-							//}
+							//Dirección Empresa - FOOTER
+							if (response.StrDireccion != null && response.StrDireccion != "") {
+								$('#DivDireccionEmpresa').show();
+								$('#LblDireccionEmpresa').text(response.StrDireccion);
+							} else {
+								$('#DivDireccionEmpresa').hide();
+							}
 
-							////Email Empresa - FOOTER
-							//if (response.StrMail != null && response.StrMail != "") {
-							//	$('#DivEmailEmpresa').show();
-							//	$('#LblEmailEmpresa').text(response.StrMail);
-							//} else {
-							//	$('#DivEmailEmpresa').hide();
-							//}
+							//Email Empresa - FOOTER
+							if (response.StrMail != null && response.StrMail != "") {
+								$('#DivEmailEmpresa').show();
+								$('#LblEmailEmpresa').text(response.StrMail);
+							} else {
+								$('#DivEmailEmpresa').hide();
+							}
 
-							////Telefono Empresa - FOOTER
-							//if (response.StrTelefono != null && response.StrTelefono != "") {
-							//	$('#DivTelefonoEmpresa').show();
-							//	$('#LblTelefonoEmpresa').text(response.StrTelefono);
-							//} else {
-							//	$('#DivTelefonoEmpresa').hide();
-							//}
+							//Telefono Empresa - FOOTER
+							if (response.StrTelefono != null && response.StrTelefono != "") {
+								$('#DivTelefonoEmpresa').show();
+								$('#LblTelefonoEmpresa').text(response.StrTelefono);
+							} else {
+								$('#DivTelefonoEmpresa').hide();
+							}
 
-							////Web Empresa - FOOTER
-							//if (response.StrWeb != null && response.StrWeb != "") {
-							//	$('#DivWebEmpresa').show();
-							//	$('#LblWebEmpresa').text(response.StrWeb);
-							//	document.getElementById('LinkWebEmpresa').setAttribute('href', response.StrWeb);
-							//} else {
-							//	$('#DivWebEmpresa').hide();
-							//}
+							//Web Empresa - FOOTER
+							if (response.StrWeb != null && response.StrWeb != "") {
+								$('#DivWebEmpresa').show();
+								$('#LblWebEmpresa').text(response.StrWeb);
+								document.getElementById('LinkWebEmpresa').setAttribute('href', response.StrWeb);
+							} else {
+								$('#DivWebEmpresa').hide();
+							}
 
-							//var carga_aviso_privacidad = (response.StrAvisoPrivacidadEcommerce != null && response.StrAvisoPrivacidadEcommerce != "") ? true : false;
-							//var carga_terminos = (response.StrTerminosEcommerce != null && response.StrTerminosEcommerce != "") ? true : false;
-							//var carga_guia_uso = (response.StrGuiaUsoEcomerce != null && response.StrGuiaUsoEcomerce != "") ? true : false;
+							var carga_aviso_privacidad = (response.StrAvisoPrivacidadEcommerce != null && response.StrAvisoPrivacidadEcommerce != "") ? true : false;
+							var carga_terminos = (response.StrTerminosEcommerce != null && response.StrTerminosEcommerce != "") ? true : false;
+							var carga_guia_uso = (response.StrGuiaUsoEcomerce != null && response.StrGuiaUsoEcomerce != "") ? true : false;
 
-							//if (carga_aviso_privacidad || carga_terminos || carga_guia_uso)
-							//	$('#DivTerminosFooter').show();
-							//else
-							//	$('#DivTerminosFooter').hide();
+							if (carga_aviso_privacidad || carga_terminos || carga_guia_uso)
+								$('#DivTerminosFooter').show();
+							else
+								$('#DivTerminosFooter').hide();
 
-							////Aviso Privacidad
-							//if (carga_aviso_privacidad) {
-							//	$('#DivAvisoPrivacidad').show();
-							//	var link_aviso_privacidad = document.getElementById("LinkAvisoPrivacidad");
-							//	link_aviso_privacidad.href = response.StrAvisoPrivacidadEcommerce;
-							//} else {
-							//	$('#DivAvisoPrivacidad').hide();
-							//}
+							//Aviso Privacidad
+							if (carga_aviso_privacidad) {
+								$('#DivAvisoPrivacidad').show();
+								var link_aviso_privacidad = document.getElementById("LinkAvisoPrivacidad");
+								link_aviso_privacidad.href = response.StrAvisoPrivacidadEcommerce;
+							} else {
+								$('#DivAvisoPrivacidad').hide();
+							}
 
-							////Aviso Privacidad
-							//if (carga_aviso_privacidad) {
-							//	$('#DivTerminosCondiciones').show();
-							//	var link_terminos_condiciones = document.getElementById("LinkTerminosCondiciones");
-							//	link_terminos_condiciones.href = response.StrTerminosEcommerce;
-							//} else {
-							//	$('#DivTerminosCondiciones').hide();
-							//}
+							//Aviso Privacidad
+							if (carga_aviso_privacidad) {
+								$('#DivTerminosCondiciones').show();
+								var link_terminos_condiciones = document.getElementById("LinkTerminosCondiciones");
+								link_terminos_condiciones.href = response.StrTerminosEcommerce;
+							} else {
+								$('#DivTerminosCondiciones').hide();
+							}
 
-							////Guía de Uso
-							//if (carga_guia_uso) {
-							//	$('#DivGuiaUso').show();
-							//	var link_terminos_condiciones = document.getElementById("LinkGuiaUso");
-							//	link_terminos_condiciones.href = response.StrGuiaUsoEcomerce;
-							//} else {
-							//	$('#DivGuiaUso').hide();
-							//}
+							//Guía de Uso
+							if (carga_guia_uso) {
+								$('#DivGuiaUso').show();
+								var link_terminos_condiciones = document.getElementById("LinkGuiaUso");
+								link_terminos_condiciones.href = response.StrGuiaUsoEcomerce;
+							} else {
+								$('#DivGuiaUso').hide();
+							}
 
 							var carga_whatsapp = (response.StrWhatsapp != null && response.StrWhatsapp != "") ? true : false;
-							//var carga_facebook = (response.StrFacebook != null && response.StrFacebook != "") ? true : false;
-							//var carga_youtube = (response.StrYouTube != null && response.StrYouTube != "") ? true : false;
-							//var carga_twitter = (response.StrTwitter != null && response.StrTwitter != "") ? true : false;
-							//var carga_instagram = (response.StrInstagram != null && response.StrInstagram != "") ? true : false;
-							//var carga_linkedin = (response.StrLinkedIn != null && response.StrLinkedIn != "") ? true : false;
+							var carga_facebook = (response.StrFacebook != null && response.StrFacebook != "") ? true : false;
+							var carga_youtube = (response.StrYouTube != null && response.StrYouTube != "") ? true : false;
+							var carga_twitter = (response.StrTwitter != null && response.StrTwitter != "") ? true : false;
+							var carga_instagram = (response.StrInstagram != null && response.StrInstagram != "") ? true : false;
+							var carga_linkedin = (response.StrLinkedIn != null && response.StrLinkedIn != "") ? true : false;
 
-							//if (carga_whatsapp || carga_facebook || carga_twitter || carga_instagram || carga_linkedin)
-							//	$('#DivRedesSocialesFooter').show();
-							//else
-							//	$('#DivRedesSocialesFooter').hide();
+							if (carga_whatsapp || carga_facebook || carga_twitter || carga_instagram || carga_linkedin)
+								$('#DivRedesSocialesFooter').show();
+							else
+								$('#DivRedesSocialesFooter').hide();
 
-							////WhatsApp
+							//WhatsApp
 							if (carga_whatsapp) {
 
 								var link_whatsapp = "https://api.whatsapp.com/send/?phone=" + response.StrWhatsapp;
@@ -210,59 +210,59 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 								link_whatsapp_flotante.href = link_whatsapp;
 
 
-								//$('#DivWhatsAppFooter').show();
-								//var link_whatsapp_footer = document.getElementById("LinkWhatsAppFooter");
-								//link_whatsapp_footer.href = link_whatsapp;
+								$('#DivWhatsAppFooter').show();
+								var link_whatsapp_footer = document.getElementById("LinkWhatsAppFooter");
+								link_whatsapp_footer.href = link_whatsapp;
 
 							} else {
 								$('#LiWhatsAppFlotante').hide();
 								$('#DivWhatsAppFooter').hide();
 							}
 
-							////Facebook
-							//if (carga_facebook) {
-							//	$('#DivFacebookFooter').show();
-							//	var link_facebook_footer = document.getElementById("LinkFacebookFooter");
-							//	link_facebook_footer.href = response.StrFacebook;
-							//} else {
-							//	$('#DivFacebookFooter').hide();
-							//}
+							//Facebook
+							if (carga_facebook) {
+								$('#DivFacebookFooter').show();
+								var link_facebook_footer = document.getElementById("LinkFacebookFooter");
+								link_facebook_footer.href = response.StrFacebook;
+							} else {
+								$('#DivFacebookFooter').hide();
+							}
 
-							////YouTube
-							//if (carga_youtube) {
-							//	$('#DivYouTubeFooter').show();
-							//	var link_youtube_footer = document.getElementById("LinkYouTubeFooter");
-							//	link_youtube_footer.href = response.StrYouTube;
-							//} else {
-							//	$('#DivYouTubeFooter').hide();
-							//}
+							//YouTube
+							if (carga_youtube) {
+								$('#DivYouTubeFooter').show();
+								var link_youtube_footer = document.getElementById("LinkYouTubeFooter");
+								link_youtube_footer.href = response.StrYouTube;
+							} else {
+								$('#DivYouTubeFooter').hide();
+							}
 
-							////Twitter
-							//if (carga_twitter) {
-							//	$('#DivTwitterFooter').show();
-							//	var link_twitter_footer = document.getElementById("LinkTwitterFooter");
-							//	link_twitter_footer.href = response.StrTwitter;
-							//} else {
-							//	$('#DivTwitterFooter').hide();
-							//}
+							//Twitter
+							if (carga_twitter) {
+								$('#DivTwitterFooter').show();
+								var link_twitter_footer = document.getElementById("LinkTwitterFooter");
+								link_twitter_footer.href = response.StrTwitter;
+							} else {
+								$('#DivTwitterFooter').hide();
+							}
 
-							////Instagram
-							//if (carga_instagram) {
-							//	$('#DivInstagramFooter').show();
-							//	var link_instagram_footer = document.getElementById("LinkInstagramFooter");
-							//	link_instagram_footer.href = response.StrInstagram;
-							//} else {
-							//	$('#DivInstagramFooter').hide();
-							//}
+							//Instagram
+							if (carga_instagram) {
+								$('#DivInstagramFooter').show();
+								var link_instagram_footer = document.getElementById("LinkInstagramFooter");
+								link_instagram_footer.href = response.StrInstagram;
+							} else {
+								$('#DivInstagramFooter').hide();
+							}
 
-							////LinkedIn
-							//if (carga_linkedin) {
-							//	$('#DivLinkedInFooter').show();
-							//	var link_linkedinfooter = document.getElementById("LinkLinkedInFooter");
-							//	link_linkedinfooter.href = response.StrLinkedIn;
-							//} else {
-							//	$('#DivLinkedInFooter').hide();
-							//}
+							//LinkedIn
+							if (carga_linkedin) {
+								$('#DivLinkedInFooter').show();
+								var link_linkedinfooter = document.getElementById("LinkLinkedInFooter");
+								link_linkedinfooter.href = response.StrLinkedIn;
+							} else {
+								$('#DivLinkedInFooter').hide();
+							}
 
 							//Logo Empresa
 							if (response.Logo != undefined && response.Logo != "") {
@@ -777,7 +777,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		}
 		return url_img;
 	}
-
+	
 	$rootScope.GestionarListaImagenes = function (imagenes, imagen_presentacion) {
 
 		var lista_imagenes = [];
@@ -1102,12 +1102,10 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 		sessionStorage.removeItem("NameUser");
 		sessionStorage.removeItem("CorreoComprador");
 		sessionStorage.removeItem("ref_doc");
-
+		sessionStorage.removeItem("TipoEntrega"); 
+		sessionStorage.removeItem("DatosComprador");
+		
 		window.location.reload();
-
-		$rootScope.OcultarPaneles();
-		$("#ListaProductosEcommerce").show();
-
 	}
 
 	$rootScope.RecargarCarrito = function () {
@@ -1530,6 +1528,8 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 					$('#PedidoCurso_TotalArticulos').text("$ " + FormatoHgi.monto(total_compra, 2));
 					$('#PedidoCurso_TotalCompra').text("$ " + FormatoHgi.monto(total_compra, 2));
 
+					$rootScope.SeleccionEnvioPedidoCurso(sessionStorage.getItem("TipoEntrega"));
+
 					$("#txtObservacionesCompraAuth").dxTextArea({
 						value: "",
 					});
@@ -1664,6 +1664,7 @@ app.controller('ControllerCarroCompras', function ControllerCarroCompras($scope,
 
 		sessionStorage.removeItem("IdCompra");
 		sessionStorage.removeItem("TipoEntrega");
+		sessionStorage.removeItem("DatosComprador");
 		localStorage.removeItem("SeleccionEcommerce");
 
 		$rootScope.OcultarPaneles();

@@ -15,13 +15,12 @@
 				StrDireccion: $("#txtRegistroCDireccion").dxTextArea("instance").option().value,
 				StrCodPostal: $("#txtRegistroCCodPostal").dxTextBox("instance").option().value,
 				StrCiudad: $("#txtRegistroCCiudad").dxSelectBox("instance").option().value,
-				StrClave: $("#txtRegistroCConfirmacion").dxTextBox("instance").option().value,
 			});
 
 			SrvEcommerceComprador.Insertar(ObjEcommerceComprador).then(function (data) {
 
 				sessionStorage.setItem("CorreoComprador", data.StrMail);
-				$rootScope.EnviarCodigoVerificacion();
+				$rootScope.EnviarCodigoVerificacion(true);
 				$rootScope.CargarFormValidarCuenta();
 
 			}, function errorCallback(response) {
@@ -82,20 +81,6 @@
 			});
 		});
 	}
-
-	$("#BtnRegistrarComprador").dxButton({
-		tabIndex: 1000014,
-		text: "Registrarme",
-		type: "default",
-		icon: 'save',
-		validationGroup: summary_ValidarCamposRegistro,
-		onClick: function (e) {
-			var result = e.validationGroup.validate();
-			if (result.isValid) {
-				GestionarComprador();
-			}
-		}
-	});
 
 	var summary_ValidarCamposRegistro = "summary_ValidarCamposRegistro";
 	$("#summary_ValidarCamposRegistro").dxValidationSummary({ validationGroup: summary_ValidarCamposRegistro });
@@ -268,7 +253,6 @@
 
 		$("#chkRegistroCAceptarTyC").dxCheckBox({
 			tabIndex: 1000013,
-			text: "Acepto los terminos y condiciones"
 		}).dxValidator({
 			validationGroup: summary_ValidarCamposRegistro,
 			validationRules: [{
@@ -278,54 +262,29 @@
 			]
 		});
 
+		var txt_btn = "Registrarme";
+
 		if (sessionStorage.getItem("IdUser") != null && sessionStorage.getItem("IdUser") != undefined) {
-			$("#BtnRegistrarComprador").dxButton({
-				text: "Aplicar Cambios",
-			});
+			txt_btn = "Aplicar Cambios";
 			setTimeout(function () {
 				Proceso = "Editar";
-				$("#PanelClavesRegistro").hide();
 				CargarDatosComprador();
 			}, 600);
-		} else {
-			$("#PanelClavesRegistro").show();
-			$("#txtRegistroCClave").dxTextBox({
-				value: "",
-				tabIndex: 1000007,
-				mode: "password",
-			}).dxValidator({
-				validationGroup: summary_ValidarCamposCambioClave,
-				validationRules: [{
-					type: "required",
-					message: "La contraseña es requerida."
-				}]
-			});
-
-			$("#txtRegistroCConfirmacion").dxTextBox({
-				value: "",
-				tabIndex: 1000008,
-				mode: "password",
-			}).dxValidator({
-				validationGroup: summary_ValidarCamposCambioClave,
-				validationRules: [{
-					type: "compare",
-					comparisonTarget: function () {
-						var password = $("#txtRegistroCClave").dxTextBox("instance");
-						if (password) {
-							return password.option("value");
-						}
-					},
-					message: "La confirmación debe coincidir con la contraseña principal."
-				}, {
-					type: "required",
-					message: "La Confirmación es requerida."
-				}]
-			});
-
-			$("#BtnRegistrarComprador").dxButton({
-				text: "Registrarme",
-			});
 		}
+
+		$("#BtnRegistrarComprador").dxButton({
+			tabIndex: 1000014,
+			text: txt_btn,
+			type: "default",
+			icon: 'save',
+			validationGroup: summary_ValidarCamposRegistro,
+			onClick: function (e) {
+				var result = e.validationGroup.validate();
+				if (result.isValid) {
+					GestionarComprador();
+				}
+			}
+		});
 
 	}
 

@@ -1048,7 +1048,7 @@ namespace HGICtrlAdministrativo.Productos
 						item_producto.Precio2 = precio_lista;
 					}
 
-					item_producto.CodigoControl = Regex.Replace(item.StrIdProducto, "[^a-zA-Z0-9]", "").Replace(" ", "");
+					item_producto.CodigoControl = Regex.Replace(item.StrIdProducto, @"[^0-9A-Za-z ,]", "").Replace(" ", "");
 					item_producto.ManejaLote = item.IntManLote;
 					item_producto.ManejaKardex = item.IntKardex;
 

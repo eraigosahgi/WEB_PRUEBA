@@ -38,17 +38,18 @@
 
 			sessionStorage.setItem("CorreoComprador", correo_comprador);
 
-			/// 1: Existe, carga formulario de Autenticación.
+			/// 1: Cuenta validada, carga formulario de Autenticación.
 			/// 2: No se encuentra validado el correo, envía mail con código de seguridad y carga formulario de verificación de cuenta.
 			/// 3: no se encuentra registrado, carga formulario de registro.
 			if (data == 1) {
-				LoadSwalBasic('info', 'Notificación', 'Ya te encuentrás registrado.', 'btn btn-info', 'Aceptar');
+				LoadSwalBasic('info', 'Notificación', 'Tu cuenta ya ha sido validada.', 'btn btn-info', 'Aceptar');
 				$rootScope.CargarFormAutenticacion();
 			}
 			else if (data == 2) {
 				$rootScope.CargarFormValidarCuenta();
 			}
 			else if (data == 3) {
+				LoadSwalBasic('info', 'Notificación', 'No te encuentras registrado.', 'btn btn-info', 'Aceptar');
 				$rootScope.CargarFormRegistrarComprador();
 			}
 
@@ -73,19 +74,7 @@
 		}
 	});
 
-	$("#BtnValidarExistenciaComprador").dxButton({
-		type: 'default',
-		text: 'Continuar',
-		icon: 'arrowright',
-		useSubmitBehavior: false,
-		validationGroup: ValidarExitenciaCorreoComprador,
-		onClick: function (e) {
-			var result = e.validationGroup.validate();
-			if (result.isValid) {
-				BtnValidarExistenciaComprador();
-			}
-		}
-	});
+	
 
 	//Carga el formulario para ingresar el código de validación y verificar la cuenta.
 	$rootScope.CargarFormValidarCuenta = function () {
@@ -96,44 +85,7 @@
 		correo_comprador = sessionStorage.getItem("CorreoComprador");
 		$scope.CorreoCompradorValidarCuenta = sessionStorage.getItem("CorreoComprador");
 
-		if (correo_comprador == null || correo_comprador == undefined || correo_comprador == '') {
-
-			$("#TxtCorreoVerificacionCuenta").dxTextBox({
-				value: null,
-				placeholder: 'Correo Electrónico',
-				onValueChanged: function (data) {
-					correo_comprador = data.value;
-				}
-			}).dxValidator({
-				validationGroup: summary_ValidarCorreoComprador,
-				validationRules: [{
-					type: "required",
-					message: "El campo es obligatorio."
-				}, {
-					type: "email",
-					message: "El campo no tiene el formato correcto."
-				}]
-			});
-		}
-
-		$("#TxtCodigoVerificacionCuenta").dxTextBox({
-			value: null,
-			placeholder: 'Código de Verificación',
-			onValueChanged: function (data) {
-				codigo_verificacion = data.value;
-			},
-			onInitialized: function (e) {
-				setTimeout(function () {
-					e.component.focus();
-				}, 0);
-			}
-		}).dxValidator({
-			validationGroup: summary_ValidarCorreoComprador,
-			validationRules: [{
-				type: "required",
-				message: "El campo es obligatorio."
-			}]
-		});
+		$rootScope.CargarFormRestablecerClave(2);
 
 	};
 
@@ -160,6 +112,20 @@
 				message: "El campo no tiene el formato correcto."
 			}]
 		});
+
+		$("#BtnValidarExistenciaComprador").dxButton({
+			type: 'default',
+			text: 'Continuar',
+			icon: 'arrowright',
+			useSubmitBehavior: false,
+			validationGroup: ValidarExitenciaCorreoComprador,
+			onClick: function (e) {
+				var result = e.validationGroup.validate();
+				if (result.isValid) {
+					BtnValidarExistenciaComprador();
+				}
+			}
+		});
 	}
 
 	//Carga el formulario de comprador y el detalle de la compra, no requiere autenticación.
@@ -178,11 +144,11 @@
 	}
 
 	//Realiza el envío de la notificación de validación de la cuenta.
-	$rootScope.EnviarCodigoVerificacion = function () {
+	$rootScope.EnviarCodigoVerificacion = function (valida_cuenta) {
 
 		var correo_comprador = sessionStorage.getItem("CorreoComprador");
 
-		SrvEcommerceComprador.EnviarCodigoVerificacion(correo_comprador).then(function (data) {
+		SrvEcommerceComprador.EnviarCodigoVerificacion(correo_comprador, valida_cuenta).then(function (data) {
 			LoadSwalBasic('info', 'Notificación', 'Se ha enviado el código de verificación a ' + correo_comprador + ".", 'btn btn-info', 'Aceptar');
 		}, function errorCallback(response) {
 			$('#wait').hide();

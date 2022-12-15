@@ -48,8 +48,8 @@ app.service('SrvEcommerceComprador', function ($http, $location, $q) {
 		});
 	}
 
-	this.EnviarCodigoVerificacion = function (correo_comprador) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceComprador/EnviarCodigoVerificacion?correo_comprador=' + correo_comprador, method: 'Put' }).then(function (response) {
+	this.EnviarCodigoVerificacion = function (correo_comprador, valida_cuenta) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/EcommerceComprador/EnviarCodigoVerificacion?correo_comprador=' + correo_comprador + '&valida_cuenta=' + valida_cuenta, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

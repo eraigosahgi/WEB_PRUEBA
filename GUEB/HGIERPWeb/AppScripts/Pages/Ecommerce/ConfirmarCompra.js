@@ -3,6 +3,7 @@
 	var valor_envio = 0, descripcion_depto = "", descripcion_ciudad = "";
 
 	var ValidarConfirmarCompra = "ValidarConfirmarCompra";
+	$("#SummaryValidarConfirmarCompra").dxValidationSummary({ validationGroup: ValidarConfirmarCompra });
 
 	$("#txtConfirmarCompraIdentificacion").dxNumberBox({
 		tabIndex: 10002,
@@ -61,7 +62,7 @@
 		},
 		{
 			type: "email",
-			message: "El Correo es inválido."
+			message: "El Correo Electrónico es inválido."
 		}]
 	});
 
@@ -132,7 +133,6 @@
 
 	$("#chkAceptoTerminosYCondiciones").dxCheckBox({
 		tabIndex: 10012,
-		text: "Acepto los terminos y condiciones"
 	}).dxValidator({
 		validationGroup: ValidarConfirmarCompra,
 		validationRules: [{
@@ -258,17 +258,25 @@
 		if (inicia_pago) {
 			SrvEcommerceDoc.IniciarPago(sessionStorage.getItem("IdCompra"), sessionStorage.getItem("TipoEntrega")).then(function (data) {
 				//window.location.assign(data);
+				sessionStorage.removeItem("TipoEntrega");
 				window.location.replace(data);
 			});
 		}
 	}
 
-	function CancelarPagoElectronico() {
-		sessionStorage.removeItem("IdCompra");
-		sessionStorage.removeItem("DatosComprador");
-		sessionStorage.removeItem("TipoEntrega");
+	function CancelarPagoElectronico() {		
 
-		$rootScope.ConfirmarCompraCargarResumenCarrito();
+		SrvEcommerceDoc.CancelarPedido(sessionStorage.getItem("IdCompra")).then(function (data) {
+
+			sessionStorage.removeItem("IdCompra");
+			sessionStorage.removeItem("DatosComprador");
+			sessionStorage.removeItem("TipoEntrega");
+
+			$rootScope.ConfirmarCompraCargarResumenCarrito();
+
+			LoadSwalBasic('success', 'Notificación', 'Tu Pedido ha sido cancelado con éxito.', 'btn btn-info', 'Aceptar');
+		});
+
 	}
 
 	$rootScope.ConfirmarCompraCargarResumenCarrito = function () {
@@ -308,7 +316,16 @@
 
 				lista_seleccion = JSON.parse(data);
 				$scope.SeleccionProductos = lista_seleccion;
-				CargarValores(lista_seleccion, true);
+
+				var tipo_entrega = sessionStorage.getItem("TipoEntrega");
+
+				CargarDatosEnvio();
+
+				if (tipo_entrega != undefined && tipo_entrega != null) {
+					$scope.SeleccionEnvio(tipo_entrega);
+				}
+
+				CargarValores(lista_seleccion, false);
 
 			}, function errorCallback(response) {
 				$rootScope.OcultarPaneles();
@@ -361,6 +378,11 @@
 							dataSource: data,
 							disabled: false,
 						});
+						var ObjEcommerceComprador = JSON.parse(sessionStorage.getItem("DatosComprador"));
+
+						if (ObjEcommerceComprador != undefined && ObjEcommerceComprador != null)
+							$("#txtConfirmarCompraCiudades").dxSelectBox({ value: ObjEcommerceComprador.StrCiudad, disabled: false });
+
 					});
 				},
 			}).dxValidator({
@@ -410,11 +432,11 @@
 				$('#ConfirmarCompra_ValorEnvio').addClass('text-danger');
 				$('#ConfirmarCompra_ValorEnvio').text("A Calcular");
 
-				var tipo_entrega = sessionStorage.getItem("TipoEntrega");
+				/*var tipo_entrega = sessionStorage.getItem("TipoEntrega");
 
-				if (tipo_entrega != undefined) {
+				if (tipo_entrega != undefined && tipo_entrega != null) {
 					$scope.SeleccionEnvio(tipo_entrega);
-				}
+				}*/
 			}
 
 			$("#ConfirmarCompra_VlrEnvio").show();
@@ -451,7 +473,7 @@
 
 			SrvEnvios.CotizarEnvio(localStorage.getItem("SeleccionEcommerce"), id_compra, 1, ciudad_destino).then(function (data) {
 				valor_envio = data.shippingCost;
-
+				console.log("$scope.SeleccionEnvio");
 				$scope.DescripcionTipoEnvio = "(Envío a Domicilio)";
 				$('#ConfirmarCompra_ValorEnvio').removeClass('text-danger');
 				$('#ConfirmarCompra_ValorEnvio').text(FormatoHgi.monto(valor_envio, 2));
@@ -518,7 +540,7 @@
 					sessionStorage.setItem("TipoEntrega", 2);
 				}
 
-				$scope.SeleccionEnvio(2, $("#txtConfirmarCompraCiudades").dxSelectBox("instance").option().value);
+				$scope.SeleccionEnvio(2, null);
 
 				CargarDatosComprador(sessionStorage.getItem("DatosComprador"));
 

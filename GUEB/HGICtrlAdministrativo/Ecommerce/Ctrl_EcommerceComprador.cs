@@ -532,13 +532,15 @@ namespace HGICtrlAdministrativo.Ecommerce
 		///Obtiene el comprador y envia el código de seguridad por correo
 		/// </summary>
 		/// <param name="correo_comprador"></param>
-		public bool EnviarCodigoVerificacion(string correo_comprador)
+		public bool EnviarCodigoVerificacion(string correo_comprador, bool valida_cuenta = true)
 		{
 			try
 			{
 				TblEcommerceComprador datos = ConsultarPorCorreo(correo_comprador);
-				if (datos.BitValidadoMail)
-					throw new ApplicationException("Tu cuenta ya ha sido validada.");
+
+				if (valida_cuenta)
+					if (datos.BitValidadoMail)
+						throw new ApplicationException("Tu cuenta ya ha sido validada.");
 
 				NotificacionCodigoVerificacion(datos);
 

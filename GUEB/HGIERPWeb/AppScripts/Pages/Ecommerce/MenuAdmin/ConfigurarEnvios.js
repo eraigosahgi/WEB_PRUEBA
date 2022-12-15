@@ -15,6 +15,7 @@
 				value: "",
 				tabIndex: 400000,
 				showClearButton: true,
+				disabled: false,
 			}).dxValidator({
 				validationGroup: summary_ConfigurarEnvios,
 				validationRules: [{ type: "required", message: "El correo electrónico es requerido." }, { type: "email", message: "El Correo es inválido." }]
@@ -51,7 +52,7 @@
 
 				$("#DivInfoCuentaEnvios").hide();
 
-				$("#txtConfigurarEnvios_Email").dxTextBox({ value: response.email, disabled: true });
+				//$("#txtConfigurarEnvios_Email").dxTextBox({ value: response.email, disabled: true });
 				$("#txtConfigurarEnvios_Pass").dxTextBox({ value: response.password, });
 				$("#txtConfigurarEnvios_PassConfirm").dxTextBox({ value: response.password, });
 
@@ -76,7 +77,7 @@
 				});
 
 			} else {
-				$("#DivInfoCuentaEnvios").show();			
+				$("#DivInfoCuentaEnvios").show();
 
 				$('#txtConfigurarEnvios_TipoProducto').dxSelectBox({
 					tabIndex: 400003,

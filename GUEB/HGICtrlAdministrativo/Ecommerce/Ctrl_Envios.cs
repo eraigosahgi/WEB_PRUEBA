@@ -29,6 +29,33 @@ namespace HGICtrlAdministrativo
 
 		#region ApiKey
 
+		public void GenerarApiKey()
+		{
+			try
+			{
+				//Obtiene la URL de mipaquete.com
+				Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
+				string url_mipaquete = clase_configuraciones.ObtenerUrl(autenticacion.App_Parametros.RutaPlataformaServicios, AmbientesUrl.MiPaquete, 1);
+
+				Ctrl_Compania ctrl_cia = new Ctrl_Compania(autenticacion);
+				TblParametrosCia datos_cia = ctrl_cia.Consultar(Convert.ToInt32(autenticacion.Codigo_Cia));
+
+				Cl_MiPaquete cl_envio = new Cl_MiPaquete();
+				ApiKey datos_api_key = new ApiKey();
+				datos_api_key.email = datos_cia.StrUsuarioEnvios;
+				datos_api_key.password = datos_cia.StrClaveEnvios;
+
+				ApiKeyResponse response_api_key = cl_envio.GenerarApiKey(url_mipaquete, datos_api_key);
+				datos_cia.StrApiKey = response_api_key.APIKey;
+
+				ctrl_cia.Actualizar(datos_cia);
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
 		public ApiKeyResponse ObtenerAuth()
 		{
 			try
@@ -65,9 +92,9 @@ namespace HGICtrlAdministrativo
 
 				return datos_acceso;
 			}
-			catch (Exception)
+			catch (Exception exception)
 			{
-				throw;
+				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
 
@@ -151,7 +178,7 @@ namespace HGICtrlAdministrativo
 
 				ApiKey datos_api_key = new ApiKey();
 				datos_api_key.email = datos_cia.StrUsuarioEnvios;
-				datos_api_key.password = datos_cia.StrClaveEnvios;			
+				datos_api_key.password = datos_cia.StrClaveEnvios;
 
 				return datos_api_key;
 			}
@@ -161,7 +188,8 @@ namespace HGICtrlAdministrativo
 			}
 		}
 
-		public ApiKey ActualizarClaveEnvios(string clave) {
+		public ApiKey ActualizarClaveEnvios(string clave)
+		{
 			try
 			{
 				//Obtiene los datos de la compañía
@@ -197,13 +225,14 @@ namespace HGICtrlAdministrativo
 
 		public List<TblEcommerceEntrega> ActualizarEntregas(Guid id_asociado, short tipo_dependencia)
 		{
+			List<TblEcommerceEntrega> response = new List<TblEcommerceEntrega>();
 			try
 			{
 				Ctrl_EcommerceEntrega ctrl_entrega = new Ctrl_EcommerceEntrega(autenticacion);
 				Ctrl_EcommerceDoc ctrl_ecommerce_doc = new Ctrl_EcommerceDoc(autenticacion);
 				Cl_MiPaquete cl_envio = new Cl_MiPaquete();
 
-				List<TblEcommerceEntrega> response = new List<TblEcommerceEntrega>();
+
 				List<TblEcommerceEntrega> datos_entregas = ctrl_entrega.Consultar(id_asociado, tipo_dependencia);
 
 				foreach (var item in datos_entregas)
@@ -229,7 +258,7 @@ namespace HGICtrlAdministrativo
 
 							item.StrGuiaTransportadora = response_detalle.guideNumber;
 							item.StrPdfGuia = detalle_programacion.pdfGuide[0];
-							item.StrPdfRotulo = detalle_programacion.pdfGuide[1];						
+							item.StrPdfRotulo = detalle_programacion.pdfGuide[1];
 						}
 
 						TblEcommerceEntrega item_actualizado = ctrl_entrega.Actualizar(item, item.Guid);
@@ -243,12 +272,20 @@ namespace HGICtrlAdministrativo
 				if (response.Count == 0)
 					response = datos_entregas;
 
-				return response;
+
 			}
-			catch (Exception)
+			catch (Exception exception)
 			{
-				throw;
+				if (exception.Message.Contains("ApiKey no found"))
+				{
+					GenerarApiKey();
+					ActualizarEntregas(id_asociado, tipo_dependencia);
+				}
+				else
+					throw new ApplicationException(exception.Message, exception.InnerException);
 			}
+
+			return response;
 		}
 
 		#endregion
@@ -265,6 +302,9 @@ namespace HGICtrlAdministrativo
 		/// <returns></returns>
 		public quoteShippingResponse CotizarEnvio(List<ProductoEcommerce> carro_de_compras, Guid id_asociado, short tipo_dependencia, string ciudad_destino)
 		{
+
+			quoteShippingResponse cotizacion_respuesta = new quoteShippingResponse();
+
 			try
 			{
 				Ctrl_EcommerceEntrega ctrl_entrega = new Ctrl_EcommerceEntrega(autenticacion);
@@ -288,6 +328,9 @@ namespace HGICtrlAdministrativo
 				foreach (ProductoEcommerce item in carro_de_compras)
 				{
 					TblProductos datos_producto = ctrl_productos.Consultar(item.CodigoProducto);
+
+					if (datos_producto == null)
+						throw new ApplicationException(string.Format("No se encontró el producto {0}.", item.CodigoProducto));
 
 					//VALIDA QUE EL PRODUCTO TENGA DIMENSIONES CONFIGURADAS
 					if (datos_producto.IntAlto <= 0)
@@ -437,8 +480,14 @@ namespace HGICtrlAdministrativo
 				Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(autenticacion);
 				TblEmpresas datos_empresa = ctrl_empresas.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
+				if (string.IsNullOrWhiteSpace(datos_empresa.StrBodegaDocEcommerce))
+					throw new ApplicationException("No en econtró una bodega configurada en los Parámetros Generales.");
+
 				Ctrl_Bodegas ctrl_bodega = new Ctrl_Bodegas(autenticacion);
 				TblBodegas datos_bodega = ctrl_bodega.Consultar(datos_empresa.StrBodegaDocEcommerce);
+
+				if (datos_bodega == null)
+					throw new ApplicationException(string.Format("No se encontraron datos para la bodega {0}", datos_empresa.StrBodegaDocEcommerce));
 
 				Ctrl_Ciudades ctrl_ciudades = new Ctrl_Ciudades(autenticacion);
 				TblCiudades datos_ciudad_envio = null;
@@ -566,32 +615,42 @@ namespace HGICtrlAdministrativo
 				DateTime fecha_actual = Cl_Fecha.GetFecha();
 
 				//Recorre la lista de transportadoras para agrupar la información
-				quoteShippingResponse cotizacion_respuesta = new quoteShippingResponse();
+				if (lista_cotizaciones.Count > 0)
+				{
+					decimal tiempo_entrega = lista_cotizaciones.OrderByDescending(x => x.shippingTime).Select(x => x.shippingTime).FirstOrDefault();
+					decimal costo_total = lista_cotizaciones.Sum(x => x.shippingCost);
 
-				decimal tiempo_entrega = lista_cotizaciones.OrderByDescending(x => x.shippingTime).Select(x => x.shippingTime).FirstOrDefault();
-				decimal costo_total = lista_cotizaciones.Sum(x => x.shippingCost);
+					cotizacion_respuesta.id = lista_cotizaciones.FirstOrDefault().id;
+					cotizacion_respuesta.deliveryCompanyName = lista_cotizaciones.FirstOrDefault().deliveryCompanyName;
+					cotizacion_respuesta.deliveryCompanyImgUrl = lista_cotizaciones.FirstOrDefault().deliveryCompanyImgUrl;
+					cotizacion_respuesta.shippingCost = costo_total;
+					cotizacion_respuesta.shippingTime = tiempo_entrega;
 
-				cotizacion_respuesta.id = lista_cotizaciones.FirstOrDefault().id;
-				cotizacion_respuesta.deliveryCompanyName = lista_cotizaciones.FirstOrDefault().deliveryCompanyName;
-				cotizacion_respuesta.deliveryCompanyImgUrl = lista_cotizaciones.FirstOrDefault().deliveryCompanyImgUrl;
-				cotizacion_respuesta.shippingCost = costo_total;
-				cotizacion_respuesta.shippingTime = tiempo_entrega;
+					double minutos_entrega_estimada = Convert.ToDouble(lista_cotizaciones.FirstOrDefault().pickupTime + lista_cotizaciones.FirstOrDefault().shippingTime);
+					cotizacion_respuesta.EntregaEstimada = DateTime.Now.AddMinutes(minutos_entrega_estimada).ToString(Cl_Fecha.formato_fecha_hginet);
 
-				double minutos_entrega_estimada = Convert.ToDouble(lista_cotizaciones.FirstOrDefault().pickupTime + lista_cotizaciones.FirstOrDefault().shippingTime);
-				cotizacion_respuesta.EntregaEstimada = DateTime.Now.AddMinutes(minutos_entrega_estimada).ToString(Cl_Fecha.formato_fecha_hginet);
+					cotizacion_respuesta.deliveryCompanyId = lista_cotizaciones.FirstOrDefault().deliveryCompanyId;
+				}
 
-				cotizacion_respuesta.deliveryCompanyId = lista_cotizaciones.FirstOrDefault().deliveryCompanyId;
-
-				return cotizacion_respuesta;
 			}
 			catch (Exception exception)
 			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
+				if (exception.Message.Contains("ApiKey no found"))
+				{
+					GenerarApiKey();
+					CotizarEnvio(carro_de_compras, id_asociado, tipo_dependencia, ciudad_destino);
+				}
+				else
+					throw new ApplicationException(exception.Message, exception.InnerException);
 			}
+
+			return cotizacion_respuesta;
 		}
 
 		public List<quoteShippingResponse> CotizadorPaquetes(quoteShipping datos_cotizacion)
 		{
+			List<quoteShippingResponse> response = new List<quoteShippingResponse>();
+
 			try
 			{
 				double min_dimensiones = Convert.ToDouble(Cl_InfoConfiguracionServer.ObtenerAppSettings("EnviosMinDimensiones")), max_dimensiones = Convert.ToDouble(Cl_InfoConfiguracionServer.ObtenerAppSettings("EnviosMaxDimensiones"));
@@ -638,9 +697,8 @@ namespace HGICtrlAdministrativo
 				TblCiudades datos_ciudad_destino = ctrl_ciudades.Consultar(datos_cotizacion.destinyLocationCode);
 				datos_cotizacion.destinyLocationCode = string.Format("{0}{1}", datos_ciudad_destino.StrDivipola, datos_ciudad_destino.StrCentroPoblado);
 
-
 				Cl_MiPaquete cl_envio = new Cl_MiPaquete();
-				List<quoteShippingResponse> response = cl_envio.quoteShipping(ObtenerAuth(), datos_cotizacion);
+				response = cl_envio.quoteShipping(ObtenerAuth(), datos_cotizacion);
 
 				foreach (quoteShippingResponse item in response)
 				{
@@ -648,12 +706,18 @@ namespace HGICtrlAdministrativo
 					item.EntregaEstimada = DateTime.Now.AddMinutes(minutos_entrega_estimada).ToString(Cl_Fecha.formato_fecha_hginet);
 				}
 
-				return response;
 			}
 			catch (Exception exception)
 			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
+				if (exception.Message.Contains("ApiKey no found"))
+				{
+					GenerarApiKey();
+					CotizadorPaquetes(datos_cotizacion);
+				}
+				else
+					throw new ApplicationException(exception.Message, exception.InnerException);
 			}
+			return response;
 		}
 
 		#endregion
@@ -662,9 +726,10 @@ namespace HGICtrlAdministrativo
 
 		public List<TblEcommerceEntrega> ProgramarEnvio(List<TblEcommerceEntrega> lista_entregas, short tipo_dependencia, string destinatario_defecto)
 		{
+			List<TblEcommerceEntrega> lista_programacion = new List<TblEcommerceEntrega>();
+
 			try
 			{
-				List<TblEcommerceEntrega> lista_programacion = new List<TblEcommerceEntrega>();
 				Ctrl_EcommerceEntrega ctrl_entrega = new Ctrl_EcommerceEntrega(autenticacion);
 
 				//DATOS EMPRESA
@@ -860,12 +925,19 @@ namespace HGICtrlAdministrativo
 					}
 				}
 
-				return lista_programacion;
+
 			}
 			catch (Exception exception)
 			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
+				if (exception.Message.Contains("ApiKey no found"))
+				{
+					GenerarApiKey();
+					ProgramarEnvio(lista_entregas, tipo_dependencia, destinatario_defecto);
+				}
+				else
+					throw new ApplicationException(exception.Message, exception.InnerException);
 			}
+			return lista_programacion;
 		}
 
 		/// <summary>
@@ -1003,7 +1075,6 @@ namespace HGICtrlAdministrativo
 						}
 					}
 
-
 				}
 				else
 				{
@@ -1022,10 +1093,11 @@ namespace HGICtrlAdministrativo
 		#region Cancelar Envío
 		public TblEcommerceEntrega CancelarEnvio(Guid id_entrega, short tipo_dependencia, Guid id_usuario)
 		{
+			TblEcommerceEntrega datos_entrega = new TblEcommerceEntrega();
 			try
 			{
 				Ctrl_EcommerceEntrega ctrl_entrega = new Ctrl_EcommerceEntrega(autenticacion);
-				TblEcommerceEntrega datos_entrega = ctrl_entrega.Consultar(id_entrega);
+				datos_entrega = ctrl_entrega.Consultar(id_entrega);
 
 				Cl_MiPaquete cl_envio = new Cl_MiPaquete();
 
@@ -1053,15 +1125,21 @@ namespace HGICtrlAdministrativo
 						ctrl_ecommerce_doc.Actualizar(ecommerce_doc);
 					}
 
-
 				}
 
-				return datos_entrega;
 			}
 			catch (Exception exception)
 			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
+				if (exception.Message.Contains("ApiKey no found"))
+				{
+					GenerarApiKey();
+					CancelarEnvio(id_entrega, tipo_dependencia, id_usuario);
+				}
+				else
+					throw new ApplicationException(exception.Message, exception.InnerException);
 			}
+
+			return datos_entrega;
 		}
 		#endregion
 
@@ -1100,10 +1178,11 @@ namespace HGICtrlAdministrativo
 		/// <returns></returns>
 		public TblEcommerceEntrega ValidarProgramacionEnvio(Guid id_entrega, short tipo_dependencia, Guid id_usuario, string destinatario_defecto)
 		{
+			TblEcommerceEntrega datos_entrega = new TblEcommerceEntrega();
 			try
 			{
 				Ctrl_EcommerceEntrega ctrl_entrega = new Ctrl_EcommerceEntrega(autenticacion);
-				TblEcommerceEntrega datos_entrega = ctrl_entrega.Consultar(id_entrega);
+				datos_entrega = ctrl_entrega.Consultar(id_entrega);
 
 				if (datos_entrega == null)
 					throw new ApplicationException("Entrega no encontrada.");
@@ -1160,16 +1239,19 @@ namespace HGICtrlAdministrativo
 
 					ctrl_ecommerce_doc.Actualizar(datos_compra);
 				}
-
-				return datos_entrega;
-
 			}
 			catch (Exception exception)
 			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
+				if (exception.Message.Contains("ApiKey no found"))
+				{
+					GenerarApiKey();
+					ValidarProgramacionEnvio(id_entrega, tipo_dependencia, id_usuario, destinatario_defecto);
+				}
+				else
+					throw new ApplicationException(exception.Message, exception.InnerException);
 			}
+			return datos_entrega;
 		}
-
 
 		#endregion
 
