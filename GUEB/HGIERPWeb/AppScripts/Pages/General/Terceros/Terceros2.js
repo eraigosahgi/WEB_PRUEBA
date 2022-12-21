@@ -81,7 +81,14 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 
 				var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
 				if (lista_modulos != undefined || lista_modulos != null) {
-					$rootScope.Edicion = lista_modulos[0].EdicionAplicativo
+					
+					for (var i = 0; i < lista_modulos.length; i++) {
+						if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+							$rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+							break;
+						}							
+					}
+
 				}
 
 				$rootScope.ValidaEdicionAplicativoTercero($rootScope.Edicion);
@@ -1829,7 +1836,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			$("#txtTercero_DocumentoAuxiliar").dxNumberBox({ value: data.IntPorGenDocAux });
 			$("#txtTercero_Direccion2").dxTextBox({ value: data.StrDireccion2 });
 			$("#txtTercero_FechaRetiro").dxDateBox({ value: data.DatFechaRetiro });
-			
+
 			$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: data.IntNoManejaBasesReteIva });
 			$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: data.IntNoManejaBases });
 			$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: data.IntContratoEstabilidad });
@@ -1920,7 +1927,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			$("#txtTercero_DocumentoAuxiliar").dxNumberBox({ value: "0" });
 			$("#txtTercero_Direccion2").dxTextBox({ value: "" });
 			$("#txtTercero_FechaRetiro").dxDateBox({ value: "" });
-			
+
 			$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: 0 });
 			$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: 0 });
 			$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: 0 });
