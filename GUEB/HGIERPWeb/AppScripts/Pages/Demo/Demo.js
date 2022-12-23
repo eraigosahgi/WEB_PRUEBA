@@ -6,6 +6,49 @@ var indexSeleccionado = 0;
 var IdSeleccionado;
 
 
+const filter = [
+  ['Product_Current_Inventory', '<>', 0],
+  'or',
+  [
+    ['Product_Name', 'contains', 'HD'],
+    'and',
+    ['Product_Cost', '<', 200],
+  ],
+];
+
+const fields = [
+  {
+  	caption: 'ID',
+  	width: 50,
+  	dataField: 'Product_ID',
+  	dataType: 'number',
+  }, {
+  	dataField: 'Product_Name',
+  	dataType: 'string',
+  }, {
+  	caption: 'Cost',
+  	dataField: 'Product_Cost',
+  	dataType: 'number',
+  	format: 'currency',
+  }, {
+  	dataField: 'Product_Sale_Price',
+  	caption: 'Sale Price',
+  	dataType: 'number',
+  	format: 'currency',
+  }, {
+  	dataField: 'Product_Retail_Price',
+  	caption: 'Retail Price',
+  	dataType: 'number',
+  	format: 'currency',
+  }, {
+  	dataField: 'Product_Current_Inventory',
+  	dataType: 'number',
+  	caption: 'Inventory',
+  },
+];
+
+
+const TAB_SIZE = 4;
 
 
 app.controller('DemoController', function DemoController($scope, $rootScope, $location, SrvComboTabla) {
@@ -19,6 +62,33 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 			showBorders: true,
 		});
 	});
+
+
+
+
+	$('#filterBuilder').dxFilterBuilder({
+		onValueChanged: updateTexts,
+		fields,
+		value: filter,
+	});
+
+	function updateTexts(e) {
+		$('#dataSourceText').text(formatValue(e.component.getFilterExpression(), 4));
+	}
+
+
+	function formatValue(value, spaces) {
+		if (value && Array.isArray(value[0])) {
+			return `[${getLineBreak(spaces)}${value.map((item) => (Array.isArray(item[0]) ? formatValue(item, spaces + TAB_SIZE) : JSON.stringify(item))).join(`,${getLineBreak(spaces)}`)}${getLineBreak(spaces - TAB_SIZE)}]`;
+		}
+		return JSON.stringify(value);
+	}
+
+	function getLineBreak(spaces) {
+		return `\r\n${new Array(spaces + 1).join(' ')}`;
+	}
+
+
 
 	var txt_hgi_Fecha_Desde_Informe_Documentos = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Documentos = new Date().toDateString();
@@ -195,7 +265,7 @@ app.controller('DemoController', function DemoController($scope, $rootScope, $lo
 						AGrupoRep: dataGrid._options.dataSource
 					}
 
-					
+
 					openWindowWithPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
 						auth: JSON.stringify(datos),
 						grupo_reporte: JSON.stringify(reporte)

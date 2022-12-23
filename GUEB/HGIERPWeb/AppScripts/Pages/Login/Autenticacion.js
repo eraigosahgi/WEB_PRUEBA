@@ -1,6 +1,8 @@
 ﻿var app_autenticacion = angular.module("AppAutenticacion", ["dx", "AppSrvLicenciamiento", "AppSrvAutenticacion", "AppSrvRestablecerClave", "AppSrvUsuarios"]);
 
 
+
+
 var empresa_identificacion = "", usuario_codigo = "", usuario_clave = "";
 app_autenticacion.controller("ControllerAutenticacion", function ($scope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvRestablecerClave, SrvUsuarios) {
 

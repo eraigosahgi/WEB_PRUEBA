@@ -1,4 +1,5 @@
-﻿
+﻿var GoogleAnalytics = 'G-8Q9FGDP5NN';
+
 //function MostrarAyuda(Icono, Titulo, Descripcion, TextoLink, Link) {
 function MostrarAyuda(Icono, IdMenu) {
 
