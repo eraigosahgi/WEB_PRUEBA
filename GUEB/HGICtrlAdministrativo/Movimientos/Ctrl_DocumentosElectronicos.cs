@@ -183,6 +183,8 @@ namespace HGICtrlAdministrativo.Movimientos
 									{
 										doc_bd.Impresiones += 1;
 									}
+									//Actualizar url de archivos
+
 									_documento.Edit(doc_bd);
 								}
 								catch (Exception)
@@ -323,6 +325,18 @@ namespace HGICtrlAdministrativo.Movimientos
 							}
 						}
 					}
+
+
+					//Actualizar url por el proceso de blog
+					///Si la URL local es diferente a la url de HGIDocs, entonces actualizamos el documento.
+					if (objeto_bd.StrRutaXML != item.UrlXmlUbl || objeto_bd.StrRutaPDF != item.UrlPdf)
+					{
+						objeto_bd.StrRutaXML = item.UrlXmlUbl;
+						objeto_bd.StrRutaPDF = item.UrlPdf;
+						objeto_bd.StrUrlAnexos = item.UrlAnexo;
+						objeto_bd = this.Edit(objeto_bd);
+					}
+
 				}
 
 			}
@@ -560,6 +574,8 @@ namespace HGICtrlAdministrativo.Movimientos
 			//Convierto el listado de guid a un string separado por comas
 			string list_doc_peticion = Cl_Coleccion.ConvertirListGuidToString(list_id_documento, ",");
 
+
+			
 			respuesta_Fe = HGInetFeAPI.Ctl_Documentos.ObtenerPorCodigoRegistro(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, list_doc_peticion, tipo_doc);
 			obeto_respuesta_Fe = respuesta_Fe;
 

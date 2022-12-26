@@ -142,6 +142,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 							IntAceptacionAdquiriente = (d.TblFacturaE != null) ? d.TblFacturaE.IntAceptacionAdquiriente : 0,
 							StrMotivoRechazo = (d.TblFacturaE != null) ? d.TblFacturaE.StrMotivoRechazo : string.Empty,
 							StrUrlAuditoria = (d.TblFacturaE != null) ? d.TblFacturaE.StrUrlAuditoria : string.Empty,
+							IdSeguridad = (d.TblFacturaE != null) ? d.TblFacturaE.IdSeguridad.ToString() : string.Empty,
 						}
 
 					})

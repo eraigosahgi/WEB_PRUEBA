@@ -19,6 +19,7 @@ using HGICtrlUtilidades.Objetos.Generales;
 using HGICtrlGeneral.Terceros;
 using HGICtrlGeneral;
 using System.Data;
+using System.IO;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 {
@@ -288,7 +289,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(auth);
 				TblTransacciones transaccion = _transaccion.Consultar(id_transaccion);
 
-				string ruta_plataforma = string.Empty;				
+				string ruta_plataforma = string.Empty;
 
 				int tipo_documento = transaccion.IntTipoDocumentoElectronico;
 
@@ -447,6 +448,84 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
+
+		}
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/DocumentosElectronicos/ObtenerURLArchivo")]
+		public HttpResponseMessage ObtenerURLArchivo(objurl_archivo obj)
+		{
+
+			try
+			{
+				string ruta_archivo = string.Empty;
+
+				try
+				{
+					HttpWebRequest request = (HttpWebRequest)HttpWebRequest.Create(string.Format(obj.url_archivo));
+
+					request.Method = "GET";
+					request.ContentType = "application/json; charset=utf-8";
+					request.Accept = "application/json; charset=utf-8";
+
+					ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+
+					HttpWebResponse response = request.GetResponse() as HttpWebResponse;
+
+					using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+					{
+						ruta_archivo = obj.url_archivo;
+						return Request.CreateResponse(HttpStatusCode.OK, ruta_archivo);
+					}
+				}
+				catch (Exception)
+				{
+					ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+					Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
+
+					List<Guid> list_doc_idSeguridad = new List<Guid>();
+					list_doc_idSeguridad.Add(obj.doc_idSeguridad);
+
+					List<TblFacturaE> documentos = _documento.ActualizarEstadoDocumento(list_doc_idSeguridad, obj.id_transaccion);
+
+					///Retornamos ruta pdf
+					if (obj.tipo == 0)
+					{
+						ruta_archivo = documentos.FirstOrDefault().StrRutaPDF;
+					}
+					///Retornamos ruta xml
+					if (obj.tipo == 1)
+					{
+						ruta_archivo = documentos.FirstOrDefault().StrRutaXML;
+					}
+					//Respuesta correcta
+					return Request.CreateResponse(HttpStatusCode.OK, ruta_archivo);
+
+				}
+
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		public class objurl_archivo
+		{
+			public string id_transaccion { get; set; }
+			public Guid doc_idSeguridad { get; set; }
+			public string url_archivo { get; set; }
+			public int tipo { get; set; }//0 PDF 1 XML
+
 
 		}
 

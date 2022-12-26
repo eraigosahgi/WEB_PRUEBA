@@ -462,11 +462,17 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					width: "auto",
 					cellTemplate: function (container, options) {
 
+						///***********************************************************************
+
+
+						///***********************************************************************
+
 
 						//var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
 						var linkPDF = '<a style="margin-top:-15px; margin-left:10px; display: inline-block; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="ver PDF"></a>';
 
-						var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
+						//var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
+						var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block; cursor:pointer;"    class="icon-file-xml" title="ver XML"></a>' : ""
 
 						try {
 							Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -501,7 +507,26 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 										if (options.data.tipo_documento > 0) {
 											if (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF) {
-												window.open(options.data.facturae.StrRutaPDF);
+												//window.open(options.data.facturae.StrRutaPDF);
+
+												$.ajax({
+													url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
+													data: {
+														id_transaccion: options.data.StrTransaccion,
+														doc_idSeguridad: options.data.facturae.IdSeguridad,
+														url_archivo: options.data.facturae.StrRutaPDF,
+														tipo: 0
+													},
+													headers:
+													{
+														'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+													},
+													success: function (datos) {
+														//Abrimos url del archivo
+														window.open(datos);
+													}
+												});
+
 											} else {
 
 												if (options.data.IdSeguridad == null) {
@@ -515,7 +540,6 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 														}
 													});
 												}
-
 											}
 										}
 										else {
@@ -543,11 +567,26 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						).append(
 								$(linkXML).dxButton({
 									onClick: function () {
-
+										$.ajax({
+											url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
+											data: {
+												id_transaccion: options.data.StrTransaccion,
+												doc_idSeguridad: options.data.facturae.IdSeguridad,
+												url_archivo: options.data.facturae.StrRutaXML,
+												tipo: 1
+											},
+											headers:
+											{
+												'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+											},
+											success: function (datos) {
+												//Abrimos url del archivo
+												window.open(datos);
+											}
+										});
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
 						)
-
 							.append($(""))
 							.appendTo(container);
 					}
@@ -2964,7 +3003,23 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			if (configuracion_transaccion_documento.tipo_documento > 0) {
 
 				if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
-					window.open(url_pdf);
+					$.ajax({
+						url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
+						data: {
+							id_transaccion: txt_hgi_Documento_Transaccion,
+							doc_idSeguridad: txt_hgi_Documento_idSeguridad,
+							url_archivo: url_pdf,
+							tipo: 0
+						},
+						headers:
+						{
+							'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+						},
+						success: function (datos) {
+							//Abrimos url del archivo
+							window.open(datos);
+						}
+					});
 				} else {
 					SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
 
