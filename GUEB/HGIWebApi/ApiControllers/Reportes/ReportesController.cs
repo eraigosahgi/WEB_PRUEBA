@@ -773,7 +773,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 			public formato valueFormat { get; set; }
 			public bool showInGroupFooter { get; set; }
 			public string displayFormat { get; set; }
-			
 			public bool alignByColumn { get; set; }
 		}
 

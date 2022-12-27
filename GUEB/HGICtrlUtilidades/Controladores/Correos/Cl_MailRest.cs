@@ -53,7 +53,7 @@ namespace HGICtrlUtilidades
 				{
 					enviar = cliente.POST(MensajeContenidoGlobal);
 					if (enviar != null)
-						if (enviar[0].Data[0].MessageID != 500)
+						if (enviar[0].Data[0].MessageID != "500")
 						{
 							return enviar;
 						}

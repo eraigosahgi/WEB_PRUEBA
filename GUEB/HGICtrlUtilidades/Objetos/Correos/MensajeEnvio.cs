@@ -41,7 +41,7 @@ namespace HGICtrlUtilidades
 		/// <summary>
 		/// Id de respuesta del proveedor de la plataforma de envío
 		/// </summary>
-		public long MessageID { get; set; }
+		public string MessageID { get; set; }
 		/// <summary>
 		/// Nuevo atributo indicado por el equipo de mailjet para mayor escalabilidad
 		/// </summary>
