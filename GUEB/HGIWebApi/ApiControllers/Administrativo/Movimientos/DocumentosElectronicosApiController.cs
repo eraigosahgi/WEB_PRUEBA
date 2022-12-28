@@ -466,9 +466,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					HttpWebRequest request = (HttpWebRequest)HttpWebRequest.Create(string.Format(obj.url_archivo));
 
 					request.Method = "GET";
-					request.ContentType = "application/json; charset=utf-8";
-					request.Accept = "application/json; charset=utf-8";
-
+					//request.ContentType = "application/json; charset=utf-8";
+					//request.Accept = "application/json; charset=utf-8";
+					
 					ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
 
 					HttpWebResponse response = request.GetResponse() as HttpWebResponse;
@@ -479,7 +479,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						return Request.CreateResponse(HttpStatusCode.OK, ruta_archivo);
 					}
 				}
-				catch (Exception)
+				catch (Exception ex)
 				{
 					ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
