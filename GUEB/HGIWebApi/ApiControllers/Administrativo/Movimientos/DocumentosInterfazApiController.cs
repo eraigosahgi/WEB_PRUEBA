@@ -113,7 +113,15 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						pag.IntForPago,
 						pag.StrDocref,
 						pag.IntValor,
-						pag.IdSeguridad
+						pag.IntValorUni,
+						pag.IdSeguridad,
+						pag.IdRegistro,
+						pag.IntCant,
+						pag.StrBanco,
+						pag.StrTransref,
+						IntDenominacion = pag.IntDenominacion == null ? 0 : pag.IntDenominacion,
+						pag.IntPuntos,
+						pag.StrObservaciones
 					}),
 				});
 
