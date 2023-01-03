@@ -461,7 +461,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
 
-		public List<TblFacturaE> ActualizarEstadoDocumento(List<Guid> list_id_documento, string idtransaccion)
+		public List<TblFacturaE> ActualizarEstadoDocumento(List<Guid> list_id_documento, string idtransaccion, bool actualizapdf = false)
 		{
 			List<TblFacturaE> objeto_retorno = null;
 			int cant_doc_peticion = 100;
@@ -471,7 +471,17 @@ namespace HGICtrlAdministrativo.Movimientos
 			try
 			{
 				List<TblFacturaE> list_doc_enviados = Consultar(list_id_documento);
-				List<Guid> list_doc_consulta = list_doc_enviados.Where(v => v.IntProceso != 99 && v.IntProcesoFinalizado == 0).Select(x => x.IdSeguridad).ToList();
+
+				List<Guid> list_doc_consulta = new List<Guid>();
+
+				if (!actualizapdf)
+				{
+					list_doc_consulta = list_doc_enviados.Where(v => v.IntProceso != 99 && v.IntProcesoFinalizado == 0).Select(x => x.IdSeguridad).ToList();
+				}
+				else
+				{
+					list_doc_consulta = list_doc_enviados.Select(x => x.IdSeguridad).ToList();
+				}				
 
 				if (list_doc_consulta.Count > 0)
 				{
@@ -575,7 +585,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			string list_doc_peticion = Cl_Coleccion.ConvertirListGuidToString(list_id_documento, ",");
 
 
-			
+
 			respuesta_Fe = HGInetFeAPI.Ctl_Documentos.ObtenerPorCodigoRegistro(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, list_doc_peticion, tipo_doc);
 			obeto_respuesta_Fe = respuesta_Fe;
 

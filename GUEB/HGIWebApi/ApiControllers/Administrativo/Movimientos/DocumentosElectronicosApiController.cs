@@ -366,6 +366,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					d.StrRutaXML,
 					d.StrUrlAuditoria,
 					d.IdSeguridad,
+					d.StrFacturaEGuid,
 					Permiso = new
 					{
 						auth.App_Opcion_Usuario.Ingresar,
@@ -468,7 +469,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					request.Method = "GET";
 					//request.ContentType = "application/json; charset=utf-8";
 					//request.Accept = "application/json; charset=utf-8";
-					
+
 					ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
 
 					HttpWebResponse response = request.GetResponse() as HttpWebResponse;
@@ -488,7 +489,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					List<Guid> list_doc_idSeguridad = new List<Guid>();
 					list_doc_idSeguridad.Add(obj.doc_idSeguridad);
 
-					List<TblFacturaE> documentos = _documento.ActualizarEstadoDocumento(list_doc_idSeguridad, obj.id_transaccion);
+					List<TblFacturaE> documentos = _documento.ActualizarEstadoDocumento(list_doc_idSeguridad, obj.id_transaccion, true);
 
 					///Retornamos ruta pdf
 					if (obj.tipo == 0)
