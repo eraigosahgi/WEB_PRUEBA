@@ -84,7 +84,7 @@
     </Reference>
     <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
+      <HintPath>..\..\..\..\HGInetERP\RamaV2022.3\HGIErp\bin\Debug\HGIErp.dll</HintPath>
     </Reference>
     <Reference Include="HgiNetAdministrativo, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
@@ -106,9 +106,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HGInetFormularios.dll</HintPath>
     </Reference>
-    <Reference Include="HgiNetNomina, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
+    <Reference Include="HgiNetNomina, Version=2022.3.2.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HgiNetNomina.exe</HintPath>
+      <HintPath>..\..\..\..\HGInetERP\RamaV2022.3\HGInetNomina\bin\Debug\HgiNetNomina.exe</HintPath>
     </Reference>
     <Reference Include="Microsoft.AI.Agent.Intercept, Version=1.2.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.1.2.1\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>

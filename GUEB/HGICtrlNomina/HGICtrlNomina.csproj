@@ -44,15 +44,13 @@
     <Reference Include="FworkHgi">
       <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
     </Reference>
-    <Reference Include="HGIErp">
-      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
+    <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\HGInetERP\RamaV2022.3\HGIErp\bin\Debug\HGIErp.dll</HintPath>
     </Reference>
     <Reference Include="HGInetControladores, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HGInetControladores.dll</HintPath>
-    </Reference>
-    <Reference Include="HgiNetNomina">
-      <HintPath>..\Documentacion\Librerias\HgiNetNomina.exe</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
