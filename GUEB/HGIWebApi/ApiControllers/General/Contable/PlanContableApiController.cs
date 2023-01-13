@@ -344,7 +344,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 				//	concepto = _concepto.ConsultarEQ(codigo, auth.App_Parametros.UsuarioModoContable);
 				//}
 				concepto = _concepto.ConsultarCuenta(codigo, auth.App_Parametros.UsuarioModoContable, true);
-				
+
 				var resultado = new
 				{
 					Codigo = concepto.IdCuenta,
@@ -358,7 +358,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 					concepto.ActivoFijo,
 					concepto.Tercero,
 					concepto.Referencia,
-					concepto.CuentaMovimiento,					
+					concepto.CuentaMovimiento,
 				};
 
 
@@ -574,7 +574,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 
 				PlanContable datos = _plancontable.Consultar(IdCuenta, modo_contable);
 
-				datos = _plancontable.Eliminar(datos);
+				_plancontable.Eliminar(datos);
 
 				//Generamos respuesta de la petición
 				var resultado = new
