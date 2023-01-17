@@ -24,5 +24,6 @@ namespace HGIData.Modelo
         public Nullable<short> IntVisible { get; set; }
         public Nullable<int> IntGrupo { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public decimal IntValor { get; set; }
     }
 }

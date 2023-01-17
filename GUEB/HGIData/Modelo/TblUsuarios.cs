@@ -84,6 +84,9 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatFechaSeguridad { get; set; }
         public short IntClick { get; set; }
         public string StrCelular { get; set; }
+        public string StrNombreRemitente { get; set; }
+        public string StrEmailRemitente { get; set; }
+        public int IntEnvioEmail { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblCitas> TblCitas { get; set; }

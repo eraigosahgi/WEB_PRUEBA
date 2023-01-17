@@ -47,6 +47,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblAreas> TblAreas { get; set; }
         public virtual DbSet<TblAsambleas> TblAsambleas { get; set; }
         public virtual DbSet<TblAsambleasDetalle> TblAsambleasDetalle { get; set; }
+        public virtual DbSet<TblBalanzaRegistros> TblBalanzaRegistros { get; set; }
         public virtual DbSet<TblBancos> TblBancos { get; set; }
         public virtual DbSet<TblBarrios> TblBarrios { get; set; }
         public virtual DbSet<TblBodegas> TblBodegas { get; set; }

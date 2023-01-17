@@ -30,6 +30,7 @@ namespace HGIData.Modelo
         public string StrMail { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public short IntEstado { get; set; }
+        public string StrBodega { get; set; }
     
         public virtual TblTerceros TblTerceros { get; set; }
         public virtual TblVendedores TblVendedores { get; set; }

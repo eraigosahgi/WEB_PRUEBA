@@ -86,7 +86,7 @@ namespace HGIData.Modelo
         public string StrMail { get; set; }
         public string StrMailFE { get; set; }
         public string StrWeb { get; set; }
-        public Nullable<int> IntCupo { get; set; }
+        public Nullable<long> IntCupo { get; set; }
         public decimal IntDescuento { get; set; }
         public decimal IntPorGenDocAux { get; set; }
         public string StrFechaNacComercial { get; set; }

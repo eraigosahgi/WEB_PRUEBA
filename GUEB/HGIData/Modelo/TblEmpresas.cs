@@ -630,6 +630,11 @@ namespace HGIData.Modelo
         public short IntCodigoProductoEcommerce { get; set; }
         public short IntPreferenciaTransportadora { get; set; }
         public short IntVacacionesIBCParafiscales { get; set; }
+        public bool IntEstadoPedidoMovil { get; set; }
+        public int IntUsarValorDoc { get; set; }
+        public short IntOperacionIncentivo { get; set; }
+        public bool IntNotificaVendedorEcommerce { get; set; }
+        public bool IntResumenCompraEcommerce { get; set; }
     
         public virtual TblEmpresasCamposFormato TblEmpresasCamposFormato { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

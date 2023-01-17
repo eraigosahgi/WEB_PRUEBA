@@ -186,6 +186,9 @@
     <Compile Include="Modelo\TblAsambleasDetalle.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblBalanzaRegistros.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblBancos.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>

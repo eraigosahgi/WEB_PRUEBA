@@ -25,6 +25,7 @@ namespace HGIData.Modelo
         public string StrDVendedor { get; set; }
         public System.DateTime DatFecha { get; set; }
         public System.DateTime DatVence { get; set; }
+        public short IntGestion { get; set; }
         public string IntBodega { get; set; }
         public string StrLote { get; set; }
         public int StrTalla { get; set; }

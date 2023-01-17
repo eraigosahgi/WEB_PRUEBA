@@ -29,5 +29,6 @@ namespace HGIData.Modelo
         public string StrClase { get; set; }
         public string StrTipo { get; set; }
         public string StrPParametro1 { get; set; }
+        public string StrBodega { get; set; }
     }
 }
