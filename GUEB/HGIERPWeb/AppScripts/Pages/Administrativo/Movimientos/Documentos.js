@@ -4066,6 +4066,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     // Consultar anexos
 	function ConsultarAnexos(idTransaccion, numeroDocumento) {
 	    $('#gridAnexos').dxDataGrid({
+	        key: 'ID',
 	        disabled: false,
 	        dataSource: DevExpress.data.AspNet.createStore({
 	            key: 'IdSeguridad',
@@ -4132,7 +4133,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	            allowUpdating: true,
 	            allowDeleting: true,
 	            popup: {
-	                //title: 'Agregar archivo anexo a la transacción ' + idTransaccion,
 	                title: 'Detalles del archivo anexo',
 	                showTitle: true,
 	                width: 850,
@@ -4143,8 +4143,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	                addRow: "Subir archivo",
 	                cancelAllChanges: "Descartar",
 	                cancelRowChanges: "Cancelar",
-	                confirmDeleteTitle: 'Confirmar eliminación de archivo',
-	                confirmDeleteMessage: "Está a punto de eliminar este archivo y esta acción no se puede deshacer. <br></br>¿Está seguro de eliminarlo?",
+	                confirmDeleteTitle: 'Confirma la eliminación del archivo anexo',
+	                confirmDeleteMessage: "Estás a punto de eliminar este archivo y esta acción no se puede deshacer. <br></br>¿Está seguro de eliminarlo?",
 	                deleteRow: "Eliminar",
 	                editRow: "Editar",
 	                //saveAllChanges: "Guardar cambios",
@@ -4162,11 +4162,46 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	                    itemType: 'group',
 	                    colCount: 2,
 	                    colSpan: 2,
-	                    items: [                     
+	                    items: [
+                            {
+                                dataField: 'IntTransaccion',
+                                caption: 'Transacción',
+                                visible: false,
+                                value: idTransaccion,
+                                placeholder: 'ID de la transacción',
+                                dataType: 'number',
+                            },
+                            {
+                                dataField: 'IntDocumento',
+                                caption: 'Documento',
+                                //visible: false,
+                                disable: true,
+                                value: numeroDocumento,
+                                placeholder: 'ID del documento',
+                                dataType: 'number',
+                                validationRules: [
+                                    {
+                                        type: 'required',
+                                        message: 'Campo requerido',
+                                    }
+                                ],
+                                editorOptions: {
+                                    value: numeroDocumento,
+                                    //maxLength: 12,
+                                    //mode: "password",
+                                    //onInitialized: (e) => {
+                                    //    SAB_SENHA = e.component;
+                                    //},
+                                    //onValueChanged: e => {
+                                    //    console.log(e);
+                                    //}
+                                },
+                            },
                             {
                                 dataField: 'StrDescripcion',
                                 //title: 'Aja',
                                 caption: 'Descripción',
+                                validationRules: [{ type: 'required' }],
                             },
                             {
                                 dataField: 'StrArchivo',
@@ -4242,6 +4277,60 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                             .append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  style=\"width: 100%;" >' + idAnexo + '</label>'))
                             .appendTo(container);
                     },
+                },
+                {
+                    dataField: 'IntTransaccion',
+                    caption: 'Transacción',
+                    //disable: true,
+                    visible: false,
+                    //value: 'John Smith',
+                    dataType: 'number',
+                },
+                //{
+                //    dataField: 'IntDocumento',
+                //    caption: 'Documento',
+                //    //disable: true,
+                //    visible: false,
+                //    //value: 'John Smith',
+                //    dataType: 'number',
+                //},
+                {
+                    dataField: 'IntDocumento',
+                    caption: 'Documento',
+                    disable: true,
+                    editCellTemplate: function (rowData, cellInfo) {
+                        return $("<div id='IntDocumento'>").dxNumberBox({
+                            value: numeroDocumento,
+                            //visible: false,
+                            readOnly: true,
+                            //disable: true,
+                            //disabled: cellInfo.item.disabled,
+                            onValueChanged: function (e) {
+                                cellInfo.setValue(e.value);
+                            },
+                            //onKeyUp: function (e) {
+                            //    if ($("#StrDescripcion_input").val() != '' && $("#StrDescripcion_input").val() != undefined) {
+                            //        console.log('Activar', $("#StrDescripcion_input").val());
+
+                            //        // Habilitar botón para cargar anexos
+                            //        $('#StrArchivo').dxFileUploader({
+                            //            disabled: false,
+                            //        });
+
+                            //    } else {
+                            //        console.log('Desactivar', $("#StrDescripcion_input").val());
+
+                            //        // Deshabilitar botón para cargar anexos
+                            //        $('#StrArchivo').dxFileUploader({
+                            //            disabled: true,
+                            //        });
+                            //    }
+                            //},
+                            //inputAttr: {
+                            //    id: 'StrDescripcion_input',
+                            //},
+                        });
+                    }
                 },
                 {
                     dataField: 'StrArchivo',

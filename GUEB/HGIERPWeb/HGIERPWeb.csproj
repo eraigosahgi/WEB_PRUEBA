@@ -187,7 +187,6 @@
     <Content Include="AppScripts\Pages\Administracion\FormatosNet.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Causaciones.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocsElectronicosAdquiriente.js" />
-    <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosAnexos.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosElectronicos.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosPago.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Herramientas\TomaFisica.js" />
