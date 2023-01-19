@@ -3059,208 +3059,208 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	});
 
-    // Imprimir documentos en lote
+	// Imprimir documentos en lote
 	$("#BtnImprimirDocumentoLote").dxButton({
-	    icon: "print",
-	    text: "Imprimir en lote",
-	    visible: false,
-	    onClick: function (e) {
+		icon: "print",
+		text: "Imprimir en lote",
+		visible: false,
+		onClick: function (e) {
 
-	        if (txt_hgi_Documento_Transaccion != "") {
-	            abrirModal('modal_Impresion_Lote');
+			if (txt_hgi_Documento_Transaccion != "") {
+				abrirModal('modal_Impresion_Lote');
 
-	            // Cargar impresión en lote por defecto con el último documento
-	            var id_Documento = $('#txtDocumento').val();
-	            $("#imprimir_lote_hasta").dxNumberBox({
-	                value: id_Documento,
-	                min: 1,
-	                max: id_Documento,
-	            });
+				// Cargar impresión en lote por defecto con el último documento
+				var id_Documento = $('#txtDocumento').val();
+				$("#imprimir_lote_hasta").dxNumberBox({
+					value: id_Documento,
+					min: 1,
+					max: id_Documento,
+				});
 
-                $("#imprimir_lote_desde").dxNumberBox({
-	                value: id_Documento,
-	                min: 1,
-	                max: id_Documento,
-	            });
-	        }	        
-	    }
+				$("#imprimir_lote_desde").dxNumberBox({
+					value: id_Documento,
+					min: 1,
+					max: id_Documento,
+				});
+			}
+		}
 	});
 
-    // Cargar campo Imprimir lote desde
-    $("#imprimir_lote_desde").dxNumberBox({
-	    placeholder: "Imprimir desde...",
-	    displayExpr: "Texto",
-	    value: null,
-	    min: 1,
-	    showSpinButtons: true,
-	    invalidValueMessage: "El valor debe de ser un número",
-	    dataSource: imprimir_lote_desde,
-	    onValueChanged: function (data) {
-	        imprimir_lote_desde = data.value;
+	// Cargar campo Imprimir lote desde
+	$("#imprimir_lote_desde").dxNumberBox({
+		placeholder: "Imprimir desde...",
+		displayExpr: "Texto",
+		value: null,
+		min: 1,
+		showSpinButtons: true,
+		invalidValueMessage: "El valor debe de ser un número",
+		dataSource: imprimir_lote_desde,
+		onValueChanged: function (data) {
+			imprimir_lote_desde = data.value;
 
-	        // Validar que el documento inicial no esté vacío
-	        if (!imprimir_lote_desde) {
-	            $("#imprimir_lote_desde").dxNumberBox({
-	                value: 1,
-	            });
-	        }
+			// Validar que el documento inicial no esté vacío
+			if (!imprimir_lote_desde) {
+				$("#imprimir_lote_desde").dxNumberBox({
+					value: 1,
+				});
+			}
 
-	        // Validar que el documento inicial sea menor al último
-	        if (imprimir_lote_desde > imprimir_lote_hasta) {
-	            $("#imprimir_lote_desde").dxNumberBox({
-	                value: imprimir_lote_hasta,
-	                min: 1,
-	                max: imprimir_lote_hasta,
-	            });
-	        }
-	    },
-	    elementAttr: {
-	        id: "imprimir_lote_desde",
-	        title: "Número del documento desde donde se hará la impresión en lote",
-	        style: "text-align: right; margin-bottom: 10px;",
-	        //  class: "class-name"
-	    }
-    }).dxValidator({
-        validationGroup: formImprimirDocsLote,
-        validationRules: [{
-            type: 'required',
-            message: 'Documento requerido',
-        }, {
-            type: "range",
-            min: 1,
-            message: "Documento no válido"
-        }]
-    });
+			// Validar que el documento inicial sea menor al último
+			if (imprimir_lote_desde > imprimir_lote_hasta) {
+				$("#imprimir_lote_desde").dxNumberBox({
+					value: imprimir_lote_hasta,
+					min: 1,
+					max: imprimir_lote_hasta,
+				});
+			}
+		},
+		elementAttr: {
+			id: "imprimir_lote_desde",
+			title: "Número del documento desde donde se hará la impresión en lote",
+			style: "text-align: right; margin-bottom: 10px;",
+			//  class: "class-name"
+		}
+	}).dxValidator({
+		validationGroup: formImprimirDocsLote,
+		validationRules: [{
+			type: 'required',
+			message: 'Documento requerido',
+		}, {
+			type: "range",
+			min: 1,
+			message: "Documento no válido"
+		}]
+	});
 
-    // Cargar campo Imprimir lote hasta
-    $("#imprimir_lote_hasta").dxNumberBox({
-        placeholder: "Imprimir hasta...",
-        displayExpr: "Texto",
-        value: null,
-        min: 1,
-        showSpinButtons: true,
-        invalidValueMessage: "El valor debe de ser un número",
-        dataSource: imprimir_lote_hasta,
-        onValueChanged: function (data) {
-            imprimir_lote_hasta = data.value;
+	// Cargar campo Imprimir lote hasta
+	$("#imprimir_lote_hasta").dxNumberBox({
+		placeholder: "Imprimir hasta...",
+		displayExpr: "Texto",
+		value: null,
+		min: 1,
+		showSpinButtons: true,
+		invalidValueMessage: "El valor debe de ser un número",
+		dataSource: imprimir_lote_hasta,
+		onValueChanged: function (data) {
+			imprimir_lote_hasta = data.value;
 
-            // Validar que el documento inicial no esté vacío
-            if (!imprimir_lote_hasta) {
-                $("#imprimir_lote_hasta").dxNumberBox({
-                    value: 1,
-                });
-            }
+			// Validar que el documento inicial no esté vacío
+			if (!imprimir_lote_hasta) {
+				$("#imprimir_lote_hasta").dxNumberBox({
+					value: 1,
+				});
+			}
 
-            // Validar que el documento inicial sea menor al último
-            if (imprimir_lote_desde > imprimir_lote_hasta) {
-                $("#imprimir_lote_desde").dxNumberBox({
-                    value: imprimir_lote_hasta,
-                    min: 1,
-                    max: imprimir_lote_hasta,
-                });
-            }
+			// Validar que el documento inicial sea menor al último
+			if (imprimir_lote_desde > imprimir_lote_hasta) {
+				$("#imprimir_lote_desde").dxNumberBox({
+					value: imprimir_lote_hasta,
+					min: 1,
+					max: imprimir_lote_hasta,
+				});
+			}
 
-            // Actualizar nuevo máximo hasta donde Imprimir en lote
-            $("#imprimir_lote_desde").dxNumberBox({ max: imprimir_lote_hasta });
-        },
-        elementAttr: {
-            id: "imprimir_lote_hasta",
-            title: "Número del documento hasta donde se hará la impresión en lote",
-            style: "text-align: right; margin-bottom: 10px;",
-            //  class: "class-name"
-        }
-    }).dxValidator({
-        validationGroup: formImprimirDocsLote,
-        validationRules: [{
-            type: 'required',
-            message: 'Documento requerido',
-        }, {
-            type: "range",
-            min: 1,
-            message: "Documento no válido"
-        }]
-    });
+			// Actualizar nuevo máximo hasta donde Imprimir en lote
+			$("#imprimir_lote_desde").dxNumberBox({ max: imprimir_lote_hasta });
+		},
+		elementAttr: {
+			id: "imprimir_lote_hasta",
+			title: "Número del documento hasta donde se hará la impresión en lote",
+			style: "text-align: right; margin-bottom: 10px;",
+			//  class: "class-name"
+		}
+	}).dxValidator({
+		validationGroup: formImprimirDocsLote,
+		validationRules: [{
+			type: 'required',
+			message: 'Documento requerido',
+		}, {
+			type: "range",
+			min: 1,
+			message: "Documento no válido"
+		}]
+	});
 
-    // Cargar campo Formato de impresión
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Formatos de impresión",
-        Nombre: 'formato_impresion_lote',
-        urlapi: '/api/FormatosNet/ConsultarTodo?valida_permiso=false',
-        ValidarVacio: true,
-        //index: 2000,
-        //LargoCodigo: 3,
-        //LargoTexto: 9,
-        //Nombre_Function: "TeclaEnterFormatosImpresionCarga();",
-        elementAttr: {
-            id: "formato_impresion_lote",
-            title: "Elige el formato de impresión",
-            style: "margin-bottom: 10px;",
-            //  class: "class-name"
-        },
-        Grupo_Validacion: "formImprimirDocsLote"
-    }).then(function (Datos) {
-        $scope.formato_impresion_lote = Datos;
-    });
+	// Cargar campo Formato de impresión
+	SrvComboTabla.ObtenerFiltro({
+		Titulo: "Formatos de impresión",
+		Nombre: 'formato_impresion_lote',
+		urlapi: '/api/FormatosNet/ConsultarTodo?valida_permiso=false',
+		ValidarVacio: true,
+		//index: 2000,
+		//LargoCodigo: 3,
+		//LargoTexto: 9,
+		//Nombre_Function: "TeclaEnterFormatosImpresionCarga();",
+		elementAttr: {
+			id: "formato_impresion_lote",
+			title: "Elige el formato de impresión",
+			style: "margin-bottom: 10px;",
+			//  class: "class-name"
+		},
+		Grupo_Validacion: "formImprimirDocsLote"
+	}).then(function (Datos) {
+		$scope.formato_impresion_lote = Datos;
+	});
 
-    $("#summaryImpresionLote").dxValidationSummary({
-        validationGroup: formImprimirDocsLote
-    });
+	$("#summaryImpresionLote").dxValidationSummary({
+		validationGroup: formImprimirDocsLote
+	});
 
-    // Botón Aceptar para confirmar la impresión en lote
-    $("#Btn_Imprimir_Lote_Aceptar").dxButton({
-        text: "Aceptar",
-        type: "success",
-        //tabIndex: 2002,
-        //ValidarVacio: true,
-        validationGroup: formImprimirDocsLote,
-        onClick: function (e) {
+	// Botón Aceptar para confirmar la impresión en lote
+	$("#Btn_Imprimir_Lote_Aceptar").dxButton({
+		text: "Aceptar",
+		type: "success",
+		//tabIndex: 2002,
+		//ValidarVacio: true,
+		validationGroup: formImprimirDocsLote,
+		onClick: function (e) {
 
-            var result = e.validationGroup.validate();
-            if (result.isValid) {
+			var result = e.validationGroup.validate();
+			if (result.isValid) {
 
-                // Validar que el documento inicial sea menor al último
-                if (imprimir_lote_desde > imprimir_lote_hasta) {
-                    $("#imprimir_lote_desde").dxNumberBox({
-                        value: imprimir_lote_hasta,
-                        min: 1,
-                        max: imprimir_lote_hasta,
-                    });
-                }
+				// Validar que el documento inicial sea menor al último
+				if (imprimir_lote_desde > imprimir_lote_hasta) {
+					$("#imprimir_lote_desde").dxNumberBox({
+						value: imprimir_lote_hasta,
+						min: 1,
+						max: imprimir_lote_hasta,
+					});
+				}
 
-                if (imprimir_lote_desde && imprimir_lote_hasta && txt_hgi_formato_impresion_lote) {
+				if (imprimir_lote_desde && imprimir_lote_hasta && txt_hgi_formato_impresion_lote) {
 
-                    $.ajax({
-                        url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
-                        headers:
+					$.ajax({
+						url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+						headers:
                         {
-                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        	'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                         },
-                        success: function (datos) {
-                            OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
-                                auth: JSON.stringify(datos),
-                                impresionLote: true,
-                                codigo_transaccion: txt_hgi_Documento_Transaccion,
-                                imprimir_lote_desde: imprimir_lote_desde,
-                                imprimir_lote_hasta: imprimir_lote_hasta,
-                                formato_impresion_lote: txt_hgi_formato_impresion_lote,
-                            });
-                        }
-                    });
-                }
-            }
-        },
-    });
+						success: function (datos) {
+							OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
+								auth: JSON.stringify(datos),
+								impresionLote: true,
+								codigo_transaccion: txt_hgi_Documento_Transaccion,
+								imprimir_lote_desde: imprimir_lote_desde,
+								imprimir_lote_hasta: imprimir_lote_hasta,
+								formato_impresion_lote: txt_hgi_formato_impresion_lote,
+							});
+						}
+					});
+				}
+			}
+		},
+	});
 
-    // Botón Cancelar para cancelar la impresión en lote
-    $("#Btn_Imprimir_Lote_Cancelar").dxButton({
-        text: "Cancelar",
-        type: "danger",
-        //tabIndex: 2003,
-        //validationGroup: ValidarGestionDocumentoPedido,
-        onClick: function (e) {
-            cerrarModal('modal_Impresion_Lote');
-        },
-    });
+	// Botón Cancelar para cancelar la impresión en lote
+	$("#Btn_Imprimir_Lote_Cancelar").dxButton({
+		text: "Cancelar",
+		type: "danger",
+		//tabIndex: 2003,
+		//validationGroup: ValidarGestionDocumentoPedido,
+		onClick: function (e) {
+			cerrarModal('modal_Impresion_Lote');
+		},
+	});
 
 	$("#BtnDian").dxDropDownButton({
 		items: opciones_btndian,
@@ -3552,33 +3552,33 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 
-    //LLenar Encabezado = Cargar documento
+	//LLenar Encabezado = Cargar documento
 	function LlenarEncabezado_Documento(data) {
 
-	    // Anexos
-	    // Validar si transacción maneja Anexos
-	    if (data['IntTransaccion'] != '' && configuracion_transaccion_documento.transaccion_maneja_anexo == true) {
-	        // Habilitar pestaña Anexos
-	        $('#tabs_documento_Anexos').css("display", "block");
-	        //$('#tabs_documento_Anexos').attr('style', 'display: block;');
+		// Anexos
+		// Validar si transacción maneja Anexos
+		if (data['IntTransaccion'] != '' && configuracion_transaccion_documento.transaccion_maneja_anexo == true) {
+			// Habilitar pestaña Anexos
+			$('#tabs_documento_Anexos').css("display", "block");
+			//$('#tabs_documento_Anexos').attr('style', 'display: block;');
 
-	        // Desactivar tab Anexos
-	        $("#tabs_documento_Anexos").removeClass("active");
-	        $("#tabs_documento_content_Anexos").removeClass("active");
+			// Desactivar tab Anexos
+			$("#tabs_documento_Anexos").removeClass("active");
+			$("#tabs_documento_content_Anexos").removeClass("active");
 
-	        // Cargar anexos
-	        if ( data['IntDocumento'] != '' ) {
-	            ConsultarAnexos( data['IntTransaccion'], data['IntDocumento'] );
-	        }
-	    } else {
-	        // Deshabilitar pestaña Anexos
-	        $('#tabs_documento_Anexos').css("display", "none");
+			// Cargar anexos
+			if (data['IntDocumento'] != '') {
+				ConsultarAnexos(data['IntTransaccion'], data['IntDocumento']);
+			}
+		} else {
+			// Deshabilitar pestaña Anexos
+			$('#tabs_documento_Anexos').css("display", "none");
 
-	        // Limpiar dataGrid Anexos
-	        var gridAnexos = $('#gridAnexos').dxDataGrid('instance');
-	        gridAnexos.option('dataSource', null);
-	        gridAnexos.refresh();
-	    }
+			// Limpiar dataGrid Anexos
+			var gridAnexos = $('#gridAnexos').dxDataGrid('instance');
+			gridAnexos.option('dataSource', null);
+			gridAnexos.refresh();
+		}
 
 		try {
 			if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
@@ -3590,9 +3590,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		$("#BtnImprimirDocumento").dxButton({ visible: data.Permiso.Imprimir });
 
-	    // Validar estado opción Impresión en Lote para de-habilitar botón en consecuencia
+		// Validar estado opción Impresión en Lote para de-habilitar botón en consecuencia
 		$("#BtnImprimirDocumentoLote").dxButton({
-		    visible: configuracion_transaccion_documento.permite_impresion_lote
+			visible: configuracion_transaccion_documento.permite_impresion_lote
 		});
 
 		url_pdf = data.facturae.StrRutaPDF;
@@ -4063,228 +4063,237 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 	}
 
-    // Consultar anexos
+	// Consultar anexos
 	function ConsultarAnexos(idTransaccion, numeroDocumento) {
-	    $('#gridAnexos').dxDataGrid({
-	        key: 'ID',
-	        disabled: false,
-	        dataSource: DevExpress.data.AspNet.createStore({
-	            key: 'IdSeguridad',
-	            loadUrl: sessionStorage.getItem("RutaServicios") + 'Api/DocumentosAnexos/Consultar?transaccion=' + idTransaccion + '&documento=' + numeroDocumento + '',
-	            insertUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentosAnexos/Insertar',
-	            //uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + 1,
-	            //updateUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentacionApi/Actualizar',
-	            //deleteUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentacionApi/Eliminar',
-	            onBeforeSend(method, ajaxOptions) {
-	                ajaxOptions.headers = { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") }
-	            }
-	        }),
-	        //dataSource: datos,
-	        //height: 725,
-	        rowAlternationEnabled: true,
-	        showRowLines: true,
-	        showColumnLines: true,
-	        showBorders: true,
-	        //focusedRowEnabled: true,
-	        noDataText: "No se encontraron archivos anexos en la transacción.",
-	        filterRow: {
-	            visible: true,
-	            applyFilter: "auto"
-	        },
-	        headerFilter: {
-	            visible: true
-	        },
-	        paging: {
-	            pageSize: 10
-	        },
-	        pager: {
-	            showPageSizeSelector: true,
-	            allowedPageSizes: [10, 15, 20],
-	            showInfo: true
-	        },
-	        //onEditorPreparing: function (e) {
-	        //    console.log(e);
-	        //    if (e.dataField === "dxFileUploader" && e.parentType === "dataRow") {
-	        //        e.editorOptions.disabled = e.row.data && e.row.data.StrDescripcion === "";
-	        //    }
-	        //},
-	        //onValueChanged: function (data) {
-	        //onOptionChanged: function (e) {
-	        //    console.log(e);
-	        //    // Validar tipo de acción
-	        //    //if(e.name === "changedProperty") {
-	        //    if (e.name === "editing") {
-	        //        // handle the property change here
-	        //        descripcionAnexo = e.value[0].data ? e.value[0].data.StrDescripcion : null;
-	        //        if (descripcionAnexo !== null) {
-	        //            // your code here
-	        //            console.log(descripcionAnexo);
+		$('#gridAnexos').dxDataGrid({
+			key: 'ID',
+			disabled: false,
+			dataSource: DevExpress.data.AspNet.createStore({
+				key: 'IdSeguridad',
+				loadUrl: sessionStorage.getItem("RutaServicios") + 'Api/DocumentosAnexos/Consultar?transaccion=' + idTransaccion + '&documento=' + numeroDocumento + '',
+				insertUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentosAnexos/Insertar',
+				//uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + 1,
+				//updateUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentacionApi/Actualizar',
+				//deleteUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentacionApi/Eliminar',
+				onBeforeSend(method, ajaxOptions) {
+					ajaxOptions.headers = { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") }
+				}
+			}),
+			//dataSource: datos,
+			//height: 725,
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			//focusedRowEnabled: true,
+			noDataText: "No se encontraron archivos anexos en la transacción.",
+			filterRow: {
+				visible: true,
+				applyFilter: "auto"
+			},
+			headerFilter: {
+				visible: true
+			},
+			paging: {
+				pageSize: 10
+			},
+			pager: {
+				showPageSizeSelector: true,
+				allowedPageSizes: [10, 15, 20],
+				showInfo: true
+			},
+			//onEditorPreparing: function (e) {
+			//    console.log(e);
+			//    if (e.dataField === "dxFileUploader" && e.parentType === "dataRow") {
+			//        e.editorOptions.disabled = e.row.data && e.row.data.StrDescripcion === "";
+			//    }
+			//},
+			//onValueChanged: function (data) {
+			//onOptionChanged: function (e) {
+			//    console.log(e);
+			//    // Validar tipo de acción
+			//    //if(e.name === "changedProperty") {
+			//    if (e.name === "editing") {
+			//        // handle the property change here
+			//        descripcionAnexo = e.value[0].data ? e.value[0].data.StrDescripcion : null;
+			//        if (descripcionAnexo !== null) {
+			//            // your code here
+			//            console.log(descripcionAnexo);
 
-	        //            // Habilitar botón para cargar archivo/anexo
+			//            // Habilitar botón para cargar archivo/anexo
 
-	        //        }
-	        //    }
-	        //}, 
-	        editing: {
-	            refreshMode: 'reshape',
-	            mode: 'popup',
-	            //mode: 'row',
-	            allowAdding: true,
-	            allowUpdating: true,
-	            allowDeleting: true,
-	            popup: {
-	                title: 'Detalles del archivo anexo',
-	                showTitle: true,
-	                width: 850,
-	                height: 325,
-	            },
-	            useIcons: true,
-	            texts: {
-	                addRow: "Subir archivo",
-	                cancelAllChanges: "Descartar",
-	                cancelRowChanges: "Cancelar",
-	                confirmDeleteTitle: 'Confirma la eliminación del archivo anexo',
-	                confirmDeleteMessage: "Estás a punto de eliminar este archivo y esta acción no se puede deshacer. <br></br>¿Está seguro de eliminarlo?",
-	                deleteRow: "Eliminar",
-	                editRow: "Editar",
-	                //saveAllChanges: "Guardar cambios",
-	                //saveRowChanges: "Guardar",
-	                //undeleteRow: "Recuperar",
-	                validationCancelChanges: "Cancelar cambios"
-	            },
-	            form: {
-	                labelLocation: 'top',
-	                elementAttr: {
-	                    id: "formAnexosId",
-	                    //class: "class-name"
-	                },
-	                items: [{
-	                    itemType: 'group',
-	                    colCount: 2,
-	                    colSpan: 2,
-	                    items: [
+			//        }
+			//    }
+			//}, 
+			editing: {
+				refreshMode: 'reshape',
+				mode: 'popup',
+				//mode: 'row',
+				allowAdding: true,
+				allowUpdating: true,
+				allowDeleting: true,
+				popup: {
+					title: 'Detalles del archivo anexo',
+					showTitle: true,
+					width: 850,
+					height: 325,
+				},
+				useIcons: true,
+				texts: {
+					addRow: "Subir archivo",
+					cancelAllChanges: "Descartar",
+					cancelRowChanges: "Cancelar",
+					confirmDeleteTitle: 'Confirma la eliminación del archivo anexo',
+					confirmDeleteMessage: "Estás a punto de eliminar este archivo y esta acción no se puede deshacer. <br></br>¿Está seguro de eliminarlo?",
+					deleteRow: "Eliminar",
+					editRow: "Editar",
+					//saveAllChanges: "Guardar cambios",
+					//saveRowChanges: "Guardar",
+					//undeleteRow: "Recuperar",
+					validationCancelChanges: "Cancelar cambios"
+				},
+				form: {
+					labelLocation: 'top',
+					elementAttr: {
+						id: "formAnexosId",
+						//class: "class-name"
+					},
+					items: [{
+						itemType: 'group',
+						colCount: 2,
+						colSpan: 2,
+						items: [
                             {
-                                dataField: 'IntTransaccion',
-                                caption: 'Transacción',
-                                visible: false,
-                                value: idTransaccion,
-                                placeholder: 'ID de la transacción',
-                                dataType: 'number',
+                            	dataField: 'IntTransaccion',
+                            	caption: 'Transacción',
+                            	visible: true,
+                            	value: idTransaccion,
+                            	placeholder: 'ID de la transacción',
+                            	dataType: 'number',
                             },
                             {
-                                dataField: 'IntDocumento',
-                                caption: 'Documento',
-                                //visible: false,
-                                disable: true,
-                                value: numeroDocumento,
-                                placeholder: 'ID del documento',
-                                dataType: 'number',
-                                validationRules: [
+                            	dataField: 'IntDocumento',
+                            	caption: 'Documento',
+                            	//visible: false,
+                            	disable: true,
+                            	value: numeroDocumento,
+                            	placeholder: 'ID del documento',
+                            	dataType: 'number',
+                            	validationRules: [
                                     {
-                                        type: 'required',
-                                        message: 'Campo requerido',
+                                    	type: 'required',
+                                    	message: 'Campo requerido',
                                     }
-                                ],
-                                editorOptions: {
-                                    value: numeroDocumento,
-                                    //maxLength: 12,
-                                    //mode: "password",
-                                    //onInitialized: (e) => {
-                                    //    SAB_SENHA = e.component;
-                                    //},
-                                    //onValueChanged: e => {
-                                    //    console.log(e);
-                                    //}
-                                },
+                            	],
+                            	editorOptions: {
+                            		value: numeroDocumento,
+                            		//maxLength: 12,
+                            		//mode: "password",
+                            		//onInitialized: (e) => {
+                            		//    SAB_SENHA = e.component;
+                            		//},
+                            		//onValueChanged: e => {
+                            		//    console.log(e);
+                            		//}
+                            	},
                             },
                             {
-                                dataField: 'StrDescripcion',
-                                //title: 'Aja',
-                                caption: 'Descripción',
-                                validationRules: [{ type: 'required' }],
+                            	dataField: 'StrDescripcion',
+                            	//title: 'Aja',
+                            	caption: 'Descripción',
+                            	validationRules: [{ type: 'required' }],
                             },
                             {
-                                dataField: 'StrArchivo',
-                                //labelText: false,
-                                editorType: 'dxFileUploader',
-                                //colSpan: 2,
-                                disable: true,
-                                //editorOptions: {
-                                //    selectButtonText: 'Seleccionar archivo',
-                                //    labelText: 'o arrástrelo aquí',
-                                //    multiple: false,
-                                //    //accept: '*',
-                                //    allowedFileExtensions: ['.docx', '.jpg', '.png', '.jpeg', '.pdf'], // Specifies the allowed upload file extensions.
-                                //    value: [],
-                                //    maxFileSize: 2000000,
-                                //    uploadMode: 'instantly',
-                                //    //uploadMode: 'useForm',
-                                //    //uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + StrDescripcion,
-                                //    uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + 1,
-                                //    uploadedMessage: "Archivo cargado",
-                                //    uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
-                                //    onUploaded(e) {
+                            	dataField: 'StrArchivo',
+                            	//labelText: false,
+                            	editorType: 'dxFileUploader',
+                            	//colSpan: 2,
+                            	disable: true,
+                            	//editorOptions: {
+                            	//    selectButtonText: 'Seleccionar archivo',
+                            	//    labelText: 'o arrástrelo aquí',
+                            	//    multiple: false,
+                            	//    //accept: '*',
+                            	//    allowedFileExtensions: ['.docx', '.jpg', '.png', '.jpeg', '.pdf'], // Specifies the allowed upload file extensions.
+                            	//    value: [],
+                            	//    maxFileSize: 2000000,
+                            	//    uploadMode: 'instantly',
+                            	//    //uploadMode: 'useForm',
+                            	//    //uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + StrDescripcion,
+                            	//    uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + 1,
+                            	//    uploadedMessage: "Archivo cargado",
+                            	//    uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
+                            	//    onUploaded(e) {
 
-                                //        ConsultarAnexos();
-                                //        console.log(e);
+                            	//        ConsultarAnexos();
+                            	//        console.log(e);
 
-                                //        //const files = e.value;
-                                //        //if (files.length > 0) {
-                                //        //    //$('#selected-files .selected-item').remove();
-                                //        //    $.each(files, (i, file) => {
-                                //        //        const $selectedItem = $('<div />').addClass('selected-item');
-                                //        //        $selectedItem.append(
-                                //        //          $('<span />').html(`Name: ${file.name}<br/>`),
-                                //        //          $('<span />').html(`Size ${file.size} bytes<br/>`),
-                                //        //          $('<span />').html(`Type ${file.type}<br/>`),
-                                //        //          $('<span />').html(`Last Modified Date: ${file.lastModifiedDate}`),
-                                //        //        );
-                                //        //        $selectedItem.appendTo($('#selected-files'));
-                                //        //    });
-                                //        //    $('#selected-files').show();
-                                //        //} else { $('#selected-files').hide(); }
-                                //    },
-                                //},
+                            	//        //const files = e.value;
+                            	//        //if (files.length > 0) {
+                            	//        //    //$('#selected-files .selected-item').remove();
+                            	//        //    $.each(files, (i, file) => {
+                            	//        //        const $selectedItem = $('<div />').addClass('selected-item');
+                            	//        //        $selectedItem.append(
+                            	//        //          $('<span />').html(`Name: ${file.name}<br/>`),
+                            	//        //          $('<span />').html(`Size ${file.size} bytes<br/>`),
+                            	//        //          $('<span />').html(`Type ${file.type}<br/>`),
+                            	//        //          $('<span />').html(`Last Modified Date: ${file.lastModifiedDate}`),
+                            	//        //        );
+                            	//        //        $selectedItem.appendTo($('#selected-files'));
+                            	//        //    });
+                            	//        //    $('#selected-files').show();
+                            	//        //} else { $('#selected-files').hide(); }
+                            	//    },
+                            	//},
                             }
-	                    ],
-	                }],
-	            },
-	        },
-	        columns: [
+						],
+					}],
+				},
+			},
+			columns: [
                 {
-                    dataField: 'IdSeguridad',
-                    //caption: 'IdSeguridad',
-                    //dataType: 'number',
-                    dataType: 'string',
-                    //width: 30,
-                    //alignment: 'left',
-                    visible: false,
+                	dataField: 'IdSeguridad',
+                	//caption: 'IdSeguridad',
+                	//dataType: 'number',
+                	dataType: 'string',
+                	//width: 30,
+                	//alignment: 'left',
+                	visible: false,
                 },
                 {
-                    //dataField: 'idAnexo',
-                    caption: 'ID',
-                    dataType: 'number',
-                    width: 30,
-                    alignment: 'left',
-                    //width: "3%",
-                    visible: true,
-                    //allowFiltering: false,
-                    //allowSorting: false,
-                    cellTemplate: function (container, options) {
-                        idAnexo = (options.row.rowIndex + 1);
-                        //console.log(options.row.rowIndex);
-                        $('<div style=\"width: "100%"\">')
+                	//dataField: 'idAnexo',
+                	caption: 'ID',
+                	dataType: 'number',
+                	width: 30,
+                	alignment: 'left',
+                	//width: "3%",
+                	visible: true,
+                	//allowFiltering: false,
+                	//allowSorting: false,
+                	cellTemplate: function (container, options) {
+                		idAnexo = (options.row.rowIndex + 1);
+                		//console.log(options.row.rowIndex);
+                		$('<div style=\"width: "100%"\">')
                             .append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  style=\"width: 100%;" >' + idAnexo + '</label>'))
                             .appendTo(container);
-                    },
+                	},
                 },
                 {
-                    dataField: 'IntTransaccion',
-                    caption: 'Transacción',
-                    //disable: true,
-                    visible: false,
-                    //value: 'John Smith',
-                    dataType: 'number',
+                	dataField: 'IntTransaccion',
+                	caption: 'Transacción',
+                	visible: true,                	
+                	editCellTemplate: function (rowData, cellInfo) {
+                		return $("<div id='IntTransaccion'>").dxTextBox({                			
+                			readOnly: true,
+                			value: idTransaccion,
+                			onContentReady: function (e) {
+                				console.log("Prueba.....");
+                				cellInfo.setValue(txt_hgi_Documento_Transaccion);
+                			},
+                			
+                		});
+                	}
+                	
                 },
                 //{
                 //    dataField: 'IntDocumento',
@@ -4295,146 +4304,146 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 //    dataType: 'number',
                 //},
                 {
-                    dataField: 'IntDocumento',
-                    caption: 'Documento',
-                    disable: true,
-                    editCellTemplate: function (rowData, cellInfo) {
-                        return $("<div id='IntDocumento'>").dxNumberBox({
-                            value: numeroDocumento,
-                            //visible: false,
-                            readOnly: true,
-                            //disable: true,
-                            //disabled: cellInfo.item.disabled,
-                            onValueChanged: function (e) {
-                                cellInfo.setValue(e.value);
-                            },
-                            //onKeyUp: function (e) {
-                            //    if ($("#StrDescripcion_input").val() != '' && $("#StrDescripcion_input").val() != undefined) {
-                            //        console.log('Activar', $("#StrDescripcion_input").val());
+                	dataField: 'IntDocumento',
+                	caption: 'Documento',
+                	disable: true,
+                	editCellTemplate: function (rowData, cellInfo) {
+                		return $("<div id='IntDocumento'>").dxNumberBox({
+                			value: numeroDocumento,
+                			//visible: false,
+                			readOnly: true,
+                			//disable: true,
+                			//disabled: cellInfo.item.disabled,
+                			onContentReady: function (e) {
+                				cellInfo.setValue(txt_hgi_Documento);
+                			},
+                			//onKeyUp: function (e) {
+                			//    if ($("#StrDescripcion_input").val() != '' && $("#StrDescripcion_input").val() != undefined) {
+                			//        console.log('Activar', $("#StrDescripcion_input").val());
 
-                            //        // Habilitar botón para cargar anexos
-                            //        $('#StrArchivo').dxFileUploader({
-                            //            disabled: false,
-                            //        });
+                			//        // Habilitar botón para cargar anexos
+                			//        $('#StrArchivo').dxFileUploader({
+                			//            disabled: false,
+                			//        });
 
-                            //    } else {
-                            //        console.log('Desactivar', $("#StrDescripcion_input").val());
+                			//    } else {
+                			//        console.log('Desactivar', $("#StrDescripcion_input").val());
 
-                            //        // Deshabilitar botón para cargar anexos
-                            //        $('#StrArchivo').dxFileUploader({
-                            //            disabled: true,
-                            //        });
-                            //    }
-                            //},
-                            //inputAttr: {
-                            //    id: 'StrDescripcion_input',
-                            //},
-                        });
-                    }
+                			//        // Deshabilitar botón para cargar anexos
+                			//        $('#StrArchivo').dxFileUploader({
+                			//            disabled: true,
+                			//        });
+                			//    }
+                			//},
+                			//inputAttr: {
+                			//    id: 'StrDescripcion_input',
+                			//},
+                		});
+                	}
                 },
                 {
-                    dataField: 'StrArchivo',
-                    caption: 'Anexo',
-                    //dataType: 'string',
-                    cellTemplate(container, options) {
-                        $('<div><a href="' + options.value + '" target="_blank" title="Haz clic para ver el archivo">' + options.data.nombre_archivo + '</a>')
+                	dataField: 'StrArchivo',
+                	caption: 'Anexo',
+                	//dataType: 'string',
+                	cellTemplate(container, options) {
+                		$('<div><a href="' + options.value + '" target="_blank" title="Haz clic para ver el archivo">' + options.data.nombre_archivo + '</a>')
                             //.append($('<a>', { href: options.value }))
                             .appendTo(container);
-                    },
-                    editCellTemplate: function (rowData, cellInfo) {
-                        //console.log(rowData);
-                        //console.log(cellInfo);
-                        //console.log(cellInfo.item.label.text);
-                        //console.log(cellInfo.column.falseText);
-                        //console.log(cellInfo.editorOptions.label);                        
-                        return $("<div id='StrArchivo'>").dxFileUploader({
-                            //caption: '',
-                            multiple: false,
-                            accept: "[pdf]",
-                            allowedFileExtensions: ['.docx', '.jpg', '.png', '.jpeg', '.pdf'], // Specifies the allowed upload file extensions.
-                            uploadMode: "form",
-                            //uploadMode: 'instantly',
-                            //uploadMode: 'useForm',
-                            maxFileSize: 2000000,
-                            selectButtonText: 'Seleccionar archivo',
-                            labelText: 'o arrástrelo aquí',
-                            //value: cellInfo.value,                                                      
-                            //disabled: cellInfo.item.disabled,
-                            disabled: true,
-                            uploadedMessage: "Archivo actualizado con Exito",
-                            onValueChanged: function (e) {
-                                var files = e.value;
-                                var reader = new FileReader();
-                                reader.onloadend = function () {
-                                    cellInfo.setValue(reader.result);
-                                    //ArchivoCertificacionBancaria = reader.result;
-                                }
+                	},
+                	editCellTemplate: function (rowData, cellInfo) {
+                		//console.log(rowData);
+                		//console.log(cellInfo);
+                		//console.log(cellInfo.item.label.text);
+                		//console.log(cellInfo.column.falseText);
+                		//console.log(cellInfo.editorOptions.label);                        
+                		return $("<div id='StrArchivo'>").dxFileUploader({
+                			//caption: '',
+                			multiple: false,
+                			accept: "[pdf]",
+                			allowedFileExtensions: ['.docx', '.jpg', '.png', '.jpeg', '.pdf'], // Specifies the allowed upload file extensions.
+                			uploadMode: "form",
+                			//uploadMode: 'instantly',
+                			//uploadMode: 'useForm',
+                			maxFileSize: 2000000,
+                			selectButtonText: 'Seleccionar archivo',
+                			labelText: 'o arrástrelo aquí',
+                			//value: cellInfo.value,                                                      
+                			//disabled: cellInfo.item.disabled,
+                			disabled: true,
+                			uploadedMessage: "Archivo actualizado con Exito",
+                			onValueChanged: function (e) {
+                				var files = e.value;
+                				var reader = new FileReader();
+                				reader.onloadend = function () {
+                					cellInfo.setValue(reader.result);
+                					//ArchivoCertificacionBancaria = reader.result;
+                				}
 
-                                if (files) {
-                                    reader.readAsDataURL(files[0]);
-                                }
-                            },
-                            onKeyUp: function (e) {
-                                if ($("#StrArchivo_input").val() != '' && $("#StrArchivo_input").val() != undefined) {
-                                    $('#StrArchivo').dxFileUploader({
-                                        disabled: false,
-                                        
-                                        //    value: [],
-                                        //    //uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + StrDescripcion,
-                                        //    uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + 1,
-                                        //    uploadedMessage: "Archivo cargado",
-                                        //    uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
-                                        //    onUploaded(e) {
+                				if (files) {
+                					reader.readAsDataURL(files[0]);
+                				}
+                			},
+                			onKeyUp: function (e) {
+                				if ($("#StrArchivo_input").val() != '' && $("#StrArchivo_input").val() != undefined) {
+                					$('#StrArchivo').dxFileUploader({
+                						disabled: false,
 
-                                        //        ConsultarAnexos();
-                                        //        console.log(e);
+                						//    value: [],
+                						//    //uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + StrDescripcion,
+                						//    uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + 1,
+                						//    uploadedMessage: "Archivo cargado",
+                						//    uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
+                						//    onUploaded(e) {
 
-                                        
-                                    });
-                                } else {
-                                    console.log('Desactivar', $("#StrArchivo_input").val());
-                                }
-                            },
-                            inputAttr: {
-                                id: 'StrArchivo_input',
-                            },
-                        });
-                    }
-	            },
+                						//        ConsultarAnexos();
+                						//        console.log(e);
+
+
+                					});
+                				} else {
+                					console.log('Desactivar', $("#StrArchivo_input").val());
+                				}
+                			},
+                			inputAttr: {
+                				id: 'StrArchivo_input',
+                			},
+                		});
+                	}
+                },
                 {
-                    dataField: 'StrDescripcion',
-                    caption: 'Descripción',                    
-                    editCellTemplate: function (rowData, cellInfo) {
-                        return $("<div id='StrDescripcion'>").dxTextBox({
-                            //value: cellInfo.value,                                                      
-                            //disabled: cellInfo.item.disabled,
-                            placeholder: 'Ingresar descripción del archivo anexo',
-                            onValueChanged: function (e) {
-                                cellInfo.setValue(e.value);
-                            },
-                            onKeyUp: function (e) {
-                                if ($("#StrDescripcion_input").val() != '' && $("#StrDescripcion_input").val() != undefined) {
-                                    console.log('Activar', $("#StrDescripcion_input").val());
+                	dataField: 'StrDescripcion',
+                	caption: 'Descripción',
+                	editCellTemplate: function (rowData, cellInfo) {
+                		return $("<div id='StrDescripcion'>").dxTextBox({
+                			//value: cellInfo.value,                                                      
+                			//disabled: cellInfo.item.disabled,
+                			placeholder: 'Ingresar descripción del archivo anexo',
+                			onValueChanged: function (e) {
+                				cellInfo.setValue(e.value);
+                			},
+                			onKeyUp: function (e) {
+                				if ($("#StrDescripcion_input").val() != '' && $("#StrDescripcion_input").val() != undefined) {
+                					console.log('Activar', $("#StrDescripcion_input").val());
 
-                                    // Habilitar botón para cargar anexos
-                                    $('#StrArchivo').dxFileUploader({
-                                        disabled: false,
-                                    });
+                					// Habilitar botón para cargar anexos
+                					$('#StrArchivo').dxFileUploader({
+                						disabled: false,
+                					});
 
-                                } else {
-                                    console.log('Desactivar', $("#StrDescripcion_input").val());
+                				} else {
+                					console.log('Desactivar', $("#StrDescripcion_input").val());
 
-                                    // Deshabilitar botón para cargar anexos
-                                    $('#StrArchivo').dxFileUploader({
-                                        disabled: true,
-                                    });
-                                }
-                            },
-                            inputAttr: {
-                                id: 'StrDescripcion_input',
-                            },
-                        });
-                    }
+                					// Deshabilitar botón para cargar anexos
+                					$('#StrArchivo').dxFileUploader({
+                						disabled: true,
+                					});
+                				}
+                			},
+                			inputAttr: {
+                				id: 'StrDescripcion_input',
+                			},
+                		});
+                	}
                 },
                 //{
                 //    dataField: 'StrAyuda',
@@ -4443,10 +4452,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 //    //editorType: 'dxHtmlEditor',
                 //    visible: false,
                 //},
-	        ],
-            showBorders: true,
-	    });
-    }
+			],
+			showBorders: true,
+		});
+	}
 
 	//Limpia el formulario 
 	LimpiarDocumento = function () {
@@ -4458,7 +4467,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 
 		$("#BtnImprimirDocumentoLote").dxButton({
-		    visible: false
+			visible: false
 		});
 
 		$("#BtnDian").dxDropDownButton({
@@ -5785,7 +5794,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 
 
-    //Tecla Enter Transacciones = Carga transacción
+	//Tecla Enter Transacciones = Carga transacción
 	$scope.TeclaEnterDocumentoTransaccionesCtrl = function (codigo_transaccion, documento) {
 
 		if (Tecla_Enter_Transaccion) {
@@ -5798,18 +5807,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					//Coloco el tab de General activo--se debe validar ya que aun tiene un pequeño detalle
 					$("#tabs_documento_Ubicacion").removeClass("active");
 					$("#tabs_documento_content_Ubicacion").removeClass("active");
-					
-                    // Desactivar tab Anexos
+
+					// Desactivar tab Anexos
 					$("#tabs_documento_Anexos").removeClass("active");
 					$("#tabs_documento_content_Anexos").removeClass("active");
 
-				    // Ocultar tab Anexos
+					// Ocultar tab Anexos
 					$("#tabs_documento_Anexos").css("display", "none");
 
-				    // Limpiar dataGrid anexos
+					// Limpiar dataGrid anexos
 					ConsultarAnexos(codigo_transaccion, datos.ultimo_consecutivo);
 					//$("#gridAnexos").text("");
-				    //$("#gridAnexos").removeClass();					
+					//$("#gridAnexos").removeClass();					
 
 					$("#tabs_documento_General").addClass("active");
 					$("#tabs_documento_content_General").addClass("active");
@@ -5822,7 +5831,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					//if (datos.maneja_consecutivo) {
 					//$("#txtDocumento").val(datos.ultimo_consecutivo + 1); //datos.ultimo_consecutivo
 					//txt_hgi_Documento = datos.ultimo_consecutivo + 1;
-				    //}					
+					//}					
 
 					configuracion_transaccion_documento = datos;
 
