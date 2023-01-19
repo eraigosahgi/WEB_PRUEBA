@@ -1022,6 +1022,8 @@ namespace HGIWebApi.ApiControllers
 
                     // Validar estado Impresión en lote de documentos
                     permite_impresion_lote = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NoAplica.GetHashCode()) ? (transaccion.IntImpresionLote == 1) ? true : false : false,
+                    // Validar si transacción maneja anexos
+                    transaccion_maneja_anexo = (transaccion.IntManejaAnexos == 1) ? true : false,
                 };
 
                 //Respuesta exitosa

@@ -3552,9 +3552,33 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 
 
-	//LLenar Encabezado
+    //LLenar Encabezado = Cargar documento
 	function LlenarEncabezado_Documento(data) {
 
+	    // Anexos
+	    // Validar si transacción maneja Anexos
+	    if (data['IntTransaccion'] != '' && configuracion_transaccion_documento.transaccion_maneja_anexo == true) {
+	        // Habilitar pestaña Anexos
+	        $('#tabs_documento_Anexos').css("display", "block");
+	        //$('#tabs_documento_Anexos').attr('style', 'display: block;');
+
+	        // Desactivar tab Anexos
+	        $("#tabs_documento_Anexos").removeClass("active");
+	        $("#tabs_documento_content_Anexos").removeClass("active");
+
+	        // Cargar anexos
+	        if ( data['IntDocumento'] != '' ) {
+	            ConsultarAnexos( data['IntTransaccion'], data['IntDocumento'] );
+	        }
+	    } else {
+	        // Deshabilitar pestaña Anexos
+	        $('#tabs_documento_Anexos').css("display", "none");
+
+	        // Limpiar dataGrid Anexos
+	        var gridAnexos = $('#gridAnexos').dxDataGrid('instance');
+	        gridAnexos.option('dataSource', null);
+	        gridAnexos.refresh();
+	    }
 
 		try {
 			if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
@@ -4038,6 +4062,302 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			//GuardarEncabezado();
 		});
 	}
+
+    // Consultar anexos
+	function ConsultarAnexos(idTransaccion, numeroDocumento) {
+	    $('#gridAnexos').dxDataGrid({
+	        disabled: false,
+	        dataSource: DevExpress.data.AspNet.createStore({
+	            key: 'IdSeguridad',
+	            loadUrl: sessionStorage.getItem("RutaServicios") + 'Api/DocumentosAnexos/Consultar?transaccion=' + idTransaccion + '&documento=' + numeroDocumento + '',
+	            insertUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentosAnexos/Insertar',
+	            //uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + 1,
+	            //updateUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentacionApi/Actualizar',
+	            //deleteUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentacionApi/Eliminar',
+	            onBeforeSend(method, ajaxOptions) {
+	                ajaxOptions.headers = { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") }
+	            }
+	        }),
+	        //dataSource: datos,
+	        //height: 725,
+	        rowAlternationEnabled: true,
+	        showRowLines: true,
+	        showColumnLines: true,
+	        showBorders: true,
+	        //focusedRowEnabled: true,
+	        noDataText: "No se encontraron archivos anexos en la transacción.",
+	        filterRow: {
+	            visible: true,
+	            applyFilter: "auto"
+	        },
+	        headerFilter: {
+	            visible: true
+	        },
+	        paging: {
+	            pageSize: 10
+	        },
+	        pager: {
+	            showPageSizeSelector: true,
+	            allowedPageSizes: [10, 15, 20],
+	            showInfo: true
+	        },
+	        //onEditorPreparing: function (e) {
+	        //    console.log(e);
+	        //    if (e.dataField === "dxFileUploader" && e.parentType === "dataRow") {
+	        //        e.editorOptions.disabled = e.row.data && e.row.data.StrDescripcion === "";
+	        //    }
+	        //},
+	        //onValueChanged: function (data) {
+	        //onOptionChanged: function (e) {
+	        //    console.log(e);
+	        //    // Validar tipo de acción
+	        //    //if(e.name === "changedProperty") {
+	        //    if (e.name === "editing") {
+	        //        // handle the property change here
+	        //        descripcionAnexo = e.value[0].data ? e.value[0].data.StrDescripcion : null;
+	        //        if (descripcionAnexo !== null) {
+	        //            // your code here
+	        //            console.log(descripcionAnexo);
+
+	        //            // Habilitar botón para cargar archivo/anexo
+
+	        //        }
+	        //    }
+	        //}, 
+	        editing: {
+	            refreshMode: 'reshape',
+	            mode: 'popup',
+	            //mode: 'row',
+	            allowAdding: true,
+	            allowUpdating: true,
+	            allowDeleting: true,
+	            popup: {
+	                //title: 'Agregar archivo anexo a la transacción ' + idTransaccion,
+	                title: 'Detalles del archivo anexo',
+	                showTitle: true,
+	                width: 850,
+	                height: 325,
+	            },
+	            useIcons: true,
+	            texts: {
+	                addRow: "Subir archivo",
+	                cancelAllChanges: "Descartar",
+	                cancelRowChanges: "Cancelar",
+	                confirmDeleteTitle: 'Confirmar eliminación de archivo',
+	                confirmDeleteMessage: "Está a punto de eliminar este archivo y esta acción no se puede deshacer. <br></br>¿Está seguro de eliminarlo?",
+	                deleteRow: "Eliminar",
+	                editRow: "Editar",
+	                //saveAllChanges: "Guardar cambios",
+	                //saveRowChanges: "Guardar",
+	                //undeleteRow: "Recuperar",
+	                validationCancelChanges: "Cancelar cambios"
+	            },
+	            form: {
+	                labelLocation: 'top',
+	                elementAttr: {
+	                    id: "formAnexosId",
+	                    //class: "class-name"
+	                },
+	                items: [{
+	                    itemType: 'group',
+	                    colCount: 2,
+	                    colSpan: 2,
+	                    items: [                     
+                            {
+                                dataField: 'StrDescripcion',
+                                //title: 'Aja',
+                                caption: 'Descripción',
+                            },
+                            {
+                                dataField: 'StrArchivo',
+                                //labelText: false,
+                                editorType: 'dxFileUploader',
+                                //colSpan: 2,
+                                disable: true,
+                                //editorOptions: {
+                                //    selectButtonText: 'Seleccionar archivo',
+                                //    labelText: 'o arrástrelo aquí',
+                                //    multiple: false,
+                                //    //accept: '*',
+                                //    allowedFileExtensions: ['.docx', '.jpg', '.png', '.jpeg', '.pdf'], // Specifies the allowed upload file extensions.
+                                //    value: [],
+                                //    maxFileSize: 2000000,
+                                //    uploadMode: 'instantly',
+                                //    //uploadMode: 'useForm',
+                                //    //uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + StrDescripcion,
+                                //    uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + 1,
+                                //    uploadedMessage: "Archivo cargado",
+                                //    uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
+                                //    onUploaded(e) {
+
+                                //        ConsultarAnexos();
+                                //        console.log(e);
+
+                                //        //const files = e.value;
+                                //        //if (files.length > 0) {
+                                //        //    //$('#selected-files .selected-item').remove();
+                                //        //    $.each(files, (i, file) => {
+                                //        //        const $selectedItem = $('<div />').addClass('selected-item');
+                                //        //        $selectedItem.append(
+                                //        //          $('<span />').html(`Name: ${file.name}<br/>`),
+                                //        //          $('<span />').html(`Size ${file.size} bytes<br/>`),
+                                //        //          $('<span />').html(`Type ${file.type}<br/>`),
+                                //        //          $('<span />').html(`Last Modified Date: ${file.lastModifiedDate}`),
+                                //        //        );
+                                //        //        $selectedItem.appendTo($('#selected-files'));
+                                //        //    });
+                                //        //    $('#selected-files').show();
+                                //        //} else { $('#selected-files').hide(); }
+                                //    },
+                                //},
+                            }
+	                    ],
+	                }],
+	            },
+	        },
+	        columns: [
+                {
+                    dataField: 'IdSeguridad',
+                    //caption: 'IdSeguridad',
+                    //dataType: 'number',
+                    dataType: 'string',
+                    //width: 30,
+                    //alignment: 'left',
+                    visible: false,
+                },
+                {
+                    //dataField: 'idAnexo',
+                    caption: 'ID',
+                    dataType: 'number',
+                    width: 30,
+                    alignment: 'left',
+                    //width: "3%",
+                    visible: true,
+                    //allowFiltering: false,
+                    //allowSorting: false,
+                    cellTemplate: function (container, options) {
+                        idAnexo = (options.row.rowIndex + 1);
+                        //console.log(options.row.rowIndex);
+                        $('<div style=\"width: "100%"\">')
+                            .append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  style=\"width: 100%;" >' + idAnexo + '</label>'))
+                            .appendTo(container);
+                    },
+                },
+                {
+                    dataField: 'StrArchivo',
+                    caption: 'Anexo',
+                    //dataType: 'string',
+                    cellTemplate(container, options) {
+                        $('<div><a href="' + options.value + '" target="_blank" title="Haz clic para ver el archivo">' + options.data.nombre_archivo + '</a>')
+                            //.append($('<a>', { href: options.value }))
+                            .appendTo(container);
+                    },
+                    editCellTemplate: function (rowData, cellInfo) {
+                        //console.log(rowData);
+                        //console.log(cellInfo);
+                        //console.log(cellInfo.item.label.text);
+                        //console.log(cellInfo.column.falseText);
+                        //console.log(cellInfo.editorOptions.label);                        
+                        return $("<div id='StrArchivo'>").dxFileUploader({
+                            //caption: '',
+                            multiple: false,
+                            accept: "[pdf]",
+                            allowedFileExtensions: ['.docx', '.jpg', '.png', '.jpeg', '.pdf'], // Specifies the allowed upload file extensions.
+                            uploadMode: "form",
+                            //uploadMode: 'instantly',
+                            //uploadMode: 'useForm',
+                            maxFileSize: 2000000,
+                            selectButtonText: 'Seleccionar archivo',
+                            labelText: 'o arrástrelo aquí',
+                            //value: cellInfo.value,                                                      
+                            //disabled: cellInfo.item.disabled,
+                            disabled: true,
+                            uploadedMessage: "Archivo actualizado con Exito",
+                            onValueChanged: function (e) {
+                                var files = e.value;
+                                var reader = new FileReader();
+                                reader.onloadend = function () {
+                                    cellInfo.setValue(reader.result);
+                                    //ArchivoCertificacionBancaria = reader.result;
+                                }
+
+                                if (files) {
+                                    reader.readAsDataURL(files[0]);
+                                }
+                            },
+                            onKeyUp: function (e) {
+                                if ($("#StrArchivo_input").val() != '' && $("#StrArchivo_input").val() != undefined) {
+                                    $('#StrArchivo').dxFileUploader({
+                                        disabled: false,
+                                        
+                                        //    value: [],
+                                        //    //uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + StrDescripcion,
+                                        //    uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DocumentosAnexos/SubirAnexo?transaccion=" + idTransaccion + "&documento=" + numeroDocumento + "&descripcion=" + 1,
+                                        //    uploadedMessage: "Archivo cargado",
+                                        //    uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
+                                        //    onUploaded(e) {
+
+                                        //        ConsultarAnexos();
+                                        //        console.log(e);
+
+                                        
+                                    });
+                                } else {
+                                    console.log('Desactivar', $("#StrArchivo_input").val());
+                                }
+                            },
+                            inputAttr: {
+                                id: 'StrArchivo_input',
+                            },
+                        });
+                    }
+	            },
+                {
+                    dataField: 'StrDescripcion',
+                    caption: 'Descripción',                    
+                    editCellTemplate: function (rowData, cellInfo) {
+                        return $("<div id='StrDescripcion'>").dxTextBox({
+                            //value: cellInfo.value,                                                      
+                            //disabled: cellInfo.item.disabled,
+                            placeholder: 'Ingresar descripción del archivo anexo',
+                            onValueChanged: function (e) {
+                                cellInfo.setValue(e.value);
+                            },
+                            onKeyUp: function (e) {
+                                if ($("#StrDescripcion_input").val() != '' && $("#StrDescripcion_input").val() != undefined) {
+                                    console.log('Activar', $("#StrDescripcion_input").val());
+
+                                    // Habilitar botón para cargar anexos
+                                    $('#StrArchivo').dxFileUploader({
+                                        disabled: false,
+                                    });
+
+                                } else {
+                                    console.log('Desactivar', $("#StrDescripcion_input").val());
+
+                                    // Deshabilitar botón para cargar anexos
+                                    $('#StrArchivo').dxFileUploader({
+                                        disabled: true,
+                                    });
+                                }
+                            },
+                            inputAttr: {
+                                id: 'StrDescripcion_input',
+                            },
+                        });
+                    }
+                },
+                //{
+                //    dataField: 'StrAyuda',
+                //    caption: 'Ayuda',
+                //    dataType: 'string',
+                //    //editorType: 'dxHtmlEditor',
+                //    visible: false,
+                //},
+	        ],
+            showBorders: true,
+	    });
+    }
 
 	//Limpia el formulario 
 	LimpiarDocumento = function () {
@@ -5376,7 +5696,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 
 
-	//Tecla Enter Transacciones
+    //Tecla Enter Transacciones = Carga transacción
 	$scope.TeclaEnterDocumentoTransaccionesCtrl = function (codigo_transaccion, documento) {
 
 		if (Tecla_Enter_Transaccion) {
@@ -5389,6 +5709,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					//Coloco el tab de General activo--se debe validar ya que aun tiene un pequeño detalle
 					$("#tabs_documento_Ubicacion").removeClass("active");
 					$("#tabs_documento_content_Ubicacion").removeClass("active");
+					
+                    // Desactivar tab Anexos
+					$("#tabs_documento_Anexos").removeClass("active");
+					$("#tabs_documento_content_Anexos").removeClass("active");
+
+				    // Ocultar tab Anexos
+					$("#tabs_documento_Anexos").css("display", "none");
+
+				    // Limpiar dataGrid anexos
+					ConsultarAnexos(codigo_transaccion, datos.ultimo_consecutivo);
+					//$("#gridAnexos").text("");
+				    //$("#gridAnexos").removeClass();					
 
 					$("#tabs_documento_General").addClass("active");
 					$("#tabs_documento_content_General").addClass("active");

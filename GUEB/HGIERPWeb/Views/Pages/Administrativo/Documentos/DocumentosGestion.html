@@ -28,8 +28,22 @@
 	/*.row {
 		flex-wrap: nowrap;
 	}*/
-</style>
 
+    /* Anexos */
+    .dx-drawer-panel-content.dx-drawer-panel-content-initial,
+    .dx-widget.dx-filemanager-breadcrumbs {
+        display: none!important;
+    }
+    .dx-dialog-message {
+        font-size: 14px;
+    }
+    .dx-fileuploader-input-wrapper::before {
+        margin-top: -4px;
+    }
+    #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrArchivo"]{
+        display: none;
+    }
+</style>
 
 <div class="card" ng-app="app" ng-controller="DocumentosGestionController" id="DocumentosGestionController">
 
@@ -115,6 +129,7 @@
                         <ul class="nav nav-tabs">
                             <li class="nav-item"><a href="!#tabs_documento_content_General" id="tabs_documento_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
                             <li class="nav-item"><a href="!#tabs_documento_content_Ubicacion" id="tabs_documento_Ubicacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Ubicación</a></li>
+                            <li class="nav-item"><a href="!#tabs_documento_content_Anexos" id="tabs_documento_Anexos" class="nav-link border-right-0" data-toggle="tab" style="display: none;"><i class="icon-list3 mr-2"></i> Anexos</a></li>
                             <!--<li class="nav-item"><a href="!#Produccion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Producción</a></li>-->
                         </ul>
 
@@ -421,6 +436,47 @@
                                     </div>
 
                                 </div>
+
+                            </div>
+
+                            <!-- Anexos -->
+                            <div class="tab-pane p-0" id="tabs_documento_content_Anexos">
+
+                                <div class="dx-viewport demo-container">
+                                    <!--<div id="file-manager"></div>-->
+                                    <!--<div id="gestor_archivos_anexos"></div>-->
+                                    <div id="gridAnexos"></div>
+                                </div>
+
+                                <!--<div class="row" style="margin-bottom:0.2% !important">
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Moneda</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="CboDocumento_Moneda"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-5">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Cpto.Doc.Adicional</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="CboCptoDocAdicional"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Fecha 4</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtDocumento_Fecha4"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>-->
 
                             </div>
                         </div>

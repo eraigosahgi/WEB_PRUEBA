@@ -187,6 +187,7 @@
     <Content Include="AppScripts\Pages\Administracion\FormatosNet.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Causaciones.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocsElectronicosAdquiriente.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosAnexos.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosElectronicos.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosPago.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Herramientas\TomaFisica.js" />
@@ -288,6 +289,7 @@
     <Content Include="AppScripts\Services\Administrativo\Movimientos\Herramientas\SrvTomaFisica.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosDocAdicionalDIAN.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosNotasDIAN.js" />
+    <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocsAnexos.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocPagos.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentos.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosCausaciones.js" />
@@ -3554,7 +3556,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53325/</IISUrl>
+          <IISUrl>http://localhost:53330/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
