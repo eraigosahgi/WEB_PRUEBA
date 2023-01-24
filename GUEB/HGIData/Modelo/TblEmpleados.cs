@@ -124,6 +124,11 @@ namespace HGIData.Modelo
         public System.Guid IdSeguridad { get; set; }
         public int IntId { get; set; }
         public string StrSubActividad { get; set; }
+        public Nullable<short> IntIndentificacionAlterna { get; set; }
+        public string StrTipoIdBanco { get; set; }
+        public string StrIdentificacionBanco { get; set; }
+        public string StrTipoIDSeguridadSocial { get; set; }
+        public string StrIdentificacionSeguridadSocial { get; set; }
     
         public virtual TblCargos TblCargos { get; set; }
         public virtual TblCCosto TblCCosto { get; set; }

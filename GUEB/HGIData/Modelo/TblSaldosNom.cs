@@ -14,11 +14,11 @@ namespace HGIData.Modelo
     
     public partial class TblSaldosNom
     {
+        public string StrEmpleado { get; set; }
+        public string StrConcepto { get; set; }
         public short IntEmpresa { get; set; }
         public short IntAno { get; set; }
         public short IntPeriodo { get; set; }
-        public string StrEmpleado { get; set; }
-        public string StrConcepto { get; set; }
         public int IntDocumento { get; set; }
         public Nullable<decimal> IntSaldoAnterior { get; set; }
         public Nullable<decimal> IntIngresos { get; set; }

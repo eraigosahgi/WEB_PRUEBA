@@ -360,6 +360,7 @@ namespace HGIData.Modelo
         public short IntEditAlertaCasos { get; set; }
         public short IntEdadxFechaPago { get; set; }
         public bool IntActivoFijo { get; set; }
+        public int IntControlUVT { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

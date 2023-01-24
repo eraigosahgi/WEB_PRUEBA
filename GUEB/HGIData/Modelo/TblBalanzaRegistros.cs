@@ -14,9 +14,10 @@ namespace HGIData.Modelo
     
     public partial class TblBalanzaRegistros
     {
-        public string IntTransaccion { get; set; }
+        public string IntBodega { get; set; }
         public string StrEANDoc { get; set; }
         public string StrProducto { get; set; }
+        public System.DateTime DatFecha { get; set; }
         public decimal IntCantidad { get; set; }
         public bool IntFacturado { get; set; }
         public System.Guid IdSeguridad { get; set; }
