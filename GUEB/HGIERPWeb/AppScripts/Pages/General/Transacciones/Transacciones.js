@@ -6068,14 +6068,15 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     		$("#PnlFormatosTXT").show();
     	}
     	else {
-
+            $("#PnlFormatosTXT").show();
     		$("#TxtTransaccion_Formato").dxNumberBox({
     			visible: false,
     		});
 
     		$("#PnlFormatosTXT").hide();
     		$("#PnlFormatos").show();
-
+            
+            $("#PnlFormatosTXT").hide();
     	}
 
     }

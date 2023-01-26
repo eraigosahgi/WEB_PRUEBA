@@ -602,6 +602,10 @@
       <Project>{4c1f6a31-da22-4274-aafb-d158ed00c22a}</Project>
       <Name>HGICtrlUtilidades</Name>
     </ProjectReference>
+    <ProjectReference Include="..\HGIDataMigraciones\HGIDataMigraciones.csproj">
+      <Project>{D08AC494-ECE0-441E-A0ED-75F0A9D0F5B0}</Project>
+      <Name>HGIDataMigraciones</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGIData\HGIData.csproj">
       <Project>{deceb87a-7f0f-4a15-9df0-f1e4510cdd70}</Project>
       <Name>HGIData</Name>
@@ -640,7 +644,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:51130/</IISUrl>
+          <IISUrl>http://localhost:58000/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

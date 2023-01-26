@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Usuarios;
+﻿using FworkHgi;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -16,6 +17,7 @@ using System.Web.Configuration;
 using System.Web.Http;
 using WebApi.Jwt;
 using WebApi.Jwt.Filters;
+using static HGIDataMigraciones.Modelo.ModeloConexion;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -38,6 +40,32 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+				//************************				
+				//MigradorGenerico.ValidarCambios(respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos);
+
+				//if (1 == 1)
+				//{
+
+				//	Cl_VariablesGlobales.IdAplicativo = 23;
+				//	Cl_VariablesGlobales.IdNitEmpresa = respuesta_licenciamiento.TerceroIdentificacion;
+
+				//	Cl_VariablesGlobales.ServidorSQL = respuesta_licenciamiento.InfoServidor.Servidor;
+				//	Cl_VariablesGlobales.BaseDatosSql = respuesta_licenciamiento.InfoServidor.BaseDatos;
+
+				//	Cl_VariablesGlobales.UsrSql = respuesta_licenciamiento.InfoServidor.UsuarioBd;
+				//	Cl_VariablesGlobales.PwdSql = respuesta_licenciamiento.InfoServidor.ClaveBaseDatos;
+
+
+
+				//	//Despues de la migracion, se deben ejecutar Script adicionales
+				//	//Se crean las funciones, Vistas y Procedimientos almacenados					
+				//	Cl_FuncionesBD.CrearFuncionesBd();
+				//	Cl_FuncionesBD.CrearQryBd(true);
+				//	Cl_FuncionesBD.CrearSPBD();
+				//}
+				//************************
+
+
 				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
