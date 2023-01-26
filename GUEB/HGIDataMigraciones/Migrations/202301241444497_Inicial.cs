@@ -12,9 +12,9 @@
 				"dbo.cdr",
 				c => new
 				{
-					duration = c.Int(nullable: false),
-					billsec = c.Int(nullable: false),
-					amaflags = c.Int(nullable: false),
+					duration = c.Int(nullable: false, defaultValueSql: "(0)"),
+					billsec = c.Int(nullable: false, defaultValueSql: "(0)"),
+					amaflags = c.Int(nullable: false, defaultValueSql: "(0)"),
 					accountcode = c.String(nullable: false, maxLength: 20, unicode: false),
 					userfield = c.String(nullable: false, maxLength: 255, unicode: false),
 					uniqueid = c.String(nullable: false, maxLength: 32, unicode: false),
@@ -71,7 +71,7 @@
 				"dbo.DblTiposLiquidacionNom",
 				c => new
 				{
-					IntIdTipoLiquidacion = c.Short(nullable: false, defaultValue: 0),
+					IntIdTipoLiquidacion = c.Short(nullable: false, defaultValueSql: "(0)"),
 					StrDescripcion = c.String(maxLength: 50, unicode: false),
 				})
 				.PrimaryKey(t => t.IntIdTipoLiquidacion);
@@ -153,7 +153,7 @@
 					IntIdAccion = c.Int(nullable: false),
 					IntTipoAccion = c.String(maxLength: 1, fixedLength: true),
 					StrDescripcion = c.String(unicode: false),
-					IdSeguridad = c.Guid(nullable: false, defaultValueSql: "(newid())"),
+					IdSeguridad = c.Guid(nullable: false, defaultValueSql: "newid()"),
 				})
 				.PrimaryKey(t => t.IntIdAccion);
 
@@ -572,7 +572,7 @@
 				"dbo.TblBodegas",
 				c => new
 				{
-					IntIdBodega = c.String(nullable: false, maxLength: 50, unicode: false),
+					IntIdBodega = c.String(nullable: false, maxLength: 50, unicode: false, defaultValueSql: "('0')"),
 					StrBodega = c.String(maxLength: 50, unicode: false),
 					StrDireccion = c.String(maxLength: 50, unicode: false),
 					StrTelefono = c.String(maxLength: 50, unicode: false),
