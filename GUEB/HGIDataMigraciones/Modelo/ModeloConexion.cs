@@ -14293,6 +14293,12 @@ namespace HGIDataMigraciones.Modelo
 			modelBuilder.Entity<TmpTemporal>()
 				.Property(e => e.IntHoras)
 				.HasPrecision(17, 5);
+
+
+
+		
+			
 		}
+
 	}
 }

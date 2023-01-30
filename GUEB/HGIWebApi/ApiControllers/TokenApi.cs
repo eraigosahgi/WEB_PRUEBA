@@ -8,10 +8,13 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Security.Claims;
+using System.Text;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Configuration;
 using System.Web.Http;
@@ -24,6 +27,138 @@ namespace HGIWebApi.ApiControllers
 
 	public class TokenApiController : ApiController
 	{
+
+		[AllowAnonymous]
+		[HttpPost]
+		[Route("Api/CrearClienteNuevo")]
+		public HttpResponseMessage CrearClienteNuevo(TblEmpresas empresa)
+		{
+			try
+			{
+
+				string resultado = string.Format("Bienvenido {0}, pronto recibira un correo en la siguiente direccion {1}, con el que podra continuar con el proceso", empresa.StrEmpresa, empresa.StrMail);
+
+				var Tarea1 = TareaCrearCliente(empresa);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+			}
+		}
+
+		public async Task TareaCrearCliente(TblEmpresas empresa)
+		{
+			try
+			{
+				var Tarea = TareaCrearClienteAsyn(empresa);
+				await Task.WhenAny(Tarea);
+			}
+			catch (Exception excepcion)
+			{
+				throw excepcion;
+			}
+		}
+
+
+		public async Task TareaCrearClienteAsyn(TblEmpresas empresa)
+		{
+			await Task.Factory.StartNew(() =>
+			{
+
+				try
+				{
+
+					RespuestaLicenciaHappgi respuesta_licenciamiento = new RespuestaLicenciaHappgi();
+
+					InformacionServidor InfoServidor = new InformacionServidor();
+
+					InfoServidor.Servidor = @"DESAQA-PC\SQL2014";
+					InfoServidor.BaseDatos = string.Format("{0}{1}", empresa.StrEmpresa.Substring(0, 1), empresa.StrNit);
+					InfoServidor.UsuarioBd = "Hgi";
+					InfoServidor.ClaveBaseDatos = "Hgi";
+
+					List<Licencia> LicenciasRegistradas = new List<Licencia>();
+
+					Licencia Licencia = new Licencia();
+					Licencia.AplicacionCodigo = "23";
+					Licencia.EdicionAplicativo = 1;
+
+					LicenciasRegistradas.Add(Licencia);
+					respuesta_licenciamiento.LicenciasRegistradas = LicenciasRegistradas;
+					respuesta_licenciamiento.InfoServidor = InfoServidor;
+
+					MigradorGenerico.ValidarCambios(respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos);
+
+					Int32 aplicativo = Convert.ToInt32(respuesta_licenciamiento.LicenciasRegistradas[0].AplicacionCodigo);
+					int edicion = Convert.ToInt32(respuesta_licenciamiento.LicenciasRegistradas[0].EdicionAplicativo); ;
+					Cl_VariablesGlobales.IdAplicativo = aplicativo;
+					Cl_VariablesGlobales.IdNitEmpresa = respuesta_licenciamiento.TerceroIdentificacion;
+
+					Cl_VariablesGlobales.ServidorSQL = respuesta_licenciamiento.InfoServidor.Servidor;
+					Cl_VariablesGlobales.BaseDatosSql = respuesta_licenciamiento.InfoServidor.BaseDatos;
+
+					Cl_VariablesGlobales.UsrSql = respuesta_licenciamiento.InfoServidor.UsuarioBd;
+					Cl_VariablesGlobales.PwdSql = respuesta_licenciamiento.InfoServidor.ClaveBaseDatos;
+
+					//Despues de la migracion, se deben ejecutar Script adicionales
+					//Se crean las funciones, Vistas y Procedimientos almacenados					
+					Cl_FuncionesBD.CrearFuncionesBd();
+					Cl_FuncionesBD.CrearQryBd(true);
+					Cl_FuncionesBD.CrearSPBD();
+
+					ModeloAutenticacion authentication = new ModeloAutenticacion(respuesta_licenciamiento.TerceroIdentificacion, respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos, aplicativo, edicion, "admin", MotorBd.Sql, true, respuesta_licenciamiento.IP);
+
+					
+					
+
+					string RutaPlataformaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+
+					AutenticacionParametros autenticacion_parametros = new AutenticacionParametros();
+					autenticacion_parametros.RutaPlataformaServicios = RutaPlataformaServicios;
+
+					authentication.App_Parametros = autenticacion_parametros;
+
+					string ClaveAdmin = CrearClaveDinamica();
+
+					Ctrl_Usuarios _ctrl = new Ctrl_Usuarios(authentication);
+					_ctrl.ConfiguracionInicial(respuesta_licenciamiento, empresa, "admin", ClaveAdmin);
+
+					string RutaPlataformaWeb = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
+
+					_ctrl.CorreoBienvenida(empresa.StrNit, "admin", RutaPlataformaWeb, "tic@hgi.com.co", ClaveAdmin);
+
+				}
+				catch (Exception excepcion)
+				{
+					throw excepcion;
+				}
+			});
+
+		}
+
+		/// <summary>
+		/// Crear contrase;a segura para el primer inicio 
+		/// </summary>
+		/// <returns></returns>
+		public string CrearClaveDinamica()
+		{
+			Random rdn = new Random();
+			string caracteres = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890%$#@";
+			int longitud = caracteres.Length;
+			char letra;
+			int longitudContrasenia = 10;
+			string contraseniaAleatoria = string.Empty;
+			for (int i = 0; i < longitudContrasenia; i++)
+			{
+				letra = caracteres[rdn.Next(longitud)];
+				contraseniaAleatoria += letra.ToString();
+			}
+
+			return contraseniaAleatoria;
+		}
+
 		/// <summary>
 		/// Método Autenticar para uso interno (aplicaciones propias de HGI SAS)
 		/// </summary>
@@ -41,30 +176,8 @@ namespace HGIWebApi.ApiControllers
 			try
 			{
 				//************************				
-				//MigradorGenerico.ValidarCambios(respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos);
-
-				//if (1 == 1)
-				//{
-
-				//	Cl_VariablesGlobales.IdAplicativo = 23;
-				//	Cl_VariablesGlobales.IdNitEmpresa = respuesta_licenciamiento.TerceroIdentificacion;
-
-				//	Cl_VariablesGlobales.ServidorSQL = respuesta_licenciamiento.InfoServidor.Servidor;
-				//	Cl_VariablesGlobales.BaseDatosSql = respuesta_licenciamiento.InfoServidor.BaseDatos;
-
-				//	Cl_VariablesGlobales.UsrSql = respuesta_licenciamiento.InfoServidor.UsuarioBd;
-				//	Cl_VariablesGlobales.PwdSql = respuesta_licenciamiento.InfoServidor.ClaveBaseDatos;
-
-
-
-				//	//Despues de la migracion, se deben ejecutar Script adicionales
-				//	//Se crean las funciones, Vistas y Procedimientos almacenados					
-				//	Cl_FuncionesBD.CrearFuncionesBd();
-				//	Cl_FuncionesBD.CrearQryBd(true);
-				//	Cl_FuncionesBD.CrearSPBD();
-				//}
+				MigradorGenerico.ValidarCambios(respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos);
 				//************************
-
 
 				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
 

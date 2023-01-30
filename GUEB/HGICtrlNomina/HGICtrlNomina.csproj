@@ -46,7 +46,7 @@
     </Reference>
     <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\HGInetERP\RamaV2022.3\HGIErp\bin\Debug\HGIErp.dll</HintPath>
+      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
     </Reference>
     <Reference Include="HGInetControladores, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>

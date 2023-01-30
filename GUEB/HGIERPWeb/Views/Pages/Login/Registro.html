@@ -1,0 +1,234 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<head>
+		<title>Happgi</title>
+
+
+		<!--Plantilla-->
+
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+
+		<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
+		<link href="../../../../global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
+		<link href="../../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+		<link href="../../../assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
+		<link href="../../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
+		<link href="../../../assets/css/components.min.css" rel="stylesheet" type="text/css">
+		<link href="../../../assets/css/colors.min.css" rel="stylesheet" type="text/css">
+		<link href="../../../assets/css/style_happgi.css" rel="stylesheet" />
+		<link href="../../../assets/css/dx_happgi.css" rel="stylesheet" />
+
+		<script src="../../../../global_assets/js/main/jquery.min.js"></script>
+		<script src="../../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
+		<script src="../../../../global_assets/js/plugins/loaders/blockui.min.js"></script>
+		<script src="../../../../global_assets/js/plugins/ui/slinky.min.js"></script>
+
+
+		<script src="../../../../global_assets/js/plugins/visualization/d3/d3.min.js"></script>
+		<script src="../../../../global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
+		<script src="../../../../global_assets/js/plugins/forms/styling/switchery.min.js"></script>
+		<script src="../../../../global_assets/js/plugins/ui/moment/moment.min.js"></script>
+		<script src="../../../../global_assets/js/plugins/pickers/daterangepicker.js"></script>
+		<script src="../../../../global_assets/js/plugins/notifications/sweet_alert.min.js"></script>
+
+
+		<script src="../../../../global_assets/js/demo_pages/dashboard.js"></script>
+		<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/streamgraph.js"></script>
+		<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/sparklines.js"></script>
+		<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/lines.js"></script>
+		<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/areas.js"></script>
+		<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/donuts.js"></script>
+		<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bars.js"></script>
+		<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
+		<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
+		<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
+
+
+		<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />
+		<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.carmine.css" />
+		<link href="../../../Content/dx.common.css" rel="stylesheet" />
+		<link href="../../../Content/dx.carmine.css" rel="stylesheet" />
+		<script src="../../../assets/js/jquery.min.js"></script>
+
+
+		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.2/jszip.min.js"></script>
+		<!--<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>-->
+		<script src="../../../Scripts/dx.all.js"></script>
+		<!--<script src="https://cdn3.devexpress.com/jslib/19.1.6/js/localization/dx.messages.es.js"></script>-->
+
+
+		<script src="../../../AppScripts/Config.js?vjs2020710"></script>
+		<script src="../../../AppScripts/Services/Interceptor.js?vjs2020710"></script>
+		<script src="../../../AppScripts/Pages/Login/Registro.js?vjs2020710"></script>
+		<script src="../../../AppScripts/Services/General/SrvComboTabla.js?vjs2020710"></script>
+		<script src="../../../AppScripts/Services/Registro/SrvLicenciamiento.js?vjs2020710"></script>
+		<script src="../../../AppScripts/Services/Login/SrvAutenticacion.js?vjs2020710"></script>
+		<script src="../../../AppScripts/Services/Login/SrvRestablecerClave.js?vjs2020710"></script>
+		<script src="../../../AppScripts/Services/General/Usuarios/SrvUsuarios.js?vjs2020710"></script>
+
+		<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q9FGDP5NN"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+
+			gtag('config', 'G-8Q9FGDP5NN');
+		</script>
+
+	</head>
+</head>
+<body style="background:url(../../../assets/img/FondoLogin.jpg); no-repeat; background-size: unset; -moz-background-size: cover; -webkit-background-size: cover; -o-background-size: cover;" ng-app="app_registro" ng-controller="GestionRegistroController">
+
+
+	<div id="wait" style="display: none; z-index: 9999;">
+		<div class="modal" style="opacity: 0.4; display: block;"></div>
+		<div>
+			<img class="divImgLoading" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;" src="../../../assets/img/Loading.gif" />
+		</div>
+	</div>
+
+	<!-- Page content -->
+	<div class="">
+
+		<!-- Main content -->
+		<div  style="padding-top:5%;">
+
+			
+
+			<!-- Content area -->
+			<div class="col-md-6 offset-3">
+
+				<form id="frmRegistro">
+					<div class="card">
+
+						<div class="text-center mb-3" style="margin-top:20px; margin:20px">
+							<img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="margin-left: 15%; margin-right: 15%;" />
+							<h5 class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Datos del Registro</font></font></h5>
+							<hr />
+						</div>
+
+						
+						<div style="padding:10px">
+
+
+
+
+							<!--Pestañas General y Tercero para Happgi Plus en el aplicativo de Happgi Nómina-->
+							
+
+
+
+							<div class="row">
+								<div class="col-md-6">
+
+									<div class="dx-field">
+										<div class="dx-field-label">Identificación <span class="text-danger" style="margin-left:1%">*</span></div>
+										<div class="dx-field-value">
+											<div id="txtRegistro_Identificacion"></div>
+										</div>
+									</div>
+
+									<div class="dx-field">
+										<div class="dx-field-label">Tipo de Identificación <span class="text-danger" style="margin-left:1%">*</span></div>
+										<div class="dx-field-value">
+											<div id="txtRegistro_Tipo_Id"></div>
+										</div>
+									</div>
+
+
+									<div class="dx-field">
+										<div class="dx-field-label">Dirección</div>
+										<div class="dx-field-value">
+											<div id="txtRegistro_Direccion"></div>
+										</div>
+									</div>
+
+									<div class="dx-field">
+										<div class="dx-field-label">Tipo Persona<span class="text-danger" style="margin-left:1%">*</span></div>
+										<div class="dx-field-value">
+											<div id="txtRegistro_Tipo_Persona"></div>
+										</div>
+									</div>
+
+
+								</div>
+
+								<div class="col-md-6">
+
+									<div class="dx-field">
+										<div class="dx-field-label">Nombre o Razón social<span class="text-danger" style="margin-left:1%">*</span></div>
+										<div class="dx-field-value">
+											<div id="txtRegistro_Razon_Social"></div>
+										</div>
+									</div>
+
+
+									<div class="dx-field">
+										<div class="dx-field-label">Email<span class="text-danger" style="margin-left:1%">*</span></div>
+										<div class="dx-field-value">
+											<div id="txtRegistro_Email"></div>
+										</div>
+									</div>
+
+									<div class="dx-field">
+										<div class="dx-field-label">Teléfono<span class="text-danger" style="margin-left:1%">*</span></div>
+										<div class="dx-field-value">
+											<div id="txtRegistro_Telefono"></div>
+										</div>
+									</div>
+
+								</div>
+
+							</div>
+
+						</div>
+
+
+						<div id="summary_Registros" style="padding-left:20px"></div>
+						<div class="dx-field">
+							<div class="col-md-12 text-right" style="z-index: 9; ">
+								<div id="BtnCancelarRegistro"></div>
+								<div id="BtnGuardarRegistro"></div>
+							</div>
+						</div>
+						<br />
+						<br />
+					</div>
+				</form>
+
+			</div>
+			<!-- /content area -->
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+
+	<div class="goog-te-spinner-pos"><div class="goog-te-spinner-animation"><svg xmlns="http://www.w3.org/2000/svg" class="goog-te-spinner" width="96px" height="96px" viewBox="0 0 66 66"><circle class="goog-te-spinner-path" fill="none" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="30"></circle></svg></div></div>
+
+
+
+
+
+
+
+
+
+
+
+	<div id="panelfondo" style="opacity: 0.4; "></div>
+
+
+
+</body>
+
+</html>

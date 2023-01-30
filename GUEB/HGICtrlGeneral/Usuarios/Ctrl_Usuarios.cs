@@ -1,4 +1,5 @@
 ﻿using HGICtrlGeneral.Administrativo;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Correos;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
@@ -86,6 +87,70 @@ namespace HGICtrlGeneral.Usuarios
 			{
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
+		}
+
+		/// <summary>
+		/// Crea la configuracion Inicial del usuario
+		/// </summary>
+		/// <returns></returns>
+		public bool ConfiguracionInicial(RespuestaLicenciaHappgi respuesta_licencia_happgi, TblEmpresas empresa, string usuario_login, string ClaveAdmin)
+		{
+
+			string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
+			string archivo_ayuda = string.Empty;
+			string sql_script = string.Empty;
+
+			archivo_ayuda = string.Format(@"{0}\Diccionarios\Script_Inicial.sql", raiz);
+			StreamReader reader2 = new StreamReader(archivo_ayuda, Encoding.Default);
+			sql_script = reader2.ReadToEnd();
+			try
+			{
+				if (!string.IsNullOrEmpty(sql_script))
+				{
+					context.Database.ExecuteSqlCommand(sql_script);
+
+					Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+					TblEmpresas Empresa_Base = new TblEmpresas();
+					Empresa_Base = _empresa.Consultar().FirstOrDefault();
+
+					Empresa_Base.IdSeguridad = Guid.NewGuid();
+					Empresa_Base.StrNit = empresa.StrNit;
+					Empresa_Base.StrEmpresa = empresa.StrEmpresa;
+					Empresa_Base.StrTipoId = empresa.StrTipoId;
+					Empresa_Base.StrMail = empresa.StrMail;
+					Empresa_Base.StrDireccion = empresa.StrDireccion;
+					Empresa_Base.StrTelefono = empresa.StrTelefono;
+					Empresa_Base.IntTipoPersona = empresa.IntTipoPersona;
+
+					_empresa.Actualizar(Empresa_Base);
+
+					//Actualizar Periodo Administrativo Luego se debe mirar las validaciones para nomina y contable
+					if (Convert.ToInt32(respuesta_licencia_happgi.LicenciasRegistradas[0].AplicacionCodigo) == 23)
+					{
+						Ctrl_Calendario _ctrl = new Ctrl_Calendario(autenticacion);
+						TblCalendarioAdm CalendarioAdm = new TblCalendarioAdm();
+						CalendarioAdm = _ctrl.Consultar().FirstOrDefault();
+						_ctrl.Actualizar(CalendarioAdm, Convert.ToInt16(DateTime.Now.Year), Convert.ToInt16(DateTime.Now.Month));
+
+						TblUsuarios usuario = new TblUsuarios();
+						usuario = Consultar(usuario_login);
+						usuario.IntAnoAd = Convert.ToInt16(DateTime.Now.Year);
+						usuario.IntPeriodoAd = Convert.ToInt16(DateTime.Now.Month);
+						usuario.StrMail = empresa.StrMail;
+						usuario.StrClave = Cl_Seguridad.Encripta(ClaveAdmin);
+						Actualizar(usuario);
+					}
+
+					return true;
+				}
+				reader2.Close();
+			}
+			catch (Exception ex)
+			{
+				reader2.Close();
+				return false;
+			}
+			return false;
 		}
 
 		/// <summary>
@@ -202,84 +267,84 @@ namespace HGICtrlGeneral.Usuarios
 			}
 		}
 
-        #region UsuariosConectados
-        public List<TblUsuarios> UsuariosConectadosAd(string StrIdUsuario)
-        {
-            try
-            {
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
-                                      && (item.IntEstadoAd == 1)
-                                      select item).ToList();
+		#region UsuariosConectados
+		public List<TblUsuarios> UsuariosConectadosAd(string StrIdUsuario)
+		{
+			try
+			{
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where !item.StrIdUsuario.Equals(StrIdUsuario)
+									  && (item.IntEstadoAd == 1)
+									  select item).ToList();
 
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
 
-        public List<TblUsuarios> UsuariosConectadosCo(string StrIdUsuario)
-        {
-            try
-            {
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
-                                      && (item.IntEstadoCo == 1)
-                                      select item).ToList();
+		public List<TblUsuarios> UsuariosConectadosCo(string StrIdUsuario)
+		{
+			try
+			{
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where !item.StrIdUsuario.Equals(StrIdUsuario)
+									  && (item.IntEstadoCo == 1)
+									  select item).ToList();
 
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
 
-        public List<TblUsuarios> UsuariosConectadosNo(string StrIdUsuario)
-        {
-            try
-            {
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
-                                      && (item.IntEstadoNo == 1)
-                                      select item).ToList();
+		public List<TblUsuarios> UsuariosConectadosNo(string StrIdUsuario)
+		{
+			try
+			{
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where !item.StrIdUsuario.Equals(StrIdUsuario)
+									  && (item.IntEstadoNo == 1)
+									  select item).ToList();
 
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
 
-        public List<TblUsuarios> UsuariosConectadosPo(string StrIdUsuario)
-        {
-            try
-            {
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
-                                      && (item.IntEstadoPo == 1)
-                                      select item).ToList();
+		public List<TblUsuarios> UsuariosConectadosPo(string StrIdUsuario)
+		{
+			try
+			{
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where !item.StrIdUsuario.Equals(StrIdUsuario)
+									  && (item.IntEstadoPo == 1)
+									  select item).ToList();
 
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
 
 
-        #endregion
+		#endregion
 
-        /// <summary>
-        /// Obtiene el modo contable segun la empresa contable en la que este el usuario
-        /// </summary>
-        /// <param name="usuario"></param>
-        /// <returns>entero que indica: 0-PCGA ó 1-NIIF</returns>
-        public int modo_contable(TblUsuarios usuario)
+		/// <summary>
+		/// Obtiene el modo contable segun la empresa contable en la que este el usuario
+		/// </summary>
+		/// <param name="usuario"></param>
+		/// <returns>entero que indica: 0-PCGA ó 1-NIIF</returns>
+		public int modo_contable(TblUsuarios usuario)
 		{
 
 			if (usuario == null)
@@ -308,6 +373,108 @@ namespace HGICtrlGeneral.Usuarios
 		#endregion
 
 		#region Solicitudes
+
+		/// <summary>
+		/// Proceso para enviar correos de bienvenida al crear el cliente
+		/// </summary>
+		/// <param name="empresa_identificacion"></param>
+		/// <param name="usuario_codigo"></param>
+		/// <param name="url_plataforma"></param>
+		/// <param name="destinatario_defecto"></param>
+		/// <returns></returns>
+		public TblUsuarios CorreoBienvenida(string empresa_identificacion, string usuario_codigo, string url_plataforma, string destinatario_defecto, string ClaveAdmin)
+		{
+			try
+			{
+				TblUsuarios datos_usuario = Consultar(usuario_codigo);
+
+				if (datos_usuario == null)
+					throw new ApplicationException("El usuario no ha sido encontrado.");
+
+				if (datos_usuario.IntEstadoUsuario == 0)
+					throw new ApplicationException("El usuario se encuentra inactivo.");
+
+
+				datos_usuario.IdSeguridad = Guid.NewGuid();
+				datos_usuario.DatFechaSeguridad = Cl_Fecha.GetFecha();
+
+				TblUsuarios datos_nuevos = Actualizar(datos_usuario);
+
+				Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas datos_empresa = controlador_empresa.Consultar(datos_usuario.IntEmpresaAd);
+
+				//Si el usuario no tiene correo, entonces se busca el de la ultima empresa logeada, o la empresa en la que se registro el usuario
+				if (string.IsNullOrEmpty(datos_usuario.StrMail))
+				{
+
+					if (datos_empresa == null)
+					{
+						//Si no consigue ninguna empresa(muy improbable)
+						throw new ApplicationException("Verifique los datos e intente nuevamente.");
+					}
+					else
+					{
+						if (string.IsNullOrEmpty(datos_empresa.StrMail))
+						{
+							//Si la empresa tampoco tiene Email.(muy improbable)
+							throw new ApplicationException("No existen correos para poder recuperar esta contraseña.");
+						}
+						else
+						{
+							//Se asigna el correo de la empresa al correo del usuario pero para continuar con el proceso ya que este correo no queda guardado en el usuario.
+							datos_usuario.StrMail = datos_empresa.StrMail;
+						}
+					}
+
+				}
+
+				string ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_bienvenida.html");
+
+
+				url_plataforma = string.Format("{0}", url_plataforma);
+
+				if (!string.IsNullOrWhiteSpace(ruta_plantilla_html))
+				{
+					FileInfo file = new FileInfo(ruta_plantilla_html);
+
+					string contenido_html = file.OpenText().ReadToEnd();
+
+					if (file != null)
+					{
+						contenido_html = contenido_html.Replace("{UsuarioNombre}", datos_empresa.StrEmpresa);
+						contenido_html = contenido_html.Replace("{IdentificacionEmpresa}", datos_empresa.StrNit);
+						contenido_html = contenido_html.Replace("{ClaveAdmin}", ClaveAdmin);
+						contenido_html = contenido_html.Replace("{UrlBienvenida}", string.Format("{0}/Views/Pages/Login/Autenticacion.html", url_plataforma));
+
+						string asunto_envio = "Correo de Bienvenida";
+
+						List<DestinatarioEmail> lista_destinatario = new List<DestinatarioEmail>();
+						DestinatarioEmail destinatario = new DestinatarioEmail();
+						destinatario.Email = datos_nuevos.StrMail;
+						destinatario.Nombre = datos_nuevos.StrNombre;
+						destinatario.Tipo = TipoDestinatario.Para;
+
+						lista_destinatario.Add(destinatario);
+
+						Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
+						ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, null, true, destinatario_defecto);
+					}
+				}
+				else
+					throw new ApplicationException("No se encontró una plantilla para el envio del mail.");
+
+				return datos_usuario;
+			}
+			catch (ExcepcionHgi excepcion)
+			{
+				throw excepcion;
+			}
+			catch (Exception e)
+			{
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error en la solicitud.");
+				throw excepcion;
+			}
+		}
 
 		/// <summary>
 		/// Realiza el proceso de solicitud de base de datos, creando un id de seguridad, una fecha y enviando un mail con el link de acceso.
@@ -406,6 +573,9 @@ namespace HGICtrlGeneral.Usuarios
 				throw excepcion;
 			}
 		}
+
+
+
 
 
 		/// <summary>
@@ -534,8 +704,8 @@ namespace HGICtrlGeneral.Usuarios
 
 				//Luego asignamos los datos que deseamos actualizar
 				objeto_retorno.StrMail = objeto.StrMail;
-                objeto_retorno.StrVendedor = objeto.StrVendedor;
-                objeto_retorno.StrNombre = objeto.StrNombre;
+				objeto_retorno.StrVendedor = objeto.StrVendedor;
+				objeto_retorno.StrNombre = objeto.StrNombre;
 				objeto_retorno.IntEstadoUsuario = objeto.IntEstadoUsuario;
 
 				//Si la clave cifrada es distinta a la clave actual, entonces tomamos la clave actual y la ciframos.
