@@ -195,7 +195,7 @@ namespace WebApi.Jwt
 						ctrl_usuario.Actualizar(datos_usuarios);
 
 						//Proceso para validar la existencia de la empresa asociada al usuario según el modulo.
-						TblEmpresas empresa_usuario = ctrl_empresas.Consultar(empresa_actual_modulo);					
+						TblEmpresas empresa_usuario = ctrl_empresas.Consultar(empresa_actual_modulo);
 
 						if (empresa_usuario == null)
 							respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.ERROR_EMPRESA_INEXISTENTE, new Exception(string.Format("No se encontró registrada la empresa {0} asociada al usuario para {1}.", empresa_actual_modulo, licencia_autenticacion.AplicacionDescripcion)));
@@ -249,8 +249,12 @@ namespace WebApi.Jwt
 						item.StrMoneda,
 						Aplicacion = licencia_autenticacion.AplicacionCodigo,
 						DescripcionPeriodoNomia = (licencia_autenticacion.AplicacionCodigo == "25") ? Cl_Versiones.DetallesPeriodoNomina(empresa_actual_modulo, authentication.BD_Servidor, authentication.BD_Nombre, authentication.BD_Usuario, authentication.BD_Clave, authentication.App_Usuario, anyo_actual_modulo, periodo_actual_modulo) : string.Empty,
-						FechaIPeriodo = (Modulo == 25) ? datos_calendario_nom.DatFechaInicial : datos_calendario_ad.DatFechaInicial,
-						FechaFPeriodo = (Modulo == 25) ? datos_calendario_nom.DatFechaFinal : datos_calendario_ad.DatFechaFinal
+
+						FechaIPeriodo = (Modulo == 25) ? ((datos_calendario_nom != null) ? datos_calendario_nom.DatFechaInicial : Cl_Fecha.GetFecha()) :
+						((datos_calendario_ad != null) ? datos_calendario_ad.DatFechaInicial : Cl_Fecha.GetFecha()),
+
+						FechaFPeriodo = (Modulo == 25) ? ((datos_calendario_nom != null) ? datos_calendario_nom.DatFechaFinal : Cl_Fecha.GetFecha()) :
+						((datos_calendario_ad != null) ? datos_calendario_ad.DatFechaFinal : Cl_Fecha.GetFecha()),
 					}));
 
 					respuesta_token.DatosUsuario = json_usuario;
