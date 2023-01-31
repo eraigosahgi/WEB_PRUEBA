@@ -36,24 +36,22 @@ namespace HGICtrlGeneral.Usuarios
 				//Obtengo los datos de la tabla para crear el Menu            
 				var DatosMenu = _opiones.ConsultarPorUsuario(Usuario);
 
+				////objeto_ayuda
+				//#region Ayuda
+				//try
+				//{
 
+				//	ModeloAutenticacion auth = ObtenerModeloAyuda();
+				//	Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
+				//	lista_objeto_ayuda = ctrl_ayuda.Consultar();
 
-				//objeto_ayuda
-				#region Ayuda
-				try
-				{
-				
-					ModeloAutenticacion auth = ObtenerModeloAyuda();
-					Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
-					lista_objeto_ayuda = ctrl_ayuda.Consultar();
-					
-				}
-				catch (Exception ex)
-				{
-					string s = ex.Message;
-				}
-				#endregion
-				//***************
+				//}
+				//catch (Exception ex)
+				//{
+				//	string s = ex.Message;
+				//}
+				//#endregion
+				////***************
 
 
 				List<ObjMenu> ListMenu = new List<ObjMenu>();
