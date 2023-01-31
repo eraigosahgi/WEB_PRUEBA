@@ -44,15 +44,15 @@ namespace WebApi.Jwt
 			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
 			try
-			{
+			{				
 				if (almacenar_licencia)
 				{
 					try
-					{
-						string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
-						string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
-						string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, empresa_identificacion);
-						Cl_ValidacionesLicencia.AlmacenarLicencia(ruta_licencia, ruta_licencia_completa, respuesta_licenciamiento);
+					{						
+						string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");						
+						string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");						
+						string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, empresa_identificacion);						
+						Cl_ValidacionesLicencia.AlmacenarLicencia(ruta_licencia, ruta_licencia_completa, respuesta_licenciamiento);						
 					}
 					catch (Exception)
 					{
@@ -92,12 +92,12 @@ namespace WebApi.Jwt
 					Licencia licencia_autenticacion = new Licencia();
 
 					if (string.IsNullOrWhiteSpace(codigo_app))
-					{
-						licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.Where(x => x.Notificacion.Codigo == NotificacionCodigo.OK).FirstOrDefault();
+					{						
+						licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.Where(x => x.Notificacion.Codigo == NotificacionCodigo.OK).FirstOrDefault();						
 					}
 					else
-					{
-						licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.Where(x => x.AplicacionCodigo.Equals(codigo_app)).FirstOrDefault();
+					{						
+						licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.Where(x => x.AplicacionCodigo.Equals(codigo_app)).FirstOrDefault();						
 						if (licencia_autenticacion.Notificacion.Codigo != NotificacionCodigo.OK)
 							throw new ApplicationException(licencia_autenticacion.Notificacion.Mensaje);
 					}
@@ -107,9 +107,8 @@ namespace WebApi.Jwt
 
 					ModeloAutenticacion authentication = new ModeloAutenticacion(empresa_identificacion, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt32(licencia_autenticacion.AplicacionCodigo), licencia_autenticacion.EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
 
-					Ctrl_Usuarios ctrl_usuario = new Ctrl_Usuarios(authentication);
-					TblUsuarios datos_usuarios = ctrl_usuario.Consultar(usuario_codigo, usuario_clave);
-
+					Ctrl_Usuarios ctrl_usuario = new Ctrl_Usuarios(authentication);					
+					TblUsuarios datos_usuarios = ctrl_usuario.Consultar(usuario_codigo, usuario_clave);					
 					if (datos_usuarios == null)
 						throw new ApplicationException("Usuario o clave incorrectos.");
 
@@ -123,8 +122,8 @@ namespace WebApi.Jwt
 					short Modulo = Convert.ToInt16(licencia_autenticacion.AplicacionCodigo);
 
 					///*********************************
-					//obtenemos los usuarios conectados
-					var numero_usuarios_conectados = ctrl_usuario.NumUsuariosConectados(usuario_codigo);
+					//obtenemos los usuarios conectados					
+					var numero_usuarios_conectados = ctrl_usuario.NumUsuariosConectados(usuario_codigo);					
 					short periodo_actual_modulo = 0, anyo_actual_modulo = 0, empresa_actual_modulo = 0;
 
 					int total_usuarios_conectados = numero_usuarios_conectados.Count();
@@ -190,12 +189,11 @@ namespace WebApi.Jwt
 							default:
 								break;
 						}
-
+						
 						//Actualizamos la información del usaurio
-						ctrl_usuario.Actualizar(datos_usuarios);
-
+						ctrl_usuario.Actualizar(datos_usuarios);						
 						//Proceso para validar la existencia de la empresa asociada al usuario según el modulo.
-						TblEmpresas empresa_usuario = ctrl_empresas.Consultar(empresa_actual_modulo);
+						TblEmpresas empresa_usuario = ctrl_empresas.Consultar(empresa_actual_modulo);						
 
 						if (empresa_usuario == null)
 							respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.ERROR_EMPRESA_INEXISTENTE, new Exception(string.Format("No se encontró registrada la empresa {0} asociada al usuario para {1}.", empresa_actual_modulo, licencia_autenticacion.AplicacionDescripcion)));
@@ -216,12 +214,10 @@ namespace WebApi.Jwt
 										break;
 									}
 								case 25:
-									{
+									{										
 										authentication.App_Parametros = new AutenticacionParametros();
-										authentication.App_Parametros.UsuarioCodigoEmpresa = empresa_actual_modulo;
-
-										datos_calendario_nom = ctrl_calendario_nom.Consultar(anyo_actual_modulo, periodo_actual_modulo);
-
+										authentication.App_Parametros.UsuarioCodigoEmpresa = empresa_actual_modulo;										
+										datos_calendario_nom = ctrl_calendario_nom.Consultar(anyo_actual_modulo, periodo_actual_modulo);										
 										if (datos_calendario_nom == null)
 											respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.ERROR_CALENDARIO_INEXISTENTE, new Exception(string.Format("No se encontró registrado el periodo {0} para el año {1}.", periodo_actual_modulo, anyo_actual_modulo)));
 
@@ -234,8 +230,7 @@ namespace WebApi.Jwt
 					{
 						throw new ApplicationException(e.Message);
 					}
-					//***********************************
-
+					//***********************************					
 					string json_usuario = JsonConvert.SerializeObject(lista_usuario.Select(item => new
 					{
 						item.StrIdUsuario,
@@ -255,12 +250,10 @@ namespace WebApi.Jwt
 
 						FechaFPeriodo = (Modulo == 25) ? ((datos_calendario_nom != null) ? datos_calendario_nom.DatFechaFinal : Cl_Fecha.GetFecha()) :
 						((datos_calendario_ad != null) ? datos_calendario_ad.DatFechaFinal : Cl_Fecha.GetFecha()),
-					}));
-
+					}));					
 					respuesta_token.DatosUsuario = json_usuario;
 
-					List<TblEmpresas> listado_empresas = ctrl_empresas.Consultar();
-
+					List<TblEmpresas> listado_empresas = ctrl_empresas.Consultar();					
 					string json_empresas = JsonConvert.SerializeObject(listado_empresas.Select(item => new
 					{
 						item.IntIdEmpresa,
@@ -342,8 +335,8 @@ namespace WebApi.Jwt
 							Expires = Exp,
 							SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(symmetricKey), SecurityAlgorithms.HmacSha256Signature)
 						};
-
-						var stoken = tokenHandler.CreateToken(tokenDescriptor);
+						
+						var stoken = tokenHandler.CreateToken(tokenDescriptor);						
 						var token = tokenHandler.WriteToken(stoken);
 
 						if (string.IsNullOrWhiteSpace(token))
@@ -351,9 +344,8 @@ namespace WebApi.Jwt
 
 						respuesta_token.JwtToken = token;
 
-						Ctrl_Menu Menu = new Ctrl_Menu();
-						respuesta_token.Menu = Menu.ActivarMenu(authentication, usuario_codigo);
-
+						Ctrl_Menu Menu = new Ctrl_Menu();						
+						respuesta_token.Menu = Menu.ActivarMenu(authentication, usuario_codigo);						
 						respuesta_token.PasswordExpiration = Cl_Fecha.GetFecha().AddMinutes(tiempo_token);
 
 					}
@@ -386,8 +378,8 @@ namespace WebApi.Jwt
 								break;
 						}
 
-						Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(authentication);
-						PermisoUsuario permiso = ctrl_permisos.ConsultarPorUsuario(datos_usuarios.StrIdUsuario, opc_permisos_usuario).FirstOrDefault();
+						Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(authentication);						
+						PermisoUsuario permiso = ctrl_permisos.ConsultarPorUsuario(datos_usuarios.StrIdUsuario, opc_permisos_usuario).FirstOrDefault();						
 						//var permiso = datos_usuarios.TblOpcXUsuario.Where(x => x.Opcion == opc_permisos_usuario && x.Activado == true).FirstOrDefault();
 						if (permiso != null)
 						{
@@ -431,6 +423,44 @@ namespace WebApi.Jwt
 			return respuesta_token;
 		}
 
+
+		//public static void Almacenar(object mensaje)
+		//{
+
+
+		//	StreamWriter sw = null;
+
+		//	try
+		//	{
+		//		// obtiene la ruta del archivo de auditoria
+		//		string ruta_log = string.Format(@"{0}\logs\", Cl_Directorio.ObtenerDirectorioRaiz());
+
+		//		// asegura la existencia del archivo
+		//		Cl_Directorio.CrearDirectorio(ruta_log);
+
+		//		// ruta completa del archivo de auditoria
+		//		ruta_log = string.Format("{0}{1}_{2}.txt", ruta_log, "happgi_2_", Cl_Fecha.GetFecha().ToString(Cl_Fecha.formato_fecha_hginet));
+
+		//		// asegura la creación del archivo de auditoría
+		//		Cl_Archivo.Crear(ruta_log);
+
+		//		// valida la existencia del archivo
+		//		if (!Cl_Archivo.ValidarExistencia(ruta_log))
+		//			throw new ApplicationException("Error al obtener la ruta del archivo de auditoria.");
+
+		//		sw = new StreamWriter(ruta_log, true);
+
+		//		sw.WriteLine(string.Format("{0}", mensaje));
+		//		// sw.Flush(); para borrar lo que ya esta escrito
+		//		sw.Close();
+
+		//	}
+		//	catch (Exception)
+		//	{
+
+		//	}
+
+		//}
 		public static AutenticacionRespuesta GenerateTokenEcommerce(RespuestaLicenciamiento respuesta_licenciamiento, bool almacenar_licencia = false)
 		{
 			AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
@@ -622,7 +652,6 @@ namespace WebApi.Jwt
 				respuesta_token.JwtToken = string.Empty;
 				respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
 			}
-
 
 			return respuesta_token;
 		}

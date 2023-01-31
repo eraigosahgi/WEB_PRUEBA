@@ -37,8 +37,8 @@ namespace HGIWebApi.ApiControllers
 			{
 
 				string resultado = string.Format("Bienvenido {0}, pronto recibira un correo en la siguiente direccion {1}, con el que podra continuar con el proceso", empresa.StrEmpresa, empresa.StrMail);
-
-				var Tarea1 = TareaCrearCliente(empresa);
+				//Se activara en su momento
+				//var Tarea1 = TareaCrearCliente(empresa);
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -74,7 +74,7 @@ namespace HGIWebApi.ApiControllers
 
 					InformacionServidor InfoServidor = new InformacionServidor();
 
-					InfoServidor.Servidor = @"DESAQA-PC\SQL2014";
+					InfoServidor.Servidor = @"SERVER_CLOUD01\SQLSTD2019";
 					InfoServidor.BaseDatos = string.Format("{0}{1}", empresa.StrEmpresa.Substring(0, 1), empresa.StrNit);
 					InfoServidor.UsuarioBd = "Hgi";
 					InfoServidor.ClaveBaseDatos = "Hgi";
@@ -175,12 +175,11 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				//************************				
-				MigradorGenerico.ValidarCambios(respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos);
+				//************************						
+				MigradorGenerico.ValidarCambios(respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos);				
 				//************************
-
-				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
-
+				
+				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);				
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
 			}
 			catch (Exception excepcion)
