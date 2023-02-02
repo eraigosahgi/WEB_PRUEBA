@@ -12,6 +12,9 @@ namespace HGICtrlUtilidades
 {
 	public class Cl_ValidacionesLicencia
 	{
+
+		private string mensaje_migracion = "En este momento el sistema no se encuentra disponible por motivo de actualización, por favor intente más tarde.";
+		private string clave_migracion = "ProcesoMigracion";
 		public RespuestaLicenciamiento ValidarLicencia(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_plataforma)
 		{
 			string url_licencia = string.Empty;
@@ -289,6 +292,9 @@ namespace HGICtrlUtilidades
 
 									if (respuesta_licencia != null)
 									{
+										if (respuesta_licencia.IP.Contains(clave_migracion))
+											throw new ApplicationException(mensaje_migracion);
+
 										//Valida si se debe validar o no la licencia.
 										if (respuesta_licencia.FechaProximaValidacion != null)
 											if (respuesta_licencia.FechaProximaValidacion.Date >= Cl_Fecha.GetFecha().Date)
@@ -313,6 +319,9 @@ namespace HGICtrlUtilidades
 
 					if (respuesta_licencia != null)
 					{
+						if (respuesta_licencia.IP.Contains(clave_migracion))
+							throw new ApplicationException(mensaje_migracion);
+
 						// si la respuesta es Ok, se almacena la información de la licencia.
 						if (respuesta_licencia.Notificacion != null)
 						{
@@ -324,6 +333,8 @@ namespace HGICtrlUtilidades
 					}
 
 				}
+
+
 
 				return respuesta_licencia;
 			}
@@ -451,7 +462,8 @@ namespace HGICtrlUtilidades
 			}
 		}
 
-		public bool ELiminarJsonLicencias(string ruta_fisica) {
+		public bool ELiminarJsonLicencias(string ruta_fisica)
+		{
 			try
 			{
 				string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
