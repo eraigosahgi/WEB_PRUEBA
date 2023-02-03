@@ -22,6 +22,7 @@ namespace HGIData.Modelo
             this.TblDetalleDocumentos = new HashSet<TblDetalleDocumentos>();
             this.TblDetalleDocumentosGastos = new HashSet<TblDetalleDocumentosGastos>();
             this.TblDetallePagos = new HashSet<TblDetallePagos>();
+            this.TblDetDocumentoValidacion = new HashSet<TblDetDocumentoValidacion>();
             this.TblDocumentosAdquiriente = new HashSet<TblDocumentosAdquiriente>();
             this.TblDocumentosCuotas = new HashSet<TblDocumentosCuotas>();
             this.TblDocumentosPago = new HashSet<TblDocumentosPago>();
@@ -152,6 +153,8 @@ namespace HGIData.Modelo
         public virtual ICollection<TblDetalleDocumentosGastos> TblDetalleDocumentosGastos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDetallePagos> TblDetallePagos { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblDetDocumentoValidacion> TblDetDocumentoValidacion { get; set; }
         public virtual TblDocParametro1 TblDocParametro1 { get; set; }
         public virtual TblFormasdePagoDIAN TblFormasdePagoDIAN { get; set; }
         public virtual TblLocales TblLocales { get; set; }

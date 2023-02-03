@@ -79,6 +79,9 @@
     <Compile Include="Modelo\cdr.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\C__MigrationHistory.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\DblParametrosContabilidad.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>

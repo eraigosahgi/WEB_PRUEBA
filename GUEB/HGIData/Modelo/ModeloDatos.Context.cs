@@ -27,6 +27,7 @@ namespace HGIData.Modelo
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<C__MigrationHistory> C__MigrationHistory { get; set; }
         public virtual DbSet<DblParametrosContabilidad> DblParametrosContabilidad { get; set; }
         public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
         public virtual DbSet<DblTransaccionTipoTercero> DblTransaccionTipoTercero { get; set; }

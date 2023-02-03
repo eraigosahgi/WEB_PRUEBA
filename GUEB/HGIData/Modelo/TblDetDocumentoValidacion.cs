@@ -25,5 +25,7 @@ namespace HGIData.Modelo
         public decimal IntValorUnitario { get; set; }
         public decimal IntPorDescuento { get; set; }
         public decimal IntValorUnitarioActual { get; set; }
+    
+        public virtual TblDocumentos TblDocumentos { get; set; }
     }
 }

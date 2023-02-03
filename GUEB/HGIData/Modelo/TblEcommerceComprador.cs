@@ -14,12 +14,6 @@ namespace HGIData.Modelo
     
     public partial class TblEcommerceComprador
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public TblEcommerceComprador()
-        {
-            this.TblEcommerceDoc = new HashSet<TblEcommerceDoc>();
-        }
-    
         public System.Guid Guid { get; set; }
         public string StrTipoId { get; set; }
         public string IntIdentificacion { get; set; }
@@ -36,8 +30,5 @@ namespace HGIData.Modelo
         public bool BitValidadoMail { get; set; }
         public bool BitValidadoTercero { get; set; }
         public short IntPerfil { get; set; }
-    
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblEcommerceDoc> TblEcommerceDoc { get; set; }
     }
 }
