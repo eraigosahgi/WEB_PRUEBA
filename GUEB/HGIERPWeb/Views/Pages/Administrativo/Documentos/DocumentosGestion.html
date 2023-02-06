@@ -1,33 +1,33 @@
 ﻿<!--//Se deben mover estas clases al dx global una vez se terminen de validar las clases que se necesitan-->
 <style>
-	.dx-datagrid-headers {
-		color: orangered;
-		font-size: 14px;
-		font-weight: bold;
-	}
+    .dx-datagrid-headers {
+        color: orangered;
+        font-size: 14px;
+        font-weight: bold;
+    }
 
-	.dx-state-disabled.dx-widget, .dx-state-disabled .dx-widget {
-		opacity: 0.8;
-		-webkit-user-select: none;
-		-moz-user-select: none;
-		-ms-user-select: none;
-		user-select: none;
-		-webkit-touch-callout: none;
-		zoom: 1;
-		cursor: default;
-	}
+    .dx-state-disabled.dx-widget, .dx-state-disabled .dx-widget {
+        opacity: 0.8;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        zoom: 1;
+        cursor: default;
+    }
 
-	.dx-field-label {
-		width: 30% !important;
-	}
+    .dx-field-label {
+        width: 30% !important;
+    }
 
-	.dx-field-value:not(.dx-switch):not(.dx-checkbox):not(.dx-button), .dx-field-value-static {
-		width: 70% !important;
-	}
+    .dx-field-value:not(.dx-switch):not(.dx-checkbox):not(.dx-button), .dx-field-value-static {
+        width: 70% !important;
+    }
 
-	/*.row {
-		flex-wrap: nowrap;
-	}*/
+    /*.row {
+        flex-wrap: nowrap;
+    }*/
 
     /* Anexos */
     .dx-drawer-panel-content.dx-drawer-panel-content-initial,
@@ -40,8 +40,18 @@
     .dx-fileuploader-input-wrapper::before {
         margin-top: -4px;
     }
-    #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrArchivo"]{
+    #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrArchivo"],
+    #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrNombreArchivo"],
+    #formAnexosId .dx-datagrid-edit-form-item #StrNombreArchivo,
+    #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrTipoArchivo"],
+    #formAnexosId .dx-datagrid-edit-form-item #StrTipoArchivo{
         display: none;
+    }
+    #formAnexosId .dx-datagrid-edit-form-item .dx-fileuploader-wrapper {
+        padding-left: 0;
+    }
+    #formAnexosId .dx-datagrid-edit-form-item .dx-fileuploader-input-wrapper {
+        border-left: 0;
     }
 </style>
 

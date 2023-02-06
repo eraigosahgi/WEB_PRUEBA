@@ -17,21 +17,21 @@ namespace HGICtrlGeneral.Movimientos
         }
         #endregion
 
-        #region Consultar
-        /// <summary>
-        /// Obtiene todos los datos
-        /// </summary>
-        /// <returns>objetos</returns>
-        public List<TblDocumentosAnexos> Consultar()
-        {
-            var datos = (from item in context.TblDocumentosAnexos
-                         select item).ToList();
+        //#region Consultar
+        ///// <summary>
+        ///// Obtiene todos los datos
+        ///// </summary>
+        ///// <returns>objetos</returns>
+        //public List<TblDocumentosAnexos> Consultar()
+        //{
+        //    var datos = (from item in context.TblDocumentosAnexos
+        //                 select item).ToList();
 
-            return datos;
-        }
+        //    return datos;
+        //}
 
         /// <summary>
-        /// Reronar lista de anexos de un documento y una transaccion
+        /// Retornar lista anexos de un documento y transaccion
         /// </summary>
         /// <param name="transaccion">IntTransaccion</param>
         /// <param name="documento">IntDocumento</param>
@@ -65,7 +65,7 @@ namespace HGICtrlGeneral.Movimientos
         //}
 
         /// <summary>
-        /// Consulta un pago por id de seguridad
+        /// Consulta anexo por id de seguridad
         /// </summary>
         /// <param name="id_seguridad">IdSeguridad</param>
         /// <returns></returns>
@@ -80,72 +80,71 @@ namespace HGICtrlGeneral.Movimientos
             return datos;
         }
 
-        /// <summary>
-        /// Consulta el consecutivo actual para el campo IntRegistro
-        /// </summary>
-        /// <param name="tipo">IntTipoRecibo</param>
-        /// <param name="recibo">IntRecibo</param>
-        /// <returns>int</returns>
-        public int ConsultarConsecutivo(string tipo, int recibo)
-        {
-            if (string.IsNullOrEmpty(tipo))
-                throw new ApplicationException("No se encontró el tipo.");
-            int datos = 0;
-            //try
-            //{
-            //	datos = (from item in context.TblDocumentosAnexos
-            //			 where item.IntTipoRecibo == tipo
-            //			 && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-            //			 && item.IntRecibo == recibo
-            //			 select item).Max(x => x.IntRegistro);
-            //}
-            //catch (Exception)
-            //{
-            //	return 0;
-            //}
+        ///// <summary>
+        ///// Consulta el consecutivo actual para el campo IntRegistro
+        ///// </summary>
+        ///// <param name="tipo">IntTipoRecibo</param>
+        ///// <param name="recibo">IntRecibo</param>
+        ///// <returns>int</returns>
+        //public int ConsultarConsecutivo(string tipo, int recibo)
+        //{
+        //    if (string.IsNullOrEmpty(tipo))
+        //        throw new ApplicationException("No se encontró el tipo.");
+        //    int datos = 0;
+        //    //try
+        //    //{
+        //    //	datos = (from item in context.TblDocumentosAnexos
+        //    //			 where item.IntTipoRecibo == tipo
+        //    //			 && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+        //    //			 && item.IntRecibo == recibo
+        //    //			 select item).Max(x => x.IntRegistro);
+        //    //}
+        //    //catch (Exception)
+        //    //{
+        //    //	return 0;
+        //    //}
 
-            return datos;
-        }
+        //    return datos;
+        //}
+        //#endregion
 
-        #endregion
+        //#region Insertar
+        ///// <summary>
+        ///// Crear
+        ///// </summary>
+        ///// <param name="objeto">datos del objeto</param>
+        ///// <returns>objeto</returns>
+        //public TblDocumentosAnexos Insertar(TblDocumentosAnexos objeto)
+        //{
+        //    TblDocumentosAnexos objeto_retorno = null;
 
-        #region Insertar
-        /// <summary>
-        /// Crear
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblDocumentosAnexos Insertar(TblDocumentosAnexos objeto)
-        {
-            TblDocumentosAnexos objeto_retorno = null;
+        //    //try
+        //    //{
+        //    //	if (objeto == null)
+        //    //		throw new ApplicationException("No se encontraron datos.");
 
-            //try
-            //{
-            //	if (objeto == null)
-            //		throw new ApplicationException("No se encontraron datos.");
+        //    //	objeto.StrCaja = (string.IsNullOrEmpty(objeto.StrCaja)) ? "0" : objeto.StrCaja;
+        //    //	objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;				
+        //    //	objeto.StrDocumento = (string.IsNullOrEmpty(objeto.StrDocumento)) ? "0" : objeto.StrDocumento;
+        //    //	objeto_retorno = this.Add(objeto);
+        //    //}
+        //    //catch (Exception e)
+        //    //{
+        //    //	string mensaje_adicional = string.Empty;
 
-            //	objeto.StrCaja = (string.IsNullOrEmpty(objeto.StrCaja)) ? "0" : objeto.StrCaja;
-            //	objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;				
-            //	objeto.StrDocumento = (string.IsNullOrEmpty(objeto.StrDocumento)) ? "0" : objeto.StrDocumento;
-            //	objeto_retorno = this.Add(objeto);
-            //}
-            //catch (Exception e)
-            //{
-            //	string mensaje_adicional = string.Empty;
+        //    //	if (objeto != null)
+        //    //		mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoRecibo);
 
-            //	if (objeto != null)
-            //		mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoRecibo);
+        //    //	ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+        //    //}
 
-            //	ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            //}
-
-            return objeto_retorno;
-        }
-        #endregion
+        //    return objeto_retorno;
+        //}
+        //#endregion
 
         #region Eliminar
         /// <summary>
-        /// Eliminar
+        /// Elimina anexos
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto</returns>
@@ -153,23 +152,18 @@ namespace HGICtrlGeneral.Movimientos
         {
             TblDocumentosAnexos objeto_retorno = null;
 
-            //try
-            //{
-            //	if (objeto == null)
-            //		throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-            //	this.Delete(objeto);
-            //	objeto_retorno = objeto;
-            //}
-            //catch (Exception e)
-            //{
-            //	string mensaje_adicional = string.Empty;
-
-            //	if (objeto != null)
-            //		mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoRecibo);
-
-            //	ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            //}
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw;
+            }
 
             return objeto_retorno;
         }

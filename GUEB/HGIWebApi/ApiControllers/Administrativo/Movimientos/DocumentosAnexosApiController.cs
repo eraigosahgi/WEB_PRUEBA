@@ -1,6 +1,4 @@
-﻿using FworkHgi;
-using HGICtrlAdministrativo.Movimientos;
-using HGICtrlGeneral.Movimientos;
+﻿using HGICtrlGeneral.Movimientos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -16,6 +14,9 @@ using System.Net.Http.Formatting;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using Newtonsoft.Json.Linq;
+using DevExpress.DataProcessing;
+using DevExpress.Utils.Extensions;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 {
@@ -23,9 +24,33 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 	{
 		private string CodigoOpcion = CodigosPermisos.Documentos;
 
-		#region Cargar anexo
-		// POST: api/DocumentosAnexos
-		[JwtAuthentication]
+        #region Archivo físico
+        // Obtener peso
+        private int GetOriginalLengthInBytes(string base64string)
+        {
+            if (string.IsNullOrEmpty(base64string)) { return 0; }
+
+            var characterCount = base64string.Length;
+            var paddingCount = base64string.Substring(characterCount - 2, 2).Count(c => c == '=');
+            return (3 * (characterCount / 4)) - paddingCount;
+        }
+
+        // Convertir bytes a megabytes
+        static double ConvertBytesToMegabytes(long bytes)
+        {
+            return (bytes / 1024f) / 1024f;
+        }
+
+        // Convertir kilobytes a megabytes
+        static double ConvertKilobytesToMegabytes(long kilobytes)
+        {
+            return kilobytes / 1024f;
+        }
+        #endregion
+
+        #region Cargar anexo
+        // POST: api/DocumentosAnexos
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/DocumentosAnexos/SubirAnexo")]
 		public HttpResponseMessage SubirAnexo(string transaccion, int documento, string descripcion)
@@ -110,11 +135,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				Ctrl_DocumentosAnexos _ctrl = new Ctrl_DocumentosAnexos(auth);
 
-				List<TblDocumentosAnexos> lista = _ctrl.Consultar(transaccion, documento);
+				List<TblDocumentosAnexos> listaAnexos = _ctrl.Consultar(transaccion, documento);
 
 				string ruta_servicio = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublicaServicios");
 
-				var resultado = lista.Select(item => new
+				var resultado = listaAnexos.Select(item => new
 				{
 					item.IdSeguridad,
 					item.IntEmpresa,
@@ -180,61 +205,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		//}
 		//#endregion
 
-		//#region Insertar
-		//[JwtAuthentication]
-		//[HttpPost]
-		//[Route("api/DocumentosAnexos/Insertar")]
-		//public HttpResponseMessage Insertar(TblForPagos TblForPagos)
-		//{
-
-		//    try
-		//    {
-		//        ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
-
-		//        Ctrl_MovimientoBancario _MovimientoBancario = new Ctrl_MovimientoBancario(auth);
-
-		//        TblForPagos.IntRegistro = _MovimientoBancario.ConsultarConsecutivo(TblForPagos.IntTipoRecibo, TblForPagos.IntRecibo) + 1;
-
-		//        //Guardamos registro
-		//        TblForPagos TblForPago = _MovimientoBancario.Insertar(TblForPagos);
-
-		//        Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
-		//        TblDocPagos pago = _Pago.ConsultarPorCodigo(TblForPagos.IntTipoRecibo, TblForPagos.IntRecibo);
-
-		//        try
-		//        {
-		//            HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-		//            proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-
-		//            pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo));
-
-		//        }
-		//        catch (Exception ex)
-		//        {
-		//            throw ex;
-		//        }
-
-		//        pago = _Pago.Actualizar(pago);
-
-		//        //Generamos respuesta de la petición
-		//        var resultado = DocPagosApiController.Convertir(pago, "", auth, true);
-		//        //Respuesta correcta
-		//        return Request.CreateResponse(HttpStatusCode.OK, resultado);
-		//    }
-		//    catch (ExcepcionHgi e)
-		//    {
-		//        //Aqui debemos colocar el objeto con el que se va a responder
-		//        return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-		//    }
-		//    catch (Exception e)
-		//    {
-		//        //Aqui debemos colocar el objeto con el que se va a responder
-		//        return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-		//    }
-
-		//}
-		//#endregion
-
 		#region Insertar
 		[JwtAuthentication]
 		[Route("api/DocumentosAnexos/Insertar")]
@@ -243,18 +213,82 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		{
 			var values = form.Get("values");
 
-			var newDocumentosAnexos = new TblDocumentosAnexos();
+            // Obtener datos formulario 
+            string IntTransaccion = JObject.Parse(values)["IntTransaccion"].ToString();
+            string IntDocumento = JObject.Parse(values)["IntDocumento"].ToString();
+            string StrDescripcion = JObject.Parse(values)["StrDescripcion"].ToString();
+            string StrArchivo = JObject.Parse(values)["StrArchivo"].ToString();
+
+            string StrNombreArchivo = JObject.Parse(values)["StrNombreArchivo"].ToString();
+            string StrTipoArchivo = JObject.Parse(values)["StrTipoArchivo"].ToString();
+
+            /**
+             * Validar datos vacíos
+             */
+            // La Transacción
+            if (string.IsNullOrEmpty(IntTransaccion))
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se pudo anexar el archivo porque no envió la transacción.");
+            }
+
+            // El Documento
+            if (string.IsNullOrEmpty(IntDocumento))
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se pudo anexar el archivo porque no envió el documento.");
+            }
+
+            // La Descripción
+            if (string.IsNullOrEmpty(StrDescripcion))
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se pudo anexar el archivo porque no le agregó una descripción.");
+            }
+
+            // El Archivo
+            //if (file != null && file.ContentLength > 0){}
+            if (string.IsNullOrEmpty(StrArchivo))
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se pudo anexar el archivo porque no envió ningún archivo.");
+            }
+
+            /**
+             * Validar tipo de archivo
+             */
+            // Formatos aceptados: Words, PDF e impagenes.
+            if ( !StrTipoArchivo.Equals("image/png") && !StrTipoArchivo.Equals("image/jpeg") && !StrTipoArchivo.Equals("application/msword") && !StrTipoArchivo.Equals("application/pdf"))
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "Tipo de archivo no permitido.");
+            }
+
+            /**
+             * Validar peso archivo
+             * Peso máximo permitido: 2MB
+             */
+            // Obtener peso archivo
+            var base64String = StrArchivo.Split(',');
+            var pesoArchivoBytes = GetOriginalLengthInBytes(base64String[1].ToString());
+
+            // Convertir peso archivo de bytes a megabytes.
+            double pesoArchivoMega = ConvertBytesToMegabytes(pesoArchivoBytes);
+
+            // Validar peso archivo
+            if (pesoArchivoMega > 2)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "El archivo supera el peso máximo permitido.");
+            }
+
+            // 
+            var newDocumentosAnexos = new TblDocumentosAnexos();
 			JsonConvert.PopulateObject(values, newDocumentosAnexos);
 
+            // Validar permisos
 			ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
+            // Obtener ruta física anexos
 			string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaServicios");
-
 			string ruta_final = string.Format("{0}\\Anexos\\{1}", ruta_fisica, "");
-			//if (file != null && file.ContentLength > 0)
-			//{
 
-			Ctrl_DocumentosAnexos _Ctrl = new Ctrl_DocumentosAnexos(auth);
+            // Instanciar objeto Anexo
+            Ctrl_DocumentosAnexos _Ctrl = new Ctrl_DocumentosAnexos(auth);
 
 			newDocumentosAnexos.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
 			newDocumentosAnexos.IdSeguridad = Guid.NewGuid();
@@ -263,169 +297,266 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			byte[] bytes = Convert.FromBase64String(datos[1]);
 
-			System.IO.FileStream stream = new FileStream(string.Format(@"{0}\{1}.pdf", ruta_final,newDocumentosAnexos.StrDescripcion.Trim()), FileMode.CreateNew);
-			System.IO.BinaryWriter writer = new BinaryWriter(stream);
-			writer.Write(bytes, 0, bytes.Length);
-			writer.Close();
+            // Anexar archivo documento + transacción
+            try
+            {
+                // Crear archivo físicamente en el servidor
+                //System.IO.FileStream stream = new FileStream(string.Format(@"{0}\{1}.pdf", ruta_final,newDocumentosAnexos.StrDescripcion.Trim()), FileMode.CreateNew);
+                System.IO.FileStream stream = new FileStream(string.Format(@"{0}\{1}", ruta_final, StrNombreArchivo.Trim()), FileMode.CreateNew);
 
-			newDocumentosAnexos.StrArchivo = string.Format("{0}.pdf", newDocumentosAnexos.StrDescripcion.Trim());
+                System.IO.BinaryWriter writer = new BinaryWriter(stream);
+                writer.Write(bytes, 0, bytes.Length);
+                writer.Close();
 
-			try
-			{
-				_Ctrl.Add(newDocumentosAnexos);
-			}
-			catch (Exception ex)
-			{
-				string x = ex.Message;
-				throw new ApplicationException("Archivo ya existe");
-			}
+                //newDocumentosAnexos.StrArchivo = string.Format("{0}.pdf", newDocumentosAnexos.StrDescripcion.Trim());
+                newDocumentosAnexos.StrArchivo = string.Format("{0}", StrNombreArchivo.Trim());
 
+                // Registrar info archivo en la BD
+                _Ctrl.Add(newDocumentosAnexos);
+            } catch (Exception ex) {
+                string x = ex.Message;
 
-			//}
-			//else
-			//{
-			//	throw new ApplicationException("Debe seleccionar el archivo");
-			//}
+                //return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, string.Format("El archivo '{0}' ya existe.", StrNombreArchivo.Trim()));
+            }
 
-			return Request.CreateResponse(HttpStatusCode.Created);
-		}
-		#endregion
+            return Request.CreateResponse(HttpStatusCode.Created);
+            //return Request.CreateResponse(HttpStatusCode.OK, string.Format("Archivo {0} anexado corretamente al documento {2} de la transacción {1}.", StrNombreArchivo.Trim(), IntTransaccion.Trim(), IntDocumento.Trim()));
+        }
+        #endregion
 
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/DocumentosAnexos/Actualizar")]
+        public HttpResponseMessage Actualizar(FormDataCollection form)
+        {
 
-		//#region Actualizar
-		//[JwtAuthentication]
-		//[HttpPut]
-		//[Route("api/MovimientoBancario/Actualizar")]
-		//public HttpResponseMessage Actualizar(TblForPagos banco_pago)
-		//{
+            // Obtener ID de seguridad anexo
+            var IdSeguridad = form.Get("key");
 
-		//	try
-		//	{
-		//		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+            // Obtener datos formulario
+            var data_form = form.Get("values");
+            string IntTransaccion = JObject.Parse(data_form)["IntTransaccion"].ToString();
+            string IntDocumento = JObject.Parse(data_form)["IntDocumento"].ToString();
+            string StrDescripcion = JObject.Parse(data_form)["StrDescripcion"].ToString();
+            string StrArchivo = JObject.Parse(data_form)["StrArchivo"].ToString();
 
-		//		Ctrl_MovimientoBancario _documento = new Ctrl_MovimientoBancario(auth);
+            string StrNombreArchivo = JObject.Parse(data_form)["StrNombreArchivo"].ToString();
+            string StrTipoArchivo = JObject.Parse(data_form)["StrTipoArchivo"].ToString();
 
-		//		banco_pago.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+            /**
+             * Validar datos vacíos
+             */
+            // La Transacción
+            if (string.IsNullOrEmpty(IntTransaccion))
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "La transacción es requerida.");
+            }
 
-		//		TblForPagos detalle = _documento.ConsultarPorIdSeguridad(banco_pago.IdSeguridad);
+            // El Documento
+            if (string.IsNullOrEmpty(IntDocumento))
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "El documento es requerido.");
+            }
 
-		//		//Guardamos registro
-		//		TblForPagos documento = _documento.Eliminar(detalle);
+            // La Descripción
+            if (string.IsNullOrEmpty(StrDescripcion))
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "La descripción es requerida.");
+            }
 
-		//		detalle.IntTipoRecibo = banco_pago.IntTipoRecibo;
-		//		detalle.IntRecibo = banco_pago.IntRecibo;
-		//		detalle.IntForPago = banco_pago.IntForPago;
-		//		detalle.StrBanco = banco_pago.StrBanco;
-		//		detalle.StrDocumento = banco_pago.StrDocumento;
-		//		detalle.IntValor = banco_pago.IntValor;
-		//		detalle.IntSaldo = banco_pago.IntSaldo;
-		//		detalle.IntConciliado = banco_pago.IntConciliado;
-		//		detalle.IntNaturaleza = banco_pago.IntNaturaleza;
-		//		detalle.StrCaja = banco_pago.StrCaja;
-		//		detalle.IntTurno = banco_pago.IntTurno;
-		//		detalle.IntRegistro = banco_pago.IntRegistro;
-		//		//objeto.IntRegistro = ConsultarConsecutivo(objeto.IntTipoRecibo, objeto.IntRecibo) + 1;
-		//		TblForPagos nuevo_pago = _documento.Insertar(detalle);
+            // El Archivo
+            //if (file != null && file.ContentLength > 0){}
+            if (string.IsNullOrEmpty(StrArchivo))
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "El archivo es requerido.");
+            }
 
-		//		Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
-		//		TblDocPagos pago = _Pago.ConsultarPorCodigo(detalle.IntTipoRecibo, detalle.IntRecibo);
+            /**
+             * Validar tipo de archivo
+             */
+            // Formatos aceptados: Words, PDF e impagenes.
+            if (!StrTipoArchivo.Equals("image/png") && !StrTipoArchivo.Equals("image/jpeg") && !StrTipoArchivo.Equals("application/msword") && !StrTipoArchivo.Equals("application/pdf"))
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "Tipo de archivo no permitido.");
+            }
 
-		//		try
-		//		{
-		//			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-		//			proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+            /**
+             * Validar peso archivo
+             * Peso máximo permitido: 2MB
+             */
+            // Obtener peso archivo
+            var base64String = StrArchivo.Split(',');
+            var pesoArchivoBytes = GetOriginalLengthInBytes(base64String[1].ToString());
 
+            // Convertir peso archivo de bytes a megabytes.
+            double pesoArchivoMega = ConvertBytesToMegabytes(pesoArchivoBytes);
 
-		//			pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo));
+            // Validar peso archivo
+            if (pesoArchivoMega > 2)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "El archivo supera el máximo peso permitido.");
+            }
 
-		//		}
-		//		catch (Exception ex)
-		//		{
-		//			throw ex;
-		//		}
+            /**
+             * Validar si archivo existe
+             */
+            // Obtener ruta física anexo
+            string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaServicios");
+            string ruta_final = string.Format("{0}Anexos\\{1}", ruta_fisica, "");
+            var filePath = string.Format(@"{0}{1}", ruta_final, StrNombreArchivo);
 
-		//		pago = _Pago.Actualizar(pago);
+            // Detener ejecución si el archivo existe
+            if (File.Exists(filePath))  // Validar si el archivo existe
+            {
+                // Retornar mensaje
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, string.Format("El archivo '{0}' ya existe.", StrNombreArchivo));
+            }
 
-		//		var resultado = DocPagosApiController.Convertir(pago, "", auth, true);
-		//		//Respuesta correcta
-		//		return Request.CreateResponse(HttpStatusCode.OK, resultado);
-		//	}
-		//	catch (ExcepcionHgi e)
-		//	{
-		//		//Aqui debemos colocar el objeto con el que se va a responder
-		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-		//	}
-		//	catch (Exception e)
-		//	{
-		//		//Aqui debemos colocar el objeto con el que se va a responder
-		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-		//	}
+            // Actualizar anexo
+            try
+            {
+                // Invocar método para eliminar anexo
+                Eliminar(form);
 
-		//}
-		//#endregion
+                // Invocar método para insertar nuevo anexo
+                Insertar(form);
 
-		//#region Eliminar
-		//[JwtAuthentication]
-		//[HttpDelete]
-		//[Route("api/DocumentosAnexos/Eliminar")]
-		//public HttpResponseMessage Eliminar(Guid codigo)
-		//{
-		//try
-		//{
+                // Validar permisos
+                //ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-		//    ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+                // Instanciar objeto Anexo
+                //Ctrl_DocumentosAnexos _documentoAnexo = new Ctrl_DocumentosAnexos(auth);
 
-		//    Ctrl_MovimientoBancario _TblForPagos = new Ctrl_MovimientoBancario(auth);
+                // Consultar anexo por medio del ID de seguridad
+                //TblDocumentosAnexos documentoAnexo = _documentoAnexo.ConsultarPorIdSeguridad(Guid.Parse(IdSeguridad));
 
-		//    TblForPagos TblForPagos = _TblForPagos.ConsultarPorIdSeguridad(codigo);
+                // Obtener ruta física anexo
+                //string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaServicios");
+                //string ruta_final = string.Format("{0}Anexos\\{1}", ruta_fisica, "");
+                //var filePath = string.Format(@"{0}{1}", ruta_final, documentoAnexo.StrArchivo.Trim());
 
-		//    TblForPagos = _TblForPagos.Eliminar(TblForPagos);
+                // Eliminar archivo físico anexo si existe
+                //if (File.Exists(filePath))  // Validar si el archivo existe
+                //{
+                //    // Eliminar archivo
+                //    File.Delete(filePath);
+                //}
 
-		//    Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
-		//    TblDocPagos pago = _Pago.ConsultarPorCodigo(TblForPagos.IntTipoRecibo, TblForPagos.IntRecibo);
+                // Crear archivo físico en el servidor del nuevo anexo
+                //System.IO.FileStream stream = new FileStream(string.Format(@"{0}\{1}", ruta_final, StrNombreArchivo.Trim()), FileMode.CreateNew);
 
-		//    //Generamos respuesta de la petición
-		//    var resultado = DocPagosApiController.Convertir(pago, "", auth, true);
-		//    //Respuesta correcta
-		//    return Request.CreateResponse(HttpStatusCode.OK, resultado);
-		//}
-		//catch (ExcepcionHgi e)
-		//{
-		//    //Aqui debemos colocar el objeto con el que se va a responder
-		//    return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-		//}
-		//catch (Exception e)
-		//{
-		//    //Aqui debemos colocar el objeto con el que se va a responder
-		//    return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-		//}
+                // Convertir archivo en base64 a arreglo de bytes
+                //byte[] anexoBytes = Convert.FromBase64String(base64String[1]);
 
-		//}
-		//#endregion
+                //System.IO.BinaryWriter writer = new BinaryWriter(stream);
+                //writer.Write(anexoBytes, 0, anexoBytes.Length);
+                //writer.Close();
 
-		//#region Convertir
-		//private static object Convertir(TblForPagos d)
-		//{
+                // Actualizar instancia anexo con los nuevos datos
+                //documentoAnexo.StrDescripcion = StrDescripcion;
+                //documentoAnexo.StrArchivo = string.Format("{0}", StrNombreArchivo.Trim());
 
-		//	object resultado = new
-		//	{
-		//		d.IntTipoRecibo,
-		//		d.IntRecibo,
-		//		d.IntRegistro,
-		//		d.IntForPago,
-		//		d.StrBanco,
-		//		d.StrDocumento,
-		//		d.IntValor,
-		//		d.IntSaldo,
-		//		d.IntConciliado,
-		//		d.IntNaturaleza,
-		//		d.StrCaja,
-		//		d.IntTurno
+                // Invocar método para actualizar datos anexo en BD
+                // _documentoAnexo.Actualizar(documentoAnexo);
 
-		//	};
-		//	return resultado;
-		//}
-		//#endregion
+                //Respuesta correcta
+                //return Request.CreateResponse(HttpStatusCode.OK, IdSeguridad);
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
 
-	}
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/DocumentosAnexos/Eliminar")]
+        //public HttpResponseMessage Eliminar(Guid IdSeguridad)
+        public HttpResponseMessage Eliminar(FormDataCollection form)
+        {
+            // Obtener ID de seguridad anexo
+            var IdSeguridad = form.Get("key");
+
+            // Validar datos vacíos
+            if (string.IsNullOrEmpty(IdSeguridad))
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se pudo eliminar el archivo porque no se recibió el ID del anexo.");
+            }
+
+            try
+            {
+                // Validar permisos
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                // Instanciar objeto Anexo
+                Ctrl_DocumentosAnexos _documentoAnexo = new Ctrl_DocumentosAnexos(auth);
+
+                // Consultar anexo por medio del ID de seguridad
+                TblDocumentosAnexos documentoAnexo = _documentoAnexo.ConsultarPorIdSeguridad(Guid.Parse(IdSeguridad));
+
+                // Obtener ruta física anexo
+                string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaServicios");
+                string ruta_final = string.Format("{0}Anexos\\{1}", ruta_fisica, "");
+                var filePath = string.Format(@"{0}{1}", ruta_final, documentoAnexo.StrArchivo.Trim());
+
+                // Eliminar archivo físico anexo
+                if (File.Exists(filePath))  // Validar si el archivo existe
+                {
+                    // Eliminar archivo
+                    File.Delete(filePath);
+                }
+
+                // Invocar método para eliminar anexo en BD
+                _documentoAnexo.Eliminar(documentoAnexo);
+
+                return Request.CreateResponse(HttpStatusCode.OK, "OK");
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+        //#region Convertir
+        //private static object Convertir(TblForPagos d)
+        //{
+
+        //	object resultado = new
+        //	{
+        //		d.IntTipoRecibo,
+        //		d.IntRecibo,
+        //		d.IntRegistro,
+        //		d.IntForPago,
+        //		d.StrBanco,
+        //		d.StrDocumento,
+        //		d.IntValor,
+        //		d.IntSaldo,
+        //		d.IntConciliado,
+        //		d.IntNaturaleza,
+        //		d.StrCaja,
+        //		d.IntTurno
+
+        //	};
+        //	return resultado;
+        //}
+        //#endregion
+    }
 }
