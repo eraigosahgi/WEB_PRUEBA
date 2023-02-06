@@ -319,14 +319,14 @@ namespace HGICtrlUtilidades
 
 					if (respuesta_licencia != null)
 					{
-						if (respuesta_licencia.IP.Contains(clave_migracion))
-							throw new ApplicationException(mensaje_migracion);
-
 						// si la respuesta es Ok, se almacena la información de la licencia.
 						if (respuesta_licencia.Notificacion != null)
 						{
 							if (respuesta_licencia.Notificacion.Codigo == NotificacionCodigo.OK)
 							{
+								if (respuesta_licencia.IP.Contains(clave_migracion))
+									throw new ApplicationException(mensaje_migracion);
+
 								AlmacenarLicencia(ruta_licencia, ruta_licencia_completa, respuesta_licencia);
 							}
 						}
