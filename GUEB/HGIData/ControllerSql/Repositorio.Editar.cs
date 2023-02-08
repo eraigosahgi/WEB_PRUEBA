@@ -3,6 +3,7 @@ using HGICtrlUtilidades.Recursos;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Data.Entity.Validation;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -60,6 +61,18 @@ namespace HGIData.ControllerSql
 					throw new InvalidOperationException(string.Format(RecursoMensajes.EntityEditNoExistingError, t.Name));
 
 				return entity;
+			}
+			catch (DbEntityValidationException e)
+			{
+				string Mensaje = "";
+				foreach (var eve in e.EntityValidationErrors)
+				{
+					foreach (var ve in eve.ValidationErrors)
+					{
+						Mensaje += string.Format("- El campo: {0}, Tiene el siguiente error: {1}", ve.PropertyName, ve.ErrorMessage);
+					}
+				}
+				throw new Exception(Mensaje);
 			}
 			catch (Exception exec)
 			{

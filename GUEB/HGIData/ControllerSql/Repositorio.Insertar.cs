@@ -3,6 +3,7 @@ using HGICtrlUtilidades.Recursos;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Data.Entity.Validation;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -28,11 +29,11 @@ namespace HGIData.ControllerSql
 					throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "entity", typeof(T)));
 
 				try
-				{	// En el insertar y editar se agrega validación para asignar Guid al campo IdSeguridad
+				{   // En el insertar y editar se agrega validación para asignar Guid al campo IdSeguridad
 					if (((dynamic)entity).IdSeguridad == Guid.Empty)
 						((dynamic)entity).IdSeguridad = Guid.NewGuid();
 				}
-				catch (Exception){}
+				catch (Exception) { }
 
 				this.Validate(entity, Accion.creacion);
 				this.OnAdding(entity);
@@ -43,6 +44,18 @@ namespace HGIData.ControllerSql
 				this.OnAdded(entity);
 
 				return entity;
+			}
+			catch (DbEntityValidationException e)
+			{
+				string Mensaje = "";
+				foreach (var eve in e.EntityValidationErrors)
+				{
+					foreach (var ve in eve.ValidationErrors)
+					{
+						Mensaje += string.Format("- El campo: {0}, Tiene el siguiente error: {1}", ve.PropertyName, ve.ErrorMessage);
+					}
+				}
+				throw new Exception(Mensaje);
 			}
 			catch (Exception exec)
 			{

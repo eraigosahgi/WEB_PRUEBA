@@ -67,6 +67,7 @@
     <Content Include="Librerias\HGInetFormularios.dll" />
     <Content Include="Librerias\HgiNetNomina.exe" />
     <Content Include="Librerias\LibreriaGlobalHGInet.dll" />
+    <Content Include="Librerias\Microsoft.Web.Administration.dll" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
