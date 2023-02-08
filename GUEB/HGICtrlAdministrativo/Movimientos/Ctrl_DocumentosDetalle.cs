@@ -152,6 +152,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrLote = "0";
 				objeto.StrTalla = "0";
 				objeto.StrColor = "0";
+				objeto.StrActivoFijo = "0";
 				objeto.IntBodega = !string.IsNullOrWhiteSpace(documento.IntBodega) ? documento.IntBodega : "0";
 
 				//Se agrega logica para validar que la serie no se repita en algún producto
