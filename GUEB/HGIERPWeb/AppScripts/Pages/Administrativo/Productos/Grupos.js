@@ -1,6 +1,6 @@
 ﻿Grupos_Storage = [];
 AlmacenGrupos = new DevExpress.data.ArrayStore({
-    key: "StrIdUnidad",
+    key: "StrIdGrupo",
 
     data: Grupos_Storage
 });
@@ -23,14 +23,18 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
             Editar = response.Editar
             AlmacenGrupos = new DevExpress.data.ArrayStore({
                 key: "StrIdGrupo",
-                data: response.Datos
+                data: response.Datos,
+                onPush: function (changes) {
+                    $("#gridGrupos").dxDataGrid("instance").refresh();
+                },
             });
 
             //Cargar Grid
             $("#gridGrupos").dxDataGrid({
                 dataSource: {
                     store: AlmacenGrupos,
-                    reshapeOnPush: true
+                    reshapeOnPush: true,
+                    pushAggregationTimeout: 100,
                 },
                 "export": {
                     enabled: true,

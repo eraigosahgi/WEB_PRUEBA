@@ -1,7 +1,6 @@
 ﻿Lineas_Storage = [];
 AlmacenLineas = new DevExpress.data.ArrayStore({
-    key: "StrIdUnidad",
-
+    key: "StrIdLinea",
     data: Lineas_Storage
 });
 //Cotrolador de Consulta de Grid
@@ -23,14 +22,18 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
             Editar = response.Editar
             AlmacenLineas = new DevExpress.data.ArrayStore({
                 key: "StrIdLinea",
-                data: response.Datos
+                data: response.Datos,
+                onPush: function (changes) {                 
+                    $("#gridLineas").dxDataGrid("instance").refresh();
+                },
             });
 
             //Cargar Grid
             $("#gridLineas").dxDataGrid({
                 dataSource: {
                     store: AlmacenLineas,
-                    reshapeOnPush: true
+                    reshapeOnPush: true,
+                    pushAggregationTimeout: 100,
                 },
                 "export": {
                     enabled: true,
@@ -43,7 +46,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                 showColumnLines: true,
                 showBorders: true,
                 focusedRowEnabled: true,
-                keyExpr: "StrIdLinea",
+                key: ["StrIdLinea"],
                 filterRow: {
                     visible: true,
                     applyFilter: "auto"
@@ -62,7 +65,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                 columnChooser: {
                     enabled: true,
                     mode: "select",
-                    title: "Selector de Columnas"
+                    title: "Selector de columnas"
                 },
                 onContentReady: function (e) {
                     $("#gridLineas").dxDataGrid({
@@ -78,18 +81,18 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                                     }
                                 }
                             },
-                                {
-                                    location: "after",
-                                    widget: "dxButton",
-                                    visible: Agregar,
-                                    options: {
-                                        icon: "add", elementAttr: { title: "Nuevo" },
-                                        onClick: function () {
-                                            LineasIrAGestion();
-                                            $rootScope.nuevoLinea();
-                                        }
+                            {
+                                location: "after",
+                                widget: "dxButton",
+                                visible: Agregar,
+                                options: {
+                                    icon: "add", elementAttr: { title: "Nuevo" },
+                                    onClick: function () {
+                                        LineasIrAGestion();
+                                        $rootScope.nuevoLinea();
                                     }
-                                })
+                                }
+                            })
                         }
                     });
                 },
@@ -97,7 +100,6 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                     var dataGrid = e.component;
 
                     e.toolbarOptions.items.unshift({
-
                         location: "after",
                         widget: "dxButton",
                         options: {
@@ -128,67 +130,55 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                     }
                 },
                 columns: [
-                {
-                    caption: "Gestión",
-                    width: "auto",
-                    cellTemplate: function (container, options) {
+                    {
+                        caption: "Gestión",
+                        width: "auto",
+                        cellTemplate: function (container, options) {
+                            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+                            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-
-
-                        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-                        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
-
-                        $("<div>")
+                            $("<div>")
+                                .append(
+                                    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Editar" },
+                                        onClick: function () {
+                                            LineasIrAGestion();
+                                            var data =
+                                            {
+                                                StrIdLinea: options.data.StrIdLinea,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                IntUVT: options.data.IntUVT
+                                            };
+                                            $rootScope.editarLinea(data);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
                             .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-                                    elementAttr: { title: "Editar" },
-                                    onClick: function () {
-                                        LineasIrAGestion();
-                                        var data =
-                                        {
-                                            StrIdLinea: options.data.StrIdLinea,
-                                            StrDescripcion: options.data.StrDescripcion,
-                                            IntUVT: options.data.IntUVT
-                                        };
-                                        $rootScope.editarLinea(data);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                        )
-                        .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-                                    elementAttr: { title: "Eliminar" },
-                                    onClick: function () {
-                                        LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdLinea + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarLinea, options.data.StrIdLinea);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                        )
-                            .append($(""))
-                            .appendTo(container);
+                                    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                        elementAttr: { title: "Eliminar" },
+                                        onClick: function () {
+                                            LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdLinea + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarLinea, options.data.StrIdLinea);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                                .append($(""))
+                                .appendTo(container);
+                        }
+                    },
+                    {
+                        dataField: "StrIdLinea",
+                        caption: "Código",
+                        dataType: "string",
+                        width: "50%",
+                    },
+                    {
+                        caption: "Descripción",
+                        dataField: "StrDescripcion",
+                        dataType: "string"
                     }
-                },
-
-                {
-                    dataField: "StrIdLinea",
-                    caption: "Codigo",
-                    dataType: "string",
-                    width: "50%",
-                },
-                {
-                    caption: "Descripción",
-                    dataField: "StrDescripcion",
-                    dataType: "string"
-                }
-                ]
-
-
-
+                ],
             });
-
-
         });
-
-
-
     }
 
     function CargarLineas(data) {
@@ -200,8 +190,6 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
         }
     }
     ////**************************************************************************
-
-
 
     $scope.CodigoLinea;
     //Consultar Lineas
@@ -215,7 +203,6 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
             }
         });
         $("#gridLineas").dxDataGrid("instance").refresh();
-
     }
     //Eliminar Linea
     $rootScope.EliminarLinea = function (Linea) {
@@ -224,9 +211,9 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                 type: "remove",
                 key: Linea
             }]);
-
-            $("#gridLineas").dxDataGrid("instance").refresh();
         });
+
+        //$("#gridLineas").dxDataGrid("instance").refresh();
     }
     //Boton actualizar
     $("#BtnActualizarLinea").dxButton({
@@ -243,6 +230,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                 AlmacenLineas.push([{ type: "insert", data: Lineas_Storage }]);
             });
         }
+        //$("#gridLineas").dxDataGrid("instance").refresh();
     }
 
 });
@@ -276,7 +264,7 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         validationGroup: ValidarGestionLineas,
         validationRules: [{
             type: "required",
-            message: "Debe Indicar el código de la Línea"
+            message: "Debe indicar el código de la Línea"
         }, {
             type: "stringLength",
             max: 50,
@@ -357,9 +345,10 @@ app.controller('GestionLineasController', function GestionLineasController($scop
 								}];
                 CodigoLineaGlobal = data.Datos.StrIdLinea;
                 $rootScope.cargarLineas(NuevoLinea);
+                //$("#gridLineas").dxDataGrid("instance").refresh();
                 FocoRegistro(data.Datos.StrIdLinea);
-                $("#gridLineas").dxDataGrid("instance").refresh();
-                $("#gridLineas").dxDataGrid("instance").focus();
+                //$("#gridLineas").dxDataGrid("instance").refresh();
+                //$("#gridLineas").dxDataGrid("instance").focus();
 
                 //Cierro la vista modal
                 //cerrarModal('modal_Lineas');
@@ -370,6 +359,7 @@ app.controller('GestionLineasController', function GestionLineasController($scop
                 $('#txtStrIdLinea').focus();
             });
         }
+
         //Editar
         if (Proceso == "Editar") {
 
@@ -382,15 +372,11 @@ app.controller('GestionLineasController', function GestionLineasController($scop
             SrvLineas.Editar(ObjLinea, CodigoLineaGlobal).then(function (data) {
 
                 var LineaActualizado =
-
-
-								{
-								    StrIdLinea: Datos_Lineas_StrIdLinea,
-								    StrDescripcion: Datos_Lineas_StrDescripcion,
-								    IntUVT: Datos_Lineas_UVT,
-								}
-
-
+				{
+				    StrIdLinea: Datos_Lineas_StrIdLinea,
+				    StrDescripcion: Datos_Lineas_StrDescripcion,
+				    IntUVT: Datos_Lineas_UVT,
+				}
 
                 //Si solo cambio datos del Linea, entonces solo hacemos update
                 AlmacenLineas.push([{
@@ -400,9 +386,12 @@ app.controller('GestionLineasController', function GestionLineasController($scop
                 }]);
 
                 limpiarLinea();
+
+
+                //$("#gridLineas").dxDataGrid("instance").refresh();
                 FocoRegistro(data.Datos.StrIdLinea);
-                $("#gridLineas").dxDataGrid("instance").refresh();
-                $("#gridLineas").dxDataGrid("instance").focus();
+                //$("#gridLineas").dxDataGrid("instance").focus();
+
                 //Cierro la vista modal				
                 //cerrarModal('modal_Lineas');
                 $("#PnlGridLineas").show();
@@ -412,10 +401,9 @@ app.controller('GestionLineasController', function GestionLineasController($scop
                 $('#txtStrIdLinea').focus();
             });
         }
-
     }
 
-
+    // Enfocar registro agregado
     function FocoRegistro(registro) {
         setTimeout(function () {
             $("#gridLineas").dxDataGrid({ focusedRowKey: registro });
@@ -473,23 +461,17 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         if (evt.key == 'F2' && Editar == "visibility") {
             //Validamos si la clave primaria del maestro esta llena
             if (CodigoLineaGlobal != undefined && CodigoLineaGlobal != "") {
-                AlmacenLineas.byKey(CodigoLineaGlobal)
-					.done(function (data) {
-					    //abrirModal('modal_Lineas');
-					    $("#PnlGridLineas").hide();
-					    $("#PnlGestionLineas").show();
-					    $rootScope.editarLinea(data);
-					})
-					.fail(function (error) {
-					    console.log(error);
-					});
+                AlmacenLineas.byKey(CodigoLineaGlobal).done(function (data) {
+                    //abrirModal('modal_Lineas');
+                    $("#PnlGridLineas").hide();
+                    $("#PnlGestionLineas").show();
+                    $rootScope.editarLinea(data);
+                }).fail(function (error) {
+                    console.log(error);
+                });
             }
         }
-
     });
-
-
-
 });
 
 //Gestionar consulta y edición
