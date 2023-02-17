@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Localizacion;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Localizacion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -160,11 +161,57 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 			}
 		}
 
-		#endregion
+        /// <summary>
+        /// Metodos para obtener listas
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/CentrosCostos/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-		#region Insertar
+                Ctrl_CentrosCostos _cCosto = new Ctrl_CentrosCostos(auth);
 
-		[JwtAuthentication]
+                var resultado = _cCosto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/CentrosCostos/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_CentrosCostos _cCosto = new Ctrl_CentrosCostos(auth);
+
+                var resultado = _cCosto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        #endregion
+
+        #region Insertar
+
+        [JwtAuthentication]
         [HttpPost]
         [Route("api/CentrosCostos/Insertar")]
         public HttpResponseMessage Insertar(TblCCosto TblCCosto)

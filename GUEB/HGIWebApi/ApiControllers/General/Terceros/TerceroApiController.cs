@@ -49,7 +49,6 @@ namespace HGIWebApi.ApiControllers
 		}
 
 		#region Consultar
-
 		/// <summary>
 		/// Metodos para obtener permisos del usuario autenticado
 		/// </summary>
@@ -78,7 +77,10 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-
+        /// <summary>
+		/// Metodos para obtener listas
+		/// </summary>
+		/// <returns></returns>
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Terceros/Obtener")]

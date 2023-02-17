@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -17,8 +18,9 @@ namespace HGIWebApi.ApiControllers
 	{
 		private string CodigoOpcion = CodigosPermisos.Monedas;
 
-		// GET: api/MonedasApi
-		[JwtAuthentication]
+        #region Consultar
+        // GET: api/MonedasApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Monedas/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -169,7 +171,55 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-		[JwtAuthentication]
+        /// <summary>
+        /// Metodos para obtener listas
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Monedas/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_Monedas _moneda = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Monedas(auth);
+
+                var resultado = _moneda.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Monedas/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_Monedas _moneda = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Monedas(auth);
+
+                var resultado = _moneda.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        #endregion
+
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/Monedas/Insertar")]
 		public HttpResponseMessage Insertar(TblMonedas objeto)

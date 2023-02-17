@@ -2,6 +2,7 @@
 var txt_hgi_Documento_Transaccion;
 var txt_hgi_Documento_Tercero;
 var txt_hgi_Documento_Bodega;
+var txt_hgi_Documento_Pedido;
 var txt_hgi_Documento_Bodega_D;
 var txt_hgi_Documento_Ccosto;
 var txt_hgi_Documento_SubCcosto;
@@ -900,7 +901,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	    tabIndex: 0,
 	    onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
-	        console.log("Transacción: ", e);
+	        //console.log("Transacción: ", e);
             txt_hgi_Documento_Transaccion = e.value;
 
             if (txt_hgi_Documento_Transaccion == undefined || txt_hgi_Documento_Transaccion == '') {
@@ -1012,7 +1013,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	    tabIndex: 1,
 	    onValueChanged: function (e) {
 	        // A function that is executed after slecct is changed.
-	        console.log("Tercero: ", e);
+	        //console.log("Tercero: ", e);
 	        txt_hgi_Documento_Tercero = e.value;
 
 	        if (txt_hgi_Documento_Tercero == undefined || txt_hgi_Documento_Tercero == '') {
@@ -1051,7 +1052,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	    tabIndex: 1,
 	    onValueChanged: function (e) {
 	        // A function that is executed after slecct is changed.
-	        console.log("Vendedor: ", e);
+	        //console.log("Vendedor: ", e);
 	        txt_hgi_Documento_Vendedor = e.value;
 
 	        if (txt_hgi_Documento_Vendedor == undefined || txt_hgi_Documento_Vendedor == '') {
@@ -1091,7 +1092,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	    tabIndex: 1,
 	    onValueChanged: function (e) {
 	        // A function that is executed after slecct is changed.
-	        console.log("Bodega: ", e);
+	        //console.log("Bodega: ", e);
 	        txt_hgi_Documento_Bodega = e.value;
 
 	        if (txt_hgi_Documento_Bodega == undefined || txt_hgi_Documento_Bodega == '') {
@@ -1132,7 +1133,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	    tabIndex: 1,
 	    onValueChanged: function (e) {
 	        // A function that is executed after slecct is changed.
-	        console.log("BodegaD: ", e);
+	        //console.log("BodegaD: ", e);
 	        txt_hgi_Documento_Bodega_D = e.value;
 
 	        if (txt_hgi_Documento_Bodega_D == undefined || txt_hgi_Documento_Bodega_D == '') {
@@ -1206,13 +1207,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//});
 
     // Cargar lista Transacciones Referencia
+	//var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
 	var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
-	//CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion", "Transacción", "IntIdTransaccion", "StrDescripcion", 0);
 	var listaDocumentoTransaccionR = $("#Documento_transaccion_ref").dxLookup({
 	    tabIndex: 2,
 	    onValueChanged: function (e) {
 	        // A function that is executed after slecct is changed.
-	        console.log("TransaccionR: ", e);
+	        //console.log("TransaccionR: ", e);
 	        txt_hgi_Documento_transaccion_ref = e.value;
 
 	        if (txt_hgi_Documento_transaccion_ref == undefined || txt_hgi_Documento_transaccion_ref == '') {
@@ -1290,13 +1291,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//});
 
     // Cargar lista Clases
-	//var listaLookupClase = CargarListaLookup("api/Clases/ObtenerLista?valida_permiso=false", "Documento_CboDocumentoClase", "Clase", "StrIdClase", "StrDescripcion", 10);
-	var listaLookupClase = CargarListaLookup("api/Clases/Consultar?valida_permiso=false", "Documento_CboDocumentoClase", "Clases", "Codigo", "Descripcion", 10);
+	var listaLookupClase = CargarListaLookup("api/Clases/ObtenerLista?valida_permiso=false", "Documento_CboDocumentoClase", "Clases", "StrIdClase", "StrDescripcion", 10);
 	var listaDocumentoClase = $("#Documento_CboDocumentoClase").dxLookup({
 	    tabIndex: 10,
 	    onValueChanged: function (e) {
 	        // A function that is executed after slecct is changed.
-	        console.log("Clase: ", e);
+	        //console.log("Clase: ", e);
 	        txt_hgi_Documento_CboDocumentoClase = e.value;
 
 	        if (txt_hgi_Documento_CboDocumentoClase == undefined || txt_hgi_Documento_CboDocumentoClase == '') {
@@ -1431,13 +1431,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//});
 
     // Cargar lista Sucursales
-	//var listaLookupSucursal = CargarListaLookup("api/Sucursales/Consultar?valida_permiso=false", "Documento_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 8);
-	var listaLookupSucursal = CargarListaLookup("api/Sucursales/Consultar?valida_permiso=false", "Documento_Sucursal", "Sucursales", "Codigo", "Descripcion", 8);
+	var listaLookupSucursal = CargarListaLookup("api/Sucursales/ObtenerLista?valida_permiso=false", "Documento_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 8);
+	//var listaLookupSucursal = CargarListaLookup("api/Sucursales/Consultar?valida_permiso=false", "Documento_Sucursal", "Sucursales", "Codigo", "Descripcion", 8);
 	var listaDocumentoSucursal = $("#Documento_Sucursal").dxLookup({
 	    tabIndex: 8,
 	    onValueChanged: function (e) {
 	        // A function that is executed after slecct is changed.
-	        console.log("Sucursal: ", e);
+	        //console.log("Sucursal: ", e);
 	        txt_hgi_Documento_Sucursal = e.value;
 
 	        if (txt_hgi_Documento_Sucursal == undefined || txt_hgi_Documento_Sucursal == '') {
@@ -1472,13 +1472,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//});
 
     // Cargar lista Centros de Costo
-	//var listaLookupCcosto = CargarListaLookup("api/CentrosCostos/Consultar?valida_permiso=false", "Documento_Ccosto", "Centros de costo", "StrIdCCosto", "StrDescripcion", 8);
-	var listaLookupCcosto = CargarListaLookup("api/CentrosCostos/Consultar?valida_permiso=false", "Documento_Ccosto", "Centros de costo", "Codigo", "Descripcion", 8);
+    var listaLookupCcosto = CargarListaLookup("api/CentrosCostos/ObtenerLista?valida_permiso=false", "Documento_Ccosto", "Centros de costo", "StrIdCCosto", "StrDescripcion", 8);
+	//var listaLookupCcosto = CargarListaLookup("api/CentrosCostos/Consultar?valida_permiso=false", "Documento_Ccosto", "Centros de costo", "Codigo", "Descripcion", 8);
 	var listaDocumentoCcosto = $("#Documento_Ccosto").dxLookup({
 	    tabIndex: 8,
 	    onValueChanged: function (e) {
 	        // A function that is executed after slecct is changed.
-	        console.log("C. Costo: ", e);
+	        //console.log("C. Costo: ", e);
 	        txt_hgi_Documento_Ccosto = e.value;
 
 	        if (txt_hgi_Documento_Ccosto == undefined || txt_hgi_Documento_Ccosto == '') {
@@ -1514,13 +1514,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//});
     
     // Cargar lista Subcentros de Costo
-	//var listaLookupSubCcosto = CargarListaLookup("api/SubCentrosCostos/Consultar?valida_permiso=false", "Documento_SubCcosto", "Sub CCosto", "StrIdSubCCosto", "StrDescripcion", 8);
-	var listaLookupSubCcosto = CargarListaLookup("api/SubCentrosCostos/Consultar?valida_permiso=false", "Documento_SubCcosto", "Subcentros de costo", "Codigo", "Descripcion", 8);
+	var listaLookupSubCcosto = CargarListaLookup("api/SubCentrosCostos/ObtenerLista?valida_permiso=false", "Documento_SubCcosto", "Subcentros de costo", "StrIdSubCCosto", "StrDescripcion", 8);
+	//var listaLookupSubCcosto = CargarListaLookup("api/SubCentrosCostos/Consultar?valida_permiso=false", "Documento_SubCcosto", "Subcentros de costo", "Codigo", "Descripcion", 8);
 	var listaDocumentoSubCcosto = $("#Documento_SubCcosto").dxLookup({
         tabIndex: 8,
         onValueChanged: function (e) {
             // A function that is executed after slecct is changed.
-            console.log("Sub CCosto: ", e);
+            //console.log("Sub CCosto: ", e);
             txt_hgi_Documento_SubCcosto = e.value;
 
             if (txt_hgi_Documento_SubCcosto == undefined || txt_hgi_Documento_SubCcosto == '') {
@@ -1555,13 +1555,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//});
 
     // Cargar lista Monedas
-	//var listaLookupMoneda = CargarListaLookup("api/Monedas/Consultar?valida_permiso=false", "Documento_Moneda", "Moneda", "IntIdTransaccion", "StrDescripcion", 8);
-	var listaLookupMoneda = CargarListaLookup("api/Monedas/Consultar?valida_permiso=false", "Documento_Moneda", "Monedas", "Codigo", "Descripcion", 8);
+	var listaLookupMoneda = CargarListaLookup("api/Monedas/ObtenerLista?valida_permiso=false", "Documento_Moneda", "Monedas", "StrIdMoneda", "StrDescripcion", 8);
+	//var listaLookupMoneda = CargarListaLookup("api/Monedas/Consultar?valida_permiso=false", "Documento_Moneda", "Monedas", "Codigo", "Descripcion", 8);
 	var listaDocumentoMoneda = $("#Documento_Moneda").dxLookup({
 	    tabIndex: 8,
 	    onValueChanged: function (e) {
 	        // A function that is executed after slecct is changed.
-	        console.log("Moneda: ", e);
+	        //console.log("Moneda: ", e);
 	        txt_hgi_Documento_Moneda = e.value;
 
 	        if (txt_hgi_Documento_Moneda == undefined || txt_hgi_Documento_Moneda == '') {
@@ -1604,7 +1604,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	    tabIndex: 8,
 	    onValueChanged: function (e) {
 	        // A function that is executed after slecct is changed.
-	        console.log("Nota DIAN: ", e);
+	        //console.log("Nota DIAN: ", e);
 	        txt_hgi_Documento_NotasDIAN = e.value;
 
 	        if (txt_hgi_Documento_NotasDIAN == undefined || txt_hgi_Documento_NotasDIAN == '') {
@@ -1657,7 +1657,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//});
 
     // Cargar lista Formas de pago
-	//var listaLookupFormaPago = CargarListaLookup("api/FEListasApi/Consultar?codigo_lista=2", "Documento_FormasPagoDIAN", "F. Pago", "StrIdCodigo", "StrDescripcion", 10);
+	//var listaLookupFormaPago = CargarListaLookup("api/FEListasApi/ObtenerLista?codigo_lista=2", "Documento_FormasPagoDIAN", "Formas de pago DIAN", "StrIdCodigo", "StrDescripcion", 10);
 	var listaLookupFormaPago = CargarListaLookup("api/FEListasApi/Consultar?codigo_lista=2", "Documento_FormasPagoDIAN", "Formas de pago DIAN", "Codigo", "Descripcion", 10);
 	var listaDocumentoFormaPago = $("#Documento_FormasPagoDIAN").dxLookup({
 	    tabIndex: 10,
@@ -1694,12 +1694,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//});
 
     // Cargar lista Conceptos documento adicional
-	var listaLookupCptoDocAdicional = CargarListaLookup("api/ConceptosDocAdicionalDIAN/Consultar", "Documento_Cpto_Doc_Adicional", "Conceptos documento adicional", "Codigo", "Descripcion", 11);
+	//var listaLookupCptoDocAdicional = CargarListaLookup("api/ConceptosDocAdicionalDIAN/Consultar", "Documento_Cpto_Doc_Adicional", "Conceptos documento adicional", "Codigo", "Descripcion", 11);
+	var listaLookupCptoDocAdicional = CargarListaLookup("api/ConceptosDocAdicionalDIAN/ObtenerLista", "Documento_Cpto_Doc_Adicional", "Conceptos documento adicional", "StrIdCodigo", "StrDescripcion", 11);
 	var listaDocumentoCptoDocAdicional = $("#Documento_Cpto_Doc_Adicional").dxLookup({
 	    tabIndex: 11,
 	    onValueChanged: function (e) {
 	        // A function that is executed after slecct is changed.
-	        console.log("Concepto doc adicional: ", e);
+	        //console.log("Concepto doc adicional: ", e);
 	        txt_hgi_Documento_CptoDocAdicional = e.value;
 
 	        if (txt_hgi_Documento_CptoDocAdicional == undefined || txt_hgi_Documento_CptoDocAdicional == '') {
