@@ -42,7 +42,7 @@ namespace HGICtrlGeneral.Utilitarios
 			
 			string PstrProducto;
 			string Strsql;
-			var Cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+			var Cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
 			DataTable dt;
 			int cantidad = 500000;
