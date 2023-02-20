@@ -25,6 +25,13 @@
 		});
 	}
 	
-	
+	this.ConsultarPorDependencia = function (codigo_dependencia) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Permisos/ConsultarPorDependencia?codigo_dependencia=' + codigo_dependencia).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 
 });

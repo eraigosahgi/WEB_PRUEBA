@@ -1377,7 +1377,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		validationGroup: GrupoValidarComprobanteGestionFormulario,
 		validationRules: [{
 			type: "required",
-			message: "La Porcentaje es requerida."
+			message: "El Porcentaje es requerido."
 		}, {
 			type: "stringLength",
 			max: 10,

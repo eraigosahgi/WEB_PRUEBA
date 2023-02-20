@@ -269,6 +269,7 @@
     <Content Include="AppScripts\Pages\General\Usuarios\Usuarios.js" />
     <Content Include="AppScripts\Pages\General\Usuarios\UsuariosPermisos.js" />
     <Content Include="AppScripts\Pages\General\Utilitarios\ActivarDocumentos.js" />
+    <Content Include="AppScripts\Pages\General\Utilitarios\UtilidadesGenerales.js" />
     <Content Include="AppScripts\Pages\Login\Autenticacion.js" />
     <Content Include="AppScripts\Pages\Login\Registro.js" />
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
@@ -368,6 +369,7 @@
     <Content Include="AppScripts\Services\General\Usuarios\SrvOpcionesPorUsuario.js" />
     <Content Include="AppScripts\Services\General\Usuarios\SrvUsuarios.js" />
     <Content Include="AppScripts\Services\General\Utilitarios\SrvActivarDocumentos.js" />
+    <Content Include="AppScripts\Services\General\Utilitarios\SrvUtilidadesGenerales.js" />
     <Content Include="AppScripts\Services\Interceptor.js" />
     <Content Include="AppScripts\Services\Login\SrvAutenticacion.js" />
     <Content Include="AppScripts\Services\Login\SrvRestablecerClave.js" />
@@ -3418,6 +3420,7 @@
     <Content Include="Views\Pages\General\Usuarios\UsuariosGestion.html" />
     <Content Include="Views\Pages\General\Usuarios\UsuariosPermisos.html" />
     <Content Include="Views\Pages\General\Utilitarios\ActivarDocumentos.html" />
+    <Content Include="Views\Pages\General\Utilitarios\UtilidadesGenerales.html" />
     <Content Include="Views\Pages\Login\Autenticacion.html" />
     <Content Include="Views\Pages\Login\Registro.html" />
     <Content Include="Views\Pages\Login\RestablecerClave.html" />
@@ -3557,7 +3560,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53338/</IISUrl>
+          <IISUrl>http://localhost:53325/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

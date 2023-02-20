@@ -1,5 +1,6 @@
 ﻿using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Objetos;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -70,11 +71,11 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 
-		}		
+		}
 
 		[JwtAuthentication]
 		[HttpPost]
-		public HttpResponseMessage GestionarOpciones(string usuario,List<TblOpcXUsuario> opciones_usuario)
+		public HttpResponseMessage GestionarOpciones(string usuario, List<TblOpcXUsuario> opciones_usuario)
 		{
 			try
 			{
@@ -85,7 +86,7 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 
 				Ctrl_Permisos _opciones = new Ctrl_Permisos(auth);
 
-				var Lista_Opciones = _opciones.GestionarOpciones(opciones_usuario,usuario);
+				var Lista_Opciones = _opciones.GestionarOpciones(opciones_usuario, usuario);
 
 				return Request.CreateResponse(HttpStatusCode.OK, Lista_Opciones);
 			}
@@ -97,7 +98,32 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 
 		}
 
-		
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Permisos/ConsultarPorDependencia")]
+		public HttpResponseMessage ConsultarPorDependencia(string codigo_dependencia)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
+
+				Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(auth);
+
+				List<PermisoUsuario> response = ctrl_permisos.ConsultarPorDependencia(auth.App_Usuario, codigo_dependencia).ToList();
+
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (ExcepcionHgi e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 	}
 
 

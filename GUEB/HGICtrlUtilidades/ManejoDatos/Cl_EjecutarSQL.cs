@@ -6,6 +6,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace HGICtrlUtilidades.ManejoDatos
 {
@@ -292,6 +293,25 @@ namespace HGICtrlUtilidades.ManejoDatos
 				throw new ApplicationException(ex.Message, ex);
 			}
 		}
+
+		public string ActualizarDatosDataSet2(string ntabla, bool Pmensaje = false)
+		{
+			try
+			{
+				Cursor.Current = Cursors.WaitCursor;
+				SqlCommandBuilder cmdejecucion = new SqlCommandBuilder(da);
+				//ds.AcceptChanges();
+				da.Update(ds, ntabla);
+				CerrarConexionSQL();
+				Cursor.Current = Cursors.Default;
+				return "OK";
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
 
 		public object SelectSqlString(string sql, bool Pmensaje, string conexion_sql = "")
 		{

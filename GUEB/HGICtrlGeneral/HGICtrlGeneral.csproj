@@ -159,6 +159,7 @@
     <Compile Include="Usuarios\Ctrl_OpcionesAyuda.cs" />
     <Compile Include="Usuarios\Ctrl_Permisos.cs" />
     <Compile Include="Usuarios\Ctrl_Usuarios.cs" />
+    <Compile Include="Utilitarios\Ctrl_Generales.cs" />
     <Compile Include="Utilitarios\Ctrl_Registro.cs" />
   </ItemGroup>
   <ItemGroup>

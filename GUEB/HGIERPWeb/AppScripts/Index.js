@@ -144,7 +144,9 @@ app.config(function ($routeProvider) {
 	.when("/Activar", {
 		templateUrl: '/Views/Pages/General/Utilitarios/ActivarDocumentos.html'
 	})
-
+	.when("/UtilidadesGenerales", {
+		templateUrl: '/Views/Pages/General/Utilitarios/UtilidadesGenerales.html'
+	})
 
 	/*TRANSACCIONES*/
 	.when("/Transacciones", {
