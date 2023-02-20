@@ -5,6 +5,7 @@ using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -185,10 +186,23 @@ namespace HGICtrlGeneral.Localizacion
         {
             try
             {
+                // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
+                var internalFilter = new JArray(loadOptions.Filter);
+                JArray customFilter = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
+                JArray combinedFilter = new JArray();
+                if (loadOptions.Filter != null)
+                {
+                    combinedFilter.Add(internalFilter);
+                    combinedFilter.Add("and");
+                }
+                combinedFilter.Add(customFilter);
+                loadOptions.Filter = combinedFilter;
+
                 LoadResult resultado = new LoadResult();
                 context.Configuration.LazyLoadingEnabled = false;
                 try
                 {
+                    // Cargar sucursales
                     resultado = DataSourceLoader.Load(context.TblSucursales, loadOptions);
 
                     return resultado;

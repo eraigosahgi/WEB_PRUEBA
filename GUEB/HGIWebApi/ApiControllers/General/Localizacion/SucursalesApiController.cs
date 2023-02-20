@@ -172,12 +172,13 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
+                // Validar permisos
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
+                // Instanciar objeto sucursal
                 Ctrl_Sucursales _sucursal = new Ctrl_Sucursales(auth);
 
-                //loadOptions.Filter.Add(" {'Intempresa','equal','1' }");
-                
+                // Obtener sucursales
                 var resultado = _sucursal.Obtener(loadOptions);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

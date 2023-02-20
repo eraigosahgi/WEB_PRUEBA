@@ -12,6 +12,7 @@ using HGInetFeAPI.ServicioResolucion;
 using DevExtreme.AspNet.Mvc;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Data;
+using Newtonsoft.Json.Linq;
 
 namespace HGICtrlGeneral.Configuracion
 {
@@ -43,6 +44,18 @@ namespace HGICtrlGeneral.Configuracion
         {
             try
             {
+                // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
+                var internalFilter = new JArray(loadOptions.Filter);
+                JArray customFilter = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
+                JArray combinedFilter = new JArray();
+                if (loadOptions.Filter != null)
+                {
+                    combinedFilter.Add(internalFilter);
+                    combinedFilter.Add("and");
+                }
+                combinedFilter.Add(customFilter);
+                loadOptions.Filter = combinedFilter;
+
                 LoadResult resultado = new LoadResult();
                 context.Configuration.LazyLoadingEnabled = false;
                 try
