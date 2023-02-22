@@ -223,7 +223,12 @@ document.addEventListener('keypress', function (evt) {
 			}
 		}
 	}
-	//}
+    //}
+
+	if (!element.classList.contains("dx-toolbar")) {
+	    return;
+	}
+
 	// AQUI logica para encontrar el siguiente
 	let tabIndex = element.tabIndex + 1;
 	var next = "";// = document.querySelectorAll('[tabindex="' + tabIndex + '"]');
