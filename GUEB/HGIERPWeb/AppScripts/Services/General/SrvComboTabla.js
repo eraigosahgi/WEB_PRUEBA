@@ -474,7 +474,7 @@ function envia_foco_al_siguiente_campo(index) {
 
 	try {
 		index = index + 1;
-		var next = $('input[tabindex=' + index + ']');
+		var next = $('div[tabindex=' + index + ']');
 
 		try {
 			setTimeout(function () {
@@ -578,7 +578,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 			showClearButton: true,
 			onClosed: function (e) {
 				//setTimeout(function () {
-				envia_foco_al_siguiente_campo(e.component._options.tabIndex);
+				//envia_foco_al_siguiente_campo(e.component._options.tabIndex);
 				//}, 300);
 			},
 			fieldTemplate: function (datos) {
@@ -634,7 +634,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 			showClearButton: true,
 			onClosed: function (e) {
 				//setTimeout(function () {
-				envia_foco_al_siguiente_campo(e.component._options.tabIndex);
+				//envia_foco_al_siguiente_campo(e.component._options.tabIndex);
 				//}, 300);
 			},
 			fieldTemplate: function (datos) {
