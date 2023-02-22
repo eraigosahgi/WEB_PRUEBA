@@ -555,99 +555,105 @@ function envia_foco_al_siguiente_campo(index) {
 
 function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 
-    // Asignar valor title label campo
-    //$('#.dx-field-label').attr('title', 'value');
+	// Asignar valor title label campo
+	//$('#.dx-field-label').attr('title', 'value');
 
-    if (!url) {
-        var listaLookup = $('#' + Nombre).dxLookup({
-            tabIndex: index,
-            closeOnOutsideClick: true,
-            //*****************************************************************		
-            searchMode: "contains",
-            searchExpr: [codigo, descripcion],
-            //value: (cellInfo.value == undefined) ? valor : cellInfo.value,
-            valueExpr: codigo,
-            displayExpr: descripcion,
-            showPopupTitle: false,
-            placeholder: "Seleccione  " + titulo,
-            useNativeScrolling: true,
-            cancelButtonText: "Cancelar",
-            showClearButton: true,
-            onClosed: function (e) {
-                //setTimeout(function () {
-                envia_foco_al_siguiente_campo(e.component._options.tabIndex);
-                //}, 300);
-            },
-            fieldTemplate: function (datos) {
-                try {
-                    return datos[descripcion]; //datos[codigo] + ' - ' +
-                } catch (e) { }
-            },
-            dropDownOptions: {
-                title: titulo,
-            },
-            itemTemplate: function (datos) {
-                try {
-                    return datos[codigo] + ' - ' + datos[descripcion];
-                } catch (e) { }
-            },
-        });
-    } else {
-        // 'IntIdentificacion';
-        //'StrNombre';
+	if (!url) {
+		var listaLookup = $('#' + Nombre).dxLookup({
+			tabIndex: index,
+			closeOnOutsideClick: true,
+			elementAttr: {
+				class: "Lista-HGI"
+			},
+			//*****************************************************************		
+			searchMode: "contains",
+			searchExpr: [codigo, descripcion],
+			//value: (cellInfo.value == undefined) ? valor : cellInfo.value,
+			valueExpr: codigo,
+			displayExpr: descripcion,
+			showPopupTitle: false,
+			placeholder: "Seleccione  " + titulo,
+			useNativeScrolling: true,
+			cancelButtonText: "Cancelar",
+			showClearButton: true,
+			onClosed: function (e) {
+				//setTimeout(function () {
+				envia_foco_al_siguiente_campo(e.component._options.tabIndex);
+				//}, 300);
+			},
+			fieldTemplate: function (datos) {
+				try {
+					return datos[descripcion]; //datos[codigo] + ' - ' +
+				} catch (e) { }
+			},
+			dropDownOptions: {
+				title: titulo,
+			},
+			itemTemplate: function (datos) {
+				try {
+					return datos[codigo] + ' - ' + datos[descripcion];
+				} catch (e) { }
+			},
+		});
+	} else {
+		// 'IntIdentificacion';
+		//'StrNombre';
 
-        var listaLookup = $('#' + Nombre).dxLookup({
-            tabIndex: index,
-            //*****************************************************************
-            dataSource: DevExpress.data.AspNet.createStore({
-                //key: 'IdSeguridad',
-                key: codigo,
-                loadUrl: sessionStorage.getItem("RutaServicios") + url,
-                loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
-                onBeforeSend: function (method, ajaxOptions) {
-                    ajaxOptions.headers = {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    };
-                }
-            }),
-            //inputAttr: {
-            //    style: "text-align:right;",
-            //},
-            // Add propiedad ID/class solo si la validación dell focus en Config no funcionó
-            closeOnOutsideClick: true,
-            //*****************************************************************		
-            searchMode: "contains",
-            searchExpr: [codigo, descripcion],
-            //value: (cellInfo.value == undefined) ? valor : cellInfo.value,
-            valueExpr: codigo,
-            displayExpr: descripcion,
-            showPopupTitle: false,
-            placeholder: "Seleccione  " + titulo,
-            useNativeScrolling: true,
-            cancelButtonText: "Cancelar",
-            showClearButton: true,
-            onClosed: function (e) {
-                //setTimeout(function () {
-                envia_foco_al_siguiente_campo(e.component._options.tabIndex);
-                //}, 300);
-            },
-            fieldTemplate: function (datos) {
-                try {
-                    return datos[descripcion]; //datos[codigo] + ' - ' +
-                } catch (e) { }
-            },
+		var listaLookup = $('#' + Nombre).dxLookup({
+			tabIndex: index,
+			elementAttr: {
+				class: "Lista-HGI"
+			},
+			//*****************************************************************
+			dataSource: DevExpress.data.AspNet.createStore({
+				//key: 'IdSeguridad',
+				key: codigo,
+				loadUrl: sessionStorage.getItem("RutaServicios") + url,
+				loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
+				onBeforeSend: function (method, ajaxOptions) {
+					ajaxOptions.headers = {
+						'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+					};
+				}
+			}),
+			//inputAttr: {
+			//    style: "text-align:right;",
+			//},
+			// Add propiedad ID/class solo si la validación dell focus en Config no funcionó
+			closeOnOutsideClick: true,
+			//*****************************************************************		
+			searchMode: "contains",
+			searchExpr: [codigo, descripcion],
+			//value: (cellInfo.value == undefined) ? valor : cellInfo.value,
+			valueExpr: codigo,
+			displayExpr: descripcion,
+			showPopupTitle: false,
+			placeholder: "Seleccione  " + titulo,
+			useNativeScrolling: true,
+			cancelButtonText: "Cancelar",
+			showClearButton: true,
+			onClosed: function (e) {
+				//setTimeout(function () {
+				envia_foco_al_siguiente_campo(e.component._options.tabIndex);
+				//}, 300);
+			},
+			fieldTemplate: function (datos) {
+				try {
+					return datos[descripcion]; //datos[codigo] + ' - ' +
+				} catch (e) { }
+			},
 
-            dropDownOptions: {
-                title: titulo,
-            },
-            itemTemplate: function (datos) {
-                try {
-                    return datos[codigo] + ' - ' + datos[descripcion];
-                } catch (e) { }
-            },
-        });
-    }
+			dropDownOptions: {
+				title: titulo,
+			},
+			itemTemplate: function (datos) {
+				try {
+					return datos[codigo] + ' - ' + datos[descripcion];
+				} catch (e) { }
+			},
+		});
+	}
 
-    // Retornar instancia lista
-    return listaLookup;
+	// Retornar instancia lista
+	return listaLookup;
 }

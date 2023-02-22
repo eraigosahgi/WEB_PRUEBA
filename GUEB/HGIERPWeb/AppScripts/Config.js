@@ -225,7 +225,7 @@ document.addEventListener('keypress', function (evt) {
 	}
     //}
 
-	if (!element.classList.contains("dx-toolbar")) {
+	if (element.classList.contains("Lista-HGI")) {
 	    return;
 	}
 
