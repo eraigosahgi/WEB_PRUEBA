@@ -1,4 +1,7 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using System;
@@ -50,6 +53,70 @@ namespace HGIWebApi.ApiControllers.General.ApiFE
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/FEListasApi/ConsultarListaNew")]
+		public HttpResponseMessage Consultar(string codigo_lista, DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				HGICtrlGeneral.ApiFE.Ctrl_FEListas _objeto = new HGICtrlGeneral.ApiFE.Ctrl_FEListas(auth);
+
+				// obtiene el parámetro de configuración para consultar la URL de Plataforma
+				string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+
+				List<HGInetFeAPI.ServicioListaFe.ListaFE> datos = _objeto.Consultar(ruta_plataforma_servicios, codigo_lista);
+	
+				var  result = Obtener(loadOptions, datos);
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, result);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		public class ListaGenerica
+		{
+			public string Codigo { get; set; }
+			public string Descripcion { get; set; }
+
+		}
+
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions, List<HGInetFeAPI.ServicioListaFe.ListaFE> datos)
+		{
+			try
+			{
+				LoadResult resultado = new LoadResult();
+
+				try
+				{
+					resultado = DataSourceLoader.Load(datos, loadOptions);
+
+					return resultado;
+				}
+				catch (Exception ex)
+				{
+					throw new ApplicationException(ex.Message);
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
 			}
 		}
 

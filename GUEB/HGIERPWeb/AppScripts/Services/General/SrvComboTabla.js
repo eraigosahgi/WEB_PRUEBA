@@ -562,9 +562,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 		var listaLookup = $('#' + Nombre).dxLookup({
 			tabIndex: index,
 			closeOnOutsideClick: true,
-			elementAttr: {
-				class: "Lista-HGI"
-			},
+			accessKey: "JEFERSON",
 			//*****************************************************************		
 			searchMode: "contains",
 			searchExpr: [codigo, descripcion],
@@ -601,15 +599,14 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 
 		var listaLookup = $('#' + Nombre).dxLookup({
 			tabIndex: index,
-			elementAttr: {
-				class: "Lista-HGI"
-			},
+			accessKey: "JEFERSON",
 			//*****************************************************************
 			dataSource: DevExpress.data.AspNet.createStore({
 				//key: 'IdSeguridad',
 				key: codigo,
 				loadUrl: sessionStorage.getItem("RutaServicios") + url,
-				loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
+				loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+				//loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
 				onBeforeSend: function (method, ajaxOptions) {
 					ajaxOptions.headers = {
 						'Authorization': 'Bearer ' + sessionStorage.getItem('Token')

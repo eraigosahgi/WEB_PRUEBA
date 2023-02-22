@@ -3,35 +3,35 @@
 //function MostrarAyuda(Icono, Titulo, Descripcion, TextoLink, Link) {
 function MostrarAyuda(Icono, IdMenu) {
 
-    // Obtener iten menú por medio del ID
+	// Obtener iten menú por medio del ID
 	$.ajax({
-	    url: sessionStorage.getItem("RutaServicios") + 'Api/DocumentacionApi/ConsultarXId?IdMenu=' + IdMenu,
-	    type: 'GET',
-	    headers:
+		url: sessionStorage.getItem("RutaServicios") + 'Api/DocumentacionApi/ConsultarXId?IdMenu=' + IdMenu,
+		type: 'GET',
+		headers:
         {
-            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+        	'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
         },
-	    success: function (resp) {
+		success: function (resp) {
 
-            if (resp) {
-                $('#lblLinkAyuda').hide();
+			if (resp) {
+				$('#lblLinkAyuda').hide();
 
-	            //Icono
-	            $('#lblIconoAyuda').removeClass();
-	            $('#lblIconoAyuda').addClass(Icono);
-	        
-	            //Titulo
-	            $('#lblTituloAyuda').text(resp.Descripcion);
+				//Icono
+				$('#lblIconoAyuda').removeClass();
+				$('#lblIconoAyuda').addClass(Icono);
 
-                //Descripcion
-	            $('#lblTextoAyuda').dxHtmlEditor({
-	            	value: resp.StrAyuda,
-	                readOnly: true,	               
-	            });
+				//Titulo
+				$('#lblTituloAyuda').text(resp.Descripcion);
 
-	            abrirModal('modal_ayuda_aplicacion');
-            }
-	    }
+				//Descripcion
+				$('#lblTextoAyuda').dxHtmlEditor({
+					value: resp.StrAyuda,
+					readOnly: true,
+				});
+
+				abrirModal('modal_ayuda_aplicacion');
+			}
+		}
 	});
 }
 
@@ -223,10 +223,10 @@ document.addEventListener('keypress', function (evt) {
 			}
 		}
 	}
-    //}
+	//}
 
-	if (element.classList.contains("Lista-HGI")) {
-	    return;
+	if (element.tabIndex == 0) {
+		return;
 	}
 
 	// AQUI logica para encontrar el siguiente

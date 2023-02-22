@@ -898,9 +898,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     //var index = 0;
 
     // Cargar lista Transacciones
-	CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 0);
+	CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
 	$("#Documento_Transaccion").dxLookup({
-	    tabIndex: 0,
+		tabIndex: 4000,
 	    onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 	        //console.log("Transacción: ", e);
@@ -929,7 +929,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
     // Enfocar por defecto lista Transacciones
-	envia_foco_al_siguiente_campo(-1);
+	//Activa el foco en el campo transaccion
+	$('#Documento_Transaccion').dxLookup('instance').focus();
 
     // Enter campo Documento
 	$("#txtDocumento").off("keydown");
@@ -1306,7 +1307,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	    tabIndex: 3,
 	    accessKey: "txtDocumento_Cartera",
 	    onKeyDown: function (data) {
-	        if (data.event.key == "Enter") {
+	        if (data.key == "Enter") {
 	            TeclaEnterDocumento("txtDocumento_Cartera");
 	        }
 	    }
@@ -1723,7 +1724,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     // Cargar lista Formas de pago
     //var listaLookupFormaPago = CargarListaLookup("api/FEListasApi/ObtenerLista?codigo_lista=2", "Documento_FormasPagoDIAN", "Formas de pago DIAN", "StrIdCodigo", "StrDescripcion", 10);
-	var listaLookupFormaPago = CargarListaLookup("api/FEListasApi/Consultar?codigo_lista=2", "Documento_FormasPagoDIAN", "Formas de pago DIAN", "Codigo", "Descripcion", 10);
+	var listaLookupFormaPago = CargarListaLookup("api/FEListasApi/ConsultarListaNew?codigo_lista=2", "Documento_FormasPagoDIAN", "Formas de pago DIAN", "CodigoItem", "DescripcionItem", 10);
 	var listaDocumentoFormaPago = $("#Documento_FormasPagoDIAN").dxLookup({
 	    tabIndex: 10,
 	    onValueChanged: function (e) {
