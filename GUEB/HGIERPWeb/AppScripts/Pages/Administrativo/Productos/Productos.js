@@ -50,7 +50,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			Agregar = response.Ingresar;
 			Editar = response.Editar
 			$rootScope.Edicion = response.Edicion;
-			$rootScope.ValidaEdicionAplicativoProducto($rootScope.Edicion);
+			//$rootScope.ValidaEdicionAplicativoProducto($rootScope.Edicion);  // REVISAR
 			//*************************************************************************				
 			CantRegCargados = AlmacenProductos._array.length;
 			CargarAsyn();
@@ -326,7 +326,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 });
 
 //Controlador de gestión del Producto
-app.controller('GestionProductosController', function GestionProductosController($scope, $rootScope, $location, SrvProductos, SrvComboTabla, SrvLineas, SrvGrupos, SrvClases, SrvTipos, SrvUnidades, SrvMonedas, SrvTerceros, SrvProductosTercero) {
+app.controller('GestionProductosController', function GestionProductosController($scope, $rootScope, $location, SrvProductos, SrvComboTabla, SrvListaGenerica, SrvLineas, SrvGrupos, SrvClases, SrvTipos, SrvUnidades, SrvMonedas, SrvTerceros, SrvProductosTercero) {
 
 	var ValidarGestionProductos = "ValidarGestionProductos";
 	$("#summary_productos").dxValidationSummary({ validationGroup: ValidarGestionProductos });
@@ -384,8 +384,8 @@ app.controller('GestionProductosController', function GestionProductosController
 		function CargarLineas(index) {
 			SrvLineas.ObtenerSinPermiso().then(function (data) {
 				Actualiza_Maestro_Linea(data);
-				Campo_Requerido_Linea("ValidarGestionProductos");
-				Actualiza_TabIndex_Linea(index);
+			    Campo_Requerido_Linea("ValidarGestionProductos");
+			    Actualiza_TabIndex_Linea(index);
 			});
 		}
 		//Grupos
@@ -534,9 +534,10 @@ app.controller('GestionProductosController', function GestionProductosController
 	});
 
 	//Lineas
-	SrvComboTabla.ObtenerFiltro({
+	//SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Linea',
-		//urlapi: '/api/Lineas/Consultar?valida_permiso=false',
+		urlapi: '/api/Lineas/Consultar?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,

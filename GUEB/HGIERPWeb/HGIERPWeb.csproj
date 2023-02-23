@@ -358,6 +358,7 @@
     <Content Include="AppScripts\Services\General\Reportes\SrvReportes.js" />
     <Content Include="AppScripts\Services\General\SrvAyuda.js" />
     <Content Include="AppScripts\Services\General\SrvComboTabla.js" />
+    <Content Include="AppScripts\Services\General\SrvListaGenerica.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvActividadesEconomicas.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvCausas.js" />
@@ -3560,7 +3561,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53325/</IISUrl>
+          <IISUrl>http://localhost:53330/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
